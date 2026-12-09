@@ -10,7 +10,7 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 2. Confirm the email Bluesky sends.
 3. **Settings → Privacy and security → Two-factor authentication**: turn on email two-factor.
 4. **Settings → Privacy and security → App passwords → Add app password**. Name it `github-publisher`. Leave "Allow access to your direct messages" **off**. Copy the app password into NordPass (a note on the Bluesky entry). It's shown once.
-5. Profile (**Profile → Edit profile**): display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
+5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
 6. Optional, later, recommended: use the domain as the handle (`@theeconomicnode.com`), which proves the account is ours. **Settings → Account → Handle → I have my own domain**, enter `theeconomicnode.com`, choose **DNS panel**. Bluesky shows a TXT record. In Namecheap: **Domain List → Manage → Advanced DNS → Add new record**: type `TXT Record`, host `_atproto`, value exactly as Bluesky shows it (starts `did=did:plc:`). Save, wait a few minutes, then **Verify DNS record** in Bluesky. If you do this, update the `BLUESKY_HANDLE` variable in step 5 to `theeconomicnode.com`.
 
 ## 2. Mastodon (skip)
@@ -26,9 +26,11 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 
 ## 3. Nostr (5 minutes, on your PC)
 
+**If a Nostr key was ever pasted into a chat, an email or anywhere online, treat it as compromised and never use it.** Make a new one with the command below; the old one is simply abandoned. The secret key (`nsec1...`) goes only into NordPass and GitHub. Nobody, including Claude, ever needs to see it: share only the `npub1...`.
+
 On Nostr the key **is** the account: there is no password reset and no company to appeal to. Whoever has the secret key can post as us forever, so it is made on your computer and goes only into NordPass and GitHub.
 
-Open a terminal (on your own login, not the `research` account) and paste this whole block. It uses only Python's standard library, installs nothing, and writes the key to a file only you can read:
+Open a terminal (on your own login, not the `research` account) and paste this whole block. It uses only Python's standard library, installs nothing, and writes the key to a file only you can read. If you ran it before, first remove the old file with `shred -u ~/nostr-theeconomicnode.txt`, since the command refuses to overwrite it:
 
 ```
 python3 -I - <<'EOF'
@@ -102,7 +104,7 @@ The same script is in the repository at `tools/distribute/nostr_keygen.py` if yo
 
 X has no free posting tier. Its API is pay-per-use: about $0.015 per post and about $0.20 per post containing a link (checked December 2026). The playbook keeps links on X to one per thread, in the last part, so a weekly thread costs about $0.26 and a year roughly $15. The weekly metrics run reads X's public counts at about $0.005 per post.
 
-1. Go to https://x.com/i/flow/signup. Name `The Economic Node`, handle `theeconomicnode`, NordPass password. **Settings → Security and account access → Security → Two-factor authentication**: authentication app. Profile bio and website as for Bluesky.
+1. Go to https://x.com/i/flow/signup. Name `The Economic Node`, handle `theeconomicnode`, NordPass password. **Settings → Security and account access → Security → Two-factor authentication**: authentication app. Profile: avatar `static/brand/avatar.png`, header `static/brand/banner-x-nostr.png`, bio and website as for Bluesky.
 2. Sign in at https://console.x.com with the X account and accept the developer terms (pay-per-use needs no application review).
 3. **Billing.** In the console's billing or credits page, add your card and buy the smallest credit amount offered ($10 to $20 lasts most of a year). Then:
    - set a **spending cap** (for example $5 a month), so a mistake can never cost more;
@@ -165,7 +167,7 @@ Gives every published study version a citable DOI automatically, the highest-ret
 2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
 3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
 
-## 10. Bot account for resource-list submissions (5 minutes, once, before #1 publishes)
+## 10. Bot account for resource-list submissions (5 minutes, once; needed only when 8 studies are published)
 
 Resource-list pull requests are opened from an institution account rather than your personal one, which keeps you out of them. GitHub allows one machine account per person for automation.
 
@@ -174,6 +176,16 @@ Resource-list pull requests are opened from an institution account rather than y
 3. **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**. Note `submissions`, expiration 1 year (put a renewal reminder in your calendar), scope: tick only **`public_repo`**. Copy the token into NordPass.
 4. Don't add this account to the `theeconomicnode` organisation; it only needs to open pull requests elsewhere.
 5. In the `distribution` environment (step 5): secret `BOT_GITHUB_TOKEN` = the token; variable `SUBMISSIONS_ENABLED` = `true` once you have recorded the standing decision (`CHANNELS.md`, "Resource-list submissions").
+
+## 11. Buttondown: email signup (5 minutes)
+
+Buttondown is free for the first 100 subscribers, shows no ads, and can send from our own domain. When the free tier is outgrown it costs about $9 a month; that's a later decision.
+
+1. Go to https://buttondown.com and sign up. Username `theeconomicnode` (it appears in the signup form). Email: research@theeconomicnode.com once forwarding works. NordPass password; turn on two-factor authentication in settings.
+2. Newsletter name `The Economic Node`, description `One email when a study, research note or correction is published.` Upload `static/brand/avatar.png` as the icon.
+3. In the settings, turn **off** open and click tracking if your plan offers the switch.
+4. Sending from our domain (do this once forwarding works): **Settings → Domains → Sending domain**, enter `theeconomicnode.com`. Buttondown shows a few DNS records; add each one in Namecheap (**Domain List → Manage → Advanced DNS → Add new record**), exactly as shown, then click **Verify** in Buttondown.
+5. Tell me the username (it's public). I'll set it in `site.json`, which switches on the form on the new "Get new research" page.
 
 ## What happens afterwards
 

@@ -98,6 +98,10 @@ Threads: at most 6 parts (the check errors above 8). Each part should make sense
 
 Use a per-platform variant (`[[variants.x.parts]]`) when a platform needs different text, typically shorter for X or without the link. The message must stay the same.
 
+## 8a. Brand kit
+
+Avatars, banners and post templates live in `static/brand/` and are made by `tools/cards/brand.py` in the site's fonts and colours (serif headings, the grey and orange wordmark, the chain-of-blocks motif). Use the same avatar and bio on every platform. Chart cards: `tools/cards/card.py`. Text cards for explainers, methods posts and announcements: `python3 tools/cards/brand.py text SPEC.json OUT.png`. Every image carries alt text (`ALT.txt`, or the `.alt.txt` file written next to it).
+
 ## 9. Charts and alt text
 
 - **Charts** come only from a published study's own figures or its published data, unchanged in substance. Make them with `tools/cards/card.py` (1200×675 PNG, under 950 KB; see `tools/cards/README.md`), with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0".

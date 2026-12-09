@@ -32,6 +32,8 @@ def subs(text):
     stats = (f' We count visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and stores '
              f'no personal data, to learn which pages and links bring readers. <a href="https://{gc}.goatcounter.com/">The counts are public</a>.') if gc else ''
     return (text.replace('{{analytics_note}}', stats)
+                .replace('{{subscribe_form}}', subscribe_form())
+                .replace('{{follow_list}}', follow_list())
                 .replace('{{disclosure_date_long}}', long_date(S['disclosure_date']))
                 .replace('{{licence_text}}', html.escape(S['licence_text']))
                 .replace('{{challenge_how}}', how))
@@ -93,7 +95,26 @@ def social_links():
     """Footer links to our accounts. rel="me" lets Mastodon (and others) show the website link as verified."""
     soc = S.get('social') or {}
     links = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
-    return f'<p>Follow our published research: {" · ".join(links)}</p>' if links else ''
+    follow = f' · Follow: {" · ".join(links)}' if links else ''
+    return f'<p>Get new research <a href="/subscribe/">by email or RSS</a> (<a href="/feed.xml">feed</a>){follow}</p>'
+
+def subscribe_form():
+    """Email signup. Buttondown (free up to 100 subscribers, sends from our domain); plain HTML form, no script."""
+    user = (S.get('newsletter') or {}).get('buttondown_username')
+    if not user:
+        return ('<div class="note">Email updates open soon. Until then, follow new research with the '
+                '<a href="/feed.xml">RSS feed</a>.</div>')
+    return (f'<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(user)}" method="post">'
+            '<label for="sub-email">Email address</label> '
+            '<input type="email" name="email" id="sub-email" required autocomplete="email"> '
+            '<button type="submit">Subscribe</button></form>'
+            '<p class="muted">One email when a study, research note or correction is published. No ads, '
+            'unsubscribe in one click. Sent by Buttondown on our behalf; we never share or sell addresses.</p>')
+
+def follow_list():
+    soc = S.get('social') or {}
+    items = [f'<li><a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a></li>' for k, t, u in SOCIAL if soc.get(k)]
+    return f'<ul>{"".join(items)}</ul>' if items else '<p>Our accounts will be listed here once they are live.</p>'
 
 def nostr_json():
     """NIP-05: makes _@theeconomicnode.com (shown as theeconomicnode.com) a verified name for our Nostr key."""
