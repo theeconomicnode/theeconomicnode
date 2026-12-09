@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""
+release_check.py: the gate every study passes before publication (#83 + #90). Read-only.
+
+  python3 tools/release_check.py studies/<slug>
+
+Checks, in order. Any FAIL blocks publication; WARN needs a written reason in the study's responses.
+  1. Layout: required files present (see tools/STUDY-PACKAGE.md).
+  2. Findings index: study.json has every required field.
+  3. Protocol: protocol.md hashes to the sha256 in study.json, and a .ots proof sits beside it.
+  4. Reproducibility: code/rebuild.py, run in a fresh temporary folder with no network variables, recreates outputs/ byte for byte.
+  5. Data documentation: every CSV in data/ is described in data/README.md.
+  6. Privacy and leaks: no machine paths, usernames, RPC files, IPs, txids/addresses-looking strings or keys anywhere in the package.
+  7. Reviews: at least two reviews and a responses file.
+  8. Licence: LICENSE.md present and names text, code and data.
+Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
+"""
+import hashlib, json, os, re, subprocess, sys, tempfile, filecmp
+
+REQ_FILES = ['index.html', 'study.json', 'data/README.md', 'code/rebuild.py', 'protocol/protocol.md',
+             'protocol/protocol.md.ots', 'reviews/responses.md', 'LICENSE.md']
+REQ_FIELDS = ['id', 'slug', 'title', 'version', 'date', 'question', 'short_answer', 'finding_type', 'outcome', 'unit',
+              'population', 'period', 'claim_type', 'territory', 'provenance', 'protocol', 'reviews', 'limitations']
+LEAK = [(r'/home/[a-z]', 'machine path'), (r'\bosuser\b', 'username'), (r'\.scanner_rpc|\.cookie\b|rpcpassword|rpcauth', 'RPC credential reference'),
+        (r'\b(?:\d{1,3}\.){3}\d{1,3}\b', 'IP address'), (r'\b[0-9a-f]{64}\b', '64-hex string (txid/block hash/sha256: confirm it is a published hash)'),
+        (r'\b(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})\b', 'Bitcoin address'), (r'sk-[A-Za-z0-9_-]{20,}', 'API key')]
+
+def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+def main(d):
+    res = []
+    def out(level, msg): res.append((level, msg))
+    missing = [f for f in REQ_FILES if not os.path.exists(os.path.join(d, f))]
+    out('FAIL' if missing else 'PASS', 'layout' + (': missing ' + ', '.join(missing) if missing else ''))
+    meta = {}
+    try:
+        meta = json.load(open(os.path.join(d, 'study.json')))
+        mf = [k for k in REQ_FIELDS if k not in meta or meta[k] in (None, '', [])]
+        out('FAIL' if mf else 'PASS', 'findings index' + (': empty or missing ' + ', '.join(mf) if mf else ''))
+    except Exception as e:
+        out('FAIL', f'findings index: {e}')
+    pp = os.path.join(d, 'protocol', 'protocol.md')
+    if os.path.exists(pp):
+        want = (meta.get('protocol') or {}).get('sha256')
+        out('PASS' if want == sha(pp) else 'FAIL', 'protocol hash ' + ('matches' if want == sha(pp) else f'mismatch (file {sha(pp)[:12]}…, index {str(want)[:12]}…)'))
+    if os.path.exists(os.path.join(d, 'code', 'rebuild.py')) and os.path.isdir(os.path.join(d, 'outputs')):
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {k: v for k, v in os.environ.items() if k in ('PATH', 'LANG', 'LC_ALL', 'PYTHONHASHSEED')}
+            env['PYTHONHASHSEED'] = '0'
+            r = subprocess.run([sys.executable, '-I', os.path.join(d, 'code', 'rebuild.py'), tmp], cwd=d, env=env,
+                               capture_output=True, text=True, timeout=1800)
+            if r.returncode:
+                out('FAIL', 'reproducibility: rebuild.py failed: ' + r.stderr.strip()[-300:])
+            else:
+                cmp = filecmp.dircmp(os.path.join(d, 'outputs'), tmp)
+                diffs = cmp.left_only + cmp.right_only + cmp.diff_files
+                out('FAIL' if diffs else 'PASS', 'reproducibility' + (': differs ' + ', '.join(diffs) if diffs else ': outputs rebuilt identically'))
+    else:
+        out('FAIL', 'reproducibility: code/rebuild.py or outputs/ missing')
+    dd = os.path.join(d, 'data')
+    if os.path.isdir(dd):
+        readme = open(os.path.join(dd, 'README.md')).read() if os.path.exists(os.path.join(dd, 'README.md')) else ''
+        und = [f for f in os.listdir(dd) if f.endswith('.csv') and f not in readme]
+        out('FAIL' if und else 'PASS', 'data documentation' + (': undocumented ' + ', '.join(und) if und else ''))
+    hits = []
+    for root, _, fs in os.walk(d):
+        for f in fs:
+            p = os.path.join(root, f)
+            if f.endswith('.ots'): continue
+            t = open(p, encoding='utf-8', errors='ignore').read()
+            for pat, what in LEAK:
+                for m in re.finditer(pat, t):
+                    if what.startswith('64-hex') and m.group(0) in json.dumps(meta): continue
+                    hits.append(f'{os.path.relpath(p, d)}: {what} "{m.group(0)[:20]}"')
+    hard = [h for h in hits if '64-hex' not in h]
+    out('FAIL' if hard else ('WARN' if hits else 'PASS'), 'privacy and leaks' + ('' if not hits else ':\n    ' + '\n    '.join(hits[:20])))
+    rv = [f for f in os.listdir(os.path.join(d, 'reviews'))] if os.path.isdir(os.path.join(d, 'reviews')) else []
+    n = len([f for f in rv if f != 'responses.md' and f.endswith('.md')])
+    out('PASS' if n >= 2 and 'responses.md' in rv else 'FAIL', f'reviews: {n} review(s), responses {"present" if "responses.md" in rv else "missing"}')
+    lp = os.path.join(d, 'LICENSE.md')
+    if os.path.exists(lp):
+        t = open(lp).read().lower()
+        ok = all(w in t for w in ('text', 'code', 'data'))
+        out('PASS' if ok else 'FAIL', 'licence' + ('' if ok else ': must name text, code and data'))
+    for lvl, msg in res: print(f'{lvl:4}  {msg}')
+    fails = sum(1 for l, _ in res if l == 'FAIL')
+    print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
+    return 0 if not fails else 1
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2: sys.exit(__doc__)
+    sys.exit(main(sys.argv[1].rstrip('/')))

@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""
+build.py: builds The Economic Node website into dist/ (plain HTML, no dependencies, no JavaScript needed to read).
+
+  python3 build.py            build dist/
+  python3 build.py --check    build, then verify internal links and required files
+
+Inputs: site.json (settings), content/*.html (page bodies with a JSON header comment), studies.json (public register),
+studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS).
+"""
+import datetime as dt, html, json, os, re, shutil, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, 'dist')
+S = json.load(open(os.path.join(ROOT, 'site.json')))
+REG = json.load(open(os.path.join(ROOT, 'studies.json')))
+NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about')]
+
+def long_date(iso):
+    d = dt.date.fromisoformat(iso); return f'{d:%B} {d.day}, {d.year}'
+
+def subs(text):
+    if S['contact_email'] and S['repo_url']:
+        how = (f'Open an issue on our <a href="{S["repo_url"]}/issues/new/choose">GitHub repository</a> using the "Challenge" template, '
+               f'or email <a href="mailto:{S["contact_email"]}">{S["contact_email"]}</a>.')
+    elif S['repo_url']:
+        how = f'Open an issue on our <a href="{S["repo_url"]}/issues/new/choose">GitHub repository</a> using the "Challenge" template.'
+    else:
+        how = 'Submission details will be posted here when the first study is published.'
+    return (text.replace('{{disclosure_date_long}}', long_date(S['disclosure_date']))
+                .replace('{{licence_text}}', html.escape(S['licence_text']))
+                .replace('{{challenge_how}}', how))
+
+def page(meta, body):
+    url = S['base_url'] + meta['path'].replace('index.html', '')
+    nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if meta.get("nav") == k else ""}>{t}</a>' for t, h, k in NAV)
+    title = meta['title'] if meta['path'] == '/' else f'{meta["title"]} | {S["name"]}'
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': S['base_url'] + '/#org', 'name': S['name'], 'url': S['base_url'] + '/', 'description': S['tagline']},
+        {'@type': 'WebPage', 'url': url, 'name': meta['title'], 'description': meta['description'], 'publisher': {'@id': S['base_url'] + '/#org'}}]}
+    robots = '<meta name="robots" content="noindex">' if meta.get('noindex') else ''
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(meta['description'])}">
+<link rel="canonical" href="{url}">{robots}
+<meta property="og:title" content="{html.escape(meta['title'])}">
+<meta property="og:description" content="{html.escape(meta['description'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{S['name']}">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="/">The Economic <span>Node</span></a><nav aria-label="Main">{nav}</nav></div></header>
+<main>
+{body}
+</main>
+<footer><div class="in">
+<p>{S['name']}: {S['tagline']}.</p>
+<p>Not financial advice. Disclosure: the founder holds bitcoin. <a href="/about/#disclosure">Details</a> · <a href="/independence/">Independence policy</a> · <a href="/challenge/">Challenge our research</a></p>
+<p>{html.escape(S['licence_text'])}</p>
+</div></footer>
+</body>
+</html>
+'''
+
+def register_body():
+    pub = [s for s in REG['studies'] if s.get('published')]
+    out = ['<h1>Research register</h1>',
+           '<p class="lede">Every study we have published, including null and narrower results, with its current version, corrections and any findings it replaced.</p>']
+    if pub:
+        rows = ''.join(f'<tr><td><a href="/research/{s["slug"]}/">{html.escape(s["title"])}</a><br><small>{html.escape(s.get("summary") or "")}</small></td>'
+                       f'<td>{html.escape(s["territory"])}</td><td>{html.escape(s.get("finding_type") or "")}</td><td>v{s["version"]}, {s["date"]}</td></tr>' for s in pub)
+        out.append(f'<table><thead><tr><th>Study</th><th>Territory</th><th>Result</th><th>Version</th></tr></thead><tbody>{rows}</tbody></table>')
+    else:
+        out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
+                   'Each will appear here with its result type (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
+    out.append('<h2>Corrections and revisions</h2>')
+    if REG['corrections']:
+        out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
+    else:
+        out.append('<p>None yet. Every correction to a published finding will be listed here, dated, with what changed and why.</p>')
+    out.append('<p>Research questions under investigation are not listed until their study is published. Their protocols are timestamped in advance, so the order of events can still be verified.</p>')
+    return '\n'.join(out)
+
+def build():
+    if os.path.exists(DIST): shutil.rmtree(DIST)
+    os.makedirs(DIST)
+    pages = []
+    for fn in sorted(os.listdir(os.path.join(ROOT, 'content'))):
+        if not fn.endswith('.html'): continue
+        raw = open(os.path.join(ROOT, 'content', fn), encoding='utf-8').read()
+        m = re.match(r'<!--(\{.*?\})-->\n', raw, re.S)
+        pages.append((json.loads(m.group(1)), subs(raw[m.end():])))
+    pages.append(({'title': 'Research register', 'description': 'All published Economic Node studies with result types, versions, corrections and superseded findings.',
+                   'path': '/research/', 'nav': 'research'}, register_body()))
+    for s in REG['studies']:
+        src = os.path.join(ROOT, 'studies', s['slug'])
+        if s.get('published') and os.path.isdir(src):
+            shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
+    for meta, body in pages:
+        p = meta['path']
+        dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, 'w', encoding='utf-8').write(page(meta, body))
+    shutil.copy(os.path.join(ROOT, 'static', 'style.css'), DIST)
+    open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
+    open(os.path.join(DIST, '.nojekyll'), 'w').close()
+    open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+    urls = [S['base_url'] + m['path'] for m, _ in pages if not m.get('noindex')]
+    urls += [f'{S["base_url"]}/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')]
+    today = dt.date.today().isoformat()
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in sorted(set(urls))) + '</urlset>\n')
+    pub = [s for s in REG['studies'] if s.get('published')]
+    llms = [f'# {S["name"]}', '', f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
+            'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
+            '## Key pages', f'- [Research register]({S["base_url"]}/research/): published studies, result types, versions, corrections',
+            f'- [How our methods work]({S["base_url"]}/methods/): pre-registered, timestamped protocols; reproducibility; reviews',
+            f'- [About]({S["base_url"]}/about/): what we are and are not; disclosure',
+            f'- [Independence policy]({S["base_url"]}/independence/)', '', '## Studies']
+    llms += [f'- [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
+    llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
+             'see each study for what they can and cannot show.']
+    open(os.path.join(DIST, 'llms.txt'), 'w').write('\n'.join(llms) + '\n')
+    print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
+
+def check():
+    bad, files = [], []
+    for d, _, fs in os.walk(DIST):
+        files += [os.path.join(d, f) for f in fs]
+    for f in files:
+        if not f.endswith('.html'): continue
+        for href in re.findall(r'href="(/[^"#]*)', open(f, encoding='utf-8').read()):
+            t = os.path.join(DIST, href.strip('/'))
+            if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'llms.txt', 'style.css'):
+        if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
+    leaks = [f for f in files if re.search(r'/home/|osuser|research@|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
+    bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
+    print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
+    if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
+    return not bad
+
+if __name__ == '__main__':
+    build()
+    if '--check' in sys.argv: sys.exit(0 if check() else 1)
