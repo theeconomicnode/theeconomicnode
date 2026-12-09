@@ -45,7 +45,9 @@ def page(meta, body):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': S['base_url'] + '/#org', 'name': S['name'], 'url': S['base_url'] + '/', 'description': S['tagline']},
         {'@type': 'WebPage', 'url': url, 'name': meta['title'], 'description': meta['description'], 'publisher': {'@id': S['base_url'] + '/#org'}}]}
-    robots = '<meta name="robots" content="noindex">' if meta.get('noindex') else ''
+    # max-image-preview:large lets Google Discover and News show the large preview image, which they require.
+    robots = ('<meta name="robots" content="noindex">' if meta.get('noindex')
+              else '<meta name="robots" content="max-image-preview:large">')
     img = S['base_url'] + meta.get('image', S['og_image'])
     img_alt = html.escape(meta.get('image_alt', S['og_image_alt']))
     return f'''<!DOCTYPE html>

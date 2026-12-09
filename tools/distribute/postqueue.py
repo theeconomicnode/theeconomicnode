@@ -186,7 +186,7 @@ def check_post(post, published=None):
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
-                        'allow_hex', 'claims', 'labels'}
+                        'allow_hex', 'claims', 'labels', 'article'}
     if unknown:
         E.append(f'unknown fields: {", ".join(sorted(unknown))}')
     labels = d.get('labels', {})
@@ -213,6 +213,10 @@ def check_post(post, published=None):
     if post.kind in ('study', 'note', 'correction') and not d.get('claims'):
         E.append('list each factual claim and the sentence of the source that supports it under [[claims]] '
                  '(claim = "...", support = "..."), so the founder can check them before merging')
+
+    art = d.get('article')
+    if art is not None:
+        E += check_article(post, art)
 
     allow_hex = set(d.get('allow_hex', []))
     for platform in post.platforms or []:
@@ -246,6 +250,8 @@ def check_post(post, published=None):
     texts = [(p, i, part.get('text', '')) for p in (post.platforms or []) for i, part in enumerate(post.parts(p), 1)]
     texts += [(p, i, img.get('alt', '')) for p in (post.platforms or []) for i, part in enumerate(post.parts(p), 1)
               for img in part.get('images', [])]
+    if isinstance(art, dict):
+        texts += [('nostr', 'article', str(art.get(k, ''))) for k in ('title', 'summary', 'body')]
     for platform, i, text in texts:
         stripped = URL_RE.sub(' ', text)
         for pat, why in FORBIDDEN:
@@ -282,6 +288,47 @@ def check_post(post, published=None):
                     seen.add(key)
                     W.append(f'link outside our site: {m.group(0)} (link to our own pages; cite others there)')
     return E, W
+
+
+ARTICLE_KEYS = {'title', 'summary', 'body', 'image', 'slug'}
+
+
+def check_article(post, art):
+    """[article]: a Nostr long-form copy (NIP-23, kind 30023) of a published page, sent before the Nostr thread."""
+    E = []
+    if not isinstance(art, dict):
+        return ['article must be a table']
+    if 'nostr' not in (post.platforms or []):
+        E.append('an [article] is sent on Nostr only: add "nostr" to platforms or remove it')
+    if post.kind not in ('study', 'note', 'correction'):
+        E.append('an [article] is only for study, note and correction posts')
+    if set(art) - ARTICLE_KEYS:
+        E.append(f'article: unknown fields {", ".join(sorted(set(art) - ARTICLE_KEYS))}')
+    for k, lim in (('title', 200), ('summary', 500), ('body', 60000)):
+        v = art.get(k)
+        if not isinstance(v, str) or not v.strip():
+            E.append(f'article.{k} is required')
+        elif len(v) > lim:
+            E.append(f'article.{k}: {len(v)} characters; at most {lim}')
+    if 'image' in art and not str(art['image']).startswith(SITE + '/'):
+        E.append(f'article.image must be a URL on {SITE}')
+    if 'slug' in art and not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,80}', str(art['slug'])):
+        E.append('article.slug: lower-case letters, digits and hyphens only')
+    nparts = post.parts('nostr') if 'nostr' in (post.platforms or []) else []
+    if nparts and len(nparts[0].get('text', '')) > LIMITS['nostr'] - 120:
+        E.append(f'nostr part 1: keep it under {LIMITS["nostr"] - 120} characters; the article link is added to it')
+    if isinstance(art.get('body'), str) and post.source and post.source not in art['body']:
+        E.append(f'article.body must link to the published page ({post.source})')
+    return E
+
+
+def article_slug(post):
+    """The NIP-23 "d" identifier: stable per page, so a corrected copy replaces the earlier one on relays."""
+    art = post.data['article']
+    if art.get('slug'):
+        return art['slug']
+    path = (post.source or '')[len(SITE):].strip('/')
+    return re.sub(r'[^a-z0-9-]+', '-', path.lower()).strip('-') or post.id
 
 
 def _check_image(post, img, platform, where, E):
