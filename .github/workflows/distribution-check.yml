@@ -1,0 +1,21 @@
+name: "Distribution: check posts"
+# Runs on every pull request that touches the post queue or the publisher. No secrets are available here.
+# Passing this check does not approve anything: the founder's merge does.
+on:
+  pull_request:
+    paths: ['distribution/**', 'tools/distribute/**', '.github/workflows/distribution-*.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - name: Check every queued post and show how it will look on each platform
+        run: python3 tools/distribute/check.py --preview
+      - name: Test the publisher (no network)
+        run: python3 -m unittest discover -s tools/distribute -p 'test_*.py' -v

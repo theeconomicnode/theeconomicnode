@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""
+check.py: checks every post in distribution/queue/ against the playbook's rules and shows how each will look.
+
+  python3 tools/distribute/check.py              check all posts; exit 1 if any has an error
+  python3 tools/distribute/check.py --preview    also print each post as each platform will receive it
+
+Runs on every pull request that touches the queue (.github/workflows/distribution-check.yml). Standard library only.
+Passing this check does not approve a post: the founder's merge does.
+"""
+import datetime as dt, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import postqueue as q
+
+
+def main(argv):
+    preview = '--preview' in argv
+    posts, errors = q.load_all()
+    published = q.published_slugs()
+    ids, bad = set(), bool(errors)
+    for e in errors:
+        print(f'ERROR {e}')
+    for post in posts:
+        E, W = q.check_post(post, published)
+        if post.id in ids:
+            E.append('duplicate id')
+        ids.add(post.id)
+        when = post.scheduled.isoformat() if isinstance(post.scheduled, dt.datetime) else '?'
+        print(f'\n== {post.id}  ({post.kind}, {when}, {", ".join(post.platforms)})')
+        for e in E:
+            print(f'  ERROR {e}')
+        for w in W:
+            print(f'  warn  {w}')
+        if not E and not W:
+            print('  ok')
+        bad |= bool(E)
+        if preview and not E:
+            for platform in post.platforms:
+                print(f'\n  --- {platform} ---')
+                for i, part in enumerate(post.parts(platform), 1):
+                    n = q.text_length(platform, part.get('text', ''))
+                    print(f'  [{i}/{len(post.parts(platform))}] {n}/{q.LIMITS[platform]}')
+                    for line in part.get('text', '').splitlines():
+                        print(f'    {line}')
+                    for img in part.get('images', []):
+                        if platform != 'x':
+                            print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
+    print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
