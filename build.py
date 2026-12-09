@@ -192,6 +192,8 @@ def build():
     if (nj := nostr_json()):
         os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
         open(os.path.join(DIST, '.well-known', 'nostr.json'), 'w').write(nj)
+    if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
+        open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
     urls = [S['base_url'] + m['path'] for m, _ in pages if not m.get('noindex')]
     urls += [f'{S["base_url"]}/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')]
