@@ -6,7 +6,8 @@ build.py: builds The Economic Node website into dist/ (plain HTML, no dependenci
   python3 build.py --check    build, then verify internal links and required files
 
 Inputs: site.json (settings), content/*.html (page bodies with a JSON header comment), studies.json (public register),
-studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS).
+studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS, preview images).
+A page header may set image, image_alt, image_width, image_height and og_type to override the site's preview card.
 """
 import datetime as dt, html, json, os, re, shutil, sys
 
@@ -39,6 +40,8 @@ def page(meta, body):
         {'@type': 'Organization', '@id': S['base_url'] + '/#org', 'name': S['name'], 'url': S['base_url'] + '/', 'description': S['tagline']},
         {'@type': 'WebPage', 'url': url, 'name': meta['title'], 'description': meta['description'], 'publisher': {'@id': S['base_url'] + '/#org'}}]}
     robots = '<meta name="robots" content="noindex">' if meta.get('noindex') else ''
+    img = S['base_url'] + meta.get('image', S['og_image'])
+    img_alt = html.escape(meta.get('image_alt', S['og_image_alt']))
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,6 +54,16 @@ def page(meta, body):
 <meta property="og:description" content="{html.escape(meta['description'])}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{S['name']}">
+<meta property="og:type" content="{meta.get('og_type', 'website')}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="{meta.get('image_width', 1200)}">
+<meta property="og:image:height" content="{meta.get('image_height', 630)}">
+<meta property="og:image:alt" content="{img_alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(meta['title'])}">
+<meta name="twitter:description" content="{html.escape(meta['description'])}">
+<meta name="twitter:image" content="{img}">
+<meta name="twitter:image:alt" content="{img_alt}">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
@@ -107,7 +120,7 @@ def build():
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, 'w', encoding='utf-8').write(page(meta, body))
-    shutil.copy(os.path.join(ROOT, 'static', 'style.css'), DIST)
+    shutil.copytree(os.path.join(ROOT, 'static'), DIST, dirs_exist_ok=True)
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
@@ -139,8 +152,12 @@ def check():
         for href in re.findall(r'href="(/[^"#]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'llms.txt', 'style.css'):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
+    for f in files:
+        if not f.endswith('.html'): continue
+        for src in re.findall(r'<meta (?:property="og:image"|name="twitter:image") content="' + re.escape(S['base_url']) + r'(/[^"]+)"', open(f, encoding='utf-8').read()):
+            if not os.path.isfile(os.path.join(DIST, src.strip('/'))): bad.append(f'{os.path.relpath(f, DIST)} -> preview image {src} missing')
     leaks = [f for f in files if re.search(r'/home/|osuser|research@|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
