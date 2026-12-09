@@ -284,9 +284,36 @@ def nostr_send(event):
     return ok
 
 
+def naddr(pubkey, kind, d):
+    """NIP-19 naddr: a link to a replaceable event (here, a long-form article) by author, kind and identifier."""
+    tlv = bytes([0, len(d.encode())]) + d.encode() + bytes([2, 32]) + bytes.fromhex(pubkey) + bytes([3, 4]) + kind.to_bytes(4, 'big')
+    return bech32_encode('naddr', tlv)
+
+
+def nostr_article(post, key, pubkey):
+    """Publishes the post's [article] as a NIP-23 long-form event (kind 30023). Returns (url, naddr)."""
+    art = post.data['article']
+    d = q.article_slug(post)
+    now = int(time.time())
+    tags = [['d', d], ['title', art['title']], ['summary', art['summary']], ['published_at', str(now)],
+            ['r', post.source], ['t', 'bitcoin'], ['t', 'economics']]
+    if art.get('image'):
+        tags.append(['image', art['image']])
+    ev = nostr_event(key, pubkey, 30023, tag_text(art['body'], 'nostr', post.id), tags, created_at=now)
+    nostr_send(ev)
+    a = naddr(pubkey, 30023, d)
+    return f'https://njump.me/{a}', a
+
+
 def nostr(post, parts):
     key, pubkey = nostr_keys()
     root = None
+    article = None
+    if post.data.get('article'):
+        url, a = nostr_article(post, key, pubkey)
+        article = {'url': url, 'id': a}
+        parts = [dict(p) for p in parts]
+        parts[0]['text'] = parts[0].get('text', '') + f'\n\nFull text on Nostr: nostr:{a}'
 
     def send(part, prev):
         nonlocal root
@@ -304,7 +331,14 @@ def nostr(post, parts):
         note = bech32_encode('note', bytes.fromhex(ev['id']))
         return f'https://njump.me/{note}', ev['id']
 
-    return _run_thread(parts, send)
+    if not article:
+        return _run_thread(parts, send)
+    try:
+        return [article] + _run_thread(parts, send)
+    except Partial as e:
+        raise Partial([article] + e.sent, e.error)
+    except Exception as e:           # the article went out but the thread did not: never resend the article
+        raise Partial([article], f'{type(e).__name__}: {e}')
 
 
 def nostr_profile(profile):
