@@ -4,7 +4,8 @@ Every study is published as one folder, `studies/<slug>/`. The release check (`t
 
 ```
 studies/<slug>/
-  index.html               the study page (research-page template)
+  index.html               the study page (research-page template). build.py adds citation_* tags, JSON-LD
+                           ScholarlyArticle + Dataset, and any missing canonical/Open Graph/Twitter tags from study.json
   study.json               the findings index entry (fields below)
   data/                    aggregate CSVs only: no addresses, txids or keys
     README.md              one entry per CSV: columns, units, period, source
@@ -39,4 +40,6 @@ studies/<slug>/
 | supersedes, superseded_by | study versions this replaces or that replace it |
 | related | ids this builds on or leads to |
 | limitations | short list, mirrored on the page |
+| disclosures | optional: material conflicts of interest relevant to this study (independence policy: disclosed by materiality, alongside the study they could affect), mirrored on the page |
+| updated | optional ISO date of the latest revision of this version (dateModified, sitemap lastmod) |
 | charts | optional, for distribution: list of {file (in outputs/), caption (a sentence from the page), alt (alt text, 40 to 1,000 characters)}; `tools/distribute/package.py` turns the first three into chart cards and the video |
