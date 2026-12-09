@@ -14,7 +14,7 @@ got = {}
 
 
 class Catch(http.server.BaseHTTPRequestHandler):
-    # Receives X's redirect on this computer, so nothing has to be copied or pasted.
+    # Receives Google's redirect on this computer, so nothing has to be copied or pasted.
     def do_GET(self):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
         if 'code' in q or 'error' in q:
