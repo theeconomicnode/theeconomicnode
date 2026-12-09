@@ -1,6 +1,6 @@
 # Distribution setup: accounts, keys and switching on
 
-For the founder. About 30 minutes in total. Passwords, app passwords, tokens and the Nostr key go into NordPass and into GitHub's encrypted settings, **never into a chat, an issue, a commit or a file in this repository.**
+For the founder. About 25 minutes in total: Bluesky, X, Nostr, GitHub, GoatCounter and Zenodo. Mastodon is skipped (see `CHANNELS.md` for why, and for the channels that matter more). Passwords, app passwords, tokens and the Nostr key go into NordPass and into GitHub's encrypted settings, **never into a chat, an issue, a commit or a file in this repository.**
 
 Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verification, and can come later, and even then only posts merged through a pull request by an approver are sent.
 
@@ -13,7 +13,10 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 5. Profile (**Profile → Edit profile**): display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
 6. Optional, later, recommended: use the domain as the handle (`@theeconomicnode.com`), which proves the account is ours. **Settings → Account → Handle → I have my own domain**, enter `theeconomicnode.com`, choose **DNS panel**. Bluesky shows a TXT record. In Namecheap: **Domain List → Manage → Advanced DNS → Add new record**: type `TXT Record`, host `_atproto`, value exactly as Bluesky shows it (starts `did=did:plc:`). Save, wait a few minutes, then **Verify DNS record** in Bluesky. If you do this, update the `BLUESKY_HANDLE` variable in step 5 to `theeconomicnode.com`.
 
-## 2. Mastodon (5 minutes)
+## 2. Mastodon (skip)
+
+**Skip this step.** Mastodon was dropped as low return for our audience (`CHANNELS.md`). The steps stay here in case it's switched on later; the pipeline simply leaves it out while it has no token.
+
 
 1. Go to https://mastodon.social/auth/sign_up (the largest general server, run by the Mastodon non-profit). Username `theeconomicnode`, NordPass password. Confirm the email.
 2. **Preferences → Account → Two-factor auth**: set up with your authenticator app; store the recovery codes in NordPass.
@@ -118,7 +121,6 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
    | Secret | Value |
    |---|---|
    | `BLUESKY_APP_PASSWORD` | the Bluesky app password |
-   | `MASTODON_ACCESS_TOKEN` | the Mastodon access token |
    | `NOSTR_NSEC` | the `nsec1...` value |
    | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` | the four X values |
 
@@ -128,7 +130,6 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
    |---|---|
    | `DISTRIBUTION_APPROVERS` | your GitHub username (whoever merges is checked against this) |
    | `BLUESKY_HANDLE` | `theeconomicnode.bsky.social` (or `theeconomicnode.com` after step 1.6) |
-   | `MASTODON_INSTANCE` | `https://mastodon.social` |
    | `X_ENABLED` | `true` once X billing is set up (the X switch, separate because X charges per post) |
    | `LINK_TAGGING` | `true` once GoatCounter is set up (step 7); adds `?ref=<platform>&campaign=<post>` to links to our site |
 
@@ -154,7 +155,15 @@ GoatCounter counts visits without cookies or personal data. We make the counts p
 
 ## 8. Tell me the public account names
 
-Send me in chat (all public): the Bluesky handle, the Mastodon profile URL, the X handle and the Nostr `npub1...`. I'll put them in `site.json`, which adds "Follow our published research" links to every page's footer, verifies the Mastodon website link (`rel="me"`) and makes `theeconomicnode.com` a verified Nostr name (NIP-05).
+Send me in chat (all public): the Bluesky handle, the X handle and the Nostr `npub1...`. I'll put them in `site.json`, which adds "Follow our published research" links to every page's footer and makes `theeconomicnode.com` a verified Nostr name (NIP-05).
+
+## 9. Zenodo: permanent DOIs (5 minutes, once)
+
+Gives every published study version a citable DOI automatically, the highest-return channel we have (`CHANNELS.md`, item 2).
+
+1. Go to https://zenodo.org and choose **Log in → Log in with GitHub**. When GitHub asks which organisations Zenodo may access, click **Grant** next to `theeconomicnode` (or **Request** if Grant isn't offered, then approve it in the organisation's settings).
+2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
+3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
 
 ## What happens afterwards
 
