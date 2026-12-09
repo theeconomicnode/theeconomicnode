@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact')]
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
-          ('Institution', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/')]),
+          ('Institution', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
