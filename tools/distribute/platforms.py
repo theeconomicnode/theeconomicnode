@@ -8,7 +8,9 @@ Credentials come only from environment variables, which the GitHub Action fills 
   Bluesky   BLUESKY_HANDLE, BLUESKY_APP_PASSWORD, optional BLUESKY_SERVICE (default https://bsky.social)
   Mastodon  MASTODON_INSTANCE (e.g. https://mastodon.social), MASTODON_ACCESS_TOKEN
   Nostr     NOSTR_NSEC, optional NOSTR_RELAYS (space-separated wss:// URLs)
-  X         X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET (and X_ENABLED=true, since X charges per post)
+  X         X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN, X_TOKEN_KEY (and X_ENABLED=true, since X charges per post).
+            OAuth 2.0 user context: X refresh tokens are single-use, so each refresh's new token is saved, encrypted
+            with X_TOKEN_KEY, in the state folder (distribution-log branch). See x_access_token().
   Optional  LINK_TAGGING=true adds ?ref=<platform>&campaign=<post id> to links to our site (on Bluesky only in the link, not the text)
 """
 import asyncio, datetime as dt, hashlib, json, os, re, time
@@ -38,7 +40,7 @@ def configured(platform):
         'bluesky': ['BLUESKY_HANDLE', 'BLUESKY_APP_PASSWORD'],
         'mastodon': ['MASTODON_INSTANCE', 'MASTODON_ACCESS_TOKEN'],
         'nostr': ['NOSTR_NSEC'],
-        'x': ['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET'],
+        'x': ['X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'X_TOKEN_KEY'],
     }[platform]
     if platform == 'x' and os.environ.get('X_ENABLED', '').strip().lower() != 'true':
         return False
@@ -315,16 +317,62 @@ def nostr_profile(profile):
 
 # ---- X ------------------------------------------------------------------------------------------------------------
 
+STATE_DIR = None          # set by publish.py and metrics.py to the distribution-log folder
+_x_token = None
+
+
+def _x_store(path):
+    from cryptography.fernet import Fernet
+    return Fernet(_env('X_TOKEN_KEY').encode()), path
+
+
+def x_access_token():
+    """A fresh OAuth 2.0 access token for the X account (valid about 2 hours; cached for the run).
+
+    The refresh token is single-use: every refresh returns a new one. The newest is kept encrypted (Fernet, key in the
+    X_TOKEN_KEY secret) at <state>/x/refresh.enc on the distribution-log branch, and written before anything else
+    happens, so a later failure can't lose it. The X_REFRESH_TOKEN secret is the starting point, and the fallback when
+    the founder re-authorises (a new secret replaces a stored token that no longer works)."""
+    global _x_token
+    if _x_token:
+        return _x_token
+    import requests
+    if not STATE_DIR:
+        raise RuntimeError('state folder not set; X needs it to keep the rotating refresh token')
+    fernet, path = _x_store(os.path.join(STATE_DIR, 'x', 'refresh.enc'))
+    candidates = []
+    if os.path.isfile(path):
+        with open(path, 'rb') as f:
+            candidates.append(fernet.decrypt(f.read()).decode())
+    secret = _env('X_REFRESH_TOKEN')
+    if secret not in candidates:
+        candidates.append(secret)
+    errors = []
+    for refresh in candidates:
+        r = requests.post('https://api.x.com/2/oauth2/token', timeout=TIMEOUT,
+                          auth=(_env('X_CLIENT_ID'), _env('X_CLIENT_SECRET')),
+                          data={'grant_type': 'refresh_token', 'refresh_token': refresh})
+        if r.ok:
+            tok = r.json()
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'wb') as f:
+                f.write(fernet.encrypt(tok['refresh_token'].encode()))
+            _x_token = tok['access_token']
+            return _x_token
+        errors.append(f'HTTP {r.status_code}: {r.text[:200]}')
+    raise RuntimeError('X refresh failed (re-run the authorisation command in distribution/SETUP.md, step 4, and '
+                       'update the X_REFRESH_TOKEN secret): ' + ' | '.join(errors))
+
+
 def x(post, parts):
     import requests
-    from requests_oauthlib import OAuth1
-    auth = OAuth1(_env('X_API_KEY'), _env('X_API_SECRET'), _env('X_ACCESS_TOKEN'), _env('X_ACCESS_TOKEN_SECRET'))
+    h = {'Authorization': f'Bearer {x_access_token()}'}
 
     def send(part, prev):
         body = {'text': tag_text(part.get('text', ''), 'x', post.id)}
         if prev:
             body['reply'] = {'in_reply_to_tweet_id': prev}
-        tid = _check(requests.post('https://api.x.com/2/tweets', json=body, auth=auth, timeout=TIMEOUT)).json()['data']['id']
+        tid = _check(requests.post('https://api.x.com/2/tweets', json=body, headers=h, timeout=TIMEOUT)).json()['data']['id']
         return f'https://x.com/i/web/status/{tid}', tid
 
     return _run_thread(parts, send)

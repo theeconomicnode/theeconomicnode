@@ -1,0 +1,26 @@
+# Allowlist for automated resource-list submissions (tools/distribute/submit.py, CHANNELS.md).
+# Only targets with status = "verified" receive pull requests. Before setting "verified", an agent reads the list's
+# README and contributing rules, confirms it accepts pull requests that add research or analysis resources, and
+# records the allowed file(s) and the rules in `notes`. A list that asks for no self-promotion is never verified.
+# Adding a new target is itself a change merged by the founder in a weekly batch.
+
+[[target]]
+repo = "jlopp/lopp.net"
+name = "Bitcoin Information & Resources (lopp.net)"
+files = []
+status = "candidate"
+notes = "README says pull requests are welcome; most edits are in /bitcoin-information. Check the right page (likely research or economics) and its format when #1 publishes."
+
+[[target]]
+repo = "bitcoin-resources/bitcoin-resources.github.io"
+name = "Bitcoin Resources (bitcoin-resources.com)"
+files = []
+status = "candidate"
+notes = "Has a contributor wiki. Check whether research/analysis sites fit and how entries are added."
+
+[[target]]
+repo = "awesomelistsio/awesome-bitcoin"
+name = "Awesome Bitcoin (awesomelistsio)"
+files = []
+status = "candidate"
+notes = "Check the contributing guide and whether a research or data section exists."

@@ -1,6 +1,6 @@
 # Distribution setup: accounts, keys and switching on
 
-For the founder. About 30 minutes in total. Passwords, app passwords, tokens and the Nostr key go into NordPass and into GitHub's encrypted settings, **never into a chat, an issue, a commit or a file in this repository.**
+For the founder. About 25 minutes in total: Bluesky, X, Nostr, GitHub, GoatCounter and Zenodo. Mastodon is skipped (see `CHANNELS.md` for why, and for the channels that matter more). Passwords, app passwords, tokens and the Nostr key go into NordPass and into GitHub's encrypted settings, **never into a chat, an issue, a commit or a file in this repository.**
 
 Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verification, and can come later, and even then only posts merged through a pull request by an approver are sent.
 
@@ -10,10 +10,13 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 2. Confirm the email Bluesky sends.
 3. **Settings → Privacy and security → Two-factor authentication**: turn on email two-factor.
 4. **Settings → Privacy and security → App passwords → Add app password**. Name it `github-publisher`. Leave "Allow access to your direct messages" **off**. Copy the app password into NordPass (a note on the Bluesky entry). It's shown once.
-5. Profile (**Profile → Edit profile**): display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
+5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
 6. Optional, later, recommended: use the domain as the handle (`@theeconomicnode.com`), which proves the account is ours. **Settings → Account → Handle → I have my own domain**, enter `theeconomicnode.com`, choose **DNS panel**. Bluesky shows a TXT record. In Namecheap: **Domain List → Manage → Advanced DNS → Add new record**: type `TXT Record`, host `_atproto`, value exactly as Bluesky shows it (starts `did=did:plc:`). Save, wait a few minutes, then **Verify DNS record** in Bluesky. If you do this, update the `BLUESKY_HANDLE` variable in step 5 to `theeconomicnode.com`.
 
-## 2. Mastodon (5 minutes)
+## 2. Mastodon (skip)
+
+**Skip this step.** Mastodon was dropped as low return for our audience (`CHANNELS.md`). The steps stay here in case it's switched on later; the pipeline simply leaves it out while it has no token.
+
 
 1. Go to https://mastodon.social/auth/sign_up (the largest general server, run by the Mastodon non-profit). Username `theeconomicnode`, NordPass password. Confirm the email.
 2. **Preferences → Account → Two-factor auth**: set up with your authenticator app; store the recovery codes in NordPass.
@@ -23,9 +26,11 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 
 ## 3. Nostr (5 minutes, on your PC)
 
+**If a Nostr key was ever pasted into a chat, an email or anywhere online, treat it as compromised and never use it.** Make a new one with the command below; the old one is simply abandoned. The secret key (`nsec1...`) goes only into NordPass and GitHub. Nobody, including Claude, ever needs to see it: share only the `npub1...`.
+
 On Nostr the key **is** the account: there is no password reset and no company to appeal to. Whoever has the secret key can post as us forever, so it is made on your computer and goes only into NordPass and GitHub.
 
-Open a terminal (on your own login, not the `research` account) and paste this whole block. It uses only Python's standard library, installs nothing, and writes the key to a file only you can read:
+Open a terminal (on your own login, not the `research` account) and paste this whole block. It uses only Python's standard library, installs nothing, and writes the key to a file only you can read. If you ran it before, first remove the old file with `shred -u ~/nostr-theeconomicnode.txt`, since the command refuses to overwrite it:
 
 ```
 python3 -I - <<'EOF'
@@ -99,14 +104,78 @@ The same script is in the repository at `tools/distribute/nostr_keygen.py` if yo
 
 X has no free posting tier. Its API is pay-per-use: about $0.015 per post and about $0.20 per post containing a link (checked December 2026). The playbook keeps links on X to one per thread, in the last part, so a weekly thread costs about $0.26 and a year roughly $15. The weekly metrics run reads X's public counts at about $0.005 per post.
 
-1. Go to https://x.com/i/flow/signup. Name `The Economic Node`, handle `theeconomicnode`, NordPass password. **Settings → Security and account access → Security → Two-factor authentication**: authentication app. Profile bio and website as for Bluesky.
+1. Go to https://x.com/i/flow/signup. Name `The Economic Node`, handle `theeconomicnode`, NordPass password. **Settings → Security and account access → Security → Two-factor authentication**: authentication app. Profile: avatar `static/brand/avatar.png`, header `static/brand/banner-x-nostr.png`, bio and website as for Bluesky.
 2. Sign in at https://console.x.com with the X account and accept the developer terms (pay-per-use needs no application review).
 3. **Billing.** In the console's billing or credits page, add your card and buy the smallest credit amount offered ($10 to $20 lasts most of a year). Then:
    - set a **spending cap** (for example $5 a month), so a mistake can never cost more;
    - turn **balance alerts** on to your email;
    - leave **auto-recharge off** for now. X currently adds a one-time bonus for the first card and matches a first auto-recharge, but both expire after three months, so they aren't worth chasing.
    Card details stay with you; nothing about billing goes in GitHub or chat.
-4. Create an app named `The Economic Node publisher`. In its **User authentication settings** set **App permissions: Read and write**. Then under **Keys and tokens** generate (in this order) the **API Key and Secret** and the **Access Token and Secret**. The access token must be generated after the permission is set to Read and write, or it can't post. Copy all four into NordPass; they're shown once.
+4. Create an app named `The Economic Node publisher` (Apps → Create app) if you haven't already. Apps made since December 1, 2026 use OAuth 2.0 only, so ignore the Bearer Token and Consumer Key on the Keys & Tokens page; we don't use them.
+5. On the app's **Keys & Tokens** tab, next to **User authentication settings**, click **Set up** and fill in:
+   - **App permissions:** Read and write
+   - **Type of App:** Web App, Automated App or Bot
+   - **Callback URI / Redirect URL:** `http://127.0.0.1:8721/callback`
+   - **Website URL:** `https://theeconomicnode.com`
+   - Leave everything else empty, then **Save**.
+6. X now shows an **OAuth 2.0 Client ID** and **Client Secret**. Copy both into NordPass. The secret is shown only once; if you miss it, use **Regenerate**.
+7. Authorise the app on the account. On your PC, sign in to x.com as @theeconomicnode in your browser, then paste this whole block into a terminal. It asks for the Client ID and Client Secret (nothing shows while you paste), opens X's authorisation page, and asks you to paste back the address X sends you to. That page will say it can't connect, which is expected:
+
+```
+python3 -I - <<'EOF'
+import base64, getpass, hashlib, json, os, secrets, urllib.parse, urllib.request, webbrowser
+REDIRECT = 'http://127.0.0.1:8721/callback'
+print('Paste the OAuth 2.0 Client ID and Client Secret from the X developer console (nothing shows as you paste).')
+cid = getpass.getpass('Client ID: ').strip()
+csec = getpass.getpass('Client Secret: ').strip()
+verifier = secrets.token_urlsafe(64)
+challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b'=').decode()
+state = secrets.token_urlsafe(16)
+url = 'https://x.com/i/oauth2/authorize?' + urllib.parse.urlencode({
+    'response_type': 'code', 'client_id': cid, 'redirect_uri': REDIRECT, 'state': state,
+    'scope': 'tweet.read tweet.write users.read offline.access',
+    'code_challenge': challenge, 'code_challenge_method': 'S256'}, quote_via=urllib.parse.quote)
+print('\n1. A browser tab opens (or open this link yourself). Sign in as @theeconomicnode and click Authorize:\n\n' + url)
+webbrowser.open(url)
+print('\n2. The next page will say it cannot connect. That is expected.')
+back = input('   Copy the whole address from the browser bar and paste it here: ').strip()
+q = urllib.parse.parse_qs(urllib.parse.urlparse(back).query)
+if q.get('state', [''])[0] != state:
+    raise SystemExit('That address is not from this attempt (state does not match). Run the command again.')
+if 'code' not in q:
+    raise SystemExit('No authorisation code in that address: ' + back)
+req = urllib.request.Request('https://api.x.com/2/oauth2/token', method='POST', data=urllib.parse.urlencode({
+    'grant_type': 'authorization_code', 'code': q['code'][0], 'redirect_uri': REDIRECT,
+    'code_verifier': verifier}).encode(), headers={
+    'Content-Type': 'application/x-www-form-urlencoded',
+    'Authorization': 'Basic ' + base64.b64encode(f'{cid}:{csec}'.encode()).decode()})
+try:
+    tok = json.load(urllib.request.urlopen(req, timeout=30))
+except urllib.error.HTTPError as e:
+    raise SystemExit(f'X refused the exchange ({e.code}): {e.read().decode()[:300]}')
+if 'refresh_token' not in tok:
+    raise SystemExit('X returned no refresh token; check that offline.access was granted.')
+path = os.path.expanduser('~/x-theeconomicnode.txt')
+try:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+except FileExistsError:
+    raise SystemExit(f'{path} already exists. Delete it with: shred -u {path}  and run again.')
+with os.fdopen(fd, 'w') as f:
+    f.write(f'X_REFRESH_TOKEN={tok["refresh_token"]}\n')
+    f.write(f'X_TOKEN_KEY={base64.urlsafe_b64encode(os.urandom(32)).decode()}\n')
+print(f'\nDone. Two GitHub secrets saved to {path}, readable only by you.')
+EOF
+```
+
+8. Show the result, copy the two values into NordPass and GitHub (step 5), then delete the file:
+   ```
+   cat ~/x-theeconomicnode.txt
+   ```
+   ```
+   shred -u ~/x-theeconomicnode.txt
+   ```
+
+The same script is in the repository at `tools/distribute/x_auth.py`. X's refresh tokens are single-use: the publisher swaps it for a new one on each run and keeps the newest encrypted (with `X_TOKEN_KEY`) on the `distribution-log` branch. If X ever reports the refresh failed, run step 7 again and replace the `X_REFRESH_TOKEN` secret.
 
 ## 5. GitHub: store the keys (5 minutes)
 
@@ -118,9 +187,11 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
    | Secret | Value |
    |---|---|
    | `BLUESKY_APP_PASSWORD` | the Bluesky app password |
-   | `MASTODON_ACCESS_TOKEN` | the Mastodon access token |
    | `NOSTR_NSEC` | the `nsec1...` value |
-   | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` | the four X values |
+   | `X_CLIENT_ID` | the OAuth 2.0 Client ID (step 4.6) |
+   | `X_CLIENT_SECRET` | the OAuth 2.0 Client Secret (step 4.6) |
+   | `X_REFRESH_TOKEN` | from `~/x-theeconomicnode.txt` (step 4.8) |
+   | `X_TOKEN_KEY` | from `~/x-theeconomicnode.txt` (step 4.8) |
 
 3. In the same environment, **Add environment variable** for these (not secret):
 
@@ -128,7 +199,6 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
    |---|---|
    | `DISTRIBUTION_APPROVERS` | your GitHub username (whoever merges is checked against this) |
    | `BLUESKY_HANDLE` | `theeconomicnode.bsky.social` (or `theeconomicnode.com` after step 1.6) |
-   | `MASTODON_INSTANCE` | `https://mastodon.social` |
    | `X_ENABLED` | `true` once X billing is set up (the X switch, separate because X charges per post) |
    | `LINK_TAGGING` | `true` once GoatCounter is set up (step 7); adds `?ref=<platform>&campaign=<post>` to links to our site |
 
@@ -154,7 +224,35 @@ GoatCounter counts visits without cookies or personal data. We make the counts p
 
 ## 8. Tell me the public account names
 
-Send me in chat (all public): the Bluesky handle, the Mastodon profile URL, the X handle and the Nostr `npub1...`. I'll put them in `site.json`, which adds "Follow our published research" links to every page's footer, verifies the Mastodon website link (`rel="me"`) and makes `theeconomicnode.com` a verified Nostr name (NIP-05).
+Send me in chat (all public): the Bluesky handle, the X handle and the Nostr `npub1...`. I'll put them in `site.json`, which adds "Follow our published research" links to every page's footer and makes `theeconomicnode.com` a verified Nostr name (NIP-05).
+
+## 9. Zenodo: permanent DOIs (5 minutes, once)
+
+Gives every published study version a citable DOI automatically, the highest-return channel we have (`CHANNELS.md`, item 2).
+
+1. Go to https://zenodo.org and choose **Log in → Log in with GitHub**. When GitHub asks which organisations Zenodo may access, click **Grant** next to `theeconomicnode` (or **Request** if Grant isn't offered, then approve it in the organisation's settings).
+2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
+3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
+
+## 10. Bot account for resource-list submissions (5 minutes, once; needed only when 8 studies are published)
+
+Resource-list pull requests are opened from an institution account rather than your personal one, which keeps you out of them. GitHub allows one machine account per person for automation.
+
+1. Sign out of GitHub (or use a private window) and go to https://github.com/signup. Username `theeconomicnode-bot` (or close). Email: research@theeconomicnode.com once forwarding works. NordPass password. Turn on two-factor authentication.
+2. Profile: name `The Economic Node (submission tool)`, bio `Opens pull requests adding The Economic Node's published research to resource lists.`, website `https://theeconomicnode.com`.
+3. **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**. Note `submissions`, expiration 1 year (put a renewal reminder in your calendar), scope: tick only **`public_repo`**. Copy the token into NordPass.
+4. Don't add this account to the `theeconomicnode` organisation; it only needs to open pull requests elsewhere.
+5. In the `distribution` environment (step 5): secret `BOT_GITHUB_TOKEN` = the token; variable `SUBMISSIONS_ENABLED` = `true` once you have recorded the standing decision (`CHANNELS.md`, "Resource-list submissions").
+
+## 11. Buttondown: email signup (5 minutes)
+
+Buttondown is free for the first 100 subscribers, shows no ads, and can send from our own domain. When the free tier is outgrown it costs about $9 a month; that's a later decision.
+
+1. Go to https://buttondown.com and sign up. Username `theeconomicnode` (it appears in the signup form). Email: research@theeconomicnode.com once forwarding works. NordPass password; turn on two-factor authentication in settings.
+2. Newsletter name `The Economic Node`, description `One email when a study, research note or correction is published.` Upload `static/brand/avatar.png` as the icon.
+3. In the settings, turn **off** open and click tracking if your plan offers the switch.
+4. Sending from our domain (do this once forwarding works): **Settings → Domains → Sending domain**, enter `theeconomicnode.com`. Buttondown shows a few DNS records; add each one in Namecheap (**Domain List → Manage → Advanced DNS → Add new record**), exactly as shown, then click **Verify** in Buttondown.
+5. Tell me the username (it's public). I'll set it in `site.json`, which switches on the form on the new "Get new research" page.
 
 ## What happens afterwards
 

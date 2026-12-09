@@ -1,0 +1,81 @@
+# Distribution channels, ranked by return
+
+Where The Economic Node's published work goes, in order of expected return for the founder's time. Version of December 9, 2026. Every channel follows `PLAYBOOK.md`. Nothing is submitted anywhere about a study before it is published, so most of this starts the day study #1 publishes. Preparation can happen now.
+
+"Agent" means an agent can do it end to end in this repository. "Founder" means it needs the founder's sign-in, email or click, because it creates an account or speaks for the institution outside the repository. In those cases the agent prepares everything and the founder's part takes minutes.
+
+## Why this order
+
+The institution's goal is that researchers, journalists and AI systems find, cite and reuse the work (operating rules, section 10). The highest-return channels are the ones that **index the work permanently and bring readers for years without further effort**: scholarly indexes, DOIs, data search and curated resource lists. Social posts reach people for a day. They matter at launch, but they are not where most long-run readers come from.
+
+## Tier 1: permanent indexes (do for every study)
+
+| # | Channel | What it gets us | Who | Founder time | When |
+|---|---|---|---|---|---|
+| 1 | **Google Scholar** | Study pages appear in Scholar searches and citation counts. Needs `citation_*` meta tags and a PDF on each study page. | Agent (study page template) | None | Built with the #1 page template; indexed after publication |
+| 2 | **Zenodo DOIs** | A permanent, citable DOI for each study version and its data. Zenodo also feeds OpenAIRE and Google Dataset Search. | Founder links GitHub to Zenodo once; then agent makes a GitHub release per study, which mints the DOI automatically | 5 minutes, once | Link now; DOI at publication |
+| 3 | **RePEc (IDEAS, EconPapers)** | The index economists actually search. We run our own archive: plain text files on our site listing our working paper series. | Agent builds the files in the site build; founder sends one registration email (agent drafts it) | 5 minutes, once | At #1 publication |
+| 4 | **Google Dataset Search** | Our published datasets appear in dataset search. Needs schema.org `Dataset` markup on study pages. | Agent | None | With the #1 page template |
+| 5 | **SSRN** | Working-paper repository read by finance and economics researchers and journalists. | Founder (account, upload); agent prepares the PDF, abstract and keywords | 10 minutes per study | At each publication |
+| 6 | **OSF Preprints / SocArXiv** | Free, open preprint server with DOIs, indexed by Scholar. | Founder (account, upload); agent prepares | 10 minutes per study | Optional; at each publication |
+
+## Tier 2: the Bitcoin audience
+
+| # | Channel | What it gets us | Who | Founder time | When |
+|---|---|---|---|---|---|
+| 7 | **Curated Bitcoin resource lists**, such as Jameson Lopp's Bitcoin Information & Resources (lopp.net, open to pull requests on GitHub), Bitcoin Resources (bitcoin-resources.com), and the "awesome Bitcoin" lists on GitHub | Long-lived links from pages Bitcoiners and developers actually use | Agent, end to end, under the standing decision below: entries ride in the weekly batch, and the Action opens the pull requests from the institution's bot account. The founder doesn't review them | 5 minutes once (bot account) | After #1 publishes; lists want published research, not a homepage |
+| 8 | **X** | The largest Bitcoin audience. Automated, about $15 a year. | Agent (pipeline) | Account setup once | Now |
+| 9 | **Nostr** | Bitcoin-native audience, free, no account to maintain: a key made once. | Agent (pipeline) | 5 minutes, once | Now |
+| 10 | **Newsletters and podcasts** that cover Bitcoin economics or research | Readers who trust the curator; one mention can outweigh months of posts | Agent builds a vetted target list and drafts each pitch, in the institution's name only (see "Outreach without a personal identity"). The founder sends them from the institution's address | 15 minutes per batch | After #1 publishes, only if the result is worth pitching |
+
+## Tier 3: economists and journalists on social
+
+| # | Channel | What it gets us | Who | Founder time | When |
+|---|---|---|---|---|---|
+| 11 | **Bluesky** | Where many academic economists and journalists moved; links aren't penalised. Automated, free. | Agent (pipeline) | Account setup once | Now |
+
+## Dropped, and why
+
+| Channel | Why not |
+|---|---|
+| **Mastodon** | Smallest reach for this audience: economists mostly went to Bluesky, Bitcoiners are on X and Nostr. The pipeline still supports it, so it can be switched on later with one token if that changes. |
+| **Reddit, Hacker News, Stack Exchange, Discord, Telegram groups (automated)** | Banned by our rules and by theirs; it costs credibility. The founder may share by hand. |
+| **Wikipedia** | Our rules forbid editing it. If others cite the work there, good. |
+| **Paid directories, listing fees, crypto press-release wires** | Paid placement and low credibility; at odds with an independent research institution. |
+| **Kaggle, Hugging Face, data.world** | Low return now: Zenodo plus Dataset Search covers data discovery. Reconsider once there are several datasets. |
+| **Medium, Substack or LinkedIn mirrors** | Duplicate content that competes with our own pages in search. A newsletter fed by `feed.xml` can come later, as a founder decision. |
+| **arXiv (econ)** | Needs an endorsement from an existing author; revisit after outside reviewers know the work. |
+
+## Minimum body of content before any submission
+
+Founder decision, December 9, 2026: **no submission to any list or directory until 8 studies are published.** A list sends a visitor once; with eight studies on the site, there is enough for them to stay. `tools/distribute/submit.py` enforces this: it opens nothing while `studies.json` lists fewer than 8 published studies.
+
+Social posting is different: it starts with #1, since each post links straight to the study.
+
+## Resource-list submissions (standing decision)
+
+Under the governance freeze, distribution needs the founder's approval. Rather than approve each list entry, the founder records this standing decision once in the decision log (Record tab):
+
+> **Decision (date recorded): standing approval for resource-list submissions.** Agents may submit The Economic Node's published studies to curated resource lists on GitHub without the founder reviewing each entry, within these limits: (0) not before 8 studies are published; (1) only targets on the allowlist in `distribution/targets.toml` marked verified, after checking that each list accepts such pull requests and does not prohibit self-promotion; (2) only studies marked published, linking to the study page, using the study's own title and a one-line description no stronger than its published summary; (3) at most one submission per list per study, and at most three new pull requests per run; (4) every pull request says it was opened by the institution's submission tool; (5) no forums, comment sections, issue trackers used as forums, Wikipedia, paid listings or directories that ask for payment; (6) submissions travel in the weekly distribution batch, whose merge is the founder's only step, and pass `tools/distribute/submit.py --check`; (7) a maintainer's rejection is final: no resubmission, no argument. The founder can revoke this at any time by setting `SUBMISSIONS_ENABLED` to false.
+
+How it runs: `tools/distribute/submit.py`, called by the publishing Action. It forks the target from the bot account, inserts the entry after an exact anchor line, and opens the pull request. Records are kept on the `distribution-log` branch. Replies from maintainers are read by the distribution agent; any change goes through a new submission file.
+
+## Outreach without a personal identity
+
+The founder stays anonymous. All outreach is in the institution's name, which matches the About page ("run by its founder", no name).
+
+- **Sender:** "The Economic Node" from research@theeconomicnode.com, signed "The Economic Node research team". Never a made-up person's name.
+- **Formats we offer:** written Q&A and email interviews; guest posts and op-eds under the institution's byline; data and charts for reuse with attribution (CC BY 4.0); a short methods note for an editor who wants to check the work.
+- **Audio and video:** only with a voice or avatar that is clearly disclosed as AI-generated, said at the start and in the show notes. Many podcasts will decline that; we offer the written formats instead.
+- **Not done:** presenting an AI voice, avatar or persona as a real person, or letting a host believe they are talking to one. It would be deceptive. It would also be the fastest way to lose the credibility the institution depends on if it came out, and with AI media it usually does.
+- **What anonymity costs:** some journalists won't quote an unnamed source. The answer is to make the work checkable instead: public methods, data, code, timestamped protocols and published reviews.
+- **Needs:** a mailbox that can send from research@theeconomicnode.com. Domain forwarding alone only receives. That is a founder decision when outreach starts.
+
+## What an agent prepares now, before #1 publishes
+
+1. The study page template's `citation_*` and `Dataset` markup (items 1 and 4), as part of the #1 research-page template (#81).
+2. The RePEc archive files and the registration email draft (item 3), ready to switch on at publication.
+3. The target lists for items 7 and 10, with each list's submission rules, checked against the live pages.
+4. The launch batch of posts (study thread, chart cards) for items 8, 9 and 11, drafted from the published page on publication day.
+
+The founder's only step before publication: link Zenodo to GitHub (RUNBOOK.md, "First-time setup", item 5).
