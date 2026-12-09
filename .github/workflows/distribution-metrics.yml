@@ -1,0 +1,49 @@
+name: "Distribution: weekly metrics"
+# Collects public engagement counts for posts sent in the last 90 days and writes metrics/REPORT.md on the
+# distribution-log branch (also shown on the run's summary page). Sends nothing. See tools/distribute/metrics.py.
+on:
+  schedule:
+    - cron: '17 9 * * 1'     # Mondays 09:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  metrics:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - name: Load sent records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git fetch --quiet origin distribution-log; then echo 'No posts sent yet.'; exit 0; fi
+          git worktree add --quiet --detach state FETCH_HEAD
+      - name: Collect
+        if: hashFiles('state/README.md') != ''
+        env:
+          MASTODON_INSTANCE: ${{ vars.MASTODON_INSTANCE }}
+          NOSTR_RELAYS: ${{ vars.NOSTR_RELAYS }}
+          X_ENABLED: ${{ vars.X_ENABLED }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: python3 tools/distribute/metrics.py --state state
+      - name: Save report
+        if: always() && hashFiles('state/README.md') != ''
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Distribution metrics: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi

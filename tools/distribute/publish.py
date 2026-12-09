@@ -174,12 +174,16 @@ def main(argv):
                 continue
             prev = state.get(post.id, p) or {}
             try:
-                urls = P.PUBLISHERS[p](post, parts)
-                state.put(post.id, p, {'status': 'posted', 'urls': urls})
-                log(f'[{post.id}] {p}: posted {urls[0]}')
+                sent = P.PUBLISHERS[p](post, parts)
+                state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent],
+                                       'ids': [x['id'] for x in sent], 'labels': post.labels,
+                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind})
+                log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
             except P.Partial as e:
-                state.put(post.id, p, {'status': 'partial', 'urls': e.urls, 'error': e.error})
-                log(f'[{post.id}] {p}: PARTIAL, {len(e.urls)} of {len(parts)} parts out; not retried. {e.error}')
+                state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
+                                       'ids': [x['id'] for x in e.sent], 'labels': post.labels,
+                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind, 'error': e.error})
+                log(f'[{post.id}] {p}: PARTIAL, {len(e.sent)} of {len(parts)} parts out; not retried. {e.error}')
                 ok = False
             except Exception as e:
                 n = prev.get('attempts', 0) + 1

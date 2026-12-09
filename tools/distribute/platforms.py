@@ -9,6 +9,7 @@ Credentials come only from environment variables, which the GitHub Action fills 
   Mastodon  MASTODON_INSTANCE (e.g. https://mastodon.social), MASTODON_ACCESS_TOKEN
   Nostr     NOSTR_NSEC, optional NOSTR_RELAYS (space-separated wss:// URLs)
   X         X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET (and X_ENABLED=true, since X charges per post)
+  Optional  LINK_TAGGING=true adds ?ref=<platform>&campaign=<post id> to links to our site (on Bluesky only in the link, not the text)
 """
 import asyncio, datetime as dt, hashlib, json, os, re, time
 
@@ -19,9 +20,9 @@ DEFAULT_RELAYS = 'wss://relay.damus.io wss://nos.lol wss://relay.primal.net'
 
 
 class Partial(Exception):
-    def __init__(self, urls, error):
+    def __init__(self, sent, error):
         super().__init__(error)
-        self.urls, self.error = urls, error
+        self.sent, self.error = sent, error
 
 
 def _env(name):
@@ -45,17 +46,39 @@ def configured(platform):
 
 
 def _run_thread(parts, send_one):
-    """Sends parts in order. send_one(part, previous) -> (url, ref). Raises Partial if a later part fails."""
-    urls, prev = [], None
+    """Sends parts in order. send_one(part, previous) -> (url, ref). Returns [{'url', 'id'}] per part, where id is
+    what the metrics collector needs (Bluesky at-uri, Mastodon status id, Nostr event id, X post id).
+    Raises Partial if a later part fails."""
+    sent, prev = [], None
     for part in parts:
         try:
             url, prev = send_one(part, prev)
         except Exception as e:
-            if urls:
-                raise Partial(urls, f'{type(e).__name__}: {e}')
+            if sent:
+                raise Partial(sent, f'{type(e).__name__}: {e}')
             raise
-        urls.append(url)
-    return urls
+        sent.append({'url': url, 'id': prev['uri'] if isinstance(prev, dict) else prev})
+    return sent
+
+
+def tag_url(url, platform, campaign=None):
+    """Adds ?ref=<platform>&campaign=<post id> to links to our own site. GoatCounter reads both, so the public visit
+    stats show which platform and which post brought a reader. Nostr gets ref only, since its links show in full."""
+    if not url.startswith(q.SITE) or 'ref=' in url:
+        return url
+    base, _, frag = url.partition('#')
+    tag = f'ref={platform}' + (f'&campaign={campaign}' if campaign and platform != 'nostr' else '')
+    return base + ('&' if '?' in base else '?') + tag + (f'#{frag}' if frag else '')
+
+
+def tagging_on():
+    return os.environ.get('LINK_TAGGING', '').strip().lower() == 'true'
+
+
+def tag_text(text, platform, campaign=None):
+    if not tagging_on():
+        return text
+    return q.URL_RE.sub(lambda m: tag_url(m.group(0), platform, campaign), text)
 
 
 def _check(r):
@@ -82,7 +105,8 @@ def bluesky(post, parts):
         for m in q.URL_RE.finditer(text):
             start = len(text[:m.start()].encode())
             out.append({'index': {'byteStart': start, 'byteEnd': start + len(m.group(0).encode())},
-                        'features': [{'$type': 'app.bsky.richtext.facet#link', 'uri': m.group(0)}]})
+                        'features': [{'$type': 'app.bsky.richtext.facet#link',
+                                      'uri': tag_url(m.group(0), 'bluesky', post.id) if tagging_on() else m.group(0)}]})
         return out
 
     def send(part, prev):
@@ -138,7 +162,7 @@ def mastodon(post, parts):
 
     def send(part, prev):
         idx = len(sent)
-        body = {'status': part.get('text', ''), 'visibility': 'public', 'language': 'en'}
+        body = {'status': tag_text(part.get('text', ''), 'mastodon', post.id), 'visibility': 'public', 'language': 'en'}
         media = [upload(i) for i in part.get('images', [])]
         if media:
             body['media_ids[]'] = media
@@ -264,7 +288,7 @@ def nostr(post, parts):
 
     def send(part, prev):
         nonlocal root
-        text = part.get('text', '')
+        text = tag_text(part.get('text', ''), 'nostr', post.id)
         tags = []
         for img in part.get('images', []):
             mime, w, h = q.image_info(post.image_path(img))
@@ -297,7 +321,7 @@ def x(post, parts):
     auth = OAuth1(_env('X_API_KEY'), _env('X_API_SECRET'), _env('X_ACCESS_TOKEN'), _env('X_ACCESS_TOKEN_SECRET'))
 
     def send(part, prev):
-        body = {'text': part.get('text', '')}
+        body = {'text': tag_text(part.get('text', ''), 'x', post.id)}
         if prev:
             body['reply'] = {'in_reply_to_tweet_id': prev}
         tid = _check(requests.post('https://api.x.com/2/tweets', json=body, auth=auth, timeout=TIMEOUT)).json()['data']['id']
