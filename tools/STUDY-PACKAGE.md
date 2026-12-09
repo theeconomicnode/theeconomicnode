@@ -1,0 +1,41 @@
+# Study package layout
+
+Every study is published as one folder, `studies/<slug>/`. The release check (`tools/release_check.py`) refuses to pass a study whose folder doesn't match this layout.
+
+```
+studies/<slug>/
+  index.html               the study page (research-page template)
+  study.json               the findings index entry (fields below)
+  data/                    aggregate CSVs only: no addresses, txids or keys
+    README.md              one entry per CSV: columns, units, period, source
+  code/
+    rebuild.py             rebuilds every published table and chart from data/ into a folder given as its argument
+  outputs/                 the published tables and charts, exactly as rebuild.py writes them
+  protocol/
+    protocol.md            the frozen confirmation protocol
+    protocol.md.ots        its OpenTimestamps proof
+  reviews/
+    <reviewer>-<date>.md   each review, unedited
+    responses.md           our answer to every finding: fixed / rejected (reason) / limitation
+  LICENSE.md               licences for text, charts, code and data
+```
+
+## study.json (findings index, #79)
+
+| Field | Meaning |
+|---|---|
+| id, slug, title | study number, URL name, title |
+| version, date | e.g. "1.0", ISO date of this version |
+| question, short_answer | the research question and the one-sentence answer |
+| finding_type | confirmed · confirmed-narrower · null · inconclusive |
+| outcome | the protocol's outcome class, verbatim |
+| unit, population, period | what is counted, which outputs, which dates (mark partial years) |
+| claim_type | descriptive · predictive · causal |
+| territory | one of the five territories |
+| provenance | core_version, block_range [start, end], scan_script and its sha256, price_file sha256, extraction_date |
+| protocol | file, sha256, timestamped_utc |
+| reviews | list of {reviewer, model, date, brief_sha256, cost_usd, file} |
+| doi, concept_doi | Zenodo identifiers once minted |
+| supersedes, superseded_by | study versions this replaces or that replace it |
+| related | ids this builds on or leads to |
+| limitations | short list, mirrored on the page |

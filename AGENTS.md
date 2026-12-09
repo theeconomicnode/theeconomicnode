@@ -1,0 +1,25 @@
+# Working in this repository (AI agents and people)
+
+The Economic Node is an independent research institution. This repository is its public record. Follow these rules exactly.
+
+## Never
+- Commit secrets: API keys, RPC passwords or cookie files, wallet data, `.scanner_rpc`.
+- Commit machine details: home paths, usernames, IP addresses, the node's location, hardware or holdings.
+- Publish anything that identifies a person, company or address. Aggregates only. Public companies' self-published holdings may be cited but never linked to unpublished addresses.
+- Edit the governing documents (Charter, Methods, Operations) here; they are maintained by the founder and mirrored in as read-only markdown.
+- Publish a study that has not passed every gate, or change a frozen protocol. Amendments are new, dated, timestamped files.
+- Present a finding as stronger than its evidence, or call AI review "peer review".
+- Post automatically to forums, give financial advice or make price predictions.
+
+## Always
+- Run `python3 build.py --check` before any commit that touches the site; it must pass.
+- Run `python3 tools/release_check.py studies/<slug>` before marking a study published; it must pass.
+- Package studies exactly as `tools/STUDY-PACKAGE.md` describes.
+- Correct published studies by publishing a new version; never edit a finding in place. Record it in `studies.json` corrections.
+- Work on a branch and open a pull request. The founder's approval of the pull request is the publication decision.
+- Use precise terms: outputs, payments, transactions and entities are different things.
+
+## Commands
+- Build and check the site: `python3 build.py --check`
+- Release-check a study: `python3 tools/release_check.py studies/<slug>`
+- Deploys run automatically from `main` via `.github/workflows/pages.yml`.

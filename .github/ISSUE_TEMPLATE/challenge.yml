@@ -1,0 +1,22 @@
+name: Challenge a study
+description: A methodological objection, replication, contradictory result or correction
+title: "Challenge: "
+labels: [challenge]
+body:
+  - type: input
+    id: study
+    attributes: {label: Study and version, placeholder: "e.g. Does anyone price in bitcoin? v1.0"}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Methodological objection, Alternative classification, Replication, Contradictory result, Factual or numerical error]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What do you think is wrong, and why?}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence or code, description: Links, numbers, or code that reproduces your result}
