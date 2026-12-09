@@ -78,7 +78,7 @@ How it runs: `tools/distribute/submit.py`, called by the publishing Action. It f
 
 ## Outreach without a personal identity
 
-No outreach is sent (founder decision, December 9, 2026). This section stays for reference if that ever changes. The founder stays anonymous. All outreach is in the institution's name, which matches the About page ("run by its founder", no name).
+No outreach is sent (founder decision, December 9, 2026). This section stays for reference if that ever changes. The founder stays anonymous. All outreach is in the institution's name, which matches the About page (a human editor is accountable; no name).
 
 - **Sender:** "The Economic Node" from research@theeconomicnode.com, signed "The Economic Node research team". Never a made-up person's name.
 - **Formats we offer:** written Q&A and email interviews; guest posts and op-eds under the institution's byline; data and charts for reuse with attribution (CC BY 4.0); a short methods note for an editor who wants to check the work.

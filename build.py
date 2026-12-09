@@ -60,40 +60,99 @@ def subs(text):
                 .replace('{{methods_notes}}', notes_list())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{follow_list}}', follow_list())
-                .replace('{{disclosure_date_long}}', long_date(S['disclosure_date']))
                 .replace('{{licence_text}}', html.escape(S['licence_text']))
                 .replace('{{challenge_how}}', how))
+
+SECTIONS = {'research': ('Research', '/research/'), 'methods': ('Methods', '/methods/'), 'about': ('About', '/about/'),
+            'contact': ('Contact', '/contact/')}
+PAGE_TYPES = {'/about/': 'AboutPage', '/contact/': 'ContactPage', '/research/': 'CollectionPage'}
+LICENCE_URL = 'https://creativecommons.org/licenses/by/4.0/'
+
+def social_urls():
+    soc = S.get('social') or {}
+    urls = [u.format(soc[k]) for k, _, u in SOCIAL if soc.get(k)]
+    return urls + ([S['repo_url']] if S.get('repo_url') else [])
+
+def org_ld():
+    b = S['base_url']
+    org = {'@type': 'Organization', '@id': b + '/#org', 'name': S['name'], 'url': b + '/', 'description': S['tagline'] + '.',
+           'logo': {'@type': 'ImageObject', 'url': b + '/brand/avatar.png', 'width': 1000, 'height': 1000},
+           'sameAs': social_urls()}
+    if S.get('contact_email'):
+        org['contactPoint'] = {'@type': 'ContactPoint', 'contactType': 'research enquiries', 'email': S['contact_email']}
+    return org
+
+def page_ld(meta, url, title):
+    """JSON-LD per page type: the organisation and website on every page, then the page itself (AboutPage, ContactPage,
+    CollectionPage for the register, TechArticle for a methods note, else WebPage) and its breadcrumb trail."""
+    b = S['base_url']
+    graph = [org_ld(), {'@type': 'WebSite', '@id': b + '/#website', 'name': S['name'], 'url': b + '/', 'inLanguage': 'en-GB',
+                        'description': S['tagline'] + '.', 'publisher': {'@id': b + '/#org'}}]
+    pg = {'@type': PAGE_TYPES.get(meta['path'], 'WebPage'), '@id': url + '#page', 'url': url, 'name': title,
+          'description': meta['description'], 'inLanguage': 'en-GB', 'isPartOf': {'@id': b + '/#website'},
+          'publisher': {'@id': b + '/#org'}}
+    crumbs = [('Home', b + '/')]
+    sec = SECTIONS.get(meta.get('nav'))
+    if sec and b + sec[1] != url:
+        crumbs.append((sec[0], b + sec[1]))
+    if meta['path'] != '/':
+        crumbs.append((meta['title'], url))
+        graph.append({'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]})
+        pg['breadcrumb'] = {'@id': url + '#breadcrumb'}
+    if meta['path'] == '/research/':
+        items = [(f'{b}/research/{s["slug"]}/', s['title']) for s in REG['studies'] if s.get('published')]
+        items += [(b + m['path'], m['title']) for m in NOTES]
+        pg['mainEntity'] = {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}
+    if meta.get('kind') == 'methods-note':
+        graph.append({'@type': 'TechArticle', '@id': url + '#article', 'headline': meta['title'], 'description': meta['description'],
+                      'url': url, 'mainEntityOfPage': {'@id': url + '#page'}, 'datePublished': meta['date'],
+                      'dateModified': meta.get('updated', meta['date']), 'inLanguage': 'en-GB', 'genre': 'Methods note',
+                      'articleSection': 'Methods notes', 'isAccessibleForFree': True, 'license': LICENCE_URL,
+                      'image': b + meta.get('image', S['og_image']), 'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
+                      'isPartOf': {'@id': url + '#page'}})
+    graph.insert(2, pg)
+    return {'@context': 'https://schema.org', '@graph': graph}
 
 def page(meta, body):
     url = S['base_url'] + meta['path'].replace('index.html', '')
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if meta.get("nav") == k else ""}>{t}</a>' for t, h, k in NAV)
-    title = meta['title'] if meta['path'] == '/' else f'{meta["title"]} | {S["name"]}'
-    ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Organization', '@id': S['base_url'] + '/#org', 'name': S['name'], 'url': S['base_url'] + '/', 'description': S['tagline']},
-        {'@type': 'WebPage', 'url': url, 'name': meta['title'], 'description': meta['description'], 'publisher': {'@id': S['base_url'] + '/#org'}}]}
+    # Titles: "Page | The Economic Node", unless that runs past about 60 characters (search results cut it), then the page title alone.
+    full = f'{meta["title"]} | {S["name"]}'
+    title = meta['title'] if meta['path'] == '/' or len(full) > 62 else full
+    ld = page_ld(meta, url, meta['title'])
     # max-image-preview:large lets Google Discover and News show the large preview image, which they require.
     robots = ('<meta name="robots" content="noindex">' if meta.get('noindex')
               else '<meta name="robots" content="max-image-preview:large">')
     img = S['base_url'] + meta.get('image', S['og_image'])
     img_alt = html.escape(meta.get('image_alt', S['og_image_alt']))
+    x = (S.get('social') or {}).get('x')
+    article = (f'\n<meta property="article:published_time" content="{meta["date"]}">'
+               f'\n<meta property="article:modified_time" content="{meta.get("updated", meta["date"])}">'
+               f'\n<meta property="article:section" content="Methods notes">') if meta.get('kind') == 'methods-note' else ''
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(meta['description'])}">
 <link rel="canonical" href="{url}">{robots}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="{html.escape(meta['title'])}">
 <meta property="og:description" content="{html.escape(meta['description'])}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{S['name']}">
-<meta property="og:type" content="{meta.get('og_type', 'website')}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="{meta.get('og_type', 'website')}">{article}
 <meta property="og:image" content="{img}">
 <meta property="og:image:width" content="{meta.get('image_width', 1200)}">
 <meta property="og:image:height" content="{meta.get('image_height', 630)}">
 <meta property="og:image:alt" content="{img_alt}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{f'{chr(10)}<meta name="twitter:site" content="@{x}">' if x else ''}
 <meta name="twitter:title" content="{html.escape(meta['title'])}">
 <meta name="twitter:description" content="{html.escape(meta['description'])}">
 <meta name="twitter:image" content="{img}">
@@ -101,7 +160,7 @@ def page(meta, body):
 {''.join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS)}
 <link rel="stylesheet" href="/style.css?v={CSS_V}">
 <link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">{analytics()}
-<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
+<script type="application/ld+json">{json.dumps(ld, separators=(',', ':'), ensure_ascii=False)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -115,7 +174,7 @@ def page(meta, body):
 '''
 
 def footer():
-    """Quiet footer: identity, three link groups, then disclosure and licence on a restrained bottom line."""
+    """Quiet footer: identity, three link groups, then a not-advice line and the licence on a restrained bottom line."""
     soc = S.get('social') or {}
     social = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
     cols = []
@@ -127,7 +186,7 @@ def footer():
     return f'''<footer><div class="in">
 <div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p></div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
-<div class="flegal"><p>Not financial advice. Disclosure: the founder holds bitcoin. <a href="/about/#disclosure">Details</a></p>
+<div class="flegal"><p>Research, not financial advice. <a href="/independence/">Independence policy</a></p>
 <p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p></div>
 </div></footer>'''
 
@@ -163,9 +222,27 @@ def pub_item(kind, href, title, date, summary):
     return (f'<li>{badge(kind)} <span class="muted">{long_date(date)}</span><br><a class="pt" href="{href}">{html.escape(title)}</a>'
             f'<br><small>{html.escape(summary)}</small></li>')
 
-def note_banner(meta):
-    return (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span>'
-            f' <a href="/research/#methods-notes">Listed in the research register</a></p>\n')
+NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
+              'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+
+def note_page(meta, body):
+    """The methods-note template: type badge and date above the title, the type label under the lede, and an
+    'About this note' block at the end. Every methods note gets the same frame."""
+    kicker = f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
+    m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
+    body = body[:m.end()] + NOTE_LABEL + body[m.end():] if m else NOTE_LABEL + body
+    url = S['base_url'] + meta['path']
+    year = meta['date'][:4]
+    upd = f'<dt>Updated</dt><dd>{long_date(meta["updated"])}</dd>' if meta.get('updated') else ''
+    about = (f'<section class="pubmeta" aria-labelledby="about-note"><h2 id="about-note">About this note</h2><dl>'
+             f'<dt>Type</dt><dd>{badge("methods-note")} Methodological explanation, not an empirical finding</dd>'
+             f'<dt>Published</dt><dd>{long_date(meta["date"])}</dd>{upd}'
+             f'<dt>Publisher</dt><dd>{html.escape(S["name"])}</dd>'
+             f'<dt>Licence</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
+             f'<dt>Index</dt><dd>Listed in the <a href="/research/#methods-notes">research register</a> with every publication</dd>'
+             f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. Methods note. {url}</dd>'
+             f'</dl></section>\n')
+    return kicker + body + about
 
 def nostr_json():
     """NIP-05: makes _@theeconomicnode.com (shown as theeconomicnode.com) a verified name for our Nostr key."""
@@ -189,7 +266,7 @@ def feed():
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
                f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date')]
     items.sort(reverse=True)
-    updated = (items[0][0] if items else S['disclosure_date']) + 'T00:00:00Z'
+    updated = (items[0][0] if items else S['launch_date']) + 'T00:00:00Z'
     entries = ''.join(f'<entry><title>{e(t)}</title><link href="{u}"/><id>{i}</id><updated>{d}T00:00:00Z</updated>'
                       f'<category term="{k}" label="{e(CATS[k][0]) if k in CATS else "Correction"}"/>'
                       f'<summary>{e(sm)}</summary></entry>\n' for d, u, i, t, sm, k in items)
@@ -217,16 +294,17 @@ def register_body():
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
-    out.append('<h2 id="methods-notes">Methods notes</h2>'
-               '<p>How we work. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
-    out.append('<h2>What each study includes</h2><p>The standard every study and research note must meet before it is listed here.</p><ul class="includes">'
+    out.append('<h2 id="standard">What each study and research note includes</h2><p>The standard every empirical publication, study or research note, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type: confirmed, narrower, null or inconclusive.</li>'
                '<li><b>Version and permanent identifier.</b> Each version is dated and keeps its own address; earlier versions stay available.</li>'
                '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with a Bitcoin timestamp showing they were fixed before the confirming data was examined.</li>'
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
-               '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>')
+               '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
+               '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
+    out.append('<h2 id="methods-notes">Methods notes</h2>'
+               '<p>How we work. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
@@ -234,6 +312,75 @@ def register_body():
         out.append('<p>None yet. Every correction to a published finding will be listed here, dated, with what changed and why.</p>')
     out.append('<p>Research questions under investigation are not listed until their study is published. Their protocols are timestamped in advance, so the order of events can still be verified.</p>')
     return '\n'.join(out)
+
+def study_head(entry, sj, files, head_doc=''):
+    """Scholarly markup for a published study page, from its study.json: Highwire citation_* tags (Google Scholar,
+    Zotero) and JSON-LD ScholarlyArticle + Dataset (Google, Dataset Search, AI crawlers). Added to the study's own
+    index.html at build time, so a study page cannot be published without it."""
+    b = S['base_url']; url = f'{b}/research/{entry["slug"]}/'; e = html.escape
+    doi = sj.get('doi') or entry.get('doi'); concept = sj.get('concept_doi')
+    kind = CATS[kind_of(entry)][0]
+    tags = [('citation_title', sj['title']), ('citation_author', S['name']), ('citation_publication_date', sj['date'].replace('-', '/')),
+            ('citation_online_date', sj['date'].replace('-', '/')), ('citation_publisher', S['name']), ('citation_technical_report_institution', S['name']),
+            ('citation_public_url', url), ('citation_abstract_html_url', url), ('citation_language', 'en'), ('DC.rights', LICENCE_URL)]
+    if doi: tags.append(('citation_doi', doi))
+    if sj.get('version'): tags.append(('citation_technical_report_number', f'{kind} {sj.get("id", "")} v{sj["version"]}'.strip()))
+    csvs = sorted(f for f in files if f.startswith('data/') and f.endswith('.csv'))
+    dataset = {'@type': 'Dataset', '@id': url + '#dataset', 'name': f'Data for "{sj["title"]}"',
+               'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
+               'url': url + '#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
+               'creator': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'datePublished': sj['date'], 'version': str(sj.get('version', '')),
+               'keywords': ['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')],
+               'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
+    if sj.get('period'): dataset['temporalCoverage'] = sj['period']
+    if sj.get('unit'): dataset['variableMeasured'] = sj['unit']
+    art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
+           'abstract': sj.get('short_answer', ''), 'description': sj.get('short_answer', ''), 'datePublished': sj['date'],
+           'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
+           'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
+           'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'image': b + S['og_image'],
+           'isBasedOn': {'@id': url + '#dataset'}, 'mainEntityOfPage': url, 'isPartOf': {'@id': b + '/#website'}}
+    ids = []
+    if doi:
+        ids.append({'@type': 'PropertyValue', 'propertyID': 'DOI', 'value': doi})
+        art['sameAs'] = f'https://doi.org/{doi}'
+    if concept: ids.append({'@type': 'PropertyValue', 'propertyID': 'DOI (all versions)', 'value': concept})
+    if ids: art['identifier'] = ids; dataset['identifier'] = ids[0]
+    rel = {str(r) for r in sj.get('related') or []}
+    art['citation'] = [f'{b}/research/{x["slug"]}/' for x in REG['studies'] if x.get('published') and str(x['id']) in rel] or None
+    art = {k: v for k, v in art.items() if v not in (None, '', [])}
+    ld = {'@context': 'https://schema.org', '@graph': [org_ld(), art, dataset]}
+    return (''.join(f'\n<meta name="{k}" content="{e(str(v))}">' for k, v in tags) + share_tags(head_doc, url, sj, kind)
+            + f'\n<script type="application/ld+json">{json.dumps(ld, separators=(",", ":"), ensure_ascii=False)}</script>\n')
+
+def share_tags(head, url, sj, kind):
+    """Canonical, description, Open Graph and Twitter tags a study page lacks, filled from study.json."""
+    e = html.escape; img = S['base_url'] + S['og_image']; t = e(sj['title']); d = e(sj.get('short_answer', ''))
+    want = [('<link rel="canonical"', f'<link rel="canonical" href="{url}">'),
+            ('name="description"', f'<meta name="description" content="{d}">'),
+            ('property="og:title"', f'<meta property="og:title" content="{t}">'),
+            ('property="og:description"', f'<meta property="og:description" content="{d}">'),
+            ('property="og:url"', f'<meta property="og:url" content="{url}">'),
+            ('property="og:type"', '<meta property="og:type" content="article">'),
+            ('property="og:image"', f'<meta property="og:image" content="{img}">'),
+            ('property="og:site_name"', f'<meta property="og:site_name" content="{S["name"]}">'),
+            ('name="twitter:card"', '<meta name="twitter:card" content="summary_large_image">'),
+            ('name="twitter:title"', f'<meta name="twitter:title" content="{t}">'),
+            ('name="twitter:description"', f'<meta name="twitter:description" content="{d}">'),
+            ('name="twitter:image"', f'<meta name="twitter:image" content="{img}">'),
+            ('rel="icon"', '<link rel="icon" href="/favicon.ico" sizes="48x48">')]
+    return ''.join('\n' + tag for probe, tag in want if probe not in head)
+
+def add_study_markup(entry, dest):
+    """Inserts study_head() into the copied study page unless that page already carries citation tags."""
+    page_f = os.path.join(dest, 'index.html'); sj_f = os.path.join(dest, 'study.json')
+    if not (os.path.isfile(page_f) and os.path.isfile(sj_f)): return
+    doc = open(page_f, encoding='utf-8').read()
+    if 'citation_title' in doc or '</head>' not in doc: return
+    files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
+    head = doc.split('</head>')[0]
+    doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
+    open(page_f, 'w', encoding='utf-8').write(doc)
 
 def build():
     if os.path.exists(DIST): shutil.rmtree(DIST)
@@ -249,7 +396,7 @@ def build():
     pages = []
     for meta, body in sorted(raws, key=lambda r: r[0]['path']):
         if meta.get('kind') == 'methods-note':
-            meta.setdefault('og_type', 'article'); body = note_banner(meta) + body
+            meta.setdefault('og_type', 'article'); body = note_page(meta, body)
         pages.append((meta, subs(body)))
     pages.append(({'title': 'Research register', 'description': 'All published Economic Node studies with result types, versions, corrections and superseded findings.',
                    'path': '/research/', 'nav': 'research'}, register_body()))
@@ -257,6 +404,7 @@ def build():
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
+            add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
@@ -272,20 +420,25 @@ def build():
     if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
         open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
-    urls = [S['base_url'] + m['path'] for m, _ in pages if not m.get('noindex')]
-    urls += [f'{S["base_url"]}/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')]
-    today = dt.date.today().isoformat()
+    # lastmod only where the date is known (a note's or study's own date), never the build date: search engines
+    # ignore lastmod once it proves unreliable.
+    urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
+    urls.update({f'{S["base_url"]}/research/{s["slug"]}/': s.get('date') for s in REG['studies'] if s.get('published')})
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + ''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in sorted(set(urls))) + '</urlset>\n')
+        + ''.join(f'<url><loc>{u}</loc>' + (f'<lastmod>{urls[u]}</lastmod>' if urls[u] else '') + '</url>\n' for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]
     llms = [f'# {S["name"]}', '', f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
             'Three publication types: studies (original empirical findings), research notes (short, narrower empirical observations) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies, research notes and methods notes, with versions and corrections',
             f'- [How our methods work]({S["base_url"]}/methods/): pre-registered, timestamped protocols; reproducibility; reviews',
-            f'- [About]({S["base_url"]}/about/): what we are and are not; disclosure',
+            f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
-            f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries', '', '## Studies']
+            f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries',
+            f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
+            f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
+            f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, research note, methods note and correction',
+            f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies and research notes']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
     llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
@@ -294,6 +447,50 @@ def build():
              '## Licence', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
     open(os.path.join(DIST, 'llms.txt'), 'w').write('\n'.join(llms) + '\n')
     print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
+
+def seo_check(files):
+    """Search and AI-discoverability rules for every built page: one h1, no skipped heading levels, a title and a
+    description of usable length, a canonical URL matching the page's address, valid JSON-LD with the expected types,
+    Open Graph and Twitter tags, and the sitemap listing exactly the indexable pages."""
+    bad = []; b = S['base_url']
+    sitemap = set(re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(DIST, 'sitemap.xml')).read()))
+    indexable = set()
+    for f in files:
+        if not f.endswith('.html'): continue
+        rel = os.path.relpath(f, DIST); doc = open(f, encoding='utf-8').read()
+        head = doc.split('</head>')[0]
+        noindex = 'content="noindex"' in head
+        title = re.search(r'<title>(.*?)</title>', head, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', head)
+        canon = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+        h1 = len(re.findall(r'<h1[ >]', doc))
+        if not title or not (10 <= len(html.unescape(title.group(1))) <= 62): bad.append(f'{rel}: title missing or not 10-62 characters')
+        if not desc or not (50 <= len(html.unescape(desc.group(1))) <= 160): bad.append(f'{rel}: description missing or not 50-160 characters')
+        if h1 != 1: bad.append(f'{rel}: {h1} h1 headings (want 1)')
+        levels = [int(x) for x in re.findall(r'<h([1-6])[ >]', doc.split('<main', 1)[-1].split('</main>')[0])]
+        if any(n - p > 1 for p, n in zip(levels, levels[1:])): bad.append(f'{rel}: heading levels skip ({levels})')
+        for tag in ('og:title', 'og:description', 'og:url', 'og:image', 'og:type'):
+            if f'property="{tag}"' not in head: bad.append(f'{rel}: missing {tag}')
+        for tag in ('twitter:card', 'twitter:title', 'twitter:image'):
+            if f'name="{tag}"' not in head: bad.append(f'{rel}: missing {tag}')
+        types = []
+        for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S):
+            try:
+                data = json.loads(blob)
+                types += [n.get('@type') for n in data.get('@graph', [data])]
+            except ValueError as e:
+                bad.append(f'{rel}: invalid JSON-LD ({e})')
+        if 'Organization' not in types: bad.append(f'{rel}: JSON-LD has no Organization')
+        if rel.startswith('research/') and rel.count('/') > 1 and not {'ScholarlyArticle', 'Dataset'} <= set(types):
+            bad.append(f'{rel}: study page lacks ScholarlyArticle and Dataset markup')
+        if '/methods/notes/' in '/' + rel and 'TechArticle' not in types: bad.append(f'{rel}: methods note lacks TechArticle markup')
+        if noindex: continue
+        url = b + '/' + rel[:-len('index.html')] if rel.endswith('index.html') else b + '/' + rel
+        indexable.add(url)
+        if not canon or canon.group(1) != url: bad.append(f'{rel}: canonical {canon.group(1) if canon else "missing"} != {url}')
+    for u in sorted(indexable - sitemap): bad.append(f'sitemap misses {u}')
+    for u in sorted(sitemap - indexable): bad.append(f'sitemap lists {u}, which is not an indexable page')
+    return bad
 
 def check():
     bad, files = [], []
@@ -312,6 +509,7 @@ def check():
             if not os.path.isfile(os.path.join(DIST, src.strip('/'))): bad.append(f'{os.path.relpath(f, DIST)} -> preview image {src} missing')
     leaks = [f for f in files if re.search(r'/home/|osuser|research@(?!(mail\.)?' + re.escape(S['domain']) + r')|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
+    bad += seo_check(files)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad
