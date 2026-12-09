@@ -4,6 +4,8 @@ Where The Economic Node's published work goes, in order of expected return for t
 
 "Agent" means an agent can do it end to end in this repository. "Founder" means it needs the founder's sign-in, email or click, because it creates an account or speaks for the institution outside the repository. In those cases the agent prepares everything and the founder's part takes minutes.
 
+**Founder decision, December 9, 2026: nothing by hand after setup.** A channel is used only if, once its one-time setup is done, it runs without the founder's hands. The founder's only recurring step is merging the distribution batch. Channels that would need a per-study upload, a hand-sent pitch or a hand-made post are not used (see "Not used: needs the founder's hands" below). Also declined that day: a Telegram channel and YouTube Shorts. Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy.
+
 ## Why this order
 
 The institution's goal is that researchers, journalists and AI systems find, cite and reuse the work (operating rules, section 10). The highest-return channels are the ones that **index the work permanently and bring readers for years without further effort**: scholarly indexes, DOIs, data search and curated resource lists. Social posts reach people for a day. They matter at launch, but they are not where most long-run readers come from.
@@ -16,8 +18,6 @@ The institution's goal is that researchers, journalists and AI systems find, cit
 | 2 | **Zenodo DOIs** | A permanent, citable DOI for each study version and its data. Zenodo also feeds OpenAIRE and Google Dataset Search. | Founder links GitHub to Zenodo once; then agent makes a GitHub release per study, which mints the DOI automatically | 5 minutes, once | Link now; DOI at publication |
 | 3 | **RePEc (IDEAS, EconPapers)** | The index economists actually search. We run our own archive: plain text files on our site listing our working paper series. | Agent builds the files in the site build; founder sends one registration email (agent drafts it) | 5 minutes, once | At #1 publication |
 | 4 | **Google Dataset Search** | Our published datasets appear in dataset search. Needs schema.org `Dataset` markup on study pages. | Agent | None | With the #1 page template |
-| 5 | **SSRN** | Working-paper repository read by finance and economics researchers and journalists. | Founder (account, upload); agent prepares the PDF, abstract and keywords | 10 minutes per study | At each publication |
-| 6 | **OSF Preprints / SocArXiv** | Free, open preprint server with DOIs, indexed by Scholar. | Founder (account, upload); agent prepares | 10 minutes per study | Optional; at each publication |
 
 ## Tier 2: the Bitcoin audience
 
@@ -26,7 +26,6 @@ The institution's goal is that researchers, journalists and AI systems find, cit
 | 7 | **Curated Bitcoin resource lists**, such as Jameson Lopp's Bitcoin Information & Resources (lopp.net, open to pull requests on GitHub), Bitcoin Resources (bitcoin-resources.com), and the "awesome Bitcoin" lists on GitHub | Long-lived links from pages Bitcoiners and developers actually use | Agent, end to end, under the standing decision below: entries ride in the weekly batch, and the Action opens the pull requests from the institution's bot account. The founder doesn't review them | 5 minutes once (bot account) | After #1 publishes; lists want published research, not a homepage |
 | 8 | **X** | The largest Bitcoin audience. Automated, about $15 a year. | Agent (pipeline) | Account setup once | Now |
 | 9 | **Nostr** | Bitcoin-native audience, free, no account to maintain: a key made once. | Agent (pipeline) | 5 minutes, once | Now |
-| 10 | **Newsletters and podcasts** that cover Bitcoin economics or research | Readers who trust the curator; one mention can outweigh months of posts | Agent builds a vetted target list and drafts each pitch, in the institution's name only (see "Outreach without a personal identity"). The founder sends them from the institution's address | 15 minutes per batch | After #1 publishes, only if the result is worth pitching |
 
 ## Tier 3: economists and journalists on social
 
@@ -34,12 +33,26 @@ The institution's goal is that researchers, journalists and AI systems find, cit
 |---|---|---|---|---|---|
 | 11 | **Bluesky** | Where many academic economists and journalists moved; links aren't penalised. Automated, free. | Agent (pipeline) | Account setup once | Now |
 
+## Not used: needs the founder's hands
+
+Founder decision, December 9, 2026. Each would need the founder's time per study or per post. They can come back only if the founder records otherwise.
+
+| Channel | Why it would need hands |
+|---|---|
+| **SSRN** | Upload through the founder's account for every study. |
+| **OSF Preprints / SocArXiv** | Same: a per-study upload. |
+| **Newsletter and podcast pitches** | Each pitch is sent from the institution's mailbox by a person. |
+| **Hacker News and Reddit, by hand** | Posting is manual only (automation is banned there and by our rules). |
+| **Telegram channel** | Declined. |
+| **YouTube Shorts** | Declined. API uploads also stay private until Google audits the app. |
+| **Bluesky starter packs and feed requests** | Asking curators is manual outreach. |
+
 ## Dropped, and why
 
 | Channel | Why not |
 |---|---|
 | **Mastodon** | Smallest reach for this audience: economists mostly went to Bluesky, Bitcoiners are on X and Nostr. The pipeline still supports it, so it can be switched on later with one token if that changes. |
-| **Reddit, Hacker News, Stack Exchange, Discord, Telegram groups (automated)** | Banned by our rules and by theirs; it costs credibility. The founder may share by hand. |
+| **Reddit, Hacker News, Stack Exchange, Discord, Telegram groups (automated)** | Banned by our rules and by theirs; it costs credibility. Sharing there by hand is also not done (founder decision, December 9, 2026). |
 | **Wikipedia** | Our rules forbid editing it. If others cite the work there, good. |
 | **Paid directories, listing fees, crypto press-release wires** | Paid placement and low credibility; at odds with an independent research institution. |
 | **Kaggle, Hugging Face, data.world** | Low return now: Zenodo plus Dataset Search covers data discovery. Reconsider once there are several datasets. |
@@ -75,7 +88,9 @@ The founder stays anonymous. All outreach is in the institution's name, which ma
 
 1. The study page template's `citation_*` and `Dataset` markup (items 1 and 4), as part of the #1 research-page template (#81).
 2. The RePEc archive files and the registration email draft (item 3), ready to switch on at publication.
-3. The target lists for items 7 and 10, with each list's submission rules, checked against the live pages.
+3. The target list for item 7, with each list's submission rules, checked against the live pages.
 4. The launch batch of posts (study thread, chart cards) for items 8, 9 and 11, drafted from the published page on publication day.
 
-The founder's only step before publication: link Zenodo to GitHub (RUNBOOK.md, "First-time setup", item 5).
+The outreach section above applies only if the founder later reverses the "nothing by hand" decision.
+
+Setup finished on December 9, 2026 (accounts, secrets, Zenodo link, Buttondown, Search Console, Bing). From here, the founder's only recurring step is merging each batch.
