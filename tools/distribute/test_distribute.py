@@ -329,3 +329,13 @@ class SubmitTests(unittest.TestCase):
 
     def test_repo_submissions_pass(self):
         self.assertEqual(self.s.main(['--check']), 0)
+
+
+class SubmitGateTests(unittest.TestCase):
+    def test_nothing_opened_below_eight_studies(self):
+        import submit
+        with tempfile.TemporaryDirectory() as st, \
+             mock.patch.object(submit.q, 'published_slugs', lambda: {'a', 'b'}), \
+             mock.patch.object(submit, 'open_pr', side_effect=AssertionError('must not open')), \
+             mock.patch.dict(os.environ, {'DISTRIBUTION_ENABLED': 'true', 'SUBMISSIONS_ENABLED': 'true'}, clear=True):
+            self.assertEqual(submit.main(['--state', st]), 0)
