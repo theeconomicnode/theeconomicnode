@@ -127,6 +127,7 @@ def main(argv):
     if not enabled:
         log('DISTRIBUTION_ENABLED is not "true": dry run only, nothing will be sent.')
     state = State(a.state)
+    P.STATE_DIR = a.state
     ok = True
 
     posts, errors = q.load_all()

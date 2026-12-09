@@ -11,7 +11,7 @@ Sources (all public counts; no personal data is stored, only totals):
   Bluesky   public AppView, app.bsky.feed.getPosts (no login)
   Mastodon  /api/v1/statuses/<id> on MASTODON_INSTANCE (no login)
   Nostr     reactions (kind 7), reposts (kind 6) and replies (kind 1) that tag our events, counted across relays
-  X         /2/tweets public_metrics (needs the X keys and X_ENABLED; X charges about $0.005 per post read)
+  X         /2/tweets public_metrics (needs the X secrets and X_ENABLED; X charges about $0.005 per post read)
 Visits to the site from each post are on the public GoatCounter dashboard (campaign = post id), not here.
 
 What the numbers may be used for is in PLAYBOOK.md section 13: presentation and timing, never topics or findings.
@@ -122,10 +122,9 @@ def nostr(recs):
 
 def x(recs):
     import requests
-    from requests_oauthlib import OAuth1
-    auth = OAuth1(P._env('X_API_KEY'), P._env('X_API_SECRET'), P._env('X_ACCESS_TOKEN'), P._env('X_ACCESS_TOKEN_SECRET'))
+    h = {'Authorization': f'Bearer {P.x_access_token()}'}
     for r in recs:
-        res = P._check(requests.get('https://api.x.com/2/tweets', auth=auth, timeout=30,
+        res = P._check(requests.get('https://api.x.com/2/tweets', headers=h, timeout=30,
                                     params={'ids': ','.join(r['ids'][:100]), 'tweet.fields': 'public_metrics'})).json()
         r['counts'] = _sum({'likes': m.get('like_count'), 'reposts': m.get('retweet_count'),
                             'replies': m.get('reply_count'), 'quotes': m.get('quote_count'),
@@ -173,6 +172,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--state', required=True)
     a = ap.parse_args(argv)
+    P.STATE_DIR = a.state
     recs = load_records(a.state)
     log(f'{len(recs)} sent record(s) in the last {WINDOW_DAYS} days')
     ok = True

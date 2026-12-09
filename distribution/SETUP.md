@@ -111,7 +111,71 @@ X has no free posting tier. Its API is pay-per-use: about $0.015 per post and ab
    - turn **balance alerts** on to your email;
    - leave **auto-recharge off** for now. X currently adds a one-time bonus for the first card and matches a first auto-recharge, but both expire after three months, so they aren't worth chasing.
    Card details stay with you; nothing about billing goes in GitHub or chat.
-4. Create an app named `The Economic Node publisher`. In its **User authentication settings** set **App permissions: Read and write**. Then under **Keys and tokens** generate (in this order) the **API Key and Secret** and the **Access Token and Secret**. The access token must be generated after the permission is set to Read and write, or it can't post. Copy all four into NordPass; they're shown once.
+4. Create an app named `The Economic Node publisher` (Apps → Create app) if you haven't already. Apps made since December 1, 2026 use OAuth 2.0 only, so ignore the Bearer Token and Consumer Key on the Keys & Tokens page; we don't use them.
+5. On the app's **Keys & Tokens** tab, next to **User authentication settings**, click **Set up** and fill in:
+   - **App permissions:** Read and write
+   - **Type of App:** Web App, Automated App or Bot
+   - **Callback URI / Redirect URL:** `http://127.0.0.1:8721/callback`
+   - **Website URL:** `https://theeconomicnode.com`
+   - Leave everything else empty, then **Save**.
+6. X now shows an **OAuth 2.0 Client ID** and **Client Secret**. Copy both into NordPass. The secret is shown only once; if you miss it, use **Regenerate**.
+7. Authorise the app on the account. On your PC, sign in to x.com as @theeconomicnode in your browser, then paste this whole block into a terminal. It asks for the Client ID and Client Secret (nothing shows while you paste), opens X's authorisation page, and asks you to paste back the address X sends you to. That page will say it can't connect, which is expected:
+
+```
+python3 -I - <<'EOF'
+import base64, getpass, hashlib, json, os, secrets, urllib.parse, urllib.request, webbrowser
+REDIRECT = 'http://127.0.0.1:8721/callback'
+print('Paste the OAuth 2.0 Client ID and Client Secret from the X developer console (nothing shows as you paste).')
+cid = getpass.getpass('Client ID: ').strip()
+csec = getpass.getpass('Client Secret: ').strip()
+verifier = secrets.token_urlsafe(64)
+challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b'=').decode()
+state = secrets.token_urlsafe(16)
+url = 'https://x.com/i/oauth2/authorize?' + urllib.parse.urlencode({
+    'response_type': 'code', 'client_id': cid, 'redirect_uri': REDIRECT, 'state': state,
+    'scope': 'tweet.read tweet.write users.read offline.access',
+    'code_challenge': challenge, 'code_challenge_method': 'S256'}, quote_via=urllib.parse.quote)
+print('\n1. A browser tab opens (or open this link yourself). Sign in as @theeconomicnode and click Authorize:\n\n' + url)
+webbrowser.open(url)
+print('\n2. The next page will say it cannot connect. That is expected.')
+back = input('   Copy the whole address from the browser bar and paste it here: ').strip()
+q = urllib.parse.parse_qs(urllib.parse.urlparse(back).query)
+if q.get('state', [''])[0] != state:
+    raise SystemExit('That address is not from this attempt (state does not match). Run the command again.')
+if 'code' not in q:
+    raise SystemExit('No authorisation code in that address: ' + back)
+req = urllib.request.Request('https://api.x.com/2/oauth2/token', method='POST', data=urllib.parse.urlencode({
+    'grant_type': 'authorization_code', 'code': q['code'][0], 'redirect_uri': REDIRECT,
+    'code_verifier': verifier}).encode(), headers={
+    'Content-Type': 'application/x-www-form-urlencoded',
+    'Authorization': 'Basic ' + base64.b64encode(f'{cid}:{csec}'.encode()).decode()})
+try:
+    tok = json.load(urllib.request.urlopen(req, timeout=30))
+except urllib.error.HTTPError as e:
+    raise SystemExit(f'X refused the exchange ({e.code}): {e.read().decode()[:300]}')
+if 'refresh_token' not in tok:
+    raise SystemExit('X returned no refresh token; check that offline.access was granted.')
+path = os.path.expanduser('~/x-theeconomicnode.txt')
+try:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+except FileExistsError:
+    raise SystemExit(f'{path} already exists. Delete it with: shred -u {path}  and run again.')
+with os.fdopen(fd, 'w') as f:
+    f.write(f'X_REFRESH_TOKEN={tok["refresh_token"]}\n')
+    f.write(f'X_TOKEN_KEY={base64.urlsafe_b64encode(os.urandom(32)).decode()}\n')
+print(f'\nDone. Two GitHub secrets saved to {path}, readable only by you.')
+EOF
+```
+
+8. Show the result, copy the two values into NordPass and GitHub (step 5), then delete the file:
+   ```
+   cat ~/x-theeconomicnode.txt
+   ```
+   ```
+   shred -u ~/x-theeconomicnode.txt
+   ```
+
+The same script is in the repository at `tools/distribute/x_auth.py`. X's refresh tokens are single-use: the publisher swaps it for a new one on each run and keeps the newest encrypted (with `X_TOKEN_KEY`) on the `distribution-log` branch. If X ever reports the refresh failed, run step 7 again and replace the `X_REFRESH_TOKEN` secret.
 
 ## 5. GitHub: store the keys (5 minutes)
 
@@ -124,7 +188,10 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
    |---|---|
    | `BLUESKY_APP_PASSWORD` | the Bluesky app password |
    | `NOSTR_NSEC` | the `nsec1...` value |
-   | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` | the four X values |
+   | `X_CLIENT_ID` | the OAuth 2.0 Client ID (step 4.6) |
+   | `X_CLIENT_SECRET` | the OAuth 2.0 Client Secret (step 4.6) |
+   | `X_REFRESH_TOKEN` | from `~/x-theeconomicnode.txt` (step 4.8) |
+   | `X_TOKEN_KEY` | from `~/x-theeconomicnode.txt` (step 4.8) |
 
 3. In the same environment, **Add environment variable** for these (not secret):
 

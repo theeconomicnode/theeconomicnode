@@ -225,7 +225,7 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(self.sent, [])
 
     def test_x_needs_switch(self):
-        x = {'X_API_KEY': 'a', 'X_API_SECRET': 'b', 'X_ACCESS_TOKEN': 'c', 'X_ACCESS_TOKEN_SECRET': 'd'}
+        x = {'X_CLIENT_ID': 'a', 'X_CLIENT_SECRET': 'b', 'X_REFRESH_TOKEN': 'c', 'X_TOKEN_KEY': 'd'}
         with mock.patch.dict(os.environ, x, clear=True):
             self.assertFalse(self.P.configured('x'))
         with mock.patch.dict(os.environ, {**x, 'X_ENABLED': 'true'}, clear=True):
@@ -339,3 +339,38 @@ class SubmitGateTests(unittest.TestCase):
              mock.patch.object(submit, 'open_pr', side_effect=AssertionError('must not open')), \
              mock.patch.dict(os.environ, {'DISTRIBUTION_ENABLED': 'true', 'SUBMISSIONS_ENABLED': 'true'}, clear=True):
             self.assertEqual(submit.main(['--state', st]), 0)
+
+
+class XTokenTests(unittest.TestCase):
+    def test_refresh_rotates_and_is_stored_encrypted(self):
+        try:
+            from cryptography.fernet import Fernet
+        except ImportError:
+            self.skipTest('cryptography not installed')
+        import platforms as P
+        key = Fernet.generate_key().decode()
+        seen = []
+
+        class Resp:
+            def __init__(self, ok, body): self.ok, self._b, self.status_code, self.text = ok, body, 200 if ok else 400, ''
+            def json(self): return self._b
+
+        def fake_post(url, timeout, auth, data):
+            seen.append(data['refresh_token'])
+            n = len(seen)
+            return Resp(True, {'access_token': f'acc{n}', 'refresh_token': f'ref{n}'})
+
+        with tempfile.TemporaryDirectory() as st, \
+             mock.patch.dict(os.environ, {'X_CLIENT_ID': 'id', 'X_CLIENT_SECRET': 's', 'X_REFRESH_TOKEN': 'start',
+                                          'X_TOKEN_KEY': key}, clear=True), \
+             mock.patch('requests.post', fake_post):
+            P.STATE_DIR, P._x_token = st, None
+            self.assertEqual(P.x_access_token(), 'acc1')
+            self.assertEqual(P.x_access_token(), 'acc1')          # cached within a run
+            raw = open(os.path.join(st, 'x', 'refresh.enc'), 'rb').read()
+            self.assertNotIn(b'ref1', raw)                          # encrypted at rest
+            self.assertEqual(Fernet(key.encode()).decrypt(raw), b'ref1')
+            P._x_token = None                                       # next run uses the stored token
+            self.assertEqual(P.x_access_token(), 'acc2')
+            self.assertEqual(seen, ['start', 'ref1'])
+            P.STATE_DIR, P._x_token = None, None
