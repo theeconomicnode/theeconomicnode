@@ -1,6 +1,6 @@
 # Distribution playbook
 
-How The Economic Node shares its work on Bluesky, Mastodon, Nostr and X. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026. It sits under the operating rules and `AGENTS.md`: where they differ, they win.
+How The Economic Node shares its work on Bluesky, Mastodon, Nostr and X. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (second edition: X on, metrics and optimisation added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
 
 ## 1. What distribution is for
 
@@ -91,16 +91,16 @@ Threads: at most 6 parts (the check errors above 8). Each part should make sense
 | | Bluesky | Mastodon | Nostr | X |
 |---|---|---|---|---|
 | Length per part | 300 characters | 500 (links count 23) | Keep under 600; check allows 2,000 | 280 weighted (links count 23) |
-| Links | Made clickable automatically | Normal | Normal | **Each post with a link costs about $0.20 instead of $0.015.** Put the one link in the last part only, or leave it out. |
+| Links | Made clickable automatically | Normal | Normal | **Each post with a link costs about $0.20 instead of $0.015.** One link per thread, in the last part; X also shows linked posts to fewer people. |
 | Images | Up to 4, under 950 KB each, alt text required | Up to 4, alt text required | Linked from the site: each image needs the same file published on theeconomicnode.com (`url`) | Not sent for now (text only) |
 | Threads | Replies to the first post | Replies, public | Replies (NIP-10) | Replies |
-| Notes | Use the custom-domain handle once set | One hashtag at most | Profile is published from `distribution/profile.toml` | Off until the founder decides to pay; see SETUP.md |
+| Notes | Use the custom-domain handle once set | One hashtag at most | Profile is published from `distribution/profile.toml` | On (founder approved paying, Dec 9, 2026). One link per thread, last part only |
 
 Use a per-platform variant (`[[variants.x.parts]]`) when a platform needs different text, typically shorter for X or without the link. The message must stay the same.
 
 ## 9. Charts and alt text
 
-- **Charts** come only from a published study's own figures or its published data, unchanged in substance. Use the chart-card template (from the social preview work) once it exists: 1600×900 or 1200×1200 PNG, under 950 KB, with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0".
+- **Charts** come only from a published study's own figures or its published data, unchanged in substance. Make them with `tools/cards/card.py` (1200×675 PNG, under 950 KB; see `tools/cards/README.md`), with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0".
 - No chart that the study doesn't contain; no cropped axes that exaggerate; no dual axes; no colour as the only carrier of meaning.
 - **Alt text** is required on every image (the check needs at least 40 characters, at most 1,000). Write it for someone who will never see the chart:
   1. What it is: chart type and subject, for example "Line chart of <measure>, <first year> to <last year>."
@@ -110,14 +110,17 @@ Use a per-platform variant (`[[variants.x.parts]]`) when a platform needs differ
   Don't start with "Image of"; don't repeat the post text word for word.
 - On Nostr the chart is linked from the site, so publish the image on the site before the post goes out.
 
-## 10. Scheduling
+## 10. Scheduling and cadence
 
-- No minimum frequency. Post when there is published work to share; silence is fine.
-- Default time: 15:00 UTC on a weekday (morning in the Americas, afternoon in Europe). At most one thread per day per platform.
-- A study launch: the study thread on publication day; at most two chart cards in the following week; nothing further unless there is a correction or a genuinely new angle from the published study.
+- No minimum frequency for research posts. Post when there is published work to share; silence is better than filler.
+- **Weekly rhythm.** One batch pull request a week, opened by Thursday for the following Monday to Sunday, so the founder approves once a week. A batch holds whatever is ready: a study thread, chart cards, The Week on Chain, corrections.
+- **Default times (UTC), weekdays:** Bluesky and Mastodon 14:00 to 16:00; X 13:00 to 15:00; Nostr 15:00 to 17:00. These cover morning in the Americas and afternoon in Europe. Vary within the window rather than posting on the minute, and let the metrics (section 13) move the windows once there is enough data.
+- **At most one thread per day per platform**, and at most four posts a week per platform outside a study launch.
+- **Study launch:** the study thread on publication day; two or three chart cards over the next two weeks, each one chart and one sentence; a "how we checked it" single post pointing to the reviews, once they are published with the study.
+- **Evergreen re-shares.** A published study may be re-shared as a new chart card or single post, at most once a month per study and only with a reason: a new version, a related study published, or a chart not shared before. Never re-post the same text. Re-shares go through the same approval.
+- **The Week on Chain:** one post a week, same day and hour each week (default Monday 15:00 UTC), so readers learn when to expect it.
 - Posts expire 72 hours after their scheduled time by default, so a platform switched on late is not flooded with old posts. Only test posts may never expire.
 - Scheduled times are in UTC in the post file (`scheduled = 2027-01-14T15:00:00Z`).
-
 ## 11. Replies and challenges
 
 The accounts don't argue. When someone challenges a result, the right answer is the challenge page (theeconomicnode.com/challenge/), which leads to a public, recorded response. Replies are by the founder, by hand, until a recorded decision says otherwise. Agents may draft suggested replies in a pull request or a chat; they are never sent automatically.
@@ -127,12 +130,51 @@ The accounts don't argue. When someone challenges a result, the right answer is 
 1. Read START HERE, the operating rules, this playbook and `distribution/queue/README.md`.
 2. Confirm the source is published: `studies.json` has `published: true` and the page is live.
 3. Draft the batch in `distribution/queue/<id>/post.toml` (one folder per post; id like `2027-01-study-1-thread`), with images in the same folder.
-4. Fill in the claim table from the published page.
+4. Fill in the claim table from the published page, and the presentation labels (section 13). If the batch runs an experiment, say so in the pull request.
 5. Run `python3 tools/distribute/check.py --preview` until it passes. Read every warning and either fix the text or explain it in the pull request.
 6. Open one pull request per batch titled "Distribution: <what>", with the claim table, the preview output, the schedule and, if X is on, the cost estimate.
 7. Never merge. Never push posts straight to main (the publisher refuses them anyway).
 8. After the posts go out, the sent records on the `distribution-log` branch show the links. If a record says `failed` or `partial`, report it to the founder; don't re-queue by hand.
 
-## 13. Measuring
+## 13. Measuring and optimising
 
-Record, per batch, which posts went out and their links (the `distribution-log` branch does this). Later, when there is enough to measure, track what matters to the institution: visits to study pages, downloads of data and code, citations and reuse. Follower counts and likes are not goals.
+The aim is for more of the right people to read, use and cite the research. Optimisation may change **how and when** we say something. It never changes **what** we research, conclude or claim (operating rules, sections 5 and 8).
+
+**What we measure, in order of importance**
+1. Visits to study pages from each post: the public GoatCounter dashboard, Campaigns (each link carries `?ref=<platform>&campaign=<post id>` when `LINK_TAGGING` is on).
+2. Downloads of data and code, citations and reuse (tracked in the monthly review).
+3. Interactions on each platform (likes, reposts, replies, quotes; X impressions): the weekly metrics run, `metrics/REPORT.md` on the `distribution-log` branch and the run's summary page.
+
+Follower counts and likes are not goals; they are a weak signal of reach.
+
+**Labels.** Each post may carry labels describing its presentation, which the weekly report groups by:
+
+```toml
+[labels]
+format = "thread"          # thread | single | chart-card | week-on-chain | correction | re-share
+hook = "question"          # how part 1 opens: question | number | finding | method
+visual = "chart"           # chart | none
+link_position = "last"     # first | last | none
+experiment = "hook-2027q1" # optional: a named test (needs arm)
+arm = "A"
+```
+
+The report also groups by hour and weekday automatically.
+
+**Experiments.** Within one approved batch, two presentations of the same published material can be compared, for example a question opener against a number opener on two chart cards from the same study.
+- Both arms are drafted, checked and approved together. They make the same claims, at the same strength, from the same source. Only presentation differs: opener, order, chart or no chart, link position, time.
+- Never test claim strength, emotional framing or anything the playbook forbids. A version that is less accurate never "wins".
+- Name the experiment and say what you'll compare in the pull request. Conclude only once each arm has at least 8 posts on a platform. Below that, the report marks the group "too few" and the difference is noise.
+- Write the result as a one-line change to this playbook (for example "open chart cards with the number") in a later pull request, so the founder approves the change.
+
+**What results may change:** posting times, cadence within the limits above, formats, openers, chart use, link position, which platforms get which formats. **What results may not change:** topics, which studies get distributed, findings, claim wording, or the order of research. Engagement can break ties between ready posts, nothing more.
+
+**Monthly.** The monthly portfolio review includes a short distribution summary: visits to study pages by platform, the best and worst three posts by visits, the state of any experiment, and any proposed playbook change.
+
+## 14. Discoverability beyond the feeds
+
+- **Atom feed:** `https://theeconomicnode.com/feed.xml` lists each published study and correction. Feed readers, aggregators and, later, a newsletter can all use it.
+- **Newsletter:** not yet. When there are two or more published studies, the founder can decide on an RSS-to-email service fed by `feed.xml`, so it needs no extra work per issue.
+- **Verification:** footer links with `rel="me"` (Mastodon verification), the Bluesky handle `@theeconomicnode.com`, and `theeconomicnode.com` as a verified Nostr name. They are set in `site.json` once the accounts exist.
+- **One-time profile work (founder, by hand):** pin the latest study thread on each platform; keep the bios identical; once there is a published study, ask to be added to relevant Bluesky starter packs and feeds about economics or Bitcoin research. That counts as outreach, not automation, so it stays manual.
+- **Search and link previews** are handled by the site (preview cards, sitemap, `llms.txt`); see RUNBOOK.md, "Search engines".

@@ -48,6 +48,7 @@ jobs:
         env:
           DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
           DISTRIBUTION_APPROVERS: ${{ vars.DISTRIBUTION_APPROVERS }}
+          LINK_TAGGING: ${{ vars.LINK_TAGGING }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           GITHUB_TOKEN: ${{ github.token }}
           BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}

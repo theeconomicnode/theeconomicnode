@@ -2,7 +2,7 @@
 
 For the founder. About 30 minutes in total. Passwords, app passwords, tokens and the Nostr key go into NordPass and into GitHub's encrypted settings, **never into a chat, an issue, a commit or a file in this repository.**
 
-Nothing posts until step 6 is done, and even then only posts merged through a pull request by an approver are sent.
+Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verification, and can come later, and even then only posts merged through a pull request by an approver are sent.
 
 ## 1. Bluesky (5 minutes)
 
@@ -81,7 +81,7 @@ print(f'Secret key saved to {path}, readable only by you.')
 EOF
 ```
 
-It prints `Done. Public key (safe to share): npub1...`. The npub is public; you can send it to me in chat, and I'll add it to the site for verification (NIP-05). Then:
+It prints `Done. Public key (safe to share): npub1...`. The npub is public; send it to me in chat (step 8). Then:
 
 1. Show the file:
    ```
@@ -95,12 +95,18 @@ It prints `Done. Public key (safe to share): npub1...`. The npub is public; you 
 
 The same script is in the repository at `tools/distribute/nostr_keygen.py` if you want to read it first. The Nostr profile (name, description, website) is published by the Action from `distribution/profile.toml`; you don't need a Nostr app.
 
-## 4. X (reserve the handle now; posting is a payment decision)
+## 4. X (10 minutes; approved December 9, 2026, at about $15 a year)
 
-1. Go to https://x.com/i/flow/signup. Name `The Economic Node`, handle `theeconomicnode`, NordPass password. **Settings → Security and account access → Security → Two-factor authentication**: authentication app.
-2. Profile: bio and website as for Bluesky.
-3. **Stop here unless you decide to pay for posting.** X has no free posting tier: its API is pay-per-use, about $0.015 per post and about $0.20 per post containing a link (checked December 2026). A five-part thread with one link is about $0.26; a year of weekly threads is roughly $15. You buy prepaid credits with a card and can set a spending cap. That is your decision; the pipeline keeps X off until you set `X_ENABLED`.
-4. If you decide yes: sign in at https://console.x.com with the X account, accept the developer terms, buy a small amount of credit and set a spending cap. Create an app named `The Economic Node publisher`. In its **User authentication settings** set **App permissions: Read and write**. Then under **Keys and tokens** generate (in this order) the **API Key and Secret** and the **Access Token and Secret** (the access token must be generated after the permission is set to Read and write). Copy all four into NordPass.
+X has no free posting tier. Its API is pay-per-use: about $0.015 per post and about $0.20 per post containing a link (checked December 2026). The playbook keeps links on X to one per thread, in the last part, so a weekly thread costs about $0.26 and a year roughly $15. The weekly metrics run reads X's public counts at about $0.005 per post.
+
+1. Go to https://x.com/i/flow/signup. Name `The Economic Node`, handle `theeconomicnode`, NordPass password. **Settings → Security and account access → Security → Two-factor authentication**: authentication app. Profile bio and website as for Bluesky.
+2. Sign in at https://console.x.com with the X account and accept the developer terms (pay-per-use needs no application review).
+3. **Billing.** In the console's billing or credits page, add your card and buy the smallest credit amount offered ($10 to $20 lasts most of a year). Then:
+   - set a **spending cap** (for example $5 a month), so a mistake can never cost more;
+   - turn **balance alerts** on to your email;
+   - leave **auto-recharge off** for now. X currently adds a one-time bonus for the first card and matches a first auto-recharge, but both expire after three months, so they aren't worth chasing.
+   Card details stay with you; nothing about billing goes in GitHub or chat.
+4. Create an app named `The Economic Node publisher`. In its **User authentication settings** set **App permissions: Read and write**. Then under **Keys and tokens** generate (in this order) the **API Key and Secret** and the **Access Token and Secret**. The access token must be generated after the permission is set to Read and write, or it can't post. Copy all four into NordPass; they're shown once.
 
 ## 5. GitHub: store the keys (5 minutes)
 
@@ -114,7 +120,7 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
    | `BLUESKY_APP_PASSWORD` | the Bluesky app password |
    | `MASTODON_ACCESS_TOKEN` | the Mastodon access token |
    | `NOSTR_NSEC` | the `nsec1...` value |
-   | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` | only if you decided to pay for X |
+   | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` | the four X values |
 
 3. In the same environment, **Add environment variable** for these (not secret):
 
@@ -123,7 +129,8 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
    | `DISTRIBUTION_APPROVERS` | your GitHub username (whoever merges is checked against this) |
    | `BLUESKY_HANDLE` | `theeconomicnode.bsky.social` (or `theeconomicnode.com` after step 1.6) |
    | `MASTODON_INSTANCE` | `https://mastodon.social` |
-   | `X_ENABLED` | `true` only if you decided to pay for X; otherwise leave it out |
+   | `X_ENABLED` | `true` once X billing is set up (the X switch, separate because X charges per post) |
+   | `LINK_TAGGING` | `true` once GoatCounter is set up (step 7); adds `?ref=<platform>&campaign=<post>` to links to our site |
 
    A platform with no secret is simply skipped, so you can add them one at a time.
 
@@ -137,6 +144,18 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
 
 **To stop all posting at any time**, set `DISTRIBUTION_ENABLED` to `false` (or delete it). Nothing is sent while it is off. To revoke a platform, delete its app password or token on the platform itself.
 
+## 7. GoatCounter: public visit counts (2 minutes; chosen December 9, 2026)
+
+GoatCounter counts visits without cookies or personal data. We make the counts public, which fits an open institution, and they show which platform and which post brought readers to each study.
+
+1. Go to https://www.goatcounter.com/signup. Code: `theeconomicnode` (your dashboard becomes theeconomicnode.goatcounter.com). Site domain: `theeconomicnode.com`. Your email and a NordPass password.
+2. In the dashboard, open **Settings** and turn on the option that makes the dashboard publicly viewable, then **Save**.
+3. Tell me in chat the code you chose (it's public). I'll set `goatcounter` in `site.json`, which adds the counting script and a sentence to the privacy section of the Independence page. Then set `LINK_TAGGING` to `true` (step 5).
+
+## 8. Tell me the public account names
+
+Send me in chat (all public): the Bluesky handle, the Mastodon profile URL, the X handle and the Nostr `npub1...`. I'll put them in `site.json`, which adds "Follow our published research" links to every page's footer, verifies the Mastodon website link (`rel="me"`) and makes `theeconomicnode.com` a verified Nostr name (NIP-05).
+
 ## What happens afterwards
 
-A distribution agent drafts each batch as a pull request (PLAYBOOK.md, section 12). You read it, check the claim table, and merge; merging is the approval. Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
+A distribution agent drafts each batch as a pull request (PLAYBOOK.md, section 12). Every Monday a metrics run writes a report of public engagement counts (on the run's summary page and `metrics/REPORT.md` on the `distribution-log` branch). You read it, check the claim table, and merge; merging is the approval. Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.

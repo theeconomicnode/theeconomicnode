@@ -13,6 +13,8 @@ PLATFORMS = ('bluesky', 'mastodon', 'nostr', 'x')
 KINDS = ('test', 'study', 'note', 'statistics', 'correction', 'announcement')
 MAX_IMAGE_BYTES = 950_000          # Bluesky's documented limit is 1,000,000 bytes; keep a margin
 MAX_IMAGES = 4
+# Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
+LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm'}
 MAX_PARTS = 8                      # the playbook asks for 6 or fewer; more is an error
 URL_RE = re.compile(r'https?://[^\s<>"\')\]]+[^\s<>"\')\].,;:!?]')
 
@@ -53,6 +55,7 @@ class Post:
         self.platforms = list(data.get('platforms', []))
         self.source = data.get('source')
         self.expires_after_hours = data.get('expires_after_hours', 72)
+        self.labels = dict(data.get('labels', {}))
 
     def parts(self, platform):
         """The parts (thread posts) for one platform: its variant if there is one, else the default parts."""
@@ -183,9 +186,14 @@ def check_post(post, published=None):
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
-                        'allow_hex', 'claims'}
+                        'allow_hex', 'claims', 'labels'}
     if unknown:
         E.append(f'unknown fields: {", ".join(sorted(unknown))}')
+    labels = d.get('labels', {})
+    if not isinstance(labels, dict) or set(labels) - LABEL_KEYS or not all(isinstance(v, str) for v in labels.values()):
+        E.append(f'labels must be a table of text values with keys from {", ".join(sorted(LABEL_KEYS))}')
+    elif ('experiment' in labels) != ('arm' in labels):
+        E.append('an experiment label needs an arm label (and an arm needs an experiment)')
     for v in d.get('variants', {}):
         if v not in PLATFORMS:
             E.append(f'variant for unknown platform "{v}"')
