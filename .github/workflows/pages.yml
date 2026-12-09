@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: 'Submit every page to IndexNow, not only changed ones'
+        type: boolean
+        default: false
 permissions:
   contents: read
   pages: write
@@ -25,6 +30,8 @@ jobs:
       - id: changed
         name: List pages that differ from the live site (for IndexNow)
         run: echo "urls=$(python3 tools/indexnow.py changed)" >> "$GITHUB_OUTPUT"
+        env:
+          INDEXNOW_ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.indexnow_all }}
         continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with:
