@@ -1,0 +1,47 @@
+<!--{"title":"Why we timestamp our tests before looking at the results","description":"Why each study's tests are written down and timestamped on Bitcoin before the confirming data is examined, what that proves, what it doesn't, and what we have and haven't yet demonstrated.","path":"/methods/notes/why-we-timestamp-protocols/","nav":"methods","kind":"methods-note","date":"2026-12-09"}-->
+<h1>Why we timestamp our tests before looking at the results</h1>
+<p class="lede">A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.</p>
+
+<h2>The problem: deciding after you've seen the answer</h2>
+<p>The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a "finding".</p>
+<p>The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades, and psychology adopted pre-registration widely after many published results failed to replicate. We apply the same idea to Bitcoin data.</p>
+
+<h2>What we write down in advance</h2>
+<p>Each study has a confirmation protocol. It fixes:</p>
+<ul>
+<li>the question and the hypotheses, including the competing explanations;</li>
+<li>the exact data: block range, what counts as an observation, and what is excluded;</li>
+<li>the tests, thresholds and the correction for running several tests at once;</li>
+<li>what result would count as confirmed, narrower, null or inconclusive.</li>
+</ul>
+<p>Early exploration happens on separate data, and anything seen there is treated as a candidate observation, not a finding. The confirming data is used once, under the written protocol.</p>
+
+<h2>How the timestamp works</h2>
+<p>We use <a href="https://opentimestamps.org/">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.</p>
+<ol class="steps">
+<li><b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.</li>
+<li><b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.</li>
+<li><b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.</li>
+<li><b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.</li>
+</ol>
+<p>Checking a proof takes two commands with the OpenTimestamps client:</p>
+<pre><code>sha256sum protocol.md
+ots verify protocol.md.ots</code></pre>
+<p>The first prints the fingerprint; the second confirms which Bitcoin block attests to it.</p>
+
+<h2>What a timestamp proves, and what it doesn't</h2>
+<p>It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.</p>
+<p>It does not prove three things, and we don't claim it does:</p>
+<ul>
+<li><b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.</li>
+<li><b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href="/research/">research register</a>, and to release each study's protocol with the study.</li>
+<li><b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.</li>
+</ul>
+
+<h2>Changes after freezing</h2>
+<p>Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.</p>
+
+<h2>What we have done so far, and what we haven't</h2>
+<p><b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.</p>
+<p><b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.</p>
+<p>Until then, this note describes a procedure we follow, not one that others have verified. See <a href="/methods/">how our methods work</a> for the full path every study takes.</p>

@@ -20,8 +20,8 @@ SITE = json.load(open(os.path.join(HERE, '..', '..', 'site.json')))
 # (orange/blue adjacent-pair CVD dE 26.6); orange is below 3:1 on white, so every line carries a direct end label.
 INK, INK2, INK3, LINE, SOFT, BTC_BRAND = '#191919', '#5f5f5f', '#757575', '#e3e1dc', '#f6f5f2', '#f7931a'
 SERIES = ['#f47230', '#257de0', '#2a9d6f', '#8a5cc2']   # fixed order, never cycled; at most four series
-SERIF = "'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Liberation Serif','DejaVu Serif',serif"
-SANS = "system-ui,-apple-system,'Segoe UI',Roboto,Arial,'Liberation Sans','DejaVu Sans',sans-serif"
+SERIF = "'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Liberation Serif','DejaVu Serif',serif"
+SANS = "Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,'Liberation Sans','DejaVu Sans',sans-serif"
 
 # What a card may say it is. Labels follow the operating rules: research, research notes and distribution stay distinct.
 KINDS = {
@@ -42,8 +42,14 @@ def wordmark(size):
     return (f'<span style="font:700 {size}px/1 {SERIF};color:#4d4d4d;letter-spacing:-0.01em">'
             f'The Economic <span style="color:{BTC_BRAND}">Node</span></span>')
 
+# The site's self-hosted fonts (static/fonts), so cards use the same type as the website on any machine.
+FONTS = os.path.abspath(os.path.join(HERE, '..', '..', 'static', 'fonts'))
+FONT_FACES = (f"@font-face{{font-family:'Source Serif 4';font-weight:200 900;src:url('file://{FONTS}/source-serif-4-latin-wght-normal.woff2')}}"
+              f"@font-face{{font-family:Inter;font-weight:100 900;src:url('file://{FONTS}/inter-latin-wght-normal.woff2')}}")
+
 def shell(w, h, body):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+{FONT_FACES}
 html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:#fff;color:{INK};font-family:{SANS}}}
 *{{box-sizing:border-box}}
 </style></head><body>{body}</body></html>'''
@@ -214,7 +220,7 @@ def render(doc, size, out):
     if not chrome: sys.exit('No Chrome or Chromium found. Install one, set CHROME=/path/to/chrome, or write .html instead.')
     with tempfile.TemporaryDirectory() as d:
         src = os.path.join(d, 'card.html'); open(src, 'w', encoding='utf-8').write(doc)
-        subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+        subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=3000',
                         f'--window-size={size[0]},{size[1]}', f'--screenshot={os.path.abspath(out)}', 'file://' + src],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if not os.path.exists(out): sys.exit('Rendering failed: no PNG written.')
