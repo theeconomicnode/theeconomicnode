@@ -98,6 +98,19 @@ class CheckTests(unittest.TestCase):
         E, _ = self.check(pid='b', kind='study', text='x', extra=claims, published={'does-anyone-price-in-bitcoin'})
         self.assertEqual(E, [])
 
+    def test_article_checks(self):
+        src = 'https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/'
+        base = f'source = "{src}"\n[[claims]]\nclaim = "c"\nsupport = "s"\n[article]\ntitle = "T"\nsummary = "S"\n'
+        pub = {'does-anyone-price-in-bitcoin'}
+        E, _ = self.check(pid='a', kind='study', text='x', extra=base + f'body = "Read it at {src}"\n', published=pub)
+        self.assertEqual(E, [])
+        E, _ = self.check(pid='b', kind='study', text='x', extra=base + 'body = "no link"\n', published=pub)
+        self.assertTrue(any('must link' in e for e in E))
+        E, _ = self.check(pid='c', kind='study', text='x', extra=base + f'body = "A guaranteed result. {src}"\n', published=pub)
+        self.assertTrue(any('guarantee' in e for e in E))
+        E, _ = self.check(pid='d', kind='announcement', text='x', extra='[article]\ntitle = "T"\nsummary = "S"\nbody = "b"\n')
+        self.assertTrue(any('only for study' in e for e in E))
+
     def test_only_tests_never_expire(self):
         E, _ = self.check(extra='expires_after_hours = 0')
         self.assertTrue(any('never expire' in e for e in E))
@@ -151,6 +164,30 @@ class NostrTests(unittest.TestCase):
         import hashlib
         self.assertEqual(ev['id'], hashlib.sha256(ser.encode()).hexdigest())
         self.assertTrue(PublicKeyXOnly(bytes.fromhex(pub)).verify(bytes.fromhex(ev['sig']), bytes.fromhex(ev['id'])))
+
+    def test_article_sent_before_thread_and_never_resent(self):
+        try:
+            import coincurve  # noqa: F401
+        except ImportError:
+            self.skipTest('coincurve not installed')
+        import platforms as P
+        src = 'https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/'
+        post = q.Post('/tmp/x/post.toml', {'id': 'p', 'source': src, 'article': {'title': 'T', 'summary': 'S', 'body': src}})
+        sent = []
+        def fake_send(ev):
+            sent.append(ev)
+            if ev['kind'] == 1 and len(sent) == 4:
+                raise RuntimeError('relay down')
+            return ['wss://r']
+        nsec = P.bech32_encode('nsec', bytes(range(1, 33)))
+        with mock.patch.dict(os.environ, {'NOSTR_NSEC': nsec, 'LINK_TAGGING': ''}), mock.patch.object(P, 'nostr_send', fake_send):
+            out = P.nostr(post, [{'text': 'one'}])
+            self.assertEqual([e['kind'] for e in sent], [30023, 1])
+            self.assertTrue(out[0]['id'].startswith('naddr1') and 'nostr:naddr1' in sent[1]['content'])
+            self.assertIn(['d', 'research-does-anyone-price-in-bitcoin'], sent[0]['tags'])
+            with self.assertRaises(P.Partial) as cm:
+                P.nostr(post, [{'text': 'one'}])
+            self.assertEqual(len(cm.exception.sent), 1)
 
     def test_known_npub(self):
         import platforms as P
@@ -247,8 +284,6 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(rec['status'], 'partial')
 
 
-if __name__ == '__main__':
-    unittest.main()
 
 
 class MetricsTests(unittest.TestCase):
@@ -374,3 +409,7 @@ class XTokenTests(unittest.TestCase):
             self.assertEqual(P.x_access_token(), 'acc2')
             self.assertEqual(seen, ['start', 'ref1'])
             P.STATE_DIR, P._x_token = None, None
+
+
+if __name__ == '__main__':
+    unittest.main()

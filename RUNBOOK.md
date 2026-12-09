@@ -31,7 +31,7 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 4. In `studies.json`, set `published: true` and fill version, date, finding type and summary.
 5. `python3 build.py --check` passes.
 6. Claude opens a pull request; the founder approves it. Approval publishes.
-7. Mint the Zenodo DOI for the release and add it to `study.json` and the page.
+7. Mint the Zenodo DOI for the release and add it to `study.json` and the page. Zenodo takes the record's creator ("The Economic Node", never a person), licence and keywords from `.zenodo.json`. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
 
 ## Correct a published study
 
