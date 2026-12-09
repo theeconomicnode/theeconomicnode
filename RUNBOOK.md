@@ -18,6 +18,8 @@ Institutional assets (brand, domain, code, methods, archive) belong to The Econo
 
 ## Build the site
 
+Type: Source Serif 4 (headings) and Inter (body), self-hosted in `static/fonts/` (SIL Open Font License); no third-party font service. `tools/cards/card.py` uses the same files, so social cards match the site.
+
 ```
 python3 build.py --check
 ```
@@ -42,7 +44,7 @@ Never edit a published finding in place. Publish a new version with a dated note
 1. GitHub account reinstated → create the repository → Claude pushes the site.
 2. GitHub Pages: deploy from the `dist/` output (a GitHub Action builds it on each merge).
 3. Namecheap DNS for theeconomicnode.com: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; CNAME `www` → `<github-username>.github.io`. Then tick "Enforce HTTPS" in the repository's Pages settings.
-4. Email forwarding on the domain → set `contact_email` in `site.json`.
+4. ~~Email forwarding on the domain → set `contact_email` in `site.json`.~~ Done Dec 9, 2026: research@theeconomicnode.com, shown on /contact/ and the challenge page.
 5. Zenodo linked to the repository.
 6. ~~Founder confirms the licence and the AI-assistance statement on About.~~ Done Dec 9, 2026: CC BY 4.0 text and charts, MIT code, CC0 datasets (`LICENSING.md`).
 7. Search Console and Bing Webmaster: verify the domain and submit `sitemap.xml` once (steps below).
