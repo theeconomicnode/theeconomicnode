@@ -23,7 +23,7 @@ There are three kinds of output, and a post never blurs them:
 
 Under the governance freeze, every post needs this approval, including automated statistics updates. Letting "The Week on Chain" post without approval would be a recorded founder decision after several clean runs, not a default.
 
-Never automated: replies, likes, reposts, follows, direct messages, or any posting on forums (Reddit, Hacker News, Stack Exchange, Discord, Telegram groups and the like). Forums ban accounts for it and it would cost credibility. The founder may share there by hand.
+Never automated: replies, likes, reposts, follows, direct messages, or any posting on forums (Reddit, Hacker News, Stack Exchange, Discord, Telegram groups and the like). Forums ban accounts for it and it would cost credibility. Sharing by hand is also not done: the founder decided on December 9, 2026 that nothing needs their hands after setup, so merging the batch is their only recurring step (`CHANNELS.md`).
 
 ## 3. What a post may claim
 
@@ -182,7 +182,7 @@ The report also groups by hour and weekday automatically.
 ## 14. Discoverability beyond the feeds
 
 - **Atom feed:** `https://theeconomicnode.com/feed.xml` lists each published study and correction. Feed readers, aggregators and, later, a newsletter can all use it.
-- **Newsletter:** not yet. When there are two or more published studies, the founder can decide on an RSS-to-email service fed by `feed.xml`, so it needs no extra work per issue.
+- **Newsletter:** Buttondown, with the signup form on `/subscribe/`. Sent from mail.theeconomicnode.com.
 - **Verification:** footer links with `rel="me"` (Mastodon verification), the Bluesky handle `@theeconomicnode.com`, and `theeconomicnode.com` as a verified Nostr name. They are set in `site.json` once the accounts exist.
-- **One-time profile work (founder, by hand):** pin the latest study thread on each platform; keep the bios identical; once there is a published study, ask to be added to relevant Bluesky starter packs and feeds about economics or Bitcoin research. That counts as outreach, not automation, so it stays manual.
-- **Search and link previews** are handled by the site (preview cards, sitemap, `llms.txt`); see RUNBOOK.md, "Search engines".
+- **Profiles:** set once at setup, with identical bios. No recurring hand work such as pinning threads or asking for starter packs (founder decision, December 9, 2026).
+- **Search and link previews** are handled by the site (preview cards, sitemap, `llms.txt`). Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy; see RUNBOOK.md, "Search engines".
