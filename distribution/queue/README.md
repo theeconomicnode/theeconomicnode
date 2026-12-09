@@ -8,9 +8,9 @@ A post is sent when it has been merged to `main` through a pull request by an ap
 
 ```toml
 id = "2027-01-study-1-thread"        # must equal the folder name
-kind = "study"                        # study | note | statistics | correction | announcement | test
+kind = "study"                        # study | note | statistics | correction | announcement | test | video
 scheduled = 2027-01-14T15:00:00Z      # UTC; sent at the first run after this (runs every 30 minutes)
-platforms = ["bluesky", "mastodon", "nostr", "x"]
+platforms = ["bluesky", "nostr", "x"]   # also: mastodon (off), email (sends [article]), youtube (video posts only)
 source = "https://theeconomicnode.com/research/<slug>/"   # required except for announcements and tests
 expires_after_hours = 72              # optional; default 72; 0 (never) is allowed only for tests
 allow_hex = []                        # optional; 64-character hashes the post is meant to show (e.g. a protocol hash)
@@ -43,6 +43,17 @@ body = """<Markdown copy of the published page, ending with a link to it>"""
 image = "https://theeconomicnode.com/research/<slug>/card.png"   # optional
 # slug = "..."                        # optional; defaults to the page path, so a corrected copy replaces the old one
 ```
+
+A video post (`kind = "video"`, platforms drawn from bluesky, x and youtube) adds:
+
+```toml
+[video]
+file = "video.mp4"                    # made by tools/distribute/video.py, in this folder
+title = "<the study's title>"         # YouTube title, at most 100 characters
+alt = "<what the video shows, for someone who can't see it>"
+```
+
+It is attached to part 1 on Bluesky and X; YouTube takes part 1 (or its `youtube` variant) as the description. Video posts wait while `VIDEO_ENABLED` is not true. With `email` in platforms, the `[article]` title and body go to newsletter subscribers through Buttondown (study, note and correction posts only).
 
 An `[article]` goes out on Nostr just before the thread, and the thread's first post links to it. Long-form readers (Habla, Yakihonne, Primal and others) show it as an article. The body is copied from the published page, with no new claims, and must link back to that page.
 
