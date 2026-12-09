@@ -308,7 +308,7 @@ The X authorisation from step 4 didn't include permission to upload media. Run s
 
 ### 12c. YouTube (20 minutes, plus Google's audit)
 
-1. Create the channel: sign in to YouTube with a Google account kept for the institution, then **Create a channel** named `The Economic Node`. Use `static/brand/avatar.png` and `banner-x-nostr.png`, and the same bio as the other accounts.
+1. Create the channel: sign in to YouTube with a Google account kept for the institution, then **Create a channel** named `The Economic Node`. Use `static/brand/avatar.png` and `static/brand/banner-youtube.png` (2560x1440, text inside the area phones show), and the same bio as the other accounts.
 2. https://console.cloud.google.com → **New project** `theeconomicnode-publisher` → **APIs & Services → Library** → enable **YouTube Data API v3**.
 3. **APIs & Services → OAuth consent screen**: External; app name `The Economic Node publisher`; support email research@theeconomicnode.com; add scope `.../auth/youtube.upload`. Then **Publish app** (status "In production"). Without that, Google expires the authorisation after 7 days.
 4. **Credentials → Create credentials → OAuth client ID → Desktop app**. Copy the client ID and secret into NordPass.
