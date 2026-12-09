@@ -100,7 +100,7 @@ Use a per-platform variant (`[[variants.x.parts]]`) when a platform needs differ
 
 ## 9. Charts and alt text
 
-- **Charts** come only from a published study's own figures or its published data, unchanged in substance. Use the chart-card template (from the social preview work) once it exists: 1600×900 or 1200×1200 PNG, under 950 KB, with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0" (licence once confirmed).
+- **Charts** come only from a published study's own figures or its published data, unchanged in substance. Use the chart-card template (from the social preview work) once it exists: 1600×900 or 1200×1200 PNG, under 950 KB, with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0".
 - No chart that the study doesn't contain; no cropped axes that exaggerate; no dual axes; no colour as the only carrier of meaning.
 - **Alt text** is required on every image (the check needs at least 40 characters, at most 1,000). Write it for someone who will never see the chart:
   1. What it is: chart type and subject, for example "Line chart of <measure>, <first year> to <last year>."
