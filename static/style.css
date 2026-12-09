@@ -13,7 +13,7 @@ a{color:var(--acc);text-underline-offset:.15em}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
 .skip:focus{top:12px}
-.site{border-bottom:1px solid var(--line)}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
 .site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
 .brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
 .brand span{color:#f7931a}
@@ -69,3 +69,15 @@ form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12p
 form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
 form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}

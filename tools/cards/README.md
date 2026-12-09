@@ -19,7 +19,7 @@ A card is made from a JSON spec. Every card carries its kind, the source it was 
 
 | Field | Meaning |
 |---|---|
-| `kind` | `research` (a published study), `research-note` (labelled preliminary), `statistics` (The Week on Chain), `example` (synthetic test data, stamped "not a finding") |
+| `kind` | `research` (a published study, labelled "Study"), `research-note` (labelled preliminary), `methods-note` (how we work; not a finding), `statistics` (The Week on Chain), `example` (synthetic test data, stamped "not a finding") |
 | `chart` | `line` (up to four series over time, each labelled at its end) or `bar` (one series across categories, value at each bar's tip) |
 | `title`, `subtitle` | the claim in the study's own wording, and the unit and population |
 | `x`, `series` | x values or category labels; `[{"name": ..., "values": [...]}]`, `null` for a gap |

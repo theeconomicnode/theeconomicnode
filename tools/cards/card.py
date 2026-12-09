@@ -23,10 +23,12 @@ SERIES = ['#f47230', '#257de0', '#2a9d6f', '#8a5cc2']   # fixed order, never cyc
 SERIF = "'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Liberation Serif','DejaVu Serif',serif"
 SANS = "Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,'Liberation Sans','DejaVu Sans',sans-serif"
 
-# What a card may say it is. Labels follow the operating rules: research, research notes and distribution stay distinct.
+# What a card may say it is. Labels follow the operating rules and match the site's publication badges (build.py CATS):
+# studies, research notes and methods notes stay distinct.
 KINDS = {
-    'research': 'Research',
+    'research': 'Study',
     'research-note': 'Research note · preliminary',
+    'methods-note': 'Methods note · how we work',
     'statistics': 'The Week on Chain · statistics update',
     'example': 'Example · synthetic data, not a finding',
 }
@@ -39,7 +41,7 @@ FORBIDDEN = [
 ]
 
 def wordmark(size):
-    return (f'<span style="font:700 {size}px/1 {SERIF};color:#4d4d4d;letter-spacing:-0.01em">'
+    return (f'<span style="font:650 {size}px/1 {SERIF};color:#4d4d4d;letter-spacing:-0.01em">'
             f'The Economic <span style="color:{BTC_BRAND}">Node</span></span>')
 
 # The site's self-hosted fonts (static/fonts), so cards use the same type as the website on any machine.
@@ -64,9 +66,9 @@ def site_card():
                      for i in range(6))
     body = f'''
 <div style="position:absolute;inset:0;background:{SOFT}"></div>
-<div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
 <div style="position:absolute;left:96px;top:84px">{wordmark(40)}</div>
-<div style="position:absolute;left:96px;right:120px;top:190px;font:400 66px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em">
+<div style="position:absolute;left:96px;right:120px;top:190px;font:600 66px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em">
 Independent research into Bitcoin as an economic system</div>
 <div style="position:absolute;left:96px;bottom:76px;font:500 26px/1 {SANS};color:{INK2}">{html.escape(SITE['domain'])}</div>
 <svg style="position:absolute;right:96px;bottom:72px" width="252" height="32" viewBox="0 0 252 32" aria-hidden="true">{blocks}</svg>'''
@@ -161,7 +163,7 @@ def validate(spec):
     if spec.get('kind') and spec['kind'] not in KINDS: errs.append(f'kind must be one of {", ".join(KINDS)}')
     if spec.get('chart') not in (None, 'line', 'bar'): errs.append('chart must be "line" or "bar"')
     src = spec.get('source') or {}
-    if spec.get('kind') in ('research', 'research-note', 'statistics') and not (src.get('title') and src.get('url')):
+    if spec.get('kind') in ('research', 'research-note', 'methods-note', 'statistics') and not (src.get('title') and src.get('url')):
         errs.append('source needs a title and url (a published study, research note or statistics page)')
     if src.get('url') and not src['url'].startswith(SITE['base_url'] + '/'):
         errs.append(f'source url must be on {SITE["base_url"]}')
@@ -195,7 +197,7 @@ def chart_card(spec):
 {stamp}
 <div style="position:absolute;left:72px;right:72px;top:48px">
   <div style="font:600 17px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS[spec['kind']])}</div>
-  <div style="margin-top:16px;font:400 44px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;max-height:100px;overflow:hidden;text-wrap:balance">{html.escape(spec['title'])}</div>
+  <div style="margin-top:16px;font:600 44px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;max-height:100px;overflow:hidden;text-wrap:balance">{html.escape(spec['title'])}</div>
   <div style="margin-top:10px;font:400 21px/1.3 {SANS};color:{INK2}">{html.escape(spec.get('subtitle', ''))}</div>
 </div>
 <svg style="position:absolute;left:72px;top:250px;font-family:{SANS}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
