@@ -16,7 +16,7 @@ import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from card import (INK, INK2, INK3, LINE, SOFT, BTC_BRAND, SERIF, SANS, SITE, FORBIDDEN, wordmark, shell, render)
 
-TEXT_KINDS = {'explainer': 'Explainer', 'announcement': 'Announcement', 'methods': 'How we work'}
+TEXT_KINDS = {'explainer': 'Explainer', 'announcement': 'Announcement', 'methods': 'Methods note'}
 TAGLINE = 'Independent research into Bitcoin as an economic system'
 
 
@@ -93,11 +93,11 @@ def text_card(spec):
     sub = html.escape(spec.get('subtitle', ''))
     body = f'''
 <div style="position:absolute;inset:0;background:#fff"></div>
-<div style="position:absolute;left:0;top:0;bottom:0;width:12px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
 <div style="position:absolute;left:84px;top:64px;font:600 22px/1 {SANS};color:{INK3};letter-spacing:0.06em;text-transform:uppercase">
 {TEXT_KINDS[spec["kind"]]}</div>
 <div style="position:absolute;left:84px;right:110px;top:120px;display:flex;flex-direction:column;gap:30px">
-  <div style="font:400 62px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
+  <div style="font:600 62px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
   <div style="font:400 28px/1.4 {SANS};color:{INK2}">{sub}</div>
 </div>
 <div style="position:absolute;left:84px;right:84px;bottom:56px;display:flex;align-items:center;justify-content:space-between;

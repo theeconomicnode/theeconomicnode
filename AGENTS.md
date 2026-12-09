@@ -1,6 +1,6 @@
 # Working in this repository (AI agents and people)
 
-The Economic Node is an independent research institution. This repository is its public record. Follow these rules exactly.
+The Economic Node is an independent research project. This repository is its public record. Follow these rules exactly.
 
 ## Never
 - Commit secrets: API keys, RPC passwords or cookie files, wallet data, `.scanner_rpc`.
