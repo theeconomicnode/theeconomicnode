@@ -15,6 +15,10 @@ source = "https://theeconomicnode.com/research/<slug>/"   # required except for 
 expires_after_hours = 72              # optional; default 72; 0 (never) is allowed only for tests
 allow_hex = []                        # optional; 64-character hashes the post is meant to show (e.g. a protocol hash)
 
+[labels]                              # optional: presentation only, for the weekly metrics (PLAYBOOK.md section 13)
+format = "thread"
+hook = "number"
+
 [[claims]]                            # required for study, note and correction posts
 claim = "<the claim, as worded in the post>"
 support = "<section>: '<the published sentence>'"

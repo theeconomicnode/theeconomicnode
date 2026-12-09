@@ -28,7 +28,11 @@ def subs(text):
         how = f'Open an issue on our <a href="{S["repo_url"]}/issues/new/choose">GitHub repository</a> using the "Challenge" template.'
     else:
         how = 'Submission details will be posted here when the first study is published.'
-    return (text.replace('{{disclosure_date_long}}', long_date(S['disclosure_date']))
+    gc = S.get('goatcounter')
+    stats = (f' We count visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and stores '
+             f'no personal data, to learn which pages and links bring readers. <a href="https://{gc}.goatcounter.com/">The counts are public</a>.') if gc else ''
+    return (text.replace('{{analytics_note}}', stats)
+                .replace('{{disclosure_date_long}}', long_date(S['disclosure_date']))
                 .replace('{{licence_text}}', html.escape(S['licence_text']))
                 .replace('{{challenge_how}}', how))
 
@@ -65,6 +69,7 @@ def page(meta, body):
 <meta name="twitter:image" content="{img}">
 <meta name="twitter:image:alt" content="{img_alt}">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">{analytics()}
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
 <body>
@@ -75,11 +80,50 @@ def page(meta, body):
 <footer><div class="in">
 <p>{S['name']}: {S['tagline']}.</p>
 <p>Not financial advice. Disclosure: the founder holds bitcoin. <a href="/about/#disclosure">Details</a> · <a href="/independence/">Independence policy</a> · <a href="/challenge/">Challenge our research</a></p>
-<p>{html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p>
+<p>{html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p>{social_links()}
 </div></footer>
 </body>
 </html>
 '''
+
+SOCIAL = [('bluesky', 'Bluesky', 'https://bsky.app/profile/{}'), ('mastodon', 'Mastodon', '{}'),
+          ('nostr_npub', 'Nostr', 'https://njump.me/{}'), ('x', 'X', 'https://x.com/{}')]
+
+def social_links():
+    """Footer links to our accounts. rel="me" lets Mastodon (and others) show the website link as verified."""
+    soc = S.get('social') or {}
+    links = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
+    return f'<p>Follow our published research: {" · ".join(links)}</p>' if links else ''
+
+def nostr_json():
+    """NIP-05: makes _@theeconomicnode.com (shown as theeconomicnode.com) a verified name for our Nostr key."""
+    npub = (S.get('social') or {}).get('nostr_npub')
+    if not npub: return None
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'distribute'))
+    from platforms import bech32_decode
+    return json.dumps({'names': {'_': bech32_decode(npub, 'npub').hex()}}) + '\n'
+
+def analytics():
+    gc = S.get('goatcounter')
+    return f'\n<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if gc else ''
+
+def feed():
+    """Atom feed of published studies and corrections: for feed readers, a newsletter service and aggregators."""
+    e = html.escape
+    items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '')
+             for s in REG['studies'] if s.get('published') and s.get('date')]
+    items = [(d, u, u, t, sm) for d, u, t, sm in items]
+    items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
+               f'Correction: {c["text"][:80]}', c['text']) for i, c in enumerate(REG['corrections']) if c.get('date')]
+    items.sort(reverse=True)
+    updated = (items[0][0] if items else S['disclosure_date']) + 'T00:00:00Z'
+    entries = ''.join(f'<entry><title>{e(t)}</title><link href="{u}"/><id>{i}</id><updated>{d}T00:00:00Z</updated>'
+                      f'<summary>{e(sm)}</summary></entry>\n' for d, u, i, t, sm in items)
+    return (f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+            f'<title>{e(S["name"])}</title><subtitle>{e(S["tagline"])}</subtitle>'
+            f'<link href="{S["base_url"]}/feed.xml" rel="self"/><link href="{S["base_url"]}/"/>'
+            f'<id>{S["base_url"]}/</id><updated>{updated}</updated><author><name>{e(S["name"])}</name></author>'
+            f'<rights>{e(S["licence_text"])}</rights>\n{entries}</feed>\n')
 
 def register_body():
     pub = [s for s in REG['studies'] if s.get('published')]
@@ -123,6 +167,10 @@ def build():
     shutil.copytree(os.path.join(ROOT, 'static'), DIST, dirs_exist_ok=True)
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
+    open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
+    if (nj := nostr_json()):
+        os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
+        open(os.path.join(DIST, '.well-known', 'nostr.json'), 'w').write(nj)
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
     urls = [S['base_url'] + m['path'] for m, _ in pages if not m.get('noindex')]
     urls += [f'{S["base_url"]}/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')]
@@ -152,7 +200,7 @@ def check():
         for href in re.findall(r'href="(/[^"#]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
