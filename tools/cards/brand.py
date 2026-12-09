@@ -7,7 +7,9 @@ brand.py: makes The Economic Node's social media brand kit, in the site's fonts 
 
 Text card spec (JSON): {"kind": "explainer" | "announcement" | "methods", "title": "...", "subtitle": "...",
 "url": "https://theeconomicnode.com/...", "alt": "..."}. Chart cards stay in card.py.
-Kit sizes: avatar 1000x1000 (safe inside a circle crop), Bluesky banner 3000x1000, X and Nostr banner 1500x500.
+  python3 tools/cards/brand.py youtube OUT.png       the YouTube channel banner only
+Kit sizes: avatar 1000x1000 (safe inside a circle crop), Bluesky banner 3000x1000, X and Nostr banner 1500x500,
+YouTube banner 2560x1440 (all text inside the 1546x423 centre that YouTube shows on every device).
 """
 import html, json, os, re, sys
 
@@ -57,6 +59,24 @@ def banner(w, h):
     return shell(w, h, body), (w, h), f'The Economic Node banner: "{TAGLINE}", theeconomicnode.com.'
 
 
+def youtube_banner():
+    """2560x1440. YouTube crops to the full image on TVs, a 2560x423 strip on desktop and only the central 1546x423 on
+    phones, so the wordmark, tagline and domain all sit inside that central area; the rest is background."""
+    w, h, sw, sh = 2560, 1440, 1546, 423
+    x0, y0 = (w - sw) // 2, (h - sh) // 2
+    body = f'''
+<div style="position:absolute;inset:0;background:{SOFT}"></div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:20px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;left:{x0}px;top:{y0}px;width:{sw}px;height:{sh}px;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center;gap:22px">
+  <div>{wordmark(52)}</div>
+  <div style="font:400 54px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;white-space:nowrap">{TAGLINE}</div>
+  <div style="display:flex;align-items:center;gap:28px">{blocks(3, 26, 12)}
+    <span style="font:500 30px/1 {SANS};color:{INK2}">{html.escape(SITE['domain'])}</span></div>
+</div>'''
+    return shell(w, h, body), (w, h), f'The Economic Node YouTube banner: "{TAGLINE}", theeconomicnode.com.'
+
+
 def text_card(spec):
     for k in ('kind', 'title', 'url', 'alt'):
         if not spec.get(k):
@@ -93,6 +113,7 @@ def main(a):
         out = a[1]
         os.makedirs(out, exist_ok=True)
         items = [('avatar.png', avatar()), ('banner-bluesky.png', banner(3000, 1000)), ('banner-x-nostr.png', banner(1500, 500)),
+                 ('banner-youtube.png', youtube_banner()),
                  ('text-card-example.png', text_card({
                      'kind': 'methods', 'title': 'We fix the question and the test before we look at the results',
                      'subtitle': 'How a study protocol is written, frozen and timestamped on Bitcoin in advance.',
@@ -106,6 +127,10 @@ def main(a):
             print(f'Wrote {os.path.join(out, name)} ({size[0]}x{size[1]})')
         with open(os.path.join(out, 'ALT.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(alts) + '\n')
+    elif len(a) == 2 and a[0] == 'youtube':
+        doc, size, alt = youtube_banner()
+        render(doc, size, a[1])
+        print(f'Wrote {a[1]} ({size[0]}x{size[1]})')
     elif len(a) == 3 and a[0] == 'text':
         doc, size, alt = text_card(json.load(open(a[1], encoding='utf-8')))
         render(doc, size, a[2])
