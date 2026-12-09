@@ -155,7 +155,7 @@ challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
 state = secrets.token_urlsafe(16)
 url = 'https://x.com/i/oauth2/authorize?' + urllib.parse.urlencode({
     'response_type': 'code', 'client_id': cid, 'redirect_uri': REDIRECT, 'state': state,
-    'scope': 'tweet.read tweet.write users.read offline.access',
+    'scope': 'tweet.read tweet.write users.read media.write offline.access',
     'code_challenge': challenge, 'code_challenge_method': 'S256'}, quote_via=urllib.parse.quote)
 threading.Thread(target=lambda: [server.handle_request() for _ in range(5) if not got], daemon=True).start()
 print('\nA browser tab opens (or open this link yourself). Sign in as @theeconomicnode and click Authorize:\n\n' + url)
@@ -282,6 +282,43 @@ Buttondown is free for the first 100 subscribers, shows no ads, and can send fro
 4. Sending from our domain (do this once forwarding works): **Settings → Domains → Sending domain**, enter `theeconomicnode.com`. Buttondown shows a few DNS records; add each one in Namecheap (**Domain List → Manage → Advanced DNS → Add new record**), exactly as shown, then click **Verify** in Buttondown.
 5. Tell me the username (it's public). I'll set it in `site.json`, which switches on the form on the new "Get new research" page.
 
+## 12. One-time steps for the automated marketing set (founder decision, December 9, 2026)
+
+Each piece below is built and tested offline but stays **switched off** until its one-time step is done. None of them needs anything from you afterwards. Do them in any order; skipping one just leaves that channel off.
+
+| Piece | Switch (variable in the `distribution` environment) | One-time step | Status |
+|---|---|---|---|
+| Study package (thread, chart cards, summary) | none: rides in each study's publication PR | none | Built, tested on synthetic data |
+| New-study email to subscribers | `EMAIL_ENABLED` = `true` | 12a | Built, not yet sent for real |
+| Captioned video on Bluesky and X | `VIDEO_ENABLED` = `true` | 12b (X only) | Built, not yet sent for real |
+| Video on YouTube | `YOUTUBE_ENABLED` = `true` (and `VIDEO_ENABLED`) | 12c | Built, not yet sent for real |
+| Weekly site health, monthly impact and discovery reports | none | none | Built, tested offline; first live run after merge |
+| Attribution requests on GitHub | `ATTRIBUTION_REQUESTS_ENABLED` = `true` | step 10 (bot account) | Built, tested offline; off until 8 studies are published |
+
+### 12a. Buttondown API key (2 minutes)
+
+1. Buttondown → **Settings → API** → copy the API key.
+2. In the `distribution` environment: secret `BUTTONDOWN_API_KEY` = the key; variable `EMAIL_ENABLED` = `true`.
+
+Each study's announcement then also goes to subscribers as one email (the study summary with a link), at the same time as the thread.
+
+### 12b. X: allow video uploads (3 minutes)
+
+The X authorisation from step 4 didn't include permission to upload media. Run step 4.7 again (the script now asks for `media.write` too), then replace both `X_REFRESH_TOKEN` and `X_TOKEN_KEY` secrets with the new values and shred the file. Text posts keep working throughout.
+
+### 12c. YouTube (20 minutes, plus Google's audit)
+
+1. Create the channel: sign in to YouTube with a Google account kept for the institution, then **Create a channel** named `The Economic Node`. Use `static/brand/avatar.png` and `banner-x-nostr.png`, and the same bio as the other accounts.
+2. https://console.cloud.google.com → **New project** `theeconomicnode-publisher` → **APIs & Services → Library** → enable **YouTube Data API v3**.
+3. **APIs & Services → OAuth consent screen**: External; app name `The Economic Node publisher`; support email research@theeconomicnode.com; add scope `.../auth/youtube.upload`. Then **Publish app** (status "In production"). Without that, Google expires the authorisation after 7 days.
+4. **Credentials → Create credentials → OAuth client ID → Desktop app**. Copy the client ID and secret into NordPass.
+5. On your PC, paste this. It asks for the ID and secret, opens Google's consent page, and saves the token to `~/youtube-theeconomicnode.txt`. Google warns that the app is unverified: choose **Advanced → Go to The Economic Node publisher**.
+   ```
+   curl -fsSL https://raw.githubusercontent.com/theeconomicnode/theeconomicnode/main/tools/distribute/youtube_auth.py | python3 -I -
+   ```
+6. In the `distribution` environment: secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (from the file, then `shred -u ~/youtube-theeconomicnode.txt`); variables `YOUTUBE_ENABLED` = `true` and `VIDEO_ENABLED` = `true`.
+7. **The audit.** Until Google audits the project, YouTube locks every API upload to private, with no appeal. Submit the audit form once: https://support.google.com/youtube/contact/yt_api_form. Describe exactly what it does: "Uploads one short captioned chart video per published research study to our own channel; no other users; no data collected." Google gives no timeline. Until it passes, the uploads exist but stay private; the Bluesky and X videos are unaffected.
+
 ## What happens afterwards
 
-A distribution agent drafts each batch as a pull request (PLAYBOOK.md, section 12). Every Monday a metrics run writes a report of public engagement counts (on the run's summary page and `metrics/REPORT.md` on the `distribution-log` branch). You read it, check the claim table, and merge; merging is the approval. Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
+Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run and a site-health check write their reports, and on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.

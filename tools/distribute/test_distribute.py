@@ -284,6 +284,106 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(rec['status'], 'partial')
 
 
+    def test_video_waits_for_switch(self):
+        now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
+        d = write_post(self.queue, 'vid', f'''id = "vid"
+kind = "video"
+scheduled = {now:%Y-%m-%dT%H:%M:%SZ}
+platforms = ["bluesky"]
+[video]
+file = "v.mp4"
+title = "A title"
+alt = "Captioned video of two published charts with their published captions."
+[[parts]]
+text = "t"
+''', [('v.mp4', b'0' * 100)])
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish(env)
+        self.assertNotIn(('vid', 'bluesky'), self.sent)
+        self.run_publish({**env, 'VIDEO_ENABLED': 'true'})
+        self.assertIn(('vid', 'bluesky'), self.sent)
+
+    def test_youtube_and_email_need_switches(self):
+        yt = {'YOUTUBE_CLIENT_ID': 'a', 'YOUTUBE_CLIENT_SECRET': 'b', 'YOUTUBE_REFRESH_TOKEN': 'c'}
+        with mock.patch.dict(os.environ, yt, clear=True):
+            self.assertFalse(self.P.configured('youtube'))
+        with mock.patch.dict(os.environ, {**yt, 'YOUTUBE_ENABLED': 'true'}, clear=True):
+            self.assertTrue(self.P.configured('youtube'))
+        with mock.patch.dict(os.environ, {'BUTTONDOWN_API_KEY': 'k'}, clear=True):
+            self.assertFalse(self.P.configured('email'))
+        with mock.patch.dict(os.environ, {'BUTTONDOWN_API_KEY': 'k', 'EMAIL_ENABLED': 'true'}, clear=True):
+            self.assertTrue(self.P.configured('email'))
+
+
+class VideoEmailCheckTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def errors(self, toml, files=()):
+        import shutil
+        shutil.rmtree(os.path.join(self.root, 'p'), ignore_errors=True)
+        write_post(self.root, 'p', toml, files)
+        posts, _ = q.load_all(self.root)
+        return q.check_post(posts[0], set())[0]
+
+    def test_video_rules(self):
+        head = 'id = "p"\nkind = "video"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["bluesky", "youtube"]\n'
+        ok = head + '[video]\nfile = "v.mp4"\ntitle = "T"\nalt = "Captioned video of two published charts with captions."\n[[parts]]\ntext = "t"\n'
+        self.assertEqual(self.errors(ok, [('v.mp4', b'0')]), [])
+        self.assertTrue(any('not found' in e for e in self.errors(ok)))
+        nostr = ok.replace('["bluesky", "youtube"]', '["bluesky", "nostr"]')
+        self.assertTrue(any('video posts go only' in e for e in self.errors(nostr, [('v.mp4', b'0')])))
+        noalt = ok.replace('alt = "Captioned video of two published charts with captions."', 'alt = "short"')
+        self.assertTrue(any('video.alt' in e for e in self.errors(noalt, [('v.mp4', b'0')])))
+
+    def test_email_needs_article(self):
+        t = ('id = "p"\nkind = "announcement"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["email"]\n'
+             '[[parts]]\ntext = "t"\n')
+        E = self.errors(t)
+        self.assertTrue(any('email sends the [article]' in e for e in E))
+        self.assertTrue(any('only for study, note and correction' in e for e in E))
+
+
+class PackageTests(unittest.TestCase):
+    def test_package_passes_check(self):
+        import package
+        with tempfile.TemporaryDirectory() as root:
+            sd = os.path.join(root, 'studies', 's')
+            os.makedirs(os.path.join(sd, 'outputs'))
+            with open(os.path.join(sd, 'outputs', 'c.png'), 'wb') as f:
+                f.write(png(1200, 675))
+            json.dump({'studies': [{'slug': 's', 'title': 'A test study', 'published': True, 'summary': 'Synthetic.'}],
+                       'corrections': []}, open(os.path.join(root, 'studies.json'), 'w'))
+            json.dump({'slug': 's', 'version': '1.0', 'date': '2027-01-14', 'question': 'Does X rise?',
+                       'short_answer': 'No confirmed rise in this synthetic test.', 'finding_type': 'null',
+                       'unit': 'outputs per day', 'population': 'all outputs', 'period': '2016 to 2025',
+                       'limitations': ['Synthetic data; says nothing about Bitcoin.'],
+                       'charts': [{'file': 'c.png', 'caption': 'A synthetic chart caption.',
+                                   'alt': 'Blank synthetic test image standing in for a published chart card.'}]},
+                      open(os.path.join(sd, 'study.json'), 'w'))
+            with mock.patch.object(q, 'ROOT', root):
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video'])
+                posts, errs = q.load_all(os.path.join(root, 'queue'))
+                self.assertEqual(errs, [])
+                self.assertEqual(sorted(p.id for p in posts), ['2027-01-14-s-chart-1', '2027-01-14-s-thread'])
+                for p in posts:
+                    self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
+                thread = [p for p in posts if p.id.endswith('thread')][0]
+                self.assertIn('email', thread.platforms)
+                self.assertNotIn('https://', ''.join(x['text'] for x in thread.parts('x')))
+
+    def test_refuses_unpublished(self):
+        import package
+        with tempfile.TemporaryDirectory() as root:
+            sd = os.path.join(root, 'studies', 's'); os.makedirs(sd)
+            json.dump({'studies': [{'slug': 's', 'published': False}], 'corrections': []}, open(os.path.join(root, 'studies.json'), 'w'))
+            json.dump({'slug': 's'}, open(os.path.join(sd, 'study.json'), 'w'))
+            with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
+                package.main([sd])
 
 
 class MetricsTests(unittest.TestCase):

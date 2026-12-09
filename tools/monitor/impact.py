@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""
+impact.py: monthly citation, reuse and attribution report. Standard library only.
+
+  python3 tools/monitor/impact.py --state STATE_DIR [--since 2027-01-01]
+
+Looks for what actually happened to the published work, and writes <state>/monitor/impact/<YYYY-MM>.md:
+  - citations of each study DOI (OpenAlex), and Zenodo views and downloads
+  - scholarly works that mention theeconomicnode.com without citing a study DOI (recorded as attribution issues)
+  - GitHub code that references our site (credited reuse) or contains one of our published dataset files without
+    referencing us (uncredited reuse)
+  - challenges opened on our repository
+Uncredited reuse on GitHub gets one standard, polite attribution request per repository, opened as an issue from the
+institution's bot account, only when ATTRIBUTION_REQUESTS_ENABLED=true and BOT_GITHUB_TOKEN is set (at most 3 a run).
+Everything else is recorded, not chased. Exceptional cases are escalated by opening an issue on our own repository
+labelled "escalation": a repository with 100 or more stars that still has no credit 60 days after our request.
+State (requests sent, escalations) is kept in <state>/monitor/attribution.json on the distribution-log branch.
+"""
+import argparse, datetime as dt, glob, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+UA = 'TheEconomicNode-impact/1.0 (+https://theeconomicnode.com)'
+OWN = 'theeconomicnode'
+MAX_REQUESTS = 3
+ESCALATE_STARS, ESCALATE_DAYS = 100, 60
+REQUEST_TITLE = 'Attribution for data from The Economic Node'
+REQUEST_BODY = """Hello, and thank you for using our data.
+
+This repository appears to include `{file}`, a dataset published by The Economic Node with the study "{title}" ({url}).
+
+Our datasets are released under CC0 1.0, so no attribution is legally required. If it fits your project, a link to the study or its DOI ({doi}) helps others find the methods, limitations and later corrections behind the numbers.
+
+If we have matched this file by mistake, please close this issue. We won't follow up.
+
+The Economic Node (automated message from our attribution tool)"""
+
+
+def http(url, token=None, method='GET', body=None):
+    h = {'User-Agent': UA, 'Accept': 'application/json'}
+    if token:
+        h['Authorization'] = f'Bearer {token}'
+    data = json.dumps(body).encode() if body is not None else None
+    if data:
+        h['Content-Type'] = 'application/json'
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def published():
+    reg = json.load(open(os.path.join(ROOT, 'studies.json')))
+    out = []
+    for s in reg['studies']:
+        if not s.get('published'):
+            continue
+        p = os.path.join(ROOT, 'studies', s['slug'], 'study.json')
+        rec = json.load(open(p)) if os.path.isfile(p) else {}
+        data = [os.path.basename(f) for f in glob.glob(os.path.join(ROOT, 'studies', s['slug'], 'data', '*.csv'))]
+        out.append({'slug': s['slug'], 'title': s['title'], 'doi': rec.get('doi') or s.get('doi'),
+                    'url': f'https://theeconomicnode.com/research/{s["slug"]}/', 'data': data})
+    return out
+
+
+def run(studies, since, state, get=http, env=os.environ):
+    R = {'citations': [], 'stats': [], 'mentions': [], 'credited': [], 'uncredited': [], 'challenges': [],
+         'requests': [], 'escalations': [], 'errors': []}
+    gh = env.get('BOT_GITHUB_TOKEN') or env.get('GITHUB_TOKEN')
+    dois = {s['doi'].lower() for s in studies if s.get('doi')}
+
+    for s in studies:
+        if not s.get('doi'):
+            continue
+        try:
+            w = get(f'https://api.openalex.org/works/doi:{s["doi"]}')
+            cites = get(f'https://api.openalex.org/works?filter=cites:{w["id"].rsplit("/", 1)[-1]}&per-page=50')
+            for c in cites.get('results', []):
+                R['citations'].append((s['slug'], c.get('display_name'), c.get('publication_year'), c.get('doi') or c.get('id')))
+        except Exception as e:
+            R['errors'].append(f'OpenAlex citations for {s["slug"]}: {type(e).__name__}: {e}')
+        m = re.match(r'10\.5281/zenodo\.(\d+)$', s['doi'])
+        if m:
+            try:
+                st = get(f'https://zenodo.org/api/records/{m.group(1)}').get('stats', {})
+                R['stats'].append((s['slug'], st.get('unique_views', st.get('views')), st.get('unique_downloads', st.get('downloads'))))
+            except Exception as e:
+                R['errors'].append(f'Zenodo stats for {s["slug"]}: {type(e).__name__}: {e}')
+    try:
+        q = urllib.parse.quote('"theeconomicnode.com"')
+        res = get(f'https://api.openalex.org/works?search={q}&filter=from_publication_date:{since}&per-page=50')
+        for w in res.get('results', []):
+            refs = {(r or '').lower() for r in w.get('referenced_works', [])}
+            cited = (w.get('doi') or '').lower() in dois or any(d in ' '.join(refs) for d in dois)
+            if not cited:
+                R['mentions'].append((w.get('display_name'), w.get('publication_year'), w.get('doi') or w.get('id')))
+    except Exception as e:
+        R['errors'].append(f'OpenAlex mentions: {type(e).__name__}: {e}')
+
+    referencing = set()
+    if gh:
+        try:
+            res = get(f'https://api.github.com/search/code?q={urllib.parse.quote("theeconomicnode.com -org:" + OWN)}&per_page=50', gh)
+            for it in res.get('items', []):
+                referencing.add(it['repository']['full_name'])
+            R['credited'] = sorted(referencing)
+        except Exception as e:
+            R['errors'].append(f'GitHub code search (references): {type(e).__name__}: {e}')
+        for s in studies:
+            for f in s['data']:
+                try:
+                    res = get(f'https://api.github.com/search/code?q={urllib.parse.quote(f"filename:{f} -org:{OWN}")}&per_page=50', gh)
+                    for it in res.get('items', []):
+                        repo = it['repository']
+                        if repo['full_name'] not in referencing:
+                            R['uncredited'].append({'repo': repo['full_name'], 'file': f, 'slug': s['slug'],
+                                                    'title': s['title'], 'url': s['url'], 'doi': s.get('doi') or 'none yet'})
+                except Exception as e:
+                    R['errors'].append(f'GitHub code search ({f}): {type(e).__name__}: {e}')
+        try:
+            repo = env.get('GITHUB_REPOSITORY', f'{OWN}/{OWN}')
+            for i in get(f'https://api.github.com/repos/{repo}/issues?labels=challenge&state=all&since={since}T00:00:00Z&per_page=100', gh):
+                R['challenges'].append((i['number'], i['title'], i['state'], i['html_url']))
+        except Exception as e:
+            R['errors'].append(f'challenges: {type(e).__name__}: {e}')
+    else:
+        R['errors'].append('No GitHub token: code search and challenges not checked')
+
+    # Attribution requests (switched off unless ATTRIBUTION_REQUESTS_ENABLED=true) and escalations.
+    path = os.path.join(state, 'monitor', 'attribution.json')
+    st = {'requests': {}, 'escalated': []}
+    if os.path.isfile(path):
+        with open(path) as f:
+            st = json.load(f)
+    bot = env.get('BOT_GITHUB_TOKEN')
+    on = env.get('ATTRIBUTION_REQUESTS_ENABLED', '').strip().lower() == 'true' and bot
+    today = dt.date.today()
+    sent = 0
+    for u in R['uncredited']:
+        prev = st['requests'].get(u['repo'])
+        if not prev and on and sent < MAX_REQUESTS:
+            try:
+                issue = get(f'https://api.github.com/repos/{u["repo"]}/issues', bot, 'POST',
+                            {'title': REQUEST_TITLE, 'body': REQUEST_BODY.format(**u)})
+                st['requests'][u['repo']] = {'date': today.isoformat(), 'issue': issue.get('html_url'), 'file': u['file']}
+                R['requests'].append((u['repo'], issue.get('html_url')))
+                sent += 1
+            except Exception as e:
+                R['errors'].append(f'attribution request to {u["repo"]}: {type(e).__name__}: {e}')
+        elif prev and u['repo'] not in st['escalated'] and \
+                (today - dt.date.fromisoformat(prev['date'])).days >= ESCALATE_DAYS:
+            try:
+                stars = get(f'https://api.github.com/repos/{u["repo"]}', gh).get('stargazers_count', 0)
+            except Exception:
+                stars = 0
+            if stars >= ESCALATE_STARS:
+                R['escalations'].append((u['repo'], stars, prev.get('issue')))
+                if env.get('GITHUB_TOKEN'):
+                    try:
+                        get(f'https://api.github.com/repos/{env.get("GITHUB_REPOSITORY", OWN + "/" + OWN)}/issues', env['GITHUB_TOKEN'],
+                            'POST', {'title': f'Escalation: uncredited reuse in {u["repo"]}', 'labels': ['escalation'],
+                                     'body': f'{u["repo"]} ({stars} stars) includes `{u["file"]}` from "{u["title"]}" without '
+                                             f'credit {ESCALATE_DAYS}+ days after our request ({prev.get("issue")}). Opened by '
+                                             'tools/monitor/impact.py. Nothing further is sent automatically.'})
+                        st['escalated'].append(u['repo'])
+                    except Exception as e:
+                        R['errors'].append(f'escalation issue: {type(e).__name__}: {e}')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        json.dump(st, f, indent=2)
+    return R
+
+
+def report(R, studies, since, month, requests_on):
+    L = [f'# Impact report, {month}', '', f'Published studies: {len(studies)}. Window: {since} to today. '
+         'Counts what happened; nothing here changes what we research or conclude (PLAYBOOK.md section 13).', '']
+    if not studies:
+        L += ['No published studies yet, so there is nothing to cite or reuse.', '']
+    sec = [('Citations of study DOIs (OpenAlex)', R['citations'], lambda r: f'{r[0]}: {r[1]} ({r[2]}) {r[3]}'),
+           ('Zenodo views and downloads', R['stats'], lambda r: f'{r[0]}: {r[1]} views, {r[2]} downloads'),
+           ('Mentions of theeconomicnode.com without a DOI citation (recorded, not chased)', R['mentions'],
+            lambda r: f'{r[0]} ({r[1]}) {r[2]}'),
+           ('GitHub repositories referencing us', R['credited'], lambda r: r),
+           ('Uncredited reuse of our dataset files on GitHub', R['uncredited'], lambda r: f'{r["repo"]}: {r["file"]} ({r["slug"]})'),
+           ('Attribution requests sent this run', R['requests'], lambda r: f'{r[0]}: {r[1]}'),
+           ('Escalations', R['escalations'], lambda r: f'{r[0]} ({r[1]} stars), request {r[2]}'),
+           ('Challenges opened', R['challenges'], lambda r: f'#{r[0]} {r[1]} ({r[2]}) {r[3]}'),
+           ('Could not check', R['errors'], lambda r: r)]
+    for head, rows, fmt in sec:
+        L += [f'## {head}', ''] + ([f'- {fmt(r)}' for r in rows] or ['None.']) + ['']
+    L.append(f'Attribution requests are {"on" if requests_on else "off"} (ATTRIBUTION_REQUESTS_ENABLED).')
+    return '\n'.join(L) + '\n'
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--state', required=True)
+    ap.add_argument('--since', default=(dt.date.today().replace(day=1) - dt.timedelta(days=1)).replace(day=1).isoformat())
+    a = ap.parse_args(argv)
+    studies = published()
+    R = run(studies, a.since, a.state)
+    month = dt.date.fromisoformat(a.since).strftime('%Y-%m')
+    text = report(R, studies, a.since, month, os.environ.get('ATTRIBUTION_REQUESTS_ENABLED', '').lower() == 'true')
+    out = os.path.join(a.state, 'monitor', 'impact', f'{month}.md')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w').write(text)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(text)
+    print(text)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
