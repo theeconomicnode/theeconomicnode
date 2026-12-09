@@ -9,7 +9,7 @@ Inputs: site.json (settings), content/*.html (page bodies with a JSON header com
 studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS, preview images).
 A page header may set image, image_alt, image_width, image_height and og_type to override the site's preview card.
 """
-import datetime as dt, html, json, os, re, shutil, sys
+import datetime as dt, hashlib, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -20,6 +20,9 @@ NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('Institution', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/')]),
           ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+# Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
+# old stylesheet. The query changes whenever the stylesheet does.
+CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
 FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wght-normal.woff2')
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -85,7 +88,7 @@ def page(meta, body):
 <meta name="twitter:image" content="{img}">
 <meta name="twitter:image:alt" content="{img_alt}">
 {''.join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS)}
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSS_V}">
 <link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">{analytics()}
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
@@ -271,7 +274,7 @@ def check():
         files += [os.path.join(d, f) for f in fs]
     for f in files:
         if not f.endswith('.html'): continue
-        for href in re.findall(r'href="(/[^"#]*)', open(f, encoding='utf-8').read()):
+        for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
     for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
