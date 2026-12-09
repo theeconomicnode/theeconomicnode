@@ -22,6 +22,8 @@ FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/metho
           ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wght-normal.woff2')
 
+NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
+
 def long_date(iso):
     d = dt.date.fromisoformat(iso); return f'{d:%B} {d.day}, {d.year}'
 
@@ -41,6 +43,7 @@ def subs(text):
                else '<div class="note">Our contact address will be listed here shortly.</div>')
     return (text.replace('{{analytics_note}}', stats)
                 .replace('{{contact_email}}', contact)
+                .replace('{{methods_notes}}', notes_list())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{follow_list}}', follow_list())
                 .replace('{{disclosure_date_long}}', long_date(S['disclosure_date']))
@@ -135,6 +138,16 @@ def follow_list():
     items = [f'<li><a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a></li>' for k, t, u in SOCIAL if soc.get(k)]
     return f'<ul>{"".join(items)}</ul>' if items else '<p>Our accounts will be listed here once they are live.</p>'
 
+def notes_list():
+    """Methods notes explain how we work. A separate category: not research, not counted with studies."""
+    if not NOTES:
+        return '<p>None yet.</p>'
+    return '<ul class="notes">' + ''.join(f'<li><a href="{m["path"]}">{html.escape(m["title"])}</a> <span class="muted">· {long_date(m["date"])}</span>'
+                                          f'<br><small>{html.escape(m["description"])}</small></li>' for m in NOTES) + '</ul>'
+
+def note_banner(meta):
+    return (f'<p class="label">Methods note · {long_date(meta["date"])}</p>\n')
+
 def nostr_json():
     """NIP-05: makes _@theeconomicnode.com (shown as theeconomicnode.com) a verified name for our Nostr key."""
     npub = (S.get('social') or {}).get('nostr_npub')
@@ -152,6 +165,7 @@ def feed():
     e = html.escape
     items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '')
              for s in REG['studies'] if s.get('published') and s.get('date')]
+    items += [(m['date'], S['base_url'] + m['path'], f'Methods note: {m["title"]}', m['description']) for m in NOTES]
     items = [(d, u, u, t, sm) for d, u, t, sm in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
                f'Correction: {c["text"][:80]}', c['text']) for i, c in enumerate(REG['corrections']) if c.get('date')]
@@ -195,12 +209,19 @@ def register_body():
 def build():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
+    raws = []
+    for d, _, fs in os.walk(os.path.join(ROOT, 'content')):
+        for fn in sorted(fs):
+            if not fn.endswith('.html'): continue
+            raw = open(os.path.join(d, fn), encoding='utf-8').read()
+            m = re.match(r'<!--(\{.*?\})-->\n', raw, re.S)
+            raws.append((json.loads(m.group(1)), raw[m.end():]))
+    NOTES[:] = sorted((m for m, _ in raws if m.get('kind') == 'methods-note'), key=lambda m: m['date'], reverse=True)
     pages = []
-    for fn in sorted(os.listdir(os.path.join(ROOT, 'content'))):
-        if not fn.endswith('.html'): continue
-        raw = open(os.path.join(ROOT, 'content', fn), encoding='utf-8').read()
-        m = re.match(r'<!--(\{.*?\})-->\n', raw, re.S)
-        pages.append((json.loads(m.group(1)), subs(raw[m.end():])))
+    for meta, body in sorted(raws, key=lambda r: r[0]['path']):
+        if meta.get('kind') == 'methods-note':
+            meta.setdefault('og_type', 'article'); body = note_banner(meta) + body
+        pages.append((meta, subs(body)))
     pages.append(({'title': 'Research register', 'description': 'All published Economic Node studies with result types, versions, corrections and superseded findings.',
                    'path': '/research/', 'nav': 'research'}, register_body()))
     for s in REG['studies']:
@@ -236,6 +257,8 @@ def build():
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries', '', '## Studies']
     llms += [f'- [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
+    llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings.']
+    llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
              'see each study for what they can and cannot show.', '',
              '## Licence', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
