@@ -225,7 +225,7 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(self.sent, [])
 
     def test_x_needs_switch(self):
-        x = {'X_API_KEY': 'a', 'X_API_SECRET': 'b', 'X_ACCESS_TOKEN': 'c', 'X_ACCESS_TOKEN_SECRET': 'd'}
+        x = {'X_CLIENT_ID': 'a', 'X_CLIENT_SECRET': 'b', 'X_REFRESH_TOKEN': 'c', 'X_TOKEN_KEY': 'd'}
         with mock.patch.dict(os.environ, x, clear=True):
             self.assertFalse(self.P.configured('x'))
         with mock.patch.dict(os.environ, {**x, 'X_ENABLED': 'true'}, clear=True):
@@ -293,3 +293,84 @@ class MetricsTests(unittest.TestCase):
             E, _ = q.check_post(q.load_all(root)[0][0], set())
             self.assertTrue(any('labels' in e for e in E))
             self.assertTrue(any('arm' in e for e in E))
+
+
+class SubmitTests(unittest.TestCase):
+    def setUp(self):
+        import submit
+        self.s = submit
+        self.targets = {'a/list': {'repo': 'a/list', 'files': ['README.md'], 'status': 'verified'},
+                        'b/list': {'repo': 'b/list', 'files': ['README.md'], 'status': 'candidate'}}
+        self.src = 'https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/'
+        self.sub = {'_name': 's1', 'id': 's1', 'target': 'a/list', 'file': 'README.md', 'source': self.src,
+                    'anchor': '## Research', 'entry': f'- [Does anyone price in bitcoin?]({self.src})',
+                    'title': 'Add a study', 'body': 'Aggregate measurement study.',
+                    'scheduled': dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)}
+
+    def test_valid(self):
+        self.assertEqual(self.s.check_sub(self.sub, self.targets, {'does-anyone-price-in-bitcoin'}), [])
+
+    def test_unpublished_unverified_and_wording_blocked(self):
+        E = self.s.check_sub(self.sub, self.targets, set())
+        self.assertTrue(any('not published' in e for e in E))
+        E = self.s.check_sub({**self.sub, 'target': 'b/list'}, self.targets, {'does-anyone-price-in-bitcoin'})
+        self.assertTrue(any('not verified' in e for e in E))
+        E = self.s.check_sub({**self.sub, 'target': 'c/list'}, self.targets, {'does-anyone-price-in-bitcoin'})
+        self.assertTrue(any('allowlist' in e for e in E))
+        E = self.s.check_sub({**self.sub, 'body': 'The first ever study of this.'}, self.targets,
+                             {'does-anyone-price-in-bitcoin'})
+        self.assertTrue(any('wording' in e for e in E))
+
+    def test_insert_entry(self):
+        self.assertEqual(self.s.insert_entry('# L\n## Research\n- old\n', '## Research', '- new'),
+                         '# L\n## Research\n- new\n- old\n')
+        with self.assertRaises(ValueError):
+            self.s.insert_entry('x\nx\n', 'x', '- new')
+
+    def test_repo_submissions_pass(self):
+        self.assertEqual(self.s.main(['--check']), 0)
+
+
+class SubmitGateTests(unittest.TestCase):
+    def test_nothing_opened_below_eight_studies(self):
+        import submit
+        with tempfile.TemporaryDirectory() as st, \
+             mock.patch.object(submit.q, 'published_slugs', lambda: {'a', 'b'}), \
+             mock.patch.object(submit, 'open_pr', side_effect=AssertionError('must not open')), \
+             mock.patch.dict(os.environ, {'DISTRIBUTION_ENABLED': 'true', 'SUBMISSIONS_ENABLED': 'true'}, clear=True):
+            self.assertEqual(submit.main(['--state', st]), 0)
+
+
+class XTokenTests(unittest.TestCase):
+    def test_refresh_rotates_and_is_stored_encrypted(self):
+        try:
+            from cryptography.fernet import Fernet
+        except ImportError:
+            self.skipTest('cryptography not installed')
+        import platforms as P
+        key = Fernet.generate_key().decode()
+        seen = []
+
+        class Resp:
+            def __init__(self, ok, body): self.ok, self._b, self.status_code, self.text = ok, body, 200 if ok else 400, ''
+            def json(self): return self._b
+
+        def fake_post(url, timeout, auth, data):
+            seen.append(data['refresh_token'])
+            n = len(seen)
+            return Resp(True, {'access_token': f'acc{n}', 'refresh_token': f'ref{n}'})
+
+        with tempfile.TemporaryDirectory() as st, \
+             mock.patch.dict(os.environ, {'X_CLIENT_ID': 'id', 'X_CLIENT_SECRET': 's', 'X_REFRESH_TOKEN': 'start',
+                                          'X_TOKEN_KEY': key}, clear=True), \
+             mock.patch('requests.post', fake_post):
+            P.STATE_DIR, P._x_token = st, None
+            self.assertEqual(P.x_access_token(), 'acc1')
+            self.assertEqual(P.x_access_token(), 'acc1')          # cached within a run
+            raw = open(os.path.join(st, 'x', 'refresh.enc'), 'rb').read()
+            self.assertNotIn(b'ref1', raw)                          # encrypted at rest
+            self.assertEqual(Fernet(key.encode()).decrypt(raw), b'ref1')
+            P._x_token = None                                       # next run uses the stored token
+            self.assertEqual(P.x_access_token(), 'acc2')
+            self.assertEqual(seen, ['start', 'ref1'])
+            P.STATE_DIR, P._x_token = None, None

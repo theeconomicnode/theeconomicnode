@@ -1,6 +1,6 @@
 # Distribution playbook
 
-How The Economic Node shares its work on Bluesky, Mastodon, Nostr and X. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (second edition: X on, metrics and optimisation added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
+How The Economic Node shares its work on Bluesky, Nostr and X (Mastodon is supported but switched off). Which channels we use, and why, is in `CHANNELS.md`. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (second edition: X on, metrics and optimisation added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
 
 ## 1. What distribution is for
 
@@ -98,6 +98,10 @@ Threads: at most 6 parts (the check errors above 8). Each part should make sense
 
 Use a per-platform variant (`[[variants.x.parts]]`) when a platform needs different text, typically shorter for X or without the link. The message must stay the same.
 
+## 8a. Brand kit
+
+Avatars, banners and post templates live in `static/brand/` and are made by `tools/cards/brand.py` in the site's fonts and colours (serif headings, the grey and orange wordmark, the chain-of-blocks motif). Use the same avatar and bio on every platform. Chart cards: `tools/cards/card.py`. Text cards for explainers, methods posts and announcements: `python3 tools/cards/brand.py text SPEC.json OUT.png`. Every image carries alt text (`ALT.txt`, or the `.alt.txt` file written next to it).
+
 ## 9. Charts and alt text
 
 - **Charts** come only from a published study's own figures or its published data, unchanged in substance. Make them with `tools/cards/card.py` (1200×675 PNG, under 950 KB; see `tools/cards/README.md`), with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0".
@@ -135,6 +139,10 @@ The accounts don't argue. When someone challenges a result, the right answer is 
 6. Open one pull request per batch titled "Distribution: <what>", with the claim table, the preview output, the schedule and, if X is on, the cost estimate.
 7. Never merge. Never push posts straight to main (the publisher refuses them anyway).
 8. After the posts go out, the sent records on the `distribution-log` branch show the links. If a record says `failed` or `partial`, report it to the founder; don't re-queue by hand.
+
+## 12a. Resource-list submissions
+
+Submissions to curated lists follow the standing decision in `CHANNELS.md` and are queued as `distribution/submissions/<id>.toml` in the weekly batch. One line, the study's own title, a description no stronger than its published summary, the list's own format. Check the target's contributing rules first and record them in `distribution/targets.toml`. A rejection is final.
 
 ## 13. Measuring and optimising
 
