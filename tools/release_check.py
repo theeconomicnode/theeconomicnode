@@ -12,7 +12,7 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
   5. Data documentation: every CSV in data/ is described in data/README.md.
   6. Privacy and leaks: no machine paths, usernames, RPC files, IPs, txids/addresses-looking strings or keys anywhere in the package.
   7. Reviews: at least two reviews and a responses file.
-  8. Licence: LICENSE.md present and names text, code and data.
+  8. Licence: LICENSE.md present and names CC BY 4.0, MIT and CC0 (template in LICENSING.md).
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
 import hashlib, json, os, re, subprocess, sys, tempfile, filecmp
@@ -80,8 +80,8 @@ def main(d):
     lp = os.path.join(d, 'LICENSE.md')
     if os.path.exists(lp):
         t = open(lp).read().lower()
-        ok = all(w in t for w in ('text', 'code', 'data'))
-        out('PASS' if ok else 'FAIL', 'licence' + ('' if ok else ': must name text, code and data'))
+        ok = all(w in t for w in ('text', 'code', 'data', 'cc by 4.0', 'mit', 'cc0'))
+        out('PASS' if ok else 'FAIL', 'licence' + ('' if ok else ': must name text (CC BY 4.0), code (MIT) and data (CC0); see LICENSING.md'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')

@@ -44,7 +44,7 @@ Never edit a published finding in place. Publish a new version with a dated note
 3. Namecheap DNS for theeconomicnode.com: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; CNAME `www` → `<github-username>.github.io`. Then tick "Enforce HTTPS" in the repository's Pages settings.
 4. Email forwarding on the domain → set `contact_email` in `site.json`.
 5. Zenodo linked to the repository.
-6. Founder confirms the licence (provisional CC BY 4.0 / MIT) and the AI-assistance statement on About.
+6. ~~Founder confirms the licence and the AI-assistance statement on About.~~ Done Dec 9, 2026: CC BY 4.0 text and charts, MIT code, CC0 datasets (`LICENSING.md`).
 7. Search Console and Bing Webmaster: verify the domain and submit `sitemap.xml` once.
 
 ## Accounts and security

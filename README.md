@@ -9,4 +9,4 @@ Independent research into Bitcoin as an economic system. Source for [theeconomic
 
 Studies publish only aggregate measurements from the public Bitcoin ledger. Nothing here identifies people, companies or addresses.
 
-Licence: to be confirmed before the first publication. Until then, all rights reserved.
+Licence: research text and charts CC BY 4.0, code MIT ([`LICENSE`](LICENSE)), datasets CC0 1.0. See [`LICENSING.md`](LICENSING.md).
