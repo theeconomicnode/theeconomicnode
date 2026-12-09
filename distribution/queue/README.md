@@ -35,7 +35,16 @@ url = "https://theeconomicnode.com/research/<slug>/chart.png"   # required when 
 
 [[variants.x.parts]]                  # optional: different parts for one platform (bluesky, mastodon, nostr or x)
 text = """Shorter version for X, without the link."""
+
+[article]                             # optional, study/note/correction with Nostr: a long-form copy (NIP-23)
+title = "<the page's title>"
+summary = "<the page's published summary, word for word>"
+body = """<Markdown copy of the published page, ending with a link to it>"""
+image = "https://theeconomicnode.com/research/<slug>/card.png"   # optional
+# slug = "..."                        # optional; defaults to the page path, so a corrected copy replaces the old one
 ```
+
+An `[article]` goes out on Nostr just before the thread, and the thread's first post links to it. Long-form readers (Habla, Yakihonne, Primal and others) show it as an article. The body is copied from the published page, with no new claims, and must link back to that page.
 
 ## Check before opening a pull request
 

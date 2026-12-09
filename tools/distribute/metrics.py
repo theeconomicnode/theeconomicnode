@@ -115,7 +115,8 @@ def nostr(recs):
         return merged
 
     for r in recs:
-        evs = [e for e in asyncio.run(run(r['ids'])).values() if e['id'] not in ours]
+        ids = [i for i in r['ids'] if len(i) == 64]      # skip long-form article addresses (naddr)
+        evs = [e for e in asyncio.run(run(ids)).values() if e['id'] not in ours] if ids else []
         r['counts'] = {'likes': sum(e['kind'] == 7 for e in evs), 'reposts': sum(e['kind'] == 6 for e in evs),
                        'replies': sum(e['kind'] == 1 for e in evs)}
 

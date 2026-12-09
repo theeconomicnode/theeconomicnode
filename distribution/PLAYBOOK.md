@@ -82,6 +82,7 @@ Plain, precise, calm. Write like a careful researcher explaining a result to a s
 | **Single post** | A note, a correction, an announcement | One part with the link. |
 | **Chart card** | One chart from a published study | One part: one sentence stating what the chart shows, the link, the image with full alt text. |
 | **The Week on Chain** | Weekly statistics update | One part, labelled "The Week on Chain", describing measurements only, linking to the statistics page. Generated from the data; approved like any other post until a founder decision says otherwise. |
+| **Nostr article** | Every published study, alongside its thread | A long-form copy (NIP-23) of the published page: same title, its published summary, the text in Markdown, a link back. Nothing that isn't on the page. Format: `distribution/queue/README.md`. |
 | **Correction** | A published study changed | Single post linking to the corrections entry, replying to (or quoting) the original thread where the platform allows. A correction gets at least the reach of the original. Never delete a post silently: deletion is the founder's call, and a deleted post still gets a correction post. |
 
 Threads: at most 6 parts (the check errors above 8). Each part should make sense on its own, since most readers see only one.
