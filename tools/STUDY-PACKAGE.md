@@ -39,3 +39,4 @@ studies/<slug>/
 | supersedes, superseded_by | study versions this replaces or that replace it |
 | related | ids this builds on or leads to |
 | limitations | short list, mirrored on the page |
+| charts | optional, for distribution: list of {file (in outputs/), caption (a sentence from the page), alt (alt text, 40 to 1,000 characters)}; `tools/distribute/package.py` turns the first three into chart cards and the video |

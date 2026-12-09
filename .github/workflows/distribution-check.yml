@@ -3,7 +3,7 @@ name: "Distribution: check posts"
 # Passing this check does not approve anything: the founder's merge does.
 on:
   pull_request:
-    paths: ['distribution/**', 'tools/distribute/**', '.github/workflows/distribution-*.yml']
+    paths: ['distribution/**', 'tools/distribute/**', 'tools/monitor/**', '.github/workflows/distribution-*.yml', '.github/workflows/monitor-*.yml']
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,5 @@ jobs:
         run: python3 tools/distribute/submit.py --check
       - name: Test the publisher (no network)
         run: python3 -m unittest discover -s tools/distribute -p 'test_*.py' -v
+      - name: Test the monitors (no network)
+        run: python3 -m unittest discover -s tools/monitor -p 'test_*.py' -v

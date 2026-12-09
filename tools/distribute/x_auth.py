@@ -40,7 +40,7 @@ challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
 state = secrets.token_urlsafe(16)
 url = 'https://x.com/i/oauth2/authorize?' + urllib.parse.urlencode({
     'response_type': 'code', 'client_id': cid, 'redirect_uri': REDIRECT, 'state': state,
-    'scope': 'tweet.read tweet.write users.read offline.access',
+    'scope': 'tweet.read tweet.write users.read media.write offline.access',   # media.write: video posts
     'code_challenge': challenge, 'code_challenge_method': 'S256'}, quote_via=urllib.parse.quote)
 threading.Thread(target=lambda: [server.handle_request() for _ in range(5) if not got], daemon=True).start()
 print('\nA browser tab opens (or open this link yourself). Sign in as @theeconomicnode and click Authorize:\n\n' + url)
