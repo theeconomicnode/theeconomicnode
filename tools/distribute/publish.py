@@ -145,6 +145,9 @@ def main(argv):
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
             ok = False
             continue
+        if post.data.get('video') and os.environ.get('VIDEO_ENABLED', '').strip().lower() != 'true':
+            log(f'[{post.id}] video post: VIDEO_ENABLED is not "true"; waiting')
+            continue
         if not post.due(now):
             log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
             continue

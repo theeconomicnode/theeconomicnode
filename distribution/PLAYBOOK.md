@@ -1,6 +1,14 @@
 # Distribution playbook
 
-How The Economic Node shares its work on Bluesky, Nostr and X (Mastodon is supported but switched off). Which channels we use, and why, is in `CHANNELS.md`. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (second edition: X on, metrics and optimisation added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
+How The Economic Node shares its work on Bluesky, Nostr and X (Mastodon is supported but switched off). Which channels we use, and why, is in `CHANNELS.md`. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (third edition: no recurring founder involvement; study packages, video, email and monitoring added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
+
+## 0. Operating principle (founder decision, December 9, 2026)
+
+**Distribution, marketing and monitoring run with no recurring human involvement.** The founder's approval is a research-governance safeguard and applies to research publication only. Human execution of routine distribution is an avoidable operating cost.
+
+In practice: every post is generated from a published page and rides in the pull request that publishes that page (a study, research note, methods note or correction). The founder's merge of that pull request is the publication decision, and it approves the posts with it. There is no separate distribution batch to approve, no manual posting, no personal outreach and no relationship management. Monitoring reports are written automatically and are read by agents; only exceptional cases are escalated (section 15).
+
+Never changed by this: every rule below on what a post may and may not say, the claim table, and the rule that distribution never selects research.
 
 ## 1. What distribution is for
 
@@ -16,14 +24,14 @@ There are three kinds of output, and a post never blurs them:
 
 ## 2. Who approves, and how
 
-1. A distribution agent drafts a batch of posts as files in `distribution/queue/` on a branch and opens a pull request.
+1. The agent preparing a publication (study, research note, methods note or correction) also generates its posts in `distribution/queue/`, in the same pull request. For a study: `python3 tools/distribute/package.py studies/<slug>` (section 12b).
 2. The pull request description carries the claim table (section 5) and the output of `python3 tools/distribute/check.py --preview`.
-3. The founder reads the batch and merges. **Merging is the approval.** Nothing else approves a post, including a passing check or an agent's recommendation.
+3. The founder merges the publication. **That merge approves the posts that ride with it.** Nothing else approves a post, including a passing check or an agent's recommendation.
 4. The publishing Action sends each approved post at its scheduled time. It refuses any post that did not arrive through a pull request merged by an approver.
 
-Under the governance freeze, every post needs this approval, including automated statistics updates. Letting "The Week on Chain" post without approval would be a recorded founder decision after several clean runs, not a default.
+Statistics updates ("The Week on Chain") are not built yet. When they are, their approval rule is recorded with them; until then nothing posts without a merged pull request.
 
-Never automated: replies, likes, reposts, follows, direct messages, or any posting on forums (Reddit, Hacker News, Stack Exchange, Discord, Telegram groups and the like). Forums ban accounts for it and it would cost credibility. Sharing by hand is also not done: the founder decided on December 9, 2026 that nothing needs their hands after setup, so merging the batch is their only recurring step (`CHANNELS.md`).
+Never automated: replies, likes, reposts, follows, direct messages, or any posting on forums (Reddit, Hacker News, Stack Exchange, Discord, Telegram groups and the like). Forums ban accounts for it and it would cost credibility. Sharing by hand is also not done: the founder decided on December 9, 2026 that nothing needs their hands after setup (`CHANNELS.md`).
 
 ## 3. What a post may claim
 
@@ -118,32 +126,40 @@ Avatars, banners and post templates live in `static/brand/` and are made by `too
 ## 10. Scheduling and cadence
 
 - No minimum frequency for research posts. Post when there is published work to share; silence is better than filler.
-- **Weekly rhythm.** One batch pull request a week, opened by Thursday for the following Monday to Sunday, so the founder approves once a week. A batch holds whatever is ready: a study thread, chart cards, The Week on Chain, corrections.
+- **No batches.** Posts are scheduled when their publication is prepared and ride in its pull request (section 2). A study's package covers its launch and the following two weeks.
 - **Default times (UTC), weekdays:** Bluesky and Mastodon 14:00 to 16:00; X 13:00 to 15:00; Nostr 15:00 to 17:00. These cover morning in the Americas and afternoon in Europe. Vary within the window rather than posting on the minute, and let the metrics (section 13) move the windows once there is enough data.
 - **At most one thread per day per platform**, and at most four posts a week per platform outside a study launch.
-- **Study launch:** the study thread on publication day; two or three chart cards over the next two weeks, each one chart and one sentence; a "how we checked it" single post pointing to the reviews, once they are published with the study.
+- **Study launch** (generated by `package.py`): the announcement thread on publication day, with the same summary as a Nostr article and an email to subscribers; the captioned video the next day; up to three chart cards on days 3, 7 and 11, each one chart and one published sentence.
 - **Evergreen re-shares.** A published study may be re-shared as a new chart card or single post, at most once a month per study and only with a reason: a new version, a related study published, or a chart not shared before. Never re-post the same text. Re-shares go through the same approval.
 - **The Week on Chain:** one post a week, same day and hour each week (default Monday 15:00 UTC), so readers learn when to expect it.
 - Posts expire 72 hours after their scheduled time by default, so a platform switched on late is not flooded with old posts. Only test posts may never expire.
 - Scheduled times are in UTC in the post file (`scheduled = 2027-01-14T15:00:00Z`).
+
 ## 11. Replies and challenges
 
-The accounts don't argue. When someone challenges a result, the right answer is the challenge page (theeconomicnode.com/challenge/), which leads to a public, recorded response. Replies are by the founder, by hand, until a recorded decision says otherwise. Agents may draft suggested replies in a pull request or a chat; they are never sent automatically.
+The accounts don't argue and don't reply. When someone challenges a result, the right answer is the challenge page (theeconomicnode.com/challenge/), which leads to a public, recorded response, and the account bios point there. Replies are never automated. The founder may reply by hand if they choose; nothing expects them to.
 
 ## 12. How a distribution agent works
 
 1. Read START HERE, the operating rules, this playbook and `distribution/queue/README.md`.
-2. Confirm the source is published: `studies.json` has `published: true` and the page is live.
-3. Draft the batch in `distribution/queue/<id>/post.toml` (one folder per post; id like `2027-01-study-1-thread`), with images in the same folder.
-4. Fill in the claim table from the published page, and the presentation labels (section 13). If the batch runs an experiment, say so in the pull request.
+2. Work inside the publication's own pull request: the source page is published by the same merge. For a study, `studies.json` has `published: true` in that pull request.
+3. For a study, run `python3 tools/distribute/package.py studies/<slug>`. For a research note, methods note or correction, write the posts in `distribution/queue/<id>/post.toml` (one folder per post), with images in the same folder.
+4. Fill in the claim table from the published page, and the presentation labels (section 13). If the posts run an experiment, say so in the pull request.
 5. Run `python3 tools/distribute/check.py --preview` until it passes. Read every warning and either fix the text or explain it in the pull request.
-6. Open one pull request per batch titled "Distribution: <what>", with the claim table, the preview output, the schedule and, if X is on, the cost estimate.
+6. Put the claim table, the preview output, the schedule and, if X is on, the cost estimate in the publication pull request.
 7. Never merge. Never push posts straight to main (the publisher refuses them anyway).
-8. After the posts go out, the sent records on the `distribution-log` branch show the links. If a record says `failed` or `partial`, report it to the founder; don't re-queue by hand.
+8. After the posts go out, the sent records on the `distribution-log` branch show the links. A `failed` or `partial` record is handled by the next agent on the distribution workstream; it is never re-queued by hand.
 
 ## 12a. Resource-list submissions
 
 Submissions to curated lists follow the standing decision in `CHANNELS.md` and are queued as `distribution/submissions/<id>.toml` in the weekly batch. One line, the study's own title, a description no stronger than its published summary, the list's own format. Check the target's contributing rules first and record them in `distribution/targets.toml`. A rejection is final.
+
+## 12b. Study packages, video and email
+
+`python3 tools/distribute/package.py studies/<slug>` writes a study's whole package from its published files only (`studies.json`, `study.json` and the chart files in `outputs/`): the announcement thread (Bluesky, Nostr, X without the link), the Nostr article and subscriber email (the same summary), up to three chart cards, and a 30 to 60 second captioned vertical video. Captions are the `charts` captions in `study.json`, which are sentences from the page; the tool refuses to cut a sentence that is too long rather than reword it.
+
+- **Video** (`tools/distribute/video.py`): title card, one frame per chart with its published caption, end card with the link. No voice, no music, no AI presenter. Sent to Bluesky and X attached to the first post, and to YouTube with the summary as its description, only while `VIDEO_ENABLED` is true.
+- **Email** goes through Buttondown to subscribers who opted in on `/subscribe/`, only while `EMAIL_ENABLED` is true. No other email is sent.
 
 ## 13. Measuring and optimising
 
@@ -187,3 +203,19 @@ The report also groups by hour and weekday automatically.
 - **Verification:** footer links with `rel="me"` (Mastodon verification), the Bluesky handle `@theeconomicnode.com`, and `theeconomicnode.com` as a verified Nostr name. They are set in `site.json` once the accounts exist.
 - **Profiles:** set once at setup, with identical bios. No recurring hand work such as pinning threads or asking for starter packs (founder decision, December 9, 2026).
 - **Search and link previews** are handled by the site (preview cards, sitemap, `llms.txt`). Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy; see RUNBOOK.md, "Search engines".
+
+## 14a. Automated checks and reports
+
+| Report | When | What | Where |
+|---|---|---|---|
+| Site health (`tools/monitor/site_health.py`) | Mondays | Sitemap pages load, canonical URLs, metadata and structured data, internal links, feed, `llms.txt`, study records and DOIs | `monitor/site-health/` on `distribution-log`; a failure emails the repository owner |
+| Impact (`tools/monitor/impact.py`) | 2nd of each month | Citations of study DOIs, Zenodo views and downloads, mentions without a DOI citation, GitHub reuse with and without credit, challenges | `monitor/impact/` |
+| Discovery (`tools/monitor/discovery.py`) | 2nd of each month | New external research on Bitcoin economics (arXiv, OpenAlex) | `monitor/discovery/`; read by the studies workstream for idea generation and literature checks |
+
+Reports count what happened. They never change what we research or conclude (section 13), and discovery is a reading list, not an agenda: no finding is shaped to join a trend.
+
+## 15. Attribution and escalation
+
+- **Uncredited reuse on GitHub** (a repository containing one of our published dataset files without referencing us) gets one standard, polite attribution request, opened as an issue from the institution's bot account, at most three a month and never twice to the same repository. It is on only while `ATTRIBUTION_REQUESTS_ENABLED` is true, and stays off until 8 studies are published.
+- **Everything else is recorded, not chased:** scholarly works or sites that mention us without citing a DOI, and any reuse outside GitHub. Our datasets are CC0, so attribution is a courtesy, never a demand.
+- **Escalation** is the only thing that reaches the founder: an issue labelled `escalation` on our repository when a repository with 100 or more stars still has no credit 60 days after our request, and the automatic email when the weekly site-health check fails.

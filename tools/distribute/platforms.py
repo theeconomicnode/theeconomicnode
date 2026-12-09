@@ -11,6 +11,10 @@ Credentials come only from environment variables, which the GitHub Action fills 
   X         X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN, X_TOKEN_KEY (and X_ENABLED=true, since X charges per post).
             OAuth 2.0 user context: X refresh tokens are single-use, so each refresh's new token is saved, encrypted
             with X_TOKEN_KEY, in the state folder (distribution-log branch). See x_access_token().
+  YouTube   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (and YOUTUBE_ENABLED=true). Uploads stay
+            private until Google's API audit passes (distribution/SETUP.md, "YouTube").
+  Email     BUTTONDOWN_API_KEY (and EMAIL_ENABLED=true): the post's [article] goes to subscribers through Buttondown.
+  Video     VIDEO_ENABLED=true lets posts with a [video] go out (publish.py); X also needs the media.write scope.
   Optional  LINK_TAGGING=true adds ?ref=<platform>&campaign=<post id> to links to our site (on Bluesky only in the link, not the text)
 """
 import asyncio, datetime as dt, hashlib, json, os, re, time
@@ -41,8 +45,11 @@ def configured(platform):
         'mastodon': ['MASTODON_INSTANCE', 'MASTODON_ACCESS_TOKEN'],
         'nostr': ['NOSTR_NSEC'],
         'x': ['X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'X_TOKEN_KEY'],
+        'youtube': ['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN'],
+        'email': ['BUTTONDOWN_API_KEY'],
     }[platform]
-    if platform == 'x' and os.environ.get('X_ENABLED', '').strip().lower() != 'true':
+    switch = {'x': 'X_ENABLED', 'youtube': 'YOUTUBE_ENABLED', 'email': 'EMAIL_ENABLED'}.get(platform)
+    if switch and os.environ.get(switch, '').strip().lower() != 'true':
         return False
     return all(os.environ.get(n, '').strip() for n in need)
 
@@ -128,6 +135,15 @@ def bluesky(post, parts):
             images.append({'alt': img['alt'], 'image': blob, 'aspectRatio': {'width': w, 'height': h}})
         if images:
             rec['embed'] = {'$type': 'app.bsky.embed.images', 'images': images}
+        vid = post.data.get('video')
+        if vid and not prev:   # the video rides on part 1, in place of images
+            path = os.path.join(post.dir, vid['file'])
+            w, h = video_size(path)
+            with open(path, 'rb') as fh:
+                blob = _check(s.post(f'{service}/xrpc/com.atproto.repo.uploadBlob', data=fh, timeout=300,
+                                     headers={'Content-Type': 'video/mp4'})).json()['blob']
+            rec['embed'] = {'$type': 'app.bsky.embed.video', 'video': blob, 'alt': vid['alt'],
+                            'aspectRatio': {'width': w, 'height': h}}
         if prev:
             rec['reply'] = {'root': root, 'parent': prev}
         res = _check(s.post(f'{service}/xrpc/com.atproto.repo.createRecord', timeout=TIMEOUT,
@@ -376,8 +392,11 @@ def x_access_token():
     fernet, path = _x_store(os.path.join(STATE_DIR, 'x', 'refresh.enc'))
     candidates = []
     if os.path.isfile(path):
-        with open(path, 'rb') as f:
-            candidates.append(fernet.decrypt(f.read()).decode())
+        try:   # after a re-authorisation X_TOKEN_KEY is new, so the old stored token can't be read: use the secret
+            with open(path, 'rb') as f:
+                candidates.append(fernet.decrypt(f.read()).decode())
+        except Exception:
+            pass
     secret = _env('X_REFRESH_TOKEN')
     if secret not in candidates:
         candidates.append(secret)
@@ -404,6 +423,8 @@ def x(post, parts):
 
     def send(part, prev):
         body = {'text': tag_text(part.get('text', ''), 'x', post.id)}
+        if post.data.get('video') and not prev:
+            body['media'] = {'media_ids': [x_upload_video(os.path.join(post.dir, post.data['video']['file']), h)]}
         if prev:
             body['reply'] = {'in_reply_to_tweet_id': prev}
         tid = _check(requests.post('https://api.x.com/2/tweets', json=body, headers=h, timeout=TIMEOUT)).json()['data']['id']
@@ -412,4 +433,77 @@ def x(post, parts):
     return _run_thread(parts, send)
 
 
-PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x}
+def x_upload_video(path, h):
+    """X v2 chunked media upload (initialize, append, finalize, then poll status). Needs the media.write scope."""
+    import requests
+    size = os.path.getsize(path)
+    mid = _check(requests.post('https://api.x.com/2/media/upload/initialize', headers=h, timeout=TIMEOUT, json={
+        'media_type': 'video/mp4', 'total_bytes': size, 'media_category': 'tweet_video'})).json()['data']['id']
+    with open(path, 'rb') as f:
+        i = 0
+        while chunk := f.read(4 * 1024 * 1024):
+            _check(requests.post(f'https://api.x.com/2/media/upload/{mid}/append', headers=h, timeout=120,
+                                 data={'segment_index': i}, files={'media': chunk}))
+            i += 1
+    info = _check(requests.post(f'https://api.x.com/2/media/upload/{mid}/finalize', headers=h, timeout=TIMEOUT)).json()
+    for _ in range(60):
+        proc = (info.get('data') or {}).get('processing_info')
+        if not proc or proc.get('state') == 'succeeded':
+            return mid
+        if proc.get('state') == 'failed':
+            raise RuntimeError(f'X video processing failed: {proc}')
+        time.sleep(min(proc.get('check_after_secs', 5), 30))
+        info = _check(requests.get('https://api.x.com/2/media/upload', headers=h, timeout=TIMEOUT,
+                                   params={'command': 'STATUS', 'media_id': mid})).json()
+    raise RuntimeError('X video still processing after the time allowed')
+
+
+def video_size(path):
+    """(width, height) of an MP4, read with ffprobe (installed on GitHub's Ubuntu runners)."""
+    import subprocess
+    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                          '-of', 'csv=p=0', path], capture_output=True, text=True, check=True).stdout.strip()
+    w, h = out.split(',')[:2]
+    return int(w), int(h)
+
+
+# ---- YouTube ------------------------------------------------------------------------------------------------------
+
+def youtube(post, parts):
+    """Uploads [video] with the YouTube Data API (resumable upload). Until the project passes Google's API audit,
+    YouTube locks API uploads to private; the record notes the requested privacy, not what YouTube applied."""
+    import requests
+    tok = _check(requests.post('https://oauth2.googleapis.com/token', timeout=TIMEOUT, data={
+        'client_id': _env('YOUTUBE_CLIENT_ID'), 'client_secret': _env('YOUTUBE_CLIENT_SECRET'),
+        'refresh_token': _env('YOUTUBE_REFRESH_TOKEN'), 'grant_type': 'refresh_token'})).json()['access_token']
+    vid = post.data['video']
+    path = os.path.join(post.dir, vid['file'])
+    meta = {'snippet': {'title': vid['title'], 'description': tag_text(parts[0].get('text', ''), 'youtube', post.id),
+                        'categoryId': '27', 'defaultLanguage': 'en'},     # 27 = Education
+            'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': False}}
+    h = {'Authorization': f'Bearer {tok}'}
+    start = _check(requests.post('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+                                 headers={**h, 'X-Upload-Content-Type': 'video/mp4',
+                                          'X-Upload-Content-Length': str(os.path.getsize(path))},
+                                 json=meta, timeout=TIMEOUT))
+    with open(path, 'rb') as f:
+        res = _check(requests.put(start.headers['Location'], data=f, timeout=600,
+                                  headers={**h, 'Content-Type': 'video/mp4'})).json()
+    return [{'url': f'https://www.youtube.com/watch?v={res["id"]}', 'id': res['id']}]
+
+
+# ---- Email (Buttondown) -------------------------------------------------------------------------------------------
+
+def email(post, parts):
+    """Sends the post's [article] to newsletter subscribers through Buttondown (API version 2026-04-01: a new email is
+    a draft unless status is about_to_send; the first send with a key needs the Live-Dangerously header)."""
+    import requests
+    art = post.data['article']
+    r = _check(requests.post('https://api.buttondown.com/v1/emails', timeout=TIMEOUT, json={
+        'subject': art['title'], 'body': tag_text(art['body'], 'email', post.id), 'status': 'about_to_send'},
+        headers={'Authorization': f'Token {_env("BUTTONDOWN_API_KEY")}', 'X-API-Version': '2026-04-01',
+                 'X-Buttondown-Live-Dangerously': 'true'})).json()
+    return [{'url': r.get('absolute_url') or 'https://buttondown.com/theeconomicnode/archive/', 'id': r.get('id', '')}]
+
+
+PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x, 'youtube': youtube, 'email': email}

@@ -9,8 +9,10 @@ import datetime as dt, json, os, re, struct, tomllib, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUEUE = os.path.join(ROOT, 'distribution', 'queue')
 SITE = 'https://theeconomicnode.com'
-PLATFORMS = ('bluesky', 'mastodon', 'nostr', 'x')
-KINDS = ('test', 'study', 'note', 'statistics', 'correction', 'announcement')
+PLATFORMS = ('bluesky', 'mastodon', 'nostr', 'x', 'youtube', 'email')
+KINDS = ('test', 'study', 'note', 'statistics', 'correction', 'announcement', 'video')
+MAX_VIDEO_BYTES = 95_000_000      # Bluesky accepts 100 MB; keep a margin
+VIDEO_PLATFORMS = ('bluesky', 'x', 'youtube')   # where [video] is sent; email and Nostr never carry it
 MAX_IMAGE_BYTES = 950_000          # Bluesky's documented limit is 1,000,000 bytes; keep a margin
 MAX_IMAGES = 4
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
@@ -131,7 +133,8 @@ def text_length(platform, text):
     return len(text)
 
 
-LIMITS = {'bluesky': 300, 'mastodon': 500, 'x': 280, 'nostr': 2000}
+# youtube: the video description; email: sent from [article], parts are not used
+LIMITS = {'bluesky': 300, 'mastodon': 500, 'x': 280, 'nostr': 2000, 'youtube': 5000, 'email': 100000}
 
 
 # ---- images -------------------------------------------------------------------------------------------------------
@@ -186,7 +189,7 @@ def check_post(post, published=None):
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
-                        'allow_hex', 'claims', 'labels', 'article'}
+                        'allow_hex', 'claims', 'labels', 'article', 'video'}
     if unknown:
         E.append(f'unknown fields: {", ".join(sorted(unknown))}')
     labels = d.get('labels', {})
@@ -217,6 +220,14 @@ def check_post(post, published=None):
     art = d.get('article')
     if art is not None:
         E += check_article(post, art)
+    if 'email' in (post.platforms or []):
+        if art is None:
+            E.append('email sends the [article] (title as subject, body as the email): add one, or remove "email"')
+        if post.kind not in ('study', 'note', 'correction'):
+            E.append('email is only for study, note and correction posts')
+    vid = d.get('video')
+    if vid is not None or post.kind == 'video' or 'youtube' in (post.platforms or []):
+        E += check_video(post, vid)
 
     allow_hex = set(d.get('allow_hex', []))
     for platform in post.platforms or []:
@@ -252,6 +263,8 @@ def check_post(post, published=None):
               for img in part.get('images', [])]
     if isinstance(art, dict):
         texts += [('nostr', 'article', str(art.get(k, ''))) for k in ('title', 'summary', 'body')]
+    if isinstance(vid, dict):
+        texts += [('video', 'video', str(vid.get(k, ''))) for k in ('title', 'alt')]
     for platform, i, text in texts:
         stripped = URL_RE.sub(' ', text)
         for pat, why in FORBIDDEN:
@@ -288,6 +301,39 @@ def check_post(post, published=None):
                     seen.add(key)
                     W.append(f'link outside our site: {m.group(0)} (link to our own pages; cite others there)')
     return E, W
+
+
+VIDEO_KEYS = {'file', 'title', 'alt'}
+
+
+def check_video(post, vid):
+    """[video]: one captioned MP4 made by tools/distribute/video.py from published chart cards. It is attached to part 1
+    on Bluesky and X, and uploaded to YouTube with part 1's text as the description. Sent only when VIDEO_ENABLED is true."""
+    E = []
+    if not isinstance(vid, dict):
+        return ['a video post needs a [video] table (file, title, alt)']
+    if post.kind != 'video':
+        E.append('a [video] belongs in a post of kind = "video"')
+    if set(vid) - VIDEO_KEYS:
+        E.append(f'video: unknown fields {", ".join(sorted(set(vid) - VIDEO_KEYS))}')
+    bad = [p for p in post.platforms or [] if p not in VIDEO_PLATFORMS]
+    if bad:
+        E.append(f'video posts go only to {", ".join(VIDEO_PLATFORMS)}, not {", ".join(bad)}')
+    f = vid.get('file', '')
+    if not f or '/' in f or not f.endswith('.mp4'):
+        E.append('video.file must be an .mp4 file name in the post folder')
+    elif not os.path.isfile(os.path.join(post.dir, f)):
+        E.append(f'video {f} not found')
+    elif os.path.getsize(os.path.join(post.dir, f)) > MAX_VIDEO_BYTES:
+        E.append(f'video {f} is over {MAX_VIDEO_BYTES:,} bytes')
+    t = vid.get('title', '')
+    if not t.strip() or len(t) > 100 or '<' in t or '>' in t:
+        E.append('video.title is required: at most 100 characters, no < or > (YouTube rules)')
+    if len((vid.get('alt') or '').strip()) < 40:
+        E.append('video.alt: describe the video for someone who can\'t see it (at least 40 characters)')
+    if 'youtube' in (post.platforms or []) and len(post.parts('youtube')) != 1:
+        E.append('youtube takes exactly one part (the description)')
+    return E
 
 
 ARTICLE_KEYS = {'title', 'summary', 'body', 'image', 'slug'}

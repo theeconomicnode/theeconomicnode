@@ -4,6 +4,8 @@ Where The Economic Node's published work goes, in order of expected return for t
 
 "Agent" means an agent can do it end to end in this repository. "Founder" means it needs the founder's sign-in, email or click, because it creates an account or speaks for the institution outside the repository. In those cases the agent prepares everything and the founder's part takes minutes.
 
+**Founder decision, December 9, 2026 (later the same day): no recurring human involvement in routine marketing, distribution or monitoring.** Founder approval applies only to research publication; each publication's posts ride in its pull request (PLAYBOOK.md, section 0). Decisions on the automated marketing set: study distribution packages (announcement, platform-tailored threads, three chart cards, summary) accepted; 30 to 60 second captioned videos accepted, natively on Bluesky and X and on YouTube after Google's one-time API audit (this reverses the earlier "YouTube Shorts declined"); new-study emails through Buttondown to opted-in subscribers accepted; weekly site-health and monthly impact and discovery reports accepted; automated attribution requests accepted, recorded otherwise, escalating only exceptional cases; a private people-and-communities list accepted but dormant until 8 studies are published and used only through automated channels; evergreen glossary and territory pages accepted, deferred until there is enough published research; GitHub list submissions kept behind the 8-study gate. Rejected: researcher and journalist outreach emails, podcast pitches, researcher relationship tracking and Mastodon (Bridgy Fed stays the fediverse route).
+
 **Founder decision, December 9, 2026: nothing by hand after setup.** A channel is used only if, once its one-time setup is done, it runs without the founder's hands. The founder's only recurring step is merging the distribution batch. Channels that would need a per-study upload, a hand-sent pitch or a hand-made post are not used (see "Not used: needs the founder's hands" below). Also declined that day: a Telegram channel and YouTube Shorts. Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy.
 
 ## Why this order
@@ -27,6 +29,8 @@ The institution's goal is that researchers, journalists and AI systems find, cit
 | 8 | **X** | The largest Bitcoin audience. Automated, about $15 a year. | Agent (pipeline) | Account setup once | Now |
 | 9 | **Nostr** | Bitcoin-native audience, free, no account to maintain: a key made once. | Agent (pipeline) | 5 minutes, once | Now |
 
+| 10 | **YouTube** (vertical captioned videos) | Video search and Shorts; each study's 30 to 60 second chart video, uploaded automatically | Agent (pipeline) | 20 minutes once, plus Google's audit (SETUP.md 12c) | From the first study, once audited |
+
 ## Tier 3: economists and journalists on social
 
 | # | Channel | What it gets us | Who | Founder time | When |
@@ -41,17 +45,16 @@ Founder decision, December 9, 2026. Each would need the founder's time per study
 |---|---|
 | **SSRN** | Upload through the founder's account for every study. |
 | **OSF Preprints / SocArXiv** | Same: a per-study upload. |
-| **Newsletter and podcast pitches** | Each pitch is sent from the institution's mailbox by a person. |
+| **Newsletter and podcast pitches, researcher and journalist emails** | Each pitch is sent by a person; rejected again on December 9, 2026. Inbound enquiries use the Contact page. |
 | **Hacker News and Reddit, by hand** | Posting is manual only (automation is banned there and by our rules). |
 | **Telegram channel** | Declined. |
-| **YouTube Shorts** | Declined. API uploads also stay private until Google audits the app. |
 | **Bluesky starter packs and feed requests** | Asking curators is manual outreach. |
 
 ## Dropped, and why
 
 | Channel | Why not |
 |---|---|
-| **Mastodon** | Smallest reach for this audience: economists mostly went to Bluesky, Bitcoiners are on X and Nostr. The pipeline still supports it, so it can be switched on later with one token if that changes. |
+| **Mastodon** | Smallest reach for this audience: economists mostly went to Bluesky, Bitcoiners are on X and Nostr. Rejected again on December 9, 2026: Bridgy Fed is the fediverse route. The code stays. |
 | **Reddit, Hacker News, Stack Exchange, Discord, Telegram groups (automated)** | Banned by our rules and by theirs; it costs credibility. Sharing there by hand is also not done (founder decision, December 9, 2026). |
 | **Wikipedia** | Our rules forbid editing it. If others cite the work there, good. |
 | **Paid directories, listing fees, crypto press-release wires** | Paid placement and low credibility; at odds with an independent research institution. |
@@ -75,7 +78,7 @@ How it runs: `tools/distribute/submit.py`, called by the publishing Action. It f
 
 ## Outreach without a personal identity
 
-The founder stays anonymous. All outreach is in the institution's name, which matches the About page ("run by its founder", no name).
+No outreach is sent (founder decision, December 9, 2026). This section stays for reference if that ever changes. The founder stays anonymous. All outreach is in the institution's name, which matches the About page ("run by its founder", no name).
 
 - **Sender:** "The Economic Node" from research@theeconomicnode.com, signed "The Economic Node research team". Never a made-up person's name.
 - **Formats we offer:** written Q&A and email interviews; guest posts and op-eds under the institution's byline; data and charts for reuse with attribution (CC BY 4.0); a short methods note for an editor who wants to check the work.

@@ -1,0 +1,45 @@
+name: "Monitor: weekly site health"
+# Search and AI discoverability check of the live site (tools/monitor/site_health.py). Read-only on the site.
+# Report: monitor/site-health/<date>.md on the distribution-log branch and the run's summary page. A failed check
+# fails the run, and GitHub emails the repository owner: that email is the only escalation.
+on:
+  schedule:
+    - cron: '23 8 * * 1'     # Mondays 08:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  site-health:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the log branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Check the live site
+        run: python3 tools/monitor/site_health.py --out "state/monitor/site-health/$(date -u +%F).md"
+      - name: Save report
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Monitor: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi
