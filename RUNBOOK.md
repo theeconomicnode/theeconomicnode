@@ -72,6 +72,7 @@ Posts go to Bluesky, Mastodon, Nostr and (if paid for) X from `distribution/queu
 - An agent opens a pull request with a batch of posts; the founder merges it; merging is the approval.
 - `.github/workflows/distribution-publish.yml` runs every 30 minutes and on each merge. It sends due posts that arrived through a pull request merged by someone in `DISTRIBUTION_APPROVERS`, once per platform, and records each send on the `distribution-log` branch.
 - Keys are secrets in the `distribution` GitHub environment, restricted to `main`. Master switch: the `DISTRIBUTION_ENABLED` variable; set it to `false` to stop all posting.
+- `.github/workflows/distribution-metrics.yml` runs on Mondays and writes public engagement counts to `metrics/REPORT.md` on `distribution-log`. Visits per post are on the public GoatCounter dashboard (Campaigns), once `goatcounter` is set in `site.json`.
 - A failed run emails the repository owner. A thread that failed part-way is recorded as `partial` and never re-sent automatically.
 - Scheduled workflows in a public repository pause after 60 days without commits; any merge restarts them.
 

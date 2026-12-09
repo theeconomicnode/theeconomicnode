@@ -187,9 +187,9 @@ class PublishTests(unittest.TestCase):
                 if fail == platform:
                     raise RuntimeError('boom')
                 if fail == platform + '-partial':
-                    raise self.P.Partial(['u1'], 'boom')
+                    raise self.P.Partial([{'url': 'u1', 'id': 'i1'}], 'boom')
                 self.sent.append((post.id, platform))
-                return [f'https://{platform}/{post.id}']
+                return [{'url': f'https://{platform}/{post.id}', 'id': 'id1'}]
             return send
         pubs = {p: fake(p) for p in q.PLATFORMS}
         env = {'DISTRIBUTION_ENABLED': 'true', **env}
@@ -249,3 +249,47 @@ class PublishTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class MetricsTests(unittest.TestCase):
+    def test_report_from_records(self):
+        import metrics
+        with tempfile.TemporaryDirectory() as st:
+            now = dt.datetime.now(dt.timezone.utc)
+            for i, (pid, hook) in enumerate((('a', 'question'), ('b', 'number'), ('old', 'x'))):
+                d = os.path.join(st, 'posts', pid)
+                os.makedirs(d)
+                when = now - dt.timedelta(days=200 if pid == 'old' else i + 1)
+                json.dump({'status': 'posted', 'urls': [f'https://bsky.app/{pid}'], 'ids': [f'at://{pid}'],
+                           'labels': {'hook': hook}, 'kind': 'study', 'scheduled': when.isoformat(),
+                           'recorded_at': when.isoformat()}, open(os.path.join(d, 'bluesky.json'), 'w'))
+            def fake(recs):
+                for r in recs:
+                    r['counts'] = {'likes': 3, 'reposts': 1, 'replies': 0, 'quotes': 0}
+            with mock.patch.dict(metrics.COLLECT, {'bluesky': fake}), mock.patch.dict(os.environ, {}, clear=True):
+                self.assertEqual(metrics.main(['--state', st]), 0)
+            rep = open(os.path.join(st, 'metrics', 'REPORT.md')).read()
+            self.assertIn('| [a](https://bsky.app/a) | bluesky', rep)
+            self.assertNotIn('[old]', rep)                     # outside the 90-day window
+            self.assertIn('| bluesky | hook | question | 1 (too few) | 4 | 4.0 |', rep)
+
+    def test_link_tagging(self):
+        import platforms as P
+        self.assertEqual(P.tag_url('https://theeconomicnode.com/research/x/', 'x', 'p1'),
+                         'https://theeconomicnode.com/research/x/?ref=x&campaign=p1')
+        self.assertEqual(P.tag_url('https://theeconomicnode.com/a/#s', 'nostr', 'p1'),
+                         'https://theeconomicnode.com/a/?ref=nostr#s')
+        self.assertEqual(P.tag_url('https://example.org/', 'x', 'p1'), 'https://example.org/')
+        with mock.patch.dict(os.environ, {'LINK_TAGGING': 'true'}):
+            self.assertEqual(P.tag_text('see https://theeconomicnode.com/.', 'mastodon', 'p'),
+                             'see https://theeconomicnode.com/?ref=mastodon&campaign=p.')
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(P.tag_text('see https://theeconomicnode.com/', 'x', 'p'), 'see https://theeconomicnode.com/')
+
+    def test_labels_checked(self):
+        with tempfile.TemporaryDirectory() as root:
+            write_post(root, 'l', BASE.format(pid='l', kind='announcement', text='t',
+                                              extra='[labels]\nexperiment = "hooks"\ntopic = "fees"\n'))
+            E, _ = q.check_post(q.load_all(root)[0][0], set())
+            self.assertTrue(any('labels' in e for e in E))
+            self.assertTrue(any('arm' in e for e in E))
