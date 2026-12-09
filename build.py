@@ -121,7 +121,8 @@ def footer():
 </div></footer>'''
 
 SOCIAL = [('bluesky', 'Bluesky', 'https://bsky.app/profile/{}'), ('mastodon', 'Mastodon', '{}'),
-          ('nostr_npub', 'Nostr', 'https://njump.me/{}'), ('x', 'X', 'https://x.com/{}')]
+          ('nostr_npub', 'Nostr', 'https://njump.me/{}'), ('x', 'X', 'https://x.com/{}'),
+          ('youtube', 'YouTube', 'https://www.youtube.com/@{}')]
 
 def subscribe_form():
     """Email signup. Buttondown (free up to 100 subscribers, sends from our domain); plain HTML form, no script."""
