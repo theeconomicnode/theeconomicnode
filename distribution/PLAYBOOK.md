@@ -136,6 +136,10 @@ The accounts don't argue. When someone challenges a result, the right answer is 
 7. Never merge. Never push posts straight to main (the publisher refuses them anyway).
 8. After the posts go out, the sent records on the `distribution-log` branch show the links. If a record says `failed` or `partial`, report it to the founder; don't re-queue by hand.
 
+## 12a. Resource-list submissions
+
+Submissions to curated lists follow the standing decision in `CHANNELS.md` and are queued as `distribution/submissions/<id>.toml` in the weekly batch. One line, the study's own title, a description no stronger than its published summary, the list's own format. Check the target's contributing rules first and record them in `distribution/targets.toml`. A rejection is final.
+
 ## 13. Measuring and optimising
 
 The aim is for more of the right people to read, use and cite the research. Optimisation may change **how and when** we say something. It never changes **what** we research, conclude or claim (operating rules, sections 5 and 8).

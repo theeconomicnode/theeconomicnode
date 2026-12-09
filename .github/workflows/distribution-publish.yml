@@ -69,6 +69,20 @@ jobs:
           else
             python3 tools/distribute/publish.py --state state
           fi
+      - name: Resource-list submissions
+        env:
+          DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
+          SUBMISSIONS_ENABLED: ${{ vars.SUBMISSIONS_ENABLED }}
+          DISTRIBUTION_APPROVERS: ${{ vars.DISTRIBUTION_APPROVERS }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/submit.py --state state --dry-run
+          else
+            python3 tools/distribute/submit.py --state state
+          fi
       - name: Save sent records
         if: always()
         run: |

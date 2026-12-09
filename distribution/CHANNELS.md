@@ -23,10 +23,10 @@ The institution's goal is that researchers, journalists and AI systems find, cit
 
 | # | Channel | What it gets us | Who | Founder time | When |
 |---|---|---|---|---|---|
-| 7 | **Curated Bitcoin resource lists**, such as Jameson Lopp's Bitcoin Information & Resources (lopp.net, open to pull requests on GitHub), Bitcoin Resources (bitcoin-resources.com), and the "awesome Bitcoin" lists on GitHub | Long-lived links from pages Bitcoiners and developers actually use | Agent drafts each submission (the entry, the category, a one-line description). They are pull requests to other people's repositories, so they go out from the founder's GitHub account: the founder approves the batch, then opens them or lets an agent open them | 5 minutes per batch | After #1 publishes; lists want published research, not a homepage |
+| 7 | **Curated Bitcoin resource lists**, such as Jameson Lopp's Bitcoin Information & Resources (lopp.net, open to pull requests on GitHub), Bitcoin Resources (bitcoin-resources.com), and the "awesome Bitcoin" lists on GitHub | Long-lived links from pages Bitcoiners and developers actually use | Agent, end to end, under the standing decision below: entries ride in the weekly batch, and the Action opens the pull requests from the institution's bot account. The founder doesn't review them | 5 minutes once (bot account) | After #1 publishes; lists want published research, not a homepage |
 | 8 | **X** | The largest Bitcoin audience. Automated, about $15 a year. | Agent (pipeline) | Account setup once | Now |
 | 9 | **Nostr** | Bitcoin-native audience, free, no account to maintain: a key made once. | Agent (pipeline) | 5 minutes, once | Now |
-| 10 | **Newsletters and podcasts** that cover Bitcoin economics or research | Readers who trust the curator; one mention can outweigh months of posts | Agent builds a vetted target list and drafts a short, specific pitch per outlet. Pitches are emails in the institution's name, so the founder sends them | 15 minutes per batch | After #1 publishes, only if the result is worth pitching |
+| 10 | **Newsletters and podcasts** that cover Bitcoin economics or research | Readers who trust the curator; one mention can outweigh months of posts | Agent builds a vetted target list and drafts each pitch, in the institution's name only (see "Outreach without a personal identity"). The founder sends them from the institution's address | 15 minutes per batch | After #1 publishes, only if the result is worth pitching |
 
 ## Tier 3: economists and journalists on social
 
@@ -45,6 +45,25 @@ The institution's goal is that researchers, journalists and AI systems find, cit
 | **Kaggle, Hugging Face, data.world** | Low return now: Zenodo plus Dataset Search covers data discovery. Reconsider once there are several datasets. |
 | **Medium, Substack or LinkedIn mirrors** | Duplicate content that competes with our own pages in search. A newsletter fed by `feed.xml` can come later, as a founder decision. |
 | **arXiv (econ)** | Needs an endorsement from an existing author; revisit after outside reviewers know the work. |
+
+## Resource-list submissions (standing decision)
+
+Under the governance freeze, distribution needs the founder's approval. Rather than approve each list entry, the founder records this standing decision once in the decision log (Record tab):
+
+> **Decision (date recorded): standing approval for resource-list submissions.** Agents may submit The Economic Node's published studies to curated resource lists on GitHub without the founder reviewing each entry, within these limits: (1) only targets on the allowlist in `distribution/targets.toml` marked verified, after checking that each list accepts such pull requests and does not prohibit self-promotion; (2) only studies marked published, linking to the study page, using the study's own title and a one-line description no stronger than its published summary; (3) at most one submission per list per study, and at most three new pull requests per run; (4) every pull request says it was opened by the institution's submission tool; (5) no forums, comment sections, issue trackers used as forums, Wikipedia, paid listings or directories that ask for payment; (6) submissions travel in the weekly distribution batch, whose merge is the founder's only step, and pass `tools/distribute/submit.py --check`; (7) a maintainer's rejection is final: no resubmission, no argument. The founder can revoke this at any time by setting `SUBMISSIONS_ENABLED` to false.
+
+How it runs: `tools/distribute/submit.py`, called by the publishing Action. It forks the target from the bot account, inserts the entry after an exact anchor line, and opens the pull request. Records are kept on the `distribution-log` branch. Replies from maintainers are read by the distribution agent; any change goes through a new submission file.
+
+## Outreach without a personal identity
+
+The founder stays anonymous. All outreach is in the institution's name, which matches the About page ("run by its founder", no name).
+
+- **Sender:** "The Economic Node" from research@theeconomicnode.com, signed "The Economic Node research team". Never a made-up person's name.
+- **Formats we offer:** written Q&A and email interviews; guest posts and op-eds under the institution's byline; data and charts for reuse with attribution (CC BY 4.0); a short methods note for an editor who wants to check the work.
+- **Audio and video:** only with a voice or avatar that is clearly disclosed as AI-generated, said at the start and in the show notes. Many podcasts will decline that; we offer the written formats instead.
+- **Not done:** presenting an AI voice, avatar or persona as a real person, or letting a host believe they are talking to one. It would be deceptive. It would also be the fastest way to lose the credibility the institution depends on if it came out, and with AI media it usually does.
+- **What anonymity costs:** some journalists won't quote an unnamed source. The answer is to make the work checkable instead: public methods, data, code, timestamped protocols and published reviews.
+- **Needs:** a mailbox that can send from research@theeconomicnode.com. Domain forwarding alone only receives. That is a founder decision when outreach starts.
 
 ## What an agent prepares now, before #1 publishes
 
