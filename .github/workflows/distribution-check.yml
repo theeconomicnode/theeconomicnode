@@ -17,5 +17,7 @@ jobs:
       - run: pip install --quiet -r tools/distribute/requirements.txt
       - name: Check every queued post and show how it will look on each platform
         run: python3 tools/distribute/check.py --preview
+      - name: Check resource-list submissions
+        run: python3 tools/distribute/submit.py --check
       - name: Test the publisher (no network)
         run: python3 -m unittest discover -s tools/distribute -p 'test_*.py' -v

@@ -293,3 +293,39 @@ class MetricsTests(unittest.TestCase):
             E, _ = q.check_post(q.load_all(root)[0][0], set())
             self.assertTrue(any('labels' in e for e in E))
             self.assertTrue(any('arm' in e for e in E))
+
+
+class SubmitTests(unittest.TestCase):
+    def setUp(self):
+        import submit
+        self.s = submit
+        self.targets = {'a/list': {'repo': 'a/list', 'files': ['README.md'], 'status': 'verified'},
+                        'b/list': {'repo': 'b/list', 'files': ['README.md'], 'status': 'candidate'}}
+        self.src = 'https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/'
+        self.sub = {'_name': 's1', 'id': 's1', 'target': 'a/list', 'file': 'README.md', 'source': self.src,
+                    'anchor': '## Research', 'entry': f'- [Does anyone price in bitcoin?]({self.src})',
+                    'title': 'Add a study', 'body': 'Aggregate measurement study.',
+                    'scheduled': dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)}
+
+    def test_valid(self):
+        self.assertEqual(self.s.check_sub(self.sub, self.targets, {'does-anyone-price-in-bitcoin'}), [])
+
+    def test_unpublished_unverified_and_wording_blocked(self):
+        E = self.s.check_sub(self.sub, self.targets, set())
+        self.assertTrue(any('not published' in e for e in E))
+        E = self.s.check_sub({**self.sub, 'target': 'b/list'}, self.targets, {'does-anyone-price-in-bitcoin'})
+        self.assertTrue(any('not verified' in e for e in E))
+        E = self.s.check_sub({**self.sub, 'target': 'c/list'}, self.targets, {'does-anyone-price-in-bitcoin'})
+        self.assertTrue(any('allowlist' in e for e in E))
+        E = self.s.check_sub({**self.sub, 'body': 'The first ever study of this.'}, self.targets,
+                             {'does-anyone-price-in-bitcoin'})
+        self.assertTrue(any('wording' in e for e in E))
+
+    def test_insert_entry(self):
+        self.assertEqual(self.s.insert_entry('# L\n## Research\n- old\n', '## Research', '- new'),
+                         '# L\n## Research\n- new\n- old\n')
+        with self.assertRaises(ValueError):
+            self.s.insert_entry('x\nx\n', 'x', '- new')
+
+    def test_repo_submissions_pass(self):
+        self.assertEqual(self.s.main(['--check']), 0)
