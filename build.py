@@ -15,7 +15,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 S = json.load(open(os.path.join(ROOT, 'site.json')))
 REG = json.load(open(os.path.join(ROOT, 'studies.json')))
-NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about')]
+NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact')]
+# Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
+FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+          ('Institution', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/')]),
+          ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wght-normal.woff2')
 
 def long_date(iso):
     d = dt.date.fromisoformat(iso); return f'{d:%B} {d.day}, {d.year}'
@@ -31,7 +36,11 @@ def subs(text):
     gc = S.get('goatcounter')
     stats = (f' We count visits with <a href="https://www.goatcounter.com/">GoatCounter</a>, which uses no cookies and stores '
              f'no personal data, to learn which pages and links bring readers. <a href="https://{gc}.goatcounter.com/">The counts are public</a>.') if gc else ''
+    email = S['contact_email']
+    contact = (f'<p class="email"><a href="mailto:{email}">{email}</a></p>' if email
+               else '<div class="note">Our contact address will be listed here shortly.</div>')
     return (text.replace('{{analytics_note}}', stats)
+                .replace('{{contact_email}}', contact)
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{follow_list}}', follow_list())
                 .replace('{{disclosure_date_long}}', long_date(S['disclosure_date']))
@@ -72,33 +81,41 @@ def page(meta, body):
 <meta name="twitter:description" content="{html.escape(meta['description'])}">
 <meta name="twitter:image" content="{img}">
 <meta name="twitter:image:alt" content="{img_alt}">
+{''.join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS)}
 <link rel="stylesheet" href="/style.css">
 <link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">{analytics()}
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="/">The Economic <span>Node</span></a><nav aria-label="Main">{nav}</nav></div></header>
-<main>
+<main id="main">
 {body}
 </main>
-<footer><div class="in">
-<p>{S['name']}: {S['tagline']}.</p>
-<p>Not financial advice. Disclosure: the founder holds bitcoin. <a href="/about/#disclosure">Details</a> · <a href="/independence/">Independence policy</a> · <a href="/challenge/">Challenge our research</a></p>
-<p>{html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p>{social_links()}
-</div></footer>
+{footer()}
 </body>
 </html>
 '''
 
+def footer():
+    """Quiet institutional footer: identity, three link groups, then disclosure and licence on a restrained bottom line."""
+    soc = S.get('social') or {}
+    social = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
+    cols = []
+    for head, links in FOOTER:
+        items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
+        if head == 'Connect' and social:
+            items += f'<li class="social">{" · ".join(social)}</li>'
+        cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
+    return f'''<footer><div class="in">
+<div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p></div>
+<nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
+<div class="flegal"><p>Not financial advice. Disclosure: the founder holds bitcoin. <a href="/about/#disclosure">Details</a></p>
+<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p></div>
+</div></footer>'''
+
 SOCIAL = [('bluesky', 'Bluesky', 'https://bsky.app/profile/{}'), ('mastodon', 'Mastodon', '{}'),
           ('nostr_npub', 'Nostr', 'https://njump.me/{}'), ('x', 'X', 'https://x.com/{}')]
-
-def social_links():
-    """Footer links to our accounts. rel="me" lets Mastodon (and others) show the website link as verified."""
-    soc = S.get('social') or {}
-    links = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
-    follow = f' · Follow: {" · ".join(links)}' if links else ''
-    return f'<p>Get new research <a href="/subscribe/">by email or RSS</a> (<a href="/feed.xml">feed</a>){follow}</p>'
 
 def subscribe_form():
     """Email signup. Buttondown (free up to 100 subscribers, sends from our domain); plain HTML form, no script."""
@@ -159,6 +176,14 @@ def register_body():
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its result type (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
+    out.append('<h2>What each study includes</h2><ul class="includes">'
+               '<li><b>The question and a short answer,</b> with the result type: confirmed, narrower, null or inconclusive.</li>'
+               '<li><b>Version and permanent identifier.</b> Each version is dated and keeps its own address; earlier versions stay available.</li>'
+               '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with a Bitcoin timestamp showing they were fixed before the confirming data was examined.</li>'
+               '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
+               '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
+               '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
+               '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>')
     out.append('<h2>Corrections and revisions</h2>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
@@ -208,7 +233,8 @@ def build():
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): published studies, result types, versions, corrections',
             f'- [How our methods work]({S["base_url"]}/methods/): pre-registered, timestamped protocols; reproducibility; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; disclosure',
-            f'- [Independence policy]({S["base_url"]}/independence/)', '', '## Studies']
+            f'- [Independence policy]({S["base_url"]}/independence/)',
+            f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries', '', '## Studies']
     llms += [f'- [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
              'see each study for what they can and cannot show.', '',
@@ -231,7 +257,7 @@ def check():
         if not f.endswith('.html'): continue
         for src in re.findall(r'<meta (?:property="og:image"|name="twitter:image") content="' + re.escape(S['base_url']) + r'(/[^"]+)"', open(f, encoding='utf-8').read()):
             if not os.path.isfile(os.path.join(DIST, src.strip('/'))): bad.append(f'{os.path.relpath(f, DIST)} -> preview image {src} missing')
-    leaks = [f for f in files if re.search(r'/home/|osuser|research@|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
+    leaks = [f for f in files if re.search(r'/home/|osuser|research@(?!(mail\.)?' + re.escape(S['domain']) + r')|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
