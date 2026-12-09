@@ -1,0 +1,20 @@
+# Test post. Goes out once each account's keys are stored and DISTRIBUTION_ENABLED is true
+# (see distribution/SETUP.md). It never expires, so each platform gets it once, when that platform is switched on.
+id = "2026-12-hello"
+kind = "test"
+scheduled = 2026-12-09T00:00:00Z
+platforms = ["bluesky", "mastodon", "nostr", "x"]
+expires_after_hours = 0
+
+[[parts]]
+text = """Hello. This is The Economic Node's first post, and a test of our publishing setup.
+
+We'll share independent research into Bitcoin as an economic system here once it is published, with links to the methods and data.
+
+https://theeconomicnode.com"""
+
+# On X a post with a link costs about 13 times a plain one, so the X version carries no link.
+[[variants.x.parts]]
+text = """Hello. This is The Economic Node's first post, and a test of our publishing setup.
+
+We'll share independent research into Bitcoin as an economic system here once it is published, with links to the methods and data."""

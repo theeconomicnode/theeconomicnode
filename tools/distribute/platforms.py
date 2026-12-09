@@ -1,0 +1,309 @@
+"""
+platforms.py: the four publishers. Each takes a post's parts for its platform and returns the public URLs.
+
+If a thread fails after some of its parts went out, the publisher raises Partial with what was posted, so the
+caller records it and never re-sends (re-sending would duplicate the parts already out).
+
+Credentials come only from environment variables, which the GitHub Action fills from encrypted secrets:
+  Bluesky   BLUESKY_HANDLE, BLUESKY_APP_PASSWORD, optional BLUESKY_SERVICE (default https://bsky.social)
+  Mastodon  MASTODON_INSTANCE (e.g. https://mastodon.social), MASTODON_ACCESS_TOKEN
+  Nostr     NOSTR_NSEC, optional NOSTR_RELAYS (space-separated wss:// URLs)
+  X         X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET (and X_ENABLED=true, since X charges per post)
+"""
+import asyncio, datetime as dt, hashlib, json, os, re, time
+
+import postqueue as q
+
+TIMEOUT = 30
+DEFAULT_RELAYS = 'wss://relay.damus.io wss://nos.lol wss://relay.primal.net'
+
+
+class Partial(Exception):
+    def __init__(self, urls, error):
+        super().__init__(error)
+        self.urls, self.error = urls, error
+
+
+def _env(name):
+    v = os.environ.get(name, '').strip()
+    if not v:
+        raise RuntimeError(f'{name} is not set')
+    return v
+
+
+def configured(platform):
+    """True when the platform's credentials are present (and, for X, when paid posting is switched on)."""
+    need = {
+        'bluesky': ['BLUESKY_HANDLE', 'BLUESKY_APP_PASSWORD'],
+        'mastodon': ['MASTODON_INSTANCE', 'MASTODON_ACCESS_TOKEN'],
+        'nostr': ['NOSTR_NSEC'],
+        'x': ['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET'],
+    }[platform]
+    if platform == 'x' and os.environ.get('X_ENABLED', '').strip().lower() != 'true':
+        return False
+    return all(os.environ.get(n, '').strip() for n in need)
+
+
+def _run_thread(parts, send_one):
+    """Sends parts in order. send_one(part, previous) -> (url, ref). Raises Partial if a later part fails."""
+    urls, prev = [], None
+    for part in parts:
+        try:
+            url, prev = send_one(part, prev)
+        except Exception as e:
+            if urls:
+                raise Partial(urls, f'{type(e).__name__}: {e}')
+            raise
+        urls.append(url)
+    return urls
+
+
+def _check(r):
+    if r.status_code >= 400:
+        body = r.text[:500].replace('\n', ' ')
+        raise RuntimeError(f'HTTP {r.status_code} from {r.request.method} {r.url.split("?")[0]}: {body}')
+    return r
+
+
+# ---- Bluesky ------------------------------------------------------------------------------------------------------
+
+def bluesky(post, parts):
+    import requests
+    service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
+    s = requests.Session()
+    sess = _check(s.post(f'{service}/xrpc/com.atproto.server.createSession', timeout=TIMEOUT,
+                         json={'identifier': _env('BLUESKY_HANDLE'), 'password': _env('BLUESKY_APP_PASSWORD')})).json()
+    s.headers['Authorization'] = f'Bearer {sess["accessJwt"]}'
+    did, handle = sess['did'], sess['handle']
+    root = None
+
+    def facets(text):
+        out = []
+        for m in q.URL_RE.finditer(text):
+            start = len(text[:m.start()].encode())
+            out.append({'index': {'byteStart': start, 'byteEnd': start + len(m.group(0).encode())},
+                        'features': [{'$type': 'app.bsky.richtext.facet#link', 'uri': m.group(0)}]})
+        return out
+
+    def send(part, prev):
+        nonlocal root
+        text = part.get('text', '')
+        rec = {'$type': 'app.bsky.feed.post', 'text': text, 'langs': ['en'],
+               'createdAt': dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}
+        if f := facets(text):
+            rec['facets'] = f
+        images = []
+        for img in part.get('images', []):
+            path = post.image_path(img)
+            mime, w, h = q.image_info(path)
+            with open(path, 'rb') as fh:
+                blob = _check(s.post(f'{service}/xrpc/com.atproto.repo.uploadBlob', data=fh.read(), timeout=TIMEOUT,
+                                     headers={'Content-Type': mime})).json()['blob']
+            images.append({'alt': img['alt'], 'image': blob, 'aspectRatio': {'width': w, 'height': h}})
+        if images:
+            rec['embed'] = {'$type': 'app.bsky.embed.images', 'images': images}
+        if prev:
+            rec['reply'] = {'root': root, 'parent': prev}
+        res = _check(s.post(f'{service}/xrpc/com.atproto.repo.createRecord', timeout=TIMEOUT,
+                            json={'repo': did, 'collection': 'app.bsky.feed.post', 'record': rec})).json()
+        ref = {'uri': res['uri'], 'cid': res['cid']}
+        root = root or ref
+        return f'https://bsky.app/profile/{handle}/post/{res["uri"].rsplit("/", 1)[1]}', ref
+
+    return _run_thread(parts, send)
+
+
+# ---- Mastodon -----------------------------------------------------------------------------------------------------
+
+def mastodon(post, parts):
+    import requests
+    base = _env('MASTODON_INSTANCE').rstrip('/')
+    if not base.startswith('https://'):
+        base = 'https://' + base
+    s = requests.Session()
+    s.headers['Authorization'] = f'Bearer {_env("MASTODON_ACCESS_TOKEN")}'
+
+    def upload(img):
+        path = post.image_path(img)
+        mime, _, _ = q.image_info(path)
+        with open(path, 'rb') as fh:
+            m = _check(s.post(f'{base}/api/v2/media', timeout=TIMEOUT * 2, data={'description': img['alt']},
+                              files={'file': (img['file'], fh, mime)})).json()
+        for _ in range(30):              # large media is processed asynchronously
+            if m.get('url'):
+                return m['id']
+            time.sleep(2)
+            m = _check(s.get(f'{base}/api/v1/media/{m["id"]}', timeout=TIMEOUT)).json()
+        raise RuntimeError(f'media {img["file"]} still processing after 60 s')
+
+    def send(part, prev):
+        idx = len(sent)
+        body = {'status': part.get('text', ''), 'visibility': 'public', 'language': 'en'}
+        media = [upload(i) for i in part.get('images', [])]
+        if media:
+            body['media_ids[]'] = media
+        if prev:
+            body['in_reply_to_id'] = prev
+        # The idempotency key makes a retried request return the original post rather than a duplicate.
+        key = hashlib.sha256(f'{post.id}/{idx}/{part.get("text", "")}'.encode()).hexdigest()
+        st = _check(s.post(f'{base}/api/v1/statuses', data=body, timeout=TIMEOUT,
+                           headers={'Idempotency-Key': key})).json()
+        sent.append(st['id'])
+        return st['url'], st['id']
+
+    sent = []
+    return _run_thread(parts, send)
+
+
+# ---- Nostr --------------------------------------------------------------------------------------------------------
+
+_B32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l'
+
+
+def _bech32_polymod(values):
+    gen = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3]
+    chk = 1
+    for v in values:
+        top = chk >> 25
+        chk = (chk & 0x1ffffff) << 5 ^ v
+        for i in range(5):
+            chk ^= gen[i] if ((top >> i) & 1) else 0
+    return chk
+
+
+def _hrp_expand(hrp):
+    return [ord(x) >> 5 for x in hrp] + [0] + [ord(x) & 31 for x in hrp]
+
+
+def _convertbits(data, frm, to, pad):
+    acc = bits = 0
+    out, maxv = [], (1 << to) - 1
+    for b in data:
+        acc = (acc << frm) | b
+        bits += frm
+        while bits >= to:
+            bits -= to
+            out.append((acc >> bits) & maxv)
+    if pad and bits:
+        out.append((acc << (to - bits)) & maxv)
+    elif not pad and (bits >= frm or ((acc << (to - bits)) & maxv)):
+        raise ValueError('invalid padding')
+    return out
+
+
+def bech32_decode(s, hrp):
+    s = s.strip().lower()
+    pos = s.rfind('1')
+    if s[:pos] != hrp or pos < 1 or len(s) - pos < 7:
+        raise ValueError(f'not an {hrp} string')
+    data = [_B32.index(c) for c in s[pos + 1:]]
+    if _bech32_polymod(_hrp_expand(hrp) + data) != 1:
+        raise ValueError(f'{hrp} checksum is wrong')
+    return bytes(_convertbits(data[:-6], 5, 8, False))
+
+
+def bech32_encode(hrp, raw):
+    data = _convertbits(raw, 8, 5, True)
+    pm = _bech32_polymod(_hrp_expand(hrp) + data + [0] * 6) ^ 1
+    return hrp + '1' + ''.join(_B32[d] for d in data + [(pm >> 5 * (5 - i)) & 31 for i in range(6)])
+
+
+def nostr_keys():
+    from coincurve import PrivateKey
+    secret = bech32_decode(_env('NOSTR_NSEC'), 'nsec')
+    key = PrivateKey(secret)
+    return key, key.public_key_xonly.format().hex()
+
+
+def nostr_event(key, pubkey, kind, content, tags, created_at=None):
+    """A signed Nostr event (NIP-01): id = sha256 of the canonical serialisation, BIP-340 Schnorr signature."""
+    created_at = created_at or int(time.time())
+    ser = json.dumps([0, pubkey, created_at, kind, tags, content], separators=(',', ':'), ensure_ascii=False)
+    eid = hashlib.sha256(ser.encode()).digest()
+    sig = key.sign_schnorr(eid, os.urandom(32))
+    return {'id': eid.hex(), 'pubkey': pubkey, 'created_at': created_at, 'kind': kind, 'tags': tags,
+            'content': content, 'sig': sig.hex()}
+
+
+async def _publish_relay(url, event):
+    import websockets
+    try:
+        async with websockets.connect(url, open_timeout=15, close_timeout=5) as ws:
+            await ws.send(json.dumps(['EVENT', event]))
+            deadline = time.monotonic() + 15
+            while time.monotonic() < deadline:
+                msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=15))
+                if msg[:2] == ['OK', event['id']]:
+                    return bool(msg[2]), (msg[3] if len(msg) > 3 else '')
+            return False, 'no OK from relay'
+    except Exception as e:
+        return False, f'{type(e).__name__}: {e}'
+
+
+def nostr_relays():
+    return (os.environ.get('NOSTR_RELAYS', '').strip() or DEFAULT_RELAYS).split()
+
+
+def nostr_send(event):
+    """Publishes to every relay; succeeds when at least one accepts. Returns the list of accepting relays."""
+    relays = nostr_relays()
+
+    async def run():
+        return await asyncio.gather(*[_publish_relay(r, event) for r in relays])
+
+    results = asyncio.run(run())
+    ok = [r for r, (good, _) in zip(relays, results) if good]
+    if not ok:
+        raise RuntimeError('no relay accepted the event: ' + '; '.join(f'{r}: {m}' for r, (_, m) in zip(relays, results)))
+    return ok
+
+
+def nostr(post, parts):
+    key, pubkey = nostr_keys()
+    root = None
+
+    def send(part, prev):
+        nonlocal root
+        text = part.get('text', '')
+        tags = []
+        for img in part.get('images', []):
+            mime, w, h = q.image_info(post.image_path(img))
+            text += '\n\n' + img['url']
+            tags.append(['imeta', f'url {img["url"]}', f'm {mime}', f'dim {w}x{h}', f'alt {img["alt"]}'])
+        if prev:                         # NIP-10 marked threading
+            tags += [['e', root, '', 'root'], ['e', prev, '', 'reply'], ['p', pubkey]]
+        ev = nostr_event(key, pubkey, 1, text, tags)
+        relays = nostr_send(ev)
+        root = root or ev['id']
+        note = bech32_encode('note', bytes.fromhex(ev['id']))
+        return f'https://njump.me/{note}', ev['id']
+
+    return _run_thread(parts, send)
+
+
+def nostr_profile(profile):
+    """Publishes the account's profile (kind 0) from distribution/profile.toml."""
+    key, pubkey = nostr_keys()
+    meta = {k: v for k, v in profile.items() if k in ('name', 'display_name', 'about', 'website', 'picture', 'nip05')}
+    nostr_send(nostr_event(key, pubkey, 0, json.dumps(meta, ensure_ascii=False), []))
+    return f'https://njump.me/{bech32_encode("npub", bytes.fromhex(pubkey))}'
+
+
+# ---- X ------------------------------------------------------------------------------------------------------------
+
+def x(post, parts):
+    import requests
+    from requests_oauthlib import OAuth1
+    auth = OAuth1(_env('X_API_KEY'), _env('X_API_SECRET'), _env('X_ACCESS_TOKEN'), _env('X_ACCESS_TOKEN_SECRET'))
+
+    def send(part, prev):
+        body = {'text': part.get('text', '')}
+        if prev:
+            body['reply'] = {'in_reply_to_tweet_id': prev}
+        tid = _check(requests.post('https://api.x.com/2/tweets', json=body, auth=auth, timeout=TIMEOUT)).json()['data']['id']
+        return f'https://x.com/i/web/status/{tid}', tid
+
+    return _run_thread(parts, send)
+
+
+PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x}

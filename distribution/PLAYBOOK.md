@@ -1,0 +1,138 @@
+# Distribution playbook
+
+How The Economic Node shares its work on Bluesky, Mastodon, Nostr and X. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026. It sits under the operating rules and `AGENTS.md`: where they differ, they win.
+
+## 1. What distribution is for
+
+Distribution helps researchers, journalists and curious readers find published work, and points them to the full study, its methods and its data. It is not research and never selects research. Engagement can break ties between ready posts; it never picks topics, wording or findings (operating rules, section 8).
+
+There are three kinds of output, and a post never blurs them:
+
+| Output | What a post may do |
+|---|---|
+| **Research** (passed every gate, published) | Report the published finding at its published evidence stage, with its limitations, and link to the study. |
+| **Research note** (labelled preliminary) | The same, and every post says "preliminary research note" in its first part. |
+| **Distribution** (statistics updates such as "The Week on Chain", announcements) | Describe measurements or news. Never presented as a finding. |
+
+## 2. Who approves, and how
+
+1. A distribution agent drafts a batch of posts as files in `distribution/queue/` on a branch and opens a pull request.
+2. The pull request description carries the claim table (section 5) and the output of `python3 tools/distribute/check.py --preview`.
+3. The founder reads the batch and merges. **Merging is the approval.** Nothing else approves a post, including a passing check or an agent's recommendation.
+4. The publishing Action sends each approved post at its scheduled time. It refuses any post that did not arrive through a pull request merged by an approver.
+
+Under the governance freeze, every post needs this approval, including automated statistics updates. Letting "The Week on Chain" post without approval would be a recorded founder decision after several clean runs, not a default.
+
+Never automated: replies, likes, reposts, follows, direct messages, or any posting on forums (Reddit, Hacker News, Stack Exchange, Discord, Telegram groups and the like). Forums ban accounts for it and it would cost credibility. The founder may share there by hand.
+
+## 3. What a post may claim
+
+A post may say only what a published page on theeconomicnode.com already says, at the same strength or weaker.
+
+- **Source.** Every study, note, statistics or correction post names its source page (`source` in the post file). The check refuses a source that points to a study not marked published in `studies.json`.
+- **Evidence stage.** Keep the published wording's stage: observation, classification, interpretation or hypothesis. "We measured" and "we observe" are not "we found that people", and neither is "proves". Transaction behaviour, inferred payment behaviour and intentions stay apart.
+- **Numbers.** Every number carries its unit, its period and its definition in plain words, exactly as published. Round only the way the study rounds. A share of outputs is not a share of payments or of people.
+- **Limitations.** A thread about a finding includes the study's main limitation, in one plain sentence, in the thread itself.
+- **Nulls and narrow results** get the same treatment as positive ones. "We looked, and found little" is a legitimate post.
+- **Review.** Say what review happened, by whom, exactly as the study's "How this was checked" box says. AI review is never called peer review. Don't imply any review happened before it has.
+
+## 4. What a post may not claim
+
+The check (`tools/distribute/check.py`) blocks the mechanical cases. The rest is the drafter's responsibility and the founder's review.
+
+- Anything not on a published page: no hints about studies in progress, "coming soon" findings, scan progress or provisional numbers.
+- Price predictions, trading signals, "buy" or "sell", or anything that reads as financial advice.
+- Being first, only, or the inventor of empirical Bitcoin economics.
+- Certainty the study doesn't have ("proves", "settles", "debunks", "guaranteed").
+- Anything identifying a person, company, address, transaction or extended key. Aggregates only. Public companies' self-published holdings may be cited only as the study cites them.
+- Anything about the node, its location, the machine, holdings, IP addresses or how the scans are run beyond what Methods publishes.
+- Opinions on other people, projects or organisations; responses to controversies; politics.
+- Leading with AI ("AI-native"). The About page discloses how the work is made; a post may link to it.
+
+## 5. The claim table
+
+Every study, note or correction post lists its claims in the post file:
+
+```toml
+[[claims]]
+claim = "<the claim, as worded in the post>"
+support = "<section name>: '<the published sentence, quoted exactly>'"
+```
+
+`support` quotes the published sentence that backs the claim. The pull request description repeats the table so the founder can check each claim against the page in one pass.
+
+## 6. Voice
+
+Plain, precise, calm. Write like a careful researcher explaining a result to a smart friend.
+
+- Lead with the question or the result, not with ourselves. No "we're excited to", no "thread:", no 🧵.
+- Short sentences; active voice; one idea per post.
+- Numbers as numerals with units and ranges spelled out: "12% of outputs", "blocks 0 to 900,000", "January 2020 to June 2025".
+- No hype words (breaking, huge, massive, shocking), no rhetorical questions as hooks, no engagement bait ("thoughts?", "like and share").
+- Emoji: none. Hashtags: none, except at most one on Mastodon where it aids discovery (for example `#Bitcoin` or `#Economics`).
+- British spelling, as on the site (behaviour, organisation, licence).
+- Name what we don't know as readily as what we do.
+- Same message on every platform; only the length and link handling change.
+
+## 7. Formats
+
+| Format | Use | Shape |
+|---|---|---|
+| **Study thread** | A published study | 3 to 6 parts: the question; the main result with its number; how it was measured; the main limitation; what it means and what it doesn't; link to the study. One chart card at most in part 2. |
+| **Single post** | A note, a correction, an announcement | One part with the link. |
+| **Chart card** | One chart from a published study | One part: one sentence stating what the chart shows, the link, the image with full alt text. |
+| **The Week on Chain** | Weekly statistics update | One part, labelled "The Week on Chain", describing measurements only, linking to the statistics page. Generated from the data; approved like any other post until a founder decision says otherwise. |
+| **Correction** | A published study changed | Single post linking to the corrections entry, replying to (or quoting) the original thread where the platform allows. A correction gets at least the reach of the original. Never delete a post silently: deletion is the founder's call, and a deleted post still gets a correction post. |
+
+Threads: at most 6 parts (the check errors above 8). Each part should make sense on its own, since most readers see only one.
+
+## 8. Platform rules
+
+| | Bluesky | Mastodon | Nostr | X |
+|---|---|---|---|---|
+| Length per part | 300 characters | 500 (links count 23) | Keep under 600; check allows 2,000 | 280 weighted (links count 23) |
+| Links | Made clickable automatically | Normal | Normal | **Each post with a link costs about $0.20 instead of $0.015.** Put the one link in the last part only, or leave it out. |
+| Images | Up to 4, under 950 KB each, alt text required | Up to 4, alt text required | Linked from the site: each image needs the same file published on theeconomicnode.com (`url`) | Not sent for now (text only) |
+| Threads | Replies to the first post | Replies, public | Replies (NIP-10) | Replies |
+| Notes | Use the custom-domain handle once set | One hashtag at most | Profile is published from `distribution/profile.toml` | Off until the founder decides to pay; see SETUP.md |
+
+Use a per-platform variant (`[[variants.x.parts]]`) when a platform needs different text, typically shorter for X or without the link. The message must stay the same.
+
+## 9. Charts and alt text
+
+- **Charts** come only from a published study's own figures or its published data, unchanged in substance. Use the chart-card template (from the social preview work) once it exists: 1600×900 or 1200×1200 PNG, under 950 KB, with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0" (licence once confirmed).
+- No chart that the study doesn't contain; no cropped axes that exaggerate; no dual axes; no colour as the only carrier of meaning.
+- **Alt text** is required on every image (the check needs at least 40 characters, at most 1,000). Write it for someone who will never see the chart:
+  1. What it is: chart type and subject, for example "Line chart of <measure>, <first year> to <last year>."
+  2. The axes and units.
+  3. The pattern and the key values, in the study's evidence-stage wording, for example "The share falls from about <A>% in <year> to about <B>% from <year> onward."
+  4. Nothing the image does not show, and no claim beyond the study.
+  Don't start with "Image of"; don't repeat the post text word for word.
+- On Nostr the chart is linked from the site, so publish the image on the site before the post goes out.
+
+## 10. Scheduling
+
+- No minimum frequency. Post when there is published work to share; silence is fine.
+- Default time: 15:00 UTC on a weekday (morning in the Americas, afternoon in Europe). At most one thread per day per platform.
+- A study launch: the study thread on publication day; at most two chart cards in the following week; nothing further unless there is a correction or a genuinely new angle from the published study.
+- Posts expire 72 hours after their scheduled time by default, so a platform switched on late is not flooded with old posts. Only test posts may never expire.
+- Scheduled times are in UTC in the post file (`scheduled = 2027-01-14T15:00:00Z`).
+
+## 11. Replies and challenges
+
+The accounts don't argue. When someone challenges a result, the right answer is the challenge page (theeconomicnode.com/challenge/), which leads to a public, recorded response. Replies are by the founder, by hand, until a recorded decision says otherwise. Agents may draft suggested replies in a pull request or a chat; they are never sent automatically.
+
+## 12. How a distribution agent works
+
+1. Read START HERE, the operating rules, this playbook and `distribution/queue/README.md`.
+2. Confirm the source is published: `studies.json` has `published: true` and the page is live.
+3. Draft the batch in `distribution/queue/<id>/post.toml` (one folder per post; id like `2027-01-study-1-thread`), with images in the same folder.
+4. Fill in the claim table from the published page.
+5. Run `python3 tools/distribute/check.py --preview` until it passes. Read every warning and either fix the text or explain it in the pull request.
+6. Open one pull request per batch titled "Distribution: <what>", with the claim table, the preview output, the schedule and, if X is on, the cost estimate.
+7. Never merge. Never push posts straight to main (the publisher refuses them anyway).
+8. After the posts go out, the sent records on the `distribution-log` branch show the links. If a record says `failed` or `partial`, report it to the founder; don't re-queue by hand.
+
+## 13. Measuring
+
+Record, per batch, which posts went out and their links (the `distribution-log` branch does this). Later, when there is enough to measure, track what matters to the institution: visits to study pages, downloads of data and code, citations and reuse. Follower counts and likes are not goals.
