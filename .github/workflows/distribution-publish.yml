@@ -1,0 +1,79 @@
+name: "Distribution: publish approved posts"
+# Sends posts from distribution/queue/ that were approved by a merged pull request and are due.
+# Every rule is in tools/distribute/publish.py; setup is in distribution/SETUP.md.
+on:
+  push:
+    branches: [main]
+    paths: ['distribution/**']
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: show what would be sent, send nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write        # to save the sent records on the distribution-log branch
+  pull-requests: read    # to confirm each post arrived through a merged pull request
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: distribution     # secrets live here; restrict this environment to the main branch
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - name: Load sent records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nOne record per post and platform, written by the publishing Action. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Publish
+        env:
+          DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
+          DISTRIBUTION_APPROVERS: ${{ vars.DISTRIBUTION_APPROVERS }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ vars.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
+          NOSTR_RELAYS: ${{ vars.NOSTR_RELAYS }}
+          X_ENABLED: ${{ vars.X_ENABLED }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/publish.py --state state --dry-run
+          else
+            python3 tools/distribute/publish.py --state state
+          fi
+      - name: Save sent records
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Distribution log: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi

@@ -47,6 +47,16 @@ Never edit a published finding in place. Publish a new version with a dated note
 6. Founder confirms the licence (provisional CC BY 4.0 / MIT) and the AI-assistance statement on About.
 7. Search Console and Bing Webmaster: verify the domain and submit `sitemap.xml` once.
 
+## Distribution (social posts)
+
+Posts go to Bluesky, Mastodon, Nostr and (if paid for) X from `distribution/queue/`. Rules: `distribution/PLAYBOOK.md`. Account and key setup: `distribution/SETUP.md`.
+
+- An agent opens a pull request with a batch of posts; the founder merges it; merging is the approval.
+- `.github/workflows/distribution-publish.yml` runs every 30 minutes and on each merge. It sends due posts that arrived through a pull request merged by someone in `DISTRIBUTION_APPROVERS`, once per platform, and records each send on the `distribution-log` branch.
+- Keys are secrets in the `distribution` GitHub environment, restricted to `main`. Master switch: the `DISTRIBUTION_ENABLED` variable; set it to `false` to stop all posting.
+- A failed run emails the repository owner. A thread that failed part-way is recorded as `partial` and never re-sent automatically.
+- Scheduled workflows in a public repository pause after 60 days without commits; any merge restarts them.
+
 ## Accounts and security
 
 - Payments, passwords and sign-ins stay with the founder. Two-factor authentication on GitHub, Namecheap, Zenodo and OpenAI.

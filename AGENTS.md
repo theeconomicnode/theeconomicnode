@@ -18,8 +18,10 @@ The Economic Node is an independent research institution. This repository is its
 - Correct published studies by publishing a new version; never edit a finding in place. Record it in `studies.json` corrections.
 - Work on a branch and open a pull request. The founder's approval of the pull request is the publication decision.
 - Use precise terms: outputs, payments, transactions and entities are different things.
+- Distribution posts follow `distribution/PLAYBOOK.md`: drafted only from published work, queued in `distribution/queue/` through a pull request, and checked with `python3 tools/distribute/check.py --preview`. The founder's merge approves them; never push posts straight to `main`.
 
 ## Commands
 - Build and check the site: `python3 build.py --check`
 - Release-check a study: `python3 tools/release_check.py studies/<slug>`
-- Deploys run automatically from `main` via `.github/workflows/pages.yml`.
+- Check queued posts: `python3 tools/distribute/check.py --preview`
+- Deploys run automatically from `main` via `.github/workflows/pages.yml`; approved posts are sent by `.github/workflows/distribution-publish.yml`.

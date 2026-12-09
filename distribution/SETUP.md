@@ -1,0 +1,142 @@
+# Distribution setup: accounts, keys and switching on
+
+For the founder. About 30 minutes in total. Passwords, app passwords, tokens and the Nostr key go into NordPass and into GitHub's encrypted settings, **never into a chat, an issue, a commit or a file in this repository.**
+
+Nothing posts until step 6 is done, and even then only posts merged through a pull request by an approver are sent.
+
+## 1. Bluesky (5 minutes)
+
+1. Go to https://bsky.app and choose **Sign up**. Hosting provider: Bluesky Social (the default). Email: research@theeconomicnode.com once forwarding works, otherwise your usual address (it can be changed later). Password: generate one in NordPass. Handle: `theeconomicnode` (it becomes `theeconomicnode.bsky.social`).
+2. Confirm the email Bluesky sends.
+3. **Settings → Privacy and security → Two-factor authentication**: turn on email two-factor.
+4. **Settings → Privacy and security → App passwords → Add app password**. Name it `github-publisher`. Leave "Allow access to your direct messages" **off**. Copy the app password into NordPass (a note on the Bluesky entry). It's shown once.
+5. Profile (**Profile → Edit profile**): display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
+6. Optional, later, recommended: use the domain as the handle (`@theeconomicnode.com`), which proves the account is ours. **Settings → Account → Handle → I have my own domain**, enter `theeconomicnode.com`, choose **DNS panel**. Bluesky shows a TXT record. In Namecheap: **Domain List → Manage → Advanced DNS → Add new record**: type `TXT Record`, host `_atproto`, value exactly as Bluesky shows it (starts `did=did:plc:`). Save, wait a few minutes, then **Verify DNS record** in Bluesky. If you do this, update the `BLUESKY_HANDLE` variable in step 5 to `theeconomicnode.com`.
+
+## 2. Mastodon (5 minutes)
+
+1. Go to https://mastodon.social/auth/sign_up (the largest general server, run by the Mastodon non-profit). Username `theeconomicnode`, NordPass password. Confirm the email.
+2. **Preferences → Account → Two-factor auth**: set up with your authenticator app; store the recovery codes in NordPass.
+3. **Preferences → Development → New application**. Application name: `The Economic Node publisher`. Website: `https://theeconomicnode.com`. Scopes: **untick `read`, `write`, `follow` and `profile`**, then tick only **`write:statuses`** and **`write:media`**. Submit.
+4. Click the application name. Copy **Your access token** into NordPass. (It can post but cannot read your messages, follow, or change the account.)
+5. **Edit profile**: display name `The Economic Node`; bio as for Bluesky; add a profile metadata row: label `Website`, content `https://theeconomicnode.com` (it shows as verified once the site links back, which the site work will add).
+
+## 3. Nostr (5 minutes, on your PC)
+
+On Nostr the key **is** the account: there is no password reset and no company to appeal to. Whoever has the secret key can post as us forever, so it is made on your computer and goes only into NordPass and GitHub.
+
+Open a terminal (on your own login, not the `research` account) and paste this whole block. It uses only Python's standard library, installs nothing, and writes the key to a file only you can read:
+
+```
+python3 -I - <<'EOF'
+import os, secrets
+P = 2**256 - 2**32 - 977
+N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+G = (0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798,
+     0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8)
+def add(a, b):
+    if a is None: return b
+    if b is None: return a
+    if a[0] == b[0] and (a[1] + b[1]) % P == 0: return None
+    if a == b: l = 3 * a[0] * a[0] * pow(2 * a[1], -1, P) % P
+    else: l = (b[1] - a[1]) * pow(b[0] - a[0], -1, P) % P
+    x = (l * l - a[0] - b[0]) % P
+    return (x, (l * (a[0] - x) - a[1]) % P)
+def mul(k, pt):
+    r = None
+    while k:
+        if k & 1: r = add(r, pt)
+        pt = add(pt, pt); k >>= 1
+    return r
+B = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l'
+def pm(v):
+    g = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3]; c = 1
+    for x in v:
+        t = c >> 25; c = (c & 0x1ffffff) << 5 ^ x
+        for i in range(5): c ^= g[i] if (t >> i) & 1 else 0
+    return c
+def enc(hrp, raw):
+    a = b = 0; d = []
+    for x in raw:
+        a = a << 8 | x; b += 8
+        while b >= 5: b -= 5; d.append(a >> b & 31)
+    if b: d.append(a << (5 - b) & 31)
+    h = [ord(x) >> 5 for x in hrp] + [0] + [ord(x) & 31 for x in hrp]
+    p = pm(h + d + [0] * 6) ^ 1
+    return hrp + '1' + ''.join(B[x] for x in d + [p >> 5 * (5 - i) & 31 for i in range(6)])
+while True:
+    k = secrets.randbelow(N)
+    if k: break
+nsec = enc('nsec', k.to_bytes(32, 'big'))
+npub = enc('npub', mul(k, G)[0].to_bytes(32, 'big'))
+path = os.path.expanduser('~/nostr-theeconomicnode.txt')
+try:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+except FileExistsError:
+    raise SystemExit(f'{path} already exists: a key was made before. Nothing was changed.')
+with os.fdopen(fd, 'w') as f:
+    f.write(f'NOSTR_NSEC (secret, never share): {nsec}\nnpub (public): {npub}\n')
+print(f'Done. Public key (safe to share): {npub}')
+print(f'Secret key saved to {path}, readable only by you.')
+EOF
+```
+
+It prints `Done. Public key (safe to share): npub1...`. The npub is public; you can send it to me in chat, and I'll add it to the site for verification (NIP-05). Then:
+
+1. Show the file:
+   ```
+   cat ~/nostr-theeconomicnode.txt
+   ```
+2. In NordPass, create a secure note "Nostr: The Economic Node" and paste both lines.
+3. Paste the `nsec1...` value into GitHub in step 5, then delete the file:
+   ```
+   shred -u ~/nostr-theeconomicnode.txt
+   ```
+
+The same script is in the repository at `tools/distribute/nostr_keygen.py` if you want to read it first. The Nostr profile (name, description, website) is published by the Action from `distribution/profile.toml`; you don't need a Nostr app.
+
+## 4. X (reserve the handle now; posting is a payment decision)
+
+1. Go to https://x.com/i/flow/signup. Name `The Economic Node`, handle `theeconomicnode`, NordPass password. **Settings → Security and account access → Security → Two-factor authentication**: authentication app.
+2. Profile: bio and website as for Bluesky.
+3. **Stop here unless you decide to pay for posting.** X has no free posting tier: its API is pay-per-use, about $0.015 per post and about $0.20 per post containing a link (checked December 2026). A five-part thread with one link is about $0.26; a year of weekly threads is roughly $15. You buy prepaid credits with a card and can set a spending cap. That is your decision; the pipeline keeps X off until you set `X_ENABLED`.
+4. If you decide yes: sign in at https://console.x.com with the X account, accept the developer terms, buy a small amount of credit and set a spending cap. Create an app named `The Economic Node publisher`. In its **User authentication settings** set **App permissions: Read and write**. Then under **Keys and tokens** generate (in this order) the **API Key and Secret** and the **Access Token and Secret** (the access token must be generated after the permission is set to Read and write). Copy all four into NordPass.
+
+## 5. GitHub: store the keys (5 minutes)
+
+All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/environments.
+
+1. **New environment**, name `distribution`. Under **Deployment branches and tags** choose **Selected branches and tags → Add deployment branch or tag rule**, pattern `main`. This means the keys are only ever available to the publishing job on `main`, never to a pull request.
+2. In the `distribution` environment, **Add environment secret** for each value you have (names exactly as shown):
+
+   | Secret | Value |
+   |---|---|
+   | `BLUESKY_APP_PASSWORD` | the Bluesky app password |
+   | `MASTODON_ACCESS_TOKEN` | the Mastodon access token |
+   | `NOSTR_NSEC` | the `nsec1...` value |
+   | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` | only if you decided to pay for X |
+
+3. In the same environment, **Add environment variable** for these (not secret):
+
+   | Variable | Value |
+   |---|---|
+   | `DISTRIBUTION_APPROVERS` | your GitHub username (whoever merges is checked against this) |
+   | `BLUESKY_HANDLE` | `theeconomicnode.bsky.social` (or `theeconomicnode.com` after step 1.6) |
+   | `MASTODON_INSTANCE` | `https://mastodon.social` |
+   | `X_ENABLED` | `true` only if you decided to pay for X; otherwise leave it out |
+
+   A platform with no secret is simply skipped, so you can add them one at a time.
+
+4. Recommended: protect `main` so nothing reaches it except through a pull request. https://github.com/theeconomicnode/theeconomicnode/settings/branches → **Add classic branch protection rule** (or a ruleset): branch name pattern `main`, tick **Require a pull request before merging** (approvals: 0, since you merge your own pull requests). The publisher already refuses posts that didn't come through a merged pull request; this closes the gap for the rest of the site too.
+
+## 6. Switch on and send the hello post (2 minutes)
+
+1. In the `distribution` environment, add the variable `DISTRIBUTION_ENABLED` = `true`.
+2. Within 30 minutes the Action sends the queued hello post (`distribution/queue/2026-12-hello/`) to each platform whose keys are present. To send it now instead: https://github.com/theeconomicnode/theeconomicnode/actions → **Distribution: publish approved posts → Run workflow**, untick **Dry run**, **Run workflow**.
+3. Check that the post appears on each account. The run's log shows a link per platform, and the record is saved on the `distribution-log` branch.
+
+**To stop all posting at any time**, set `DISTRIBUTION_ENABLED` to `false` (or delete it). Nothing is sent while it is off. To revoke a platform, delete its app password or token on the platform itself.
+
+## What happens afterwards
+
+A distribution agent drafts each batch as a pull request (PLAYBOOK.md, section 12). You read it, check the claim table, and merge; merging is the approval. Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.

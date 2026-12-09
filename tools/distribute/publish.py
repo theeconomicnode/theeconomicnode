@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""
+publish.py: sends the posts in distribution/queue/ that are due, approved and not yet sent.
+
+  python3 tools/distribute/publish.py --state <dir>             publish (the GitHub Action runs this every 30 minutes)
+  python3 tools/distribute/publish.py --state <dir> --dry-run   show what would be sent; sends nothing
+
+Nothing is sent unless every one of these holds:
+  1. DISTRIBUTION_ENABLED is "true" (the master switch, a repository variable).
+  2. The post passes check.py.
+  3. Approval: the last commit that changed the post's folder belongs to a pull request merged into main by someone
+     listed in DISTRIBUTION_APPROVERS. A post pushed straight to main, or changed after its merge outside a
+     pull request, is not sent.
+  4. Its scheduled time has passed and it has not expired (default 72 hours after the scheduled time), so switching
+     on a platform later does not flood it with old posts.
+  5. The platform's credentials are present (and for X, X_ENABLED is "true", since X charges per post).
+  6. The state record (one file per post and platform, kept on the distribution-log branch) shows it was not sent.
+
+A failure before anything went out is retried on later runs, up to 3 attempts. A thread that failed part-way is
+recorded as "partial" and never retried automatically, because re-sending would duplicate what went out.
+The run exits non-zero after any failure, so GitHub emails the repository owner.
+"""
+import argparse, datetime as dt, hashlib, json, os, subprocess, sys, tomllib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import postqueue as q
+import platforms as P
+
+MAX_ATTEMPTS = 3
+PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+class State:
+    def __init__(self, root):
+        self.root = root
+
+    def path(self, post_id, platform):
+        return os.path.join(self.root, 'posts', post_id, f'{platform}.json')
+
+    def get(self, post_id, platform):
+        p = self.path(post_id, platform)
+        if os.path.isfile(p):
+            with open(p) as f:
+                return json.load(f)
+        return None
+
+    def put(self, post_id, platform, rec):
+        p = self.path(post_id, platform)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        rec['recorded_at'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+        with open(p, 'w') as f:
+            json.dump(rec, f, indent=2)
+            f.write('\n')
+
+
+def approval(path):
+    """(approved, reason) for a post folder or file. Uses git history and the GitHub API (GITHUB_REPOSITORY and
+    GITHUB_TOKEN, both supplied by the Action)."""
+    import requests
+    approvers = {a.strip().lower() for a in os.environ.get('DISTRIBUTION_APPROVERS', '').replace(',', ' ').split() if a}
+    if not approvers:
+        return False, 'DISTRIBUTION_APPROVERS is not set'
+    rel = os.path.relpath(path, q.ROOT)
+    sha = subprocess.run(['git', 'log', '-1', '--format=%H', '--', rel], cwd=q.ROOT, capture_output=True, text=True,
+                         check=True).stdout.strip()
+    if not sha:
+        return False, f'no commit found for {rel} (is the checkout shallow?)'
+    repo, token = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
+    if not repo or not token:
+        return False, 'GITHUB_REPOSITORY or GITHUB_TOKEN not set'
+    h = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json'}
+    r = requests.get(f'https://api.github.com/repos/{repo}/commits/{sha}/pulls', headers=h, timeout=30)
+    r.raise_for_status()
+    for pr in r.json():
+        if pr.get('base', {}).get('ref') != 'main' or not pr.get('merged_at'):
+            continue
+        full = requests.get(pr['url'], headers=h, timeout=30)
+        full.raise_for_status()
+        by = ((full.json().get('merged_by') or {}).get('login') or '').lower()
+        if by in approvers:
+            return True, f'pull request #{pr["number"]} merged by {by}'
+        return False, f'pull request #{pr["number"]} was merged by {by or "unknown"}, who is not an approver'
+    return False, f'commit {sha[:7]} did not arrive through a merged pull request'
+
+
+def publish_profile(state, dry, enabled):
+    """Publishes the Nostr profile (kind 0) when distribution/profile.toml changes. Bluesky, Mastodon and X profiles
+    are edited by hand when the accounts are created (SETUP.md)."""
+    if not os.path.isfile(PROFILE) or not P.configured('nostr'):
+        return True
+    with open(PROFILE, 'rb') as f:
+        raw = f.read()
+    digest = hashlib.sha256(raw).hexdigest()
+    rec = state.get('_profile', 'nostr')
+    if rec and rec.get('sha256') == digest:
+        return True
+    prof = tomllib.loads(raw.decode()).get('nostr', {})
+    if dry or not enabled:
+        log(f'[profile] nostr: would publish profile {prof}')
+        return True
+    approved, why = approval(PROFILE)
+    if not approved:
+        log(f'[profile] nostr: not published: not approved ({why})')
+        return True
+    try:
+        url = P.nostr_profile(prof)
+        state.put('_profile', 'nostr', {'status': 'posted', 'sha256': digest, 'urls': [url]})
+        log(f'[profile] nostr: published {url}')
+        return True
+    except Exception as e:
+        log(f'[profile] nostr: FAILED {type(e).__name__}: {e}')
+        return False
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--state', required=True, help='folder holding the sent records (the distribution-log branch)')
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args(argv)
+    now = dt.datetime.now(dt.timezone.utc)
+    enabled = os.environ.get('DISTRIBUTION_ENABLED', '').strip().lower() == 'true'
+    dry = a.dry_run or not enabled
+    if not enabled:
+        log('DISTRIBUTION_ENABLED is not "true": dry run only, nothing will be sent.')
+    state = State(a.state)
+    ok = True
+
+    posts, errors = q.load_all()
+    for e in errors:
+        log(f'ERROR {e}')
+        ok = False
+    published = q.published_slugs()
+    configured = {p: P.configured(p) for p in q.PLATFORMS}
+    log('Platforms switched on: ' + (', '.join(p for p, c in configured.items() if c) or 'none'))
+    ok &= publish_profile(state, dry, enabled)
+
+    for post in sorted(posts, key=lambda p: str(p.scheduled)):
+        E, _ = q.check_post(post, published)
+        if E:
+            log(f'[{post.id}] skipped: fails check.py ({E[0]})')
+            ok = False
+            continue
+        if not post.due(now):
+            log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
+            continue
+        pending = [p for p in post.platforms if not state.get(post.id, p)
+                   or (state.get(post.id, p)['status'] == 'failed' and state.get(post.id, p).get('attempts', 0) < MAX_ATTEMPTS)]
+        if not pending:
+            continue
+        if post.expired(now):
+            for p in pending:
+                if not state.get(post.id, p):
+                    log(f'[{post.id}] {p}: expired before it could be sent; recorded as skipped')
+                    if not dry:
+                        state.put(post.id, p, {'status': 'skipped', 'reason': 'expired before the platform was switched on'})
+            continue
+        if not dry:
+            approved, why = approval(post.dir)
+            if not approved:
+                log(f'[{post.id}] not sent: not approved ({why})')
+                continue
+            log(f'[{post.id}] approved: {why}')
+        for p in pending:
+            if not configured[p]:
+                log(f'[{post.id}] {p}: platform not switched on; waiting')
+                continue
+            parts = post.parts(p)
+            if dry:
+                log(f'[{post.id}] {p}: would send {len(parts)} part(s)')
+                continue
+            prev = state.get(post.id, p) or {}
+            try:
+                urls = P.PUBLISHERS[p](post, parts)
+                state.put(post.id, p, {'status': 'posted', 'urls': urls})
+                log(f'[{post.id}] {p}: posted {urls[0]}')
+            except P.Partial as e:
+                state.put(post.id, p, {'status': 'partial', 'urls': e.urls, 'error': e.error})
+                log(f'[{post.id}] {p}: PARTIAL, {len(e.urls)} of {len(parts)} parts out; not retried. {e.error}')
+                ok = False
+            except Exception as e:
+                n = prev.get('attempts', 0) + 1
+                state.put(post.id, p, {'status': 'failed', 'attempts': n, 'error': f'{type(e).__name__}: {e}'})
+                log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
+                ok = False
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

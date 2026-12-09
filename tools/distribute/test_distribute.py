@@ -1,0 +1,251 @@
+"""Offline tests for the distribution tools. Run: python3 -m unittest discover -s tools/distribute -p 'test_*.py'"""
+import datetime as dt, json, os, struct, sys, tempfile, unittest, zlib
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import postqueue as q
+
+
+def write_post(root, pid, toml, files=()):
+    d = os.path.join(root, pid)
+    os.makedirs(d)
+    with open(os.path.join(d, 'post.toml'), 'w') as f:
+        f.write(toml)
+    for name, data in files:
+        with open(os.path.join(d, name), 'wb') as f:
+            f.write(data)
+    return d
+
+
+def png(w, h):
+    raw = b''.join(b'\x00' + b'\x00' * w * 3 for _ in range(h))
+    chunk = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b''))
+
+
+BASE = '''id = "{pid}"
+kind = "{kind}"
+scheduled = 2027-01-14T15:00:00Z
+platforms = ["bluesky", "mastodon", "nostr", "x"]
+{extra}
+[[parts]]
+text = """{text}"""
+'''
+
+
+class CheckTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def check(self, pid='p', kind='announcement', text='Plain text.', extra='', files=(), published=()):
+        root = tempfile.mkdtemp(dir=self.root)
+        write_post(root, pid, BASE.format(pid=pid, kind=kind, text=text, extra=extra), files)
+        posts, errs = q.load_all(root)
+        self.assertEqual(errs, [])
+        return q.check_post(posts[0], set(published))
+
+    def test_hello_post_in_repo_passes(self):
+        posts, errs = q.load_all()
+        self.assertEqual(errs, [])
+        hello = [p for p in posts if p.id == '2026-12-hello'][0]
+        self.assertEqual(q.check_post(hello), ([], []))
+
+    def test_plain_post_ok(self):
+        self.assertEqual(self.check()[0], [])
+
+    def test_too_long_for_x_only(self):
+        E, _ = self.check(text='a' * 290)
+        self.assertEqual(len(E), 1)
+        self.assertIn('x part 1', E[0])
+
+    def test_urls_count_23(self):
+        self.assertEqual(q.text_length('x', 'see https://theeconomicnode.com/research/some-very-long-slug-here/'), 27)
+        self.assertEqual(q.text_length('mastodon', 'https://theeconomicnode.com/a-long-path-indeed/'), 23)
+
+    def test_forbidden_wording(self):
+        for bad in ('Our peer-reviewed study', 'the first ever measure', 'price target of $1m', 'Buy bitcoin now'):
+            E, _ = self.check(text=bad)
+            self.assertTrue(E, bad)
+
+    def test_caution_wording_warns(self):
+        E, W = self.check(text='This proves it.')
+        self.assertEqual(E, [])
+        self.assertTrue(W)
+
+    def test_addresses_and_txids_blocked(self):
+        for bad in ('bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq', '1BoatSLRHtKNngkdXEeobR76b53LETtpyT', '10.0.0.12', 'a' * 64):
+            E, _ = self.check(text=f'look {bad}')
+            self.assertTrue(E, bad)
+
+    def test_allow_hex(self):
+        h = 'ab' * 32
+        E, _ = self.check(text=f'Protocol hash {h}', extra=f'allow_hex = ["{h}"]')
+        self.assertEqual(E, [])
+
+    def test_study_needs_published_source_and_claims(self):
+        E, _ = self.check(kind='study', text='x')
+        self.assertTrue(any('source' in e for e in E))
+        src = 'source = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"'
+        E, _ = self.check(pid='a', kind='study', text='x', extra=src)
+        self.assertTrue(any('not published' in e for e in E))
+        self.assertTrue(any('claims' in e for e in E))
+        claims = src + '\n[[claims]]\nclaim = "c"\nsupport = "s"\n'
+        E, _ = self.check(pid='b', kind='study', text='x', extra=claims, published={'does-anyone-price-in-bitcoin'})
+        self.assertEqual(E, [])
+
+    def test_only_tests_never_expire(self):
+        E, _ = self.check(extra='expires_after_hours = 0')
+        self.assertTrue(any('never expire' in e for e in E))
+
+    def test_image_rules(self):
+        toml = BASE.format(pid='img', kind='announcement', text='Chart.', extra='') + \
+            '[[parts.images]]\nfile = "c.png"\nalt = "short"\n'
+        write_post(self.root, 'img', toml, [('c.png', png(16, 9))])
+        posts, _ = q.load_all(self.root)
+        E, W = q.check_post(posts[0], set())
+        self.assertTrue(any('alt text' in e for e in E))
+        self.assertTrue(any('Nostr has no image upload' in e for e in E))
+        self.assertTrue(any('text only' in w for w in W))
+        self.assertEqual(q.image_info(os.path.join(self.root, 'img', 'c.png')), ('image/png', 16, 9))
+
+    def test_variant_used(self):
+        toml = BASE.format(pid='v', kind='announcement', text='Default.', extra='') + \
+            '[[variants.x.parts]]\ntext = "For X."\n'
+        write_post(self.root, 'v', toml)
+        post = q.load_all(self.root)[0][0]
+        self.assertEqual(post.parts('x')[0]['text'], 'For X.')
+        self.assertEqual(post.parts('bluesky')[0]['text'], 'Default.')
+
+    def test_expiry(self):
+        write_post(self.root, 'e', BASE.format(pid='e', kind='announcement', text='t', extra=''))
+        post = q.load_all(self.root)[0][0]
+        t = post.scheduled
+        self.assertFalse(post.due(t - dt.timedelta(minutes=1)))
+        self.assertTrue(post.due(t))
+        self.assertFalse(post.expired(t + dt.timedelta(hours=71)))
+        self.assertTrue(post.expired(t + dt.timedelta(hours=73)))
+
+
+class NostrTests(unittest.TestCase):
+    def test_bech32_roundtrip_and_signature(self):
+        try:
+            from coincurve import PrivateKey, PublicKeyXOnly
+        except ImportError:
+            self.skipTest('coincurve not installed')
+        import platforms as P
+        secret = bytes(range(1, 33))
+        nsec = P.bech32_encode('nsec', secret)
+        self.assertTrue(nsec.startswith('nsec1'))
+        self.assertEqual(P.bech32_decode(nsec, 'nsec'), secret)
+        with self.assertRaises(ValueError):
+            P.bech32_decode(nsec[:-1] + ('q' if nsec[-1] != 'q' else 'p'), 'nsec')
+        with mock.patch.dict(os.environ, {'NOSTR_NSEC': nsec}):
+            key, pub = P.nostr_keys()
+        ev = P.nostr_event(key, pub, 1, 'hello', [], created_at=1700000000)
+        ser = json.dumps([0, pub, 1700000000, 1, [], 'hello'], separators=(',', ':'))
+        import hashlib
+        self.assertEqual(ev['id'], hashlib.sha256(ser.encode()).hexdigest())
+        self.assertTrue(PublicKeyXOnly(bytes.fromhex(pub)).verify(bytes.fromhex(ev['sig']), bytes.fromhex(ev['id'])))
+
+    def test_known_npub(self):
+        import platforms as P
+        # NIP-19 test vector
+        pub = '3bf0c63fcb93463407af97a5e5ee64fa883d107ef9e558472c4eb9aaaefa459d'
+        self.assertEqual(P.bech32_encode('npub', bytes.fromhex(pub)),
+                         'npub180cvv07tjdrrgpa0j7j7tmnyl2yr6yr7l8j4s3evf6u64th6gkwsyjh6w6')
+
+
+class PublishTests(unittest.TestCase):
+    """The publisher with every network call replaced: checks state handling, expiry, approval and partial threads."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.queue = os.path.join(self.tmp.name, 'queue')
+        self.state = os.path.join(self.tmp.name, 'state')
+        os.makedirs(self.queue)
+        import publish, platforms
+        self.publish, self.P = publish, platforms
+        now = dt.datetime.now(dt.timezone.utc)
+        due = (now - dt.timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        old = (now - dt.timedelta(hours=100)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        for pid, when in (('due', due), ('old', old)):
+            write_post(self.queue, pid, BASE.format(pid=pid, kind='announcement', text='t', extra='')
+                       .replace('2027-01-14T15:00:00Z', when).replace(', "nostr", "x"', ''))
+        self.sent = []
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_publish(self, env, fail=None, approved=True):
+        def fake(platform):
+            def send(post, parts):
+                if fail == platform:
+                    raise RuntimeError('boom')
+                if fail == platform + '-partial':
+                    raise self.P.Partial(['u1'], 'boom')
+                self.sent.append((post.id, platform))
+                return [f'https://{platform}/{post.id}']
+            return send
+        pubs = {p: fake(p) for p in q.PLATFORMS}
+        env = {'DISTRIBUTION_ENABLED': 'true', **env}
+        with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(q, 'QUEUE', self.queue), \
+             mock.patch.object(q, 'load_all', lambda queue=None: q.__dict__['_orig_load'](self.queue)), \
+             mock.patch.object(self.P, 'PUBLISHERS', pubs), \
+             mock.patch.object(self.publish, 'approval', lambda path: (approved, 'test')), \
+             mock.patch.object(self.publish, 'PROFILE', '/nonexistent'):
+            return self.publish.main(['--state', self.state])
+
+    @classmethod
+    def setUpClass(cls):
+        q._orig_load = q.load_all
+
+    def test_sends_once_and_skips_expired(self):
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.assertEqual(self.run_publish(env), 0)
+        self.assertEqual(self.sent, [('due', 'bluesky')])
+        rec = json.load(open(os.path.join(self.state, 'posts', 'old', 'bluesky.json')))
+        self.assertEqual(rec['status'], 'skipped')
+        self.assertEqual(self.run_publish(env), 0)
+        self.assertEqual(self.sent, [('due', 'bluesky')])          # not sent twice
+
+    def test_disabled_sends_nothing(self):
+        env = {'DISTRIBUTION_ENABLED': 'false', 'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish(env)
+        self.assertEqual(self.sent, [])
+        self.assertFalse(os.path.exists(os.path.join(self.state, 'posts')))
+
+    def test_unapproved_sends_nothing(self):
+        self.run_publish({'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}, approved=False)
+        self.assertEqual(self.sent, [])
+
+    def test_x_needs_switch(self):
+        x = {'X_API_KEY': 'a', 'X_API_SECRET': 'b', 'X_ACCESS_TOKEN': 'c', 'X_ACCESS_TOKEN_SECRET': 'd'}
+        with mock.patch.dict(os.environ, x, clear=True):
+            self.assertFalse(self.P.configured('x'))
+        with mock.patch.dict(os.environ, {**x, 'X_ENABLED': 'true'}, clear=True):
+            self.assertTrue(self.P.configured('x'))
+
+    def test_failure_retried_then_stops(self):
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        for n in range(1, 5):
+            self.assertEqual(self.run_publish(env, fail='bluesky'), 1 if n <= 3 else 0)
+        rec = json.load(open(os.path.join(self.state, 'posts', 'due', 'bluesky.json')))
+        self.assertEqual(rec['attempts'], 3)
+
+    def test_partial_never_retried(self):
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.assertEqual(self.run_publish(env, fail='bluesky-partial'), 1)
+        self.assertEqual(self.run_publish(env), 0)
+        self.assertEqual(self.sent, [])
+        rec = json.load(open(os.path.join(self.state, 'posts', 'due', 'bluesky.json')))
+        self.assertEqual(rec['status'], 'partial')
+
+
+if __name__ == '__main__':
+    unittest.main()
