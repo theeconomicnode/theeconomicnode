@@ -57,7 +57,7 @@ Founder decision, December 9, 2026. Each would need the founder's time per study
 | **Mastodon** | Smallest reach for this audience: economists mostly went to Bluesky, Bitcoiners are on X and Nostr. Rejected again on December 9, 2026: Bridgy Fed is the fediverse route. The code stays. |
 | **Reddit, Hacker News, Stack Exchange, Discord, Telegram groups (automated)** | Banned by our rules and by theirs; it costs credibility. Sharing there by hand is also not done (founder decision, December 9, 2026). |
 | **Wikipedia** | Our rules forbid editing it. If others cite the work there, good. |
-| **Paid directories, listing fees, crypto press-release wires** | Paid placement and low credibility; at odds with an independent research institution. |
+| **Paid directories, listing fees, crypto press-release wires** | Paid placement and low credibility; at odds with an independent research project. |
 | **Kaggle, Hugging Face, data.world** | Low return now: Zenodo plus Dataset Search covers data discovery. Reconsider once there are several datasets. |
 | **Medium, Substack or LinkedIn mirrors** | Duplicate content that competes with our own pages in search. A newsletter fed by `feed.xml` can come later, as a founder decision. |
 | **arXiv (econ)** | Needs an endorsement from an existing author; revisit after outside reviewers know the work. |

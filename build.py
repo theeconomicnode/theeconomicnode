@@ -18,12 +18,23 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact')]
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
-          ('Institution', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
+          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
 FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wght-normal.woff2')
+
+# The three publication types. Every page, feed entry, card and post uses these names and badges, so a methods
+# explanation is never mistaken for an empirical finding. The research register lists all three.
+CATS = {
+    'study': ('Study', 'Original empirical findings, tested against a frozen, timestamped protocol.'),
+    'research-note': ('Research note', 'Short empirical observations, narrower than a study, labelled as notes and reviewed before publication.'),
+    'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. Not findings.'),
+}
+
+def badge(kind):
+    return f'<span class="badge b-{kind}">{CATS[kind][0]}</span>'
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
 
@@ -104,7 +115,7 @@ def page(meta, body):
 '''
 
 def footer():
-    """Quiet institutional footer: identity, three link groups, then disclosure and licence on a restrained bottom line."""
+    """Quiet footer: identity, three link groups, then disclosure and licence on a restrained bottom line."""
     soc = S.get('social') or {}
     social = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
     cols = []
@@ -146,11 +157,15 @@ def notes_list():
     """Methods notes explain how we work. A separate category: not research, not counted with studies."""
     if not NOTES:
         return '<p>None yet.</p>'
-    return '<ul class="notes">' + ''.join(f'<li><a href="{m["path"]}">{html.escape(m["title"])}</a> <span class="muted">· {long_date(m["date"])}</span>'
-                                          f'<br><small>{html.escape(m["description"])}</small></li>' for m in NOTES) + '</ul>'
+    return '<ul class="pubs">' + ''.join(pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in NOTES) + '</ul>'
+
+def pub_item(kind, href, title, date, summary):
+    return (f'<li>{badge(kind)} <span class="muted">{long_date(date)}</span><br><a class="pt" href="{href}">{html.escape(title)}</a>'
+            f'<br><small>{html.escape(summary)}</small></li>')
 
 def note_banner(meta):
-    return (f'<p class="label">Methods note · {long_date(meta["date"])}</p>\n')
+    return (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span>'
+            f' <a href="/research/#methods-notes">Listed in the research register</a></p>\n')
 
 def nostr_json():
     """NIP-05: makes _@theeconomicnode.com (shown as theeconomicnode.com) a verified name for our Nostr key."""
@@ -167,34 +182,44 @@ def analytics():
 def feed():
     """Atom feed of published studies and corrections: for feed readers, a newsletter service and aggregators."""
     e = html.escape
-    items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '')
+    items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '', kind_of(s))
              for s in REG['studies'] if s.get('published') and s.get('date')]
-    items += [(m['date'], S['base_url'] + m['path'], f'Methods note: {m["title"]}', m['description']) for m in NOTES]
-    items = [(d, u, u, t, sm) for d, u, t, sm in items]
+    items += [(m['date'], S['base_url'] + m['path'], m['title'], m['description'], 'methods-note') for m in NOTES]
+    items = [(d, u, u, f'{CATS[k][0]}: {t}', sm, k) for d, u, t, sm, k in items]
     items += [(c['date'], f'{S["base_url"]}/research/', f'tag:{S["domain"]},{c["date"]}:correction-{i}',
-               f'Correction: {c["text"][:80]}', c['text']) for i, c in enumerate(REG['corrections']) if c.get('date')]
+               f'Correction: {c["text"][:80]}', c['text'], 'correction') for i, c in enumerate(REG['corrections']) if c.get('date')]
     items.sort(reverse=True)
     updated = (items[0][0] if items else S['disclosure_date']) + 'T00:00:00Z'
     entries = ''.join(f'<entry><title>{e(t)}</title><link href="{u}"/><id>{i}</id><updated>{d}T00:00:00Z</updated>'
-                      f'<summary>{e(sm)}</summary></entry>\n' for d, u, i, t, sm in items)
+                      f'<category term="{k}" label="{e(CATS[k][0]) if k in CATS else "Correction"}"/>'
+                      f'<summary>{e(sm)}</summary></entry>\n' for d, u, i, t, sm, k in items)
     return (f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
             f'<title>{e(S["name"])}</title><subtitle>{e(S["tagline"])}</subtitle>'
             f'<link href="{S["base_url"]}/feed.xml" rel="self"/><link href="{S["base_url"]}/"/>'
             f'<id>{S["base_url"]}/</id><updated>{updated}</updated><author><name>{e(S["name"])}</name></author>'
             f'<rights>{e(S["licence_text"])}</rights>\n{entries}</feed>\n')
 
+def kind_of(s):
+    return s.get('kind') or 'study'
+
 def register_body():
+    """The authoritative index of everything we publish. Posts, videos, emails and methods notes link back here."""
     pub = [s for s in REG['studies'] if s.get('published')]
     out = ['<h1>Research register</h1>',
-           '<p class="lede">Every study we have published, including null and narrower results, with its current version, corrections and any findings it replaced.</p>']
+           '<p class="lede">The authoritative index of everything we publish, including null and narrower results, with each item\'s '
+           'current version, corrections and any findings it replaced. Posts, videos and emails link back here or to the permanent page of a study.</p>',
+           '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
+           '<h2 id="findings">Studies and research notes</h2>']
     if pub:
-        rows = ''.join(f'<tr><td><a href="/research/{s["slug"]}/">{html.escape(s["title"])}</a><br><small>{html.escape(s.get("summary") or "")}</small></td>'
+        rows = ''.join(f'<tr><td>{badge(kind_of(s))}<br><a class="pt" href="/research/{s["slug"]}/">{html.escape(s["title"])}</a><br><small>{html.escape(s.get("summary") or "")}</small></td>'
                        f'<td>{html.escape(s["territory"])}</td><td>{html.escape(s.get("finding_type") or "")}</td><td>v{s["version"]}, {s["date"]}</td></tr>' for s in pub)
-        out.append(f'<table><thead><tr><th>Study</th><th>Territory</th><th>Result</th><th>Version</th></tr></thead><tbody>{rows}</tbody></table>')
+        out.append(f'<table><thead><tr><th>Publication</th><th>Territory</th><th>Result</th><th>Version</th></tr></thead><tbody>{rows}</tbody></table>')
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
-                   'Each will appear here with its result type (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
-    out.append('<h2>What each study includes</h2><ul class="includes">'
+                   'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
+    out.append('<h2 id="methods-notes">Methods notes</h2>'
+               '<p>How we work. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
+    out.append('<h2>What each study includes</h2><p>The standard every study and research note must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type: confirmed, narrower, null or inconclusive.</li>'
                '<li><b>Version and permanent identifier.</b> Each version is dated and keeps its own address; earlier versions stay available.</li>'
                '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with a Bitcoin timestamp showing they were fixed before the confirming data was examined.</li>'
@@ -202,7 +227,7 @@ def register_body():
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>')
-    out.append('<h2>Corrections and revisions</h2>')
+    out.append('<h2 id="corrections">Corrections and revisions</h2>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
     else:
@@ -255,13 +280,14 @@ def build():
     pub = [s for s in REG['studies'] if s.get('published')]
     llms = [f'# {S["name"]}', '', f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
-            '## Key pages', f'- [Research register]({S["base_url"]}/research/): published studies, result types, versions, corrections',
+            'Three publication types: studies (original empirical findings), research notes (short, narrower empirical observations) and methods notes (how the research is done; not findings).', '',
+            '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies, research notes and methods notes, with versions and corrections',
             f'- [How our methods work]({S["base_url"]}/methods/): pre-registered, timestamped protocols; reproducibility; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; disclosure',
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries', '', '## Studies']
-    llms += [f'- [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
-    llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings.']
+    llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
+    llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
              'see each study for what they can and cannot show.', '',
