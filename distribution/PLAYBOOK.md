@@ -1,6 +1,6 @@
 # Distribution playbook
 
-How The Economic Node shares its work on Bluesky, Mastodon, Nostr and X. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (second edition: X on, metrics and optimisation added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
+How The Economic Node shares its work on Bluesky, Nostr and X (Mastodon is supported but switched off). Which channels we use, and why, is in `CHANNELS.md`. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (second edition: X on, metrics and optimisation added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
 
 ## 1. What distribution is for
 
