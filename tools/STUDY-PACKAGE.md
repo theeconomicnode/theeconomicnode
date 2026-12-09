@@ -17,7 +17,7 @@ studies/<slug>/
   reviews/
     <reviewer>-<date>.md   each review, unedited
     responses.md           our answer to every finding: fixed / rejected (reason) / limitation
-  LICENSE.md               licences for text, charts, code and data
+  LICENSE.md               CC BY 4.0 text and charts, MIT code, CC0 data (template in LICENSING.md)
 ```
 
 ## study.json (findings index, #79)

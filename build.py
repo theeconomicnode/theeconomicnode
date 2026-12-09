@@ -62,7 +62,7 @@ def page(meta, body):
 <footer><div class="in">
 <p>{S['name']}: {S['tagline']}.</p>
 <p>Not financial advice. Disclosure: the founder holds bitcoin. <a href="/about/#disclosure">Details</a> · <a href="/independence/">Independence policy</a> · <a href="/challenge/">Challenge our research</a></p>
-<p>{html.escape(S['licence_text'])}</p>
+<p>{html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p>
 </div></footer>
 </body>
 </html>
@@ -125,7 +125,8 @@ def build():
             f'- [Independence policy]({S["base_url"]}/independence/)', '', '## Studies']
     llms += [f'- [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
-             'see each study for what they can and cannot show.']
+             'see each study for what they can and cannot show.', '',
+             '## Licence', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
     open(os.path.join(DIST, 'llms.txt'), 'w').write('\n'.join(llms) + '\n')
     print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
 
