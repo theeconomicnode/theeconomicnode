@@ -119,12 +119,34 @@ X has no free posting tier. Its API is pay-per-use: about $0.015 per post and ab
    - **Website URL:** `https://theeconomicnode.com`
    - Leave everything else empty, then **Save**.
 6. X now shows an **OAuth 2.0 Client ID** and **Client Secret**. Copy both into NordPass. The secret is shown only once; if you miss it, use **Regenerate**.
-7. Authorise the app on the account. On your PC, sign in to x.com as @theeconomicnode in your browser, then paste this whole block into a terminal. It asks for the Client ID and Client Secret (nothing shows while you paste), opens X's authorisation page, and asks you to paste back the address X sends you to. That page will say it can't connect, which is expected:
+7. Authorise the app on the account. On your PC, sign in to x.com as @theeconomicnode in your browser, then paste this whole block into a terminal. It asks for the Client ID and Client Secret (nothing shows while you paste) and opens X's authorisation page. Click **Authorize**; the tab then says "Done" and the terminal finishes by itself. Nothing to copy back:
 
 ```
 python3 -I - <<'EOF'
-import base64, getpass, hashlib, json, os, secrets, urllib.parse, urllib.request, webbrowser
+import base64, getpass, hashlib, http.server, json, os, secrets, threading, urllib.parse, urllib.request, webbrowser
 REDIRECT = 'http://127.0.0.1:8721/callback'
+got = {}
+
+
+class Catch(http.server.BaseHTTPRequestHandler):
+    # Receives X's redirect on this computer, so nothing has to be copied or pasted.
+    def do_GET(self):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        if 'code' in q or 'error' in q:
+            got.update({k: v[0] for k, v in q.items()})
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write('<h2>Done. You can close this tab and go back to the terminal.</h2>'.encode())
+
+    def log_message(self, *a):
+        pass
+
+
+try:
+    server = http.server.HTTPServer(('127.0.0.1', 8721), Catch)
+except OSError:
+    raise SystemExit('Port 8721 is busy (an earlier run may still be open). Close other terminals running this and try again.')
 print('Paste the OAuth 2.0 Client ID and Client Secret from the X developer console (nothing shows as you paste).')
 cid = getpass.getpass('Client ID: ').strip()
 csec = getpass.getpass('Client Secret: ').strip()
@@ -135,17 +157,23 @@ url = 'https://x.com/i/oauth2/authorize?' + urllib.parse.urlencode({
     'response_type': 'code', 'client_id': cid, 'redirect_uri': REDIRECT, 'state': state,
     'scope': 'tweet.read tweet.write users.read offline.access',
     'code_challenge': challenge, 'code_challenge_method': 'S256'}, quote_via=urllib.parse.quote)
-print('\n1. A browser tab opens (or open this link yourself). Sign in as @theeconomicnode and click Authorize:\n\n' + url)
+threading.Thread(target=lambda: [server.handle_request() for _ in range(5) if not got], daemon=True).start()
+print('\nA browser tab opens (or open this link yourself). Sign in as @theeconomicnode and click Authorize:\n\n' + url)
 webbrowser.open(url)
-print('\n2. The next page will say it cannot connect. That is expected.')
-back = input('   Copy the whole address from the browser bar and paste it here: ').strip()
-q = urllib.parse.parse_qs(urllib.parse.urlparse(back).query)
-if q.get('state', [''])[0] != state:
-    raise SystemExit('That address is not from this attempt (state does not match). Run the command again.')
-if 'code' not in q:
-    raise SystemExit('No authorisation code in that address: ' + back)
+print('\nWaiting for X (up to 5 minutes)...')
+for _ in range(300):
+    if got:
+        break
+    threading.Event().wait(1)
+server.server_close()
+if not got:
+    raise SystemExit('No answer from X within 5 minutes. Run the command again.')
+if got.get('state') != state:
+    raise SystemExit('The answer is not from this attempt (state does not match). Run the command again.')
+if 'code' not in got:
+    raise SystemExit('X did not authorise the app: ' + got.get('error', 'unknown error'))
 req = urllib.request.Request('https://api.x.com/2/oauth2/token', method='POST', data=urllib.parse.urlencode({
-    'grant_type': 'authorization_code', 'code': q['code'][0], 'redirect_uri': REDIRECT,
+    'grant_type': 'authorization_code', 'code': got['code'], 'redirect_uri': REDIRECT,
     'code_verifier': verifier}).encode(), headers={
     'Content-Type': 'application/x-www-form-urlencoded',
     'Authorization': 'Basic ' + base64.b64encode(f'{cid}:{csec}'.encode()).decode()})
@@ -219,8 +247,8 @@ All of this is at https://github.com/theeconomicnode/theeconomicnode/settings/en
 GoatCounter counts visits without cookies or personal data. We make the counts public, which fits an open institution, and they show which platform and which post brought readers to each study.
 
 1. Go to https://www.goatcounter.com/signup. Code: `theeconomicnode` (your dashboard becomes theeconomicnode.goatcounter.com). Site domain: `theeconomicnode.com`. Your email and a NordPass password.
-2. In the dashboard, open **Settings** and turn on the option that makes the dashboard publicly viewable, then **Save**.
-3. Tell me in chat the code you chose (it's public). I'll set `goatcounter` in `site.json`, which adds the counting script and a sentence to the privacy section of the Independence page. Then set `LINK_TAGGING` to `true` (step 5).
+2. In GoatCounter click **Settings** (top menu), find **Dashboard viewable by**, choose **Public**, and click **Save** at the bottom of the page.
+3. Done for code `theeconomicnode`: the site now loads the counter. Set the variable `LINK_TAGGING` to `true` (step 5).
 
 ## 8. Tell me the public account names
 
