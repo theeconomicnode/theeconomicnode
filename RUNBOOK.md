@@ -103,6 +103,15 @@ Posts go to Bluesky, Nostr and X (Mastodon supported, switched off) from `distri
 - A failed run emails the repository owner. A thread that failed part-way is recorded as `partial` and never re-sent automatically.
 - Scheduled workflows in a public repository pause after 60 days without commits; any merge restarts them.
 
+## Advisory and consulting engagements
+
+Selected professional engagements (advisory, consulting, bespoke analysis) are contracted and delivered as The Economic Node, mostly in writing. Confidential, client-specific deliverables are allowed, on these conditions:
+
+- Client work never gets early sight of unpublished findings, draft studies or confirmation data, and never shapes a frozen protocol, method, verdict or publication decision.
+- Conflicts are disclosed by materiality, alongside the study they could affect (`disclosures` in `study.json`). An engagement with a client operating in an area a study covers counts as material.
+- Scope, confidentiality and conflicts are agreed in writing before work begins.
+- The site describes the capability only: no service pages, packages, prices, testimonials, prominent calls to action or claims of expertise beyond published work. Enquiries go through the Contact page; there is no payment mechanism on the site.
+
 ## Accounts and security
 
 - Payments, passwords and sign-ins stay with the founder. Two-factor authentication on GitHub, Namecheap, Zenodo and OpenAI.
