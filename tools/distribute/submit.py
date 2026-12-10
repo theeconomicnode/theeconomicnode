@@ -31,7 +31,7 @@ SUBS = os.path.join(q.ROOT, 'distribution', 'submissions')
 TARGETS = os.path.join(q.ROOT, 'distribution', 'targets.toml')
 MAX_PER_RUN = 3
 MIN_PUBLISHED_STUDIES = 8          # founder decision, Dec 9, 2026: no submissions before 8 published studies
-DISCLOSURE = ('\n\n---\nOpened by The Economic Node\'s submission tool on behalf of the institution '
+DISCLOSURE = ('\n\n---\nOpened by The Economic Node\'s submission tool on behalf of the project '
               '(https://theeconomicnode.com/about/). Happy to adjust the wording, category or placement.')
 
 
