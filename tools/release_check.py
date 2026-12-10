@@ -28,6 +28,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  15. Layer 1 tells the story, not the process: no audit or process wording (protocol, timestamps, hashes, red team,
      AI reviews, confirmatory/exploratory scans, pre-registration, frozen runs) outside the collapsed disclosures. The
      outcome line, its explanation and the study metadata go in layer 2; the audit trail in layer 3.
+ 16. Links: every other report, page, author or source the page names is linked wherever it is mentioned. study.json
+     "mentions" lists each one ({name, text: [the names used on the page], url}); every paragraph, list item, table
+     cell or heading that names one must link to its url, and every references/sources entry needs a url, doi or arxiv.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -136,6 +139,29 @@ def layer1_errors(page):
         return ['process/audit wording in layer 1 (move it to layer 2 or 3): ' + '; '.join(hits[:5])]
     return []
 
+def mention_errors(meta, page):
+    """Check 16: every named source is linked inline wherever the page mentions it."""
+    errs = []
+    for r in (meta.get('references') or []) + (meta.get('sources') or []):
+        if not (r.get('url') or r.get('doi') or r.get('arxiv')):
+            errs.append(f'{str(r.get("citation") or r.get("name"))[:50]}: no url, doi or arxiv')
+    ments = meta.get('mentions')
+    if not isinstance(ments, list) or not ments:
+        return errs + ['study.json has no "mentions" list (each source the page names, with the names used and its url)']
+    m = re.search(r'<main\b[^>]*>(.*)</main>', page or '', re.S | re.I)
+    body = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', m.group(1) if m else (page or ''))
+    blocks = [b.group(0) for b in re.finditer(r'(?s)<(p|li|td|h3|summary)\b[^>]*>.*?</\1>', body)]
+    for mt in ments:
+        url, names = mt.get('url'), [t for t in (mt.get('text') or []) if t]
+        if not url or not names:
+            errs.append(f'mention {mt.get("name")!r}: needs text and url'); continue
+        pat = re.compile(r'\b(?:' + '|'.join(re.escape(t) for t in names) + r')\b')
+        for b in blocks:
+            text = re.sub(r'<[^>]+>', '', b)
+            if pat.search(text) and f'href="{url}"' not in b:
+                errs.append(f'"{pat.search(text).group(0)}" is not linked in "…{text[:70].strip()}…"'); break
+    return errs
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -219,6 +245,8 @@ def main(d):
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     le = layer1_errors(page)
     out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
+    me = mention_errors(meta, page)
+    out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
