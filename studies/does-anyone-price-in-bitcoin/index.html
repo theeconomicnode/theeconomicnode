@@ -157,14 +157,11 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
-<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 10, 2026</span></p>
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · Published December 10, 2026 · Last reassessed December 10, 2026</span></p>
 <h1>Does anyone price in bitcoin?</h1>
 <p class="lede" style="margin-bottom:.4em"><b>The reader's question: Is Bitcoin actually being used as money?</b> This study looks at one telling part of that question. When people send small amounts, are the amounts round in bitcoin, or round in dollars?</p>
 <p class="lede"><b>The blockchain offers little sign that small amounts are increasingly round in bitcoin.</b> Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.</p>
-<p class="outcome"><span class="label">Research outcome</span> <b>Confirmed, narrower.</b> Tested against predictions fixed before the results were examined (<a href="#outcome">what this means</a>).</p>
-<p class="muted" style="font-size:var(--t-small)">Human economic behaviour · Every Bitcoin block from 0 to 979,414; outputs on days with a price, August 16, 2010 to December 9, 2026 · Outputs in simple transactions · Data from our own full node · Published: December 10, 2026 · Last reassessed: December 10, 2026</p>
 
-<nav class="layers" aria-label="Layers of this study"><span>This study in three layers:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
 <div id="article">
 <section class="keys" aria-label="Summary">
@@ -176,6 +173,8 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <p>Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.</p>
 </details>
 </section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study in three layers:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
@@ -262,6 +261,8 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <section aria-label="Methods and full results">
 <h2 class="vh">Methods and full results</h2>
 <h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Confirmed, narrower.</b> Tested against predictions fixed before the results were examined.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Human economic behaviour · Every Bitcoin block from 0 to 979,414; outputs on days with a price, August 16, 2010 to December 9, 2026 · Outputs in simple transactions · Data from our own full node</p>
 <p><b>Outcome: confirmed, narrower.</b> We wrote our predictions down and timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once. The first scan's exploratory results were already known, and the protocol discloses them: the first scan suggested the predictions, the second tested them.</p>
 <ul class="notes">
 <li><b>Confirmed:</b> among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026. The 1,000-sat share fell from 2015–19 to 2022–26, also without the 2015 spam months and when the comparison starts in 2016. The 10,000-sat share fell too (descriptive, not a test). Large outputs are round in bitcoin far more often than in dollars.</li>
