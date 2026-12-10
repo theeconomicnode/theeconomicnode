@@ -102,6 +102,7 @@ A study's posts are drawn from five fixed angles, so readers learn to recognise 
 | Format (`angle` label) | What it carries | Built from |
 |---|---|---|
 | **The finding** (`finding`) | One chart, one result, one explanation: the launch thread | `finding_sentence` (or `short_answer`), `key_chart`, question, result type, measure, first limitation, `counterargument` |
+| **The data discovery** (`discovery`, required in every package; founder decision, December 10, 2026) | One striking number (for example "21.5% → 6.7%"), one plain sentence saying what it is, one caveat, the link, with a big-number card. Built to travel alone on social media, two days after the launch, on every social platform (X as text) | `discovery.number` (every figure on the page), `discovery.sentence` (word for word on the page), `does_not_show` |
 | **The surprising comparison** (`surprise`) | Two periods, groups, sizes or measures side by side, and why the difference matters | `surprise` (text and optional chart) |
 | **How we tested it** (`method`) | The measurement and the pre-registered test | unit, population, period, `protocol.timestamped_utc` |
 | **What the data cannot tell us** (`limits`) | A limitation or identification problem, explained plainly | `limitations`, `counterargument` |
@@ -228,7 +229,7 @@ visual = "chart"           # chart | none
 link_position = "last"     # first | last | none
 experiment = "hook-2027q1" # optional: a named test (needs arm)
 arm = "A"
-angle = "finding"         # the editorial format (section 7a): finding | surprise | method | limits | next-question | update
+angle = "finding"         # the editorial format (section 7a): finding | discovery | surprise | method | limits | next-question | update
 slot = "launch"           # takes a weekly publication day (section 10): launch | follow-up | update
 ```
 

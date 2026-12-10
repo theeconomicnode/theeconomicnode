@@ -102,9 +102,11 @@ class SlotTests(unittest.TestCase):
 
 class FormatTests(unittest.TestCase):
     PAGE = ('<p>Daily outputs did not rise.</p><p>The finer test went the other way.</p>'
-            '<p>A rival explanation is wallet software.</p><p>Would it hold for fees?</p>')
+            '<p>A rival explanation is wallet software.</p><p>Would it hold for fees?</p>'
+            '<p>Exact round outputs fell from 21.5% to 6.7% of small outputs.</p>')
     ED = {'finding_sentence': 'Daily outputs did not rise.', 'surprise': {'text': 'The finer test went the other way.'},
-          'counterargument': 'A rival explanation is wallet software.', 'next_questions': ['Would it hold for fees?']}
+          'counterargument': 'A rival explanation is wallet software.', 'next_questions': ['Would it hold for fees?'],
+          'discovery': {'number': '21.5% → 6.7%', 'sentence': 'Exact round outputs fell from 21.5% to 6.7% of small outputs.'}}
 
     def test_all_formats_pass_check_and_slots(self):
         import package
@@ -114,13 +116,14 @@ class FormatTests(unittest.TestCase):
                 package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
-                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['finding', 'limits', 'method', 'next-question', 'surprise'])
+                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['discovery', 'finding', 'limits', 'method', 'next-question', 'surprise'])
                 for p in posts:
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                     self.assertTrue(p.parts('bluesky')[-1]['text'].endswith('https://theeconomicnode.com/research/s/'), p.id)
                 self.assertEqual(q.check_slots(posts), [])
                 days = sorted(p.scheduled.date() for p in posts)
-                self.assertTrue(all((b - a).days >= 3 for a, b in zip(days, days[1:])))
+                self.assertGreaterEqual((days[1] - days[0]).days, 2)        # the discovery, two days after the launch
+                self.assertTrue(all((b - a).days >= 3 for a, b in zip(days[1:], days[2:])))
 
     def test_editorial_field_must_be_on_the_page(self):
         import package
@@ -168,6 +171,85 @@ class CaveatTests(unittest.TestCase):
                 self.assertIn(want, md)
             rec = corpus.study_record(root, site, reg, reg['studies'][0])
             self.assertEqual(rec['doesNotShow'], self.DNS)
+
+
+class DiscoveryTests(unittest.TestCase):
+    def test_required_and_checked_against_the_page(self):
+        import package
+        st = {'limitations': ['L.']}
+        with self.assertRaises(SystemExit):
+            package.discovery(st, 'page')
+        with self.assertRaises(SystemExit):        # a figure that is not on the page
+            package.discovery({**st, 'discovery': {'number': '30% → 6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
+        with self.assertRaises(SystemExit):        # sentence not on the page
+            package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'Other.'}}, 'S. 6.7%')
+        d = package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
+        parts = package.discovery_parts(st, 'https://theeconomicnode.com/research/s/', {}, d)
+        self.assertTrue(parts[0].startswith('6.7%'))
+        self.assertIn('What this does not show: L.', parts[1])
+        self.assertTrue(parts[1].endswith('/research/s/'))
+
+    def test_card_html(self):
+        sys.path.insert(0, os.path.join(HERE, '..', 'cards'))
+        import card
+        doc, size, alt = card.discovery_card({'number': '21.5% → 6.7%', 'sentence': 'S.', 'caveat': 'C.', 'title': 'T',
+                                              'url': 'https://theeconomicnode.com/research/s/'})
+        self.assertEqual(size, (1200, 675))
+        self.assertIn('21.5% → 6.7%', doc)
+        self.assertIn('What this does not show: C.', alt)
+
+
+class DatasetMirrorTests(unittest.TestCase):
+    def _root(self, root):
+        sd = study_root(root, extra={'does_not_show': 'It does not show why.'})
+        os.makedirs(os.path.join(sd, 'data'))
+        open(os.path.join(sd, 'data', 'daily.csv'), 'w').write('day,n\n2020-01-01,3\n')
+        open(os.path.join(sd, 'data', 'README.md'), 'w').write('# Data\n\n- daily.csv: day, n (outputs).\n')
+
+    def test_off_by_default_then_uploads_once(self):
+        import datasets as D
+        calls = []
+        ups = {'huggingface': lambda d, slug, env: calls.append(('hf', slug, sorted(os.listdir(d)))) or 'https://hf/x',
+               'kaggle': lambda d, slug, env, first: calls.append(('kg', slug, first)) or 'https://kaggle/x'}
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as state:
+            self._root(root)
+            self.assertIn('not "true"', D.run(state, {}, root, uploaders=ups)[0][2])
+            env = {'DATASETS_ENABLED': 'true', 'HF_TOKEN': 't', 'HF_NAMESPACE': 'n'}
+            out = D.run(state, env, root, uploaders=ups)
+            self.assertIn(('kaggle', '-', 'skipped: KAGGLE_API_TOKEN and KAGGLE_USERNAME not set'), out)
+            self.assertEqual(calls, [('hf', 's', ['README.md', 'daily.csv', 'dataset-metadata.json'])])
+            D.run(state, env, root, uploaders=ups)
+            self.assertEqual(len(calls), 1)                         # unchanged: nothing re-sent
+            env.update(KAGGLE_API_TOKEN='k', KAGGLE_USERNAME='u')
+            D.run(state, env, root, uploaders=ups)
+            self.assertEqual(calls[-1], ('kg', 's', True))
+
+    def test_card_links_back_and_carries_caveat(self):
+        import datasets as D
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as out:
+            self._root(root)
+            entry = D.published(root)[0]
+            D.folder(root, entry, out)
+            card = open(os.path.join(out, 'README.md')).read()
+            for want in ('license: cc0-1.0', 'https://theeconomicnode.com/research/s/', 'It does not show why.',
+                         'daily.csv: day, n', 'the study page is right'):
+                self.assertIn(want, card)
+            meta = json.load(open(os.path.join(out, 'dataset-metadata.json')))
+            self.assertEqual(meta['licenses'], [{'name': 'CC0-1.0'}])
+            self.assertTrue(6 <= len(meta['title']) <= 50 and len(meta['subtitle']) <= 80)
+
+    def test_static_data_api(self):
+        sys.path.insert(0, os.path.join(HERE, '..'))
+        import corpus
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as dist:
+            self._root(root)
+            reg = json.load(open(os.path.join(root, 'studies.json')))
+            top = corpus.data_api(root, {'base_url': 'https://theeconomicnode.com', 'name': 'The Economic Node'}, reg, dist)
+            self.assertEqual(top['studies'][0]['index'], 'https://theeconomicnode.com/data/s/v1/index.json')
+            rows = json.load(open(os.path.join(dist, 'data', 's', 'v1', 'daily.json')))
+            self.assertEqual(rows, {'columns': ['day', 'n'], 'rows': [['2020-01-01', '3']]})
+            idx = json.load(open(os.path.join(dist, 'data', 's', 'v1', 'index.json')))
+            self.assertEqual(idx['doesNotShow'], 'It does not show why.')
 
 
 class ShortsScriptTests(unittest.TestCase):
