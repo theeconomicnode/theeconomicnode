@@ -17,7 +17,13 @@ Check the post against these ten editorial rules (PLAYBOOK.md section 7b), and t
 
 Also: transaction outputs, transactions, payments and people are different things; AI review is never "peer review"; no price predictions or advice.
 
-Severity: critical (the post states something the source does not support, or contradicts it), major (a material qualification is missing, a number differs from the source, the evidence stage is stronger than published, rule 10), minor (style, rules 6 to 8), note.
+Judge the post as a standalone piece. A short post does not need to reproduce every caveat in the study; it must not become misleading through compression.
+
+Severity (founder decision, December 10, 2026):
+- critical (blocks publication): a false claim; a materially misleading statement; an incorrect figure; scope expansion, meaning a statistic presented as applying to a wider population or scope than the study measured (for example a figure for simple transactions presented as true of all transactions); an unsupported causal claim; or an omitted qualification that changes the meaning. A missing caveat that changes a finding's scope or population is critical, never major.
+- major (a warning, does not block): useful context, precision or qualification that would improve the post but whose omission does not materially misrepresent the finding; rule 10 flags for human attention.
+- minor (advisory): style, clarity, phrasing and presentation; rules 6 to 8.
+- note.
 
 Answer with JSON only:
 {"verdict": "<one or two sentences>",

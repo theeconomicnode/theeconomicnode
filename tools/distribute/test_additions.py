@@ -307,7 +307,7 @@ class ShortsScriptTests(unittest.TestCase):
 
 
 class ReviewGateTests(unittest.TestCase):
-    def test_open_major_finding_blocks_until_answered(self):
+    def test_open_critical_finding_blocks_until_answered_major_only_warns(self):
         with tempfile.TemporaryDirectory() as root:
             study_root(root)
             d = os.path.join(root, 'queue', 'p'); os.makedirs(d)
@@ -315,11 +315,15 @@ class ReviewGateTests(unittest.TestCase):
                 'id = "p"\nkind = "study"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["bluesky"]\n'
                 'source = "https://theeconomicnode.com/research/s/"\n\n[[claims]]\nclaim = "c"\nsupport = "s"\n\n[[parts]]\ntext = "t"\n')
             sha = hashlib.sha256(open(os.path.join(d, 'post.toml'), 'rb').read()).hexdigest()
-            rec = {'post_sha256': sha, 'findings': [{'id': 'F1', 'severity': 'major', 'rule': 2, 'problem': 'drops the caveat'}], 'responses': {}}
+            rec = {'post_sha256': sha, 'findings': [{'id': 'F1', 'severity': 'critical', 'rule': 2, 'problem': 'scope expanded'},
+                                                    {'id': 'F2', 'severity': 'major', 'rule': 2, 'problem': 'more context'}], 'responses': {}}
             json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
             with mock.patch.object(q, 'ROOT', root):
                 post = q.load_all(os.path.join(root, 'queue'))[0][0]
-                self.assertTrue(any('outside review F1' in e for e in q.check_post(post, {'s'})[0]))
+                errs, warns = q.check_post(post, {'s'})
+                self.assertTrue(any('outside review F1' in e for e in errs))
+                self.assertFalse(any('outside review F2' in e for e in errs))
+                self.assertTrue(any('outside review F2' in w for w in warns))
                 rec['responses'] = {'F1': 'rejected: the caveat is in part 2'}
                 json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
                 self.assertFalse(any('outside review' in e for e in q.check_post(post, {'s'})[0]))

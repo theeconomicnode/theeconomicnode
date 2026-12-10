@@ -11,7 +11,7 @@ draws on a published page (study, note, correction, video) and has no review of 
 the brief (brief-posts.md), the post's text on every platform, its claim table, and the source page's text with its
 study.json, and writes review.json and review.md into the post's folder. Nothing else is sent.
 
-A critical or major finding blocks the post (postqueue.check_post) until the post is fixed (the next run reviews the
+A critical finding blocks the post (postqueue.check_post; major and minor findings are warnings in the pull request) until the post is fixed (the next run reviews the
 new text) or the finding is answered in review.json: "responses": {"F2": "rejected: <reason>"}. The founder sees the
 review in the pull request before merging; the merge remains the only approval.
 
@@ -154,8 +154,8 @@ def main(argv):
               f'not peer review. {TR.MODEL}, {rec["date"]}, about ${cost:.2f}.', '', rec['verdict'], '', '## Findings', '']
         md += [f'- **{x["id"]}** ({x["severity"]}, rule {x["rule"]}, {x["where"]}): {x["problem"]}  \n  Fix: {x["fix"]}' for x in findings] or ['None.']
         open(os.path.join(p.dir, 'review.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
-        blocking = sum(x['severity'] in ('critical', 'major') for x in findings)
-        print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical or major, about ${cost:.2f}')
+        blocking = sum(x['severity'] == 'critical' for x in findings)
+        print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical (blocking), about ${cost:.2f}')
     if len(work) > a.max:
         print(f'{len(work) - a.max} more waiting for the next run.')
     return 0
