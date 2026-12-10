@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write              # milestones.py opens one issue when deferred work is due
 concurrency:
   group: distribution
   cancel-in-progress: false
@@ -38,6 +39,11 @@ jobs:
       - name: Check indexing and citation metadata (reports only what is missing or wrong)
         if: always()
         run: python3 tools/monitor/indexing.py --out "state/monitor/indexing/$(date -u +%F).md"
+      - name: Deferred work whose trigger is reached (opens one issue each, once)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/monitor/milestones.py
       - name: Save report
         if: always()
         run: |
