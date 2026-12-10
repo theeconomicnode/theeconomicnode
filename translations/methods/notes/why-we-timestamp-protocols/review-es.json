@@ -1,0 +1,147 @@
+{
+ "page": "/methods/notes/why-we-timestamp-protocols/",
+ "lang": "es",
+ "translation_sha256": "1d0af606afcf12cdb3dbec9fd65f0da2f01a53d943902fecf2bcedfc88cacf66",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
+ "bytes_sent": 21277,
+ "tokens_in": 4962,
+ "tokens_out": 4473,
+ "cost_usd": 0.0547,
+ "verdict": "Only after the fixes below. The most consequential correction is in segment 27: the timestamp establishes a latest possible time by which the document already existed, not that it existed on a particular date. The translation also needs to preserve the distinction between fixing the tests and the results coming into existence.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Sellamos nuestras pruebas” can mean sealing or stamping the tests without a time reference. It also differs from the same title in segments 4 and 50.",
+   "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "segment": 2,
+   "problem": "“Se fijan por escrito y se sellan en Bitcoin” says the tests are fixed in writing rather than simply written down, and leaves the time element of “timestamped” implicit.",
+   "fix": "Por qué las pruebas de cada estudio se dejan por escrito y se sellan en el tiempo en Bitcoin antes de examinar los datos de confirmación, y qué demuestra eso y qué no."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "segment": 7,
+   "problem": "“Una explicación de método” and “no lleva tipo de resultado” read like calques. The latter means the note has no result-type designation.",
+   "fix": "<b>Nota metodológica: una explicación metodológica, no un hallazgo empírico.</b> Explica cómo trabajamos. No presenta ningún resultado, no tiene asignado ningún tipo de resultado y no se cuenta como estudio."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Hace que un patrón parezca más fuerte” can mean that the choice merely makes the pattern look stronger. “Strongest” means choosing the option that makes it look as strong as possible.",
+   "fix": "Si las pruebas se eligen cuando los resultados ya están a la vista, es fácil, incluso sin querer, escoger la ventana, el umbral o el grupo de comparación con que el patrón parezca lo más fuerte posible."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Reglas de aprobación o rechazo” can suggest formal approval or rejection rather than rules for deciding whether a test is passed or failed.",
+   "fix": "las reglas para determinar si se supera o no cada prueba"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "segment": 13,
+   "problem": "“Explicaciones alternativas” conveys that there are other explanations, but not that they compete with one another.",
+   "fix": "la pregunta y las hipótesis, incluidas las explicaciones rivales;"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“El archivo existía a más tardar en ese bloque” can be read as locating the file in the block. The block provides a time bound on the file’s existence.",
+   "fix": "Cualquiera que tenga el protocolo y su prueba puede comprobar, con las cabeceras de bloque de Bitcoin, que el archivo ya existía cuando se creó ese bloque."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "segment": 25,
+   "problem": "“La certifica” can suggest formal certification, whereas “attests to it” describes the block’s role as evidence.",
+   "fix": "El primero muestra la huella digital; el segundo confirma qué bloque de Bitcoin da fe de ella."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Existía en una fecha determinada” replaces the upper bound in “existed by a certain time” with existence on a particular date. “Antes de esa fecha” also substitutes a calendar date for the same time cutoff.",
+   "fix": "Demuestra que esta versión exacta del documento existía a más tardar en un momento determinado. Si los resultados del estudio no podían haber existido antes de ese momento, las pruebas se fijaron antes de que existieran los resultados."
+  },
+  {
+   "id": "F10",
+   "severity": "minor",
+   "segment": 27,
+   "problem": "“Cambios silenciosos” is a literal rendering of “silent changes”; the point is that the changes were made without notice.",
+   "fix": "También hace visibles los cambios hechos sin aviso: un protocolo editado a posteriori ya no coincide con su prueba."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Ese registro es nuestro” can read as a statement about ownership. The limitation is that the project itself keeps the record of what was examined and when.",
+   "fix": "Mantenemos separados los datos de exploración y los de confirmación y registramos qué se examinó y cuándo, pero ese registro lo llevamos nosotros mismos."
+  },
+  {
+   "id": "F12",
+   "severity": "minor",
+   "segment": 30,
+   "problem": "“Sellar varios” leaves the time element implicit and is inconsistent with the explicit timestamp wording elsewhere.",
+   "fix": "Alguien podría sellar en el tiempo varios protocolos y dar a conocer solo el que funcionó."
+  },
+  {
+   "id": "F13",
+   "severity": "minor",
+   "segment": 32,
+   "problem": "“Cambios después de congelar” leaves the verb without an object and reads like an incomplete heading in Spanish.",
+   "fix": "Cambios después de congelar el protocolo"
+  },
+  {
+   "id": "F14",
+   "severity": "minor",
+   "segment": 35,
+   "problem": "“Se selló por separado” leaves implicit that the amendment received a separate timestamp, despite using explicit timestamp wording for the protocols just before it.",
+   "fix": "Un protocolo ya ha necesitado una enmienda, que se redactó en un archivo aparte y recibió su propio sello de tiempo, también antes de examinar cualquier resultado de confirmación."
+  },
+  {
+   "id": "F15",
+   "severity": "minor",
+   "segment": 36,
+   "problem": "“Comprobar un protocolo contra su prueba” is a calque of “check a protocol against its proof.”",
+   "fix": "cotejar un protocolo con su prueba"
+  },
+  {
+   "id": "F16",
+   "severity": "minor",
+   "segment": 36,
+   "problem": "“Con una lista de cualquier desviación” is a calque that obscures the commitment to enumerate deviations if there are any.",
+   "fix": "Cada estudio incluirá su protocolo, el archivo de prueba y una declaración que indicará si el protocolo se siguió exactamente y enumerará todas las desviaciones, si las hubo."
+  },
+  {
+   "id": "F17",
+   "severity": "minor",
+   "segment": 40,
+   "problem": "“Explicación de método” reads like a calque and should match the description in segment 7.",
+   "fix": "<span class=\"badge b-methods-note\">Nota metodológica</span> Explicación metodológica, no un hallazgo empírico"
+  },
+  {
+   "id": "F18",
+   "severity": "minor",
+   "segment": 43,
+   "problem": "“Editor” can be read as the person who edited the note rather than the organization that published it.",
+   "fix": "Entidad editora"
+  }
+ ],
+ "could_not_verify": [
+  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked.",
+  "Segment 9 does not specify whether “output size” means the output amount or its size in bytes. “Tamaño de salida” leaves the same distinction unresolved."
+ ],
+ "responses": {}
+}

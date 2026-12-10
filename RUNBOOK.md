@@ -29,7 +29,7 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 ## Publish a study
 
 1. The study passes every gate (decision log in the Record tab).
-2. Its package is complete in `studies/<slug>/` (see `tools/STUDY-PACKAGE.md`).
+2. Its package is complete in `studies/<slug>/` (see `tools/STUDY-PACKAGE.md`), including `key_chart` (the register thumbnail) and a `freshness` block. Bring its data to the last complete week with `python3 tools/freshness/check.py --research <research checkout> --apply studies/<slug>`.
 3. `python3 tools/zenodo_meta.py studies/<slug>` writes its deposit metadata; then `python3 tools/release_check.py studies/<slug>` passes (it includes the byte-for-byte rebuild and the metadata check).
 4. In `studies.json`, set `published: true` and fill version, date, finding type and summary.
 5. Spanish and Portuguese translations are prepared and checked (`translations/README.md`); the *Translation review* workflow reviews them on the pull request, and `python3 tools/translate/translate.py check --strict` passes once every finding is answered. A translation that is not ready is simply left out; the study can still publish in English.
@@ -40,6 +40,10 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 ## Protocol ledger
 
 `protocol-ledger/` is the public, append-only list of frozen protocols: SHA-256, OpenTimestamps proof and dates only, never titles or status (decision #82). A hash is added only after its proof has been upgraded with `ots upgrade` and carries a Bitcoin attestation; CI (`.github/workflows/trust-checks.yml`) verifies every proof against two public block explorers, on each change and weekly, and rejects edits to existing rows. Add an entry with `python3 tools/ledger_check.py add <proof.ots> --submitted <UTC time>`. Rules and how to match an entry to a published study: `protocol-ledger/README.md`.
+
+## Weekly freshness check
+
+Every Tuesday a scheduled run reruns each published study's frozen code on the newest weekly refresh and compares the headline numbers with the protocol's tolerances (`tools/freshness/README.md`). Nothing on the site changes. If a study moves beyond tolerance, the run opens a pull request in the research repository with the report (`gates/freshness/<date>.md`) and notifies the founder that the study may need reassessment. Run it by hand: `python3 tools/freshness/check.py --research <research checkout> --report report.md`.
 
 ## Correct a published study
 

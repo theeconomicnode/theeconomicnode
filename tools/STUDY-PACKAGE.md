@@ -13,6 +13,9 @@ studies/<slug>/
     rebuild.py             rebuilds every published table and chart from data/ into a folder given as its argument
     requirements.txt       optional: exact pins (name==version) for any package rebuild.py imports
   outputs/                 the published tables and charts, exactly as rebuild.py writes them
+  data/latest/             optional: refreshed aggregates and status.json from tools/freshness/check.py --apply, written
+                           only in a reviewed pull request (publication or revision); build.py shows "Data through <date>"
+                           from it. Place <!-- data-through --> in index.html where that box should go
   protocol/
     protocol.md            the frozen confirmation protocol
     protocol.md.ots        its OpenTimestamps proof
@@ -60,4 +63,6 @@ One standard for every Zenodo deposit, generated from `study.json` by `tools/zen
 | limitations | short list, mirrored on the page |
 | disclosures | optional: material conflicts of interest relevant to this study (independence policy: disclosed by materiality, alongside the study they could affect), mirrored on the page |
 | updated | optional ISO date of the latest revision of this version (dateModified, sitemap lastmod) |
+| key_chart | {file (in outputs/, a published chart, never under outputs/latest/), caption, alt}: the research register's thumbnail. Choose the chart that best communicates the study's actual conclusion, not the most striking one; the caption states the principal finding in a sentence from the page; alt 40 to 1,000 characters. Required by the release check |
+| freshness | optional but expected: how the weekly freshness check reruns the frozen code on newer data and which headline numbers and tolerances it compares (tools/freshness/README.md). Published results never change through it; it only flags a study for reassessment |
 | charts | optional, for distribution: list of {file (in outputs/), caption (a sentence from the page), alt (alt text, 40 to 1,000 characters)}; `tools/distribute/package.py` turns the first three into chart cards and the video |

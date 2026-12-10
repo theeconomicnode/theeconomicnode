@@ -15,7 +15,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Run `python3 build.py --check` before any commit that touches the site; it must pass.
 - Run `python3 tools/release_check.py studies/<slug>` before marking a study published; it must pass.
 - Package studies exactly as `tools/STUDY-PACKAGE.md` describes.
-- Correct published studies by publishing a new version; never edit a finding in place. Record it in `studies.json` corrections.
+- Correct published studies by publishing a new version; never edit a finding in place. Record it in `studies.json` corrections. A published chart or number never changes because newer data arrived: the freshness check only flags a study for reassessment.
 - Work on a branch and open a pull request. The founder's approval of the pull request is the publication decision.
 - Use precise terms: outputs, payments, transactions and entities are different things.
 - Translate every study, research note and methods note into Spanish and Brazilian Portuguese in the pull request that publishes it, as `translations/README.md` describes (`python3 tools/translate/translate.py prepare <path>`, then `check`). The English is authoritative; never publish a translation by any route other than `build.py`, which only builds translations that pass the number check and the outside review.
@@ -28,6 +28,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
 - Test these trust tools: `python3 -m unittest tools/test_trust.py`
+- Weekly freshness check of published studies against newer data (never edits the site): `python3 tools/freshness/check.py --research <research checkout>`; tests: `python3 -m unittest tools/freshness/test_freshness.py`
 - Check translations: `python3 tools/translate/translate.py check` (`--strict` also requires every translation reviewed)
 - Check queued posts: `python3 tools/distribute/check.py --preview`
 - Deploys run automatically from `main` via `.github/workflows/pages.yml`; approved posts are sent by `.github/workflows/distribution-publish.yml`.
