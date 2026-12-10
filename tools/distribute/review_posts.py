@@ -29,6 +29,17 @@ REVIEWED_KINDS = ('study', 'note', 'correction', 'video')
 MAX_BYTES = 200_000
 
 
+def full_text(doc):
+    """Every layer of a study page as plain text (the narration's extract leaves out the methods and materials layers,
+    so the reviewer flagged claims those layers support)."""
+    import html as H
+    body = doc.split('<main', 1)[-1].split('</main>', 1)[0]
+    body = re.sub(r'(?is)<(script|style|svg)\b.*?</\1>', ' ', body)
+    body = re.sub(r'(?i)<br\s*/?>|</(p|li|h[1-6]|tr|div|section|details|summary|figcaption)>', '\n', body)
+    text = H.unescape(re.sub(r'<[^>]+>', ' ', body))
+    return '\n'.join(l for l in (re.sub(r'[ \t]+', ' ', x).strip() for x in text.splitlines()) if l)
+
+
 def call(TR, key, system, user):
     """One synchronous chat completion with the translation review's model and key (that tool now uses the Batch API,
     which takes hours; a post review runs while the pull request waits)."""
@@ -51,7 +62,7 @@ def source_text(post):
     if m:
         d = os.path.join(q.ROOT, 'studies', m.group(1))
         page = os.path.join(d, 'index.html')
-        txt = '\n\n'.join(t for _, t in N.extract(open(page, encoding='utf-8').read())) if os.path.isfile(page) else ''
+        txt = full_text(open(page, encoding='utf-8').read()) if os.path.isfile(page) else ''
         sj = open(os.path.join(d, 'study.json'), encoding='utf-8').read() if os.path.isfile(os.path.join(d, 'study.json')) else ''
         return f'===== PAGE TEXT ({src}) =====\n{txt}\n\n===== study.json =====\n{sj}'
     for s in N.sources():
@@ -75,14 +86,20 @@ def post_text(post):
     return '\n'.join(L)
 
 
+def brief_sha():
+    return hashlib.sha256(open(BRIEF, encoding='utf-8').read().encode()).hexdigest()
+
+
 def todo(posts):
     out = []
     for p in posts:
         if p.kind not in REVIEWED_KINDS or not (p.source or '').startswith(q.SITE):
             continue
         f = os.path.join(p.dir, 'review.json')
-        if os.path.isfile(f) and json.load(open(f)).get('post_sha256') == post_sha(p):
-            continue
+        if os.path.isfile(f):
+            rec = json.load(open(f))
+            if rec.get('post_sha256') == post_sha(p) and rec.get('brief_sha256') in (None, brief_sha()):
+                continue
         out.append(p)
     return out
 
