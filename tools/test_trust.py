@@ -206,3 +206,28 @@ class Zenodo(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PriorWorkGate(unittest.TestCase):
+    """release_check 13: publication is blocked while any prior-work source is unread."""
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.prior_work_errors
+
+    def test_all_read_passes(self):
+        meta = {'prior_work': [{'citation': 'A (2020)', 'status': 'read', 'how': 'full text'}]}
+        self.assertEqual(self.f(meta, '<p>Closest prior work is A (2020).</p>'), [])
+
+    def test_missing_list_fails(self):
+        self.assertTrue(self.f({}, ''))
+
+    def test_unread_source_fails(self):
+        meta = {'prior_work': [{'citation': 'B (2026)', 'status': 'unread', 'how': ''}]}
+        errs = self.f(meta, '')
+        self.assertTrue(any('B (2026)' in e for e in errs))
+
+    def test_page_saying_still_to_read_fails(self):
+        meta = {'prior_work': [{'citation': 'A', 'status': 'read', 'how': 'full text'}]}
+        for text in ('<p><b>Still to read before publishing.</b></p>', 'We haven\u2019t yet read it.', 'two papers have not been read'):
+            self.assertTrue(self.f(meta, text), text)
