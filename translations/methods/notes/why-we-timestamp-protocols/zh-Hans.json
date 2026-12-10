@@ -1,0 +1,256 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/notes/why-we-timestamp-protocols/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "为什么在查看结果之前为检验加盖时间戳"
+  },
+  {
+   "kind": "description",
+   "en": "Why each study&#x27;s tests are written down and timestamped on Bitcoin before the confirming data is examined, and what that does and doesn&#x27;t prove.",
+   "tr": "为什么每项研究的检验都在查看确认数据之前写下来并在比特币上加盖时间戳，以及这能证明什么、不能证明什么。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 9, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> <span class=\"muted\">2026年12月9日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "为什么我们在查看结果之前为检验加盖时间戳"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "在数据中发现的规律，几乎总能在事后找到解释。因此，在查看用于确认或否定某个结果的数据之前，我们会准确写下评判方式，并把该文件的数字指纹记录在比特币区块链上。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物类型"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，不带结果类型，也不计为研究。"
+  },
+  {
+   "kind": "text",
+   "en": "The problem: deciding after you've seen the answer",
+   "tr": "问题所在：看到答案之后再做决定"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
+   "tr": "比特币账本极其庞大。按年份、输出规模、一天中的时段或脚本类型拆分，总会有某些东西看起来令人意外。如果在结果可见之后才选择检验，就很容易在无意中挑出让某个规律显得最强的时间窗口、阈值或对照组。每个选择单独看都说得通；合在一起，却可能把噪声变成“发现”。"
+  },
+  {
+   "kind": "text",
+   "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades, and psychology adopted pre-registration widely after many published results failed to replicate. We apply the same idea to Bitcoin data.",
+   "tr": "实证研究的标准防线是预注册：在查看确认数据之前，固定假设、定义、检验以及通过与否的判定规则。临床试验几十年来一直事先登记；在许多已发表结果未能被重复之后，心理学也广泛采用了预注册。我们把同样的思路用于比特币数据。"
+  },
+  {
+   "kind": "text",
+   "en": "What we write down in advance",
+   "tr": "我们事先写下什么"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a confirmation protocol. It fixes:",
+   "tr": "每项研究都有一份确认方案。它固定了："
+  },
+  {
+   "kind": "text",
+   "en": "the question and the hypotheses, including the competing explanations;",
+   "tr": "研究问题和假设，包括相互竞争的解释；"
+  },
+  {
+   "kind": "text",
+   "en": "the exact data: block range, what counts as an observation, and what is excluded;",
+   "tr": "确切的数据：区块范围、什么算作一个观察值，以及排除哪些内容；"
+  },
+  {
+   "kind": "text",
+   "en": "the tests, thresholds and the correction for running several tests at once;",
+   "tr": "检验、阈值，以及同时进行多项检验时的校正；"
+  },
+  {
+   "kind": "text",
+   "en": "what result would count as confirmed, narrower, null or inconclusive.",
+   "tr": "什么样的结果算作已确认、范围更窄、无效结果或无定论。"
+  },
+  {
+   "kind": "text",
+   "en": "Early exploration happens on separate data, and anything seen there is treated as a candidate observation, not a finding. The confirming data is used once, under the written protocol.",
+   "tr": "早期探索使用单独的数据，在那里看到的任何东西都被视为候选观察，而不是发现。确认数据只按书面方案使用一次。"
+  },
+  {
+   "kind": "text",
+   "en": "How the timestamp works",
+   "tr": "时间戳如何运作"
+  },
+  {
+   "kind": "text",
+   "en": "We use <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.",
+   "tr": "我们使用 <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>，这是一个用来证明某个文件在特定时间已经存在的开放协议。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
+   "tr": "<b>指纹。</b>用 SHA-256 计算方案文件的哈希。改动任何一个字符，哈希都会完全改变；而哈希本身不会透露任何内容。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.",
+   "tr": "<b>汇总。</b>公共日历服务器收集大量哈希，把它们合并成一棵默克尔树，并把树根记录在一笔比特币交易中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
+   "tr": "<b>证明。</b>一个小小的证明文件（<code>.ots</code>）记录了从我们的哈希到那笔交易的路径。交易一旦进入区块，证明就完整了。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
+   "tr": "<b>验证。</b>任何持有方案及其证明的人，都可以对照比特币的区块头核实：该文件最迟在那个区块时就已经存在。无需信任我们，也无需信任日历服务器。"
+  },
+  {
+   "kind": "text",
+   "en": "Checking a proof takes two commands with the OpenTimestamps client:",
+   "tr": "用 OpenTimestamps 客户端核验一份证明只需两条命令："
+  },
+  {
+   "kind": "text",
+   "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
+   "tr": "第一条输出指纹；第二条确认由哪个比特币区块为其作证。"
+  },
+  {
+   "kind": "text",
+   "en": "What a timestamp proves, and what it doesn't",
+   "tr": "时间戳能证明什么，不能证明什么"
+  },
+  {
+   "kind": "text",
+   "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
+   "tr": "它证明这份文件的这个确切版本最迟在某个时间已经存在。如果研究结果不可能在那个时间之前存在，那么检验就是在结果出现之前固定的。它还让未经声明的改动变得可见：事后编辑过的方案将不再与其证明相符。"
+  },
+  {
+   "kind": "text",
+   "en": "It does not prove three things, and we don't claim it does:",
+   "tr": "它不能证明三件事，我们也不声称它能："
+  },
+  {
+   "kind": "text",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>没有人提前看过。</b>时间戳固定的是文件，而不是我们的行为。我们把探索数据和确认数据分开，并记录何时查看了什么，但这份记录是我们自己保存的。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>我们公布了所有方案。</b>有人可以为几份方案加盖时间戳，只公布结果理想的那一份。我们的防线是承诺在<a href=\"/research/\">研究登记册</a>中公布无效、范围更窄和无定论的结果，并随每项研究一起公布其方案。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
+   "tr": "<b>检验本身设计得好。</b>一项设计糟糕的检验，即使事先固定，依然设计糟糕。这正是技术审查和独立质疑的作用。"
+  },
+  {
+   "kind": "text",
+   "en": "Changes after freezing",
+   "tr": "冻结之后的修改"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
+   "tr": "有时，方案中的缺陷要到后来才显现：比如某个定义无法按照写下的方式计算。我们从不编辑已冻结的文件。更正是一份新的、注明日期的修订，有自己的时间戳，并在查看确认结果之前完成。任何在看到结果之后所做的修改都会被记录，受影响的分析会重新标注为探索性分析。"
+  },
+  {
+   "kind": "text",
+   "en": "What we have done so far, and what we haven't",
+   "tr": "我们已经做了什么，还没做什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
+   "tr": "<b>已完成：</b>我们首批研究的确认方案于2026年12月撰写并加盖时间戳，当时尚未查看其确认数据。其中一份方案已经需要修订；修订以单独文件撰写，并单独加盖时间戳，同样是在查看任何确认结果之前完成的。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
+   "tr": "<b>尚未证明：</b>目前还没有发表任何研究，所以项目之外的人还无法将方案与其证明进行核对，也无法将已发表的结果与它本应通过的检验进行比较。这将随第一项研究实现。每项研究都将包含其方案、证明文件，以及一份关于是否严格遵循方案的声明，并列出任何偏离之处。"
+  },
+  {
+   "kind": "text",
+   "en": "Until then, this note describes a procedure we follow, not one that others have verified. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "在此之前，本说明描述的是我们遵循的程序，而不是经他人验证过的程序。每项研究经历的完整流程，请参见<a href=\"/methods/\">我们的方法如何运作</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "关于本说明"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 方法层面的解释，而非实证发现"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "December 9, 2026",
+   "tr": "2026年12月9日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "发布者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "许可"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "文字采用 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>；说明中的代码采用 MIT。<a href=\"/licence/\">详情</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "与所有出版物一起列入<a href=\"/research/#methods-notes\">研究登记册</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用格式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [为什么我们在查看结果之前为检验加盖时间戳]. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ]
+}

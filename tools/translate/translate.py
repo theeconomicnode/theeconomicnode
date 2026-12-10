@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-translate.py: prepare and check the Spanish (es) and Brazilian Portuguese (pt-BR) versions of published pages.
+translate.py: prepare and check the translations of published pages (es, pt-BR, zh-Hans, ja, ko; see translations/README.md).
 
-  python3 tools/translate/translate.py prepare /research/<slug>/      write or refresh translations/research/<slug>/{es,pt-BR}.json
+  python3 tools/translate/translate.py prepare /research/<slug>/      write or refresh translations/research/<slug>/<lang>.json for every language
   python3 tools/translate/translate.py prepare /methods/notes/<n>/ --lang es
   python3 tools/translate/translate.py check                          check every translation (CI); exit 1 on a mechanical error
   python3 tools/translate/translate.py check --strict                 also exit 1 if any translation is unreviewed or blocked
@@ -70,6 +70,8 @@ def main():
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
             if word == 'FAIL': fail = 1
             if word == 'WAIT': soft = 1
+    if os.path.isfile(os.path.join(T.TDIR, '_batch.json')):
+        print('WAIT a review batch is pending (translations/_batch.json); the hourly workflow collects it'); soft = 1
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
 
