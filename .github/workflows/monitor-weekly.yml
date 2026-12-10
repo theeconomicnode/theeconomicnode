@@ -2,7 +2,7 @@ name: "Monitor: weekly site health and indexing"
 # Search and AI discoverability check of the live site (tools/monitor/site_health.py), and the indexing check of each
 # study in Google Scholar tags, OpenAlex, DataCite/Crossref, Zenodo and GitHub (tools/monitor/indexing.py). Read-only.
 # Report: monitor/site-health/<date>.md on the distribution-log branch and the run's summary page. A failed check
-# fails the run, and GitHub emails the repository owner: that email is the only escalation.
+# fails the run, and escalate.yml opens an "escalation" issue (GitHub failure emails are off).
 on:
   schedule:
     - cron: '23 8 * * 1'     # Mondays 08:23 UTC
