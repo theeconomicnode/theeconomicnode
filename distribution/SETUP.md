@@ -263,15 +263,9 @@ Gives every published study version a citable DOI automatically, the highest-ret
 2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
 3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
 
-## 10. Bot account for resource-list submissions (5 minutes, once; the 8-study wait was lifted on December 10, 2026)
+## 10. Bot account for resource-list submissions: DO NOT DO THIS STEP
 
-Resource-list pull requests are opened from an institution account rather than your personal one, which keeps you out of them. GitHub allows one machine account per person for automation.
-
-1. Sign out of GitHub (or use a private window) and go to https://github.com/signup. Username `theeconomicnode-bot` (or close). Email: research@theeconomicnode.com once forwarding works. NordPass password. Turn on two-factor authentication.
-2. Profile: name `The Economic Node (submission tool)`, bio `Opens pull requests adding The Economic Node's published research to resource lists.`, website `https://theeconomicnode.com`.
-3. **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**. Note `submissions`, expiration 1 year (put a renewal reminder in your calendar), scope: tick only **`public_repo`**. Copy the token into NordPass.
-4. Don't add this account to the `theeconomicnode` organisation; it only needs to open pull requests elsewhere.
-5. In the `distribution` environment (step 5): secret `BOT_GITHUB_TOKEN` = the token; variable `SUBMISSIONS_ENABLED` = `true` once you have recorded the standing decision (`CHANNELS.md`, "Resource-list submissions").
+Withdrawn on December 10, 2026. When the founder created the bot account, GitHub suspended both it and his main account within minutes. Never ask for, or create, another GitHub account. Directory and resource-list submissions need another route that uses no extra account (PLAYBOOK.md 12a); until one exists they are found, checked and recorded but not sent.
 
 ## 11. Buttondown: email signup (5 minutes)
 
