@@ -422,10 +422,26 @@ def main(argv):
         shutil.copy(os.path.join(a.study_dir, 'cards', 'discovery.png'), os.path.join(made[-1], 'discovery.png'))
         made.append(os.path.join(a.study_dir, 'cards', 'discovery.png'))
 
-    # 2. Follow-ups: the other editorial formats, one standalone post each, on free days only (at least 3 days apart,
-    #    in weeks with fewer than four publication days), so they never crowd out a new publication.
+    # 2. Supporting posts. The standard (PLAYBOOK.md section 7d): the study's content bank, distribution/bank/<slug>.toml,
+    #    written by the agent before this run: six or seven candidates, the strongest three or four queued now on free
+    #    days, the rest kept in reserve. One reserve post from an older study's bank joins the rolling queue with each
+    #    launch. Without a bank (older studies, tests) the fixed follow-up formats below are used instead.
+    bank_file = os.path.join(q.ROOT, 'distribution', 'bank', f'{slug}.toml')
+    use_bank = os.path.isfile(bank_file) and os.path.abspath(a.queue) == os.path.abspath(q.QUEUE)
+    if use_bank:
+        import bank as B
+        b = B.load(bank_file)
+        if (errs := B.check(b)):
+            sys.exit('Content bank refused:\n  ' + '\n  '.join(errs))
+        for pid_, d in B.queue_initial(b, after=when + dt.timedelta(days=1), extra_taken=promised):
+            made.append(os.path.join(a.queue, pid_)); promised.add(d)
+        for pid_, d in B.release(1, after=day + dt.timedelta(days=1), exclude={slug}):
+            made.append(os.path.join(a.queue, pid_)); print(f'released {pid_} for {d} from an older study\'s reserve')
+    elif os.path.abspath(a.queue) == os.path.abspath(q.QUEUE):
+        print(f'No content bank at distribution/bank/{slug}.toml: write one (PLAYBOOK.md section 7d) and rerun; '
+              'using the fixed follow-up formats for now.')
     after = when + dt.timedelta(days=3)
-    for angle, hook, fparts, chart, cl in followups(st, entry, url, ed):
+    for angle, hook, fparts, chart, cl in ([] if use_bank else followups(st, entry, url, ed)):
         chart = postable(a.study_dir, chart, url) if chart else None
         try:
             fparts = split_long(fparts, 'bluesky')
