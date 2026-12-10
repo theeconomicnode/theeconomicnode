@@ -121,6 +121,8 @@ Selected professional engagements (advisory, consulting, bespoke analysis) are c
 - The same applies to any advisory or investment relationship of anyone involved in a study: if it is relevant to a published study's subject or market, it is disclosed by materiality alongside that study. Studies stay aggregate-only and never name companies, so the disclosure describes the relationship and the market, not the company.
 - Advisory covers strategy, positioning, ecosystem and market analysis, product and business-model economics, early-stage venture assessment and data-driven decisions. It does not include investment banking, fundraising, investment management or investment advice.
 - Scope, confidentiality and conflicts are agreed in writing before work begins.
+- The written engagement terms separate confidential client work from public research: they state which deliverables are confidential to the client and that everything in the public research programme stays outside the engagement.
+- The terms also state that a client can never withhold, delay, edit or veto a public finding, including one that is unfavourable to the client or its market. An engagement that would require this is declined.
 - The site describes the capability only: no service pages, packages, prices, testimonials, prominent calls to action, personal backgrounds or claims of expertise beyond published work. Enquiries go through the Contact page; there is no payment mechanism on the site.
 
 ## Accounts and security
