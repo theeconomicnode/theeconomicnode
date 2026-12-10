@@ -1,55 +1,63 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "1f1d6327ae72361d3448cdfe01ec7a5b9bdafd97d1bec07488b41a29f201039c",
+ "translation_sha256": "10371bdae2d716a491d66b24250d817bc39b78611e145c5481a9e0fb3abe5751",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
- "bytes_sent": 21477,
- "tokens_in": 5006,
- "tokens_out": 4773,
- "cost_usd": 0.0577,
- "verdict": "Solo después de aplicar las correcciones indicadas. El título del segmento 1 cambia el compromiso metodológico: el original dice que las pruebas se sellan antes de examinar los resultados, no antes de que estos existan.",
+ "bytes_sent": 21496,
+ "tokens_in": 5010,
+ "tokens_out": 3969,
+ "cost_usd": 0.0497,
+ "verdict": "Only after the fixes below. The title should use the glossary term for timestamping, and the headings that list what a timestamp cannot prove should not present those points as established facts.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 1,
-   "problem": "«Las pruebas antes del resultado» omite «our», cambia el plural «results» por el singular y sustituye «before looking at the results» por una formulación que sitúa el sellado antes del resultado mismo, no antes de verlo.",
+   "problem": "“Fechamos” can mean simply assigning a date. It does not convey timestamping and is inconsistent with the glossary wording used in segments 4 and 50.",
    "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "segment": 2,
-   "problem": "«Se escriben» puede referirse a la redacción de las pruebas; «are written down» pone el énfasis en que quedan documentadas por escrito.",
-   "fix": "Por qué las pruebas de cada estudio se dejan por escrito y se sellan en el tiempo en Bitcoin antes de examinar los datos de confirmación, y qué demuestra eso y qué no."
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Las reglas para decidir si se aprueba o no” leaves unclear what is being approved. “Pass/fail rules” refers to the criteria for passing the tests, not to approval of the study.",
+   "fix": "las reglas para determinar si se superan o no las pruebas"
   },
   {
    "id": "F3",
    "severity": "minor",
-   "segment": 9,
-   "problem": "«El patrón» presupone un patrón ya identificado; el original dice «a pattern», sin identificar uno en particular.",
-   "fix": "Si las pruebas se eligen cuando los resultados ya están a la vista, es fácil, incluso sin querer, escoger la ventana, el umbral o el grupo de comparación que haga que un patrón parezca lo más marcado posible."
+   "segment": 27,
+   "problem": "“Cambios hechos sin aviso” can be read as changes made without advance notice. “Silent changes” means changes that go undisclosed, regardless of when notice could have been given.",
+   "fix": "También hace visibles los cambios no comunicados: un protocolo editado a posteriori ya no coincide con su prueba."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 10,
-   "problem": "«Si se supera o no cada prueba» añade que las reglas se aplican individualmente a cada prueba. «Pass/fail rules» no especifica ese alcance.",
-   "fix": "La defensa habitual en la investigación empírica es el prerregistro: fijar las hipótesis, las definiciones, las pruebas y las reglas para decidir si se aprueba o no antes de examinar los datos de confirmación."
+   "segment": 29,
+   "problem": "The indicative “miró” can make it sound as though nobody looked early is an established fact. The heading lists something the timestamp does not establish.",
+   "fix": "<b>Que nadie haya mirado antes de tiempo.</b>"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 23,
-   "problem": "«Ya existía cuando se creó ese bloque» puede sugerir que el archivo tuvo que existir antes de la creación del bloque. «No later than that block» fija un límite inclusivo: a más tardar en ese bloque.",
-   "fix": "Cualquiera que tenga el protocolo y su prueba puede comprobar, con las cabeceras de bloque de Bitcoin, que el archivo existía a más tardar en el momento correspondiente a ese bloque. No hace falta confiar en nosotros ni en los servidores de calendario."
+   "segment": 30,
+   "problem": "The indicative “publicamos” can present publication of every protocol as given, rather than as something the timestamp cannot establish.",
+   "fix": "<b>Que hayamos publicado todos los protocolos.</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 31,
+   "problem": "The indicative “eran” can present the tests' quality as settled. The heading names a judgment that the timestamp cannot establish.",
+   "fix": "<b>Que las pruebas fueran buenas.</b>"
   }
  ],
  "could_not_verify": [
-  "No se incluyó el bloque de código con los dos comandos mencionados en los segmentos 24 y 25, así que no pude cotejarlo."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied material, so their preservation could not be checked.",
+  "Segment 9 does not specify whether “output size” means the output's monetary amount or its size in bytes. The translation leaves the same distinction open."
  ],
  "responses": {}
 }
