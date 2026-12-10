@@ -147,7 +147,7 @@ class MilestoneTests(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertIn('opened', milestones.run(8, env, call)[0][1])
         posted = [c[2]['labels'] for c in calls if c[0] == 'POST']
-        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['timely-commentary']])
+        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['mcp-server'], ['timely-commentary']])
         self.assertIn('already', milestones.run(9, env, lambda m, p, t, b=None: [{'number': 1}])[0][1])
 
     def test_annual_synthesis_waits_for_its_date(self):

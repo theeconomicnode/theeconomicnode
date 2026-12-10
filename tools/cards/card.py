@@ -4,6 +4,7 @@ card.py: makes The Economic Node's branded image cards. Standard library only; P
 
   python3 tools/cards/card.py site  OUT.png                 the site's social preview card (1200x630)
   python3 tools/cards/card.py chart SPEC.json OUT.png       a chart card for a post (1200x675) plus OUT.alt.txt
+  python3 tools/cards/card.py discovery SPEC.json OUT.png   a data discovery card: {number, sentence, caveat, title, version, url}
   python3 tools/cards/card.py site static/og/default.png    regenerate the site card after a tagline or brand change
   python3 tools/cards/card.py chart SPEC.json OUT.html      the same card as HTML only (no browser needed)
 
@@ -207,6 +208,36 @@ def chart_card(spec):
 </div>'''
     return shell(w, h, body), (w, h), spec['alt']
 
+# ---------- data discovery card ----------
+
+def discovery_card(spec):
+    """One surprising number, one plain sentence, the caveat, the source (PLAYBOOK.md 7a "discovery"). 1200x675."""
+    for k in ('number', 'sentence', 'caveat', 'title', 'url'):
+        if not spec.get(k):
+            sys.exit(f'discovery card needs {k}')
+    for k in ('number', 'sentence', 'caveat', 'title'):
+        for pat, why in FORBIDDEN:
+            if re.search(pat, spec[k], re.I):
+                sys.exit(f'{k}: {why}')
+    w, h = 1200, 675
+    src = spec['title'] + (f', v{spec["version"]}' if spec.get('version') else '') + ' · ' + spec['url'].replace('https://', '')
+    size = 150 if len(spec['number']) <= 10 else 112 if len(spec['number']) <= 16 else 88
+    body = f'''
+<div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;left:72px;right:72px;top:48px">
+  <div style="font:600 17px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
+  <div style="margin-top:56px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap">{html.escape(spec['number'])}</div>
+  <div style="margin-top:34px;font:500 34px/1.3 {SANS};color:{INK};max-height:132px;overflow:hidden;text-wrap:balance">{html.escape(spec["sentence"])}</div>
+  <div style="margin-top:18px;font:400 21px/1.35 {SANS};color:{INK2};max-height:58px;overflow:hidden">What this does not show: {html.escape(spec['caveat'])}</div>
+</div>
+<div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
+  <div style="font:400 16px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
+  <div style="flex:none">{wordmark(24)}</div>
+</div>'''
+    alt = (f'Data discovery card from The Economic Node. In large type: {spec["number"]}. {spec["sentence"]} '
+           f'What this does not show: {spec["caveat"]} Source: {src}.')[:1000]
+    return shell(w, h, body), (w, h), alt
+
 # ---------- rendering ----------
 
 def find_chrome():
@@ -232,6 +263,8 @@ def main(a):
         doc, size, alt = site_card(); out = a[1]
     elif len(a) == 3 and a[0] == 'chart':
         doc, size, alt = chart_card(json.load(open(a[1], encoding='utf-8'))); out = a[2]
+    elif len(a) == 3 and a[0] == 'discovery':
+        doc, size, alt = discovery_card(json.load(open(a[1], encoding='utf-8'))); out = a[2]
     else:
         sys.exit(__doc__)
     render(doc, size, out)

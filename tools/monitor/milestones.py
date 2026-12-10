@@ -21,9 +21,11 @@ Milestones:
   annual-synthesis  from December 1, 2027, then yearly (founder decision, December 10, 2026; first one due January
                   2028): draft the annual synthesis of the year's published studies. A milestone with not_before waits
                   for that date as well as its count.
+  mcp-server        8 published studies or research notes (founder decision, December 10, 2026): a read-only MCP
+                  server over published studies, datasets and citations that always cites its sources.
   timely-commentary 8 published studies or research notes (founder decision, December 10, 2026): switch on the weekly
                   watch that drafts short research commentaries when an event or claim makes published findings
-                  relevant (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
+                  relevant, plus a calendar of predictable moments (halvings, upgrades, annual reviews) (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
 Needs GITHUB_TOKEN with issues: write and GITHUB_REPOSITORY (both supplied by the Action).
 """
 import argparse, datetime as dt, json, os, sys, urllib.parse, urllib.request
@@ -85,13 +87,31 @@ MILESTONES = [{
              'merged only after "approve". It counts toward the weekly publication slots.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
+    'label': 'mcp-server', 'min_published': 8,
+    'title': 'Build the read-only MCP server over published research',
+    'body': ('{n} studies and research notes are published, the threshold the founder set on December 10, 2026 for an MCP '
+             'server.\n\nTask: a read-only MCP server that lets AI assistants retrieve our PUBLISHED studies, research notes, '
+             'datasets and citations, built only from the static files the site already publishes (the research catalogue '
+             '/research/catalogue.json, the data API /data/index.json, reuse packages, study pages). Tools such as: search '
+             'publications, get a study\'s record (question, finding, what it does not show, limitations, measure, version, '
+             'citation), get a dataset. Every answer returns the source URL, version and citation, and quotes published text; '
+             'the server never generates interpretations. No write access, no unpublished material, no accounts, no '
+             'tracking. Propose where it runs (a static or free host) in the pull request for the founder to decide, and '
+             'list it in llms.txt once live.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
     'label': 'timely-commentary', 'min_published': 8,
     'title': 'Switch on the timely research commentary watch',
     'body': ('{n} studies and research notes are published, the threshold the founder set on December 10, 2026 for timely '
              'research commentary (RUNBOOK.md, "Timely research commentary").\n\nTask:\n'
              '1. Set up a weekly scheduled agent run. Each run looks for events or widely shared claims that make our '
              'published findings relevant: fee spikes, policy changes, stablecoin moves, claims about bitcoin\'s use as '
-             'money. It is not a news feed: most weeks it should find nothing worth writing.\n'
+             'money. It is not a news feed: most weeks it should find nothing worth writing, and a quiet week is never a '
+             'reason to publish.\n'
+             '1b. Keep a calendar of predictable moments (halvings and their anniversaries, scheduled protocol upgrades, '
+             'year-end and annual reviews, known regulatory dates, network milestones) at distribution/calendar.toml. A '
+             'few weeks before each, check which published findings bear on it and prepare the data and a draft, so it is '
+             'ready when journalists start researching the topic. Same rules and approval as any commentary.\n'
              '2. For each candidate, the agent checks the research catalogue (/research/catalogue.json) for findings that '
              'bear on it, and writes down what our data can and cannot say.\n'
              '3. When a finding genuinely bears on it, the agent drafts a short commentary (about 400 to 800 words) that '
