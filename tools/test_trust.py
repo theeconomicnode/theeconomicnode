@@ -254,7 +254,7 @@ class PriorWorkGate(unittest.TestCase):
 
 class ReadingStructure(unittest.TestCase):
     """release_check 14: technical summary and layers 2-3 collapsed, where-next after layer 1."""
-    GOOD = ('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary><p>x</p></details>'
+    GOOD = ('<h2>The finding in one sentence</h2><p>f</p><details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary><p>x</p></details>'
             '<p>article</p><!-- where-next --><details class="layer" id="evidence"><summary class="layer-h">L2</summary></details>'
             '<details class="layer" id="materials"><summary class="layer-h">L3</summary></details>')
 
@@ -273,6 +273,11 @@ class ReadingStructure(unittest.TestCase):
         self.assertTrue(self.f(self.GOOD.replace('<!-- where-next -->', '')))
         moved = self.GOOD.replace('<!-- where-next -->', '') + '<!-- where-next -->'
         self.assertTrue(self.f(moved))
+
+    def test_outcome_line_or_layers_menu_before_finding_fails(self):
+        self.assertTrue(self.f('<main><p class="outcome">Research outcome</p>' + self.GOOD + '</main>'))
+        self.assertTrue(self.f('<nav class="layers"></nav>' + self.GOOD))
+        self.assertEqual(self.f(self.GOOD.replace('<!-- where-next -->', '<!-- where-next --><nav class="layers"></nav>')), [])
 
     def test_visible_technical_summary_fails(self):
         self.assertTrue(self.f(self.GOOD.replace('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary>', '<h3>Technical summary</h3>')))

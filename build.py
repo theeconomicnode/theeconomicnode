@@ -511,8 +511,8 @@ def add_embeds(entry, dest):
     """Distribution features sit next to what they belong to (founder rule, December 10, 2026):
     - under each reusable chart, an "Embed this chart" control (copy embed code, copy image URL, download SVG, data and
       attribution), placed before the </figure> named by study.json chart "figure";
-    - the central "Embed this chart" section with every chart's box, at the end of the article;
-    - a "Use this study" bar under the layers menu at the top: cite, data, reuse package, embed charts.
+    - no central section at the end (founder decision, December 10, 2026: redundant with the per-chart controls);
+    - a "Use this study" bar under the layers menu at the top: cite, data, reuse package.
     tools/corpus.py writes the files; check() fails a published study whose reusable chart has no control."""
     block, inline = CORPUS.embeds(ROOT, S, entry, dest)
     page_f = os.path.join(dest, 'index.html')
@@ -540,7 +540,6 @@ def use_bar(entry, has_embeds):
              f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button></details>']
     if data: parts.append(f'<a href="{e(data[0])}" download>Download the data (CSV, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
     parts.append(f'<a href="{url}press.md">Reuse package</a>')
-    if has_embeds: parts.append('<a href="#embed">Embed the charts</a>')
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
@@ -885,6 +884,8 @@ def embed_check():
             if not m: bad.append(f'research/{st["slug"]}: no <figure id="{c["figure"]}"> on the page for chart {c["file"]}')
             elif 'class="embed-here"' not in m.group(1): bad.append(f'research/{st["slug"]}: chart {c["file"]} has no "Embed this chart" link under it')
         if 'class="use-bar"' not in doc: bad.append(f'research/{st["slug"]}: no "Use this study" bar')
+        if 'class="embeds"' in doc or '<!-- embed -->' in doc:
+            bad.append(f'research/{st["slug"]}: a central "Embed this chart" section; each chart carries its own control instead')
     return bad
 
 def check():

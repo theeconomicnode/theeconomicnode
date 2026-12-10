@@ -23,10 +23,11 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication.
  14. Reading structure: the technical summary and layers 2 and 3 sit in disclosures closed by default, and the page has
-     the <!-- where-next --> marker after layer 1 (tools/STUDY-PACKAGE.md, "Reading structure").
+     the <!-- where-next --> marker after layer 1; the page leads with "The finding in one sentence" (before the layers
+     menu), and the research outcome line and study metadata sit in layer 2 (tools/STUDY-PACKAGE.md, "Reading structure").
  15. Layer 1 tells the story, not the process: no audit or process wording (protocol, timestamps, hashes, red team,
      AI reviews, confirmatory/exploratory scans, pre-registration, frozen runs) outside the collapsed disclosures. The
-     outcome appears as one short "Research outcome" line; the explanation goes in layer 2 and the audit trail in layer 3.
+     outcome line, its explanation and the study metadata go in layer 2; the audit trail in layer 3.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -80,6 +81,13 @@ def structure_errors(page_text):
             errs.append(f'{name} is not a <details class="layer" id="{lid}"> disclosure')
         elif re.search(r'\bopen\b', m.group(0)):
             errs.append(f'{name} must be closed by default')
+    fs = t.find('<h2>The finding in one sentence</h2>')
+    if fs < 0:
+        errs.append('no "The finding in one sentence" section')
+    elif (lay := t.find('<nav class="layers"')) >= 0 and lay < fs:
+        errs.append('the page must lead with "The finding in one sentence", before the layers menu')
+    if 'class="outcome"' in layer1_html(t):
+        errs.append('the research outcome line belongs in layer 2 ("What the research outcome means"), not at the top')
     wn = t.find('<!-- where-next -->')
     if wn < 0:
         errs.append('no <!-- where-next --> marker')
@@ -91,6 +99,19 @@ AUDIT_WORDING = re.compile(r"\b(?:the|our|frozen|confirmation) protocol\b|\bprot
                            r"\bAI reviews?\b|outside review|artefact review|peer review|confirmatory (?:run|scan|test)s?|"
                            r"exploratory (?:scan|result)s?|pre-?registered|OpenTimestamps|frozen (?:run|rule|code|test|protocol)s?|"
                            r"review responses|audit trail", re.I)
+
+def layer1_html(page):
+    """Layer 1 markup: <main> without <details> disclosures, scripts and styles."""
+    m = re.search(r'<main\b[^>]*>(.*)</main>', page or '', re.S | re.I)
+    t = m.group(1) if m else (page or '')
+    t = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', t)
+    out, depth = [], 0
+    for tok in re.split(r'(?i)(<details\b[^>]*>|</details>)', t):
+        low = tok.lower()
+        if low.startswith('<details'): depth += 1
+        elif low == '</details>': depth = max(0, depth - 1)
+        elif depth == 0: out.append(tok)
+    return ''.join(out)
 
 def layer1_text(page):
     """Visible text of layer 1: <main> without <details> disclosures (summary, layers 2-3), scripts and styles."""

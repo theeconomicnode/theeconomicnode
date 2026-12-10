@@ -91,8 +91,10 @@ def f1(v):
     return f'{v:.1f}'
 
 
+# Sized for phones as well as desktops (founder rule, December 10, 2026): a 600-wide canvas with large type, legends
+# above the plot instead of end labels, so the text stays legible when the image is shown about 350px wide.
 def trend_svg():
-    W, H, L, R, T, B = 720, 400, 56, 24, 60, 44
+    W, H, L, R, T, B = 600, 560, 52, 20, 168, 64
     ymax = 40.0
     x = lambda i: L + i * (W - L - R) / (len(YEARS) - 1)
     y = lambda v: T + (H - T - B) * (1 - v / ymax)
@@ -101,57 +103,60 @@ def trend_svg():
          f'<desc id="d">Share of outputs under $100 in simple transactions that are round in dollars (net of chance), '
          f'multiples of 10,000 sats, and multiples of 1,000 sats, by year. 2026 runs to December 9.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-         f'<text x="{L}" y="24" {FONT} font-size="15" font-weight="600" fill="{INK}">Round amounts among small outputs (under $100, simple transactions)</text>']
+         f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts among small outputs</text>',
+         f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs under $100 in simple transactions, by year</text>']
+    series = [(4, C_B1, ' stroke-dasharray="7 5"', 'Multiple of 1,000 sats'), (2, C_USD, '', 'Round in dollars (net of chance)'),
+              (3, C_B10, '', 'Multiple of 10,000 sats')]
+    for k, (col, colour, dash, label) in enumerate(series):
+        ly = 96 + k * 26
+        s.append(f'<line x1="20" x2="52" y1="{ly - 5}" y2="{ly - 5}" stroke="{colour}" stroke-width="3.5"{dash}/>')
+        s.append(f'<text x="62" y="{ly}" {FONT} font-size="16" fill="{INK}">{label}: <tspan font-weight="650">{float(trend[-1][col]):.1f}% in 2026*</tspan></text>')
     for v in range(0, 41, 10):
         s.append(f'<line x1="{L}" x2="{W - R}" y1="{f1(y(v))}" y2="{f1(y(v))}" stroke="{GRID}" stroke-width="1"/>')
-        s.append(f'<text x="{L - 8}" y="{f1(y(v) + 4)}" {FONT} font-size="12" fill="{MUTED}" text-anchor="end">{v}%</text>')
+        s.append(f'<text x="{L - 8}" y="{f1(y(v) + 5)}" {FONT} font-size="15" fill="{MUTED}" text-anchor="end">{v}%</text>')
     for i, yr in enumerate(YEARS):
-        if yr % 2 == 0 or yr == 2026:
+        if yr % 4 == 2 or yr == 2026:
             lab = '2026*' if yr == 2026 else str(yr)
-            s.append(f'<text x="{f1(x(i))}" y="{H - B + 20}" {FONT} font-size="12" fill="{MUTED}" text-anchor="middle">{lab}</text>')
-    series = [(2, C_USD, '', 'Round in dollars (net of chance)'), (3, C_B10, '', 'Multiple of 10,000 sats'),
-              (4, C_B1, ' stroke-dasharray="5 4"', 'Multiple of 1,000 sats')]
-    lx = L
+            anchor = 'end' if yr == 2026 else 'middle'
+            s.append(f'<text x="{f1(x(i) + (6 if yr == 2026 else 0))}" y="{H - B + 24}" {FONT} font-size="15" fill="{MUTED}" text-anchor="{anchor}">{lab}</text>')
     for col, colour, dash, label in series:
         pts = ' '.join(f'{f1(x(i))},{f1(y(float(r[col])))}' for i, r in enumerate(trend))
-        s.append(f'<polyline points="{pts}" fill="none" stroke="{colour}" stroke-width="2.5"{dash}/>')
-        s.append(f'<line x1="{lx}" x2="{lx + 22}" y1="40" y2="40" stroke="{colour}" stroke-width="2.5"{dash}/>')
-        s.append(f'<text x="{lx + 28}" y="44" {FONT} font-size="12" fill="{INK}">{label}</text>')
-        lx += 28 + 7 * len(label) + 22
-    s.append(f'<text x="{L}" y="{H - 6}" {FONT} font-size="11" fill="{MUTED}">*2026 to December 9. Dollar share is net of a chance baseline. Source: The Economic Node, own full node.</text>')
+        s.append(f'<polyline points="{pts}" fill="none" stroke="{colour}" stroke-width="3.5" stroke-linejoin="round"{dash}/>')
+        s.append(f'<circle cx="{f1(x(len(YEARS) - 1))}" cy="{f1(y(float(trend[-1][col])))}" r="5" fill="{colour}"/>')
+    s.append(f'<text x="20" y="{H - 10}" {FONT} font-size="13" fill="{MUTED}">*2026 to December 9. Source: The Economic Node, own full node.</text>')
     s.append('</svg>')
     return '\n'.join(s) + '\n'
 
 
 def size_svg():
-    W, H, L, R, T, B = 720, 360, 150, 40, 56, 40
-    xmax = 14.0
-    gw = (H - T - B) / 3
+    W, H = 600, 590
+    T, gap, bh, L, R = 132, 18, 30, 20, 96
+    xmax = 13.0
     x = lambda v: L + (W - L - R) * v / xmax
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
          f'aria-labelledby="t d"><title id="t">Round amounts by output size, 2025</title>'
          f'<desc id="d">Share of outputs in simple transactions in 2025 that are round in dollars (net of chance), '
          f'multiples of 10,000 sats, and multiples of 1,000 sats, for outputs under $100, $100 to $10,000, and over $10,000.</desc>',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-         f'<text x="20" y="24" {FONT} font-size="15" font-weight="600" fill="{INK}">Round amounts by output size, 2025 (simple transactions)</text>']
-    legend = [(C_USD, 'Round in dollars'), (C_B10, 'Multiple of 10,000 sats'), (C_B1, 'Multiple of 1,000 sats')]
+         f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Round amounts by output size, 2025</text>',
+         f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Outputs in simple transactions, by value at the daily close</text>']
+    legend = [(C_USD, 'Dollars'), (C_B10, '10,000 sats'), (C_B1, '1,000 sats')]
     lx = 20
     for colour, label in legend:
-        s.append(f'<rect x="{lx}" y="36" width="12" height="12" fill="{colour}"/>')
-        s.append(f'<text x="{lx + 17}" y="46" {FONT} font-size="12" fill="{INK}">{label}</text>')
-        lx += 17 + 7 * len(label) + 24
-    for v in range(0, 15, 2):
-        s.append(f'<line x1="{f1(x(v))}" x2="{f1(x(v))}" y1="{T}" y2="{H - B}" stroke="{GRID}" stroke-width="1"/>')
-        s.append(f'<text x="{f1(x(v))}" y="{H - B + 16}" {FONT} font-size="12" fill="{MUTED}" text-anchor="middle">{v}%</text>')
-    bh = gw / 4
-    for g, row in enumerate(size):
-        top = T + g * gw + bh / 2
-        s.append(f'<text x="{L - 10}" y="{f1(top + 1.5 * bh + 4)}" {FONT} font-size="13" fill="{INK}" text-anchor="end">{row[0].replace("$", "&#36;")}</text>')
+        s.append(f'<rect x="{lx}" y="84" width="16" height="16" fill="{colour}"/>')
+        s.append(f'<text x="{lx + 22}" y="98" {FONT} font-size="16" fill="{INK}">{label}</text>')
+        lx += 22 + 9 * len(label) + 26
+    top = T
+    for row in size:
+        s.append(f'<text x="{L}" y="{f1(top)}" {FONT} font-size="17" font-weight="650" fill="{INK}">{row[0].replace("$", "&#36;")}</text>')
+        top += 12
         for k, colour in enumerate((C_USD, C_B10, C_B1)):
             v = float(row[1 + k])
-            yy = top + k * bh
-            s.append(f'<rect x="{L}" y="{f1(yy)}" width="{f1(x(v) - L)}" height="{f1(bh - 2)}" fill="{colour}"/>')
-            s.append(f'<text x="{f1(x(v) + 5)}" y="{f1(yy + bh / 2 + 3)}" {FONT} font-size="11" fill="{INK}">{v:.1f}%</text>')
+            s.append(f'<rect x="{L}" y="{f1(top)}" width="{f1(max(x(v) - L, 2))}" height="{bh - 6}" fill="{colour}"/>')
+            s.append(f'<text x="{f1(x(v) + 8)}" y="{f1(top + bh / 2 + 3)}" {FONT} font-size="16" fill="{INK}">{v:.1f}%</text>')
+            top += bh
+        top += gap + 22
+    s.append(f'<text x="20" y="{H - 14}" {FONT} font-size="13" fill="{MUTED}">Source: The Economic Node, own full node.</text>')
     s.append('</svg>')
     return '\n'.join(s) + '\n'
 
