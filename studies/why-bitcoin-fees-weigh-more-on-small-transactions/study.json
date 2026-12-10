@@ -21,9 +21,6 @@
   "chart": "burden.svg"
  },
  "counterargument": "Many small amounts never appear as their own transaction: they arrive inside an exchange's bulk withdrawal, or move on second layers such as the Lightning Network.",
- "next_questions": [
-  "Next questions: how much of the smallest coins becomes uneconomic to spend at high fees, who would be priced out if signatures grow after a quantum-resistance upgrade, and whether high fees push small payments off the chain."
- ],
  "finding_type": "confirmed",
  "outcome": "Regressive in every year (14 of 14)",
  "unit": "non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded): fee rate (total fees over total recorded value) and share paying at least 1% of value",
@@ -117,7 +114,7 @@
   {
    "study": "1",
    "relation": "builds_on",
-   "note": "Uses the same three dollar size classes at the daily close as the study of round amounts, here to measure how much of each transaction's value goes to fees."
+   "note": "Uses the same dollar size classes at the daily close as the study of round amounts, applied here to whole transactions to measure how much of each transaction's value goes to fees."
   }
  ],
  "references": [
@@ -226,5 +223,68 @@
   "measurement": [
    "fee share of recorded value"
   ]
- }
+ },
+ "measures": [
+  "size-class-transaction-usd",
+  "fee-burden",
+  "high-fee-share"
+ ],
+ "open_questions": [
+  {
+   "id": "fragmentation-uneconomic-coins",
+   "text": "How much of the smallest coins becomes uneconomic to spend at high fees?"
+  },
+  {
+   "id": "post-quantum-priced-out",
+   "text": "Who would be priced out if signatures grow after a quantum-resistance upgrade?"
+  },
+  {
+   "id": "fees-push-payments-off-chain",
+   "text": "Do high fees push small payments off the chain?"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Transactions under $100 gave up a larger share of their recorded value to fees than transactions of $10,000 or more in every year from 2012 to 2025 (14 of 14 years)."
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In 2021, 76% of transactions under $100 paid at least 1% of their value in fees, against 27% of mid-sized ones and 0.55% of those of $10,000 or more."
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In each of the three costliest fee months (December 2017, April 2021, December 2023) the gap between small and large transactions was wider than in the months before."
+  },
+  {
+   "id": "N1",
+   "kind": "observation",
+   "status": "qualified",
+   "text": "Before-and-after comparisons around SegWit and Taproot are descriptive only: demand moved at the same time, so no effect of either upgrade is claimed."
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "A per-transaction cost that does not scale with value is the likely mechanism; the pattern is about transactions, not what individual people pay, since batching and custodial services spread fees."
+  }
+ ],
+ "what_it_adds": "As far as we found, no earlier work tabulates the fee share of recorded value by transaction size for every year of Bitcoin's history, with the costliest fee months compared against the months before.",
+ "changelog": [
+  {
+   "date": "2026-12-11",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "Release after the frozen tests, the artefact review, the red team and two outside AI review rounds, approved by the founder.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ]
 }
