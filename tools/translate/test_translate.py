@@ -70,6 +70,19 @@ class TestNumbers(Base):
         self.assertEqual(T._numbers('1,234', 'pt-BR', '1,234')[0], ['1.234'])   # Brazilian reading: one point two three four
         self.assertEqual(T._numbers('CC BY 4.0', 'pt-BR', 'CC BY 4.0'), (['4'], []))   # version left as in English
 
+class TestCJK(Base):
+    def test_dates_and_numbers(self):
+        en = 'On December 9, 2026, 1,234 outputs (3.2%) were round.'
+        self.assertEqual(T._numbers(en, 'en', months=True)[0], T._numbers('2026年12月9日，1,234个输出（3.2%）为整数。', 'zh-Hans')[0])
+        self.assertEqual(T._numbers(en, 'en', months=True)[0], T._numbers('2026年12月9日、1,234件の出力（3.2%）が端数のない値でした。', 'ja')[0])
+        self.assertEqual(T._numbers(en, 'en', months=True)[0], T._numbers('2026년 12월 9일, 1,234개 출력(3.2%)이 딱 떨어지는 값이었습니다.', 'ko')[0])
+        self.assertNotEqual(T._numbers(en, 'en', months=True)[0], T._numbers('2026年12月19日，1,234个输出（3.2%）。', 'zh-Hans')[0])
+
+    def test_peer_review_and_lengths(self):
+        segs = [{'kind': 'text', 'en': 'Reviewed by AI.'}, {'kind': 'description', 'en': 'x' * 60}]
+        errs = T.check_pairs(segs, ['经人工智能同行评审。', '短'], 'zh-Hans')
+        self.assertTrue(any('peer review' in e for e in errs)); self.assertTrue(any('description must be 25 to 110' in e for e in errs))
+
 class TestCheckAndGate(Base):
     def test_good_translation_waits_for_review_then_publishes(self):
         t = self.fill('es', ES)
@@ -119,6 +132,32 @@ class TestAssemble(Base):
         self.assertEqual(art['translationOfWork'], {'@id': 'https://example.org/research/t/#article'})
         self.assertEqual(art['isBasedOn'], {'@id': 'https://example.org/research/t/#dataset'})
 
+class TestBatch(Base):
+    def test_submit_then_collect(self):
+        import review
+        t = self.fill('es', ES)
+        segs = T.extract(PAGE)
+        sent = {}
+        def fake_api(key, method, path, body=None, headers=None, raw=False):
+            if path == '/files': sent['body'] = body; return {'id': 'file-in'}
+            if path == '/batches': return {'id': 'batch_1'}
+            if path == '/batches/batch_1': return {'status': 'completed', 'output_file_id': 'file-out'}
+            if path == '/files/file-out/content':
+                content = json.dumps({'verdict': 'yes', 'findings': []})
+                return (json.dumps({'custom_id': 'r0', 'response': {'status_code': 200, 'body': {
+                    'choices': [{'message': {'content': content}}], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5}}}}) + '\n').encode()
+        saved = (review.api, review.STATE, review.pending, review.GLOSSARY)
+        self.addCleanup(lambda: setattr(review, 'api', saved[0]) or setattr(review, 'STATE', saved[1]) or setattr(review, 'pending', saved[2]) or setattr(review, 'GLOSSARY', saved[3]))
+        review.api, review.STATE = fake_api, os.path.join(self.tmp.name, '_batch.json')
+        review.pending = lambda build_first=True: [('/research/t/', PAGE, 'es')]
+        review.GLOSSARY = os.path.join(self.tmp.name, 'g.md'); open(review.GLOSSARY, 'w').close()
+        class A: dry_run = False; extra_round = False
+        review.submit(A, 'k')
+        self.assertTrue(os.path.isfile(review.STATE)); self.assertIn(b'"custom_id": "r0"', sent['body'])
+        review.collect(A, 'k')
+        self.assertFalse(os.path.isfile(review.STATE))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+
 class TestReviewRecord(Base):
     def test_write_review_ties_findings_to_text(self):
         import review
@@ -130,6 +169,15 @@ class TestReviewRecord(Base):
         self.assertEqual(rec['findings'][0]['id'], 'F1'); self.assertEqual(rec['findings'][0]['severity'], 'major')
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
         self.assertTrue(os.path.isfile(T.rfile('/research/t/', 'es')[:-5] + '.md'))
+
+    def test_rounds_are_counted_per_english_version(self):
+        import review
+        t = self.fill('es', ES)
+        res = {'choices': [{'message': {'content': '{"verdict": "yes", "findings": []}'}}], 'usage': {}}
+        self.assertEqual(review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1)['round'], 1)
+        self.assertEqual(review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1)['round'], 2)
+        t2 = json.loads(json.dumps(t)); t2['segments'][3]['en'] = 'changed English'
+        self.assertEqual(review.rounds_done('/research/t/', 'es', t2), 0)
 
     def test_unparseable_review_blocks(self):
         import review

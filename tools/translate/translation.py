@@ -1,11 +1,11 @@
 """
-translation.py: Spanish and Portuguese versions of published pages (studies, research notes, methods notes).
+translation.py: Translations of published pages (Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean) (studies, research notes, methods notes).
 
 How it works (details in translations/README.md):
   1. The English page is built as usual. Its readable text is split into segments: each run of text between block
      tags inside <main>, each alt/title/aria-label attribute, the page title and the description. Code blocks,
      charts (SVG), scripts and styles are never translated.
-  2. A translator (the Claude agent that prepares the publication pull request) fills translations/<page>/<lang>.json:
+  2. A translator (the Claude agent that runs the weekly translation batch, translations/README.md) fills translations/<page>/<lang>.json:
      one {"en", "tr"} pair per segment.
   3. check() compares every pair mechanically: every number in the English must appear, with the same value, in the
      translation (written the way that language writes numbers); links, emphasis and inline code must match; no
@@ -27,10 +27,13 @@ TDIR = os.path.join(ROOT, 'translations')
 
 # Number style per language. Spanish: decimal point (recommended by the RAE/ASALE Ortografía, 2010, and usual in
 # Mexico, Central America and the Caribbean), thousands grouped with a space. Brazilian Portuguese: decimal comma,
-# thousands point. English: decimal point, thousands comma.
+# thousands point. Chinese, Japanese and Korean: as in English (decimal point, thousands comma), and dates written with
+# the month as a number (2026年12月9日), so the English month name counts as a number when comparing.
+# title and desc: allowed lengths in characters (CJK characters are about twice as wide in search results).
 LANGS = {
     'es': {
         'dir': 'es', 'html_lang': 'es', 'og_locale': 'es_LA', 'name': 'Español', 'decimal': '.', 'group': ' ',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
         'label': ('<b>Traducción.</b> Este texto fue traducido del inglés con IA, revisado por un segundo modelo de IA '
                   'y comprobado automáticamente para que cada cifra coincida con el original. La versión en inglés es la '
                   'oficial: si difieren, prevalece el inglés. Los gráficos, los datos y el código están en inglés.'),
@@ -39,13 +42,39 @@ LANGS = {
     },
     'pt-BR': {
         'dir': 'pt', 'html_lang': 'pt-BR', 'og_locale': 'pt_BR', 'name': 'Português', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
         'label': ('<b>Tradução.</b> Este texto foi traduzido do inglês com IA, revisado por um segundo modelo de IA e '
                   'conferido automaticamente para que cada número coincida com o original. A versão em inglês é a '
                   'oficial: em caso de divergência, vale o inglês. Gráficos, dados e código estão em inglês.'),
         'read_en': 'Ler o original em inglês',
         'peer': [r'revis[aã]o (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'avalia[cç][aã]o (?:por|entre) pares'],
     },
+    'zh-Hans': {
+        'dir': 'zh', 'html_lang': 'zh-Hans', 'og_locale': 'zh_CN', 'name': '简体中文', 'decimal': '.', 'group': ',',
+        'title': (5, 40), 'desc': (25, 110), 'months': True,
+        'label': ('<b>译文。</b>本文由人工智能从英文翻译，经第二个人工智能模型审查，并经自动核对，确保每个数字与原文一致。'
+                  '英文版本为正式版本：如有出入，以英文为准。图表、数据和代码为英文。'),
+        'read_en': '阅读英文原文',
+        'peer': [r'同行评审', r'同行评议', r'同行审查'],
+    },
+    'ja': {
+        'dir': 'ja', 'html_lang': 'ja', 'og_locale': 'ja_JP', 'name': '日本語', 'decimal': '.', 'group': ',',
+        'title': (5, 40), 'desc': (25, 110), 'months': True,
+        'label': ('<b>翻訳。</b>この文章はAIで英語から翻訳され、別のAIモデルによるレビューと、すべての数値が原文と一致するかの'
+                  '自動チェックを経ています。正式な版は英語版です。相違がある場合は英語版が優先されます。図表、データ、コードは英語です。'),
+        'read_en': '英語の原文を読む',
+        'peer': [r'査読', r'ピア・?レビュー', r'同僚評価'],
+    },
+    'ko': {
+        'dir': 'ko', 'html_lang': 'ko', 'og_locale': 'ko_KR', 'name': '한국어', 'decimal': '.', 'group': ',',
+        'title': (5, 40), 'desc': (25, 110), 'months': True,
+        'label': ('<b>번역문.</b> 이 글은 AI로 영어에서 번역되었으며, 두 번째 AI 모델의 검토와 모든 숫자가 원문과 일치하는지에 대한 '
+                  '자동 확인을 거쳤습니다. 공식 버전은 영어판이며, 차이가 있으면 영어판이 우선합니다. 차트, 데이터, 코드는 영어로 되어 있습니다.'),
+        'read_en': '영어 원문 읽기',
+        'peer': [r'동료\s?심사', r'동료\s?평가', r'동료\s?검토', r'피어\s?리뷰'],
+    },
 }
+MONTHS = {m: i for i, m in enumerate('January February March April May June July August September October November December'.split(), 1)}
 EN_PEER = r'peer[- ]review'
 BLOCK_SEVERITIES = ('critical', 'major')
 
@@ -164,14 +193,14 @@ def prepare(path, doc, lang):
 
 # ---------- mechanical checks ----------
 
-def _numbers(text, lang, en_text=''):
+def _numbers(text, lang, en_text='', months=False):
     """Values of every number written in digits, parsed the way the language writes them. Returns (values, errors)."""
     text = plain(text).replace(' ', ' ').replace(' ', ' ').replace(' ', ' ')
     vals, errs = [], []
     if lang == 'en': dec, grp = '.', ','
     else: dec, grp = LANGS[lang]['decimal'], LANGS[lang]['group']
     g = re.escape(grp)
-    pat = re.compile(r'(?<![\w.,])\d+(?:[.,]\d+)*' if grp != ' ' else r'(?<![\w.,])\d{1,3}(?: \d{3})+(?![\d])(?:[.,]\d+)?|(?<![\w.,])\d+(?:[.,]\d+)*')
+    pat = re.compile(r'(?<![A-Za-z0-9_.,])\d+(?:[.,]\d+)*' if grp != ' ' else r'(?<![A-Za-z0-9_.,])\d{1,3}(?: \d{3})+(?![\d])(?:[.,]\d+)?|(?<![A-Za-z0-9_.,])\d+(?:[.,]\d+)*')
     for m in pat.finditer(text):
         tok = m.group(0).rstrip('.,')
         body = tok.replace(' ', '') if grp == ' ' else tok
@@ -195,6 +224,9 @@ def _numbers(text, lang, en_text=''):
             errs.append(f'"{tok}" is not written the way {lang} writes numbers'); vals.append(tok); continue
         try: vals.append(str(Decimal(v).normalize()))
         except InvalidOperation: vals.append(tok)
+    if lang == 'en' and months:   # month names in dates count as their number (December 9, 2026 -> 12, 9, 2026)
+        for m in re.finditer(r'\b(' + '|'.join(MONTHS) + r')\b(?=\s+\d)', text):
+            vals.append(str(MONTHS[m.group(1)]))
     return sorted(vals), errs
 
 def _inline(s):
@@ -207,7 +239,7 @@ def check_pairs(segs, trs, lang):
     errs = []
     for i, (s, tr) in enumerate(zip(segs, trs), 1):
         if tr is None: errs.append(f'[{i}] not translated (or the English changed): {plain(s["en"])[:70]}'); continue
-        ne, _ = _numbers(s['en'], 'en'); nt, bad = _numbers(tr, lang, s['en'])
+        ne, _ = _numbers(s['en'], 'en', months=LANGS[lang]['months']); nt, bad = _numbers(tr, lang, s['en'])
         errs += [f'[{i}] {b}' for b in bad]
         if ne != nt: errs.append(f'[{i}] numbers differ: English {ne}, translation {nt}')
         if s['kind'] == 'text':
@@ -219,10 +251,10 @@ def check_pairs(segs, trs, lang):
         peer = sum(len(re.findall(p, plain(tr), re.I)) for p in LANGS[lang]['peer'])
         if peer > len(re.findall(EN_PEER, plain(s['en']), re.I)):
             errs.append(f'[{i}] says "peer review", which the English does not (AI review is never called peer review)')
-        if s['kind'] == 'description' and not 50 <= len(html.unescape(tr)) <= 160:
-            errs.append(f'[{i}] description must be 50 to 160 characters (now {len(html.unescape(tr))})')
-        if s['kind'] == 'title' and not 10 <= len(html.unescape(tr)) <= 62:
-            errs.append(f'[{i}] title must be 10 to 62 characters (now {len(html.unescape(tr))})')
+        for kind, key in (('description', 'desc'), ('title', 'title')):
+            lo, hi = LANGS[lang][key]
+            if s['kind'] == kind and not lo <= len(html.unescape(tr)) <= hi:
+                errs.append(f'[{i}] {kind} must be {lo} to {hi} characters (now {len(html.unescape(tr))})')
     return errs
 
 def status(path, doc, lang):
@@ -252,9 +284,9 @@ def pages_with_translations():
 
 # ---------- assembling a translated page ----------
 
-def _title_tag(title, name='The Economic Node'):
+def _title_tag(title, lang, name='The Economic Node'):
     full = f'{title} | {name}'
-    return full if len(html.unescape(full)) <= 62 else title
+    return full if len(html.unescape(full)) <= LANGS[lang]['title'][1] else title
 
 def _ld(doc, en_url, url, lang, title, desc):
     skip = {'Organization', 'WebSite', 'Dataset', 'DataDownload', 'ImageObject', 'ContactPoint', 'PropertyValue'}
@@ -313,7 +345,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
         return f'{m.group(1)}="{urljoin(path, v)}"'
     doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
     doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
-    doc = re.sub(r'<title>.*?</title>', f'<title>{_title_tag(title)}</title>', doc, count=1, flags=re.S)
+    doc = re.sub(r'<title>.*?</title>', f'<title>{_title_tag(title, lang)}</title>', doc, count=1, flags=re.S)
     for attr, val in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc),
                       ('name="twitter:title"', title), ('name="twitter:description"', desc),
                       ('property="og:url"', url), ('property="og:locale"', L['og_locale'])):
