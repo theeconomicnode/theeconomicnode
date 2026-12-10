@@ -20,7 +20,7 @@ Where The Economic Node's published work goes, in order of expected return for t
 
 **Founder decisions, December 10, 2026 (evening):** a "Most read" list on the research register, ranked weekly from GoatCounter's public counts and hidden until three pages have views; the reading paths page becomes the site's "Start here" page when it is built (8-study trigger); a book is on the roadmap for 2028.
 
-**Founder decision, December 9, 2026: nothing by hand after setup.** A channel is used only if, once its one-time setup is done, it runs without the founder's hands. The founder's only recurring step is merging the distribution batch. Channels that would need a per-study upload, a hand-sent pitch or a hand-made post are not used (see "Not used: needs the founder's hands" below). Also declined that day: a Telegram channel and YouTube Shorts. Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy.
+**Founder decision, December 9, 2026: nothing by hand after setup.** A channel is used only if, once its one-time setup is done, it runs without the founder's hands. The founder's only recurring step is approving research publications; distribution batches are merged by agents once no critical outside-review finding is open (founder decision, December 10, 2026). Channels that would need a per-study upload, a hand-sent pitch or a hand-made post are not used (see "Not used: needs the founder's hands" below). Also declined that day: a Telegram channel and YouTube Shorts. Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy.
 
 ## Why this order
 
@@ -104,7 +104,7 @@ No outreach is sent (founder decision, December 9, 2026). This section stays for
 ## What an agent prepares now, before #1 publishes
 
 1. The study page template's `citation_*` and `Dataset` markup (items 1 and 4), as part of the #1 research-page template (#81).
-2. The RePEc archive files and the registration email draft (item 3), ready to switch on at publication.
+2. The RePEc archive files and the registration email draft (item 3): built December 10, 2026 (`tools/repec.py`, RUNBOOK.md "RePEc"); live once RePEc assigns the archive code.
 3. The target list for item 7, with each list's submission rules, checked against the live pages.
 4. The launch batch of posts (study thread, chart cards) for items 8, 9 and 11, drafted from the published page on publication day.
 

@@ -42,6 +42,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'media'))
 import make_media as MEDIA  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import corpus as CORPUS  # noqa: E402
+import repec as REPEC  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -763,6 +764,8 @@ def build():
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
+    # RePEc archive (tools/repec.py): built once site.json repec.archive_code holds the code RePEc assigned.
+    REPEC.build(DIST, S, REG)
     json.dump(CORPUS.json_feed(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'feed.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     if EPISODES:
@@ -832,7 +835,9 @@ def seo_check(files):
     indexable = set()
     for f in files:
         if not f.endswith('.html'): continue
-        rel = os.path.relpath(f, DIST); doc = open(f, encoding='utf-8').read()
+        rel = os.path.relpath(f, DIST)
+        if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
+        doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
         title = re.search(r'<title>(.*?)</title>', head, re.S)
