@@ -14,19 +14,19 @@ visual = "chart"
 link_position = "last"
 
 [[claims]]
-claim = """Over $10,000, in 2025, 10.9% round in bitcoin against 0.4% round in dollars; most round in neither"""
+claim = """Over $10,000, in 2025, 10.9% multiples of 10,000 sats against 0.4% round in dollars (net of chance); most round in neither"""
 support = """Page, 'In 30 seconds': 'Large outputs (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither.'"""
 
 [[claims]]
-claim = """Under $100, dollar-round amounts now edge out 10,000-sat ones"""
-support = """study.json short_answer: dollar share exceeds the share of exact multiples of 10,000 sats among outputs under $100, 2025 and 2026"""
+claim = """Under $100 in simple transactions, 2025 and 2026 so far, the dollar-round share (net of chance) exceeds the share of multiples of 10,000 sats"""
+support = """study.json short_answer: 'Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.'"""
 
 [[claims]]
 claim = """The chain shows the difference, not its reason"""
 support = """Page: 'The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.'"""
 
 [[parts]]
-text = """In simple transactions, small and large outputs differ. Under $100, dollar-round amounts now edge out 10,000-sat ones. Over $10,000 it flips: in 2025, 10.9% were multiples of 10,000 sats against 0.4% round in dollars.
+text = """Outputs in simple transactions: under $100, dollar-round amounts now edge out 10,000-sat ones. Over $10,000, in 2025, 10.9% of outputs were multiples of 10,000 sats against 0.4% round in dollars. Dollar shares are net of chance.
 
 https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
 [[parts.images]]
@@ -35,8 +35,10 @@ alt = """Bar chart for 2025, simple transactions, by output size. Under $100: 3.
 url = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/cards/size.png"
 
 [[variants.x.parts]]
-text = """In simple transactions, small and large outputs differ.
-
-Under $100, dollar-round amounts now edge out 10,000-sat ones. Over $10,000 it flips: in 2025, 10.9% were multiples of 10,000 sats against 0.4% in dollars.
+text = """Outputs in simple transactions: under $100, dollar-round amounts now edge out 10,000-sat ones. Over $10,000, in 2025, 10.9% of outputs were multiples of 10,000 sats against 0.4% round in dollars. Dollar shares are net of chance.
 
 The chain shows the difference, not its reason."""
+[[variants.x.parts.images]]
+file = "size.png"
+alt = """Bar chart for 2025, simple transactions, by output size. Under $100: 3.9% round in dollars, 2.0% multiples of 10,000 sats, 5.6% of 1,000 sats. $100 to $10,000: 3.0%, 5.8%, 8.4%. Over $10,000: 0.4%, 10.9%, 12.2%."""
+url = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/cards/size.png"
