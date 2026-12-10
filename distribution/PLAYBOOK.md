@@ -131,6 +131,56 @@ Permanent constraints on every post, video description, Short and email:
 
 **Outside review.** On every pull request that changes the queue, the outside AI reviewer (`tools/distribute/review_posts.py`, workflow `distribution-review.yml`, the translation reviewer's model and capped key) checks each post against its published source and these rules, and commits `review.json` and `review.md` into the post's folder. A critical or major finding blocks the post in `check.py` until the post is fixed or the finding is answered in `review.json` (`"responses": {"F1": "rejected: <reason>"}`). Rule 10 findings are major by definition, so they reach the founder in the pull request. It is an AI review, never called peer review.
 
+## 7c. Audience and Language Standard (founder decision, December 10, 2026)
+
+Applies to every study, research note and article page, adopted word for word. Posts derived from a study keep its voice. Full text:
+
+### Audience and Language Standard — The Economic Node
+
+**Intended audience**
+Write primarily for curious general readers who want to understand Bitcoin, money and economics. Also serve Bitcoin users, technically knowledgeable readers and researchers.
+Do not assume that readers are already familiar with Bitcoin terminology, but do not write as though they are unfamiliar with technology or economics either.
+The main article should be understandable and interesting to someone who knows little about Bitcoin. A Bitcoin-literate reader should still find substantive analysis, original findings and meaningful implications. Researchers should be able to inspect the underlying technical work in the supporting layers.
+
+**Editorial approach**
+1. Lead with an interesting economic question, not a description of the analysis.
+2. Explain what was discovered and why it matters before introducing detailed methodology.
+3. Make the research feel like an investigation and discovery, not a technical report.
+4. Explain Bitcoin concepts in terms of their economic significance, not merely their technical definition.
+5. Use familiar examples and comparisons where they make abstract concepts easier to understand.
+6. Explain specialist terminology when it first becomes necessary. Avoid introducing several unfamiliar terms in quick succession.
+7. Use natural, direct language in the main article. Avoid unnecessary academic, bureaucratic or research-report phrasing.
+8. Do not talk down to readers or oversimplify complex economic ideas.
+9. Connect findings to broader questions about money, economic behaviour, incentives, institutions and monetary systems where the evidence supports it.
+10. Treat Bitcoin advocates, sceptics and newcomers fairly. Do not write to persuade readers that Bitcoin is good or bad.
+
+**Evidence and qualifications**
+- Preserve the distinction between observation, interpretation and inference.
+- Explain the most important limitation where it affects the reader's understanding.
+- Do not bury essential qualifications in technical sections.
+- Avoid repeating the same caveat in multiple places unless it serves a distinct purpose.
+- Do not make a finding sound more certain, dramatic or general than the evidence permits.
+- Explain why an unexpected result matters, including when it contradicts a popular Bitcoin narrative.
+- A null result, limitation or inconclusive finding can be interesting, but do not manufacture significance.
+
+**Layered presentation**
+Main article: The question, explanation, principal findings, economic interpretation, important qualifications and implications. This should read naturally as an accessible piece of economic journalism.
+Technical layer: Definitions, measurement choices, hypotheses, tests, detailed results, robustness checks, competing explanations and prior research.
+Research materials layer: Data, code, protocols, hashes, reviews, reviewer responses and reproducibility information.
+Keep technical detail available without making it a prerequisite for understanding the main article.
+
+**Final editorial test**
+Before completing a report, assess it from three perspectives:
+1. Curious newcomer: Can someone without much Bitcoin knowledge understand the question, follow the explanation and appreciate the finding?
+2. Bitcoin-literate reader: Does the article offer substantive insight beyond familiar Bitcoin commentary and market narratives?
+3. Researcher: Can a specialist locate the definitions, evidence, methods, limitations and reproducibility materials needed to evaluate the claims?
+
+Identify where the experience fails for each audience and propose improvements. Do not rewrite purely for the sake of changing words. Preserve effective passages, technical accuracy and the author's voice.
+The objective is not to make every reader consume every layer. It is to make the main discovery accessible while allowing interested readers to go as deep as they wish.
+
+The test to keep coming back to: could someone who knows very little about Bitcoin read the main article, understand what was discovered, and tell another person why it matters? Study #1's language level is the benchmark (no rewrite of #1).
+
+
 ## 8. Platform rules
 
 | | Bluesky | Mastodon | Nostr | X |

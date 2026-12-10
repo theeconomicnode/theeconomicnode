@@ -20,7 +20,8 @@ studies/<slug>/
     protocol.md            the frozen confirmation protocol
     protocol.md.ots        its OpenTimestamps proof
   reviews/
-    <reviewer>-<date>.md   each review, unedited
+    <reviewer>-<date>.md   each review, unedited (methods review: tools/review/brief-results.md; editorial three-reader review:
+                           tools/review/brief-editorial.md, against PLAYBOOK §7c Audience and Language Standard)
     responses.md           our answer to every finding: fixed / rejected (reason) / limitation
   LICENSE.md               CC BY 4.0 text and charts, MIT code, CC0 data (template in LICENSING.md)
   zenodo.json              deposit metadata, generated: python3 tools/zenodo_meta.py studies/<slug>
