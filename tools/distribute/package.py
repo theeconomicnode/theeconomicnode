@@ -82,16 +82,16 @@ def page_text(study_dir):
     return ' '.join(t for _, t in narration.extract(open(page, encoding='utf-8').read()))
 
 
-EDITORIAL = ('finding_sentence', 'does_not_show', 'surprise', 'counterargument', 'next_questions')
+EDITORIAL = ('finding_sentence', 'does_not_show', 'why_it_matters', 'surprise', 'counterargument', 'next_questions')
 
 
 def editorial(st, text):
     """The optional editorial fields of study.json (tools/STUDY-PACKAGE.md), each a sentence that is on the published
     page word for word, so a post built from them says only what the page says. Returns them, refusing any that is not."""
     out = {'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
-           'does_not_show': st.get('does_not_show'),
+           'does_not_show': st.get('does_not_show'), 'why_it_matters': st.get('why_it_matters'),
            'surprise': st.get('surprise') or None, 'next_questions': list(st.get('next_questions') or [])}
-    sentences = ([out['finding_sentence'], out['does_not_show'], out['counterargument'], (out['surprise'] or {}).get('text')]
+    sentences = ([out['finding_sentence'], out['does_not_show'], out['why_it_matters'], out['counterargument'], (out['surprise'] or {}).get('text')]
                  + out['next_questions'])
     if text:
         for x in filter(None, sentences):
@@ -268,7 +268,7 @@ def article(st, entry, url, ed=None):
 
 def discovery_card(st, entry, url, ed, d, out_dir):
     """Renders the big-number card (tools/cards/card.py discovery) into out_dir/discovery.png; returns its alt text."""
-    sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'cards'))
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     spec = {'number': d['number'], 'sentence': d['sentence'], 'caveat': caveat(st, ed), 'title': entry['title'],
             'version': st.get('version'), 'url': url}
@@ -370,7 +370,7 @@ def main(argv):
     card = None
     try:
         card = discovery_card(st, entry, url, ed, disc, os.path.join(a.study_dir, 'cards'))   # published with the study
-    except SystemExit as e:
+    except (SystemExit, ImportError, OSError) as e:
         print(f'discovery card not rendered ({e}); the post goes out as text')
     for i, x in enumerate(dparts):
         L += ['', '[[parts]]', f'text = {toml_str(x)}']

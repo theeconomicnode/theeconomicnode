@@ -242,7 +242,8 @@ NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Meth
 def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
     'About this note' block at the end. Every methods note gets the same frame."""
-    kicker = f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
+    kicker = (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
+              f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
     m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
     body = body[:m.end()] + NOTE_LABEL + listen(meta['path']) + body[m.end():] if m else NOTE_LABEL + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
@@ -589,13 +590,26 @@ def share_tags(head, url, sj, kind):
             ('rel="icon"', '<link rel="icon" href="/favicon.ico" sizes="48x48">')]
     return ''.join('\n' + tag for probe, tag in want if probe not in head)
 
+BYLINE = 'By The Economic Node'   # one byline on every piece, never a personal name (founder decision, December 10, 2026)
+
+def add_byline(doc):
+    """Adds the byline under a study page's title and lede, unless the page already carries one."""
+    if 'class="byline"' in doc:
+        return doc
+    return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->',
+                  doc, count=1, flags=re.S)
+
 def add_study_markup(entry, dest):
     """Inserts study_head() into the copied study page unless that page already carries citation tags."""
     page_f = os.path.join(dest, 'index.html'); sj_f = os.path.join(dest, 'study.json')
     if not (os.path.isfile(page_f) and os.path.isfile(sj_f)): return
     doc = open(page_f, encoding='utf-8').read()
-    if 'citation_title' in doc or '</head>' not in doc: return
+    if 'citation_title' in doc or '</head>' not in doc:
+        if (bl := add_byline(doc)) != doc:
+            open(page_f, 'w', encoding='utf-8').write(bl)
+        return
     files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
+    doc = add_byline(doc)
     head = doc.split('</head>')[0]
     if (lb := listen(f'/research/{entry["slug"]}/')) and 'class="listen"' not in doc:
         doc = re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + '\n' + lb, doc, count=1, flags=re.S)

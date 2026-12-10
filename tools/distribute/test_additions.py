@@ -42,7 +42,9 @@ class DigestTests(unittest.TestCase):
                 self.assertEqual(len(sent), 1)
                 self.assertIn('2 new publications', sent[0][0])
                 self.assertIn('Study a', sent[0][1]); self.assertIn('Study b', sent[0][1]); self.assertNotIn('Study old', sent[0][1])
-                self.assertIn('What this evidence cannot tell us', sent[0][1])
+                self.assertIn('What this does not show', sent[0][1])
+                self.assertIn('**The finding.**', sent[0][1])
+                self.assertIn('By The Economic Node', sent[0][1])
                 digest.main(['--state', st], approval=lambda p: (True, 'ok'),
                             send=lambda s, b, c: sent.append((s, b)) or {}, today=dt.date(2027, 1, 25))
                 self.assertEqual(len(sent), 1)          # nothing new: no email
@@ -250,6 +252,19 @@ class DatasetMirrorTests(unittest.TestCase):
             self.assertEqual(rows, {'columns': ['day', 'n'], 'rows': [['2020-01-01', '3']]})
             idx = json.load(open(os.path.join(dist, 'data', 's', 'v1', 'index.json')))
             self.assertEqual(idx['doesNotShow'], 'It does not show why.')
+
+
+class DigestItemTests(unittest.TestCase):
+    def test_finding_chart_why_and_caveat_in_order(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, slug='a', extra={'finding_sentence': 'F.', 'why_it_matters': 'W.', 'does_not_show': 'D.',
+                                              'key_chart': {'file': 'k.png', 'alt': 'A chart.', 'caption': 'C.'}})
+            items = digest.publications(root) if hasattr(digest, 'publications') else None
+            if items is None:
+                self.skipTest('digest has no publications() helper')
+            _, body = digest.compose(items, dt.date(2027, 1, 15))
+            order = [body.index(x) for x in ('**The finding.** F.', '![A chart.]', '**Why it matters.** W.', '**What this does not show.** D.')]
+            self.assertEqual(order, sorted(order))
 
 
 class MostReadTests(unittest.TestCase):
