@@ -1,0 +1,38 @@
+name: Trust checks
+# Every published table and chart must rebuild byte for byte from its study's deposited data and code, and the
+# public protocol ledger must verify against Bitcoin and only ever grow. Runs on pull requests, on main, weekly
+# (a figure that stops rebuilding, or a proof that stops verifying, is caught even when nothing changed) and on demand.
+on:
+  pull_request:
+    paths: ['studies/**', 'protocol-ledger/**', 'tools/rebuild_check.py', 'tools/ledger_check.py', 'tools/zenodo_meta.py', 'tools/release_check.py', 'tools/test_trust.py', 'studies.json', 'site.json', '.github/workflows/trust-checks.yml']
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet opentimestamps==0.5.0
+      - name: Test the trust tools (no network)
+        run: python3 -m unittest tools/test_trust.py -v
+      - name: Rebuild every study's outputs from its data and code, and compare byte for byte
+        run: python3 tools/rebuild_check.py --install
+      - name: Check each study's Zenodo metadata matches its study.json
+        run: |
+          fail=0
+          for s in studies/*/; do [ -f "$s/study.json" ] || continue; python3 tools/zenodo_meta.py --check "$s" || fail=1; done
+          exit $fail
+      - name: Verify the protocol ledger against Bitcoin (two public block explorers) and check it was only appended to
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then base="origin/${{ github.base_ref }}"; else base="HEAD~1"; fi
+          python3 tools/ledger_check.py --online --base "$base"

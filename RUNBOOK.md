@@ -29,11 +29,15 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 
 1. The study passes every gate (decision log in the Record tab).
 2. Its package is complete in `studies/<slug>/` (see `tools/STUDY-PACKAGE.md`).
-3. `python3 tools/release_check.py studies/<slug>` passes.
+3. `python3 tools/zenodo_meta.py studies/<slug>` writes its deposit metadata; then `python3 tools/release_check.py studies/<slug>` passes (it includes the byte-for-byte rebuild and the metadata check).
 4. In `studies.json`, set `published: true` and fill version, date, finding type and summary.
 5. `python3 build.py --check` passes.
 6. Claude opens a pull request; the founder approves it. Approval publishes.
-7. Mint the Zenodo DOI for the release and add it to `study.json` and the page. Zenodo takes the record's creator ("The Economic Node", never a person), licence and keywords from `.zenodo.json`. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
+7. Deposit the study package on Zenodo with the metadata in `studies/<slug>/zenodo.json` (the deposit standard; creator "The Economic Node", never a person), add the DOI and concept DOI to `study.json`, regenerate with `tools/zenodo_meta.py` and open a small follow-up pull request. The repository-level `.zenodo.json` covers archives of the whole repository, not individual studies. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
+
+## Protocol ledger
+
+`protocol-ledger/` is the public, append-only list of frozen protocols: SHA-256, OpenTimestamps proof and dates only, never titles or status (decision #82). A hash is added only after its proof has been upgraded with `ots upgrade` and carries a Bitcoin attestation; CI (`.github/workflows/trust-checks.yml`) verifies every proof against two public block explorers, on each change and weekly, and rejects edits to existing rows. Add an entry with `python3 tools/ledger_check.py add <proof.ots> --submitted <UTC time>`. Rules and how to match an entry to a published study: `protocol-ledger/README.md`.
 
 ## Correct a published study
 
