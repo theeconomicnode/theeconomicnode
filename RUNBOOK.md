@@ -120,7 +120,20 @@ Work the founder deferred until the archive is big enough is raised automaticall
 |---|---|---|
 | `reading-paths` (founder decision, December 10, 2026) | 8 published studies or research notes (the same gate as directory submissions) | Reader "reading paths": related published studies grouped by the reader's question, shown on study pages and the research register, built from `study.json` `related` links and the research catalogue. No new claims. |
 
-Add a milestone to `MILESTONES` in that file, with its decision date, when the founder defers something to a count.
+| `podcast-outreach` (founder decision, December 10, 2026) | 8 published studies or research notes, then a new issue every 182 days | Prepare one podcast outreach campaign for the founder to approve (see "Podcast outreach" below). |
+
+Add a milestone to `MILESTONES` in that file, with its decision date, when the founder defers something to a count. A milestone with `repeat_days` is raised again that many days after its last issue was opened.
+
+## Podcast outreach
+
+Dormant until 8 studies or research notes are published (founder decision, December 10, 2026; CHANNELS.md). The rules are code in `tools/outreach/podcasts.py`; the show database and the pitches live only in the private research repository, `outreach/podcasts/`, because they hold contact details.
+
+- **When:** the first campaign when the weekly monitor opens the `podcast-outreach` issue, then twice a year. Between campaigns, after a genuinely strong finding, an off-cycle `priority` batch of at most five pitches may go to shows marked priority, proposed alongside that study's publication.
+- **Who:** Bitcoin, economics, money, technology and personal-finance shows whose listeners are likely to become readers. Only contacts the show publishes itself, with the page they came from. A decline is final: the show's status becomes `declined` and it is never pitched again. A show is pitched at most once a year (priority shows: every 120 days).
+- **What:** one pitch per show, at most 20 per campaign, each tied to one specific published study and a concrete conversation suited to that audience (for example: what the blockchain shows about how bitcoin is used, for a Bitcoin show; whether monetary behaviour can be observed in an open system, for an economics show). Offer an audio-only interview with The Economic Node. Write as "we", sign "The Economic Node research team", never a personal name or a founder; a person may speak on air for the project without being named, and an AI voice is never presented as a person.
+- **Approval:** the agent opens ONE pull request in the research repository with the campaign and sends the founder its preview. Nothing is sent before the founder approves. `podcasts.py check` must pass.
+- **Spacing:** `podcasts.py schedule` gives each pitch a send date: Tuesday to Thursday, one a day, at most three a week, and a campaign spreads over at least five weeks, so replies and recordings do not all land in the same week. Each pitch goes out singly on its date; no mass email.
+- **Sending route:** not set up yet. The first campaign's pull request proposes one (for example, sending from research@theeconomicnode.com), which needs the founder's decision.
 
 ## Advisory and consulting engagements
 

@@ -146,8 +146,25 @@ class MilestoneTests(unittest.TestCase):
         self.assertIn('not yet', milestones.run(7, env, call)[0][1])
         self.assertEqual(calls, [])
         self.assertIn('opened', milestones.run(8, env, call)[0][1])
-        self.assertEqual(calls[-1][2]['labels'], ['reading-paths'])
+        posted = [c[2]['labels'] for c in calls if c[0] == 'POST']
+        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach']])
         self.assertIn('already', milestones.run(9, env, lambda m, p, t, b=None: [{'number': 1}])[0][1])
+
+    def test_podcast_campaign_repeats_twice_a_year(self):
+        now = dt.datetime(2027, 6, 1, tzinfo=dt.timezone.utc)
+        env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
+        def call_with(created):
+            def call(method, path, token, body=None):
+                if method == 'GET':
+                    return [{'number': 1, 'created_at': created}]
+                return {'html_url': 'https://github.com/x/issues/2'}
+            return call
+        out = dict(milestones.run(10, env, call_with('2027-01-15T08:00:00Z'), now=now))
+        self.assertIn('next in', out['podcast-outreach'])
+        self.assertIn('already', out['reading-paths'])
+        out = dict(milestones.run(10, env, call_with('2026-11-30T08:00:00Z'), now=now))
+        self.assertIn('opened', out['podcast-outreach'])
+        self.assertIn('already', out['reading-paths'])      # reading paths never repeat
 
 
 if __name__ == '__main__':
