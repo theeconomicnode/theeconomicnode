@@ -118,7 +118,7 @@ Work the founder deferred until the archive is big enough is raised automaticall
 
 | Milestone | Trigger | What the issue asks for |
 |---|---|---|
-| `reading-paths` (founder decision, December 10, 2026) | 8 published studies or research notes (the same gate as directory submissions) | Reader "reading paths": an organisation of all published work by the reader's question, shown on study pages and the research register, built from `study.json` `related` links and the research catalogue. Never framed as "what we know" or "established findings" (economics is not settled science); a path may note where a finding changed, where results remain uncertain, and what the chain cannot show, in the studies' own words. No list of questions under investigation, no new claims. |
+| `reading-paths` (founder decision, December 10, 2026) | 8 published studies or research notes (the same gate as directory submissions) | Reader "reading paths": an organisation of all published work by the reader's question, shown on study pages and the research register, built from `study.json` `related` links and the research catalogue. Never framed as "what we know" or "established findings" (economics is not settled science); a path may note where a finding changed, where results remain uncertain, and what the chain cannot show, in the studies' own words. No list of questions under investigation, no new claims. The reading paths page becomes the site's "Start here" page. |
 | `research-challenge` (founder decision, December 10, 2026) | 8 published studies or research notes | One open question from a published study's "what comes next", posted on the existing challenge page for readers to investigate with our public data and code. Not paid, not a bounty; contributions enter the record only through our normal review. The founder approves the question with the page preview. |
 | `annual-synthesis` (founder decision, December 10, 2026) | From December 1, 2027, then every year (first one due January 2028) | Draft the annual synthesis of the year's published studies (see "Annual synthesis" below). |
 
@@ -132,6 +132,10 @@ Add a milestone to `MILESTONES` in that file, with its decision date, when the f
 ## Annual synthesis
 
 Once a year, starting January 2028 after a full year of archive and data (founder decision, December 10, 2026), one publication brings together what the year's published studies found about Bitcoin as an economic system: denomination, transaction behaviour, saving and holding, block space and change over time. It quotes the studies' own published findings and versions, keeps each one's "what this does not show", separates any outside evidence, and ends with the questions that remain and what the chain cannot observe. It makes no new empirical claim and is not presented as a settled "state of knowledge". It is a publication: HTML preview, merged only after the founder's "approve". The weekly monitor opens the task each December 1.
+
+## Most read
+
+The research register shows a "Most read" list (founder decision, December 10, 2026): published studies, research notes and methods notes ranked by page views from our public GoatCounter statistics, refreshed by a weekly rebuild (Mondays) through `tools/most_read.py`. It stays hidden until at least three pages have views, and whenever GoatCounter can't be read. It needs GoatCounter's "Allow adding visitor counts on your website" setting (SETUP.md section 7, step 4). The list says that popularity is not a measure of quality or certainty.
 
 ## AI answer engines
 

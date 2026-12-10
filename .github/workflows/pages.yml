@@ -2,6 +2,8 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '41 6 * * 1'     # Mondays: refreshes the "Most read" list on the research register
   workflow_dispatch:
     inputs:
       indexnow_all:
@@ -49,7 +51,11 @@ jobs:
         with:
           name: media-live
           path: media
+      - name: Most read (GoatCounter public counts; never fails the build)
+        run: python3 tools/most_read.py --out "$RUNNER_TEMP/most-read.json" || true
       - run: python3 build.py --check
+        env:
+          MOST_READ_FILE: ${{ runner.temp }}/most-read.json
       - name: Published outputs must rebuild from their data and code (no deploy on mismatch)
         run: python3 tools/rebuild_check.py --install
       - run: for s in studies/*/; do [ -f "$s/study.json" ] && python3 tools/release_check.py "$s"; done; true
