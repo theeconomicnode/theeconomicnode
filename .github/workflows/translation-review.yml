@@ -44,7 +44,12 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing submitted."; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Translation review: batch submitted"
-          git push
+          # Narration also commits to this branch; rebase onto it and retry.
+          for i in 1 2 3 4; do
+            git push && exit 0
+            sleep $((i * 5)); git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" pull --rebase --quiet
+          done
+          exit 1
   collect:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
