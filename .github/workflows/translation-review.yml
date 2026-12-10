@@ -38,6 +38,11 @@ jobs:
           if git diff --cached --quiet; then echo "No new reviews."; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Translation review: outside AI review of new or changed translations"
-          git push
+          # Narration also commits to this branch; rebase onto it and retry.
+          for i in 1 2 3 4; do
+            git push && exit 0
+            sleep $((i * 5)); git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" pull --rebase --quiet
+          done
+          exit 1
       - name: Status
         run: python3 tools/translate/translate.py check --no-build --strict || echo "::notice::Some translations are not yet ready (unreviewed or with open findings); they stay unpublished until they are."
