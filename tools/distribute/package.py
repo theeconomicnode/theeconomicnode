@@ -165,15 +165,29 @@ def thread_parts(st, entry, url, ed, chart, with_link=True):
 
 
 def split_long(parts, platform):
-    """Splits a part over the platform's limit at its blank line or its labelled sentences; refuses if a piece is still
-    too long (fit())."""
+    """Splits a part over the platform's limit at its blank lines, then between whole sentences; refuses if a single
+    sentence is still too long (fit())."""
     out = []
     for p in parts:
         if q.text_length(platform, p) <= q.LIMITS[platform]:
             out.append(p)
             continue
-        pieces = p.split('\n\n') if '\n\n' in p else p.replace('. What we counted', '.\x00What we counted').split('\x00')
-        out += [fit(x, platform) for x in pieces]
+        for piece in p.split('\n\n'):
+            if q.text_length(platform, piece) <= q.LIMITS[platform]:
+                out.append(piece)
+                continue
+            # Still too long: split between whole sentences, joining neighbours again while they fit. Nothing is reworded.
+            piece = re.sub(r'(?<=[.?!])\s+(?=[A-Z(])', '\x00', piece)
+            buf = ''
+            for s in piece.split('\x00'):
+                joined = f'{buf} {s}' if buf else s
+                if buf and q.text_length(platform, joined) > q.LIMITS[platform]:
+                    out.append(fit(buf, platform))
+                    buf = s
+                else:
+                    buf = joined
+            if buf:
+                out.append(fit(buf, platform))
     return out
 
 
@@ -278,6 +292,28 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     return alt
 
 
+def postable(study_dir, c, url):
+    """Social platforms take PNG or JPEG only. A chart published as SVG is rendered once to studies/<slug>/cards/<name>.png
+    (published with the study, so Nostr can link it); returns the chart with 'src' (local file) and 'url' set."""
+    src = os.path.join(study_dir, 'outputs', c['file'])
+    if c['file'].lower().endswith(('.png', '.jpg', '.jpeg')):
+        return {**c, 'src': src, 'url': f'{url}outputs/{c["file"]}'}
+    if not c['file'].lower().endswith('.svg'):
+        sys.exit(f'chart {c["file"]}: social platforms need PNG, JPEG or an SVG to render')
+    name = os.path.splitext(c['file'])[0] + '.png'
+    out_dir = os.path.join(study_dir, 'cards')
+    os.makedirs(out_dir, exist_ok=True)
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
+    import card as C
+    svg = open(src, encoding='utf-8').read()
+    doc = ('<!DOCTYPE html><html><head><style>html,body{margin:0;background:#fff}'
+           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + '</body></html>')
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    h = round(1440 * float(m.group(2)) / float(m.group(1))) if m else 800
+    C.render(doc, (1440, h), os.path.join(out_dir, name))
+    return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
+
+
 def write(qdir, pid, lines):
     d = os.path.join(qdir, pid)
     os.makedirs(d, exist_ok=True)
@@ -321,8 +357,11 @@ def main(argv):
     for pid_, old, new in reschedule_for_launch(existing, day, mine, now):
         print(f'moved {pid_} from {old} to {new}: the launch of {slug} takes precedence')
 
+    if kc:
+        kc = postable(a.study_dir, kc, url)
+
     def img_lines(c):
-        return ['[[parts.images]]', f'file = "{c["file"]}"', f'alt = {toml_str(c["alt"])}', f'url = "{url}outputs/{c["file"]}"']
+        return ['[[parts.images]]', f'file = "{c["file"]}"', f'alt = {toml_str(c["alt"])}', f'url = "{c["url"]}"']
 
     # 1. Launch thread, "the finding" format, + Nostr long-form summary. (Email: the weekly digest, digest.py.)
     parts = split_long(thread_parts(st, entry, url, ed, kc), 'bluesky')
@@ -349,7 +388,7 @@ def main(argv):
     L += ['', '[article]', f'title = {toml_str(art["title"])}', f'summary = {toml_str(art["summary"])}', f'body = {toml_str(art["body"])}']
     made.append(write(a.queue, pid, L))
     if kc:
-        shutil.copy(os.path.join(a.study_dir, 'outputs', kc['file']), os.path.join(made[-1], kc['file']))
+        shutil.copy(kc['src'], os.path.join(made[-1], kc['file']))
 
     # 1b. The standalone data discovery: one number, one sentence, one caveat, the link, with a big-number card. On every
     #     social platform (X as text), on the first free day after the launch.
@@ -387,8 +426,9 @@ def main(argv):
     #    in weeks with fewer than four publication days), so they never crowd out a new publication.
     after = when + dt.timedelta(days=3)
     for angle, hook, fparts, chart, cl in followups(st, entry, url, ed):
+        chart = postable(a.study_dir, chart, url) if chart else None
         try:
-            fparts = [fit(x, 'bluesky') for x in fparts]
+            fparts = split_long(fparts, 'bluesky')
         except SystemExit as e:
             print(f'left out the {angle} follow-up: {e}')
             continue
@@ -407,7 +447,7 @@ def main(argv):
                 L += img_lines(chart)
         made.append(write(a.queue, pid, L))
         if chart:
-            shutil.copy(os.path.join(a.study_dir, 'outputs', chart['file']), os.path.join(made[-1], chart['file']))
+            shutil.copy(chart['src'], os.path.join(made[-1], chart['file']))
 
     charts = [c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')][:3]
     for c in charts:
@@ -430,12 +470,15 @@ def main(argv):
                ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
         desc = (f'{st["short_answer"]}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n'
                 'The Economic Node: independent research into Bitcoin as an economic system. Not financial advice. CC BY 4.0.')
+        vtext = st['short_answer'] + '\n\n' + url
+        if q.text_length('bluesky', vtext) > q.LIMITS['bluesky']:
+            vtext = fit(st['short_answer'], 'bluesky')   # the link stays in the launch thread; the sentence is kept whole
         L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Sent only when VIDEO_ENABLED is true.',
              f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(1, 15, 0)}', 'platforms = ["bluesky", "x", "youtube"]',
              f'source = "{url}"', '', '[labels]', 'format = "video"', 'hook = "finding"', 'visual = "chart"', '',
              '[video]', 'file = "video.mp4"', f'title = {toml_str(title)}', f'alt = {toml_str(alt)}']
         L += claim_lines([claims(st, entry)[1]] + [(None, c['caption'], f'study.json charts caption: \'{c["caption"]}\'') for c in charts])
-        L += ['', '[[parts]]', f'text = {toml_str(fit(st["short_answer"] + chr(10) + chr(10) + url, "bluesky"))}',
+        L += ['', '[[parts]]', f'text = {toml_str(vtext)}',
               '', '[[variants.x.parts]]', f'text = {toml_str(fit(st["short_answer"], "x"))}',
               '', '[[variants.youtube.parts]]', f'text = {toml_str(desc)}']
         made.append(write(a.queue, pid, L))

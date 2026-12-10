@@ -663,13 +663,51 @@ def add_byline(doc):
     return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->',
                   doc, count=1, flags=re.S)
 
+SHARED_NAMES = {'youtube': 'YouTube', 'bluesky': 'Bluesky', 'x': 'X', 'nostr': 'Nostr'}
+
+def shared_line(slug):
+    """'Watch and discuss': links to the study's narrated video on YouTube and its launch thread on Bluesky, X and
+    Nostr, read from the publishing Action's sent records (SHARED_FILE, written on the deploy by
+    tools/distribute/shared_links.py). Shown only for what actually went out; nothing before the first post."""
+    p = os.environ.get('SHARED_FILE')
+    if not p or not os.path.isfile(p):
+        return ''
+    try:
+        recs = json.load(open(p, encoding='utf-8'))
+    except (OSError, ValueError):
+        return ''
+    def find(suffix):
+        hits = sorted(k for k in recs if k.endswith(f'-{slug}-{suffix}'))
+        return recs[hits[-1]] if hits else {}
+    e = html.escape
+    parts = []
+    if (v := find('narrated').get('youtube')):
+        parts.append(f'<a href="{e(v)}">Watch the narrated study on YouTube</a>')
+    thread = find('thread')
+    links = [f'<a href="{e(thread[k])}">{n}</a>' for k, n in SHARED_NAMES.items() if k != 'youtube' and thread.get(k)]
+    if links:
+        parts.append('Discuss it on ' + ', '.join(links))
+    if not parts:
+        return ''
+    return '<!--tr--><p class="shared muted" data-audio="skip">' + ' · '.join(parts) + '</p><!--/tr-->'
+
+def add_shared(doc, slug):
+    """Puts the 'Watch and discuss' line under the Listen line (or the byline), once."""
+    line = shared_line(slug)
+    if not line or 'class="shared' in doc:
+        return doc
+    for anchor in ('</details><!--/tr-->', f'<p class="byline muted">{BYLINE}</p><!--/tr-->'):
+        if anchor in doc:
+            return doc.replace(anchor, anchor + '\n' + line, 1)
+    return doc
+
 def add_study_markup(entry, dest):
     """Inserts study_head() into the copied study page unless that page already carries citation tags."""
     page_f = os.path.join(dest, 'index.html'); sj_f = os.path.join(dest, 'study.json')
     if not (os.path.isfile(page_f) and os.path.isfile(sj_f)): return
     doc = open(page_f, encoding='utf-8').read()
     if 'citation_title' in doc or '</head>' not in doc:
-        if (bl := add_byline(doc)) != doc:
+        if (bl := add_shared(add_byline(doc), entry['slug'])) != doc:
             open(page_f, 'w', encoding='utf-8').write(bl)
         return
     files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
@@ -677,6 +715,7 @@ def add_study_markup(entry, dest):
     head = doc.split('</head>')[0]
     if (lb := listen(f'/research/{entry["slug"]}/')) and 'class="listen"' not in doc:
         doc = re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + '\n' + lb, doc, count=1, flags=re.S)
+    doc = add_shared(doc, entry['slug'])
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
     open(page_f, 'w', encoding='utf-8').write(doc)
 

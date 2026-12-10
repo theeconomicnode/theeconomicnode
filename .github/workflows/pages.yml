@@ -53,9 +53,16 @@ jobs:
           path: media
       - name: Most read (GoatCounter public counts; never fails the build)
         run: python3 tools/most_read.py --out "$RUNNER_TEMP/most-read.json" || true
+      - name: Where each publication was posted (sent records on distribution-log; never fails the build)
+        run: |
+          echo '{}' > "$RUNNER_TEMP/shared.json"
+          if git fetch --quiet --depth=1 origin distribution-log; then
+            git worktree add --quiet --detach "$RUNNER_TEMP/log" FETCH_HEAD && python3 tools/distribute/shared_links.py "$RUNNER_TEMP/log" --out "$RUNNER_TEMP/shared.json" || true
+          fi
       - run: python3 build.py --check
         env:
           MOST_READ_FILE: ${{ runner.temp }}/most-read.json
+          SHARED_FILE: ${{ runner.temp }}/shared.json
       - name: Published outputs must rebuild from their data and code (no deploy on mismatch)
         run: python3 tools/rebuild_check.py --install
       - run: for s in studies/*/; do [ -f "$s/study.json" ] && python3 tools/release_check.py "$s"; done; true
