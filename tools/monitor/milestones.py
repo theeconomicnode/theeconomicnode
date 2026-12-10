@@ -177,6 +177,27 @@ MILESTONES = [{
              'or anything that names a person on the public site or in public logs. Keep a do-not-contact list; an opt-out '
              'is final. Agent-merged pull request in the research repository.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'research-map', 'min_published': 20,
+    'title': 'Build the visual research map and prepare the Hacker News post',
+    'body': ('{n} studies and research notes are published, the checkpoint the founder set on December 10, 2026 for the visual '
+             'research map and the first Hacker News post.\n\n'
+             'Task 1, the visual research map (/map/): a static diagram of how our published work connects, drawn ONLY from '
+             'declared relationships: study.json `related` and `supersedes`, as listed in /research/catalogue.json. Nodes are '
+             'publications (title, type badge, version, link); edges are the declared relations, labelled with the relation. '
+             'Group by the reader questions used for the reading paths. Never a "settled knowledge", "what we know" or '
+             'knowledge-map framing: no verdict colours, no "proven" or "established" labels, nulls and inconclusive results '
+             'shown exactly like positive ones, and each node carries its "what this does not show" line on hover or focus. '
+             'Built at build time from the catalogue (no live data, no tracking), with a plain list version for screen readers '
+             'and mobile. Before building, audit every published study.json `related` list for missing or one-sided links and '
+             'fix them in the same pull request. An ordinary site pull request, merged by the agent once checks pass.\n\n'
+             'Task 2, Hacker News (founder decision, December 10, 2026: post once 20 reports are published). Posting there is '
+             'by hand only (automation is banned there and by our rules). Prepare ONE submission: the strongest published study '
+             'or the research register, its own title (no editorialising), and a short first comment written as The Economic Node '
+             'that states the finding with its "what this does not show" line and links the data and code. Send the founder, '
+             'in one message, the paste-ready title, URL and comment, and suggest a weekday morning US time. Nothing else on '
+             'Hacker News: no repeat posts, no vote requests, no other forums.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }]
 
 
