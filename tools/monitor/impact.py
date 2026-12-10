@@ -18,6 +18,8 @@ Looks for what actually happened to the published work, and writes <state>/monit
   - citation trend: each study's citation count in OpenAlex and Semantic Scholar, month by month (kept in
     <state>/monitor/citations.json), so growth or a stall is visible at a glance
   - Bing (bing.py), when BING_WEBMASTER_API_KEY is set: who links to us, and searches with many views but few clicks
+  - moat indicators (moat): timestamped protocols, versioned evidence, years of consistent series, cross-study
+    relations, retests, citations and reuse, documented corrections. Indicators, not targets.
 Uncredited reuse on GitHub gets one standard, polite attribution request per repository, opened as an issue from the
 institution's bot account, only when ATTRIBUTION_REQUESTS_ENABLED=true and BOT_GITHUB_TOKEN is set (at most 3 a run).
 Everything else is recorded, not chased. Exceptional cases are escalated by opening an issue on our own repository
@@ -259,6 +261,59 @@ def citation_trend(studies, state, month, get=http):
     return L + ['']
 
 
+RETEST = re.compile(r'retest|replicat|reproduc|qualif|contradict|challeng|extends|tests_same', re.I)
+
+
+def moat(root, reg, R):
+    """The "moat" section (founder decision, December 10, 2026): indicators of an accumulating, verifiable record, read
+    from what the repository and this report already hold. Indicators, not targets: nothing here sets a goal or changes
+    what we research."""
+    import csv
+    pub = [s for s in reg.get('studies', []) if s.get('published')]
+    protos = versioned = relations = retests = changelog_fixes = 0
+    spans = []
+    for s in pub:
+        d = os.path.join(root, 'studies', s['slug'])
+        sj = json.load(open(os.path.join(d, 'study.json'))) if os.path.isfile(os.path.join(d, 'study.json')) else {}
+        proto = (sj.get('protocol') or {}).get('file')
+        if proto and os.path.isfile(os.path.join(d, proto + '.ots')):
+            protos += 1
+        if sj.get('version') and (sj.get('provenance') or {}).get('data_sha256'):
+            versioned += 1
+        rel = sj.get('related') or []
+        relations += len(rel) + (1 if sj.get('supersedes') else 0)
+        retests += sum(1 for r in rel if isinstance(r, dict) and RETEST.search(str(r.get('relation', ''))))
+        changelog_fixes += sum(1 for c in sj.get('changelog') or [] if c.get('type') == 'correction')
+        days = []
+        for f in sorted(glob.glob(os.path.join(d, 'data', '*.csv'))):
+            with open(f, newline='', encoding='utf-8') as fh:
+                rows = csv.reader(fh)
+                head = next(rows, [])
+                if not head or head[0].lower() not in ('day', 'date', 'month', 'year'):
+                    continue
+                vals = [r[0] for r in rows if r]
+                days += [v for v in (vals[:1] + vals[-1:]) if re.match(r'\d{4}', v)]
+        if days:
+            spans.append((int(max(days)[:4]) - int(min(days)[:4]), s['title']))
+    spans.sort(reverse=True)
+    reuse = sum(1 for r in R.get('classified', []) if r[0] == 'reuse of a chart, dataset or method')
+    cites = len(R.get('citations', []))  # one row per citing work
+    L = ['## Moat indicators', '',
+         'Signs that the record compounds: preserved, verifiable and connected work. Indicators, not targets: nothing here '
+         'sets a goal or changes what we research or conclude.', '',
+         f'- Published studies and research notes: {len(pub)}',
+         f'- With a timestamped protocol (OpenTimestamps proof): {protos} of {len(pub)}',
+         f'- With versioned evidence (version plus data hash): {versioned} of {len(pub)}',
+         f'- Longest consistent data series: ' + (f'{spans[0][0]} years ({spans[0][1]})' if spans else 'none yet'),
+         f'- Series covering 5 years or more: {sum(1 for y, _ in spans if y >= 5)}',
+         f'- Declared cross-study relations: {relations}',
+         f'- Retests, replications or qualifications between studies: {retests}',
+         f'- Citations of study DOIs this window: {cites}',
+         f'- Credited reuse found (GitHub references plus classified reuse): {len(R.get("credited", [])) + reuse}',
+         f'- Corrections documented: {len(reg.get("corrections") or []) + changelog_fixes}', '']
+    return L
+
+
 def report(R, studies, since, month, requests_on):
     L = [f'# Impact report, {month}', '', f'Published studies: {len(studies)}. Window: {since} to today. '
          'Counts what happened; nothing here changes what we research or conclude (PLAYBOOK.md section 13).', '']
@@ -297,6 +352,7 @@ def main(argv):
     R = run(studies, a.since, a.state)
     month = dt.date.fromisoformat(a.since).strftime('%Y-%m')
     text = report(R, studies, a.since, month, os.environ.get('ATTRIBUTION_REQUESTS_ENABLED', '').lower() == 'true')
+    text += '\n' + '\n'.join(moat(ROOT, json.load(open(os.path.join(ROOT, 'studies.json'))), R))
     text += '\n' + '\n'.join(citation_trend(studies, a.state, month))
     import search
     until = (dt.date.fromisoformat(a.since).replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
