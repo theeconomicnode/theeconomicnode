@@ -1,34 +1,22 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-video
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.05.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.07.
 
-Revise before publication. The YouTube headline finding and the chart figures match the study, but the short posts drop material qualifications, X omits the study link, and the video captions need to keep the distinction between output rounding and human behaviour clear.
+The core comparisons and chart figures match the study. Revise the short posts to retain the measured population and the net-of-chance qualification, and send the standalone video captions and chart labels for human approval.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky part 1 and X part 1): “Small bitcoin outputs, 2025: more often round in dollars” leaves out the under-$100 cutoff, the restriction to simple transactions, and the fact that the dollar share is estimated net of chance.  
-  Fix: Use “Small outputs (under $100) in simple transactions, 2025: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats, 5.6% round to 1,000 sats.” Keep the caveat about what is priced in.
-- **F2** (major, rule 9, X part 1): The post ends at “not what anything is priced in” without a link to the original study.  
-  Fix: Add https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ after the caveat.
-- **F3** (minor, rule 7, Bluesky part 1 and X part 1): “Small bitcoin outputs, 2025” introduces identical copy on both platforms; the study link is the only difference.  
-  Fix: Keep the 2025 comparison on Bluesky. On X, use “Small outputs (under $100) in simple transactions: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial).” Keep the caveat and study link.
-- **F4** (note, rule 0, YouTube part 1, opening paragraph): “Exceeds the share” gives the direction of the comparison, but the description moves straight to the caveats without giving the measured shares or saying what drove most of the long-run change.  
-  Fix: After the opening comparison, add “Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin. Most of the long-run change comes from round-bitcoin amounts fading.”
-- **F5** (major, rule 2, YouTube part 1, caveat paragraph): “The bitcoin test is a fixed sat step” preserves the caveat on the bitcoin side, but the description omits the corresponding dollar-detection limitation and the result of the calm-day check.  
-  Fix: Add “Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.”
-- **F6** (major, rule 2, YouTube part 1, caveat paragraph): “Change is included” does not say that the study cannot separate change or that change could shift either share.  
-  Fix: Use “Outputs, not payments: change outputs are included and cannot be separated.”
-- **F7** (note, rule 0, YouTube part 1, study link): “Reviews” is supported and does not claim peer review, but it leaves the nature of the reviews unstated.  
-  Fix: Specify “AI review” rather than “reviews.”
-- **F8** (critical, rule 0, YouTube part 1, footer): “CC BY 4.0” asserts a license that neither the supplied page text nor study.json establishes.  
-  Fix: Remove “CC BY 4.0.”
-- **F9** (major, rule 5, Video alt text, line chart): “2014 to 2026” matches the published alt text but does not tell a standalone reader that the final year is partial.  
-  Fix: Add “2026 partial” to the date range.
-- **F10** (major, rule 5, Video alt text, bar chart): “3.9% round in dollars” follows the published alt text but leaves out that the dollar series is net of chance. The two larger bands then give percentages without repeating the measure labels.  
-  Fix: Label the series in order: “share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats.”
-- **F11** (major, rule 10, Video and claim table, line-chart caption): “When people send small amounts of bitcoin” is verbatim from the study, but as a standalone video caption it can turn a count of outputs, including change, into a claim about amounts people chose to send. Flag that reading for human approval.  
-  Fix: Use “Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading.”
-- **F12** (major, rule 10, Video and claim table, bar-chart caption): “Far more often round in bitcoin than in dollars, at 10.9% against 0.4%” is a published caption, but the standalone comparison does not name the 10,000-sat measure or explain why the fixed grid matters when comparing size bands. Flag any behavioural reading of the size pattern for human approval.  
-  Fix: Use “Large outputs (over $10,000) in simple transactions, 2025: 10.9% are exact multiples of 10,000 sats, against 0.4% round in dollars (net of chance). Small outputs can fall below the 10,000-sat grid, large ones never do.”
-- **F13** (note, rule 5, Video, both charts): “2 charts from the study, each with its published caption” identifies their origin in the alt text but does not show whether the rendered charts retain a visible source credit, units, date ranges, and meaningful captions.  
-  Fix: Confirm those elements in the rendered video. If the source credit is missing, use “Does anyone price in bitcoin?” and “Data from our own full node,” with the study URL.
+- **F1** (major, rule 2, Bluesky part 1 and X part 1): “Small bitcoin outputs, 2025: more often round in dollars” leaves out the under-$100 cutoff and the restriction to simple transactions. It also presents the dollar share as a direct count rather than an estimate net of chance.  
+  Fix: “Small outputs (under $100) in simple transactions, 2025: the net round-dollar share is above the 10,000-sat share, but not above the 1,000-sat share.” Keep the pricing caveat.
+- **F2** (minor, rule 7, Bluesky part 1 and X part 1): Both versions repeat “Small bitcoin outputs, 2025” and the rest of the same study takeaway verbatim, apart from the Bluesky link.  
+  Fix: Give X the study’s numerical comparison: “Small outputs (under $100) in simple transactions, 2025: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats, 5.6% round to 1,000 sats. Rounding shows how amounts were written, not what people intended.”
+- **F3** (major, rule 2, YouTube part 1, measurement caveat): “The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison of both sat thresholds without saying that the exclusion below the grid applies to 10,000 sats, not 1,000. The paragraph also omits the measurement bias in the other direction: daily closes miss some dollar rounding on volatile days.  
+  Fix: “Outputs below 10,000 sats can't pass it at all. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats. The fixed-step effect remains untested. Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.”
+- **F4** (note, rule 0, YouTube part 1, house order): The description goes from “It does not exceed the share that are multiples of 1,000 sats” straight to the pricing caveat, leaving the numerical evidence and the long-run interpretation to the video.  
+  Fix: Before the caveats, add: “Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin. Most of the long-run change comes from round-bitcoin amounts fading.”
+- **F5** (major, rule 5, Video alt, line and bar charts): “2 charts from the study” does not retain the published source line for either chart. “2014 to 2026” does not say that the last year ends on December 9. The bar chart’s “3.9% round in dollars” also leaves its chance correction implicit, and “by output size” does not say that size is valued at the daily close.  
+  Fix: For the line chart, retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).” For the bar chart, retain “Source: The Economic Node, main run. Calendar year 2025; 154.5 million outputs in simple transactions.” Use “by size at the daily close” and label the dollar series “net of chance.”
+- **F6** (major, rule 10, Video, trend-chart caption quoted in the claim table): “When people send small amounts of bitcoin” is verbatim from the study, but as a standalone caption it can read as a finding about amounts people chose to send. The count is of outputs, including change, and cannot identify payments or the currency anyone had in mind.  
+  Fix: Use “Share of small outputs (under $100) in simple transactions that are a round amount, by year” and retain “Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.”
+- **F7** (major, rule 2, Video, size-chart caption quoted in the claim table): “Far more often round in bitcoin than in dollars, at 10.9% against 0.4%” matches the published short caption, but on its own it does not identify 10.9% as the 10,000-sat measure or carry the page’s warning that the fixed step may partly explain the size pattern.  
+  Fix: Identify the 10.9% as “exact multiples of 10,000 sats” and retain: “Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.”
