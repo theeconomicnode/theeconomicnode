@@ -501,8 +501,10 @@ def free_day(posts, after, occupied_extra=(), exclude=()):
 
 
 def check_review(post):
-    """The outside review (tools/distribute/review_posts.py): a critical or major finding on the post's current text
-    blocks it until the post is fixed or the finding is answered under "responses" in review.json."""
+    """The outside review (tools/distribute/review_posts.py). Founder decision, December 10, 2026: only a critical finding
+    on the post's current text blocks it, until the post is fixed or the finding is answered under "responses" in
+    review.json. Critical includes a missing qualification that changes a finding's scope or population. Major and minor
+    findings are warnings the founder sees in the pull request; posts are not rewritten until every warning disappears."""
     import hashlib
     f = os.path.join(post.dir, 'review.json')
     if post.kind not in ('study', 'note', 'correction', 'video') or not (post.source or '').startswith(SITE):
@@ -512,7 +514,8 @@ def check_review(post):
     rec = json.load(open(f, encoding='utf-8'))
     if rec.get('post_sha256') != hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
         return [], ['the outside review is of an earlier version of this post; the review workflow reviews it again']
-    open_ = [x for x in rec.get('findings', []) if x.get('severity') in ('critical', 'major') and x['id'] not in rec.get('responses', {})]
+    answered = rec.get('responses', {})
+    open_ = [x for x in rec.get('findings', []) if x.get('severity') == 'critical' and x['id'] not in answered]
     return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],
             [f'outside review {x["id"]} ({x["severity"]}): {x.get("problem", "")[:120]}' for x in rec.get('findings', [])
-             if x.get('severity') == 'minor' and x['id'] not in rec.get('responses', {})])
+             if x.get('severity') in ('major', 'minor') and x['id'] not in answered])
