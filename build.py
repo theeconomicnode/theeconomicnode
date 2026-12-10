@@ -325,6 +325,29 @@ def rfc822(iso):
     d = dt.datetime.combine(dt.date.fromisoformat(iso), dt.time(14, 0), tzinfo=dt.timezone.utc)
     return d.strftime('%a, %d %b %Y %H:%M:%S +0000')
 
+# Not the finding sentence: heard alone it drops the study's scope (the outside review held Shorts built on it, Dec 10).
+SOUNDBITE_CHAPTERS = ('The surprising part',)
+SOUNDBITE_MIN, SOUNDBITE_MAX = 10.0, 60.0
+
+def soundbites(ep):
+    """Podcasting 2.0 soundbites: a ready-to-share clip per episode, which apps such as Fountain offer listeners to
+    share. It is one chapter (a study's surprising part; for a methods note, the first chapter after the introduction), cut at the last caption break within 60 seconds.
+    Returns [(start, duration, title)]."""
+    chs = [(float(t), c) for t, c in ep.get('chapters', [])]
+    vtt = os.path.join(MEDIA.MEDIA, ep['id'], 'captions.vtt')
+    if len(chs) < 2 or not os.path.isfile(vtt): return []
+    secs = lambda x: sum(float(p) * 60 ** i for i, p in enumerate(reversed(x.replace(',', '.').split(':'))))
+    ends = [secs(m) for m in re.findall(r'--> (\d[\d:.,]+)', open(vtt, encoding='utf-8').read())]
+    want = [i for t in SOUNDBITE_CHAPTERS for i, (_, c) in enumerate(chs) if c == t] or [1]
+    out = []
+    for i in want[:2]:
+        start, title = chs[i]
+        stop = min(chs[i + 1][0] if i + 1 < len(chs) else start + SOUNDBITE_MAX, start + SOUNDBITE_MAX)
+        fit = [x for x in ends if start < x <= stop + 0.05]
+        if fit and fit[-1] - start >= SOUNDBITE_MIN:
+            out.append((start, fit[-1] - start, title))
+    return out
+
 def podcast_feed():
     """RSS 2.0 with the iTunes and Podcasting 2.0 tags that Apple Podcasts and Spotify read. The AI voice is disclosed
     in the show description, in every episode's description and in the audio itself (Apple Podcasts rule 1.11)."""
@@ -350,7 +373,9 @@ def podcast_feed():
             f'<itunes:explicit>false</itunes:explicit><itunes:author>{e(S["name"])}</itunes:author>'
             f'<podcast:transcript url="{b}/podcast/{ep["id"]}/transcript.txt" type="text/plain" language="en"/>'
             f'<podcast:transcript url="{b}/podcast/{ep["id"]}/captions.vtt" type="text/vtt" language="en" rel="captions"/>'
-            f'<podcast:chapters url="{b}/podcast/{ep["id"]}/chapters.json" type="application/json+chapters"/></item>\n')
+            f'<podcast:chapters url="{b}/podcast/{ep["id"]}/chapters.json" type="application/json+chapters"/>'
+            + ''.join(f'<podcast:soundbite startTime="{st:.2f}" duration="{du:.2f}">{e(t)}</podcast:soundbite>' for st, du, t in soundbites(ep))
+            + '</item>\n')
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" '
             f'xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n<channel>'
@@ -810,6 +835,25 @@ def add_study_markup(entry, dest):
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
     open(page_f, 'w', encoding='utf-8').write(doc)
 
+def short_path(sj):
+    """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
+    return f'/s/{str(sj.get("id", "")).lstrip("0") or "0"}/'
+
+def short_links():
+    """Redirect pages /s/<id>/ -> the study page, so a screenshot of any of our charts leads back to its study."""
+    for s in REG['studies']:
+        sj_f = os.path.join(ROOT, 'studies', s['slug'], 'study.json')
+        if not (s.get('published') and os.path.isfile(sj_f)): continue
+        sj = json.load(open(sj_f, encoding='utf-8'))
+        if not sj.get('id'): continue
+        to = f'{S["base_url"]}/research/{s["slug"]}/'; e = html.escape(to)
+        dest = os.path.join(DIST, short_path(sj).strip('/'), 'index.html')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(sj.get("title", "Study"))}</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
+            f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
+
 def build():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
@@ -855,6 +899,7 @@ def build():
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
+    short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
@@ -952,6 +997,7 @@ def seo_check(files):
         if not f.endswith('.html'): continue
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
+        if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
