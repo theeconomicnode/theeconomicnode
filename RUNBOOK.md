@@ -112,6 +112,16 @@ Posts go to Bluesky, Nostr and X (Mastodon supported, switched off) from `distri
 - A failed run emails the repository owner. A thread that failed part-way is recorded as `partial` and never re-sent automatically.
 - Scheduled workflows in a public repository pause after 60 days without commits; any merge restarts them.
 
+## Deferred work and its triggers
+
+Work the founder deferred until the archive is big enough is raised automatically, so nobody has to remember it. The weekly monitor (`.github/workflows/monitor-weekly.yml`) runs `tools/monitor/milestones.py`, which opens one GitHub issue per milestone when it is reached, once.
+
+| Milestone | Trigger | What the issue asks for |
+|---|---|---|
+| `reading-paths` (founder decision, December 10, 2026) | 8 published studies or research notes (the same gate as directory submissions) | Reader "reading paths": related published studies grouped by the reader's question, shown on study pages and the research register, built from `study.json` `related` links and the research catalogue. No new claims. |
+
+Add a milestone to `MILESTONES` in that file, with its decision date, when the founder defers something to a count.
+
 ## Advisory and consulting engagements
 
 Selected professional engagements (advisory, consulting, bespoke analysis) are contracted and delivered as The Economic Node, mostly in writing. Confidential, client-specific deliverables are allowed, on these conditions:

@@ -3,7 +3,7 @@ the indexing check and mention classes. Run: python3 -m unittest discover -s too
 import datetime as dt, json, os, sys, tempfile, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import impact, indexing, podcast_health, search  # noqa: E402
+import impact, indexing, milestones, podcast_health, search  # noqa: E402
 
 B = 'https://theeconomicnode.com'
 
@@ -134,6 +134,20 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(impact.classify('direct citation', 'This proves bitcoin is a unit of account.', {'finding_type': 'null'}),
                          ('possible misrepresentation', True))
         self.assertEqual(impact.abstract({'abstract_inverted_index': {'world': [1], 'Hello': [0]}}), 'Hello world')
+
+
+class MilestoneTests(unittest.TestCase):
+    def test_opens_once_at_eight(self):
+        calls = []
+        def call(method, path, token, body=None):
+            calls.append((method, path, body))
+            return [] if method == 'GET' else {'html_url': 'https://github.com/x/issues/1'}
+        env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
+        self.assertIn('not yet', milestones.run(7, env, call)[0][1])
+        self.assertEqual(calls, [])
+        self.assertIn('opened', milestones.run(8, env, call)[0][1])
+        self.assertEqual(calls[-1][2]['labels'], ['reading-paths'])
+        self.assertIn('already', milestones.run(9, env, lambda m, p, t, b=None: [{'number': 1}])[0][1])
 
 
 if __name__ == '__main__':
