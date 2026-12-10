@@ -16,12 +16,16 @@ For each published study (studies.json) with its study.json:
                    resolve
   GitHub release   every github.com link the deposit names resolves
   Semantic Scholar the DOI is indexed (same grace period as OpenAlex)
+  OpenAIRE         the DOI is in the OpenAIRE Graph (which feeds European research portals and library discovery), same
+                   grace period
+  BASE             the DOI appears in a BASE search (BASE feeds many university library search systems). BASE has no
+                   open API, so this reads its public search page; a miss is a note, never a problem
   DOI present      a study or research note published more than DOI_GRACE_DAYS ago without a DOI is a problem: the
                    Zenodo deposit (tools/distribute/zenodo_deposit.py) has not run or its write-back is not merged
 Things that can't be checked yet (no DOI) are notes, not problems. Problems fail the run, so GitHub emails the
 repository owner; the report is also kept at monitor/indexing/<date>.md on the distribution-log branch.
 """
-import argparse, datetime as dt, json, os, re, sys, urllib.error, urllib.request
+import argparse, datetime as dt, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 S = json.load(open(os.path.join(ROOT, 'site.json')))
@@ -91,6 +95,25 @@ def check_study(s, today, get=fetch):
         (P if age > OPENALEX_GRACE_DAYS else N).append(f'Semantic Scholar: {doi} not indexed ({age} days after publication)')
     elif st != 200:
         N.append(f'Semantic Scholar: HTTP {st} for {doi}; not checked this week')
+    st, body = get('https://api.openaire.eu/graph/v3/research-products?pid=' + urllib.parse.quote(doi, safe=''))
+    if st == 200:
+        try:
+            j = json.loads(body)
+            n = (j.get('header') or {}).get('numFound')
+            n = len(j.get('results') or []) if n is None else int(n)
+        except (ValueError, TypeError, AttributeError):
+            n = None
+        if n == 0:
+            (P if age > OPENALEX_GRACE_DAYS else N).append(f'OpenAIRE: {doi} not in the graph ({age} days after publication)')
+        elif n is None:
+            N.append('OpenAIRE: unreadable answer; not checked this week')
+    else:
+        N.append(f'OpenAIRE: HTTP {st} for {doi}; not checked this week')
+    st, body = get('https://www.base-search.net/Search/Results?lookfor=' + urllib.parse.quote(f'"{doi}"'))
+    if st == 200 and age > OPENALEX_GRACE_DAYS and f'doi.org/{doi}'.lower() not in body.lower():
+        N.append(f'BASE: {doi} not found in a public search ({age} days after publication); BASE harvests Zenodo, so check again next week')
+    elif st != 200:
+        N.append(f'BASE: HTTP {st}; not checked this week')
     zen = re.match(r'10\.5281/zenodo\.(\d+)$', doi)
     if zen:
         st, body = get(f'https://api.datacite.org/dois/{doi}')

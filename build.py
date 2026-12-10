@@ -43,6 +43,7 @@ import make_media as MEDIA  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import corpus as CORPUS  # noqa: E402
 import repec as REPEC  # noqa: E402
+import reuse as REUSE  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -538,7 +539,8 @@ def use_bar(entry, has_embeds):
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
     parts = [f'<details class="cite-here"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
-             f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button></details>']
+             f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
+             f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>']
     if data: parts.append(f'<a href="{e(data[0])}" download>Download the data (CSV, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
     parts.append(f'<a href="{url}press.md">Reuse package</a>')
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
@@ -752,6 +754,7 @@ def build():
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
+            REUSE.citation_files(ROOT, S, s, os.path.join(DIST, 'research', s['slug']))  # cite.bib, cite.ris
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
@@ -765,6 +768,8 @@ def build():
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
+    json.dump(REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem), open(os.path.join(DIST, 'data', 'charts.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
     # RePEc archive (tools/repec.py): built once site.json repec.archive_code holds the code RePEc assigned.
     REPEC.build(DIST, S, REG)
     json.dump(CORPUS.json_feed(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'feed.json'), 'w', encoding='utf-8'),
@@ -816,7 +821,9 @@ def build():
              f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
-    llms += ['', '## Data API', f'Static, versioned JSON and CSV endpoints for every published dataset, CC0, no key: {S["base_url"]}/data/index.json']
+    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json',
+             f'Reusable charts (CC BY 4.0) with image, SVG embed, HTML snippet, data and credit: {S["base_url"]}/data/charts.json',
+             'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).']
     llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
@@ -932,7 +939,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'data/index.json', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'data/index.json', 'data/charts.json', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
