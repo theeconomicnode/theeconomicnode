@@ -5,7 +5,7 @@ How it works (details in translations/README.md):
   1. The English page is built as usual. Its readable text is split into segments: each run of text between block
      tags inside <main>, each alt/title/aria-label attribute, the page title and the description. Code blocks,
      charts (SVG), scripts and styles are never translated.
-  2. A translator (the Claude agent that prepares the publication pull request) fills translations/<page>/<lang>.json:
+  2. A translator (the Claude agent that runs the weekly translation batch, translations/README.md) fills translations/<page>/<lang>.json:
      one {"en", "tr"} pair per segment.
   3. check() compares every pair mechanically: every number in the English must appear, with the same value, in the
      translation (written the way that language writes numbers); links, emphasis and inline code must match; no

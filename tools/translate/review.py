@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
 MAX_BYTES = 400_000
+MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
 
 def bundle(path, doc, lang):
     t = T.load(T.tfile(path, lang)); segs = T.extract(doc); trs, _ = T.match(segs, t)
@@ -44,7 +45,14 @@ def call(key, system, user):
     except urllib.error.HTTPError as e:
         sys.exit(f'OpenAI error {e.code}: {e.read().decode(errors="replace")[:400]}')
 
+def source_sha(t): return T.sha(json.dumps([s['en'] for s in t['segments']], ensure_ascii=False))
+
+def rounds_done(path, lang, t):
+    r = T.load(T.rfile(path, lang)) or {}
+    return r.get('round', 1) if r.get('source_sha256') == source_sha(t) else 0
+
 def write_review(path, lang, t, res, brief_sha, size):
+    rnd = rounds_done(path, lang, t) + 1
     msg = res['choices'][0]['message']['content']; u = res.get('usage', {})
     try: out = json.loads(msg)
     except ValueError: out = {'verdict': 'Reviewer did not return JSON; treated as blocking.', 'findings': [
@@ -52,7 +60,7 @@ def write_review(path, lang, t, res, brief_sha, size):
     findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'segment': f.get('segment'),
                  'problem': f.get('problem', ''), 'fix': f.get('fix', '')} for i, f in enumerate(out.get('findings') or [], 1)]
     cost = u.get('prompt_tokens', 0) / 1e6 * PRICE[0] + u.get('completion_tokens', 0) / 1e6 * PRICE[1]
-    rec = {'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'reviewer': 'openai', 'model': MODEL,
+    rec = {'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'source_sha256': source_sha(t), 'round': rnd, 'reviewer': 'openai', 'model': MODEL,
            'date': dt.date.today().isoformat(), 'brief_sha256': brief_sha, 'bytes_sent': size,
            'tokens_in': u.get('prompt_tokens'), 'tokens_out': u.get('completion_tokens'), 'cost_usd': round(cost, 4),
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [],
@@ -60,7 +68,7 @@ def write_review(path, lang, t, res, brief_sha, size):
     f = T.rfile(path, lang)
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(rec, ensure_ascii=False, indent=1) + '\n')
     md = [f'# Translation review: {T.tr_path(path, lang)}', '',
-          f'Outside AI review, not peer review. Reviewer {MODEL} (OpenAI), {rec["date"]}; brief sha256 `{brief_sha}`; '
+          f'Outside AI review, not peer review. Round {rnd} of at most {MAX_ROUNDS}. Reviewer {MODEL} (OpenAI), {rec["date"]}; brief sha256 `{brief_sha}`; '
           f'translation sha256 `{rec["translation_sha256"]}`; {rec["tokens_in"]} tokens in, {rec["tokens_out"]} out; about ${cost:.2f}.', '',
           '## Verdict', '', rec['verdict'], '', '## Findings', '']
     md += [f'- **{x["id"]}** ({x["severity"]}, segment {x["segment"]}): {x["problem"]}  \n  Proposed fix: {x["fix"]}' for x in findings] or ['None.']
@@ -72,6 +80,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--max', type=int, default=6, help='most reviews in one run (cost guard)')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
     a = ap.parse_args()
     r = subprocess.run([sys.executable, os.path.join(T.ROOT, 'build.py')], cwd=T.ROOT, capture_output=True, text=True)
     if r.returncode: sys.exit('build.py failed:\n' + r.stdout + r.stderr)
@@ -89,6 +98,10 @@ def main():
     if not todo: print('Nothing to review: every complete translation has a review of its current text.'); return
     for path, doc, lang in todo[:a.max]:
         user, t = bundle(path, doc, lang); size = len(user.encode()) + len(system.encode())
+        done = rounds_done(path, lang, t)
+        if done >= MAX_ROUNDS and not a.extra_round:
+            print(f'Not reviewed: {T.tr_path(path, lang)} has had {done} rounds (limit {MAX_ROUNDS}). Restore the last reviewed '
+                  'text and decline the remaining findings with reasons, or run with --extra-round for a critical fix.'); continue
         if size > MAX_BYTES: print(f'Skipped {T.tr_path(path, lang)}: {size:,} bytes is over the {MAX_BYTES:,} limit'); continue
         if a.dry_run or not key:
             print(f'{"Would review" if a.dry_run else "No key (secret OPENAI_TRANSLATION_KEY not set); not reviewed"}: '

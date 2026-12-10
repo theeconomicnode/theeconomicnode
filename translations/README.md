@@ -25,14 +25,16 @@ translations/
 
 Charts that are inline SVG get their labels translated (each `<text>` is a segment). Data, code, downloadable files and the site navigation stay in English. Translated pages are not part of a study's Zenodo deposit or its release check, so adding or fixing a translation never changes a study's version or DOI.
 
-## Steps (done by the agent preparing the publication pull request; no founder step)
+## Weekly batch (founder rule, Dec 10, 2026; no founder step except the merge)
 
-1. `python3 tools/translate/translate.py prepare /research/<slug>/` writes empty pairs for both languages.
-2. Fill every `"tr"` (keep `"en"` untouched; keep HTML tags; follow `GLOSSARY.md`).
-3. `python3 tools/translate/translate.py check` must show no FAIL.
-4. Push. The *Translation review* workflow sends each translation to the reviewer and commits `review-<lang>.json/.md` to the branch, usually within minutes. A few cents per language.
-5. Read each review. Fix the translation for findings you accept (push again; the new text is reviewed), or decline with a reason by adding `"responses": {"F2": "rejected: <reason>"}` to `review-<lang>.json`.
-   The reviewer does not see its earlier rounds, so after the first round it tends to repeat declined points or reverse its own earlier fixes (first use, Dec 10, 2026: five rounds for one methods note, about $0.50 in all). From round 2 on, apply only findings that point to a real error; decline repeats, reversals and fixes that would break the title or description limits, with a reason. Aim to finish within three rounds.
-6. `translate.py check --strict` passes when every translation is ready. The founder's merge publishes the study and its translations together.
+Translations are not time-sensitive, so they are made once a week for everything published since the last batch, in one pull request, never in a study's publication pull request. A scheduled task (Wednesdays, about 1:40 AM New York) does this:
 
-If the English page is corrected later, its translations go offline automatically until step 1 to 5 are repeated for the changed sentences.
+1. `python3 tools/translate/translate.py todo` lists published pages whose translations are missing or out of date. If there are none, stop.
+2. On a branch `claude/translations-<date>`, run `translate.py prepare <path>` for each and fill every empty `"tr"` (keep `"en"` untouched; keep HTML tags; follow `GLOSSARY.md`). `translate.py check` must show no FAIL.
+3. Open one pull request, "Translations: week of <date>". The *Translation review* workflow reviews each translation (a few cents per language) and commits `review-<lang>.json/.md` to the branch within minutes.
+4. **At most 3 review rounds per translation** (`review.py` enforces it). In each round, fix only findings that point to a real error. Decline repeats, reversals of earlier fixes and fixes that would break the title or description limits by adding `"responses": {"F2": "rejected: <reason>"}` to `review-<lang>.json`. The reviewer cannot see its earlier rounds, so it tends to repeat and reverse itself; on the first run (Dec 10, 2026) five rounds cost about $0.50 for one short note.
+5. When `translate.py check --strict` passes, the pull request is ready. The founder's merge publishes the batch. Agents never merge.
+
+A translation still blocked after 3 rounds is left out of the batch (restore its last reviewed text or drop its files) and tried again next week; the rest of the batch goes ahead.
+
+If the English page is corrected later, its translations go offline automatically and the next weekly batch redoes the changed sentences.

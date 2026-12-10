@@ -131,6 +131,15 @@ class TestReviewRecord(Base):
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
         self.assertTrue(os.path.isfile(T.rfile('/research/t/', 'es')[:-5] + '.md'))
 
+    def test_rounds_are_counted_per_english_version(self):
+        import review
+        t = self.fill('es', ES)
+        res = {'choices': [{'message': {'content': '{"verdict": "yes", "findings": []}'}}], 'usage': {}}
+        self.assertEqual(review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1)['round'], 1)
+        self.assertEqual(review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1)['round'], 2)
+        t2 = json.loads(json.dumps(t)); t2['segments'][3]['en'] = 'changed English'
+        self.assertEqual(review.rounds_done('/research/t/', 'es', t2), 0)
+
     def test_unparseable_review_blocks(self):
         import review
         t = self.fill('es', ES)

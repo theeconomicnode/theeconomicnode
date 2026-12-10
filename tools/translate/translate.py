@@ -6,6 +6,7 @@ translate.py: prepare and check the Spanish (es) and Brazilian Portuguese (pt-BR
   python3 tools/translate/translate.py prepare /methods/notes/<n>/ --lang es
   python3 tools/translate/translate.py check                          check every translation (CI); exit 1 on a mechanical error
   python3 tools/translate/translate.py check --strict                 also exit 1 if any translation is unreviewed or blocked
+  python3 tools/translate/translate.py todo                           list published pages whose translations are missing or out of date
 
 prepare and check build the site first (python3 build.py), because segments are read from the built English page.
 After prepare, fill every empty "tr" in the .json files (keep "en" untouched), following translations/README.md and
@@ -28,6 +29,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('prepare'); p.add_argument('path'); p.add_argument('--lang', nargs='+', default=list(T.LANGS))
+    sub.add_parser('todo')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
     a = ap.parse_args()
     if a.cmd == 'prepare':
@@ -36,6 +38,21 @@ def main():
         for lang in a.lang:
             f, todo = T.prepare(path, doc, lang)
             print(f'{os.path.relpath(f, T.ROOT)}: {todo} segment(s) to translate')
+        return
+    if a.cmd == 'todo':
+        n = 0
+        sys.path.insert(0, T.ROOT); import build as B
+        B.build()
+        pages = [f'/research/{x["slug"]}/' for x in B.REG['studies'] if x.get('published')] + [m['path'] for m in B.NOTES]
+        print(f'{len(pages)} published page(s) checked.')
+        for path in pages:
+            f = T.dist_file(os.path.join(T.ROOT, 'dist'), path)
+            if not os.path.isfile(f): continue
+            doc = open(f, encoding='utf-8').read()
+            for lang in T.LANGS:
+                st, _ = T.status(path, doc, lang)
+                if st in ('missing', 'incomplete'): print(f'{path} {lang} {st}'); n += 1
+        print(f'{n} translation(s) to prepare.' if n else 'Every published page is translated.')
         return
     if not a.no_build: build()
     fail = soft = 0
