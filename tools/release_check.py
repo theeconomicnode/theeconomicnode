@@ -41,6 +41,11 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      "measures": the shared measure ids it reports (measures.json; /methods/measures/). "open_questions": [{id, text}]
      with stable ids (kebab-case) for its next questions, [] if none; "addresses" (optional): [{study, question}] naming
      an earlier study's open question this one takes up, so that study shows "Further studied in" under it.
+     "findings": [{id, text, kind (observation, classification, interpretation, inference), status (supported,
+     replicated, qualified, contradicted, unresolved)}] with stable ids (the ledger's, e.g. F1, N1, I3); shown in layer 2
+     only. A related entry that replicates, qualifies or contradicts may name the target's "findings" ids, which sets
+     their public status. "what_it_adds": one plain sentence, word for word in layer 1, no broader than the prior-work
+     review supports. "changelog" entries need date, type, text, why and affects_conclusion.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -212,6 +217,30 @@ def relation_errors(meta, site=None, reg=None):
         if r.get('relation') not in kinds: errs.append(f'relation {r.get("relation")!r} is not one of {", ".join(sorted(kinds))}')
         n = (r.get('note') or '').strip()
         if not 20 <= len(n) <= 300: errs.append(f'related {r.get("study")!r}: note must say in one plain line (20-300 characters) how they relate')
+        if r.get('findings') is not None:
+            if r.get('relation') not in ('replicates', 'qualifies', 'contradicts'):
+                errs.append(f'related {r.get("study")!r}: "findings" only goes with replicates, qualifies or contradicts')
+            t = next((x for x in reg.get('studies', []) if str(r.get('study')) in (str(x.get('id')), x.get('slug'))), None)
+            tp = os.path.join(ROOT, 'studies', t['slug'], 'study.json') if t else ''
+            if tp and os.path.isfile(tp):
+                have = {f.get('id') for f in json.load(open(tp, encoding='utf-8')).get('findings') or []}
+                errs += [f'related {r.get("study")!r}: no finding {x!r} there' for x in r['findings'] if x not in have]
+    kinds_f = {k for k in (site.get('finding_kinds') or {}) if not k.startswith('_')}
+    sts = {k for k in (site.get('finding_statuses') or {}) if not k.startswith('_')}
+    fs = meta.get('findings')
+    if not (isinstance(fs, list) and fs): errs.append('no "findings": list each main conclusion with a stable id, kind and status')
+    else:
+        fids = [f.get('id') for f in fs]
+        if len(set(fids)) != len(fids) or not all(isinstance(i, str) and re.fullmatch(r'[A-Z][0-9]+[a-z]?', i) for i in fids):
+            errs.append('findings need unique ids like F1, N1, I3 (the ledger\'s)')
+        for f in fs:
+            if f.get('kind') not in kinds_f: errs.append(f'finding {f.get("id")}: kind must be one of {", ".join(sorted(kinds_f))}')
+            if f.get('status') not in sts: errs.append(f'finding {f.get("id")}: status must be one of {", ".join(sorted(sts))}')
+            if not (f.get('text') or '').strip(): errs.append(f'finding {f.get("id")}: text missing')
+    if not (meta.get('what_it_adds') or '').strip(): errs.append('no "what_it_adds": one plain sentence, as narrow as the prior-work review supports')
+    for c in meta.get('changelog') or []:
+        miss = [k for k in ('date', 'type', 'text', 'why') if not c.get(k)] + ([] if isinstance(c.get('affects_conclusion'), bool) else ['affects_conclusion'])
+        if miss: errs.append(f'changelog {c.get("date")}: missing {", ".join(miss)}')
     mp = os.path.join(ROOT, 'measures.json')
     known = {m['id'] for m in json.load(open(mp, encoding='utf-8'))['measures']} if os.path.isfile(mp) else set()
     ms = meta.get('measures')
@@ -317,6 +346,9 @@ def main(d):
     out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
     ke = link_errors(page)
     out('FAIL' if ke else 'PASS', 'open links' + (': ' + '; '.join(ke) if ke else ': no private-repository or GitHub browse links'))
+    wa = (meta.get('what_it_adds') or '').strip()
+    if wa and ' '.join(wa.split()) not in ' '.join(layer1_text(page).split()):
+        out('FAIL', 'what this study adds: study.json what_it_adds must appear word for word in layer 1')
     re_ = relation_errors(meta)
     rw = [x[5:] for x in re_ if x.startswith('WARN ')]; re_ = [x for x in re_ if not x.startswith('WARN ')]
     if rw: out('WARN', 'related research: ' + '; '.join(rw))

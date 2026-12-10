@@ -264,5 +264,82 @@
    "id": "recurring-payments-unit",
    "text": "Do recurring payments stay fixed in dollars or in sats?"
   }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats."
+  },
+  {
+   "id": "N1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level."
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The decline holds without the July–September 2015 spam months and when the comparison starts in 2016."
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Among large outputs (over $10,000) in simple transactions in 2025, 10.9% were round to 10,000 sats against 0.4% round in dollars."
+  },
+  {
+   "id": "I4",
+   "kind": "inference",
+   "status": "supported",
+   "text": "Dollars first lead in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied."
+  },
+  {
+   "id": "F6",
+   "kind": "classification",
+   "status": "supported",
+   "text": "Research outcome: confirmed, narrower. The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding."
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "supported",
+   "text": "Small on-chain outputs are round in dollars more often than in bitcoin, consistent with amounts chosen in dollars; this is not evidence of prices set in dollars."
+  },
+  {
+   "id": "I3",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "The bitcoin rounding of large outputs is consistent with custody, exchange and treasury movements, not evidence of pricing; the data cannot tell these apart."
+  }
+ ],
+ "what_it_adds": "As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.",
+ "changelog": [
+  {
+   "date": "2026-12-10",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "Release after the frozen tests, the calm-day check and the reviews.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  },
+  {
+   "date": "2026-12-10",
+   "version": "1.0",
+   "type": "revision",
+   "text": "Page presentation changed on the day of publication: the finding now leads, process details moved to layers 2 and 3, every named source is linked, charts were redrawn for phones, research materials are hosted on this site, and related research, finding ids and this log were added.",
+   "why": "Founder review of the published page for readability and open links.",
+   "affects_conclusion": false,
+   "affects": "Layout, links and charts only; no number, finding or conclusion changed."
+  }
  ]
 }

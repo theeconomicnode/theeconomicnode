@@ -687,6 +687,7 @@ def measures_body():
         vers = m['versions']; cur = vers[-1]
         out.append(f'<h2 id="{e(m["id"])}">{e(m["name"])}</h2><p class="muted"><code>{e(m["id"])}</code> · version {e(cur["version"])}, {long_date(cur["date"])} · {e(m.get("unit", ""))}</p>'
                    f'<p>{e(cur["definition"])}</p>' + (f'<p class="muted">{e(m["note"])}</p>' if m.get('note') else '')
+                   + (f'<p class="muted">Why it changed: {e(cur["reason"])} Both series: ' + ', '.join(f'<a href="{e(u)}">{e(u.rsplit("/", 1)[-1] or u)}</a>' for u in cur.get('series') or []) + '</p>' if len(vers) > 1 and cur.get('reason') else '')
                    + ''.join(f'<p class="muted">Earlier version {e(v["version"])} ({long_date(v["date"])}): {e(v["definition"])}</p>' for v in vers[:-1])
                    + ('<p>Used in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in users) + '</p>' if users else ''))
     return ''.join(out)
@@ -697,7 +698,9 @@ def measures_errors():
     for m in MEASURES['measures']:
         if m['id'] in seen: bad.append(f'measures.json: duplicate id {m["id"]}')
         seen.add(m['id'])
-        for v in m.get('versions') or []:
+        for n, v in enumerate(m.get('versions') or []):
+            if n and not (v.get('reason') and v.get('series')):
+                bad.append(f'measures.json: {m["id"]} version {v["version"]} needs "reason" and "series" (links to both the earlier and the new series)')
             if _h.sha256(v['definition'].encode()).hexdigest() != v.get('sha256'):
                 bad.append(f'measures.json: {m["id"]} version {v["version"]} definition does not match its sha256 (add a new version; never edit one)')
     return bad
@@ -719,9 +722,65 @@ def layer3_extra(entry):
         out += ('<h3 id="measures-used">Measures used</h3><p>Shared definitions, listed with every study that uses them on our '
                 '<a href="/methods/measures/">measures page</a>.</p><ul>'
                 + ''.join(f'<li><a href="/methods/measures/#{e(m["id"])}">{e(m["name"])}</a> <span class="muted">(version {e(m["versions"][-1]["version"])})</span></li>' for m in ms) + '</ul>')
+    out += revision_log(entry)
     out += ('<h3 id="archives">Independent copies</h3><p>At publication, the page, its data and its code are saved to independent public archives, '
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
     return out
+
+def findings_block(entry):
+    """Layer 2: each main conclusion with its stable id (#finding-<id>), its evidence type and its current status."""
+    e = html.escape; kinds = S.get('finding_kinds') or {}; sts = S.get('finding_statuses') or {}
+    fs = REUSE.finding_statuses(ROOT, REG, entry['slug'])
+    if not fs: return ''
+    rows = []
+    for f in fs:
+        by = (' (' + ', '.join(f'{e(sts.get(x["status"], x["status"]).lower())} by <a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in f['by']) + ')') if f['by'] else ''
+        rows.append(f'<tr id="finding-{e(f["id"])}"><td><a href="#finding-{e(f["id"])}">{e(f["id"])}</a></td><td>{e(f["text"])}</td>'
+                    f'<td>{e(kinds.get(f.get("kind"), ""))}</td><td>{e(sts.get(f["status"], f["status"]))}{by}</td></tr>')
+    return ('<h3 id="findings">Findings and their status</h3><p>Each main conclusion has a permanent id, so it can be cited and tracked. '
+            'The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules '
+            'set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the '
+            'pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.</p>'
+            '<div class="tblwrap"><table><thead><tr><th>Id</th><th>Finding</th><th>Type</th><th>Status</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+
+def add_findings(entry, dest):
+    """Inserts the findings table in layer 2, right after "What the research outcome means"."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read(); block = findings_block(entry)
+    o = doc.find('id="outcome"')
+    if not block or o < 0: return
+    i = doc.find('<h3', o + 10)
+    if i < 0: return
+    open(f, 'w', encoding='utf-8').write(doc[:i] + block + doc[i:])
+
+def revision_log(entry):
+    e = html.escape; log = study_json(entry['slug']).get('changelog') or []
+    if not log: return ''
+    rows = ''.join(f'<tr><td>{long_date(c["date"])}</td><td>{e(str(c.get("version", "")))}</td><td>{e((c.get("type") or "revision").capitalize())}</td>'
+                   f'<td>{e(c["text"])}' + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '') + '</td>'
+                   f'<td>{"Yes" if c.get("affects_conclusion") else "No"}' + (f'. {e(c["affects"])}' if c.get('affects') else '') + '</td></tr>' for c in log)
+    return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
+            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>'
+            '<div class="tblwrap"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+def corrections_body():
+    """/corrections/: every correction and revision to published work, newest first."""
+    e = html.escape; items = []
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        for c in study_json(s['slug']).get('changelog') or []:
+            items.append((c['date'], f'<li><b>{long_date(c["date"])}</b> · {e((c.get("type") or "revision").capitalize())} · <a href="/research/{s["slug"]}/#revisions">{e(s["title"])}</a>'
+                         f'{" (version " + e(str(c["version"])) + ")" if c.get("version") else ""}: {e(c["text"])}'
+                         + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '')
+                         + f' <b>Affects the conclusion: {"yes" if c.get("affects_conclusion") else "no"}.</b>' + (f' {e(c["affects"])}' if c.get('affects') else '') + '</li>'))
+    for c in REG.get('corrections') or []:
+        items.append((c.get('date', ''), f'<li><b>{e(c.get("date", ""))}</b> · Correction: {e(c["text"])}</li>'))
+    items.sort(key=lambda t: t[0], reverse=True)
+    body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research after publication: what changed, when, why, '
+            'and whether it affects a conclusion. Earlier versions stay available, and a correction never silently replaces a published number.</p>')
+    return body + ('<ul class="corrections">' + ''.join(h for _, h in items) + '</ul>' if items else '<p>None yet.</p>')
 
 def add_layer3_extra(entry, dest):
     """Appends measures used and independent copies at the end of layer 3 (<details class="layer" id="materials">)."""
@@ -867,7 +926,7 @@ def register_body():
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="methods-notes">Methods notes</h2>'
                '<p>How we work. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
-    out.append('<h2 id="corrections">Corrections and revisions</h2>')
+    out.append('<h2 id="corrections">Corrections and revisions</h2><p>All of them, with reasons, are on the <a href="/corrections/">corrections page</a>.</p>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
     else:
@@ -1044,6 +1103,8 @@ def build():
     for s in REG['studies']:
         if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
             pages += materials_pages(s)
+    pages.append(({'title': 'Corrections and revisions', 'path': '/corrections/', 'nav': 'research',
+                   'description': 'Every correction and revision to The Economic Node\'s published research: what changed, when, why and whether it affects a conclusion.'}, corrections_body()))
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'description': 'The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.'}, measures_body()))
@@ -1054,6 +1115,7 @@ def build():
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])
             add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])
+            add_findings(s, os.path.join(DIST, 'research', s['slug']))
             add_layer3_extra(s, os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
