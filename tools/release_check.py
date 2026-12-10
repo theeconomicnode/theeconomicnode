@@ -24,6 +24,8 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      or a page that still says something is unread or still to read, blocks publication.
  14. Reading structure: the technical summary and layers 2 and 3 sit in disclosures closed by default, and the page has
      the <!-- where-next --> marker after layer 1 (tools/STUDY-PACKAGE.md, "Reading structure").
+ 15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
+     it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
 import datetime as dt, hashlib, json, os, re, sys
@@ -139,6 +141,12 @@ def main(d):
                             (kc.get('caption'), 'no caption (the principal finding, a sentence from the page)'),
                             (40 <= len(kc.get('alt') or '') <= 1000, 'alt text must be 40 to 1,000 characters')] if not ok]
     out('FAIL' if kerr else 'PASS', 'key chart' + (': ' + '; '.join(kerr) if kerr else f': outputs/{kf}'))
+    import corpus
+    ipage = open(os.path.join(d, 'index.html'), encoding='utf-8').read() if os.path.isfile(os.path.join(d, 'index.html')) else ''
+    eerr = [f'{c["file"]}: no "figure" (the id of its <figure> on the page)' if not c.get('figure') else
+            f'{c["file"]}: no <figure id="{c["figure"]}"> on the page' for c in corpus.embed_charts(meta)
+            if not c.get('figure') or not re.search(r'<figure\b[^>]*\bid="' + re.escape(c['figure']) + '"', ipage)]
+    out('FAIL' if eerr else 'PASS', 'embed links' + (': ' + '; '.join(eerr) if eerr else ': every reusable chart gets "Embed this chart" under it'))
     if meta.get('freshness'):
         sp = os.path.join(d, 'data', 'latest', 'status.json')
         if not os.path.isfile(sp):
