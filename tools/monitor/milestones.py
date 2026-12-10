@@ -9,13 +9,18 @@ open or closed, means it was already raised). The issue is the task for the next
 
 Milestones:
   reading-paths   8 published studies or research notes (the same gate as directory submissions, submit.py): build
-                  reader "reading paths" that group related studies by the reader's question, shown on study pages and
-                  the research register (founder decision, December 10, 2026). The cross-linking rule (study.json
-                  related) is the groundwork.
+                  reader "reading paths", an organisation of all published work by the reader's question, shown on study
+                  pages and the research register (founder decision, December 10, 2026; never framed as "what we know").
+                  The cross-linking rule (study.json related) is the groundwork.
   podcast-outreach  8 published studies or research notes, then again every 182 days (founder decision, December 10,
                   2026): prepare one podcast outreach campaign (tools/outreach/podcasts.py, RUNBOOK.md "Podcast
                   outreach") for the founder to approve. A milestone with repeat_days opens a new issue once that many
                   days have passed since the last one was opened.
+  research-challenge 8 published studies or research notes (founder decision, December 10, 2026): publish one open
+                  question on the challenge page for readers to investigate with our public data and code.
+  annual-synthesis  from December 1, 2027, then yearly (founder decision, December 10, 2026; first one due January
+                  2028): draft the annual synthesis of the year's published studies. A milestone with not_before waits
+                  for that date as well as its count.
   timely-commentary 8 published studies or research notes (founder decision, December 10, 2026): switch on the weekly
                   watch that drafts short research commentaries when an event or claim makes published findings
                   relevant (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
@@ -28,10 +33,14 @@ MILESTONES = [{
     'label': 'reading-paths', 'min_published': 8,
     'title': 'Build reading paths: 8 studies or research notes are published',
     'body': ('{n} studies and research notes are now published, which reaches the threshold the founder set on December 10, '
-             '2026 for reading paths.\n\nTask: group related published studies by the reader\'s question (for example "Is '
+             '2026 for reading paths.\n\nTask: organise all published work by the reader\'s question (for example "Is '
              'bitcoin used as money?"), using study.json `related` links and the research catalogue '
              '(/research/catalogue.json). Show each path on the study pages it contains and on the research register. '
-             'Paths only link published work and add no claims. The build goes in an ordinary pull request.\n\n'
+             'A path is an organisation of the work, not a statement of what is known: no "what we know" or "established '
+             'findings" language. Each path may note where a finding changed in a later version, where results remain '
+             'uncertain or conflict, and what the chain cannot show, in the studies\' own published words. No list of '
+             'questions under investigation. Paths only link published work and add no claims. The build goes in an '
+             'ordinary pull request.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'podcast-outreach', 'min_published': 8, 'repeat_days': 182,
@@ -50,6 +59,30 @@ MILESTONES = [{
              '4. Open ONE pull request in the research repository with the batch and send the founder its preview. '
              'Nothing is sent until the founder approves; each pitch then goes out singly on its date. If no sending '
              'route is set up yet, propose one in that pull request (it needs the founder\'s decision).\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'research-challenge', 'min_published': 8,
+    'title': 'Launch the public research challenge',
+    'body': ('{n} studies and research notes are published, the threshold the founder set on December 10, 2026 for a public '
+             'research challenge.\n\nTask: propose ONE open question, taken from a published study\'s "what comes next" '
+             '(study.json next_questions, catalogue openQuestions), that readers can investigate with our public data, code '
+             'and methods. Publish it on the existing challenge page (/challenge/), not a new section: the question, the '
+             'study it comes from, the data and code to start from, what a useful answer would show, and how to submit '
+             '(the Challenge issue template). Not a paid competition and not an error bounty. We keep editorial control: '
+             'a contribution enters the research record only through our normal review, credited as its author wishes. '
+             'The question text goes to the founder for approval with the HTML preview of the challenge page.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'annual-synthesis', 'min_published': 1, 'not_before': '2027-12-01', 'repeat_days': 365,
+    'title': 'Prepare the annual synthesis (due in January)',
+    'body': ('The annual synthesis is due next month (founder decision, December 10, 2026: the first in January 2028, after '
+             'a year of archive and data; RUNBOOK.md, "Annual synthesis"). {n} studies and research notes are published.\n\n'
+             'Task: draft one publication that brings together what the year\'s published studies found about Bitcoin as an '
+             'economic system (denomination, transaction behaviour, saving and holding, block space, changes over time), '
+             'in their own published words and versions; clearly separate any outside evidence; give each finding its '
+             '"what this does not show"; and end with the questions that remain and what the chain cannot observe. No new '
+             'empirical claims and no "state of knowledge" overclaiming. It is a publication: HTML preview to the founder, '
+             'merged only after "approve". It counts toward the weekly publication slots.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'timely-commentary', 'min_published': 8,
@@ -95,7 +128,11 @@ def run(n, env=os.environ, call=gh, dry=False, now=None):
     """Returns the list of (label, action) taken."""
     repo, token = env.get('GITHUB_REPOSITORY', 'theeconomicnode/theeconomicnode'), env.get('GITHUB_TOKEN', '')
     out = []
+    today = (now or dt.datetime.now(dt.timezone.utc)).date()
     for m in MILESTONES:
+        if m.get('not_before') and today < dt.date.fromisoformat(m['not_before']):
+            out.append((m['label'], f'not yet: due from {m["not_before"]}'))
+            continue
         if n < m['min_published']:
             out.append((m['label'], f'not yet: {n} of {m["min_published"]} published'))
             continue
