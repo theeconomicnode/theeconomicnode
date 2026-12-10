@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
+ "post_sha256": "02367d0ce5d316577997961714b02906a30b495bb947f5812270d6354a9461fe",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "01442e82ec2dc1ac39fdc711e8aaaba6daa9e9ee1aa294d856bc5a7e4441faa9",
+ "source_sent": true,
+ "cost_usd": 0.038,
+ "verdict": "Revise before publishing. The discovery figures match the study, but the dollar comparison needs its measurement caveats, the cards need the sample scope and partial-year label, and X needs the study link.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Among small bitcoin outputs (under $100, simple transactions)” gives the upper cutoff but omits the 1,000-sat eligibility floor. The reported share is not a share of all outputs under $100.",
+   "fix": "Specify “outputs of 1,000 sats or more (not OP_RETURN, not coinbase)” worth under $100 in simple transactions."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "“The dollar share moved between 1.7% and 5.1% a year” gives the approved range but leaves out that it is net of chance and that the annual comparison starts in 2014. The dollar measure also misses some dollar-round amounts on volatile days.",
+   "fix": "Use “The share round in dollars, net of chance, moved between 1.7% and 5.1% a year since 2014.” If keeping the dollar comparison, add “Daily closing prices miss some dollar-round amounts on volatile days.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "“Round-bitcoin amounts are fading” follows evidence about two period averages but reads as a broader, continuing trend. The observation is about eligible small on-chain outputs, including change, not about payments or how people choose amounts. The sentence is also missing from the claim table.",
+   "fix": "Delete “Round-bitcoin amounts are fading” and let the two period averages state the observation. If retaining an interpretation, use “this one measure shows no sign of round-bitcoin amounts spreading among small on-chain outputs” and cite “What it means” in the claim table."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X parts 1–2",
+   "problem": "Flag for human approval: the post puts the dollar range next to the 1,000-sat decline but omits that bitcoin still leads at 1,000 sats. Then “the bitcoin test is a fixed sat step” leaves it unclear that the page’s discussion of the mechanical effect describes the 10,000-sat test. The threshold changes the interpretation of the comparison.",
+   "fix": "If keeping the dollar comparison, add “At 1,000 sats, bitcoin rounding still leads; the dollar lead holds only at 10,000 sats.” In part 2, use “The bitcoin test is a fixed step of 10,000 sats” and “The fixed-step effect remains untested.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 image alt",
+   "problem": "The card description gives the source, figures and periods, but “the share round to 1,000 sats” does not identify the measured population, and “2022–26” does not say 2026 is partial.",
+   "fix": "Add “Small outputs (under $100) in simple transactions” and label the later period “2022–26 (2026 partial).”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 9,
+   "where": "X part 2",
+   "problem": "The thread ends after “no result here shows that anything is priced in dollars or in bitcoin” without linking to the original study.",
+   "fix": "End with https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X parts 1–2",
+   "problem": "All three platforms repeat the same “21.5% → 6.7%” opening, evidence and caveat verbatim.",
+   "fix": "Keep the discovery comparison on one platform and use distinct evidence from “In 30 seconds” on the others, such as the 2025 comparison at both sat thresholds or the large-output comparison with its caveat."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered Bluesky and Nostr cards retain the source, units, periods and caption described in the alt text; only the alt text was supplied."
+ ],
+ "responses": {}
+}

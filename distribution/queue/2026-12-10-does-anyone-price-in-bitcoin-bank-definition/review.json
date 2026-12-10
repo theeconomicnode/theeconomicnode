@@ -1,0 +1,89 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-definition",
+ "post_sha256": "db0ab98f8dc970d56b6ddfbb32576b0ade3e0e01361128a22b0d6c7a8adaaefb",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "01442e82ec2dc1ac39fdc711e8aaaba6daa9e9ee1aa294d856bc5a7e4441faa9",
+ "source_sent": true,
+ "cost_usd": 0.0418,
+ "verdict": "Revise before publication. The three percentages match the study, but the posts omit qualifications needed to interpret the comparison, X lacks the study link, and the chart source is not identified in the supplied copy.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; claim table, first claim",
+   "problem": "“Small outputs, 2025” leaves out the under-$100 cutoff and the restriction to simple transactions. The Bluesky and Nostr alt text gives that scope, but the posts themselves do not.",
+   "fix": "Replace “Small outputs, 2025” with “Small outputs (under $100) in simple transactions, 2025” in the posts and claim table."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; claim table, first claim",
+   "problem": "“3.9% round in dollars” reads like a raw observed share. The dollar estimate subtracts the share expected by chance; the sat figures are shares of exact multiples. The Bluesky and Nostr alt text already preserves this distinction.",
+   "fix": "Use “3.9% round in dollars (net of chance)” and label the sat figures “multiples of 10,000 sats” and “multiples of 1,000 sats.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Which ‘wins’” and “the answer flips” give the rounding comparison without its interpretive limit. The result describes amounts written on-chain, not prices or the currency people had in mind.",
+   "fix": "After the comparison and before the study link, add: “These numbers describe how amounts are written, not what anything is priced in.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Small outputs” does not carry through the study’s warning that outputs are not payments. The count includes change, which can shift either share, and does not see Lightning or custodial payments one by one.",
+   "fix": "Add “Outputs, not payments: change outputs are included and cannot be separated” and “These are small on-chain outputs only.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; claim table, second claim",
+   "problem": "“Move the line and the answer flips” leaves out that both bitcoin thresholds were fixed before the test and that 10,000 sats was the headline measure. X says both are reported, but not that this was decided in advance.",
+   "fix": "Use the FAQ wording in the posts and as support in the claim table: “We fixed in advance that the headline uses 10,000 sats and that the 1,000-sat result is shown beside it.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "Flag for human approval: “which ‘wins’” compares measures that can change for different mechanical reasons. Daily closes can miss dollar rounding on volatile days, and the fixed sat step grew stricter for small outputs as the price rose. The effect of the fixed step remains untested.",
+   "fix": "Qualify the comparison with the study’s limitations: “Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.” “The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 image alt and accompanying copy",
+   "problem": "The alt text beginning “Bar chart of outputs under $100” gives the year, units and values, but neither it nor the accompanying copy identifies the chart’s data source. A study link is present, but no chart caption with source credit is supplied.",
+   "fix": "Keep the 2025 scope, percentage units and sat multiples. In the caption, credit “Data from our own full node” and “Bitview daily bitcoin price in US dollars (close),” and state: “At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does.”"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 9,
+   "where": "X part 1",
+   "problem": "The post ends with “rather than pick the one that flatters an answer” and provides no link to the original study.",
+   "fix": "End with https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
+  },
+  {
+   "id": "F9",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "Bluesky and Nostr repeat the same copy verbatim, and X reprises the same lead, figures and conclusion with different line breaks and one added sentence.",
+   "fix": "Give one version a different published lead, such as “Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered Bluesky and Nostr charts were not supplied. The alt text can be checked against the source, but the plotted bars, on-image labels, date range, caption and source credit cannot."
+ ],
+ "responses": {}
+}
