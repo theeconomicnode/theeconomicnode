@@ -224,6 +224,29 @@ class Layer1Wording(unittest.TestCase):
                      'the confirmatory scan re-read'):
             self.assertTrue(self.f(f'<main><p>{text}</p></main>'), text)
 
+
+class MentionLinks(unittest.TestCase):
+    """release_check 16: named sources are linked wherever mentioned."""
+    META = {'mentions': [{'name': 'B', 'text': ['Vijay Boyapati', 'Boyapati'], 'url': 'https://example.org/b'}],
+            'references': [{'citation': 'B (2018)', 'url': 'https://example.org/b'}]}
+
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.mention_errors
+
+    def test_linked_everywhere_passes(self):
+        page = '<main><p>An essay by <a href="https://example.org/b">Vijay Boyapati</a> argues.</p><li>See <a href="https://example.org/b">Boyapati</a>.</li></main>'
+        self.assertEqual(self.f(self.META, page), [])
+
+    def test_unlinked_mention_fails(self):
+        page = '<main><p>An essay by <a href="https://example.org/b">Vijay Boyapati</a>.</p><p>Boyapati again, unlinked.</p></main>'
+        self.assertTrue(self.f(self.META, page))
+
+    def test_missing_list_or_reference_url_fails(self):
+        self.assertTrue(self.f({}, '<main></main>'))
+        self.assertTrue(self.f({**self.META, 'references': [{'citation': 'X'}]}, '<main></main>'))
+
 if __name__ == '__main__':
     unittest.main()
 
