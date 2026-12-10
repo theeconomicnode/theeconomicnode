@@ -12,6 +12,7 @@ How to run, publish, correct and hand over the site and its research. Written so
 | Governing documents | Claude Doc "The Economic Node"; mirrored monthly to the repository as markdown | Founder |
 | Full node and scans | Founder's PC; scans run in the non-admin `research` account with a read-only RPC login | Founder |
 | Review API key | Founder's PC only, `~/.config/openai/key` | Founder |
+| Translation review key | GitHub secret `OPENAI_TRANSLATION_KEY`: a separate OpenAI project key with a hard monthly budget, used only by `.github/workflows/translation-review.yml` | Founder |
 | DOIs | Zenodo, linked to the GitHub repository (pending) | Founder |
 
 Institutional assets (brand, domain, code, methods, archive) belong to The Economic Node, not to any personal wallet, node or account. The node's location and machine details are never published.
@@ -31,9 +32,10 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 2. Its package is complete in `studies/<slug>/` (see `tools/STUDY-PACKAGE.md`).
 3. `python3 tools/zenodo_meta.py studies/<slug>` writes its deposit metadata; then `python3 tools/release_check.py studies/<slug>` passes (it includes the byte-for-byte rebuild and the metadata check).
 4. In `studies.json`, set `published: true` and fill version, date, finding type and summary.
-5. `python3 build.py --check` passes.
-6. Claude opens a pull request; the founder approves it. Approval publishes.
-7. Deposit the study package on Zenodo with the metadata in `studies/<slug>/zenodo.json` (the deposit standard; creator "The Economic Node", never a person), add the DOI and concept DOI to `study.json`, regenerate with `tools/zenodo_meta.py` and open a small follow-up pull request. The repository-level `.zenodo.json` covers archives of the whole repository, not individual studies. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
+5. Spanish and Portuguese translations are prepared and checked (`translations/README.md`); the *Translation review* workflow reviews them on the pull request, and `python3 tools/translate/translate.py check --strict` passes once every finding is answered. A translation that is not ready is simply left out; the study can still publish in English.
+6. `python3 build.py --check` passes.
+7. Claude opens a pull request; the founder approves it. Approval publishes the study and its translations.
+8. Deposit the study package on Zenodo with the metadata in `studies/<slug>/zenodo.json` (the deposit standard; creator "The Economic Node", never a person), add the DOI and concept DOI to `study.json`, regenerate with `tools/zenodo_meta.py` and open a small follow-up pull request. The repository-level `.zenodo.json` covers archives of the whole repository, not individual studies. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
 
 ## Protocol ledger
 
