@@ -58,6 +58,7 @@ def publications(root=None):
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
                     'file': os.path.join('studies', s['slug']), 'question': sj.get('question'),
                     'short_answer': sj.get('short_answer') or s.get('summary'), 'finding_type': sj.get('finding_type'),
+                    'finding': sj.get('finding_sentence'), 'why': sj.get('why_it_matters'),
                     'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
                     'chart': ({'url': f'{url}outputs/{kc["file"]}', 'alt': kc.get('alt', ''), 'caption': kc.get('caption', '')}
                               if kc.get('file') else None)})
@@ -89,27 +90,32 @@ def compose(items, today):
         subject = f'The Economic Node this week: {len(items)} new publications'
     lead = "This week's new publication" if len(items) == 1 else "This week's new publications"
     L = [f'{lead} from The Economic Node. Each item links to the full page.', '']
+    byline = 'By The Economic Node.'
     for it in items:
         L += ['---', '', f'## [{it["title"]}]({it["url"]})', '']
         ver = f', version {it["version"]}' if it.get('version') else ''
-        L += [f'*{LABEL.get(it["kind"], it["kind"])}{ver}, {long_date(it["date"])}*', '']
+        L += [f'*{LABEL.get(it["kind"], it["kind"])}{ver}, {long_date(it["date"])}. {byline}*', '']
         if it['kind'] == 'methods-note':
             L += [it['description'], '', 'A methodological explanation, not an empirical finding.', '']
         else:
             if it['kind'] == 'research-note':
                 L += ['A preliminary research note: narrower and less tested than a study.', '']
+            # Founder decision, December 10, 2026: each new study carries the central finding, one chart, why it matters
+            # and what it doesn't show, inside the weekly digest (no separate email, no new schedule).
             if it.get('question'):
                 L += [f'**Question.** {it["question"]}', '']
-            if it.get('short_answer'):
-                L += [f'**Short answer.** {it["short_answer"]}', '']
-            if it.get('finding_type'):
-                L += [f'**Result.** {RESULT.get(it["finding_type"], it["finding_type"])}.', '']
-            if it.get('limitation'):
-                L += [f'**What this evidence cannot tell us.** {it["limitation"]}', '']
+            if it.get('finding') or it.get('short_answer'):
+                L += [f'**The finding.** {it.get("finding") or it["short_answer"]}', '']
             if it.get('chart'):
                 L += [f'![{it["chart"]["alt"]}]({it["chart"]["url"]})', '']
                 if it['chart'].get('caption'):
                     L += [f'*{it["chart"]["caption"]}*', '']
+            if it.get('why'):
+                L += [f'**Why it matters.** {it["why"]}', '']
+            if it.get('finding_type'):
+                L += [f'**Result.** {RESULT.get(it["finding_type"], it["finding_type"])}.', '']
+            if it.get('limitation'):
+                L += [f'**What this does not show.** {it["limitation"]}', '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
     L += ['---', '', f'Everything we publish is listed in the research register: {SITE}/research/. '
           'Text and charts CC BY 4.0. Research, not financial advice.', '',

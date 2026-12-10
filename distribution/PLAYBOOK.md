@@ -81,6 +81,8 @@ Plain, precise, calm. Write like a careful researcher explaining a result to a s
 - British spelling, as on the site (behaviour, organisation, licence).
 - Name what we don't know as readily as what we do.
 - Same message on every platform; only the length and link handling change.
+- One byline everywhere: "The Economic Node". Never a personal name, never "the founder" (founder decision, December 10, 2026).
+- An editorial "we": the research team speaks as "we" ("we counted", "we don't know yet"), never "I". It is recognisably the same calm voice on every page, post, email and video.
 
 ## 7. Formats
 
