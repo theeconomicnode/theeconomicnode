@@ -464,6 +464,10 @@ def add_data_through(dest):
             doc = doc.replace(anchor, box + ('' if anchor.startswith('<!--') else anchor), 1); break
     open(page_f, 'w', encoding='utf-8').write(doc)
 
+def add_press(entry, dest):
+    """The study's reuse package, /research/<slug>/press.md (tools/corpus.py press())."""
+    open(os.path.join(dest, 'press.md'), 'w', encoding='utf-8').write(CORPUS.press(ROOT, S, REG, entry))
+
 def add_embeds(entry, dest):
     """'Embed this chart' boxes for the study's key chart (tools/corpus.py), placed at the end of the article."""
     block = CORPUS.embeds(ROOT, S, entry, dest)
@@ -608,6 +612,7 @@ def build():
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
+            add_press(s, os.path.join(DIST, 'research', s['slug']))
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
@@ -667,7 +672,8 @@ def build():
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies and research notes']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
              f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/. '
-             f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md.' for s in pub] or ['- None published yet.']
+             f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
+             f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
     llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '

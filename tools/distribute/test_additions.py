@@ -130,6 +130,46 @@ class FormatTests(unittest.TestCase):
                 package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
 
 
+class CaveatTests(unittest.TestCase):
+    DNS = 'It does not show why payers chose dollars.'
+
+    def test_does_not_show_travels_with_every_piece(self):
+        import package
+        page = FormatTests.PAGE + f'<p>{self.DNS}</p>'
+        with tempfile.TemporaryDirectory() as root:
+            sd = study_root(root, extra={**FormatTests.ED, 'does_not_show': self.DNS}, page=page)
+            with mock.patch.object(q, 'ROOT', root):
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                posts, errs = q.load_all(os.path.join(root, 'queue'))
+                self.assertEqual(errs, [])
+                for p in posts:
+                    if p.labels['angle'] != 'next-question':        # that format carries the finding, not the caveat
+                        self.assertIn(self.DNS, ' '.join(x['text'] for x in p.parts('bluesky')), p.id)
+                    self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
+                thread = next(p for p in posts if p.labels['angle'] == 'finding')
+                raw = open(os.path.join(thread.dir, 'post.toml'), encoding='utf-8').read()
+                self.assertIn('What it does not show: ' + self.DNS, raw)        # Nostr article summary
+            sd2 = study_root(root, slug='t', extra={'does_not_show': 'Not on the page.'}, page='<p>Other text.</p>')
+            with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
+                package.main([sd2, '--queue', os.path.join(root, 'queue2'), '--no-video', '--no-media'])
+
+    def test_press_package(self):
+        sys.path.insert(0, os.path.join(HERE, '..'))
+        import corpus
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, extra={'finding_sentence': 'Daily outputs did not rise.', 'does_not_show': self.DNS,
+                                    'key_chart': {'file': 'k.png', 'caption': 'Outputs per day.', 'alt': 'A flat line.'}})
+            reg = json.load(open(os.path.join(root, 'studies.json')))
+            site = {'base_url': 'https://theeconomicnode.com', 'name': 'The Economic Node'}
+            md = corpus.press(root, site, reg, reg['studies'][0])
+            for want in ('## The finding', 'Daily outputs did not rise.', '## What this does not show', self.DNS,
+                         'https://theeconomicnode.com/research/s/', 'CC BY 4.0', 'Suggested credit: The Economic Node (2027)',
+                         'embed/k.svg'):
+                self.assertIn(want, md)
+            rec = corpus.study_record(root, site, reg, reg['studies'][0])
+            self.assertEqual(rec['doesNotShow'], self.DNS)
+
+
 class ShortsScriptTests(unittest.TestCase):
     def test_two_angles_from_published_text(self):
         import shorts

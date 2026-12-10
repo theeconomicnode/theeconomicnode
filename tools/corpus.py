@@ -50,6 +50,7 @@ def study_record(root, site, reg, s):
         'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
         'claimType': sj.get('claim_type'),
         'measure': {'unit': sj.get('unit'), 'population': sj.get('population'), 'period': sj.get('period')},
+        'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
         'limitations': sj.get('limitations') or [], 'strongestAlternative': sj.get('counterargument'),
         'openQuestions': sj.get('next_questions') or [],
         'protocol': ({'url': url + 'protocol/protocol.md', 'sha256': (sj.get('protocol') or {}).get('sha256'),
@@ -62,6 +63,7 @@ def study_record(root, site, reg, s):
         'charts': [{'url': f'{url}outputs/{c["file"]}', 'caption': c.get('caption'), 'alt': c.get('alt')}
                    for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', [])
                    if c.get('file') != (sj.get('key_chart') or {}).get('file')] if c.get('file')],
+        'reusePackage': url + 'press.md',
         'related': [by_id[str(r)] for r in sj.get('related') or [] if str(r) in by_id],
         'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
         'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
@@ -95,7 +97,9 @@ def json_feed(root, site, reg, notes):
         rec = study_record(root, site, reg, s)
         kind = 'new-version' if str(rec.get('version', '1')).split('.')[0] not in ('', '1') or rec.get('supersedes') else 'new-publication'
         items.append({'id': f'{url}#v{rec.get("version", "")}', 'url': url, 'title': f'{rec["genre"]}: {s["title"]}',
-                      'summary': rec.get('findingSentence') or rec.get('shortAnswer') or '', 'date_published': s['date'] + 'T00:00:00Z',
+                      'summary': ' '.join(x for x in (rec.get('findingSentence') or rec.get('shortAnswer'),
+                                                      'What it does not show: ' + rec['doesNotShow'] if rec.get('doesNotShow') else None) if x),
+                      'date_published': s['date'] + 'T00:00:00Z',
                       'date_modified': rec['dateModified'] + 'T00:00:00Z', 'tags': [rec['genre'], kind],
                       'content_text': '\n\n'.join(x for x in (rec.get('question'), rec.get('shortAnswer'),
                                                               'What this evidence cannot tell us: ' + '; '.join(rec.get('limitations', []))
@@ -128,6 +132,46 @@ def json_feed(root, site, reg, notes):
     return {'version': 'https://jsonfeed.org/version/1.1', 'title': site['name'], 'home_page_url': b + '/',
             'feed_url': b + '/feed.json', 'description': site['tagline'] + '. New studies, datasets, new versions, corrections and methods notes.',
             'language': 'en', 'authors': [{'name': site['name'], 'url': b + '/'}], 'items': items}
+
+
+def press(root, site, reg, entry):
+    """The reuse package for one study, served at /research/<slug>/press.md: the finding, the key chart, what it means,
+    the one-line "what this does not show", the study and its data, and how to credit it. Every sentence comes from
+    study.json, so it says only what the published page says. For journalists, newsletter writers, educators and
+    researchers; no claims of its own."""
+    rec = study_record(root, site, reg, entry)
+    url = rec['url']
+    chart = (rec.get('charts') or [None])[0]
+    L = [f'# {entry["title"]}: reuse package', '',
+         f'{rec["genre"]} by {site["name"]}, version {rec.get("version", "")}, published {rec["datePublished"]}.', '']
+    if rec.get('findingSentence') or rec.get('shortAnswer'):
+        L += ['## The finding', '', rec.get('findingSentence') or rec['shortAnswer'], '']
+    if chart:
+        stem = os.path.splitext(os.path.basename(chart['url']))[0]
+        L += ['## The chart', '', f'![{chart.get("alt") or ""}]({chart["url"]})', '']
+        if chart.get('caption') and chart['caption'] != (rec.get('findingSentence') or rec.get('shortAnswer')):
+            L += [chart['caption'], '']
+        L += [f'Embeddable version with credit and source: {url}embed/{stem}.svg (snippet: {url}embed/{stem}-embed.txt)', '']
+    if rec.get('question') and rec.get('shortAnswer'):
+        L += ['## What it means', '', f'The question: {rec["question"]}', '']
+        if rec['shortAnswer'] != rec.get('findingSentence'):
+            L += [rec['shortAnswer'], '']
+    if rec.get('doesNotShow'):
+        L += ['## What this does not show', '', rec['doesNotShow'], '']
+    m = rec.get('measure') or {}
+    if any(m.values()):
+        L += ['## What was measured', '', '; '.join(f'{k}: {v}' for k, v in m.items() if v) + '.', '']
+    L += ['## The study and its data', '', f'- Full study, with methods and every limitation: {url}']
+    L += [f'- Data (CC0 1.0): {d["contentUrl"]}' for d in rec.get('dataset', [])]
+    if rec.get('code'):
+        L.append(f'- Code: {rec["code"]}')
+    if rec.get('protocol'):
+        L.append(f'- Protocol, timestamped before the test: {rec["protocol"]["url"]}')
+    L += ['', '## Reuse and credit', '',
+          'Text and charts: CC BY 4.0. Data: CC0 1.0. Code: MIT. Quote, republish, teach or adapt freely with credit.',
+          '', f'Suggested credit: {rec["citation"]}', '',
+          'Please keep the "what this does not show" line with the finding, and link the full study.', '']
+    return '\n'.join(L)
 
 
 def embeds(root, site, entry, dest):
@@ -171,7 +215,8 @@ def embeds(root, site, entry, dest):
         open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
         blocks.append(f'<details class="embed" data-audio="skip"><summary>Embed this chart</summary><p>Free to reuse under CC BY 4.0; '
                       f'the credit is drawn into the image. <a href="{url}embed/{stem}.svg">SVG</a>'
-                      + (f' · <a href="{png}">PNG</a>' if png else '') + f' · <a href="{url}#data">data</a> · <a href="{url}embed/{stem}-embed.txt">HTML snippet</a></p>'
+                      + (f' · <a href="{png}">PNG</a>' if png else '') + f' · <a href="{url}#data">data</a> · <a href="{url}embed/{stem}-embed.txt">HTML snippet</a>'
+                      f' · <a href="{url}press.md">reuse package</a> (the finding, what it does not show, data and credit)</p>'
                       f'<pre><code>{e(snippet)}</code></pre></details>')
     return ('<!--tr-->' + ''.join(blocks) + '<!--/tr-->\n') if blocks else ''
 
