@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Tests for the trust steps: figure rebuild check, protocol ledger, Zenodo metadata. No network.
+
+  python3 -m unittest tools/test_trust.py -v
+"""
+import hashlib, json, os, shutil, sys, tempfile, textwrap, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ledger_check, rebuild_check, zenodo_meta
+
+REBUILD = textwrap.dedent('''
+    import csv, os, sys
+    out = sys.argv[1]
+    rows = list(csv.reader(open(os.path.join("data", "daily.csv"))))
+    total = sum(int(r[1]) for r in rows[1:])
+    open(os.path.join(out, "total.csv"), "w").write(f"metric,value\\noutputs,{total}\\n")
+    os.makedirs(os.path.join(out, "charts"), exist_ok=True)
+    open(os.path.join(out, "charts", "bars.svg"), "w").write(f"<svg><text>{total}</text></svg>\\n")
+''')
+
+
+def make_study(top):
+    d = os.path.join(top, 'studies', 'dummy')
+    for sub in ('data', 'code', 'outputs/charts'):
+        os.makedirs(os.path.join(d, sub))
+    open(os.path.join(d, 'data', 'daily.csv'), 'w').write('day,n\n2026-01-01,3\n2026-01-02,4\n')
+    open(os.path.join(d, 'code', 'rebuild.py'), 'w').write(REBUILD)
+    open(os.path.join(d, 'outputs', 'total.csv'), 'w').write('metric,value\noutputs,7\n')
+    open(os.path.join(d, 'outputs', 'charts', 'bars.svg'), 'w').write('<svg><text>7</text></svg>\n')
+    return d
+
+
+class RebuildCheck(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.d = make_study(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_identical_outputs_pass(self):
+        ok, msg = rebuild_check.rebuild(self.d)
+        self.assertTrue(ok, msg)
+        self.assertIn('2 output file(s)', msg)
+
+    def test_changed_data_fails_with_the_differing_line(self):
+        open(os.path.join(self.d, 'data', 'daily.csv'), 'a').write('2026-01-03,1\n')
+        ok, msg = rebuild_check.rebuild(self.d)
+        self.assertFalse(ok)
+        self.assertIn('differs: total.csv', msg)
+        self.assertIn('+outputs,8', msg)
+
+    def test_hand_edited_chart_fails(self):
+        open(os.path.join(self.d, 'outputs', 'charts', 'bars.svg'), 'w').write('<svg><text>9</text></svg>\n')
+        ok, msg = rebuild_check.rebuild(self.d)
+        self.assertFalse(ok)
+        self.assertIn('charts/bars.svg', msg)
+
+    def test_missing_and_extra_files_fail(self):
+        open(os.path.join(self.d, 'outputs', 'old.csv'), 'w').write('x\n')
+        os.remove(os.path.join(self.d, 'outputs', 'total.csv'))
+        ok, msg = rebuild_check.rebuild(self.d)
+        self.assertFalse(ok)
+        self.assertIn('missing from the rebuild: old.csv', msg)
+        self.assertIn('not in outputs/: total.csv', msg)
+
+    def test_failing_script_fails(self):
+        open(os.path.join(self.d, 'code', 'rebuild.py'), 'w').write('raise SystemExit("boom")\n')
+        ok, msg = rebuild_check.rebuild(self.d)
+        self.assertFalse(ok)
+        self.assertIn('boom', msg)
+
+
+def make_proof(path, content=b'frozen protocol', height=900000, attested=True):
+    from opentimestamps.core.notary import BitcoinBlockHeaderAttestation, PendingAttestation
+    from opentimestamps.core.op import OpAppend, OpSHA256
+    from opentimestamps.core.serialize import StreamSerializationContext
+    from opentimestamps.core.timestamp import DetachedTimestampFile, Timestamp
+    digest = hashlib.sha256(content).digest()
+    ts = Timestamp(digest)
+    leaf = ts.ops.add(OpAppend(b'\x07' * 16)).ops.add(OpSHA256())
+    if attested:
+        leaf.attestations.add(BitcoinBlockHeaderAttestation(height))
+    else:
+        leaf.attestations.add(PendingAttestation('https://alice.btc.calendar.opentimestamps.org'))
+    with open(path, 'wb') as f:
+        DetachedTimestampFile(OpSHA256(), ts).serialize(StreamSerializationContext(f))
+    return digest.hex(), leaf.msg[::-1].hex()
+
+
+class Ledger(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.old = ledger_check.LEDGER_DIR, ledger_check.LEDGER
+        ledger_check.LEDGER_DIR = os.path.join(self.tmp, 'protocol-ledger')
+        ledger_check.LEDGER = os.path.join(ledger_check.LEDGER_DIR, 'ledger.csv')
+        os.makedirs(os.path.join(ledger_check.LEDGER_DIR, 'proofs'))
+        open(ledger_check.LEDGER, 'w').write(','.join(ledger_check.COLS) + '\n')
+        self.sha, self.root = make_proof(os.path.join(self.tmp, 'p.ots'))
+
+    def tearDown(self):
+        ledger_check.LEDGER_DIR, ledger_check.LEDGER = self.old
+        shutil.rmtree(self.tmp)
+
+    def explorer(self, root, ts=1765290000, other=None):
+        def get(url):
+            if '/block-height/' in url: return 'blockhash'
+            if other and other in url: return json.dumps({'merkle_root': '00' * 32, 'timestamp': ts})
+            return json.dumps({'merkle_root': root, 'timestamp': ts})
+        return get
+
+    def add(self):
+        ledger_check.add(os.path.join(self.tmp, 'p.ots'), '2026-12-09T14:27Z')
+
+    def test_add_then_online_check_gives_block_time_then_passes(self):
+        self.add()
+        bad = ledger_check.check(online=True, get=self.explorer(self.root))
+        self.assertEqual(len(bad), 1)
+        self.assertIn('block_time_utc should be 2025-12-09T14:20Z', bad[0])
+        text = open(ledger_check.LEDGER).read().rstrip('\n') + '2025-12-09T14:20Z\n'
+        open(ledger_check.LEDGER, 'w').write(text)
+        self.assertEqual(ledger_check.check(online=True, get=self.explorer(self.root)), [])
+        self.assertEqual(ledger_check.check(), [])
+
+    def test_wrong_block_fails(self):
+        self.add()
+        bad = ledger_check.check(online=True, get=self.explorer('ab' * 32))
+        self.assertTrue(any('does NOT match block 900000' in b for b in bad), bad)
+
+    def test_explorers_disagreeing_fails(self):
+        self.add()
+        bad = ledger_check.check(online=True, get=self.explorer(self.root, other='blockstream'))
+        self.assertTrue(any('explorers disagree' in b for b in bad), bad)
+
+    def test_pending_proof_is_refused(self):
+        make_proof(os.path.join(self.tmp, 'pending.ots'), b'other', attested=False)
+        with self.assertRaises(SystemExit) as e:
+            ledger_check.add(os.path.join(self.tmp, 'pending.ots'), '2026-12-09T14:27Z')
+        self.assertIn('no Bitcoin attestation', str(e.exception))
+
+    def test_proof_for_another_file_fails(self):
+        self.add()
+        make_proof(os.path.join(ledger_check.LEDGER_DIR, 'proofs', f'{self.sha}.ots'), b'something else')
+        bad = ledger_check.check()
+        self.assertTrue(any('different file' in b for b in bad), bad)
+
+    def test_row_with_title_like_extra_column_fails(self):
+        open(ledger_check.LEDGER, 'a').write(f'{self.sha},2026-12-09T14:27Z,proofs/{self.sha}.ots,900000,,Study 1\n')
+        self.assertTrue(any('columns' in b for b in ledger_check.check()))
+
+
+STUDY = {
+    'id': '1', 'slug': 'does-anyone-price-in-bitcoin', 'title': 'Does anyone price in bitcoin?', 'version': '1.0',
+    'date': '2027-01-15', 'question': 'Do on-chain amounts look chosen in dollars or in bitcoin?',
+    'short_answer': 'Mostly dollars for small amounts.', 'territory': 'Human economic behaviour', 'claim_type': 'descriptive',
+    'limitations': ['Outputs are not payments.'], 'concept_doi': '10.5281/zenodo.100', 'doi': '10.5281/zenodo.101',
+    'references': [{'citation': 'BitMEX Research (2020). Output precision', 'url': 'https://example.org/a'},
+                   {'citation': 'Baquero and Menezes (2026)', 'arxiv': '2605.21316'},
+                   {'citation': 'Kristoufek (2021)', 'doi': '10.1000/xyz'}],
+    'sources': [{'name': 'Kraken OHLC', 'url': 'https://example.org/ohlc'}],
+    'provenance': {'repo_commit': 'abc1234'},
+}
+
+
+class Zenodo(unittest.TestCase):
+    def test_standard_fields(self):
+        m = json.loads(zenodo_meta.zenodo(STUDY))
+        self.assertEqual(m['creators'], [{'name': 'The Economic Node'}])
+        self.assertEqual(m['title'], 'Does anyone price in bitcoin? (v1.0)')
+        self.assertEqual(m['doi'], '10.5281/zenodo.101')
+        rel = {(r['relation'], r['identifier']) for r in m['related_identifiers']}
+        self.assertIn(('isVariantFormOf', 'https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/'), rel)
+        self.assertIn(('isVersionOf', 'https://doi.org/10.5281/zenodo.100'), rel)
+        self.assertIn(('cites', 'https://doi.org/10.1000/xyz'), rel)
+        self.assertIn(('cites', 'arXiv:2605.21316'), rel)
+        self.assertIn(('isDerivedFrom', 'https://example.org/ohlc'), rel)
+        self.assertIn(('isSupplementTo', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
+        self.assertEqual(len(m['references']), 3)
+        self.assertIn('not peer review', m['notes'])
+
+    def test_minimal_study_has_no_empty_identifiers(self):
+        sj = {k: v for k, v in STUDY.items() if k not in ('concept_doi', 'doi', 'references', 'sources', 'provenance')}
+        m = json.loads(zenodo_meta.zenodo(sj))
+        self.assertEqual([r['relation'] for r in m['related_identifiers']], ['isVariantFormOf'])
+        self.assertNotIn('references', m)
+        self.assertNotIn('doi', m)
+
+    def test_check_detects_stale_files(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            json.dump(STUDY, open(os.path.join(tmp, 'study.json'), 'w'))
+            self.assertEqual(len(zenodo_meta.check(tmp)), 2)
+            zenodo_meta.main([tmp])
+            self.assertEqual(zenodo_meta.check(tmp), [])
+            json.dump(dict(STUDY, version='1.1'), open(os.path.join(tmp, 'study.json'), 'w'))
+            self.assertTrue(all('out of date' in b for b in zenodo_meta.check(tmp)))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_citation_cff_is_valid_yaml_shape(self):
+        text = zenodo_meta.cff(STUDY)
+        self.assertIn('cff-version: 1.2.0', text)
+        self.assertIn('doi: "10.5281/zenodo.101"', text)
+        self.assertIn('  - name: "The Economic Node"', text)
+
+
+if __name__ == '__main__':
+    unittest.main()

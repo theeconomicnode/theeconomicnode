@@ -23,5 +23,9 @@ The Economic Node is an independent research project. This repository is its pub
 ## Commands
 - Build and check the site: `python3 build.py --check`
 - Release-check a study: `python3 tools/release_check.py studies/<slug>`
+- Rebuild every study's outputs and compare byte for byte: `python3 tools/rebuild_check.py`
+- Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
+- Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
+- Test these trust tools: `python3 -m unittest tools/test_trust.py`
 - Check queued posts: `python3 tools/distribute/check.py --preview`
 - Deploys run automatically from `main` via `.github/workflows/pages.yml`; approved posts are sent by `.github/workflows/distribution-publish.yml`.
