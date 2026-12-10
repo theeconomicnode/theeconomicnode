@@ -57,6 +57,14 @@ jobs:
           else
             python3 tools/distribute/follows.py --store private/follows
           fi
+      - name: Bridge to the fediverse (Bridgy Fed; follows @ap.brid.gy once, no-op after)
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: if [ "$DRY_RUN" = "true" ]; then python3 tools/distribute/bridgy.py; else python3 tools/distribute/bridgy.py --apply; fi
       - name: Save the log
         if: always() && env.HAS_KEY == 'true'
         run: |

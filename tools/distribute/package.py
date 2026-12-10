@@ -36,13 +36,14 @@ published page) and the chart files in outputs/. Nothing is
 reworded beyond joining published sentences, so every claim's support is the field it was copied from. Then run
 check.py --preview, which applies the playbook's rules, as for any post.
 """
-import argparse, datetime as dt, json, os, re, shutil, subprocess, sys
+import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import postqueue as q  # noqa: E402
 
 SITE = q.SITE
+SITE_HOST = re.sub(r"^https?://", "", SITE).rstrip("/")
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
 
@@ -292,6 +293,24 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     return alt
 
 
+STRIP_H = 64   # the link strip under every chart posted to social media
+
+
+def short_url(study_dir):
+    """theeconomicnode.com/s/<id>: the short address (a redirect page built by build.py short_links()) of the study."""
+    st = json.load(open(os.path.join(study_dir, 'study.json'), encoding='utf-8'))
+    return SITE_HOST + f'/s/{str(st.get("id", "")).lstrip("0") or "0"}'
+
+
+def link_strip(study_dir):
+    """A thin band under the chart: our wordmark and the study's short address, so a screenshot shared anywhere, without
+    its post, still leads back to the study (founder approval, December 10, 2026)."""
+    import card as C
+    return (f'<div style="height:{STRIP_H}px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;'
+            f'padding:0 40px;border-top:1px solid {C.LINE};background:#fff">{C.wordmark(26)}'
+            f'<span style="font:500 24px/1 {C.SANS};color:{C.INK2}">{html.escape(short_url(study_dir))}</span></div>')
+
+
 def postable(study_dir, c, url):
     """Social platforms take PNG or JPEG only. A chart published as SVG is rendered once to studies/<slug>/cards/<name>.png
     (published with the study, so Nostr can link it); returns the chart with 'src' (local file) and 'url' set."""
@@ -306,10 +325,11 @@ def postable(study_dir, c, url):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     svg = open(src, encoding='utf-8').read()
-    doc = ('<!DOCTYPE html><html><head><style>html,body{margin:0;background:#fff}'
-           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + '</body></html>')
+    doc = ('<!DOCTYPE html><html><head><style>' + C.FONT_FACES + 'html,body{margin:0;background:#fff}'
+           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + link_strip(study_dir) + '</body></html>')
     m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
     h = round(1440 * float(m.group(2)) / float(m.group(1))) if m else 800
+    h += STRIP_H
     C.render(doc, (1440, h), os.path.join(out_dir, name))
     return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
 

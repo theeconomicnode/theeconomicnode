@@ -19,6 +19,7 @@ Credentials come only from environment variables, which the GitHub Action fills 
 """
 import asyncio, datetime as dt, hashlib, json, os, re, time
 
+import communities as C
 import postqueue as q
 
 TIMEOUT = 30
@@ -120,10 +121,12 @@ def bluesky(post, parts):
 
     def send(part, prev):
         nonlocal root
-        text = part.get('text', '')
+        text, tag_facets = part.get('text', ''), []
+        if not prev:                  # community feed tag on the first post only (communities.py)
+            text, tag_facets = C.bluesky_tag(post, text)
         rec = {'$type': 'app.bsky.feed.post', 'text': text, 'langs': ['en'],
                'createdAt': dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}
-        if f := facets(text):
+        if f := facets(text) + tag_facets:
             rec['facets'] = f
         images = []
         for img in part.get('images', []):
@@ -341,6 +344,8 @@ def nostr(post, parts):
             tags.append(['imeta', f'url {img["url"]}', f'm {mime}', f'dim {w}x{h}', f'alt {img["alt"]}'])
         if prev:                         # NIP-10 marked threading
             tags += [['e', root, '', 'root'], ['e', prev, '', 'reply'], ['p', pubkey]]
+        else:                            # hashtag topics on the first note (communities.py)
+            tags += C.nostr_topics(post)
         ev = nostr_event(key, pubkey, 1, text, tags)
         relays = nostr_send(ev)
         root = root or ev['id']
