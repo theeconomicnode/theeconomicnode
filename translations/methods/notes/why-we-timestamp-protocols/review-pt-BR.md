@@ -1,31 +1,27 @@
 # Translation review: /pt/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07`; translation sha256 `9810940901dc9c080942b558b213f7dca3ab030fdf77c2ecd815da2f0ab8591e`; 4993 tokens in, 4418 out; about $0.05.
+Outside AI review, not peer review. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07`; translation sha256 `5c85c8cfcf1375de7fbef059cf10f41c6fcf3b3c5ac5b0b557d2129ccb1068f8`; 5004 tokens in, 4104 out; about $0.05.
 
 ## Verdict
 
-Somente após as correções abaixo. A formulação sobre a verificação do carimbo de tempo deve preservar o próprio bloco como limite da prova, sem introduzir um momento de registro distinto.
+Sim, mas somente após as correções abaixo. Os ajustes preservam a distinção entre o registro prévio dos testes e as regras de decisão, além de precisar o limite temporal da prova.
 
 ## Findings
 
-- **F1** (minor, segment 2): “São escritos” pode se referir apenas à redação dos testes; “are written down” diz que eles ficam registrados por escrito.  
-  Proposed fix: “são registrados por escrito e carimbados no Bitcoin”
-- **F2** (minor, segment 7): “Não conta como estudo” pode ser lido como um juízo sobre o que constitui um estudo; “is not counted as a study” especifica como a nota é contabilizada.  
-  Proposed fix: “e não é contabilizada como estudo.”
-- **F3** (minor, segment 9): “Parecer o mais forte possível” sugere maximizar a força aparente do padrão em termos absolutos. “Look strongest” compara o efeito das escolhas de janela, limiar ou grupo.  
-  Proposed fix: “escolher a janela, o limiar ou o grupo de comparação que, entre as opções consideradas, faz um padrão parecer mais forte.”
-- **F4** (major, segment 10): “Regras de aprovação ou reprovação” pode sugerir a aprovação formal do estudo. “Pass/fail rules” são os critérios para determinar se o resultado passa ou não nos testes.  
-  Proposed fix: “fixar as hipóteses, as definições, os testes e os critérios para determinar se o resultado passa ou não nos testes antes que os dados de confirmação sejam examinados.”
-- **F5** (critical, segment 23): “Quando aquele bloco foi registrado” introduz um evento de registro como limite temporal. “No later than that block” usa o próprio bloco como limite, sem afirmar que se verifica o momento em que ele foi registrado.  
-  Proposed fix: <b>Verificação.</b> Qualquer pessoa que tenha o protocolo e sua prova pode verificar, com base nos cabeçalhos de bloco do Bitcoin, que, no mais tardar na altura daquele bloco, o arquivo já existia. Não é preciso confiar em nós nem nos servidores de calendário.
-- **F6** (minor, segment 27): “Alterações feitas sem aviso” pode significar alterações comunicadas depois, mas não anunciadas de antemão. “Silent changes” são alterações não comunicadas.  
-  Proposed fix: “Também torna visíveis as alterações não comunicadas:”
-- **F7** (minor, segment 31): “Mal planejado” pode remeter ao planejamento da aplicação do teste. “Badly designed” se refere à concepção do próprio teste.  
-  Proposed fix: “Um teste mal elaborado, mesmo fixado com antecedência, continua mal elaborado.”
-- **F8** (minor, segment 33): “Uma definição que não pode ser calculada como está escrita” soa como se a própria definição fosse o objeto do cálculo. O exemplo trata de uma definição cuja formulação não permite calcular o que ela define.  
-  Proposed fix: “por exemplo, uma definição que, tal como está formulada, não permite calcular o que ela define.”
+- **F1** (minor, segment 2): “São escritos” indica que os testes são redigidos, mas não explicita que ficam registrados por escrito, como em “are written down”.  
+  Proposed fix: são registrados por escrito e carimbados no Bitcoin
+- **F2** (major, segment 10): “Os critérios para determinar se o resultado passa ou não nos testes” restringe as “pass/fail rules” ao desempenho de um resultado nos testes. O inglês não especifica a que se aplicam as regras de decisão.  
+  Proposed fix: fixar as hipóteses, as definições, os testes e as regras de aprovação ou reprovação antes que os dados de confirmação sejam examinados
+- **F3** (minor, segment 15): “A correção por realizar vários testes ao mesmo tempo” soa como uma correção do ato de realizar os testes. O inglês se refere ao ajuste estatístico pela multiplicidade de testes.  
+  Proposed fix: os testes, os limiares e a correção para testes múltiplos;
+- **F4** (minor, segment 17): “Tudo o que se vê nela” remete à exploração inicial, enquanto “anything seen there” remete aos dados separados usados nessa exploração.  
+  Proposed fix: A exploração inicial é feita com dados separados, e tudo o que se observa nesses dados é tratado como observação candidata, não como achado.
+- **F5** (major, segment 23): “No mais tardar na altura daquele bloco” pode ser lido como referência à altura de bloco, isto é, à posição na cadeia. O inglês usa o bloco específico como limite temporal para a existência do arquivo.  
+  Proposed fix: Qualquer pessoa que tenha o protocolo e sua prova pode verificar, com base nos cabeçalhos de bloco do Bitcoin, que o arquivo já existia quando aquele bloco foi adicionado à blockchain.
+- **F6** (minor, segment 43): “Responsável pela publicação” pode designar quem cuidou da edição ou da postagem, enquanto “Publisher” identifica quem publica a nota.  
+  Proposed fix: Publicado por
 
 ## Could not verify
 
-- No segmento 9, não é possível determinar se “output size” significa o valor da saída ou seu tamanho em bytes. “Tamanho de saída” não resolve essa ambiguidade.
-- Os dois comandos mencionados nos segmentos 24 e 25 não aparecem no material fornecido; não foi possível verificar se o código foi preservado.
+- Os dois comandos do OpenTimestamps mencionados nos segmentos 24 e 25 não foram fornecidos; não foi possível conferir se o código foi mantido nem se a descrição corresponde à ordem dos comandos.
+- No segmento 9, o contexto não permite determinar se “output size” se refere ao valor da saída ou ao seu tamanho em bytes. “Tamanho de saída” não resolve essa ambiguidade.
