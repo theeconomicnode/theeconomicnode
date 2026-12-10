@@ -2,13 +2,13 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.04.
 
-Revise before publication. The possible explanations are supported, but the dollar valuation and the scope of the pricing claim need clarification for human approval.
+No publication blocker. The examples and the limit on what rounding can establish are supported, but the posts should distinguish the amount recorded on-chain from its dollar valuation and give each platform a distinct version.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky part 1, Nostr part 1, and X part 1 — opening): “A round $50 on the chain” makes the dollar figure sound like an amount recorded on Bitcoin. The study values transaction outputs at the day's closing price and counts amounts within 1% of $50 as near that round figure. The opening also puts the pricing caveat before the measurement that explains it.  
-  Fix: Replace the opening with: “We value each output at the day's closing price. An output within 1% of $50 doesn't show a $50 price.”
-- **F2** (major, rule 2, X part 1 — closing sentence; claim table — second claim): “Prices would need evidence from off the chain” and “Showing prices would need off-chain evidence” omit what the study says needs that evidence: showing whether goods or services are priced in dollars or in bitcoin. The source is not making a claim about establishing prices generally.  
-  Fix: Use: “No result here shows that goods or services are priced in dollars, or in bitcoin. Showing that would need evidence from off the chain.”
-- **F3** (minor, rule 7, Bluesky part 1 and Nostr part 1): Both versions repeat the same copy verbatim, from “A round $50 on the chain” through “not what they were for.”  
-  Fix: Give Nostr a distinct focus and keep the study link: “Outputs, not payments. We count coins created by transactions, and change outputs are included. Change can land in the bitcoin count, near a round dollar figure, or in the background band, so it could shift either share. This data can't separate it.”
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1 opening): “A round $50 on the chain” can make $50 sound like the amount recorded on-chain. The study values outputs at the day’s closing price and uses a band around round dollar figures.  
+  Fix: Lead with “We value each output at the day’s closing price.” Then introduce the example as “A round $50,” without “on the chain.”
+- **F2** (minor, rule 3, Bluesky, Nostr and X, part 1 opening; X, closing sentence): “Doesn't mean anything costs $50” is easy to read as ruling out a $50 price rather than saying the output cannot establish one. X’s “Prices would need evidence from off the chain” leaves implicit that the claim is about what goods or services are priced in.  
+  Fix: After the examples, state the caveat: “No result here shows that goods or services are priced in dollars, or in bitcoin.” On X, follow it with “Showing that would need evidence from off the chain.”
+- **F3** (minor, rule 7, Bluesky, Nostr and X, part 1): Bluesky and Nostr repeat the same text verbatim, and X repeats “A round $50 on the chain” and the same list of examples before adding one sentence.  
+  Fix: Keep the $50 example on X. On Bluesky, use “We value each output at the day’s closing price” and “These numbers describe how amounts are written, not what anything is priced in.” On Nostr, use “Outputs, not payments. We count coins created by transactions, and change outputs are included.” Keep the study links on Bluesky and Nostr.

@@ -4,54 +4,60 @@
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
- "brief_sha256": "835b48aa96663e22ae77a4e0dc4b72b4bca538d0b33eb434cea1ae85bec5a0a8",
+ "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
  "source_sent": true,
- "cost_usd": 0.0577,
- "verdict": "The published figures are correct, but revise the fixed-step caveat, dollar comparison, and image alt text before posting. The fixed-step wording needs human approval because it can change how readers interpret the 1,000-sat decline.",
+ "cost_usd": 0.061,
+ "verdict": "Hold publication. The 21.5% and 6.7% figures match the study, but the output scope, the definition of the dollar share, and the fixed-step caveat need correction and human approval.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 2; claim table",
-   "problem": "After a headline about the 1,000-sat share, “the bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” reads as though the study established the same mechanical exclusion at 1,000 sats. The page describes that exclusion for the 10,000-sat test and explicitly says it does not apply at 1,000 sats. Flag this distinction for human approval.",
-   "fix": "The bitcoin test is a fixed step of 10,000 sats. The fixed-step effect remains untested. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats."
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1 image alt text",
+   "problem": "“The share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26” leaves out that the shares are for eligible outputs under $100 in simple transactions. Read on its own, the alt text makes the finding sound like it applies to all outputs and does not say that 2026 is partial.",
+   "fix": "Among outputs of 1,000 sats or more worth under $100 in simple transactions, the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 to December 9)."
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; claim table",
-   "problem": "“The dollar share moved between 1.7% and 5.1% a year” gives the approved range but does not say that it is net of chance or that it covers 2014–2026. The contrast with falling bitcoin rounding also leaves out that the dollar share was slightly higher on average in 2022–26 than in 2015–19.",
-   "fix": "The net round-dollar share moved between 1.7% and 5.1% a year, 2014–2026 (2026 to December 9). The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19."
+   "where": "Bluesky, Nostr and X, part 1 body",
+   "problem": "“Among small bitcoin outputs (under $100, simple transactions)” gives the size and transaction shape but leaves outputs below 1,000 sats in the apparent denominator. Those outputs were not counted, a material distinction for a share measured at the 1,000-sat level.",
+   "fix": "Among counted outputs of 1,000 sats or more worth under $100 in simple transactions"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 1 image alt",
-   "problem": "“The share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26” does not say what the percentages are shares of or that 2026 is partial. The surrounding post supplies that context, but the alt text does not.",
-   "fix": "Small outputs (under $100) in simple transactions: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 to December 9)."
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 body; claim table, first row",
+   "problem": "“The dollar share moved between 1.7% and 5.1% a year” reads like a directly counted share alongside the bitcoin share. The range is for the estimate net of chance, not the raw share within the dollar rounding band. The years covered by the range are also unstated.",
+   "fix": "The net round-dollar share moved between 1.7% and 5.1% a year, 2014–2026 (2026 to December 9)."
   },
   {
    "id": "F4",
-   "severity": "note",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Round-bitcoin amounts are fading” turns a comparison of two period averages into present-tense trend language. It also puts the interpretation before the dollar evidence.",
-   "fix": "After the dollar figures, use: “Round bitcoin amounts have faded among small outputs.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2; claim table, first row",
+   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a result at 1,000 sats, so it reads as a caveat about that measure. The source explains the growing below-grid exclusion for the 10,000-sat test and explicitly says the 1,000-sat measure has no such exclusion.",
+   "fix": "Outputs below 10,000 sats can't pass the 10,000-sat test at all, and as the price rose, more small outputs fell below that grid. The fixed-step effect remains untested. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats."
   },
   {
    "id": "F5",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1 body",
+   "problem": "“Round-bitcoin amounts are fading” sounds like a claim about an ongoing trend. The evidence cited in the post is a lower historical period average for the measured group.",
+   "fix": "Round bitcoin amounts have faded among small outputs."
+  },
+  {
+   "id": "F6",
    "severity": "minor",
    "rule": 7,
-   "where": "Bluesky, Nostr and X parts 1–2",
-   "problem": "All three versions repeat the same copy, from “21.5% → 6.7%” to “no result here shows that anything is priced in dollars or in bitcoin.” The links and cards are the only differences.",
-   "fix": "Keep the discovery-number lead on Bluesky. Give Nostr a distinct emphasis: “The fall survives dropping the 2015 spam months or starting the comparison in 2016.” Give X a distinct emphasis: “At 1,000 sats, bitcoin rounding still leads; the dollar lead holds only at 10,000 sats.”"
+   "where": "Bluesky, Nostr and X, both parts",
+   "problem": "All three versions repeat the same “21.5% → 6.7%” announcement and follow-up verbatim.",
+   "fix": "Keep the scoped figures and lead one version with: “The decline holds in both checks we set in advance and in one further sensitivity check.”"
   }
  ],
- "could_not_verify": [
-  "Whether the rendered Bluesky and Nostr cards display the source, units, date ranges and caption; only the alt text was supplied."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

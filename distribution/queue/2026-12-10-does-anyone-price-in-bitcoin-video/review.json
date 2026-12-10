@@ -4,71 +4,79 @@
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
- "brief_sha256": "835b48aa96663e22ae77a4e0dc4b72b4bca538d0b33eb434cea1ae85bec5a0a8",
+ "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
  "source_sent": true,
- "cost_usd": 0.0682,
- "verdict": "The core comparisons and chart figures match the study. Revise the short posts to retain the measured population and the net-of-chance qualification, and send the standalone video captions and chart labels for human approval.",
+ "cost_usd": 0.0661,
+ "verdict": "Block publication until Bluesky and X restore the measured population and the chance correction, and the video's trend caption describes outputs rather than amounts people chose to send. The YouTube description states the headline result accurately; verify the chart credits and the partial-2026 label in the rendered video before approval.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky part 1 and X part 1",
-   "problem": "“Small bitcoin outputs, 2025: more often round in dollars” leaves out the under-$100 cutoff and the restriction to simple transactions. It also presents the dollar share as a direct count rather than an estimate net of chance.",
-   "fix": "“Small outputs (under $100) in simple transactions, 2025: the net round-dollar share is above the 10,000-sat share, but not above the 1,000-sat share.” Keep the pricing caveat."
+   "where": "Bluesky part 1 and X part 1, opening",
+   "problem": "“Small bitcoin outputs, 2025” presents the result as applying to small outputs generally. The comparison reported here is for outputs under $100 in simple transactions.",
+   "fix": "Replace the opening with “Small outputs (under $100) in simple transactions, 2025:”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky part 1 and X part 1",
-   "problem": "Both versions repeat “Small bitcoin outputs, 2025” and the rest of the same study takeaway verbatim, apart from the Bluesky link.",
-   "fix": "Give X the study’s numerical comparison: “Small outputs (under $100) in simple transactions, 2025: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats, 5.6% round to 1,000 sats. Rounding shows how amounts were written, not what people intended.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1 and X part 1, rounding comparison",
+   "problem": "“More often round in dollars than in 10,000-sat steps, but not than 1,000-sat ones” omits the chance correction. That changes the finer comparison: in 2025 the raw dollar near-band share was 7.452%, above 5.61% at 1,000 sats, while the net dollar share was 3.94%, below it.",
+   "fix": "Use “the net round-dollar share exceeds the 10,000-sat share, but not the 1,000-sat share.”"
   },
   {
    "id": "F3",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "YouTube part 1, measurement caveat",
-   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison of both sat thresholds without saying that the exclusion below the grid applies to 10,000 sats, not 1,000. The paragraph also omits the measurement bias in the other direction: daily closes miss some dollar rounding on volatile days.",
-   "fix": "“Outputs below 10,000 sats can't pass it at all. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats. The fixed-step effect remains untested. Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.”"
+   "where": "Video, trend-chart caption quoted in the claim table",
+   "problem": "“When people send small amounts of bitcoin, the amounts are now more often round in dollars” is the study's plain-language caption, but detached from the page's qualifications it reads as a finding about amounts people send. The study measures outputs under $100 in simple transactions, including change; it does not identify payments or who chose the amounts.",
+   "fix": "Use “Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.”"
   },
   {
    "id": "F4",
-   "severity": "note",
-   "rule": 0,
-   "where": "YouTube part 1, house order",
-   "problem": "The description goes from “It does not exceed the share that are multiples of 1,000 sats” straight to the pricing caveat, leaving the numerical evidence and the long-run interpretation to the video.",
-   "fix": "Before the caveats, add: “Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin. Most of the long-run change comes from round-bitcoin amounts fading.”"
+   "severity": "major",
+   "rule": 3,
+   "where": "Video, trend-chart caption quoted in the claim table",
+   "problem": "“Mainly because round-bitcoin amounts have become much rarer than ten years ago” describes what drove the long-run change in the measured gap. Attached to “now,” it can also read as the explanation for the 2024–25 crossover, which came from both shares moving.",
+   "fix": "Use “Over ten years, most of the change in the gap came from bitcoin rounding fading; the final 2024–25 step came from both sides.”"
   },
   {
    "id": "F5",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt, line and bar charts",
-   "problem": "“2 charts from the study” does not retain the published source line for either chart. “2014 to 2026” does not say that the last year ends on December 9. The bar chart’s “3.9% round in dollars” also leaves its chance correction implicit, and “by output size” does not say that size is valued at the daily close.",
-   "fix": "For the line chart, retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).” For the bar chart, retain “Source: The Economic Node, main run. Calendar year 2025; 154.5 million outputs in simple transactions.” Use “by size at the daily close” and label the dollar series “net of chance.”"
+   "where": "Video alt and chart credits for both charts",
+   "problem": "“2 charts from the study, each with its published caption” does not give either chart's specific source credit. “2014 to 2026” also leaves out the December 9 cutoff for the partial final year.",
+   "fix": "For the line chart, retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).” For the bar chart, retain “Source: The Economic Node, main run. Calendar year 2025; 154.5 million outputs in simple transactions.”"
   },
   {
    "id": "F6",
    "severity": "major",
-   "rule": 10,
-   "where": "Video, trend-chart caption quoted in the claim table",
-   "problem": "“When people send small amounts of bitcoin” is verbatim from the study, but as a standalone caption it can read as a finding about amounts people chose to send. The count is of outputs, including change, and cannot identify payments or the currency anyone had in mind.",
-   "fix": "Use “Share of small outputs (under $100) in simple transactions that are a round amount, by year” and retain “Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.”"
+   "rule": 5,
+   "where": "Video alt, bar chart",
+   "problem": "“3.9% round in dollars” does not identify the bar as a net estimate, unlike the line-chart description. The large-output caption's “10.9% against 0.4%” also leaves the 10,000-sat threshold implicit.",
+   "fix": "Label the bars “round in dollars (net of chance),” “multiples of 10,000 sats” and “multiples of 1,000 sats.”"
   },
   {
    "id": "F7",
    "severity": "major",
    "rule": 2,
-   "where": "Video, size-chart caption quoted in the claim table",
-   "problem": "“Far more often round in bitcoin than in dollars, at 10.9% against 0.4%” matches the published short caption, but on its own it does not identify 10.9% as the 10,000-sat measure or carry the page’s warning that the fixed step may partly explain the size pattern.",
-   "fix": "Identify the 10.9% as “exact multiples of 10,000 sats” and retain: “Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.”"
+   "where": "YouTube part 1, fixed-step caveat",
+   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs” leaves unclear which of the two thresholds has the exclusion described by the study. Counted outputs below 10,000 sats cannot pass the headline test; the 1,000-sat measure has no such exclusion.",
+   "fix": "Use “The bitcoin test is a fixed step of 10,000 sats. The test grew mechanically stricter for small outputs. The fixed-step effect remains untested.”"
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky part 1 and X part 1, cross-platform copy",
+   "problem": "The two versions repeat “Small bitcoin outputs, 2025” and the rest of the copy verbatim; only the Bluesky link differs.",
+   "fix": "Use the figures in one version: “Small outputs (under $100) in simple transactions, 2025: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats, 5.6% round to 1,000 sats.” Retain the pricing caveat."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video has no sound and whether both charts actually display their published captions, source lines, units and date labels; only the title and alt text were supplied.",
-  "Whether CC BY 4.0 applies to the video or description. The study specifies CC0 for its aggregate data and MIT for its code, but does not establish a license for this video."
+  "The rendered video was not supplied, so the title card, absence of sound, and actual display of the chart captions, source credits, units and date labels cannot be checked.",
+  "The study specifies licenses for its data and code, but does not establish the YouTube video's stated CC BY 4.0 license."
  ],
  "responses": {}
 }

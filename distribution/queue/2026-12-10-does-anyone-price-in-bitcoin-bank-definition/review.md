@@ -2,21 +2,19 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.05.
 
-Revise before publishing. All three 2025 figures match the study, but the post text omits the exact population and the dollar estimate’s chance correction, and the “wins” framing needs the study’s caveat that rounding does not establish pricing.
+Block publication as written. The three figures match the study, but every post body omits the population restriction and presents the net dollar estimate without its chance correction.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1; claim table, first claim): “Small outputs, 2025” omits both the under-$100 cutoff and the restriction to simple transactions. The Bluesky and Nostr alt text gives both, but the post text does not stand on its own.  
-  Fix: Replace “Small outputs, 2025” with “Small outputs (under $100) in simple transactions, 2025.”
-- **F2** (major, rule 2, Bluesky, Nostr and X part 1; claim table, first claim): “3.9% round in dollars” reads like a raw share comparable to the two sat shares. The dollar figure is an estimate net of chance; the sat figures are raw shares of exact multiples. Both alt texts already say “net of chance.”  
-  Fix: Use “3.9% round in dollars (net of chance)” in the post text and claim table.
-- **F3** (major, rule 10, Bluesky, Nostr and X part 1): “Dollars or bitcoin: which ‘wins’” and “the answer flips” leave the scope of the answer unstated. The ranking flips for these rounding measures, not for which currency people price things in. Flag that distinction for human approval.  
-  Fix: Replace “Move the line and the answer flips” with “At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does.” Then add: “These numbers describe how amounts are written, not what anything is priced in.”
-- **F4** (major, rule 2, Bluesky, Nostr and X part 1): “Move the line” treats the sat cutoff as the only comparability issue. In this small-output group, the fixed 10,000-sat test rules out some amounts entirely, whereas the dollar test uses a relative band. The study does not know how much the fixed step explains.  
-  Fix: Add: “The dollar test is relative: within 1% of a round figure, equally strict at any size. The bitcoin test is absolute: a multiple of 10,000 sats.”
-- **F5** (minor, rule 5, Bluesky and Nostr part 1, chart and accompanying text): “Bar chart of outputs under $100 in simple transactions in 2025” gives the population, date and percentage values, but neither the supplied alt text nor the post text credits the chart’s data source. The study link is present; the artwork itself was not supplied.  
-  Fix: If the artwork does not already carry the credit, add “Source: The Economic Node, main run.” to the chart or its caption.
-- **F6** (minor, rule 7, Bluesky, Nostr and X part 1): Bluesky and Nostr repeat “Dollars or bitcoin: which ‘wins’” through “the answer flips” verbatim. X uses nearly the same copy and adds one sentence.  
-  Fix: Give Nostr a distinct emphasis with “The two tests are built differently, and the biases run in both directions.” Keep the three figures and the study link.
-- **F7** (minor, rule 0, Bluesky, Nostr and X part 1): “Which ‘wins’ depends on what counts as round” leads with the interpretation before identifying the observation or giving the evidence.  
-  Fix: Open with “Small outputs (under $100) in simple transactions, 2025,” give the three figures, then state which measure leads and add the caveat before the study link on Bluesky and Nostr.
+- **F1** (critical, rule 2, Bluesky part 1, Nostr part 1, X part 1, and claim table (first claim)): “Small outputs, 2025” presents the figures as applying to small outputs generally. They apply to outputs under $100 in simple transactions; batch-shaped transactions have different figures. The Bluesky and Nostr alt text gets the population right, but the post bodies must stand on their own.  
+  Fix: Replace “Small outputs, 2025” with “Small outputs (under $100) in simple transactions, 2025” and retain that qualifier in the claim table’s source excerpt.
+- **F2** (critical, rule 2, Bluesky part 1, Nostr part 1, X part 1, and claim table (first claim)): “3.9% round in dollars” reads like a raw share comparable to the two satoshi shares. It is a net estimate after subtracting a chance baseline. The raw near-band share was 7.452%; reading 3.9% as a raw share obscures a distinction that changes the ordering against the 1,000-sat measure.  
+  Fix: Use “3.9% round in dollars (net of chance),” as the alt text already does.
+- **F3** (major, rule 10, Bluesky part 1, Nostr part 1, and X part 1): “Which ‘wins’” and “the answer flips” describe the ordering of the measured shares, not which currency people price things in. The wording does not explicitly claim a pricing result, but the standalone posts leave that distinction implicit.  
+  Fix: After the figures and interpretation, add the study’s caveat: “These numbers describe how amounts are written, not what anything is priced in.”
+- **F4** (major, rule 5, Bluesky part 1 and Nostr part 1, chart alt text): “Bar chart of outputs under $100 in simple transactions in 2025” gives the population, year and percentage units, but the supplied chart description does not name the source. The study link in the post is separate from the chart.  
+  Fix: Retain the source with the chart: “Source: The Economic Node, main run.”
+- **F5** (minor, rule 7, Bluesky part 1 and Nostr part 1): The two versions are verbatim duplicates, from “Dollars or bitcoin” through “the answer flips.”  
+  Fix: Lead with the scoped figures on Nostr and replace the repeated framing with “We fixed both levels before running the test, and we report both.”
+- **F6** (minor, rule 0, Claim table, second support excerpt): The stitched quotation “dollars lead ... still leads” drops the change of subject and threshold, so the excerpt does not clearly show what leads at each level.  
+  Fix: Quote the source directly: “At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does. We fixed both levels before running the test, and we report both.”
