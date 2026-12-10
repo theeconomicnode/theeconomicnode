@@ -508,15 +508,41 @@ def add_press(entry, dest):
     open(os.path.join(dest, 'press.md'), 'w', encoding='utf-8').write(CORPUS.press(ROOT, S, REG, entry))
 
 def add_embeds(entry, dest):
-    """'Embed this chart' boxes for the study's key chart (tools/corpus.py), placed at the end of the article."""
-    block = CORPUS.embeds(ROOT, S, entry, dest)
+    """Distribution features sit next to what they belong to (founder rule, December 10, 2026):
+    - under each reusable chart, an "Embed this chart" control (copy embed code, copy image URL, download SVG, data and
+      attribution), placed before the </figure> named by study.json chart "figure";
+    - the central "Embed this chart" section with every chart's box, at the end of the article;
+    - a "Use this study" bar under the layers menu at the top: cite, data, reuse package, embed charts.
+    tools/corpus.py writes the files; check() fails a published study whose reusable chart has no control."""
+    block, inline = CORPUS.embeds(ROOT, S, entry, dest)
     page_f = os.path.join(dest, 'index.html')
-    if not block or not os.path.isfile(page_f): return
+    if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
-    for anchor in ('<!-- embed -->', '</main>', '</body>'):
-        if anchor in doc:
-            doc = doc.replace(anchor, block + ('' if anchor.startswith('<!--') else anchor), 1); break
+    for fig, ctl in inline.items():
+        m = re.search(r'<figure\b[^>]*\bid="' + re.escape(fig) + r'"[^>]*>.*?(</figure>)', doc, re.S)
+        if m: doc = doc[:m.start(1)] + ctl + doc[m.start(1):]
+    if block:
+        for anchor in ('<!-- embed -->', '<!-- where-next -->', '</main>', '</body>'):
+            if anchor in doc:
+                doc = doc.replace(anchor, block + anchor, 1); break
+    use = use_bar(entry, bool(block))
+    m = re.search(r'<nav class="layers"[^>]*>.*?</nav>\n?', doc, re.S)
+    if use and m: doc = doc[:m.end()] + use + doc[m.end():]
     open(page_f, 'w', encoding='utf-8').write(doc)
+
+def use_bar(entry, has_embeds):
+    """The "Use this study" bar near the top of a study page: the reuse features a reader would otherwise find only in
+    layer 3 or at the end. Every link is to a published file; the citation is the register's (tools/corpus.py)."""
+    e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
+    rec = CORPUS.study_record(ROOT, S, REG, entry)
+    data = [d['contentUrl'] for d in rec.get('dataset', [])]
+    parts = [f'<details class="cite-here"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
+             f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button></details>']
+    if data: parts.append(f'<a href="{e(data[0])}" download>Download the data (CSV, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
+    parts.append(f'<a href="{url}press.md">Reuse package</a>')
+    if has_embeds: parts.append('<a href="#embed">Embed the charts</a>')
+    return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
+            + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
 def most_read():
     """The "Most read" list (founder decision, December 10, 2026): published work ranked by GoatCounter's public page
@@ -806,6 +832,22 @@ def seo_check(files):
     for u in sorted(sitemap - indexable): bad.append(f'sitemap lists {u}, which is not an indexable page')
     return bad
 
+def embed_check():
+    """Every reusable chart of a published study has its "Embed this chart" control directly under the chart."""
+    bad = []
+    for st in REG['studies']:
+        f = os.path.join(DIST, 'research', st['slug'], 'index.html')
+        if not st.get('published') or not os.path.isfile(f): continue
+        doc = open(f, encoding='utf-8').read()
+        for c in CORPUS.embed_charts(study_json(st['slug'])):
+            if not c.get('figure'):
+                bad.append(f'research/{st["slug"]}: chart {c["file"]} has no "figure" in study.json, so it gets no "Embed this chart" link'); continue
+            m = re.search(r'<figure\b[^>]*\bid="' + re.escape(c['figure']) + r'"[^>]*>(.*?)</figure>', doc, re.S)
+            if not m: bad.append(f'research/{st["slug"]}: no <figure id="{c["figure"]}"> on the page for chart {c["file"]}')
+            elif 'class="embed-here"' not in m.group(1): bad.append(f'research/{st["slug"]}: chart {c["file"]} has no "Embed this chart" link under it')
+        if 'class="use-bar"' not in doc: bad.append(f'research/{st["slug"]}: no "Use this study" bar')
+    return bad
+
 def check():
     bad, files = [], []
     for d, _, fs in os.walk(DIST):
@@ -825,6 +867,7 @@ def check():
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
     bad += podcast_check()
+    bad += embed_check()
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

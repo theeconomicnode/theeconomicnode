@@ -17,7 +17,6 @@ corrections list. No tracking: reuse is measured from ordinary referrer counts (
 """
 import base64, html, json, os, re
 
-MAX_EMBEDS = 2
 
 
 def _published(reg):
@@ -221,23 +220,53 @@ def press(root, site, reg, entry):
     return '\n'.join(L)
 
 
+EMBED_CSS = ('<style>.use-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:14px;margin:12px 0 22px;'
+             'padding:10px 14px;border:1px solid var(--line);border-radius:10px}.use-bar .label{font-weight:600;margin-right:4px}'
+             '.use-bar details{display:inline}.use-bar details[open]{display:block;width:100%}.use-bar summary,.embed-here summary{cursor:pointer;color:var(--acc)}'
+             '.embed-here{margin:8px 0 0;font-size:14px}.embed-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}'
+             'a.cbtn{display:inline-flex;align-items:center;text-decoration:none}.embeds details{margin:10px 0}</style>')
+COPY_SCRIPT = ('<script>document.querySelectorAll("[data-copytext]").forEach(b=>b.addEventListener("click",async()=>{const o=b.textContent;'
+               'try{await navigator.clipboard.writeText(b.dataset.copytext);b.textContent="Copied"}catch(e){b.textContent="Copy not allowed here"}'
+               'setTimeout(()=>b.textContent=o,1600)}));const op=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));'
+               'if(t&&t.tagName==="DETAILS"){t.open=true;}};addEventListener("hashchange",op);op();</script>')
+
+
+def embed_charts(sj):
+    """The study's reusable charts: every chart in study.json "charts" (and key_chart) whose file is an image in
+    outputs/. Each one gets its own embed files, an "Embed this chart" link under its figure (study.json chart
+    "figure": the id of its <figure> on the page) and a box in the "Embed this chart" section at the end."""
+    out, seen = [], set()
+    key = sj.get('key_chart') or {}
+    charts = list(sj.get('charts') or [])
+    if key.get('file') and key['file'] not in {c.get('file') for c in charts}:
+        charts.insert(0, key)
+    for c in charts:
+        f = c.get('file') or ''
+        if f in seen or not f.lower().endswith(('.png', '.svg', '.jpg', '.jpeg')):
+            continue
+        seen.add(f)
+        out.append(dict(c, figure=c.get('figure') or (key.get('figure') if f == key.get('file') else None)))
+    return out
+
+
+def chart_stem(file):
+    return re.sub(r'[^a-z0-9-]+', '-', os.path.splitext(file)[0].lower()).strip('-')
+
+
 def embeds(root, site, entry, dest):
-    """Writes the embed files for a study's key chart (and study.json "embed" charts) into dest/embed/ and returns the
-    page block: one "Embed this chart" box per chart, folded, outside narration and translation."""
+    """Writes the embed files for each reusable chart into dest/embed/ and returns (section, inline): section is the
+    page's central "Embed this chart" section (one box per chart, id embed-<stem>); inline maps each chart's figure id
+    to the small "Embed this chart" control placed directly under that chart. Both outside narration and translation."""
     sj = _sj(root, entry['slug'])
     url = f'{site["base_url"]}/research/{entry["slug"]}/'
-    want = ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', []) if c.get('file') in (sj.get('embed') or [])]
-    seen, blocks = set(), []
+    blocks, inline = [], {}
     e = html.escape
-    for c in want:
-        if not c.get('file') or c['file'] in seen or len(seen) >= MAX_EMBEDS:
-            continue
+    for c in embed_charts(sj):
         src = os.path.join(root, 'studies', entry['slug'], 'outputs', c['file'])
-        if not os.path.isfile(src) or not c['file'].lower().endswith(('.png', '.svg', '.jpg', '.jpeg')):
+        if not os.path.isfile(src):
             continue
-        seen.add(c['file'])
         os.makedirs(os.path.join(dest, 'embed'), exist_ok=True)
-        stem = re.sub(r'[^a-z0-9-]+', '-', os.path.splitext(c['file'])[0].lower()).strip('-')
+        stem = chart_stem(c['file'])
         w, h = _size(src)
         band = 96
         mime = {'.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}[os.path.splitext(src)[1].lower()]
@@ -252,20 +281,34 @@ def embeds(root, site, entry, dest):
                f'<text x="24" y="{h + 74}" font-family="Inter,Arial,sans-serif" font-size="20" fill="#1f5fae">'
                f'{e(url.replace("https://", ""))} · data, methods and limitations</text></svg>\n')
         open(os.path.join(dest, 'embed', f'{stem}.svg'), 'w', encoding='utf-8').write(svg)
-        png = ''
-        if mime == 'image/png':
-            png = f'{url}outputs/{c["file"]}'
-        snippet = (f'<figure style="margin:0;max-width:{w}px"><a href="{url}"><img src="{url}embed/{stem}.svg" '
+        img = f'{url}embed/{stem}.svg'
+        png = f'{url}outputs/{c["file"]}' if mime == 'image/png' else ''
+        csv = os.path.splitext(c['file'])[0] + '.csv'
+        dlink = f'{url}outputs/{csv}' if os.path.isfile(os.path.join(root, 'studies', entry['slug'], 'outputs', csv)) else f'{url}#materials'
+        snippet = (f'<figure style="margin:0;max-width:{w}px"><a href="{url}"><img src="{img}" '
                    f'alt="{e(c.get("alt", ""))}" width="{w}" height="{h + band}" style="max-width:100%;height:auto" loading="lazy"></a>'
                    f'<figcaption>{e(c.get("caption", ""))} Source: <a href="{url}">The Economic Node, &quot;{e(entry["title"])}&quot;</a>'
                    f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>')
         open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
-        blocks.append(f'<details class="embed" data-audio="skip"><summary>Embed this chart</summary><p>Free to reuse under CC BY 4.0; '
-                      f'the credit is drawn into the image. <a href="{url}embed/{stem}.svg">SVG</a>'
-                      + (f' · <a href="{png}">PNG</a>' if png else '') + f' · <a href="{url}#data">data</a> · <a href="{url}embed/{stem}-embed.txt">HTML snippet</a>'
+        blocks.append(f'<details class="embed" id="embed-{stem}" data-audio="skip"><summary>Embed this chart: {e(c.get("caption", ""))}</summary><p>Free to reuse under CC BY 4.0; '
+                      f'the credit is drawn into the image. <a href="{img}">SVG</a>'
+                      + (f' · <a href="{png}">PNG</a>' if png else '') + f' · <a href="{dlink}">data</a> · <a href="{url}embed/{stem}-embed.txt">HTML snippet</a>'
                       f' · <a href="{url}press.md">reuse package</a> (the finding, what it does not show, data and credit)</p>'
                       f'<pre><code>{e(snippet)}</code></pre></details>')
-    return ('<!--tr-->' + ''.join(blocks) + '<!--/tr-->\n') if blocks else ''
+        if c.get('figure'):
+            inline[c['figure']] = (
+                f'<!--tr--><details class="embed-here" data-audio="skip"><summary>Embed this chart</summary><p class="embed-acts">'
+                f'<button type="button" class="cbtn" data-copytext="{e(snippet)}">Copy HTML embed code</button> '
+                f'<button type="button" class="cbtn" data-copytext="{e(img)}">Copy image URL</button> '
+                f'<a class="cbtn" href="{img}" download="{stem}.svg">Download SVG</a> '
+                f'<a class="cbtn" href="#embed-{stem}">Data and attribution</a></p>'
+                f'<p class="muted">Free to reuse under CC BY 4.0. The credit and a link to this study are drawn into the image.</p></details><!--/tr-->\n')
+    if not blocks:
+        return '', {}
+    section = ('<!--tr--><section class="embeds" id="embed" aria-label="Embed this chart" data-audio="skip"><h2>Embed this chart</h2>'
+               '<p>Every reusable chart in this study, with its embed code, image files, data and credit.</p>'
+               + ''.join(blocks) + '</section><!--/tr-->\n')
+    return section, inline
 
 
 def _fit(text, char_px, w):
