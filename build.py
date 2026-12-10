@@ -724,7 +724,7 @@ def build():
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies and research notes']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
-             f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/. '
+             f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
     llms += ['', '## Data API', f'Static, versioned JSON and CSV endpoints for every published dataset, CC0, no key: {S["base_url"]}/data/index.json']
