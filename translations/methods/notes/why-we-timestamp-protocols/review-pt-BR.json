@@ -1,0 +1,174 @@
+{
+ "page": "/methods/notes/why-we-timestamp-protocols/",
+ "lang": "pt-BR",
+ "translation_sha256": "be7642df56303c8d7a174c6acda6cb125ed6fa8b5a3ecdc72f2f69e8ac98a357",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
+ "bytes_sent": 21094,
+ "tokens_in": 4946,
+ "tokens_out": 6506,
+ "cost_usd": 0.075,
+ "verdict": "Only after the fixes below. The most consequential errors change the timestamp’s upper bound into wording that can imply the file stopped existing at that point. The translation also narrows some timing conditions and uses inconsistent wording for the repeated title.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "segment": 2,
+   "problem": "“Fixados por escrito” adds the idea that the tests were fixed, whereas this sentence says they were written down. “Antes de examinar” also leaves the examiner dangling after a passive clause whose subject is “os testes”.",
+   "fix": "Por que os testes de cada estudo são registrados por escrito e carimbados no Bitcoin antes que os dados de confirmação sejam examinados"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "segment": 2,
+   "problem": "“O que isso prova ou não” blurs the two questions the English explicitly promises to answer: what it proves and what it does not prove.",
+   "fix": "e o que isso prova e o que não prova."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "segment": 4,
+   "problem": "“Aplicamos carimbo de tempo aos nossos testes” departs from the glossary verb “carimbar” and makes this repetition of the title differ from segment 1.",
+   "fix": "Por que carimbamos nossos testes antes de ver os resultados"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "segment": 7,
+   "problem": "“Uma explicação de método” reads as an explanation of a method, rather than identifying the kind of explanation the note provides.",
+   "fix": "<b>Nota metodológica: uma explicação metodológica, não um achado empírico.</b>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Parecer mais forte” means looking stronger. “Look strongest” says the selected window, threshold or comparison group makes the pattern look as strong as possible.",
+   "fix": "escolher a janela, o limiar ou o grupo de comparação que faz um padrão parecer o mais forte possível."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "segment": 9,
+   "problem": "“Depois que os resultados estão visíveis” is an unnatural tense shift in this conditional and blurs the sequence of the results becoming visible and the tests being chosen.",
+   "fix": "Se os testes forem escolhidos depois que os resultados já estiverem visíveis,"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Antes de examinar” makes the implicit subject of “fixar” the examiner too. The English requires the rules to be fixed before the data is examined, without specifying who examines it.",
+   "fix": "fixar as hipóteses, as definições, os testes e as regras de aprovação ou reprovação antes que os dados de confirmação sejam examinados."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“O arquivo existia no máximo até aquele bloco” can mean the file existed only up to that block. “Existed no later than that block” sets a latest point by which it already existed, not an endpoint for its existence.",
+   "fix": "que o arquivo já existia, no mais tardar, quando aquele bloco foi registrado."
+  },
+  {
+   "id": "F9",
+   "severity": "minor",
+   "segment": 25,
+   "problem": "“Mostra” leaves out the specific action in “prints”: the command writes the fingerprint to its output.",
+   "fix": "O primeiro exibe a impressão digital na saída do comando;"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Existia até uma certa data” can imply the document ceased to exist by that date, rather than that it already existed by a given time. “Data” also narrows “time” to a calendar date, and “não poderiam existir” loses the retrospective sense of “could not have existed”.",
+   "fix": "Prova que, em determinado momento, esta versão exata do documento já existia. Se não era possível que os resultados do estudo tivessem existido antes desse momento, os testes foram fixados antes dos resultados."
+  },
+  {
+   "id": "F11",
+   "severity": "minor",
+   "segment": 27,
+   "problem": "“Mudanças silenciosas” and “depois do fato” are literal renderings that obscure the point: an alteration made afterward without notice becomes detectable.",
+   "fix": "Também torna visíveis as alterações feitas sem aviso: um protocolo editado a posteriori deixa de corresponder à sua prova."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Esse registro é nosso” can read as a statement of ownership. “Our own record” is a limitation about who keeps the log: the project itself.",
+   "fix": "mas esse é um registro que nós mesmos mantemos."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Antes de examinar” and “depois de ver” leave dangling implicit subjects and invite a reading tied to a particular person’s actions. The English states both timing conditions without specifying who examined or saw the results.",
+   "fix": "Uma correção é uma nova emenda, datada e com seu próprio carimbo de tempo, feita antes que os resultados de confirmação sejam examinados. Qualquer mudança feita depois que os resultados tiverem sido vistos é registrada"
+  },
+  {
+   "id": "F14",
+   "severity": "minor",
+   "segment": 33,
+   "problem": "“Reclassificada” states a change of classification, while “relabelled” specifically says the label applied to the affected analysis changes.",
+   "fix": "e a análise afetada passa a receber o rótulo de exploratória."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "Both instances of “antes de examinarmos” narrow the timing claim to the authors’ own examination. The English leaves the examiner unspecified, both for the initial protocols and for the amendment.",
+   "fix": "<b>Feito:</b> os protocolos de confirmação dos nossos primeiros estudos foram redigidos e carimbados em dezembro de 2026, antes que os respectivos dados de confirmação fossem examinados. Um protocolo já precisou de uma emenda, que foi redigida como arquivo separado e carimbada à parte, também antes que qualquer resultado de confirmação fosse examinado."
+  },
+  {
+   "id": "F16",
+   "severity": "minor",
+   "segment": 36,
+   "problem": "“Conferir um protocolo com sua prova” does not clearly say that the protocol is checked against the proof, and “os testes que ele deveria passar” lacks the preposition used with “passar” in this sense.",
+   "fix": "conferir se um protocolo corresponde à sua prova, nem comparar um resultado publicado com os testes em que esse resultado deveria passar."
+  },
+  {
+   "id": "F17",
+   "severity": "minor",
+   "segment": 36,
+   "problem": "“Uma declaração sobre se” is a calque that makes it harder to read what the statement must report.",
+   "fix": "uma declaração que informe se o protocolo foi seguido à risca e liste eventuais desvios."
+  },
+  {
+   "id": "F18",
+   "severity": "minor",
+   "segment": 37,
+   "problem": "“Veja … para o percurso completo” is a literal rendering that obscures that the linked page explains the full path each study follows.",
+   "fix": "Para conhecer todo o percurso que cada estudo segue, veja <a href=\"/methods/\">como funcionam nossos métodos</a>."
+  },
+  {
+   "id": "F19",
+   "severity": "minor",
+   "segment": 40,
+   "problem": "“Explicação de método” reads as an explanation of a method rather than a label identifying the explanation as methodological.",
+   "fix": "<span class=\"badge b-methods-note\">Nota metodológica</span> Explicação metodológica, não um achado empírico"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Editor” can identify the person who edited the note. “Publisher” identifies the party responsible for publishing it.",
+   "fix": "Responsável pela publicação"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Código da nota” can include code associated with the note, such as its source. “Code in the note” limits the licence statement to code contained in the note.",
+   "fix": "Texto <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; código incluído na nota, MIT. <a href=\"/licence/\">Detalhes</a>"
+  },
+  {
+   "id": "F22",
+   "severity": "minor",
+   "segment": 50,
+   "problem": "The bracketed title uses “aplicamos carimbo de tempo” instead of the glossary verb “carimbar” and does not match the translated title in segment 1.",
+   "fix": "[Por que carimbamos nossos testes antes de ver os resultados]"
+  }
+ ],
+ "could_not_verify": [
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their text, order and preservation in the translation could not be checked."
+ ],
+ "responses": {}
+}
