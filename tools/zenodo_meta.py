@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""
+zenodo_meta.py: the one metadata standard for every Zenodo deposit of a study or research note (decision: trust
+step E). Generates, from the study's own study.json, so the deposit, the page and GitHub's citation box never
+disagree:
+
+  studies/<slug>/zenodo.json     Zenodo deposit metadata (same format as the repository's .zenodo.json)
+  studies/<slug>/CITATION.cff    citation file for the study
+
+  python3 tools/zenodo_meta.py studies/<slug>           write both files
+  python3 tools/zenodo_meta.py --check studies/<slug>   fail if either is missing or out of date (release check runs this)
+
+The standard (also in tools/STUDY-PACKAGE.md):
+  creator        always "The Economic Node", never a person
+  title          "<title> (v<version>)"; version and publication date from study.json
+  description    question and short answer, then limitations, then the licence split
+  licence        cc-by-4.0 on the record; the notes give MIT for code and CC0 1.0 for data
+  keywords       Bitcoin, empirical economics, the territory, the claim type, then study.json keywords
+  related identifiers, from study.json, only for identifiers that exist:
+                 isVariantFormOf   the study page on theeconomicnode.com (the same work as a web page)
+                 isVersionOf       concept_doi (all versions of this study)
+                 isNewVersionOf    the DOI of the version listed in supersedes
+                 references        earlier studies of ours named in related, once they have a DOI
+                 cites             each entry in references that has a doi or arxiv id
+                 isDerivedFrom     each external dataset in sources that has a doi or url
+                 isSupplementTo    the code at the exact commit in the public repository (provenance.repo_commit)
+  references     every entry in study.json references, as a formatted citation (with or without an identifier)
+Adds no claim of discovery or citation; it only makes the connections machine-readable.
+"""
+import json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+S = json.load(open(os.path.join(ROOT, 'site.json')))
+REG = json.load(open(os.path.join(ROOT, 'studies.json')))
+
+
+def _rid(identifier, relation, rtype=None, scheme=None):
+    r = {'identifier': identifier, 'relation': relation}
+    if scheme: r['scheme'] = scheme
+    if rtype: r['resource_type'] = rtype
+    return r
+
+
+def _doi_url(doi):
+    return doi if doi.startswith('http') else f'https://doi.org/{doi}'
+
+
+def _ref_text(ref):
+    t = ref['citation'].rstrip('.')
+    if ref.get('doi'): t += f'. https://doi.org/{ref["doi"]}'
+    elif ref.get('arxiv'): t += f'. arXiv:{ref["arxiv"]}'
+    elif ref.get('url'): t += f'. {ref["url"]}'
+    return t
+
+
+def zenodo(sj):
+    url = f'{S["base_url"]}/research/{sj["slug"]}/'
+    rel = [_rid(url, 'isVariantFormOf', 'publication-workingpaper')]
+    if sj.get('concept_doi'): rel.append(_rid(_doi_url(sj['concept_doi']), 'isVersionOf', 'publication-workingpaper'))
+    for prev in sj.get('supersedes') or []:
+        doi = prev.get('doi') if isinstance(prev, dict) else None
+        if doi: rel.append(_rid(_doi_url(doi), 'isNewVersionOf', 'publication-workingpaper'))
+    ours = {str(s['id']): s for s in REG['studies']}
+    for rid in sj.get('related') or []:
+        other = ours.get(str(rid))
+        if other and other.get('doi') and other.get('date') and other['date'] < sj['date']:
+            rel.append(_rid(_doi_url(other['doi']), 'references', 'publication-workingpaper'))
+    for ref in sj.get('references') or []:
+        if ref.get('doi'): rel.append(_rid(_doi_url(ref['doi']), 'cites'))
+        elif ref.get('arxiv'): rel.append(_rid(f'arXiv:{ref["arxiv"]}', 'cites', scheme='arxiv'))
+    for src in sj.get('sources') or []:
+        ident = _doi_url(src['doi']) if src.get('doi') else src.get('url')
+        if ident: rel.append(_rid(ident, 'isDerivedFrom', 'dataset'))
+    commit = (sj.get('provenance') or {}).get('repo_commit')
+    if commit:
+        rel.append(_rid(f'{S["repo_url"]}/tree/{commit}/studies/{sj["slug"]}', 'isSupplementTo', 'software'))
+    kind = 'Research note' if sj.get('kind') == 'research-note' else 'Study'
+    desc = [f'<p><b>{kind} {sj["id"]}, version {sj["version"]}.</b> {sj["question"]}</p>', f'<p>{sj["short_answer"]}</p>']
+    if sj.get('limitations'):
+        desc.append('<p>What this evidence cannot tell us:</p><ul>' + ''.join(f'<li>{l}</li>' for l in sj['limitations']) + '</ul>')
+    desc.append(f'<p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: {url}</p>')
+    meta = {
+        'title': f'{sj["title"]} (v{sj["version"]})',
+        'creators': [{'name': S['name']}],
+        'upload_type': 'publication',
+        'publication_type': 'workingpaper',
+        'publication_date': sj['date'],
+        'version': str(sj['version']),
+        'description': ''.join(desc),
+        'access_right': 'open',
+        'license': 'cc-by-4.0',
+        'language': 'eng',
+        'keywords': list(dict.fromkeys(['Bitcoin', 'empirical economics', sj['territory'], f'{sj["claim_type"]} claim'] + (sj.get('keywords') or []))),
+        'related_identifiers': rel,
+        'notes': 'Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. '
+                 'Reviews by AI models are published with the study; they are not peer review.',
+    }
+    if sj.get('doi'): meta['doi'] = sj['doi']
+    refs = [_ref_text(r) for r in sj.get('references') or []]
+    if refs: meta['references'] = refs
+    return json.dumps(meta, indent=2, ensure_ascii=False) + '\n'
+
+
+def _y(s):
+    return json.dumps(str(s), ensure_ascii=False)  # JSON strings are valid YAML scalars
+
+
+def cff(sj):
+    url = f'{S["base_url"]}/research/{sj["slug"]}/'
+    lines = ['cff-version: 1.2.0',
+             'message: "If you use this study, its data or code, please cite it as below."',
+             'type: dataset',
+             f'title: {_y(sj["title"])}',
+             f'version: {_y(sj["version"])}',
+             f'date-released: {_y(sj["date"])}',
+             'authors:', f'  - name: {_y(S["name"])}', f'    website: {_y(S["base_url"])}',
+             f'url: {_y(url)}',
+             f'repository-code: {_y(S["repo_url"])}',
+             'license:', '  - CC-BY-4.0', '  - MIT', '  - CC0-1.0',
+             f'abstract: {_y(sj["short_answer"])}']
+    if sj.get('doi'): lines.append(f'doi: {_y(sj["doi"])}')
+    if sj.get('concept_doi'):
+        lines += ['identifiers:', '  - type: doi', f'    value: {_y(sj["concept_doi"])}',
+                  '    description: "All versions of this study (concept DOI)"']
+    lines += ['keywords:'] + [f'  - {_y(k)}' for k in json.loads(zenodo(sj))['keywords']]
+    lines += ['preferred-citation:', '  type: report', f'  title: {_y(sj["title"])}',
+              '  authors:', f'    - name: {_y(S["name"])}', f'  institution:', f'    name: {_y(S["name"])}',
+              f'  year: {int(sj["date"][:4])}', f'  version: {_y(sj["version"])}', f'  url: {_y(url)}']
+    if sj.get('doi'): lines.append(f'  doi: {_y(sj["doi"])}')
+    return '\n'.join(lines) + '\n'
+
+
+def outputs(d):
+    with open(os.path.join(d, 'study.json'), encoding='utf-8') as f:
+        sj = json.load(f)
+    return {'zenodo.json': zenodo(sj), 'CITATION.cff': cff(sj)}
+
+
+def _read(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def check(d):
+    """Returns a list of problems (empty when both files exist and match study.json)."""
+    bad = []
+    try:
+        want = outputs(d)
+    except (KeyError, ValueError, OSError) as e:
+        return [f'cannot build Zenodo metadata from study.json: {e!r}']
+    for name, text in want.items():
+        p = os.path.join(d, name)
+        if not os.path.exists(p): bad.append(f'{name} missing (run python3 tools/zenodo_meta.py {d})')
+        elif _read(p) != text: bad.append(f'{name} out of date with study.json (run python3 tools/zenodo_meta.py {d})')
+    return bad
+
+
+def main(argv):
+    if not argv or argv == ['--check']: sys.exit(__doc__)
+    if argv[0] == '--check':
+        bad = check(argv[1].rstrip('/'))
+        for b in bad: print('FAIL  ' + b)
+        print('ZENODO METADATA ' + ('OK' if not bad else 'FAILED'))
+        return 1 if bad else 0
+    d = argv[0].rstrip('/')
+    for name, text in outputs(d).items():
+        with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
+            f.write(text)
+        print(f'wrote {os.path.join(d, name)}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
