@@ -68,6 +68,8 @@ jobs:
       - name: Published outputs must rebuild from their data and code (no deploy on mismatch)
         run: python3 tools/rebuild_check.py --install
       - run: for s in studies/*/; do [ -f "$s/study.json" ] && python3 tools/release_check.py "$s"; done; true
+      - name: PDF of each study for Google Scholar (tools/study_pdf.py; a page whose PDF fails keeps no PDF tag)
+        run: python3 tools/study_pdf.py dist
       - id: changed
         name: List pages that differ from the live site (for IndexNow)
         run: echo "urls=$(python3 tools/indexnow.py changed)" >> "$GITHUB_OUTPUT"

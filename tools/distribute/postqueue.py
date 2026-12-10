@@ -18,7 +18,7 @@ MAX_IMAGES = 4
 ANNOUNCEMENT_RULE_FROM = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)   # earlier announcements were already sent
 MAX_ANNOUNCEMENT_PARTS = 3          # founder standard, Dec 10, 2026: a publication's announcement is at most three posts
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
-LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle'}
+LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle', 'reshare_of'}
 # Weekly cap (founder decision, December 10, 2026): at most four publication days a week, one per day, series included.
 # A post labelled slot = "launch" (a publication's first post), "follow-up" (a later angle on a published study) or
 # "update" (an older study brought back because something real changed) takes that day. Follow-ups and updates use only
@@ -28,7 +28,7 @@ MAX_SLOT_DAYS_PER_WEEK = 4
 SOCIAL = ('bluesky', 'mastodon', 'nostr', 'x')
 # The five editorial formats (PLAYBOOK.md section 7a): the fixed angles a study's posts are drawn from.
 ANGLES = ('finding', 'discovery', 'surprise', 'method', 'limits', 'next-question', 'update', 'secondary', 'change',
-          'implication', 'cross-study')
+          'implication', 'cross-study', 'myth')
 MAX_PARTS = 8                      # the playbook asks for 6 or fewer; more is an error
 URL_RE = re.compile(r'https?://[^\s<>"\')\]]+[^\s<>"\')\].,;:!?]')
 
