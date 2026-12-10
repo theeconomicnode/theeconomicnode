@@ -252,6 +252,21 @@ class MentionLinks(unittest.TestCase):
         self.assertTrue(self.f({}, '<main></main>'))
         self.assertTrue(self.f({**self.META, 'references': [{'citation': 'X'}]}, '<main></main>'))
 
+
+class OpenLinks(unittest.TestCase):
+    """release_check 17: no links that need a sign-in."""
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.link_errors
+
+    def test_site_links_pass(self):
+        self.assertEqual(self.f('<a href="/research/s/materials/#reviews">r</a> <a href="https://github.com/o/r/releases/download/x/a.mp3">a</a>'), [])
+
+    def test_private_and_browse_links_fail(self):
+        self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/research/blob/main/x.md">x</a>'))
+        self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/s/reviews">x</a>'))
+
 if __name__ == '__main__':
     unittest.main()
 

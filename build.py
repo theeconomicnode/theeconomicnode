@@ -478,6 +478,91 @@ def data_through_box(dest):
             'headline number moves beyond the tolerance the protocol set, the study is reassessed, and any change is published '
             'as a reviewed new version, listed under corrections.</p></aside>')
 
+def md_html(text):
+    """A small Markdown renderer for a study's own text files (reviews, protocol, data notes): headings, paragraphs,
+    lists, tables, fenced code, bold, italics, inline code and links. Enough for our files; no raw HTML passes through."""
+    e = html.escape
+    def inline(t):
+        t = e(t)
+        t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+        t = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
+        t = re.sub(r'(?<![*\w])\*([^*\n]+)\*(?![*\w])', r'<i>\1</i>', t)
+        t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2">\1</a>', t)
+        return t
+    out, lines, i, prev = [], text.split('\n'), 0, 1
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith('```'):
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith('```'): j += 1
+            out.append('<pre><code>' + e('\n'.join(lines[i + 1:j])) + '</code></pre>'); i = j + 1; continue
+        if m := re.match(r'(#{1,6})\s+(.*)', ln):
+            lv = min(len(m.group(1)) + 1, 6, prev + 1); prev = lv; out.append(f'<h{lv}>{inline(m.group(2))}</h{lv}>'); i += 1; continue
+        if ln.lstrip().startswith('|'):
+            rows = []
+            while i < len(lines) and lines[i].lstrip().startswith('|'):
+                cells = [c.strip() for c in lines[i].strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-{2,}:?', c) for c in cells if c): rows.append(cells)
+                i += 1
+            if rows:
+                out.append('<div class="tblwrap"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in rows[0]) + '</tr></thead><tbody>'
+                           + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows[1:]) + '</tbody></table></div>')
+            continue
+        if re.match(r'\s*(?:[-*]|\d+\.)\s+', ln):
+            tag = 'ol' if re.match(r'\s*\d+\.', ln) else 'ul'; items = []
+            while i < len(lines) and (re.match(r'\s*(?:[-*]|\d+\.)\s+', lines[i]) or (lines[i].startswith('  ') and lines[i].strip() and items)):
+                if re.match(r'\s*(?:[-*]|\d+\.)\s+', lines[i]): items.append(re.sub(r'\s*(?:[-*]|\d+\.)\s+', '', lines[i], count=1))
+                else: items[-1] += ' ' + lines[i].strip()
+                i += 1
+            out.append(f'<{tag}>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + f'</{tag}>'); continue
+        if not ln.strip() or re.fullmatch(r'\s*-{3,}\s*', ln):
+            i += 1; continue
+        para = []
+        while i < len(lines) and lines[i].strip() and not re.match(r'(#{1,6}\s|```|\s*\||\s*(?:[-*]|\d+\.)\s+)', lines[i]):
+            para.append(lines[i].strip()); i += 1
+        out.append('<p>' + inline(' '.join(para)) + '</p>')
+    return '\n'.join(out)
+
+MATERIAL_GROUPS = [('data', 'Data', 'Aggregate data (CC0 1.0). Column notes are in the data README.'),
+                   ('code', 'Code', 'The frozen test scripts and the rebuild script (MIT).'),
+                   ('outputs', 'Outputs', 'Every published table and chart, exactly as the rebuild script writes them.'),
+                   ('protocol', 'Protocol', 'The confirmation protocol and its amendment, each with its OpenTimestamps proof.'),
+                   ('reviews', 'Reviews', 'Every review, unedited, and our response to every finding.'),
+                   ('', 'Citation and licence', 'Citation files, deposit metadata and the licence.')]
+
+def materials_pages(entry):
+    """Research materials hosted on the site itself, so no link on a study page needs a GitHub account or a sign-in:
+    /research/<slug>/materials/ lists every file in the package, and each Markdown file (reviews, protocol, data notes)
+    also gets a readable page beside it. Returns (meta, body) pairs for build()."""
+    slug = entry['slug']; src = os.path.join(ROOT, 'studies', slug); base = f'/research/{slug}/'
+    files = sorted(os.path.relpath(os.path.join(d, f), src).replace(os.sep, '/') for d, _, fs in os.walk(src) for f in fs)
+    files = [f for f in files if f != 'index.html' and not f.startswith(('data/latest/', 'cards/'))]
+    pages, groups = [], []
+    for key, title, note in MATERIAL_GROUPS:
+        sel = [f for f in files if (f.startswith(key + '/') if key else '/' not in f)]
+        if not sel: continue
+        lis = []
+        for f in sel:
+            size = os.path.getsize(os.path.join(src, f))
+            human = f'{size / 1e6:.1f} MB' if size >= 1e6 else f'{max(1, round(size / 1e3))} KB'
+            extra = ''
+            if f.endswith('.md'):
+                rp = base + f[:-3] + '/'
+                pages.append(({'title': f'{os.path.basename(f)[:-3].replace("-", " ").capitalize()}: {entry["title"]}',
+                               'description': f'{title} file {f} from the published study "{entry["title"]}", The Economic Node.'[:158],
+                               'path': rp, 'nav': 'research'},
+                              f'<p class="kicker"><a href="{base}materials/">Research materials</a> · <a href="{base}">{html.escape(entry["title"])}</a></p>'
+                              f'<h1>{html.escape(os.path.basename(f)[:-3].replace("-", " ").capitalize())}</h1>'
+                              f'<p class="muted"><a href="{base}{f}">Plain text</a></p>' + md_html(open(os.path.join(src, f), encoding='utf-8').read())))
+                extra = f' <a href="{rp}">Read</a> ·'
+            lis.append(f'<li><code>{html.escape(f)}</code> ·{extra} <a href="{base}{f}" download>Download</a> <span class="muted">({human})</span></li>')
+        groups.append(f'<h2 id="{key or "citation"}">{title}</h2><p>{note}</p><ul>' + ''.join(lis) + '</ul>')
+    body = (f'<h1>Research materials</h1><p class="lede">Everything behind <a href="{base}">{html.escape(entry["title"])}</a>: data, code, '
+            f'outputs, protocol and reviews, hosted here so they open without any account.</p>' + ''.join(groups))
+    pages.insert(0, ({'title': f'Research materials: {entry["title"]}', 'nav': 'research', 'path': base + 'materials/',
+                      'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
+    return pages
+
 def where_next(paths, slug):
     """The 'Where to go next' block (site.json where_next): only links to pages this build produces."""
     have = set(paths) | {f'/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')}
@@ -746,6 +831,9 @@ def build():
         pages.append(({'title': 'Podcast', 'description': 'Our published Bitcoin research read aloud: each study and note narrated, with transcripts, by a disclosed AI voice.',
                        'path': '/podcast/'}, podcast_body()))
     for s in REG['studies']:
+        if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
+            pages += materials_pages(s)
+    for s in REG['studies']:
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
@@ -872,7 +960,7 @@ def seo_check(files):
             except ValueError as e:
                 bad.append(f'{rel}: invalid JSON-LD ({e})')
         if 'Organization' not in types: bad.append(f'{rel}: JSON-LD has no Organization')
-        if rel.startswith('research/') and rel.count('/') > 1 and not {'ScholarlyArticle', 'Dataset'} <= set(types):
+        if rel.startswith('research/') and rel.count('/') == 2 and not {'ScholarlyArticle', 'Dataset'} <= set(types):
             bad.append(f'{rel}: study page lacks ScholarlyArticle and Dataset markup')
         if '/methods/notes/' in '/' + rel and 'TechArticle' not in types: bad.append(f'{rel}: methods note lacks TechArticle markup')
         if noindex: continue
@@ -897,6 +985,8 @@ def embed_check():
             if not m: bad.append(f'research/{st["slug"]}: no <figure id="{c["figure"]}"> on the page for chart {c["file"]}')
             elif 'class="embed-here"' not in m.group(1): bad.append(f'research/{st["slug"]}: chart {c["file"]} has no "Embed this chart" link under it')
         if 'class="use-bar"' not in doc: bad.append(f'research/{st["slug"]}: no "Use this study" bar')
+        if re.search(r'github\.com/theeconomicnode/research\b', doc):
+            bad.append(f'research/{st["slug"]}: a link into the private research repository (needs a sign-in)')
         if 'class="embeds"' in doc or '<!-- embed -->' in doc:
             bad.append(f'research/{st["slug"]}: a central "Embed this chart" section; each chart carries its own control instead')
     return bad
