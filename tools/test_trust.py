@@ -267,6 +267,28 @@ class OpenLinks(unittest.TestCase):
         self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/research/blob/main/x.md">x</a>'))
         self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/s/reviews">x</a>'))
 
+class Relations(unittest.TestCase):
+    """release_check 18: themes and typed relations."""
+    SITE = {'research_relations': {'_note': 'x', 'builds_on': 'Builds on', 'provides_context': 'Provides context'},
+            'research_themes': {'questions': ['How Bitcoin functions as money']}}
+    REG = {'studies': [{'id': '1', 'slug': 'a'}, {'id': '8', 'slug': 'b'}]}
+    TH = {'question': 'How Bitcoin functions as money', 'mechanism': ['unit of account'], 'measurement': ['round amounts']}
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = lambda m: release_check.relation_errors(m, self.SITE, self.REG)
+
+    def test_explicit_none_and_typed_pass(self):
+        self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': []}), [])
+        self.assertTrue(all(e.startswith('WARN') for e in self.f({'id': '1', 'themes': self.TH, 'related': [{'study': '99', 'relation': 'builds_on', 'note': 'Not published yet but planned.'}]})))
+        self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': 'b', 'relation': 'builds_on', 'note': 'Reuses the same size classes on fees.'}]}), [])
+
+    def test_missing_bare_or_bad_fail(self):
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': ['8']}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': '8', 'relation': 'similar', 'note': 'Reuses the same size classes on fees.'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': dict(self.TH, question='Other'), 'related': []}))
+
 if __name__ == '__main__':
     unittest.main()
 
