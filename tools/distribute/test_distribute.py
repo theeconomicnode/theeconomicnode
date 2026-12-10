@@ -340,6 +340,21 @@ class VideoEmailCheckTests(unittest.TestCase):
         noalt = ok.replace('alt = "Captioned video of two published charts with captions."', 'alt = "short"')
         self.assertTrue(any('video.alt' in e for e in self.errors(noalt, [('v.mp4', b'0')])))
 
+    def test_release_video_rules(self):
+        """A long narrated video lives in a GitHub release: YouTube only, synthetic flag, sha256 from episode.json."""
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, 'media', 'e'))
+            json.dump({'release': 'media-e-1', 'assets': {'video.mp4': {'sha256': 'a' * 64}}},
+                      open(os.path.join(root, 'media', 'e', 'episode.json'), 'w'))
+            head = 'id = "p"\nkind = "video"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["youtube"]\n'
+            ok = (head + '[video]\nfile = "video.mp4"\nrelease = "media-e-1"\nsha256 = "' + 'a' * 64 + '"\nsynthetic = true\n'
+                  'title = "T"\nalt = "Narrated video of a published study read by a disclosed AI voice."\n[[parts]]\ntext = "t"\n')
+            with mock.patch.object(q, 'ROOT', root):
+                self.assertEqual(self.errors(ok), [])
+                self.assertTrue(any('sha256' in e for e in self.errors(ok.replace('a' * 64, 'b' * 64))))
+                self.assertTrue(any('youtube only' in e for e in self.errors(ok.replace('["youtube"]', '["youtube", "x"]'))))
+                self.assertTrue(any('synthetic = true' in e for e in self.errors(ok.replace('synthetic = true\n', ''))))
+
     def test_email_needs_article(self):
         t = ('id = "p"\nkind = "announcement"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["email"]\n'
              '[[parts]]\ntext = "t"\n')
@@ -366,7 +381,7 @@ class PackageTests(unittest.TestCase):
                                    'alt': 'Blank synthetic test image standing in for a published chart card.'}]},
                       open(os.path.join(sd, 'study.json'), 'w'))
             with mock.patch.object(q, 'ROOT', root):
-                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video'])
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
                 self.assertEqual(sorted(p.id for p in posts), ['2027-01-14-s-chart-1', '2027-01-14-s-thread'])

@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""
+media.py: one narration, every audio and video asset. Turns a published page into a podcast episode, a 16:9 long-form
+video for YouTube, subtitles and a transcript, all from the same narration (tools/media/narration.py), so no asset
+can say anything the approved page does not.
+
+  python3 tools/media/make_media.py list                       sources and the state of their media
+  python3 tools/media/make_media.py make <source> [...]        make (or remake) the media for these sources
+  python3 tools/media/make_media.py make --missing             make media for every source that has none, is stale,
+                                                          or whose release is gone (needs GITHUB_TOKEN for that check)
+  python3 tools/media/make_media.py pending               list those sources (exit 0 even when none)
+        --no-upload   keep the audio and video local (media/<id>/), skip the draft release
+        --no-video    audio, transcript and subtitles only
+  python3 tools/media/make_media.py publish                    on main: publish the draft releases that merged episodes
+                                                          point to, verify every asset, write media/live.json
+  python3 tools/media/make_media.py check                      offline checks of every media/<id>/ folder
+  python3 tools/media/make_media.py cover static/podcast/cover.jpg    the podcast cover (3000x3000)
+
+What it writes, per source, in media/<id>/ (committed with the publication's pull request; small text files only):
+  episode.json   what was made, from which text (script sha256), with which model and voice; sizes, durations and
+                 sha256 of the audio and video; chapter times
+  transcript.txt the narration in written form (the page's text plus the spoken disclosure)
+  captions.vtt / captions.srt   subtitles timed to the narration
+  chapters.json  Podcasting 2.0 chapters (one per section heading)
+The audio (audio.mp3) and video (video.mp4) go to a DRAFT GitHub release, media-<id>, which nobody outside the
+organisation can see. When the pull request is merged (the founder's publication decision), the site deploy runs
+`publish`, which makes the release public after checking each file against episode.json; the podcast feed and the
+page's Listen line then point to it. GitHub releases have no bandwidth or total-size limit (GitHub docs, "About
+releases"), so hosting stays free at any audience size; the feed itself lives on our own domain, so it can move to
+any other host without listeners resubscribing.
+
+Requires: ffmpeg, and for `make` the packages in tools/media/requirements.txt (Kokoro, free and open-weight, on the
+CPU) and Chrome or Chromium for the video frames.
+"""
+import argparse, datetime as dt, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import narration as N  # noqa: E402
+
+ROOT, MEDIA, S = N.ROOT, N.MEDIA, N.S
+W, H, FPS = 1920, 1080, 24
+MP3_KBPS = 64
+LIVE = os.path.join(MEDIA, 'live.json')
+TEXT_FILES = ('episode.json', 'transcript.txt', 'captions.vtt', 'captions.srt', 'chapters.json')
+BINARIES = {'audio.mp3': 'audio/mpeg', 'video.mp4': 'video/mp4'}
+CAPTION_CHARS = 84   # at most two lines of about 42 characters on screen
+
+
+def repo():
+    m = re.match(r'https://github\.com/([^/]+/[^/]+?)/?$', S['repo_url'])
+    return m.group(1)
+
+
+def tag(ep_id, script_sha):
+    """One release per narration: a page whose text changes gets a new release, never a replaced file."""
+    return f'media-{ep_id}-{script_sha[:8]}'
+
+
+def asset_url(ep, name):
+    return f'{S["repo_url"]}/releases/download/{ep["release"]}/{name}'
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# ---- subtitles ---------------------------------------------------------------------------------------------------
+
+def chunk_cues(cues):
+    """Splits long sentences into on-screen chunks of at most CAPTION_CHARS, of similar length (no one-word tail),
+    timed in proportion to their length."""
+    import math
+    out = []
+    for start, end, text in cues:
+        words = text.split()
+        n = max(1, math.ceil(len(text) / CAPTION_CHARS))
+        target = len(text) / n
+        parts, cur = [], ''
+        for w in words:
+            nxt = f'{cur} {w}'.strip()
+            if cur and (len(nxt) > CAPTION_CHARS or (len(cur) >= target and len(parts) < n - 1)):
+                parts.append(cur); cur = w
+            else:
+                cur = nxt
+        if cur: parts.append(cur)
+        total = sum(len(p) for p in parts) or 1
+        t = start
+        for p in parts:
+            d = (end - start) * len(p) / total
+            out.append((round(t, 3), round(t + d, 3), p)); t += d
+    return out
+
+
+def ts(sec, sep='.'):
+    ms = int(round(sec * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+    return f'{h:02}:{m:02}:{s:02}{sep}{ms:03}'
+
+
+def vtt(cues):
+    return 'WEBVTT\n\n' + ''.join(f'{ts(a)} --> {ts(b)}\n{t}\n\n' for a, b, t in cues)
+
+
+def srt(cues):
+    return ''.join(f'{i}\n{ts(a, ",")} --> {ts(b, ",")}\n{t}\n\n' for i, (a, b, t) in enumerate(cues, 1))
+
+
+def ass(cues):
+    esc = lambda t: t.replace('\\', '\\\\').replace('{', '(').replace('}', ')')
+    ass_ts = lambda s: f'{int(s // 3600)}:{int(s % 3600 // 60):02}:{s % 60:05.2f}'
+    head = (f'[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n'
+            '[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, '
+            'Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
+            'Style: Default,Inter,50,&H00191919,&H00191919,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,2,240,240,96,1\n\n'
+            '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
+    return head + ''.join(f'Dialogue: 0,{ass_ts(a)},{ass_ts(b)},Default,,0,0,0,,{esc(t)}\n' for a, b, t in cues)
+
+
+def chapters(marks, total):
+    """One chapter for the opening and one per section heading (Podcasting 2.0 chapters, and YouTube's description
+    chapters: first at 0:00, each at least 10 seconds)."""
+    ch = [{'startTime': 0, 'title': 'Introduction'}]
+    for t, kind, text in marks:
+        if kind == 'heading' and t - ch[-1]['startTime'] >= 10:
+            ch.append({'startTime': round(t, 2), 'title': text})
+        elif kind == 'outro' and t - ch[-1]['startTime'] >= 10:
+            ch.append({'startTime': round(t, 2), 'title': 'About this narration'})
+    return ch if len(ch) >= 3 and total - ch[-1]['startTime'] >= 10 else ch[:1]
+
+
+def clock(sec):
+    sec = int(sec); h, r = divmod(sec, 3600); m, s = divmod(r, 60)
+    return f'{h}:{m:02}:{s:02}' if h else f'{m}:{s:02}'
+
+
+# ---- video frames ------------------------------------------------------------------------------------------------
+
+def frames(src, marks, blocks, total):
+    """(start, html) slides: title card, one card per section, chart cards where the narration reaches a chart's
+    published caption (studies), and an end card. Bottom 300 px stay clear for the burned-in subtitles."""
+    from card import INK, INK2, INK3, LINE, SOFT, BTC_BRAND, SERIF, SANS, wordmark, shell
+    label = N.KIND_LABEL[src['kind']]
+    rule = f'<div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>'
+    top = f'<div style="position:absolute;left:120px;top:70px">{wordmark(38)}</div>'
+    foot = (f'<div style="position:absolute;right:120px;top:80px;font:500 24px/1 {SANS};color:{INK3}">'
+            f'AI-generated voice · {html.escape(S["domain"])}</div>')
+    heads = [m for m in marks if m[1] == 'heading']
+    charts = []
+    if src.get('study_dir'):
+        sj = json.load(open(os.path.join(ROOT, src['study_dir'], 'study.json'), encoding='utf-8'))
+        charts = [c for c in sj.get('charts', []) if c.get('file') and c.get('caption')]
+    title = next(t for _, k, t in marks if k == 'title')
+    out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
+<div style="position:absolute;left:120px;right:220px;top:300px">
+ <div style="font:600 30px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(label)}</div>
+ <div style="margin-top:30px;font:600 84px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>
+ <div style="margin-top:44px;font:400 32px/1.4 {SANS};color:{INK2}">Read by an AI-generated voice from the published text</div>
+</div>'''))]
+    for i, (t, _, text) in enumerate(heads, 1):
+        out.append((t, shell(W, H, f'''{rule}{top}{foot}
+<div style="position:absolute;left:120px;right:220px;top:330px">
+ <div style="font:500 28px/1 {SANS};color:{INK3}">Section {i} of {len(heads)}</div>
+ <div style="margin-top:26px;font:600 76px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(text)}</div>
+</div>''')))
+    for c in charts:
+        hit = next((t for t, k, text in marks if k == 'para' and c['caption'] in text), None)
+        img = os.path.join(ROOT, src['study_dir'], 'outputs', c['file'])
+        if hit is None or not os.path.isfile(img):
+            continue
+        out.append((hit, shell(W, H, f'''{rule}{top}{foot}
+<img src="file://{img}" style="position:absolute;left:50%;top:150px;transform:translateX(-50%);max-width:1500px;max-height:620px;border:1px solid {LINE};border-radius:12px">''')))
+    t_out = next(t for t, k, _ in marks if k == 'outro')
+    url = (S['base_url'] + src['path']).replace('https://', '')
+    out.append((t_out, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
+<div style="position:absolute;left:120px;right:220px;top:300px">
+ <div style="font:600 72px/1.12 {SERIF};color:{INK}">Read the full {html.escape(label)}</div>
+ <div style="margin-top:36px;font:600 40px/1.3 {SANS};color:#1f5fae;word-break:break-all">{html.escape(url)}</div>
+ <div style="margin-top:40px;font:400 30px/1.45 {SANS};color:{INK2}">Narrated by an AI-generated voice. Research, not financial advice. Text and charts CC BY 4.0.</div>
+</div>''')))
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def make_video(src, marks, blocks, cues, mp3, total, out):
+    from card import render
+    slides = frames(src, marks, blocks, total)
+    with tempfile.TemporaryDirectory() as d:
+        cmd = ['ffmpeg', '-y', '-loglevel', 'error']
+        for i, (start, doc) in enumerate(slides):
+            p = os.path.join(d, f's{i}.png'); render(doc, (W, H), p)
+            end = slides[i + 1][0] if i + 1 < len(slides) else total
+            cmd += ['-loop', '1', '-framerate', str(FPS), '-t', f'{max(0.5, end - start):.3f}', '-i', p]
+        open(os.path.join(d, 'subs.ass'), 'w', encoding='utf-8').write(ass(cues))
+        fonts = os.path.join(ROOT, 'static', 'fonts')
+        n = len(slides)
+        filt = (''.join(f'[{i}:v]scale={W}:{H},format=yuv420p,setsar=1[v{i}];' for i in range(n))
+                + ''.join(f'[v{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=0[cat];'
+                + f"[cat]subtitles=subs.ass:fontsdir='{fonts}'[v]")
+        cmd += ['-i', mp3, '-filter_complex', filt, '-map', '[v]', '-map', f'{n}:a', '-c:v', 'libx264', '-preset', 'medium',
+                '-tune', 'stillimage', '-crf', '28', '-r', str(FPS), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
+                '-shortest', '-movflags', '+faststart', '-map_metadata', '-1', '-fflags', '+bitexact', os.path.abspath(out)]
+        subprocess.run(cmd, check=True, cwd=d)
+
+
+# ---- making an episode -------------------------------------------------------------------------------------------
+
+def make(src, upload=True, video=True):
+    import numpy as np
+    import tts
+    blocks = N.script(src)
+    print(f'[{src["id"]}] narrating {N.words(blocks)} words with {tts.MODEL}, voice {tts.VOICE} ...', file=sys.stderr)
+    samples, cues, marks = tts.synthesize(blocks)
+    total = len(samples) / tts.RATE
+    d = os.path.join(MEDIA, src['id']); os.makedirs(d, exist_ok=True)
+    mp3 = os.path.join(d, 'audio.mp3')
+    title = N.script(src)[1]['text']
+    pcm = np.clip(samples, -1, 1).astype('<f4').tobytes()
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(tts.RATE), '-ac', '1', '-i', '-',
+                    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', f'{MP3_KBPS}k',
+                    '-map_metadata', '-1', '-fflags', '+bitexact', '-id3v2_version', '3',
+                    '-metadata', f'title={title}', '-metadata', f'artist={S["name"]}', '-metadata', f'album={S["name"]}',
+                    '-metadata', 'comment=Read by an AI-generated voice (Kokoro) from the published text.',
+                    '-metadata', f'copyright=CC BY 4.0, {S["name"]}', mp3], input=pcm, check=True)
+    shown = chunk_cues(cues)
+    open(os.path.join(d, 'transcript.txt'), 'w', encoding='utf-8').write(N.script_text(blocks))
+    open(os.path.join(d, 'captions.vtt'), 'w', encoding='utf-8').write(vtt(shown))
+    open(os.path.join(d, 'captions.srt'), 'w', encoding='utf-8').write(srt(shown))
+    ch = chapters(marks, total)
+    json.dump({'version': '1.2.0', 'chapters': ch}, open(os.path.join(d, 'chapters.json'), 'w', encoding='utf-8'), indent=1)
+    assets = {'audio.mp3': {'bytes': os.path.getsize(mp3), 'sha256': sha256(mp3), 'type': BINARIES['audio.mp3']}}
+    if video:
+        mp4 = os.path.join(d, 'video.mp4')
+        print(f'[{src["id"]}] rendering the {total / 60:.1f}-minute video ...', file=sys.stderr)
+        make_video(src, marks, blocks, shown, mp3, total, mp4)
+        assets['video.mp4'] = {'bytes': os.path.getsize(mp4), 'sha256': sha256(mp4), 'type': BINARIES['video.mp4'],
+                               'width': W, 'height': H}
+    ep = {'id': src['id'], 'kind': src['kind'], 'title': title, 'description': src['description'], 'source': src['path'],
+          'source_file': src['file'], 'version': src.get('version'), 'date': src['date'],
+          'duration_s': round(total, 2), 'words': N.words(blocks), 'script_sha256': N.script_sha(blocks),
+          'voice': {'engine': tts.ENGINE, 'model': tts.MODEL, 'voice': tts.VOICE, 'lang': tts.LANG, 'speed': tts.SPEED,
+                    'ai_generated': True, 'model_sha256': tts.FILES['kokoro-v1.0.onnx']},
+          'release': tag(src['id'], N.script_sha(blocks)), 'assets': assets,
+          'chapters': [[c['startTime'], c['title']] for c in ch]}
+    json.dump(ep, open(os.path.join(d, 'episode.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    open(os.path.join(d, 'episode.json'), 'a').write('\n')
+    print(f'[{src["id"]}] {clock(total)}, audio {assets["audio.mp3"]["bytes"] / 1e6:.1f} MB'
+          + (f', video {assets["video.mp4"]["bytes"] / 1e6:.1f} MB' if video else ''), file=sys.stderr)
+    if upload:
+        upload_draft(ep, d)
+    return ep
+
+
+# ---- GitHub releases ---------------------------------------------------------------------------------------------
+
+def gh(method, path, data=None, raw=None, ctype=None, host='api.github.com'):
+    tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    if not tok:
+        try: tok = subprocess.run(['gh', 'auth', 'token'], capture_output=True, text=True).stdout.strip()
+        except FileNotFoundError: tok = ''
+    if not tok: sys.exit('GITHUB_TOKEN is needed to reach the release')
+    body = raw if raw is not None else (json.dumps(data).encode() if data is not None else None)
+    req = urllib.request.Request(f'https://{host}{path}', data=body, method=method, headers={
+        'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+        **({'Content-Type': ctype or 'application/json'} if body is not None else {})})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            txt = r.read()
+            return json.loads(txt) if txt else {}
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return None
+        raise SystemExit(f'GitHub API {method} {path}: {e.code} {e.read()[:300]!r}')
+
+
+def find_release(t):
+    """Drafts have no tag yet, so look them up by name in the release list."""
+    for page in range(1, 11):
+        rels = gh('GET', f'/repos/{repo()}/releases?per_page=100&page={page}') or []
+        for r in rels:
+            if r.get('tag_name') == t or r.get('name') == t:
+                return r
+        if len(rels) < 100: return None
+    return None
+
+
+def upload_draft(ep, d):
+    t = ep['release']
+    r = find_release(t)
+    if r and not r['draft']:
+        sys.exit(f'{t} is already published; its files are never replaced.')
+    if not r:
+        r = gh('POST', f'/repos/{repo()}/releases', {
+            'tag_name': t, 'name': t, 'draft': True, 'target_commitish': 'main',
+            'body': (f'Audio and video for "{ep["title"]}" ({S["base_url"]}{ep["source"]}), read by an AI-generated voice '
+                     f'({ep["voice"]["model"]}, voice {ep["voice"]["voice"]}) from the published text. Made by tools/media/make_media.py; '
+                     f'checked against media/{ep["id"]}/episode.json and published when the publication is merged.')})
+    for a in r.get('assets', []):
+        gh('DELETE', f'/repos/{repo()}/releases/assets/{a["id"]}')
+    for name, meta in ep['assets'].items():
+        with open(os.path.join(d, name), 'rb') as f:
+            gh('POST', f'/repos/{repo()}/releases/{r["id"]}/assets?name={name}', raw=f.read(), ctype=meta['type'],
+               host='uploads.github.com')
+    print(f'[{ep["id"]}] uploaded to draft release {t}: {r.get("html_url", "")}', file=sys.stderr)
+
+
+def publish():
+    """Run by the site deploy on main. For each merged episode: publish its draft release, check every asset's size
+    and sha256 against episode.json, and list the episodes that passed in media/live.json, the only ones the feed
+    and the pages use. An episode that fails is left out with a warning; it never blocks the site."""
+    live = []
+    for ep in episodes():
+        r = find_release(ep['release'])
+        if not r:
+            print(f'WARNING {ep["id"]}: no release {ep["release"]}; left out of the feed'); continue
+        got = {a['name']: a for a in r.get('assets', [])}
+        bad = [n for n, m in ep['assets'].items() if n not in got or got[n]['size'] != m['bytes']
+               or (got[n].get('digest') and got[n]['digest'] != 'sha256:' + m['sha256'])]
+        if bad:
+            print(f'WARNING {ep["id"]}: release assets {bad} missing or not matching episode.json; left out'); continue
+        if r['draft']:
+            gh('PATCH', f'/repos/{repo()}/releases/{r["id"]}', {'draft': False, 'tag_name': ep['release'],
+                                                                'target_commitish': os.environ.get('GITHUB_SHA', 'main'),
+                                                                'make_latest': 'false'})
+            print(f'{ep["id"]}: published release {ep["release"]}')
+        live.append(ep['id'])
+    os.makedirs(MEDIA, exist_ok=True)
+    json.dump(sorted(live), open(LIVE, 'w'), indent=1)
+    print(f'{len(live)} episode(s) live')
+
+
+# ---- reading episodes (used by build.py) -------------------------------------------------------------------------
+
+def episodes():
+    """Every committed episode.json, newest first."""
+    out = []
+    if os.path.isdir(MEDIA):
+        for name in sorted(os.listdir(MEDIA)):
+            f = os.path.join(MEDIA, name, 'episode.json')
+            if os.path.isfile(f):
+                out.append(json.load(open(f, encoding='utf-8')))
+    return sorted(out, key=lambda e: (e['date'], e['id']), reverse=True)
+
+
+def live_episodes():
+    """Episodes the site shows. On the deploy, only those `publish` verified; elsewhere (local builds, checks) all."""
+    eps = episodes()
+    if os.path.isfile(LIVE):
+        ok = set(json.load(open(LIVE)))
+        eps = [e for e in eps if e['id'] in ok]
+    return eps
+
+
+def check():
+    bad, warn = [], []
+    srcs = {s['id']: s for s in N.sources()}
+    for ep in episodes():
+        d = os.path.join(MEDIA, ep['id'])
+        for f in TEXT_FILES:
+            if not os.path.isfile(os.path.join(d, f)): bad.append(f'{ep["id"]}: missing {f}')
+        if 'audio.mp3' not in ep.get('assets', {}): bad.append(f'{ep["id"]}: no audio.mp3 in episode.json')
+        if not ep.get('voice', {}).get('ai_generated'): bad.append(f'{ep["id"]}: voice must be marked ai_generated')
+        src = srcs.get(ep['id'])
+        if not src:
+            bad.append(f'{ep["id"]}: its page is not a published study, research note or methods note'); continue
+        if N.state(src) == 'stale':
+            warn.append(f'{ep["id"]}: the page text changed since this narration was made; run make_media.py make --missing')
+        tr = open(os.path.join(d, 'transcript.txt'), encoding='utf-8').read()
+        if 'AI-generated voice' not in tr: bad.append(f'{ep["id"]}: transcript lacks the spoken AI-voice disclosure')
+    for s in srcs.values():
+        if not os.path.isfile(os.path.join(MEDIA, s['id'], 'episode.json')):
+            warn.append(f'{s["id"]}: no narration yet (make_media.py make {s["id"]})')
+    for w in warn: print('note:', w)
+    print('Media check passed' if not bad else 'Media check FAILED:\n  ' + '\n  '.join(bad))
+    return not bad
+
+
+def cover(out):
+    """Podcast cover: 3000x3000, RGB (Apple Podcasts: 1400 to 3000 px square, JPEG or PNG). Same type and colours as the
+    site card; orange only in the wordmark and the thin top rule."""
+    from card import INK, INK2, LINE, SOFT, BTC_BRAND, SERIF, SANS, wordmark, shell, render
+    s = 3000
+    blocks = ''.join(f'<rect x="{i * 150}" y="0" width="110" height="110" rx="14" fill="{LINE}"/>'
+                     + (f'<line x1="{i * 150 + 110}" y1="55" x2="{i * 150 + 150}" y2="55" stroke="{LINE}" stroke-width="6"/>' if i < 4 else '')
+                     for i in range(5))
+    doc = shell(s, s, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:36px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;left:260px;top:420px">{wordmark(196)}</div>
+<div style="position:absolute;left:260px;right:300px;top:900px;font:600 230px/1.08 {SERIF};color:{INK};letter-spacing:-.012em">
+Research on Bitcoin as an economic system, read aloud</div>
+<div style="position:absolute;left:260px;bottom:330px;font:500 96px/1.2 {SANS};color:{INK2}">Narrated by an AI voice</div>
+<svg style="position:absolute;left:260px;bottom:540px" width="710" height="110" viewBox="0 0 710 110" aria-hidden="true">{blocks}</svg>''')
+    with tempfile.TemporaryDirectory() as d:
+        png = os.path.join(d, 'cover.png'); render(doc, (s, s), png)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', png, '-q:v', '3', '-pix_fmt', 'yuvj444p',
+                        '-map_metadata', '-1', os.path.abspath(out)], check=True)
+    print(f'wrote {out} ({os.path.getsize(out) / 1e3:.0f} KB)')
+
+
+def pending():
+    """Sources whose media are missing or stale, or whose committed episode.json names a release that doesn't exist
+    (checked only when a GitHub token is available)."""
+    out, online = [], bool(os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN'))
+    for s in N.sources():
+        st = N.state(s)
+        if st == 'current' and online and not find_release(N.episode(s)['release']):
+            st = 'unreleased'
+        if st != 'current':
+            out.append((st, s))
+    return out
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description='One narration, every audio and video asset.')
+    ap.add_argument('cmd', choices=['list', 'make', 'pending', 'publish', 'check', 'cover'])
+    ap.add_argument('args', nargs='*')
+    ap.add_argument('--missing', action='store_true')
+    ap.add_argument('--no-upload', action='store_true')
+    ap.add_argument('--no-video', action='store_true')
+    a = ap.parse_args(argv)
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
+    if a.cmd == 'list':
+        N.main(['list'])
+    elif a.cmd == 'make':
+        srcs = [s for _, s in pending()] if a.missing else [N.find(x) for x in a.args]
+        if not srcs: print('Nothing to make: every published page has current media.')
+        for s in srcs:
+            make(s, upload=not a.no_upload, video=not a.no_video)
+    elif a.cmd == 'pending':
+        for st, s in pending():
+            print(f'{st:10} {s["id"]}')
+    elif a.cmd == 'publish':
+        publish()
+    elif a.cmd == 'check':
+        return 0 if check() else 1
+    elif a.cmd == 'cover':
+        cover(a.args[0] if a.args else os.path.join(ROOT, 'static', 'podcast', 'cover.jpg'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -32,7 +32,7 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 3. `python3 tools/zenodo_meta.py studies/<slug>` writes its deposit metadata; then `python3 tools/release_check.py studies/<slug>` passes (it includes the byte-for-byte rebuild and the metadata check).
 4. In `studies.json`, set `published: true` and fill version, date, finding type and summary.
 5. `python3 build.py --check` passes.
-6. Claude opens a pull request; the founder approves it. Approval publishes.
+6. Claude opens a pull request; the founder approves it. Approval publishes. `tools/distribute/package.py` (run in that pull request) also makes the study's narration: podcast episode, long video, transcript and subtitles (`tools/media/make_media.py`; the `media.yml` workflow does it if the agent couldn't). The merge publishes them with the study.
 7. Deposit the study package on Zenodo with the metadata in `studies/<slug>/zenodo.json` (the deposit standard; creator "The Economic Node", never a person), add the DOI and concept DOI to `study.json`, regenerate with `tools/zenodo_meta.py` and open a small follow-up pull request. The repository-level `.zenodo.json` covers archives of the whole repository, not individual studies. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
 
 ## Protocol ledger
@@ -85,6 +85,15 @@ A separate publication category (founder decision, Dec 9, 2026): short explanati
 - **Files.** `content/methods-notes/<slug>.html` with `"kind": "methods-note"` and `"date"` in its header, path `/methods/notes/<slug>/`. `build.py` lists notes on the Methods page and adds them to the feed and `llms.txt`.
 - **Approval.** A pull request; the founder's merge publishes it. No schedule.
 - **Backlog.** Kept in the project's research files (methods-notes backlog). It is also a source for the article idea-generation step when research ideas run out; an idea taken from it still goes through the challenge note like any other.
+
+## Podcast and narrated video
+
+Each published page is read aloud by a free, disclosed AI voice; see `distribution/PLAYBOOK.md` 12c.
+- `python3 tools/media/make_media.py list`: which pages have current, stale or missing narrations.
+- `python3 tools/media/narration.py script <slug>`: the exact text a page would be read as (check this when a page has tables or code; mark screen-only passages `data-audio="skip"`).
+- `pip install -r tools/media/requirements.txt`, then `python3 tools/media/make_media.py make <slug>`: narrate, render, upload to a draft release (`--no-upload` keeps the files in `media/<id>/` for a preview).
+- The site deploy publishes merged drafts (`make_media.py publish`); a missing or mismatched release leaves that episode out of the feed with a warning, never blocks the site.
+- Feed: `/podcast/feed.xml`. Cover: `static/podcast/cover.jpg`, from `make_media.py cover`.
 
 ## Distribution (social posts)
 

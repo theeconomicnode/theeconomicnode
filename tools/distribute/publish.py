@@ -178,6 +178,7 @@ def main(argv):
                 continue
             prev = state.get(post.id, p) or {}
             try:
+                fetch_release_video(post)
                 sent = P.PUBLISHERS[p](post, parts)
                 state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent],
                                        'ids': [x['id'] for x in sent], 'labels': post.labels,
@@ -195,6 +196,23 @@ def main(argv):
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
     return 0 if ok else 1
+
+
+def fetch_release_video(post):
+    """A long narrated video is kept in a GitHub release (tools/media/make_media.py), not in the queue. Download it into the
+    post folder and refuse to send unless its sha256 matches the one the approved post names."""
+    vid = post.data.get('video') or {}
+    if not vid.get('release'):
+        return
+    path = os.path.join(post.dir, vid['file'])
+    if not os.path.isfile(path):
+        import urllib.request
+        url = f'https://github.com/{os.environ.get("GITHUB_REPOSITORY", "theeconomicnode/theeconomicnode")}/releases/download/{vid["release"]}/{vid["file"]}'
+        urllib.request.urlretrieve(url, path)
+    h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    if h != vid['sha256']:
+        os.remove(path)
+        raise RuntimeError(f'{vid["release"]}/{vid["file"]}: sha256 {h} does not match the approved {vid["sha256"]}')
 
 
 if __name__ == '__main__':

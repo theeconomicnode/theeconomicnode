@@ -28,4 +28,5 @@ The Economic Node is an independent research project. This repository is its pub
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
 - Test these trust tools: `python3 -m unittest tools/test_trust.py`
 - Check queued posts: `python3 tools/distribute/check.py --preview`
+- Narrate published pages (podcast episode, long video, subtitles, transcript): `python3 tools/media/make_media.py make --missing`; check: `python3 tools/media/make_media.py check`; test: `python3 -m unittest discover -s tools/media -p 'test_*.py'`
 - Deploys run automatically from `main` via `.github/workflows/pages.yml`; approved posts are sent by `.github/workflows/distribution-publish.yml`.

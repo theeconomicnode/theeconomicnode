@@ -1,0 +1,63 @@
+name: Narration (podcast episode and long video)
+# On a pull request that publishes or changes a study, research note or methods note: read the page aloud with the
+# free, open-weight Kokoro voice, then commit the transcript, subtitles, chapters and episode.json to the pull request
+# and put the audio and the long video in a DRAFT release. Nothing is public until the founder merges: the site
+# deploy then publishes the release after checking every file (pages.yml, `make_media.py publish`).
+# Pages that already have current media are skipped, so this costs nothing on unrelated pull requests.
+on:
+  pull_request:
+    paths: ['studies.json', 'studies/**', 'content/methods-notes/**', 'tools/media/**', 'media/**', '.github/workflows/media.yml']
+permissions:
+  contents: write
+concurrency:
+  group: media-${{ github.head_ref }}
+  cancel-in-progress: true
+jobs:
+  narrate:
+    # Same-repository branches only (a fork's branch can't be written to, and gets no write token).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the narration tools (no network)
+        run: python3 -m unittest discover -s tools/media -p 'test_*.py' -v
+      - name: Check committed media (offline)
+        run: python3 tools/media/make_media.py check
+      - id: todo
+        name: Which pages need a narration (missing, stale, or no release yet)?
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/media/make_media.py pending | tee pending.txt
+          if [ -s pending.txt ]; then echo "make=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache@v4
+        if: steps.todo.outputs.make == 'true'
+        with:
+          path: ~/.cache/theeconomicnode/kokoro
+          key: kokoro-v1.0-${{ hashFiles('tools/media/tts.py') }}
+      - name: Install ffmpeg and the voice
+        if: steps.todo.outputs.make == 'true'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet -r tools/media/requirements.txt
+      - name: Narrate, render the long video, upload both to a draft release
+        if: steps.todo.outputs.make == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/media/make_media.py make --missing
+      - name: Commit the transcript, subtitles, chapters and episode.json to this pull request
+        if: steps.todo.outputs.make == 'true'
+        run: |
+          python3 tools/media/make_media.py check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/
+          git diff --cached --quiet && exit 0
+          git commit -m "Narration: transcript, subtitles and episode data (audio and video in draft releases)"
+          git push origin "HEAD:${{ github.head_ref }}"
