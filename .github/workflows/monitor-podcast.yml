@@ -1,0 +1,45 @@
+name: "Monitor: podcast feed and listings"
+# Daily: the podcast feed is valid, every episode's audio loads, every merged narration is in the feed, and episodes
+# reach Spotify (and Apple Podcasts once listed) within a few days (tools/monitor/podcast_health.py). Alerts only on
+# failure: the run fails, and GitHub emails the repository owner, when a problem is new and weekly while it lasts.
+on:
+  schedule:
+    - cron: '17 9 * * *'     # daily 09:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  podcast:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the log branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Check the feed and the listings
+        run: python3 tools/monitor/podcast_health.py --state state
+      - name: Save the state
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Monitor: podcast run ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi

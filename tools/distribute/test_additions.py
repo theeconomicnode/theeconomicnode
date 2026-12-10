@@ -1,0 +1,174 @@
+"""Offline tests for the December 10, 2026 additions: weekly digest, weekly slots and launch precedence, editorial
+formats, Shorts scripts and the outside post review gate. Run: python3 -m unittest discover -s tools/distribute -p 'test_*.py'"""
+import datetime as dt, hashlib, json, os, sys, tempfile, unittest
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'media'))
+import postqueue as q  # noqa: E402
+import digest  # noqa: E402
+
+UTC = dt.timezone.utc
+
+
+def study_root(root, slug='s', date='2027-01-14', extra=None, page=None):
+    sd = os.path.join(root, 'studies', slug)
+    os.makedirs(os.path.join(sd, 'outputs'), exist_ok=True)
+    reg_p = os.path.join(root, 'studies.json')
+    reg = json.load(open(reg_p)) if os.path.isfile(reg_p) else {'studies': [], 'corrections': []}
+    reg['studies'].append({'id': slug, 'slug': slug, 'title': f'Study {slug}', 'published': True, 'date': date, 'version': '1.0',
+                           'summary': 'Synthetic.', 'kind': 'study'})
+    json.dump(reg, open(reg_p, 'w'))
+    sj = {'slug': slug, 'version': '1.0', 'date': date, 'question': 'Does X rise?', 'short_answer': 'No confirmed rise in this synthetic test.',
+          'finding_type': 'null', 'unit': 'outputs per day', 'population': 'all outputs', 'period': '2016 to 2025',
+          'limitations': ['Synthetic data; says nothing about Bitcoin.'], **(extra or {})}
+    json.dump(sj, open(os.path.join(sd, 'study.json'), 'w'))
+    if page:
+        open(os.path.join(sd, 'index.html'), 'w').write(f'<main><h1>Study {slug}</h1>{page}</main>')
+    return sd
+
+
+class DigestTests(unittest.TestCase):
+    def test_one_email_for_the_week_then_never_again(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as st:
+            study_root(root, 'a', '2027-01-11'); study_root(root, 'b', '2027-01-13'); study_root(root, 'old', '2026-11-01')
+            sent = []
+            env = {'DISTRIBUTION_ENABLED': 'true', 'EMAIL_ENABLED': 'true', 'BUTTONDOWN_API_KEY': 'k'}
+            with mock.patch.object(q, 'ROOT', root), mock.patch.dict(os.environ, env, clear=True):
+                rc = digest.main(['--state', st], approval=lambda p: (True, 'ok'),
+                                 send=lambda s, b, c: sent.append((s, b)) or {'url': 'u', 'id': 'i'}, today=dt.date(2027, 1, 18))
+                self.assertEqual(rc, 0)
+                self.assertEqual(len(sent), 1)
+                self.assertIn('2 new publications', sent[0][0])
+                self.assertIn('Study a', sent[0][1]); self.assertIn('Study b', sent[0][1]); self.assertNotIn('Study old', sent[0][1])
+                self.assertIn('What this evidence cannot tell us', sent[0][1])
+                digest.main(['--state', st], approval=lambda p: (True, 'ok'),
+                            send=lambda s, b, c: sent.append((s, b)) or {}, today=dt.date(2027, 1, 25))
+                self.assertEqual(len(sent), 1)          # nothing new: no email
+
+    def test_unapproved_item_left_out_and_disabled_is_dry(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as st:
+            study_root(root, 'a', '2027-01-11')
+            with mock.patch.object(q, 'ROOT', root), mock.patch.dict(os.environ, {}, clear=True):
+                self.assertEqual(digest.main(['--state', st], send=lambda *a: self.fail('must not send'), today=dt.date(2027, 1, 18)), 0)
+            env = {'DISTRIBUTION_ENABLED': 'true', 'EMAIL_ENABLED': 'true', 'BUTTONDOWN_API_KEY': 'k'}
+            with mock.patch.object(q, 'ROOT', root), mock.patch.dict(os.environ, env, clear=True):
+                rc = digest.main(['--state', st], approval=lambda p: (False, 'pushed to main'),
+                                 send=lambda *a: self.fail('must not send'), today=dt.date(2027, 1, 18))
+                self.assertEqual(rc, 1)
+
+    def test_wording_rules(self):
+        self.assertTrue(digest.check_text('This is the first ever study of it'))
+        self.assertEqual(digest.check_text('A plain sentence.'), [])
+
+
+def slot_post(root, pid, day, slot, platforms='["bluesky", "nostr"]'):
+    d = os.path.join(root, pid); os.makedirs(d)
+    open(os.path.join(d, 'post.toml'), 'w').write(
+        f'id = "{pid}"\nkind = "announcement"\nscheduled = {day}T14:50:00Z\nplatforms = {platforms}\n\n[labels]\nslot = "{slot}"\n\n[[parts]]\ntext = "t"\n')
+
+
+class SlotTests(unittest.TestCase):
+    def test_cap_and_one_a_day(self):
+        with tempfile.TemporaryDirectory() as root:
+            for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15']):
+                slot_post(root, f'p{i}', d, 'launch')
+            slot_post(root, 'dup', '2027-01-11', 'follow-up')
+            slot_post(root, 'yt', '2027-01-16', 'follow-up', '["youtube"]')    # YouTube only: outside the cap
+            E = q.check_slots(q.load_all(root)[0])
+            self.assertTrue(any('5 publication days' in e for e in E))
+            self.assertTrue(any('2 slot posts on one day' in e for e in E))
+
+    def test_free_day_skips_full_weeks(self):
+        with tempfile.TemporaryDirectory() as root:
+            for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14']):
+                slot_post(root, f'p{i}', d, 'launch')
+            self.assertEqual(q.free_day(q.load_all(root)[0], dt.date(2027, 1, 12)), dt.date(2027, 1, 18))
+
+    def test_launch_moves_follow_ups(self):
+        import package
+        with tempfile.TemporaryDirectory() as root:
+            for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13']):
+                slot_post(root, f'l{i}', d, 'launch')
+            slot_post(root, 'f', '2027-01-14', 'follow-up')
+            posts = q.load_all(root)[0]
+            moved = package.reschedule_for_launch(posts, dt.date(2027, 1, 15), set(), dt.datetime(2027, 1, 1, tzinfo=UTC))
+            self.assertEqual(moved, [('f', dt.date(2027, 1, 14), dt.date(2027, 1, 18))])
+            self.assertIn('2027-01-18T14:50:00Z', open(os.path.join(root, 'f', 'post.toml')).read())
+            moved = package.reschedule_for_launch(q.load_all(root)[0], dt.date(2027, 1, 13), set(), dt.datetime(2027, 1, 1, tzinfo=UTC))
+            self.assertEqual(moved, [])             # launches never move each other
+
+
+class FormatTests(unittest.TestCase):
+    PAGE = ('<p>Daily outputs did not rise.</p><p>The finer test went the other way.</p>'
+            '<p>A rival explanation is wallet software.</p><p>Would it hold for fees?</p>')
+    ED = {'finding_sentence': 'Daily outputs did not rise.', 'surprise': {'text': 'The finer test went the other way.'},
+          'counterargument': 'A rival explanation is wallet software.', 'next_questions': ['Would it hold for fees?']}
+
+    def test_all_formats_pass_check_and_slots(self):
+        import package
+        with tempfile.TemporaryDirectory() as root:
+            sd = study_root(root, extra=self.ED, page=self.PAGE)
+            with mock.patch.object(q, 'ROOT', root):
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+                posts, errs = q.load_all(os.path.join(root, 'queue'))
+                self.assertEqual(errs, [])
+                self.assertEqual(sorted(p.labels['angle'] for p in posts), ['finding', 'limits', 'method', 'next-question', 'surprise'])
+                for p in posts:
+                    self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
+                    self.assertTrue(p.parts('bluesky')[-1]['text'].endswith('https://theeconomicnode.com/research/s/'), p.id)
+                self.assertEqual(q.check_slots(posts), [])
+                days = sorted(p.scheduled.date() for p in posts)
+                self.assertTrue(all((b - a).days >= 3 for a, b in zip(days, days[1:])))
+
+    def test_editorial_field_must_be_on_the_page(self):
+        import package
+        with tempfile.TemporaryDirectory() as root:
+            sd = study_root(root, extra={**self.ED, 'finding_sentence': 'Outputs soared.'}, page=self.PAGE)
+            with mock.patch.object(q, 'ROOT', root), self.assertRaises(SystemExit):
+                package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
+
+
+class ShortsScriptTests(unittest.TestCase):
+    def test_two_angles_from_published_text(self):
+        import shorts
+        sj = {'slug': 's', 'title': 'T', 'question': 'Does X rise?', 'short_answer': 'No.', 'finding_type': 'null',
+              'limitations': ['First limit.', 'Second limit.'], 'counterargument': 'A rival.'}
+        sc = shorts.scripts(sj, 'A rival.')
+        self.assertEqual(set(sc), {'finding', 'limits'})
+        self.assertEqual([x for x, _ in sc['limits']['lines']], ['First limit.', 'Second limit.', 'The strongest alternative explanation: A rival.'])
+        self.assertIn('Result: Null result.', [x for x, _ in sc['finding']['lines']])
+
+    def test_custom_lines_must_be_on_page_and_short(self):
+        import shorts
+        sj = {'slug': 's', 'title': 'T', 'question': 'Q?', 'short_answer': 'A.', 'finding_type': 'null', 'limitations': ['L.'],
+              'shorts': [{'angle': 'finding', 'lines': ['Not on the page.']}]}
+        with self.assertRaises(SystemExit):
+            shorts.scripts(sj, 'Something else.')
+        sj['shorts'] = [{'angle': 'finding', 'lines': ['word ' * 200]}]
+        with self.assertRaises(SystemExit):
+            shorts.scripts(sj, 'word ' * 200)
+
+
+class ReviewGateTests(unittest.TestCase):
+    def test_open_major_finding_blocks_until_answered(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root)
+            d = os.path.join(root, 'queue', 'p'); os.makedirs(d)
+            open(os.path.join(d, 'post.toml'), 'w').write(
+                'id = "p"\nkind = "study"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["bluesky"]\n'
+                'source = "https://theeconomicnode.com/research/s/"\n\n[[claims]]\nclaim = "c"\nsupport = "s"\n\n[[parts]]\ntext = "t"\n')
+            sha = hashlib.sha256(open(os.path.join(d, 'post.toml'), 'rb').read()).hexdigest()
+            rec = {'post_sha256': sha, 'findings': [{'id': 'F1', 'severity': 'major', 'rule': 2, 'problem': 'drops the caveat'}], 'responses': {}}
+            json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
+            with mock.patch.object(q, 'ROOT', root):
+                post = q.load_all(os.path.join(root, 'queue'))[0][0]
+                self.assertTrue(any('outside review F1' in e for e in q.check_post(post, {'s'})[0]))
+                rec['responses'] = {'F1': 'rejected: the caveat is in part 2'}
+                json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
+                self.assertFalse(any('outside review' in e for e in q.check_post(post, {'s'})[0]))
+
+
+if __name__ == '__main__':
+    unittest.main()

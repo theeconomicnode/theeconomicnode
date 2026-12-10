@@ -10,6 +10,11 @@ Looks for what actually happened to the published work, and writes <state>/monit
   - GitHub code that references our site (credited reuse) or contains one of our published dataset files without
     referencing us (uncredited reuse)
   - challenges opened on our repository
+  - every occurrence classified (CLASSES): direct citation, uncited mention, independent corroboration, contradiction
+    or competing explanation, possible misrepresentation, reuse of a chart, dataset or method. Citation, mention and
+    reuse classes are mechanical; corroboration, contradiction and misrepresentation are provisional keyword matches on
+    the citing work's abstract, marked as such, to be read before anything is concluded. No outreach follows from any.
+  - Search Console: pages that should link better (search.py), when GSC_SERVICE_ACCOUNT_JSON is set
 Uncredited reuse on GitHub gets one standard, polite attribution request per repository, opened as an issue from the
 institution's bot account, only when ATTRIBUTION_REQUESTS_ENABLED=true and BOT_GITHUB_TOKEN is set (at most 3 a run).
 Everything else is recorded, not chased. Exceptional cases are escalated by opening an issue on our own repository
@@ -57,13 +62,42 @@ def published():
         rec = json.load(open(p)) if os.path.isfile(p) else {}
         data = [os.path.basename(f) for f in glob.glob(os.path.join(ROOT, 'studies', s['slug'], 'data', '*.csv'))]
         out.append({'slug': s['slug'], 'title': s['title'], 'doi': rec.get('doi') or s.get('doi'),
+                    'finding_type': rec.get('finding_type') or s.get('finding_type'),
                     'url': f'https://theeconomicnode.com/research/{s["slug"]}/', 'data': data})
     return out
 
 
+CLASSES = ['direct citation', 'uncited mention', 'independent corroboration', 'contradiction or competing explanation',
+           'possible misrepresentation', 'reuse of a chart, dataset or method']
+CONTRA = re.compile(r'\b(contrary to|contradict\w*|in contrast to|challeng\w*|disput\w*|fails? to replicate|does not hold|'
+                    r'competing explanation|alternative explanation|refut\w*|inconsistent with)\b', re.I)
+CORROB = re.compile(r'\b(consistent with|confirm\w*|corroborat\w*|in line with|replicat\w*|similar(?:ly)? to|supports?)\b', re.I)
+STRONG = re.compile(r'\b(prove[sd]?|proven|demonstrates?|establish(?:es|ed)|conclusively|definitive(?:ly)?)\b', re.I)
+
+
+def abstract(work):
+    """OpenAlex keeps abstracts as an inverted index; rebuild the text."""
+    inv = work.get('abstract_inverted_index') or {}
+    pos = sorted((i, w) for w, idx in inv.items() for i in idx)
+    return ' '.join(w for _, w in pos)
+
+
+def classify(base, text, study=None):
+    """(class, provisional?) for one citing or mentioning work. base is 'direct citation' or 'uncited mention'; the
+    abstract can move it to corroboration, contradiction or possible misrepresentation (provisional: keyword match)."""
+    if text:
+        if study and study.get('finding_type') in ('null', 'inconclusive') and STRONG.search(text):
+            return 'possible misrepresentation', True
+        if CONTRA.search(text):
+            return 'contradiction or competing explanation', True
+        if CORROB.search(text):
+            return 'independent corroboration', True
+    return base, False
+
+
 def run(studies, since, state, get=http, env=os.environ):
     R = {'citations': [], 'stats': [], 'mentions': [], 'credited': [], 'uncredited': [], 'challenges': [],
-         'requests': [], 'escalations': [], 'errors': []}
+         'requests': [], 'escalations': [], 'errors': [], 'classified': []}
     gh = env.get('BOT_GITHUB_TOKEN') or env.get('GITHUB_TOKEN')
     dois = {s['doi'].lower() for s in studies if s.get('doi')}
 
@@ -75,6 +109,8 @@ def run(studies, since, state, get=http, env=os.environ):
             cites = get(f'https://api.openalex.org/works?filter=cites:{w["id"].rsplit("/", 1)[-1]}&per-page=50')
             for c in cites.get('results', []):
                 R['citations'].append((s['slug'], c.get('display_name'), c.get('publication_year'), c.get('doi') or c.get('id')))
+                cls, prov = classify('direct citation', abstract(c), s)
+                R['classified'].append((cls, prov, s['slug'], c.get('display_name'), c.get('doi') or c.get('id')))
         except Exception as e:
             R['errors'].append(f'OpenAlex citations for {s["slug"]}: {type(e).__name__}: {e}')
         m = re.match(r'10\.5281/zenodo\.(\d+)$', s['doi'])
@@ -92,6 +128,8 @@ def run(studies, since, state, get=http, env=os.environ):
             cited = (w.get('doi') or '').lower() in dois or any(d in ' '.join(refs) for d in dois)
             if not cited:
                 R['mentions'].append((w.get('display_name'), w.get('publication_year'), w.get('doi') or w.get('id')))
+                cls, prov = classify('uncited mention', abstract(w))
+                R['classified'].append((cls, prov, '', w.get('display_name'), w.get('doi') or w.get('id')))
     except Exception as e:
         R['errors'].append(f'OpenAlex mentions: {type(e).__name__}: {e}')
 
@@ -163,6 +201,11 @@ def run(studies, since, state, get=http, env=os.environ):
                         st['escalated'].append(u['repo'])
                     except Exception as e:
                         R['errors'].append(f'escalation issue: {type(e).__name__}: {e}')
+    for repo_ in R['credited']:
+        R['classified'].append(('reuse of a chart, dataset or method', False, '', f'{repo_} (credited)', f'https://github.com/{repo_}'))
+    for u in R['uncredited']:
+        R['classified'].append(('reuse of a chart, dataset or method', False, u['slug'], f'{u["repo"]}: {u["file"]} (no credit)',
+                                f'https://github.com/{u["repo"]}'))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
         json.dump(st, f, indent=2)
@@ -184,6 +227,13 @@ def report(R, studies, since, month, requests_on):
            ('Escalations', R['escalations'], lambda r: f'{r[0]} ({r[1]} stars), request {r[2]}'),
            ('Challenges opened', R['challenges'], lambda r: f'#{r[0]} {r[1]} ({r[2]}) {r[3]}'),
            ('Could not check', R['errors'], lambda r: r)]
+    L += ['## Every occurrence, classified', '', 'Classes marked "provisional" come from keywords in the citing work\'s abstract: '
+          'read the work before concluding anything. Nothing here triggers outreach.', '']
+    for cls in CLASSES:
+        rows = [r for r in R['classified'] if r[0] == cls]
+        L += [f'**{cls.capitalize()}** ({len(rows)})', '']
+        L += [f'- {r[3]}{" [" + r[2] + "]" if r[2] else ""} {r[4]}{" (provisional)" if r[1] else ""}' for r in rows] or ['- None.']
+        L += ['']
     for head, rows, fmt in sec:
         L += [f'## {head}', ''] + ([f'- {fmt(r)}' for r in rows] or ['None.']) + ['']
     L.append(f'Attribution requests are {"on" if requests_on else "off"} (ATTRIBUTION_REQUESTS_ENABLED).')
@@ -193,12 +243,16 @@ def report(R, studies, since, month, requests_on):
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--state', required=True)
+    ap.add_argument('--dist', default=os.path.join(ROOT, 'dist'), help='the built site, for search.py internal links')
     ap.add_argument('--since', default=(dt.date.today().replace(day=1) - dt.timedelta(days=1)).replace(day=1).isoformat())
     a = ap.parse_args(argv)
     studies = published()
     R = run(studies, a.since, a.state)
     month = dt.date.fromisoformat(a.since).strftime('%Y-%m')
     text = report(R, studies, a.since, month, os.environ.get('ATTRIBUTION_REQUESTS_ENABLED', '').lower() == 'true')
+    import search
+    until = (dt.date.fromisoformat(a.since).replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+    text += '\n' + search.run(a.since, min(until, dt.date.today() - dt.timedelta(days=3)).isoformat(), a.dist)
     out = os.path.join(a.state, 'monitor', 'impact', f'{month}.md')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w').write(text)

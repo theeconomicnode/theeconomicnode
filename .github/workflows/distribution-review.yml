@@ -1,0 +1,46 @@
+name: "Distribution: outside review of posts"
+# On a pull request that changes the post queue: the outside AI reviewer checks each new or changed post against its
+# published source and the ten editorial rules (tools/distribute/review_posts.py, PLAYBOOK.md section 7b), and commits
+# review.json and review.md into each post's folder on the pull request. Critical and major findings block the post
+# (check.py) until fixed or answered. Commits made with GITHUB_TOKEN do not start new runs, so it cannot loop.
+on:
+  pull_request:
+    paths: ['distribution/queue/**', 'tools/distribute/brief-posts.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: distribution-review-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Outside review of new or changed posts
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE" ]; then
+            git fetch --quiet origin "$BASE"
+            python3 tools/distribute/review_posts.py --max 12 --changed-since "origin/$BASE"
+          else
+            python3 tools/distribute/review_posts.py --max 12
+          fi
+      - name: Commit the reviews to this branch
+        run: |
+          git add distribution/queue
+          if git diff --cached --quiet; then echo "No new reviews."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Outside review of posts against the published source and the editorial rules"
+          git push
+      - name: Check the queue with the reviews
+        run: python3 tools/distribute/check.py

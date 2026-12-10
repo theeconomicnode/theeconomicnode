@@ -9,25 +9,34 @@ and it approves the package with it: there is no separate distribution approval 
 PLAYBOOK.md section 0).
 
 It writes, under distribution/queue/:
-  <date>-<slug>-thread   the announcement thread for Bluesky, Nostr and X (X without the link), the Nostr long-form
-                         summary, and the same summary emailed to newsletter subscribers
-  <date>-<slug>-chart-N  up to three chart cards over the next two weeks (Bluesky and Nostr), one published chart and
-                         one published sentence each
+  <date>-<slug>-thread   the launch thread in "the finding" format (observation, evidence with the key chart,
+                         interpretation, caveat, source) for Bluesky, Nostr and X (X without the link), and the Nostr
+                         long-form summary. Subscribers get the study in the weekly digest email (digest.py)
+  <date>-<slug>-<angle>  follow-ups in the other editorial formats (PLAYBOOK.md section 7a): surprise (when study.json
+                         has one), method, limits, next-question (when study.json has one). One standalone post each on
+                         Bluesky and Nostr, at least three days apart, on days left free under the weekly cap of four
+                         publication days, so they never crowd out a new publication. A new launch moves any future
+                         follow-up or update out of its way (reschedule_for_launch)
   <date>-<slug>-video    a 30-60 second captioned video of those charts for Bluesky, X and YouTube (sent only when
                          VIDEO_ENABLED is true)
   <date>-<slug>-narrated the long-form YouTube video: the whole study read by the disclosed AI voice over its section
                          and chart cards, with burned-in subtitles and chapters (sent only when VIDEO_ENABLED is true)
+  <date>-<slug>-short-finding, <date>-<slug>-short-limits
+                         two narrated vertical YouTube Shorts (tools/media/shorts.py), one complete idea each: the finding,
+                         and what the study does not establish. YouTube only, so they don't count against the social caps
 
 and, through tools/media/make_media.py, the study's one narration: media/<id>/ (episode.json, transcript, subtitles,
 chapters) plus the podcast audio and the long video in a draft GitHub release that the merge publishes. The podcast
 episode, the Listen line on the study page and the long video all come from that same narration of the page's text.
 
 Everything is built from the published package only: studies.json (title, summary), studies/<slug>/study.json (question,
-short_answer, finding_type, unit, population, period, limitations, charts) and the chart files in outputs/. Nothing is
+short_answer, finding_type, unit, population, period, limitations, key_chart, charts, protocol, and the optional
+editorial fields finding_sentence, surprise, counterargument, next_questions, each checked to be word for word on the
+published page) and the chart files in outputs/. Nothing is
 reworded beyond joining published sentences, so every claim's support is the field it was copied from. Then run
 check.py --preview, which applies the playbook's rules, as for any post.
 """
-import argparse, datetime as dt, json, os, shutil, subprocess, sys
+import argparse, datetime as dt, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -62,20 +71,138 @@ def fit(text, platform, limit=None):
     return text
 
 
-def thread_parts(st, entry, url, with_link=True):
-    parts = [
-        f'New research: {entry["title"]}\n\n{st["question"]}',
-        f'Short answer: {st["short_answer"]}\n\nResult: {RESULT.get(st["finding_type"], st["finding_type"])}.',
-        f'What we counted: {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.',
-        f'What this evidence cannot tell us: {st["limitations"][0]}',
-    ]
+def page_text(study_dir):
+    """The published page's text (title, headings, paragraphs, list items), for the word-for-word check of the optional
+    editorial fields. Empty when the page is missing (tests)."""
+    page = os.path.join(study_dir, 'index.html')
+    if not os.path.isfile(page):
+        return ''
+    sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
+    import narration
+    return ' '.join(t for _, t in narration.extract(open(page, encoding='utf-8').read()))
+
+
+EDITORIAL = ('finding_sentence', 'surprise', 'counterargument', 'next_questions')
+
+
+def editorial(st, text):
+    """The optional editorial fields of study.json (tools/STUDY-PACKAGE.md), each a sentence that is on the published
+    page word for word, so a post built from them says only what the page says. Returns them, refusing any that is not."""
+    out = {'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
+           'surprise': st.get('surprise') or None, 'next_questions': list(st.get('next_questions') or [])}
+    sentences = [out['finding_sentence'], out['counterargument'], (out['surprise'] or {}).get('text')] + out['next_questions']
+    if text:
+        for x in filter(None, sentences):
+            if x not in text:
+                sys.exit(f'study.json: "{x[:70]}..." is not word for word on the published page; the editorial fields '
+                         f'({", ".join(EDITORIAL)}) must be published sentences.')
+    return out
+
+
+def finding(st, ed):
+    return ed['finding_sentence'] or st['short_answer']
+
+
+def thread_parts(st, entry, url, ed, chart, with_link=True):
+    """The launch thread, in the house order (PLAYBOOK.md section 7a): observation, evidence, interpretation, caveat,
+    source. Each part is a published sentence or a study.json field, labelled; parts that would run over a platform's
+    limit are split at the labels, never cut."""
+    res = RESULT.get(st['finding_type'], st['finding_type'])
+    parts = [f'{entry["title"]}\n\n{finding(st, ed)}']
+    if chart and chart['caption'] != finding(st, ed):   # a caption that repeats the finding goes with part 1 instead
+        parts.append(chart['caption'])
+    parts.append(f'The question: {st["question"]}\n\nResult: {res}. What we counted: {st["unit"]}. '
+                 f'Population: {st["population"]}. Period: {st["period"]}.')
+    parts.append(f'What this evidence cannot tell us: {st["limitations"][0]}')
+    if ed['counterargument']:
+        parts.append(f'The strongest alternative explanation: {ed["counterargument"]}')
     if with_link:
         parts.append(f'The study, its frozen protocol, data, code and reviews:\n{url}')
     return parts
 
 
-def claims(st, entry):
-    return [('question', st['question'], f'study.json question: \'{st["question"]}\''),
+def split_long(parts, platform):
+    """Splits a part over the platform's limit at its blank line or its labelled sentences; refuses if a piece is still
+    too long (fit())."""
+    out = []
+    for p in parts:
+        if q.text_length(platform, p) <= q.LIMITS[platform]:
+            out.append(p)
+            continue
+        pieces = p.split('\n\n') if '\n\n' in p else p.replace('. What we counted', '.\x00What we counted').split('\x00')
+        out += [fit(x, platform) for x in pieces]
+    return out
+
+
+def followups(st, entry, url, ed):
+    """The later angles of the five editorial formats (the finding is the launch thread): [(angle, hook, parts, chart,
+    claims)]. Each is a two-part post that stands on its own: observation and evidence, then the caveat and the link.
+    An angle is left out when the study has no published sentence for it."""
+    lim = st['limitations'][0]
+    caveat = f'What this evidence cannot tell us: {lim}\n\n{url}'
+    c_lim = ('limitation', lim, f'study.json limitations[0]: \'{lim}\'')
+    out = []
+    sp = ed['surprise']
+    if sp and sp.get('text'):
+        chart = next((c for c in st.get('charts', []) if c.get('file') == sp.get('chart')), None)
+        out.append(('surprise', 'finding', [sp['text'], caveat], chart,
+                    [('surprise', sp['text'], f'study.json surprise.text (on the page): \'{sp["text"]}\''), c_lim]))
+    pr = st.get('protocol') or {}
+    m = f'How we tested it: we counted {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.'
+    cl = [('measure', f'{st["unit"]}; {st["population"]}; {st["period"]}', 'study.json unit/population/period'), c_lim]
+    if pr.get('timestamped_utc'):
+        when = str(pr['timestamped_utc'])[:10]
+        m += f' The test was written down and timestamped on Bitcoin on {when}, before the confirming data was examined.'
+        cl.append(('protocol', f'timestamped {when}', f'study.json protocol.timestamped_utc: \'{pr["timestamped_utc"]}\''))
+    out.append(('method', 'method', [m, caveat], None, cl))
+    second = (f'The strongest alternative explanation: {ed["counterargument"]}\n\n{url}' if ed['counterargument']
+              else f'What it does show: {st["short_answer"]}\n\n{url}')
+    out.append(('limits', 'method', [f'What this study does not establish: {lim}', second], None,
+                [c_lim, ('context', ed['counterargument'] or st['short_answer'],
+                         'study.json ' + ('counterargument (on the page)' if ed['counterargument'] else 'short_answer'))]))
+    if ed['next_questions']:
+        nq = ed['next_questions'][0]
+        out.append(('next-question', 'question', [f'The question that remains: {nq}', f'What we found: {finding(st, ed)}\n\n{url}'],
+                    None, [('next question', nq, f'study.json next_questions[0] (on the page): \'{nq}\''),
+                           ('finding', finding(st, ed), 'study.json finding_sentence or short_answer')]))
+    return out
+
+
+def reschedule_for_launch(posts, launch, keep_ids, now):
+    """A new publication takes precedence over follow-ups and updates (founder decision, December 10, 2026): if its
+    launch day is taken by one, or its week already has the maximum of publication days, move the latest future
+    follow-ups or updates in that week to the next free days. Rewrites their post.toml `scheduled` line; the founder's
+    merge of this pull request approves the move. Returns [(post id, old date, new date)]."""
+    moved = []
+    wk = q.week_of(launch)
+    while True:
+        days = q.slot_days(posts, exclude=keep_ids).get(wk, {})
+        movable = sorted((p for p in q.slot_posts(posts) if p.id not in keep_ids and q.week_of(p.scheduled.date()) == wk
+                          and p.labels.get('slot') in ('follow-up', 'update') and p.scheduled > now),
+                         key=lambda p: (p.scheduled.date() != launch, p.scheduled), reverse=True)
+        clash = launch in days or len(set(days) | {launch}) > q.MAX_SLOT_DAYS_PER_WEEK
+        if not clash or not movable:
+            return moved
+        p = next((x for x in movable if x.scheduled.date() == launch), movable[0])
+        new = q.free_day(posts, launch + dt.timedelta(days=1), occupied_extra={launch}, exclude={p.id} | set(keep_ids))
+        new_dt = dt.datetime.combine(new, p.scheduled.time(), p.scheduled.tzinfo)
+        raw = open(p.path, encoding='utf-8').read()
+        raw = re.sub(r'(?m)^scheduled = .*$', f'scheduled = {new_dt.strftime("%Y-%m-%dT%H:%M:00Z")}', raw, count=1)
+        open(p.path, 'w', encoding='utf-8').write(raw)
+        moved.append((p.id, p.scheduled.date(), new))
+        p.scheduled = new_dt
+
+
+def claims(st, entry, ed=None, chart=None):
+    ed = ed or {}
+    extra = []
+    if ed.get('finding_sentence'):
+        extra.append(('finding', ed['finding_sentence'], f'study.json finding_sentence (on the page): \'{ed["finding_sentence"]}\''))
+    if chart:
+        extra.append(('chart', chart['caption'], f'study.json key_chart caption: \'{chart["caption"]}\''))
+    if ed.get('counterargument'):
+        extra.append(('alternative', ed['counterargument'], f'study.json counterargument (on the page): \'{ed["counterargument"]}\''))
+    return extra + [('question', st['question'], f'study.json question: \'{st["question"]}\''),
             ('short answer', st['short_answer'], f'study.json short_answer: \'{st["short_answer"]}\''),
             ('result', st['finding_type'], f'study.json finding_type: \'{st["finding_type"]}\''),
             ('measure', f'{st["unit"]}; {st["population"]}; {st["period"]}',
@@ -115,7 +242,8 @@ def main(argv):
     ap.add_argument('--date', help='publication day (default: study.json date)')
     ap.add_argument('--queue', default=q.QUEUE)
     ap.add_argument('--no-video', action='store_true')
-    ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode and long video)')
+    ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode, long video) and the Shorts')
+    ap.add_argument('--no-shorts', action='store_true', help='skip the two narrated YouTube Shorts')
     ap.add_argument('--no-upload', action='store_true', help='make the narration but keep audio and video local')
     a = ap.parse_args(argv)
     st, entry = load(a.study_dir)
@@ -125,42 +253,78 @@ def main(argv):
     at = lambda d, hh, mm: dt.datetime.combine(day + dt.timedelta(days=d), dt.time(hh, mm)).strftime('%Y-%m-%dT%H:%M:00Z')
     made = []
 
-    # 1. Announcement thread + Nostr long-form summary + email to subscribers.
-    parts = [fit(p, 'bluesky') for p in thread_parts(st, entry, url)]
-    xparts = [fit(p, 'x') for p in thread_parts(st, entry, url, with_link=False)]
+    text = page_text(a.study_dir)
+    ed = editorial(st, text)
+    kc = st.get('key_chart') or next((c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')), None)
+    if kc and not os.path.isfile(os.path.join(a.study_dir, 'outputs', kc['file'])):
+        sys.exit(f'chart {kc["file"]} is listed in study.json but not in outputs/')
+    now = dt.datetime.now(dt.timezone.utc)
+    existing, _ = q.load_all(a.queue)
+    mine = {p.id for p in existing if p.id.startswith(f'{day}-{slug}-')}
+    for pid_, old, new in reschedule_for_launch(existing, day, mine, now):
+        print(f'moved {pid_} from {old} to {new}: the launch of {slug} takes precedence')
+
+    def img_lines(c):
+        return ['[[parts.images]]', f'file = "{c["file"]}"', f'alt = {toml_str(c["alt"])}', f'url = "{url}outputs/{c["file"]}"']
+
+    # 1. Launch thread, "the finding" format, + Nostr long-form summary. (Email: the weekly digest, digest.py.)
+    parts = split_long(thread_parts(st, entry, url, ed, kc), 'bluesky')
+    xparts = split_long(thread_parts(st, entry, url, ed, kc, with_link=False), 'x')
+    if len(parts) > 6:
+        sys.exit(f'launch thread has {len(parts)} parts; the playbook allows 6. Shorten the published sentences.')
     art = article(st, entry, url)
     pid = f'{day}-{slug}-thread'
     L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Approved by the study\'s publication merge.',
          f'id = "{pid}"', 'kind = "study"', f'scheduled = {at(0, 14, 45)}',
-         'platforms = ["bluesky", "nostr", "x", "email"]', f'source = "{url}"', '',
-         '[labels]', 'format = "thread"', 'hook = "finding"', 'link_position = "last"']
-    L += claim_lines(claims(st, entry))
+         'platforms = ["bluesky", "nostr", "x"]', f'source = "{url}"', '',
+         '[labels]', 'format = "thread"', 'hook = "finding"', 'angle = "finding"', 'slot = "launch"', 'link_position = "last"']
+    if kc:
+        L.append('visual = "chart"')
+    L += claim_lines(claims(st, entry, ed, kc))
+    attached = False
     for p in parts:
         L += ['', '[[parts]]', f'text = {toml_str(p)}']
+        if kc and not attached and kc['caption'] in p:
+            L += img_lines(kc)
+            attached = True
     for p in xparts:
         L += ['', '[[variants.x.parts]]', f'text = {toml_str(p)}']
     L += ['', '[article]', f'title = {toml_str(art["title"])}', f'summary = {toml_str(art["summary"])}', f'body = {toml_str(art["body"])}']
     made.append(write(a.queue, pid, L))
+    if kc:
+        shutil.copy(os.path.join(a.study_dir, 'outputs', kc['file']), os.path.join(made[-1], kc['file']))
 
-    # 2. Up to three chart cards on days 3, 7 and 11, inside the posting windows.
-    charts = [c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')][:3]
-    slides = []
-    for i, (c, (d, hh, mm)) in enumerate(zip(charts, [(3, 14, 30), (7, 15, 10), (11, 14, 50)]), 1):
-        src = os.path.join(a.study_dir, 'outputs', c['file'])
-        if not os.path.isfile(src):
-            sys.exit(f'chart {c["file"]} is listed in study.json but not in outputs/')
-        text = fit(f'{c["caption"]}\n\n{url}', 'bluesky')
-        pid = f'{day}-{slug}-chart-{i}'
-        L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published).',
-             f'id = "{pid}"', 'kind = "study"', f'scheduled = {at(d, hh, mm)}', 'platforms = ["bluesky", "nostr"]',
-             f'source = "{url}"', '', '[labels]', 'format = "chart-card"', 'hook = "finding"', 'visual = "chart"',
-             'link_position = "last"', '', '[[claims]]', f'claim = {toml_str(c["caption"])}',
-             f'support = {toml_str("study.json charts[" + str(i - 1) + "].caption: " + chr(39) + c["caption"] + chr(39))}',
-             '', '[[parts]]', f'text = {toml_str(text)}', '[[parts.images]]', f'file = "{c["file"]}"',
-             f'alt = {toml_str(c["alt"])}', f'url = "{url}outputs/{c["file"]}"']
+    # 2. Follow-ups: the other editorial formats, one standalone post each, on free days only (at least 3 days apart,
+    #    in weeks with fewer than four publication days), so they never crowd out a new publication.
+    promised, after = {day}, day + dt.timedelta(days=3)
+    for angle, hook, fparts, chart, cl in followups(st, entry, url, ed):
+        try:
+            fparts = [fit(x, 'bluesky') for x in fparts]
+        except SystemExit as e:
+            print(f'left out the {angle} follow-up: {e}')
+            continue
+        when = q.free_day(existing, after, occupied_extra=promised, exclude=mine)
+        promised.add(when)
+        after = when + dt.timedelta(days=3)
+        pid = f'{day}-{slug}-{angle}'
+        L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Format: {angle} (PLAYBOOK.md section 7a).',
+             f'id = "{pid}"', 'kind = "study"', f'scheduled = {dt.datetime.combine(when, dt.time(14, 50)).strftime("%Y-%m-%dT%H:%M:00Z")}',
+             'platforms = ["bluesky", "nostr"]', f'source = "{url}"', '', '[labels]', 'format = "single"', f'hook = "{hook}"',
+             f'angle = "{angle}"', 'slot = "follow-up"', f'visual = "{"chart" if chart else "none"}"', 'link_position = "last"']
+        L += claim_lines(cl)
+        for i, x in enumerate(fparts):
+            L += ['', '[[parts]]', f'text = {toml_str(x)}']
+            if i == 0 and chart:
+                L += img_lines(chart)
         made.append(write(a.queue, pid, L))
-        shutil.copy(src, os.path.join(made[-1], c['file']))
-        slides.append({'image': src, 'caption': c['caption']})
+        if chart:
+            shutil.copy(os.path.join(a.study_dir, 'outputs', chart['file']), os.path.join(made[-1], chart['file']))
+
+    charts = [c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')][:3]
+    for c in charts:
+        if not os.path.isfile(os.path.join(a.study_dir, 'outputs', c['file'])):
+            sys.exit(f'chart {c["file"]} is listed in study.json but not in outputs/')
+    slides = [{'image': os.path.join(a.study_dir, 'outputs', c['file']), 'caption': c['caption']} for c in charts]
 
     # 3. Captioned video of the same charts (Bluesky, X, YouTube), the day after the thread.
     if slides and not a.no_video:
@@ -224,6 +388,39 @@ def main(argv):
             L += ['', '[[parts]]', f'text = {toml_str(desc)}']
             made.append(write(a.queue, pid, L))
         made.append(os.path.join(M.MEDIA, src['id']))
+
+    # 5. Two narrated YouTube Shorts, one complete idea each, on days 4 and 9 (YouTube only: outside the social caps).
+    if not a.no_media and not a.no_shorts:
+        sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
+        import shorts as SH
+        for angle, d_off in (('finding', 4), ('limits', 9)):
+            pid = f'{day}-{slug}-short-{angle}'
+            d = os.path.join(a.queue, pid); os.makedirs(d, exist_ok=True)
+            try:
+                sj, page = SH.load(a.study_dir)
+                sc = SH.scripts(sj, page)[angle]
+                meta = SH.render_short(sj, a.study_dir, angle, sc, os.path.join(d, 'short.mp4'))
+            except ImportError:
+                sys.exit('The Shorts need the text-to-speech packages: pip install -r tools/media/requirements.txt (or pass --no-shorts).')
+            os.remove(os.path.join(d, 'short.json'))   # its content is in post.toml
+            head = SH.ANGLES[angle]
+            title = f'{head}: {entry["title"]}'
+            title = title if len(title) <= 100 else entry['title'][:100]
+            alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
+                   f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
+                   + ', then an end card with the link.')[:1000]
+            desc = ('\n\n'.join(meta['lines']) + f'\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n'
+                    'Read by an AI-generated voice (Kokoro, an open-source text-to-speech model) from the published text, approved by '
+                    'a human editor. The Economic Node: independent research into Bitcoin as an economic system. Not financial advice. CC BY 4.0.')
+            L = [f'# Generated by tools/distribute/package.py and tools/media/shorts.py from studies/{slug}/ (published).',
+                 '# Sent only when VIDEO_ENABLED and YOUTUBE_ENABLED are true. YouTube only: outside the social posting caps.',
+                 f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(d_off, 15, 0)}', 'platforms = ["youtube"]',
+                 f'source = "{url}"', '', '[labels]', 'format = "short"', f'hook = "{"finding" if angle == "finding" else "method"}"',
+                 f'visual = "{"chart" if sc["chart"] else "none"}"', '',
+                 '[video]', 'file = "short.mp4"', 'synthetic = true', f'title = {toml_str(title)}', f'alt = {toml_str(alt)}']
+            L += claim_lines([(None, c['claim'], c['support']) for c in meta['claims']])
+            L += ['', '[[parts]]', f'text = {toml_str(desc)}']
+            made.append(write(a.queue, pid, L))
 
     for m in made:
         print('wrote', os.path.relpath(m, q.ROOT))

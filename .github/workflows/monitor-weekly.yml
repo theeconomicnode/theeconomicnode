@@ -1,5 +1,6 @@
-name: "Monitor: weekly site health"
-# Search and AI discoverability check of the live site (tools/monitor/site_health.py). Read-only on the site.
+name: "Monitor: weekly site health and indexing"
+# Search and AI discoverability check of the live site (tools/monitor/site_health.py), and the indexing check of each
+# study in Google Scholar tags, OpenAlex, DataCite/Crossref, Zenodo and GitHub (tools/monitor/indexing.py). Read-only.
 # Report: monitor/site-health/<date>.md on the distribution-log branch and the run's summary page. A failed check
 # fails the run, and GitHub emails the repository owner: that email is the only escalation.
 on:
@@ -34,6 +35,9 @@ jobs:
           fi
       - name: Check the live site
         run: python3 tools/monitor/site_health.py --out "state/monitor/site-health/$(date -u +%F).md"
+      - name: Check indexing and citation metadata (reports only what is missing or wrong)
+        if: always()
+        run: python3 tools/monitor/indexing.py --out "state/monitor/indexing/$(date -u +%F).md"
       - name: Save report
         if: always()
         run: |

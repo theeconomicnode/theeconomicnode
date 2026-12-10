@@ -1,0 +1,204 @@
+"""
+corpus.py: the machine-readable research corpus, built by build.py from the published files only (standard library).
+
+  /research/catalogue.json   one JSON-LD index (schema.org DataCatalog) of every published study, research note and
+                             methods note: question, short answer, finding type, measure, limitations, open questions,
+                             datasets, code, protocol, DOIs, charts, and links between studies (related, supersedes)
+  /feed.json                 JSON Feed 1.1 of new studies, research notes and methods notes, new datasets, new versions
+                             (reassessments), corrections, and data-through updates, with the same metadata under
+                             "_economicnode"
+  /research/<slug>/embed/    for the key chart (and any chart listed in study.json "embed", at most two): an SVG with the
+                             attribution, study link, period and licence drawn into the image, so the credit travels with
+                             it; the original PNG where the chart is a PNG (its source line is already in the image,
+                             PLAYBOOK.md section 9); and the HTML snippet (<name>-embed.txt) shown under "Embed this chart" on the page
+
+Nothing here adds a claim: every field is copied from studies.json, study.json, the methods notes' metadata or the
+corrections list. No tracking: reuse is measured from ordinary referrer counts (GoatCounter) and the monthly impact report.
+"""
+import base64, html, json, os, re
+
+MAX_EMBEDS = 2
+
+
+def _published(reg):
+    return [s for s in reg['studies'] if s.get('published') and s.get('date')]
+
+
+def _sj(root, slug):
+    p = os.path.join(root, 'studies', slug, 'study.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
+
+
+def _files(root, slug, sub, ext):
+    d = os.path.join(root, 'studies', slug, sub)
+    return sorted(f for f in os.listdir(d) if f.endswith(ext)) if os.path.isdir(d) else []
+
+
+def study_record(root, site, reg, s):
+    b = site['base_url']
+    url = f'{b}/research/{s["slug"]}/'
+    sj = _sj(root, s['slug'])
+    by_id = {str(x['id']): f'{b}/research/{x["slug"]}/' for x in _published(reg)}
+    rec = {
+        '@type': 'ScholarlyArticle', '@id': url + '#article', 'url': url, 'name': s['title'],
+        'genre': {'study': 'Study', 'research-note': 'Research note'}.get(s.get('kind') or 'study', 'Study'),
+        'version': str(sj.get('version') or s.get('version') or ''), 'datePublished': s['date'],
+        'dateModified': sj.get('updated') or s['date'], 'about': s.get('territory'),
+        'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],
+        'license': 'https://creativecommons.org/licenses/by/4.0/',
+        'question': sj.get('question'), 'shortAnswer': sj.get('short_answer') or s.get('summary'),
+        'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
+        'claimType': sj.get('claim_type'),
+        'measure': {'unit': sj.get('unit'), 'population': sj.get('population'), 'period': sj.get('period')},
+        'limitations': sj.get('limitations') or [], 'strongestAlternative': sj.get('counterargument'),
+        'openQuestions': sj.get('next_questions') or [],
+        'protocol': ({'url': url + 'protocol/protocol.md', 'sha256': (sj.get('protocol') or {}).get('sha256'),
+                      'timestamped': (sj.get('protocol') or {}).get('timestamped_utc'), 'proof': url + 'protocol/protocol.md.ots'}
+                     if sj.get('protocol') else None),
+        'dataset': [{'@type': 'Dataset', 'name': f, 'contentUrl': f'{url}data/{f}', 'encodingFormat': 'text/csv',
+                     'license': 'https://creativecommons.org/publicdomain/zero/1.0/'} for f in _files(root, s['slug'], 'data', '.csv')],
+        'code': url + 'code/rebuild.py' if os.path.isfile(os.path.join(root, 'studies', s['slug'], 'code', 'rebuild.py')) else None,
+        'reviews': [url + 'reviews/' + f for f in _files(root, s['slug'], 'reviews', '.md')],
+        'charts': [{'url': f'{url}outputs/{c["file"]}', 'caption': c.get('caption'), 'alt': c.get('alt')}
+                   for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', [])
+                   if c.get('file') != (sj.get('key_chart') or {}).get('file')] if c.get('file')],
+        'related': [by_id[str(r)] for r in sj.get('related') or [] if str(r) in by_id],
+        'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
+        'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
+                    + (f' https://doi.org/{sj.get("doi") or s.get("doi")}' if (sj.get('doi') or s.get('doi')) else ''),
+    }
+    return {k: v for k, v in rec.items() if v not in (None, '', [], {})}
+
+
+def catalogue(root, site, reg, notes):
+    b = site['base_url']
+    items = [study_record(root, site, reg, s) for s in _published(reg)]
+    items += [{'@type': 'TechArticle', '@id': b + m['path'] + '#article', 'url': b + m['path'], 'name': m['title'],
+               'genre': 'Methods note', 'description': m['description'], 'datePublished': m['date'],
+               'dateModified': m.get('updated') or m['date'], 'note': 'A methodological explanation, not an empirical finding.'}
+              for m in notes]
+    return {'@context': 'https://schema.org', '@type': 'DataCatalog', '@id': b + '/research/catalogue.json',
+            'name': f'{site["name"]}: research catalogue', 'description': site['tagline'] + '. Every published study, research '
+            'note and methods note, with its question, answer, measure, limitations, data, code, protocol and links between studies.',
+            'url': b + '/research/', 'publisher': {'@type': 'Organization', 'name': site['name'], 'url': b + '/'},
+            'license': 'https://creativecommons.org/licenses/by/4.0/', 'inLanguage': 'en',
+            'dateModified': max([i.get('dateModified', '') for i in items] or [site['launch_date']]),
+            'numberOfItems': len(items), 'hasPart': items}
+
+
+def json_feed(root, site, reg, notes):
+    """JSON Feed 1.1 (jsonfeed.org): publications, datasets, new versions, corrections and data-through updates."""
+    b = site['base_url']
+    items = []
+    for s in _published(reg):
+        url = f'{b}/research/{s["slug"]}/'
+        rec = study_record(root, site, reg, s)
+        kind = 'new-version' if str(rec.get('version', '1')).split('.')[0] not in ('', '1') or rec.get('supersedes') else 'new-publication'
+        items.append({'id': f'{url}#v{rec.get("version", "")}', 'url': url, 'title': f'{rec["genre"]}: {s["title"]}',
+                      'summary': rec.get('findingSentence') or rec.get('shortAnswer') or '', 'date_published': s['date'] + 'T00:00:00Z',
+                      'date_modified': rec['dateModified'] + 'T00:00:00Z', 'tags': [rec['genre'], kind],
+                      'content_text': '\n\n'.join(x for x in (rec.get('question'), rec.get('shortAnswer'),
+                                                              'What this evidence cannot tell us: ' + '; '.join(rec.get('limitations', []))
+                                                              if rec.get('limitations') else None) if x),
+                      '_economicnode': {'type': kind, 'record': rec['@id'], 'catalogue': b + '/research/catalogue.json'}})
+        if rec.get('dataset'):
+            items.append({'id': f'{url}#data-v{rec.get("version", "")}', 'url': url + '#data', 'title': f'Dataset: {s["title"]}',
+                          'summary': f'{len(rec["dataset"])} aggregate CSV file(s), CC0 1.0: ' + ', '.join(d['name'] for d in rec['dataset']),
+                          'date_published': s['date'] + 'T00:00:00Z', 'tags': ['Dataset'],
+                          'attachments': [{'url': d['contentUrl'], 'mime_type': 'text/csv'} for d in rec['dataset']],
+                          '_economicnode': {'type': 'dataset', 'study': url}})
+        st = os.path.join(root, 'studies', s['slug'], 'data', 'latest', 'status.json')
+        if os.path.isfile(st):
+            d = json.load(open(st, encoding='utf-8'))
+            items.append({'id': f'{url}#data-through-{d.get("data_through")}', 'url': url + '#data-through',
+                          'title': f'Data through {d.get("data_through")}: {s["title"]}',
+                          'summary': 'Latest-data figures from the same frozen code; the tested result is unchanged unless a '
+                                     'reviewed new version says otherwise.', 'date_published': f'{d.get("data_through")}T00:00:00Z',
+                          'tags': ['Reassessment'], '_economicnode': {'type': 'data-through', 'study': url}})
+    for m in notes:
+        items.append({'id': b + m['path'], 'url': b + m['path'], 'title': f'Methods note: {m["title"]}', 'summary': m['description'],
+                      'date_published': m['date'] + 'T00:00:00Z', 'tags': ['Methods note'],
+                      '_economicnode': {'type': 'methods-note'}})
+    for i, c in enumerate(reg.get('corrections', [])):
+        if c.get('date'):
+            items.append({'id': f'{b}/research/#correction-{i}', 'url': f'{b}/research/', 'title': f'Correction: {c["text"][:80]}',
+                          'content_text': c['text'], 'date_published': c['date'] + 'T00:00:00Z', 'tags': ['Correction'],
+                          '_economicnode': {'type': 'correction'}})
+    items.sort(key=lambda x: x['date_published'], reverse=True)
+    return {'version': 'https://jsonfeed.org/version/1.1', 'title': site['name'], 'home_page_url': b + '/',
+            'feed_url': b + '/feed.json', 'description': site['tagline'] + '. New studies, datasets, new versions, corrections and methods notes.',
+            'language': 'en', 'authors': [{'name': site['name'], 'url': b + '/'}], 'items': items}
+
+
+def embeds(root, site, entry, dest):
+    """Writes the embed files for a study's key chart (and study.json "embed" charts) into dest/embed/ and returns the
+    page block: one "Embed this chart" box per chart, folded, outside narration and translation."""
+    sj = _sj(root, entry['slug'])
+    url = f'{site["base_url"]}/research/{entry["slug"]}/'
+    want = ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', []) if c.get('file') in (sj.get('embed') or [])]
+    seen, blocks = set(), []
+    e = html.escape
+    for c in want:
+        if not c.get('file') or c['file'] in seen or len(seen) >= MAX_EMBEDS:
+            continue
+        src = os.path.join(root, 'studies', entry['slug'], 'outputs', c['file'])
+        if not os.path.isfile(src) or not c['file'].lower().endswith(('.png', '.svg', '.jpg', '.jpeg')):
+            continue
+        seen.add(c['file'])
+        os.makedirs(os.path.join(dest, 'embed'), exist_ok=True)
+        stem = re.sub(r'[^a-z0-9-]+', '-', os.path.splitext(c['file'])[0].lower()).strip('-')
+        w, h = _size(src)
+        band = 96
+        mime = {'.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}[os.path.splitext(src)[1].lower()]
+        data = base64.b64encode(open(src, 'rb').read()).decode()
+        credit = f'Source: The Economic Node, "{entry["title"]}" ({sj.get("period") or entry.get("date")}). CC BY 4.0'
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h + band}" '
+               f'viewBox="0 0 {w} {h + band}" role="img" aria-label="{e(c.get("alt", ""))}"><title>{e(c.get("caption", ""))}</title>'
+               f'<desc>{e(c.get("alt", ""))} {e(credit)}. {url}</desc><rect width="100%" height="100%" fill="#fff"/>'
+               f'<image width="{w}" height="{h}" href="data:{mime};base64,{data}"/>'
+               f'<rect y="{h}" width="{w}" height="{band}" fill="#f6f5f2"/><rect y="{h}" width="{w}" height="3" fill="#f7931a"/>'
+               f'<text x="24" y="{h + 40}" font-family="Inter,Arial,sans-serif" font-size="22" fill="#191919"{_fit(credit, 11.5, w)}>{e(credit)}</text>'
+               f'<text x="24" y="{h + 74}" font-family="Inter,Arial,sans-serif" font-size="20" fill="#1f5fae">'
+               f'{e(url.replace("https://", ""))} · data, methods and limitations</text></svg>\n')
+        open(os.path.join(dest, 'embed', f'{stem}.svg'), 'w', encoding='utf-8').write(svg)
+        png = ''
+        if mime == 'image/png':
+            png = f'{url}outputs/{c["file"]}'
+        snippet = (f'<figure style="margin:0;max-width:{w}px"><a href="{url}"><img src="{url}embed/{stem}.svg" '
+                   f'alt="{e(c.get("alt", ""))}" width="{w}" height="{h + band}" style="max-width:100%;height:auto" loading="lazy"></a>'
+                   f'<figcaption>{e(c.get("caption", ""))} Source: <a href="{url}">The Economic Node, &quot;{e(entry["title"])}&quot;</a>'
+                   f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>')
+        open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
+        blocks.append(f'<details class="embed" data-audio="skip"><summary>Embed this chart</summary><p>Free to reuse under CC BY 4.0; '
+                      f'the credit is drawn into the image. <a href="{url}embed/{stem}.svg">SVG</a>'
+                      + (f' · <a href="{png}">PNG</a>' if png else '') + f' · <a href="{url}#data">data</a> · <a href="{url}embed/{stem}-embed.txt">HTML snippet</a></p>'
+                      f'<pre><code>{e(snippet)}</code></pre></details>')
+    return ('<!--tr-->' + ''.join(blocks) + '<!--/tr-->\n') if blocks else ''
+
+
+def _fit(text, char_px, w):
+    """Squeezes a credit line that would run past the image's width."""
+    return f' textLength="{w - 48}" lengthAdjust="spacingAndGlyphs"' if len(text) * char_px > w - 48 else ''
+
+
+def _size(path):
+    """(width, height) of a PNG, JPEG or SVG; a 1200x675 default if unknown."""
+    head = open(path, 'rb').read(65536)
+    if head[:8] == b'\x89PNG\r\n\x1a\n':
+        import struct
+        return struct.unpack('>II', head[16:24])
+    if path.lower().endswith('.svg'):
+        t = head.decode('utf-8', 'ignore')
+        m = re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"', t)
+        if m:
+            return int(float(m.group(1))), int(float(m.group(2)))
+        m = re.search(r'width="([\d.]+)(?:px|pt)?"[^>]*height="([\d.]+)', t)
+        if m:
+            return int(float(m.group(1))), int(float(m.group(2)))
+    if head[:2] == b'\xff\xd8':
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
+        import postqueue
+        _, w, h = postqueue.image_info(path)
+        return w, h
+    return 1200, 675

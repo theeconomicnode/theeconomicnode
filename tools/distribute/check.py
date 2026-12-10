@@ -46,6 +46,9 @@ def main(argv):
                     for img in part.get('images', []):
                         if platform != 'x':
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
+    for e in q.check_slots(posts):
+        print(f'ERROR {e}')
+        bad = True
     print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')
     return 1 if bad else 0
 

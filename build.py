@@ -40,6 +40,8 @@ def badge(kind):
 # episodes whose release `make_media.py publish` verified (media/live.json); in local builds, every committed episode.
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'media'))
 import make_media as MEDIA  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import corpus as CORPUS  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -168,7 +170,8 @@ def page(meta, body):
 <meta name="twitter:image:alt" content="{img_alt}">
 {''.join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS)}
 <link rel="stylesheet" href="/style.css?v={CSS_V}">
-<link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">{podcast_alt}{analytics()}
+<link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">
+<link rel="alternate" type="application/feed+json" title="{S['name']}: new research (JSON Feed)" href="/feed.json">{podcast_alt}{analytics()}
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'), ensure_ascii=False)}</script>
 </head>
 <body>
@@ -461,6 +464,17 @@ def add_data_through(dest):
             doc = doc.replace(anchor, box + ('' if anchor.startswith('<!--') else anchor), 1); break
     open(page_f, 'w', encoding='utf-8').write(doc)
 
+def add_embeds(entry, dest):
+    """'Embed this chart' boxes for the study's key chart (tools/corpus.py), placed at the end of the article."""
+    block = CORPUS.embeds(ROOT, S, entry, dest)
+    page_f = os.path.join(dest, 'index.html')
+    if not block or not os.path.isfile(page_f): return
+    doc = open(page_f, encoding='utf-8').read()
+    for anchor in ('<!-- embed -->', '</main>', '</body>'):
+        if anchor in doc:
+            doc = doc.replace(anchor, block + ('' if anchor.startswith('<!--') else anchor), 1); break
+    open(page_f, 'w', encoding='utf-8').write(doc)
+
 def register_body():
     """The authoritative index of everything we publish. Posts, videos, emails and methods notes link back here."""
     pub = [s for s in REG['studies'] if s.get('published')]
@@ -593,6 +607,7 @@ def build():
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
+            add_embeds(s, os.path.join(DIST, 'research', s['slug']))
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
@@ -602,6 +617,11 @@ def build():
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
+    # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
+    json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
+    json.dump(CORPUS.json_feed(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'feed.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
     if EPISODES:
         open(os.path.join(DIST, 'podcast', 'feed.xml'), 'w', encoding='utf-8').write(podcast_feed())
         for ep in EPISODES:
@@ -640,9 +660,14 @@ def build():
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, research note, methods note and correction',
+            f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
+            f'- [Research catalogue]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
+            'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies and research notes']
-    llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
+    llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
+             f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/. '
+             f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md.' for s in pub] or ['- None published yet.']
     llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
@@ -704,7 +729,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
