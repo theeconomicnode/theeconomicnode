@@ -60,4 +60,9 @@ jobs:
           git add media/
           git diff --cached --quiet && exit 0
           git commit -m "Narration: transcript, subtitles and episode data (audio and video in draft releases)"
-          git push origin "HEAD:${{ github.head_ref }}"
+          # Other workflows (Translation review) also commit to this branch; rebase onto theirs and retry.
+          for i in 1 2 3 4; do
+            git push origin "HEAD:${{ github.head_ref }}" && exit 0
+            sleep $((i * 5)); git pull --rebase --quiet origin "${{ github.head_ref }}"
+          done
+          exit 1
