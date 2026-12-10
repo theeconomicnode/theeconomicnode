@@ -231,3 +231,29 @@ class PriorWorkGate(unittest.TestCase):
         meta = {'prior_work': [{'citation': 'A', 'status': 'read', 'how': 'full text'}]}
         for text in ('<p><b>Still to read before publishing.</b></p>', 'We haven\u2019t yet read it.', 'two papers have not been read'):
             self.assertTrue(self.f(meta, text), text)
+
+class ReadingStructure(unittest.TestCase):
+    """release_check 14: technical summary and layers 2-3 collapsed, where-next after layer 1."""
+    GOOD = ('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary><p>x</p></details>'
+            '<p>article</p><!-- where-next --><details class="layer" id="evidence"><summary class="layer-h">L2</summary></details>'
+            '<details class="layer" id="materials"><summary class="layer-h">L3</summary></details>')
+
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.structure_errors
+
+    def test_standard_page_passes(self):
+        self.assertEqual(self.f(self.GOOD), [])
+
+    def test_open_layer_fails(self):
+        self.assertTrue(self.f(self.GOOD.replace('id="evidence"', 'id="evidence" open')))
+
+    def test_missing_marker_or_wrong_place_fails(self):
+        self.assertTrue(self.f(self.GOOD.replace('<!-- where-next -->', '')))
+        moved = self.GOOD.replace('<!-- where-next -->', '') + '<!-- where-next -->'
+        self.assertTrue(self.f(moved))
+
+    def test_visible_technical_summary_fails(self):
+        self.assertTrue(self.f(self.GOOD.replace('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary>', '<h3>Technical summary</h3>')))
+
