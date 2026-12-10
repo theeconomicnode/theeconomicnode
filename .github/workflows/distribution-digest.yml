@@ -1,0 +1,67 @@
+name: "Distribution: weekly digest email"
+# One email a week to newsletter subscribers listing the week's new publications, sent only in weeks with at least one
+# (tools/distribute/digest.py; founder decision, December 10, 2026). Same switches and approval rule as every post.
+on:
+  schedule:
+    - cron: '30 13 * * 1'     # Mondays 13:30 UTC (morning in the Americas, afternoon in Europe)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: show the email, send nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write        # the sent record on the distribution-log branch
+  pull-requests: read    # to confirm each publication arrived through a merged pull request
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  digest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - name: Load sent records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Send the weekly digest
+        env:
+          DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
+          DISTRIBUTION_APPROVERS: ${{ vars.DISTRIBUTION_APPROVERS }}
+          EMAIL_ENABLED: ${{ vars.EMAIL_ENABLED }}
+          LINK_TAGGING: ${{ vars.LINK_TAGGING }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/digest.py --state state --dry-run
+          else
+            python3 tools/distribute/digest.py --state state
+          fi
+      - name: Save the sent record
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Weekly digest: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi

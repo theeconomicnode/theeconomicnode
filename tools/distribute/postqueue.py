@@ -16,7 +16,16 @@ VIDEO_PLATFORMS = ('bluesky', 'x', 'youtube')   # where [video] is sent; email a
 MAX_IMAGE_BYTES = 950_000          # Bluesky's documented limit is 1,000,000 bytes; keep a margin
 MAX_IMAGES = 4
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
-LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm'}
+LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle'}
+# Weekly cap (founder decision, December 10, 2026): at most four publication days a week, one per day, series included.
+# A post labelled slot = "launch" (a publication's first post), "follow-up" (a later angle on a published study) or
+# "update" (an older study brought back because something real changed) takes that day. Follow-ups and updates use only
+# days left free, so they never crowd out a new publication (PLAYBOOK.md section 10).
+SLOTS = ('launch', 'follow-up', 'update')
+MAX_SLOT_DAYS_PER_WEEK = 4
+SOCIAL = ('bluesky', 'mastodon', 'nostr', 'x')
+# The five editorial formats (PLAYBOOK.md section 7a): the fixed angles a study's posts are drawn from.
+ANGLES = ('finding', 'surprise', 'method', 'limits', 'next-question', 'update')
 MAX_PARTS = 8                      # the playbook asks for 6 or fewer; more is an error
 URL_RE = re.compile(r'https?://[^\s<>"\')\]]+[^\s<>"\')\].,;:!?]')
 
@@ -195,6 +204,10 @@ def check_post(post, published=None):
     labels = d.get('labels', {})
     if not isinstance(labels, dict) or set(labels) - LABEL_KEYS or not all(isinstance(v, str) for v in labels.values()):
         E.append(f'labels must be a table of text values with keys from {", ".join(sorted(LABEL_KEYS))}')
+    elif labels.get('slot') and labels['slot'] not in SLOTS:
+        E.append(f'labels.slot must be one of {", ".join(SLOTS)}')
+    elif labels.get('angle') and labels['angle'] not in ANGLES:
+        E.append(f'labels.angle must be one of {", ".join(ANGLES)}')
     elif ('experiment' in labels) != ('arm' in labels):
         E.append('an experiment label needs an arm label (and an arm needs an experiment)')
     for v in d.get('variants', {}):
@@ -223,11 +236,17 @@ def check_post(post, published=None):
     if 'email' in (post.platforms or []):
         if art is None:
             E.append('email sends the [article] (title as subject, body as the email): add one, or remove "email"')
-        if post.kind not in ('study', 'note', 'correction'):
-            E.append('email is only for study, note and correction posts')
+        if post.kind != 'correction':
+            E.append('email is only for correction posts: subscribers get every study, research note and methods note in the '
+                     'weekly digest (tools/distribute/digest.py), which replaced per-publication emails (founder decision, '
+                     'December 10, 2026)')
     vid = d.get('video')
     if vid is not None or post.kind == 'video' or 'youtube' in (post.platforms or []):
         E += check_video(post, vid)
+
+    E2, W2 = check_review(post)
+    E += E2
+    W += W2
 
     allow_hex = set(d.get('allow_hex', []))
     for platform in post.platforms or []:
@@ -426,3 +445,73 @@ def _check_image(post, img, platform, where, E):
         url = img.get('url', '')
         if not url.startswith(SITE + '/'):
             E.append(f'{where}: Nostr has no image upload, so {f} needs url = "<the same image published on {SITE}>"')
+
+
+# ---- weekly slots -------------------------------------------------------------------------------------------------
+
+def slot_posts(posts):
+    """Posts that take a publication day: a slot label and at least one social platform."""
+    return [p for p in posts if isinstance(p.scheduled, dt.datetime) and p.labels.get('slot') in SLOTS
+            and any(x in SOCIAL for x in p.platforms)]
+
+
+def week_of(day):
+    y, w, _ = day.isocalendar()
+    return (y, w)
+
+
+def slot_days(posts, exclude=()):
+    """{(iso year, week): {date: [post ids]}} for slot posts, leaving out the ids in exclude."""
+    out = {}
+    for p in slot_posts(posts):
+        if p.id in exclude:
+            continue
+        d = p.scheduled.date()
+        out.setdefault(week_of(d), {}).setdefault(d, []).append(p.id)
+    return out
+
+
+def check_slots(posts):
+    """Queue-wide rule: at most MAX_SLOT_DAYS_PER_WEEK publication days a week, and one slot post per day."""
+    E = []
+    for wk, days in sorted(slot_days(posts).items()):
+        if len(days) > MAX_SLOT_DAYS_PER_WEEK:
+            E.append(f'week {wk[0]}-W{wk[1]:02}: {len(days)} publication days ({", ".join(str(d) for d in sorted(days))}); '
+                     f'at most {MAX_SLOT_DAYS_PER_WEEK}. Move a follow-up or update to a free week (package.py does this itself).')
+        for d, ids in sorted(days.items()):
+            if len(ids) > 1:
+                E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); one a day')
+    return E
+
+
+def free_day(posts, after, occupied_extra=(), exclude=()):
+    """The first date on or after `after` that is free and lies in a week with fewer than MAX_SLOT_DAYS_PER_WEEK
+    publication days. occupied_extra: dates already promised (e.g. earlier follow-ups of the same package)."""
+    days = slot_days(posts, exclude)
+    taken = {d for w in days.values() for d in w} | set(occupied_extra)
+    d = after
+    for _ in range(400):
+        wk = week_of(d)
+        in_week = {x for x in taken if week_of(x) == wk}
+        if d not in taken and len(in_week) < MAX_SLOT_DAYS_PER_WEEK:
+            return d
+        d += dt.timedelta(days=1)
+    raise RuntimeError('no free day within 400 days')
+
+
+def check_review(post):
+    """The outside review (tools/distribute/review_posts.py): a critical or major finding on the post's current text
+    blocks it until the post is fixed or the finding is answered under "responses" in review.json."""
+    import hashlib
+    f = os.path.join(post.dir, 'review.json')
+    if post.kind not in ('study', 'note', 'correction', 'video') or not (post.source or '').startswith(SITE):
+        return [], []
+    if not os.path.isfile(f):
+        return [], ['no outside review yet (the review workflow adds review.json to the pull request)']
+    rec = json.load(open(f, encoding='utf-8'))
+    if rec.get('post_sha256') != hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
+        return [], ['the outside review is of an earlier version of this post; the review workflow reviews it again']
+    open_ = [x for x in rec.get('findings', []) if x.get('severity') in ('critical', 'major') and x['id'] not in rec.get('responses', {})]
+    return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],
+            [f'outside review {x["id"]} ({x["severity"]}): {x.get("problem", "")[:120]}' for x in rec.get('findings', [])
+             if x.get('severity') == 'minor' and x['id'] not in rec.get('responses', {})])

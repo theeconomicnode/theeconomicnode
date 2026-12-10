@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""
+shorts.py: two narrated vertical YouTube Shorts per published study, each one complete idea, from the canonical package.
+
+  python3 tools/media/shorts.py plan studies/<slug>             print both scripts and their estimated length
+  python3 tools/media/shorts.py make studies/<slug> OUT_DIR     render OUT_DIR/short-<angle>.mp4 (+ .json) for both
+
+The two angles (founder decision, December 10, 2026):
+  finding   the research question, the short answer and the result type, over the study's key chart
+  limits    "What this study does not establish": the study's own limitations, in its own words, and its strongest
+            alternative explanation (study.json counterargument) when it fits
+
+Every spoken and written line is a published sentence: a study.json field that the page mirrors (question,
+short_answer, finding_type, limitations), or, for a study that sets "shorts" in study.json, sentences that appear word for
+word in the published page (narration.py's extract). Nothing is summarised or reworded, so a Short can't claim more than
+the study. The voice is the podcast's (Kokoro, tools/media/tts.py): AI-generated, disclosed on screen for the whole Short,
+in the spoken closing line, in the description, and to YouTube (containsSyntheticMedia).
+
+Optional study.json override, to pick the published sentences that carry a finding or a surprise best:
+  "shorts": [{"angle": "finding", "lines": ["<sentence from the page>", ...]},
+             {"angle": "limits",  "lines": ["<sentence from the page>", ...]}]
+
+Shorts are YouTube only (package.py queues them), so they never count against the social posting caps. A script whose
+estimated reading time is over TARGET_S is refused, not cut: pick shorter published sentences in "shorts".
+"""
+import html, json, os, re, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import narration as N  # noqa: E402
+
+ROOT, S = N.ROOT, N.S
+W, H, FPS = 1080, 1920, 30
+TARGET_S = 58          # estimated from words; YouTube treats vertical videos up to 3 minutes as Shorts
+HARD_MAX_S = 90        # measured after synthesis
+WPS = 2.6              # about 155 words a minute, the narration's pace
+RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
+          'inconclusive': 'Inconclusive'}
+ANGLES = {'finding': 'The finding', 'limits': 'What this study does not establish'}
+OUTRO = 'Read by an AI-generated voice from the published study. The full study, its data and its limitations are at theeconomicnode.com.'
+
+
+def load(study_dir):
+    sj = json.load(open(os.path.join(study_dir, 'study.json'), encoding='utf-8'))
+    page = os.path.join(study_dir, 'index.html')
+    text = ' '.join(t for _, t in N.extract(open(page, encoding='utf-8').read())) if os.path.isfile(page) else ''
+    return sj, text
+
+
+def seconds(lines):
+    return sum(len(l.split()) for l in lines + [OUTRO]) / WPS + 1.5 + 0.6 * len(lines)
+
+
+def scripts(sj, page_text):
+    """{angle: {'heading', 'lines': [(text, support)], 'chart'}} for both angles. Raises SystemExit with the reason
+    when a line is not published text or a script runs too long."""
+    out = {}
+    custom = {c.get('angle'): c for c in sj.get('shorts') or []}
+    unknown = set(custom) - set(ANGLES)
+    if unknown:
+        sys.exit(f'study.json shorts: unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
+    chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file')), None)
+    for angle in ANGLES:
+        if angle in custom:
+            lines = []
+            for i, l in enumerate(custom[angle].get('lines') or []):
+                if l not in page_text:
+                    sys.exit(f'study.json shorts[{angle}] line {i + 1} is not word for word on the published page: "{l[:70]}..."')
+                lines.append((l, f'published page: \'{l}\''))
+            if not lines:
+                sys.exit(f'study.json shorts[{angle}]: no lines')
+        elif angle == 'finding':
+            ans = sj.get('finding_sentence') or sj['short_answer']
+            if sj.get('finding_sentence') and page_text and ans not in page_text:
+                sys.exit(f'study.json finding_sentence is not word for word on the published page: "{ans[:70]}..."')
+            lines = [(sj['question'], f'study.json question: \'{sj["question"]}\''),
+                     (f'Short answer: {ans}', f'study.json {"finding_sentence" if sj.get("finding_sentence") else "short_answer"}: \'{ans}\''),
+                     (f'Result: {RESULT.get(sj["finding_type"], sj["finding_type"])}.', f'study.json finding_type: \'{sj["finding_type"]}\'')]
+        else:
+            lims = sj.get('limitations') or []
+            if not lims:
+                sys.exit('study.json has no limitations: the "limits" Short needs them')
+            lines = []
+            for i, l in enumerate(lims):    # as many of the study's limitations, in order, as fit the length
+                if lines and seconds([x for x, _ in lines] + [l]) > TARGET_S:
+                    break
+                lines.append((l, f'study.json limitations[{i}]: \'{l}\''))
+            ca = sj.get('counterargument')
+            if ca and (not page_text or ca in page_text) and seconds([x for x, _ in lines] + [ca]) <= TARGET_S:
+                lines.append((f'The strongest alternative explanation: {ca}', f'study.json counterargument (on the page): \'{ca}\''))
+        est = seconds([x for x, _ in lines])
+        if est > TARGET_S:
+            sys.exit(f'{angle} Short: about {est:.0f} s, over {TARGET_S} s. Choose shorter published sentences in study.json "shorts".')
+        bad = N.forbidden(' '.join(x for x, _ in lines))
+        if bad:
+            sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
+        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': chart if angle == 'finding' else None,
+                      'estimate_s': round(est, 1)}
+    return out
+
+
+def frame(sj, study_dir, sc, end=False):
+    from card import INK, INK2, INK3, LINE, SOFT, BTC_BRAND, SERIF, SANS, wordmark, shell
+    rule = f'<div style="position:absolute;left:0;top:0;right:0;height:12px;background:{BTC_BRAND}"></div>'
+    top = (f'<div style="position:absolute;left:72px;top:96px">{wordmark(40)}</div>'
+           f'<div style="position:absolute;left:72px;top:160px;font:500 26px/1 {SANS};color:{INK3}">AI-generated voice · published text</div>')
+    if end:
+        url = f'{S["domain"]}/research/{sj["slug"]}/'
+        return shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
+<div style="position:absolute;left:72px;right:72px;top:640px">
+ <div style="font:600 70px/1.12 {SERIF};color:{INK}">Read the study, its data and its limitations</div>
+ <div style="margin-top:44px;font:600 40px/1.3 {SANS};color:#1f5fae;word-break:break-all">{html.escape(url)}</div>
+ <div style="margin-top:44px;font:400 30px/1.4 {SANS};color:{INK2}">Research, not financial advice. Text and charts CC BY 4.0.</div>
+</div>''')
+    chart = ''
+    if sc['chart']:
+        img = os.path.join(study_dir, 'outputs', sc['chart']['file'])
+        if os.path.isfile(img):
+            chart = (f'<img src="file://{os.path.abspath(img)}" style="position:absolute;left:40px;top:640px;width:1000px;'
+                     f'border:1px solid {LINE};border-radius:12px">')
+    return shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
+<div style="position:absolute;left:72px;right:72px;top:260px">
+ <div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">{html.escape(sc["heading"])}</div>
+ <div style="margin-top:22px;font:600 58px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(sj["title"])}</div>
+</div>{chart}''')
+
+
+def ass(cues):
+    esc = lambda t: t.replace('\\', '\\\\').replace('{', '(').replace('}', ')')
+    t = lambda s: f'{int(s // 3600)}:{int(s % 3600 // 60):02}:{s % 60:05.2f}'
+    head = (f'[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n'
+            '[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, '
+            'Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
+            'Style: Default,Inter,58,&H00191919,&H00191919,&H00F2F5F6,&H00F2F5F6,1,0,0,0,100,100,0,0,3,18,0,2,80,80,250,1\n\n'
+            '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
+    return head + ''.join(f'Dialogue: 0,{t(a)},{t(b)},Default,,0,0,0,,{esc(x)}\n' for a, b, x in cues)
+
+
+def render_short(sj, study_dir, angle, sc, out):
+    import numpy as np
+    import tts
+    from card import render
+    import make_media
+    make_media.CAPTION_CHARS = 56   # two short lines on a vertical screen
+    blocks = ([{'kind': 'para', 'text': x} for x, _ in sc['lines']] + [{'kind': 'outro', 'text': OUTRO}])
+    samples, cues, marks = tts.synthesize(blocks)
+    total = len(samples) / tts.RATE
+    if total > HARD_MAX_S:
+        sys.exit(f'{angle} Short: {total:.0f} s after narration, over {HARD_MAX_S} s')
+    t_out = next(t for t, k, _ in marks if k == 'outro')
+    with tempfile.TemporaryDirectory() as d:
+        main_png, end_png = os.path.join(d, 'a.png'), os.path.join(d, 'b.png')
+        render(frame(sj, study_dir, sc), (W, H), main_png)
+        render(frame(sj, study_dir, sc, end=True), (W, H), end_png)
+        open(os.path.join(d, 'subs.ass'), 'w', encoding='utf-8').write(ass(make_media.chunk_cues(cues[:-1])))  # the outro shows as the end card
+        wav = os.path.join(d, 'a.wav')
+        pcm = np.clip(samples, -1, 1).astype('<f4').tobytes()
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(tts.RATE), '-ac', '1', '-i', '-',
+                        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', wav], input=pcm, check=True)
+        fonts = os.path.join(ROOT, 'static', 'fonts')
+        filt = (f'[0:v]scale={W}:{H},format=yuv420p,setsar=1[a];[1:v]scale={W}:{H},format=yuv420p,setsar=1[b];'
+                f"[a][b]concat=n=2:v=1:a=0[cat];[cat]subtitles=subs.ass:fontsdir='{fonts}'[v]")
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error',
+                        '-loop', '1', '-framerate', str(FPS), '-t', f'{t_out:.3f}', '-i', main_png,
+                        '-loop', '1', '-framerate', str(FPS), '-t', f'{max(1.0, total - t_out):.3f}', '-i', end_png,
+                        '-i', wav, '-filter_complex', filt, '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium',
+                        '-tune', 'stillimage', '-crf', '26', '-r', str(FPS), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
+                        '-shortest', '-movflags', '+faststart', '-map_metadata', '-1', '-fflags', '+bitexact', os.path.abspath(out)],
+                       check=True, cwd=d)
+    meta = {'angle': angle, 'heading': sc['heading'], 'lines': [x for x, _ in sc['lines']],
+            'claims': [{'claim': x, 'support': s} for x, s in sc['lines']], 'duration_s': round(total, 2),
+            'voice': {'engine': tts.ENGINE, 'model': tts.MODEL, 'voice': tts.VOICE, 'ai_generated': True}}
+    json.dump(meta, open(out[:-4] + '.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    print(f'[{sj["slug"]}] {angle} Short: {total:.0f} s, {os.path.getsize(out) / 1e6:.1f} MB', file=sys.stderr)
+    return meta
+
+
+def make(study_dir, out_dir):
+    """Renders both Shorts. Returns {angle: (mp4 path, meta)}."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
+    sj, page = load(study_dir)
+    os.makedirs(out_dir, exist_ok=True)
+    return {a: (os.path.join(out_dir, f'short-{a}.mp4'), render_short(sj, study_dir, a, sc, os.path.join(out_dir, f'short-{a}.mp4')))
+            for a, sc in scripts(sj, page).items()}
+
+
+def main(argv):
+    if len(argv) < 2 or argv[0] not in ('plan', 'make') or (argv[0] == 'make' and len(argv) != 3):
+        sys.exit(__doc__)
+    sj, page = load(argv[1])
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
+    if argv[0] == 'plan':
+        for a, sc in scripts(sj, page).items():
+            print(f'## {sc["heading"]} (about {sc["estimate_s"]:.0f} s)')
+            for x, s in sc['lines']:
+                print(f'- {x}\n    support: {s}')
+            print(f'- {OUTRO}\n')
+        return 0
+    make(argv[1], argv[2])
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

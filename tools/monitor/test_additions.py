@@ -1,0 +1,140 @@
+"""Offline tests for the December 10, 2026 monitoring additions: Search Console recommendations, podcast feed health,
+the indexing check and mention classes. Run: python3 -m unittest discover -s tools/monitor -p 'test_*.py'"""
+import datetime as dt, json, os, sys, tempfile, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import impact, indexing, podcast_health, search  # noqa: E402
+
+B = 'https://theeconomicnode.com'
+
+
+class SearchTests(unittest.TestCase):
+    def pages(self):
+        return {B + '/research/fees/': {'title': 'Are Bitcoin fees regressive?', 'description': 'Fee burden by payment size', 'inlinks': set()},
+                B + '/research/price/': {'title': 'Does anyone price in bitcoin?', 'description': 'Round amounts in dollars or bitcoin',
+                                         'inlinks': {B + '/a/', B + '/b/', B + '/c/'}},
+                B + '/methods/': {'title': 'How our methods work', 'description': 'Protocols', 'inlinks': {B + '/a/'}}}
+
+    def test_recommendations(self):
+        rows = [('are bitcoin fees regressive', B + '/research/fees/', 2, 40, 12.0),
+                ('bitcoin fees regressive', B + '/methods/', 0, 30, 25.0),
+                ('lightning channel liquidity', B + '/methods/', 0, 25, 40.0)]
+        link_to, wrong, near, gaps = search.recommend(rows, self.pages())
+        fees = next(x for x in link_to if x[0] == B + '/research/fees/')   # demand, no in-text links
+        self.assertIn(B + '/methods/', fees[4])                           # ranks for the same search: can link to it
+        self.assertNotIn(B + '/research/price/', [x[0] for x in link_to])  # no search demand
+        self.assertEqual(wrong[0][2:], (B + '/methods/', B + '/research/fees/'))
+        self.assertEqual(near[0][0], B + '/research/fees/')
+        self.assertEqual(gaps[0][0], 'lightning channel liquidity')
+        self.assertIn('Questions no page answers', search.section(rows, self.pages(), 'sc-domain:x'))
+
+    def test_not_set_up(self):
+        self.assertIn('Not set up', search.run('2027-01-01', '2027-01-31', '/nonexistent', env={}))
+
+    def test_site_pages_counts_links_in_main_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'a')); os.makedirs(os.path.join(d, 'b'))
+            open(os.path.join(d, 'a', 'index.html'), 'w').write('<title>A | X</title><nav><a href="/b/">b</a></nav><main><p>x</p></main>')
+            open(os.path.join(d, 'b', 'index.html'), 'w').write('<title>B</title><main><a href="/a/">a</a></main>')
+            p = search.site_pages(d)
+            self.assertEqual(p[B + '/a/']['inlinks'], {B + '/b/'})
+            self.assertEqual(p[B + '/b/']['inlinks'], set())
+
+
+FEED = '''<?xml version="1.0"?><rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel>
+<title>The Economic Node</title><description>Read by an AI-generated voice.</description><language>en</language>
+<itunes:image href="{b}/podcast/cover.jpg"/><itunes:category text="Science"/><itunes:explicit>false</itunes:explicit>
+<itunes:owner><itunes:name>x</itunes:name><itunes:email>research@theeconomicnode.com</itunes:email></itunes:owner>
+<item><title>Episode one</title><guid>g1</guid><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+<enclosure url="https://github.com/x/a.mp3" length="100" type="audio/mpeg"/></item></channel></rss>'''.format(b=B)
+
+
+class PodcastTests(unittest.TestCase):
+    def get(self, spotify_titles=('Episode one',), audio_len='100'):
+        nd = json.dumps({'props': {'pageProps': {'state': {'data': {'entity': {'trackList': [
+            {'uri': 'spotify:episode:1', 'title': t} for t in spotify_titles]}}}}}})
+        def get(url, method='GET', headers=None):
+            if url.endswith('/podcast/feed.xml'):
+                return 200, url, FEED, {}
+            if url.endswith('cover.jpg'):
+                return 200, url, '', {}
+            if url.endswith('a.mp3'):
+                return 200, url, '', {'Content-Length': audio_len}
+            if 'open.spotify.com/embed/show/' in url:
+                return 200, url, f'<script id="__NEXT_DATA__" type="application/json">{nd}</script>', {}
+            return 404, url, '', {}
+        return get
+
+    def test_healthy(self):
+        p, c, _ = podcast_health.run(dt.date(2026, 12, 20), self.get(), episodes=[{'id': 'e', 'title': 'Episode one', 'date': '2026-12-09'}])
+        self.assertEqual((p, c), ({}, {}))
+
+    def test_missing_on_spotify_and_wrong_length(self):
+        p, _, _ = podcast_health.run(dt.date(2026, 12, 20), self.get(spotify_titles=('Other',), audio_len='99'), episodes=[])
+        self.assertTrue(any(k.startswith('Spotify-') for k in p))
+        self.assertTrue(any(k.startswith('item-length') for k in p))
+
+    def test_merged_episode_missing_from_feed(self):
+        p, _, _ = podcast_health.run(dt.date(2026, 12, 20), self.get(), episodes=[{'id': 'n', 'title': 'New one', 'date': '2026-12-15'}])
+        self.assertIn('missing-n', p)
+
+    def test_alert_once_then_weekly_and_cant_read_needs_three_runs(self):
+        st = {}
+        a, st = podcast_health.decide({'x': 'bad'}, {}, st, dt.date(2027, 1, 1)); self.assertEqual(a, ['bad'])
+        a, st = podcast_health.decide({'x': 'bad'}, {}, st, dt.date(2027, 1, 2)); self.assertEqual(a, [])
+        a, st = podcast_health.decide({'x': 'bad'}, {}, st, dt.date(2027, 1, 8)); self.assertEqual(a, ['bad'])
+        st = {}
+        for i in range(2):
+            a, st = podcast_health.decide({}, {'Spotify': 'unreadable'}, st, dt.date(2027, 1, 1 + i)); self.assertEqual(a, [])
+        a, st = podcast_health.decide({}, {'Spotify': 'unreadable'}, st, dt.date(2027, 1, 3)); self.assertEqual(len(a), 1)
+
+
+class IndexingTests(unittest.TestCase):
+    S = {'slug': 's', 'title': 'Does anyone price in bitcoin?', 'date': '2027-01-14', 'version': '1.0', 'doi': '10.5281/zenodo.5'}
+
+    def get(self, openalex=200, creator='The Economic Node', related=True, files=True):
+        page = ''.join(f'<meta name="{t}" content="x">' for t in indexing.SCHOLAR_TAGS + ('citation_doi',))
+        def get(url, method='GET'):
+            if url == B + '/research/s/':
+                return 200, page
+            if 'openalex' in url:
+                return (openalex, json.dumps({'display_name': self.S['title']})) if openalex == 200 else (openalex, '')
+            if 'datacite' in url:
+                return 200, json.dumps({'data': {'attributes': {'titles': [{'title': self.S['title'] + ' (v1.0)'}],
+                    'creators': [{'name': creator}], 'publicationYear': 2027,
+                    'relatedIdentifiers': [{'relatedIdentifier': B + '/research/s/'}] if related else []}}})
+            if 'zenodo.org/api' in url:
+                return 200, json.dumps({'files': [1] if files else [], 'metadata': {'license': {'id': 'cc-by-4.0'}, 'version': '1.0',
+                    'related_identifiers': [{'identifier': 'https://github.com/theeconomicnode/theeconomicnode/tree/abc', 'relation': 'isSupplementTo'}]}})
+            if url.startswith('https://github.com/'):
+                return 200, ''
+            raise AssertionError(url)
+        return get
+
+    def test_clean(self):
+        P, _ = indexing.check_study(self.S, dt.date(2027, 3, 1), self.get())
+        self.assertEqual(P, [])
+
+    def test_problems_reported(self):
+        P, _ = indexing.check_study(self.S, dt.date(2027, 3, 30), self.get(openalex=404, creator='Someone', related=False, files=False))
+        text = ' '.join(P)
+        for want in ('OpenAlex', 'creator', 'related identifier', 'no files'):
+            self.assertIn(want, text)
+
+    def test_openalex_grace(self):
+        P, N = indexing.check_study(self.S, dt.date(2027, 1, 20), self.get(openalex=404))
+        self.assertEqual(P, []); self.assertTrue(any('OpenAlex' in n for n in N))
+
+
+class ClassifyTests(unittest.TestCase):
+    def test_classes(self):
+        self.assertEqual(impact.classify('direct citation', ''), ('direct citation', False))
+        self.assertEqual(impact.classify('uncited mention', 'Our results are consistent with prior on-chain work.')[0], 'independent corroboration')
+        self.assertEqual(impact.classify('direct citation', 'Contrary to earlier claims, we find...')[0], 'contradiction or competing explanation')
+        self.assertEqual(impact.classify('direct citation', 'This proves bitcoin is a unit of account.', {'finding_type': 'null'}),
+                         ('possible misrepresentation', True))
+        self.assertEqual(impact.abstract({'abstract_inverted_index': {'world': [1], 'Hello': [0]}}), 'Hello world')
+
+
+if __name__ == '__main__':
+    unittest.main()

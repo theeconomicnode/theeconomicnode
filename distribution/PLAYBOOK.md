@@ -1,6 +1,6 @@
 # Distribution playbook
 
-How The Economic Node shares its work on Bluesky, Nostr and X (Mastodon is supported but switched off). Which channels we use, and why, is in `CHANNELS.md`. Every distribution agent and every person posting in the institution's name follows it. Version of December 9, 2026 (third edition: no recurring founder involvement; study packages, video, email and monitoring added). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
+How The Economic Node shares its work on Bluesky, Nostr and X (Mastodon is supported but switched off). Which channels we use, and why, is in `CHANNELS.md`. Every distribution agent and every person posting in the institution's name follows it. Version of December 10, 2026 (fourth edition: five editorial formats, ten editorial rules and their outside review, weekly publication slots, narrated Shorts, weekly digest email, feed and indexing monitors, research catalogue and embeddable charts). It sits under the operating rules and `AGENTS.md`: where they differ, they win.
 
 ## 0. Operating principle (founder decision, December 9, 2026)
 
@@ -95,6 +95,39 @@ Plain, precise, calm. Write like a careful researcher explaining a result to a s
 
 Threads: at most 6 parts (the check errors above 8). Each part should make sense on its own, since most readers see only one.
 
+## 7a. The five editorial formats (founder decision, December 10, 2026)
+
+A study's posts are drawn from five fixed angles, so readers learn to recognise them and each post is a different piece of the research, not the same announcement rewritten. `package.py` builds them from the published package:
+
+| Format (`angle` label) | What it carries | Built from |
+|---|---|---|
+| **The finding** (`finding`) | One chart, one result, one explanation: the launch thread | `finding_sentence` (or `short_answer`), `key_chart`, question, result type, measure, first limitation, `counterargument` |
+| **The surprising comparison** (`surprise`) | Two periods, groups, sizes or measures side by side, and why the difference matters | `surprise` (text and optional chart) |
+| **How we tested it** (`method`) | The measurement and the pre-registered test | unit, population, period, `protocol.timestamped_utc` |
+| **What the data cannot tell us** (`limits`) | A limitation or identification problem, explained plainly | `limitations`, `counterargument` |
+| **The question that remains** (`next-question`) | A genuinely open question the study raises | `next_questions` |
+
+The editorial fields (`finding_sentence`, `surprise`, `counterargument`, `next_questions`) are written with the study and approved with it; each must appear word for word on the published page, and `package.py` refuses one that doesn't. A format is left out when the study has nothing published for it. `next_questions` also feed article idea generation, through the research catalogue (section 14), under the challenge note like any idea.
+
+**Every post stands on its own**, in the house order: observation (something specific), evidence (the number, comparison or chart), interpretation (what it suggests, at its evidence stage), caveat (the most important qualification), source (the study's own page). A reader who never clicks should still learn something true.
+
+## 7b. The ten editorial rules (founder decision, December 10, 2026)
+
+Permanent constraints on every post, video description, Short and email:
+
+1. Never invent a stronger finding to make a post more interesting.
+2. Never remove a material qualification from the original research.
+3. Distinguish observation, interpretation and speculation.
+4. Use actual figures from the approved study, not numbers reconstructed from prose.
+5. Every chart must retain its source, units, date range and meaningful caption.
+6. No engagement bait, manufactured controversy or generic Bitcoin commentary.
+7. No repetitive announcements across platforms.
+8. Every post should offer standalone informational value.
+9. Link to the original study, not just the homepage.
+10. Flag anything that might materially change the interpretation for human approval.
+
+**Outside review.** On every pull request that changes the queue, the outside AI reviewer (`tools/distribute/review_posts.py`, workflow `distribution-review.yml`, the translation reviewer's model and capped key) checks each post against its published source and these rules, and commits `review.json` and `review.md` into the post's folder. A critical or major finding blocks the post in `check.py` until the post is fixed or the finding is answered in `review.json` (`"responses": {"F1": "rejected: <reason>"}`). Rule 10 findings are major by definition, so they reach the founder in the pull request. It is an AI review, never called peer review.
+
 ## 8. Platform rules
 
 | | Bluesky | Mastodon | Nostr | X |
@@ -128,8 +161,10 @@ Avatars, banners and post templates live in `static/brand/` and are made by `too
 - No minimum frequency for research posts. Post when there is published work to share; silence is better than filler.
 - **No batches.** Posts are scheduled when their publication is prepared and ride in its pull request (section 2). A study's package covers its launch and the following two weeks.
 - **Default times (UTC), weekdays:** Bluesky and Mastodon 14:00 to 16:00; X 13:00 to 15:00; Nostr 15:00 to 17:00. These cover morning in the Americas and afternoon in Europe. Vary within the window rather than posting on the minute, and let the metrics (section 13) move the windows once there is enough data.
-- **At most one thread per day per platform**, and at most four posts a week per platform outside a study launch.
-- **Study launch** (generated by `package.py`): the announcement thread on publication day, with the same summary as a Nostr article and an email to subscribers; the captioned video the next day; up to three chart cards on days 3, 7 and 11, each one chart and one published sentence.
+- **At most one thread per day per platform.**
+- **Weekly slots (founder decision, December 10, 2026).** At most four publication days a week, one per day, series included. A post labelled `slot = "launch"` (a publication's first post), `"follow-up"` (a later format of a published study) or `"update"` (an older study brought back) takes its day on the social platforms; `check.py` refuses a week with more than four such days or two on one day. Follow-ups and updates use only days left free, so they never crowd out a new publication: `package.py` places them, and when a new study launches into a full week or onto a follow-up's day, it moves the later follow-ups or updates to the next free days in the same pull request. YouTube-only posts (the Shorts and the narrated video) and the weekly email don't take a slot.
+- **Update posts.** When the weekly freshness check or the literature watch finds something that genuinely changes the context of a published study (new data beyond tolerance, a new paper that supports or challenges it, a new version), the studies workstream drafts one update post (`kind = "study"`, labels `format = "update"`, `angle = "update"`, `slot = "update"`) that says what changed and why the study matters again, from the published new version, reassessment note or Record entry only. It goes in a pull request the founder merges, on a free slot. Never a re-post of old text.
+- **Study launch** (generated by `package.py`): the launch thread ("the finding") on publication day, with the same summary as a Nostr article; the captioned video the next day; the narrated long video on day 2; the follow-up formats from day 3 on free slots, at least three days apart; the two narrated Shorts on days 4 and 9 (YouTube only). Subscribers get the study in the next weekly digest.
 - **Evergreen re-shares.** A published study may be re-shared as a new chart card or single post, at most once a month per study and only with a reason: a new version, a related study published, or a chart not shared before. Never re-post the same text. Re-shares go through the same approval.
 - **The Week on Chain:** one post a week, same day and hour each week (default Monday 15:00 UTC), so readers learn when to expect it.
 - Posts expire 72 hours after their scheduled time by default, so a platform switched on late is not flooded with old posts. Only test posts may never expire.
@@ -156,11 +191,12 @@ Submissions to curated lists follow the standing decision in `CHANNELS.md` and a
 
 ## 12b. Study packages, video and email
 
-`python3 tools/distribute/package.py studies/<slug>` writes a study's whole package from its published files only (`studies.json`, `study.json` and the chart files in `outputs/`): the announcement thread (Bluesky, Nostr, X without the link), the Nostr article and subscriber email (the same summary), up to three chart cards, and a 30 to 60 second captioned vertical video. Captions are the `charts` captions in `study.json`, which are sentences from the page; the tool refuses to cut a sentence that is too long rather than reword it.
+`python3 tools/distribute/package.py studies/<slug>` writes a study's whole package from its published files only (`studies.json`, `study.json` and the chart files in `outputs/`): the launch thread in "the finding" format (Bluesky, Nostr, X without the link) and the Nostr article; the follow-up formats (section 7a) on free slots; a 30 to 60 second captioned vertical video; the narration (podcast and long video); and the two narrated Shorts. Captions and lines are sentences from the page; the tool refuses to cut a sentence that is too long rather than reword it.
 
 - **Video** (`tools/distribute/video.py`): title card, one frame per chart with its published caption, end card with the link. No voice, no music, no AI presenter. Sent to Bluesky and X attached to the first post, and to YouTube with the summary as its description, only while `VIDEO_ENABLED` is true.
 - **Narrated video and podcast:** see 12c. The long video goes to YouTube only, two days after the thread.
-- **Email** goes through Buttondown to subscribers who opted in on `/subscribe/`, only while `EMAIL_ENABLED` is true. No other email is sent.
+- **Shorts** (`tools/media/shorts.py`, founder decision December 10, 2026): two narrated vertical Shorts per study, one complete idea each: "The finding" (question, short answer, result type, over the key chart) and "What this study does not establish" (the study's limitations and its strongest alternative explanation). Every line is a published sentence; the podcast's disclosed AI voice reads it, subtitles are burned in, and "AI-generated voice" stays on screen. A study can pick other published sentences in `study.json` `shorts`. YouTube only, so they don't count against the social caps; uploads stay private until Google's audit passes.
+- **Email: the weekly digest** (`tools/distribute/digest.py`, workflow `distribution-digest.yml`, Mondays 13:30 UTC; founder decision December 10, 2026). One email a week to subscribers who opted in on `/subscribe/`, listing that week's new studies, research notes and methods notes (up to four at the current pace), each with its question, short answer, result, main limitation, key chart and link; sent only in weeks with at least one, only while `EMAIL_ENABLED` is true, and only for pages that arrived through a merged pull request. It replaced per-study emails; queue posts may carry `email` only for corrections.
 
 ## 12c. One narration: podcast, long video, subtitles (founder decision, December 10, 2026)
 
@@ -192,6 +228,8 @@ visual = "chart"           # chart | none
 link_position = "last"     # first | last | none
 experiment = "hook-2027q1" # optional: a named test (needs arm)
 arm = "A"
+angle = "finding"         # the editorial format (section 7a): finding | surprise | method | limits | next-question | update
+slot = "launch"           # takes a weekly publication day (section 10): launch | follow-up | update
 ```
 
 The report also groups by hour and weekday automatically.
@@ -212,6 +250,8 @@ The report also groups by hour and weekday automatically.
 - **Newsletter:** Buttondown, with the signup form on `/subscribe/`. Sent from mail.theeconomicnode.com.
 - **Verification:** footer links with `rel="me"` (Mastodon verification), the Bluesky handle `@theeconomicnode.com`, and `theeconomicnode.com` as a verified Nostr name. They are set in `site.json` once the accounts exist.
 - **Profiles:** set once at setup, with identical bios. No recurring hand work such as pinning threads or asking for starter packs (founder decision, December 9, 2026).
+- **Machine-readable corpus** (`tools/corpus.py`, built with the site): `/research/catalogue.json` is one JSON-LD index of everything published (question, short answer, finding sentence, result type, measure, limitations, strongest alternative, open questions, datasets, code, protocol, DOIs, charts, links between studies); `/feed.json` is a JSON Feed of new publications, datasets, new versions, data-through updates, corrections and methods notes; `llms.txt` points to both and to each study's data, code and protocol. No API, endpoint or dashboard.
+- **Embeddable charts:** each study's key chart (and up to one more listed in `study.json` `embed`) gets an SVG with the attribution, study link, period and licence drawn into the image, the original PNG, and an HTML snippet, under "Embed this chart" on the study page. No tracking pixels; reuse shows up in referrer counts and the monthly impact report.
 - **Search and link previews** are handled by the site (preview cards, sitemap, `llms.txt`). Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy; see RUNBOOK.md, "Search engines".
 
 ## 14a. Automated checks and reports
@@ -219,7 +259,9 @@ The report also groups by hour and weekday automatically.
 | Report | When | What | Where |
 |---|---|---|---|
 | Site health (`tools/monitor/site_health.py`) | Mondays | Sitemap pages load, canonical URLs, metadata and structured data, internal links, feed, `llms.txt`, study records and DOIs | `monitor/site-health/` on `distribution-log`; a failure emails the repository owner |
-| Impact (`tools/monitor/impact.py`) | 2nd of each month | Citations of study DOIs, Zenodo views and downloads, mentions without a DOI citation, GitHub reuse with and without credit, challenges | `monitor/impact/` |
+| Indexing (`tools/monitor/indexing.py`) | Mondays | Per study: Google Scholar citation tags on the live page, OpenAlex indexing, DataCite or Crossref DOI metadata, the Zenodo record and the GitHub links it names. Reports only what is missing or wrong | `monitor/indexing/`; a problem emails the repository owner |
+| Podcast health (`tools/monitor/podcast_health.py`) | Daily | Feed valid and complete, every episode's audio loads at the stated size, every merged narration in the feed, episodes listed on Spotify (and Apple once listed) within 3 days | `monitor/podcast/`; alerts only on failure: new problems, then weekly while they last |
+| Impact (`tools/monitor/impact.py`) | 2nd of each month | Citations of study DOIs, Zenodo views and downloads, mentions without a DOI citation, GitHub reuse with and without credit, challenges; every occurrence classified (direct citation, uncited mention, independent corroboration, contradiction or competing explanation, possible misrepresentation, reuse of a chart, dataset or method; the middle three are provisional keyword matches to be read); Search Console internal-linking recommendations (`search.py`) | `monitor/impact/` |
 | Discovery (`tools/monitor/discovery.py`) | 2nd of each month | New external research on Bitcoin economics (arXiv, OpenAlex) | `monitor/discovery/`; read by the studies workstream for idea generation and literature checks |
 
 Reports count what happened. They never change what we research or conclude (section 13), and discovery is a reading list, not an agenda: no finding is shaped to join a trend.

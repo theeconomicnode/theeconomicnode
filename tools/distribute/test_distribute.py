@@ -360,7 +360,7 @@ class VideoEmailCheckTests(unittest.TestCase):
              '[[parts]]\ntext = "t"\n')
         E = self.errors(t)
         self.assertTrue(any('email sends the [article]' in e for e in E))
-        self.assertTrue(any('only for study, note and correction' in e for e in E))
+        self.assertTrue(any('only for correction posts' in e for e in E))
 
 
 class PackageTests(unittest.TestCase):
@@ -384,11 +384,12 @@ class PackageTests(unittest.TestCase):
                 package.main([sd, '--queue', os.path.join(root, 'queue'), '--no-video', '--no-media'])
                 posts, errs = q.load_all(os.path.join(root, 'queue'))
                 self.assertEqual(errs, [])
-                self.assertEqual(sorted(p.id for p in posts), ['2027-01-14-s-chart-1', '2027-01-14-s-thread'])
+                self.assertEqual(sorted(p.id for p in posts), ['2027-01-14-s-limits', '2027-01-14-s-method', '2027-01-14-s-thread'])
+                self.assertEqual(q.check_slots(posts), [])
                 for p in posts:
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                 thread = [p for p in posts if p.id.endswith('thread')][0]
-                self.assertIn('email', thread.platforms)
+                self.assertNotIn('email', thread.platforms)    # the weekly digest emails subscribers instead
                 self.assertNotIn('https://', ''.join(x['text'] for x in thread.parts('x')))
 
     def test_refuses_unpublished(self):
