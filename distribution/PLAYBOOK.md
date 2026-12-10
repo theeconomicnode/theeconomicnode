@@ -208,6 +208,10 @@ Each queued post then gets the outside AI review (section 7b, `review_posts.py`)
 
 **Fit with the weekly slots (section 10).** Supporting posts are `follow-up` (initial) or `update` (released reserve) slots, so they use only days left free under the four-publication-days cap, one a day. In a week with four launches, three days stay free for supporting posts across all studies; the reserve waits for quieter weeks.
 
+## 7d. Link every source (founder rule, December 10, 2026)
+
+Whenever a study, research note, article or post names another report, page, author or source (for example Vijay Boyapati, BitMEX Research, a paper or a dataset), it links it inline, every time it is mentioned. Link the work itself: a DOI, arXiv, publisher or author page, or an open republication if the original is gone. For studies, study.json `mentions` lists them and release check 16 fails any unlinked mention. In a post with no room for several links, the link to our study, where every source is linked, is enough.
+
 ## 8. Platform rules
 
 | | Bluesky | Mastodon | Nostr | X |
