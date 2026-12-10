@@ -1,121 +1,169 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "ja",
- "translation_sha256": "e773864df9e8eecda2db22092f38c4998511f4f4f55c6ca7a8df60dee90537ac",
- "source_sha256": "f20521b5564aa75f12b849b37ef5b4f4fb91016e9d2e88646cda3652ff7ebadd",
- "round": 3,
+ "translation_sha256": "544f1597f9daf08b0464c15aaaaa7dfb4c21e73c045dabe775eae21f7bed3334",
+ "source_sha256": "7b6f2662fb42528362e18e6f71f2c252c2b2400882d062e58eea2496661725bf",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea",
- "bytes_sent": 25645,
- "tokens_in": 6431,
- "tokens_out": 8296,
- "cost_usd": 0.0479,
- "verdict": "Only after the fixes below. The translation should preserve the full scope of the timestamp limitation, distinguish alternative analytical choices from cumulative ones, and state the rules for classifying results and correcting protocols as the English does.",
+ "bytes_sent": 29399,
+ "tokens_in": 7521,
+ "tokens_out": 7912,
+ "cost_usd": 0.0471,
+ "verdict": "Only after the fixes below. The translation narrows one limitation of timestamping, leaves the scope of the update’s verification claim unclear, and misstates the issue date of a reference.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "segment": 1,
-   "problem": "「検定に」 omits “our,” making the title read as a general explanation rather than an account of the project's own tests.",
+   "problem": "「検定」 drops “our” in the standalone title, making the title sound like a general explanation rather than a description of the project's own practice.",
    "fix": "結果を見る前に、私たちの検定にタイムスタンプを付ける理由"
   },
   {
    "id": "F2",
    "severity": "minor",
    "segment": 4,
-   "problem": "As in segment 1, 「検定に」 omits “our.”",
+   "problem": "「検定」 drops “our” in the heading. Match the corrected page title.",
    "fix": "結果を見る前に、私たちの検定にタイムスタンプを付ける理由"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 7,
-   "problem": "「結果の種類を示すラベルも付かず」 says that no label is displayed. “Carries no result type” says that no result type is assigned.",
-   "fix": "結果の種類も割り当てられず"
+   "segment": 5,
+   "problem": "「どのように判定するかを正確に書き留め」 can make “exactly” describe the accuracy of the writing rather than the precision with which the judgment procedure is specified.",
+   "fix": "その結果をどのような手順と基準で判定するのかを明確に定めて書き留め"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 9,
-   "problem": "「年ごと、……script の種類ごとに分けていけば」 can read as a series of subdivisions. The English lists alternative ways to split the ledger.",
-   "fix": "年、出力（アウトプット）の大きさ、一日の中の時刻（一時間刻み）、または script の種類で台帳を分けると、何かしら意外に見えるものが出てきます。"
+   "severity": "minor",
+   "segment": 7,
+   "problem": "「結果の種類を示すラベルも付かず」 says no label is displayed or attached. The English says the note is not assigned a result type.",
+   "fix": "結果の種類も割り当てられず"
   },
   {
    "id": "F5",
-   "severity": "minor",
+   "severity": "major",
    "segment": 9,
-   "problem": "「期間、しきい値、比較グループを選んで」 leaves the three choices as a joint list rather than preserving the explicit “or.”",
-   "fix": "結果が見えてから検定を選ぶと、意図しなくても、パターンが最も強く見える期間やしきい値、あるいは比較グループを選んでしまいやすくなります。"
+   "problem": "「年ごと、……script の種類ごとに分けていけば」 can read as a series of subdivisions. The English uses “or”: each is an alternative way of splitting the ledger.",
+   "fix": "年、出力（アウトプット）の大きさ、一日の中の時刻（一時間刻み）、script の種類のいずれかで分けると、何かしら意外に見えるものが出てきます。"
   },
   {
    "id": "F6",
-   "severity": "critical",
+   "severity": "minor",
    "segment": 9,
-   "problem": "「正当化できても」 can be read as “even if they are defensible.” The English states that each choice is defensible on its own.",
-   "fix": "一つひとつの選択は、単独で見れば正当化できます。しかし、組み合わせると、雑音を「知見」に変えてしまうことがあります。"
+   "problem": "「期間」 fixes “window” as a time period, whereas the English does not explicitly restrict the window to time.",
+   "fix": "パターンが最も強く見える分析範囲、しきい値、比較グループを選んでしまいやすくなります。"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 10,
-   "problem": "「ことを受けて」 makes the replication failures the stated reason for adoption. The English says adoption followed the failures without explicitly asserting causation.",
-   "fix": "心理学では、公表された結果が数多く再現されなかった後、事前登録が広く採用されました。"
+   "severity": "minor",
+   "segment": 14,
+   "problem": "「何を一つの観察として数えるか」 can sound like counting acts of observation rather than specifying what constitutes one observation in the data.",
+   "fix": "使用するデータの厳密な指定：ブロックの範囲、何を一件の観測として扱うか、何を除外するか"
   },
   {
    "id": "F8",
    "severity": "minor",
-   "segment": 14,
-   "problem": "「何を一つの観察として数えるか」 can sound like counting acts of observation. The item defines what qualifies as one observation in the analysis.",
-   "fix": "何を一件の観測として扱うか"
+   "segment": 24,
+   "problem": "「二つのコマンドを使います。」 states the number of commands but does not explicitly introduce the commands that follow, as the English colon does.",
+   "fix": "証明を確認するには、OpenTimestamps クライアントで次の二つのコマンドを使います。"
   },
   {
    "id": "F9",
-   "severity": "minor",
+   "severity": "major",
    "segment": 27,
-   "problem": "「検定は結果より前に固定されていた」 leaves the time comparison awkwardly attached to the results themselves. The preceding condition makes clear that the comparison is with when the results came into existence.",
-   "fix": "検定は結果が出る前に固定されていたことになります。"
+   "problem": "「この文書のファイルそのもの」 can suggest proof about a particular copy of the file. “This exact document” concerns the document in its exact form.",
+   "fix": "この文書が、現在とまったく同じ形で、遅くともある時点までに存在していたことを証明します。"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "「誰も確認データを事前に見ていないこと」 adds 「確認データ」 as the sole object of premature inspection. The English leaves the object unstated and does not limit the disclaimer to looking at the confirming data itself.",
-   "fix": "<b>誰も事前に見ていなかったこと。</b>"
+   "severity": "minor",
+   "segment": 27,
+   "problem": "「検定は結果より前に」 is an awkward comparison between a test and a result. The comparison is between when the tests were fixed and when the results existed.",
+   "fix": "研究の結果がその時点より前には存在し得なかったのであれば、結果が出る前に検定が固定されていたことになります。"
   },
   {
    "id": "F11",
-   "severity": "minor",
-   "segment": 31,
-   "problem": "「独立した異議申し立て」 can sound like a separate objection rather than a challenge made from an independent position.",
-   "fix": "そのために技術レビューと、独立した立場からの異議申し立てがあります。"
+   "severity": "critical",
+   "segment": 29,
+   "problem": "「確認データを」 adds an object to “nobody looked early” and narrows the limitation to looking at the confirming data. The English does not exclude, for example, looking at results early.",
+   "fix": "<b>誰も事前に見ていなかったこと。</b>"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 33,
-   "problem": "「訂正が必要な場合は」 frames the rule as applying when a correction is necessary. The English specifies how a correction is made, without that qualification.",
-   "fix": "訂正する際は、確認結果を調べる前に、日付を記した新たな修正を作成し、その修正自体にタイムスタンプを付けます。"
+   "severity": "minor",
+   "segment": 30,
+   "problem": "「私たちの防御策は、…を約束している点です」 is an unnatural construction. The commitment itself is the safeguard.",
+   "fix": "この問題への対策として、「ヌル（効果なし）」「より限定的」「結論なし」の結果を<a href=\"/research/\">研究登録簿</a>で公開し、各研究のプロトコルをその研究と一緒に公開することを約束しています。"
   },
   {
    "id": "F13",
    "severity": "minor",
-   "segment": 50,
-   "problem": "The Japanese title in brackets omits “our,” as in segments 1 and 4. It should match the corrected Japanese title while retaining the English title.",
+   "segment": 36,
+   "problem": "「その結果が通過すべきものとされていた検定」 is a mechanical rendering of “the tests it was meant to pass” that obscures the pass/fail relationship.",
+   "fix": "公開された結果を、その結果について合格が求められていた検定と比較したりする"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 36,
+   "problem": "「これらの照合が可能になります」 resolves “That happens with the first study” as referring only to the opportunity to check. The English leaves open whether “that” refers to the checks or to the first opportunity to perform them.",
+   "fix": "この二つを確認する段階は、最初の研究が公開されるときです。"
+  },
+  {
+   "id": "F15",
+   "severity": "minor",
+   "segment": 36,
+   "problem": "「従ったかどうかの記載と、逸脱があればその一覧」 presents the statement and list as separate items. In the English, the statement itself lists any deviations.",
+   "fix": "各研究には、そのプロトコル、証明ファイル、およびプロトコルに厳密に従ったかどうかを明記し、逸脱があればすべて列挙した説明を含めます。"
+  },
+  {
+   "id": "F16",
+   "severity": "minor",
+   "segment": 38,
+   "problem": "「2026 年 12 月 10 日」 uses spaces not present in the glossary's Japanese date format.",
+   "fix": "<b>2026年12月10日の更新：</b>"
+  },
+  {
+   "id": "F17",
+   "severity": "minor",
+   "segment": 38,
+   "problem": "「（「ビットコイン建てで価格を付ける人はいるのか？」）」 uses parentheses and quotation marks instead of the square brackets required for translated titles of the project's pages.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 38,
+   "problem": "「誰でもビットコインに照らして検証できます」 omits the object of “check them.” This can be read as saying the study itself can be verified against Bitcoin, rather than the protocol, amendment and proof files.",
+   "fix": "これにより、誰でも、確認プロトコル、その修正、両方の証明ファイルをビットコインに照らして確認できます。"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "「2000 年 2 月（一・二月合併号）」 dates the issue to February and adds that it was a combined issue. The citation gives the period “January–February 2000,” not a separate February publication date.",
+   "fix": "<i>NLM Technical Bulletin</i>、2000年1月～2月。"
+  },
+  {
+   "id": "F20",
+   "severity": "minor",
+   "segment": 41,
+   "problem": "「2005 年 7 月 1 日」 uses spaces not present in the glossary's Japanese date format.",
+   "fix": "2005年7月1日以降"
+  },
+  {
+   "id": "F21",
+   "severity": "minor",
+   "segment": 56,
+   "problem": "「結果を見る前に検定にタイムスタンプを付ける理由」 drops “our” in the bracketed title translation. Keep it consistent with segments 1 and 4.",
    "fix": "The Economic Node (2026). Why we timestamp our tests before looking at the results [結果を見る前に、私たちの検定にタイムスタンプを付ける理由]. 方法ノート. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
   }
  ],
  "could_not_verify": [
-  "Segments 24–25 refer to two OpenTimestamps commands, but the command lines were not included in the supplied segments, so their preservation could not be checked.",
-  "In segment 36, “That happens with the first study” could refer to the opportunity for outside verification or to verification actually taking place. The translation takes the former reading; the supplied English does not settle the distinction."
+  "The two OpenTimestamps command lines introduced in segment 24 are not included in the supplied segments, so their preservation and the first/second references in segment 25 could not be checked against the commands themselves."
  ],
- "responses": {
-  "F3": "rejected: reverses the round-1 fix (F3), which introduced this wording; both readings say the note has no result type.",
-  "F4": "rejected: ごと lists alternative ways of splitting, as the English does; a successive-subdivision reading is not natural here.",
-  "F6": "rejected: ても here is concessive in the sense the English intends (each choice is defensible on its own, yet together...); the meaning is unchanged.",
-  "F7": "rejected: the English 'after many published results failed to replicate' presents the failures as the occasion for adoption; を受けて matches that reading and adds no claim.",
-  "F10": "rejected: reverses the round-2 fix (F10), which asked for 確認データ to be named; either wording states the limitation.",
-  "F12": "rejected: wording preference; the sentence still states how every correction is made."
- }
+ "responses": {}
 }
