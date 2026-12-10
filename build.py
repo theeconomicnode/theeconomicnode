@@ -458,11 +458,17 @@ def build():
         open(os.path.join(DIST, '.well-known', 'nostr.json'), 'w').write(nj)
     if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
         open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
+    # Spanish and Portuguese versions (tools/translate): only those that pass the number check and the outside review
+    # for the current English text are built; the English page then gets hreflang links and a language switch.
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
+    from translation import build_translations
+    translated = build_translations(DIST, S['base_url'])
     open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
     # lastmod only where the date is known (a note's or study's own date), never the build date: search engines
     # ignore lastmod once it proves unreliable.
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
     urls.update({f'{S["base_url"]}/research/{s["slug"]}/': s.get('date') for s in REG['studies'] if s.get('published')})
+    urls.update(translated)
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'<url><loc>{u}</loc>' + (f'<lastmod>{urls[u]}</lastmod>' if urls[u] else '') + '</url>\n' for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]

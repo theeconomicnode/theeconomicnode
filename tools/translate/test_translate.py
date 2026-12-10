@@ -1,0 +1,142 @@
+"""Tests for the translation tools (no network). Run: python3 -m unittest tools/translate/test_translate.py -v
+All pages and reviews here are synthetic test fixtures written to a temporary folder; none is a real review."""
+import json, os, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import translation as T
+
+PAGE = '''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<title>Test page about outputs | The Economic Node</title>
+<meta name="description" content="A synthetic page used to test the translation tools: 1,234 outputs and 3.2% of them.">
+<link rel="canonical" href="https://example.org/research/t/">
+<meta property="og:title" content="Test page about outputs">
+<meta property="og:url" content="https://example.org/research/t/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://example.org/#org"},{"@type":"ScholarlyArticle","@id":"https://example.org/research/t/#article","url":"https://example.org/research/t/","inLanguage":"en-GB","headline":"Test page about outputs","isBasedOn":{"@id":"https://example.org/research/t/#dataset"}},{"@type":"Dataset","@id":"https://example.org/research/t/#dataset","url":"https://example.org/research/t/#data"}]}</script>
+</head>
+<body><header>Site name</header>
+<main id="main">
+<h1>Test page</h1>
+<p>In 2025, <b>3.2%</b> of 1,234 outputs were round. See <a href="data/x.csv">the data</a>.</p>
+<ul><li>First item<ul><li>Nested item</li></ul></li></ul>
+<pre><code>sha256sum protocol.md</code></pre>
+<svg role="img" aria-label="Chart of round outputs"><text x="1">Share round</text><text x="2">2025</text></svg>
+<img src="outputs/c.png" alt="A chart">
+</main>
+<footer>Footer</footer>
+</body></html>
+'''
+ES = ['Página de prueba sobre salidas',
+      'Una página sintética para probar las herramientas de traducción: 1 234 salidas y el 3.2 % de ellas.',
+      'Página de prueba',
+      'En 2025, el <b>3.2 %</b> de 1 234 salidas eran redondas. Ver <a href="data/x.csv">los datos</a>.',
+      'Primer elemento', 'Elemento anidado', 'Gráfico de salidas redondas', 'Proporción redonda', 'Un gráfico']
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); T.TDIR = self.tmp.name
+    def tearDown(self): self.tmp.cleanup()
+    def save(self, rec):
+        with open(T.rfile('/research/t/', 'es'), 'w') as fh: json.dump(rec, fh)
+    def fill(self, lang, texts):
+        f, todo = T.prepare('/research/t/', PAGE, lang)
+        t = T.load(f)
+        for s, x in zip(t['segments'], texts): s['tr'] = x
+        with open(f, 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        return t
+
+class TestSegments(Base):
+    def test_extract(self):
+        segs = T.extract(PAGE)
+        self.assertEqual([s['kind'] for s in segs], ['title', 'description', 'text', 'text', 'text', 'text', 'attr', 'text', 'attr'])
+        en = [s['en'] for s in segs]
+        self.assertIn('First item', en); self.assertIn('Nested item', en); self.assertIn('Share round', en)
+        self.assertNotIn('2025', en)                                    # no letters: not a segment
+        self.assertFalse(any('sha256sum' in x for x in en))             # code blocks are never translated
+        self.assertFalse(any('Site name' in x or 'Footer' in x for x in en))   # only <main>
+
+    def test_injected_blocks_are_ignored(self):
+        marked = T.mark_english(PAGE, '/research/t/', 'https://example.org', ['es'])
+        self.assertEqual([s['en'] for s in T.extract(marked)], [s['en'] for s in T.extract(PAGE)])
+
+class TestNumbers(Base):
+    def test_locale_values(self):
+        self.assertEqual(T._numbers('1,234 and 3.2%', 'en')[0], ['1234', '3.2'])
+        self.assertEqual(T._numbers('1 234 y 3.2 %', 'es')[0], ['1234', '3.2'])
+        self.assertEqual(T._numbers('1.234 e 3,2%', 'pt-BR')[0], ['1234', '3.2'])
+
+    def test_ambiguous_separators_fail(self):
+        self.assertTrue(T._numbers('1,234', 'es', '1,234')[1])          # Spanish readers may read a decimal comma
+        self.assertEqual(T._numbers('1,234', 'pt-BR', '1,234')[0], ['1.234'])   # Brazilian reading: one point two three four
+        self.assertEqual(T._numbers('CC BY 4.0', 'pt-BR', 'CC BY 4.0'), (['4'], []))   # version left as in English
+
+class TestCheckAndGate(Base):
+    def test_good_translation_waits_for_review_then_publishes(self):
+        t = self.fill('es', ES)
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'unreviewed')
+        rec = {'translation_sha256': T.tr_hash(t), 'findings': [{'id': 'F1', 'severity': 'major', 'problem': 'x'}]}
+        self.save(rec)
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+        rec['responses'] = {'F1': 'rejected: the English says the same'}
+        self.save(rec)
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
+
+    def test_review_of_older_text_does_not_count(self):
+        t = self.fill('es', ES)
+        self.save({'translation_sha256': 'old', 'findings': []})
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'unreviewed')
+
+    def test_wrong_number_fails(self):
+        bad = list(ES); bad[3] = bad[3].replace('3.2 %', '2.3 %')
+        self.fill('es', bad)
+        st, errs = T.status('/research/t/', PAGE, 'es')
+        self.assertEqual(st, 'failing'); self.assertTrue(any('numbers differ' in e for e in errs))
+
+    def test_dropped_link_and_peer_review_fail(self):
+        bad = list(ES); bad[3] = 'En 2025, el <b>3.2 %</b> de 1 234 salidas eran redondas, según revisión por pares.'
+        self.fill('es', bad)
+        errs = T.status('/research/t/', PAGE, 'es')[1]
+        self.assertTrue(any('links or formatting' in e for e in errs)); self.assertTrue(any('peer review' in e for e in errs))
+
+    def test_changed_english_makes_translation_stale(self):
+        self.fill('es', ES)
+        st, _ = T.status('/research/t/', PAGE.replace('First item', 'First entry'), 'es')
+        self.assertEqual(st, 'incomplete')
+
+class TestAssemble(Base):
+    def test_page(self):
+        t = self.fill('es', ES); segs = T.extract(PAGE); trs, _ = T.match(segs, t)
+        out = T.assemble(PAGE, '/research/t/', 'es', trs, segs, 'https://example.org', ['es'])
+        self.assertIn('<html lang="es"', out)
+        self.assertIn('<link rel="canonical" href="https://example.org/es/research/t/">', out)
+        self.assertIn('hreflang="x-default" href="https://example.org/research/t/"', out)
+        self.assertIn('href="/research/t/data/x.csv"', out)            # relative links go to the English files
+        self.assertIn('class="tr-label"', out); self.assertIn('Proporción redonda', out)
+        self.assertIn('<title>Página de prueba sobre salidas | The Economic Node</title>', out)
+        ld = json.loads(out.split('<script type="application/ld+json">')[1].split('</script>')[0])['@graph']
+        art = [n for n in ld if n['@type'] == 'ScholarlyArticle'][0]
+        self.assertEqual(art['url'], 'https://example.org/es/research/t/'); self.assertEqual(art['inLanguage'], 'es')
+        self.assertEqual(art['translationOfWork'], {'@id': 'https://example.org/research/t/#article'})
+        self.assertEqual(art['isBasedOn'], {'@id': 'https://example.org/research/t/#dataset'})
+
+class TestReviewRecord(Base):
+    def test_write_review_ties_findings_to_text(self):
+        import review
+        t = self.fill('es', ES)
+        res = {'choices': [{'message': {'content': json.dumps({'verdict': 'only after the fixes', 'findings': [
+            {'severity': 'Major', 'segment': 4, 'problem': 'synthetic', 'fix': 'synthetic'}]})}}],
+               'usage': {'prompt_tokens': 1000, 'completion_tokens': 500}}
+        rec = review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1234)
+        self.assertEqual(rec['findings'][0]['id'], 'F1'); self.assertEqual(rec['findings'][0]['severity'], 'major')
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+        self.assertTrue(os.path.isfile(T.rfile('/research/t/', 'es')[:-5] + '.md'))
+
+    def test_unparseable_review_blocks(self):
+        import review
+        t = self.fill('es', ES)
+        res = {'choices': [{'message': {'content': 'not json'}}], 'usage': {}}
+        review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1)
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+
+if __name__ == '__main__':
+    unittest.main()
