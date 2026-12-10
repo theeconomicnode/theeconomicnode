@@ -26,7 +26,10 @@ Bank file (TOML): slug, and one [[post]] per candidate:
   id (short, unique), type (one of TYPES), priority (essential|high|optional), status (initial|reserve),
   text (Bluesky/Nostr, ends with the link), x_text (optional; X without the link, X is text only),
   graphic: chart = "<file in outputs/>" or card = {card.py chart spec}; or use = "announcement" / "discovery" when the
-  launch thread or the data-discovery post already carries the candidate (recorded, never queued twice), alt (for a card), [[post.claims]] claim/support.
+  launch thread or the data-discovery post already carries the candidate (recorded, never queued twice)
+
+Optional [announcement] (the standard for new studies): the launch thread, at most three posts, each [[announcement.part]]
+with text (Bluesky/Nostr; the last ends with the link), x_text (without the link) and chart or card; [[announcement.claims]]., alt (for a card), [[post.claims]] claim/support.
 """
 import argparse, datetime as dt, json, os, re, shutil, sys, tomllib
 
@@ -166,6 +169,21 @@ def check(b, page=None, ann=None):
                 E.append(f'{w}: card needs alt text')
         if ann and overlap(text, ann) > SIMILAR:
             E.append(f'{w}: repeats the announcement ({overlap(text, ann):.0%} word overlap); say something new')
+    an = b.get('announcement')
+    if an:
+        parts = an.get('part', [])
+        if not 1 <= len(parts) <= q.MAX_ANNOUNCEMENT_PARTS:
+            E.append(f'{slug}: the announcement has {len(parts)} posts; at most {q.MAX_ANNOUNCEMENT_PARTS}')
+        if parts and not parts[-1].get('text', '').rstrip().endswith(url):
+            E.append(f'{slug}: the announcement\'s last post must end with the study link {url}')
+        if not an.get('claims'):
+            E.append(f'{slug}: the announcement needs [[announcement.claims]]')
+        for n, ap in enumerate(parts, 1):
+            for t, label in ((ap.get('text', ''), 'text'), (ap.get('x_text', ''), 'x_text')):
+                if (miss := missing_numbers(t, page)):
+                    E.append(f'{slug}/announcement {n}: {label} has figures not on the published page: {", ".join(miss)}')
+            if ap.get('card') and (miss := missing_numbers(card_values(ap['card']), page)):
+                E.append(f'{slug}/announcement {n}: card has figures not on the published page: {", ".join(miss)}')
     texts = [(p['id'], p.get('text', '')) for p in posts if p.get('use') not in CARRIED and p.get('id')]
     for i, (a, ta) in enumerate(texts):
         for c, tc in texts[i + 1:]:
@@ -226,7 +244,8 @@ def write_post(b, p, when, slot, launch):
     if img:
         L += img
     if p.get('x_text'):
-        L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}']
+        L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}'] + [
+            x.replace('[[parts.images]]', '[[variants.x.parts.images]]') for x in (img or [])]
     P.write(q.QUEUE, pid, L)
     return pid
 

@@ -15,6 +15,8 @@ MAX_VIDEO_BYTES = 95_000_000      # Bluesky accepts 100 MB; keep a margin
 VIDEO_PLATFORMS = ('bluesky', 'x', 'youtube')   # where [video] is sent; email and Nostr never carry it
 MAX_IMAGE_BYTES = 950_000          # Bluesky's documented limit is 1,000,000 bytes; keep a margin
 MAX_IMAGES = 4
+ANNOUNCEMENT_RULE_FROM = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)   # earlier announcements were already sent
+MAX_ANNOUNCEMENT_PARTS = 3          # founder standard, Dec 10, 2026: a publication's announcement is at most three posts
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
 LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle'}
 # Weekly cap (founder decision, December 10, 2026): at most four publication days a week, one per day, series included.
@@ -272,10 +274,13 @@ def check_post(post, published=None):
             imgs = part.get('images', [])
             if len(imgs) > MAX_IMAGES:
                 E.append(f'{where}: {len(imgs)} images; at most {MAX_IMAGES}')
-            if imgs and platform == 'x':
-                W.append(f'{where}: X posts are sent as text only for now; its images will be left off')
             for img in imgs:
                 _check_image(post, img, platform, where, E)
+    if post.labels.get('slot') == 'launch' and isinstance(post.scheduled, dt.datetime) and post.scheduled >= ANNOUNCEMENT_RULE_FROM:
+        for platform in post.platforms or []:
+            if platform in SOCIAL and len(post.parts(platform)) > MAX_ANNOUNCEMENT_PARTS:
+                E.append(f'{platform}: the announcement has {len(post.parts(platform))} posts; at most {MAX_ANNOUNCEMENT_PARTS} '
+                         '(founder standard, December 10, 2026)')
     # Content rules: the same text is checked once per platform variant, but each problem is reported once.
     seen = set()
     texts = [(p, i, part.get('text', '')) for p in (post.platforms or []) for i, part in enumerate(post.parts(p), 1)]
