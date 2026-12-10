@@ -32,6 +32,7 @@ Charts that are inline SVG get their labels translated (each `<text>` is a segme
 3. `python3 tools/translate/translate.py check` must show no FAIL.
 4. Push. The *Translation review* workflow sends each translation to the reviewer and commits `review-<lang>.json/.md` to the branch, usually within minutes. A few cents per language.
 5. Read each review. Fix the translation for findings you accept (push again; the new text is reviewed), or decline with a reason by adding `"responses": {"F2": "rejected: <reason>"}` to `review-<lang>.json`.
+   The reviewer does not see its earlier rounds, so after the first round it tends to repeat declined points or reverse its own earlier fixes (first use, Dec 10, 2026: five rounds for one methods note, about $0.50 in all). From round 2 on, apply only findings that point to a real error; decline repeats, reversals and fixes that would break the title or description limits, with a reason. Aim to finish within three rounds.
 6. `translate.py check --strict` passes when every translation is ready. The founder's merge publishes the study and its translations together.
 
 If the English page is corrected later, its translations go offline automatically until step 1 to 5 are repeated for the changed sentences.
