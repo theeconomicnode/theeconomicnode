@@ -487,8 +487,12 @@ def register_item(s):
              f'width="320" height="180" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
     caption = kc.get('caption') or s.get('summary') or ''
     meta = ' · '.join(x for x in (e(s['territory']), e(s.get('finding_type') or ''), f'v{e(str(s["version"]))}, {long_date(s["date"])}') if x)
+    sj = study_json(s['slug']); th = sj.get('themes') or {}
+    theme = ' · '.join(x for x in [th.get('question', '')] + list(th.get('mechanism') or []) if x)
+    rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj))
+    extra = (f'<br><small class="muted">Theme: {e(theme)}</small>' if theme else '') + (f'<br><small class="muted">Related: {rels}</small>' if rels else '')
     return (f'<li>{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
-            f'<br><small>{e(caption)}</small></div></li>')
+            f'<br><small>{e(caption)}</small>{extra}</div></li>')
 
 def data_through_box(dest):
     """A study's dated data line, from data/latest/status.json (written by tools/freshness/check.py --apply in a reviewed
@@ -588,6 +592,28 @@ def materials_pages(entry):
                       'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
     return pages
 
+def relations(sj, published_only=True):
+    """A study's typed links to other studies (study.json "related": [{study: id or slug, relation, note}];
+    site.json research_relations). Older plain-id entries carry no relation and are left out. Only published
+    targets by default, so a page never links a study that is not out yet."""
+    labels = S.get('research_relations') or {}
+    out = []
+    for r in sj.get('related') or []:
+        if not isinstance(r, dict) or r.get('relation') not in labels or r.get('relation') == '_note': continue
+        t = next((x for x in REG['studies'] if str(r.get('study')) in (str(x.get('id')), x.get('slug'))), None)
+        if t and (t.get('published') or not published_only):
+            out.append((t, r['relation'], labels[r['relation']], r.get('note', '')))
+    return out
+
+def related_block(slug):
+    """'Related research', the last part of layer 1: each genuine relationship explained in one plain line. Nothing
+    is shown when nothing genuinely relates: no keyword matches, no filler."""
+    e = html.escape
+    items = relations(study_json(slug))
+    if not items: return ''
+    lis = ''.join(f'<li><b>{e(lab)}:</b> <a href="/research/{t["slug"]}/">{e(t["title"])}</a>. {e(note)}</li>' for t, _, lab, note in items)
+    return f'<nav class="related" aria-label="Related research"><h2>Related research</h2><ul>{lis}</ul></nav>'
+
 def where_next(paths, slug):
     """The 'Where to go next' block (site.json where_next): only links to pages this build produces."""
     have = set(paths) | {f'/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')}
@@ -603,7 +629,7 @@ def add_where_next(dest, paths, slug):
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
     if '<!-- where-next -->' in doc:
-        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', where_next(paths, slug), 1))
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + where_next(paths, slug), 1))
 
 def add_data_through(dest):
     box = data_through_box(dest)
@@ -745,8 +771,8 @@ def study_head(entry, sj, files, head_doc=''):
         art['sameAs'] = f'https://doi.org/{doi}'
     if concept: ids.append({'@type': 'PropertyValue', 'propertyID': 'DOI (all versions)', 'value': concept})
     if ids: art['identifier'] = ids; dataset['identifier'] = ids[0]
-    rel = {str(r) for r in sj.get('related') or []}
-    art['citation'] = [f'{b}/research/{x["slug"]}/' for x in REG['studies'] if x.get('published') and str(x['id']) in rel] or None
+    art['citation'] = [f'{b}/research/{t["slug"]}/' for t, *_ in relations(sj)] or None
+    if (sj.get('themes') or {}).get('question'): art['keywords'] = ', '.join([sj['themes']['question']] + list(sj['themes'].get('mechanism') or []))
     art = {k: v for k, v in art.items() if v not in (None, '', [])}
     ld = {'@context': 'https://schema.org', '@graph': [org_ld(), art, dataset]}
     return (''.join(f'\n<meta name="{k}" content="{e(str(v))}">' for k, v in tags) + share_tags(head_doc, url, sj, kind)

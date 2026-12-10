@@ -38,6 +38,7 @@ def study_record(root, site, reg, s):
     url = f'{b}/research/{s["slug"]}/'
     sj = _sj(root, s['slug'])
     by_id = {str(x['id']): f'{b}/research/{x["slug"]}/' for x in _published(reg)}
+    by_id.update({x['slug']: f'{b}/research/{x["slug"]}/' for x in _published(reg)})
     rec = {
         '@type': 'ScholarlyArticle', '@id': url + '#article', 'url': url, 'name': s['title'],
         'genre': {'study': 'Study', 'research-note': 'Research note'}.get(s.get('kind') or 'study', 'Study'),
@@ -66,7 +67,9 @@ def study_record(root, site, reg, s):
         'facts': f'{b}/data/{s["slug"]}/facts.json',
         'dataApi': (f'{b}/data/{s["slug"]}/v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1') + '/index.json'
                     if _files(root, s['slug'], 'data', '.csv') else None),
-        'related': [by_id[str(r)] for r in sj.get('related') or [] if str(r) in by_id],
+        'related': [{'url': by_id[str(r['study'])], 'relation': r.get('relation'), 'note': r.get('note')} if isinstance(r, dict) else by_id[str(r)]
+                    for r in sj.get('related') or [] if str(r['study'] if isinstance(r, dict) else r) in by_id],
+        'themes': sj.get('themes'),
         'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
         'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
                     + (f' https://doi.org/{sj.get("doi") or s.get("doi")}' if (sj.get('doi') or s.get('doi')) else ''),

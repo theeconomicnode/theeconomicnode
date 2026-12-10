@@ -34,6 +34,10 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  17. Open links: no link into the private research repository, and no GitHub browse link (tree/blob) for study
      materials: data, code, protocol and reviews are linked on this site (/research/<slug>/materials/), so every
      link opens without an account or sign-in.
+ 18. Related research: study.json states the study's place in the research. "themes": {question (one of site.json
+     research_themes.questions), mechanism: [..], measurement: [..]}. "related": a list of {study (id or slug in
+     studies.json), relation (builds_on, tests, contrasts_with, provides_context, part_of_theme), note (one plain line
+     saying how they relate)}; an empty list states that nothing genuinely relates. Never force a link.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -177,6 +181,36 @@ def link_errors(page):
         errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
     return errs[:5]
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def relation_errors(meta, site=None, reg=None):
+    """Check 18: themes and typed relations are stated (an empty related list means none). Entries starting 'WARN ' are warnings."""
+    site = site if site is not None else json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
+    reg = reg if reg is not None else json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))
+    kinds = {k for k in (site.get('research_relations') or {}) if not k.startswith('_')}
+    questions = (site.get('research_themes') or {}).get('questions') or []
+    errs = []
+    th = meta.get('themes')
+    if not isinstance(th, dict):
+        errs.append('no "themes" {question, mechanism, measurement}')
+    else:
+        if th.get('question') not in questions: errs.append(f'themes.question must be one of site.json research_themes.questions ({"; ".join(questions)})')
+        for k in ('mechanism', 'measurement'):
+            if not (isinstance(th.get(k), list) and th[k] and all(isinstance(x, str) and x.strip() for x in th[k])): errs.append(f'themes.{k} needs at least one tag')
+    rel = meta.get('related')
+    if not isinstance(rel, list):
+        return errs + ['no "related" list: state each typed relation, or [] when nothing genuinely relates']
+    ids = {str(x.get('id')) for x in reg.get('studies', [])} | {x.get('slug') for x in reg.get('studies', [])}
+    for r in rel:
+        if not isinstance(r, dict):
+            errs.append(f'related entry {r!r} is a bare id: give {{study, relation, note}}'); continue
+        if str(r.get('study')) not in ids: errs.append(f'WARN related study {r.get("study")!r} is not in studies.json yet: shown once it is published')
+        if str(r.get('study')) in (str(meta.get('id')), meta.get('slug')): errs.append('a study cannot relate to itself')
+        if r.get('relation') not in kinds: errs.append(f'relation {r.get("relation")!r} is not one of {", ".join(sorted(kinds))}')
+        n = (r.get('note') or '').strip()
+        if not 20 <= len(n) <= 300: errs.append(f'related {r.get("study")!r}: note must say in one plain line (20-300 characters) how they relate')
+    return errs
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -262,6 +296,11 @@ def main(d):
     out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
     ke = link_errors(page)
     out('FAIL' if ke else 'PASS', 'open links' + (': ' + '; '.join(ke) if ke else ': no private-repository or GitHub browse links'))
+    re_ = relation_errors(meta)
+    rw = [x[5:] for x in re_ if x.startswith('WARN ')]; re_ = [x for x in re_ if not x.startswith('WARN ')]
+    if rw: out('WARN', 'related research: ' + '; '.join(rw))
+    out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
+        f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
