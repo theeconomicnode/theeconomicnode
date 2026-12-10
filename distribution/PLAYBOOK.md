@@ -292,6 +292,19 @@ Every publication (study, research note, methods note) gets one narration, and e
 - **Hosting:** audio and video in GitHub releases (no bandwidth or size limit); the feed, transcripts and captions on our own domain, so the feed can move hosts without losing listeners.
 - **Corrections:** a page whose text changes gets a new narration and a new release; published files are never replaced.
 
+## 12d. Automated following (founder decision, December 10, 2026)
+
+The accounts follow a few people a day whose work is on what we publish, so the people most likely to care see the work. It is the only automated interaction: no likes, replies, reposts or messages, ever. This feature alone was exempted from the "no outreach until 8 studies" rule. Tool: `tools/distribute/follows.py`; settings: `distribution/follows.toml`; workflow: `distribution-follows.yml` (hourly, about 6 AM to 10 PM New York, started by the PC dispatcher).
+
+- **How many:** at most 20 follows a day per platform (hard-coded; the settings can only lower it), spread at random moments across the day's runs, at most 3 per platform per hour. Fewer when there aren't enough genuine candidates: quality comes first.
+- **Who:** an account that cited or discussed our work (a mention, reply or quote of our account, or a post linking theeconomicnode.com), or one with a post from the last 14 days on a topic we publish (searches in `follows.toml`, only for published studies) whose profile says it does research, economics, data, policy or journalism. Screened out: spam and promotion profiles, follow-farm accounts (following thousands, ten times their followers), Bluesky accounts under 50 followers or with moderation labels, accounts we blocked or that block us.
+- **Never:** bought follows, copied follow lists, anyone picked for private reasons, follow-then-unfollow, re-following anyone the tool followed before. The single unfollow is the founder's veto of an account the tool followed.
+- **Record and veto:** every follow is logged the moment it happens with the post that justified it, in `follows/log.jsonl` and `follows/FOLLOWS.md` in the private research repository (they name accounts, so never in this public repository or the public Action log, which shows counts only). `follows/veto.txt` is read on every run.
+- **Off switch:** `enabled = false` in `follows.toml`, or the variable `FOLLOWS_ENABLED=false`, or `DISTRIBUTION_ENABLED` not true.
+- **Self-pausing:** a rate-limit answer pauses that platform for 48 hours; any other warning (refused sign-in, account restricted, a relay refusing us) pauses it until `follows/pause/<platform>.json` is deleted. The run fails, so GitHub emails the owner, and the next distribution agent checks before clearing the pause.
+- **X:** not automated. X removed following from every self-serve API plan on April 20, 2026 (Enterprise only), and its automation rules ban bulk, aggressive or indiscriminate following. The tool does not work around it (no browser automation, no third-party login services).
+- **When a study is published,** its publication pull request may add a `[[topics]]` entry with a few searches drawn from the study's question. Topics and keywords only; never a person or account.
+
 ## 13. Measuring and optimising
 
 The aim is for more of the right people to read, use and cite the research. Optimisation may change **how and when** we say something. It never changes **what** we research, conclude or claim (operating rules, sections 5 and 8).
