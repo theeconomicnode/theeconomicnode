@@ -1,0 +1,108 @@
+"""Offline tests for the narration tools. Run: python3 -m unittest discover -s tools/media -p 'test_*.py'"""
+import json, os, sys, tempfile, unittest
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import narration as N  # noqa: E402
+import make_media as M  # noqa: E402
+
+PAGE = '''<!DOCTYPE html><html><head><title>t</title></head><body><nav><a>Menu</a></nav><main>
+<h1>A study title</h1><p class="lede">The lede, with a <a href="/x/">link</a>.</p>
+<h2>Findings</h2><p>First sentence. Second sentence with 0.5% and e.g. an example.</p>
+<ul><li>Item one;</li><li>Item two<ul><li>Nested item.</li></ul></li></ul>
+<pre><code>sha256sum protocol.md</code></pre><table><tr><td>cell</td></tr></table>
+<div data-audio="skip"><p>Skipped paragraph.</p></div><section class="pubmeta"><h2>About</h2><p>Template text.</p></section>
+</main><footer><p>Footer.</p></footer></body></html>'''
+
+
+class Extraction(unittest.TestCase):
+    def test_reads_article_text_in_order_and_skips_non_prose(self):
+        blocks = N.extract(PAGE)
+        self.assertEqual(blocks, [('title', 'A study title'), ('para', 'The lede, with a link.'), ('heading', 'Findings'),
+                                  ('para', 'First sentence. Second sentence with 0.5% and e.g. an example.'),
+                                  ('para', 'Item one;'), ('para', 'Item two'), ('para', 'Nested item.')])
+
+    def test_sentences(self):
+        self.assertEqual(N.split_sentences('One is 0.5% here, e.g. two. Three? "Four."'),
+                         ['One is 0.5% here, e.g. two.', 'Three?', '"Four."'])
+
+    def test_speak_changes_pronunciation_only(self):
+        self.assertEqual(N.speak('Fees in sat/vB rose 2016–2020, e.g. at #3 (SHA-256).'),
+                         'Fees in sats per virtual byte rose 2016 to 2020, for example, at number 3 (S H A 256).')
+
+
+class Script(unittest.TestCase):
+    def src(self, root, body):
+        os.makedirs(os.path.join(root, 'studies', 's'))
+        open(os.path.join(root, 'studies', 's', 'index.html'), 'w').write(body)
+        return {'id': 's-v1.0', 'slug': 's', 'kind': 'study', 'title': 'T', 'description': 'D', 'date': '2027-01-14',
+                'version': '1.0', 'path': '/research/s/', 'file': 'studies/s/index.html', 'study_dir': 'studies/s'}
+
+    def test_disclosure_opens_and_closes_and_text_is_verbatim(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            b = N.script(self.src(root, PAGE))
+        self.assertIn('AI-generated voice', b[0]['text'])
+        self.assertIn('AI-generated voice', b[-1]['text'])
+        self.assertIn('frozen protocol', b[-1]['text'])
+        self.assertEqual(b[1], {'kind': 'title', 'text': 'A study title'})
+        page_text = ' '.join(t for _, t in N.extract(PAGE))
+        for x in b[2:-1]:
+            self.assertIn(x['text'], page_text)
+
+    def test_refuses_a_page_with_an_address_or_peer_review_claim(self):
+        bad = PAGE.replace('First sentence.', 'This was peer reviewed.')
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            with self.assertRaises(SystemExit):
+                N.script(self.src(root, bad))
+
+    def test_published_methods_note_has_a_source(self):
+        ids = [s['id'] for s in N.sources()]
+        self.assertIn('why-we-timestamp-protocols', ids)
+
+
+class Subtitles(unittest.TestCase):
+    def test_chunks_fit_two_lines_and_cover_the_sentence_time(self):
+        s = 'word ' * 60
+        cues = M.chunk_cues([(1.0, 21.0, s.strip())])
+        self.assertTrue(all(len(t) <= M.CAPTION_CHARS for _, _, t in cues))
+        self.assertAlmostEqual(cues[0][0], 1.0); self.assertAlmostEqual(cues[-1][1], 21.0, places=2)
+        self.assertEqual(' '.join(t for _, _, t in cues), s.strip())
+
+    def test_no_one_word_tail(self):
+        cues = M.chunk_cues([(0, 10, 'Apart from this introduction and a closing note, what follows is the published text, without additions.')])
+        self.assertTrue(min(len(t) for _, _, t in cues) > 30)
+
+    def test_vtt_and_srt(self):
+        self.assertEqual(M.vtt([(0, 1.5, 'Hi.')]), 'WEBVTT\n\n00:00:00.000 --> 00:00:01.500\nHi.\n\n')
+        self.assertEqual(M.srt([(61, 62, 'Hi.')]), '1\n00:01:01,000 --> 00:01:02,000\nHi.\n\n')
+
+    def test_chapters_need_three_of_ten_seconds(self):
+        marks = [(0, 'intro', ''), (20, 'heading', 'A'), (25, 'heading', 'B'), (60, 'heading', 'C'), (100, 'outro', '')]
+        self.assertEqual([c['title'] for c in M.chapters(marks, 120)], ['Introduction', 'A', 'C', 'About this narration'])
+        self.assertEqual(len(M.chapters(marks[:2], 30)), 1)
+
+
+class Feed(unittest.TestCase):
+    def test_feed_parses_and_discloses(self):
+        sys.path.insert(0, os.path.join(N.ROOT))
+        import importlib, xml.etree.ElementTree as ET
+        build = importlib.import_module('build')
+        ep = {'id': 'x', 'kind': 'methods-note', 'title': 'A & B', 'description': 'Desc.', 'source': '/methods/notes/x/',
+              'date': '2026-12-09', 'duration_s': 361.2, 'release': 'media-x-12345678',
+              'assets': {'audio.mp3': {'bytes': 123, 'sha256': '0' * 64}}, 'chapters': [[0, 'Introduction'], [30, 'A'], [90, 'B']]}
+        with mock.patch.object(build, 'EPISODES', [ep]):
+            xml = build.podcast_feed()
+        ch = ET.fromstring(xml).find('channel')
+        self.assertIn('AI-generated voice', ch.findtext('description'))
+        it = ch.find('item')
+        self.assertEqual(it.find('enclosure').get('length'), '123')
+        self.assertTrue(it.find('enclosure').get('url').endswith('/releases/download/media-x-12345678/audio.mp3'))
+        self.assertIn('AI-generated voice', it.findtext('description'))
+        self.assertIn('0:30 A', it.findtext('description'))
+        ns = {'itunes': 'http://www.itunes.com/dtds/podcast-1.0.dtd'}
+        self.assertEqual(ch.find('itunes:owner/itunes:email', ns).text, build.S['contact_email'])
+
+
+if __name__ == '__main__':
+    unittest.main()

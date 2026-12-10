@@ -303,7 +303,19 @@ def check_post(post, published=None):
     return E, W
 
 
-VIDEO_KEYS = {'file', 'title', 'alt'}
+VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic'}
+
+
+def release_asset(release, name):
+    """The media/<id>/episode.json entry for a video kept in a GitHub release (tools/media/make_media.py), or None."""
+    d = os.path.join(ROOT, 'media')
+    for ep_id in (os.listdir(d) if os.path.isdir(d) else []):
+        f = os.path.join(d, ep_id, 'episode.json')
+        if os.path.isfile(f):
+            ep = json.load(open(f, encoding='utf-8'))
+            if ep.get('release') == release:
+                return ep.get('assets', {}).get(name)
+    return None
 
 
 def check_video(post, vid):
@@ -320,7 +332,19 @@ def check_video(post, vid):
     if bad:
         E.append(f'video posts go only to {", ".join(VIDEO_PLATFORMS)}, not {", ".join(bad)}')
     f = vid.get('file', '')
-    if not f or '/' in f or not f.endswith('.mp4'):
+    if vid.get('release'):
+        # A long narrated video (tools/media/make_media.py) lives in a GitHub release, not in the queue; publish.py fetches
+        # it and checks its sha256 before sending. Too long for Bluesky and X, so YouTube only, flagged as synthetic.
+        a = release_asset(vid['release'], f)
+        if not a:
+            E.append(f'video {f} is not listed in any media/<id>/episode.json with release {vid["release"]}')
+        elif a.get('sha256') != vid.get('sha256'):
+            E.append(f'video.sha256 does not match media episode.json for {vid["release"]}/{f}')
+        if [p for p in post.platforms or [] if p != 'youtube']:
+            E.append('a release (long-form) video goes to youtube only')
+        if vid.get('synthetic') is not True:
+            E.append('a narrated video must set synthetic = true (AI voice, disclosed to YouTube)')
+    elif not f or '/' in f or not f.endswith('.mp4'):
         E.append('video.file must be an .mp4 file name in the post folder')
     elif not os.path.isfile(os.path.join(post.dir, f)):
         E.append(f'video {f} not found')

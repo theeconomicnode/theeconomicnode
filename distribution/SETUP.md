@@ -293,6 +293,8 @@ Each piece below is built and tested offline but stays **switched off** until it
 | Captioned video on Bluesky and X | `VIDEO_ENABLED` = `true` | 12b (X only) | Built, not yet sent for real |
 | Video on YouTube | `YOUTUBE_ENABLED` = `true` (and `VIDEO_ENABLED`) | 12c | Built, not yet sent for real |
 | Weekly site health, monthly impact and discovery reports | none | none | Built, tested offline; first live run after merge |
+| Podcast episode, transcript, subtitles (each publication) | none: made on its pull request, public on merge | 13 (list the show once) | Built; pilot episode from the first methods note |
+| Long narrated video on YouTube (each study) | `YOUTUBE_ENABLED` and `VIDEO_ENABLED` | 12c | Built, tested on synthetic data |
 | Attribution requests on GitHub | `ATTRIBUTION_REQUESTS_ENABLED` = `true` | step 10 (bot account) | Built, tested offline; off until 8 studies are published |
 
 ### 12a. Buttondown API key (2 minutes)
@@ -318,6 +320,25 @@ The X authorisation from step 4 didn't include permission to upload media. Run s
    ```
 6. In the `distribution` environment: secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (from the file, then `shred -u ~/youtube-theeconomicnode.txt`); variables `YOUTUBE_ENABLED` = `true` and `VIDEO_ENABLED` = `true`.
 7. **The audit.** Until Google audits the project, YouTube locks every API upload to private, with no appeal. Submit the audit form once: https://support.google.com/youtube/contact/yt_api_form. Describe exactly what it does: "Uploads one short captioned chart video per published research study to our own channel; no other users; no data collected." Google gives no timeline. Until it passes, the uploads exist but stay private; the Bluesky and X videos are unaffected.
+
+## 13. Podcast: list the show on Apple Podcasts and Spotify (10 minutes, once; approved December 10, 2026)
+
+The podcast is built and costs nothing: a free, open-weight voice (Kokoro) reads each published page in GitHub Actions, the audio sits in the repository's public releases (no bandwidth or storage limit), and the feed is ours at `https://theeconomicnode.com/podcast/feed.xml`. Listing it in the two big apps is the only step, and every new episode then appears in them by itself. Do it after the pull request that adds the podcast is merged and the feed is live (open the feed URL: it should show the first episode).
+
+**Apple Podcasts (5 minutes, free; needs an Apple Account)**
+1. Go to https://podcasters.apple.com and sign in with an Apple Account kept for the institution.
+2. Click **+** (top left) → **New Show** → **Add a show with an RSS feed**.
+3. Paste `https://theeconomicnode.com/podcast/feed.xml` → **Add**. Apple reads the name, cover, description and episodes from the feed.
+4. Open **Availability**, leave it available in all countries, then click **Publish** (top right). Apple reviews the show, usually within a few days, and emails the account. 
+5. When it is live, copy the show's Apple Podcasts link and send it to me (or paste it in the thread); it goes in `site.json` `podcast.apple_url`, so the site links to it.
+
+**Spotify (5 minutes, free)**
+1. Go to https://creators.spotify.com and log in with any Spotify account (a free one is fine).
+2. Choose **Find an existing show** → **Somewhere else**, and paste `https://theeconomicnode.com/podcast/feed.xml`.
+3. Spotify emails an 8-digit code to the address in the feed, research@theeconomicnode.com, which forwards to you. Enter it.
+4. Pick category **Science** (or Education), language English, then **Submit**. Send me the show link when it appears; it goes in `podcast.spotify_url`.
+
+The AI voice is disclosed at the start and end of every episode and in the show and episode descriptions, as Apple's content rule 1.11 requires. Nothing else is needed afterwards. Other apps (Pocket Casts, Overcast, Podcast Index) pick the show up from Apple's directory.
 
 ## What happens afterwards
 

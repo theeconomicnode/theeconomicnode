@@ -16,7 +16,27 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  media:
+    # Publishes the draft releases holding merged narrations (podcast audio, long video) after checking each file
+    # against media/<id>/episode.json. Its own job, so the write token never meets the study code the build runs.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publish and verify merged narrations; the feed lists only verified ones
+        run: python3 tools/media/make_media.py publish || (mkdir -p media && echo '[]' > media/live.json)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-live
+          path: media/live.json
   build:
+    needs: media
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changed.outputs.urls }}
@@ -25,6 +45,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: media-live
+          path: media
       - run: python3 build.py --check
       - name: Published outputs must rebuild from their data and code (no deploy on mismatch)
         run: python3 tools/rebuild_check.py --install
