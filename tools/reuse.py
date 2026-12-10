@@ -293,6 +293,34 @@ def finding_card(root, site, entry, dest):
     return img, f'{url}embed/{name}-embed.txt'
 
 
+def _reg(root):
+    return json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
+
+
+STATUS_BY_RELATION = {'replicates': 'replicated', 'qualifies': 'qualified', 'contradicts': 'contradicted'}
+
+
+def finding_statuses(root, reg, slug):
+    """The study's findings with their current public status. The study's own status stands unless a later published
+    study declares that it replicates, qualifies or contradicts the finding (study.json related[].findings): then the
+    status follows the latest such study, and the original report is never rewritten."""
+    sj = _sj(root, slug)
+    me = next((x for x in reg.get('studies', []) if x['slug'] == slug), {'slug': slug})
+    out = []
+    for f in sj.get('findings') or []:
+        later = []
+        for x in reg.get('studies', []):
+            if not x.get('published') or x['slug'] == slug: continue
+            for r in _sj(root, x['slug']).get('related') or []:
+                if (isinstance(r, dict) and str(r.get('study')) in (str(me.get('id')), slug)
+                        and r.get('relation') in STATUS_BY_RELATION and f['id'] in (r.get('findings') or [])):
+                    later.append((x.get('date', ''), STATUS_BY_RELATION[r['relation']], x))
+        later.sort(key=lambda t: t[0])
+        status = later[-1][1] if later else f.get('status', 'supported')
+        out.append(dict(f, status=status, by=[{'slug': x['slug'], 'title': x['title'], 'status': st} for _, st, x in later]))
+    return out
+
+
 def facts(root, site, entry, record):
     """The study's facts file, /data/<slug>/facts.json: what an assistant, a journalist or a fact-checker needs to state the
     finding correctly, every value word for word from the published study."""
@@ -304,6 +332,10 @@ def facts(root, site, entry, record):
          'population': sj.get('population'), 'period': sj.get('period'), 'measurement': sj.get('unit'),
          'claimType': sj.get('claim_type'), 'outcome': sj.get('outcome') or sj.get('finding_type'),
          'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0], 'limitations': sj.get('limitations'),
+         'findings': [{'id': f['id'], 'text': f['text'], 'kind': f.get('kind'), 'status': f['status'],
+                       'url': f'{record.get("url")}#finding-{f["id"]}', 'statusFrom': [b['slug'] for b in f['by']] or None}
+                      for f in finding_statuses(root, _reg(root), entry['slug'])] or None,
+         'whatItAdds': sj.get('what_it_adds'),
          'source': record.get('url'), 'citation': record.get('citation'), 'doi': sj.get('doi'), 'data': record.get('dataApi'),
          'license': CCBY, 'note': 'Every value is quoted from the published study. State the finding with its population, period '
          'and "does not show" line; the study page is authoritative.'}
