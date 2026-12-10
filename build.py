@@ -735,13 +735,13 @@ def findings_block(entry):
     rows = []
     for f in fs:
         by = (' (' + ', '.join(f'{e(sts.get(x["status"], x["status"]).lower())} by <a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in f['by']) + ')') if f['by'] else ''
-        rows.append(f'<tr id="finding-{e(f["id"])}"><td><a href="#finding-{e(f["id"])}">{e(f["id"])}</a></td><td>{e(f["text"])}</td>'
-                    f'<td>{e(kinds.get(f.get("kind"), ""))}</td><td>{e(sts.get(f["status"], f["status"]))}{by}</td></tr>')
+        rows.append(f'<li id="finding-{e(f["id"])}"><span class="fmeta"><a href="#finding-{e(f["id"])}">{e(f["id"])}</a> · {e(kinds.get(f.get("kind"), ""))} · '
+                    f'<b>{e(sts.get(f["status"], f["status"]))}</b>{by}</span><br>{e(f["text"])}</li>')
     return ('<h3 id="findings">Findings and their status</h3><p>Each main conclusion has a permanent id, so it can be cited and tracked. '
             'The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules '
             'set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the '
             'pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.</p>'
-            '<div class="tblwrap"><table><thead><tr><th>Id</th><th>Finding</th><th>Type</th><th>Status</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+            '<ul class="findings">' + ''.join(rows) + '</ul>')
 
 def add_findings(entry, dest):
     """Inserts the findings table in layer 2, right after "What the research outcome means"."""
@@ -781,6 +781,20 @@ def corrections_body():
     body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research after publication: what changed, when, why, '
             'and whether it affects a conclusion. Earlier versions stay available, and a correction never silently replaces a published number.</p>')
     return body + ('<ul class="corrections">' + ''.join(h for _, h in items) + '</ul>' if items else '<p>None yet.</p>')
+
+BUILD_CSS = ('<style id="build-parts">.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
+             'code{overflow-wrap:anywhere}details.layer table:not(.tblwrap table){display:block;overflow-x:auto;max-width:100%}.related{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans)}'
+             '.related h2{font-size:1.1rem;margin:0 0 8px}.related ul{margin:0;padding-left:1.1em}.related li{margin:6px 0;font-size:var(--t-small)}'
+             '.related+.where-next{margin-top:24px}.next-q ul{margin-top:0}.further{color:var(--ink2)}.findings{list-style:none;padding:0}.findings li{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}.fmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}</style>')
+
+def add_build_css(dest):
+    """Study pages carry their own stylesheet; the parts build.py adds (related research, findings and revision tables,
+    next questions) get their small style block here."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read()
+    if 'id="build-parts"' not in doc and '</head>' in doc:
+        open(f, 'w', encoding='utf-8').write(doc.replace('</head>', BUILD_CSS + '</head>', 1))
 
 def add_layer3_extra(entry, dest):
     """Appends measures used and independent copies at the end of layer 3 (<details class="layer" id="materials">)."""
@@ -1117,6 +1131,7 @@ def build():
             add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])
             add_findings(s, os.path.join(DIST, 'research', s['slug']))
             add_layer3_extra(s, os.path.join(DIST, 'research', s['slug']))
+            add_build_css(os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
