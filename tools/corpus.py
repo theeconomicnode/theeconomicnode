@@ -141,6 +141,8 @@ def data_api(root, site, reg, dist):
       /data/<slug>/v<major>/index.json         the study's record (catalogue fields) and its files
       /data/<slug>/v<major>/<name>.csv         the CC0 file as published
       /data/<slug>/v<major>/<name>.json        the same rows as JSON: {"columns": [...], "rows": [[...], ...]}
+      /data/<slug>/v<major>/datapackage.json   column types and meanings, licence, version (tools/reuse.py), plus
+                                               README.md with Python, R and DuckDB examples and <name>.parquet
     A new major version of a study gets a new path, so a link to /v1/ never silently starts returning different data;
     earlier versions stay available through the study's Zenodo version DOIs. Returns the top-level index."""
     import csv, shutil
@@ -169,7 +171,14 @@ def data_api(root, site, reg, dist):
                       ensure_ascii=False, separators=(',', ':'))
             eps.append({'name': stem, 'csv': f'{b}/{rel}/{f}', 'json': f'{b}/{rel}/{stem}.json', 'rows': max(len(rows) - 1, 0)})
         rec = study_record(root, site, reg, s)
+        import reuse  # datapackage.json, README.md with examples, Parquet copies (tools/reuse.py)
+        parquet, ex = reuse.data_package(root, site, s, sj, rel, out, files, rec.get('citation'))
+        for ep in eps:
+            if ep['name'] in parquet:
+                ep['parquet'] = parquet[ep['name']]
         doc = {'study': rec['url'], 'title': s['title'], 'version': rec.get('version'), 'apiVersion': major,
+               'datapackage': f'{b}/{rel}/datapackage.json', 'readme': f'{b}/{rel}/README.md', 'examples': ex,
+               'updatePolicy': reuse.UPDATE_POLICY,
                'question': rec.get('question'), 'finding': rec.get('findingSentence') or rec.get('shortAnswer'),
                'doesNotShow': rec.get('doesNotShow'), 'measure': rec.get('measure'), 'citation': rec.get('citation'),
                'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'files': eps}
