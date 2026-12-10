@@ -421,6 +421,46 @@ def feed():
 def kind_of(s):
     return s.get('kind') or 'study'
 
+def study_json(slug):
+    p = os.path.join(ROOT, 'studies', slug, 'study.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
+
+def register_item(s):
+    """One published study or research note in the register: its key chart as a thumbnail (the frozen, published chart
+    that best communicates the actual conclusion, never a refreshed or exploratory one), the caption stating the
+    principal finding, the title and a link. key_chart in study.json; tools/STUDY-PACKAGE.md."""
+    e = html.escape; href = f'/research/{s["slug"]}/'
+    kc = study_json(s['slug']).get('key_chart') or {}
+    thumb = (f'<a class="thumb" href="{href}" tabindex="-1"><img src="{href}outputs/{e(kc["file"])}" alt="{e(kc["alt"])}" '
+             f'width="320" height="180" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
+    caption = kc.get('caption') or s.get('summary') or ''
+    meta = ' · '.join(x for x in (e(s['territory']), e(s.get('finding_type') or ''), f'v{e(str(s["version"]))}, {long_date(s["date"])}') if x)
+    return (f'<li>{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
+            f'<br><small>{e(caption)}</small></div></li>')
+
+def data_through_box(dest):
+    """A study's dated data line, from data/latest/status.json (written by tools/freshness/check.py --apply in a reviewed
+    pull request). It changes only when a reviewed version changes it: the weekly check never edits a page."""
+    p = os.path.join(dest, 'data', 'latest', 'status.json')
+    if not os.path.isfile(p): return ''
+    st = json.load(open(p, encoding='utf-8'))
+    return ('<aside class="note data-through" id="data-through"><p><b>Data through ' + long_date(st['data_through']) + '</b> '
+            f'(blocks {st["block_start"]:,} to {st["block_end"]:,}). The tested result was fixed once, on data through '
+            f'{long_date(st["frozen_end_day"])} (block {st["frozen_end_height"]:,}), under the frozen protocol; the latest-data '
+            'figures extend the same frozen code and cannot change it.</p><p>Every week we rerun that code on newer blocks. If a '
+            'headline number moves beyond the tolerance the protocol set, the study is reassessed, and any change is published '
+            'as a reviewed new version, listed under corrections.</p></aside>')
+
+def add_data_through(dest):
+    box = data_through_box(dest)
+    page_f = os.path.join(dest, 'index.html')
+    if not box or not os.path.isfile(page_f): return
+    doc = open(page_f, encoding='utf-8').read()
+    for anchor in ('<!-- data-through -->', '</main>', '</body>'):
+        if anchor in doc:
+            doc = doc.replace(anchor, box + ('' if anchor.startswith('<!--') else anchor), 1); break
+    open(page_f, 'w', encoding='utf-8').write(doc)
+
 def register_body():
     """The authoritative index of everything we publish. Posts, videos, emails and methods notes link back here."""
     pub = [s for s in REG['studies'] if s.get('published')]
@@ -430,9 +470,7 @@ def register_body():
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
            '<h2 id="findings">Studies and research notes</h2>']
     if pub:
-        rows = ''.join(f'<tr><td>{badge(kind_of(s))}<br><a class="pt" href="/research/{s["slug"]}/">{html.escape(s["title"])}</a><br><small>{html.escape(s.get("summary") or "")}</small></td>'
-                       f'<td>{html.escape(s["territory"])}</td><td>{html.escape(s.get("finding_type") or "")}</td><td>v{s["version"]}, {s["date"]}</td></tr>' for s in pub)
-        out.append(f'<table><thead><tr><th>Publication</th><th>Territory</th><th>Result</th><th>Version</th></tr></thead><tbody>{rows}</tbody></table>')
+        out.append('<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>')
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
@@ -554,6 +592,7 @@ def build():
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
+            add_data_through(os.path.join(DIST, 'research', s['slug']))
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
