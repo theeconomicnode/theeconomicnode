@@ -1,0 +1,256 @@
+{
+ "lang": "pt-BR",
+ "source": "/methods/notes/why-we-timestamp-protocols/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Por que carimbamos nossos testes antes de ver os resultados"
+  },
+  {
+   "kind": "description",
+   "en": "Why each study&#x27;s tests are written down and timestamped on Bitcoin before the confirming data is examined, and what that does and doesn&#x27;t prove.",
+   "tr": "Por que os testes de cada estudo são fixados por escrito e carimbados no Bitcoin antes de examinar os dados de confirmação, e o que isso prova ou não."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 9, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> <span class=\"muted\">9 de dezembro de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Por que aplicamos carimbo de tempo aos nossos testes antes de ver os resultados"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "Um padrão encontrado nos dados quase sempre pode ser explicado depois. Por isso, antes de examinar os dados que confirmam ou rejeitam um resultado, deixamos por escrito exatamente como ele será julgado e registramos uma impressão digital desse documento na blockchain do Bitcoin."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Tipo de publicação"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Nota metodológica: uma explicação de método, não um achado empírico.</b> Explica como trabalhamos. Não relata nenhum resultado, não tem tipo de resultado e não conta como estudo."
+  },
+  {
+   "kind": "text",
+   "en": "The problem: deciding after you've seen the answer",
+   "tr": "O problema: decidir depois de já ter visto a resposta"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
+   "tr": "O registro contábil do Bitcoin é enorme. Divida-o por ano, por tamanho de saída, por hora do dia ou por tipo de script e algo vai parecer surpreendente. Se os testes forem escolhidos depois que os resultados estão visíveis, é fácil, mesmo sem querer, escolher a janela, o limiar ou o grupo de comparação que faz um padrão parecer mais forte. Cada escolha é defensável isoladamente; juntas, podem transformar ruído em um “achado”."
+  },
+  {
+   "kind": "text",
+   "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades, and psychology adopted pre-registration widely after many published results failed to replicate. We apply the same idea to Bitcoin data.",
+   "tr": "A defesa padrão na pesquisa empírica é o pré-registro: fixar as hipóteses, as definições, os testes e as regras de aprovação ou reprovação antes de examinar os dados de confirmação. Os ensaios clínicos são registrados com antecedência há décadas, e a psicologia adotou amplamente o pré-registro depois que muitos resultados publicados não se replicaram. Aplicamos a mesma ideia aos dados do Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "What we write down in advance",
+   "tr": "O que deixamos por escrito com antecedência"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a confirmation protocol. It fixes:",
+   "tr": "Cada estudo tem um protocolo de confirmação. Ele fixa:"
+  },
+  {
+   "kind": "text",
+   "en": "the question and the hypotheses, including the competing explanations;",
+   "tr": "a pergunta e as hipóteses, incluindo as explicações concorrentes;"
+  },
+  {
+   "kind": "text",
+   "en": "the exact data: block range, what counts as an observation, and what is excluded;",
+   "tr": "os dados exatos: o intervalo de blocos, o que conta como observação e o que é excluído;"
+  },
+  {
+   "kind": "text",
+   "en": "the tests, thresholds and the correction for running several tests at once;",
+   "tr": "os testes, os limiares e a correção por realizar vários testes ao mesmo tempo;"
+  },
+  {
+   "kind": "text",
+   "en": "what result would count as confirmed, narrower, null or inconclusive.",
+   "tr": "qual resultado contaria como confirmado, mais restrito, nulo ou inconclusivo."
+  },
+  {
+   "kind": "text",
+   "en": "Early exploration happens on separate data, and anything seen there is treated as a candidate observation, not a finding. The confirming data is used once, under the written protocol.",
+   "tr": "A exploração inicial é feita com dados separados, e tudo o que se vê nela é tratado como observação candidata, não como achado. Os dados de confirmação são usados uma única vez, conforme o protocolo escrito."
+  },
+  {
+   "kind": "text",
+   "en": "How the timestamp works",
+   "tr": "Como funciona o carimbo de tempo"
+  },
+  {
+   "kind": "text",
+   "en": "We use <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.",
+   "tr": "Usamos o <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, um protocolo aberto para provar que um arquivo existia em determinado momento."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
+   "tr": "<b>Impressão digital.</b> O arquivo do protocolo passa pela função de hash SHA-256. Mudar um único caractere muda o hash por completo, e o hash não revela nada sobre o conteúdo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.",
+   "tr": "<b>Agregação.</b> Servidores de calendário públicos reúnem muitos hashes, combinam-nos em uma única árvore de Merkle e registram sua raiz em uma transação do Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
+   "tr": "<b>Prova.</b> Um pequeno arquivo de prova (<code>.ots</code>) registra o caminho do nosso hash até essa transação. Quando a transação entra em um bloco, a prova está completa."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
+   "tr": "<b>Verificação.</b> Qualquer pessoa que tenha o protocolo e sua prova pode conferir, com os cabeçalhos de bloco do Bitcoin, que o arquivo existia no máximo até aquele bloco. Não é preciso confiar em nós nem nos servidores de calendário."
+  },
+  {
+   "kind": "text",
+   "en": "Checking a proof takes two commands with the OpenTimestamps client:",
+   "tr": "Conferir uma prova exige dois comandos com o cliente do OpenTimestamps:"
+  },
+  {
+   "kind": "text",
+   "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
+   "tr": "O primeiro mostra a impressão digital; o segundo confirma qual bloco do Bitcoin a atesta."
+  },
+  {
+   "kind": "text",
+   "en": "What a timestamp proves, and what it doesn't",
+   "tr": "O que um carimbo de tempo prova, e o que não prova"
+  },
+  {
+   "kind": "text",
+   "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
+   "tr": "Prova que este documento exato existia até uma certa data. Se os resultados do estudo não poderiam existir antes dessa data, os testes foram fixados antes dos resultados. Também torna visíveis as mudanças silenciosas: um protocolo editado depois do fato deixa de corresponder à sua prova."
+  },
+  {
+   "kind": "text",
+   "en": "It does not prove three things, and we don't claim it does:",
+   "tr": "Ele não prova três coisas, e não afirmamos que prove:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>Que ninguém olhou antes da hora.</b> Um carimbo de tempo fixa o documento, não o nosso comportamento. Mantemos separados os dados de exploração e os de confirmação e registramos o que foi examinado e quando, mas esse registro é nosso."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>Que publicamos todos os protocolos.</b> Alguém poderia carimbar vários e divulgar só o que deu certo. Nossa defesa é o compromisso de publicar resultados nulos, mais restritos e inconclusivos no <a href=\"/research/\">registro de pesquisas</a> e de divulgar o protocolo de cada estudo junto com o estudo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
+   "tr": "<b>Que os testes eram bons.</b> Um teste mal planejado, mesmo fixado com antecedência, continua mal planejado. É para isso que servem a revisão técnica e a contestação independente."
+  },
+  {
+   "kind": "text",
+   "en": "Changes after freezing",
+   "tr": "Mudanças depois do congelamento"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
+   "tr": "Às vezes um protocolo tem uma falha que só fica clara mais tarde: por exemplo, uma definição que não pode ser calculada como está escrita. Nunca editamos um arquivo congelado. Uma correção é uma nova emenda, datada e com seu próprio carimbo de tempo, feita antes de examinar os resultados de confirmação. Qualquer mudança feita depois de ver os resultados é registrada, e a análise afetada é reclassificada como exploratória."
+  },
+  {
+   "kind": "text",
+   "en": "What we have done so far, and what we haven't",
+   "tr": "O que já fizemos até agora, e o que não fizemos"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
+   "tr": "<b>Feito:</b> os protocolos de confirmação dos nossos primeiros estudos foram redigidos e carimbados em dezembro de 2026, antes de examinarmos seus dados de confirmação. Um protocolo já precisou de uma emenda, que foi redigida como arquivo separado e carimbada à parte, também antes de examinarmos qualquer resultado de confirmação."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
+   "tr": "<b>Ainda não demonstrado:</b> nenhum estudo foi publicado, então ninguém de fora do projeto pôde ainda conferir um protocolo com sua prova, nem comparar um resultado publicado com os testes que ele deveria passar. Isso acontecerá com o primeiro estudo. Cada estudo incluirá seu protocolo, o arquivo de prova e uma declaração sobre se o protocolo foi seguido exatamente, listando qualquer desvio."
+  },
+  {
+   "kind": "text",
+   "en": "Until then, this note describes a procedure we follow, not one that others have verified. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "Até lá, esta nota descreve um procedimento que seguimos, não um que outros tenham verificado. Veja <a href=\"/methods/\">como funcionam nossos métodos</a> para o percurso completo de cada estudo."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Sobre esta nota"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tipo"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> Explicação de método, não um achado empírico"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Publicada em"
+  },
+  {
+   "kind": "text",
+   "en": "December 9, 2026",
+   "tr": "9 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Editor"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "Licença"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Texto <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; código da nota, MIT. <a href=\"/licence/\">Detalhes</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Índice"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Listada no <a href=\"/research/#methods-notes\">registro de pesquisas</a> com todas as publicações"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Como citar"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [Por que aplicamos carimbo de tempo aos nossos testes antes de ver os resultados]. Nota metodológica. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ]
+}

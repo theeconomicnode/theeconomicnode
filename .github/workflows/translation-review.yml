@@ -1,0 +1,43 @@
+name: Translation review
+# Outside AI review of every Spanish and Portuguese translation (tools/translate). Runs on pull requests that change a
+# translation or a translated page, sends only translations that pass the mechanical check and have no review of their
+# exact current text, and commits the review files to the pull request branch. Commits made here with GITHUB_TOKEN do
+# not start new runs, so it cannot loop. The key is a separate OpenAI project key with a hard monthly budget.
+on:
+  pull_request:
+    paths: ['translations/**', 'content/**', 'studies/**', 'studies.json', 'tools/translate/**', 'build.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: translation-review-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  review:
+    # never for pull requests from forks: they get no secrets and must not write to branches
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the translation tools (no network)
+        run: python3 -m unittest tools/translate/test_translate.py -v
+      - name: Mechanical check (numbers, links, formatting, missing or stale text)
+        run: python3 tools/translate/translate.py check
+      - name: Outside review of new or changed translations
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
+        run: python3 tools/translate/review.py --max 6
+      - name: Commit the reviews to this branch
+        run: |
+          git add translations
+          if git diff --cached --quiet; then echo "No new reviews."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Translation review: outside AI review of new or changed translations"
+          git push
+      - name: Status
+        run: python3 tools/translate/translate.py check --no-build --strict || echo "::notice::Some translations are not yet ready (unreviewed or with open findings); they stay unpublished until they are."
