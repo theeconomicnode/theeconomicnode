@@ -1,65 +1,57 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-definition",
- "post_sha256": "db0ab98f8dc970d56b6ddfbb32576b0ade3e0e01361128a22b0d6c7a8adaaefb",
+ "post_sha256": "ee8a00ca669eeacfce07f7db3539de631b9e4dd888c10401c1a97c00fe9b39c0",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
  "source_sent": true,
- "cost_usd": 0.0494,
- "verdict": "Block publication as written. The three figures match the study, but every post body omits the population restriction and presents the net dollar estimate without its chance correction.",
+ "cost_usd": 0.0476,
+ "verdict": "No publication blocker: all three percentages and the reversal between sat thresholds match the study’s 2025 results for outputs under $100 in simple transactions. Clarify that the comparison is about rounding, not pricing, and confirm that the charts carry a source credit.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky part 1, Nostr part 1, X part 1, and claim table (first claim)",
-   "problem": "“Small outputs, 2025” presents the figures as applying to small outputs generally. They apply to outputs under $100 in simple transactions; batch-shaped transactions have different figures. The Bluesky and Nostr alt text gets the population right, but the post bodies must stand on their own.",
-   "fix": "Replace “Small outputs, 2025” with “Small outputs (under $100) in simple transactions, 2025” and retain that qualifier in the claim table’s source excerpt."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Which ‘wins’” and “the answer flips” are supported as descriptions of the rounding comparison. The posts do not say that the comparison cannot establish what anything is priced in. The figures are scoped correctly, so this is a clarification rather than a scope correction.",
+   "fix": "Replace “Move the line and the answer flips” with “These numbers describe how amounts are written, not what anything is priced in.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky part 1, Nostr part 1, X part 1, and claim table (first claim)",
-   "problem": "“3.9% round in dollars” reads like a raw share comparable to the two satoshi shares. It is a net estimate after subtracting a chance baseline. The raw near-band share was 7.452%; reading 3.9% as a raw share obscures a distinction that changes the ordering against the 1,000-sat measure.",
-   "fix": "Use “3.9% round in dollars (net of chance),” as the alt text already does."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 image alt",
+   "problem": "“Bar chart of outputs under $100 in simple transactions in 2025” gives the population and date, and the percentages give the units. The supplied description does not credit the chart source; the study link is in the post text, and the image itself was not supplied.",
+   "fix": "Include “Source: The Economic Node, main run.” in the chart caption and alt text."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky part 1, Nostr part 1, and X part 1",
-   "problem": "“Which ‘wins’” and “the answer flips” describe the ordering of the measured shares, not which currency people price things in. The wording does not explicitly claim a pricing result, but the standalone posts leave that distinction implicit.",
-   "fix": "After the figures and interpretation, add the study’s caveat: “These numbers describe how amounts are written, not what anything is priced in.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The opening “which ‘wins’ depends on what counts as round” puts the interpretation before the scoped observation and evidence.",
+   "fix": "Open with “Small outputs (under $100) in simple transactions, 2025” and the three percentages, then give the interpretation and caveat."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky part 1 and Nostr part 1, chart alt text",
-   "problem": "“Bar chart of outputs under $100 in simple transactions in 2025” gives the population, year and percentage units, but the supplied chart description does not name the source. The study link in the post is separate from the chart.",
-   "fix": "Retain the source with the chart: “Source: The Economic Node, main run.”"
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The two versions repeat the same copy verbatim, from “Which ‘wins’” through “the answer flips.”",
+   "fix": "Keep the three figures on Nostr and add the study’s explanation for reporting both thresholds: “We fixed both levels before running the test, and we report both.”"
   },
   {
    "id": "F5",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky part 1 and Nostr part 1",
-   "problem": "The two versions are verbatim duplicates, from “Dollars or bitcoin” through “the answer flips.”",
-   "fix": "Lead with the scoped figures on Nostr and replace the repeated framing with “We fixed both levels before running the test, and we report both.”"
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
+   "severity": "note",
    "rule": 0,
-   "where": "Claim table, second support excerpt",
-   "problem": "The stitched quotation “dollars lead ... still leads” drops the change of subject and threshold, so the excerpt does not clearly show what leads at each level.",
-   "fix": "Quote the source directly: “At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does. We fixed both levels before running the test, and we report both.”"
+   "where": "Claim table, first claim",
+   "problem": "The quoted “In 30 seconds” passage supports all three percentages but does not itself state “net of chance.” The full source does support that qualification.",
+   "fix": "Also cite “Definitions,” under “Round in dollars”: “It is a net estimate, not a count of identified outputs.”"
   }
  ],
  "could_not_verify": [
-  "The Bluesky and Nostr chart artwork was not supplied. The alt text can be checked against the study, but the plotted bars, visible source credit, units, date range and caption cannot be verified."
+  "Whether the attached Bluesky and Nostr images show only the under-$100 bars described in the alt text, and whether the images themselves display the source, units, date range and a meaningful caption."
  ],
  "responses": {}
 }

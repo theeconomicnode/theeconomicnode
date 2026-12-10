@@ -1,82 +1,74 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-thread",
- "post_sha256": "a1efd0b1a76d24ab3652c9056342ba8a281899b44c5dfcddd3809ec1a6db027a",
+ "post_sha256": "2d4ce171ee45b7057f94349f18c139e6eeafdb4fab056c0a4f31d77e5d09bd98",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
  "source_sent": true,
- "cost_usd": 0.0746,
- "verdict": "Hold publication until the result text and chart descriptions state which outputs were counted. The reported percentages match the study, but the current wording gives them a broader denominator than the study used.",
+ "cost_usd": 0.085,
+ "verdict": "The public threads report the approved figures, give both sat thresholds, and preserve the distinction between output rounding and pricing. No wording blocks publication, but clarify what the second scan tested and verify the release timing before the thread goes live.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 2; Bluesky and Nostr part 2 image alt",
-   "problem": "“Outputs under $100 in simple transactions” presents the shares as applying to all such outputs. The study counted only outputs of at least 1,000 sats, excluded OP_RETURN and coinbase outputs, and used days with a closing price. The minimum matters in particular for interpreting the 1,000-sat share.",
-   "fix": "Small outputs (under $100 at the daily close) in simple transactions. Outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price)."
+   "where": "Bluesky, Nostr and X, part 5",
+   "problem": "“Before the second scan's outputs were opened, then ran the tests once” gives the correct sequence but leaves out that the first scan's exploratory results were already known and that the second scan reread the same blockchain. Readers could mistake the confirmation for a test on fresh data.",
+   "fix": "Add: “The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“3.9% were round in dollars (net of chance)” gives the adjustment but reads like a count of outputs identified as dollar-round, alongside two exact counts. The dollar share is a net estimate; the sat shares are raw.",
-   "fix": "The estimated share that are round in dollars (net of chance) was 3.9%. The dollar figure is net of a chance background while the bitcoin figure is raw."
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 5 and scheduled release",
+   "problem": "“Then ran the tests once” could include the calm-day check. The source records that check at 14:51 UTC, six minutes after the scheduled post. The main confirmation tests ran at 11:16 UTC, so their completion is not in doubt.",
+   "fix": "Limit the completion statement to “Confirmation tests on the second scan.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 3",
-   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs” does not say which step, after part 2 introduced two. The study identifies a below-grid exclusion at 10,000 sats, not at 1,000 sats.",
-   "fix": "The bitcoin test is a fixed step of 10,000 sats. The fixed-step effect remains untested."
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs” is ambiguous after part 2 reports two sat thresholds. The mechanical exclusion described on the page is specific to the 10,000-sat grid; every counted output is already at least 1,000 sats.",
+   "fix": "Use “The bitcoin test is a fixed step of 10,000 sats” and “The fixed-step effect remains untested.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky, Nostr and X parts 1 and 4",
-   "problem": "The opener asks whether bitcoin is becoming “the money people count in,” but the closing caveat only says the study cannot tell “what anything is priced in.” The study also cannot identify which currency people had in mind or establish a monetary stage.",
-   "fix": "Rounding doesn't identify prices, the currency anyone thinks in, or a monetary stage."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“3.9% were round in dollars (net of chance)” keeps the chance qualification, but “were” can still sound like a count of identified outputs. The dollar share is an estimate after subtraction; the sat shares are raw counts divided by the eligible output count.",
+   "fix": "Use “the estimated share that are round in dollars (net of chance)” for the 3.9% figure."
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 image alt and accompanying text",
-   "problem": "“Source: The Economic Node, own full node” identifies the blockchain data but not the published run or the daily price input. The description says dollars are “above the 10,000-sat line in 2025 and 2026” without giving the other half of the comparison for that same period; the accompanying text gives it for 2025 only.",
-   "fix": "Source: The Economic Node, main run of December 10, 2026. Price: Bitview's daily US dollar closing price. In 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats."
+   "rule": 10,
+   "where": "Claim table, opening figures row and repeated finding-sentence and chart-caption rows",
+   "problem": "“Outputs under $100” leaves the 1,000-sat minimum to a later row, and “When people send small amounts of bitcoin” is broader than the measured population if reused on its own. The public copy restores the scope; the claim labels should carry it too.",
+   "fix": "Use “transaction outputs of 1,000 sats or more” and “outputs worth under $100 in simple transactions” in the claim labels."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 5",
-   "problem": "“Before the second scan's outputs were opened, then ran the tests once” accurately gives the order, but leaves out that the first scan suggested the predictions and that the second scan was not an independent sample.",
-   "fix": "The first scan's exploratory results were already known, and the protocol discloses them: the first scan suggested the predictions, the second tested them. The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Count 1,000-sat amounts too” can be read as adding only outputs of exactly 1,000 sats, rather than counting exact multiples of 1,000 sats.",
+   "fix": "Use “also counts multiples of 1,000 sats.”"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 5 and scheduled publication",
-   "problem": "The post is scheduled for 14:45 UTC. The source records the main tests at 11:16 UTC but the calm-day check at 14:51 UTC. “Then ran the tests once” is supported for the main run; confirm that the scheduled post and linked materials do not imply the later check is already complete.",
-   "fix": "The tests ran once, unchanged, on December 10 at 11:16 UTC."
-  },
-  {
-   "id": "F8",
    "severity": "minor",
    "rule": 7,
-   "where": "Bluesky, Nostr and X thread text",
-   "problem": "All three versions repeat the same opening and thread copy, including “Is bitcoin becoming the money people count in?” The X version differs only by the house-required removal of the link and image.",
-   "fix": "Round bitcoin amounts have faded among small outputs. Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
+   "where": "Bluesky, Nostr and X, parts 1–5",
+   "problem": "All three threads repeat the same copy, from “Is bitcoin becoming the money people count in?” to “then ran the tests once.” The required omission of the link on X is the only text difference.",
+   "fix": "Give one version a different observation using the approved result: “Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart itself retains its source, units, date range and caption; only the alt text and accompanying post were supplied.",
-  "Whether the study page and linked downloads were live at the scheduled 14:45 UTC publication time."
+  "Whether the Bluesky and Nostr chart images themselves retain the source, units, date range and caption; only their alt text was supplied.",
+  "Whether the study page and linked data and code were live at the scheduled 14:45 UTC release."
  ],
  "responses": {}
 }
