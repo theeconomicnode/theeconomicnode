@@ -1,0 +1,32 @@
+# Community feeds and hashtag topics our posts join (founder approval, December 10, 2026). Read by
+# tools/distribute/communities.py at send time. PLAYBOOK.md section 7e.
+#
+# Rules: only feeds whose own published rule is "include this tag", only where our post fits the feed's topic
+# (every post we send is economics of Bitcoin), at most one visible tag per post, on the first post of a thread only,
+# and only when it fits the platform's length limit (otherwise the post goes out unchanged). Never tags that a feed
+# reserves for members, job posts, conferences or teaching. No tags on X (its rules and culture differ).
+# Off switch: enabled = false, or the repository variable COMMUNITY_TAGS=false.
+enabled = true
+
+[bluesky]
+# Visible hashtag added to the end of the first post (with a Bluesky tag facet, so search and feeds index it).
+[[bluesky.tag]]
+tag = "EconSky"
+rule = "The #EconSky feed shows posts that include #EconSky (economics on Bluesky)."
+source = "https://aaronsojourner.org/for-bluesky-curious-econ-lovers/"
+kinds = ["study", "note", "video"]
+
+[nostr]
+# Hashtag topics ("t" tags, NIP-24) on the first note: hashtag feeds in Nostr clients read them. Invisible in the text.
+topics = ["bitcoin", "economics"]
+
+[bridgy]
+# Bridgy Fed: our Bluesky account follows @ap.brid.gy once, so our Bluesky posts also appear on Mastodon, Threads and
+# the rest of the fediverse (tools/distribute/bridgy.py, run by distribution-follows.yml; never unfollows).
+enabled = true
+
+# Considered, not used:
+#  - Bluesky Data Viz feed: joins by a sign-up form (not a tag); listed as a directory target instead.
+#  - #NumbersDay, #EconConf, #TeachEcon, #EconJMP, #econ_ra: reserved for data-release days, conferences, teaching
+#    and job posts; our posts do not fit them.
+#  - "Econ - Popular Posts": opt-in by the account through its curator; would need a message, which we never send.

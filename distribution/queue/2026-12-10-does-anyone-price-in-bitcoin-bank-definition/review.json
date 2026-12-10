@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-definition",
+ "post_sha256": "9fea6052752f41f498dc51c54d1b722d352f31eecaf17fd61f4534ab037cf9eb",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
+ "source_sent": true,
+ "cost_usd": 0.0542,
+ "verdict": "No publication-blocking findings. The three figures and the reversal between the two sat thresholds are supported for outputs under $100 in simple transactions in 2025; clarify what that comparison measures and check the chart attribution before publishing.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Which ‘wins’” and “Move the line and the answer flips” accurately describe the ordering of the measured shares. Flag the framing for human approval: the post does not explicitly say that the result is about how amounts are written, not what anything is priced in.",
+   "fix": "Add: “These numbers describe how amounts are written, not what anything is priced in.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 chart and image alt",
+   "problem": "The supplied alt begins “Bar chart of outputs under $100 in simple transactions in 2025” and gives the shares, units and year, but does not name the source. The study link in the post does not establish that the chart itself retains its source credit.",
+   "fix": "Make sure the chart carries: “Source: The Economic Node, main run of December 10, 2026.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The “wins” framing puts the interpretation before the measured observation, then repeats it in “Move the line and the answer flips.”",
+   "fix": "Lead with “Small outputs (under $100) in simple transactions, 2025” and the three figures. Follow with “At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "“Bar chart of outputs under $100” is supplied as image alt for X, which is text only by house rule.",
+   "fix": "Keep the figures in the post text; omit the image and its alt text from X."
+  },
+  {
+   "id": "F5",
+   "severity": "note",
+   "rule": 0,
+   "where": "Claim table, second row",
+   "problem": "“At multiples of 10,000 sats (0.0001 BTC), dollars lead ... still leads” stitches together wording from two sections as one quotation. The claim is supported, but the citation is less precise than it could be.",
+   "fix": "Cite “The surprising part” directly: “At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does. We fixed both levels before running the test, and we report both.”"
+  }
+ ],
+ "could_not_verify": [
+  "The chart image was not supplied, so its visible source credit, units, year, caption and match to the under-$100-only alt text cannot be checked."
+ ],
+ "responses": {}
+}

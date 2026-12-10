@@ -13,3 +13,5 @@ Output format:
 - For each of the three readers: one short paragraph on where the experience works and where it fails.
 - Numbered findings, each with: severity (major / minor), location, what fails for which reader, and a specific proposed improvement (what to move, explain, cut or add; say what the text must and must not claim, without drafting it).
 Do not rewrite purely for the sake of changing words. Preserve effective passages, technical accuracy and the author's voice. Study #1's language level is the benchmark. Be specific and concise. Do not praise. This is an AI review, never called peer review.
+
+Also check the founder's linking rule (PLAYBOOK §7d): every other report, page, author or source the page names is linked inline wherever it is mentioned. List any unlinked mention as a finding.

@@ -90,7 +90,13 @@
   "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.",
   "Lightning and custodial payments are not visible one by one on the chain."
  ],
- "related": [],
+ "related": [
+  {
+   "study": "8",
+   "relation": "provides_context",
+   "note": "Uses the same three size classes and finds that fees take the largest share of small transactions. That bears on one alternative explanation here, small payments moving off the chain as fees rose, though it does not test that move."
+  }
+ ],
  "references": [
   {
    "citation": "BitMEX Research (2020). Growth in the level of precision of Bitcoin spending. 27 January 2020.",
@@ -103,6 +109,10 @@
   {
    "citation": "The round-dollar signature: round-number clustering in stablecoin transfer amounts. Applied Economics Letters (2026).",
    "doi": "10.1080/13504851.2026.2770819"
+  },
+  {
+   "citation": "Boyapati, V. (2018). The Bullish Case for Bitcoin.",
+   "url": "https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/"
   }
  ],
  "sources": [
@@ -112,7 +122,7 @@
   },
   {
    "name": "Kraken XBT/USD public trade history (daily high and low)",
-   "url": "https://www.kraken.com"
+   "url": "https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-"
   }
  ],
  "keywords": [
@@ -160,5 +170,82 @@
    "caption": "Large outputs (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%.",
    "alt": "Bar chart for 2025, simple transactions, by output size. Under $100: 3.9% round in dollars, 2.0% multiples of 10,000 sats, 5.6% of 1,000 sats. $100 to $10,000: 3.0%, 5.8%, 8.4%. Over $10,000: 0.4%, 10.9%, 12.2%."
   }
- ]
+ ],
+ "mentions": [
+  {
+   "name": "BitMEX Research (2020), Growth in the level of precision of Bitcoin spending",
+   "text": [
+    "BitMEX Research",
+    "BitMEX"
+   ],
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/"
+  },
+  {
+   "name": "Kappos et al. (2024), arXiv 2403.00523",
+   "text": [
+    "Kappos and co-authors"
+   ],
+   "url": "https://arxiv.org/abs/2403.00523"
+  },
+  {
+   "name": "The round-dollar signature, Applied Economics Letters (2026)",
+   "text": [
+    "The round-dollar signature"
+   ],
+   "url": "https://doi.org/10.1080/13504851.2026.2770819"
+  },
+  {
+   "name": "Boyapati (2018), The Bullish Case for Bitcoin",
+   "text": [
+    "Vijay Boyapati",
+    "Boyapati"
+   ],
+   "url": "https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/"
+  },
+  {
+   "name": "Menger, On the Origins of Money",
+   "text": [
+    "Menger"
+   ],
+   "url": "https://mises.org/library/book/origins-money"
+  },
+  {
+   "name": "Mises, The Theory of Money and Credit",
+   "text": [
+    "Mises"
+   ],
+   "url": "https://mises.org/library/book/theory-money-and-credit"
+  },
+  {
+   "name": "Bitview daily USD close",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  },
+  {
+   "name": "Kraken historical trade data",
+   "text": [
+    "Kraken"
+   ],
+   "url": "https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-"
+  },
+  {
+   "name": "OpenTimestamps",
+   "text": [
+    "OpenTimestamps"
+   ],
+   "url": "https://opentimestamps.org"
+  }
+ ],
+ "themes": {
+  "question": "How Bitcoin functions as money",
+  "mechanism": [
+   "unit of account",
+   "denomination"
+  ],
+  "measurement": [
+   "round amounts in on-chain outputs"
+  ]
+ }
 }

@@ -9,7 +9,7 @@ Each submission is distribution/submissions/<id>.toml. It runs under the standin
 log (CHANNELS.md, "Resource-list submissions"): the founder does not review entries; the rules below are the review.
 
 A submission is opened only if all of these hold:
-  0. At least MIN_PUBLISHED_STUDIES (8) studies are published (founder decision, Dec 9, 2026).
+  0. (The Dec 9 rule "no submissions until 8 studies" was lifted by the founder on Dec 10, 2026: free listings only.)
   1. DISTRIBUTION_ENABLED is "true" and SUBMISSIONS_ENABLED is "true".
   2. Its target repository and file are on the allowlist in distribution/targets.toml, with status "verified".
   3. Its source is a study marked published in studies.json, and the entry text passes the same wording, address and
@@ -30,7 +30,7 @@ import postqueue as q
 SUBS = os.path.join(q.ROOT, 'distribution', 'submissions')
 TARGETS = os.path.join(q.ROOT, 'distribution', 'targets.toml')
 MAX_PER_RUN = 3
-MIN_PUBLISHED_STUDIES = 8          # founder decision, Dec 9, 2026: no submissions before 8 published studies
+MIN_PUBLISHED_STUDIES = 1          # founder brief, Dec 10, 2026 lifted the 8-study gate; a published study is still needed
 DISCLOSURE = ('\n\n---\nOpened by The Economic Node\'s submission tool on behalf of the project '
               '(https://theeconomicnode.com/about/). Happy to adjust the wording, category or placement.')
 
@@ -167,7 +167,7 @@ def main(argv):
     if not on:
         print('DISTRIBUTION_ENABLED and SUBMISSIONS_ENABLED are not both "true": dry run only.')
     if len(published) < MIN_PUBLISHED_STUDIES:
-        print(f'{len(published)} published studies; submissions start at {MIN_PUBLISHED_STUDIES}. Nothing opened.')
+        print('No published study yet. Nothing opened.')
         return 1 if bad else 0
     now, opened, ok = dt.datetime.now(dt.timezone.utc), 0, True
     state_dir = os.path.join(a.state, 'submissions')

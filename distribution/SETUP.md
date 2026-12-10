@@ -263,15 +263,9 @@ Gives every published study version a citable DOI automatically, the highest-ret
 2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
 3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
 
-## 10. Bot account for resource-list submissions (5 minutes, once; needed only when 8 studies are published)
+## 10. Bot account for resource-list submissions: DO NOT DO THIS STEP
 
-Resource-list pull requests are opened from an institution account rather than your personal one, which keeps you out of them. GitHub allows one machine account per person for automation.
-
-1. Sign out of GitHub (or use a private window) and go to https://github.com/signup. Username `theeconomicnode-bot` (or close). Email: research@theeconomicnode.com once forwarding works. NordPass password. Turn on two-factor authentication.
-2. Profile: name `The Economic Node (submission tool)`, bio `Opens pull requests adding The Economic Node's published research to resource lists.`, website `https://theeconomicnode.com`.
-3. **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**. Note `submissions`, expiration 1 year (put a renewal reminder in your calendar), scope: tick only **`public_repo`**. Copy the token into NordPass.
-4. Don't add this account to the `theeconomicnode` organisation; it only needs to open pull requests elsewhere.
-5. In the `distribution` environment (step 5): secret `BOT_GITHUB_TOKEN` = the token; variable `SUBMISSIONS_ENABLED` = `true` once you have recorded the standing decision (`CHANNELS.md`, "Resource-list submissions").
+Withdrawn on December 10, 2026. When the founder created the bot account, GitHub suspended both it and his main account within minutes. Never ask for, or create, another GitHub account. Directory and resource-list submissions need another route that uses no extra account (PLAYBOOK.md 12a); until one exists they are found, checked and recorded but not sent.
 
 ## 11. Buttondown: email signup (5 minutes)
 
@@ -346,7 +340,7 @@ The podcast is built and costs nothing: a free, open-weight voice (Kokoro) reads
 
 The AI voice is disclosed at the start and end of every episode and in the show and episode descriptions, as Apple's content rule 1.11 requires. Nothing else is needed afterwards. Other apps (Pocket Casts, Overcast, Podcast Index) pick the show up from Apple's directory.
 
-## 14. Google Search Console: read access for the monthly report (10 minutes, once; approved December 10, 2026)
+## 14. Google Search Console: read access for the monthly report (dropped December 10, 2026: the service account email was not accepted; Bing, section 18, gives the search data instead)
 
 The monthly impact report can then say which pages people find in Google and which of our own pages should link to them. It only reads search data; it can't change anything in Search Console. Do this in the Google Cloud project you made for YouTube.
 
@@ -390,6 +384,34 @@ GitHub: **Settings → Secrets and variables → Actions → Variables → New r
 | `DATASETS_ENABLED` | `true` |
 
 That's all. Optional check: **Actions → Distribution: dataset mirrors → Run workflow** (dry run on) lists what would be uploaded. You can do one platform only: the other is skipped while its token is missing.
+
+## 16. Follow log key (3 minutes, once; approved December 10, 2026)
+
+The follow tool (PLAYBOOK.md section 12d) keeps its record of who was followed and why, and your veto list, in the private research repository, because those records name accounts. It needs one key that can write there. Until the key exists the tool only does dry runs and follows nobody.
+
+On your PC, paste this into a terminal. It makes the key in a temporary folder, shows the two parts, and deletes them when you press Enter:
+
+```
+d=$(mktemp -d) && ssh-keygen -q -t ed25519 -N '' -C follows-log -f "$d/k" && echo && echo "=== 1. PUBLIC KEY: paste at https://github.com/theeconomicnode/research/settings/keys/new (title: follows log, tick Allow write access) ===" && cat "$d/k.pub" && echo && echo "=== 2. PRIVATE KEY: paste all lines as environment secret RESEARCH_DEPLOY_KEY (theeconomicnode repo: Settings, Environments, distribution, Add environment secret) ===" && cat "$d/k" && echo && read -p "Pasted both? Press Enter to delete the key files. " _ && shred -u "$d/k" "$d/k.pub" && rmdir "$d" && echo "Deleted."
+```
+
+That's all: the next hourly run starts following. If a run says the key is not readable, run the command again and paste the new private key over the old secret (then delete the old key on the research repository's Deploy keys page). To see who was followed and why: `follows/FOLLOWS.md` in the research repository. To veto someone, tell Claude in chat (or add a line to `follows/veto.txt`). To stop everything, tell Claude, or set the repository variable `FOLLOWS_ENABLED` to `false`.
+
+## 17. Zenodo token: automatic DOIs (3 minutes, once; approved December 10, 2026)
+
+Each published study and research note is deposited on Zenodo automatically, and its DOI is written back to the site (`tools/distribute/zenodo_deposit.py`, workflow `distribution-zenodo.yml`). Until this is done, studies have no DOI, so Google Scholar, OpenAlex and DataCite have nothing to pick up.
+
+1. Sign in to https://zenodo.org (the account already linked to GitHub). Top right menu → **Applications** → **Personal access tokens** → **New token**. Name `theeconomicnode-deposits`. Tick only **deposit:write** and **deposit:actions**. Create, and copy the token.
+2. In GitHub, **Settings → Environments → distribution** (https://github.com/theeconomicnode/theeconomicnode/settings/environments): add secret `ZENODO_TOKEN` = the token, and variable `ZENODO_ENABLED` = `true`.
+
+Study #1 is deposited on the next daily run (11:29 UTC) or straight away if an agent starts the workflow.
+
+## 18. Bing Webmaster API key: who links to us, and searches with few clicks (2 minutes, once; approved December 10, 2026)
+
+1. Sign in to https://www.bing.com/webmasters (theeconomicnode.com is already verified). Click the **gear (Settings)** at the top right → **API access** → **API Key** → **Generate**. Copy the key.
+2. In the same `distribution` environment, add secret `BING_WEBMASTER_API_KEY` = the key.
+
+The monthly impact report then lists the sites linking to us (new ones, broken ones, likely spam) and the searches where we are seen but rarely clicked (`tools/monitor/bing.py`).
 
 ## What happens afterwards
 
