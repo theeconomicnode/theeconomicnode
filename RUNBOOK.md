@@ -165,6 +165,8 @@ Preview without a code: `python3 tools/repec.py --code xxx --out /tmp/repec`.
 
 Once a year, starting January 2028 after a full year of archive and data (founder decision, December 10, 2026), one publication brings together what the year's published studies found about Bitcoin as an economic system: denomination, transaction behaviour, saving and holding, block space and change over time. It quotes the studies' own published findings and versions, keeps each one's "what this does not show", separates any outside evidence, and ends with the questions that remain and what the chain cannot observe. It makes no new empirical claim and is not presented as a settled "state of knowledge". It is a publication: HTML preview, merged only after the founder's "approve". The weekly monitor opens the task each December 1.
 
+The synthesis is not a list of articles. It has four sections (founder decision, December 10, 2026): what we changed our mind about, what was replicated or challenged, where studies contradict, and how the state of evidence changed. An empty section says so; no connection or change of mind is forced.
+
 ## Most read
 
 The research register shows a "Most read" list (founder decision, December 10, 2026): published studies, research notes and methods notes ranked by page views from our public GoatCounter statistics, refreshed by a weekly rebuild (Mondays) through `tools/most_read.py`. It stays hidden until at least three pages have views, and whenever GoatCounter can't be read. It needs GoatCounter's "Allow adding visitor counts on your website" setting (SETUP.md section 7, step 4). The list says that popularity is not a measure of quality or certainty.

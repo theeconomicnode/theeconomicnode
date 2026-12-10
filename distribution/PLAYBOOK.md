@@ -334,6 +334,8 @@ The aim is for more of the right people to read, use and cite the research. Opti
 
 Follower counts and likes are not goals; they are a weak signal of reach.
 
+**Moat indicators** (founder decision, December 10, 2026): the monthly impact report has a "Moat indicators" section, read from data we already hold: studies with timestamped protocols and versioned evidence, years of consistent series, declared cross-study relations, retests and replications, citations and reuse, and documented corrections (`tools/monitor/impact.py`, `moat`). They are indicators, not targets.
+
 **Labels.** Each post may carry labels describing its presentation, which the weekly report groups by:
 
 ```toml

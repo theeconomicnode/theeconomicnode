@@ -183,6 +183,28 @@ class MilestoneTests(unittest.TestCase):
         m = next(x for x in milestones.MILESTONES if x['label'] == 'research-map')
         self.assertIn('`related`', m['body']); self.assertIn('Never a "settled knowledge"', m['body']); self.assertIn('Hacker News', m['body'])
 
+    def test_annual_synthesis_has_evidence_sections(self):
+        b = next(x for x in milestones.MILESTONES if x['label'] == 'annual-synthesis')['body']
+        for h in ('What we changed our mind about', 'What was replicated or challenged', 'Where studies contradict',
+                  'How the state of evidence changed'):
+            self.assertIn(h, b)
+        self.assertIn('not a list of articles', b)
+
+    def test_moat_indicators(self):
+        with tempfile.TemporaryDirectory() as root:
+            d = os.path.join(root, 'studies', 's'); os.makedirs(os.path.join(d, 'protocol')); os.makedirs(os.path.join(d, 'data'))
+            open(os.path.join(d, 'protocol', 'p.md.ots'), 'w').write('x')
+            json.dump({'version': '1.0', 'protocol': {'file': 'protocol/p.md'}, 'provenance': {'data_sha256': 'h'},
+                       'related': [{'study': '2', 'relation': 'retests'}, {'study': '3', 'relation': 'provides_context'}],
+                       'changelog': [{'date': '2027-01-01', 'type': 'correction', 'text': 'x'}]}, open(os.path.join(d, 'study.json'), 'w'))
+            open(os.path.join(d, 'data', 't.csv'), 'w').write('day,n\n2015-01-01,1\n2026-01-01,2\n')
+            reg = {'studies': [{'slug': 's', 'title': 'S', 'published': True}], 'corrections': [{'x': 1}]}
+            L = '\n'.join(impact.moat(root, reg, {'citations': [1, 2], 'classified': [], 'credited': ['r']}))
+            for want in ('timestamped protocol (OpenTimestamps proof): 1 of 1', 'versioned evidence (version plus data hash): 1 of 1',
+                         '11 years (S)', 'cross-study relations: 2', 'qualifications between studies: 1', 'this window: 2',
+                         'classified reuse): 1', 'Corrections documented: 2', 'Indicators, not targets'):
+                self.assertIn(want, L)
+
     def test_annual_synthesis_waits_for_its_date(self):
         env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
         posts = []
