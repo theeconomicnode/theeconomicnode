@@ -29,6 +29,15 @@ REVIEWED_KINDS = ('study', 'note', 'correction', 'video')
 MAX_BYTES = 200_000
 
 
+def call(TR, key, system, user):
+    """One synchronous chat completion with the translation review's model and key (that tool now uses the Batch API,
+    which takes hours; a post review runs while the pull request waits)."""
+    body = {'model': TR.MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
+            'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}
+    return TR.api(key, 'POST', '/chat/completions', json.dumps(body, ensure_ascii=False).encode(),
+                  {'Content-Type': 'application/json'})
+
+
 def post_sha(post):
     return hashlib.sha256(open(post.path, 'rb').read()).hexdigest()
 
@@ -108,7 +117,7 @@ def main(argv):
             why = 'too large' if size > MAX_BYTES else 'dry run' if a.dry_run else 'no key (secret OPENAI_TRANSLATION_KEY not set)'
             print(f'Not reviewed ({why}): {p.id}, {size:,} bytes')
             continue
-        res = TR.call(key, system, user)
+        res = call(TR, key, system, user)
         msg = res['choices'][0]['message']['content']
         u = res.get('usage', {})
         try:
@@ -119,7 +128,7 @@ def main(argv):
         findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
                      'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
                     for i, f in enumerate(out.get('findings') or [], 1)]
-        cost = u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1]
+        cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
         rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR.MODEL, 'date': dt.date.today().isoformat(),
                'brief_sha256': brief_sha, 'source_sent': bool(src), 'cost_usd': round(cost, 4), 'verdict': out.get('verdict', ''),
                'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}

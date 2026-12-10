@@ -1,0 +1,142 @@
+# Content bank for study #1 (PLAYBOOK.md section 7d). Seven candidates from the founder's review of December 10, 2026:
+# four go out first (the size paradox, the long-term decline, the definition, what the chain can't tell us), two stay
+# in reserve for the rolling queue. The announcement (launch thread) carries the main discovery and the trend chart.
+# Every figure is on the published page; bank.py check and the outside review enforce it.
+slug = "does-anyone-price-in-bitcoin"
+
+[[post]]
+id = "main-discovery"
+type = "main-finding"
+priority = "essential"
+status = "initial"
+use = "announcement"
+
+[[post]]
+id = "size-paradox"
+type = "secondary-finding"
+priority = "essential"
+status = "initial"
+chart = "size.svg"
+text = """Small and large bitcoin outputs tell different stories. Under $100, dollar-round amounts now edge out 10,000-sat ones. Over $10,000 it flips: in 2025, 10.9% were round in bitcoin against 0.4% round in dollars.
+
+https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+x_text = """Small and large bitcoin outputs tell different stories.
+
+Under $100, dollar-round amounts now edge out 10,000-sat ones. Over $10,000 it flips: in 2025, 10.9% were round in bitcoin against 0.4% in dollars.
+
+The chain shows the difference, not its reason."""
+[[post.claims]]
+claim = "Over $10,000, in 2025, 10.9% round in bitcoin against 0.4% round in dollars; most round in neither"
+support = "Page, 'In 30 seconds': 'Large outputs (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither.'"
+[[post.claims]]
+claim = "Under $100, dollar-round amounts now edge out 10,000-sat ones"
+support = "study.json short_answer: dollar share exceeds the share of exact multiples of 10,000 sats among outputs under $100, 2025 and 2026"
+[[post.claims]]
+claim = "The chain shows the difference, not its reason"
+support = "Page: 'The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.'"
+
+[[post]]
+id = "long-term-decline"
+type = "historical-change"
+priority = "high"
+status = "initial"
+use = "discovery"
+
+[[post]]
+id = "definition"
+type = "method"
+priority = "high"
+status = "initial"
+text = """Dollars or bitcoin: which "wins" depends on what counts as round. Small outputs, 2025: 3.9% round in dollars, 2.0% round to 10,000 sats, 5.6% round to 1,000 sats. Move the line and the answer flips.
+
+https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+x_text = """Dollars or bitcoin: which "wins" depends on what counts as round.
+
+Small outputs, 2025:
+3.9% round in dollars
+2.0% round to 10,000 sats
+5.6% round to 1,000 sats
+
+Move the line and the answer flips. We report both rather than pick the one that flatters an answer."""
+[post.card]
+kind = "research"
+chart = "bar"
+title = "Small outputs, 2025: which amounts look round?"
+subtitle = "Outputs under $100 in simple transactions"
+x = ["Round in dollars", "Multiple of 10,000 sats", "Multiple of 1,000 sats"]
+unit = "%"
+note = "Dollar share is net of a chance baseline."
+alt = "Bar chart of outputs under $100 in simple transactions in 2025: 3.9% round in dollars (net of chance), 2.0% multiples of 10,000 sats, 5.6% multiples of 1,000 sats."
+[[post.card.series]]
+name = "Share of outputs"
+values = [3.9, 2.0, 5.6]
+[post.card.source]
+title = "Does anyone price in bitcoin?"
+url = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
+version = "1.0"
+[[post.claims]]
+claim = "Small outputs, 2025: 3.9% round in dollars, 2.0% round to 10,000 sats, 5.6% round to 1,000 sats"
+support = "Page, 'In 30 seconds': '3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.'"
+[[post.claims]]
+claim = "The answer depends on the rounding level; we report both"
+support = "Page, 'The surprising part' and FAQ: 'At multiples of 10,000 sats (0.0001 BTC), dollars lead ... still leads. We say so rather than pick the level that flatters one answer.'"
+
+[[post]]
+id = "chain-cannot-tell"
+type = "limitation"
+priority = "high"
+status = "initial"
+text = """A round $50 on the chain doesn't mean anything costs $50. It could be someone buying $50 of bitcoin, an exchange withdrawal, a wallet default, or change coming back. The chain records amounts, not what they were for.
+
+https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+x_text = """A round $50 on the chain doesn't mean anything costs $50.
+
+It could be someone buying $50 of bitcoin, an exchange withdrawal, a wallet default, or change coming back.
+
+The chain records amounts, not what they were for. Prices would need evidence from off the chain."""
+[[post.claims]]
+claim = "A round $50 could be a purchase of $50 of bitcoin, an exchange withdrawal, a wallet default or change"
+support = "Page, 'What we can't tell': 'A round $50 could be someone buying $50 of bitcoin, or a wallet with dollar entry, not a $50 price. Service conventions can move either share ...: exchange withdrawals and payouts, wallet defaults ...' and 'change outputs are included'"
+[[post.claims]]
+claim = "Showing prices would need off-chain evidence such as merchant price lists"
+support = "Page: 'Showing that would need evidence from off the chain, such as merchant price lists and wallet defaults.'"
+
+[[post]]
+id = "calm-day-test"
+type = "unexpected"
+priority = "optional"
+status = "reserve"
+text = """Could price swings hide dollar-round amounts? A daily closing price misses some on volatile days. So we repeated the comparison on calm days, a check written down before we opened the data. The crossover year didn't move.
+
+https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+x_text = """Could price swings hide dollar-round amounts?
+
+A daily closing price misses some on volatile days. So we reran it on calm days, a check written down in advance.
+
+In 2025 the dollar share was 5.5% on the calmest days and 1.2% on the most volatile. The crossover year didn't move."""
+[[post.claims]]
+claim = "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check was written down before the data were opened"
+support = "Page, counterargument: 'repeat the comparison on calm days ... We wrote this check down and timestamped it before opening the data.'"
+[[post.claims]]
+claim = "In 2025 the dollar share was 5.5% on the calmest days and 1.2% on the most volatile; the crossover year doesn't move"
+support = "Page: 'the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days ... in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile.'"
+
+[[post]]
+id = "money-vs-unit"
+type = "implication"
+priority = "optional"
+status = "reserve"
+text = """Can bitcoin be used as money without becoming the unit people count in? On one measure, how small amounts are written on the chain, we see little sign of it as a unit of account. One window on the question, not the answer.
+
+https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+x_text = """Can bitcoin be used as money without becoming the unit people count in?
+
+On one measure, how small amounts are written on the chain, we see little sign of bitcoin as a unit of account.
+
+One window on the question, not the answer: Lightning is invisible on the chain."""
+[[post.claims]]
+claim = "On this one measure, little sign of bitcoin as a unit of account among small on-chain outputs"
+support = "Page, Questions: 'Is bitcoin used as a unit of account? On this one measure, the ledger shows little sign of it among small on-chain outputs.'"
+[[post.claims]]
+claim = "Lightning and custodial accounts are invisible on the chain"
+support = "Page, 'What we can't tell': 'Lightning and exchanges are invisible. Payments over Lightning or inside custodial accounts aren't visible one by one on the chain'"
