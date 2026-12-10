@@ -129,6 +129,8 @@ Permanent constraints on every post, video description, Short and email:
 9. Link to the original study, not just the homepage.
 10. Flag anything that might materially change the interpretation for human approval.
 
+**Story, not process (founder rule, December 10, 2026).** Posts built from a study follow the study page's layering: lead with what was discovered and how confidently to read it, and keep every qualification that changes the reading (rule 2). Protocols, timestamps, hashes, reviews and runs belong to methods posts and methods notes, not to finding posts; the outcome class ("confirmed, narrower") may appear as a short label.
+
 **Outside review.** On every pull request that changes the queue, the outside AI reviewer (`tools/distribute/review_posts.py`, workflow `distribution-review.yml`, the translation reviewer's model and capped key) checks each post against its published source and these rules, and commits `review.json` and `review.md` into the post's folder. A critical or major finding blocks the post in `check.py` until the post is fixed or the finding is answered in `review.json` (`"responses": {"F1": "rejected: <reason>"}`). Rule 10 findings are major by definition, so they reach the founder in the pull request. It is an AI review, never called peer review.
 
 ## 8. Platform rules

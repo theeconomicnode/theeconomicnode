@@ -24,6 +24,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      or a page that still says something is unread or still to read, blocks publication.
  14. Reading structure: the technical summary and layers 2 and 3 sit in disclosures closed by default, and the page has
      the <!-- where-next --> marker after layer 1 (tools/STUDY-PACKAGE.md, "Reading structure").
+ 15. Layer 1 tells the story, not the process: no audit or process wording (protocol, timestamps, hashes, red team,
+     AI reviews, confirmatory/exploratory scans, pre-registration, frozen runs) outside the collapsed disclosures. The
+     outcome appears as one short "Research outcome" line; the explanation goes in layer 2 and the audit trail in layer 3.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -83,6 +86,34 @@ def structure_errors(page_text):
     elif (ev := t.find('id="evidence"')) >= 0 and wn > ev:
         errs.append('<!-- where-next --> must come after layer 1, before layer 2')
     return errs
+
+AUDIT_WORDING = re.compile(r"\b(?:the|our|frozen|confirmation) protocol\b|\bprotocol's|timestamp|SHA-256|\bsha256\b|red team|"
+                           r"\bAI reviews?\b|outside review|artefact review|peer review|confirmatory (?:run|scan|test)s?|"
+                           r"exploratory (?:scan|result)s?|pre-?registered|OpenTimestamps|frozen (?:run|rule|code|test|protocol)s?|"
+                           r"review responses|audit trail", re.I)
+
+def layer1_text(page):
+    """Visible text of layer 1: <main> without <details> disclosures (summary, layers 2-3), scripts and styles."""
+    m = re.search(r'<main\b[^>]*>(.*)</main>', page or '', re.S | re.I)
+    t = m.group(1) if m else (page or '')
+    t = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', t)
+    out, depth = [], 0
+    for tok in re.split(r'(?i)(<details\b[^>]*>|</details>)', t):
+        low = tok.lower()
+        if low.startswith('<details'): depth += 1
+        elif low == '</details>': depth = max(0, depth - 1)
+        elif depth == 0: out.append(tok)
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ''.join(out)))
+
+def layer1_errors(page):
+    """Check 15: process and audit wording stays out of the main reading path."""
+    t = layer1_text(page)
+    hits = []
+    for m in AUDIT_WORDING.finditer(t):
+        hits.append(f'"{m.group(0)}" in "…{t[max(0, m.start() - 40):m.end() + 30].strip()}…"')
+    if hits:
+        return ['process/audit wording in layer 1 (move it to layer 2 or 3): ' + '; '.join(hits[:5])]
+    return []
 
 def main(d):
     res = []
@@ -165,6 +196,8 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
+    le = layer1_errors(page)
+    out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
