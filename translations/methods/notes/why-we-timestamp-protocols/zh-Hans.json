@@ -5,7 +5,7 @@
   {
    "kind": "title",
    "en": "Why we timestamp our tests before looking at the results",
-   "tr": "为什么在查看结果之前为检验加盖时间戳"
+   "tr": "我们为什么在查看结果之前为所用的检验加盖时间戳"
   },
   {
    "kind": "description",
@@ -20,12 +20,12 @@
   {
    "kind": "text",
    "en": "Why we timestamp our tests before looking at the results",
-   "tr": "为什么我们在查看结果之前为检验加盖时间戳"
+   "tr": "我们为什么在查看结果之前为所用的检验加盖时间戳"
   },
   {
    "kind": "text",
    "en": "A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
-   "tr": "在数据中发现的规律，几乎总能在事后找到解释。因此，在查看用于确认或否定某个结果的数据之前，我们会准确写下评判方式，并把该文件的数字指纹记录在比特币区块链上。"
+   "tr": "在数据中发现的模式，几乎总能在事后找到解释。因此，在查看用于确认或否定某个结果的数据之前，我们会具体写明将如何判定该结果，并把该文件的数字指纹记录在比特币区块链上。"
   },
   {
    "kind": "attr",
@@ -35,7 +35,7 @@
   {
    "kind": "text",
    "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，不带结果类型，也不计为研究。"
+   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，不标注结果类型，也不计作一项研究。"
   },
   {
    "kind": "text",
@@ -45,12 +45,12 @@
   {
    "kind": "text",
    "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
-   "tr": "比特币账本极其庞大。按年份、输出规模、一天中的时段或脚本类型拆分，总会有某些东西看起来令人意外。如果在结果可见之后才选择检验，就很容易在无意中挑出让某个规律显得最强的时间窗口、阈值或对照组。每个选择单独看都说得通；合在一起，却可能把噪声变成“发现”。"
+   "tr": "比特币账本极其庞大。按年份、输出大小、一天中所处的小时或 script 类型拆分数据，总会有些现象看起来出人意料。如果等到能看到结果后才选择检验，即使不是有意为之，也很容易挑出让某种模式显得最强的分析窗口、阈值或比较组。每个选择单独看都说得通；合在一起，却可能把噪声变成“发现”。"
   },
   {
    "kind": "text",
    "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades, and psychology adopted pre-registration widely after many published results failed to replicate. We apply the same idea to Bitcoin data.",
-   "tr": "实证研究的标准防线是预注册：在查看确认数据之前，固定假设、定义、检验以及通过与否的判定规则。临床试验几十年来一直事先登记；在许多已发表结果未能被重复之后，心理学也广泛采用了预注册。我们把同样的思路用于比特币数据。"
+   "tr": "实证研究的标准防线是预注册：在查看确认数据之前，固定假设、定义、检验以及通过与否的判定规则。临床试验几十年来一直事先登记；在许多已发表的结果未能重现之后，心理学界也广泛采用了预注册。我们把同样的思路用于比特币数据。"
   },
   {
    "kind": "text",
@@ -60,7 +60,7 @@
   {
    "kind": "text",
    "en": "Each study has a confirmation protocol. It fixes:",
-   "tr": "每项研究都有一份确认方案。它固定了："
+   "tr": "每项研究都有一份确认方案。方案预先确定以下内容："
   },
   {
    "kind": "text",
@@ -70,7 +70,7 @@
   {
    "kind": "text",
    "en": "the exact data: block range, what counts as an observation, and what is excluded;",
-   "tr": "确切的数据：区块范围、什么算作一个观察值，以及排除哪些内容；"
+   "tr": "对所用数据的确切界定：区块范围、什么算作一个观测单位，以及排除哪些内容；"
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "Early exploration happens on separate data, and anything seen there is treated as a candidate observation, not a finding. The confirming data is used once, under the written protocol.",
-   "tr": "早期探索使用单独的数据，在那里看到的任何东西都被视为候选观察，而不是发现。确认数据只按书面方案使用一次。"
+   "tr": "早期探索使用单独的数据；从这些数据中看到的任何现象都被视为候选观察，而不是发现。确认数据只使用一次，使用时遵循书面方案。"
   },
   {
    "kind": "text",
@@ -100,7 +100,7 @@
   {
    "kind": "text",
    "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
-   "tr": "<b>指纹。</b>用 SHA-256 计算方案文件的哈希。改动任何一个字符，哈希都会完全改变；而哈希本身不会透露任何内容。"
+   "tr": "<b>指纹。</b>用 SHA-256 计算方案文件的哈希。改动任何一个字符，哈希都会完全改变；而哈希不会透露关于文件内容的任何信息。"
   },
   {
    "kind": "text",
@@ -110,12 +110,12 @@
   {
    "kind": "text",
    "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
-   "tr": "<b>证明。</b>一个小小的证明文件（<code>.ots</code>）记录了从我们的哈希到那笔交易的路径。交易一旦进入区块，证明就完整了。"
+   "tr": "<b>证明。</b>一个体积较小的证明文件（<code>.ots</code>）记录了从我们的哈希到那笔交易的路径。交易一旦进入区块，证明就完整了。"
   },
   {
    "kind": "text",
    "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
-   "tr": "<b>验证。</b>任何持有方案及其证明的人，都可以对照比特币的区块头核实：该文件最迟在那个区块时就已经存在。无需信任我们，也无需信任日历服务器。"
+   "tr": "<b>验证。</b>任何持有方案及其证明的人，都可以对照比特币的区块头核实：该文件最迟在该区块产生时就已存在。无需信任我们，也无需信任日历服务器。"
   },
   {
    "kind": "text",
@@ -125,7 +125,7 @@
   {
    "kind": "text",
    "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
-   "tr": "第一条输出指纹；第二条确认由哪个比特币区块为其作证。"
+   "tr": "第一条输出指纹；第二条确认哪个比特币区块为该指纹提供证明。"
   },
   {
    "kind": "text",
@@ -145,17 +145,17 @@
   {
    "kind": "text",
    "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
-   "tr": "<b>没有人提前看过。</b>时间戳固定的是文件，而不是我们的行为。我们把探索数据和确认数据分开，并记录何时查看了什么，但这份记录是我们自己保存的。"
+   "tr": "<b>没有人提前看过。</b>时间戳固定的是文件，而不是我们的行为。我们把探索数据和确认数据分开，并记录何时查看了什么，但这只是我们自己的记录。"
   },
   {
    "kind": "text",
    "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
-   "tr": "<b>我们公布了所有方案。</b>有人可以为几份方案加盖时间戳，只公布结果理想的那一份。我们的防线是承诺在<a href=\"/research/\">研究登记册</a>中公布无效、范围更窄和无定论的结果，并随每项研究一起公布其方案。"
+   "tr": "<b>我们公布了所有方案。</b>有人可以为几份方案加盖时间戳，只公布奏效的那一份。我们的防线是承诺在<a href=\"/research/\">研究登记册</a>中公布无效结果、范围更窄的结果和无定论的结果，并随每项研究一起公布其方案。"
   },
   {
    "kind": "text",
    "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
-   "tr": "<b>检验本身设计得好。</b>一项设计糟糕的检验，即使事先固定，依然设计糟糕。这正是技术审查和独立质疑的作用。"
+   "tr": "<b>所用的检验本身是恰当的。</b>一项设计糟糕的检验，即使事先固定，依然设计糟糕。技术审查和独立质疑正是为此而设。"
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
-   "tr": "有时，方案中的缺陷要到后来才显现：比如某个定义无法按照写下的方式计算。我们从不编辑已冻结的文件。更正是一份新的、注明日期的修订，有自己的时间戳，并在查看确认结果之前完成。任何在看到结果之后所做的修改都会被记录，受影响的分析会重新标注为探索性分析。"
+   "tr": "有时，方案中的缺陷要到后来才显现：比如，按某个定义的现有表述无法进行相应的计算。我们从不编辑已冻结的文件。更正是一份新的、注明日期的修订，有自己的时间戳，并在查看确认结果之前完成。任何在看到结果之后所做的修改都会被记录，受影响的分析会重新标注为探索性分析。"
   },
   {
    "kind": "text",
@@ -175,12 +175,12 @@
   {
    "kind": "text",
    "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
-   "tr": "<b>已完成：</b>我们首批研究的确认方案于2026年12月撰写并加盖时间戳，当时尚未查看其确认数据。其中一份方案已经需要修订；修订以单独文件撰写，并单独加盖时间戳，同样是在查看任何确认结果之前完成的。"
+   "tr": "<b>已完成：</b>我们首批研究的确认方案于2026年12月撰写并加盖时间戳，当时尚未查看其确认数据。其中一份方案已经作过一次必要的修订；该修订单独成文并单独加盖时间戳，这两步同样都在查看任何确认结果之前完成。"
   },
   {
    "kind": "text",
    "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
-   "tr": "<b>尚未证明：</b>目前还没有发表任何研究，所以项目之外的人还无法将方案与其证明进行核对，也无法将已发表的结果与它本应通过的检验进行比较。这将随第一项研究实现。每项研究都将包含其方案、证明文件，以及一份关于是否严格遵循方案的声明，并列出任何偏离之处。"
+   "tr": "<b>尚未对外展示：</b>目前还没有发表任何研究，所以项目之外的人还无法将方案与其证明进行核对，也无法将已发表的结果与事先规定该结果须通过的检验进行比较。第一项研究发表后，项目外的人就可以进行这些核查。每项研究都将包含其方案、证明文件，以及一份关于是否严格遵循方案的声明，并列出任何偏离之处。"
   },
   {
    "kind": "text",
@@ -250,7 +250,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
-   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [为什么我们在查看结果之前为检验加盖时间戳]. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [我们为什么在查看结果之前为所用的检验加盖时间戳]. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
   }
  ]
 }
