@@ -1,48 +1,48 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "e352a9a42045c94fc5953da7514d53dfd6e9d7c24f3fb15fff805e4008e55398",
+ "translation_sha256": "4cc0e15ddbb8abc1b0c9b7bf0f66569badac8633449010ce3d7b0e00c64cb221",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
- "bytes_sent": 24519,
- "tokens_in": 5882,
- "tokens_out": 2629,
- "cost_usd": 0.0381,
- "verdict": "Only after the fixes below. The title must distinguish timestamping from merely dating the tests, and the replication statistic must describe what the replications reported, not what they obtained.",
+ "bytes_sent": 24526,
+ "tokens_in": 5875,
+ "tokens_out": 4288,
+ "cost_usd": 0.0546,
+ "verdict": "Only after the fixes below. The page title should describe timestamping, not merely dating the tests. The other fixes concern how the tests are documented and how the preregistration example is described.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Fechamos” can mean simply putting a date on the tests. It loses the technical meaning of “timestamp” and is inconsistent with the glossary and the same title in segments 4 and 55.",
+   "problem": "“Fechamos” means dating the tests, not timestamping them. It departs from the glossary and from the wording of the same title in segments 4 and 55.",
    "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
   },
   {
    "id": "F2",
    "severity": "minor",
    "segment": 2,
-   "problem": "“Se escriben” can mean the tests are drafted; “are written down” specifically says they are recorded in writing.",
-   "fix": "Replace “se escriben” with “se dejan por escrito”."
+   "problem": "“Las pruebas de cada estudio se escriben” can mean that the tests are drafted. “Are written down” emphasizes that they are put on record.",
+   "fix": "las pruebas de cada estudio se dejan por escrito"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "minor",
    "segment": 10,
-   "problem": "“Solo el 36 % de las réplicas los obtuvo” says that the replications obtained significant results. In English, “did” refers back to “reported significant results,” so both percentages describe reporting.",
-   "fix": "el 97 % de los estudios originales había informado resultados significativos, pero solo el 36 % de las réplicas informó resultados significativos [3, 4]."
+   "problem": "“Las reglas para determinar si se superan o no las pruebas” makes the individual tests the explicit object of the pass/fail decision. The English “pass/fail rules” does not specify that scope.",
+   "fix": "las reglas que definen qué cuenta como éxito o fracaso"
   },
   {
    "id": "F4",
    "severity": "minor",
-   "segment": 39,
-   "problem": "“Ley de Modernización de la Administración de Alimentos y Medicamentos de EE. UU. de 1997” translates the formal name of the law rather than retaining it in English.",
-   "fix": "El registro se creó en virtud de la ley estadounidense Food and Drug Administration Modernization Act of 1997."
+   "segment": 10,
+   "problem": "“Revistas destacadas” can mean merely noteworthy journals, whereas “leading journals” places them among the top journals.",
+   "fix": "cuando se repitieron 100 estudios publicados en revistas de primer nivel"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their exact text and formatting could not be checked."
+  "The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not supplied, so I could not check that they were preserved unchanged."
  ],
  "responses": {}
 }

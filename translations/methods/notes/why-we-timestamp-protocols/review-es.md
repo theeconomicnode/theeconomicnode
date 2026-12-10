@@ -1,22 +1,22 @@
 # Translation review: /es/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07`; translation sha256 `e352a9a42045c94fc5953da7514d53dfd6e9d7c24f3fb15fff805e4008e55398`; 5882 tokens in, 2629 out; about $0.04.
+Outside AI review, not peer review. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07`; translation sha256 `4cc0e15ddbb8abc1b0c9b7bf0f66569badac8633449010ce3d7b0e00c64cb221`; 5875 tokens in, 4288 out; about $0.05.
 
 ## Verdict
 
-Only after the fixes below. The title must distinguish timestamping from merely dating the tests, and the replication statistic must describe what the replications reported, not what they obtained.
+Only after the fixes below. The page title should describe timestamping, not merely dating the tests. The other fixes concern how the tests are documented and how the preregistration example is described.
 
 ## Findings
 
-- **F1** (major, segment 1): “Fechamos” can mean simply putting a date on the tests. It loses the technical meaning of “timestamp” and is inconsistent with the glossary and the same title in segments 4 and 55.  
+- **F1** (major, segment 1): “Fechamos” means dating the tests, not timestamping them. It departs from the glossary and from the wording of the same title in segments 4 and 55.  
   Proposed fix: Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados
-- **F2** (minor, segment 2): “Se escriben” can mean the tests are drafted; “are written down” specifically says they are recorded in writing.  
-  Proposed fix: Replace “se escriben” with “se dejan por escrito”.
-- **F3** (critical, segment 10): “Solo el 36 % de las réplicas los obtuvo” says that the replications obtained significant results. In English, “did” refers back to “reported significant results,” so both percentages describe reporting.  
-  Proposed fix: el 97 % de los estudios originales había informado resultados significativos, pero solo el 36 % de las réplicas informó resultados significativos [3, 4].
-- **F4** (minor, segment 39): “Ley de Modernización de la Administración de Alimentos y Medicamentos de EE. UU. de 1997” translates the formal name of the law rather than retaining it in English.  
-  Proposed fix: El registro se creó en virtud de la ley estadounidense Food and Drug Administration Modernization Act of 1997.
+- **F2** (minor, segment 2): “Las pruebas de cada estudio se escriben” can mean that the tests are drafted. “Are written down” emphasizes that they are put on record.  
+  Proposed fix: las pruebas de cada estudio se dejan por escrito
+- **F3** (minor, segment 10): “Las reglas para determinar si se superan o no las pruebas” makes the individual tests the explicit object of the pass/fail decision. The English “pass/fail rules” does not specify that scope.  
+  Proposed fix: las reglas que definen qué cuenta como éxito o fracaso
+- **F4** (minor, segment 10): “Revistas destacadas” can mean merely noteworthy journals, whereas “leading journals” places them among the top journals.  
+  Proposed fix: cuando se repitieron 100 estudios publicados en revistas de primer nivel
 
 ## Could not verify
 
-- The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their exact text and formatting could not be checked.
+- The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not supplied, so I could not check that they were preserved unchanged.
