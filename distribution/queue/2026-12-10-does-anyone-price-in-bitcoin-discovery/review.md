@@ -2,13 +2,15 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.05.
 
-Hold publication until the closing claim in part 1 is limited to the measured decline. The figures, the partial-2026 qualification, and the caveat about pricing are supported.
+The figures, periods and pricing caveat match the study. Publication is blocked because the text and card descriptions give a broader eligibility rule than the study used.
 
 ## Findings
 
-- **F1** (critical, rule 1, Bluesky, Nostr, and X, part 1 closing sentence): “Round-bitcoin amounts are fading” states a general, ongoing trend. The preceding statistic supports a lower average share of exact 1,000-sat multiples among eligible outputs under $100 in simple transactions in the two periods compared, not a decline across Bitcoin amounts generally.  
-  Fix: The 1,000-sat share fell from 2015–19 to 2022–26.
-- **F2** (major, rule 2, Bluesky, Nostr, and X, part 1; Bluesky and Nostr, image alt text): “Worth under $100” leaves the valuation time unstated, and “averaged” does not distinguish a mean of yearly shares from a share pooled across all outputs in each period. The figures are correct, but both details would make the comparison easier to interpret.  
-  Fix: Add “at the day's close” after “under $100” and “The period figure is the mean of the yearly shares.”
-- **F3** (minor, rule 7, Bluesky, Nostr, and X, parts 1–2): All three versions use the same wording for the finding and caveat. Each has standalone value, but the platform versions are otherwise repeats.  
-  Fix: Use “Less than before” as the Bluesky lead and “The period figure is the mean of the yearly shares” as the Nostr lead, keeping the scoped figures and pricing caveat in both.
+- **F1** (critical, rule 2, Bluesky, Nostr and X part 1; Bluesky and Nostr image alt): “Outputs of 1,000 sats or more worth under $100 in simple transactions” does not exclude OP_RETURN or coinbase outputs. The reported shares apply only to counted outputs, with dollar size determined at the daily close.  
+  Fix: Add “not OP_RETURN, not coinbase” after “1,000 sats or more” and “at the daily close” after “under $100”.
+- **F2** (major, rule 4, Bluesky, Nostr and X part 1; Bluesky and Nostr image alt): “Averaged 21.5% in 2015–19 and 6.7% in 2022–26” gives the approved figures but leaves open whether they are means of yearly shares or shares of all outputs pooled within each period.  
+  Fix: Add “The period figure is the mean of the yearly shares.”
+- **F3** (minor, rule 8, Bluesky, Nostr and X part 1; Bluesky and Nostr image alt): “Round to 1,000 sats” can be read as rounding to the nearest thousand rather than counting amounts already on that grid.  
+  Fix: Replace “the share round to 1,000 sats” with “the share that are exact multiples of 1,000 sats”.
+- **F4** (minor, rule 7, Bluesky, Nostr and X, both parts): All three platforms use the same two-part copy, from “21.5% → 6.7%” through “No result here shows that goods or services are priced in dollars, or in bitcoin.”  
+  Fix: Keep the figures and pricing caveat. In Nostr part 2, replace “These numbers describe how amounts are written” with “Outputs, not payments. We count coins created by transactions, and change outputs are included.” In X part 2, use “Rounding shows how amounts were written, not what people intended.”
