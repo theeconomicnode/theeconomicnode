@@ -480,7 +480,8 @@ def youtube(post, parts):
     path = os.path.join(post.dir, vid['file'])
     meta = {'snippet': {'title': vid['title'], 'description': tag_text(parts[0].get('text', ''), 'youtube', post.id),
                         'categoryId': '27', 'defaultLanguage': 'en'},     # 27 = Education
-            'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': False}}
+            'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False,
+                       'containsSyntheticMedia': bool(vid.get('synthetic'))}}   # AI-voice narration is disclosed
     h = {'Authorization': f'Bearer {tok}'}
     start = _check(requests.post('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
                                  headers={**h, 'X-Upload-Content-Type': 'video/mp4',
