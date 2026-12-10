@@ -10,7 +10,7 @@ Check every segment, in this order:
 5. What numbers refer to: units (sats, BTC, US dollars, percentage points versus percent), periods, block heights, date order, ranges and comparisons ("more than", "at least", "per year").
 6. Labels and names: publication types (study, research note, methods note), result types, test names, file names and proper names must be translated as the glossary says or left as they are.
 7. Forbidden changes: the translation must never call AI review "peer review", add advice, predictions or promotional language, or drop a limitation or disclosure.
-8. Language: natural, neutral register for the target audience (Spanish: Latin American readers; Portuguese: Brazilian readers). Flag only wording a careful reader would misread or that sounds clearly machine-made; do not flag style preferences.
+8. Language: natural, neutral register for the target audience (Spanish: Latin American readers; Portuguese: Brazilian readers; Chinese: Simplified Chinese for mainland readers; Japanese: polite です・ます style; Korean: polite 합니다 style). Flag only wording a careful reader would misread or that sounds clearly machine-made; do not flag style preferences.
 
 Output a single JSON object, and nothing else, with these keys:
 - "verdict": one paragraph: is the translation faithful enough to publish as a labelled translation (yes / only after the fixes below / no)?
