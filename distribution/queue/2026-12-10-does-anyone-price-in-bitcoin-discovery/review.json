@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
+ "post_sha256": "ad5c63a940c2bba8170548f17f9082b500858a8197c237f637ffe2a35354bcbd",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
+ "source_sent": true,
+ "cost_usd": 0.0448,
+ "verdict": "No publication blocker. The figures, measured population and pricing caveat match the study; the warnings concern how the shares were calculated and how outputs were classified.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt text",
+   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” does not say that each period figure is the mean of the yearly shares, rather than a single share calculated from all outputs pooled across the period.",
+   "fix": "Add: “The period figure is the mean of the yearly shares.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt text",
+   "problem": "“Worth under $100” gives the correct cutoff but leaves out when the outputs were valued. The study assigns size at the day's close.",
+   "fix": "Use “worth under $100 at the day's close.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt text",
+   "problem": "“Round to 1,000 sats” follows the page's shorthand but can sound like rounding to the nearest 1,000 sats or counting only outputs of exactly 1,000 sats.",
+   "fix": "Use “exact multiples of 1,000 sats.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X parts 1 and 2",
+   "problem": "All three versions repeat the same “21.5% → 6.7%” lead, evidence and caveat. The link difference does not change the editorial framing.",
+   "fix": "Keep the evidence and caveat, but vary the leads: on Nostr, “The decline holds in both checks we set in advance and in one further sensitivity check”; on X, “Round bitcoin amounts have faded among small outputs.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the visible Bluesky and Nostr discovery cards retain the source, units, date ranges and caption described in the supplied alt text."
+ ],
+ "responses": {}
+}

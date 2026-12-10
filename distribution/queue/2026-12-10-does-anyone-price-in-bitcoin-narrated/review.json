@@ -1,0 +1,60 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-narrated",
+ "post_sha256": "3ab466533671a16a3162ad3ee913385997c1a3868e8cc58051c7e391dce441db",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
+ "source_sent": true,
+ "cost_usd": 0.0542,
+ "verdict": "No critical findings in the supplied copy: the headline matches the approved short answer and preserves the distinction between rounding and pricing. Check the rendered charts and confirm the license before release.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, opening finding",
+   "problem": "“2026 so far” matches the study’s short answer, but it leaves the data cutoff unstated in a video scheduled for December 12.",
+   "fix": "Replace “2026 so far” with “2026 (to December 9).”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, caveat",
+   "problem": "After introducing two sat thresholds, “The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” leaves it unclear that the exclusion applies to the 10,000-sat test. Every counted output is at least 1,000 sats.",
+   "fix": "Use “The bitcoin test is a fixed step of 10,000 sats.” Keep “The test grew mechanically stricter for small outputs” and “The fixed-step effect remains untested.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video, charts",
+   "problem": "The alt text says the video shows “the study’s charts,” but it does not establish whether their source, units, date ranges and captions are visible in the video.",
+   "fix": "Keep each chart’s original “Share of …” caption, “How to read this” key and “Source: The Economic Node” line visible. Retain “2014–2026 (2026 to December 9)” on the trend chart and “Calendar year 2025” on the size chart."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description, footer",
+   "problem": "“CC BY 4.0” states a reuse license the supplied source does not establish for the narration or video. The page specifies CC0 for the data and MIT for the code; neither establishes the video’s license.",
+   "fix": "Remove “CC BY 4.0” unless the license for the video is confirmed."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, paragraph order",
+   "problem": "The production note beginning “The study’s text, read by an AI-generated voice” separates the measured comparison from the caveat that explains what it does not show.",
+   "fix": "Move the narration note below the study link."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the voice is Kokoro and whether the description’s open-source characterization is accurate.",
+  "Whether every narrated word outside the opening and closing matches the published text, which page layers are read, whether tables and code are omitted as stated, and whether a human editor approved the narration text. The page records founder approval to publish the study.",
+  "The 18:40 runtime, chapter timestamps, title and section cards, chart rendering, and subtitle coverage without the video or transcript.",
+  "Whether CC BY 4.0 applies to the video."
+ ],
+ "responses": {}
+}
