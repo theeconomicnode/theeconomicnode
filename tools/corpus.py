@@ -64,6 +64,8 @@ def study_record(root, site, reg, s):
                    for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', [])
                    if c.get('file') != (sj.get('key_chart') or {}).get('file')] if c.get('file')],
         'reusePackage': url + 'press.md',
+        'dataApi': (f'{b}/data/{s["slug"]}/v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1') + '/index.json'
+                    if _files(root, s['slug'], 'data', '.csv') else None),
         'related': [by_id[str(r)] for r in sj.get('related') or [] if str(r) in by_id],
         'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
         'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
@@ -132,6 +134,51 @@ def json_feed(root, site, reg, notes):
     return {'version': 'https://jsonfeed.org/version/1.1', 'title': site['name'], 'home_page_url': b + '/',
             'feed_url': b + '/feed.json', 'description': site['tagline'] + '. New studies, datasets, new versions, corrections and methods notes.',
             'language': 'en', 'authors': [{'name': site['name'], 'url': b + '/'}], 'items': items}
+
+
+def data_api(root, site, reg, dist):
+    """The static data API (founder decision, December 10, 2026): no server, only versioned files on the site.
+      /data/index.json                         every published study with data, and its endpoints
+      /data/<slug>/v<major>/index.json         the study's record (catalogue fields) and its files
+      /data/<slug>/v<major>/<name>.csv         the CC0 file as published
+      /data/<slug>/v<major>/<name>.json        the same rows as JSON: {"columns": [...], "rows": [[...], ...]}
+    A new major version of a study gets a new path, so a link to /v1/ never silently starts returning different data;
+    earlier versions stay available through the study's Zenodo version DOIs. Returns the top-level index."""
+    import csv, shutil
+    b = site['base_url']
+    top = {'name': site['name'] + ' data API', 'description': 'Static, versioned JSON and CSV endpoints for the aggregate '
+           'data behind each published study. CC0 1.0. No key, no rate limit: plain files.',
+           'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'catalogue': b + '/research/catalogue.json',
+           'studies': []}
+    for s in _published(reg):
+        files = _files(root, s['slug'], 'data', '.csv')
+        if not files:
+            continue
+        sj = _sj(root, s['slug'])
+        major = 'v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1')
+        rel = f'data/{s["slug"]}/{major}'
+        out = os.path.join(dist, rel)
+        os.makedirs(out, exist_ok=True)
+        eps = []
+        for f in files:
+            src = os.path.join(root, 'studies', s['slug'], 'data', f)
+            shutil.copy(src, os.path.join(out, f))
+            with open(src, newline='', encoding='utf-8') as fh:
+                rows = list(csv.reader(fh))
+            stem = os.path.splitext(f)[0]
+            json.dump({'columns': rows[0] if rows else [], 'rows': rows[1:]}, open(os.path.join(out, stem + '.json'), 'w', encoding='utf-8'),
+                      ensure_ascii=False, separators=(',', ':'))
+            eps.append({'name': stem, 'csv': f'{b}/{rel}/{f}', 'json': f'{b}/{rel}/{stem}.json', 'rows': max(len(rows) - 1, 0)})
+        rec = study_record(root, site, reg, s)
+        doc = {'study': rec['url'], 'title': s['title'], 'version': rec.get('version'), 'apiVersion': major,
+               'question': rec.get('question'), 'finding': rec.get('findingSentence') or rec.get('shortAnswer'),
+               'doesNotShow': rec.get('doesNotShow'), 'measure': rec.get('measure'), 'citation': rec.get('citation'),
+               'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'files': eps}
+        json.dump({k: v for k, v in doc.items() if v}, open(os.path.join(out, 'index.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+        top['studies'].append({'study': rec['url'], 'title': s['title'], 'index': f'{b}/{rel}/index.json', 'apiVersion': major})
+    os.makedirs(os.path.join(dist, 'data'), exist_ok=True)
+    json.dump(top, open(os.path.join(dist, 'data', 'index.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+    return top
 
 
 def press(root, site, reg, entry):

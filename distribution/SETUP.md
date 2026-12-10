@@ -300,6 +300,7 @@ Each piece below is built and tested offline but stays **switched off** until it
 | Podcast feed and listing health (daily), indexing check (weekly) | none | none | Built, tested offline |
 | Search Console linking recommendations in the monthly report | none | 14 | Built, tested offline; off until step 14 |
 | Attribution requests on GitHub | `ATTRIBUTION_REQUESTS_ENABLED` = `true` | step 10 (bot account) | Built, tested offline; off until 8 studies are published |
+| Dataset mirrors on Kaggle and Hugging Face (each study) | `DATASETS_ENABLED` = `true` | 15 | Built, tested offline; starts with study #1 |
 
 ### 12a. Buttondown API key (2 minutes)
 
@@ -359,6 +360,35 @@ The monthly impact report can then say which pages people find in Google and whi
    ```
 
 Nothing else is needed: the report on the 2nd of each month picks the property up by itself. If Google says key creation is disabled for the project, tell me and I'll give the alternative.
+
+## 15. Kaggle and Hugging Face: dataset mirrors (15 minutes, once; approved December 10, 2026)
+
+After this, each published study's CC0 datasets are copied to Kaggle and Hugging Face automatically, with a description that links back to the study page. Nothing uploads until a study is published. Use the research mailbox (research@mail.theeconomicnode.com) and the project's name, never a personal name, for both accounts.
+
+**Hugging Face (5 minutes)**
+
+1. Go to https://huggingface.co/join and sign up with the research mailbox. Any username is fine; it stays in the background.
+2. Click your avatar → **New Organization**. Name: `TheEconomicNode` (or the closest one available), full name "The Economic Node", type **Non-profit / independent**, free plan. Datasets appear under this name.
+3. Avatar → **Settings → Access Tokens → Create new token**. Type **Write**, name `github-datasets`. Click **Create** and copy the token.
+4. GitHub: **Settings → Environments → distribution → Add environment secret**. Name `HF_TOKEN`, value the token. Save.
+
+**Kaggle (5 minutes)**
+
+1. Go to https://www.kaggle.com and register with the research mailbox. Username: `theeconomicnode` (it appears in every dataset link); display name "The Economic Node". If Kaggle asks you to verify a phone number before publishing, that is needed once.
+2. Click your avatar → **Settings → API → Generate New Token**, and copy the token it shows.
+3. GitHub: **Settings → Environments → distribution → Add environment secret**. Name `KAGGLE_API_TOKEN`, value the token. Save.
+
+**Switch it on (2 minutes)**
+
+GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**, three times:
+
+| Name | Value |
+|---|---|
+| `HF_NAMESPACE` | the Hugging Face organization name from step 2 (for example `TheEconomicNode`) |
+| `KAGGLE_USERNAME` | your Kaggle username (for example `theeconomicnode`) |
+| `DATASETS_ENABLED` | `true` |
+
+That's all. Optional check: **Actions → Distribution: dataset mirrors → Run workflow** (dry run on) lists what would be uploaded. You can do one platform only: the other is skipped while its token is missing.
 
 ## What happens afterwards
 

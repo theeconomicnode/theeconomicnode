@@ -1,0 +1,65 @@
+name: "Distribution: dataset mirrors (Kaggle, Hugging Face)"
+# Mirrors each published study's CC0 datasets, with a dataset card that links back to the study page
+# (tools/distribute/datasets.py; founder decision, December 10, 2026). Off until DATASETS_ENABLED is "true" and the
+# platform keys are set (distribution/SETUP.md section 15). Uploads only what changed; records on distribution-log.
+on:
+  push:
+    branches: [main]
+    paths: ['studies.json', 'studies/**/data/**', 'studies/**/study.json']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: list what would be uploaded, upload nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write        # the sent record on the distribution-log branch
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.ref == 'refs/heads/main' && (vars.DATASETS_ENABLED == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet huggingface_hub kaggle
+      - name: Load sent records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Mirror new or changed datasets
+        env:
+          DATASETS_ENABLED: ${{ vars.DATASETS_ENABLED }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_NAMESPACE: ${{ vars.HF_NAMESPACE }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/datasets.py --state state --dry-run
+          else
+            python3 tools/distribute/datasets.py --state state
+          fi
+      - name: Save the sent record
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Dataset mirrors: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi
