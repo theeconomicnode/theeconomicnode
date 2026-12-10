@@ -1,0 +1,21 @@
+name: "Monitor: every link"
+# Weekly link audit of the live site (added December 10, 2026): every internal and external link on every sitemap
+# page, the feeds, the podcast feed and its audio, the data endpoints, llms.txt, hreflang and the HTTPS certificate
+# (tools/monitor/link_audit.py). Read-only, no secrets. The report is on the run's summary page; a failure fails the
+# run, and GitHub emails the repository owner.
+on:
+  schedule:
+    - cron: '43 8 * * 1'     # Mondays 08:43 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Every link, feed, endpoint, hreflang and the certificate
+        run: python3 tools/monitor/link_audit.py --out "$RUNNER_TEMP/links.md"
