@@ -4,7 +4,7 @@ name: Trust checks
 # (a figure that stops rebuilding, or a proof that stops verifying, is caught even when nothing changed) and on demand.
 on:
   pull_request:
-    paths: ['studies/**', 'protocol-ledger/**', 'tools/rebuild_check.py', 'tools/ledger_check.py', 'tools/zenodo_meta.py', 'tools/release_check.py', 'tools/test_trust.py', 'tools/freshness/**', 'studies.json', 'site.json', '.github/workflows/trust-checks.yml']
+    paths: ['studies/**', 'protocol-ledger/**', 'tools/rebuild_check.py', 'tools/ledger_check.py', 'tools/zenodo_meta.py', 'tools/release_check.py', 'tools/test_trust.py', 'tools/repec.py', 'tools/test_repec.py', 'tools/freshness/**', 'studies.json', 'site.json', '.github/workflows/trust-checks.yml']
   push:
     branches: [main]
   schedule:
@@ -27,6 +27,8 @@ jobs:
         run: python3 -m unittest tools/test_trust.py -v
       - name: Test the freshness check on synthetic data (no network)
         run: python3 -m unittest tools/freshness/test_freshness.py -v
+      - name: Test the RePEc archive builder (no network)
+        run: python3 -m unittest tools/test_repec.py -v
       - name: Rebuild every study's outputs from its data and code, and compare byte for byte
         run: python3 tools/rebuild_check.py --install
       - name: Check each study's Zenodo metadata matches its study.json
