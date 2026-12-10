@@ -4,144 +4,87 @@
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
- "brief_sha256": "01442e82ec2dc1ac39fdc711e8aaaba6daa9e9ee1aa294d856bc5a7e4441faa9",
+ "brief_sha256": "835b48aa96663e22ae77a4e0dc4b72b4bca538d0b33eb434cea1ae85bec5a0a8",
  "source_sent": true,
- "cost_usd": 0.0625,
- "verdict": "Revise before publishing. The reported percentages and chart trends match the study, but the thread overstates what is known about the timestamping procedure, omits qualifications that affect the rounding comparison, and leaves X without a study link.",
+ "cost_usd": 0.0799,
+ "verdict": "Revise before publication. The headline figures match the study, but the threads need to distinguish measured rounding from the currency people had in mind, disclose what the second scan had already seen, and confirm that the complete study will be live at the scheduled time.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X parts 1 and 4",
-   "problem": "“Is bitcoin becoming the money people count in?” asks about a change in monetary use, while “when small amounts move” leaves the measured unit implicit. Part 4 rules out an inference about prices but not about which currency people had in mind or whether Bitcoin is moving through a monetary stage.",
-   "fix": "Open with “The blockchain offers little sign that small amounts are increasingly round in bitcoin.” Add to part 4: “Rounding doesn't identify prices, the currency anyone thinks in, or a monetary stage.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1 and 4",
+   "problem": "The opening asks whether bitcoin is becoming “the money people count in,” but part 4 only rules out conclusions about pricing. The study also cannot identify which currency people had in mind or establish a monetary stage.",
+   "fix": "Add to part 4: “Rounding shows how amounts were written, not what people intended.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“Outputs under $100 in simple transactions” leaves out the 1,000-sat eligibility floor and does not define “simple.” The floor matters when comparing exact-multiple tests, and the transaction shape is not a payment classification.",
-   "fix": "Specify “transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase)” in “simple transactions (one or two outputs, not a consolidation).”"
+   "where": "Bluesky, Nostr and X, parts 2–3; Bluesky and Nostr, part 2 image alt",
+   "problem": "“Outputs under $100 in simple transactions” does not say that the study counts only eligible outputs of at least 1,000 sats or that the $100 cutoff is evaluated at the daily close. The floor matters here because it is also the finer rounding step. “Change is included” omits that the study cannot separate it.",
+   "fix": "Specify “transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase)” and “outputs in simple transactions (one or two outputs, not a consolidation), by dollar size at the daily close.” Use “Outputs, not payments: change outputs are included and cannot be separated.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X parts 2–3",
-   "problem": "“3.9% were round in dollars (net of chance)” gives the correct estimate, but the thread explains only the mechanical limitation of the sat test. The dollar estimate uses the daily close, which misses some dollar-round amounts on volatile days; the calm-day check matters to interpreting the lead.",
-   "fix": "Use “estimated share” for the dollar result and add: “Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“3.9% were round in dollars (net of chance)” reads like a share of individually identified outputs. It is a net estimate, unlike the raw shares of exact sat multiples. “Dollars lead at one level of rounding” would be clearer as a comparison of those measures; an output can count in both units.",
+   "fix": "Use “the estimated share that are round in dollars (net of chance)” for the 3.9%. Clarify: “The dollar figure is net of a chance background while the bitcoin figure is raw” and “An output can count in both units.”"
   },
   {
    "id": "F4",
-   "severity": "note",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“Count 1,000-sat amounts too” uses shorthand found on the page, but it can be read as adding a separate category. The 5.6% is the share at the finer threshold, which already includes multiples of 10,000 sats.",
-   "fix": "Use “multiples of 1,000 sats” for the 5.6%."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "After presenting both sat thresholds, “the bitcoin test is a fixed sat step, which grew stricter” does not specify that the 10,000-sat grid can exclude small eligible outputs outright, whereas the 1,000-sat grid cannot. The caveat also gives only one direction of measurement bias: daily closes can miss dollar rounding on volatile days.",
+   "fix": "Specify: “The bitcoin test is a fixed step of 10,000 sats.” Add “The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats” after explaining the exclusion. Keep “The fixed-step effect remains untested” and add “Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X parts 1–3",
-   "problem": "“Are they round in dollars, or round in bitcoin?” can read as a choice between mutually exclusive categories. An output can count in both, and the study has not established whether its chance correction accounts for that overlap.",
-   "fix": "Add: “An output can count in both units. … We have no evidence on whether the chance correction offsets this.”"
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 2 image alt",
+   "problem": "The alt text accurately gives the range, units and headline trend, but omits the published chart’s warnings about early gambling and spam activity, possible inflation of the bitcoin series in 2023, and the scale that stretches small values. Those details affect how readers interpret the lines.",
+   "fix": "Retain “Source: The Economic Node, main run of December 10, 2026.” Add “The bitcoin side in 2023 may be inflated by inscription outputs,” “We can't separate them in this data,” and “The early years include dice-gambling and spam activity. The scale stretches small numbers so all three lines stay visible.”"
   },
   {
    "id": "F6",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 3",
-   "problem": "“Change is included” omits that change cannot be separated and could shift either share. “Lightning and custodial payments aren't visible one by one” omits where they aren't visible: on the chain.",
-   "fix": "Use “Outputs, not payments: change outputs are included and cannot be separated” and “Lightning and custodial payments are not visible one by one on the chain.”"
+   "where": "Bluesky, Nostr and X, part 5",
+   "problem": "“We wrote our predictions down and timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once” is supported, but omits that the first scan’s exploratory results were already known and that the second scan reread the same chain. This was not an independent sample. The timestamps establish when the documents existed, not when the results were viewed.",
+   "fix": "Add “The first scan suggested the predictions, the second tested them” and “The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample.” If explaining the timestamp, use “The timestamps prove when the protocol documents existed. They can't prove when results were first looked at; our run log records that.”"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 image alt and chart caption",
-   "problem": "The alt text gives the approved percentages, units and 2014–2026 chart range, including the partial final year. But “Source: The Economic Node, own full node” credits only the output data, not the daily USD price used for the dollar series. No separate trend caption is supplied; the accompanying post text gives only the 2025 comparison.",
-   "fix": "Credit “Data from our own full node” and “Bitview daily USD close.” Use “Most of the long-run change comes from round-bitcoin amounts fading” as the caption."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, parts 1–5",
+   "problem": "The threads open with a question rather than an observation, and the testing evidence comes after the caveats. On X, the 2025 snapshot also gives no time comparison to support the opening question about what bitcoin is “becoming.”",
+   "fix": "Open with “Round bitcoin amounts have faded among small outputs.” On X, add “Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.” Move the testing note into the evidence section; leave the study link last on Bluesky and Nostr."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X part 5",
-   "problem": "“Timestamped them on Bitcoin before the second scan's outputs were opened” asserts an anchoring method and a specific point when scan outputs were accessed. The metadata gives UTC timestamps, and the page says predictions were fixed before results were examined. Neither establishes the extra procedural details.",
-   "fix": "Use “Tested against predictions fixed before the results were examined.”"
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X, complete threads",
+   "problem": "All five parts repeat verbatim across the three platforms, apart from X’s required omission of the link and image.",
+   "fix": "Build the versions around distinct source passages: “Round bitcoin amounts have faded among small outputs” for the Bluesky chart, “The two tests are built differently, and the biases run in both directions” for Nostr, and “Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26” for X."
   },
   {
    "id": "F9",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 5",
-   "problem": "“The second scan … then ran the tests once” omits that the test scan reread the same blockchain as the earlier scan that suggested the predictions. Fixing predictions in advance did not make the second scan an independent sample.",
-   "fix": "Add: “The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample.”"
-  },
-  {
-   "id": "F10",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X parts 1 and 3–5",
-   "problem": "The thread opens with a question rather than the observation, and “then ran the tests once” puts methodological evidence after the interpretive caveats. That breaks the house order.",
-   "fix": "Open with “The blockchain offers little sign that small amounts are increasingly round in bitcoin.” Put “Tested against predictions fixed before the results were examined” with the figures, before the interpretation and caveats. End with the study link."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "rule": 9,
-   "where": "X part 5",
-   "problem": "The thread ends at “then ran the tests once” without linking to the original study.",
-   "fix": "Add https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
-  },
-  {
-   "id": "F12",
-   "severity": "note",
-   "rule": 9,
-   "where": "Bluesky and Nostr part 5",
-   "problem": "The URL goes to the right study, but “The study, data and code” promises access to artifacts that the supplied page text and metadata do not establish are available at that link.",
-   "fix": "Use “Does anyone price in bitcoin?” with the existing study URL."
-  },
-  {
-   "id": "F13",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X threads",
-   "problem": "The threads repeat “Is bitcoin becoming the money people count in?” and the same sequence of findings and caveats verbatim. The chart and link omissions on X do not create a distinct informational angle.",
-   "fix": "Use a different published observation to lead one version, such as “The share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
-  },
-  {
-   "id": "F14",
-   "severity": "minor",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X visible thread text",
-   "problem": "The visible text gives a useful 2025 snapshot, but “Dollars lead at one level of rounding, bitcoin at a finer one” leaves out the study's main explanation of how the gap changed. The trend is described only in the Bluesky and Nostr alt text and is absent from X.",
-   "fix": "Add “Most of the long-run change comes from round-bitcoin amounts fading.”"
-  },
-  {
-   "id": "F15",
-   "severity": "note",
-   "rule": 0,
-   "where": "Claim table",
-   "problem": "“When people send small amounts of bitcoin…” is listed twice with identical wording from the finding sentence and chart caption. Meanwhile, the procedural claim in part 5 and the quantitative chart alt text have no dedicated support rows.",
-   "fix": "Keep one row for the repeated finding. Cite `key_chart.alt` for the plotted trends and “Tested against predictions fixed before the results were examined” for the revised procedure wording."
-  },
-  {
-   "id": "F16",
-   "severity": "major",
    "rule": 10,
-   "where": "Bluesky, Nostr and X parts 1–5",
-   "problem": "Flag for human approval: “the money people count in,” “Dollars lead,” and “timestamped them on Bitcoin” together can make a threshold-dependent description of one ledger sound like a stronger test of monetary behavior.",
-   "fix": "Use the published limits: “These numbers describe how amounts are written, not what anything is priced in” and “It tests predictions fixed in advance, using splits the earlier scan didn't have.”"
+   "where": "Scheduled release; Bluesky and Nostr, part 5 study link",
+   "problem": "The post is scheduled for 14:45 UTC, but the linked page dates the calm-day check to 14:51 UTC. The main tests ran earlier, so this does not contradict the quoted 2025 figures. It does warrant human confirmation that the complete version being promoted is live at release.",
+   "fix": "Confirm that Study Version 1.0 is live after the “calm-day check at 14:51 UTC” before releasing the threads."
   }
  ],
  "could_not_verify": [
-  "Whether the protocol timestamps were anchored on Bitcoin, or exactly when the second scan's outputs were first accessed.",
-  "Whether readers can obtain the study data and code from the linked page.",
-  "Whether the actual Bluesky and Nostr chart artwork displays the source, percentage units, date range and a meaningful caption; only the alt text was supplied."
+  "Whether the attached Bluesky and Nostr chart artwork retains the source, units, date range and caption; only the alt text was supplied.",
+  "Whether the complete study page and its research materials would be live at 14:45 UTC; the source gives a publication date but no publication time."
  ],
  "responses": {}
 }
