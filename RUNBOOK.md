@@ -122,7 +122,18 @@ Work the founder deferred until the archive is big enough is raised automaticall
 
 | `podcast-outreach` (founder decision, December 10, 2026) | 8 published studies or research notes, then a new issue every 182 days | Prepare one podcast outreach campaign for the founder to approve (see "Podcast outreach" below). |
 
+| `timely-commentary` (founder decision, December 10, 2026) | 8 published studies or research notes | Switch on the weekly timely-commentary watch (see "Timely research commentary" below). |
+
 Add a milestone to `MILESTONES` in that file, with its decision date, when the founder defers something to a count. A milestone with `repeat_days` is raised again that many days after its last issue was opened.
+
+## Timely research commentary
+
+Dormant until 8 studies or research notes are published (founder decision, December 10, 2026). Then a weekly agent run looks for events or widely shared claims that make our published findings relevant (fee spikes, policy changes, stablecoin moves, claims about bitcoin's use as money), checks the research catalogue for findings that genuinely bear on them, and drafts a short commentary that links the study.
+
+- **Not a news feed.** Most weeks there is nothing to write. A commentary exists only when a published finding says something specific about the event or claim.
+- **Says only what the research says.** It quotes published findings, keeps each one's "what this does not show" line, states plainly what our data cannot say about the event, and makes no new empirical claim and no price talk. It addresses the claim, never the person or company behind it.
+- **It is a publication.** Each commentary goes to the founder as an HTML preview and is merged only after the founder says "approve", and it uses a free weekly publication slot (four a week at most).
+- **Site placement** is decided before the first one: the three publication types are fixed today, so the agent proposes how commentaries appear, for the founder to decide.
 
 ## Podcast outreach
 

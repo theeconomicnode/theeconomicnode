@@ -82,15 +82,17 @@ def page_text(study_dir):
     return ' '.join(t for _, t in narration.extract(open(page, encoding='utf-8').read()))
 
 
-EDITORIAL = ('finding_sentence', 'surprise', 'counterargument', 'next_questions')
+EDITORIAL = ('finding_sentence', 'does_not_show', 'surprise', 'counterargument', 'next_questions')
 
 
 def editorial(st, text):
     """The optional editorial fields of study.json (tools/STUDY-PACKAGE.md), each a sentence that is on the published
     page word for word, so a post built from them says only what the page says. Returns them, refusing any that is not."""
     out = {'finding_sentence': st.get('finding_sentence'), 'counterargument': st.get('counterargument'),
+           'does_not_show': st.get('does_not_show'),
            'surprise': st.get('surprise') or None, 'next_questions': list(st.get('next_questions') or [])}
-    sentences = [out['finding_sentence'], out['counterargument'], (out['surprise'] or {}).get('text')] + out['next_questions']
+    sentences = ([out['finding_sentence'], out['does_not_show'], out['counterargument'], (out['surprise'] or {}).get('text')]
+                 + out['next_questions'])
     if text:
         for x in filter(None, sentences):
             if x not in text:
@@ -103,6 +105,18 @@ def finding(st, ed):
     return ed['finding_sentence'] or st['short_answer']
 
 
+def caveat(st, ed=None):
+    """The one-line "what this does not show" that travels with every piece of the package: study.json does_not_show
+    (a published sentence), else the first limitation."""
+    return (ed or {}).get('does_not_show') or st.get('does_not_show') or st['limitations'][0]
+
+
+def caveat_claim(st, ed=None):
+    c = caveat(st, ed)
+    src = 'does_not_show (on the page)' if c != st['limitations'][0] else 'limitations[0]'
+    return ('limitation', c, f'study.json {src}: \'{c}\'')
+
+
 def thread_parts(st, entry, url, ed, chart, with_link=True):
     """The launch thread, in the house order (PLAYBOOK.md section 7a): observation, evidence, interpretation, caveat,
     source. Each part is a published sentence or a study.json field, labelled; parts that would run over a platform's
@@ -113,7 +127,7 @@ def thread_parts(st, entry, url, ed, chart, with_link=True):
         parts.append(chart['caption'])
     parts.append(f'The question: {st["question"]}\n\nResult: {res}. What we counted: {st["unit"]}. '
                  f'Population: {st["population"]}. Period: {st["period"]}.')
-    parts.append(f'What this evidence cannot tell us: {st["limitations"][0]}')
+    parts.append(f'What this evidence cannot tell us: {caveat(st, ed)}')
     if ed['counterargument']:
         parts.append(f'The strongest alternative explanation: {ed["counterargument"]}')
     if with_link:
@@ -138,14 +152,14 @@ def followups(st, entry, url, ed):
     """The later angles of the five editorial formats (the finding is the launch thread): [(angle, hook, parts, chart,
     claims)]. Each is a two-part post that stands on its own: observation and evidence, then the caveat and the link.
     An angle is left out when the study has no published sentence for it."""
-    lim = st['limitations'][0]
-    caveat = f'What this evidence cannot tell us: {lim}\n\n{url}'
-    c_lim = ('limitation', lim, f'study.json limitations[0]: \'{lim}\'')
+    lim = caveat(st, ed)
+    cav = f'What this evidence cannot tell us: {lim}\n\n{url}'
+    c_lim = caveat_claim(st, ed)
     out = []
     sp = ed['surprise']
     if sp and sp.get('text'):
         chart = next((c for c in st.get('charts', []) if c.get('file') == sp.get('chart')), None)
-        out.append(('surprise', 'finding', [sp['text'], caveat], chart,
+        out.append(('surprise', 'finding', [sp['text'], cav], chart,
                     [('surprise', sp['text'], f'study.json surprise.text (on the page): \'{sp["text"]}\''), c_lim]))
     pr = st.get('protocol') or {}
     m = f'How we tested it: we counted {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.'
@@ -154,7 +168,7 @@ def followups(st, entry, url, ed):
         when = str(pr['timestamped_utc'])[:10]
         m += f' The test was written down and timestamped on Bitcoin on {when}, before the confirming data was examined.'
         cl.append(('protocol', f'timestamped {when}', f'study.json protocol.timestamped_utc: \'{pr["timestamped_utc"]}\''))
-    out.append(('method', 'method', [m, caveat], None, cl))
+    out.append(('method', 'method', [m, cav], None, cl))
     second = (f'The strongest alternative explanation: {ed["counterargument"]}\n\n{url}' if ed['counterargument']
               else f'What it does show: {st["short_answer"]}\n\n{url}')
     out.append(('limits', 'method', [f'What this study does not establish: {lim}', second], None,
@@ -207,18 +221,20 @@ def claims(st, entry, ed=None, chart=None):
             ('result', st['finding_type'], f'study.json finding_type: \'{st["finding_type"]}\''),
             ('measure', f'{st["unit"]}; {st["population"]}; {st["period"]}',
              f'study.json unit/population/period: \'{st["unit"]}\' / \'{st["population"]}\' / \'{st["period"]}\''),
-            ('limitation', st['limitations'][0], f'study.json limitations[0]: \'{st["limitations"][0]}\'')]
+            caveat_claim(st, ed)]
 
 
-def article(st, entry, url):
+def article(st, entry, url, ed=None):
     lims = '\n'.join(f'- {x}' for x in st['limitations'])
     body = (f'**Question.** {st["question"]}\n\n**Short answer.** {st["short_answer"]}\n\n'
+            f'**What this does not show.** {caveat(st, ed)}\n\n'
             f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (version {st["version"]}, {st["date"]}).\n\n'
             f'**What we counted.** {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.\n\n'
             f'**What this evidence cannot tell us.**\n\n{lims}\n\n'
             f'The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our '
             f'responses: {url}\n\nText and charts: CC BY 4.0. Not financial advice.')
-    return {'title': entry['title'], 'summary': entry.get('summary') or st['short_answer'], 'body': body}
+    summary = entry.get('summary') or st['short_answer']
+    return {'title': entry['title'], 'summary': f'{summary} What it does not show: {caveat(st, ed)}', 'body': body}
 
 
 def write(qdir, pid, lines):
@@ -272,7 +288,7 @@ def main(argv):
     xparts = split_long(thread_parts(st, entry, url, ed, kc, with_link=False), 'x')
     if len(parts) > 6:
         sys.exit(f'launch thread has {len(parts)} parts; the playbook allows 6. Shorten the published sentences.')
-    art = article(st, entry, url)
+    art = article(st, entry, url, ed)
     pid = f'{day}-{slug}-thread'
     L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Approved by the study\'s publication merge.',
          f'id = "{pid}"', 'kind = "study"', f'scheduled = {at(0, 14, 45)}',
