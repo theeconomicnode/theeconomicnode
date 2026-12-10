@@ -119,7 +119,7 @@ def examples(base_rel_url, stems):
     """Copy-paste snippets for the first file of a study's data."""
     s = stems[0]
     csv_url, pq_url = f'{base_rel_url}/{s}.csv', f'{base_rel_url}/{s}.parquet'
-    return {
+    return {**spreadsheet_examples(csv_url),
         'python': f'import pandas as pd\ndf = pd.read_csv("{csv_url}")\nprint(df.head())',
         'r': f'df <- read.csv("{csv_url}")\nhead(df)',
         'duckdb_sql': f"INSTALL httpfs; LOAD httpfs;\nSELECT * FROM read_csv_auto('{csv_url}') LIMIT 10;\n"
@@ -182,7 +182,10 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
            f'Cite: {citation}', '', 'Machine-readable description (Frictionless Data): datapackage.json in this folder.', ''] + \
           (nb_lines(root, entry['slug'])) + words + \
           ['## Examples', '', '### Python', '', '```python', ex['python'], '```', '', '### R', '', '```r', ex['r'], '```', '',
-           '### DuckDB SQL', '', '```sql', ex['duckdb_sql'], '```', '']
+           '### DuckDB SQL', '', '```sql', ex['duckdb_sql'], '```', '',
+           '### Google Sheets', '', 'Paste into cell A1 (large files can exceed Sheets\' import limits; use Python, R or DuckDB for those):', '',
+           '```', ex['google_sheets'], '```', '', '### Excel (Power Query)', '', 'Data → Get Data → From Other Sources → Blank Query → Advanced Editor:', '',
+           '```', ex['excel_power_query'], '```', '']
     open(os.path.join(out, 'README.md'), 'w', encoding='utf-8').write('\n'.join(doc))
     return parquet, ex
 
@@ -232,3 +235,214 @@ def charts_index(root, site, reg, embed_charts, chart_stem):
             'reused under CC BY 4.0, with its image, an SVG with the credit drawn in, an HTML embed snippet, its data and the '
             'study it comes from. Keep the credit and the link; the study page carries the limitations.',
             'license': CCBY, 'charts': items}
+
+
+# ---------- finding card, facts file, badge (founder decision, December 10, 2026, later batch) ----------
+
+def _wrap(text, width):
+    words, lines, cur = str(text or '').split(), [], ''
+    for w in words:
+        if len(cur) + len(w) + 1 > width and cur:
+            lines.append(cur); cur = w
+        else:
+            cur = f'{cur} {w}'.strip()
+    return lines + ([cur] if cur else [])
+
+
+def finding_card(root, site, entry, dest):
+    """A static, versioned SVG card of the study's data discovery (number, sentence, caveat, link, credit), with an HTML
+    snippet beside it: embed/finding-v<version>.svg and embed/finding-v<version>-embed.txt. A new version of the study
+    gets a new file; a published card never changes (no self-updating charts). Returns (svg url, snippet url) or None."""
+    import html as H
+    sj = _sj(root, entry['slug'])
+    disc = sj.get('discovery') or {}
+    if not disc.get('number') or not disc.get('sentence'):
+        return None
+    e = H.escape
+    url = f'{site["base_url"]}/research/{entry["slug"]}/'
+    version = str(sj.get('version') or entry.get('version') or '1.0')
+    caveat = sj.get('does_not_show') or (sj.get('limitations') or [''])[0]
+    credit = f'Source: The Economic Node, "{entry["title"]}" (version {version}, {sj.get("date") or entry.get("date")}). CC BY 4.0'
+    sent, cav = _wrap(disc['sentence'], 58), _wrap('What this does not show: ' + caveat, 80)
+    W, y = 1200, 150
+    parts = [f'<text x="56" y="70" font-family="Inter,Arial,sans-serif" font-size="20" letter-spacing="2" fill="#5b5b5b">THE ECONOMIC NODE · DATA DISCOVERY</text>',
+             f'<text x="56" y="{y}" font-family="Source Serif 4,Georgia,serif" font-size="72" font-weight="600" fill="#191919">{e(disc["number"])}</text>']
+    y += 70
+    for l in sent:
+        parts.append(f'<text x="56" y="{y}" font-family="Source Serif 4,Georgia,serif" font-size="34" fill="#191919">{e(l)}</text>'); y += 46
+    y += 18
+    for l in cav:
+        parts.append(f'<text x="56" y="{y}" font-family="Inter,Arial,sans-serif" font-size="22" fill="#5b5b5b">{e(l)}</text>'); y += 30
+    y += 34
+    parts.append(f'<rect y="{y - 30}" width="{W}" height="3" fill="#f7931a"/>')
+    parts.append(f'<text x="56" y="{y + 10}" font-family="Inter,Arial,sans-serif" font-size="20" fill="#191919">{e(credit)}</text>')
+    parts.append(f'<text x="56" y="{y + 42}" font-family="Inter,Arial,sans-serif" font-size="20" fill="#1f5fae">{e(url.replace("https://", ""))} · methods, data and limitations</text>')
+    H_ = y + 72
+    alt = f'{disc["number"]}. {disc["sentence"]} What this does not show: {caveat} {credit}.'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H_}" viewBox="0 0 {W} {H_}" role="img" aria-label="{e(alt)}">'
+           f'<title>{e(disc["sentence"])}</title><desc>{e(alt)} {url}</desc><rect width="100%" height="100%" fill="#ffffff"/>'
+           + ''.join(parts) + '</svg>\n')
+    os.makedirs(os.path.join(dest, 'embed'), exist_ok=True)
+    name = f'finding-v{version}'
+    open(os.path.join(dest, 'embed', name + '.svg'), 'w', encoding='utf-8').write(svg)
+    img = f'{url}embed/{name}.svg'
+    snippet = (f'<figure style="margin:0;max-width:{W}px"><a href="{url}"><img src="{img}" alt="{e(alt)}" width="{W}" height="{H_}" '
+               f'style="max-width:100%;height:auto" loading="lazy"></a><figcaption>Source: <a href="{url}">The Economic Node, '
+               f'&quot;{e(entry["title"])}&quot;</a> (version {e(version)}), <a href="{CCBY}">CC BY 4.0</a>.</figcaption></figure>')
+    open(os.path.join(dest, 'embed', name + '-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
+    return img, f'{url}embed/{name}-embed.txt'
+
+
+def facts(root, site, entry, record):
+    """The study's facts file, /data/<slug>/facts.json: what an assistant, a journalist or a fact-checker needs to state the
+    finding correctly, every value word for word from the published study."""
+    sj = _sj(root, entry['slug'])
+    disc = sj.get('discovery') or {}
+    f = {'title': entry['title'], 'type': record.get('genre'), 'version': record.get('version'), 'published': record.get('datePublished'),
+         'question': sj.get('question'), 'finding': sj.get('finding_sentence') or sj.get('short_answer'),
+         'shortAnswer': sj.get('short_answer'), 'keyNumber': ({'number': disc.get('number'), 'sentence': disc.get('sentence')} if disc else None),
+         'population': sj.get('population'), 'period': sj.get('period'), 'measurement': sj.get('unit'),
+         'claimType': sj.get('claim_type'), 'outcome': sj.get('outcome') or sj.get('finding_type'),
+         'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0], 'limitations': sj.get('limitations'),
+         'source': record.get('url'), 'citation': record.get('citation'), 'doi': sj.get('doi'), 'data': record.get('dataApi'),
+         'license': CCBY, 'note': 'Every value is quoted from the published study. State the finding with its population, period '
+         'and "does not show" line; the study page is authoritative.'}
+    return {k: v for k, v in f.items() if v not in (None, '', [], {})}
+
+
+BADGE_PATH = '/badge/data-the-economic-node.svg'
+
+
+def badge_svg():
+    """A static 'data | The Economic Node' badge in the usual GitHub README style (one file for every study)."""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="168" height="20" role="img" aria-label="data: The Economic Node">'
+            '<title>data: The Economic Node</title><linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
+            '<stop offset="1" stop-opacity=".1"/></linearGradient><clipPath id="r"><rect width="168" height="20" rx="3" fill="#fff"/></clipPath>'
+            '<g clip-path="url(#r)"><rect width="37" height="20" fill="#555"/><rect x="37" width="131" height="20" fill="#f7931a"/>'
+            '<rect width="168" height="20" fill="url(#s)"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" '
+            'font-size="11"><text x="18.5" y="14">data</text><text x="101.5" y="14">The Economic Node</text></g></svg>\n')
+
+
+def badge_markdown(site, entry, version=None):
+    url = f'{site["base_url"]}/research/{entry["slug"]}/'
+    img = site['base_url'] + (version_badge_path(entry, version) if version else BADGE_PATH)
+    return (f'[![Data: The Economic Node]({img})]({url})',
+            f'<a href="{url}"><img src="{img}" alt="Data: The Economic Node" height="20"></a>')
+
+
+def version_badge_svg(version):
+    """'data | The Economic Node vX' badge for one dataset version (static; a new version gets a new file)."""
+    right = f'The Economic Node v{version}'
+    rw = int(len(right) * 6.6) + 12
+    w = 37 + rw
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" role="img" aria-label="data: {right}">'
+            f'<title>data: {right}</title><linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
+            f'<stop offset="1" stop-opacity=".1"/></linearGradient><clipPath id="r"><rect width="{w}" height="20" rx="3" fill="#fff"/></clipPath>'
+            f'<g clip-path="url(#r)"><rect width="37" height="20" fill="#555"/><rect x="37" width="{rw}" height="20" fill="#f7931a"/>'
+            f'<rect width="{w}" height="20" fill="url(#s)"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" '
+            f'font-size="11"><text x="18.5" y="14">data</text><text x="{37 + rw / 2}" y="14">{right}</text></g></svg>\n')
+
+
+def version_badge_path(entry, version):
+    return f'/badge/{entry["slug"]}-v{version}.svg'
+
+
+def text_citations(site, entry, sj):
+    """APA 7 (publisher omitted because it is the author, per APA 7) and Chicago (author-date) text citations, from the register's fields."""
+    url = f'{site["base_url"]}/research/{entry["slug"]}/'
+    year = (sj.get('date') or entry.get('date') or '')[:4]
+    version = str(sj.get('version') or entry.get('version') or '1.0')
+    doi = sj.get('doi') or entry.get('doi')
+    link = f'https://doi.org/{doi}' if doi else url
+    kind = _kind(entry)
+    apa = f'The Economic Node. ({year}). {entry["title"]} (Version {version}) [{kind}]. {link}'
+    t = entry['title'] if entry['title'][-1:] in '?!.' else entry['title'] + '.'
+    chicago = f'The Economic Node. {year}. "{t}" {kind}, version {version}. The Economic Node. {link}.'
+    return {'APA': apa, 'Chicago': chicago}
+
+
+def spreadsheet_examples(csv_url):
+    return {
+        'google_sheets': f'=IMPORTDATA("{csv_url}")',
+        'excel_power_query': ('let\n    Source = Csv.Document(Web.Contents("' + csv_url + '"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n'
+                              '    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])\nin\n    Promoted'),
+    }
+
+
+def download_zip(root, site, entry, sj, out_dir, rel, citation, files):
+    """<slug>-v<version>.zip in the data API folder: the CSV files plus README.md, datapackage.json, CITATION.cff and
+    LICENSE.txt, so a downloaded copy always says where it came from. Returns its URL."""
+    import zipfile
+    version = str(sj.get('version') or entry.get('version') or '1.0')
+    url = f'{site["base_url"]}/research/{entry["slug"]}/'
+    name = f'{entry["slug"]}-v{version}.zip'
+    readme = os.path.join(out_dir, 'README.md')
+    with zipfile.ZipFile(os.path.join(out_dir, name), 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            z.write(os.path.join(root, 'studies', entry['slug'], 'data', f), f)
+        if os.path.isfile(readme):
+            z.write(readme, 'README.md')
+        if os.path.isfile(os.path.join(out_dir, 'datapackage.json')):
+            z.write(os.path.join(out_dir, 'datapackage.json'), 'datapackage.json')
+        cff = os.path.join(root, 'studies', entry['slug'], 'CITATION.cff')
+        if os.path.isfile(cff):
+            z.write(cff, 'CITATION.cff')
+        z.writestr('LICENSE.txt', f'The data files in this archive are released under CC0 1.0 ({CC0}).\n'
+                   f'Source study: {url}\nVersion: {version}\nMethodology: {url}#methods\nCite: {citation}\n')
+    return f'{site["base_url"]}/{rel}/{name}'
+
+
+def data_feed(root, site, reg):
+    """The dataset change feed: new dataset releases, revisions (new versions), methodology changes and corrections.
+    study.json may carry "changelog": [{date, type: methodology|revision|correction, text}]. Returns (atom, json)."""
+    import html as H
+    b = site['base_url']
+    items = []
+    for s in reg['studies']:
+        if not s.get('published'):
+            continue
+        d = os.path.join(root, 'studies', s['slug'], 'data')
+        if not (os.path.isdir(d) and any(f.endswith('.csv') for f in os.listdir(d))):
+            continue
+        sj = _sj(root, s['slug'])
+        url = f'{b}/research/{s["slug"]}/'
+        version = str(sj.get('version') or s.get('version') or '1.0')
+        major = 'v' + (version.split('.')[0] or '1')
+        revision = version.split('.')[0] not in ('', '1') or bool(sj.get('supersedes'))
+        items.append({'id': f'{b}/data/{s["slug"]}/{major}/#release-{version}', 'type': 'revision' if revision else 'release',
+                      'title': f'{"Revised dataset" if revision else "New dataset"}: {s["title"]} (version {version})',
+                      'date': sj.get('updated') or sj.get('date') or s['date'], 'url': f'{b}/data/{s["slug"]}/{major}/index.json', 'study': url,
+                      'text': (sj.get('finding_sentence') or sj.get('short_answer') or '') +
+                              (f' What this does not show: {sj["does_not_show"]}' if sj.get('does_not_show') else '')})
+        for i, c in enumerate(sj.get('changelog') or []):
+            if c.get('date') and c.get('text'):
+                items.append({'id': f'{url}#change-{i}', 'type': c.get('type') or 'revision', 'title': f'{(c.get("type") or "change").capitalize()}: {s["title"]}',
+                              'date': c['date'], 'url': url, 'study': url, 'text': c['text']})
+    for i, c in enumerate(reg.get('corrections', [])):
+        if c.get('date') and c.get('text'):
+            items.append({'id': f'{b}/research/#correction-{i}', 'type': 'correction', 'title': f'Correction: {c["text"][:80]}',
+                          'date': c['date'], 'url': f'{b}/research/', 'study': f'{b}/research/', 'text': c['text']})
+    items.sort(key=lambda x: x['date'], reverse=True)
+    updated = (items[0]['date'] if items else '2026-12-10') + 'T00:00:00Z'
+    e = H.escape
+    atom = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">',
+            f'<title>{e(site["name"])}: dataset changes</title>', f'<id>{b}/data/feed.xml</id>', f'<updated>{updated}</updated>',
+            f'<link rel="self" href="{b}/data/feed.xml"/>', f'<link href="{b}/data/index.json"/>', f'<author><name>{e(site["name"])}</name></author>',
+            '<subtitle>New dataset releases, revisions, methodology changes and corrections. Data CC0 1.0.</subtitle>']
+    for it in items:
+        atom += ['<entry>', f'<title>{e(it["title"])}</title>', f'<id>{e(it["id"])}</id>', f'<link href="{e(it["url"])}"/>',
+                 f'<updated>{it["date"]}T00:00:00Z</updated>', f'<category term="{it["type"]}"/>', f'<summary>{e(it["text"])}</summary>', '</entry>']
+    atom.append('</feed>')
+    js = {'version': 'https://jsonfeed.org/version/1.1', 'title': f'{site["name"]}: dataset changes', 'home_page_url': f'{b}/data/index.json',
+          'feed_url': f'{b}/data/feed.json', 'description': 'New dataset releases, revisions, methodology changes and corrections. Data CC0 1.0.',
+          'authors': [{'name': site['name'], 'url': b + '/'}],
+          'items': [{'id': it['id'], 'url': it['url'], 'title': it['title'], 'content_text': it['text'], 'date_published': it['date'] + 'T00:00:00Z',
+                     'tags': [it['type']], '_economicnode': {'type': it['type'], 'study': it['study']}} for it in items]}
+    return '\n'.join(atom) + '\n', js
+
+
+def download_url(site, entry, sj):
+    """The URL download_zip writes to (data API folder of the study's major version)."""
+    version = str(sj.get('version') or entry.get('version') or '1.0')
+    major = 'v' + (version.split('.')[0] or '1')
+    return f'{site["base_url"]}/data/{entry["slug"]}/{major}/{entry["slug"]}-v{version}.zip'

@@ -63,6 +63,7 @@ def study_record(root, site, reg, s):
                    for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', [])
                    if c.get('file') != (sj.get('key_chart') or {}).get('file')] if c.get('file')],
         'reusePackage': url + 'press.md',
+        'facts': f'{b}/data/{s["slug"]}/facts.json',
         'dataApi': (f'{b}/data/{s["slug"]}/v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1') + '/index.json'
                     if _files(root, s['slug'], 'data', '.csv') else None),
         'related': [by_id[str(r)] for r in sj.get('related') or [] if str(r) in by_id],
@@ -150,6 +151,7 @@ def data_api(root, site, reg, dist):
     top = {'name': site['name'] + ' data API', 'description': 'Static, versioned JSON and CSV endpoints for the aggregate '
            'data behind each published study. CC0 1.0. No key, no rate limit: plain files.',
            'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'catalogue': b + '/research/catalogue.json',
+           'changes': {'atom': b + '/data/feed.xml', 'json': b + '/data/feed.json'},
            'studies': []}
     for s in _published(reg):
         files = _files(root, s['slug'], 'data', '.csv')
@@ -173,23 +175,25 @@ def data_api(root, site, reg, dist):
         rec = study_record(root, site, reg, s)
         import reuse  # datapackage.json, README.md with examples, Parquet copies (tools/reuse.py)
         parquet, ex = reuse.data_package(root, site, s, sj, rel, out, files, rec.get('citation'))
+        download = reuse.download_zip(root, site, s, sj, out, rel, rec.get('citation'), files)
         for ep in eps:
             if ep['name'] in parquet:
                 ep['parquet'] = parquet[ep['name']]
         doc = {'study': rec['url'], 'title': s['title'], 'version': rec.get('version'), 'apiVersion': major,
-               'datapackage': f'{b}/{rel}/datapackage.json', 'readme': f'{b}/{rel}/README.md', 'examples': ex,
+               'download': download, 'datapackage': f'{b}/{rel}/datapackage.json', 'readme': f'{b}/{rel}/README.md', 'examples': ex,
                'updatePolicy': reuse.UPDATE_POLICY,
                'question': rec.get('question'), 'finding': rec.get('findingSentence') or rec.get('shortAnswer'),
                'doesNotShow': rec.get('doesNotShow'), 'measure': rec.get('measure'), 'citation': rec.get('citation'),
                'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'files': eps}
         json.dump({k: v for k, v in doc.items() if v}, open(os.path.join(out, 'index.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
-        top['studies'].append({'study': rec['url'], 'title': s['title'], 'index': f'{b}/{rel}/index.json', 'apiVersion': major})
+        top['studies'].append({'study': rec['url'], 'title': s['title'], 'index': f'{b}/{rel}/index.json', 'apiVersion': major,
+                               'facts': f'{b}/data/{s["slug"]}/facts.json'})
     os.makedirs(os.path.join(dist, 'data'), exist_ok=True)
     json.dump(top, open(os.path.join(dist, 'data', 'index.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     return top
 
 
-def press(root, site, reg, entry):
+def press(root, site, reg, entry, card=None):
     """The reuse package for one study, served at /research/<slug>/press.md: the finding, the key chart, what it means,
     the one-line "what this does not show", the study and its data, and how to credit it. Every sentence comes from
     study.json, so it says only what the published page says. For journalists, newsletter writers, educators and
@@ -222,6 +226,15 @@ def press(root, site, reg, entry):
         L.append(f'- Code: {rec["code"]}')
     if rec.get('protocol'):
         L.append(f'- Protocol, timestamped before the test: {rec["protocol"]["url"]}')
+    import reuse
+    fc = card
+    if fc:
+        L += ['', '## Embed the finding', '', f'A static card of the key number, with its caveat and credit (version {rec.get("version")}; it never changes):',
+              '', f'- Image: {fc[0]}', f'- HTML snippet: {fc[1]}']
+    md, htm = reuse.badge_markdown(site, entry, rec.get('version'))
+    L += ['', '## Badge for a repository that uses this data', '', 'Markdown:', '', f'    {md}', '', 'HTML:', '', f'    {htm}']
+    if rec.get('dataApi'):
+        L += ['', f'Facts file (the finding, population, period, measure and caveat, word for word): {site["base_url"]}/data/{entry["slug"]}/facts.json']
     L += ['', '## Reuse and credit', '',
           'Text and charts: CC BY 4.0. Data: CC0 1.0. Code: MIT. Quote, republish, teach or adapt freely with credit.',
           '', f'Suggested credit: {rec["citation"]}', '',
@@ -303,7 +316,7 @@ def embeds(root, site, entry, dest):
         blocks.append(stem)
         if c.get('figure'):
             inline[c['figure']] = (
-                f'<!--tr--><details class="embed-here" id="embed-{stem}" data-audio="skip"><summary>Embed this chart</summary><p class="embed-acts">'
+                f'<!--tr--><details class="embed-here" id="embed-{stem}" data-audio="skip"><summary>Embed this chart <span class="muted reuse-note">· Free to reuse with credit</span></summary><p class="embed-acts">'
                 f'<button type="button" class="cbtn" data-copytext="{e(snippet)}">Copy HTML embed code</button> '
                 f'<button type="button" class="cbtn" data-copytext="{e(img)}">Copy image URL</button> '
                 f'<a class="cbtn" href="{img}" download="{stem}.svg">Download SVG</a> '

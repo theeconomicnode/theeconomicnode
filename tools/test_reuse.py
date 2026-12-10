@@ -86,6 +86,54 @@ class ReuseTests(unittest.TestCase):
             self.assertIn('CC BY 4.0', c['credit'])
 
 
+    def test_finding_card_static_and_versioned(self):
+        with tempfile.TemporaryDirectory() as root:
+            reg = study(root)
+            self.assertIsNone(reuse.finding_card(root, SITE, reg['studies'][0], os.path.join(root, 'o')))  # no discovery: no card
+            p = os.path.join(root, 'studies/s/study.json'); sj = json.load(open(p))
+            sj['discovery'] = {'number': '50%', 'sentence': 'Half of x & y.'}; json.dump(sj, open(p, 'w'))
+            img, snip = reuse.finding_card(root, SITE, reg['studies'][0], os.path.join(root, 'o'))
+            self.assertTrue(img.endswith('/research/s/embed/finding-v1.0.svg'))
+            svg = open(os.path.join(root, 'o/embed/finding-v1.0.svg')).read()
+            self.assertIn('Half of x &amp; y.', svg); self.assertIn('What this does not show: Not y.', svg); self.assertIn('CC BY 4.0', svg)
+            self.assertNotIn('<script', svg)
+            self.assertIn('CC BY 4.0', open(os.path.join(root, 'o/embed/finding-v1.0-embed.txt')).read())
+
+    def test_facts_badges_citations(self):
+        with tempfile.TemporaryDirectory() as root:
+            reg = study(root, doi='10.5281/zenodo.9'); e = reg['studies'][0]
+            f = reuse.facts(root, SITE, e, {'url': 'https://theeconomicnode.com/research/s/', 'citation': 'cite me', 'version': '1.0'})
+            self.assertEqual(f['doesNotShow'], 'Not y.'); self.assertEqual(f['version'], '1.0')
+            self.assertIn('data: The Economic Node', reuse.badge_svg())
+            self.assertIn('v1.0', reuse.version_badge_svg('1.0'))
+            md = ' '.join(reuse.badge_markdown(SITE, e, '1.0'))
+            self.assertIn('/badge/s-v1.0.svg', md); self.assertIn('/research/s/', md)
+            tc = reuse.text_citations(SITE, e, json.load(open(os.path.join(root, 'studies/s/study.json'))))
+            self.assertEqual(tc['APA'], 'The Economic Node. (2026). T & co? (Version 1.0) [Study]. https://doi.org/10.5281/zenodo.9')
+            self.assertIn('"T & co?" Study, version 1.0.', tc['Chicago'])
+
+    def test_spreadsheet_examples_zip_and_feed(self):
+        ex = reuse.spreadsheet_examples('https://x/t.csv')
+        self.assertEqual(ex['google_sheets'], '=IMPORTDATA("https://x/t.csv")'); self.assertIn('Web.Contents("https://x/t.csv")', ex['excel_power_query'])
+        with tempfile.TemporaryDirectory() as root:
+            import zipfile
+            reg = study(root); e = reg['studies'][0]; sj = json.load(open(os.path.join(root, 'studies/s/study.json')))
+            out = os.path.join(root, 'o'); os.makedirs(out)
+            reuse.data_package(root, SITE, e, sj, 'data/s/v1', out, ['t.csv'], 'cite me')
+            open(os.path.join(out, 't.csv'), 'w').write(open(os.path.join(root, 'studies/s/data/t.csv')).read())
+            url = reuse.download_zip(root, SITE, e, sj, out, 'data/s/v1', 'cite me', ['t.csv'])
+            self.assertEqual(url, reuse.download_url(SITE, e, sj))
+            names = zipfile.ZipFile(os.path.join(out, 's-v1.0.zip')).namelist()
+            for n in ('t.csv', 'README.md', 'datapackage.json', 'LICENSE.txt'):  # CITATION.cff too when the study has one
+                self.assertIn(n, names)
+            sj['changelog'] = [{'date': '2026-12-11', 'type': 'correction', 'text': 'Fixed z.'}]
+            json.dump(sj, open(os.path.join(root, 'studies/s/study.json'), 'w'))
+            atom, feed = reuse.data_feed(root, SITE, reg)
+            types = [i['tags'][0] for i in feed['items']]
+            self.assertIn('release', types); self.assertIn('correction', types)
+            self.assertIn('<feed xmlns="http://www.w3.org/2005/Atom">', atom); self.assertIn('Fixed z.', atom)
+
+
 class NotebookTests(unittest.TestCase):
     def test_committed_notebooks_are_current(self):
         root = os.path.dirname(HERE)
