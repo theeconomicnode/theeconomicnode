@@ -1,0 +1,161 @@
+{
+ "id": "1",
+ "slug": "does-anyone-price-in-bitcoin",
+ "title": "Does anyone price in bitcoin?",
+ "version": "1.0",
+ "date": "2026-12-10",
+ "reader_question": "Is Bitcoin actually being used as money?",
+ "question": "Among small on-chain outputs, are amounts now more often round in dollars than round in bitcoin, and has bitcoin rounding declined?",
+ "short_answer": "Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.",
+ "finding_sentence": "When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.",
+ "does_not_show": "No result here shows that goods or services are priced in dollars, or in bitcoin.",
+ "for_you": "If you hear that bitcoin has become everyday money that people price things in, its own ledger doesn't back that up. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges, and it says nothing about bitcoin as an investment.",
+ "discovery": {
+  "number": "21.5% → 6.7%",
+  "sentence": "Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
+ },
+ "finding_type": "confirmed-narrower",
+ "outcome": "Confirmed, narrower",
+ "unit": "transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase), share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats",
+ "population": "outputs in simple transactions (one or two outputs, not a consolidation), by dollar size at the daily close; batch and other shapes reported",
+ "period": "2010-08-16 to 2026-12-09 (blocks 0 to 979,414; 2026 partial)",
+ "claim_type": "descriptive",
+ "territory": "Human economic behaviour",
+ "provenance": {
+  "core_version": "/Satoshi:31.1.0/",
+  "block_range": [
+   0,
+   979414
+  ],
+  "scan_script": "econ_scan.py",
+  "scan_script_sha256": "3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e",
+  "price_file": "Bitview daily USD close",
+  "price_file_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "calm_day_file": "Kraken XBT/USD daily high and low, 2013-10-06 to 2026-12-08",
+  "calm_day_file_sha256": "8bf84086748bfec0d90f7dfcb601383d9b88998c33f623a371be8200cbe82674",
+  "data_sha256": "10cfa7bb3a5412df5cffe054f16231cde767fe5aa0da3826bf95c6140c35d03f",
+  "test_code_sha256": "cce801487eee40873a83e596f94675272cb772da12ffc6353771907e256f990d",
+  "calm_day_code_sha256": "17356707b922fb15bfe92620d80f16fe8d83048ba87c9800aa1cd7bfeb1e1da6",
+  "extraction_date": "2026-12-10"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "08938231934a6329b830e99face6c909bb90bb2f73a366400008399ae9ec8614",
+  "timestamped_utc": "2026-12-09T15:59Z",
+  "amendment": {
+   "file": "protocol/amendment-A1-A2.md",
+   "sha256": "9d11bd5bb0959ee69fdbac8afbd77edf34dd6daad4f222ef7d3e1b6417ebb117",
+   "timestamped_utc": "2026-12-09T19:38Z"
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "technical-artefact review (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/artefact-review-2026-12-10.md"
+  },
+  {
+   "reviewer": "AI red team (separate Claude agent)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/red-team-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.16,
+   "file": "reviews/openai-round1-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, round 2 (challenger and edit)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.17,
+   "file": "reviews/openai-round2-2026-12-10.md"
+  }
+ ],
+ "limitations": [
+  "No result here shows that goods or services are priced in dollars, or in bitcoin.",
+  "Outputs, not payments: change outputs are included and cannot be separated.",
+  "The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested.",
+  "At 1,000 sats, bitcoin rounding still leads; the dollar lead holds only at 10,000 sats.",
+  "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.",
+  "Lightning and custodial payments are not visible one by one on the chain."
+ ],
+ "related": [],
+ "references": [
+  {
+   "citation": "BitMEX Research (2020). Growth in the level of precision of Bitcoin spending. 27 January 2020.",
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/"
+  },
+  {
+   "citation": "Kappos, G. et al. (2024). Assessing the efficacy of heuristic-based address clustering for Bitcoin.",
+   "arxiv": "2403.00523"
+  },
+  {
+   "citation": "The round-dollar signature: round-number clustering in stablecoin transfer amounts. Applied Economics Letters (2026).",
+   "doi": "10.1080/13504851.2026.2770819"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bitview daily bitcoin price in US dollars (close)",
+   "url": "https://bitview.space"
+  },
+  {
+   "name": "Kraken XBT/USD public trade history (daily high and low)",
+   "url": "https://www.kraken.com"
+  }
+ ],
+ "keywords": [
+  "unit of account",
+  "round numbers",
+  "transaction amounts",
+  "bitcoin as money"
+ ],
+ "prior_work": [
+  {
+   "citation": "BitMEX Research (2020), Growth in the level of precision of Bitcoin spending",
+   "status": "read",
+   "how": "full text (the post as republished at farside.co.uk)",
+   "note": "Bitcoin side only: output precision 2009-2020; no fiat rounding measured. Agrees with our fall in round-bitcoin amounts."
+  },
+  {
+   "citation": "Kappos et al. (2024), arXiv 2403.00523",
+   "status": "read",
+   "how": "full text",
+   "note": "Uses a dollar-scaled round-sat rule as a clustering heuristic; does not measure dollar rounding."
+  },
+  {
+   "citation": "The round-dollar signature, Applied Economics Letters (2026)",
+   "status": "read",
+   "how": "abstract plus its full public replication package (code, data outputs, revision results); the article text is paywalled",
+   "note": "Stablecoins on Ethereum, 2025; no bitcoin, no exchange rate; single vs multi-transfer contrast parallels our simple vs batch split."
+  }
+ ],
+ "key_chart": {
+  "file": "trend.svg",
+  "caption": "When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.",
+  "alt": "Line chart, 2014 to 2026, of outputs under $100 in simple transactions. The share that are multiples of 10,000 sats falls from about 31% to under 1%, and multiples of 1,000 sats from about 37% to 2.5%. The share round in dollars, net of chance, stays between about 2% and 5%, and is above the 10,000-sat line in 2025 and 2026."
+ },
+ "charts": [
+  {
+   "file": "trend.svg",
+   "caption": "When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.",
+   "alt": "Line chart, 2014 to 2026, of outputs under $100 in simple transactions: multiples of 10,000 sats fall from about 31% to under 1%, multiples of 1,000 sats from about 37% to 2.5%, and the net round-dollar share stays between about 2% and 5%."
+  },
+  {
+   "file": "size.svg",
+   "caption": "Large outputs (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%.",
+   "alt": "Bar chart for 2025, simple transactions, by output size. Under $100: 3.9% round in dollars, 2.0% multiples of 10,000 sats, 5.6% of 1,000 sats. $100 to $10,000: 3.0%, 5.8%, 8.4%. Over $10,000: 0.4%, 10.9%, 12.2%."
+  }
+ ]
+}
