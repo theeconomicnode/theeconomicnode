@@ -18,6 +18,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Correct published studies by publishing a new version; never edit a finding in place. Record it in `studies.json` corrections.
 - Work on a branch and open a pull request. The founder's approval of the pull request is the publication decision.
 - Use precise terms: outputs, payments, transactions and entities are different things.
+- Translate every study, research note and methods note into Spanish and Brazilian Portuguese in the pull request that publishes it, as `translations/README.md` describes (`python3 tools/translate/translate.py prepare <path>`, then `check`). The English is authoritative; never publish a translation by any route other than `build.py`, which only builds translations that pass the number check and the outside review.
 - Distribution posts follow `distribution/PLAYBOOK.md`: generated only from published work, queued in `distribution/queue/` in the pull request that publishes their source (for a study: `python3 tools/distribute/package.py studies/<slug>`), and checked with `python3 tools/distribute/check.py --preview`. The founder's merge of that publication approves them; there is no recurring human step in distribution; never push posts straight to `main`.
 
 ## Commands
@@ -27,6 +28,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
 - Test these trust tools: `python3 -m unittest tools/test_trust.py`
+- Check translations: `python3 tools/translate/translate.py check` (`--strict` also requires every translation reviewed)
 - Check queued posts: `python3 tools/distribute/check.py --preview`
 - Narrate published pages (podcast episode, long video, subtitles, transcript): `python3 tools/media/make_media.py make --missing`; check: `python3 tools/media/make_media.py check`; test: `python3 -m unittest discover -s tools/media -p 'test_*.py'`
 - Deploys run automatically from `main` via `.github/workflows/pages.yml`; approved posts are sent by `.github/workflows/distribution-publish.yml`.
