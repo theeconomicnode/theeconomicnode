@@ -31,6 +31,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  16. Links: every other report, page, author or source the page names is linked wherever it is mentioned. study.json
      "mentions" lists each one ({name, text: [the names used on the page], url}); every paragraph, list item, table
      cell or heading that names one must link to its url, and every references/sources entry needs a url, doi or arxiv.
+ 17. Open links: no link into the private research repository, and no GitHub browse link (tree/blob) for study
+     materials: data, code, protocol and reviews are linked on this site (/research/<slug>/materials/), so every
+     link opens without an account or sign-in.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -162,6 +165,18 @@ def mention_errors(meta, page):
                 errs.append(f'"{pat.search(text).group(0)}" is not linked in "…{text[:70].strip()}…"'); break
     return errs
 
+PRIVATE_LINK = re.compile(r'github\.com/theeconomicnode/research\b|raw\.githubusercontent\.com/theeconomicnode/research\b', re.I)
+BROWSE_LINK = re.compile(r'href="https://github\.com/[^"]+/(?:tree|blob)/[^"]*"', re.I)
+
+def link_errors(page):
+    """Check 17: every link opens without a sign-in."""
+    errs = []
+    if PRIVATE_LINK.search(page or ''):
+        errs.append('links into the private research repository (it needs a sign-in): publish the file in the study package')
+    for m in BROWSE_LINK.finditer(page or ''):
+        errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
+    return errs[:5]
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -245,6 +260,8 @@ def main(d):
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     le = layer1_errors(page)
     out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
+    ke = link_errors(page)
+    out('FAIL' if ke else 'PASS', 'open links' + (': ' + '; '.join(ke) if ke else ': no private-repository or GitHub browse links'))
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
