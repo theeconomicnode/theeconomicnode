@@ -11,6 +11,17 @@ PAGE = ('<title>T</title><meta name="description" content="d"><link rel="canonic
 
 
 class SiteHealthTests(unittest.TestCase):
+    def setUp(self):
+        # Offline: an empty register, so the real published studies are not fetched from the fake site.
+        self.tmp = tempfile.TemporaryDirectory()
+        with open(os.path.join(self.tmp.name, 'studies.json'), 'w') as f:
+            json.dump({'studies': []}, f)
+        self.root, site_health.ROOT = site_health.ROOT, self.tmp.name
+
+    def tearDown(self):
+        site_health.ROOT = self.root
+        self.tmp.cleanup()
+
     def site(self, broken=False):
         pages = {B + '/': PAGE.format(u=B + '/', link='/missing/' if broken else '/about/'),
                  B + '/about/': PAGE.format(u=B + '/about/', link='/')}
