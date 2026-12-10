@@ -1,0 +1,24 @@
+name: Archive published studies
+# Independent copies at publication: Internet Archive (page, materials, data download, code) and Software Heritage
+# (repository). Runs after each successful deploy; tools/archive.py skips anything already captured since the
+# study's current version. Anonymous public endpoints, no secrets; never blocks a deploy.
+on:
+  workflow_run:
+    workflows: ['Build and deploy site']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the new pages to be served
+        run: sleep 90
+      - run: python3 tools/archive.py

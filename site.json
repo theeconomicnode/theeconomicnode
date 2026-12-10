@@ -70,7 +70,11 @@
     "tests": "Tests",
     "contrasts_with": "Contrasts with",
     "provides_context": "Provides context",
-    "part_of_theme": "Part of the same theme"
+    "part_of_theme": "Part of the same theme",
+    "replicates": "Replicates",
+    "qualifies": "Qualifies",
+    "contradicts": "Contradicts",
+    "synthesises": "Synthesises"
   },
   "research_themes": {
     "_note": "Allowed values for study.json themes.question: the reader questions the research is organised by. They seed the reading paths at 8 studies. Add a theme here before a study uses it.",
@@ -79,5 +83,32 @@
       "The economics of Bitcoin transactions",
       "Understanding what the blockchain reveals"
     ]
+  },
+  "research_relations_inverse": {
+    "_note": "Label shown on the other study's page when only one side declares the relation (built automatically; build.py --check lists such one-way links).",
+    "builds_on": "Built on by",
+    "tests": "Tested by",
+    "contrasts_with": "Contrasts with",
+    "provides_context": "Gives context to",
+    "part_of_theme": "Part of the same theme",
+    "replicates": "Replicated by",
+    "qualifies": "Qualified by",
+    "contradicts": "Contradicted by",
+    "synthesises": "Synthesised in"
+  },
+  "finding_kinds": {
+    "_note": "Evidence type of each main conclusion (study.json findings[].kind). Shown in layer 2 only, never in the article.",
+    "observation": "Observation",
+    "classification": "Classification",
+    "interpretation": "Interpretation",
+    "inference": "Inference"
+  },
+  "finding_statuses": {
+    "_note": "Public status of each finding (study.json findings[].status, or set by a later study that replicates, qualifies or contradicts it). The original report is never rewritten.",
+    "supported": "Supported",
+    "replicated": "Replicated",
+    "qualified": "Qualified",
+    "contradicted": "Contradicted",
+    "unresolved": "Unresolved"
   }
 }

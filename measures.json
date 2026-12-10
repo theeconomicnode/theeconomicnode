@@ -1,0 +1,111 @@
+{
+ "_note": "Shared measure definitions (founder, December 10, 2026). One stable id per measure; studies cite ids in study.json \"measures\". Versions are append-only: a changed definition is a new version with its own date, never an edit, and it must give its \"reason\" and \"series\": links to both the earlier and the new series, both kept and published (founder, December 10, 2026). sha256 is the hash of the definition text, checked by build.py --check, so a silent edit fails the build. Public page: /methods/measures/.",
+ "measures": [
+  {
+   "id": "round-usd-net",
+   "name": "Round in dollars, net of chance",
+   "unit": "percent of counted outputs",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "Share of counted outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day's closing price, from $0.50, minus half the share in the bands 3–5% away (which are about twice as wide). A net estimate of amounts written in round dollars beyond chance, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator.",
+     "sha256": "b4a62664074c2a7e2bd2091a289faffddfe74a7faa31c3c3e61f276fd4795ba0"
+    }
+   ]
+  },
+  {
+   "id": "round-sats-10k",
+   "name": "Round in bitcoin (10,000 sats)",
+   "unit": "percent of counted outputs",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "Share of counted outputs whose amount is an exact multiple of 10,000 sats. Outputs below 10,000 sats cannot pass.",
+     "sha256": "e10ace16121645fe2b8b703d0825ab787b9b49288ee230620ef1ceb4a015adda"
+    }
+   ]
+  },
+  {
+   "id": "round-sats-1k",
+   "name": "Round in bitcoin (1,000 sats)",
+   "unit": "percent of counted outputs",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "Share of counted outputs whose amount is an exact multiple of 1,000 sats.",
+     "sha256": "269c365ce90c5f871a4ac78901e6a55fa8899ff3abdafd0e541c2c31bb876335"
+    }
+   ]
+  },
+  {
+   "id": "size-class-output-usd",
+   "name": "Size class of an output (dollars)",
+   "unit": "class",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "A single output's dollar value at the day's closing price: small under $100, mid $100 to $10,000, large over $10,000.",
+     "sha256": "47436d064eb835bd24668438ef707ea03ce79a830b475ef54e7434cd56d3974f"
+    }
+   ],
+   "note": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions."
+  },
+  {
+   "id": "size-class-transaction-usd",
+   "name": "Size class of a transaction (dollars)",
+   "unit": "class",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "A transaction's recorded value (the sum of its outputs of 1,000 sats or more, excluding OP_RETURN, change included) at the day's closing price, truncated to whole dollars: small under $100, mid $100 to under $10,000, large $10,000 or more.",
+     "sha256": "f6dc4a5aa0465f838ed15fab02919dccc01ef36d3878bbf7c9dea0efaf955f18"
+    }
+   ],
+   "note": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs."
+  },
+  {
+   "id": "calm-day",
+   "name": "Calm day",
+   "unit": "day classification",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "A UTC day on which the natural log of the Kraken XBTUSD daily high over the daily low is 0.03 or less, so the price moved about 3% or less during the day.",
+     "sha256": "f5fea2291b3c3945e2c495913ffa6abc355e8f2ec87a1cad818bf142a4cd2de5"
+    }
+   ]
+  },
+  {
+   "id": "fee-burden",
+   "name": "Fee burden (fee rate)",
+   "unit": "percent of recorded value",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "Total fees divided by total recorded value, per size class and year (value-weighted), for non-coinbase transactions with at least one output of 1,000 sats or more on days with a closing price.",
+     "sha256": "42fe1ef2e6ba63fba9e20e74ce7746697dd35293c4688e2ed1d599fc8f1d66d0"
+    }
+   ]
+  },
+  {
+   "id": "high-fee-share",
+   "name": "High-fee share (fee of 1% or more)",
+   "unit": "percent of transactions",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-10",
+     "definition": "Share of transactions whose fee is at least 1% of their recorded value, computed in sats; exactly 1% counts.",
+     "sha256": "8ee9a49390b5ff6cbc0494d56d281ae7a76c639adeae23ce7679be03bbb5e837"
+    }
+   ]
+  }
+ ]
+}

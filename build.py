@@ -489,7 +489,7 @@ def register_item(s):
     meta = ' · '.join(x for x in (e(s['territory']), e(s.get('finding_type') or ''), f'v{e(str(s["version"]))}, {long_date(s["date"])}') if x)
     sj = study_json(s['slug']); th = sj.get('themes') or {}
     theme = ' · '.join(x for x in [th.get('question', '')] + list(th.get('mechanism') or []) if x)
-    rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj))
+    rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
     extra = (f'<br><small class="muted">Theme: {e(theme)}</small>' if theme else '') + (f'<br><small class="muted">Related: {rels}</small>' if rels else '')
     return (f'<li>{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
             f'<br><small>{e(caption)}</small>{extra}</div></li>')
@@ -577,7 +577,9 @@ def materials_pages(entry):
             extra = ''
             if f.endswith('.md'):
                 rp = base + f[:-3] + '/'
-                pages.append(({'title': f'{os.path.basename(f)[:-3].replace("-", " ").capitalize()}: {entry["title"]}',
+                ft = f'{os.path.basename(f)[:-3].replace("-", " ").capitalize()}: {entry["title"]}'
+                if len(ft) > 62: ft = f'{os.path.basename(f)[:-3].replace("-", " ").capitalize()} (research materials)'[:62]
+                pages.append(({'title': ft,
                                'description': f'{title} file {f} from the published study "{entry["title"]}", The Economic Node.'[:158],
                                'path': rp, 'nav': 'research'},
                               f'<p class="kicker"><a href="{base}materials/">Research materials</a> · <a href="{base}">{html.escape(entry["title"])}</a></p>'
@@ -588,9 +590,13 @@ def materials_pages(entry):
         groups.append(f'<h2 id="{key or "citation"}">{title}</h2><p>{note}</p><ul>' + ''.join(lis) + '</ul>')
     body = (f'<h1>Research materials</h1><p class="lede">Everything behind <a href="{base}">{html.escape(entry["title"])}</a>: data, code, '
             f'outputs, protocol and reviews, hosted here so they open without any account.</p>' + ''.join(groups))
-    pages.insert(0, ({'title': f'Research materials: {entry["title"]}', 'nav': 'research', 'path': base + 'materials/',
+    mt = f'Research materials: {entry["title"]}'
+    pages.insert(0, ({'title': mt if len(mt) <= 62 else f'Materials: {entry["title"]}'[:62].rstrip(), 'nav': 'research', 'path': base + 'materials/',
                       'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
     return pages
+
+def _match(ref, entry):
+    return str(ref) in (str(entry.get('id')), entry.get('slug'))
 
 def relations(sj, published_only=True):
     """A study's typed links to other studies (study.json "related": [{study: id or slug, relation, note}];
@@ -600,19 +606,197 @@ def relations(sj, published_only=True):
     out = []
     for r in sj.get('related') or []:
         if not isinstance(r, dict) or r.get('relation') not in labels or r.get('relation') == '_note': continue
-        t = next((x for x in REG['studies'] if str(r.get('study')) in (str(x.get('id')), x.get('slug'))), None)
+        t = next((x for x in REG['studies'] if _match(r.get('study'), x)), None)
         if t and (t.get('published') or not published_only):
             out.append((t, r['relation'], labels[r['relation']], r.get('note', '')))
+    return out
+
+def inverse_relations(slug):
+    """Relations other published studies declare to this one that this one does not declare back: shown with the
+    inverse label (site.json research_relations_inverse), so no link is one-way on the page."""
+    inv = S.get('research_relations_inverse') or {}
+    me = next((x for x in REG['studies'] if x['slug'] == slug), {'slug': slug})
+    mine = {t['slug'] for t, *_ in relations(study_json(slug), published_only=False)}
+    out = []
+    for x in REG['studies']:
+        if not x.get('published') or x['slug'] == slug or x['slug'] in mine: continue
+        for t, rel, _, _ in relations(study_json(x['slug']), published_only=False):
+            if t['slug'] == slug and rel in inv:
+                out.append((x, rel, inv[rel], '')); break
+    return out
+
+def one_way_links():
+    """Declared relations between published studies with no relation declared back (build.py --check lists them)."""
+    out = []
+    for x in REG['studies']:
+        if not x.get('published'): continue
+        for t, rel, *_ in relations(study_json(x['slug'])):
+            back = {u['slug'] for u, *_ in relations(study_json(t['slug']), published_only=False)}
+            if x['slug'] not in back: out.append(f'{x["slug"]} {rel} {t["slug"]}, with no relation declared back (the inverse is shown automatically)')
     return out
 
 def related_block(slug):
     """'Related research', the last part of layer 1: each genuine relationship explained in one plain line. Nothing
     is shown when nothing genuinely relates: no keyword matches, no filler."""
     e = html.escape
-    items = relations(study_json(slug))
+    items = relations(study_json(slug)) + inverse_relations(slug)
     if not items: return ''
-    lis = ''.join(f'<li><b>{e(lab)}:</b> <a href="/research/{t["slug"]}/">{e(t["title"])}</a>. {e(note)}</li>' for t, _, lab, note in items)
+    lis = ''.join(f'<li><b>{e(lab)}:</b> <a href="/research/{t["slug"]}/">{e(t["title"])}</a>.' + (f' {e(note)}' if note else '') + '</li>'
+                  for t, _, lab, note in items)
     return f'<nav class="related" aria-label="Related research"><h2>Related research</h2><ul>{lis}</ul></nav>'
+
+def addressed_by(slug, qid):
+    """Published studies whose study.json "addresses" names this study's open question."""
+    me = next((x for x in REG['studies'] if x['slug'] == slug), {'slug': slug})
+    return [x for x in REG['studies'] if x.get('published') and x['slug'] != slug
+            and any(isinstance(a, dict) and _match(a.get('study'), me) and a.get('question') == qid for a in study_json(x['slug']).get('addresses') or [])]
+
+def open_questions_html(slug):
+    e = html.escape
+    lis = []
+    for q in study_json(slug).get('open_questions') or []:
+        later = addressed_by(slug, q['id'])
+        further = ('<br><small class="further">Further studied in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)
+                   + '</small>') if later else ''
+        lis.append(f'<li id="q-{e(q["id"])}">{e(q["text"])}{further}</li>')
+    return '<ul>' + ''.join(lis) + '</ul>' if lis else ''
+
+def add_next_questions(dest, slug):
+    """Fills the study's <!-- next-questions --> ... <!-- /next-questions --> span from study.json open_questions:
+    stable ids (#q-<id>) and, once a later study addresses one, 'Further studied in' under it."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read()
+    body = open_questions_html(slug)
+    if body and '<!-- next-questions -->' in doc and '<!-- /next-questions -->' in doc:
+        a = doc.index('<!-- next-questions -->'); z = doc.index('<!-- /next-questions -->') + len('<!-- /next-questions -->')
+        open(f, 'w', encoding='utf-8').write(doc[:a] + body + doc[z:])
+
+MEASURES = json.load(open(os.path.join(ROOT, 'measures.json'), encoding='utf-8')) if os.path.isfile(os.path.join(ROOT, 'measures.json')) else {'measures': []}
+
+def measure_users(mid):
+    return [x for x in REG['studies'] if x.get('published') and mid in (study_json(x['slug']).get('measures') or [])]
+
+def measures_body():
+    """/methods/measures/: one public list of the measures our studies use, with stable ids and versioned definitions."""
+    e = html.escape
+    out = ['<h1>Measures</h1><p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
+           'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>']
+    for m in MEASURES['measures']:
+        users = measure_users(m['id'])
+        vers = m['versions']; cur = vers[-1]
+        out.append(f'<h2 id="{e(m["id"])}">{e(m["name"])}</h2><p class="muted"><code>{e(m["id"])}</code> · version {e(cur["version"])}, {long_date(cur["date"])} · {e(m.get("unit", ""))}</p>'
+                   f'<p>{e(cur["definition"])}</p>' + (f'<p class="muted">{e(m["note"])}</p>' if m.get('note') else '')
+                   + (f'<p class="muted">Why it changed: {e(cur["reason"])} Both series: ' + ', '.join(f'<a href="{e(u)}">{e(u.rsplit("/", 1)[-1] or u)}</a>' for u in cur.get('series') or []) + '</p>' if len(vers) > 1 and cur.get('reason') else '')
+                   + ''.join(f'<p class="muted">Earlier version {e(v["version"])} ({long_date(v["date"])}): {e(v["definition"])}</p>' for v in vers[:-1])
+                   + ('<p>Used in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in users) + '</p>' if users else ''))
+    return ''.join(out)
+
+def measures_errors():
+    import hashlib as _h
+    bad, seen = [], set()
+    for m in MEASURES['measures']:
+        if m['id'] in seen: bad.append(f'measures.json: duplicate id {m["id"]}')
+        seen.add(m['id'])
+        for n, v in enumerate(m.get('versions') or []):
+            if n and not (v.get('reason') and v.get('series')):
+                bad.append(f'measures.json: {m["id"]} version {v["version"]} needs "reason" and "series" (links to both the earlier and the new series)')
+            if _h.sha256(v['definition'].encode()).hexdigest() != v.get('sha256'):
+                bad.append(f'measures.json: {m["id"]} version {v["version"]} definition does not match its sha256 (add a new version; never edit one)')
+    return bad
+
+def archive_links(entry):
+    """Independent copies, saved at publication by tools/archive.py (Internet Archive, Software Heritage)."""
+    b = S['base_url']; url = f'{b}/research/{entry["slug"]}/'
+    zip_url = REUSE.download_url(S, entry, study_json(entry['slug']))
+    repo = 'https://github.com/' + S.get('repo', 'theeconomicnode/theeconomicnode')
+    return [('This page, on the Internet Archive', f'https://web.archive.org/web/*/{url}'),
+            ('The data download, on the Internet Archive', f'https://web.archive.org/web/*/{zip_url}'),
+            ('The code and data repository, on Software Heritage', f'https://archive.softwareheritage.org/browse/origin/?origin_url={repo}')]
+
+def layer3_extra(entry):
+    e = html.escape; sj = study_json(entry['slug'])
+    ms = [m for mid in sj.get('measures') or [] for m in MEASURES['measures'] if m['id'] == mid]
+    out = ''
+    if ms:
+        out += ('<h3 id="measures-used">Measures used</h3><p>Shared definitions, listed with every study that uses them on our '
+                '<a href="/methods/measures/">measures page</a>.</p><ul>'
+                + ''.join(f'<li><a href="/methods/measures/#{e(m["id"])}">{e(m["name"])}</a> <span class="muted">(version {e(m["versions"][-1]["version"])})</span></li>' for m in ms) + '</ul>')
+    out += revision_log(entry)
+    out += ('<h3 id="archives">Independent copies</h3><p>At publication, the page, its data and its code are saved to independent public archives, '
+            'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
+    return out
+
+def findings_block(entry):
+    """Layer 2: each main conclusion with its stable id (#finding-<id>), its evidence type and its current status."""
+    e = html.escape; kinds = S.get('finding_kinds') or {}; sts = S.get('finding_statuses') or {}
+    fs = REUSE.finding_statuses(ROOT, REG, entry['slug'])
+    if not fs: return ''
+    rows = []
+    for f in fs:
+        by = (' (' + ', '.join(f'{e(sts.get(x["status"], x["status"]).lower())} by <a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in f['by']) + ')') if f['by'] else ''
+        rows.append(f'<tr id="finding-{e(f["id"])}"><td><a href="#finding-{e(f["id"])}">{e(f["id"])}</a></td><td>{e(f["text"])}</td>'
+                    f'<td>{e(kinds.get(f.get("kind"), ""))}</td><td>{e(sts.get(f["status"], f["status"]))}{by}</td></tr>')
+    return ('<h3 id="findings">Findings and their status</h3><p>Each main conclusion has a permanent id, so it can be cited and tracked. '
+            'The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules '
+            'set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the '
+            'pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.</p>'
+            '<div class="tblwrap"><table><thead><tr><th>Id</th><th>Finding</th><th>Type</th><th>Status</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+
+def add_findings(entry, dest):
+    """Inserts the findings table in layer 2, right after "What the research outcome means"."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read(); block = findings_block(entry)
+    o = doc.find('id="outcome"')
+    if not block or o < 0: return
+    i = doc.find('<h3', o + 10)
+    if i < 0: return
+    open(f, 'w', encoding='utf-8').write(doc[:i] + block + doc[i:])
+
+def revision_log(entry):
+    e = html.escape; log = study_json(entry['slug']).get('changelog') or []
+    if not log: return ''
+    rows = ''.join(f'<tr><td>{long_date(c["date"])}</td><td>{e(str(c.get("version", "")))}</td><td>{e((c.get("type") or "revision").capitalize())}</td>'
+                   f'<td>{e(c["text"])}' + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '') + '</td>'
+                   f'<td>{"Yes" if c.get("affects_conclusion") else "No"}' + (f'. {e(c["affects"])}' if c.get('affects') else '') + '</td></tr>' for c in log)
+    return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
+            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>'
+            '<div class="tblwrap"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+def corrections_body():
+    """/corrections/: every correction and revision to published work, newest first."""
+    e = html.escape; items = []
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        for c in study_json(s['slug']).get('changelog') or []:
+            items.append((c['date'], f'<li><b>{long_date(c["date"])}</b> · {e((c.get("type") or "revision").capitalize())} · <a href="/research/{s["slug"]}/#revisions">{e(s["title"])}</a>'
+                         f'{" (version " + e(str(c["version"])) + ")" if c.get("version") else ""}: {e(c["text"])}'
+                         + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '')
+                         + f' <b>Affects the conclusion: {"yes" if c.get("affects_conclusion") else "no"}.</b>' + (f' {e(c["affects"])}' if c.get('affects') else '') + '</li>'))
+    for c in REG.get('corrections') or []:
+        items.append((c.get('date', ''), f'<li><b>{e(c.get("date", ""))}</b> · Correction: {e(c["text"])}</li>'))
+    items.sort(key=lambda t: t[0], reverse=True)
+    body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research after publication: what changed, when, why, '
+            'and whether it affects a conclusion. Earlier versions stay available, and a correction never silently replaces a published number.</p>')
+    return body + ('<ul class="corrections">' + ''.join(h for _, h in items) + '</ul>' if items else '<p>None yet.</p>')
+
+def add_layer3_extra(entry, dest):
+    """Appends measures used and independent copies at the end of layer 3 (<details class="layer" id="materials">)."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read()
+    start = doc.find('<details class="layer" id="materials"')
+    if start < 0: return
+    depth, i = 0, start
+    for m in re.finditer(r'<details\b|</details>', doc[start:]):
+        depth += 1 if m.group(0) != '</details>' else -1
+        if depth == 0:
+            i = start + m.start(); break
+    else:
+        return
+    open(f, 'w', encoding='utf-8').write(doc[:i] + layer3_extra(entry) + doc[i:])
 
 def where_next(paths, slug):
     """The 'Where to go next' block (site.json where_next): only links to pages this build produces."""
@@ -704,6 +888,18 @@ def most_read():
             'Popularity is not a measure of quality or certainty.</p><ol class="most-read">'
             + ''.join(f'<li>{badge(i["kind"])} <a href="{e(i["path"])}">{e(i["title"])}</a></li>' for i in items) + '</ol>')
 
+def open_questions_register(pub):
+    """A quiet, collapsed list of the next questions our studies leave open: the visible list of future studies."""
+    e = html.escape; lis = []
+    for s in pub:
+        for q in study_json(s['slug']).get('open_questions') or []:
+            later = addressed_by(s['slug'], q['id'])
+            status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'open'
+            lis.append(f'<li><a href="/research/{s["slug"]}/#q-{e(q["id"])}">{e(q["text"])}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
+    if not lis: return ''
+    return (f'<details class="openq"><summary>Questions our studies leave open ({len(lis)})</summary><p class="muted">Each published study ends '
+            f'with the questions it could not answer. They feed our list of future studies; when a later study takes one up, it is linked here and under the question.</p><ul>{"".join(lis)}</ul></details>')
+
 def register_body():
     """The authoritative index of everything we publish. Posts, videos, emails and methods notes link back here."""
     pub = [s for s in REG['studies'] if s.get('published')]
@@ -714,6 +910,7 @@ def register_body():
            '<h2 id="findings">Studies and research notes</h2>']
     if pub:
         out.append('<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>')
+        out.append(open_questions_register(pub))
         out.append(most_read())
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
@@ -729,7 +926,7 @@ def register_body():
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="methods-notes">Methods notes</h2>'
                '<p>How we work. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
-    out.append('<h2 id="corrections">Corrections and revisions</h2>')
+    out.append('<h2 id="corrections">Corrections and revisions</h2><p>All of them, with reasons, are on the <a href="/corrections/">corrections page</a>.</p>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
     else:
@@ -906,12 +1103,20 @@ def build():
     for s in REG['studies']:
         if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
             pages += materials_pages(s)
+    pages.append(({'title': 'Corrections and revisions', 'path': '/corrections/', 'nav': 'research',
+                   'description': 'Every correction and revision to The Economic Node\'s published research: what changed, when, why and whether it affects a conclusion.'}, corrections_body()))
+    if MEASURES['measures']:
+        pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
+                       'description': 'The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.'}, measures_body()))
     for s in REG['studies']:
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])
+            add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])
+            add_findings(s, os.path.join(DIST, 'research', s['slug']))
+            add_layer3_extra(s, os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
@@ -1132,6 +1337,9 @@ def check():
     bad += podcast_check()
     bad += embed_check()
     bad += dataset_check()
+    bad += measures_errors()
+    ow = one_way_links()
+    if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad
