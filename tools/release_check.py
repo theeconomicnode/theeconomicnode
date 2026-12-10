@@ -38,6 +38,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      research_themes.questions), mechanism: [..], measurement: [..]}. "related": a list of {study (id or slug in
      studies.json), relation (builds_on, tests, contrasts_with, provides_context, part_of_theme), note (one plain line
      saying how they relate)}; an empty list states that nothing genuinely relates. Never force a link.
+     "measures": the shared measure ids it reports (measures.json; /methods/measures/). "open_questions": [{id, text}]
+     with stable ids (kebab-case) for its next questions, [] if none; "addresses" (optional): [{study, question}] naming
+     an earlier study's open question this one takes up, so that study shows "Further studied in" under it.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -209,6 +212,24 @@ def relation_errors(meta, site=None, reg=None):
         if r.get('relation') not in kinds: errs.append(f'relation {r.get("relation")!r} is not one of {", ".join(sorted(kinds))}')
         n = (r.get('note') or '').strip()
         if not 20 <= len(n) <= 300: errs.append(f'related {r.get("study")!r}: note must say in one plain line (20-300 characters) how they relate')
+    mp = os.path.join(ROOT, 'measures.json')
+    known = {m['id'] for m in json.load(open(mp, encoding='utf-8'))['measures']} if os.path.isfile(mp) else set()
+    ms = meta.get('measures')
+    if not (isinstance(ms, list) and ms): errs.append('no "measures": list the shared measure ids this study reports (measures.json; add a new measure there first)')
+    else: errs += [f'measure {x!r} is not in measures.json' for x in ms if x not in known]
+    oq = meta.get('open_questions')
+    if not isinstance(oq, list): errs.append('no "open_questions" list: [{id, text}] for the next questions, or [] if none')
+    else:
+        ids_q = [q.get('id') for q in oq if isinstance(q, dict)]
+        if len(ids_q) != len(oq) or len(set(ids_q)) != len(ids_q) or not all(isinstance(i, str) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', i) for i in ids_q):
+            errs.append('open_questions need unique kebab-case ids')
+        if any(not (q.get('text') or '').strip() for q in oq if isinstance(q, dict)): errs.append('every open question needs its text')
+    for a in meta.get('addresses') or []:
+        t = next((x for x in reg.get('studies', []) if isinstance(a, dict) and str(a.get('study')) in (str(x.get('id')), x.get('slug'))), None)
+        if not t: errs.append(f'WARN addresses {a!r}: study not in studies.json yet'); continue
+        tp = os.path.join(ROOT, 'studies', t['slug'], 'study.json')
+        if os.path.isfile(tp) and a.get('question') not in {q.get('id') for q in json.load(open(tp, encoding='utf-8')).get('open_questions') or []}:
+            errs.append(f'addresses {a!r}: {t["slug"]} has no open question with that id')
     return errs
 
 def main(d):

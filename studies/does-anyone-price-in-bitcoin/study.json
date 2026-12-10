@@ -94,7 +94,7 @@
   {
    "study": "8",
    "relation": "provides_context",
-   "note": "Uses the same three size classes and finds that fees take the largest share of small transactions. That bears on one alternative explanation here, small payments moving off the chain as fees rose, though it does not test that move."
+   "note": "Uses the same three dollar size bands, applied to whole transactions rather than single outputs, and finds that fees take the largest share of small transactions. That bears on one alternative explanation here, small payments moving off the chain as fees rose, though it does not test that move."
   }
  ],
  "references": [
@@ -247,5 +247,22 @@
   "measurement": [
    "round amounts in on-chain outputs"
   ]
- }
+ },
+ "measures": [
+  "round-usd-net",
+  "round-sats-10k",
+  "round-sats-1k",
+  "size-class-output-usd",
+  "calm-day"
+ ],
+ "open_questions": [
+  {
+   "id": "scaling-rounding-test",
+   "text": "Does a bitcoin rounding test that scales with the amount tell the same story?"
+  },
+  {
+   "id": "recurring-payments-unit",
+   "text": "Do recurring payments stay fixed in dollars or in sats?"
+  }
+ ]
 }

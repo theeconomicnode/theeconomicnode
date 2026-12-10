@@ -273,10 +273,20 @@ class Relations(unittest.TestCase):
             'research_themes': {'questions': ['How Bitcoin functions as money']}}
     REG = {'studies': [{'id': '1', 'slug': 'a'}, {'id': '8', 'slug': 'b'}]}
     TH = {'question': 'How Bitcoin functions as money', 'mechanism': ['unit of account'], 'measurement': ['round amounts']}
+    BASE = {'measures': ['fee-burden'], 'open_questions': [{'id': 'next-one', 'text': 'A question?'}]}
     def setUp(self):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import release_check
-        self.f = lambda m: release_check.relation_errors(m, self.SITE, self.REG)
+        self.f = lambda m: release_check.relation_errors(dict(self.BASE, **m), self.SITE, self.REG)
+
+    def test_measures_and_question_ids(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        g = lambda m: release_check.relation_errors(dict({'id': '1', 'themes': self.TH, 'related': []}, **m), self.SITE, self.REG)
+        self.assertTrue(g({'open_questions': []}))                                   # no measures
+        self.assertTrue(g({'measures': ['no-such-measure'], 'open_questions': []}))
+        self.assertTrue(g({'measures': ['fee-burden'], 'open_questions': [{'id': 'Bad Id', 'text': 'x'}]}))
+        self.assertEqual(g({'measures': ['fee-burden'], 'open_questions': []}), [])
 
     def test_explicit_none_and_typed_pass(self):
         self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': []}), [])
