@@ -66,6 +66,7 @@ def subs(text):
     return (text.replace('{{analytics_note}}', stats)
                 .replace('{{contact_email}}', contact)
                 .replace('{{methods_notes}}', notes_list())
+                .replace('{{latest_publication}}', latest_publication())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{follow_list}}', follow_list())
                 .replace('{{podcast_follow}}', podcast_follow())
@@ -428,6 +429,26 @@ def kind_of(s):
 def study_json(slug):
     p = os.path.join(ROOT, 'studies', slug, 'study.json')
     return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
+
+def latest_publication():
+    """Homepage card for the newest publication in the register (study, research note or methods note), from its
+    published fields only, so it changes with each new publication. Before anything is published: the status box."""
+    e = html.escape
+    items = [(s['date'], kind_of(s), f'/research/{s["slug"]}/', s['title'],
+              study_json(s['slug']).get('finding_sentence') or s.get('summary') or '')
+             for s in REG['studies'] if s.get('published') and s.get('date')]
+    items += [(m['date'], 'methods-note', m['path'], m['title'], m['description']) for m in NOTES]
+    if not items:
+        return ('<aside class="status" aria-label="Status"><p class="label">Pre-publication</p>'
+                '<p class="head">Research programme underway</p><p>Our first studies are in confirmation testing. Each will be '
+                'published with its methods, limitations and supporting materials, once it has passed technical review and '
+                'independent challenge. Nothing is published to fill a calendar.</p></aside>')
+    date, kind, href, title, text = max(items, key=lambda x: (x[0], x[1] != 'methods-note'))
+    more = 'Read the study' if kind == 'study' else f'Read the {CATS[kind][0].lower()}'
+    return (f'<aside class="status latest" aria-label="Latest publication"><p class="label">Latest publication · '
+            f'{badge(kind)} <span class="muted">{long_date(date)}</span></p>'
+            f'<p class="head"><a href="{href}">{e(title)}</a></p><p>{e(text)}</p>'
+            f'<p><a href="{href}">{more}</a> · <a href="/research/">All publications in the register</a></p></aside>')
 
 def register_item(s):
     """One published study or research note in the register: its key chart as a thumbnail (the frozen, published chart
