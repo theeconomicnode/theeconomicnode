@@ -1,0 +1,366 @@
+"""
+translation.py: Spanish and Portuguese versions of published pages (studies, research notes, methods notes).
+
+How it works (details in translations/README.md):
+  1. The English page is built as usual. Its readable text is split into segments: each run of text between block
+     tags inside <main>, each alt/title/aria-label attribute, the page title and the description. Code blocks,
+     charts (SVG), scripts and styles are never translated.
+  2. A translator (the Claude agent that prepares the publication pull request) fills translations/<page>/<lang>.json:
+     one {"en", "tr"} pair per segment.
+  3. check() compares every pair mechanically: every number in the English must appear, with the same value, in the
+     translation (written the way that language writes numbers); links, emphasis and inline code must match; no
+     segment may be missing or out of date.
+  4. An outside AI reviewer (tools/translate/review.py, run by CI) reads every pair for meaning, hedging and
+     terminology. Its result is stored as review-<lang>.json and tied to the exact translation it reviewed.
+  5. build.py publishes a translation only if 3 and 4 pass for the current English text. Otherwise the page is
+     left out (English only) and the reason is printed. A translation can never go live unchecked or out of date.
+
+The English version is authoritative; every translated page says so at the top and links to it.
+"""
+import hashlib, html, json, os, re
+from decimal import Decimal, InvalidOperation
+from html.parser import HTMLParser
+from urllib.parse import urljoin
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TDIR = os.path.join(ROOT, 'translations')
+
+# Number style per language. Spanish: decimal point (recommended by the RAE/ASALE Ortografía, 2010, and usual in
+# Mexico, Central America and the Caribbean), thousands grouped with a space. Brazilian Portuguese: decimal comma,
+# thousands point. English: decimal point, thousands comma.
+LANGS = {
+    'es': {
+        'dir': 'es', 'html_lang': 'es', 'og_locale': 'es_LA', 'name': 'Español', 'decimal': '.', 'group': ' ',
+        'label': ('<b>Traducción.</b> Este texto fue traducido del inglés con IA, revisado por un segundo modelo de IA '
+                  'y comprobado automáticamente para que cada cifra coincida con el original. La versión en inglés es la '
+                  'oficial: si difieren, prevalece el inglés. Los gráficos, los datos y el código están en inglés.'),
+        'read_en': 'Leer el original en inglés',
+        'peer': [r'revisi[oó]n(?:es)? (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'arbitraje por pares'],
+    },
+    'pt-BR': {
+        'dir': 'pt', 'html_lang': 'pt-BR', 'og_locale': 'pt_BR', 'name': 'Português', 'decimal': ',', 'group': '.',
+        'label': ('<b>Tradução.</b> Este texto foi traduzido do inglês com IA, revisado por um segundo modelo de IA e '
+                  'conferido automaticamente para que cada número coincida com o original. A versão em inglês é a '
+                  'oficial: em caso de divergência, vale o inglês. Gráficos, dados e código estão em inglês.'),
+        'read_en': 'Ler o original em inglês',
+        'peer': [r'revis[aã]o (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'avalia[cç][aã]o (?:por|entre) pares'],
+    },
+}
+EN_PEER = r'peer[- ]review'
+BLOCK_SEVERITIES = ('critical', 'major')
+
+BLOCK = set('p li h1 h2 h3 h4 h5 h6 dt dd td th caption figcaption blockquote div section article aside header footer '
+            'nav ul ol dl table thead tbody tfoot tr figure main details summary form fieldset legend hr address '
+            # inline SVG charts: each <text>, <title> and <desc> is its own segment, so chart labels are translated
+            'svg g text title desc defs clippath lineargradient radialgradient marker pattern mask symbol use '
+            'rect path line polyline polygon circle ellipse image foreignobject'.split())
+OPAQUE = set('pre script style math noscript template textarea'.split())
+ATTRS = ('alt', 'title', 'aria-label')
+MARK = re.compile(r'<!--tr-->.*?<!--/tr-->\n?', re.S)   # blocks this tool injects; removed before extracting
+
+def sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
+# ---------- segments ----------
+
+class _Tags(HTMLParser):
+    """Records every tag with its exact offsets in the source."""
+    def __init__(self, src):
+        super().__init__(convert_charrefs=False)
+        self.src = src; self.tags = []
+        self.lines = [0]
+        for m in re.finditer('\n', src): self.lines.append(m.end())
+    def _off(self):
+        ln, col = self.getpos(); return self.lines[ln - 1] + col
+    def handle_starttag(self, tag, attrs):
+        s = self._off(); raw = self.get_starttag_text(); self.tags.append((s, s + len(raw), tag, 'start', raw))
+    def handle_startendtag(self, tag, attrs):
+        s = self._off(); raw = self.get_starttag_text(); self.tags.append((s, s + len(raw), tag, 'startend', raw))
+    def handle_endtag(self, tag):
+        s = self._off(); e = self.src.index('>', s) + 1; self.tags.append((s, e, tag, 'end', self.src[s:e]))
+
+def _region(doc, tags):
+    starts = [t for t in tags if t[2] == 'main' and t[3] == 'start']
+    ends = [t for t in tags if t[2] == 'main' and t[3] == 'end']
+    if starts and ends: return starts[0][1], ends[-1][0]
+    b = [t for t in tags if t[2] == 'body' and t[3] == 'start']; be = [t for t in tags if t[2] == 'body' and t[3] == 'end']
+    return (b[0][1] if b else 0), (be[-1][0] if be else len(doc))
+
+def plain(s): return html.unescape(re.sub(r'<[^>]+>', '', s))
+
+def extract(doc):
+    """Segments of an English page: list of dicts {kind: text|attr|title|description, en, start, end} in document
+    order. start/end are offsets in doc (None for title and description, which are set in the head)."""
+    doc = MARK.sub('', doc)
+    p = _Tags(doc); p.feed(doc); p.close()
+    lo, hi = _region(doc, p.tags)
+    segs = []
+    def flush(a, b):
+        span = doc[a:b]
+        if not re.search(r'[^\W\d_]', plain(span)): return
+        a += len(span) - len(span.lstrip()); b -= len(span) - len(span.rstrip())
+        segs.append({'kind': 'text', 'en': doc[a:b], 'start': a, 'end': b})
+    run, opaque, depth = lo, None, 0
+    for s, e, tag, kind, raw in p.tags:
+        if s < lo or s >= hi: continue
+        if opaque:
+            if tag == opaque: depth += {'start': 1, 'end': -1}.get(kind, 0)
+            if depth == 0: opaque, run = None, e
+            continue
+        if tag in OPAQUE and kind == 'start':
+            flush(run, s); opaque, depth = tag, 1; continue
+        if tag in BLOCK:
+            flush(run, s); run = e
+        if kind in ('start', 'startend'):
+            for a in ATTRS:
+                m = re.search(r'\s' + a + r'="([^"]*)"', raw)
+                if m and re.search(r'[^\W\d_]', html.unescape(m.group(1))):
+                    segs.append({'kind': 'attr', 'en': m.group(1), 'start': s + m.start(1), 'end': s + m.end(1)})
+    if not opaque: flush(run, hi)
+    segs.sort(key=lambda x: x['start'])
+    t = re.search(r'<title>(.*?)</title>', doc, re.S)
+    d = re.search(r'<meta name="description" content="([^"]*)"', doc)
+    head = []
+    if t: head.append({'kind': 'title', 'en': re.sub(r'\s*\|\s*The Economic Node$', '', t.group(1).strip()), 'start': None, 'end': None})
+    if d: head.append({'kind': 'description', 'en': d.group(1), 'start': None, 'end': None})
+    return head + segs
+
+def key_of(path): return path.strip('/')
+def tr_path(path, lang): return '/' + LANGS[lang]['dir'] + '/' + key_of(path) + '/'
+def tfile(path, lang): return os.path.join(TDIR, key_of(path), lang + '.json')
+def rfile(path, lang): return os.path.join(TDIR, key_of(path), f'review-{lang}.json')
+
+def load(f):
+    if not os.path.isfile(f): return None
+    with open(f, encoding='utf-8') as fh: return json.load(fh)
+
+def tr_hash(t): return sha(json.dumps(t['segments'], ensure_ascii=False, sort_keys=True))
+
+def match(segs, t):
+    """Pairs each current English segment with a translation by exact English text (in order, so repeated texts
+    each get their own). Returns (list of translations or None per segment, list of unused translated pairs)."""
+    pool = {}
+    for i, s in enumerate(t['segments'] if t else []): pool.setdefault((s.get('kind', 'text'), s['en']), []).append(i)
+    used, out = set(), []
+    for s in segs:
+        idx = pool.get((s['kind'], s['en']), [])
+        idx = [i for i in idx if i not in used]
+        if idx and (t['segments'][idx[0]].get('tr') or '').strip():
+            used.add(idx[0]); out.append(t['segments'][idx[0]]['tr'])
+        else:
+            if idx: used.add(idx[0])
+            out.append(None)
+    unused = [t['segments'][i] for i in range(len(t['segments'] if t else [])) if i not in used]
+    return out, unused
+
+def prepare(path, doc, lang):
+    """Creates or refreshes translations/<page>/<lang>.json from the English page: keeps every existing translation
+    whose English text is unchanged and adds empty entries for new or changed text. Returns (file, todo count)."""
+    segs = extract(doc); f = tfile(path, lang); t = load(f)
+    trs, _ = match(segs, t)
+    new = {'lang': lang, 'source': path, 'segments': [{'kind': s['kind'], 'en': s['en'], 'tr': tr or ''} for s, tr in zip(segs, trs)]}
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(new, ensure_ascii=False, indent=1) + '\n')
+    return f, sum(1 for x in trs if x is None)
+
+# ---------- mechanical checks ----------
+
+def _numbers(text, lang, en_text=''):
+    """Values of every number written in digits, parsed the way the language writes them. Returns (values, errors)."""
+    text = plain(text).replace(' ', ' ').replace(' ', ' ').replace(' ', ' ')
+    vals, errs = [], []
+    if lang == 'en': dec, grp = '.', ','
+    else: dec, grp = LANGS[lang]['decimal'], LANGS[lang]['group']
+    g = re.escape(grp)
+    pat = re.compile(r'(?<![\w.,])\d+(?:[.,]\d+)*' if grp != ' ' else r'(?<![\w.,])\d{1,3}(?: \d{3})+(?![\d])(?:[.,]\d+)?|(?<![\w.,])\d+(?:[.,]\d+)*')
+    for m in pat.finditer(text):
+        tok = m.group(0).rstrip('.,')
+        body = tok.replace(' ', '') if grp == ' ' else tok
+        parts = re.split(r'([.,])', body)
+        seps = parts[1::2]; nums = parts[0::2]
+        # grouping separators: every group after the first exactly 3 digits
+        if grp != ' ' and seps and all(sp == grp for sp in seps) and all(len(n) == 3 for n in nums[1:]) and len(nums[0]) <= 3:
+            v = ''.join(nums)
+        elif grp != ' ' and len(seps) >= 2 and all(sp == grp for sp in seps[:-1]) and seps[-1] == dec and all(len(n) == 3 for n in nums[1:-1]) and len(nums[0]) <= 3:
+            v = ''.join(nums[:-1]) + '.' + nums[-1]
+        elif len(seps) == 1 and seps[0] == dec:
+            v = nums[0] + '.' + nums[1]
+        elif not seps:
+            v = nums[0]
+        elif len(seps) > 1 and len(set(seps)) == 1:   # version numbers and dotted identifiers (1.2.3): compared literally
+            vals.append(tok); continue
+        elif tok in plain(en_text) and not re.fullmatch(r'\d{1,3}(?:[.,]\d{3})+', tok):
+            # left exactly as in the English and unambiguous for this language's readers (a version such as 4.0)
+            vals += _numbers(tok, 'en')[0]; continue
+        else:
+            errs.append(f'"{tok}" is not written the way {lang} writes numbers'); vals.append(tok); continue
+        try: vals.append(str(Decimal(v).normalize()))
+        except InvalidOperation: vals.append(tok)
+    return sorted(vals), errs
+
+def _inline(s):
+    tags = sorted(re.sub(r'\s+', ' ', m.group(0)) for m in re.finditer(r'<(?!/)[a-zA-Z][^>]*>', s))
+    code = sorted(re.findall(r'<code>(.*?)</code>', s, re.S))
+    return tags, code
+
+def check_pairs(segs, trs, lang):
+    """Errors that block publication. Each error names the segment number (as in review bundles)."""
+    errs = []
+    for i, (s, tr) in enumerate(zip(segs, trs), 1):
+        if tr is None: errs.append(f'[{i}] not translated (or the English changed): {plain(s["en"])[:70]}'); continue
+        ne, _ = _numbers(s['en'], 'en'); nt, bad = _numbers(tr, lang, s['en'])
+        errs += [f'[{i}] {b}' for b in bad]
+        if ne != nt: errs.append(f'[{i}] numbers differ: English {ne}, translation {nt}')
+        if s['kind'] == 'text':
+            te, ce = _inline(s['en']); tt, ct = _inline(tr)
+            if te != tt: errs.append(f'[{i}] links or formatting differ from the English')
+            if ce != ct: errs.append(f'[{i}] inline code changed (code is never translated)')
+        elif re.search(r'[<>"]', tr):
+            errs.append(f'[{i}] {s["kind"]} must be plain text without < > or "')
+        peer = sum(len(re.findall(p, plain(tr), re.I)) for p in LANGS[lang]['peer'])
+        if peer > len(re.findall(EN_PEER, plain(s['en']), re.I)):
+            errs.append(f'[{i}] says "peer review", which the English does not (AI review is never called peer review)')
+        if s['kind'] == 'description' and not 50 <= len(html.unescape(tr)) <= 160:
+            errs.append(f'[{i}] description must be 50 to 160 characters (now {len(html.unescape(tr))})')
+        if s['kind'] == 'title' and not 10 <= len(html.unescape(tr)) <= 62:
+            errs.append(f'[{i}] title must be 10 to 62 characters (now {len(html.unescape(tr))})')
+    return errs
+
+def status(path, doc, lang):
+    """(state, details). state: missing | incomplete | failing | unreviewed | blocked | ready."""
+    t = load(tfile(path, lang))
+    if not t: return 'missing', []
+    segs = extract(doc); trs, _ = match(segs, t)
+    errs = check_pairs(segs, trs, lang)
+    if any(x is None for x in trs): return 'incomplete', errs
+    if errs: return 'failing', errs
+    r = load(rfile(path, lang))
+    if not r or r.get('translation_sha256') != tr_hash(t): return 'unreviewed', []
+    resp = r.get('responses') or {}
+    open_f = [f'{f["id"]} ({f["severity"]}): {f.get("problem", "")[:90]}' for f in r.get('findings', [])
+              if f.get('severity') in BLOCK_SEVERITIES and not re.match(r'(rejected|limitation):\s*\S', resp.get(f['id'], ''))]
+    return ('blocked', open_f) if open_f else ('ready', [])
+
+def pages_with_translations():
+    """English paths (e.g. /research/<slug>/) that have a translations folder."""
+    out = []
+    for d, _, fs in os.walk(TDIR):
+        for f in fs:
+            if f[:-5] in LANGS and f.endswith('.json'):
+                t = load(os.path.join(d, f))
+                if t and t.get('source'): out.append(t['source'])
+    return sorted(set(out))
+
+# ---------- assembling a translated page ----------
+
+def _title_tag(title, name='The Economic Node'):
+    full = f'{title} | {name}'
+    return full if len(html.unescape(full)) <= 62 else title
+
+def _ld(doc, en_url, url, lang, title, desc):
+    skip = {'Organization', 'WebSite', 'Dataset', 'DataDownload', 'ImageObject', 'ContactPoint', 'PropertyValue'}
+    def walk(x):
+        if isinstance(x, list): return [walk(v) for v in x]
+        if not isinstance(x, dict): return x
+        if x.get('@type') in skip: return x
+        y = {}
+        for k, v in x.items():
+            if isinstance(v, str) and v.startswith(en_url) and v[len(en_url):] in ('', '#page', '#article', '#breadcrumb'):
+                v = url + v[len(en_url):]
+            elif k == 'inLanguage':
+                v = lang
+            else:
+                v = walk(v)
+            y[k] = v
+        if x.get('@type') in ('ScholarlyArticle', 'TechArticle', 'Article'):
+            for k in ('headline', 'name'):
+                if k in y: y[k] = html.unescape(title)[:110] if k == 'headline' else html.unescape(title)
+            for k in ('description', 'abstract'):
+                if k in y: y[k] = html.unescape(desc)
+            y['translationOfWork'] = {'@id': en_url + '#article'}
+        elif x.get('@type') in ('WebPage', 'AboutPage', 'CollectionPage', 'ContactPage'):
+            if 'name' in y: y['name'] = html.unescape(title)
+            if 'description' in y: y['description'] = html.unescape(desc)
+        if x.get('@type') == 'ListItem' and isinstance(x.get('item'), str) and x['item'] == en_url: y['name'] = html.unescape(title)
+        return y
+    def sub(m):
+        try: data = json.loads(m.group(1))
+        except ValueError: return m.group(0)
+        return '<script type="application/ld+json">' + json.dumps(walk(data), separators=(',', ':'), ensure_ascii=False) + '</script>'
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', sub, doc, flags=re.S)
+
+def hreflang_block(base, en_path, langs):
+    links = [f'<link rel="alternate" hreflang="en" href="{base}{en_path}">']
+    links += [f'<link rel="alternate" hreflang="{LANGS[l]["html_lang"]}" href="{base}{tr_path(en_path, l)}">' for l in langs]
+    links.append(f'<link rel="alternate" hreflang="x-default" href="{base}{en_path}">')
+    return '<!--tr-->' + ''.join(links) + '<!--/tr-->\n'
+
+def assemble(doc, path, lang, trs, segs, base, langs):
+    """The translated page: the English page with every segment replaced, then marked as a translation."""
+    L = LANGS[lang]; doc = MARK.sub('', doc)
+    en_url, url = base + path, base + tr_path(path, lang)
+    title = desc = None
+    body = [(s, tr) for s, tr in zip(segs, trs) if s['start'] is not None]
+    for s, tr in zip(segs, trs):
+        if s['kind'] == 'title': title = tr
+        if s['kind'] == 'description': desc = tr
+    for s, tr in sorted(body, key=lambda x: -x[0]['start']):
+        doc = doc[:s['start']] + tr + doc[s['end']:]
+    title = title or 'The Economic Node'; desc = desc or ''
+    # relative links and images point back to the English page's files (data, charts, code)
+    def rel(m):
+        v = m.group(2)
+        if re.match(r'(/|#|[a-z][a-z0-9+.-]*:|//)', v, re.I): return m.group(0)
+        return f'{m.group(1)}="{urljoin(path, v)}"'
+    doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
+    doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
+    doc = re.sub(r'<title>.*?</title>', f'<title>{_title_tag(title)}</title>', doc, count=1, flags=re.S)
+    for attr, val in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc),
+                      ('name="twitter:title"', title), ('name="twitter:description"', desc),
+                      ('property="og:url"', url), ('property="og:locale"', L['og_locale'])):
+        doc = re.sub(r'(<meta ' + re.escape(attr) + r' content=")[^"]*(")', lambda m: m.group(1) + val + m.group(2), doc, count=1)
+    if 'property="og:locale"' not in doc:
+        doc = doc.replace('</head>', f'<meta property="og:locale" content="{L["og_locale"]}">\n</head>', 1)
+    doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc, count=1)
+    doc = _ld(doc, en_url, url, L['html_lang'], title, desc)
+    doc = doc.replace('</head>', hreflang_block(base, path, langs) + '</head>', 1)
+    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]} '
+             f'<a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.</p></aside><!--/tr-->\n')
+    m = re.search(r'</h1>\n?', doc)
+    return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
+
+def mark_english(doc, path, base, langs):
+    """Adds hreflang links and a small language switch (under the title) to the English page."""
+    doc = MARK.sub('', doc)
+    doc = doc.replace('</head>', hreflang_block(base, path, langs) + '</head>', 1)
+    links = ' · '.join(f'<a href="{tr_path(path, l)}" hreflang="{LANGS[l]["html_lang"]}" lang="{LANGS[l]["html_lang"]}">{LANGS[l]["name"]}</a>' for l in langs)
+    switch = f'<!--tr--><p class="langs">Also in {links} <span class="muted">(translations; English is authoritative)</span></p><!--/tr-->\n'
+    m = re.search(r'</h1>\n?', doc)
+    return doc[:m.end()] + switch + doc[m.end():] if m else doc
+
+def dist_file(dist, path):
+    return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
+
+def build_translations(dist, base, log=print):
+    """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready'.
+    Returns {translated url: date} for the sitemap."""
+    urls = {}
+    for path in pages_with_translations():
+        src = dist_file(dist, path)
+        if not os.path.isfile(src):
+            log(f'Translation skipped: {path} is not a published English page'); continue
+        doc = open(src, encoding='utf-8').read()
+        ready = []
+        for lang in LANGS:
+            st, details = status(path, doc, lang)
+            if st == 'ready': ready.append(lang)
+            elif st != 'missing': log(f'Translation not published: {tr_path(path, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
+        if not ready: continue
+        segs = extract(doc)
+        for lang in ready:
+            trs, _ = match(segs, load(tfile(path, lang)))
+            out = dist_file(dist, tr_path(path, lang))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(out, 'w', encoding='utf-8').write(assemble(doc, path, lang, trs, segs, base, ready))
+            urls[base + tr_path(path, lang)] = (load(rfile(path, lang)) or {}).get('date')
+        open(src, 'w', encoding='utf-8').write(mark_english(doc, path, base, ready))
+    return urls
