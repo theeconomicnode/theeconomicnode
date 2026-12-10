@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How much of a Bitcoin transaction&#39;s value goes to fees, by size? Every year from 2012 to 2025, small transactions gave up a far larger share than large ones.">
+<title>Why Bitcoin fees weigh more on small transactions</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-research-note">Research note</span> <span class="muted">Version 1.0 · Published December 11, 2026 · Last reassessed December 10, 2026</span></p>
+<h1>Why Bitcoin fees weigh more on small transactions</h1>
+<p class="lede" style="margin-bottom:.4em"><b>The reader's question: Is Bitcoin cheap to use if you only move small amounts?</b> Bitcoin's fee isn't a percentage of what you send. It is a price per unit of block space times the space your transaction takes. Two transfers that take the same space and bid the same price pay the same fee, whether they move $20 or $50,000.</p>
+<p class="lede"><b>In every year from 2012 to 2025, transactions under $100 gave up a far larger share of their recorded value to fees than transactions of $10,000 or more, usually by a factor of a thousand or more.</b> In 2021, three in four small transactions paid at least 1% of their value in fees; fewer than one in a hundred large ones did. The burden falls as the transaction's value rises. It is a pattern in transactions, not a measure of what individual people pay.</p>
+
+<div id="article">
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>On Bitcoin's own chain, small transactions gave up a far larger share of their recorded value to fees than large ones in every year from 2012 to 2025, and the gap was wider still in each of the three costliest fee months.</b></p>
+<h3>In plain language</h3>
+<p>A Bitcoin fee works like postage priced by the envelope's size, not by what is inside. If a $20 transaction and a $20,000 one take the same room in a block and bid the same price for it, they pay the same fee. We measured what that means in practice, for every eligible transaction from 2012 to 2025, split into three sizes: under $100, $100 to under $10,000, and $10,000 or more. The smallest group always paid by far the most relative to what it moved. In high-fee years most small transactions paid at least 1% of their value, while large ones almost never did. One limit matters from the start: these are transactions grouped by their recorded value, including any change returned to the sender, not individual payments, and not a measure of what individual people pay. A $50 withdrawal from an exchange can sit inside one large bulk transaction, and the ledger doesn't show what the exchange charged its customer.</p>
+<details class="tech" id="technical-summary"><summary>Technical summary <span>methods and principal results</span></summary>
+<p>From a full scan of the chain (blocks to 979,414), each non-coinbase transaction on a day with a price and with at least one output of 1,000 sats or more (OP_RETURN excluded) is classed by the dollar value of those outputs at the daily close, change included: under $100, $100 to under $10,000, $10,000 or more. For each class and year we compute the fee rate (total fees over total value) and the share of transactions paying at least 1% of value. Predictions were frozen and timestamped on Bitcoin before the data were opened, and run once. The fee rate fell in the order small &gt; mid &gt; large in all 14 years, 2012–2025, with small-to-large ratios from 454× to 8,259× (above 1,000× in 11 of 14 years). The share of small transactions paying at least 1% ranged from 22.4% (2012) to 85.7% (2023); for large transactions it never exceeded 0.6%. The gap between the two shares was larger in each of the three months with the highest mean fee per transaction (December 2017, April 2021, December 2023) than in the three months before. Comparisons around SegWit and Taproot are descriptive only, because fee demand moved at the same time.</p>
+</details>
+</section>
+
+<nav class="layers" aria-label="Layers of this note"><span>This note in three layers:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>Regressive every year:</b> in each of the 14 years from 2012 to 2025, transactions under $100 had the highest fee rate (total fees over total value) and transactions of $10,000 or more the lowest, by a factor of 454 to 8,259.</li>
+<li><b>In 2021:</b> 76% of transactions under $100 paid at least 1% of their value in fees, against 27% of mid-sized ones and 0.55% of those of $10,000 or more. Summed over all small transactions that year, fees came to 7.7% of their total value (a pooled figure, not the fee of a typical small transaction).</li>
+<li><b>In 2025:</b> 42% of small transactions still paid at least 1%, against 0.03% of large ones.</li>
+<li><b>Costliest months:</b> in each of the three months with the highest average fee per transaction, the gap between small and large transactions was larger than in the three months before, by 13.2, 1.2 and 9.5 percentage points.</li>
+</ul>
+</section>
+
+<figure class="fig" id="chart-burden">
+<p class="ctitle">Small transactions bear the fee burden</p>
+<p class="csub">Share of transactions paying at least 1% of their value in fees, by transaction size, 2014–2025 (2025 values in the legend)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 468" width="600" height="468" role="img" aria-labelledby="bt bd"><title id="bt">Share of transactions paying at least 1% of their value in fees, by size, 2014 to 2025</title><desc id="bd">Under &#36;100: between 22% and 86% a year, 42% in 2025. &#36;100 to under &#36;10,000: under 28% every year, 3.3% in 2025. &#36;10,000 or more: under 0.6% every year, 0.03% in 2025.</desc>
+<line x1="20" x2="52" y1="21" y2="21" stroke="var(--btc)" stroke-width="4"/>
+<text x="62" y="26" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">Under &#36;100: <tspan font-weight="650">42.2% in 2025</tspan></text>
+<line x1="20" x2="52" y1="47" y2="47" stroke="var(--usd)" stroke-width="4"/>
+<text x="62" y="52" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">&#36;100 to under &#36;10,000: <tspan font-weight="650">3.3% in 2025</tspan></text>
+<line x1="20" x2="52" y1="73" y2="73" stroke="var(--ink2)" stroke-width="4"/>
+<text x="62" y="78" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">&#36;10,000 or more: <tspan font-weight="650">0.03% in 2025</tspan></text>
+<line x1="52" x2="578" y1="404.0" y2="404.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="409.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">0%</text>
+<line x1="52" x2="578" y1="329.0" y2="329.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="334.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">25%</text>
+<line x1="52" x2="578" y1="254.0" y2="254.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="259.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">50%</text>
+<line x1="52" x2="578" y1="179.0" y2="179.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="184.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">75%</text>
+<line x1="52" x2="578" y1="104.0" y2="104.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44" y="109.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">100%</text>
+<text x="52.0" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2014</text>
+<text x="147.6" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2016</text>
+<text x="243.3" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2018</text>
+<text x="338.9" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2020</text>
+<text x="434.5" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2022</text>
+<text x="578.0" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2025</text>
+<polyline points="52.0,404.0 99.8,404.0 147.6,404.0 195.5,403.4 243.3,403.5 291.1,403.9 338.9,403.5 386.7,402.3 434.5,403.9 482.4,402.9 530.2,402.7 578.0,403.9" fill="none" stroke="var(--ink2)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="403.9" r="5" fill="var(--ink2)"/>
+<polyline points="52.0,403.9 99.8,403.9 147.6,403.5 195.5,350.6 243.3,378.2 291.1,385.5 338.9,366.0 386.7,322.6 434.5,394.1 482.4,341.0 530.2,337.6 578.0,394.1" fill="none" stroke="var(--usd)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="394.1" r="5" fill="var(--usd)"/>
+<polyline points="52.0,336.6 99.8,332.2 147.6,310.3 195.5,173.6 243.3,293.4 291.1,276.0 338.9,230.2 386.7,176.4 434.5,240.0 482.4,146.9 530.2,160.9 578.0,277.3" fill="none" stroke="var(--btc)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="277.3" r="5" fill="var(--btc)"/>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 514" width="420" height="514" role="img" aria-labelledby="bt2 bd2"><title id="bt2">Share of transactions paying at least 1% of their value in fees, by size, 2014 to 2025</title><desc id="bd2">Under &#36;100: between 22% and 86% a year, 42% in 2025. &#36;100 to under &#36;10,000: under 28% every year, 3.3% in 2025. &#36;10,000 or more: under 0.6% every year, 0.03% in 2025.</desc>
+<line x1="20" x2="52" y1="23" y2="23" stroke="var(--btc)" stroke-width="4"/>
+<text x="62" y="28" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">Under &#36;100: <tspan font-weight="650">42.2%</tspan></text>
+<line x1="20" x2="52" y1="52" y2="52" stroke="var(--usd)" stroke-width="4"/>
+<text x="62" y="57" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">&#36;100 to under &#36;10,000: <tspan font-weight="650">3.3%</tspan></text>
+<line x1="20" x2="52" y1="81" y2="81" stroke="var(--ink2)" stroke-width="4"/>
+<text x="62" y="86" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">&#36;10,000 or more: <tspan font-weight="650">0.03%</tspan></text>
+<line x1="57" x2="398" y1="444.0" y2="444.0" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="449.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">0%</text>
+<line x1="57" x2="398" y1="361.5" y2="361.5" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="366.5" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">25%</text>
+<line x1="57" x2="398" y1="279.0" y2="279.0" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="284.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">50%</text>
+<line x1="57" x2="398" y1="196.5" y2="196.5" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="201.5" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">75%</text>
+<line x1="57" x2="398" y1="114.0" y2="114.0" stroke="var(--line)" stroke-width="1"/>
+<text x="49" y="119.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">100%</text>
+<text x="57.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2014</text>
+<text x="150.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2017</text>
+<text x="243.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2020</text>
+<text x="336.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2023</text>
+<text x="398.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2025</text>
+<polyline points="57.0,444.0 88.0,444.0 119.0,444.0 150.0,443.3 181.0,443.4 212.0,443.8 243.0,443.5 274.0,442.2 305.0,443.9 336.0,442.7 367.0,442.6 398.0,443.9" fill="none" stroke="var(--ink2)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="443.9" r="5" fill="var(--ink2)"/>
+<polyline points="57.0,443.9 88.0,443.9 119.0,443.5 150.0,385.2 181.0,415.6 212.0,423.7 243.0,402.2 274.0,354.4 305.0,433.1 336.0,374.8 367.0,371.0 398.0,433.1" fill="none" stroke="var(--usd)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="433.1" r="5" fill="var(--usd)"/>
+<polyline points="57.0,369.8 88.0,365.0 119.0,340.9 150.0,190.6 181.0,322.3 212.0,303.2 243.0,252.8 274.0,193.6 305.0,263.6 336.0,161.2 367.0,176.6 398.0,304.6" fill="none" stroke="var(--btc)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="304.6" r="5" fill="var(--btc)"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each line is a size class, by the dollar value of the transaction's outputs at that day's price. 1% is a yardstick we chose in advance. The 2023–24 small-transaction levels include <dfn>inscriptions</dfn> (transactions that write data such as images into Bitcoin); how much they add isn't measured here. The 2017 and 2021 levels, before inscriptions existed, were also high (77% and 76%, against 86% in 2023). The chart starts in 2014 as a display choice; 2012–13, when dice-gambling sites were active, are in the table in layer 2.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Under $100</th><th>$100 to under $10,000</th><th>$10,000 or more</th></tr></thead><tbody><tr><td>2014</td><td>22.5%</td><td>0.04%</td><td>0.00%</td></tr><tr><td>2015</td><td>23.9%</td><td>0.02%</td><td>0.00%</td></tr><tr><td>2016</td><td>31.2%</td><td>0.17%</td><td>0.00%</td></tr><tr><td>2017</td><td>76.8%</td><td>17.8%</td><td>0.21%</td></tr><tr><td>2018</td><td>36.9%</td><td>8.6%</td><td>0.17%</td></tr><tr><td>2019</td><td>42.7%</td><td>6.2%</td><td>0.05%</td></tr><tr><td>2020</td><td>57.9%</td><td>12.7%</td><td>0.16%</td></tr><tr><td>2021</td><td>75.9%</td><td>27.1%</td><td>0.55%</td></tr><tr><td>2022</td><td>54.7%</td><td>3.3%</td><td>0.04%</td></tr><tr><td>2023</td><td>85.7%</td><td>21.0%</td><td>0.38%</td></tr><tr><td>2024</td><td>81.0%</td><td>22.1%</td><td>0.42%</td></tr><tr><td>2025</td><td>42.2%</td><td>3.3%</td><td>0.03%</td></tr></tbody></table><p class="src">Values under 0.01% show as 0.00%; an exact zero shows as 0 (none).</p></div></details>
+<p class="src">Source: The Economic Node, main run of December 10, 2026.</p>
+</figure>
+
+<h2>What we measured</h2>
+<p>Bitcoin records transactions in blocks of limited size, about one every ten minutes. That room, <b>block space</b>, is scarce, so senders bid for it: the fee is a <b>price per unit of space</b> times the space a transaction takes. The space depends mainly on how many coins a transaction spends and creates, and of what type, not on how much money it moves. So, at a given price, the fee doesn't grow with the amount, and it weighs more on small amounts. A charge like that is <b>regressive</b> in the sense we use here: it takes a larger share of smaller transactions, as a flat fee on a bank transfer does. (We mean by transaction value, not by anyone's income.)</p>
+<p>Simple arithmetic points to the direction; the size was unknown. So we sorted every eligible transaction from 2012 to 2025 into three size classes (an analysis choice), by the dollar value of its outputs at that day's price, and asked two things for each year: how much of their recorded value went to fees, and what share of transactions gave up at least 1% of their value. We use <b>transactions</b> because that is what the ledger records. A transaction is not the same as a payment or a person (see "What we can't tell").</p>
+
+<h2>The surprising part</h2>
+<p>Even in 2012–16, when small transactions' pooled fee rate was under 0.5%, between 22% and 32% of them paid at least 1% of their value, while almost no large ones did. The gap was there from the start of the series; in the three costliest months it was wider still. In April 2021 the gap between the two shares reached 97.4 percentage points, already 96.2 in the three months before: at least 97% of small transactions crossed the 1% line that month.</p>
+
+<figure class="fig" id="chart-spikes">
+<p class="ctitle">The gap grew in each of the three costliest months</p>
+<p class="csub">Percentage points between the share of small and large transactions paying at least 1% of value: three months before each spike vs the spike month</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 382" width="600" height="382" role="img" aria-labelledby="st sd"><title id="st">Gap between small and large transactions paying at least 1%, before and during the three costliest months</title><desc id="sd">Percentage points, three months before and the month itself. December 2017: 83.5 then 96.8. April 2021: 96.2 then 97.4. December 2023: 88.7 then 98.2.</desc>
+<rect x="20" y="12" width="16" height="16" fill="var(--line)"/>
+<text x="42" y="26" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">Three months before</text>
+<rect x="231" y="12" width="16" height="16" fill="var(--btc)"/>
+<text x="253" y="26" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">Costliest month</text>
+<text x="20" y="58" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">December 2017</text>
+<rect x="20" y="68" width="426.1" height="24" fill="var(--line)"/>
+<text x="454.1" y="86.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">83.5</text>
+<rect x="20" y="98" width="493.6" height="24" fill="var(--btc)"/>
+<text x="521.6" y="116.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">96.8</text>
+<text x="20" y="162" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">April 2021</text>
+<rect x="20" y="172" width="490.9" height="24" fill="var(--line)"/>
+<text x="518.9" y="190.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">96.2</text>
+<rect x="20" y="202" width="496.8" height="24" fill="var(--btc)"/>
+<text x="524.8" y="220.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">97.4</text>
+<text x="20" y="266" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">December 2023</text>
+<rect x="20" y="276" width="452.4" height="24" fill="var(--line)"/>
+<text x="480.4" y="294.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">88.7</text>
+<rect x="20" y="306" width="500.7" height="24" fill="var(--btc)"/>
+<text x="528.7" y="324.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">98.2</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 418" width="420" height="418" role="img" aria-labelledby="st2 sd2"><title id="st2">Gap between small and large transactions paying at least 1%, before and during the three costliest months</title><desc id="sd2">Percentage points, three months before and the month itself. December 2017: 83.5 then 96.8. April 2021: 96.2 then 97.4. December 2023: 88.7 then 98.2.</desc>
+<rect x="20" y="13" width="17" height="17" fill="var(--line)"/>
+<text x="44" y="28" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">Three months before</text>
+<rect x="252" y="13" width="17" height="17" fill="var(--btc)"/>
+<text x="276" y="28" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">Costliest month</text>
+<text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="650" fill="var(--ink)">December 2017</text>
+<rect x="20" y="75" width="269.9" height="27" fill="var(--line)"/>
+<text x="297.9" y="94.5" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">83.5</text>
+<rect x="20" y="108" width="312.6" height="27" fill="var(--btc)"/>
+<text x="340.6" y="127.5" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">96.8</text>
+<text x="20" y="178" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="650" fill="var(--ink)">April 2021</text>
+<rect x="20" y="189" width="310.9" height="27" fill="var(--line)"/>
+<text x="338.9" y="208.5" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">96.2</text>
+<rect x="20" y="222" width="314.6" height="27" fill="var(--btc)"/>
+<text x="342.6" y="241.5" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">97.4</text>
+<text x="20" y="292" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="650" fill="var(--ink)">December 2023</text>
+<rect x="20" y="303" width="286.5" height="27" fill="var(--line)"/>
+<text x="314.5" y="322.5" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">88.7</text>
+<rect x="20" y="336" width="317.1" height="27" fill="var(--btc)"/>
+<text x="345.1" y="355.5" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">98.2</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> a value of 97 means the share of small transactions paying at least 1% was 97 percentage points higher than the share of large ones. The three months are those with the highest mean fee per transaction in dollars, at least six months apart, chosen by a rule set in advance. December 2023 fell in a period of many inscriptions, not measured here. These are three comparisons, not a rule about every spike.</p>
+<p class="src">Source: The Economic Node, main run of December 10, 2026. Intervals in layer 2.</p>
+</figure>
+
+<h2>The strongest counterargument</h2>
+<p><b>What it suggests:</b> moving small amounts directly on Bitcoin's main chain is relatively expensive, measured as fees against value. <b>What else could explain it:</b> the small class is a mix: gambling bets in the early years, inscriptions since 2023, sweeps of tiny coins, and wallet habits in how coins are chosen and fees bid. Many small amounts never appear as their own transaction: they arrive inside an exchange's bulk withdrawal, or move on second layers such as the Lightning Network. <b>What tells them apart:</b> the ordering holds in every year, including those before inscriptions, so it doesn't depend on them; we haven't measured how much each kind of activity adds. <b>Unresolved:</b> the note describes what transactions of a given recorded size paid on the chain, not what any person paid in the end.</p>
+
+<h2>What it means</h2>
+<p>Charges that don't scale with the amount fall hardest on small amounts in any payment system. One familiar example: the US cap on the interchange fee that large banks may charge merchants on a debit card purchase is 21 cents plus 0.05% of the purchase, plus a one-cent fraud adjustment for banks that qualify (<a href="https://www.federalreserve.gov/paymentsystems/regii-about.htm">Federal Reserve</a>, 2011). That part alone is about 2% of a $10 purchase and almost nothing on a $1,000 one. It is a charge on merchants, not a like-for-like comparison. What Bitcoin adds is visibility: every fee and every amount is public, so the fee paid relative to recorded value can be measured on every eligible on-chain transaction for 14 years rather than estimated from averages. And because Bitcoin's fee is set by bidding for scarce space, its level changes with demand.</p>
+<p>For Bitcoin itself, this puts numbers on a long-running argument: the main chain is a relatively costly place for small transactions. Batching and second layers are often presented as ways around that cost; this note doesn't measure what they cost or whether fees caused anyone to use them. Whether the pattern is a sensible design trade-off or a barrier depends on what you think the base layer is for, and the data can't settle that.</p>
+
+<h2>What we can't tell</h2>
+<p>The most important limit is the one above: these are <b>transactions grouped by recorded value, not payments or people</b>. A batch that pays 200 withdrawals of $50 is one transaction, classed by its total, and how the exchange passes the fee on is invisible. Change returned to the sender is counted in value; that can lower a transaction's fee share and move it into a larger class, and we haven't measured the net effect. The note sees only what settled on the chain, not payments routed elsewhere or never made. We published three size classes, so the curve within each class isn't shown.</p>
+
+<h2>What changed in our understanding, and what comes next</h2>
+<p>Before this note, "fees weigh on small transactions" was an argument. Now it has a size and a history: a burden that was there in every year, that was wider in each of the three costliest months than in the months before, and that falls by a factor of hundreds to thousands from small to large transactions. Next questions: how much of the smallest coins becomes uneconomic to spend at high fees, who would be priced out if signatures grow after a quantum-resistance upgrade, and whether high fees push small payments off the chain.</p>
+
+<h2>What this means for you</h2>
+<p>If you send small amounts on Bitcoin's main chain, fees can take a noticeable share, and in the costliest months most small transactions gave up at least 1%. Fees are set by bidding for space, so they change with demand. For large transfers the same fee is a tiny share of the amount. None of this is a judgement on bitcoin as an investment.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Why are Bitcoin fees not a percentage?</h3><p>Block space is limited, and miners generally favour transactions that offer more per unit of space. A transaction's size depends on its inputs and outputs, not on the amount, so the fee is quoted per unit of space.</p></div>
+<div class="qa"><h3>Is 1% a meaningful line?</h3><p>We set it in advance as a simple round line. It is a yardstick, not a judgement about what is too expensive, and not a comparison with other payment systems.</p></div>
+<div class="qa"><h3>Did SegWit or Taproot make fees fairer?</h3><p>We can't say. The gap was a little wider in the year after SegWit than before, and much narrower in the year after Taproot, but fee demand changed at the same time in both cases; the year before Taproot includes the April 2021 fee peak. The comparisons are in layer 2 as descriptions only.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. The scan reads every transaction on our own node, but only daily totals by size class are published. No address, transaction or person is identified.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>No. The published numbers come from one run of code fixed in advance, with yearly results through 2025. Any revision would be published as a new, dated version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2 · optional</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, every year's numbers, the event comparisons and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Confirmed: regressive in every year (14 of 14).</b> Tested against a prediction fixed before the data were examined.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Economic constraints · Research note: a measurement of something simple arithmetic predicts, narrower than a study · Every non-coinbase transaction on days with a price that has at least one output of 1,000 sats or more (OP_RETURN excluded) · Annual results 2012–2025 (blocks to 979,414); event windows August 2016 to November 2022; costliest-month candidates January 2012 to December 8, 2026 · Data from our own full node</p>
+<ul class="notes">
+<li><b>Confirmed:</b> the fee rate fell in the order small, mid, large in each of the 14 years, 2012–2025. Under the protocol, "regressive in every year" is allowed only at 14 of 14.</li>
+<li><b>Descriptive, not tested:</b> the comparisons around SegWit, Taproot and the three costliest months. The protocol fixed them in advance but forbids attributing any change to a rule change or to demand.</li>
+<li><b>Why a research note:</b> the direction follows from how fees are set; the note measures its size and history. The protocol labels #8 a research note whatever the result.</li>
+<li><b>Implementation details that affect interpretation:</b> values are summed in whole dollars per transaction, fees in thousandths of a dollar, both at the daily close; the 1% line is computed in sats, so the conversion doesn't affect it.</li>
+</ul>
+<h3>Definitions</h3>
+<p><b>Transaction:</b> every non-coinbase transaction (zero-fee ones included) on a UTC day with a price and with at least one output of 1,000 sats or more. <b>Value:</b> the sum of those outputs, excluding OP_RETURN, at the daily USD close (<a href="https://bitview.space">Bitview</a>), change included, truncated to whole dollars per transaction (so a transaction worth under $1 adds its count but no dollar value). <b>Fee in dollars:</b> fee in sats at the same close, truncated to thousandths of a dollar per transaction. <b>Fee share for the 1% line:</b> fee in sats over value in sats; exactly 1% counts as at least 1%. <b>Size class:</b> small under $100, mid $100 to under $10,000, large $10,000 or more. <b>Fee rate R:</b> total fees over total value, per class and year (value-weighted). <b>High-fee share H:</b> share of transactions whose fee is at least 1% of value (computed in sats). <b>Gap G:</b> H for small minus H for large.</p>
+<h3>What we tested, before looking</h3>
+<p>H1: R small &gt; R mid &gt; R large in each year 2012–2025, "regressive in every year" only if 14 of 14. Pre-specified descriptive comparisons of G: 365 days before vs after SegWit activation (August 24, 2017) and Taproot activation (November 14, 2021); the three calendar months with the highest mean fee per transaction, at least six months apart, vs the three months before each. Day-resampling bootstrap, 2,000 draws: days are resampled with replacement within each window separately, the selected months are held fixed, and no allowance is made for dependence between neighbouring days, so intervals are indicative, not joint or causal. The protocol forbids attributing any change to a rule change. The full ranking of candidate months is published as outputs/months.csv. Freshness: the annual test ends with 2025, and the data already run to December 8, 2026, past the last complete week before publication, so no refresh was needed.</p>
+<h3>Full results by year</h3>
+<div class="tbl on"><table><thead><tr><th>Year</th><th>Fee rate, small</th><th>Fee rate, mid</th><th>Fee rate, large</th><th>Small ÷ large</th><th>Paying ≥1%, small</th><th>Paying ≥1%, mid</th><th>Paying ≥1%, large</th></tr></thead><tbody><tr><td>2012</td><td>0.044%</td><td>0.0014%</td><td>0.0000%</td><td>4,354×</td><td>22.4%</td><td>0.01%</td><td>0 (none)</td></tr><tr><td>2013</td><td>0.332%</td><td>0.0069%</td><td>0.0007%</td><td>454×</td><td>32.2%</td><td>0.09%</td><td>0.017%</td></tr><tr><td>2014</td><td>0.264%</td><td>0.0072%</td><td>0.0003%</td><td>1,042×</td><td>22.5%</td><td>0.04%</td><td>0.001%</td></tr><tr><td>2015</td><td>0.169%</td><td>0.0043%</td><td>0.0002%</td><td>1,006×</td><td>23.9%</td><td>0.02%</td><td>0.000%</td></tr><tr><td>2016</td><td>0.429%</td><td>0.013%</td><td>0.0004%</td><td>1,178×</td><td>31.2%</td><td>0.17%</td><td>0.000%</td></tr><tr><td>2017</td><td>5.70%</td><td>0.258%</td><td>0.0068%</td><td>833×</td><td>76.8%</td><td>17.81%</td><td>0.213%</td></tr><tr><td>2018</td><td>2.40%</td><td>0.149%</td><td>0.0045%</td><td>533×</td><td>36.9%</td><td>8.61%</td><td>0.170%</td></tr><tr><td>2019</td><td>1.72%</td><td>0.083%</td><td>0.0013%</td><td>1,320×</td><td>42.7%</td><td>6.17%</td><td>0.046%</td></tr><tr><td>2020</td><td>3.08%</td><td>0.146%</td><td>0.0020%</td><td>1,525×</td><td>57.9%</td><td>12.68%</td><td>0.158%</td></tr><tr><td>2021</td><td>7.73%</td><td>0.410%</td><td>0.0012%</td><td>6,548×</td><td>75.9%</td><td>27.15%</td><td>0.552%</td></tr><tr><td>2022</td><td>1.45%</td><td>0.074%</td><td>0.0002%</td><td>8,263×</td><td>54.7%</td><td>3.29%</td><td>0.040%</td></tr><tr><td>2023</td><td>8.72%</td><td>0.383%</td><td>0.0028%</td><td>3,165×</td><td>85.7%</td><td>20.98%</td><td>0.380%</td></tr><tr><td>2024</td><td>6.49%</td><td>0.438%</td><td>0.0015%</td><td>4,418×</td><td>81.0%</td><td>22.12%</td><td>0.418%</td></tr><tr><td>2025</td><td>1.28%</td><td>0.085%</td><td>0.0003%</td><td>4,788×</td><td>42.2%</td><td>3.30%</td><td>0.034%</td></tr></tbody></table></div>
+<h3>Event comparisons</h3>
+<table><thead><tr><th>Comparison</th><th>Gap before</th><th>Gap after</th><th>Change, pp (95% interval)</th></tr></thead><tbody>
+<tr><td>SegWit, 365 days</td><td>58.6</td><td>62.8</td><td>+4.3 (+0.6 to +7.9)</td></tr>
+<tr><td>Taproot, 365 days</td><td>78.7</td><td>54.2</td><td>−24.5 (−26.8 to −22.2)</td></tr>
+<tr><td>Costliest month, December 2017</td><td>83.5</td><td>96.8</td><td>+13.2 (+10.4 to +16.0)</td></tr>
+<tr><td>Costliest month, April 2021</td><td>96.2</td><td>97.4</td><td>+1.2 (+0.1 to +2.4)</td></tr>
+<tr><td>Costliest month, December 2023</td><td>88.7</td><td>98.2</td><td>+9.5 (+7.3 to +11.6)</td></tr>
+</tbody></table>
+<p>The Taproot "before" window contains the April 2021 fee peak. None of these comparisons is causal. Changes are computed before rounding.</p>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>Inscriptions (2023–24):</b> small-class levels include data-carrying transactions, in unmeasured proportion. The 11 years before inscriptions (2012–2022) are all regressive; the small-class share paying at least 1% was 76.8% in 2017 and 75.9% in 2021, against 85.7% in 2023.</li>
+<li><b>Gambling (2012–13):</b> dice-gambling sites were active in these years; their share isn't measured here. The first chart starts in 2014 as a display choice.</li>
+<li><b>Change in value:</b> can lower a transaction's fee share and move it into a larger class; net effect not measured.</li>
+<li><b>Truncation:</b> values are summed in whole dollars per transaction, which raises the pooled fee rate for a fixed set of transactions; the size of the effect isn't measured. The 1% share is computed in sats and is unaffected, though class membership still uses dollars.</li>
+<li><b>Batching and consolidation:</b> a batch shares one fee across recipients and is classed by its total value; consolidations pay a fee with no payment. Both are limits on reading transactions as payments; we have not tested the ordering for ordinary payments alone.</li>
+<li><b>Other unmeasured influences:</b> fee bidding habits, wallet and exchange conventions, changing script types and transaction weights, and the daily-close conversion, which affects both class membership and the ranking of costliest months.</li>
+</ul>
+<h3>What's new in this analysis</h3>
+<p><a href="https://doi.org/10.1007/978-3-662-48051-9_2">Möser and Böhme</a>'s study of fees from 2011 to 2014 found fees below 0.1% of value moved overall, averaged across all transactions, and noted that fixed fees could make micropayments uneconomical; they did not split by size. Later economics of the fee market (for example <a href="https://www.aeaweb.org/conference/2026/preliminary/1956">Lehar and Parlour</a>'s work on miners' market power) controls for value but does not report the burden by value class. Among the work we reviewed, we found no measurement of fee incidence by transaction size over this period. This note adds that table for eligible transactions in 2012–2025, with comparisons around protocol changes and the costliest months fixed in advance. Novelty: a new Bitcoin measurement. The direction of the result is not new.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3 · optional</span><span class="lt">Research materials, code and data</span><span class="ld">The data, code, timestamped protocol and every review with our responses, and how to cite this note.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<p>An AI red team and three outside AI reviews (AI review, not peer review) have been answered; every finding and our response are in the reviews folder.</p>
+<table><tbody>
+<tr><td>Protocol P08 frozen with the scan-2 batch and timestamped on Bitcoin before the data were opened</td><td>Done (block 979,472, December 9, 2026, 21:51 UTC)</td></tr>
+<tr><td>Main run, once, unchanged</td><td>Done (December 10, 2026): regressive in every year</td></tr>
+<tr><td>Rerun from the published data and code</td><td>Done: tests.json reproduced exactly</td></tr>
+<tr><td>Technical-artefact review</td><td>Done (December 10, 2026)</td></tr>
+<tr><td>AI red team</td><td>Done (December 10, 2026): 10 objections answered</td></tr>
+<tr><td>Prior work read and compared</td><td>Done (December 10, 2026): <a href="https://doi.org/10.1007/978-3-662-48051-9_2">Möser and Böhme</a> (2015), <a href="https://www.aeaweb.org/conference/2026/preliminary/1956">Lehar and Parlour</a> (2025), <a href="https://www.federalreserve.gov/paymentsystems/regii-about.htm">Federal Reserve</a> Regulation II (2011)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 10, 2026): 13 methods and 9 editorial findings, each answered</td></tr>
+<tr><td>Outside AI review, round 2 (challenger)</td><td>Done (December 10, 2026): 13 findings, each answered</td></tr>
+<tr><td>Founder approval to publish</td><td>Given (December 10, 2026)</td></tr>
+</tbody></table>
+<p>Everything below is in the <a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/why-bitcoin-fees-weigh-more-on-small-transactions">note's folder on GitHub</a>.</p>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/why-bitcoin-fees-weigh-more-on-small-transactions/data">the daily aggregate table</a> the test reads: transactions, fees and value by UTC day and size class, with counts by fee-share band, 2010-08-16 to 2026-12-09. The daily price series is <a href="https://bitview.space">Bitview</a>'s and is not redistributed.</li>
+<li><b>Code (MIT):</b> <a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/why-bitcoin-fees-weigh-more-on-small-transactions/code">the frozen analysis script</a> (SHA-256 <code>d1fc3790…20de</code>) and the rebuild script, which reruns it and redraws every table and chart in <a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/why-bitcoin-fees-weigh-more-on-small-transactions/outputs">outputs</a>, including the ranking of every candidate month.</li>
+<li><b>Protocol:</b> P08 (SHA-256 <code>04c12a2a…9499</code>) and the common rules, frozen in the batch manifest of December 9, 2026 (SHA-256 <code>a90ebe23…3d74</code>), with its OpenTimestamps proof, in <a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/why-bitcoin-fees-weigh-more-on-small-transactions/protocol">the note's protocol folder</a> and the <a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/protocol-ledger">public protocol ledger</a>.</li>
+<li><b>Reviews:</b> <a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/why-bitcoin-fees-weigh-more-on-small-transactions/reviews">the artefact review, the AI red team and the three outside AI reviews</a>, unedited, with our response to every finding.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). Why Bitcoin fees weigh more on small transactions: fee incidence by transaction size on the Bitcoin blockchain, 2012 to 2025. Research note, version 1.0, 11 December 2026. https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/</pre></div>
+</section>
+</details>
+</main>
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
