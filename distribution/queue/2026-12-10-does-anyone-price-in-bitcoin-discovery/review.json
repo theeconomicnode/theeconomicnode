@@ -1,49 +1,57 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
- "post_sha256": "ad5c63a940c2bba8170548f17f9082b500858a8197c237f637ffe2a35354bcbd",
+ "post_sha256": "9ee695c3860ce0d27e28e4e1f2456ccdec6ab0e319e45d124f05dae4f08c1f04",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
  "source_sent": true,
- "cost_usd": 0.0448,
- "verdict": "No publication blocker. The figures, measured population and pricing caveat match the study; the warnings concern how the shares were calculated and how outputs were classified.",
+ "cost_usd": 0.0459,
+ "verdict": "No publication-blocking findings. The figures, measured population and pricing caveat match the study; the main precision edit is to say that the figures are means of yearly shares.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt text",
-   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” does not say that each period figure is the mean of the yearly shares, rather than a single share calculated from all outputs pooled across the period.",
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“The share round to 1,000 sats averaged” gives the correct figures but leaves open whether each figure is a mean of yearly shares or a share pooled across the period.",
    "fix": "Add: “The period figure is the mean of the yearly shares.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt text",
-   "problem": "“Worth under $100” gives the correct cutoff but leaves out when the outputs were valued. The study assigns size at the day's close.",
-   "fix": "Use “worth under $100 at the day's close.”"
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“Worth under $100 in simple transactions” names the correct study group but does not say when the dollar value is measured or what “simple” means.",
+   "fix": "Add “at the day's close” to “worth under $100” and define simple transactions as “one or two outputs, not a consolidation.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt text",
-   "problem": "“Round to 1,000 sats” follows the page's shorthand but can sound like rounding to the nearest 1,000 sats or counting only outputs of exactly 1,000 sats.",
-   "fix": "Use “exact multiples of 1,000 sats.”"
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“Round to 1,000 sats” matches the study's shorthand but could be read as rounding amounts to the nearest 1,000 sats rather than counting exact multiples.",
+   "fix": "Use “the share that are exact multiples of 1,000 sats.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 7,
    "where": "Bluesky, Nostr and X parts 1 and 2",
-   "problem": "All three versions repeat the same “21.5% → 6.7%” lead, evidence and caveat. The link difference does not change the editorial framing.",
-   "fix": "Keep the evidence and caveat, but vary the leads: on Nostr, “The decline holds in both checks we set in advance and in one further sensitivity check”; on X, “Round bitcoin amounts have faded among small outputs.”"
+   "problem": "The three versions repeat the same wording, from “21.5% → 6.7%” to “These numbers describe how amounts are written.”",
+   "fix": "Keep the figures and scope. Vary the emphasis using “Round bitcoin amounts have faded among small outputs” on one platform and “Outputs, not payments” on another."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "“Data discovery card from The Economic Node” describes an image for a version that is text only by house rule.",
+   "fix": "Remove the card and its alt text from X; retain the post text."
   }
  ],
  "could_not_verify": [
-  "Whether the visible Bluesky and Nostr discovery cards retain the source, units, date ranges and caption described in the supplied alt text."
+  "The rendered discovery card was not supplied, so its visible figures, source, units, dates and caption cannot be checked against the alt text."
  ],
  "responses": {}
 }
