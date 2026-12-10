@@ -38,7 +38,14 @@ Founder decision, December 10, 2026: the depth is optional, the rigour is not. E
 4. **Layer 2, methods and full results**, closed by default, opening with `<h3 id="outcome">What the research outcome means</h3>`, then the outcome line `<p class="outcome"><span class="label">Research outcome</span> <b>Confirmed, narrower.</b> …</p>` and the study metadata (territory, blocks and dates, population, data source), then what was confirmed and what was not, why the outcome has its class, exploratory against confirmatory results, and any implementation detail that affects interpretation. Then: `<details class="layer" id="evidence"><summary class="layer-h">` with a label and one sentence saying what is inside.
 5. **Layer 3, research materials, code and data**, closed by default, holding the complete audit trail (protocol timestamps and hashes, confirmation runs, artefact review, AI red team and outside AI reviews, every finding and response): `<details class="layer" id="materials">`, same pattern, ending with how to cite.
 
-A small script opens a closed layer when a link or the address points inside it. The narration reads layer 1 only (it skips `details`), and the editorial fields that are checked word for word (finding_sentence, does_not_show, surprise, counterargument, next_questions, discovery.sentence) must be layer 1 sentences. Study #1's page is the reference implementation.
+Charts: each reusable chart's "Embed this chart" control sits directly under it (build.py); there is no central embed section at the end of the page, and `build.py --check` fails one. Charts must read on a 390px phone screen in light and dark mode (see "Charts on phones" below). A small script opens a closed layer when a link or the address points inside it. The narration reads layer 1 only (it skips `details`), and the editorial fields that are checked word for word (finding_sentence, does_not_show, surprise, counterargument, next_questions, discovery.sentence) must be layer 1 sentences. Study #1's page is the reference implementation.
+
+## Charts on phones
+
+Founder rule, December 10, 2026: every chart reads on a 390px-wide phone screen, in light and dark mode. Check it before publishing (Playwright at 390x844, both `colorScheme` values).
+- **Page charts** (drawn by the page's script): under about 520px, the plot uses the full width, with a legend and the end values above it instead of labels at the line ends. Band labels go in the top margin, there are fewer axis ticks, and the type is at least 11px. Bars leave room for their value label inside the figure.
+- **Published chart files** (`outputs/*.svg` from rebuild.py, also used for embeds and chart cards) use a 600-wide canvas, type of at least 13px (15–16px for axes and legends) and a legend above the plot. They stay legible when shown about 350px wide.
+- **Social and chart cards** (tools/cards): small print (source line, caveat) is at least 19px on the 1200px canvas.
 
 ## Narration (podcast and long video)
 

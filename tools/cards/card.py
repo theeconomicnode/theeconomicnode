@@ -197,13 +197,13 @@ def chart_card(spec):
 <div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
 {stamp}
 <div style="position:absolute;left:72px;right:72px;top:48px">
-  <div style="font:600 17px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS[spec['kind']])}</div>
+  <div style="font:600 20px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS[spec['kind']])}</div>
   <div style="margin-top:16px;font:600 44px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;max-height:100px;overflow:hidden;text-wrap:balance">{html.escape(spec['title'])}</div>
   <div style="margin-top:10px;font:400 21px/1.3 {SANS};color:{INK2}">{html.escape(spec.get('subtitle', ''))}</div>
 </div>
 <svg style="position:absolute;left:72px;top:250px;font-family:{SANS}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
 <div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
-  <div style="font:400 16px/1.35 {SANS};color:{INK3}">Source: {html.escape(src_txt)}{('<br>' + html.escape(spec['note'])) if spec.get('note') else ''}</div>
+  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src_txt)}{('<br>' + html.escape(spec['note'])) if spec.get('note') else ''}</div>
   <div style="flex:none">{wordmark(24)}</div>
 </div>'''
     return shell(w, h, body), (w, h), spec['alt']
@@ -225,13 +225,13 @@ def discovery_card(spec):
     body = f'''
 <div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
 <div style="position:absolute;left:72px;right:72px;top:48px">
-  <div style="font:600 17px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
+  <div style="font:600 20px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
   <div style="margin-top:56px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap">{html.escape(spec['number'])}</div>
   <div style="margin-top:34px;font:500 34px/1.3 {SANS};color:{INK};max-height:132px;overflow:hidden;text-wrap:balance">{html.escape(spec["sentence"])}</div>
-  <div style="margin-top:18px;font:400 21px/1.35 {SANS};color:{INK2};max-height:58px;overflow:hidden">What this does not show: {html.escape(spec['caveat'])}</div>
+  <div style="margin-top:18px;font:400 26px/1.35 {SANS};color:{INK2};max-height:72px;overflow:hidden">What this does not show: {html.escape(spec['caveat'])}</div>
 </div>
 <div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
-  <div style="font:400 16px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
+  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
   <div style="flex:none">{wordmark(24)}</div>
 </div>'''
     alt = (f'Data discovery card from The Economic Node. In large type: {spec["number"]}. {spec["sentence"]} '

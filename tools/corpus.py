@@ -254,9 +254,10 @@ def chart_stem(file):
 
 
 def embeds(root, site, entry, dest):
-    """Writes the embed files for each reusable chart into dest/embed/ and returns (section, inline): section is the
-    page's central "Embed this chart" section (one box per chart, id embed-<stem>); inline maps each chart's figure id
-    to the small "Embed this chart" control placed directly under that chart. Both outside narration and translation."""
+    """Writes the embed files for each reusable chart into dest/embed/ and returns ('', inline): inline maps each chart's
+    figure id to the "Embed this chart" control placed directly under that chart (id embed-<stem>: embed code, image URL,
+    SVG/PNG, data, HTML snippet, credit). There is no central section (founder decision, December 10, 2026). Outside
+    narration and translation."""
     sj = _sj(root, entry['slug'])
     url = f'{site["base_url"]}/research/{entry["slug"]}/'
     blocks, inline = [], {}
@@ -290,25 +291,19 @@ def embeds(root, site, entry, dest):
                    f'<figcaption>{e(c.get("caption", ""))} Source: <a href="{url}">The Economic Node, &quot;{e(entry["title"])}&quot;</a>'
                    f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>')
         open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
-        blocks.append(f'<details class="embed" id="embed-{stem}" data-audio="skip"><summary>Embed this chart: {e(c.get("caption", ""))}</summary><p>Free to reuse under CC BY 4.0; '
-                      f'the credit is drawn into the image. <a href="{img}">SVG</a>'
-                      + (f' · <a href="{png}">PNG</a>' if png else '') + f' · <a href="{dlink}">data</a> · <a href="{url}embed/{stem}-embed.txt">HTML snippet</a>'
-                      f' · <a href="{url}press.md">reuse package</a> (the finding, what it does not show, data and credit)</p>'
-                      f'<pre><code>{e(snippet)}</code></pre></details>')
+        blocks.append(stem)
         if c.get('figure'):
             inline[c['figure']] = (
-                f'<!--tr--><details class="embed-here" data-audio="skip"><summary>Embed this chart</summary><p class="embed-acts">'
+                f'<!--tr--><details class="embed-here" id="embed-{stem}" data-audio="skip"><summary>Embed this chart</summary><p class="embed-acts">'
                 f'<button type="button" class="cbtn" data-copytext="{e(snippet)}">Copy HTML embed code</button> '
                 f'<button type="button" class="cbtn" data-copytext="{e(img)}">Copy image URL</button> '
                 f'<a class="cbtn" href="{img}" download="{stem}.svg">Download SVG</a> '
-                f'<a class="cbtn" href="#embed-{stem}">Data and attribution</a></p>'
-                f'<p class="muted">Free to reuse under CC BY 4.0. The credit and a link to this study are drawn into the image.</p></details><!--/tr-->\n')
-    if not blocks:
-        return '', {}
-    section = ('<!--tr--><section class="embeds" id="embed" aria-label="Embed this chart" data-audio="skip"><h2>Embed this chart</h2>'
-               '<p>Every reusable chart in this study, with its embed code, image files, data and credit.</p>'
-               + ''.join(blocks) + '</section><!--/tr-->\n')
-    return section, inline
+                + (f'<a class="cbtn" href="{png}" download>Download PNG</a> ' if png else '')
+                + f'<a class="cbtn" href="{dlink}">Data</a> <a class="cbtn" href="{url}embed/{stem}-embed.txt">HTML snippet file</a></p>'
+                f'<p class="muted">Free to reuse under CC BY 4.0. The credit and a link to this study are drawn into the image. '
+                f'The <a href="{url}press.md">reuse package</a> has the finding, what it does not show, data and credit.</p></details><!--/tr-->\n')
+    # No central section at the end of the page (founder decision, December 10, 2026): each chart's own control has it all.
+    return '', inline
 
 
 def _fit(text, char_px, w):
