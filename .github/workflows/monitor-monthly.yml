@@ -1,7 +1,7 @@
 name: "Monitor: monthly impact and discovery"
 # Citations, reuse and attribution (tools/monitor/impact.py) and new external research for idea generation
 # (tools/monitor/discovery.py), with every occurrence classified and Search Console internal-linking recommendations
-# (tools/monitor/search.py). Reports: monitor/impact/ and monitor/discovery/ on the distribution-log branch.
+# (tools/monitor/search.py), and a sample of whether AI answer engines cite us (tools/monitor/ai_answers.py). Reports: monitor/impact/ and monitor/discovery/ on the distribution-log branch.
 # Attribution requests go out only when ATTRIBUTION_REQUESTS_ENABLED is true; escalations open an issue here.
 on:
   schedule:
@@ -47,6 +47,16 @@ jobs:
           BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
           ATTRIBUTION_REQUESTS_ENABLED: ${{ vars.ATTRIBUTION_REQUESTS_ENABLED }}
         run: python3 tools/monitor/impact.py --state state
+      - name: Do AI answer engines cite us? (informational; engines without a key are skipped)
+        if: always()
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
+          AI_ANSWERS_OPENAI_MODEL: ${{ vars.AI_ANSWERS_OPENAI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install --quiet anthropic; fi
+          python3 tools/monitor/ai_answers.py --out "state/monitor/ai-answers/$(date -u +%F).md"
       - name: External research for idea generation
         run: python3 tools/monitor/discovery.py --state state
       - name: Save report
