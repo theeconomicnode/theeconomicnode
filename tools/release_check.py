@@ -22,6 +22,8 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
      "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication.
+ 14. Reading structure: the technical summary and layers 2 and 3 sit in disclosures closed by default, and the page has
+     the <!-- where-next --> marker after layer 1 (tools/STUDY-PACKAGE.md, "Reading structure").
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
 import datetime as dt, hashlib, json, os, re, sys
@@ -59,6 +61,25 @@ def prior_work_errors(meta, page_text):
     m = UNREAD_ON_PAGE.search(page_text or '')
     if m:
         errs.append(f'index.html still says "{m.group(0)}"')
+    return errs
+
+def structure_errors(page_text):
+    """Check 14: the standard reading structure (technical summary and layers 2-3 collapsed, where-next after layer 1)."""
+    t = page_text or ''
+    errs = []
+    if not re.search(r'<details class="tech"[^>]*>\s*<summary>Technical summary', t):
+        errs.append('technical summary is not in a closed <details class="tech"> disclosure')
+    for lid, name in (('evidence', 'layer 2'), ('materials', 'layer 3')):
+        m = re.search(rf'<details class="layer"[^>]*\bid="{lid}"[^>]*>', t)
+        if not m:
+            errs.append(f'{name} is not a <details class="layer" id="{lid}"> disclosure')
+        elif re.search(r'\bopen\b', m.group(0)):
+            errs.append(f'{name} must be closed by default')
+    wn = t.find('<!-- where-next -->')
+    if wn < 0:
+        errs.append('no <!-- where-next --> marker')
+    elif (ev := t.find('id="evidence"')) >= 0 and wn > ev:
+        errs.append('<!-- where-next --> must come after layer 1, before layer 2')
     return errs
 
 def main(d):
@@ -131,8 +152,11 @@ def main(d):
     else:
         out('WARN', 'freshness: no "freshness" block, so the weekly check cannot watch this study (tools/freshness/README.md)')
     ip = os.path.join(d, 'index.html')
-    pe = prior_work_errors(meta, open(ip, encoding='utf-8', errors='ignore').read() if os.path.exists(ip) else '')
+    page = open(ip, encoding='utf-8', errors='ignore').read() if os.path.exists(ip) else ''
+    pe = prior_work_errors(meta, page)
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
+    se = structure_errors(page)
+    out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')

@@ -455,6 +455,23 @@ def data_through_box(dest):
             'headline number moves beyond the tolerance the protocol set, the study is reassessed, and any change is published '
             'as a reviewed new version, listed under corrections.</p></aside>')
 
+def where_next(paths, slug):
+    """The 'Where to go next' block (site.json where_next): only links to pages this build produces."""
+    have = set(paths) | {f'/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')}
+    items = [e for e in (S.get('where_next') or {}).get('entries', [])
+             if e['href'] in have and e['href'] != f'/research/{slug}/' and not (e.get('until') and e['until'] in have)]
+    if not items:
+        return ''
+    lis = ''.join(f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>' for e in items)
+    return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{lis}</ul></nav>'
+
+def add_where_next(dest, paths, slug):
+    page_f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(page_f): return
+    doc = open(page_f, encoding='utf-8').read()
+    if '<!-- where-next -->' in doc:
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', where_next(paths, slug), 1))
+
 def add_data_through(dest):
     box = data_through_box(dest)
     page_f = os.path.join(dest, 'index.html')
@@ -644,6 +661,7 @@ def build():
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
+            add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
