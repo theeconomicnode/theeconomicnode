@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# research_checkout.sh <dir>: sparse checkout of follows/ from the private research repository, using the deploy key in
+# $RESEARCH_DEPLOY_KEY (distribution/SETUP.md section 16). Repairs the usual paste damage (Windows line ends, lost line
+# breaks, missing final newline) before use. Prints only the key's fingerprint, never the key.
+set -euo pipefail
+dir="$1"
+key="$RUNNER_TEMP/research_key"
+python3 - "$key" <<'PY'
+import os, re, sys
+k = os.environ['RESEARCH_DEPLOY_KEY'].replace('\r', '').strip()
+m = re.match(r'(-----BEGIN [A-Z ]+-----)\s*(.*?)\s*(-----END [A-Z ]+-----)$', k, re.S)
+if m:
+    body = re.sub(r'\s+', '', m.group(2))
+    k = m.group(1) + '\n' + '\n'.join(body[i:i + 70] for i in range(0, len(body), 70)) + '\n' + m.group(3)
+fd = os.open(sys.argv[1], os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+os.write(fd, (k + '\n').encode())
+os.close(fd)
+PY
+if ! ssh-keygen -y -f "$key" > "$key.pub" 2>/dev/null; then
+  echo "::error::RESEARCH_DEPLOY_KEY is not a readable private key. Re-run the command in distribution/SETUP.md section 16."
+  exit 1
+fi
+echo "Deploy key fingerprint: $(ssh-keygen -lf "$key.pub" | cut -d' ' -f2)"
+export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+git clone --quiet --depth 20 --filter=blob:none --sparse git@github.com:theeconomicnode/research.git "$dir"
+git -C "$dir" sparse-checkout set follows
+git -C "$dir" config core.sshCommand "$GIT_SSH_COMMAND"
+mkdir -p "$dir/follows"
