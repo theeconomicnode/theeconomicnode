@@ -1,81 +1,81 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox",
- "post_sha256": "fbc39b54322b5f90c53f99063e94f9283b975cda67078801e74b8857913b613d",
+ "post_sha256": "07c73593ced0ddb79a67d4674838ae28ab3fea8d639d76cfd56fd8f8c9cb044b",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
  "source_sent": true,
- "cost_usd": 0.0672,
- "verdict": "Block publication until the dollar-rounding figures are identified as net estimates and the claim table restores the scope of the under-$100 comparison. The posted figures match the study, and the public copy correctly limits the comparison to outputs in simple transactions.",
+ "cost_usd": 0.058,
+ "verdict": "Hold publication until all three versions make clear that the percentages describe outputs in simple transactions, not the transactions themselves. The figures match the study, but the visible copy should also state that the dollar lead does not hold at the 1,000-sat level.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1 and image alt; claim table",
-   "problem": "“Dollar-round amounts now edge out,” “0.4% round in dollars” (X: “0.4% in dollars”), and the chart label “round in dollars” leave the dollar figures reading as direct counts. They are net estimates after subtracting the share expected by chance; the sat figures are raw shares. For example, the 2025 under-$100 dollar share is 7.452% before the correction and 3.940% after it.",
-   "fix": "Use “the estimated share that are round in dollars (net of chance)” for the under-$100 comparison and “round in dollars (net of chance)” for the 0.4% figure and the chart’s dollar series."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“In simple transactions: under $100” and “Over $10,000, in 2025, 10.9% were” leave the unit of measurement unstated. Both the dollar thresholds and the percentages apply to individual outputs, not to whole transactions. The alt text identifies output size, but the visible copy does not.",
+   "fix": "Name the groups as “Small outputs (under $100) in simple transactions” and “Large outputs (over $10,000) in simple transactions.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Claim table, under-$100 support entry",
-   "problem": "“Among outputs under $100, 2025 and 2026” drops both “in simple transactions” and “so far” from the cited short answer. The support entry thus describes a wider population and period than the result it cites.",
-   "fix": "Use “Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Now” leaves the small-output comparison undated, while the large-output comparison and the chart are explicitly for 2025. The small-output lead holds in 2025 and in the partial 2026 data.",
+   "fix": "Replace “now” with “in 2025 and 2026 so far.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; claim table, large-output claim",
-   "problem": "The copy names the 10,000-sat threshold but leaves the reader to infer from the chart that the under-$100 result reverses at 1,000 sats. The claim table also calls the 10.9% figure simply “round in bitcoin,” although the chart reports 12.2% at the finer threshold.",
-   "fix": "State the small-output qualification beside the comparison: “At 1,000 sats bitcoin rounding still leads.” In the 10.9% claim, use “exact multiples of 10,000 sats.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Dollar-round amounts now edge out 10,000-sat ones” correctly names the threshold, but the visible copy leaves out the result that makes the finding narrower: the 1,000-sat share still exceeds the dollar share. The 2025 numbers appear only in the alt text.",
+   "fix": "Add “At 1,000 sats bitcoin rounding still leads.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 3,
+   "rule": 10,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Under $100, dollar-round amounts now edge out 10,000-sat ones. Over $10,000 it flips: in 2025” gives an explicit year only for the large-output figure. The attached chart compares both size groups in calendar year 2025.",
-   "fix": "Use “Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats,” with “net of chance” qualifying the dollar share."
+   "problem": "The contrast between “under $100” and “Over $10,000” warrants human attention because the fixed 10,000-sat test itself can contribute to the size pattern. X says the chain cannot show the reason, but none of the versions identifies this specific measurement limitation.",
+   "fix": "Add “Outputs below 10,000 sats … can't pass it at all” and “How much, this data can't say.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 1, size contrast",
-   "problem": "Flag “Over $10,000 it flips” for human approval. The reversal is measured, but part of the size contrast may come from the test itself. Bluesky and Nostr give no caveat before the link; X’s “The chain shows the difference, not its reason” is accurate but does not identify this measurement issue.",
-   "fix": "Add after the comparison: “Small outputs can fall below the 10,000-sat grid, large ones never do.”"
+   "rule": 3,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Dollar shares are net of chance” explains the adjustment, but the copy then goes straight to a study titled “Does anyone price in bitcoin?” without distinguishing measured rounding from pricing. The post does not claim to identify prices; making the distinction explicit would preserve the study's caveat.",
+   "fix": "Before the link, add “These numbers describe how amounts are written, not what anything is priced in.”"
   },
   {
    "id": "F6",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X chart descriptions",
-   "problem": "“Bar chart for 2025, simple transactions, by output size” and the values preserve the date and units, but the supplied chart descriptions omit the source credit and do not say that size is valued at the daily close. The artwork itself was not supplied for review.",
-   "fix": "Retain the values and carry over the caption “Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close” and the credit “Source: The Economic Node, main run. Calendar year 2025; 154.5 million outputs in simple transactions.”"
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“Bar chart for 2025, simple transactions, by output size” and the values retain the year, units and data, but the supplied chart text omits the source and does not say that size is measured at the daily close or that the dollar percentages are net estimates.",
+   "fix": "For any chart retained, use “Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close” and “Source: The Economic Node, main run.” Label the dollar share “net of chance.”"
   },
   {
    "id": "F7",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and Nostr part 1",
-   "problem": "The two versions repeat the full text verbatim, starting with “In simple transactions, small and large outputs differ.” Both are informative, but the platform versions are not differentiated.",
-   "fix": "Lead one version with “Large outputs (over $10,000) in simple transactions, 2025” and the other with “Small outputs (under $100) in simple transactions, 2025.”"
+   "rule": 0,
+   "where": "X image alt",
+   "problem": "The “Bar chart for 2025” alt entry indicates a planned image for the text-only X version.",
+   "fix": "Remove the image and its alt text; keep the finding in the post text."
   },
   {
    "id": "F8",
    "severity": "minor",
-   "rule": 0,
-   "where": "X part 1 image alt",
-   "problem": "“Bar chart for 2025” indicates a planned image attachment, but the house format for X is text only.",
-   "fix": "Remove the X chart and alt text. Keep the comparison and its qualification in the post text: “At 1,000 sats bitcoin rounding still leads.”"
+   "rule": 7,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The study rollout repeats the same copy verbatim on Bluesky and Nostr, starting with “In simple transactions: under $100.” Both versions are informative, but they do not offer distinct treatments of the study.",
+   "fix": "Give one version the large-output lead and use the study's interpretation: “Most are round in neither.”"
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart artwork itself retains the source credit, units, calendar-year date range and caption; only its alt text was supplied."
+  "Whether the attached chart artwork itself retains the source, units, date range and caption; only the proposed alt text was supplied."
  ],
  "responses": {}
 }
