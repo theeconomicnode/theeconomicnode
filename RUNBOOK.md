@@ -118,13 +118,23 @@ Work the founder deferred until the archive is big enough is raised automaticall
 
 | Milestone | Trigger | What the issue asks for |
 |---|---|---|
-| `reading-paths` (founder decision, December 10, 2026) | 8 published studies or research notes (the same gate as directory submissions) | Reader "reading paths": related published studies grouped by the reader's question, shown on study pages and the research register, built from `study.json` `related` links and the research catalogue. No new claims. |
+| `reading-paths` (founder decision, December 10, 2026) | 8 published studies or research notes (the same gate as directory submissions) | Reader "reading paths": an organisation of all published work by the reader's question, shown on study pages and the research register, built from `study.json` `related` links and the research catalogue. Never framed as "what we know" or "established findings" (economics is not settled science); a path may note where a finding changed, where results remain uncertain, and what the chain cannot show, in the studies' own words. No list of questions under investigation, no new claims. |
+| `research-challenge` (founder decision, December 10, 2026) | 8 published studies or research notes | One open question from a published study's "what comes next", posted on the existing challenge page for readers to investigate with our public data and code. Not paid, not a bounty; contributions enter the record only through our normal review. The founder approves the question with the page preview. |
+| `annual-synthesis` (founder decision, December 10, 2026) | From December 1, 2027, then every year (first one due January 2028) | Draft the annual synthesis of the year's published studies (see "Annual synthesis" below). |
 
 | `podcast-outreach` (founder decision, December 10, 2026) | 8 published studies or research notes, then a new issue every 182 days | Prepare one podcast outreach campaign for the founder to approve (see "Podcast outreach" below). |
 
 | `timely-commentary` (founder decision, December 10, 2026) | 8 published studies or research notes | Switch on the weekly timely-commentary watch (see "Timely research commentary" below). |
 
 Add a milestone to `MILESTONES` in that file, with its decision date, when the founder defers something to a count. A milestone with `repeat_days` is raised again that many days after its last issue was opened.
+
+## Annual synthesis
+
+Once a year, starting January 2028 after a full year of archive and data (founder decision, December 10, 2026), one publication brings together what the year's published studies found about Bitcoin as an economic system: denomination, transaction behaviour, saving and holding, block space and change over time. It quotes the studies' own published findings and versions, keeps each one's "what this does not show", separates any outside evidence, and ends with the questions that remain and what the chain cannot observe. It makes no new empirical claim and is not presented as a settled "state of knowledge". It is a publication: HTML preview, merged only after the founder's "approve". The weekly monitor opens the task each December 1.
+
+## AI answer engines
+
+AI-search discoverability is part of the ongoing technical strategy (founder decision, December 10, 2026): clear machine-readable summaries (llms.txt, the research catalogue, JSON Feed, study JSON-LD, reuse packages). The monthly monitor (`tools/monitor/ai_answers.py`) asks each configured answer engine eight standard reader questions that never name us, with web search on, and records whether our domain is cited or our name mentioned, plus which sources are cited instead. OpenAI runs on the capped translation key; Claude and Perplexity run only if the secrets ANTHROPIC_API_KEY or PERPLEXITY_API_KEY are added (optional, founder's choice). It starts after the first publication, is informational and never fails the run. Report: `monitor/ai-answers/<date>.md` on the distribution-log branch.
 
 ## Timely research commentary
 

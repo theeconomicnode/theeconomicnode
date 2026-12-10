@@ -147,8 +147,27 @@ class MilestoneTests(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertIn('opened', milestones.run(8, env, call)[0][1])
         posted = [c[2]['labels'] for c in calls if c[0] == 'POST']
-        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['timely-commentary']])
+        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['timely-commentary']])
         self.assertIn('already', milestones.run(9, env, lambda m, p, t, b=None: [{'number': 1}])[0][1])
+
+    def test_annual_synthesis_waits_for_its_date(self):
+        env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
+        posts = []
+        def call(method, path, token, body=None):
+            if method == 'POST':
+                posts.append(body['labels'][0])
+                return {'html_url': 'u'}
+            return []
+        out = dict(milestones.run(3, env, call, now=dt.datetime(2027, 11, 30, tzinfo=dt.timezone.utc)))
+        self.assertIn('due from 2027-12-01', out['annual-synthesis'])
+        self.assertEqual(posts, [])
+        milestones.run(3, env, call, now=dt.datetime(2027, 12, 1, tzinfo=dt.timezone.utc))
+        self.assertEqual(posts, ['annual-synthesis'])
+
+    def test_reading_paths_never_claims_what_is_known(self):
+        body = milestones.MILESTONES[0]['body']
+        self.assertIn('not a statement of what is known', body)
+        self.assertNotIn('knowledge map', body.lower())
 
     def test_podcast_campaign_repeats_twice_a_year(self):
         now = dt.datetime(2027, 6, 1, tzinfo=dt.timezone.utc)
@@ -165,6 +184,35 @@ class MilestoneTests(unittest.TestCase):
         out = dict(milestones.run(10, env, call_with('2026-11-30T08:00:00Z'), now=now))
         self.assertIn('opened', out['podcast-outreach'])
         self.assertIn('already', out['reading-paths'])      # reading paths never repeat
+
+
+class AiAnswersTests(unittest.TestCase):
+    def test_scores_citations_and_mentions(self):
+        import ai_answers as A
+        def ask_cited(q, env):
+            return ('See The Economic Node.', ['https://www.theeconomicnode.com/research/s/', 'https://example.org/x'])
+        def ask_not(q, env):
+            return ('Nothing here.', ['https://example.org/y'])
+        def ask_fail(q, env):
+            raise TimeoutError()
+        engines = [('A', 'KA', ask_cited), ('B', 'KB', ask_not), ('C', 'KC', ask_fail), ('D', 'KD', ask_cited)]
+        L, t = A.run({'KA': 'x', 'KB': 'x', 'KC': 'x'}, questions=['q1', 'q2'], engines=engines, n_published=1)
+        self.assertEqual(t['A'], (2, 2, 2))
+        self.assertEqual(t['B'], (0, 0, 2))
+        text = '\n'.join(L)
+        self.assertIn('error: TimeoutError', text)
+        self.assertIn('Not configured (KD is not set)', text)
+        self.assertIn('example.org (2)', text)
+        L, t = A.run({'KA': 'x'}, questions=['q'], engines=engines, n_published=0)
+        self.assertEqual(t, {})
+        self.assertIn('nothing to cite', '\n'.join(L))
+
+    def test_urls_found_anywhere(self):
+        import ai_answers as A
+        res = {'output': [{'type': 'message', 'content': [{'annotations': [{'url': 'https://theeconomicnode.com/a'}]}]},
+                          {'type': 'search_results', 'results': [{'url': 'https://b.org/'}]}]}
+        self.assertEqual(sorted(A.domain(u) for u in A.urls_in(res)), ['b.org', 'theeconomicnode.com'])
+        self.assertTrue(A.QUESTIONS and all('Economic Node' not in q for q in A.QUESTIONS))
 
 
 if __name__ == '__main__':
