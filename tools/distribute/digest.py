@@ -58,7 +58,7 @@ def publications(root=None):
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
                     'file': os.path.join('studies', s['slug']), 'question': sj.get('question'),
                     'short_answer': sj.get('short_answer') or s.get('summary'), 'finding_type': sj.get('finding_type'),
-                    'limitation': (sj.get('limitations') or [None])[0],
+                    'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
                     'chart': ({'url': f'{url}outputs/{kc["file"]}', 'alt': kc.get('alt', ''), 'caption': kc.get('caption', '')}
                               if kc.get('file') else None)})
     notes = os.path.join(root, 'content', 'methods-notes')

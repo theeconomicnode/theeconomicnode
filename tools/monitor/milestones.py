@@ -16,6 +16,9 @@ Milestones:
                   2026): prepare one podcast outreach campaign (tools/outreach/podcasts.py, RUNBOOK.md "Podcast
                   outreach") for the founder to approve. A milestone with repeat_days opens a new issue once that many
                   days have passed since the last one was opened.
+  timely-commentary 8 published studies or research notes (founder decision, December 10, 2026): switch on the weekly
+                  watch that drafts short research commentaries when an event or claim makes published findings
+                  relevant (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
 Needs GITHUB_TOKEN with issues: write and GITHUB_REPOSITORY (both supplied by the Action).
 """
 import argparse, datetime as dt, json, os, sys, urllib.parse, urllib.request
@@ -47,6 +50,24 @@ MILESTONES = [{
              '4. Open ONE pull request in the research repository with the batch and send the founder its preview. '
              'Nothing is sent until the founder approves; each pitch then goes out singly on its date. If no sending '
              'route is set up yet, propose one in that pull request (it needs the founder\'s decision).\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'timely-commentary', 'min_published': 8,
+    'title': 'Switch on the timely research commentary watch',
+    'body': ('{n} studies and research notes are published, the threshold the founder set on December 10, 2026 for timely '
+             'research commentary (RUNBOOK.md, "Timely research commentary").\n\nTask:\n'
+             '1. Set up a weekly scheduled agent run. Each run looks for events or widely shared claims that make our '
+             'published findings relevant: fee spikes, policy changes, stablecoin moves, claims about bitcoin\'s use as '
+             'money. It is not a news feed: most weeks it should find nothing worth writing.\n'
+             '2. For each candidate, the agent checks the research catalogue (/research/catalogue.json) for findings that '
+             'bear on it, and writes down what our data can and cannot say.\n'
+             '3. When a finding genuinely bears on it, the agent drafts a short commentary (about 400 to 800 words) that '
+             'links the study, quotes only published findings, keeps its "what this does not show" line, makes no new '
+             'empirical claim, no price talk, and addresses the claim, never the person or company behind it.\n'
+             '4. Each commentary is a publication: it goes to the founder as an HTML preview and is merged only after the '
+             'founder says "approve". It uses a free weekly publication slot.\n'
+             '5. Before the first one, propose how commentaries appear on the site (the three publication types are '
+             'fixed today), for the founder to decide.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }]
 
