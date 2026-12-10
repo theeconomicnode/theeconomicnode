@@ -52,9 +52,10 @@ def repo():
     return m.group(1)
 
 
-def tag(ep_id, script_sha):
-    """One release per narration: a page whose text changes gets a new release, never a replaced file."""
-    return f'media-{ep_id}-{script_sha[:8]}'
+def tag(ep_id, script_sha, voice):
+    """One release per narration: a page whose text or narrator changes gets a new release, never a replaced file."""
+    import hashlib as _h
+    return f'media-{ep_id}-{_h.sha256((script_sha + voice).encode()).hexdigest()[:8]}'
 
 
 def asset_url(ep, name):
@@ -243,7 +244,7 @@ def make(src, upload=True, video=True):
           'duration_s': round(total, 2), 'words': N.words(blocks), 'script_sha256': N.script_sha(blocks),
           'voice': {'engine': tts.ENGINE, 'model': tts.MODEL, 'voice': tts.VOICE, 'lang': tts.LANG, 'speed': tts.SPEED,
                     'ai_generated': True, 'model_sha256': tts.FILES['kokoro-v1.0.onnx']},
-          'release': tag(src['id'], N.script_sha(blocks)), 'assets': assets,
+          'release': tag(src['id'], N.script_sha(blocks), tts.VOICE), 'assets': assets,
           'chapters': [[c['startTime'], c['title']] for c in ch]}
     json.dump(ep, open(os.path.join(d, 'episode.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     open(os.path.join(d, 'episode.json'), 'a').write('\n')

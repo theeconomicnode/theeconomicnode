@@ -27,6 +27,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 MEDIA = os.path.join(ROOT, 'media')
 S = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 KIND_LABEL = {'study': 'study', 'research-note': 'research note', 'methods-note': 'methods note'}
 # What the closing line says the page offers, by publication type.
@@ -227,7 +228,10 @@ def state(src):
     """missing (no media yet), stale (the page's text changed since the media were made) or current."""
     ep = episode(src)
     if not ep: return 'missing'
-    return 'current' if ep.get('script_sha256') == script_sha(script(src)) else 'stale'
+    if ep.get('script_sha256') != script_sha(script(src)):
+        return 'stale'
+    import tts   # a new narrator remakes every episode
+    return 'current' if ep.get('voice', {}).get('voice') == tts.VOICE else 'stale'
 
 
 def main(a):
