@@ -204,6 +204,26 @@ class Zenodo(unittest.TestCase):
         self.assertIn('  - name: "The Economic Node"', text)
 
 
+
+class Layer1Wording(unittest.TestCase):
+    """release_check 15: no process or audit wording in layer 1."""
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.layer1_errors
+
+    def test_story_passes_and_collapsed_audit_is_ignored(self):
+        page = ('<main><p class="outcome">Research outcome <b>Confirmed, narrower.</b> Tested against predictions fixed before '
+                'the results were examined.</p><p>Token protocols may matter.</p><details class="layer" id="evidence"><summary>L2'
+                '</summary><p>The protocol was timestamped; an AI red team reviewed it.</p><details><summary>x</summary></details>'
+                '<p>Confirmatory run.</p></details></main>')
+        self.assertEqual(self.f(page), [])
+
+    def test_audit_wording_in_article_fails(self):
+        for text in ('Confirmed under the frozen protocol, then reviewed.', 'An AI red team answered.', 'both pre-registered checks',
+                     'the confirmatory scan re-read'):
+            self.assertTrue(self.f(f'<main><p>{text}</p></main>'), text)
+
 if __name__ == '__main__':
     unittest.main()
 
