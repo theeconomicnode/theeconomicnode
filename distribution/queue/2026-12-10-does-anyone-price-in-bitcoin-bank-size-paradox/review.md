@@ -1,24 +1,22 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.06.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.05.
 
-Hold publication until all three versions make clear that the percentages describe outputs in simple transactions, not the transactions themselves. The figures match the study, but the visible copy should also state that the dollar lead does not hold at the 1,000-sat level.
+No critical findings: the reported figures match the study and are scoped to outputs in simple transactions. Clarify the small-output comparison in the post text, flag the fixed-step caveat for human review, and check chart attribution before publishing.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1): “In simple transactions: under $100” and “Over $10,000, in 2025, 10.9% were” leave the unit of measurement unstated. Both the dollar thresholds and the percentages apply to individual outputs, not to whole transactions. The alt text identifies output size, but the visible copy does not.  
-  Fix: Name the groups as “Small outputs (under $100) in simple transactions” and “Large outputs (over $10,000) in simple transactions.”
-- **F2** (major, rule 2, Bluesky, Nostr and X part 1): “Now” leaves the small-output comparison undated, while the large-output comparison and the chart are explicitly for 2025. The small-output lead holds in 2025 and in the partial 2026 data.  
-  Fix: Replace “now” with “in 2025 and 2026 so far.”
-- **F3** (major, rule 2, Bluesky, Nostr and X part 1): “Dollar-round amounts now edge out 10,000-sat ones” correctly names the threshold, but the visible copy leaves out the result that makes the finding narrower: the 1,000-sat share still exceeds the dollar share. The 2025 numbers appear only in the alt text.  
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1 opening): “Now edge out 10,000-sat ones” leaves the period implicit and can be read as a comparison with outputs of exactly 10,000 sats rather than all exact multiples. The explicit “in 2025” applies to the following large-output sentence.  
+  Fix: Use “in 2025 and 2026 so far” instead of “now,” and “exact multiples of 10,000 sats” instead of “10,000-sat ones.”
+- **F2** (major, rule 2, Bluesky, Nostr and X, part 1 text): “Dollar-round amounts now edge out 10,000-sat ones” correctly limits the comparison to one threshold, but leaves the reversal at 1,000 sats to the 2025 chart alt text. The study states the finer result beside the headline because the lead depends on the threshold.  
   Fix: Add “At 1,000 sats bitcoin rounding still leads.”
-- **F4** (major, rule 10, Bluesky, Nostr and X part 1): The contrast between “under $100” and “Over $10,000” warrants human attention because the fixed 10,000-sat test itself can contribute to the size pattern. X says the chain cannot show the reason, but none of the versions identifies this specific measurement limitation.  
-  Fix: Add “Outputs below 10,000 sats … can't pass it at all” and “How much, this data can't say.”
-- **F5** (major, rule 3, Bluesky and Nostr part 1): “Dollar shares are net of chance” explains the adjustment, but the copy then goes straight to a study titled “Does anyone price in bitcoin?” without distinguishing measured rounding from pricing. The post does not claim to identify prices; making the distinction explicit would preserve the study's caveat.  
-  Fix: Before the link, add “These numbers describe how amounts are written, not what anything is priced in.”
-- **F6** (major, rule 5, Bluesky, Nostr and X image alt): “Bar chart for 2025, simple transactions, by output size” and the values retain the year, units and data, but the supplied chart text omits the source and does not say that size is measured at the daily close or that the dollar percentages are net estimates.  
-  Fix: For any chart retained, use “Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close” and “Source: The Economic Node, main run.” Label the dollar share “net of chance.”
-- **F7** (minor, rule 0, X image alt): The “Bar chart for 2025” alt entry indicates a planned image for the text-only X version.  
-  Fix: Remove the image and its alt text; keep the finding in the post text.
-- **F8** (minor, rule 7, Bluesky and Nostr part 1): The study rollout repeats the same copy verbatim on Bluesky and Nostr, starting with “In simple transactions: under $100.” Both versions are informative, but they do not offer distinct treatments of the study.  
-  Fix: Give one version the large-output lead and use the study's interpretation: “Most are round in neither.”
+- **F3** (major, rule 10, Bluesky, Nostr and X, part 1 size comparison): The contrast between “under $100” and “over $10,000” is accurate, but the fixed 10,000-sat step can produce part of that pattern. X's “The chain shows the difference, not its reason” gives a general caveat without naming this measurement issue; Bluesky and Nostr give only the chance adjustment. Flag for human approval.  
+  Fix: Add “Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.”
+- **F4** (major, rule 5, Bluesky and Nostr, part 1 chart and alt text): “Bar chart for 2025, simple transactions, by output size” gives the year and population, and the values are percentages. The supplied alt text does not identify the source or specify that size is measured at the daily close and the dollar share is net of chance.  
+  Fix: Use “Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close.” Keep “net of chance” with the dollar series and retain “Source: The Economic Node, main run.”
+- **F5** (minor, rule 5, Bluesky and Nostr, part 1 image alt): “5.6% of 1,000 sats” can sound like a fraction of an amount rather than a share of outputs. The later rows give three percentages without repeating the series labels.  
+  Fix: Use “multiples of 1,000 sats” and retain the labels “round in dollars,” “multiples of 10,000 sats,” and “multiples of 1,000 sats” for each size group.
+- **F6** (minor, rule 7, Bluesky and Nostr, part 1 text): The two versions repeat the same copy verbatim, beginning “Outputs in simple transactions,” rather than giving each version a distinct emphasis.  
+  Fix: On one platform, lead with “Whether dollars or bitcoin ‘win’ depends on a choice that looks technical: how round an amount must be to count as round in bitcoin.”
+- **F7** (minor, rule 0, X, part 1 image alt): “Bar chart for 2025” indicates a planned image on a version that is text-only by house rule.  
+  Fix: Remove the image and alt text; keep the comparison in the post text.
