@@ -114,7 +114,11 @@
   "Only on-chain transactions are seen; payments on second layers or never made are not."
  ],
  "related": [
-  "1"
+  {
+   "study": "1",
+   "relation": "builds_on",
+   "note": "Uses the same three dollar size classes at the daily close as the study of round amounts, here to measure how much of each transaction's value goes to fees."
+  }
  ],
  "references": [
   {
@@ -212,5 +216,15 @@
    "caption": "These are three comparisons, not a rule about every spike.",
    "alt": "Bar chart of the gap, in percentage points, between small and large transactions paying at least 1%, three months before and during each costliest month: December 2017 83.5 then 96.8; April 2021 96.2 then 97.4; December 2023 88.7 then 98.2."
   }
- ]
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fee incidence",
+   "block space pricing"
+  ],
+  "measurement": [
+   "fee share of recorded value"
+  ]
+ }
 }

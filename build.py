@@ -133,6 +133,8 @@ def page(meta, body):
     # Titles: "Page | The Economic Node", unless that runs past about 60 characters (search results cut it), then the page title alone.
     full = f'{meta["title"]} | {S["name"]}'
     title = meta['title'] if meta['path'] == '/' or len(full) > 62 else full
+    if len(title) > 62:  # long study titles in derived pages (materials, reviews): cut at a word, keep it readable
+        title = title[:61].rsplit(' ', 1)[0].rstrip(':,;·') + '…'
     ld = page_ld(meta, url, meta['title'])
     # max-image-preview:large lets Google Discover and News show the large preview image, which they require.
     robots = ('<meta name="robots" content="noindex">' if meta.get('noindex')
