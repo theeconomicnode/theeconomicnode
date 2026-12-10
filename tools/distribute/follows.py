@@ -10,8 +10,12 @@ Founder decision, December 10, 2026 (distribution/PLAYBOOK.md section 12d). The 
     the hourly runs between about 6 AM and 10 PM New York.
   * Who: an account that cited or discussed our own work (a mention, reply or quote of our account, or a post linking
     theeconomicnode.com), or one whose recent post is on a topic we publish AND whose profile says it does research,
-    economics, data or journalism. Spam and follow-farm accounts are screened out. Never a bought or copied list,
-    never anyone named by hand except to veto them.
+    economics, data or journalism. Found by topic searches and by second-degree discovery: the follows and followers
+    of relevant accounts (accounts we followed, and the seed list <store>/seeds.txt of research publications), each
+    still needing its own recent on-topic post as evidence. Spam and follow-farm accounts are screened out. Never a
+    bought follow list, never anyone targeted for private reasons.
+  * Every eligible account found is kept in <store>/discovered.jsonl (the audience record), with its categories and
+    any X handle on its profile; the daily X follow queue (xqueue.py) draws on it.
   * Follow only. No likes, replies, reposts or messages. Never follow-then-unfollow, and never re-follow an account
     the tool followed before. The single exception is the founder's veto: a vetoed account the tool followed is
     unfollowed once, because he asked.
@@ -133,6 +137,44 @@ class Store:
         return [e for e in self.entries if e['platform'] == platform and e['action'] == 'follow'
                 and e['account']['id'] not in undone and is_vetoed(veto, platform, e['account'])]
 
+    # audience record: every eligible account found, first sighting only
+    def discovered_ids(self):
+        if not hasattr(self, '_disc'):
+            self._disc = set()
+            p = os.path.join(self.root, 'discovered.jsonl')
+            if os.path.isfile(p):
+                with open(p) as f:
+                    self._disc = {(r['platform'], r['id']) for r in map(json.loads, filter(str.strip, f))}
+        return self._disc
+
+    def record_discovered(self, c, now, run_id=''):
+        key = (c['platform'], c['id'])
+        if key in self.discovered_ids():
+            return False
+        rec = {'date': iso(now), 'platform': c['platform'], 'id': c['id'], 'handle': c.get('handle', ''),
+               'name': c.get('name', ''), 'url': c['url'], 'categories': categories(c.get('bio', '')),
+               'signal': c['signal'], 'source': c.get('source') or c.get('query') or c['signal'],
+               'evidence': c['post_url'], 'excerpt': c.get('excerpt', '')[:200], 'followers': c.get('followers'),
+               'x_handle': x_handle(c.get('bio', ''), c.get('website', '')), 'run': run_id}
+        with open(os.path.join(self.root, 'discovered.jsonl'), 'a') as f:
+            f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + '\n')
+        self._disc.add(key)
+        return True
+
+    def seeds(self, platform):
+        """Accounts whose network is searched: the founder's seed list plus accounts the tool followed."""
+        out = []
+        p = os.path.join(self.root, 'seeds.txt')
+        if os.path.isfile(p):
+            with open(p) as f:
+                for line in f:
+                    parts = line.split('#', 1)[0].split()
+                    if len(parts) == 2 and parts[0].lower() == platform:
+                        out.append((norm(parts[1]), norm(parts[1])))
+        out += [(e['account']['id'], e['account'].get('handle', '')) for e in self.entries
+                if e['platform'] == platform and e['action'] == 'follow']
+        return out
+
     # pauses
     def pause_path(self, platform):
         return os.path.join(self.root, 'pause', f'{platform}.json')
@@ -168,17 +210,28 @@ class Store:
             f.write('\n')
 
     def write_report(self):
-        rows = []
-        for e in reversed(self.entries):
+        """FOLLOWS.md: the running list, day by day: accounts followed automatically, and the X accounts given to the
+        founder to follow by hand (from x-recommended.jsonl, written by audience.py)."""
+        days = {}
+        for e in self.entries:
             a, w = e['account'], e.get('why', {})
-            why = {'cited': 'cited or discussed our work', 'topic': f'posted on "{w.get("query", "")}"'}.get(
-                w.get('signal'), w.get('signal', ''))
+            why = {'cited': 'cited or discussed our work', 'topic': f'posted on "{w.get("query", "")}"',
+                   'network': f'on-topic post; {w.get("query", "")}'}.get(w.get('signal'), w.get('signal', ''))
             if e['action'] == 'unfollow-veto':
-                why = 'unfollowed: founder veto'
-            excerpt = (w.get('excerpt') or '').replace('|', '/').replace('\n', ' ')[:140]
-            post = f'[post]({w["post_url"]})' if w.get('post_url') else ''
-            rows.append(f'| {e["time"][:16].replace("T", " ")} | {e["platform"]} | [{a.get("handle") or a["id"][:16]}]'
-                        f'({a.get("url", "")}) | {why} | {post} {excerpt} |')
+                why = 'UNFOLLOWED: founder veto'
+            excerpt = (w.get('excerpt') or '').replace('|', '/').replace('\n', ' ')[:120]
+            post = f' ([post]({w["post_url"]}): "{excerpt}")' if w.get('post_url') else ''
+            days.setdefault(e['time'][:10], {}).setdefault('auto', []).append(
+                f'- {e["time"][11:16]} {e["platform"].capitalize()}: [{a.get("handle") or a["id"][:16]}]({a.get("url", "")})'
+                f' · {why}{post}')
+        xpath = os.path.join(self.root, 'x-recommended.jsonl')
+        if os.path.isfile(xpath):
+            with open(xpath) as f:
+                for r in (json.loads(line) for line in f if line.strip()):
+                    if r.get('status') == 'recommended':
+                        days.setdefault(r['date'][:10], {}).setdefault('x', []).append(
+                            f'- X (by hand): [{r.get("name") or r["handle"]} (@{r["handle"]})](https://x.com/{r["handle"]})'
+                            f' · {r.get("why", "")}')
         pauses = []
         for p in PLATFORMS:
             f = self.pause_path(p)
@@ -187,12 +240,22 @@ class Store:
                     r = json.load(fh)
                 pauses.append(f'- **{p} paused** since {r["since"]}' + (f' until {r["until"]}' if r.get('until') else
                               ' until this file is deleted: `follows/pause/' + p + '.json`') + f'. Reason: {r["reason"]}')
-        text = ('# Accounts followed by The Economic Node\n\n'
-                'Written by `tools/distribute/follows.py` (public repository) after every follow. Do not edit by hand.\n\n'
+        body = []
+        for day in sorted(days, reverse=True):
+            d = days[day]
+            body.append(f'## {day}\n')
+            if d.get('auto'):
+                body.append(f'Followed automatically ({len(d["auto"])}):\n\n' + '\n'.join(reversed(d['auto'])) + '\n')
+            if d.get('x'):
+                body.append(f'X accounts given to the founder to follow by hand ({len(d["x"])}):\n\n' + '\n'.join(d['x']) + '\n')
+        text = ('# Who The Economic Node followed, day by day\n\n'
+                'Written by `tools/distribute/follows.py` and `audience.py` (public repository). Do not edit by hand. '
+                'Times are UTC.\n\n'
                 '**Veto:** add the account to `veto.txt` (one per line: `bluesky handle.bsky.social`, `bluesky did:plc:...`, '
-                '`nostr npub1...`). The tool never follows a vetoed account, and unfollows once any it already followed.\n\n'
+                '`nostr npub1...`, `x handle`). The tool never follows or recommends a vetoed account, and unfollows once '
+                'any it already followed.\n\n'
                 + ('\n'.join(pauses) + '\n\n' if pauses else '')
-                + '| When (UTC) | Platform | Account | Why | Evidence |\n|---|---|---|---|---|\n' + '\n'.join(rows) + '\n')
+                + ('\n'.join(body) if body else 'No follows yet.\n'))
         with open(os.path.join(self.root, 'FOLLOWS.md'), 'w') as f:
             f.write(text)
 
@@ -239,6 +302,42 @@ def has_any(text, words):
     return [w for w in words if w.lower() in t]
 
 
+CATEGORIES = {
+    'economics': ['economist', 'economics', 'econ ', 'monetary', 'central bank'],
+    'academic': ['professor', 'prof.', 'phd', 'ph.d', 'lecturer', 'scholar', 'academic', 'fellow'],
+    'journalism': ['journalist', 'reporter', 'correspondent', 'editor', 'columnist'],
+    'data': ['data', 'analyst', 'statistic', 'quant'],
+    'research': ['research', 'scientist'],
+    'developer': ['developer', 'engineer'],
+    'payments': ['payments', 'fintech'],
+    'history': ['historian', 'history'],
+    'policy': ['policy'],
+    'writing': ['author', 'writer', 'newsletter'],
+}
+X_HANDLE_RE = re.compile(
+    r'(?:https?://)?(?:www\.)?(?:x|twitter)\.com/(?!home\b|intent\b|share\b|i/|search\b)@?([A-Za-z0-9_]{1,15})\b'
+    r'|(?:^|[\s(|·•,])(?:X|𝕏|Twitter)\s*(?::|-|–)\s*@([A-Za-z0-9_]{1,15})\b', re.I)
+
+
+def categories(bio):
+    return [k for k, words in CATEGORIES.items() if has_any(bio, words)]
+
+
+def x_handle(*texts):
+    """An X handle the account itself put on its profile (bio or website), or None."""
+    for t in texts:
+        m = X_HANDLE_RE.search(t or '')
+        if m:
+            return (m.group(1) or m.group(2)).lower()
+    return None
+
+
+def prefilter(bio, name, cfg):
+    """Cheap profile screen before spending calls on an account's posts (second-degree discovery)."""
+    kw = cfg['keywords']
+    return bool(has_any(bio, kw['professional'])) and not has_any(f'{name} {bio}', kw['spam'])
+
+
 def eligible(c, cfg, veto, ever, already, self_ids, now):
     """(True, '') or (False, reason). c is a candidate dict (see Bluesky.discover / Nostr.discover)."""
     kw = cfg['keywords']
@@ -273,7 +372,10 @@ def eligible(c, cfg, veto, ever, already, self_ids, now):
 
 
 def score(c, cfg):
-    return (3 if c['signal'] == 'cited' else 1) + min(len(has_any(c.get('bio', ''), cfg['keywords']['professional'])), 3)
+    s = (3 if c['signal'] == 'cited' else 1) + min(len(has_any(c.get('bio', ''), cfg['keywords']['professional'])), 3)
+    if c.get('followers') is not None and c['followers'] < 5000:
+        s += 0.5          # smaller, emerging accounts publishing substantive work (founder brief, Dec 10)
+    return s
 
 
 def choose(cands, cfg, veto, ever, already, self_ids, now, n):
@@ -288,7 +390,7 @@ def choose(cands, cfg, veto, ever, already, self_ids, now, n):
         if not cur or (score(c, cfg), c['post_time']) > (score(cur, cfg), cur['post_time']):
             best[c['id']] = c
     ranked = sorted(best.values(), key=lambda c: (score(c, cfg), c['post_time']), reverse=True)
-    return ranked[:n], reasons, len(ranked)
+    return ranked[:n], reasons, ranked
 
 
 def run_quota(cfg, done_today, now, rng):
@@ -355,7 +457,7 @@ class Bluesky:
         return self._call('get', 'app.bsky.feed.searchPosts', params={
             'q': query, 'sort': 'latest', 'limit': limit, 'since': iso(since)}).get('posts', [])
 
-    def discover(self, queries, since):
+    def discover(self, queries, since, seeds=(), cfg=None, rng=None):
         out = []
         # 1. our own notifications: mentions, replies and quotes of our posts
         notes = self._call('get', 'app.bsky.notification.listNotifications', params={'limit': 100}).get('notifications', [])
@@ -371,6 +473,9 @@ class Bluesky:
             for p in self.search(query, since):
                 out.append(self._cand('topic', p['author'], p['uri'], p['record'].get('text', ''), p.get('indexedAt'),
                                       query, study))
+        # 4. second-degree: follows and followers of relevant accounts, each with its own recent on-topic post
+        if seeds and cfg:
+            out += self.network(seeds, since, cfg, rng or random.Random())
         # profiles (bio, counts, whether we follow them already)
         dids = sorted({c['id'] for c in out})
         prof = {}
@@ -389,8 +494,48 @@ class Bluesky:
             c['labels'] = c['labels'] + [lb.get('val') for lb in pr.get('labels', []) if not str(lb.get('val', '')).startswith('!no-')]
         return out
 
+    def network(self, seeds, since, cfg, rng, feeds=12):
+        pool = {}
+        for sid, shandle in seeds:
+            for nsid, key, rel in (('app.bsky.graph.getFollows', 'follows', 'followed by'),
+                                   ('app.bsky.graph.getFollowers', 'followers', 'follower of')):
+                try:
+                    res = self._call('get', nsid, params={'actor': sid, 'limit': 100})
+                except RuntimeError:
+                    continue
+                for pr in res.get(key, []):
+                    if prefilter(pr.get('description', ''), pr.get('displayName', ''), cfg):
+                        pool.setdefault(pr['did'], (pr, f'{rel} {shandle or sid}'))
+        out = []
+        for pr, source in rng.sample(list(pool.values()), min(feeds, len(pool))):
+            try:
+                feed = self._call('get', 'app.bsky.feed.getAuthorFeed',
+                                  params={'actor': pr['did'], 'limit': 30, 'filter': 'posts_no_replies'}).get('feed', [])
+            except RuntimeError:
+                continue
+            for item in feed:
+                post = item.get('post') or {}
+                text = (post.get('record') or {}).get('text', '')
+                when = parse_time(post.get('indexedAt', ''))
+                if item.get('reason') or (post.get('author') or {}).get('did') != pr['did'] or not when or when < since:
+                    continue
+                if has_any(text, cfg['keywords']['topic_terms']):
+                    c = self._cand('network', post['author'], post['uri'], text, post.get('indexedAt'), source, '*')
+                    c['source'] = 'network: ' + source
+                    out.append(c)
+                    break
+        return out
+
     def already(self):
         return set()     # discover() reads viewer.following per candidate
+
+    def followed_by(self, ids):
+        out = set()
+        for i in range(0, len(ids), 25):
+            for pr in self._call('get', 'app.bsky.actor.getProfiles', params={'actors': ids[i:i + 25]}).get('profiles', []):
+                if (pr.get('viewer') or {}).get('followedBy'):
+                    out.add(pr['did'])
+        return out
 
     def follow(self, c):
         res = self._call('post', 'com.atproto.repo.createRecord', json={
@@ -501,7 +646,7 @@ class Nostr:
     def already(self):
         return {t[1] for t in (self.contacts or {}).get('tags', []) if t[:1] == ['p'] and len(t) > 1}
 
-    def discover(self, queries, since):
+    def discover(self, queries, since, seeds=(), cfg=None, rng=None):
         notes = []
         s = int(since.timestamp())
         evs, _ = query_relays(self.relays, [{'kinds': [1], '#p': [self.pubkey], 'since': s, 'limit': 100}])
@@ -512,6 +657,8 @@ class Nostr:
             evs, _ = query_relays(self.search_relays, [{'kinds': [1], 'search': query, 'since': s, 'limit': 50}])
             words = query.lower().split()   # a relay without search support returns anything: keep real matches
             notes += [('topic', e, query, study) for e in evs if all(w in e.get('content', '').lower() for w in words)]
+        if seeds and cfg:
+            notes += self.network(seeds, s, cfg, rng or random.Random())
         authors = sorted({e['pubkey'] for _, e, _, _ in notes} - {self.pubkey})
         prof = {}
         for i in range(0, len(authors), 100):
@@ -527,13 +674,51 @@ class Nostr:
                 continue
             p = prof.get(e['pubkey'])
             name = (p or {}).get('display_name') or (p or {}).get('name') or ''
-            out.append({'platform': 'nostr', 'id': e['pubkey'], 'handle': name[:40], 'name': name,
+            source = 'network: ' + query if signal == 'network' else None
+            out.append({'platform': 'nostr', 'id': e['pubkey'], 'handle': name[:40], 'name': name, 'source': source,
+                        'website': (p or {}).get('website', ''),
                         'url': f'https://njump.me/{self.npub(e["pubkey"])}', 'signal': signal, 'query': query, 'study': study,
                         'post_url': f'https://njump.me/{self.P.bech32_encode("note", bytes.fromhex(e["id"]))}',
                         'excerpt': e.get('content', '')[:280],
                         'post_time': dt.datetime.fromtimestamp(e['created_at'], dt.timezone.utc),
                         'bio': (p or {}).get('about', ''), 'followers': None, 'follows': None,
                         'labels': [] if p else ['no profile']})
+        return out
+
+    def network(self, seeds, since_ts, cfg, rng, authors_max=40):
+        """Second degree on Nostr: who relevant accounts follow (their contact lists) and who follows them."""
+        ids = [sid for sid, _ in seeds if re.fullmatch(r'[0-9a-f]{64}', sid)][:5]
+        if not ids:
+            return []
+        rel = {}
+        evs, _ = query_relays(self.relays, [{'kinds': [3], 'authors': ids}])
+        for e in evs:
+            for t in e.get('tags', []):
+                if t[:1] == ['p'] and len(t) > 1 and re.fullmatch(r'[0-9a-f]{64}', t[1]):
+                    rel.setdefault(t[1], f'followed by {self.npub(e["pubkey"])[:16]}')
+        evs, _ = query_relays(self.relays, [{'kinds': [3], '#p': ids, 'limit': 200}])
+        for e in evs:
+            rel.setdefault(e['pubkey'], 'follower of a relevant account')
+        rel.pop(self.pubkey, None)
+        sample = rng.sample(sorted(rel), min(150, len(rel)))
+        prof = {}
+        for i in range(0, len(sample), 100):
+            pe, _ = query_relays(self.relays, [{'kinds': [0], 'authors': sample[i:i + 100]}])
+            for e in sorted(pe, key=lambda e: e['created_at']):
+                try:
+                    prof[e['pubkey']] = json.loads(e['content'])
+                except Exception:
+                    pass
+        keep = [pk for pk, p in prof.items() if isinstance(p, dict)
+                and prefilter(p.get('about', ''), p.get('name', ''), cfg)][:authors_max]
+        if not keep:
+            return []
+        evs, _ = query_relays(self.relays, [{'kinds': [1], 'authors': keep, 'since': since_ts, 'limit': 300}])
+        out, seen = [], set()
+        for e in sorted(evs, key=lambda e: -e['created_at']):
+            if e['pubkey'] not in seen and has_any(e.get('content', ''), cfg['keywords']['topic_terms']):
+                seen.add(e['pubkey'])
+                out.append(('network', e, rel[e['pubkey']], '*'))
         return out
 
     def _publish(self, tags, content):
@@ -552,6 +737,13 @@ class Nostr:
         self.contacts = ev
         self.store.save_nostr_contacts(ev)
         return {'event': ev['id'], 'relays': sum(1 for ok, _ in results if ok)}
+
+    def followed_by(self, ids):
+        out = set()
+        for i in range(0, len(ids), 100):
+            evs, _ = query_relays(self.relays, [{'kinds': [3], 'authors': ids[i:i + 100], '#p': [self.pubkey]}])
+            out |= {e['pubkey'] for e in evs if any(t[:2] == ['p', self.pubkey] for t in e.get('tags', []))}
+        return out
 
     def follow(self, c):
         new = contacts_plus(self.contacts, c['id'])
@@ -615,10 +807,15 @@ def run(cfg, store, veto, published, now=None, rng=None, sleep=time.sleep, dry=F
             if not n:
                 continue
             picked = rng.sample(queries, min(cfg.get('queries_per_run', 4), len(queries)))
-            cands = client.discover(picked, since)
-            chosen, reasons, pool = choose(cands, cfg, veto, store.ever_followed(platform), client.already(),
-                                           client.self_ids, now, n)
-            log(f'{platform}: {len(cands)} posts found, {pool} eligible accounts, following {len(chosen)} '
+            seeds = store.seeds(platform)
+            seeds = rng.sample(seeds, min(cfg.get('seeds_per_run', 2), len(seeds)))
+            cands = client.discover(picked, since, seeds=seeds, cfg=cfg, rng=rng)
+            chosen, reasons, ranked = choose(cands, cfg, veto, store.ever_followed(platform), client.already(),
+                                             client.self_ids, now, n)
+            pool = len(ranked)
+            new = 0 if dry else sum(store.record_discovered(c, now, run_id) for c in ranked)
+            log(f'{platform}: {len(cands)} posts found ({sum(1 for c in cands if c["signal"] == "network")} via '
+                f'second-degree), {pool} eligible accounts ({new} new to the audience record), following {len(chosen)} '
                 f'(quota {n}); skipped: ' + (', '.join(f'{k} {v}' for k, v in sorted(reasons.items())) or 'none'))
             plan += [(platform, c) for c in chosen]
         except Skip as e:

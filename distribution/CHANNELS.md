@@ -80,6 +80,8 @@ Founder decision, December 9, 2026. Each would need the founder's time per study
 
 Founder decision, December 9, 2026: **no submission to any list or directory until 8 studies are published.** A list sends a visitor once; with eight studies on the site, there is enough for them to stay. `tools/distribute/submit.py` enforces this: it opens nothing while `studies.json` lists fewer than 8 published studies.
 
+**Superseded, founder brief of December 10, 2026:** directory and resource-list submissions start now, free listings only (anything that charges for inclusion is not a fit), each tailored to the list's audience and rules, with no fabricated credentials, endorsements or affiliations, and nothing that creates a conversation the founder must follow up. Item (0) of the standing approval below no longer applies; every other limit stands. The same brief added automated audience discovery and following (PLAYBOOK.md 12d).
+
 Social posting is different: it starts with #1, since each post links straight to the study.
 
 ## Resource-list submissions (standing decision)

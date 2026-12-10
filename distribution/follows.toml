@@ -14,9 +14,15 @@ spread_minutes = 50     # follows in one run go out at random moments within thi
 max_post_age_days = 14  # the post that justifies a follow must be this recent
 min_followers = 50      # Bluesky only (Nostr has no follower counts)
 queries_per_run = 4     # topic searches per platform per run, picked at random from the active topics
+seeds_per_run = 2       # second-degree discovery: accounts whose follows and followers are searched each run
 # Follow-farm screen: an account following more than this many, at more than `farm_ratio` times its followers, is skipped.
 farm_following = 2000
 farm_ratio = 10
+
+# The daily X list for the founder to follow by hand (tools/distribute/audience.py). Free only: X is never called.
+[x_queue]
+size = 20               # at most 20 a day
+min_score = 2           # weaker candidates are left out rather than used to fill the list
 
 [keywords]
 # A "topic" candidate's profile must contain one of these (it says what they do: research, economics, data, journalism).

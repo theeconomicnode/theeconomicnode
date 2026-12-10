@@ -263,7 +263,7 @@ Gives every published study version a citable DOI automatically, the highest-ret
 2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
 3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
 
-## 10. Bot account for resource-list submissions (5 minutes, once; needed only when 8 studies are published)
+## 10. Bot account for resource-list submissions (5 minutes, once; the 8-study wait was lifted on December 10, 2026)
 
 Resource-list pull requests are opened from an institution account rather than your personal one, which keeps you out of them. GitHub allows one machine account per person for automation.
 
@@ -401,7 +401,7 @@ On your PC, paste this into a terminal. It makes the key in a temporary folder, 
 d=$(mktemp -d) && ssh-keygen -q -t ed25519 -N '' -C follows-log -f "$d/k" && echo && echo "=== 1. PUBLIC KEY: paste at https://github.com/theeconomicnode/research/settings/keys/new (title: follows log, tick Allow write access) ===" && cat "$d/k.pub" && echo && echo "=== 2. PRIVATE KEY: paste all lines as environment secret RESEARCH_DEPLOY_KEY (theeconomicnode repo: Settings, Environments, distribution, Add environment secret) ===" && cat "$d/k" && echo && read -p "Pasted both? Press Enter to delete the key files. " _ && shred -u "$d/k" "$d/k.pub" && rmdir "$d" && echo "Deleted."
 ```
 
-That's all: the next hourly run starts following. To see who was followed and why: `follows/FOLLOWS.md` in the research repository. To veto someone, tell Claude in chat (or add a line to `follows/veto.txt`). To stop everything, tell Claude, or set the repository variable `FOLLOWS_ENABLED` to `false`.
+That's all: the next hourly run starts following. If a run says the key is not readable, run the command again and paste the new private key over the old secret (then delete the old key on the research repository's Deploy keys page). To see who was followed and why: `follows/FOLLOWS.md` in the research repository. To veto someone, tell Claude in chat (or add a line to `follows/veto.txt`). To stop everything, tell Claude, or set the repository variable `FOLLOWS_ENABLED` to `false`.
 
 ## What happens afterwards
 

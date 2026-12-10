@@ -34,12 +34,9 @@ jobs:
       - run: pip install --quiet -r tools/distribute/requirements.txt
       - name: Load the private follow log
         if: env.HAS_KEY == 'true'
-        uses: actions/checkout@v4
-        with:
-          repository: theeconomicnode/research
-          ssh-key: ${{ secrets.RESEARCH_DEPLOY_KEY }}
-          path: private
-          sparse-checkout: follows
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: tools/distribute/research_checkout.sh private
       - name: Follow
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
@@ -63,6 +60,7 @@ jobs:
       - name: Save the log
         if: always() && env.HAS_KEY == 'true'
         run: |
+          [ -d private/.git ] || exit 0
           cd private
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -70,7 +68,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit --quiet -m "Follows log: run ${{ github.run_id }}"
             for i in 1 2 3 4; do
-              git pull --quiet --rebase origin main && git push --quiet origin HEAD:main && break
+              git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break
               sleep $((i * 5))
             done
           fi

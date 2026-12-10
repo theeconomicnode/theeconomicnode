@@ -1,5 +1,5 @@
 """Tests for follows.py: python3 -m unittest discover -s tools/distribute -p 'test_*.py'"""
-import contextlib, datetime as dt, io, os, random, re, sys, tempfile, unittest
+import contextlib, datetime as dt, io, json, os, random, re, sys, tempfile, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import follows as F
@@ -29,7 +29,8 @@ class FakeClient:
         self.cands, self.fail, self.followed, self.unfollowed = cands, fail, [], []
         self.self_ids = {'did:plc:us'}
 
-    def discover(self, queries, since):
+    def discover(self, queries, since, seeds=(), cfg=None, rng=None):
+        self.seeds = list(seeds)
         return list(self.cands)
 
     def already(self):
@@ -149,7 +150,7 @@ class Eligibility(unittest.TestCase):
         chosen, reasons, pool = F.choose(cs, cfg(), set(), set(), set(), {'did:plc:us'}, NOW, 5)
         self.assertEqual([c['id'] for c in chosen][0], 'did:plc:person1')
         self.assertEqual(chosen[0]['signal'], 'cited')
-        self.assertEqual(pool, 2)
+        self.assertEqual(len(pool), 2)
         self.assertEqual(sum(reasons.values()), 1)
 
 
@@ -294,3 +295,54 @@ class NoChurn(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Discovery(unittest.TestCase):
+    def test_x_handle_from_profile(self):
+        self.assertEqual(F.x_handle('Economist. x.com/Some_One and more'), 'some_one')
+        self.assertEqual(F.x_handle('Writes on money | X: @MoneyNerd'), 'moneynerd')
+        self.assertEqual(F.x_handle('https://twitter.com/abc123'), 'abc123')
+        self.assertIsNone(F.x_handle('Explaining x.com/home and the intent page'))
+        self.assertIsNone(F.x_handle('Box: @someone'))
+        self.assertEqual(F.x_handle('', 'https://x.com/site_owner'), 'site_owner')
+
+    def test_categories(self):
+        self.assertEqual(F.categories('Professor of economics, data nerd'), ['economics', 'academic', 'data'])
+
+    def test_record_discovered_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            st = F.Store(d)
+            c = cand(1, bio='Economist. X: @econ_one')
+            self.assertTrue(st.record_discovered(c, NOW))
+            self.assertFalse(st.record_discovered(c, NOW))
+            self.assertFalse(F.Store(d).record_discovered(c, NOW))
+            with open(os.path.join(d, 'discovered.jsonl')) as f:
+                rec = json.loads(f.readline())
+            self.assertEqual(rec['x_handle'], 'econ_one')
+            self.assertIn('economics', rec['categories'])
+
+    def test_seeds_from_file_and_log(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'seeds.txt'), 'w') as f:
+                f.write('# research publications\nbluesky @Pub.example.com\nnostr ' + 'ab' * 32 + '\n')
+            st = F.Store(d)
+            st.append({'time': F.iso(NOW), 'platform': 'bluesky', 'action': 'follow',
+                       'account': {'id': 'did:plc:x', 'handle': 'x.bsky.social', 'url': ''}, 'why': {}})
+            self.assertEqual(st.seeds('bluesky'), [('pub.example.com', 'pub.example.com'), ('did:plc:x', 'x.bsky.social')])
+            self.assertEqual(st.seeds('nostr'), [('ab' * 32, 'ab' * 32)])
+
+    def test_network_candidates_need_evidence_like_topic(self):
+        c = cand(1, 'network', bio='nothing relevant')
+        self.assertFalse(F.eligible(c, cfg(), set(), set(), set(), set(), NOW)[0])
+        self.assertTrue(F.eligible(cand(2, 'network'), cfg(), set(), set(), set(), set(), NOW)[0])
+
+    def test_running_list_has_x_recommendations(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'x-recommended.jsonl'), 'w') as f:
+                f.write(json.dumps({'date': F.iso(NOW), 'handle': 'econ_one', 'name': 'Econ One', 'why': 'posts',
+                                    'status': 'recommended'}) + '\n')
+            st = F.Store(d)
+            st.write_report()
+            text = open(os.path.join(d, 'FOLLOWS.md'), encoding='utf-8').read()
+        self.assertIn('## 2026-12-11', text)
+        self.assertIn('https://x.com/econ_one', text)

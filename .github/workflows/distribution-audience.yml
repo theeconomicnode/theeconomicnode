@@ -1,0 +1,73 @@
+name: "Distribution: daily audience report"
+# Builds the day's X list for the founder to follow by hand (free only: X is never called), checks follow-backs on
+# Bluesky and Nostr, and writes the daily report and the running follow list to the private research repository
+# (follows/reports/, follows/FOLLOWS.md). Claude posts the report in the project each morning. Counts only in this log.
+# Rules: distribution/PLAYBOOK.md section 12d. Started by the founder's PC dispatcher (GitHub's cron drops runs).
+on:
+  schedule:
+    - cron: '29 9 * * *'     # 4:29 AM New York (5:29 in summer), before the founder's 5 AM start
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: count candidates, save nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: follows
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: distribution
+    env:
+      HAS_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - name: Load the private follow log
+        if: env.HAS_KEY == 'true'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: tools/distribute/research_checkout.sh private
+      - name: Load submission records
+        run: |
+          if git fetch --quiet origin distribution-log; then git worktree add --quiet --detach state FETCH_HEAD; else mkdir state; fi
+      - name: Build the report
+        if: env.HAS_KEY == 'true'
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
+          FOLLOWS_ENABLED: ${{ vars.FOLLOWS_ENABLED }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
+          NOSTR_RELAYS: ${{ vars.NOSTR_RELAYS }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/audience.py daily --store private/follows --state state --dry-run
+          else
+            python3 tools/distribute/audience.py daily --store private/follows --state state
+          fi
+      - name: Save
+        if: always() && env.HAS_KEY == 'true'
+        run: |
+          [ -d private/.git ] || exit 0
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add follows
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Audience report: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do
+              git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi
