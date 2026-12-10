@@ -1,63 +1,41 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "10371bdae2d716a491d66b24250d817bc39b78611e145c5481a9e0fb3abe5751",
+ "translation_sha256": "2d98e89918f5457186a87c8b1144e3894c551cfc894e118240a25a0ef7b24c25",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
- "bytes_sent": 21496,
- "tokens_in": 5010,
- "tokens_out": 3969,
- "cost_usd": 0.0497,
- "verdict": "Only after the fixes below. The title should use the glossary term for timestamping, and the headings that list what a timestamp cannot prove should not present those points as established facts.",
+ "bytes_sent": 21524,
+ "tokens_in": 5014,
+ "tokens_out": 2675,
+ "cost_usd": 0.0368,
+ "verdict": "Solo después de aplicar las correcciones indicadas. El título debe distinguir el sellado en el tiempo de la mera asignación de una fecha, y la explicación del prerregistro debe dejar claro que las reglas se fijan antes de examinar los datos de confirmación.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Fechamos” can mean simply assigning a date. It does not convey timestamping and is inconsistent with the glossary wording used in segments 4 and 50.",
+   "problem": "«Fechamos» puede significar que simplemente se les pone una fecha a las pruebas. No expresa «timestamp» según el glosario y hace que el título difiera del de los segmentos 4 y 50.",
    "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“Las reglas para decidir si se aprueba o no” leaves unclear what is being approved. “Pass/fail rules” refers to the criteria for passing the tests, not to approval of the study.",
-   "fix": "las reglas para determinar si se superan o no las pruebas"
+   "severity": "minor",
+   "segment": 2,
+   "problem": "«Se escriben» no explicita que las pruebas quedan documentadas, como sí lo hace «are written down».",
+   "fix": "Por qué las pruebas de cada estudio se dejan por escrito y se sellan en el tiempo en Bitcoin antes de examinar los datos de confirmación, y qué demuestra eso y qué no."
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "segment": 27,
-   "problem": "“Cambios hechos sin aviso” can be read as changes made without advance notice. “Silent changes” means changes that go undisclosed, regardless of when notice could have been given.",
-   "fix": "También hace visibles los cambios no comunicados: un protocolo editado a posteriori ya no coincide con su prueba."
-  },
-  {
-   "id": "F4",
    "severity": "major",
-   "segment": 29,
-   "problem": "The indicative “miró” can make it sound as though nobody looked early is an established fact. The heading lists something the timestamp does not establish.",
-   "fix": "<b>Que nadie haya mirado antes de tiempo.</b>"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 30,
-   "problem": "The indicative “publicamos” can present publication of every protocol as given, rather than as something the timestamp cannot establish.",
-   "fix": "<b>Que hayamos publicado todos los protocolos.</b>"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 31,
-   "problem": "The indicative “eran” can present the tests' quality as settled. The heading names a judgment that the timestamp cannot establish.",
-   "fix": "<b>Que las pruebas fueran buenas.</b>"
+   "segment": 10,
+   "problem": "En «si se superan o no las pruebas antes de examinar los datos de confirmación», el plazo puede leerse como referido a superar las pruebas. En el inglés, se refiere a cuándo se fijan las hipótesis, las definiciones, las pruebas y las reglas.",
+   "fix": "La defensa habitual en la investigación empírica es el prerregistro: fijar, antes de examinar los datos de confirmación, las hipótesis, las definiciones, las pruebas y las reglas para determinar si se superan o no las pruebas."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied material, so their preservation could not be checked.",
-  "Segment 9 does not specify whether “output size” means the output's monetary amount or its size in bytes. The translation leaves the same distinction open."
+  "Los dos comandos mencionados en los segmentos 24 y 25 no figuran en el material proporcionado, por lo que no se pudo cotejar el código."
  ],
  "responses": {}
 }
