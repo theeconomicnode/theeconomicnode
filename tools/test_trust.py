@@ -174,14 +174,19 @@ class Zenodo(unittest.TestCase):
         self.assertIn(('cites', 'https://doi.org/10.1000/xyz'), rel)
         self.assertIn(('cites', 'arXiv:2605.21316'), rel)
         self.assertIn(('isDerivedFrom', 'https://example.org/ohlc'), rel)
-        self.assertIn(('isSupplementTo', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
+        self.assertIn(('isCompiledBy', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
+        self.assertIn(('isSupplementedBy', 'https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/datapackage.json'), rel)
         self.assertEqual(len(m['references']), 3)
         self.assertIn('not peer review', m['notes'])
 
     def test_minimal_study_has_no_empty_identifiers(self):
         sj = {k: v for k, v in STUDY.items() if k not in ('concept_doi', 'doi', 'references', 'sources', 'provenance')}
         m = json.loads(zenodo_meta.zenodo(sj))
-        self.assertEqual([r['relation'] for r in m['related_identifiers']], ['isVariantFormOf'])
+        rels = [r['relation'] for r in m['related_identifiers']]
+        # the page, the code folder (no commit recorded) and the dataset links (this study has data); nothing empty
+        self.assertEqual(rels[:2], ['isVariantFormOf', 'isCompiledBy'])
+        self.assertEqual(set(rels[2:]), {'isSupplementedBy'})
+        self.assertTrue(all(r['identifier'] for r in m['related_identifiers']))
         self.assertNotIn('references', m)
         self.assertNotIn('doi', m)
 

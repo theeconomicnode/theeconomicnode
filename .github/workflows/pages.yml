@@ -59,6 +59,8 @@ jobs:
           if git fetch --quiet --depth=1 origin distribution-log; then
             git worktree add --quiet --detach "$RUNNER_TEMP/log" FETCH_HEAD && python3 tools/distribute/shared_links.py "$RUNNER_TEMP/log" --out "$RUNNER_TEMP/shared.json" || true
           fi
+      - name: Parquet copies of the datasets (tools/reuse.py; the build skips them without pyarrow)
+        run: pip install --quiet pyarrow
       - run: python3 build.py --check
         env:
           MOST_READ_FILE: ${{ runner.temp }}/most-read.json

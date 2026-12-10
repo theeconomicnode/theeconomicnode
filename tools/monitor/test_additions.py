@@ -92,7 +92,7 @@ class PodcastTests(unittest.TestCase):
 class IndexingTests(unittest.TestCase):
     S = {'slug': 's', 'title': 'Does anyone price in bitcoin?', 'date': '2027-01-14', 'version': '1.0', 'doi': '10.5281/zenodo.5'}
 
-    def get(self, openalex=200, creator='The Economic Node', related=True, files=True, s2=200):
+    def get(self, openalex=200, creator='The Economic Node', related=True, files=True, s2=200, openaire=1):
         page = ''.join(f'<meta name="{t}" content="x">' for t in indexing.SCHOLAR_TAGS + ('citation_doi',))
         def get(url, method='GET'):
             if url == B + '/research/s/':
@@ -101,6 +101,10 @@ class IndexingTests(unittest.TestCase):
                 return (openalex, json.dumps({'display_name': self.S['title']})) if openalex == 200 else (openalex, '')
             if 'semanticscholar' in url:
                 return s2, '{}'
+            if 'openaire' in url:
+                return 200, json.dumps({'header': {'numFound': openaire}})
+            if 'base-search' in url:
+                return 200, f'<a href="https://doi.org/{self.S["doi"]}">'
             if 'datacite' in url:
                 return 200, json.dumps({'data': {'attributes': {'titles': [{'title': self.S['title'] + ' (v1.0)'}],
                     'creators': [{'name': creator}], 'publicationYear': 2027,
@@ -130,6 +134,10 @@ class IndexingTests(unittest.TestCase):
     def test_semantic_scholar_missing_after_grace(self):
         P, _ = indexing.check_study(self.S, dt.date(2027, 3, 30), self.get(s2=404))
         self.assertTrue(any('Semantic Scholar' in p for p in P))
+
+    def test_openaire_missing_after_grace(self):
+        P, _ = indexing.check_study(self.S, dt.date(2027, 3, 30), self.get(openaire=0))
+        self.assertTrue(any('OpenAIRE' in p for p in P))
 
     def test_missing_doi_after_seven_days(self):
         no_doi = {k: v for k, v in self.S.items() if k != 'doi'}
