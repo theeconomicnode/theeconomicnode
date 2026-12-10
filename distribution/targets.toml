@@ -2,7 +2,8 @@
 # Only targets with status = "verified" receive pull requests. Before setting "verified", an agent reads the list's
 # README and contributing rules, confirms it accepts pull requests that add research or analysis resources, and
 # records the allowed file(s) and the rules in `notes`. A list that asks for no self-promotion is never verified.
-# Adding a new target is itself a change merged by the founder in a weekly batch.
+# Other statuses: "candidate" (not yet confirmed) and "not-a-fit" (checked and declined, kept so nobody re-checks).
+# Adding a target is an agent-merged change (founder rule, Dec 10, 2026); the 8-study gate in submit.py still applies.
 
 [[target]]
 repo = "jlopp/lopp.net"
@@ -21,6 +22,65 @@ notes = "Has a contributor wiki. Check whether research/analysis sites fit and h
 [[target]]
 repo = "awesomelistsio/awesome-bitcoin"
 name = "Awesome Bitcoin (awesomelistsio)"
+files = ["README.md"]
+status = "verified"
+notes = """Checked Dec 10, 2026 (README + CONTRIBUTING.md, shared by all awesomelistsio lists). Section "## Research Papers"; format `- [Title (year)](url) - Description.`. Rules: one resource and one canonical URL per pull request; the body MUST use the repo's PULL_REQUEST_TEMPLATE (resource name, URL, category, description, additional information, contributor disclosure, checklist) or it is closed automatically; tick "Creator / Owner / Maintainer"; factual, no promotional language; creator affiliation and AI use are allowed if disclosed. Early-stage projects may be declined for limited history, hence the 8-study gate."""
+
+# --- Broader categories (added Dec 10, 2026, founder request: data research, economics, open science) ---
+# Each was read in full on Dec 10, 2026: README, contributing rules and, where present, the pull request template.
+
+[[target]]
+repo = "antontarasenko/awesome-economics"
+name = "Awesome Economics"
+files = ["readme.md"]
+status = "verified"
+notes = """contributing.md: mainstream and non-mainstream economics allowed if trustworthy; one suggestion per pull request; format `* [Name](link) - Description.` in AP title case; new suggestions go at the bottom of "## Links Sent by Readers" (the maintainer moves them later), so the anchor is the last line of that section. No self-promotion ban. Fit: empirical Bitcoin monetary economics with open data and code. lnsongxf/ and Dali-Fu/awesome-economics are forks of this list: do not submit there too."""
+
+[[target]]
+repo = "leipzig/awesome-reproducible-research"
+name = "Awesome Reproducible Research"
+files = ["readme.md"]
+status = "verified"
+notes = """contributing.md: content must be described as to its relevance to reproducible research; no obvious tools. Fit: section "## Databases" already lists checkable measurement series (versioned methods, hash-pinned inputs, appended corrections), which matches our timestamped protocols, published code and data, and replication check. Format `- [Name](url) - description`. The description must say what makes the study reproducible (pre-registered protocol, code, data, replication), not what it found."""
+
+[[target]]
+repo = "awesomelistsio/awesome-open-data"
+name = "Awesome Open Data (awesomelistsio)"
+files = ["README.md"]
+status = "verified"
+notes = """Same CONTRIBUTING.md and mandatory PULL_REQUEST_TEMPLATE as awesomelistsio/awesome-bitcoin (see there). Section "## Financial & Economic Data" (it lists sourced CC BY datasets); format `- [Name](url) – Description.` (en dash). Submit the study whose CC0 dataset is the most reusable; the description names the data, its licence and format, not the finding."""
+
+[[target]]
+repo = "awesomelistsio/awesome-economics"
+name = "Awesome Economics (awesomelistsio)"
+files = ["README.md"]
+status = "verified"
+notes = """Same CONTRIBUTING.md and mandatory PULL_REQUEST_TEMPLATE as awesomelistsio/awesome-bitcoin. Section "## Financial & Monetary Economics"; format `- [Name](url) – Description.` (en dash). One resource per pull request, so one study (the strongest monetary-economics one), not the whole series."""
+
+[[target]]
+repo = "awesomelistsio/awesome-open-science"
+name = "Awesome Open Science (awesomelistsio)"
+files = []
+status = "not-a-fit"
+notes = """Checked Dec 10, 2026: every section lists platforms, repositories, tools or organisations, none lists individual research outputs. A study page is not a genuine fit. Revisit only if we publish a reusable open-science tool (for example the protocol timestamping tool) as its own resource."""
+
+[[target]]
+repo = "awesomedata/apd-core"
+name = "Awesome Public Datasets (entries live in apd-core)"
 files = []
 status = "candidate"
-notes = "Check the contributing guide and whether a research or data section exists."
+notes = """The awesome-public-datasets README is generated: entries are YAML files under core/<Category>/ in awesomedata/apd-core, which submit.py (one-line insert) cannot write yet. CONTRIBUTING.md (Dec 10, 2026): contributions closed "hopefully in early 2027"; promotional entries are rejected; point at the dataset itself (Zenodo record or data repository), not our study page. Recheck when contributions reopen; it would need submit.py to support new-file entries and a dataset source, both founder-visible changes."""
+
+[[target]]
+repo = "decrypto-org/blockchain-papers"
+name = "Blockchain papers (decrypto-org)"
+files = []
+status = "not-a-fit"
+notes = """CONTRIBUTING.md: only proper papers with an abstract and open PDF, authors named in a Vancouver-style citation, self-published work only if it makes a significant contribution, peer-reviewed preferred. Our studies are web publications without named authors (the founder stays anonymous), so they do not qualify."""
+
+# Not GitHub lists, so not targets here (recorded so nobody re-checks):
+# - RePEc (IDEAS, EconPapers): CHANNELS.md row 3. The site build produces our archive files; RePEc then indexes every
+#   new study on its own. Joining needs one registration email, drafted by an agent, at #1 publication.
+# - Podcast directories (Podcast Index and the apps built on it, Pocket Casts, Overcast, etc.) pick the show up from
+#   the public RSS feed and the Apple and Spotify listings; there is nothing to submit per episode.
+# - Economics blog rankings and aggregators that need sign-up forms, emails or fees: excluded (CHANNELS.md "won't do").
