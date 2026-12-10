@@ -218,8 +218,8 @@ def subscribe_form():
             '<label for="sub-email">Email address</label> '
             '<input type="email" name="email" id="sub-email" required autocomplete="email"> '
             '<button type="submit">Subscribe</button></form>'
-            '<p class="muted">One email when a study, research note or correction is published. No ads, '
-            'unsubscribe in one click. Sent by Buttondown on our behalf; we never share or sell addresses.</p>')
+            '<p class="muted">One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, '
+            'unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.</p>')
 
 def follow_list():
     soc = S.get('social') or {}
@@ -402,7 +402,7 @@ def analytics():
     return f'\n<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if gc else ''
 
 def feed():
-    """Atom feed of published studies and corrections: for feed readers, a newsletter service and aggregators."""
+    """Atom feed of every published study, research note, methods note and correction: for feed readers, a newsletter service and aggregators."""
     e = html.escape
     items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '', kind_of(s))
              for s in REG['studies'] if s.get('published') and s.get('date')]

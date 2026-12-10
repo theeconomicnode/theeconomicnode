@@ -1,30 +1,53 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "e560eef60dd5ac20503257d93db33b5222ac604e6e717dd8972de379b3c58d7e",
+ "translation_sha256": "4cc0e15ddbb8abc1b0c9b7bf0f66569badac8633449010ce3d7b0e00c64cb221",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
- "bytes_sent": 21526,
- "tokens_in": 5016,
- "tokens_out": 1811,
- "cost_usd": 0.0281,
- "verdict": "Only after the fix below. Segment 1 must distinguish timestamping from simply dating the tests and match the title used in segments 4 and 50.",
+ "bytes_sent": 24526,
+ "tokens_in": 5875,
+ "tokens_out": 4288,
+ "cost_usd": 0.0546,
+ "verdict": "Only after the fixes below. The page title should describe timestamping, not merely dating the tests. The other fixes concern how the tests are documented and how the preregistration example is described.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "«Fechamos» means assigning or recording a date. It loses the specific meaning of “timestamp” and departs from the glossary and the wording in segments 4 and 50.",
+   "problem": "“Fechamos” means dating the tests, not timestamping them. It departs from the glossary and from the wording of the same title in segments 4 and 55.",
    "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "segment": 2,
+   "problem": "“Las pruebas de cada estudio se escriben” can mean that the tests are drafted. “Are written down” emphasizes that they are put on record.",
+   "fix": "las pruebas de cada estudio se dejan por escrito"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "segment": 10,
+   "problem": "“Las reglas para determinar si se superan o no las pruebas” makes the individual tests the explicit object of the pass/fail decision. The English “pass/fail rules” does not specify that scope.",
+   "fix": "las reglas que definen qué cuenta como éxito o fracaso"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "segment": 10,
+   "problem": "“Revistas destacadas” can mean merely noteworthy journals, whereas “leading journals” places them among the top journals.",
+   "fix": "cuando se repitieron 100 estudios publicados en revistas de primer nivel"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referenced in segments 24–25 were not included in the supplied material, so their preservation could not be checked.",
-  "Segment 9 does not specify whether “output size” means the output amount or its size in bytes. «Tamaño de salida» preserves that ambiguity."
+  "The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not supplied, so I could not check that they were preserved unchanged."
  ],
  "responses": {
-  "F1": "rejected: segment 1 is only the browser and search-result title, which the site limits to 62 characters; the proposed title has 74. Shorter versions with 'sellamos en el tiempo' were flagged in rounds 2 and 3 for dropping 'our' or 'looking at the results'. The visible heading (segment 4) and the citation (segment 50) carry the full glossary wording, and 'fechar' (to date) is accurate for what a timestamp records."
+  "F1": "rejected: segment 1 is only the browser and search-result title, which the site limits to 62 characters; the proposed title has 74. Declined with the same reason in the previous review of this page; the visible heading and the citation carry the full glossary wording.",
+  "F2": "rejected: unchanged segment, already reviewed and accepted in earlier rounds; 'se escriben' before the data is examined already conveys putting them on record.",
+  "F3": "rejected: unchanged wording, already reviewed and accepted in earlier rounds; the meaning matches the English.",
+  "F4": "rejected: 'revistas destacadas' is a normal rendering of 'leading journals' and the difference is stylistic."
  }
 }
