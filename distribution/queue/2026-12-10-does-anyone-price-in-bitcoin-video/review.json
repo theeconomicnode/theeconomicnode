@@ -1,106 +1,123 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-video",
- "post_sha256": "50adb5d55807ed6490256061e3e1a71d75cc90eb3dc1191f1b53d70530c381d8",
+ "post_sha256": "e6416f60a3a97e576ac1732880c83ee07ba5a0d94049ab7318a4f1a67f9e1ac0",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "01442e82ec2dc1ac39fdc711e8aaaba6daa9e9ee1aa294d856bc5a7e4441faa9",
  "source_sent": true,
- "cost_usd": 0.0557,
- "verdict": "Hold for revision and human approval. The headline comparison and chart figures match the study, but the package does not answer its pricing title with the study’s central caveat: output rounding does not show what anything is priced in.",
+ "cost_usd": 0.0545,
+ "verdict": "Revise before publication. The YouTube headline finding and the chart figures match the study, but the short posts drop material qualifications, X omits the study link, and the video captions need to keep the distinction between output rounding and human behaviour clear.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky part 1, X part 1, YouTube part 1, and video",
-   "problem": "The copy stops at “It does not exceed the share that are multiples of 1,000 sats.” With the video titled “Does anyone price in bitcoin?”, neither the copy nor the supplied video text explains that the comparison does not identify prices or the currency people had in mind.",
-   "fix": "These numbers describe how amounts are written, not what anything is priced in."
+   "where": "Bluesky part 1 and X part 1",
+   "problem": "“Small bitcoin outputs, 2025: more often round in dollars” leaves out the under-$100 cutoff, the restriction to simple transactions, and the fact that the dollar share is estimated net of chance.",
+   "fix": "Use “Small outputs (under $100) in simple transactions, 2025: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats, 5.6% round to 1,000 sats.” Keep the caveat about what is priced in."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Video trend caption and corresponding claim-table entry",
-   "problem": "“When people send small amounts of bitcoin” is the published caption, but without the surrounding qualification it can read as a finding about people or payments. The study counts on-chain outputs, including change, and does not observe individual Lightning or custodial payments.",
-   "fix": "Outputs, not payments: change outputs are included and cannot be separated. Lightning and custodial payments are not visible one by one on the chain."
+   "rule": 9,
+   "where": "X part 1",
+   "problem": "The post ends at “not what anything is priced in” without a link to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ after the caveat."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 3,
-   "where": "Video trend caption and corresponding claim-table entry",
-   "problem": "“Mainly because round-bitcoin amounts have become much rarer than ten years ago” describes what drove the long-run change in the measured gap. It does not explain why people chose amounts or fully explain the 2024–25 crossover, when both shares moved.",
-   "fix": "Over ten years, most of the change in the gap came from bitcoin rounding fading; the final 2024–25 step came from both sides. The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested."
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky part 1 and X part 1",
+   "problem": "“Small bitcoin outputs, 2025” introduces identical copy on both platforms; the study link is the only difference.",
+   "fix": "Keep the 2025 comparison on Bluesky. On X, use “Small outputs (under $100) in simple transactions: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial).” Keep the caveat and study link."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "Video size caption and corresponding claim-table entry",
-   "problem": "“Far more often round in bitcoin than in dollars, at 10.9% against 0.4%” is accurate at the 10,000-sat threshold, but the standalone caption does not name that threshold or explain that the grid works differently for small and large outputs.",
-   "fix": "About 11% of large simple outputs are exact multiples of 10,000 sats, such as 0.25 or 1.5 BTC, against 0.4% round in dollars. Most are round in neither. Small outputs can fall below the 10,000-sat grid, large ones never do, and the chain can't tell savings from payments or moves between accounts. So we don't read this as evidence of pricing either way."
+   "severity": "note",
+   "rule": 0,
+   "where": "YouTube part 1, opening paragraph",
+   "problem": "“Exceeds the share” gives the direction of the comparison, but the description moves straight to the caveats without giving the measured shares or saying what drove most of the long-run change.",
+   "fix": "After the opening comparison, add “Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin. Most of the long-run change comes from round-bitcoin amounts fading.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 5,
-   "where": "Video alt, trend chart",
-   "problem": "“2014 to 2026” does not say that 2026 is partial. The social copy says “2026 so far,” but the chart description should carry that qualification on its own.",
-   "fix": "2014 to 2026 (2026 partial; data through December 9, 2026)."
+   "rule": 2,
+   "where": "YouTube part 1, caveat paragraph",
+   "problem": "“The bitcoin test is a fixed sat step” preserves the caveat on the bitcoin side, but the description omits the corresponding dollar-detection limitation and the result of the calm-day check.",
+   "fix": "Add “Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.”"
   },
   {
    "id": "F6",
    "severity": "major",
-   "rule": 5,
-   "where": "Video alt, size chart",
-   "problem": "“3.9% round in dollars” omits the chance correction, and “5.6% of 1,000 sats” can be read as a fraction of a sat amount rather than a share of outputs. The later triples rely on the reader inferring the series order.",
-   "fix": "Share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats."
+   "rule": 2,
+   "where": "YouTube part 1, caveat paragraph",
+   "problem": "“Change is included” does not say that the study cannot separate change or that change could shift either share.",
+   "fix": "Use “Outputs, not payments: change outputs are included and cannot be separated.”"
   },
   {
    "id": "F7",
    "severity": "note",
-   "rule": 5,
-   "where": "Video, both charts",
-   "problem": "The alt says “2 charts from the study, each with its published caption,” but does not establish that a source credit is visible on each chart in the rendered video.",
-   "fix": "Does anyone price in bitcoin? https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
+   "rule": 0,
+   "where": "YouTube part 1, study link",
+   "problem": "“Reviews” is supported and does not claim peer review, but it leaves the nature of the reviews unstated.",
+   "fix": "Specify “AI review” rather than “reviews.”"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "rule": 9,
-   "where": "Bluesky part 1 and X part 1",
-   "problem": "Both versions end at “multiples of 1,000 sats.” Only the YouTube description links to the original study.",
-   "fix": "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
+   "severity": "critical",
+   "rule": 0,
+   "where": "YouTube part 1, footer",
+   "problem": "“CC BY 4.0” asserts a license that neither the supplied page text nor study.json establishes.",
+   "fix": "Remove “CC BY 4.0.”"
   },
   {
    "id": "F9",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky part 1, X part 1, and YouTube part 1",
-   "problem": "All three versions repeat “Among outputs worth under $100 in simple transactions…” verbatim. The observation is substantive, but the platform versions do not offer distinct evidence from the study.",
-   "fix": "Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin."
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, line chart",
+   "problem": "“2014 to 2026” matches the published alt text but does not tell a standalone reader that the final year is partial.",
+   "fix": "Add “2026 partial” to the date range."
   },
   {
    "id": "F10",
-   "severity": "minor",
-   "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "The description moves from “It does not exceed the share that are multiples of 1,000 sats” straight to “The full study.” It states the comparison but leaves the evidence and long-run interpretation to the video rather than giving them in the description before the caveat and link.",
-   "fix": "Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. Most of the long-run change comes from round-bitcoin amounts fading."
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, bar chart",
+   "problem": "“3.9% round in dollars” follows the published alt text but leaves out that the dollar series is net of chance. The two larger bands then give percentages without repeating the measure labels.",
+   "fix": "Label the series in order: “share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats.”"
   },
   {
    "id": "F11",
    "severity": "major",
    "rule": 10,
-   "where": "Video title, title card, and chart sequence",
-   "problem": "Flag for human approval: pairing “Does anyone price in bitcoin?” with rounding charts and no explicit pricing caveat can make a descriptive result look like an answer about what people price in. The untested effect of the fixed sat step also matters when interpreting both charts.",
-   "fix": "No result here shows that goods or services are priced in dollars, or in bitcoin. How much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin."
+   "where": "Video and claim table, line-chart caption",
+   "problem": "“When people send small amounts of bitcoin” is verbatim from the study, but as a standalone video caption it can turn a count of outputs, including change, into a claim about amounts people chose to send. Flag that reading for human approval.",
+   "fix": "Use “Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading.”"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "rule": 10,
+   "where": "Video and claim table, bar-chart caption",
+   "problem": "“Far more often round in bitcoin than in dollars, at 10.9% against 0.4%” is a published caption, but the standalone comparison does not name the 10,000-sat measure or explain why the fixed grid matters when comparing size bands. Flag any behavioural reading of the size pattern for human approval.",
+   "fix": "Use “Large outputs (over $10,000) in simple transactions, 2025: 10.9% are exact multiples of 10,000 sats, against 0.4% round in dollars (net of chance). Small outputs can fall below the 10,000-sat grid, large ones never do.”"
+  },
+  {
+   "id": "F13",
+   "severity": "note",
+   "rule": 5,
+   "where": "Video, both charts",
+   "problem": "“2 charts from the study, each with its published caption” identifies their origin in the alt text but does not show whether the rendered charts retain a visible source credit, units, date ranges, and meaningful captions.",
+   "fix": "Confirm those elements in the rendered video. If the source credit is missing, use “Does anyone price in bitcoin?” and “Data from our own full node,” with the study URL."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video is silent and captioned, and whether both on-screen charts retain their published captions, source credits, units, and date ranges.",
-  "Whether “CC BY 4.0” applies to the video or study assets; the supplied page text and study.json do not state a license."
+  "Whether the rendered video has no sound and shows the stated title card, both charts, their captions, source credits, units, and date ranges.",
+  "Whether the linked page makes the protocol, data, code, and review files accessible; the supplied metadata identifies them but does not establish access.",
+  "Whether CC BY 4.0 applies to the video or the study charts."
  ],
  "responses": {}
 }
