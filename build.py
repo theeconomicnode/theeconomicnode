@@ -242,7 +242,8 @@ NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Meth
 def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
     'About this note' block at the end. Every methods note gets the same frame."""
-    kicker = f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])} · {BYLINE}</span></p>\n'
+    kicker = (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
+              f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
     m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
     body = body[:m.end()] + NOTE_LABEL + listen(meta['path']) + body[m.end():] if m else NOTE_LABEL + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
@@ -595,7 +596,7 @@ def add_byline(doc):
     """Adds the byline under a study page's title and lede, unless the page already carries one."""
     if 'class="byline"' in doc:
         return doc
-    return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<p class="byline muted">{BYLINE}</p>',
+    return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->',
                   doc, count=1, flags=re.S)
 
 def add_study_markup(entry, dest):
