@@ -9,6 +9,10 @@ python3 - "$key" <<'PY'
 import os, re, sys
 k = os.environ['RESEARCH_DEPLOY_KEY'].replace('\r', '').strip()
 m = re.match(r'(-----BEGIN [A-Z ]+-----)\s*(.*?)\s*(-----END [A-Z ]+-----)$', k, re.S)
+if not m and re.sub(r'\s+', '', k).startswith('b3BlbnNzaC1rZXktdjE'):
+    # only the middle of the key was copied (it is base64 of "openssh-key-v1"): put the BEGIN and END lines back
+    k = '-----BEGIN OPENSSH PRIVATE KEY-----\n' + k + '\n-----END OPENSSH PRIVATE KEY-----'
+    m = re.match(r'(-----BEGIN [A-Z ]+-----)\s*(.*?)\s*(-----END [A-Z ]+-----)$', k, re.S)
 if m:
     body = re.sub(r'\s+', '', m.group(2))
     k = m.group(1) + '\n' + '\n'.join(body[i:i + 70] for i in range(0, len(body), 70)) + '\n' + m.group(3)
@@ -23,6 +27,7 @@ import sys
 t = open(sys.argv[1]).read()
 first = t.splitlines()[0] if t.strip() else ''
 kind = ('the PUBLIC key (it starts with ssh-ed25519); the secret needs the private key' if first.startswith('ssh-')
+        else 'the middle of a private key, but it does not decode (part of it is missing)' if first.startswith('b3BlbnNzaC1rZXktdjE')
         else 'a private key header' if first.startswith('-----BEGIN') else 'neither key format')
 print(f'The secret holds {kind}; {len(t.splitlines())} lines, {len(t)} characters'
       + ('' if '-----END' in t else '; the END line is missing, so it was cut short') + '.')
