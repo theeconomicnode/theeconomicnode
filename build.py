@@ -677,6 +677,8 @@ def build():
     print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
 
 def seo_check(files):
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
+    from translation import LANGS as TR_LANGS
     """Search and AI-discoverability rules for every built page: one h1, no skipped heading levels, a title and a
     description of usable length, a canonical URL matching the page's address, valid JSON-LD with the expected types,
     Open Graph and Twitter tags, and the sitemap listing exactly the indexable pages."""
@@ -692,8 +694,11 @@ def seo_check(files):
         desc = re.search(r'<meta name="description" content="([^"]*)"', head)
         canon = re.search(r'<link rel="canonical" href="([^"]+)"', head)
         h1 = len(re.findall(r'<h1[ >]', doc))
-        if not title or not (10 <= len(html.unescape(title.group(1))) <= 62): bad.append(f'{rel}: title missing or not 10-62 characters')
-        if not desc or not (50 <= len(html.unescape(desc.group(1))) <= 160): bad.append(f'{rel}: description missing or not 50-160 characters')
+        # translated pages use their language's limits (CJK characters are about twice as wide in search results)
+        lang = (re.search(r'<html lang="([^"]+)"', doc) or [None, 'en'])[1]
+        tl, dl = next(((v['title'], v['desc']) for v in TR_LANGS.values() if v['html_lang'] == lang), ((10, 62), (50, 160)))
+        if not title or not (tl[0] <= len(html.unescape(title.group(1))) <= tl[1]): bad.append(f'{rel}: title missing or not {tl[0]}-{tl[1]} characters')
+        if not desc or not (dl[0] <= len(html.unescape(desc.group(1))) <= dl[1]): bad.append(f'{rel}: description missing or not {dl[0]}-{dl[1]} characters')
         if h1 != 1: bad.append(f'{rel}: {h1} h1 headings (want 1)')
         levels = [int(x) for x in re.findall(r'<h([1-6])[ >]', doc.split('<main', 1)[-1].split('</main>')[0])]
         if any(n - p > 1 for p, n in zip(levels, levels[1:])): bad.append(f'{rel}: heading levels skip ({levels})')

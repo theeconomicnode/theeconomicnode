@@ -32,9 +32,9 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 2. Its package is complete in `studies/<slug>/` (see `tools/STUDY-PACKAGE.md`), including `key_chart` (the register thumbnail) and a `freshness` block. Bring its data to the last complete week with `python3 tools/freshness/check.py --research <research checkout> --apply studies/<slug>`.
 3. `python3 tools/zenodo_meta.py studies/<slug>` writes its deposit metadata; then `python3 tools/release_check.py studies/<slug>` passes (it includes the byte-for-byte rebuild and the metadata check).
 4. In `studies.json`, set `published: true` and fill version, date, finding type and summary.
-5. Spanish and Portuguese translations are prepared and checked (`translations/README.md`); the *Translation review* workflow reviews them on the pull request, and `python3 tools/translate/translate.py check --strict` passes once every finding is answered. A translation that is not ready is simply left out; the study can still publish in English.
+5. Translations are not part of this pull request. A scheduled task translates each newly published page into five languages the next day and opens one pull request for it (`translations/README.md`).
 6. `python3 build.py --check` passes.
-7. Claude opens a pull request; the founder approves it. Approval publishes the study and its translations. `tools/distribute/package.py` (run in that pull request) also makes the study's narration: podcast episode, long video, transcript and subtitles (`tools/media/make_media.py`; the `media.yml` workflow does it if the agent couldn't). The merge publishes them with the study.
+7. Claude opens a pull request; the founder approves it. Approval publishes the study. `tools/distribute/package.py` (run in that pull request) also makes the study's narration: podcast episode, long video, transcript and subtitles (`tools/media/make_media.py`; the `media.yml` workflow does it if the agent couldn't). The merge publishes them with the study.
 8. Deposit the study package on Zenodo with the metadata in `studies/<slug>/zenodo.json` (the deposit standard; creator "The Economic Node", never a person), add the DOI and concept DOI to `study.json`, regenerate with `tools/zenodo_meta.py` and open a small follow-up pull request. The repository-level `.zenodo.json` covers archives of the whole repository, not individual studies. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
 
 ## Protocol ledger
@@ -111,6 +111,16 @@ Posts go to Bluesky, Nostr and X (Mastodon supported, switched off) from `distri
 - `.github/workflows/distribution-metrics.yml` runs on Mondays and writes public engagement counts to `metrics/REPORT.md` on `distribution-log`. Visits per post are on the public GoatCounter dashboard (Campaigns), once `goatcounter` is set in `site.json`.
 - A failed run emails the repository owner. A thread that failed part-way is recorded as `partial` and never re-sent automatically.
 - Scheduled workflows in a public repository pause after 60 days without commits; any merge restarts them.
+
+## Deferred work and its triggers
+
+Work the founder deferred until the archive is big enough is raised automatically, so nobody has to remember it. The weekly monitor (`.github/workflows/monitor-weekly.yml`) runs `tools/monitor/milestones.py`, which opens one GitHub issue per milestone when it is reached, once.
+
+| Milestone | Trigger | What the issue asks for |
+|---|---|---|
+| `reading-paths` (founder decision, December 10, 2026) | 8 published studies or research notes (the same gate as directory submissions) | Reader "reading paths": related published studies grouped by the reader's question, shown on study pages and the research register, built from `study.json` `related` links and the research catalogue. No new claims. |
+
+Add a milestone to `MILESTONES` in that file, with its decision date, when the founder defers something to a count.
 
 ## Advisory and consulting engagements
 
