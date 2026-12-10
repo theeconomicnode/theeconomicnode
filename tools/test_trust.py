@@ -269,14 +269,32 @@ class OpenLinks(unittest.TestCase):
 
 class Relations(unittest.TestCase):
     """release_check 18: themes and typed relations."""
-    SITE = {'research_relations': {'_note': 'x', 'builds_on': 'Builds on', 'provides_context': 'Provides context'},
+    SITE = {'research_relations': {'_note': 'x', 'builds_on': 'Builds on', 'provides_context': 'Provides context', 'qualifies': 'Qualifies'},
+            'finding_kinds': {'observation': 'Observation'}, 'finding_statuses': {'supported': 'Supported'},
             'research_themes': {'questions': ['How Bitcoin functions as money']}}
     REG = {'studies': [{'id': '1', 'slug': 'a'}, {'id': '8', 'slug': 'b'}]}
     TH = {'question': 'How Bitcoin functions as money', 'mechanism': ['unit of account'], 'measurement': ['round amounts']}
+    BASE = {'measures': ['fee-burden'], 'open_questions': [{'id': 'next-one', 'text': 'A question?'}], 'what_it_adds': 'A first count.',
+            'findings': [{'id': 'F1', 'kind': 'observation', 'status': 'supported', 'text': 'Something counted.'}]}
     def setUp(self):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import release_check
-        self.f = lambda m: release_check.relation_errors(m, self.SITE, self.REG)
+        self.f = lambda m: release_check.relation_errors(dict(self.BASE, **m), self.SITE, self.REG)
+
+    def test_measures_and_question_ids(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        g = lambda m: release_check.relation_errors(dict({'id': '1', 'themes': self.TH, 'related': []}, **m), self.SITE, self.REG)
+        self.assertTrue(g({'open_questions': []}))                                   # no measures
+        self.assertTrue(g({'measures': ['no-such-measure'], 'open_questions': []}))
+        self.assertTrue(g({'measures': ['fee-burden'], 'open_questions': [{'id': 'Bad Id', 'text': 'x'}]}))
+        self.assertEqual(g(dict(self.BASE, open_questions=[])), [])
+
+    def test_findings_and_changelog(self):
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'findings': [{'id': 'f-1', 'kind': 'observation', 'status': 'supported', 'text': 'x'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'findings': [{'id': 'F1', 'kind': 'guess', 'status': 'supported', 'text': 'x'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'changelog': [{'date': '2026-12-10', 'type': 'correction', 'text': 'x'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': 'b', 'relation': 'builds_on', 'note': 'Reuses the same size classes on fees.', 'findings': ['F1']}]}))
 
     def test_explicit_none_and_typed_pass(self):
         self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': []}), [])
