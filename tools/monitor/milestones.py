@@ -41,8 +41,9 @@ MILESTONES = [{
              'A path is an organisation of the work, not a statement of what is known: no "what we know" or "established '
              'findings" language. Each path may note where a finding changed in a later version, where results remain '
              'uncertain or conflict, and what the chain cannot show, in the studies\' own published words. No list of '
-             'questions under investigation. Paths only link published work and add no claims. The build goes in an '
-             'ordinary pull request.\n\n'
+             'questions under investigation. Paths only link published work and add no claims. The reading paths page '
+             'becomes the site\'s "Start here" page (founder decision, December 10, 2026): link it as "Start here" from the '
+             'homepage and navigation. The build goes in an ordinary pull request.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'podcast-outreach', 'min_published': 8, 'repeat_days': 182,

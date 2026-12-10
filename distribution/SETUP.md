@@ -249,6 +249,7 @@ GoatCounter counts visits without cookies or personal data. We make the counts p
 1. Go to https://www.goatcounter.com/signup. Code: `theeconomicnode` (your dashboard becomes theeconomicnode.goatcounter.com). Site domain: `theeconomicnode.com`. Your email and a NordPass password.
 2. In GoatCounter click **Settings** (top menu), find **Dashboard viewable by**, choose **Public**, and click **Save** at the bottom of the page.
 3. Done for code `theeconomicnode`: the site now loads the counter. Set the variable `LINK_TAGGING` to `true` (step 5).
+4. For the "Most read" list on the research register (added December 10, 2026; 1 minute): in GoatCounter **Settings**, tick **Allow adding visitor counts on your website** and click **Save**. Until then the list simply stays hidden.
 
 ## 8. Tell me the public account names
 

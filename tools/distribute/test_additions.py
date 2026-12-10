@@ -252,6 +252,24 @@ class DatasetMirrorTests(unittest.TestCase):
             self.assertEqual(idx['doesNotShow'], 'It does not show why.')
 
 
+class MostReadTests(unittest.TestCase):
+    def test_rank_and_hidden_below_three(self):
+        sys.path.insert(0, os.path.join(HERE, '..'))
+        import most_read as MR
+        with tempfile.TemporaryDirectory() as root:
+            for sl in ('a', 'b', 'c', 'd'):
+                study_root(root, slug=sl)
+            counts = {'/research/a/': 5, '/research/b/': 40, '/research/c/': 0, '/research/d/': 12}
+            res = MR.run('x', root, get=lambda code, path: counts[path])
+            self.assertEqual([i['path'] for i in res['items']], ['/research/b/', '/research/d/', '/research/a/'])
+            self.assertIsNone(res['error'])
+            def boom(code, path):
+                raise OSError('no network')
+            res = MR.run('x', root, get=boom)
+            self.assertEqual(res['items'], [])
+            self.assertIn('OSError', res['error'])
+
+
 class ShortsScriptTests(unittest.TestCase):
     def test_two_angles_from_published_text(self):
         import shorts
