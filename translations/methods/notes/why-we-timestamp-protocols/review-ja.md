@@ -1,45 +1,41 @@
 # Translation review: /ja/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea`; translation sha256 `958eae5a11ef6d12996a2fd46dd7fa887e751f5ce125d33cdabaafef694c52b7`; 6419 tokens in, 7391 out; about $0.04.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea`; translation sha256 `e773864df9e8eecda2db22092f38c4998511f4f4f55c6ca7a8df60dee90537ac`; 6431 tokens in, 8296 out; about $0.05.
 
 ## Verdict
 
-Only after the fixes below. The translation should state the limitations and verification criteria as precisely as the English, particularly what counts as a candidate observation, what a timestamp cannot establish about early access, and which tests a published result was meant to pass.
+Only after the fixes below. The translation should preserve the full scope of the timestamp limitation, distinguish alternative analytical choices from cumulative ones, and state the rules for classifying results and correcting protocols as the English does.
 
 ## Findings
 
-- **F1** (minor, segment 1): 「結果を見る前に検定にタイムスタンプを付ける理由」 reads as a general explanation and drops the title's reference to the authors' own tests.  
+- **F1** (minor, segment 1): 「検定に」 omits “our,” making the title read as a general explanation rather than an account of the project's own tests.  
   Proposed fix: 結果を見る前に、私たちの検定にタイムスタンプを付ける理由
-- **F2** (minor, segment 4): As in the page title, 「検定に」 omits “our” and makes the heading more generic than the English.  
+- **F2** (minor, segment 4): As in segment 1, 「検定に」 omits “our.”  
   Proposed fix: 結果を見る前に、私たちの検定にタイムスタンプを付ける理由
-- **F3** (minor, segment 5): 「正確に書き留め」 puts the emphasis on recording accurately. “Exactly how” says that the written procedure specifies precisely how the result will be judged.  
-  Proposed fix: その結果の判定方法を細部まで書き留め
-- **F4** (minor, segment 7): 「結果の種類を示すラベルも付かず」 says there is no label displaying a result type. The English says the note has no result type, not merely that none is displayed.  
-  Proposed fix: 結果を報告せず、結果の種類も割り当てられず、研究としては数えません。
-- **F5** (minor, segment 9): 「期間」 limits “window” to time, whereas the English leaves the kind of interval unspecified.  
-  Proposed fix: パターンが最も強く見える区間、しきい値、比較グループを選んでしまいやすくなります。
-- **F6** (minor, segment 9): 「積み重なると」 suggests a buildup of choices. The English contrasts what is defensible individually with what those choices can do in combination.  
-  Proposed fix: 一つひとつの選択は単独なら正当化できますが、組み合わせると雑音を「知見」に変えてしまうことがあります。
-- **F7** (critical, segment 17): 「すべて知見ではなく」 allows a “not all are findings” reading. The English excludes treating any exploratory observation as a finding.  
-  Proposed fix: 初期の探索は別のデータで行います。そこで見つかったものは、知見としては扱わず、すべて候補観察として扱います。
-- **F8** (minor, segment 21): 「その根」 is a literal rendering of “its root”; 「ルート」 is the recognizable Japanese technical term in the Merkle tree context.  
-  Proposed fix: そのルートをビットコインのトランザクションに記録します。
-- **F9** (critical, segment 27): 「この文書のこの版」 can be read as identifying a version or edition. The proof concerns the exact file, not everything designated as that version.  
-  Proposed fix: この文書のファイルそのものが、ある時点までに存在していたことを証明します。
-- **F10** (critical, segment 29): 「誰も早く見ていないこと」 can suggest that nobody looked quickly and leaves the object unstated. The limitation is that the timestamp cannot establish that nobody examined the confirming data ahead of time.  
-  Proposed fix: <b>誰も確認データを事前に見ていないこと。</b>
-- **F11** (minor, segment 30): 「すべてのプロトコルを公開したこと」 leaves the publisher unstated. The limitation is specifically that the timestamp cannot show that the authors published every protocol.  
-  Proposed fix: <b>私たちがすべてのプロトコルを公開したこと。</b>
-- **F12** (minor, segment 31): 「独立した異議申し立て」 can read as a standalone objection rather than scrutiny from an independent party or position.  
-  Proposed fix: そのために、技術レビューと独立した立場からの異議申し立てがあります。
-- **F13** (minor, segment 35): 「最初の研究群」 omits whose first studies these were and can suggest a formally grouped set of studies.  
-  Proposed fix: 私たちの最初の研究の確認プロトコルは2026年12月に作成し、タイムスタンプを付けました。いずれも、それぞれの研究の確認データを調べる前に行いました。
-- **F14** (critical, segment 36): 「合否の判定に用いることになっていた検定」 says the tests were intended to judge pass or fail. The English specifies the tests the result was meant to pass, without claiming that it passed them.  
-  Proposed fix: 公開された結果を、その結果が通過すべきものとされていた検定と比較したりする
-- **F15** (minor, segment 50): The bracketed Japanese title 「結果を見る前に検定にタイムスタンプを付ける理由」 drops “our” and should match the corrected page title. Keep the English title unchanged.  
+- **F3** (major, segment 7): 「結果の種類を示すラベルも付かず」 says that no label is displayed. “Carries no result type” says that no result type is assigned.  
+  Proposed fix: 結果の種類も割り当てられず
+- **F4** (major, segment 9): 「年ごと、……script の種類ごとに分けていけば」 can read as a series of subdivisions. The English lists alternative ways to split the ledger.  
+  Proposed fix: 年、出力（アウトプット）の大きさ、一日の中の時刻（一時間刻み）、または script の種類で台帳を分けると、何かしら意外に見えるものが出てきます。
+- **F5** (minor, segment 9): 「期間、しきい値、比較グループを選んで」 leaves the three choices as a joint list rather than preserving the explicit “or.”  
+  Proposed fix: 結果が見えてから検定を選ぶと、意図しなくても、パターンが最も強く見える期間やしきい値、あるいは比較グループを選んでしまいやすくなります。
+- **F6** (critical, segment 9): 「正当化できても」 can be read as “even if they are defensible.” The English states that each choice is defensible on its own.  
+  Proposed fix: 一つひとつの選択は、単独で見れば正当化できます。しかし、組み合わせると、雑音を「知見」に変えてしまうことがあります。
+- **F7** (major, segment 10): 「ことを受けて」 makes the replication failures the stated reason for adoption. The English says adoption followed the failures without explicitly asserting causation.  
+  Proposed fix: 心理学では、公表された結果が数多く再現されなかった後、事前登録が広く採用されました。
+- **F8** (minor, segment 14): 「何を一つの観察として数えるか」 can sound like counting acts of observation. The item defines what qualifies as one observation in the analysis.  
+  Proposed fix: 何を一件の観測として扱うか
+- **F9** (minor, segment 27): 「検定は結果より前に固定されていた」 leaves the time comparison awkwardly attached to the results themselves. The preceding condition makes clear that the comparison is with when the results came into existence.  
+  Proposed fix: 検定は結果が出る前に固定されていたことになります。
+- **F10** (critical, segment 29): 「誰も確認データを事前に見ていないこと」 adds 「確認データ」 as the sole object of premature inspection. The English leaves the object unstated and does not limit the disclaimer to looking at the confirming data itself.  
+  Proposed fix: <b>誰も事前に見ていなかったこと。</b>
+- **F11** (minor, segment 31): 「独立した異議申し立て」 can sound like a separate objection rather than a challenge made from an independent position.  
+  Proposed fix: そのために技術レビューと、独立した立場からの異議申し立てがあります。
+- **F12** (major, segment 33): 「訂正が必要な場合は」 frames the rule as applying when a correction is necessary. The English specifies how a correction is made, without that qualification.  
+  Proposed fix: 訂正する際は、確認結果を調べる前に、日付を記した新たな修正を作成し、その修正自体にタイムスタンプを付けます。
+- **F13** (minor, segment 50): The Japanese title in brackets omits “our,” as in segments 1 and 4. It should match the corrected Japanese title while retaining the English title.  
   Proposed fix: The Economic Node (2026). Why we timestamp our tests before looking at the results [結果を見る前に、私たちの検定にタイムスタンプを付ける理由]. 方法ノート. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/
 
 ## Could not verify
 
-- The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their text and order could not be checked.
-- Segment 9 does not specify whether “output size” refers to monetary amount or serialized size. The Japanese leaves that distinction open as well.
+- Segments 24–25 refer to two OpenTimestamps commands, but the command lines were not included in the supplied segments, so their preservation could not be checked.
+- In segment 36, “That happens with the first study” could refer to the opportunity for outside verification or to verification actually taking place. The translation takes the former reading; the supplied English does not settle the distinction.
