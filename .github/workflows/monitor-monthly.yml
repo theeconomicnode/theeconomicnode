@@ -1,6 +1,7 @@
 name: "Monitor: monthly impact and discovery"
 # Citations, reuse and attribution (tools/monitor/impact.py) and new external research for idea generation
-# (tools/monitor/discovery.py). Reports: monitor/impact/ and monitor/discovery/ on the distribution-log branch.
+# (tools/monitor/discovery.py), with every occurrence classified and Search Console internal-linking recommendations
+# (tools/monitor/search.py). Reports: monitor/impact/ and monitor/discovery/ on the distribution-log branch.
 # Attribution requests go out only when ATTRIBUTION_REQUESTS_ENABLED is true; escalations open an issue here.
 on:
   schedule:
@@ -34,8 +35,14 @@ jobs:
             git -C state rm -rf --quiet .
             printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
           fi
-      - name: Impact and attribution
+      - name: Build the site (internal links for the search recommendations)
+        run: |
+          pip install --quiet cryptography
+          python3 build.py
+      - name: Impact, attribution and search
         env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
           GITHUB_TOKEN: ${{ github.token }}
           BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
           ATTRIBUTION_REQUESTS_ENABLED: ${{ vars.ATTRIBUTION_REQUESTS_ENABLED }}
