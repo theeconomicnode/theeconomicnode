@@ -60,7 +60,7 @@ Founder decision, December 9, 2026. Each would need the founder's time per study
 | **SSRN** | Upload through the founder's account for every study. |
 | **OSF Preprints / SocArXiv** | Same: a per-study upload. |
 | **Newsletter pitches, researcher and journalist emails** | Each pitch is sent by a person; rejected again on December 9, 2026. Inbound enquiries use the Contact page. Podcast pitches are the exception, accepted on December 10, 2026 as a dormant, founder-approved campaign (see above). |
-| **Hacker News and Reddit, by hand** | Posting is manual only (automation is banned there and by our rules). |
+| **Hacker News and Reddit, by hand** | Posting is manual only (automation is banned there and by our rules). Exception (founder decision, December 10, 2026): one Hacker News post by the founder once 20 reports are published, prepared by the `research-map` milestone. |
 | **Telegram channel** | Declined. |
 | **Bluesky starter packs and feed requests** | Asking curators is manual outreach. |
 
