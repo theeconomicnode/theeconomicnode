@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
+ "post_sha256": "80638e597440c86561589c69c4578f8145eadcc7afbb54356b00ee8c70cd10ea",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "01442e82ec2dc1ac39fdc711e8aaaba6daa9e9ee1aa294d856bc5a7e4441faa9",
+ "source_sent": true,
+ "cost_usd": 0.0307,
+ "verdict": "The figures and pricing caveat match the study, but the post leaves the measured population undefined and omits qualifications that affect how the decline should be read. Hold for human approval after restoring that context and adding the study link on X.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "bluesky, nostr and x part 1; bluesky and nostr part 1 image alt",
+   "problem": "“The share round to 1,000 sats” does not say what was counted. The figures apply to small on-chain outputs in simple transactions, not to all Bitcoin outputs or to payments.",
+   "fix": "Add “Small outputs (under $100) in simple transactions” before the comparison."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "bluesky, nostr and x part 1; bluesky and nostr part 1 image alt",
+   "problem": "“6.7% in 2022–26” does not say that 2026 is partial. The published data end on December 9, 2026.",
+   "fix": "Add “(2026 partial)” after “2022–26”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "bluesky, nostr and x part 2; bluesky and nostr part 1 image alt",
+   "problem": "“No result here shows that goods or services are priced in dollars, or in bitcoin” preserves the pricing caveat but not the measurement caveat: the fixed sat step grew stricter for small outputs, and the study does not establish how much that explains the decline.",
+   "fix": "Add “The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 9,
+   "where": "x part 2",
+   "problem": "The thread ends with “No result here shows that goods or services are priced in dollars, or in bitcoin” and gives no link to the original study.",
+   "fix": "Append https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered Bluesky and Nostr cards match their supplied alt text; the images were not provided."
+ ],
+ "responses": {}
+}
