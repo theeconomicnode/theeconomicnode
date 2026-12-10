@@ -19,6 +19,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      it is the research register's thumbnail.
  12. Freshness: with a "freshness" block, data/latest/status.json (tools/freshness/check.py --apply) is within tolerance
      and its data end no more than 13 days ago (pipeline-plan: data current within a week); WARN if no freshness block.
+ 13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
+     "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
+     or a page that still says something is unread or still to read, blocks publication.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
 import datetime as dt, hashlib, json, os, re, sys
@@ -35,6 +38,28 @@ LEAK = [(r'/home/[a-z]', 'machine path'), (r'\bosuser\b', 'username'), (r'\.scan
         (r'\b(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})\b', 'Bitcoin address'), (r'sk-[A-Za-z0-9_-]{20,}', 'API key')]
 
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+UNREAD_ON_PAGE = re.compile(r"still to read|not yet (?:been )?read|haven[\u2019']t (?:yet )?(?:been )?read|have not (?:yet )?(?:been )?read|unread|"
+                            r"could not be (?:read|retrieved)|read only (?:through|via|in) (?:summar|abstract)", re.I)
+
+def prior_work_errors(meta, page_text):
+    """Check 13: the literature comparison must be finished before publication."""
+    errs = []
+    pw = meta.get('prior_work')
+    if not isinstance(pw, list) or not pw:
+        errs.append('study.json has no prior_work list (each source the novelty and comparison claims rely on)')
+    else:
+        for i, e in enumerate(pw):
+            e = e if isinstance(e, dict) else {}
+            name = str(e.get('citation') or f'entry {i + 1}')[:60]
+            if e.get('status') != 'read':
+                errs.append(f'{name}: status {e.get("status")!r}, must be "read"')
+            if not e.get('how'):
+                errs.append(f'{name}: no "how" (full text, or full data and code)')
+    m = UNREAD_ON_PAGE.search(page_text or '')
+    if m:
+        errs.append(f'index.html still says "{m.group(0)}"')
+    return errs
 
 def main(d):
     res = []
@@ -105,6 +130,9 @@ def main(d):
             out('FAIL' if ferr else 'PASS', 'freshness' + (': ' + '; '.join(ferr) if ferr else f': data through {st["data_through"]}, within tolerance'))
     else:
         out('WARN', 'freshness: no "freshness" block, so the weekly check cannot watch this study (tools/freshness/README.md)')
+    ip = os.path.join(d, 'index.html')
+    pe = prior_work_errors(meta, open(ip, encoding='utf-8', errors='ignore').read() if os.path.exists(ip) else '')
+    out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
