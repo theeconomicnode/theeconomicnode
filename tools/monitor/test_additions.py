@@ -168,8 +168,20 @@ class MilestoneTests(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertIn('opened', milestones.run(8, env, call)[0][1])
         posted = [c[2]['labels'] for c in calls if c[0] == 'POST']
-        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['mcp-server'], ['timely-commentary'], ['list-submissions'], ['glossary'], ['people-list']])
+        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['mcp-server'], ['timely-commentary'], ['list-submissions'], ['glossary'], ['people-list']])  # research-map waits for 20
         self.assertIn('already', milestones.run(9, env, lambda m, p, t, b=None: [{'number': 1}])[0][1])
+
+    def test_research_map_at_twenty(self):
+        env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
+        posts = []
+        def call(method, path, token, body=None):
+            if method == 'POST':
+                posts.append(body['labels'][0]); return {'html_url': 'u'}
+            return []
+        milestones.run(19, env, call); self.assertNotIn('research-map', posts)
+        milestones.run(20, env, call); self.assertIn('research-map', posts)
+        m = next(x for x in milestones.MILESTONES if x['label'] == 'research-map')
+        self.assertIn('`related`', m['body']); self.assertIn('Never a "settled knowledge"', m['body']); self.assertIn('Hacker News', m['body'])
 
     def test_annual_synthesis_waits_for_its_date(self):
         env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
