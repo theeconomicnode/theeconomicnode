@@ -1,0 +1,123 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-thread",
+ "post_sha256": "b60011fdc0f900e3e6c7c2227d0ad42799c85b803c29e1b346d71bf86cd60df9",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "01442e82ec2dc1ac39fdc711e8aaaba6daa9e9ee1aa294d856bc5a7e4441faa9",
+ "source_sent": true,
+ "cost_usd": 0.0547,
+ "verdict": "Hold for revision. The 2025 figures and the figures in the chart alt text match the study, but the protocol line claims more than the source establishes, the threads omit material measurement caveats, and X does not link to the study.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X part 5",
+   "problem": "“We fixed the test and timestamped it on Bitcoin before examining the confirming data” goes beyond the source. The protocol fields list UTC timestamps but do not establish an on-Bitcoin timestamp. The page says predictions were fixed before the results were examined, not that the underlying data had not already been examined.",
+   "fix": "Tested against predictions fixed before the results were examined."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 5",
+   "problem": "“Confirming data” can imply a fresh sample or a broader confirmation than the published outcome. The test re-read the same blockchain. Flag the evidence-stage wording for human approval.",
+   "fix": "Confirmed, narrower. The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X parts 1 and 4",
+   "problem": "“Is bitcoin becoming the money people count in?” opens with a question about people and a monetary stage rather than the observed change in output amounts. Part 4 rules out a conclusion about prices, but does not explicitly rule out an inference about which currency people had in mind.",
+   "fix": "Open with “The blockchain offers little sign that small amounts are increasingly round in bitcoin.” In part 4, add “Rounding shows how amounts were written, not what people intended.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Outputs under $100 in simple transactions” does not state the 1,000-sat eligibility floor or define “simple.” The floor matters to the 1,000-sat share: the denominator is not all outputs under $100.",
+   "fix": "Transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase) in simple transactions (one or two outputs, not a consolidation), by dollar size at the daily close."
+  },
+  {
+   "id": "F5",
+   "severity": "note",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Count 1,000-sat amounts too and bitcoin reaches 5.6%” can be read as adding a separate group, or as counting only outputs of exactly 1,000 sats. The 5.6% is the share of all eligible outputs that are exact multiples of 1,000 sats, including multiples of 10,000 sats.",
+   "fix": "5.6% were multiples of 1,000 sats."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X parts 2–3",
+   "problem": "“3.9% were round in dollars (net of chance)” gives the right estimate, but the caveat covers only the mechanical effect on the bitcoin measure. It omits the dollar measure’s sensitivity to daily closing prices and the published check on whether that changes the crossover.",
+   "fix": "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X parts 1–3",
+   "problem": "“Round in dollars, or round in bitcoin?” can suggest mutually exclusive categories. The same output can count in both, and the study does not establish that the chance correction offsets the overlap.",
+   "fix": "An output can count in both units. We have no evidence on whether the chance correction offsets this."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 3",
+   "problem": "“Change is included” leaves out that change cannot be separated and could shift either share. The output-versus-payment distinction does not resolve that measurement issue.",
+   "fix": "Outputs, not payments: change outputs are included and cannot be separated. Change can land in the bitcoin count, near a round dollar figure, or in the background band, so it could shift either share."
+  },
+  {
+   "id": "F9",
+   "severity": "note",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 2, especially X",
+   "problem": "“Dollars lead at one level of rounding, bitcoin at a finer one” conveys the threshold comparison but drops the study’s main long-run interpretation. Bluesky and Nostr show the trend in their chart descriptions; the supplied X thread gives only the 2025 snapshot.",
+   "fix": "Most of the long-run change comes from round-bitcoin amounts fading."
+  },
+  {
+   "id": "F10",
+   "severity": "note",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 2 images",
+   "problem": "The supplied alt text retains the units, date range, partial-year cutoff and full-node attribution. No visible caption is supplied for review, and “Source: The Economic Node, own full node” does not identify the price input for the dollar series.",
+   "fix": "Caption: “Most of the long-run change comes from round-bitcoin amounts fading.” Source: “Data from our own full node”; “Bitview daily bitcoin price in US dollars (close).”"
+  },
+  {
+   "id": "F11",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X parts 1–5",
+   "problem": "The three threads repeat the same substantive copy verbatim, from “Is bitcoin becoming the money people count in?” through the limitations. Removing the link on X is not a distinct treatment.",
+   "fix": "For X, lead with “Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "rule": 9,
+   "where": "X part 5",
+   "problem": "“The study, its data, code and reviews are on our site” supplies no link to the original study.",
+   "fix": "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
+  },
+  {
+   "id": "F13",
+   "severity": "note",
+   "rule": 2,
+   "where": "Claim table, limitations row",
+   "problem": "“Lightning and custodial payments not visible” drops “one by one on the chain.” The page says funding and settlement transactions are visible.",
+   "fix": "Lightning and custodial payments are not visible one by one on the chain."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the protocol or amendment was timestamped on Bitcoin; the supplied metadata records UTC timestamps but does not identify the timestamping mechanism.",
+  "Whether the attached Bluesky and Nostr images themselves retain legible labels, source credits and a meaningful caption; only the alt text was supplied.",
+  "Whether readers can access the data, code and review files from the live study page; the supplied source lists provenance and review records but does not show the download links."
+ ],
+ "responses": {}
+}

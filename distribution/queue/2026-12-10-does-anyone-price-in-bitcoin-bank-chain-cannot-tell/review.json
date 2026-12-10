@@ -1,0 +1,63 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-chain-cannot-tell",
+ "post_sha256": "9e7baf31fd72c282e35f483579ebe727181f883f1058bc1c6a5689e29e7b9c1d",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "01442e82ec2dc1ac39fdc711e8aaaba6daa9e9ee1aa294d856bc5a7e4441faa9",
+ "source_sent": true,
+ "cost_usd": 0.0339,
+ "verdict": "The posts convey the study’s central caveat: a round amount does not establish a price. Clarify that the study assigns dollar values to transaction outputs, keep the pricing inference tied to the study, and add the study link on X.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1, opening",
+   "problem": "“A round $50 on the chain” makes the dollar value sound like a field recorded on-chain. The study values transaction outputs at the day’s closing price and counts amounts within a band, not just outputs valued at exactly $50.",
+   "fix": "Identify the unit as an “output” and qualify the dollar figure with “within 1% of a round dollar figure” and “at that day’s closing price.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1, pricing inference",
+   "problem": "Flag “doesn’t mean anything costs $50” for human approval: it can read as ruling out a $50 price rather than saying the study cannot tell. X’s “Prices would need evidence from off the chain” also leaves unstated what that evidence would need to show.",
+   "fix": "Use “No result here shows that goods or services are priced in dollars, or in bitcoin.” On X, follow with “Showing that would need evidence from off the chain, such as merchant price lists and wallet defaults.”"
+  },
+  {
+   "id": "F3",
+   "severity": "note",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1, examples; claim table, first claim",
+   "problem": "“It could be … a wallet default, or change coming back” puts conventions that can affect rounding in the same list as possible explanations for an individual output. The examples are plausible, but the study does not identify the cause. The claim table’s “change outputs are included” also omits the more direct support for the change example.",
+   "fix": "Keep “someone buying $50 of bitcoin, or a wallet with dollar entry.” Describe withdrawals and defaults under “Service conventions can move either share without any change in pricing.” For change, cite “Change can land in the bitcoin count, near a round dollar figure, or in the background band” and “This data can’t separate it.”"
+  },
+  {
+   "id": "F4",
+   "severity": "note",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1, house order",
+   "problem": "The posts open with “doesn’t mean anything costs $50” and then give possible explanations, but never establish how the study observes a round-dollar amount.",
+   "fix": "Lead with “We value each output at the day’s closing price.” Then give the $50 example and the pricing caveat before the study link."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 9,
+   "where": "X part 1, ending",
+   "problem": "The post ends with “Prices would need evidence from off the chain” and does not link to the study.",
+   "fix": "Add https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X part 1, cross-platform copy",
+   "problem": "Bluesky and Nostr are identical, and X repeats the same opening and list of examples.",
+   "fix": "Keep the $50 example on one platform, lead with “Outputs, not payments” on another, and use “No result here shows that goods or services are priced in dollars, or in bitcoin” to frame the off-chain evidence on X."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
