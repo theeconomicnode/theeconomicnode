@@ -1,0 +1,281 @@
+{
+ "lang": "ja",
+ "source": "/methods/notes/why-we-timestamp-protocols/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "結果を見る前に検定にタイムスタンプを付ける理由"
+  },
+  {
+   "kind": "description",
+   "en": "Why each study&#x27;s tests are written down and timestamped on Bitcoin before the confirming data is examined, and what that does and doesn&#x27;t prove.",
+   "tr": "各研究の検定を、確認データを調べる前に書き留めてビットコイン上でタイムスタンプを付ける理由と、それで証明できること・できないこと。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 9, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> <span class=\"muted\">2026年12月9日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "結果を見る前に検定にタイムスタンプを付ける理由"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "データの中に見つかったパターンには、ほとんどの場合、後から説明をつけることができます。そこで、結果を確認または否定するデータを調べる前に、その結果をどのように判定するかを正確に書き留め、その文書の指紋（フィンガープリント）をビットコインのブロックチェーンに記録しています。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物の種類"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類を示すラベルも付かず、研究としては数えません。"
+  },
+  {
+   "kind": "text",
+   "en": "The problem: deciding after you've seen the answer",
+   "tr": "問題：答えを見てから決めること"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
+   "tr": "ビットコインの台帳は膨大です。年ごと、出力（アウトプット）の大きさごと、一日の中の時刻ごと（一時間刻み）、script の種類ごとに分けていけば、何かしら意外に見えるものが出てきます。結果が見えてから検定を選ぶと、意図しなくても、パターンが最も強く見える期間、しきい値、比較グループを選んでしまいやすくなります。一つひとつの選択はそれぞれ正当化できても、積み重なると雑音を「知見」に変えてしまうことがあります。"
+  },
+  {
+   "kind": "text",
+   "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enrol patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
+   "tr": "実証研究での標準的な防御策は事前登録です。確認データを調べる前に、仮説、定義、検定、そして合否の判定ルールを固定しておきます。臨床試験は何十年も前から事前に登録されています。米国の公的登録システム ClinicalTrials.gov は 2000 年に公開され [1]、2005 年以降、主要な医学誌は患者の登録を始める前に試験を登録することを求めています [2]。心理学では、公表された結果が数多く再現できなかったことを受けて、事前登録が広く採用されました。一流誌に掲載された 100 件の研究を追試したところ、元の研究の 97% が有意な結果を報告していたのに対し、有意な結果を報告した追試は 36% にとどまりました [3, 4]。私たちは同じ考え方をビットコインのデータに当てはめています。"
+  },
+  {
+   "kind": "text",
+   "en": "What we write down in advance",
+   "tr": "事前に書き留めること"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a confirmation protocol. It fixes:",
+   "tr": "各研究には確認プロトコルがあります。そこでは次のことを固定します。"
+  },
+  {
+   "kind": "text",
+   "en": "the question and the hypotheses, including the competing explanations;",
+   "tr": "問いと仮説（競合する説明を含む）"
+  },
+  {
+   "kind": "text",
+   "en": "the exact data: block range, what counts as an observation, and what is excluded;",
+   "tr": "使用するデータの厳密な指定：ブロックの範囲、何を一つの観察として数えるか、何を除外するか"
+  },
+  {
+   "kind": "text",
+   "en": "the tests, thresholds and the correction for running several tests at once;",
+   "tr": "検定、しきい値、および複数の検定をまとめて行う場合の補正"
+  },
+  {
+   "kind": "text",
+   "en": "what result would count as confirmed, narrower, null or inconclusive.",
+   "tr": "どのような結果を「確認」「より限定的」「ヌル（効果なし）」「結論なし」とみなすか"
+  },
+  {
+   "kind": "text",
+   "en": "Early exploration happens on separate data, and anything seen there is treated as a candidate observation, not a finding. The confirming data is used once, under the written protocol.",
+   "tr": "初期の探索は別のデータで行います。そこで見つかったものは、知見としては扱わず、すべて候補観察として扱います。確認データは、書かれたプロトコルに従って一度だけ使います。"
+  },
+  {
+   "kind": "text",
+   "en": "How the timestamp works",
+   "tr": "タイムスタンプの仕組み"
+  },
+  {
+   "kind": "text",
+   "en": "We use <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.",
+   "tr": "私たちは <a href=\"https://opentimestamps.org/\">OpenTimestamps</a> を使っています。ある時点でファイルが存在していたことを証明するためのオープンなプロトコルです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
+   "tr": "<b>指紋。</b>プロトコルのファイルから SHA-256 でハッシュを計算します。一文字変えるだけでハッシュは完全に変わり、ハッシュから内容は何もわかりません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.",
+   "tr": "<b>集約。</b>公開のカレンダーサーバーが多数のハッシュを集め、一つのマークルツリーにまとめ、その根をビットコインのトランザクションに記録します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
+   "tr": "<b>証明。</b>小さな証明ファイル（<code>.ots</code>）が、私たちのハッシュからそのトランザクションまでの経路を記録します。トランザクションがブロックに入れば、証明は完成です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
+   "tr": "<b>検証。</b>プロトコルとその証明を持っている人なら誰でも、ビットコインのブロックヘッダーと照らし合わせて、そのファイルが遅くともそのブロックの時点で存在していたことを確かめられます。私たちやカレンダーサーバーを信頼する必要はありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Checking a proof takes two commands with the OpenTimestamps client:",
+   "tr": "証明の確認には、OpenTimestamps クライアントで二つのコマンドを使います。"
+  },
+  {
+   "kind": "text",
+   "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
+   "tr": "一つ目は指紋を表示し、二つ目はどのビットコインのブロックがその指紋の裏付けとなっているかを確認します。"
+  },
+  {
+   "kind": "text",
+   "en": "What a timestamp proves, and what it doesn't",
+   "tr": "タイムスタンプで証明できること、できないこと"
+  },
+  {
+   "kind": "text",
+   "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
+   "tr": "この文書のファイルそのものが、遅くともある時点までに存在していたことを証明します。研究の結果がその時点より前には存在し得なかったのであれば、検定は結果より前に固定されていたことになります。また、告知せずに行われた変更も検出できるようになります。後から編集されたプロトコルは、その証明と一致しなくなるからです。"
+  },
+  {
+   "kind": "text",
+   "en": "It does not prove three things, and we don't claim it does:",
+   "tr": "次の三つのことは証明しませんし、証明するとも主張しません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>誰も確認データを事前に見ていないこと。</b>タイムスタンプが固定するのは文書であって、私たちの行動ではありません。探索データと確認データは分けて管理し、何をいつ調べたかを記録していますが、その記録は私たち自身がつけているものです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>すべてのプロトコルを公開したこと。</b>複数のプロトコルにタイムスタンプを付け、うまくいった一つだけを公開することもできます。私たちの防御策は、「ヌル（効果なし）」「より限定的」「結論なし」の結果も<a href=\"/research/\">研究登録簿</a>で公開すること、そして各研究のプロトコルを研究と一緒に公開することを約束している点です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
+   "tr": "<b>検定が適切だったこと。</b>設計の悪い検定は、事前に固定しても設計が悪いままです。そのために技術レビューと独立した異議申し立てがあります。"
+  },
+  {
+   "kind": "text",
+   "en": "Changes after freezing",
+   "tr": "凍結後の変更"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
+   "tr": "プロトコルの欠陥が後になって明らかになることもあります。たとえば、書かれたとおりには計算できない定義などです。凍結したファイルは決して編集しません。訂正が必要な場合は、確認結果を調べる前に、日付を記した新たな修正を作成し、その修正自体にタイムスタンプを付けます。結果を見た後に行った変更はすべて記録し、影響を受けた分析には「探索的」というラベルを付け直します。"
+  },
+  {
+   "kind": "text",
+   "en": "What we have done so far, and what we haven't",
+   "tr": "これまでにしたこと、まだしていないこと"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
+   "tr": "<b>完了：</b>最初の研究群の確認プロトコルは2026年12月に作成し、タイムスタンプを付けました。いずれも、それぞれの研究の確認データを調べる前に行いました。そのうち一つのプロトコルはすでに修正が必要になりました。修正は別のファイルとして作成し、そのファイル自体にタイムスタンプを付けました。この作成とタイムスタンプの付与も、確認結果を一つも調べていない段階で行いました。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
+   "tr": "<b>まだ示されていないこと：</b>研究はまだ一件も公開されていないため、プロジェクト外の人は、プロトコルをその証明と照合したり、公開された結果を、その結果が通過すべきものとされていた検定と比較したりすることがまだできません。最初の研究が公開されると、これらの照合が可能になります。各研究には、そのプロトコル、証明ファイル、そしてプロトコルに厳密に従ったかどうかの記載と、逸脱があればその一覧が含まれます。"
+  },
+  {
+   "kind": "text",
+   "en": "Until then, this note describes a procedure we follow, not one that others have verified. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "それまでの間、このノートが説明しているのは私たちが従っている手順であり、他者によって検証された手順ではありません。各研究がたどる全過程については<a href=\"/methods/\">私たちの研究方法の解説</a>をご覧ください。"
+  },
+  {
+   "kind": "text",
+   "en": "References",
+   "tr": "参考文献"
+  },
+  {
+   "kind": "text",
+   "en": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, January–February 2000. The registry was created under the US Food and Drug Administration Modernization Act of 1997.",
+   "tr": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>、2000 年 2 月（一・二月合併号）。この登録システムは、米国の Food and Drug Administration Modernization Act of 1997 に基づいて設けられました。"
+  },
+  {
+   "kind": "text",
+   "en": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. The requirement applies to trials that began enrolling on or after 1 July 2005.",
+   "tr": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. この要件は、2005 年 7 月 1 日以降に参加者の登録を開始した試験に適用されます。"
+  },
+  {
+   "kind": "text",
+   "en": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015.",
+   "tr": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015."
+  },
+  {
+   "kind": "text",
+   "en": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018.",
+   "tr": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "このノートについて"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "種類"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> 方法論の説明であり、実証的な知見ではありません"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "公開日"
+  },
+  {
+   "kind": "text",
+   "en": "December 9, 2026",
+   "tr": "2026年12月9日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "発行者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "ライセンス"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "本文は <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>、ノート内のコードは MIT です。<a href=\"/licence/\">詳細</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "すべての出版物とともに<a href=\"/research/#methods-notes\">研究登録簿</a>に掲載"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用形式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [結果を見る前に検定にタイムスタンプを付ける理由]. 方法ノート. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ]
+}
