@@ -121,7 +121,7 @@ def run(base):
             else:
                 if not body.startswith('#'):
                     fails.append('llms.txt does not start with a heading')
-                targets |= set(re.findall(r'https?://[^\s)>\]]+', body))
+                targets |= {u.rstrip('.,;:') for u in re.findall(r'https?://[^\s)>\]]+', body)}   # drop sentence punctuation
         except Exception as e:
             fails.append(f'{path}: does not parse ({type(e).__name__})')
 

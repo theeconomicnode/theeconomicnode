@@ -135,7 +135,7 @@ def huggingface():
     if not ns:
         return 'fail', 'token works but variable HF_NAMESPACE not set'
     if ns not in names:
-        return 'fail', f'token works but cannot see namespace {ns}'
+        return 'fail', f'token works but cannot see namespace {ns} (it sees: {", ".join(sorted(filter(None, names)))})'
     if role and role not in ('write', 'fineGrained'):
         return 'warn', f'token is {role}; uploads need write'
     return 'ok', f'token works ({role or "role unknown"}), namespace {ns} reachable'
