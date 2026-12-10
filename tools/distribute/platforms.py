@@ -425,12 +425,36 @@ def x(post, parts):
         body = {'text': tag_text(part.get('text', ''), 'x', post.id)}
         if post.data.get('video') and not prev:
             body['media'] = {'media_ids': [x_upload_video(os.path.join(post.dir, post.data['video']['file']), h)]}
+        elif part.get('images'):
+            body['media'] = {'media_ids': [x_upload_image(post.image_path(img), img.get('alt', ''), h)
+                                           for img in part['images'][:4]]}
         if prev:
             body['reply'] = {'in_reply_to_tweet_id': prev}
         tid = _check(requests.post('https://api.x.com/2/tweets', json=body, headers=h, timeout=TIMEOUT)).json()['data']['id']
         return f'https://x.com/i/web/status/{tid}', tid
 
     return _run_thread(parts, send)
+
+
+def x_upload_image(path, alt, h):
+    """One chart or card image on X (founder standard, December 10, 2026: announcements carry their charts on every
+    platform). X v2 media upload (initialize, append, finalize; images need no processing), then the alt text. Needs the
+    media.write scope, which the video upload already uses."""
+    import requests
+    mime = q.image_info(path)[0]
+    size = os.path.getsize(path)
+    mid = _check(requests.post('https://api.x.com/2/media/upload/initialize', headers=h, timeout=TIMEOUT, json={
+        'media_type': mime, 'total_bytes': size, 'media_category': 'tweet_image'})).json()['data']['id']
+    with open(path, 'rb') as f:
+        _check(requests.post(f'https://api.x.com/2/media/upload/{mid}/append', headers=h, timeout=120,
+                             data={'segment_index': 0}, files={'media': f.read()}))
+    _check(requests.post(f'https://api.x.com/2/media/upload/{mid}/finalize', headers=h, timeout=TIMEOUT))
+    if alt:
+        r = requests.post('https://api.x.com/2/media/metadata', headers=h, timeout=TIMEOUT,
+                          json={'id': mid, 'metadata': {'alt_text': {'text': alt[:1000]}}})
+        if not r.ok:
+            print(f'X alt text not set for {os.path.basename(path)}: HTTP {r.status_code} {r.text[:200]}')
+    return mid
 
 
 def x_upload_video(path, h):

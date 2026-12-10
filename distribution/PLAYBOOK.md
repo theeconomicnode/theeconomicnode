@@ -186,6 +186,8 @@ The test to keep coming back to: could someone who knows very little about Bitco
 
 ## 7d. Study-to-social content bank (founder standard, December 10, 2026)
 
+**Announcements are at most three posts, carrying the charts** (founder, December 10, 2026), on every platform including X. The agent writes the announcement in the bank's `[announcement]` section (`[[announcement.part]]`: text, x_text, chart or card; `[[announcement.claims]]`). Without one, `package.py` builds three posts from the short answer with the key chart, the second chart with its caption, and the caveat with the link. `check.py` refuses a longer launch thread.
+
 Applies to every social channel (Bluesky, X, Nostr and any added later). The aim is a steady stream of distinct economic insights, not a fixed number of posts per study, and not an account that only publishes links.
 
 **For every published study** the agent writes a content bank, `distribution/bank/<slug>.toml`, before running `package.py`:
@@ -219,7 +221,7 @@ Whenever a study, research note, article or post names another report, page, aut
 |---|---|---|---|---|
 | Length per part | 300 characters | 500 (links count 23) | Keep under 600; check allows 2,000 | 280 weighted (links count 23) |
 | Links | Made clickable automatically | Normal | Normal | **Each post with a link costs about $0.20 instead of $0.015.** One link per thread, in the last part; X also shows linked posts to fewer people. |
-| Images | Up to 4, under 950 KB each, alt text required | Up to 4, alt text required | Linked from the site: each image needs the same file published on theeconomicnode.com (`url`) | Not sent for now (text only) |
+| Images | Up to 4, under 950 KB each, alt text required | Up to 4, alt text required | Linked from the site: each image needs the same file published on theeconomicnode.com (`url`) | Up to 4, alt text set through the media metadata endpoint (founder standard, December 10, 2026: charts go on every platform) |
 | Threads | Replies to the first post | Replies, public | Replies (NIP-10) | Replies |
 | Notes | Use the custom-domain handle once set | One hashtag at most | Profile is published from `distribution/profile.toml` | On (founder approved paying, Dec 9, 2026). One link per thread, last part only |
 

@@ -123,7 +123,6 @@ class CheckTests(unittest.TestCase):
         E, W = q.check_post(posts[0], set())
         self.assertTrue(any('alt text' in e for e in E))
         self.assertTrue(any('Nostr has no image upload' in e for e in E))
-        self.assertTrue(any('text only' in w for w in W))
         self.assertEqual(q.image_info(os.path.join(self.root, 'img', 'c.png')), ('image/png', 16, 9))
 
     def test_variant_used(self):
