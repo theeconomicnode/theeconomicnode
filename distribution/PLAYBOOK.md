@@ -99,7 +99,7 @@ Threads: at most 6 parts (the check errors above 8). Each part should make sense
 
 ## 7a. The five editorial formats (founder decision, December 10, 2026)
 
-A study's posts are drawn from five fixed angles, so readers learn to recognise them and each post is a different piece of the research, not the same announcement rewritten. `package.py` builds them from the published package:
+A study's announcement and data discovery follow these formats; its supporting posts now come from the content bank (section 7d), and the fixed follow-up rows below are used only for a study without a bank. A study's posts are drawn from five fixed angles, so readers learn to recognise them and each post is a different piece of the research, not the same announcement rewritten. `package.py` builds them from the published package:
 
 | Format (`angle` label) | What it carries | Built from |
 |---|---|---|
@@ -183,6 +183,31 @@ The objective is not to make every reader consume every layer. It is to make the
 The test to keep coming back to: could someone who knows very little about Bitcoin read the main article, understand what was discovered, and tell another person why it matters? Study #1's language level is the benchmark (no rewrite of #1).
 
 
+## 7d. Study-to-social content bank (founder standard, December 10, 2026)
+
+Applies to every social channel (Bluesky, X, Nostr and any added later). The aim is a steady stream of distinct economic insights, not a fixed number of posts per study, and not an account that only publishes links.
+
+**For every published study** the agent writes a content bank, `distribution/bank/<slug>.toml`, before running `package.py`:
+
+1. One announcement: the launch thread (section 7a, "the finding"), made by `package.py`.
+2. Six or seven candidate supporting posts, each a distinct finding, comparison, change, method point, limit or implication that stands on its own. Types: main finding, secondary finding, historical change, unexpected result, methodological insight, limitation, broader economic implication (plus cross-study and open-question posts once there are several studies). Don't force a type the study doesn't support.
+3. The strongest three or four are marked `initial`, with a `priority` (essential, high, optional). `package.py` queues them on free days after the launch, about two days apart. A candidate the launch thread or the data-discovery post already carries is recorded with `use = "announcement"` or `use = "discovery"` and never queued twice.
+4. The rest are `reserve`. **Rolling queue:** each new launch releases one reserve post from an older study (`package.py`). An agent filling a quiet week releases more with `python3 tools/distribute/bank.py release --count N`, in a pull request. Between launches, cross-study posts (connecting findings, revisiting an earlier result) and open-question posts go into a bank the same way.
+
+**Writing.** Supporting posts are written in natural, direct language for curious general readers and Bitcoin-literate readers, under section 7c. They are not copied sentences: lead with the interesting finding or question, say why it matters, keep the qualification that matters. No promotional tone, engagement bait or exaggeration. A post needn't name The Economic Node; the link and attribution do that. X variants go without the link, as on every X post.
+
+**Graphics**, only where they improve understanding: first the published charts (SVG is rendered to PNG automatically), then cards built only from figures on the page (`card = {...}`, tools/cards/card.py), then a simple explanatory diagram. Every graphic carries units, dates, labels, the source and link, and the essential qualification. It must agree exactly with the study. Never decorative, never redrawn with altered values.
+
+**Integrity, enforced by `bank.py check`** (also run in CI and by `package.py`):
+- every figure in a post or card must appear on the published page;
+- every post has a claim table pointing at the page;
+- no post may overlap the announcement or another post of the bank by more than half its words;
+- the counts must be 6–7 candidates and 3–4 initial.
+
+Each queued post then gets the outside AI review (section 7b, `review_posts.py`) and `check.py`. The merge of the pull request that adds the bank, or releases from it, is the approval, as for any post (section 2). Never a new finding that hasn't passed the research process; never imply that outputs identify people, payments, intentions or motives; never turn a correlation into a cause.
+
+**Fit with the weekly slots (section 10).** Supporting posts are `follow-up` (initial) or `update` (released reserve) slots, so they use only days left free under the four-publication-days cap, one a day. In a week with four launches, three days stay free for supporting posts across all studies; the reserve waits for quieter weeks.
+
 ## 8. Platform rules
 
 | | Bluesky | Mastodon | Nostr | X |
@@ -219,7 +244,7 @@ Avatars, banners and post templates live in `static/brand/` and are made by `too
 - **At most one thread per day per platform.**
 - **Weekly slots (founder decision, December 10, 2026).** At most four publication days a week, one per day, series included. A post labelled `slot = "launch"` (a publication's first post), `"follow-up"` (a later format of a published study) or `"update"` (an older study brought back) takes its day on the social platforms; `check.py` refuses a week with more than four such days or two on one day. Follow-ups and updates use only days left free, so they never crowd out a new publication: `package.py` places them, and when a new study launches into a full week or onto a follow-up's day, it moves the later follow-ups or updates to the next free days in the same pull request. YouTube-only posts (the Shorts and the narrated video) and the weekly email don't take a slot.
 - **Update posts.** When the weekly freshness check or the literature watch finds something that genuinely changes the context of a published study (new data beyond tolerance, a new paper that supports or challenges it, a new version), the studies workstream drafts one update post (`kind = "study"`, labels `format = "update"`, `angle = "update"`, `slot = "update"`) that says what changed and why the study matters again, from the published new version, reassessment note or Record entry only. It goes in a pull request the founder merges, on a free slot. Never a re-post of old text.
-- **Study launch** (generated by `package.py`): the launch thread ("the finding") on publication day, with the same summary as a Nostr article; the captioned video the next day; the narrated long video on day 2; the follow-up formats from day 3 on free slots, at least three days apart; the two narrated Shorts on days 4 and 9 (YouTube only). Subscribers get the study in the next weekly digest.
+- **Study launch** (generated by `package.py`): the launch thread ("the finding") on publication day, with the same summary as a Nostr article; the captioned video the next day; the narrated long video on day 2; the content bank's initial posts from day 3 on free slots, about two days apart (section 7d; the fixed follow-up formats only without a bank); the two narrated Shorts on days 4 and 9 (YouTube only). Subscribers get the study in the next weekly digest.
 - **Evergreen re-shares.** A published study may be re-shared as a new chart card or single post, at most once a month per study and only with a reason: a new version, a related study published, or a chart not shared before. Never re-post the same text. Re-shares go through the same approval.
 - **The Week on Chain:** one post a week, same day and hour each week (default Monday 15:00 UTC), so readers learn when to expect it.
 - Posts expire 72 hours after their scheduled time by default, so a platform switched on late is not flooded with old posts. Only test posts may never expire.

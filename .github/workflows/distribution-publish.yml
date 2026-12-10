@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write        # to save the sent records on the distribution-log branch
   pull-requests: read    # to confirm each post arrived through a merged pull request
+  actions: write         # to redeploy the site after a post goes out, so pages link to their posts and videos
 concurrency:
   group: distribution
   cancel-in-progress: false
@@ -95,10 +96,16 @@ jobs:
           fi
       - name: Save sent records
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd state
           git add -A
           if ! git diff --cached --quiet; then
             git commit --quiet -m "Distribution log: run ${{ github.run_id }}"
             for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+            # A launch thread or narrated video went out: redeploy so the study page links to it ("Watch and discuss").
+            if git show --name-only --format= HEAD | grep -qE -- '-(thread|narrated)/[a-z]+\.json$'; then
+              gh workflow run pages.yml --ref main || true
+            fi
           fi

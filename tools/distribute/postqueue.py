@@ -25,7 +25,8 @@ SLOTS = ('launch', 'follow-up', 'update')
 MAX_SLOT_DAYS_PER_WEEK = 4
 SOCIAL = ('bluesky', 'mastodon', 'nostr', 'x')
 # The five editorial formats (PLAYBOOK.md section 7a): the fixed angles a study's posts are drawn from.
-ANGLES = ('finding', 'discovery', 'surprise', 'method', 'limits', 'next-question', 'update')
+ANGLES = ('finding', 'discovery', 'surprise', 'method', 'limits', 'next-question', 'update', 'secondary', 'change',
+          'implication', 'cross-study')
 MAX_PARTS = 8                      # the playbook asks for 6 or fewer; more is an error
 URL_RE = re.compile(r'https?://[^\s<>"\')\]]+[^\s<>"\')\].,;:!?]')
 

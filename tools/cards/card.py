@@ -143,6 +143,9 @@ def bar_chart(spec, W, H):
     bar = min(28, band * 0.6)
     vmax = max(vals) or 1
     pw = W - pad_l - 120
+    # Bar labels share one precision, as the source prints them (2.0% next to 3.9%, never 2%).
+    dec = max((len(f'{v}'.split('.')[1].rstrip('0')) if '.' in f'{v}' else 0) for v in vals)
+    label = (lambda v: f'{v:,.{dec}f}{unit}') if 0 < dec <= 2 and max(abs(v) for v in vals) < 1e4 else (lambda v: fmt(v, unit))
     out = []
     for i, (lab, v) in enumerate(zip(labels, vals)):
         cy = band * i + band / 2
@@ -153,7 +156,7 @@ def bar_chart(spec, W, H):
         d = f'M{x0},{y0} H{x0+w-r} Q{x0+w},{y0} {x0+w},{y0+r} V{y0+bar-r} Q{x0+w},{y0+bar} {x0+w-r},{y0+bar} H{x0} Z'
         out.append(f'<text x="{pad_l-16}" y="{cy+7:.1f}" text-anchor="end" font-size="20" fill="{INK}">{html.escape(str(lab))}</text>'
                    f'<path d="{d}" fill="{SERIES[0]}"/>'
-                   f'<text x="{x0+w+12:.1f}" y="{cy+7:.1f}" font-size="20" font-weight="600" fill="{INK}">{fmt(v, unit)}</text>')
+                   f'<text x="{x0+w+12:.1f}" y="{cy+7:.1f}" font-size="20" font-weight="600" fill="{INK}">{label(v)}</text>')
     out.append(f'<line x1="{pad_l}" x2="{pad_l}" y1="0" y2="{H}" stroke="{LINE}" stroke-width="1"/>')
     return ''.join(out)
 
