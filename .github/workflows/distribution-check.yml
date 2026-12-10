@@ -3,7 +3,7 @@ name: "Distribution: check posts"
 # Passing this check does not approve anything: the founder's merge does.
 on:
   pull_request:
-    paths: ['distribution/**', 'tools/distribute/**', 'tools/monitor/**', '.github/workflows/distribution-*.yml', '.github/workflows/monitor-*.yml']
+    paths: ['distribution/**', 'tools/distribute/**', 'tools/monitor/**', 'tools/outreach/**', '.github/workflows/distribution-*.yml', '.github/workflows/monitor-*.yml']
 permissions:
   contents: read
 jobs:
@@ -23,3 +23,5 @@ jobs:
         run: python3 -m unittest discover -s tools/distribute -p 'test_*.py' -v
       - name: Test the monitors (no network)
         run: python3 -m unittest discover -s tools/monitor -p 'test_*.py' -v
+      - name: Podcast outreach rules (dormant until 8 studies)
+        run: python3 -m unittest discover -s tools/outreach -p 'test_*.py' -v
