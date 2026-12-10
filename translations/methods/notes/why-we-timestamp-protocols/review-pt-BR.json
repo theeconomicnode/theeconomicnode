@@ -1,48 +1,35 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "pt-BR",
- "translation_sha256": "250737e40fb2372e914a9a244914a7b9305bea66d3906616624da9eb4fc6e6fc",
+ "translation_sha256": "e50d78701c0acaf1ed2b96be64b7589625099949d03cb1484b60e72f85973b1f",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
- "bytes_sent": 21361,
- "tokens_in": 5002,
- "tokens_out": 3878,
- "cost_usd": 0.0488,
- "verdict": "Only after the fixes below. In particular, segment 10 should make clear that the rules are fixed before the confirming data are examined, not that the result is judged before then.",
+ "bytes_sent": 21329,
+ "tokens_in": 4998,
+ "tokens_out": 2503,
+ "cost_usd": 0.035,
+ "verdict": "Publicável como tradução identificada somente após os ajustes abaixo.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "segment": 2,
-   "problem": "“São escritos” says the tests are written, but does not explicitly convey that they are put on record, as “written down” does.",
-   "fix": "são registrados por escrito e carimbados no Bitcoin"
+   "problem": "«São escritos» pode ser lido como «são redigidos», enquanto «are written down» enfatiza que os testes ficam registrados por escrito antes do exame dos dados.",
+   "fix": "Por que os testes de cada estudo são registrados por escrito e carimbados no Bitcoin antes que os dados de confirmação sejam examinados, e o que isso prova e o que não prova."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“Os critérios para determinar se o resultado passa ou não nos testes antes que os dados de confirmação sejam examinados” narrows the general “pass/fail rules” to whether the result passes the tests. It also lets the timing clause attach to passing the tests rather than to fixing the rules in advance.",
-   "fix": "A defesa padrão na pesquisa empírica é o pré-registro: antes de examinar os dados de confirmação, fixar as hipóteses, as definições, os testes e os critérios de aprovação ou reprovação."
-  },
-  {
-   "id": "F3",
    "severity": "minor",
    "segment": 15,
-   "problem": "“A correção para testes múltiplos” names the correction but leaves implicit what the English states directly: it applies when several tests are run together.",
-   "fix": "os testes, os limiares e a correção aplicada quando se realizam vários testes em conjunto;"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "segment": 35,
-   "problem": "“Redigida como arquivo separado” is a calque that makes “arquivo separado” sound like a format rather than the separate file in which the amendment was written.",
-   "fix": "que foi redigida em um arquivo separado e carimbada à parte"
+   "problem": "«Correção para testes múltiplos» usa o termo técnico, mas omite a explicação explícita de que a correção se aplica por se realizarem vários testes de uma só vez.",
+   "fix": "os testes, os limiares e a correção por realizar vários testes de uma só vez;"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24 and 25 were not provided, so I could not check whether the command text was preserved."
+  "No segmento 9, o inglês «output size» não esclarece se a divisão é pelo valor das saídas ou pelo tamanho em bytes. «Tamanho de saída» mantém essa ambiguidade.",
+  "Os dois comandos do OpenTimestamps mencionados nos segmentos 24 e 25 não aparecem no material fornecido; não foi possível verificar se foram preservados."
  ],
  "responses": {}
 }
