@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""
+narration.py: the one narration script behind every audio and video asset of a publication (standard library only).
+
+  python3 tools/media/narration.py list                     published sources and the state of their media
+  python3 tools/media/narration.py script <source>          print the narration a source would get
+
+A source is a published page: a study or research note (/research/<slug>/, from studies/<slug>/index.html, listed as
+published in studies.json) or a methods note (/methods/notes/<slug>/, from content/methods-notes/<slug>.html).
+<source> may be that path, the slug, or the folder or file.
+
+The narration is the page's own text, read in order: the title, then every heading, paragraph and list item of the
+article. Nothing is reworded or summarised, so the podcast, the long video, its subtitles and the transcript can only
+say what the approved page says, numbers, caveats and limitations included. Left out: code blocks, tables, figures,
+navigation, and anything inside an element marked data-audio="skip" (use it on a page whose full text would run much
+longer than about ten minutes, or on a passage that only works on screen). A fixed spoken disclosure opens and closes
+every narration: the voice is AI-generated, and the text is the published text (Apple Podcasts content rule 1.11;
+founder rule: AI voice only if disclosed).
+
+Spoken-form rewrites (SPEAK) change only how a term is pronounced, never what the text says; the transcript and
+subtitles keep the written form.
+"""
+import hashlib, html, json, os, re, sys
+from html.parser import HTMLParser
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+MEDIA = os.path.join(ROOT, 'media')
+S = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+KIND_LABEL = {'study': 'study', 'research-note': 'research note', 'methods-note': 'methods note'}
+# What the closing line says the page offers, by publication type.
+KIND_OFFERS = {'study': 'with its frozen protocol, data, code and reviews',
+               'research-note': 'with its data and code',
+               'methods-note': 'with its sources and links'}
+SKIP_TAGS = {'pre', 'table', 'figure', 'script', 'style', 'nav', 'header', 'footer', 'svg', 'details', 'form', 'button',
+             'audio', 'video', 'noscript', 'math'}
+BLOCK_TAGS = {'h1': 'title', 'h2': 'heading', 'h3': 'heading', 'p': 'para', 'li': 'para', 'dt': 'para', 'dd': 'para'}
+# Sections the site template adds around a page (type label, "About this note"): not part of the article text.
+SKIP_CLASSES = {'pubmeta', 'kind-note', 'kicker', 'listen', 'no-audio'}
+
+# Pronunciation only. (pattern, spoken form). Applied to the text sent to the voice, never to transcripts or subtitles.
+SPEAK = [
+    (r'theeconomicnode\.com', 'the economic node dot com'),
+    (r'\bsat/vB\b', 'sats per virtual byte'),
+    (r'\bsats/vB\b', 'sats per virtual byte'),
+    (r'\bSHA-?256\b', 'S H A 256'),
+    (r'\.ots\b', ' dot O T S'),
+    (r'\bOpenTimestamps\b', 'Open Timestamps'),
+    (r'\bUTXOs\b', 'U T X Os'), (r'\bUTXO\b', 'U T X O'),
+    (r'\bBTC\b', 'bitcoin'), (r'\bUSD\b', 'US dollars'),
+    (r'\bRPC\b', 'R P C'), (r'\bAPI\b', 'A P I'), (r'\bCSV\b', 'C S V'), (r'\bJSON\b', 'jason'), (r'\bDOI\b', 'D O I'),
+    (r'\bBIP-?(\d+)', r'BIP \1'), (r'\bAI\b', 'A I'),
+    (r'\be\.g\.,?', 'for example,'), (r'\bi\.e\.,?', 'that is,'), (r'\bvs\.?(?=\s)', 'versus'), (r'\betc\.', 'et cetera'),
+    (r'#(\d+)', r'number \1'),
+    (r'(\d)\s*–\s*(\d)', r'\1 to \2'),
+    (r'≈', 'about '), (r'×', ' times '), (r'±', ' plus or minus '), (r'→', ', then '),
+    (r'\s*[—–]\s*', ', '),
+]
+
+
+def speak(text):
+    for pat, rep in SPEAK:
+        text = re.sub(pat, rep, text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+class _Extract(HTMLParser):
+    """Collects (kind, text) blocks from an article, in document order."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocks, self.cur, self.kind = [], [], None
+        self.skip = 0          # depth inside skipped elements
+        self.stack = []        # (tag, skipped?)
+        self.in_main = None    # None until we know whether the document has a <main>
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ('br', 'img', 'hr', 'meta', 'link', 'input', 'source', 'wbr'):
+            if tag == 'br' and self.kind: self.cur.append(' ')
+            return
+        classes = set((a.get('class') or '').split())
+        skipped = tag in SKIP_TAGS or a.get('data-audio') == 'skip' or bool(classes & SKIP_CLASSES) or 'hidden' in a \
+            or a.get('aria-hidden') == 'true'
+        self.stack.append((tag, skipped))
+        if skipped:
+            self.skip += 1
+            return
+        if self.skip == 0 and tag in BLOCK_TAGS:
+            if self.kind and tag == 'li':   # nested list inside a list item: flush the outer text first
+                self.flush()
+            self.kind = BLOCK_TAGS[tag]
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            t, skipped = self.stack.pop()
+            if skipped: self.skip -= 1
+            if self.skip == 0 and t in BLOCK_TAGS and self.kind:
+                self.flush()
+            if t == tag: break
+
+    def handle_data(self, data):
+        if self.skip == 0 and self.kind:
+            self.cur.append(data)
+
+    def flush(self):
+        text = re.sub(r'\s+', ' ', ''.join(self.cur)).strip()
+        if text:
+            self.blocks.append((self.kind, text))
+        self.cur, self.kind = [], None
+
+
+def extract(doc):
+    """Article blocks of a page: inside <main> (or <article>) when the document has one, else the whole body."""
+    for tag in ('main', 'article'):
+        m = re.search(rf'<{tag}\b[^>]*>(.*)</{tag}>', doc, re.S | re.I)
+        if m:
+            doc = m.group(1); break
+    else:
+        doc = re.sub(r'(?is)^.*?<body[^>]*>', '', doc)
+    p = _Extract()
+    p.feed(doc); p.close()
+    if p.kind: p.flush()
+    return p.blocks
+
+
+def split_sentences(text):
+    """Sentence split for timing and subtitles. Conservative: keeps abbreviations and decimals whole."""
+    protected = re.sub(r'\b(e\.g|i\.e|etc|vs|Dr|Mr|Ms|No|Fig|approx|cf)\.', lambda m: m.group(0).replace('.', '․'), text)
+    parts = re.split(r'(?<=[.!?…])["”’)]?\s+(?=[A-Z0-9"“‘(])', protected)
+    return [s.replace('․', '.').strip() for s in parts if s.strip()]
+
+
+def sources():
+    """Every published page that gets a narration, newest first."""
+    out = []
+    reg = json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))
+    for s in reg['studies']:
+        page = os.path.join(ROOT, 'studies', s['slug'], 'index.html')
+        if not (s.get('published') and os.path.isfile(page)):
+            continue
+        kind = s.get('kind') or 'study'
+        ver = str(s.get('version') or '1')
+        out.append({'id': f'{s["slug"]}-v{ver}', 'slug': s['slug'], 'kind': kind, 'title': s['title'],
+                    'description': s.get('summary') or '', 'date': s.get('date'), 'version': ver,
+                    'path': f'/research/{s["slug"]}/', 'file': os.path.relpath(page, ROOT),
+                    'study_dir': os.path.relpath(os.path.dirname(page), ROOT)})
+    notes = os.path.join(ROOT, 'content', 'methods-notes')
+    for fn in sorted(os.listdir(notes)) if os.path.isdir(notes) else []:
+        if not fn.endswith('.html'): continue
+        raw = open(os.path.join(notes, fn), encoding='utf-8').read()
+        m = re.match(r'<!--(\{.*?\})-->\n', raw, re.S)
+        meta = json.loads(m.group(1)) if m else {}
+        if meta.get('kind') != 'methods-note' or meta.get('noindex'): continue
+        slug = meta['path'].strip('/').split('/')[-1]
+        out.append({'id': slug, 'slug': slug, 'kind': 'methods-note', 'title': meta['title'],
+                    'description': meta['description'], 'date': meta.get('updated') or meta['date'], 'version': None,
+                    'path': meta['path'], 'file': os.path.relpath(os.path.join(notes, fn), ROOT)})
+    return sorted(out, key=lambda x: (x['date'] or '', x['id']), reverse=True)
+
+
+def find(arg):
+    a = arg.rstrip('/')
+    for s in sources():
+        if a in (s['id'], s['slug'], s['path'].rstrip('/'), s['file'], s.get('study_dir'), os.path.relpath(os.path.abspath(a), ROOT)):
+            return s
+    sys.exit(f'{arg}: not a published study, research note or methods note')
+
+
+def long_date(iso):
+    import datetime as dt
+    d = dt.date.fromisoformat(iso); return f'{d:%B} {d.day}, {d.year}'
+
+
+def script(src):
+    """The narration: a list of {kind, text} blocks (kind: intro, title, heading, para, outro). The intro and outro are
+    the fixed disclosure; everything between is the page's own text."""
+    doc = open(os.path.join(ROOT, src['file']), encoding='utf-8').read()
+    if src['kind'] == 'methods-note':
+        doc = doc.split('-->', 1)[1]
+    blocks = extract(doc)
+    title = src['title']
+    label = KIND_LABEL[src['kind']]
+    if blocks and blocks[0][0] == 'title':
+        title = blocks[0][1]; blocks = blocks[1:]
+    blocks = [(k if k != 'title' else 'heading', t) for k, t in blocks]
+    errs = forbidden(' '.join(t for _, t in blocks))
+    if errs:
+        sys.exit(f'{src["file"]}: refused: ' + '; '.join(errs))
+    ver = f', version {src["version"]}' if src.get('version') else ''
+    intro = (f'From The Economic Node: a {label}, read by an AI-generated voice. '
+             f'Apart from this introduction and a closing note, what follows is the published text{ver}, without additions.')
+    outro = (f'That was "{title}", a {label} published by The Economic Node on {long_date(src["date"])}. '
+             f'You heard an AI-generated voice reading the published text, which a human editor approved. '
+             f'The full {label}, {KIND_OFFERS[src["kind"]]}, is at theeconomicnode.com. Research, not financial advice.')
+    return ([{'kind': 'intro', 'text': intro}, {'kind': 'title', 'text': title}]
+            + [{'kind': k, 'text': t} for k, t in blocks] + [{'kind': 'outro', 'text': outro}])
+
+
+def forbidden(text):
+    from card import FORBIDDEN
+    return [f'"{m.group(0)}": {why}' for pat, why in FORBIDDEN for m in re.finditer(pat, text, re.I)]
+
+
+def script_text(blocks):
+    """The transcript: written form, one block per paragraph, headings on their own lines."""
+    out = []
+    for b in blocks:
+        out.append(('## ' if b['kind'] == 'heading' else '# ' if b['kind'] == 'title' else '') + b['text'])
+    return '\n\n'.join(out) + '\n'
+
+
+def script_sha(blocks):
+    return hashlib.sha256(script_text(blocks).encode('utf-8')).hexdigest()
+
+
+def words(blocks):
+    return sum(len(b['text'].split()) for b in blocks)
+
+
+def episode(src):
+    f = os.path.join(MEDIA, src['id'], 'episode.json')
+    return json.load(open(f, encoding='utf-8')) if os.path.isfile(f) else None
+
+
+def state(src):
+    """missing (no media yet), stale (the page's text changed since the media were made) or current."""
+    ep = episode(src)
+    if not ep: return 'missing'
+    if ep.get('script_sha256') != script_sha(script(src)):
+        return 'stale'
+    import tts   # a new narrator remakes every episode
+    return 'current' if ep.get('voice', {}).get('voice') == tts.VOICE else 'stale'
+
+
+def main(a):
+    if a[:1] == ['list']:
+        for s in sources():
+            b = script(s)
+            print(f'{state(s):8} {s["id"]:50} {s["kind"]:13} {words(b):5} words, about {words(b) / 155:.1f} min')
+    elif len(a) == 2 and a[0] == 'script':
+        b = script(find(a[1]))
+        sys.stdout.write(script_text(b))
+        print(f'\n[{words(b)} words, about {words(b) / 155:.1f} minutes]', file=sys.stderr)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

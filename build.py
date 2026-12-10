@@ -36,6 +36,12 @@ CATS = {
 def badge(kind):
     return f'<span class="badge b-{kind}">{CATS[kind][0]}</span>'
 
+# Podcast episodes and long videos: one narration per published page (tools/media/make_media.py). On the deploy, only
+# episodes whose release `make_media.py publish` verified (media/live.json); in local builds, every committed episode.
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'media'))
+import make_media as MEDIA  # noqa: E402
+EPISODES = []  # filled by build()
+
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
 
 def long_date(iso):
@@ -60,12 +66,13 @@ def subs(text):
                 .replace('{{methods_notes}}', notes_list())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{follow_list}}', follow_list())
+                .replace('{{podcast_follow}}', podcast_follow())
                 .replace('{{licence_text}}', html.escape(S['licence_text']))
                 .replace('{{challenge_how}}', how))
 
 SECTIONS = {'research': ('Research', '/research/'), 'methods': ('Methods', '/methods/'), 'about': ('About', '/about/'),
             'contact': ('Contact', '/contact/')}
-PAGE_TYPES = {'/about/': 'AboutPage', '/contact/': 'ContactPage', '/research/': 'CollectionPage'}
+PAGE_TYPES = {'/about/': 'AboutPage', '/contact/': 'ContactPage', '/research/': 'CollectionPage', '/podcast/': 'CollectionPage'}
 LICENCE_URL = 'https://creativecommons.org/licenses/by/4.0/'
 
 def social_urls():
@@ -131,6 +138,8 @@ def page(meta, body):
     article = (f'\n<meta property="article:published_time" content="{meta["date"]}">'
                f'\n<meta property="article:modified_time" content="{meta.get("updated", meta["date"])}">'
                f'\n<meta property="article:section" content="Methods notes">') if meta.get('kind') == 'methods-note' else ''
+    podcast_alt = (f'\n<link rel="alternate" type="application/rss+xml" title="{S["name"]}: podcast" href="/podcast/feed.xml">'
+                   if EPISODES and meta['path'] in ('/podcast/', '/subscribe/') else '')
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -159,7 +168,7 @@ def page(meta, body):
 <meta name="twitter:image:alt" content="{img_alt}">
 {''.join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS)}
 <link rel="stylesheet" href="/style.css?v={CSS_V}">
-<link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">{analytics()}
+<link rel="alternate" type="application/atom+xml" title="{S['name']}: new research" href="/feed.xml">{podcast_alt}{analytics()}
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'), ensure_ascii=False)}</script>
 </head>
 <body>
@@ -180,6 +189,8 @@ def footer():
     cols = []
     for head, links in FOOTER:
         items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
+        if head == 'Connect' and EPISODES:
+            items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Connect' and social:
             items += f'<li class="social">{" · ".join(social)}</li>'
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
@@ -230,7 +241,7 @@ def note_page(meta, body):
     'About this note' block at the end. Every methods note gets the same frame."""
     kicker = f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
     m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
-    body = body[:m.end()] + NOTE_LABEL + body[m.end():] if m else NOTE_LABEL + body
+    body = body[:m.end()] + NOTE_LABEL + listen(meta['path']) + body[m.end():] if m else NOTE_LABEL + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
     year = meta['date'][:4]
     upd = f'<dt>Updated</dt><dd>{long_date(meta["updated"])}</dd>' if meta.get('updated') else ''
@@ -243,6 +254,137 @@ def note_page(meta, body):
              f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. Methods note. {url}</dd>'
              f'</dl></section>\n')
     return kicker + body + about
+
+# ---- podcast ------------------------------------------------------------------------------------------------------
+
+PODCAST_DESC = ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
+                'study, research note or methods note, narrated by an AI-generated voice (Kokoro, an open-source '
+                'text-to-speech model). Apart from a fixed opening and closing that say so, every word is the published '
+                'text, which a human editor approved. The page is the authoritative version; the audio adds nothing to it. '
+                'Research, not financial advice.')
+
+def episode_for(path):
+    return next((e for e in EPISODES if e['source'] == path), None)
+
+def minutes(sec):
+    return f'{max(1, round(sec / 60))} min'
+
+def listen(path):
+    """The quiet Listen line on a page that has a narration: one muted line, folded until opened, no script."""
+    ep = episode_for(path)
+    if not ep: return ''
+    url = MEDIA.asset_url(ep, 'audio.mp3'); e = html.escape
+    # Wrapped in the translation tool's marker (tools/translate): the audio is English, so translated pages and their
+    # segment lists leave this line out.
+    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"])} · read by an AI voice</summary>'
+            f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
+            f'<p>An AI-generated voice reads this page\'s published text, without additions. '
+            f'<a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
+
+def podcast_links():
+    pc = S.get('podcast') or {}
+    links = [('Apple Podcasts', pc.get('apple_url')), ('Spotify', pc.get('spotify_url')), ('YouTube', pc.get('youtube_playlist_url'))]
+    return [(t, u) for t, u in links if u] + [('RSS feed for any podcast app', '/podcast/feed.xml')]
+
+def podcast_follow():
+    if not EPISODES: return ''
+    items = ''.join(f'<li><a href="{html.escape(u)}">{t}</a></li>' for t, u in podcast_links())
+    return ('<h2>As a podcast</h2><p>Each publication, read aloud by an AI-generated voice from its published text. '
+            f'<a href="/podcast/">About the podcast</a>.</p><ul>{items}</ul>')
+
+def podcast_body():
+    e = html.escape
+    subs_ = ''.join(f'<li><a href="{e(u)}">{t}</a></li>' for t, u in podcast_links())
+    rows = []
+    for ep in EPISODES:
+        url = MEDIA.asset_url(ep, 'audio.mp3')
+        kind = ep['kind'] if ep['kind'] in CATS else 'study'
+        rows.append(f'<li>{badge(kind)} <span class="muted">{long_date(ep["date"])} · {minutes(ep["duration_s"])}</span><br>'
+                    f'<a class="pt" href="{ep["source"]}">{e(ep["title"])}</a>'
+                    f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
+                    f'<small><a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="{e(url)}">MP3</a></small></li>')
+    return ('<h1>Podcast</h1>\n<p class="lede">Our published research, read aloud. Each episode is the full text of one '
+            'study, research note or methods note.</p>\n'
+            '<aside class="kind-note" aria-label="About the voice"><p><b>Read by an AI-generated voice.</b> The narrator is '
+            '<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an open-source text-to-speech model, not a person. '
+            'Apart from a fixed opening and closing that say so, every word is the published text, which a human editor approved; '
+            'tables, code and charts are left out. The written page is the authoritative version, and pronunciation can be imperfect.</p></aside>\n'
+            f'<h2>Subscribe</h2><ul>{subs_}</ul>\n'
+            f'<h2>Episodes</h2><ul class="pubs episodes">{"".join(rows)}</ul>\n'
+            '<p class="muted">Audio files are served from our public GitHub repository\'s releases when you play or download them. '
+            'Text and audio: CC BY 4.0. Not financial advice.</p>')
+
+def rfc822(iso):
+    d = dt.datetime.combine(dt.date.fromisoformat(iso), dt.time(14, 0), tzinfo=dt.timezone.utc)
+    return d.strftime('%a, %d %b %Y %H:%M:%S +0000')
+
+def podcast_feed():
+    """RSS 2.0 with the iTunes and Podcasting 2.0 tags that Apple Podcasts and Spotify read. The AI voice is disclosed
+    in the show description, in every episode's description and in the audio itself (Apple Podcasts rule 1.11)."""
+    import uuid
+    e = lambda t: html.escape(str(t), quote=False)
+    b = S['base_url']; feed_url = b + '/podcast/feed.xml'
+    guid = uuid.uuid5(uuid.UUID('ead4c236-bf58-58c6-a2c6-a6b28d128cb6'), feed_url.split('://', 1)[1])
+    pc = S.get('podcast') or {}
+    owner = S.get('contact_email') or ''
+    items = []
+    for ep in EPISODES:
+        mp3 = ep['assets']['audio.mp3']; page = b + ep['source']
+        label = CATS.get(ep['kind'], CATS['study'])[0]
+        desc = (f'{ep.get("description") or ""} {label}, read by an AI-generated voice from the published text. '
+                f'The full {label.lower()}, with its sources: {page}').strip()
+        chap = ''.join(f'\n{MEDIA.clock(t)} {c}' for t, c in ep.get('chapters', [])) if len(ep.get('chapters', [])) >= 3 else ''
+        items.append(
+            f'<item><title>{e(ep["title"])}</title><link>{page}</link>'
+            f'<guid isPermaLink="false">{S["domain"]}:podcast:{ep["id"]}</guid><pubDate>{rfc822(ep["date"])}</pubDate>'
+            f'<description>{e(desc + chap)}</description><itunes:summary>{e(desc)}</itunes:summary>'
+            f'<enclosure url="{e(MEDIA.asset_url(ep, "audio.mp3"))}" length="{mp3["bytes"]}" type="audio/mpeg"/>'
+            f'<itunes:duration>{int(round(ep["duration_s"]))}</itunes:duration><itunes:episodeType>full</itunes:episodeType>'
+            f'<itunes:explicit>false</itunes:explicit><itunes:author>{e(S["name"])}</itunes:author>'
+            f'<podcast:transcript url="{b}/podcast/{ep["id"]}/transcript.txt" type="text/plain" language="en"/>'
+            f'<podcast:transcript url="{b}/podcast/{ep["id"]}/captions.vtt" type="text/vtt" language="en" rel="captions"/>'
+            f'<podcast:chapters url="{b}/podcast/{ep["id"]}/chapters.json" type="application/json+chapters"/></item>\n')
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" '
+            f'xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n<channel>'
+            f'<title>{e(S["name"])}</title><link>{b}/podcast/</link><atom:link href="{feed_url}" rel="self" type="application/rss+xml"/>'
+            f'<language>en-gb</language><copyright>{e("CC BY 4.0, " + S["name"])}</copyright>'
+            f'<description>{e(PODCAST_DESC)}</description><itunes:summary>{e(PODCAST_DESC)}</itunes:summary>'
+            f'<itunes:subtitle>Independent research into Bitcoin as an economic system, read by an AI voice</itunes:subtitle>'
+            f'<itunes:author>{e(S["name"])}</itunes:author><itunes:owner><itunes:name>{e(S["name"])}</itunes:name>'
+            f'<itunes:email>{e(owner)}</itunes:email></itunes:owner>'
+            f'<itunes:image href="{b}/podcast/cover.jpg"/><image><url>{b}/podcast/cover.jpg</url><title>{e(S["name"])}</title><link>{b}/podcast/</link></image>'
+            f'<itunes:category text="Science"><itunes:category text="Social Sciences"/></itunes:category>'
+            f'<itunes:category text="Education"/>'
+            f'<itunes:explicit>false</itunes:explicit><itunes:type>episodic</itunes:type>'
+            f'<podcast:locked owner="{e(owner)}">{"yes" if pc.get("locked", True) else "no"}</podcast:locked><podcast:guid>{guid}</podcast:guid>'
+            f'<podcast:medium>podcast</podcast:medium>'
+            f'<lastBuildDate>{rfc822(EPISODES[0]["date"]) if EPISODES else rfc822(S["launch_date"])}</lastBuildDate>\n'
+            + ''.join(items) + '</channel>\n</rss>\n')
+
+def podcast_check():
+    """The feed parses, every enclosure matches its episode.json, every transcript, caption and chapter file exists,
+    and the AI voice is disclosed in the show and every episode."""
+    import xml.etree.ElementTree as ET
+    bad = []
+    if not EPISODES: return bad
+    try:
+        root = ET.parse(os.path.join(DIST, 'podcast', 'feed.xml')).getroot()
+    except Exception as ex:
+        return [f'podcast/feed.xml does not parse: {ex}']
+    ch = root.find('channel')
+    if 'AI-generated voice' not in (ch.findtext('description') or ''): bad.append('podcast feed: show description lacks the AI-voice disclosure')
+    for need in ('podcast/cover.jpg', 'podcast/index.html'):
+        if not os.path.isfile(os.path.join(DIST, need)): bad.append(f'missing {need}')
+    items = ch.findall('item')
+    if len(items) != len(EPISODES): bad.append(f'podcast feed has {len(items)} items, want {len(EPISODES)}')
+    for it, ep in zip(items, EPISODES):
+        enc = it.find('enclosure')
+        if enc is None or int(enc.get('length', 0)) != ep['assets']['audio.mp3']['bytes']: bad.append(f'podcast {ep["id"]}: enclosure length wrong')
+        if 'AI-generated voice' not in (it.findtext('description') or ''): bad.append(f'podcast {ep["id"]}: description lacks the AI-voice disclosure')
+        for f in ('transcript.txt', 'captions.vtt', 'chapters.json'):
+            if not os.path.isfile(os.path.join(DIST, 'podcast', ep['id'], f)): bad.append(f'podcast {ep["id"]}: missing {f}')
+    return bad
 
 def nostr_json():
     """NIP-05: makes _@theeconomicnode.com (shown as theeconomicnode.com) a verified name for our Nostr key."""
@@ -417,6 +559,8 @@ def add_study_markup(entry, dest):
     if 'citation_title' in doc or '</head>' not in doc: return
     files = [os.path.relpath(os.path.join(d, f), dest).replace(os.sep, '/') for d, _, fs in os.walk(dest) for f in fs]
     head = doc.split('</head>')[0]
+    if (lb := listen(f'/research/{entry["slug"]}/')) and 'class="listen"' not in doc:
+        doc = re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + '\n' + lb, doc, count=1, flags=re.S)
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
     open(page_f, 'w', encoding='utf-8').write(doc)
 
@@ -430,6 +574,8 @@ def build():
             raw = open(os.path.join(d, fn), encoding='utf-8').read()
             m = re.match(r'<!--(\{.*?\})-->\n', raw, re.S)
             raws.append((json.loads(m.group(1)), raw[m.end():]))
+    published = {s['path'] for s in MEDIA.N.sources()}
+    EPISODES[:] = [e for e in MEDIA.live_episodes() if e['source'] in published]
     NOTES[:] = sorted((m for m, _ in raws if m.get('kind') == 'methods-note'), key=lambda m: m['date'], reverse=True)
     pages = []
     for meta, body in sorted(raws, key=lambda r: r[0]['path']):
@@ -438,6 +584,9 @@ def build():
         pages.append((meta, subs(body)))
     pages.append(({'title': 'Research register', 'description': 'All published Economic Node studies with result types, versions, corrections and superseded findings.',
                    'path': '/research/', 'nav': 'research'}, register_body()))
+    if EPISODES:
+        pages.append(({'title': 'Podcast', 'description': 'Our published Bitcoin research read aloud: each study and note narrated, with transcripts, by a disclosed AI voice.',
+                       'path': '/podcast/'}, podcast_body()))
     for s in REG['studies']:
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
@@ -453,6 +602,14 @@ def build():
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
+    if EPISODES:
+        open(os.path.join(DIST, 'podcast', 'feed.xml'), 'w', encoding='utf-8').write(podcast_feed())
+        for ep in EPISODES:
+            os.makedirs(os.path.join(DIST, 'podcast', ep['id']), exist_ok=True)
+            for f in ('transcript.txt', 'captions.vtt', 'captions.srt', 'chapters.json'):
+                shutil.copy(os.path.join(MEDIA.MEDIA, ep['id'], f), os.path.join(DIST, 'podcast', ep['id'], f))
+    elif os.path.isdir(os.path.join(DIST, 'podcast')):
+        shutil.rmtree(os.path.join(DIST, 'podcast'))  # no episodes yet: no podcast pages, cover or feed
     if (nj := nostr_json()):
         os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
         open(os.path.join(DIST, '.well-known', 'nostr.json'), 'w').write(nj)
@@ -483,6 +640,7 @@ def build():
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, research note, methods note and correction',
+            *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies and research notes']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""}' for s in pub] or ['- None published yet.']
     llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
@@ -555,6 +713,7 @@ def check():
     leaks = [f for f in files if re.search(r'/home/|osuser|research@(?!(mail\.)?' + re.escape(S['domain']) + r')|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
+    bad += podcast_check()
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

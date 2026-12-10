@@ -1,0 +1,293 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.605
+From The Economic Node: a methods note, read by an AI-generated voice.
+
+00:00:05.925 --> 00:00:09.351
+Apart from this introduction and a closing note, what
+
+00:00:09.351 --> 00:00:12.517
+follows is the published text, without additions.
+
+00:00:13.417 --> 00:00:17.001
+Why we timestamp our tests before looking at the results
+
+00:00:18.101 --> 00:00:22.581
+A pattern found in data can almost always be explained afterwards.
+
+00:00:22.901 --> 00:00:27.147
+So before we examine the data that confirms or rejects a result,
+
+00:00:27.147 --> 00:00:31.526
+we write down exactly how it will be judged, and put a fingerprint
+
+00:00:31.526 --> 00:00:34.379
+of that document on the Bitcoin blockchain.
+
+00:00:35.529 --> 00:00:38.601
+The problem: deciding after you've seen the answer
+
+00:00:39.401 --> 00:00:41.513
+The Bitcoin ledger is enormous.
+
+00:00:41.833 --> 00:00:45.397
+Split it by year, by output size, by hour of the day or
+
+00:00:45.397 --> 00:00:48.638
+by script type and something will look surprising.
+
+00:00:48.958 --> 00:00:52.951
+If the tests are chosen after the results are visible, it is
+
+00:00:52.951 --> 00:00:56.943
+easy, even without meaning to, to pick the window, threshold
+
+00:00:56.943 --> 00:01:00.670
+or comparison group that makes a pattern look strongest.
+
+00:01:00.990 --> 00:01:06.366
+Each choice is defensible on its own; together they can turn noise into a "finding".
+
+00:01:07.016 --> 00:01:13.285
+The standard defence in empirical research is pre-registration: fix the hypotheses,
+
+00:01:13.285 --> 00:01:19.176
+definitions, tests and pass/fail rules before the confirming data is examined.
+
+00:01:19.496 --> 00:01:25.137
+Clinical trials have been registered in advance for decades, and psychology adopted
+
+00:01:25.137 --> 00:01:30.099
+pre-registration widely after many published results failed to replicate.
+
+00:01:30.419 --> 00:01:33.235
+We apply the same idea to Bitcoin data.
+
+00:01:34.385 --> 00:01:36.241
+What we write down in advance
+
+00:01:37.041 --> 00:01:39.665
+Each study has a confirmation protocol.
+
+00:01:39.985 --> 00:01:40.987
+It fixes:
+
+00:01:41.637 --> 00:01:46.523
+the question and the hypotheses, including the competing explanations;
+
+00:01:47.173 --> 00:01:52.570
+the exact data: block range, what counts as an observation, and what is excluded;
+
+00:01:53.220 --> 00:01:57.721
+the tests, thresholds and the correction for running several tests at once;
+
+00:01:58.371 --> 00:02:02.873
+what result would count as confirmed, narrower, null or inconclusive.
+
+00:02:03.523 --> 00:02:07.806
+Early exploration happens on separate data, and anything seen
+
+00:02:07.806 --> 00:02:11.949
+there is treated as a candidate observation, not a finding.
+
+00:02:12.269 --> 00:02:16.237
+The confirming data is used once, under the written protocol.
+
+00:02:17.387 --> 00:02:19.158
+How the timestamp works
+
+00:02:19.958 --> 00:02:23.847
+We use OpenTimestamps, an open protocol for proving
+
+00:02:23.847 --> 00:02:26.593
+that a file existed at a given time.
+
+00:02:27.243 --> 00:02:28.373
+Fingerprint.
+
+00:02:28.693 --> 00:02:32.960
+The protocol file is hashed with SHA-256.
+
+00:02:33.280 --> 00:02:36.830
+Changing a single character changes the hash completely,
+
+00:02:36.830 --> 00:02:39.872
+and the hash reveals nothing about the contents.
+
+00:02:40.522 --> 00:02:41.567
+Aggregate.
+
+00:02:41.887 --> 00:02:46.049
+Public calendar servers collect many hashes, combine them into
+
+00:02:46.049 --> 00:02:50.143
+one Merkle tree and record its root in a Bitcoin transaction.
+
+00:02:50.793 --> 00:02:51.519
+Proof.
+
+00:02:51.839 --> 00:02:57.791
+A small proof file (.ots) records the path from our hash to that transaction.
+
+00:02:58.111 --> 00:03:01.759
+Once the transaction is in a block, the proof is complete.
+
+00:03:02.409 --> 00:03:03.390
+Verify.
+
+00:03:03.710 --> 00:03:08.281
+Anyone holding the protocol and its proof can check, against Bitcoin's
+
+00:03:08.281 --> 00:03:12.329
+block headers, that the file existed no later than that block.
+
+00:03:12.649 --> 00:03:16.318
+No trust in us or in the calendar servers is needed.
+
+00:03:16.968 --> 00:03:21.235
+Checking a proof takes two commands with the OpenTimestamps client:
+
+00:03:21.885 --> 00:03:24.625
+The first prints the fingerprint; the second
+
+00:03:24.625 --> 00:03:27.303
+confirms which Bitcoin block attests to it.
+
+00:03:28.453 --> 00:03:31.227
+What a timestamp proves, and what it doesn't
+
+00:03:32.027 --> 00:03:36.229
+It proves that this exact document existed by a certain time.
+
+00:03:36.549 --> 00:03:39.619
+If the study's results could not have existed before
+
+00:03:39.619 --> 00:03:42.629
+that time, the tests were fixed before the results.
+
+00:03:42.949 --> 00:03:46.817
+It also makes silent changes visible: a protocol edited
+
+00:03:46.817 --> 00:03:49.840
+after the fact no longer matches its proof.
+
+00:03:50.490 --> 00:03:53.946
+It does not prove three things, and we don't claim it does:
+
+00:03:54.596 --> 00:03:56.217
+That nobody looked early.
+
+00:03:56.537 --> 00:04:00.185
+A timestamp fixes the document, not our behaviour.
+
+00:04:00.505 --> 00:04:04.660
+We keep exploration and confirmation data apart and log what
+
+00:04:04.660 --> 00:04:08.121
+was examined when, but that log is our own record.
+
+00:04:08.771 --> 00:04:10.947
+That we published every protocol.
+
+00:04:11.267 --> 00:04:15.086
+Someone could stamp several and release only the one that worked.
+
+00:04:15.406 --> 00:04:20.612
+Our defence is a commitment to publish null, narrower and inconclusive results in
+
+00:04:20.612 --> 00:04:25.433
+the research register, and to release each study's protocol with the study.
+
+00:04:26.083 --> 00:04:27.896
+That the tests were good ones.
+
+00:04:28.216 --> 00:04:32.717
+A badly designed test, fixed in advance, is still badly designed.
+
+00:04:33.037 --> 00:04:37.069
+That is what the technical review and independent challenge are for.
+
+00:04:38.219 --> 00:04:40.054
+Changes after freezing
+
+00:04:40.854 --> 00:04:44.857
+Sometimes a protocol has a flaw that only becomes clear later:
+
+00:04:44.857 --> 00:04:48.214
+a definition that can't be computed as written, say.
+
+00:04:48.534 --> 00:04:50.710
+We never edit a frozen file.
+
+00:04:51.030 --> 00:04:55.142
+A correction is a new, dated amendment with its own timestamp,
+
+00:04:55.142 --> 00:04:58.326
+made before the confirming results are examined.
+
+00:04:58.646 --> 00:05:02.340
+Any change made after results are seen is logged and
+
+00:05:02.340 --> 00:05:05.750
+the affected analysis is relabelled exploratory.
+
+00:05:06.900 --> 00:05:09.652
+What we have done so far, and what we haven't
+
+00:05:10.452 --> 00:05:16.445
+Done: the confirmation protocols for our first studies were written and timestamped
+
+00:05:16.445 --> 00:05:20.777
+in December 2026, before their confirming data was examined.
+
+00:05:21.097 --> 00:05:26.697
+One protocol has already needed an amendment, which was written as a separate file
+
+00:05:26.697 --> 00:05:31.956
+and timestamped on its own, also before any confirming results were examined.
+
+00:05:32.606 --> 00:05:37.152
+Not yet demonstrated: no study has been published, so nobody outside
+
+00:05:37.152 --> 00:05:41.698
+the project has yet been able to check a protocol against its proof,
+
+00:05:41.698 --> 00:05:46.110
+or compare a published result with the tests it was meant to pass.
+
+00:05:46.430 --> 00:05:48.414
+That happens with the first study.
+
+00:05:48.734 --> 00:05:53.300
+Each study will include its protocol, the proof file, and a statement
+
+00:05:53.300 --> 00:05:57.801
+of whether the protocol was followed exactly, listing any deviation.
+
+00:05:58.451 --> 00:06:01.629
+Until then, this note describes a procedure we
+
+00:06:01.629 --> 00:06:04.531
+follow, not one that others have verified.
+
+00:06:04.851 --> 00:06:08.712
+See how our methods work for the full path every study takes.
+
+00:06:09.362 --> 00:06:14.634
+That was "Why we timestamp our tests before looking at the results",
+
+00:06:14.634 --> 00:06:19.751
+a methods note published by The Economic Node on December 9, 2026.
+
+00:06:20.071 --> 00:06:23.527
+You heard an AI-generated voice reading the published
+
+00:06:23.527 --> 00:06:25.874
+text, which a human editor approved.
+
+00:06:26.194 --> 00:06:31.719
+The full methods note, with its sources and links, is at theeconomicnode.com.
+
+00:06:32.039 --> 00:06:34.194
+Research, not financial advice.
+

@@ -159,7 +159,17 @@ Submissions to curated lists follow the standing decision in `CHANNELS.md` and a
 `python3 tools/distribute/package.py studies/<slug>` writes a study's whole package from its published files only (`studies.json`, `study.json` and the chart files in `outputs/`): the announcement thread (Bluesky, Nostr, X without the link), the Nostr article and subscriber email (the same summary), up to three chart cards, and a 30 to 60 second captioned vertical video. Captions are the `charts` captions in `study.json`, which are sentences from the page; the tool refuses to cut a sentence that is too long rather than reword it.
 
 - **Video** (`tools/distribute/video.py`): title card, one frame per chart with its published caption, end card with the link. No voice, no music, no AI presenter. Sent to Bluesky and X attached to the first post, and to YouTube with the summary as its description, only while `VIDEO_ENABLED` is true.
+- **Narrated video and podcast:** see 12c. The long video goes to YouTube only, two days after the thread.
 - **Email** goes through Buttondown to subscribers who opted in on `/subscribe/`, only while `EMAIL_ENABLED` is true. No other email is sent.
+
+## 12c. One narration: podcast, long video, subtitles (founder decision, December 10, 2026)
+
+Every publication (study, research note, methods note) gets one narration, and every audio and video asset comes from it: the podcast episode, the Listen line on the page, the 16:9 long-form YouTube video (studies), its burned-in subtitles, the transcript, captions files and chapters. `tools/media/make_media.py` reads the page's own text, in order, with a free open-weight voice (Kokoro, Apache 2.0; no paid service), so nothing in audio or video can differ from the approved page: no rewording, no summary, no old number, no missing caveat. Left out: tables, code and anything marked `data-audio="skip"`.
+
+- **Disclosure:** a fixed opening and closing say the voice is AI-generated and the words are the published text; the show and every episode description say it too (Apple Podcasts rule 1.11), and YouTube uploads set `containsSyntheticMedia`. Never present the voice as a person.
+- **Approval:** the narration is made on the publication's pull request (workflow `media.yml`, or `package.py` for a study) into a draft release; the merge that publishes the page publishes it. `pages.yml` checks each file against `media/<id>/episode.json` before the feed lists it.
+- **Hosting:** audio and video in GitHub releases (no bandwidth or size limit); the feed, transcripts and captions on our own domain, so the feed can move hosts without losing listeners.
+- **Corrections:** a page whose text changes gets a new narration and a new release; published files are never replaced.
 
 ## 13. Measuring and optimising
 
