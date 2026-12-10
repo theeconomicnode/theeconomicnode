@@ -17,6 +17,16 @@ os.write(fd, (k + '\n').encode())
 os.close(fd)
 PY
 if ! ssh-keygen -y -f "$key" > "$key.pub" 2>/dev/null; then
+  # Say what the secret looks like without revealing it: which kind of text it starts with, and its size.
+  python3 - "$key" <<'PY'
+import sys
+t = open(sys.argv[1]).read()
+first = t.splitlines()[0] if t.strip() else ''
+kind = ('the PUBLIC key (it starts with ssh-ed25519); the secret needs the private key' if first.startswith('ssh-')
+        else 'a private key header' if first.startswith('-----BEGIN') else 'neither key format')
+print(f'The secret holds {kind}; {len(t.splitlines())} lines, {len(t)} characters'
+      + ('' if '-----END' in t else '; the END line is missing, so it was cut short') + '.')
+PY
   echo "::error::RESEARCH_DEPLOY_KEY is not a readable private key. Re-run the command in distribution/SETUP.md section 16."
   exit 1
 fi
