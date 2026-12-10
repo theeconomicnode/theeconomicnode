@@ -15,6 +15,9 @@ For each published study (studies.json) with its study.json:
   Zenodo           the record has files, a licence, our version, and its related identifiers (study page, GitHub code)
                    resolve
   GitHub release   every github.com link the deposit names resolves
+  Semantic Scholar the DOI is indexed (same grace period as OpenAlex)
+  DOI present      a study or research note published more than DOI_GRACE_DAYS ago without a DOI is a problem: the
+                   Zenodo deposit (tools/distribute/zenodo_deposit.py) has not run or its write-back is not merged
 Things that can't be checked yet (no DOI) are notes, not problems. Problems fail the run, so GitHub emails the
 repository owner; the report is also kept at monitor/indexing/<date>.md on the distribution-log branch.
 """
@@ -24,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 S = json.load(open(os.path.join(ROOT, 'site.json')))
 UA = 'TheEconomicNode-indexing/1.0 (+https://theeconomicnode.com)'
 OPENALEX_GRACE_DAYS = 45
+DOI_GRACE_DAYS = 7
 SCHOLAR_TAGS = ('citation_title', 'citation_author', 'citation_publication_date')
 
 
@@ -65,10 +69,14 @@ def check_study(s, today, get=fetch):
         for t in SCHOLAR_TAGS + (('citation_doi',) if doi else ()):
             if f'name="{t}"' not in page:
                 P.append(f'Google Scholar: {url} lacks <meta name="{t}">')
-    if not doi:
-        N.append(f'{s["slug"]}: no DOI yet; OpenAlex, DOI metadata and Zenodo not checked')
-        return P, N
     age = (today - dt.date.fromisoformat(s['date'])).days if s.get('date') else 0
+    if not doi:
+        if age > DOI_GRACE_DAYS and (s.get('kind') or 'study') in ('study', 'research-note'):
+            P.append(f'{s["slug"]}: no DOI {age} days after publication (more than {DOI_GRACE_DAYS}); check the Zenodo '
+                     'deposit workflow and merge its DOI pull request (RUNBOOK.md, "Publish a study", step 8)')
+        else:
+            N.append(f'{s["slug"]}: no DOI yet; OpenAlex, Semantic Scholar, DOI metadata and Zenodo not checked')
+        return P, N
     st, body = get(f'https://api.openalex.org/works/doi:{doi}')
     if st == 404:
         (P if age > OPENALEX_GRACE_DAYS else N).append(f'OpenAlex: {doi} not indexed ({age} days after publication)')
@@ -78,6 +86,11 @@ def check_study(s, today, get=fetch):
             P.append(f'OpenAlex: {doi} has title "{w.get("display_name")}", not "{s["title"]}"')
     else:
         N.append(f'OpenAlex: HTTP {st} for {doi}; not checked this week')
+    st, _ = get(f'https://api.semanticscholar.org/graph/v1/paper/DOI:{doi}?fields=title')
+    if st == 404:
+        (P if age > OPENALEX_GRACE_DAYS else N).append(f'Semantic Scholar: {doi} not indexed ({age} days after publication)')
+    elif st != 200:
+        N.append(f'Semantic Scholar: HTTP {st} for {doi}; not checked this week')
     zen = re.match(r'10\.5281/zenodo\.(\d+)$', doi)
     if zen:
         st, body = get(f'https://api.datacite.org/dois/{doi}')

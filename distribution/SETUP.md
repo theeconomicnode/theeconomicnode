@@ -346,7 +346,7 @@ The podcast is built and costs nothing: a free, open-weight voice (Kokoro) reads
 
 The AI voice is disclosed at the start and end of every episode and in the show and episode descriptions, as Apple's content rule 1.11 requires. Nothing else is needed afterwards. Other apps (Pocket Casts, Overcast, Podcast Index) pick the show up from Apple's directory.
 
-## 14. Google Search Console: read access for the monthly report (10 minutes, once; approved December 10, 2026)
+## 14. Google Search Console: read access for the monthly report (dropped December 10, 2026: the service account email was not accepted; Bing, section 18, gives the search data instead)
 
 The monthly impact report can then say which pages people find in Google and which of our own pages should link to them. It only reads search data; it can't change anything in Search Console. Do this in the Google Cloud project you made for YouTube.
 
@@ -402,6 +402,22 @@ d=$(mktemp -d) && ssh-keygen -q -t ed25519 -N '' -C follows-log -f "$d/k" && ech
 ```
 
 That's all: the next hourly run starts following. If a run says the key is not readable, run the command again and paste the new private key over the old secret (then delete the old key on the research repository's Deploy keys page). To see who was followed and why: `follows/FOLLOWS.md` in the research repository. To veto someone, tell Claude in chat (or add a line to `follows/veto.txt`). To stop everything, tell Claude, or set the repository variable `FOLLOWS_ENABLED` to `false`.
+
+## 17. Zenodo token: automatic DOIs (3 minutes, once; approved December 10, 2026)
+
+Each published study and research note is deposited on Zenodo automatically, and its DOI is written back to the site (`tools/distribute/zenodo_deposit.py`, workflow `distribution-zenodo.yml`). Until this is done, studies have no DOI, so Google Scholar, OpenAlex and DataCite have nothing to pick up.
+
+1. Sign in to https://zenodo.org (the account already linked to GitHub). Top right menu → **Applications** → **Personal access tokens** → **New token**. Name `theeconomicnode-deposits`. Tick only **deposit:write** and **deposit:actions**. Create, and copy the token.
+2. In GitHub, **Settings → Environments → distribution** (https://github.com/theeconomicnode/theeconomicnode/settings/environments): add secret `ZENODO_TOKEN` = the token, and variable `ZENODO_ENABLED` = `true`.
+
+Study #1 is deposited on the next daily run (11:29 UTC) or straight away if an agent starts the workflow.
+
+## 18. Bing Webmaster API key: who links to us, and searches with few clicks (2 minutes, once; approved December 10, 2026)
+
+1. Sign in to https://www.bing.com/webmasters (theeconomicnode.com is already verified). Click the **gear (Settings)** at the top right → **API access** → **API Key** → **Generate**. Copy the key.
+2. In the same `distribution` environment, add secret `BING_WEBMASTER_API_KEY` = the key.
+
+The monthly impact report then lists the sites linking to us (new ones, broken ones, likely spam) and the searches where we are seen but rarely clicked (`tools/monitor/bing.py`).
 
 ## What happens afterwards
 

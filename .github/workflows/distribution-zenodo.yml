@@ -1,0 +1,86 @@
+name: "Distribution: Zenodo deposits (DOIs)"
+# Deposits each published study or research note on Zenodo and writes its DOI back in a pull request
+# (tools/distribute/zenodo_deposit.py; RUNBOOK.md "Publish a study", step 8). Off until ZENODO_ENABLED is "true" and
+# the secret ZENODO_TOKEN is set (distribution/SETUP.md section 17). Deposit records live on distribution-log, so a
+# study is never deposited twice. Runs on each change to the register, daily as a retry, and by hand.
+on:
+  push:
+    branches: [main]
+    paths: ['studies.json']
+  schedule:
+    - cron: '29 11 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: list what would be deposited, deposit nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write        # deposit records on distribution-log; the DOI branch
+  pull-requests: write   # the DOI write-back pull request
+  issues: write          # fallback when a pull request cannot be opened
+concurrency:
+  group: zenodo
+  cancel-in-progress: false
+jobs:
+  deposit:
+    if: github.ref == 'refs/heads/main' && (vars.ZENODO_ENABLED == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load deposit records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Deposit studies without a DOI
+        env:
+          ZENODO_ENABLED: ${{ vars.ZENODO_ENABLED }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_URL: ${{ vars.ZENODO_URL }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/zenodo_deposit.py deposit --state state --dry-run
+          else
+            python3 tools/distribute/zenodo_deposit.py deposit --state state
+          fi
+      - name: Save the deposit records
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Zenodo deposits: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi
+      - name: Open the DOI pull request
+        if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/distribute/zenodo_deposit.py apply --state state
+          if git diff --quiet; then echo "No DOI to write back."; exit 0; fi
+          branch="zenodo/doi-${{ github.run_id }}"
+          git checkout --quiet -b "$branch"
+          git add studies.json studies/
+          git commit --quiet -m "Add Zenodo DOIs to published studies (tools/distribute/zenodo_deposit.py)"
+          git push --quiet origin "$branch"
+          body="DOIs minted by the Zenodo deposit workflow (run ${{ github.run_id }}), written into study.json and studies.json, with zenodo.json and CITATION.cff regenerated. An agent merges this once checks pass (RUNBOOK.md, \"Publish a study\", step 8). If no checks ran (pull requests opened by the workflow token do not start other workflows), run \`python3 tools/release_check.py studies/<slug>\` and \`python3 build.py --check\` on the branch first."
+          if ! gh api "repos/${{ github.repository }}/pulls" -f title="Add Zenodo DOIs to published studies" \
+                -f head="$branch" -f base=main -f body="$body" --jq .html_url; then
+            gh api "repos/${{ github.repository }}/issues" -f title="Merge Zenodo DOIs from branch $branch" \
+              -f body="The workflow could not open a pull request (repository setting: Actions may not create pull requests). Open one from \`$branch\` and merge it once checks pass. $body" \
+              -f "labels[]=escalation" --jq .html_url
+          fi
