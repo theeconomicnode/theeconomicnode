@@ -32,4 +32,8 @@ The Economic Node is an independent research project. This repository is its pub
 - Check translations: `python3 tools/translate/translate.py check` (`--strict` also requires every translation reviewed)
 - Check queued posts: `python3 tools/distribute/check.py --preview`
 - Narrate published pages (podcast episode, long video, subtitles, transcript): `python3 tools/media/make_media.py make --missing`; check: `python3 tools/media/make_media.py check`; test: `python3 -m unittest discover -s tools/media -p 'test_*.py'`
+- Plan or render a study's two narrated YouTube Shorts: `python3 tools/media/shorts.py plan studies/<slug>` (package.py renders them)
+- Preview next Monday's digest email: `python3 tools/distribute/digest.py --preview`
+- Outside review of queued posts (runs in CI): `python3 tools/distribute/review_posts.py --dry-run`
+- Test the distribution and monitoring tools: `python3 -m unittest discover -s tools/distribute -p 'test_*.py'` and `python3 -m unittest discover -s tools/monitor -p 'test_*.py'`
 - Deploys run automatically from `main` via `.github/workflows/pages.yml`; approved posts are sent by `.github/workflows/distribution-publish.yml`.

@@ -13,7 +13,7 @@ Credentials come only from environment variables, which the GitHub Action fills 
             with X_TOKEN_KEY, in the state folder (distribution-log branch). See x_access_token().
   YouTube   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (and YOUTUBE_ENABLED=true). Uploads stay
             private until Google's API audit passes (distribution/SETUP.md, "YouTube").
-  Email     BUTTONDOWN_API_KEY (and EMAIL_ENABLED=true): the post's [article] goes to subscribers through Buttondown.
+  Email     BUTTONDOWN_API_KEY (and EMAIL_ENABLED=true): the weekly digest (digest.py), and a correction post's [article].
   Video     VIDEO_ENABLED=true lets posts with a [video] go out (publish.py); X also needs the media.write scope.
   Optional  LINK_TAGGING=true adds ?ref=<platform>&campaign=<post id> to links to our site (on Bluesky only in the link, not the text)
 """
@@ -495,16 +495,21 @@ def youtube(post, parts):
 
 # ---- Email (Buttondown) -------------------------------------------------------------------------------------------
 
-def email(post, parts):
-    """Sends the post's [article] to newsletter subscribers through Buttondown (API version 2026-04-01: a new email is
-    a draft unless status is about_to_send; the first send with a key needs the Live-Dangerously header)."""
+def send_email(subject, body, campaign):
+    """Sends one email to newsletter subscribers through Buttondown (API version 2026-04-01: a new email is a draft
+    unless status is about_to_send; the first send with a key needs the Live-Dangerously header). Returns {url, id}."""
     import requests
-    art = post.data['article']
     r = _check(requests.post('https://api.buttondown.com/v1/emails', timeout=TIMEOUT, json={
-        'subject': art['title'], 'body': tag_text(art['body'], 'email', post.id), 'status': 'about_to_send'},
+        'subject': subject, 'body': tag_text(body, 'email', campaign), 'status': 'about_to_send'},
         headers={'Authorization': f'Token {_env("BUTTONDOWN_API_KEY")}', 'X-API-Version': '2026-04-01',
                  'X-Buttondown-Live-Dangerously': 'true'})).json()
-    return [{'url': r.get('absolute_url') or 'https://buttondown.com/theeconomicnode/archive/', 'id': r.get('id', '')}]
+    return {'url': r.get('absolute_url') or 'https://buttondown.com/theeconomicnode/archive/', 'id': r.get('id', '')}
+
+
+def email(post, parts):
+    """Sends a correction post's [article] to subscribers. Studies and notes reach them in the weekly digest (digest.py)."""
+    art = post.data['article']
+    return [send_email(art['title'], art['body'], post.id)]
 
 
 PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x, 'youtube': youtube, 'email': email}

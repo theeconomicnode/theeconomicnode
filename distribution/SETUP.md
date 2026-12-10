@@ -289,12 +289,16 @@ Each piece below is built and tested offline but stays **switched off** until it
 | Piece | Switch (variable in the `distribution` environment) | One-time step | Status |
 |---|---|---|---|
 | Study package (thread, chart cards, summary) | none: rides in each study's publication PR | none | Built, tested on synthetic data |
-| New-study email to subscribers | `EMAIL_ENABLED` = `true` | 12a | Built, not yet sent for real |
+| Weekly digest email to subscribers (replaced per-study emails, December 10, 2026) | `EMAIL_ENABLED` = `true` | 12a | Built, tested offline; first send the Monday after a publication |
 | Captioned video on Bluesky and X | `VIDEO_ENABLED` = `true` | 12b (X only) | Built, not yet sent for real |
 | Video on YouTube | `YOUTUBE_ENABLED` = `true` (and `VIDEO_ENABLED`) | 12c | Built, not yet sent for real |
 | Weekly site health, monthly impact and discovery reports | none | none | Built, tested offline; first live run after merge |
 | Podcast episode, transcript, subtitles (each publication) | none: made on its pull request, public on merge | 13 (list the show once) | Built; pilot episode from the first methods note |
 | Long narrated video on YouTube (each study) | `YOUTUBE_ENABLED` and `VIDEO_ENABLED` | 12c | Built, tested on synthetic data |
+| Two narrated Shorts on YouTube (each study) | `YOUTUBE_ENABLED` and `VIDEO_ENABLED` | 12c | Built, rendered on synthetic data |
+| Outside review of posts against the ten editorial rules | none: uses the translation review's capped key (`OPENAI_TRANSLATION_KEY`) | none | Built, tested offline |
+| Podcast feed and listing health (daily), indexing check (weekly) | none | none | Built, tested offline |
+| Search Console linking recommendations in the monthly report | none | 14 | Built, tested offline; off until step 14 |
 | Attribution requests on GitHub | `ATTRIBUTION_REQUESTS_ENABLED` = `true` | step 10 (bot account) | Built, tested offline; off until 8 studies are published |
 
 ### 12a. Buttondown API key (2 minutes)
@@ -302,7 +306,7 @@ Each piece below is built and tested offline but stays **switched off** until it
 1. Buttondown → **Settings → API** → copy the API key.
 2. In the `distribution` environment: secret `BUTTONDOWN_API_KEY` = the key; variable `EMAIL_ENABLED` = `true`.
 
-Each study's announcement then also goes to subscribers as one email (the study summary with a link), at the same time as the thread.
+Subscribers then get one email each Monday listing that week's new publications, only in weeks that have one.
 
 ### 12b. X: allow video uploads (3 minutes)
 
@@ -340,6 +344,22 @@ The podcast is built and costs nothing: a free, open-weight voice (Kokoro) reads
 
 The AI voice is disclosed at the start and end of every episode and in the show and episode descriptions, as Apple's content rule 1.11 requires. Nothing else is needed afterwards. Other apps (Pocket Casts, Overcast, Podcast Index) pick the show up from Apple's directory.
 
+## 14. Google Search Console: read access for the monthly report (10 minutes, once; approved December 10, 2026)
+
+The monthly impact report can then say which pages people find in Google and which of our own pages should link to them. It only reads search data; it can't change anything in Search Console. Do this in the Google Cloud project you made for YouTube.
+
+1. Go to https://console.cloud.google.com, pick the project `theeconomicnode-publisher` (top bar), then **APIs & Services → Library**, search **Google Search Console API**, and click **Enable**.
+2. **IAM & Admin → Service Accounts → Create service account**. Name: `search-report`. Click **Create and continue**, skip the optional role and user steps, then **Done**.
+3. Click the new account, copy its email address (it ends in `iam.gserviceaccount.com`), then open **Keys → Add key → Create new key → JSON → Create**. A file downloads.
+4. Go to https://search.google.com/search-console, pick the theeconomicnode.com property, then **Settings → Users and permissions → Add user**. Paste the email from step 3, permission **Restricted**, **Add**.
+5. GitHub: the repository's **Settings → Environments → distribution → Add environment secret**. Name `GSC_SERVICE_ACCOUNT_JSON`; value: open the downloaded file in a text editor and paste all of it. Save.
+6. Delete the downloaded file. On your PC, paste:
+   ```
+   shred -u ~/Downloads/theeconomicnode-publisher-*.json
+   ```
+
+Nothing else is needed: the report on the 2nd of each month picks the property up by itself. If Google says key creation is disabled for the project, tell me and I'll give the alternative.
+
 ## What happens afterwards
 
-Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run and a site-health check write their reports, and on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
+Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
