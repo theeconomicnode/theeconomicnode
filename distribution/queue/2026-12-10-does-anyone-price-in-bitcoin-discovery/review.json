@@ -1,47 +1,49 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
- "post_sha256": "4dee5d9fc76e2fbeb7ffb5aec874b3bb90cde40f01d977e629f2d34ff213e3d9",
+ "post_sha256": "860f14bdcc158d9397a9fffb5a29c65ee1e2e5ccb5920822705a67d841cc576b",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
  "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
  "source_sent": true,
- "cost_usd": 0.0471,
- "verdict": "The figures, periods and pricing caveat match the study. Publication is blocked because the text and card descriptions give a broader eligibility rule than the study used.",
+ "cost_usd": 0.0456,
+ "verdict": "Hold publication until both image alt texts restore the study’s eligibility exclusions. The figures and pricing caveat are supported; the remaining edits clarify how the shares were measured.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
-   "problem": "“Outputs of 1,000 sats or more worth under $100 in simple transactions” does not exclude OP_RETURN or coinbase outputs. The reported shares apply only to counted outputs, with dollar size determined at the daily close.",
-   "fix": "Add “not OP_RETURN, not coinbase” after “1,000 sats or more” and “at the daily close” after “under $100”."
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Among outputs of 1,000 sats or more worth under $100 in simple transactions” gives the figures a broader scope than the study measured: it leaves OP_RETURN and coinbase outputs in the stated population. The accompanying post text correctly excludes both.",
+   "fix": "After “1,000 sats or more,” insert “(not OP_RETURN, not coinbase)” in both alt texts."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
-   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” gives the approved figures but leaves open whether they are means of yearly shares or shares of all outputs pooled within each period.",
-   "fix": "Add “The period figure is the mean of the yearly shares.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, part 1 image alt",
+   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” is accurate but leaves open whether the study averaged yearly shares or pooled all outputs within each period.",
+   "fix": "Add: “The period figure is the mean of the yearly shares.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
-   "problem": "“Round to 1,000 sats” can be read as rounding to the nearest thousand rather than counting amounts already on that grid.",
-   "fix": "Replace “the share round to 1,000 sats” with “the share that are exact multiples of 1,000 sats”."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, part 1 image alt",
+   "problem": "“Worth under $100” gives the correct size class but does not specify when the dollar value was measured.",
+   "fix": "Use “worth under $100 at the daily close.”"
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X, both parts",
-   "problem": "All three platforms use the same two-part copy, from “21.5% → 6.7%” through “No result here shows that goods or services are priced in dollars, or in bitcoin.”",
-   "fix": "Keep the figures and pricing caveat. In Nostr part 2, replace “These numbers describe how amounts are written” with “Outputs, not payments. We count coins created by transactions, and change outputs are included.” In X part 2, use “Rounding shows how amounts were written, not what people intended.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, part 1 image alt",
+   "problem": "“Round to 1,000 sats” is the study’s shorthand, but on its own it can read as rounding amounts to the nearest 1,000 sats rather than counting exact multiples.",
+   "fix": "Use “the share that are exact multiples of 1,000 sats.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered Bluesky and Nostr cards retain the source, units, date ranges and caption described in the supplied alt text; the images themselves were not supplied."
+ ],
  "responses": {}
 }
