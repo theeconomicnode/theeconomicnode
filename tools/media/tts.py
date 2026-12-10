@@ -12,7 +12,7 @@ changes every future episode, not published ones (their episode.json records wha
 import hashlib, os, sys, urllib.request
 
 ENGINE = 'kokoro-onnx 0.6.1'
-VOICE, LANG, SPEED = 'af_heart', 'en-us', 1.0
+VOICE, LANG, SPEED = 'am_michael', 'en-us', 1.0   # male narrator (founder choice, December 10, 2026)
 RATE = 24000
 RELEASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
 FILES = {'kokoro-v1.0.onnx': '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5',
