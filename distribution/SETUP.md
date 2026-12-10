@@ -391,6 +391,18 @@ GitHub: **Settings → Secrets and variables → Actions → Variables → New r
 
 That's all. Optional check: **Actions → Distribution: dataset mirrors → Run workflow** (dry run on) lists what would be uploaded. You can do one platform only: the other is skipped while its token is missing.
 
+## 16. Follow log key (3 minutes, once; approved December 10, 2026)
+
+The follow tool (PLAYBOOK.md section 12d) keeps its record of who was followed and why, and your veto list, in the private research repository, because those records name accounts. It needs one key that can write there. Until the key exists the tool only does dry runs and follows nobody.
+
+On your PC, paste this into a terminal. It makes the key in a temporary folder, shows the two parts, and deletes them when you press Enter:
+
+```
+d=$(mktemp -d) && ssh-keygen -q -t ed25519 -N '' -C follows-log -f "$d/k" && echo && echo "=== 1. PUBLIC KEY: paste at https://github.com/theeconomicnode/research/settings/keys/new (title: follows log, tick Allow write access) ===" && cat "$d/k.pub" && echo && echo "=== 2. PRIVATE KEY: paste all lines as environment secret RESEARCH_DEPLOY_KEY (theeconomicnode repo: Settings, Environments, distribution, Add environment secret) ===" && cat "$d/k" && echo && read -p "Pasted both? Press Enter to delete the key files. " _ && shred -u "$d/k" "$d/k.pub" && rmdir "$d" && echo "Deleted."
+```
+
+That's all: the next hourly run starts following. To see who was followed and why: `follows/FOLLOWS.md` in the research repository. To veto someone, tell Claude in chat (or add a line to `follows/veto.txt`). To stop everything, tell Claude, or set the repository variable `FOLLOWS_ENABLED` to `false`.
+
 ## What happens afterwards
 
 Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
