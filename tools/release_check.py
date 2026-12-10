@@ -15,9 +15,13 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
   8. Licence: LICENSE.md present and names CC BY 4.0, MIT and CC0 (template in LICENSING.md).
   9. Ledger: the protocol's sha256 (or protocol.manifest_sha256 for a batch) is on protocol-ledger/ledger.csv (WARN if not).
  10. Deposit metadata: zenodo.json and CITATION.cff exist and match study.json (tools/zenodo_meta.py; the Zenodo standard).
+ 11. Key chart: study.json key_chart names a published chart in outputs/ (not a latest-data chart) with a caption and alt text;
+     it is the research register's thumbnail.
+ 12. Freshness: with a "freshness" block, data/latest/status.json (tools/freshness/check.py --apply) is within tolerance
+     and its data end no more than 13 days ago (pipeline-plan: data current within a week); WARN if no freshness block.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
-import hashlib, json, os, re, sys
+import datetime as dt, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rebuild_check import rebuild
 import zenodo_meta
@@ -82,6 +86,25 @@ def main(d):
     out('PASS' if on else 'WARN', 'protocol ledger' + (': listed' if on else ': protocol hash not on protocol-ledger/ledger.csv (verified proof not yet added)'))
     zb = zenodo_meta.check(d)
     out('FAIL' if zb else 'PASS', 'deposit metadata' + (': ' + '; '.join(zb) if zb else ': zenodo.json and CITATION.cff match study.json'))
+    kc = meta.get('key_chart') or {}
+    kf = str(kc.get('file') or '')
+    kerr = [m for ok, m in [(kf, 'no key_chart.file'), (not kf or os.path.isfile(os.path.join(d, 'outputs', kf)), f'outputs/{kf} missing'),
+                            (not kf.startswith('latest/') and 'latest' not in kf.split('/')[:-1], 'must be a published chart, not a latest-data one'),
+                            (kc.get('caption'), 'no caption (the principal finding, a sentence from the page)'),
+                            (40 <= len(kc.get('alt') or '') <= 1000, 'alt text must be 40 to 1,000 characters')] if not ok]
+    out('FAIL' if kerr else 'PASS', 'key chart' + (': ' + '; '.join(kerr) if kerr else f': outputs/{kf}'))
+    if meta.get('freshness'):
+        sp = os.path.join(d, 'data', 'latest', 'status.json')
+        if not os.path.isfile(sp):
+            out('FAIL', 'freshness: no data/latest/status.json; run tools/freshness/check.py --apply on this study')
+        else:
+            st = json.load(open(sp))
+            age = (dt.date.today() - dt.date.fromisoformat(st['data_through'])).days
+            ferr = ([] if st.get('within_tolerance') else ['a headline number is beyond its tolerance or an outcome changed: publication is held (protocol)']) + \
+                   ([] if age <= 13 else [f'data end {st["data_through"]}, {age} days ago: rerun before merge'])
+            out('FAIL' if ferr else 'PASS', 'freshness' + (': ' + '; '.join(ferr) if ferr else f': data through {st["data_through"]}, within tolerance'))
+    else:
+        out('WARN', 'freshness: no "freshness" block, so the weekly check cannot watch this study (tools/freshness/README.md)')
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
