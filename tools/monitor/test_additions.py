@@ -92,13 +92,15 @@ class PodcastTests(unittest.TestCase):
 class IndexingTests(unittest.TestCase):
     S = {'slug': 's', 'title': 'Does anyone price in bitcoin?', 'date': '2027-01-14', 'version': '1.0', 'doi': '10.5281/zenodo.5'}
 
-    def get(self, openalex=200, creator='The Economic Node', related=True, files=True):
+    def get(self, openalex=200, creator='The Economic Node', related=True, files=True, s2=200):
         page = ''.join(f'<meta name="{t}" content="x">' for t in indexing.SCHOLAR_TAGS + ('citation_doi',))
         def get(url, method='GET'):
             if url == B + '/research/s/':
                 return 200, page
             if 'openalex' in url:
                 return (openalex, json.dumps({'display_name': self.S['title']})) if openalex == 200 else (openalex, '')
+            if 'semanticscholar' in url:
+                return s2, '{}'
             if 'datacite' in url:
                 return 200, json.dumps({'data': {'attributes': {'titles': [{'title': self.S['title'] + ' (v1.0)'}],
                     'creators': [{'name': creator}], 'publicationYear': 2027,
@@ -124,6 +126,17 @@ class IndexingTests(unittest.TestCase):
     def test_openalex_grace(self):
         P, N = indexing.check_study(self.S, dt.date(2027, 1, 20), self.get(openalex=404))
         self.assertEqual(P, []); self.assertTrue(any('OpenAlex' in n for n in N))
+
+    def test_semantic_scholar_missing_after_grace(self):
+        P, _ = indexing.check_study(self.S, dt.date(2027, 3, 30), self.get(s2=404))
+        self.assertTrue(any('Semantic Scholar' in p for p in P))
+
+    def test_missing_doi_after_seven_days(self):
+        no_doi = {k: v for k, v in self.S.items() if k != 'doi'}
+        P, N = indexing.check_study(no_doi, dt.date(2027, 1, 18), self.get())
+        self.assertEqual(P, []); self.assertTrue(any('no DOI yet' in n for n in N))
+        P, _ = indexing.check_study(no_doi, dt.date(2027, 1, 22), self.get())
+        self.assertTrue(any('no DOI 8 days' in p for p in P))
 
 
 class ClassifyTests(unittest.TestCase):
