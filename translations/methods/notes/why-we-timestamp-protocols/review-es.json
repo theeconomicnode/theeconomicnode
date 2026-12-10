@@ -1,53 +1,57 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "4cc0e15ddbb8abc1b0c9b7bf0f66569badac8633449010ce3d7b0e00c64cb221",
+ "translation_sha256": "af72aa6a358a6d848cbf2b55f2c4bf6a2d1bf64ad92d1ae0614875e47351fade",
+ "source_sha256": "7b6f2662fb42528362e18e6f71f2c252c2b2400882d062e58eea2496661725bf",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-10",
- "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
- "bytes_sent": 24526,
- "tokens_in": 5875,
- "tokens_out": 4288,
- "cost_usd": 0.0546,
- "verdict": "Only after the fixes below. The page title should describe timestamping, not merely dating the tests. The other fixes concern how the tests are documented and how the preregistration example is described.",
+ "brief_sha256": "5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea",
+ "bytes_sent": 27636,
+ "tokens_in": 6778,
+ "tokens_out": 3308,
+ "cost_usd": 0.0233,
+ "verdict": "Publicable como traducción identificada solo después de aplicar las correcciones indicadas.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Fechamos” means dating the tests, not timestamping them. It departs from the glossary and from the wording of the same title in segments 4 and 55.",
+   "problem": "«Fechamos» significa que ponemos una fecha, no que aplicamos un sello de tiempo. Además, el título queda en desacuerdo con los segmentos 4 y 56.",
    "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
   },
   {
    "id": "F2",
    "severity": "minor",
    "segment": 2,
-   "problem": "“Las pruebas de cada estudio se escriben” can mean that the tests are drafted. “Are written down” emphasizes that they are put on record.",
-   "fix": "las pruebas de cada estudio se dejan por escrito"
+   "problem": "«Se escriben» expresa la redacción, pero no deja igual de claro que las pruebas quedan documentadas por escrito, como indica «are written down».",
+   "fix": "Por qué las pruebas de cada estudio se dejan por escrito y se sellan en el tiempo en Bitcoin antes de examinar los datos de confirmación, y qué demuestra eso y qué no."
   },
   {
    "id": "F3",
    "severity": "minor",
-   "segment": 10,
-   "problem": "“Las reglas para determinar si se superan o no las pruebas” makes the individual tests the explicit object of the pass/fail decision. The English “pass/fail rules” does not specify that scope.",
-   "fix": "las reglas que definen qué cuenta como éxito o fracaso"
+   "segment": 23,
+   "problem": "«Con las cabeceras de bloque de Bitcoin» las presenta como un medio de verificación, pero no explicita que son la referencia con la que se coteja la prueba.",
+   "fix": "Cualquiera que tenga el protocolo y su prueba puede comprobar, cotejando la prueba con las cabeceras de bloque de Bitcoin, que el archivo existía a más tardar en el momento correspondiente a ese bloque."
   },
   {
    "id": "F4",
    "severity": "minor",
-   "segment": 10,
-   "problem": "“Revistas destacadas” can mean merely noteworthy journals, whereas “leading journals” places them among the top journals.",
-   "fix": "cuando se repitieron 100 estudios publicados en revistas de primer nivel"
+   "segment": 38,
+   "problem": "«(«¿Alguien fija precios en bitcoin?»)» pone la traducción del título entre paréntesis y comillas. El glosario exige corchetes al citar una página propia.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?]"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "segment": 38,
+   "problem": "«Verificarlos con Bitcoin» no deja claro que el registro de Bitcoin es la referencia del cotejo, como indica «check them against Bitcoin».",
+   "fix": "de modo que cualquiera puede cotejarlos con el registro contable de Bitcoin."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not supplied, so I could not check that they were preserved unchanged."
+  "Los dos comandos del cliente de OpenTimestamps mencionados en los segmentos 24 y 25 no aparecen en el material proporcionado, por lo que no se pudo cotejar su texto ni su formato."
  ],
- "responses": {
-  "F1": "rejected: segment 1 is only the browser and search-result title, which the site limits to 62 characters; the proposed title has 74. Declined with the same reason in the previous review of this page; the visible heading and the citation carry the full glossary wording.",
-  "F2": "rejected: unchanged segment, already reviewed and accepted in earlier rounds; 'se escriben' before the data is examined already conveys putting them on record.",
-  "F3": "rejected: unchanged wording, already reviewed and accepted in earlier rounds; the meaning matches the English.",
-  "F4": "rejected: 'revistas destacadas' is a normal rendering of 'leading journals' and the difference is stylistic."
- }
+ "responses": {}
 }

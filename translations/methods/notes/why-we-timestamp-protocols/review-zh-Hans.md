@@ -1,40 +1,44 @@
 # Translation review: /zh/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea`; translation sha256 `c1ebbabbe556c82fffb68cf4eb249113b26e2cd241f68edb904fa3fba0830b02`; 5759 tokens in, 5712 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea`; translation sha256 `b374a67d5668af4d54a542a65d2a0ba90a44112c7a0766239ebf400d8dffb28c`; 6787 tokens in, 7288 out; about $0.04.
 
 ## Verdict
 
-仅在完成以下修订后，才可作为标明译文的版本发布。最重要的是明确三处小标题列出的是时间戳不能证明的命题，而不是项目作出的断言，并准确保留第36段对目前尚未展示的事项及其时间点的表述。
+Only after the fixes below. The translation changes the registration cutoff from enrollment to recruitment, narrows the label for what has not yet been demonstrated, and misstates a reference’s date range.
 
 ## Findings
 
-- **F1** (minor, segment 1): “所用的检验”把“our tests”的归属关系改成了是否使用这些检验。  
+- **F1** (minor, segment 1): “所用的检验” means “the tests used” rather than “our tests.”  
   Proposed fix: 为什么要在查看结果之前为我们的检验加盖时间戳
-- **F2** (minor, segment 4): 与第1段相同，“所用的检验”没有保留“our tests”的归属关系。  
+- **F2** (minor, segment 4): “所用的检验” again replaces “our tests” with “the tests used.”  
   Proposed fix: 为什么要在查看结果之前为我们的检验加盖时间戳
-- **F3** (minor, segment 5): “用于确认或否定”只说明数据的用途；原文说的是数据会确认或否定结果。“具体写明”也不如“exactly”明确强调判定方式须准确写下。  
-  Proposed fix: 因此，在查看将确认或否定某个结果的数据之前，我们会确切写明如何判定该结果，并把该文件的数字指纹记录在比特币区块链上。
-- **F4** (minor, segment 7): “没有结果类型”容易被读成没有可适用的结果类型；“carries no result type”说的是这篇说明不带结果类型标签。  
-  Proposed fix: 它说明我们如何工作，不报告任何结果，也不标注结果类型，不计作一项研究。
-- **F5** (minor, segment 9): “一天中所处的小时”生硬，且“所处”没有明确的主语；原文指按事件发生在一天中的哪个小时分组。  
-  Proposed fix: 按年份、输出大小、一天中的时段（按小时划分）或 script 类型拆分数据，总会有些现象看起来出人意料。
-- **F6** (minor, segment 24): “只需”额外强调了操作简便；原文只说明核验需要两条命令。  
-  Proposed fix: 使用 OpenTimestamps 客户端核验一份证明需要执行两条命令：
-- **F7** (critical, segment 29): “没有人提前看过。”写成了独立的肯定陈述。原文的“That nobody looked early”承接上段，列出的是时间戳无法证明的命题。  
-  Proposed fix: <b>不能证明没有人提前看过。</b>
-- **F8** (critical, segment 30): “我们公布了所有方案。”可被读成项目已经全部公布方案的断言；原文将此列为时间戳无法证明的命题。  
-  Proposed fix: <b>不能证明我们公布了所有方案。</b>
-- **F9** (critical, segment 31): “所用的检验本身是恰当的。”可被读成对检验质量的肯定；原文将此列为时间戳无法证明的命题。  
-  Proposed fix: <b>不能证明所用的检验设计得当。</b>
-- **F10** (major, segment 36): “尚未得到外部验证”把较宽泛的“Not yet demonstrated”限定为是否获得外部验证；原文是在下文才具体说明项目外的人还无法进行哪些核查。  
-  Proposed fix: <b>尚未展示：</b>
-- **F11** (major, segment 36): “第一项研究发表后，项目外的人就可以进行这些核查”把“with the first study”改成了发表之后，并把“That happens”明确解释为届时具备核查条件。原文未明确区分是核查届时发生，还是届时可以核查。  
-  Proposed fix: 这要等到第一项研究发表时。
-- **F12** (minor, segment 36): “是否严格遵循方案”侧重执行是否严格；“whether the protocol was followed exactly”明确问的是执行是否与方案完全一致。  
-  Proposed fix: 每项研究都将包含其方案、证明文件，以及一份说明是否完全按方案执行的声明，并列出任何偏离之处。
-- **F13** (minor, segment 50): 方括号内的译名同样以“所用的检验”代替了“our tests”的归属关系，应与修正后的页面标题一致。  
-  Proposed fix: The Economic Node (2026). Why we timestamp our tests before looking at the results [为什么要在查看结果之前为我们的检验加盖时间戳]. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/
+- **F3** (critical, segment 5): “具体写明” conveys that the authors give specifics, but not the full force of “exactly how” the result will be judged.  
+  Proposed fix: 我们会写明判定该结果的确切方式
+- **F4** (minor, segment 9): “一天中所处的小时” is a literal construction that obscures the grouping by hour of the day.  
+  Proposed fix: 按年份、输出大小、一天中的小时段或 script 类型拆分数据
+- **F5** (minor, segment 10): “标准防线” is a mechanical rendering of “the standard defence” in this research context.  
+  Proposed fix: 预注册是实证研究中防范这一问题的标准做法：
+- **F6** (critical, segment 10): “在招募患者之前” shifts the registration cutoff to recruitment. The English says registration is required before patients are enrolled.  
+  Proposed fix: 自 2005 年起，一流医学期刊要求临床试验在纳入患者之前完成登记 [2]。
+- **F7** (minor, segment 10): The two occurrences of “leading” are translated inconsistently as “主要” and “顶级”: the former means main, while the latter denotes the very top tier. “研究被重复” also reads like duplication rather than a replication study.  
+  Proposed fix: Use “一流医学期刊” for “leading medical journals” and revise the replication clause to: “在对一流期刊发表的 100 项研究开展复现研究时，原始研究中有 97% 报告了显著结果，而复现研究中只有 36% 报告了显著结果 [3, 4]。”
+- **F8** (critical, segment 36): “尚未得到外部验证” narrows “Not yet demonstrated” to a lack of external verification. The English label states the broader limitation; the following text explains what outsiders have not yet been able to check.  
+  Proposed fix: <b>尚未证实：</b>
+- **F9** (minor, segment 38): “2026 年 12 月 10 日” does not follow the glossary’s unspaced Chinese date format.  
+  Proposed fix: <b>2026年12月10日更新：</b>
+- **F10** (minor, segment 38): The cited study’s translated title appears in “（《…》）” rather than in square brackets as required for the project’s own pages.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]
+- **F11** (minor, segment 38): “两个证明文件” gives the count but does not explicitly convey that both files in the pair were published.  
+  Proposed fix: 现已发布，并附有确认方案及其修订，两份证明文件也均已随研究发布
+- **F12** (critical, segment 40): “2000 年 2 月（一、二月合刊）” turns the January–February 2000 reference date into a February publication date and adds a claim that it was a combined issue.  
+  Proposed fix: <i>NLM Technical Bulletin</i>，2000年1月至2月。
+- **F13** (critical, segment 41): “开始招募受试者” makes the date cutoff apply to the start of recruitment, not the start of enrollment.  
+  Proposed fix: 该要求适用于在2005年7月1日当天或之后开始纳入受试者的试验。
+- **F14** (minor, segment 41): “2005 年 7 月 1 日” does not follow the glossary’s unspaced Chinese date format.  
+  Proposed fix: 2005年7月1日
+- **F15** (minor, segment 56): The bracketed title repeats “所用的检验” in place of “our tests.” It should match the corrected translation in segments 1 and 4.  
+  Proposed fix: Why we timestamp our tests before looking at the results [为什么要在查看结果之前为我们的检验加盖时间戳]
 
 ## Could not verify
 
-- 第24至25段提到的两条 OpenTimestamps 命令未随分段提供，无法核对命令文本是否原样保留。
+- The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their exact preservation could not be checked.

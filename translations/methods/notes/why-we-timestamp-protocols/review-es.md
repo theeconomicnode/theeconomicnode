@@ -1,22 +1,24 @@
 # Translation review: /es/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07`; translation sha256 `4cc0e15ddbb8abc1b0c9b7bf0f66569badac8633449010ce3d7b0e00c64cb221`; 5875 tokens in, 4288 out; about $0.05.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea`; translation sha256 `af72aa6a358a6d848cbf2b55f2c4bf6a2d1bf64ad92d1ae0614875e47351fade`; 6778 tokens in, 3308 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The page title should describe timestamping, not merely dating the tests. The other fixes concern how the tests are documented and how the preregistration example is described.
+Publicable como traducción identificada solo después de aplicar las correcciones indicadas.
 
 ## Findings
 
-- **F1** (major, segment 1): “Fechamos” means dating the tests, not timestamping them. It departs from the glossary and from the wording of the same title in segments 4 and 55.  
+- **F1** (major, segment 1): «Fechamos» significa que ponemos una fecha, no que aplicamos un sello de tiempo. Además, el título queda en desacuerdo con los segmentos 4 y 56.  
   Proposed fix: Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados
-- **F2** (minor, segment 2): “Las pruebas de cada estudio se escriben” can mean that the tests are drafted. “Are written down” emphasizes that they are put on record.  
-  Proposed fix: las pruebas de cada estudio se dejan por escrito
-- **F3** (minor, segment 10): “Las reglas para determinar si se superan o no las pruebas” makes the individual tests the explicit object of the pass/fail decision. The English “pass/fail rules” does not specify that scope.  
-  Proposed fix: las reglas que definen qué cuenta como éxito o fracaso
-- **F4** (minor, segment 10): “Revistas destacadas” can mean merely noteworthy journals, whereas “leading journals” places them among the top journals.  
-  Proposed fix: cuando se repitieron 100 estudios publicados en revistas de primer nivel
+- **F2** (minor, segment 2): «Se escriben» expresa la redacción, pero no deja igual de claro que las pruebas quedan documentadas por escrito, como indica «are written down».  
+  Proposed fix: Por qué las pruebas de cada estudio se dejan por escrito y se sellan en el tiempo en Bitcoin antes de examinar los datos de confirmación, y qué demuestra eso y qué no.
+- **F3** (minor, segment 23): «Con las cabeceras de bloque de Bitcoin» las presenta como un medio de verificación, pero no explicita que son la referencia con la que se coteja la prueba.  
+  Proposed fix: Cualquiera que tenga el protocolo y su prueba puede comprobar, cotejando la prueba con las cabeceras de bloque de Bitcoin, que el archivo existía a más tardar en el momento correspondiente a ese bloque.
+- **F4** (minor, segment 38): «(«¿Alguien fija precios en bitcoin?»)» pone la traducción del título entre paréntesis y comillas. El glosario exige corchetes al citar una página propia.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?]
+- **F5** (minor, segment 38): «Verificarlos con Bitcoin» no deja claro que el registro de Bitcoin es la referencia del cotejo, como indica «check them against Bitcoin».  
+  Proposed fix: de modo que cualquiera puede cotejarlos con el registro contable de Bitcoin.
 
 ## Could not verify
 
-- The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not supplied, so I could not check that they were preserved unchanged.
+- Los dos comandos del cliente de OpenTimestamps mencionados en los segmentos 24 y 25 no aparecen en el material proporcionado, por lo que no se pudo cotejar su texto ni su formato.
