@@ -13,9 +13,14 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
   6. Privacy and leaks: no machine paths, usernames, RPC files, IPs, txids/addresses-looking strings or keys anywhere in the package.
   7. Reviews: at least two reviews and a responses file.
   8. Licence: LICENSE.md present and names CC BY 4.0, MIT and CC0 (template in LICENSING.md).
+  9. Ledger: the protocol's sha256 (or protocol.manifest_sha256 for a batch) is on protocol-ledger/ledger.csv (WARN if not).
+ 10. Deposit metadata: zenodo.json and CITATION.cff exist and match study.json (tools/zenodo_meta.py; the Zenodo standard).
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
-import hashlib, json, os, re, subprocess, sys, tempfile, filecmp
+import hashlib, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rebuild_check import rebuild
+import zenodo_meta
 
 REQ_FILES = ['index.html', 'study.json', 'data/README.md', 'code/rebuild.py', 'protocol/protocol.md',
              'protocol/protocol.md.ots', 'reviews/responses.md', 'LICENSE.md']
@@ -43,20 +48,8 @@ def main(d):
     if os.path.exists(pp):
         want = (meta.get('protocol') or {}).get('sha256')
         out('PASS' if want == sha(pp) else 'FAIL', 'protocol hash ' + ('matches' if want == sha(pp) else f'mismatch (file {sha(pp)[:12]}…, index {str(want)[:12]}…)'))
-    if os.path.exists(os.path.join(d, 'code', 'rebuild.py')) and os.path.isdir(os.path.join(d, 'outputs')):
-        with tempfile.TemporaryDirectory() as tmp:
-            env = {k: v for k, v in os.environ.items() if k in ('PATH', 'LANG', 'LC_ALL', 'PYTHONHASHSEED')}
-            env['PYTHONHASHSEED'] = '0'
-            r = subprocess.run([sys.executable, '-I', os.path.join(d, 'code', 'rebuild.py'), tmp], cwd=d, env=env,
-                               capture_output=True, text=True, timeout=1800)
-            if r.returncode:
-                out('FAIL', 'reproducibility: rebuild.py failed: ' + r.stderr.strip()[-300:])
-            else:
-                cmp = filecmp.dircmp(os.path.join(d, 'outputs'), tmp)
-                diffs = cmp.left_only + cmp.right_only + cmp.diff_files
-                out('FAIL' if diffs else 'PASS', 'reproducibility' + (': differs ' + ', '.join(diffs) if diffs else ': outputs rebuilt identically'))
-    else:
-        out('FAIL', 'reproducibility: code/rebuild.py or outputs/ missing')
+    ok, msg = rebuild(d)  # same comparison CI runs on every pull request (tools/rebuild_check.py)
+    out('PASS' if ok else 'FAIL', 'reproducibility: ' + msg)
     dd = os.path.join(d, 'data')
     if os.path.isdir(dd):
         readme = open(os.path.join(dd, 'README.md')).read() if os.path.exists(os.path.join(dd, 'README.md')) else ''
@@ -82,6 +75,13 @@ def main(d):
         t = open(lp).read().lower()
         ok = all(w in t for w in ('text', 'code', 'data', 'cc by 4.0', 'mit', 'cc0'))
         out('PASS' if ok else 'FAIL', 'licence' + ('' if ok else ': must name text (CC BY 4.0), code (MIT) and data (CC0); see LICENSING.md'))
+    led = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'protocol-ledger', 'ledger.csv')
+    listed = {l.split(',')[0] for l in open(led).read().splitlines()[1:]} if os.path.exists(led) else set()
+    pr = meta.get('protocol') or {}
+    on = [h for h in (pr.get('sha256'), pr.get('manifest_sha256')) if h and h in listed]
+    out('PASS' if on else 'WARN', 'protocol ledger' + (': listed' if on else ': protocol hash not on protocol-ledger/ledger.csv (verified proof not yet added)'))
+    zb = zenodo_meta.check(d)
+    out('FAIL' if zb else 'PASS', 'deposit metadata' + (': ' + '; '.join(zb) if zb else ': zenodo.json and CITATION.cff match study.json'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
