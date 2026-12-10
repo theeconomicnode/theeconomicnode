@@ -1,0 +1,82 @@
+name: "Distribution: follows"
+# Follows a few accounts an hour that cite, discuss or work on what we publish (Bluesky and Nostr; X does not allow it on
+# our API plan). Rules: distribution/PLAYBOOK.md section 12d and tools/distribute/follows.py; settings:
+# distribution/follows.toml. The log of who was followed and why, and the veto list, are in the private research
+# repository (follows/), because they name accounts; this run's public log shows counts only.
+# Scheduled runs are started by the founder's PC (research repo pc/gh_dispatch.py), which passes dry_run=false.
+on:
+  schedule:
+    - cron: '41 0-2,11-23 * * *'     # hourly, about 6 AM to 10 PM New York; keep in step with run_hours_utc
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: find candidates and show counts, follow nobody'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: follows
+  cancel-in-progress: false
+jobs:
+  follow:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: distribution
+    env:
+      HAS_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - name: Load the private follow log
+        if: env.HAS_KEY == 'true'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: tools/distribute/research_checkout.sh private
+      - name: Follow
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
+          FOLLOWS_ENABLED: ${{ vars.FOLLOWS_ENABLED }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
+          NOSTR_RELAYS: ${{ vars.NOSTR_RELAYS }}
+          NOSTR_SEARCH_RELAYS: ${{ vars.NOSTR_SEARCH_RELAYS }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "RESEARCH_DEPLOY_KEY is not set (distribution/SETUP.md section 16): dry run only, nothing is followed."
+            python3 tools/distribute/follows.py --store "$RUNNER_TEMP/follows" --dry-run
+          elif [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/follows.py --store private/follows --dry-run
+          else
+            python3 tools/distribute/follows.py --store private/follows
+          fi
+      - name: Bridge to the fediverse (Bridgy Fed; follows @ap.brid.gy once, no-op after)
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: if [ "$DRY_RUN" = "true" ]; then python3 tools/distribute/bridgy.py; else python3 tools/distribute/bridgy.py --apply; fi
+      - name: Save the log
+        if: always() && env.HAS_KEY == 'true'
+        run: |
+          [ -d private/.git ] || exit 0
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add follows
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Follows log: run ${{ github.run_id }}"
+            for i in 1 2 3 4; do
+              git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi

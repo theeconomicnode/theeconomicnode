@@ -42,6 +42,8 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'media'))
 import make_media as MEDIA  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import corpus as CORPUS  # noqa: E402
+import repec as REPEC  # noqa: E402
+import reuse as REUSE  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -323,6 +325,29 @@ def rfc822(iso):
     d = dt.datetime.combine(dt.date.fromisoformat(iso), dt.time(14, 0), tzinfo=dt.timezone.utc)
     return d.strftime('%a, %d %b %Y %H:%M:%S +0000')
 
+# Not the finding sentence: heard alone it drops the study's scope (the outside review held Shorts built on it, Dec 10).
+SOUNDBITE_CHAPTERS = ('The surprising part',)
+SOUNDBITE_MIN, SOUNDBITE_MAX = 10.0, 60.0
+
+def soundbites(ep):
+    """Podcasting 2.0 soundbites: a ready-to-share clip per episode, which apps such as Fountain offer listeners to
+    share. It is one chapter (a study's surprising part; for a methods note, the first chapter after the introduction), cut at the last caption break within 60 seconds.
+    Returns [(start, duration, title)]."""
+    chs = [(float(t), c) for t, c in ep.get('chapters', [])]
+    vtt = os.path.join(MEDIA.MEDIA, ep['id'], 'captions.vtt')
+    if len(chs) < 2 or not os.path.isfile(vtt): return []
+    secs = lambda x: sum(float(p) * 60 ** i for i, p in enumerate(reversed(x.replace(',', '.').split(':'))))
+    ends = [secs(m) for m in re.findall(r'--> (\d[\d:.,]+)', open(vtt, encoding='utf-8').read())]
+    want = [i for t in SOUNDBITE_CHAPTERS for i, (_, c) in enumerate(chs) if c == t] or [1]
+    out = []
+    for i in want[:2]:
+        start, title = chs[i]
+        stop = min(chs[i + 1][0] if i + 1 < len(chs) else start + SOUNDBITE_MAX, start + SOUNDBITE_MAX)
+        fit = [x for x in ends if start < x <= stop + 0.05]
+        if fit and fit[-1] - start >= SOUNDBITE_MIN:
+            out.append((start, fit[-1] - start, title))
+    return out
+
 def podcast_feed():
     """RSS 2.0 with the iTunes and Podcasting 2.0 tags that Apple Podcasts and Spotify read. The AI voice is disclosed
     in the show description, in every episode's description and in the audio itself (Apple Podcasts rule 1.11)."""
@@ -348,7 +373,9 @@ def podcast_feed():
             f'<itunes:explicit>false</itunes:explicit><itunes:author>{e(S["name"])}</itunes:author>'
             f'<podcast:transcript url="{b}/podcast/{ep["id"]}/transcript.txt" type="text/plain" language="en"/>'
             f'<podcast:transcript url="{b}/podcast/{ep["id"]}/captions.vtt" type="text/vtt" language="en" rel="captions"/>'
-            f'<podcast:chapters url="{b}/podcast/{ep["id"]}/chapters.json" type="application/json+chapters"/></item>\n')
+            f'<podcast:chapters url="{b}/podcast/{ep["id"]}/chapters.json" type="application/json+chapters"/>'
+            + ''.join(f'<podcast:soundbite startTime="{st:.2f}" duration="{du:.2f}">{e(t)}</podcast:soundbite>' for st, du, t in soundbites(ep))
+            + '</item>\n')
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" '
             f'xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n<channel>'
@@ -460,8 +487,12 @@ def register_item(s):
              f'width="320" height="180" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
     caption = kc.get('caption') or s.get('summary') or ''
     meta = ' · '.join(x for x in (e(s['territory']), e(s.get('finding_type') or ''), f'v{e(str(s["version"]))}, {long_date(s["date"])}') if x)
+    sj = study_json(s['slug']); th = sj.get('themes') or {}
+    theme = ' · '.join(x for x in [th.get('question', '')] + list(th.get('mechanism') or []) if x)
+    rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj))
+    extra = (f'<br><small class="muted">Theme: {e(theme)}</small>' if theme else '') + (f'<br><small class="muted">Related: {rels}</small>' if rels else '')
     return (f'<li>{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
-            f'<br><small>{e(caption)}</small></div></li>')
+            f'<br><small>{e(caption)}</small>{extra}</div></li>')
 
 def data_through_box(dest):
     """A study's dated data line, from data/latest/status.json (written by tools/freshness/check.py --apply in a reviewed
@@ -475,6 +506,113 @@ def data_through_box(dest):
             'figures extend the same frozen code and cannot change it.</p><p>Every week we rerun that code on newer blocks. If a '
             'headline number moves beyond the tolerance the protocol set, the study is reassessed, and any change is published '
             'as a reviewed new version, listed under corrections.</p></aside>')
+
+def md_html(text):
+    """A small Markdown renderer for a study's own text files (reviews, protocol, data notes): headings, paragraphs,
+    lists, tables, fenced code, bold, italics, inline code and links. Enough for our files; no raw HTML passes through."""
+    e = html.escape
+    def inline(t):
+        t = e(t)
+        t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+        t = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
+        t = re.sub(r'(?<![*\w])\*([^*\n]+)\*(?![*\w])', r'<i>\1</i>', t)
+        t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2">\1</a>', t)
+        return t
+    out, lines, i, prev = [], text.split('\n'), 0, 1
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith('```'):
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith('```'): j += 1
+            out.append('<pre><code>' + e('\n'.join(lines[i + 1:j])) + '</code></pre>'); i = j + 1; continue
+        if m := re.match(r'(#{1,6})\s+(.*)', ln):
+            lv = min(len(m.group(1)) + 1, 6, prev + 1); prev = lv; out.append(f'<h{lv}>{inline(m.group(2))}</h{lv}>'); i += 1; continue
+        if ln.lstrip().startswith('|'):
+            rows = []
+            while i < len(lines) and lines[i].lstrip().startswith('|'):
+                cells = [c.strip() for c in lines[i].strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-{2,}:?', c) for c in cells if c): rows.append(cells)
+                i += 1
+            if rows:
+                out.append('<div class="tblwrap"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in rows[0]) + '</tr></thead><tbody>'
+                           + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows[1:]) + '</tbody></table></div>')
+            continue
+        if re.match(r'\s*(?:[-*]|\d+\.)\s+', ln):
+            tag = 'ol' if re.match(r'\s*\d+\.', ln) else 'ul'; items = []
+            while i < len(lines) and (re.match(r'\s*(?:[-*]|\d+\.)\s+', lines[i]) or (lines[i].startswith('  ') and lines[i].strip() and items)):
+                if re.match(r'\s*(?:[-*]|\d+\.)\s+', lines[i]): items.append(re.sub(r'\s*(?:[-*]|\d+\.)\s+', '', lines[i], count=1))
+                else: items[-1] += ' ' + lines[i].strip()
+                i += 1
+            out.append(f'<{tag}>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + f'</{tag}>'); continue
+        if not ln.strip() or re.fullmatch(r'\s*-{3,}\s*', ln):
+            i += 1; continue
+        para = []
+        while i < len(lines) and lines[i].strip() and not re.match(r'(#{1,6}\s|```|\s*\||\s*(?:[-*]|\d+\.)\s+)', lines[i]):
+            para.append(lines[i].strip()); i += 1
+        out.append('<p>' + inline(' '.join(para)) + '</p>')
+    return '\n'.join(out)
+
+MATERIAL_GROUPS = [('data', 'Data', 'Aggregate data (CC0 1.0). Column notes are in the data README.'),
+                   ('code', 'Code', 'The frozen test scripts and the rebuild script (MIT).'),
+                   ('outputs', 'Outputs', 'Every published table and chart, exactly as the rebuild script writes them.'),
+                   ('protocol', 'Protocol', 'The confirmation protocol and its amendment, each with its OpenTimestamps proof.'),
+                   ('reviews', 'Reviews', 'Every review, unedited, and our response to every finding.'),
+                   ('', 'Citation and licence', 'Citation files, deposit metadata and the licence.')]
+
+def materials_pages(entry):
+    """Research materials hosted on the site itself, so no link on a study page needs a GitHub account or a sign-in:
+    /research/<slug>/materials/ lists every file in the package, and each Markdown file (reviews, protocol, data notes)
+    also gets a readable page beside it. Returns (meta, body) pairs for build()."""
+    slug = entry['slug']; src = os.path.join(ROOT, 'studies', slug); base = f'/research/{slug}/'
+    files = sorted(os.path.relpath(os.path.join(d, f), src).replace(os.sep, '/') for d, _, fs in os.walk(src) for f in fs)
+    files = [f for f in files if f != 'index.html' and not f.startswith(('data/latest/', 'cards/'))]
+    pages, groups = [], []
+    for key, title, note in MATERIAL_GROUPS:
+        sel = [f for f in files if (f.startswith(key + '/') if key else '/' not in f)]
+        if not sel: continue
+        lis = []
+        for f in sel:
+            size = os.path.getsize(os.path.join(src, f))
+            human = f'{size / 1e6:.1f} MB' if size >= 1e6 else f'{max(1, round(size / 1e3))} KB'
+            extra = ''
+            if f.endswith('.md'):
+                rp = base + f[:-3] + '/'
+                pages.append(({'title': f'{os.path.basename(f)[:-3].replace("-", " ").capitalize()}: {entry["title"]}',
+                               'description': f'{title} file {f} from the published study "{entry["title"]}", The Economic Node.'[:158],
+                               'path': rp, 'nav': 'research'},
+                              f'<p class="kicker"><a href="{base}materials/">Research materials</a> · <a href="{base}">{html.escape(entry["title"])}</a></p>'
+                              f'<h1>{html.escape(os.path.basename(f)[:-3].replace("-", " ").capitalize())}</h1>'
+                              f'<p class="muted"><a href="{base}{f}">Plain text</a></p>' + md_html(open(os.path.join(src, f), encoding='utf-8').read())))
+                extra = f' <a href="{rp}">Read</a> ·'
+            lis.append(f'<li><code>{html.escape(f)}</code> ·{extra} <a href="{base}{f}" download>Download</a> <span class="muted">({human})</span></li>')
+        groups.append(f'<h2 id="{key or "citation"}">{title}</h2><p>{note}</p><ul>' + ''.join(lis) + '</ul>')
+    body = (f'<h1>Research materials</h1><p class="lede">Everything behind <a href="{base}">{html.escape(entry["title"])}</a>: data, code, '
+            f'outputs, protocol and reviews, hosted here so they open without any account.</p>' + ''.join(groups))
+    pages.insert(0, ({'title': f'Research materials: {entry["title"]}', 'nav': 'research', 'path': base + 'materials/',
+                      'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
+    return pages
+
+def relations(sj, published_only=True):
+    """A study's typed links to other studies (study.json "related": [{study: id or slug, relation, note}];
+    site.json research_relations). Older plain-id entries carry no relation and are left out. Only published
+    targets by default, so a page never links a study that is not out yet."""
+    labels = S.get('research_relations') or {}
+    out = []
+    for r in sj.get('related') or []:
+        if not isinstance(r, dict) or r.get('relation') not in labels or r.get('relation') == '_note': continue
+        t = next((x for x in REG['studies'] if str(r.get('study')) in (str(x.get('id')), x.get('slug'))), None)
+        if t and (t.get('published') or not published_only):
+            out.append((t, r['relation'], labels[r['relation']], r.get('note', '')))
+    return out
+
+def related_block(slug):
+    """'Related research', the last part of layer 1: each genuine relationship explained in one plain line. Nothing
+    is shown when nothing genuinely relates: no keyword matches, no filler."""
+    e = html.escape
+    items = relations(study_json(slug))
+    if not items: return ''
+    lis = ''.join(f'<li><b>{e(lab)}:</b> <a href="/research/{t["slug"]}/">{e(t["title"])}</a>. {e(note)}</li>' for t, _, lab, note in items)
+    return f'<nav class="related" aria-label="Related research"><h2>Related research</h2><ul>{lis}</ul></nav>'
 
 def where_next(paths, slug):
     """The 'Where to go next' block (site.json where_next): only links to pages this build produces."""
@@ -491,7 +629,7 @@ def add_where_next(dest, paths, slug):
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
     if '<!-- where-next -->' in doc:
-        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', where_next(paths, slug), 1))
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + where_next(paths, slug), 1))
 
 def add_data_through(dest):
     box = data_through_box(dest)
@@ -505,7 +643,8 @@ def add_data_through(dest):
 
 def add_press(entry, dest):
     """The study's reuse package, /research/<slug>/press.md (tools/corpus.py press())."""
-    open(os.path.join(dest, 'press.md'), 'w', encoding='utf-8').write(CORPUS.press(ROOT, S, REG, entry))
+    card = REUSE.finding_card(ROOT, S, entry, dest)  # embed/finding-v<version>.svg, static and versioned
+    open(os.path.join(dest, 'press.md'), 'w', encoding='utf-8').write(CORPUS.press(ROOT, S, REG, entry, card))
 
 def add_embeds(entry, dest):
     """Distribution features sit next to what they belong to (founder rule, December 10, 2026):
@@ -536,9 +675,12 @@ def use_bar(entry, has_embeds):
     e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
+    tc = REUSE.text_citations(S, entry, study_json(entry['slug']))
     parts = [f'<details class="cite-here"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
-             f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button></details>']
-    if data: parts.append(f'<a href="{e(data[0])}" download>Download the data (CSV, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
+             + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre>{e(v)}</pre>' for k, v in tc.items())
+             + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
+             f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>']
+    if data: parts.append(f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data (CSV + README, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
     parts.append(f'<a href="{url}press.md">Reuse package</a>')
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
@@ -612,7 +754,8 @@ def study_head(entry, sj, files, head_doc=''):
                'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
                'url': url + '#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
                'creator': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'datePublished': sj['date'], 'version': str(sj.get('version', '')),
-               'keywords': ['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')],
+               'keywords': [k for k in dict.fromkeys(['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')] + list(sj.get('keywords') or [])) if k],
+               'subjectOf': {'@id': url + '#article'},
                'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
     if sj.get('period'): dataset['temporalCoverage'] = sj['period']
     if sj.get('unit'): dataset['variableMeasured'] = sj['unit']
@@ -628,8 +771,8 @@ def study_head(entry, sj, files, head_doc=''):
         art['sameAs'] = f'https://doi.org/{doi}'
     if concept: ids.append({'@type': 'PropertyValue', 'propertyID': 'DOI (all versions)', 'value': concept})
     if ids: art['identifier'] = ids; dataset['identifier'] = ids[0]
-    rel = {str(r) for r in sj.get('related') or []}
-    art['citation'] = [f'{b}/research/{x["slug"]}/' for x in REG['studies'] if x.get('published') and str(x['id']) in rel] or None
+    art['citation'] = [f'{b}/research/{t["slug"]}/' for t, *_ in relations(sj)] or None
+    if (sj.get('themes') or {}).get('question'): art['keywords'] = ', '.join([sj['themes']['question']] + list(sj['themes'].get('mechanism') or []))
     art = {k: v for k, v in art.items() if v not in (None, '', [])}
     ld = {'@context': 'https://schema.org', '@graph': [org_ld(), art, dataset]}
     return (''.join(f'\n<meta name="{k}" content="{e(str(v))}">' for k, v in tags) + share_tags(head_doc, url, sj, kind)
@@ -718,6 +861,25 @@ def add_study_markup(entry, dest):
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
     open(page_f, 'w', encoding='utf-8').write(doc)
 
+def short_path(sj):
+    """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
+    return f'/s/{str(sj.get("id", "")).lstrip("0") or "0"}/'
+
+def short_links():
+    """Redirect pages /s/<id>/ -> the study page, so a screenshot of any of our charts leads back to its study."""
+    for s in REG['studies']:
+        sj_f = os.path.join(ROOT, 'studies', s['slug'], 'study.json')
+        if not (s.get('published') and os.path.isfile(sj_f)): continue
+        sj = json.load(open(sj_f, encoding='utf-8'))
+        if not sj.get('id'): continue
+        to = f'{S["base_url"]}/research/{s["slug"]}/'; e = html.escape(to)
+        dest = os.path.join(DIST, short_path(sj).strip('/'), 'index.html')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        open(dest, 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(sj.get("title", "Study"))}</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
+            f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
+
 def build():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
@@ -742,6 +904,9 @@ def build():
         pages.append(({'title': 'Podcast', 'description': 'Our published Bitcoin research read aloud: each study and note narrated, with transcripts, by a disclosed AI voice.',
                        'path': '/podcast/'}, podcast_body()))
     for s in REG['studies']:
+        if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
+            pages += materials_pages(s)
+    for s in REG['studies']:
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
@@ -750,6 +915,7 @@ def build():
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
+            REUSE.citation_files(ROOT, S, s, os.path.join(DIST, 'research', s['slug']))  # cite.bib, cite.ris
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
@@ -759,10 +925,29 @@ def build():
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
+    short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
+    for s in REG['studies']:  # facts files (tools/reuse.py), for assistants, journalists and fact-checkers
+        if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
+            os.makedirs(os.path.join(DIST, 'data', s['slug']), exist_ok=True)
+            json.dump(REUSE.facts(ROOT, S, s, CORPUS.study_record(ROOT, S, REG, s)), open(os.path.join(DIST, 'data', s['slug'], 'facts.json'), 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1)
+    os.makedirs(os.path.join(DIST, 'badge'), exist_ok=True)
+    open(os.path.join(DIST, REUSE.BADGE_PATH.lstrip('/')), 'w').write(REUSE.badge_svg())
+    for s in REG['studies']:  # one static badge per dataset version
+        if s.get('published'):
+            v = str(study_json(s['slug']).get('version') or s.get('version') or '1.0')
+            open(os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/')), 'w').write(REUSE.version_badge_svg(v))
+    atom, js = REUSE.data_feed(ROOT, S, REG)  # dataset change feed: releases, revisions, methodology changes, corrections
+    open(os.path.join(DIST, 'data', 'feed.xml'), 'w', encoding='utf-8').write(atom)
+    json.dump(js, open(os.path.join(DIST, 'data', 'feed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem), open(os.path.join(DIST, 'data', 'charts.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
+    # RePEc archive (tools/repec.py): built once site.json repec.archive_code holds the code RePEc assigned.
+    REPEC.build(DIST, S, REG)
     json.dump(CORPUS.json_feed(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'feed.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     if EPISODES:
@@ -812,7 +997,11 @@ def build():
              f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
-    llms += ['', '## Data API', f'Static, versioned JSON and CSV endpoints for every published dataset, CC0, no key: {S["base_url"]}/data/index.json']
+    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json',
+             f'Reusable charts (CC BY 4.0) with image, SVG embed, HTML snippet, data and credit: {S["base_url"]}/data/charts.json',
+             'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).',
+             f'Dataset change feed (releases, revisions, methodology changes, corrections): {S["base_url"]}/data/feed.xml and {S["base_url"]}/data/feed.json',
+             f'Facts files: {S["base_url"]}/data/<study>/facts.json states each finding with its population, period, measure, outcome and "does not show" line, word for word from the study. Use it to cite a finding correctly.']
     llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
@@ -832,7 +1021,10 @@ def seo_check(files):
     indexable = set()
     for f in files:
         if not f.endswith('.html'): continue
-        rel = os.path.relpath(f, DIST); doc = open(f, encoding='utf-8').read()
+        rel = os.path.relpath(f, DIST)
+        if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
+        if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
+        doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
         title = re.search(r'<title>(.*?)</title>', head, re.S)
@@ -859,7 +1051,7 @@ def seo_check(files):
             except ValueError as e:
                 bad.append(f'{rel}: invalid JSON-LD ({e})')
         if 'Organization' not in types: bad.append(f'{rel}: JSON-LD has no Organization')
-        if rel.startswith('research/') and rel.count('/') > 1 and not {'ScholarlyArticle', 'Dataset'} <= set(types):
+        if rel.startswith('research/') and rel.count('/') == 2 and not {'ScholarlyArticle', 'Dataset'} <= set(types):
             bad.append(f'{rel}: study page lacks ScholarlyArticle and Dataset markup')
         if '/methods/notes/' in '/' + rel and 'TechArticle' not in types: bad.append(f'{rel}: methods note lacks TechArticle markup')
         if noindex: continue
@@ -884,8 +1076,39 @@ def embed_check():
             if not m: bad.append(f'research/{st["slug"]}: no <figure id="{c["figure"]}"> on the page for chart {c["file"]}')
             elif 'class="embed-here"' not in m.group(1): bad.append(f'research/{st["slug"]}: chart {c["file"]} has no "Embed this chart" link under it')
         if 'class="use-bar"' not in doc: bad.append(f'research/{st["slug"]}: no "Use this study" bar')
+        if re.search(r'github\.com/theeconomicnode/research\b', doc):
+            bad.append(f'research/{st["slug"]}: a link into the private research repository (needs a sign-in)')
         if 'class="embeds"' in doc or '<!-- embed -->' in doc:
             bad.append(f'research/{st["slug"]}: a central "Embed this chart" section; each chart carries its own control instead')
+    return bad
+
+DATASET_REQUIRED = ('name', 'description', 'url', 'license', 'creator', 'datePublished', 'keywords', 'distribution',
+                    'temporalCoverage', 'variableMeasured')
+
+def dataset_check():
+    """Every published study's Dataset markup carries what Google Dataset Search and other dataset catalogues read:
+    the fields in DATASET_REQUIRED, a description of 50 to 5,000 characters, a DOI identifier once the study has one,
+    and a download for every CSV in its data/ folder that resolves in the built site."""
+    bad = []
+    for st in REG['studies']:
+        f = os.path.join(DIST, 'research', st['slug'], 'index.html')
+        if not st.get('published') or not os.path.isfile(f): continue
+        doc = open(f, encoding='utf-8').read(); where = f'research/{st["slug"]}'
+        ds = [n for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)
+              for n in (json.loads(blob).get('@graph') or [json.loads(blob)]) if n.get('@type') == 'Dataset']
+        if not ds: bad.append(f'{where}: no Dataset markup'); continue
+        d = ds[0]
+        bad += [f'{where}: Dataset markup lacks {k}' for k in DATASET_REQUIRED if not d.get(k)]
+        if not 50 <= len(d.get('description') or '') <= 5000: bad.append(f'{where}: Dataset description not 50-5,000 characters')
+        if (study_json(st['slug']).get('doi') or st.get('doi')) and not d.get('identifier'): bad.append(f'{where}: Dataset markup lacks its DOI')
+        csvs = {x for x in os.listdir(os.path.join(DIST, 'research', st['slug'], 'data')) if x.endswith('.csv')} \
+            if os.path.isdir(os.path.join(DIST, 'research', st['slug'], 'data')) else set()
+        listed = {x.get('name') for x in d.get('distribution') or []}
+        bad += [f'{where}: data/{x} has no download in the Dataset markup' for x in sorted(csvs - listed)]
+        for x in d.get('distribution') or []:
+            u = x.get('contentUrl', '')
+            if not u.startswith(S['base_url'] + '/') or not os.path.isfile(os.path.join(DIST, u[len(S['base_url']) + 1:])):
+                bad.append(f'{where}: Dataset download {u} does not resolve in the built site')
     return bad
 
 def check():
@@ -897,7 +1120,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'data/index.json', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'data/index.json', 'data/charts.json', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
@@ -908,6 +1131,7 @@ def check():
     bad += seo_check(files)
     bad += podcast_check()
     bad += embed_check()
+    bad += dataset_check()
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

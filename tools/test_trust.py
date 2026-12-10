@@ -174,14 +174,19 @@ class Zenodo(unittest.TestCase):
         self.assertIn(('cites', 'https://doi.org/10.1000/xyz'), rel)
         self.assertIn(('cites', 'arXiv:2605.21316'), rel)
         self.assertIn(('isDerivedFrom', 'https://example.org/ohlc'), rel)
-        self.assertIn(('isSupplementTo', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
+        self.assertIn(('isCompiledBy', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
+        self.assertIn(('isSupplementedBy', 'https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/datapackage.json'), rel)
         self.assertEqual(len(m['references']), 3)
         self.assertIn('not peer review', m['notes'])
 
     def test_minimal_study_has_no_empty_identifiers(self):
         sj = {k: v for k, v in STUDY.items() if k not in ('concept_doi', 'doi', 'references', 'sources', 'provenance')}
         m = json.loads(zenodo_meta.zenodo(sj))
-        self.assertEqual([r['relation'] for r in m['related_identifiers']], ['isVariantFormOf'])
+        rels = [r['relation'] for r in m['related_identifiers']]
+        # the page, the code folder (no commit recorded) and the dataset links (this study has data); nothing empty
+        self.assertEqual(rels[:2], ['isVariantFormOf', 'isCompiledBy'])
+        self.assertEqual(set(rels[2:]), {'isSupplementedBy'})
+        self.assertTrue(all(r['identifier'] for r in m['related_identifiers']))
         self.assertNotIn('references', m)
         self.assertNotIn('doi', m)
 
@@ -223,6 +228,66 @@ class Layer1Wording(unittest.TestCase):
         for text in ('Confirmed under the frozen protocol, then reviewed.', 'An AI red team answered.', 'both pre-registered checks',
                      'the confirmatory scan re-read'):
             self.assertTrue(self.f(f'<main><p>{text}</p></main>'), text)
+
+
+class MentionLinks(unittest.TestCase):
+    """release_check 16: named sources are linked wherever mentioned."""
+    META = {'mentions': [{'name': 'B', 'text': ['Vijay Boyapati', 'Boyapati'], 'url': 'https://example.org/b'}],
+            'references': [{'citation': 'B (2018)', 'url': 'https://example.org/b'}]}
+
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.mention_errors
+
+    def test_linked_everywhere_passes(self):
+        page = '<main><p>An essay by <a href="https://example.org/b">Vijay Boyapati</a> argues.</p><li>See <a href="https://example.org/b">Boyapati</a>.</li></main>'
+        self.assertEqual(self.f(self.META, page), [])
+
+    def test_unlinked_mention_fails(self):
+        page = '<main><p>An essay by <a href="https://example.org/b">Vijay Boyapati</a>.</p><p>Boyapati again, unlinked.</p></main>'
+        self.assertTrue(self.f(self.META, page))
+
+    def test_missing_list_or_reference_url_fails(self):
+        self.assertTrue(self.f({}, '<main></main>'))
+        self.assertTrue(self.f({**self.META, 'references': [{'citation': 'X'}]}, '<main></main>'))
+
+
+class OpenLinks(unittest.TestCase):
+    """release_check 17: no links that need a sign-in."""
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.link_errors
+
+    def test_site_links_pass(self):
+        self.assertEqual(self.f('<a href="/research/s/materials/#reviews">r</a> <a href="https://github.com/o/r/releases/download/x/a.mp3">a</a>'), [])
+
+    def test_private_and_browse_links_fail(self):
+        self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/research/blob/main/x.md">x</a>'))
+        self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/s/reviews">x</a>'))
+
+class Relations(unittest.TestCase):
+    """release_check 18: themes and typed relations."""
+    SITE = {'research_relations': {'_note': 'x', 'builds_on': 'Builds on', 'provides_context': 'Provides context'},
+            'research_themes': {'questions': ['How Bitcoin functions as money']}}
+    REG = {'studies': [{'id': '1', 'slug': 'a'}, {'id': '8', 'slug': 'b'}]}
+    TH = {'question': 'How Bitcoin functions as money', 'mechanism': ['unit of account'], 'measurement': ['round amounts']}
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = lambda m: release_check.relation_errors(m, self.SITE, self.REG)
+
+    def test_explicit_none_and_typed_pass(self):
+        self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': []}), [])
+        self.assertTrue(all(e.startswith('WARN') for e in self.f({'id': '1', 'themes': self.TH, 'related': [{'study': '99', 'relation': 'builds_on', 'note': 'Not published yet but planned.'}]})))
+        self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': 'b', 'relation': 'builds_on', 'note': 'Reuses the same size classes on fees.'}]}), [])
+
+    def test_missing_bare_or_bad_fail(self):
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': ['8']}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': '8', 'relation': 'similar', 'note': 'Reuses the same size classes on fees.'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': dict(self.TH, question='Other'), 'related': []}))
 
 if __name__ == '__main__':
     unittest.main()

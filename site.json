@@ -28,9 +28,18 @@
     "spotify_url": "https://open.spotify.com/show/6VHo6obzy6rpqBxpF6nIeL",
     "youtube_playlist_url": null
   },
+  "repec": {
+    "archive_code": null,
+    "note": "Three-letter code RePEc assigns on registration (RUNBOOK.md, RePEc). Until set, no RePEc files are built."
+  },
   "where_next": {
-    "_note": "The 'Where to go next' block on every study page, after layer 1 (standard reading structure, founder decision December 10, 2026). build.py replaces <!-- where-next --> with the entries whose href the build produces; an entry with 'until' is shown only while that page doesn't exist yet, so the guide and reading paths replace the stand-ins automatically when they launch.",
+    "_note": "The 'Where to go next' block on every study page, after layer 1 (standard reading structure, founder decision December 10, 2026). build.py replaces <!-- where-next --> with the entries whose href the build produces; an entry with 'until' is shown only while that page doesn't exist yet, so the guide and reading paths replace the stand-ins automatically when they launch. Order (founder, December 10, 2026): \"Explore the research\" first.",
     "entries": [
+      {
+        "lead": "Explore the research.",
+        "text": "Browse other studies and findings in the research register.",
+        "href": "/research/"
+      },
       {
         "lead": "New to Bitcoin economics?",
         "text": "Start with our guide to what Bitcoin's blockchain can, and cannot, tell us.",
@@ -52,12 +61,23 @@
         "text": "Our methods: how each finding is tested, rerun and reviewed.",
         "href": "/methods/",
         "until": "/start/"
-      },
-      {
-        "lead": "Explore the research.",
-        "text": "Browse other studies and findings in the research register.",
-        "href": "/research/"
       }
+    ]
+  },
+  "research_relations": {
+    "_note": "Typed links between studies (study.json \"related\"; release check 18). Label as shown on the page.",
+    "builds_on": "Builds on",
+    "tests": "Tests",
+    "contrasts_with": "Contrasts with",
+    "provides_context": "Provides context",
+    "part_of_theme": "Part of the same theme"
+  },
+  "research_themes": {
+    "_note": "Allowed values for study.json themes.question: the reader questions the research is organised by. They seed the reading paths at 8 studies. Add a theme here before a study uses it.",
+    "questions": [
+      "How Bitcoin functions as money",
+      "The economics of Bitcoin transactions",
+      "Understanding what the blockchain reveals"
     ]
   }
 }

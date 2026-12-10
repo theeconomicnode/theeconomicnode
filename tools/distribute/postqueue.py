@@ -15,8 +15,10 @@ MAX_VIDEO_BYTES = 95_000_000      # Bluesky accepts 100 MB; keep a margin
 VIDEO_PLATFORMS = ('bluesky', 'x', 'youtube')   # where [video] is sent; email and Nostr never carry it
 MAX_IMAGE_BYTES = 950_000          # Bluesky's documented limit is 1,000,000 bytes; keep a margin
 MAX_IMAGES = 4
+ANNOUNCEMENT_RULE_FROM = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)   # earlier announcements were already sent
+MAX_ANNOUNCEMENT_PARTS = 3          # founder standard, Dec 10, 2026: a publication's announcement is at most three posts
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
-LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle'}
+LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle', 'reshare_of'}
 # Weekly cap (founder decision, December 10, 2026): at most four publication days a week, one per day, series included.
 # A post labelled slot = "launch" (a publication's first post), "follow-up" (a later angle on a published study) or
 # "update" (an older study brought back because something real changed) takes that day. Follow-ups and updates use only
@@ -26,7 +28,7 @@ MAX_SLOT_DAYS_PER_WEEK = 4
 SOCIAL = ('bluesky', 'mastodon', 'nostr', 'x')
 # The five editorial formats (PLAYBOOK.md section 7a): the fixed angles a study's posts are drawn from.
 ANGLES = ('finding', 'discovery', 'surprise', 'method', 'limits', 'next-question', 'update', 'secondary', 'change',
-          'implication', 'cross-study')
+          'implication', 'cross-study', 'myth')
 MAX_PARTS = 8                      # the playbook asks for 6 or fewer; more is an error
 URL_RE = re.compile(r'https?://[^\s<>"\')\]]+[^\s<>"\')\].,;:!?]')
 
@@ -272,10 +274,13 @@ def check_post(post, published=None):
             imgs = part.get('images', [])
             if len(imgs) > MAX_IMAGES:
                 E.append(f'{where}: {len(imgs)} images; at most {MAX_IMAGES}')
-            if imgs and platform == 'x':
-                W.append(f'{where}: X posts are sent as text only for now; its images will be left off')
             for img in imgs:
                 _check_image(post, img, platform, where, E)
+    if post.labels.get('slot') == 'launch' and isinstance(post.scheduled, dt.datetime) and post.scheduled >= ANNOUNCEMENT_RULE_FROM:
+        for platform in post.platforms or []:
+            if platform in SOCIAL and len(post.parts(platform)) > MAX_ANNOUNCEMENT_PARTS:
+                E.append(f'{platform}: the announcement has {len(post.parts(platform))} posts; at most {MAX_ANNOUNCEMENT_PARTS} '
+                         '(founder standard, December 10, 2026)')
     # Content rules: the same text is checked once per platform variant, but each problem is reported once.
     seen = set()
     texts = [(p, i, part.get('text', '')) for p in (post.platforms or []) for i, part in enumerate(post.parts(p), 1)]
@@ -501,8 +506,10 @@ def free_day(posts, after, occupied_extra=(), exclude=()):
 
 
 def check_review(post):
-    """The outside review (tools/distribute/review_posts.py): a critical or major finding on the post's current text
-    blocks it until the post is fixed or the finding is answered under "responses" in review.json."""
+    """The outside review (tools/distribute/review_posts.py). Founder decision, December 10, 2026: only a critical finding
+    on the post's current text blocks it, until the post is fixed or the finding is answered under "responses" in
+    review.json. Critical includes a missing qualification that changes a finding's scope or population. Major and minor
+    findings are warnings the founder sees in the pull request; posts are not rewritten until every warning disappears."""
     import hashlib
     f = os.path.join(post.dir, 'review.json')
     if post.kind not in ('study', 'note', 'correction', 'video') or not (post.source or '').startswith(SITE):
@@ -512,7 +519,8 @@ def check_review(post):
     rec = json.load(open(f, encoding='utf-8'))
     if rec.get('post_sha256') != hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
         return [], ['the outside review is of an earlier version of this post; the review workflow reviews it again']
-    open_ = [x for x in rec.get('findings', []) if x.get('severity') in ('critical', 'major') and x['id'] not in rec.get('responses', {})]
+    answered = rec.get('responses', {})
+    open_ = [x for x in rec.get('findings', []) if x.get('severity') == 'critical' and x['id'] not in answered]
     return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],
             [f'outside review {x["id"]} ({x["severity"]}): {x.get("problem", "")[:120]}' for x in rec.get('findings', [])
-             if x.get('severity') == 'minor' and x['id'] not in rec.get('responses', {})])
+             if x.get('severity') in ('major', 'minor') and x['id'] not in answered])

@@ -25,8 +25,13 @@ Integrity is enforced here and in check.py, not left to style:
 Bank file (TOML): slug, and one [[post]] per candidate:
   id (short, unique), type (one of TYPES), priority (essential|high|optional), status (initial|reserve),
   text (Bluesky/Nostr, ends with the link), x_text (optional; X without the link, X is text only),
+  reshare_of (optional): the bank post id, "announcement" or "discovery" this post gives a second life to (reshare.py
+  picks the post; the new text is written afresh, says something the first did not, and carries a chart; status reserve)
   graphic: chart = "<file in outputs/>" or card = {card.py chart spec}; or use = "announcement" / "discovery" when the
-  launch thread or the data-discovery post already carries the candidate (recorded, never queued twice), alt (for a card), [[post.claims]] claim/support.
+  launch thread or the data-discovery post already carries the candidate (recorded, never queued twice)
+
+Optional [announcement] (the standard for new studies): the launch thread, at most three posts, each [[announcement.part]]
+with text (Bluesky/Nostr; the last ends with the link), x_text (without the link) and chart or card; [[announcement.claims]]., alt (for a card), [[post.claims]] claim/support.
 """
 import argparse, datetime as dt, json, os, re, shutil, sys, tomllib
 
@@ -38,7 +43,9 @@ BANK = os.path.join(q.ROOT, 'distribution', 'bank')
 TYPES = {   # founder's content types -> post angle label
     'main-finding': 'finding', 'secondary-finding': 'secondary', 'historical-change': 'change',
     'unexpected': 'surprise', 'method': 'method', 'limitation': 'limits', 'implication': 'implication',
-    'cross-study': 'cross-study', 'open-question': 'next-question'}
+    'cross-study': 'cross-study', 'open-question': 'next-question',
+    'myth-vs-data': 'myth'}   # a common claim, stated as a claim, answered by one published chart (PLAYBOOK 7d)
+RESHARE_FROM = ('announcement', 'discovery')   # besides bank post ids, what reshare_of may name
 PRIORITIES = ('essential', 'high', 'optional')
 MIN_POSTS, MAX_POSTS, MIN_INITIAL, MAX_INITIAL = 6, 7, 3, 4
 GAP_DAYS = 2          # suggested spacing between a study's supporting posts
@@ -119,17 +126,35 @@ def check(b, page=None, ann=None):
         return [f'{b["_path"]}: slug {slug!r} is not a study in studies/']
     page = page if page is not None else page_text(slug)
     ann = ann if ann is not None else announcement(slug)
-    posts = b.get('post', [])
+    allposts = b.get('post', [])
+    posts = [p for p in allposts if not p.get('reshare_of')]   # reshares (reshare.py) sit outside the 6-7 standard
     if not MIN_POSTS <= len(posts) <= MAX_POSTS:
         E.append(f'{slug}: {len(posts)} candidates; the standard is {MIN_POSTS} or {MAX_POSTS}')
     initial = [p for p in posts if p.get('status') == 'initial' and p.get('use') != 'announcement']
     if not MIN_INITIAL <= len(initial) <= MAX_INITIAL:
         E.append(f'{slug}: {len(initial)} marked initial; the standard is {MIN_INITIAL} or {MAX_INITIAL}')
-    ids = [p.get('id') for p in posts]
+    ids = [p.get('id') for p in allposts]
+    seen_of = set()
+    for p in allposts:
+        if not (of := p.get('reshare_of')):
+            continue
+        w = f'{slug}/{p.get("id")}'
+        if of not in RESHARE_FROM and of not in [x.get('id') for x in posts]:
+            E.append(f'{w}: reshare_of must name a bank post or one of {", ".join(RESHARE_FROM)}')
+        if of in seen_of:
+            E.append(f'{w}: {of} already has a reshare; one per post')
+        seen_of.add(of)
+        if p.get('status') != 'reserve':
+            E.append(f'{w}: a reshare has status reserve (bank.py release queues it)')
+        if not (p.get('chart') or p.get('card')):
+            E.append(f'{w}: a reshare carries a chart or card')
+    for p in allposts:
+        if p.get('type') == 'myth-vs-data' and p.get('use') not in CARRIED and not (p.get('chart') or p.get('card')):
+            E.append(f'{slug}/{p.get("id")}: a myth-vs-data post answers the claim with a published chart or card')
     if len(set(ids)) != len(ids):
         E.append(f'{slug}: candidate ids must be unique')
     url = f'{q.SITE}/research/{slug}/'
-    for p in posts:
+    for p in allposts:
         w = f'{slug}/{p.get("id")}'
         if not re.fullmatch(r'[a-z0-9-]{2,30}', str(p.get('id', ''))):
             E.append(f'{w}: id must be 2-30 lowercase letters, digits or hyphens')
@@ -166,7 +191,22 @@ def check(b, page=None, ann=None):
                 E.append(f'{w}: card needs alt text')
         if ann and overlap(text, ann) > SIMILAR:
             E.append(f'{w}: repeats the announcement ({overlap(text, ann):.0%} word overlap); say something new')
-    texts = [(p['id'], p.get('text', '')) for p in posts if p.get('use') not in CARRIED and p.get('id')]
+    an = b.get('announcement')
+    if an:
+        parts = an.get('part', [])
+        if not 1 <= len(parts) <= q.MAX_ANNOUNCEMENT_PARTS:
+            E.append(f'{slug}: the announcement has {len(parts)} posts; at most {q.MAX_ANNOUNCEMENT_PARTS}')
+        if parts and not parts[-1].get('text', '').rstrip().endswith(url):
+            E.append(f'{slug}: the announcement\'s last post must end with the study link {url}')
+        if not an.get('claims'):
+            E.append(f'{slug}: the announcement needs [[announcement.claims]]')
+        for n, ap in enumerate(parts, 1):
+            for t, label in ((ap.get('text', ''), 'text'), (ap.get('x_text', ''), 'x_text')):
+                if (miss := missing_numbers(t, page)):
+                    E.append(f'{slug}/announcement {n}: {label} has figures not on the published page: {", ".join(miss)}')
+            if ap.get('card') and (miss := missing_numbers(card_values(ap['card']), page)):
+                E.append(f'{slug}/announcement {n}: card has figures not on the published page: {", ".join(miss)}')
+    texts = [(p['id'], p.get('text', '')) for p in allposts if p.get('use') not in CARRIED and p.get('id')]
     for i, (a, ta) in enumerate(texts):
         for c, tc in texts[i + 1:]:
             if overlap(ta, tc) > SIMILAR:
@@ -221,12 +261,15 @@ def write_post(b, p, when, slot, launch):
          f'platforms = {json.dumps(platforms)}', f'source = "{url}"', '', '[labels]', 'format = "single"',
          f'hook = "{"number" if numbers(p["text"]) else "question" if "?" in p["text"] else "finding"}"',
          f'angle = "{TYPES[p["type"]]}"', f'slot = "{slot}"', f'visual = "{"chart" if img else "none"}"', 'link_position = "last"']
+    if p.get('reshare_of'):
+        L.append(f'reshare_of = "{p["reshare_of"]}"')
     L += P.claim_lines([(None, c['claim'], c['support']) for c in p['claims']])
     L += ['', '[[parts]]', f'text = {P.toml_str(p["text"].strip())}']
     if img:
         L += img
     if p.get('x_text'):
-        L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}']
+        L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}'] + [
+            x.replace('[[parts.images]]', '[[variants.x.parts.images]]') for x in (img or [])]
     P.write(q.QUEUE, pid, L)
     return pid
 
@@ -270,12 +313,12 @@ def release(count=1, after=None, state=None, exclude=()):
         done = set(queued_ids(b['slug'])) | sent_ids(b['slug'], state)
         for p in b.get('post', []):
             if p.get('status') == 'reserve' and p.get('use') not in CARRIED and p['id'] not in done:
-                cands.append((launch_day(b['slug']), PRIORITIES.index(p['priority']), b, p))
-    cands.sort(key=lambda c: (c[0], c[1]))
+                cands.append((not p.get('reshare_of'), launch_day(b['slug']), PRIORITIES.index(p['priority']), b, p))
+    cands.sort(key=lambda c: c[:3])   # reshares first: an agent wrote them on purpose (reshare.py)
     posts, _ = q.load_all()
     nxt = after or (dt.date.today() + dt.timedelta(days=1))
     promised, out = set(), []
-    for launch, _, b, p in cands[:count]:
+    for _, launch, _, b, p in cands[:count]:
         when = q.free_day(posts, nxt, occupied_extra=promised)
         promised.add(when)
         out.append((write_post(b, p, when, 'update', launch), when))

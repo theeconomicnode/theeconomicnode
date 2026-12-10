@@ -23,11 +23,12 @@ The standard (also in tools/STUDY-PACKAGE.md):
                  references        earlier studies of ours named in related, once they have a DOI
                  cites             each entry in references that has a doi or arxiv id
                  isDerivedFrom     each external dataset in sources that has a doi or url
-                 isSupplementTo    the code at the exact commit in the public repository (provenance.repo_commit)
+                 isCompiledBy      the code at the exact commit in the public repository (provenance.repo_commit)
+                 isSupplementedBy  the study's dataset (data API datapackage.json) and its Hugging Face and Kaggle mirrors
   references     every entry in study.json references, as a formatted citation (with or without an identifier)
 Adds no claim of discovery or citation; it only makes the connections machine-readable.
 """
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(os.path.join(ROOT, 'site.json')))
@@ -73,7 +74,19 @@ def zenodo(sj):
         if ident: rel.append(_rid(ident, 'isDerivedFrom', 'dataset'))
     commit = (sj.get('provenance') or {}).get('repo_commit')
     if commit:
-        rel.append(_rid(f'{S["repo_url"]}/tree/{commit}/studies/{sj["slug"]}', 'isSupplementTo', 'software'))
+        # the code at that commit created the study's tables and charts (DataCite IsCompiledBy; founder, Dec 10, 2026)
+        rel.append(_rid(f'{S["repo_url"]}/tree/{commit}/studies/{sj["slug"]}', 'isCompiledBy', 'software'))
+    else:  # no recorded commit: the study's code folder in the public repository (the deposit zip also holds it)
+        rel.append(_rid(f'{S["repo_url"]}/tree/main/studies/{sj["slug"]}/code', 'isCompiledBy', 'software'))
+    data_dir = os.path.join(ROOT, 'studies', sj['slug'], 'data')
+    if os.path.isdir(data_dir) and any(f.endswith('.csv') for f in os.listdir(data_dir)):
+        # the study's dataset and its mirrors supplement the record (DataCite IsSupplementedBy; founder, Dec 10, 2026)
+        major = 'v' + (str(sj.get('version') or '1').split('.')[0] or '1')
+        mirror = re.sub(r'[^a-z0-9-]+', '-', f'economic-node-{sj["slug"]}'.lower()).strip('-')[:50].rstrip('-')
+        for ident in (f'{S["base_url"]}/data/{sj["slug"]}/{major}/datapackage.json',
+                      f'https://huggingface.co/datasets/theeconomicnode/{mirror}',
+                      f'https://www.kaggle.com/datasets/theeconomicnode/{mirror}'):
+            rel.append(_rid(ident, 'isSupplementedBy', 'dataset'))
     kind = 'Research note' if sj.get('kind') == 'research-note' else 'Study'
     desc = [f'<p><b>{kind} {sj["id"]}, version {sj["version"]}.</b> {sj["question"]}</p>', f'<p>{sj["short_answer"]}</p>']
     if sj.get('limitations'):

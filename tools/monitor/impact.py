@@ -15,6 +15,9 @@ Looks for what actually happened to the published work, and writes <state>/monit
     reuse classes are mechanical; corroboration, contradiction and misrepresentation are provisional keyword matches on
     the citing work's abstract, marked as such, to be read before anything is concluded. No outreach follows from any.
   - Search Console: pages that should link better (search.py), when GSC_SERVICE_ACCOUNT_JSON is set
+  - citation trend: each study's citation count in OpenAlex and Semantic Scholar, month by month (kept in
+    <state>/monitor/citations.json), so growth or a stall is visible at a glance
+  - Bing (bing.py), when BING_WEBMASTER_API_KEY is set: who links to us, and searches with many views but few clicks
 Uncredited reuse on GitHub gets one standard, polite attribution request per repository, opened as an issue from the
 institution's bot account, only when ATTRIBUTION_REQUESTS_ENABLED=true and BOT_GITHUB_TOKEN is set (at most 3 a run).
 Everything else is recorded, not chased. Exceptional cases are escalated by opening an issue on our own repository
@@ -212,6 +215,50 @@ def run(studies, since, state, get=http, env=os.environ):
     return R
 
 
+def citation_trend(studies, state, month, get=http):
+    """Each study's citation count this month in OpenAlex and Semantic Scholar, with the change since the last month
+    recorded. Returns the report section as lines. Studies without a DOI are listed as such."""
+    path = os.path.join(state, 'monitor', 'citations.json')
+    hist = json.load(open(path)) if os.path.isfile(path) else {}
+    now, errors = {}, []
+    for s in studies:
+        if not s.get('doi'):
+            continue
+        row = {}
+        try:
+            row['openalex'] = get(f'https://api.openalex.org/works/doi:{s["doi"]}').get('cited_by_count')
+        except Exception as e:
+            errors.append(f'OpenAlex count for {s["slug"]}: {type(e).__name__}')
+        try:
+            row['semantic_scholar'] = get(f'https://api.semanticscholar.org/graph/v1/paper/DOI:{s["doi"]}?fields=citationCount').get('citationCount')
+        except Exception as e:
+            errors.append(f'Semantic Scholar count for {s["slug"]}: {type(e).__name__}')
+        now[s['slug']] = row
+    prev_month = max((m for m in hist if m < month), default=None)
+    prev = hist.get(prev_month, {})
+    if now:
+        hist[month] = now
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump(hist, open(path, 'w'), indent=1, sort_keys=True)
+
+    def cell(slug, k):
+        v, p = now[slug].get(k), prev.get(slug, {}).get(k)
+        if v is None:
+            return 'n/a'
+        return f'{v}' + (f' ({v - p:+d})' if isinstance(p, int) else '')
+    L = ['## Citation trend', '', f'Citations per study now, with the change since {prev_month or "the first report"}.', '']
+    if now:
+        L += ['| Study | OpenAlex | Semantic Scholar |', '|---|---|---|']
+        L += [f'| {slug} | {cell(slug, "openalex")} | {cell(slug, "semantic_scholar")} |' for slug in sorted(now)]
+    no_doi = [s['slug'] for s in studies if not s.get('doi')]
+    if no_doi:
+        L += ['', 'No DOI yet, so not citable in the indexes: ' + ', '.join(no_doi) + '.']
+    if not now and not no_doi:
+        L += ['No published studies yet.']
+    L += [''] + [f'- Could not check: {e}' for e in errors]
+    return L + ['']
+
+
 def report(R, studies, since, month, requests_on):
     L = [f'# Impact report, {month}', '', f'Published studies: {len(studies)}. Window: {since} to today. '
          'Counts what happened; nothing here changes what we research or conclude (PLAYBOOK.md section 13).', '']
@@ -250,9 +297,12 @@ def main(argv):
     R = run(studies, a.since, a.state)
     month = dt.date.fromisoformat(a.since).strftime('%Y-%m')
     text = report(R, studies, a.since, month, os.environ.get('ATTRIBUTION_REQUESTS_ENABLED', '').lower() == 'true')
+    text += '\n' + '\n'.join(citation_trend(studies, a.state, month))
     import search
     until = (dt.date.fromisoformat(a.since).replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
     text += '\n' + search.run(a.since, min(until, dt.date.today() - dt.timedelta(days=3)).isoformat(), a.dist)
+    import bing
+    text += '\n' + bing.run(a.state, a.dist)
     out = os.path.join(a.state, 'monitor', 'impact', f'{month}.md')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w').write(text)
