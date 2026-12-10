@@ -613,7 +613,8 @@ def study_head(entry, sj, files, head_doc=''):
                'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
                'url': url + '#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
                'creator': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'datePublished': sj['date'], 'version': str(sj.get('version', '')),
-               'keywords': ['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')],
+               'keywords': [k for k in dict.fromkeys(['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')] + list(sj.get('keywords') or [])) if k],
+               'subjectOf': {'@id': url + '#article'},
                'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
     if sj.get('period'): dataset['temporalCoverage'] = sj['period']
     if sj.get('unit'): dataset['variableMeasured'] = sj['unit']
@@ -893,6 +894,35 @@ def embed_check():
             bad.append(f'research/{st["slug"]}: a central "Embed this chart" section; each chart carries its own control instead')
     return bad
 
+DATASET_REQUIRED = ('name', 'description', 'url', 'license', 'creator', 'datePublished', 'keywords', 'distribution',
+                    'temporalCoverage', 'variableMeasured')
+
+def dataset_check():
+    """Every published study's Dataset markup carries what Google Dataset Search and other dataset catalogues read:
+    the fields in DATASET_REQUIRED, a description of 50 to 5,000 characters, a DOI identifier once the study has one,
+    and a download for every CSV in its data/ folder that resolves in the built site."""
+    bad = []
+    for st in REG['studies']:
+        f = os.path.join(DIST, 'research', st['slug'], 'index.html')
+        if not st.get('published') or not os.path.isfile(f): continue
+        doc = open(f, encoding='utf-8').read(); where = f'research/{st["slug"]}'
+        ds = [n for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)
+              for n in (json.loads(blob).get('@graph') or [json.loads(blob)]) if n.get('@type') == 'Dataset']
+        if not ds: bad.append(f'{where}: no Dataset markup'); continue
+        d = ds[0]
+        bad += [f'{where}: Dataset markup lacks {k}' for k in DATASET_REQUIRED if not d.get(k)]
+        if not 50 <= len(d.get('description') or '') <= 5000: bad.append(f'{where}: Dataset description not 50-5,000 characters')
+        if (study_json(st['slug']).get('doi') or st.get('doi')) and not d.get('identifier'): bad.append(f'{where}: Dataset markup lacks its DOI')
+        csvs = {x for x in os.listdir(os.path.join(DIST, 'research', st['slug'], 'data')) if x.endswith('.csv')} \
+            if os.path.isdir(os.path.join(DIST, 'research', st['slug'], 'data')) else set()
+        listed = {x.get('name') for x in d.get('distribution') or []}
+        bad += [f'{where}: data/{x} has no download in the Dataset markup' for x in sorted(csvs - listed)]
+        for x in d.get('distribution') or []:
+            u = x.get('contentUrl', '')
+            if not u.startswith(S['base_url'] + '/') or not os.path.isfile(os.path.join(DIST, u[len(S['base_url']) + 1:])):
+                bad.append(f'{where}: Dataset download {u} does not resolve in the built site')
+    return bad
+
 def check():
     bad, files = [], []
     for d, _, fs in os.walk(DIST):
@@ -913,6 +943,7 @@ def check():
     bad += seo_check(files)
     bad += podcast_check()
     bad += embed_check()
+    bad += dataset_check()
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

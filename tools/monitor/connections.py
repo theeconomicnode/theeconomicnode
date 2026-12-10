@@ -21,7 +21,7 @@ UA = 'TheEconomicNode-connections/1.0 (+https://theeconomicnode.com)'
 SWITCHES = ('DISTRIBUTION_ENABLED', 'X_ENABLED', 'YOUTUBE_ENABLED', 'VIDEO_ENABLED', 'EMAIL_ENABLED', 'LINK_TAGGING',
             'DATASETS_ENABLED', 'SUBMISSIONS_ENABLED', 'ATTRIBUTION_REQUESTS_ENABLED', 'DISTRIBUTION_APPROVERS',
             'BLUESKY_HANDLE', 'BLUESKY_SERVICE', 'NOSTR_RELAYS', 'MASTODON_INSTANCE', 'HF_NAMESPACE',
-            'KAGGLE_USERNAME', 'GSC_PROPERTY', 'AI_ANSWERS_OPENAI_MODEL')
+            'KAGGLE_USERNAME', 'GSC_PROPERTY', 'AI_ANSWERS_OPENAI_MODEL', 'ZENODO_ENABLED')
 # What each switch is meant to be today (founder decisions to Dec 10, 2026). None = no fixed expectation.
 INTENT = {'DISTRIBUTION_ENABLED': 'true', 'X_ENABLED': 'true', 'YOUTUBE_ENABLED': 'true', 'VIDEO_ENABLED': 'true',
           'EMAIL_ENABLED': 'true', 'DATASETS_ENABLED': 'true', 'DISTRIBUTION_APPROVERS': 'testing803',
@@ -174,6 +174,20 @@ def indexnow():
     return ('ok', 'key file live') if r.ok and r.text.strip() == key else ('fail', f'key file: {short(r)}')
 
 
+def zenodo():
+    if not env('ZENODO_TOKEN'):
+        return 'off', 'not set: founder step pending (SETUP 17); studies get no DOI until it is'
+    r = http('GET', 'https://zenodo.org/api/deposit/depositions?size=1', headers={'Authorization': f'Bearer {env("ZENODO_TOKEN")}'})
+    return ('ok', 'token accepted for deposits') if r.ok else ('fail', f'token refused ({short(r)})')
+
+
+def bing():
+    if not env('BING_WEBMASTER_API_KEY'):
+        return 'off', 'not set: founder step pending (SETUP 18); backlinks and search data skipped'
+    r = http('GET', 'https://ssl.bing.com/webmaster/api.svc/json/GetUserSites', params={'apikey': env('BING_WEBMASTER_API_KEY')})
+    return ('ok', 'API key accepted') if r.ok else ('fail', f'API key refused ({short(r)})')
+
+
 def optional(name, why):
     return lambda: (('ok', 'set (not exercised)') if env(name) else ('off', f'not set: {why}'))
 
@@ -182,7 +196,8 @@ CHECKS = [
     ('Bluesky', bluesky), ('Nostr', nostr), ('X (OAuth 2.0)', x), ('YouTube', youtube), ('Buttondown', buttondown),
     ('OpenAI (translation and review key)', openai_key), ('Hugging Face', huggingface), ('Kaggle', kaggle),
     ('GoatCounter', goatcounter), ('IndexNow', indexnow),
-    ('Search Console', optional('GSC_SERVICE_ACCOUNT_JSON', 'optional, founder step pending (SETUP 14)')),
+    ('Zenodo (DOIs)', zenodo), ('Bing Webmaster (links and searches)', bing),
+    ('Search Console', optional('GSC_SERVICE_ACCOUNT_JSON', 'optional; dropped Dec 10, 2026 (Bing used instead)')),
     ('Anthropic (AI-answer sample)', optional('ANTHROPIC_API_KEY', 'optional')),
     ('Perplexity (AI-answer sample)', optional('PERPLEXITY_API_KEY', 'optional')),
     ('Bot GitHub token (list submissions)', optional('BOT_GITHUB_TOKEN', 'dormant until 8 studies')),
