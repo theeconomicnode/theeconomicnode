@@ -592,7 +592,8 @@ def add_data_through(dest):
 
 def add_press(entry, dest):
     """The study's reuse package, /research/<slug>/press.md (tools/corpus.py press())."""
-    open(os.path.join(dest, 'press.md'), 'w', encoding='utf-8').write(CORPUS.press(ROOT, S, REG, entry))
+    card = REUSE.finding_card(ROOT, S, entry, dest)  # embed/finding-v<version>.svg, static and versioned
+    open(os.path.join(dest, 'press.md'), 'w', encoding='utf-8').write(CORPUS.press(ROOT, S, REG, entry, card))
 
 def add_embeds(entry, dest):
     """Distribution features sit next to what they belong to (founder rule, December 10, 2026):
@@ -623,10 +624,12 @@ def use_bar(entry, has_embeds):
     e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
+    tc = REUSE.text_citations(S, entry, study_json(entry['slug']))
     parts = [f'<details class="cite-here"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
-             f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
+             + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre>{e(v)}</pre>' for k, v in tc.items())
+             + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
              f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>']
-    if data: parts.append(f'<a href="{e(data[0])}" download>Download the data (CSV, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
+    if data: parts.append(f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data (CSV + README, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
     parts.append(f'<a href="{url}press.md">Reuse package</a>')
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
@@ -856,6 +859,20 @@ def build():
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
+    for s in REG['studies']:  # facts files (tools/reuse.py), for assistants, journalists and fact-checkers
+        if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
+            os.makedirs(os.path.join(DIST, 'data', s['slug']), exist_ok=True)
+            json.dump(REUSE.facts(ROOT, S, s, CORPUS.study_record(ROOT, S, REG, s)), open(os.path.join(DIST, 'data', s['slug'], 'facts.json'), 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1)
+    os.makedirs(os.path.join(DIST, 'badge'), exist_ok=True)
+    open(os.path.join(DIST, REUSE.BADGE_PATH.lstrip('/')), 'w').write(REUSE.badge_svg())
+    for s in REG['studies']:  # one static badge per dataset version
+        if s.get('published'):
+            v = str(study_json(s['slug']).get('version') or s.get('version') or '1.0')
+            open(os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/')), 'w').write(REUSE.version_badge_svg(v))
+    atom, js = REUSE.data_feed(ROOT, S, REG)  # dataset change feed: releases, revisions, methodology changes, corrections
+    open(os.path.join(DIST, 'data', 'feed.xml'), 'w', encoding='utf-8').write(atom)
+    json.dump(js, open(os.path.join(DIST, 'data', 'feed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem), open(os.path.join(DIST, 'data', 'charts.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     # RePEc archive (tools/repec.py): built once site.json repec.archive_code holds the code RePEc assigned.
@@ -911,7 +928,9 @@ def build():
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
     llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json',
              f'Reusable charts (CC BY 4.0) with image, SVG embed, HTML snippet, data and credit: {S["base_url"]}/data/charts.json',
-             'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).']
+             'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).',
+             f'Dataset change feed (releases, revisions, methodology changes, corrections): {S["base_url"]}/data/feed.xml and {S["base_url"]}/data/feed.json',
+             f'Facts files: {S["base_url"]}/data/<study>/facts.json states each finding with its population, period, measure, outcome and "does not show" line, word for word from the study. Use it to cite a finding correctly.']
     llms += ['', '## Methods notes', 'How we work: explanations of our tools and procedures. Not research findings, and listed apart from them in the research register.']
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
