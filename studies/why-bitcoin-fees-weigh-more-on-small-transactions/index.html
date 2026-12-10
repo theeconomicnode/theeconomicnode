@@ -328,7 +328,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The most important limit is the one above: these are <b>transactions grouped by recorded value, not payments or people</b>. A batch that pays 200 withdrawals of $50 is one transaction, classed by its total, and how the exchange passes the fee on is invisible. Change returned to the sender is counted in value; that can lower a transaction's fee share and move it into a larger class, and we haven't measured the net effect. The note sees only what settled on the chain, not payments routed elsewhere or never made. We published three size classes, so the curve within each class isn't shown.</p>
 
 <h2>What changed in our understanding, and what comes next</h2>
-<p>Before this note, "fees weigh on small transactions" was an argument. Now it has a size and a history: a burden that was there in every year, that was wider in each of the three costliest months than in the months before, and that falls by a factor of hundreds to thousands from small to large transactions. Next questions: how much of the smallest coins becomes uneconomic to spend at high fees, who would be priced out if signatures grow after a quantum-resistance upgrade, and whether high fees push small payments off the chain.</p>
+<p>Before this note, "fees weigh on small transactions" was an argument. Now it has a size and a history: a burden that was there in every year, that was wider in each of the three costliest months than in the months before, and that falls by a factor of hundreds to thousands from small to large transactions.</p>
+<p><b>What this study adds:</b> As far as we found, no earlier work tabulates the fee share of recorded value by transaction size for every year of Bitcoin's history, with the costliest fee months compared against the months before.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
+<!-- next-questions -->
+<ul><li>How much of the smallest coins becomes uneconomic to spend at high fees?</li><li>Who would be priced out if signatures grow after a quantum-resistance upgrade?</li><li>Do high fees push small payments off the chain?</li></ul>
+<!-- /next-questions --></div>
 
 <h2>What this means for you</h2>
 <p>If you send small amounts on Bitcoin's main chain, fees can take a noticeable share, and in the costliest months most small transactions gave up at least 1%. Fees are set by bidding for space, so they change with demand. For large transfers the same fee is a tiny share of the amount. None of this is a judgement on bitcoin as an investment.</p>
