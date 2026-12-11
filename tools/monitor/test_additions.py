@@ -202,7 +202,8 @@ class MilestoneTests(unittest.TestCase):
             L = '\n'.join(impact.moat(root, reg, {'citations': [1, 2], 'classified': [], 'credited': ['r']}))
             for want in ('timestamped protocol (OpenTimestamps proof): 1 of 1', 'versioned evidence (version plus data hash): 1 of 1',
                          '11 years (S)', 'cross-study relations: 2', 'qualifications between studies: 1', 'this window: 2',
-                         'classified reuse): 1', 'Corrections documented: 2', 'Indicators, not targets'):
+                         'classified reuse): 1', 'Corrections documented: 2', 'Indicators, not targets', '## Guiding questions',
+                         'taken up by a later published study: 0'):
                 self.assertIn(want, L)
 
     def test_annual_synthesis_waits_for_its_date(self):

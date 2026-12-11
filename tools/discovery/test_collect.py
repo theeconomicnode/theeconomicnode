@@ -7,6 +7,15 @@ import collect as C
 NOW = dt.datetime(2026, 12, 13, 22, 0, tzinfo=dt.timezone.utc)
 
 
+class Reader(unittest.TestCase):
+    def test_form_sections(self):
+        b = '### Which study prompted it (optional)\n\ndoes-anyone-price-in-bitcoin\n\n### Your question\n\nDo merchants mail @bob@example.com rounded totals\n\n### Why it matters (optional)\n\n_No response_'
+        sec = C.form_sections(b)
+        self.assertEqual(sec['which study prompted it (optional)'], 'does-anyone-price-in-bitcoin')
+        self.assertNotIn('why it matters (optional)', sec)
+        self.assertNotIn('bob@', C.scrub(sec['your question']))
+
+
 class Text(unittest.TestCase):
     def test_scrub_removes_people(self):
         s = C.scrub('Thanks @alice_b! Mail bob@example.com or see nostr:npub1' + 'q' * 58

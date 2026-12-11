@@ -42,6 +42,10 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      study in studies.json), question (an untested link between this result and that study, ending in "?")}. Shown
      as "Possible connections (untested)" before Where to go next; filed into idea intake at publication. Missing
      field = FAIL (state none with []). Connections join next questions in check 19's distinctness test.
+ 21. Lineage and dependencies (founder, Dec 11): each open_questions and connections entry carries "origin" {type, ref?}
+     with type one of site.json question_origins (connections default to several_studies); "depends_on" lists what the
+     study builds on from earlier studies: [{kind: measure | dataset | finding, id, study, note}] ([] = nothing beyond
+     its own data and the measures it lists). Missing origin or depends_on = WARN; an unknown type or kind = FAIL.
  19. Next questions are distinct (WARN): each study.json open_questions entry is compared with every other study's in
      studies/; a near-repeat (half or more of its content words shared) is flagged. Rewrite it as a different angle,
      or, if this study answers the other's question, use "addresses" instead (research workflow, founder Dec 11).
@@ -212,6 +216,26 @@ def connection_errors(meta, reg=None):
         t = next((x for x in reg.get('studies', []) if str(c['study']) in (str(x.get('id')), x.get('slug'))), None)
         if not t: errs.append(f'WARN connection {c["id"]}: study {c["study"]!r} not in studies.json yet (not shown until it is published)')
         elif str(t.get('slug')) == meta.get('slug'): errs.append(f'connection {c["id"]} points at this study itself')
+    return errs
+
+def lineage_errors(meta, site=None):
+    """Check 21: question origins and dependencies. Entries starting 'WARN ' are warnings."""
+    site = site if site is not None else json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
+    types = {k for k in site.get('question_origins') or {} if not k.startswith('_')}
+    errs = []
+    for q in meta.get('open_questions') or []:
+        o = q.get('origin') if isinstance(q, dict) else None
+        if not o: errs.append(f'WARN next question {q.get("id")}: no origin (where the question came from)')
+        elif o.get('type') not in types: errs.append(f'next question {q.get("id")}: origin type {o.get("type")!r} not in site.json question_origins')
+    for c in meta.get('connections') or []:
+        o = c.get('origin') if isinstance(c, dict) else None
+        if o and o.get('type') not in types: errs.append(f'connection {c.get("id")}: origin type {o.get("type")!r} not in site.json question_origins')
+    if 'depends_on' not in meta: errs.append('WARN no "depends_on": list measures, datasets or findings of earlier studies it builds on, or [] for none')
+    for d in meta.get('depends_on') or []:
+        if not isinstance(d, dict) or d.get('kind') not in ('measure', 'dataset', 'finding') or not d.get('id'):
+            errs.append(f'depends_on {d!r}: needs kind (measure, dataset or finding) and id')
+        elif d['kind'] != 'measure' and not d.get('study'):
+            errs.append(f'depends_on {d["id"]}: a dataset or finding dependency names its study')
     return errs
 
 STOP = set('a an and are as at be by can do does for from how in into is it its more most much now of on or over than that the their there these this to what when whether which who why will with would'.split())
@@ -405,6 +429,10 @@ def main(d):
     cw = [x[5:] for x in ce if x.startswith('WARN ')]; ce = [x for x in ce if not x.startswith('WARN ')]
     if cw: out('WARN', 'connections: ' + '; '.join(cw))
     out('FAIL' if ce else 'PASS', 'connections' + (': ' + '; '.join(ce) if ce else f': {len(meta.get("connections") or [])} untested connection(s) stated' + (' (none)' if meta.get('connections') == [] else '')))
+    le = lineage_errors(meta)
+    lw = [x[5:] for x in le if x.startswith('WARN ')]; le = [x for x in le if not x.startswith('WARN ')]
+    if lw: out('WARN', 'lineage: ' + '; '.join(lw[:5]))
+    out('FAIL' if le else 'PASS', 'lineage' + (': ' + '; '.join(le[:5]) if le else f': origins and {len(meta.get("depends_on") or [])} dependency(ies) stated'))
     nq = next_question_overlaps(meta, d)
     out('WARN' if nq else 'PASS', 'next questions' + (': near-repeats of other studies (rewrite as a different angle or use addresses): ' + '; '.join(nq[:5]) if nq else ': distinct from other studies\' next questions'))
     me = mention_errors(meta, page)

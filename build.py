@@ -251,6 +251,24 @@ def follow_box(slug):
             f'<a href="/subscribe/">our other channels</a>.</p>'
             + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
 
+def suggest_box(slug, title):
+    """'Suggest a research question' (founder, December 11, 2026): a route from readers into research discovery, not
+    a reader-support channel, so nothing promises an answer. Submissions (a GitHub issue form, or email) go into the
+    idea intake (tools/discovery/collect.py source "reader") and pass the normal research gates. Only the question
+    text is kept, never a name or address."""
+    repo = S.get('repo_url'); mail = S.get('contact_email')
+    if not repo and not mail: return ''
+    from urllib.parse import quote
+    routes = []
+    if repo:
+        routes.append(f'<a href="{repo}/issues/new?template=reader-question.yml&amp;study={quote(slug)}&amp;title={quote("Question: ")}">suggest it on GitHub</a>')
+    if mail:
+        routes.append(f'<a href="mailto:{html.escape(mail)}?subject={quote("Research question: " + title)}">by email</a>')
+    return ('<aside class="suggest-box" aria-label="Suggest a research question"><h2>Suggest a research question</h2>'
+            '<p>What should we study next? Readers\' questions go into the list our future studies are chosen from, and each one '
+            'still has to pass our normal research checks. We keep only the question, never your name or address. '
+            f'You can {" or ".join(routes)}.</p></aside>')
+
 # ---- reader support -----------------------------------------------------------------------------------------------
 # One persistent "Support the research" button (footer of every page, end of every study's article), never a popup on
 # page load (founder design, December 11, 2026). It opens a small dialog with three separate payment rails, each with
@@ -797,9 +815,29 @@ def relations_graph():
         for a in sj.get('addresses') or []:
             if isinstance(a, dict):
                 add(x, a.get('study'), 'answers_question', 'substantiated', f'Takes up the question {a.get("question")!r}', {'question': a.get('question')})
-    return {'_note': 'Relationships between published studies, from study.json related, connections and addresses. status: substantiated (solid), '
-                     'untested (dashed: a question, not a finding), pending (other end not published yet). Not a map of settled knowledge.',
-            'nodes': nodes, 'edges': edges}
+    for x in pub:
+        for kind, did, src, note in depends_on(study_json(x['slug'])):
+            if src and src != x['slug']:
+                add(x, src, f'uses_{kind}', 'substantiated', note or f'Uses the {kind} {did}', {kind: did})
+    ub = used_by_counts()
+    for n in nodes:
+        n['used_by'] = ub.get(n['id'], [])
+        n['outside_use'] = [{'kind': o['kind'], 'evidence': o['evidence'], 'title': o['work']['title'], 'url': o['work']['url']} for o in external_for(n['id'])]
+    questions = []
+    for x in pub:
+        sj = study_json(x['slug'])
+        for q in sj.get('open_questions') or []:
+            questions.append({'study': x['slug'], 'id': q.get('id'), 'type': 'next_question', 'text': q.get('text'), 'origin': q.get('origin'),
+                              'further_studied_in': [y['slug'] for y in addressed_by(x['slug'], q.get('id'))]})
+        for c in sj.get('connections') or []:
+            questions.append({'study': x['slug'], 'id': c.get('id'), 'type': 'connection', 'text': c.get('question'),
+                              'origin': c.get('origin') or {'type': 'several_studies'},
+                              'further_studied_in': [y['slug'] for y in addressed_by(x['slug'], c.get('id'))]})
+    return {'_note': 'Relationships between published studies, from study.json related, connections, addresses, measures and depends_on. status: substantiated (solid), '
+                     'untested (dashed: a question, not a finding), pending (other end not published yet). uses_measure / uses_dataset / uses_finding edges '
+                     'form the dependency network; used_by on each node lists the later studies that build on it. questions records where each '
+                     'next question and connection came from (origin) and which later study took it up. Not a map of settled knowledge.',
+            'nodes': nodes, 'edges': edges, 'questions': questions}
 
 def inverse_relations(slug):
     """Relations other published studies declare to this one that this one does not declare back: shown with the
@@ -881,6 +919,52 @@ def add_next_questions(dest, slug):
 
 MEASURES = json.load(open(os.path.join(ROOT, 'measures.json'), encoding='utf-8')) if os.path.isfile(os.path.join(ROOT, 'measures.json')) else {'measures': []}
 
+EXTERNAL = json.load(open(os.path.join(ROOT, 'external.json'), encoding='utf-8')) if os.path.isfile(os.path.join(ROOT, 'external.json')) else {'entries': []}
+EXTERNAL_LABELS = {'replication': 'Independent replication', 'failed_replication': 'Replication that did not reproduce the result',
+                   'data_use': 'Uses our data', 'measure_use': 'Uses our measure', 'extension': 'Extends the result',
+                   'challenge': 'Challenge', 'contradiction': 'Contradictory finding', 'correction': 'Led to a correction', 'citation': 'Cites the study'}
+
+def external_for(slug):
+    return [x for x in EXTERNAL.get('entries') or [] if x.get('study') == slug and x.get('status') in ('verified', 'answered')]
+
+def external_errors():
+    """build.py --check: the register's entries are well formed (no traffic or download entries)."""
+    bad, slugs = [], {x['slug'] for x in REG['studies']}
+    for n, x in enumerate(EXTERNAL.get('entries') or []):
+        w = f'external.json entry {n + 1}'
+        if x.get('study') not in slugs: bad.append(f'{w}: unknown study {x.get("study")!r}')
+        if x.get('kind') not in EXTERNAL.get('kinds', []): bad.append(f'{w}: kind must be one of {EXTERNAL.get("kinds")}')
+        if x.get('evidence') not in EXTERNAL.get('evidence_levels', []): bad.append(f'{w}: evidence must be one of {EXTERNAL.get("evidence_levels")}')
+        if x.get('status') not in ('verified', 'answered'): bad.append(f'{w}: status must be verified or answered (add an entry only after reading the work)')
+        if not str((x.get('work') or {}).get('url', '')).startswith('https://'): bad.append(f'{w}: work.url (https) is required')
+        if not (x.get('work') or {}).get('title'): bad.append(f'{w}: work.title is required')
+    return bad
+
+def depends_on(sj):
+    """What a study builds on (founder decision, December 11, 2026): study.json "depends_on" [{kind: measure | dataset |
+    finding, id, study, note}] plus every shared measure it lists in "measures" (a measure dependency on the study that
+    introduced it, measures.json introduced_by). Returns [(kind, id, study slug or None, note)]."""
+    out = []
+    for mid in sj.get('measures') or []:
+        m = next((m for m in MEASURES['measures'] if m['id'] == mid), {})
+        out.append(('measure', mid, m.get('introduced_by'), ''))
+    for d in sj.get('depends_on') or []:
+        if isinstance(d, dict) and d.get('kind') in ('measure', 'dataset', 'finding'):
+            if d['kind'] == 'measure' and any(o[1] == d.get('id') for o in out): continue
+            t = next((x for x in REG['studies'] if _match(d.get('study'), x)), None)
+            out.append((d['kind'], d.get('id'), t['slug'] if t else d.get('study'), d.get('note', '')))
+    return out
+
+def used_by_counts():
+    """How many other published studies depend on each study's measures, datasets or findings (foundational research)."""
+    pub = [x for x in REG['studies'] if x.get('published')]
+    c = {}
+    for x in pub:
+        for kind, did, src, _ in depends_on(study_json(x['slug'])):
+            if src and src != x['slug']:
+                c.setdefault(src, set()).add(x['slug'])
+    return {k: sorted(v) for k, v in c.items()}
+
 def measure_users(mid):
     return [x for x in REG['studies'] if x.get('published') and mid in (study_json(x['slug']).get('measures') or [])]
 
@@ -893,11 +977,26 @@ def measures_body():
         users = measure_users(m['id'])
         vers = m['versions']; cur = vers[-1]
         out.append(f'<h2 id="{e(m["id"])}">{e(m["name"])}</h2><p class="muted"><code>{e(m["id"])}</code> · version {e(cur["version"])}, {long_date(cur["date"])} · {e(m.get("unit", ""))}</p>'
-                   f'<p>{e(cur["definition"])}</p>' + (f'<p class="muted">{e(m["note"])}</p>' if m.get('note') else '')
+                   f'<p>{e(cur["definition"])}</p>' + measure_details(m, cur) + (f'<p class="muted">{e(m["note"])}</p>' if m.get('note') else '')
                    + (f'<p class="muted">Why it changed: {e(cur["reason"])} Both series: ' + ', '.join(f'<a href="{e(u)}">{e(u.rsplit("/", 1)[-1] or u)}</a>' for u in cur.get('series') or []) + '</p>' if len(vers) > 1 and cur.get('reason') else '')
                    + ''.join(f'<p class="muted">Earlier version {e(v["version"])} ({long_date(v["date"])}): {e(v["definition"])}</p>' for v in vers[:-1])
                    + ('<p>Used in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in users) + '</p>' if users else ''))
     return ''.join(out)
+
+MEASURE_FIELDS = (('formula', 'Formula'), ('denominator', 'Denominator'), ('coverage', 'Coverage'), ('limitations', 'Limitations'))
+
+def measure_details(m, cur):
+    """Registry fields (founder decision, December 11, 2026): formula and denominator belong to a version (a change is a
+    new version); coverage, limitations, known sensitivities and alternative definitions belong to the measure and can
+    grow as studies learn more about it."""
+    e = html.escape
+    rows = [(lab, cur.get(k) or m.get(k)) for k, lab in MEASURE_FIELDS]
+    out = ''.join(f'<p class="muted"><b>{lab}:</b> {e(v)}</p>' for lab, v in rows if v)
+    if m.get('sensitivities'): out += '<p class="muted"><b>Known sensitivities:</b></p><ul class="muted">' + ''.join(f'<li>{e(x)}</li>' for x in m['sensitivities']) + '</ul>'
+    if m.get('alternatives'): out += '<p class="muted"><b>Alternative definitions:</b></p><ul class="muted">' + ''.join(f'<li>{e(x)}</li>' for x in m['alternatives']) + '</ul>'
+    intro = next((x for x in REG['studies'] if x['slug'] == m.get('introduced_by')), None)
+    if intro and intro.get('published'): out += f'<p class="muted"><b>Introduced by:</b> <a href="/research/{intro["slug"]}/">{e(intro["title"])}</a></p>'
+    return out
 
 def measures_errors():
     import hashlib as _h
@@ -908,6 +1007,13 @@ def measures_errors():
         for n, v in enumerate(m.get('versions') or []):
             if n and not (v.get('reason') and v.get('series')):
                 bad.append(f'measures.json: {m["id"]} version {v["version"]} needs "reason" and "series" (links to both the earlier and the new series)')
+            if v.get('formula') or v.get('denominator'):
+                spec = _h.sha256(json.dumps([v.get('formula'), v.get('denominator')], ensure_ascii=False).encode()).hexdigest()
+                if spec != v.get('spec_sha256'):
+                    bad.append(f'measures.json: {m["id"]} version {v["version"]} formula/denominator do not match spec_sha256 (add a new version; never edit one)')
+            for k in ('coverage', 'limitations'):
+                if not (m.get(k)): bad.append(f'measures.json: {m["id"]} has no "{k}"')
+            if not m.get('introduced_by'): bad.append(f'measures.json: {m["id"]} has no "introduced_by" (the study that first used it)')
             if _h.sha256(v['definition'].encode()).hexdigest() != v.get('sha256'):
                 bad.append(f'measures.json: {m["id"]} version {v["version"]} definition does not match its sha256 (add a new version; never edit one)')
     return bad
@@ -929,6 +1035,12 @@ def layer3_extra(entry):
         out += ('<h3 id="measures-used">Measures used</h3><p>Shared definitions, listed with every study that uses them on our '
                 '<a href="/methods/measures/">measures page</a>.</p><ul>'
                 + ''.join(f'<li><a href="/methods/measures/#{e(m["id"])}">{e(m["name"])}</a> <span class="muted">(version {e(m["versions"][-1]["version"])})</span></li>' for m in ms) + '</ul>')
+    ext = external_for(entry['slug'])
+    if ext:
+        out += ('<h3 id="outside-use">Outside use of this study</h3><p>Independent work that uses, reproduces, extends or challenges this study, '
+                'listed once we have read it. Downloads and page views are not counted here.</p><ul>'
+                + ''.join(f'<li><b>{e(EXTERNAL_LABELS.get(o["kind"], o["kind"]))}:</b> <a href="{e(o["work"]["url"])}">{e(o["work"]["title"])}</a>'
+                          + (f' ({e(str(o["work"]["year"]))})' if o['work'].get('year') else '') + (f'. {e(o["outcome"])}' if o.get('outcome') else '') + '</li>' for o in ext) + '</ul>')
     out += revision_log(entry)
     out += ('<h3 id="archives">Independent copies</h3><p>At publication, the page, its data and its code are saved to independent public archives, '
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
@@ -1029,12 +1141,15 @@ def where_next(paths, slug):
     lis = ''.join(f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>' for e in items)
     return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{lis}</ul></nav>'
 
+def _title(slug):
+    return next((x['title'] for x in REG['studies'] if x['slug'] == slug), slug)
+
 def add_where_next(dest, paths, slug):
     page_f = os.path.join(dest, 'index.html')
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
     if '<!-- where-next -->' in doc:
-        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + connections_block(slug) + where_next(paths, slug) + follow_box(slug) + support_box(), 1))
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + connections_block(slug) + where_next(paths, slug) + suggest_box(slug, _title(slug)) + follow_box(slug) + support_box(), 1))
 
 def add_data_through(dest):
     box = data_through_box(dest)
@@ -1591,6 +1706,7 @@ def check():
     bad += embed_check()
     bad += dataset_check()
     bad += measures_errors()
+    bad += external_errors()
     bad += conversion_check()
     bad += support_check()
     ow = one_way_links()
