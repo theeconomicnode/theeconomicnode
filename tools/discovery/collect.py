@@ -12,13 +12,13 @@ Sources (all free; each one is official API access or a feed its owner publishes
   delving        Delving Bitcoin (Discourse JSON: /latest.json, /t/<id>.json)
   bitcoindev     bitcoin-dev mailing list archive (public-inbox Atom feed)
   github         GitHub issue search in Bitcoin protocol repositories (Actions token)
-  stacker        Stacker News RSS
-  bitcointalk    Bitcointalk Economics board RSS
+  stacker        Stacker News RSS (all territories; Bitcoin context required)
   bluesky        Bluesky post search (our own account's app password; skipped without it)
   nostr          NIP-50 search relays (public relay data)
 Not used: X (founder refused its API, Dec 10, 2026); Reddit (new API access needs a pre-approved application under
 its Responsible Builder Policy; unauthenticated scraping is not a permitted route); Google Trends (API is an
-invitation-only alpha; scraping is not permitted).
+invitation-only alpha; scraping is not permitted); Bitcointalk (its RSS answers automated clients with 403
+Forbidden, Dec 11, 2026; not worked around).
 
 Privacy: stored items keep the question text, a link and a date only. Handles, @mentions, npub/nprofile strings and
 e-mail addresses are removed from text; Bluesky links use the post's DID form, not the handle. This run's public log
@@ -54,8 +54,9 @@ BTC_RE = re.compile(r'\b(?:bitcoin|btc|sats?|satoshis?|on-?chain|utxos?|mempool|
 # Speculation and personal-finance asks are not research questions.
 NOISE_RE = re.compile(r'\b(?:should i (?:buy|sell)|price (?:target|prediction)|will (?:btc|bitcoin) (?:hit|reach|go)'
                       r'|to the moon|when moon|airdrop|giveaway|pump|signals? group|which (?:coin|altcoin)|altcoins?'
-                      r'|lost my (?:wallet|seed|password)|recover my|help me recover|scam(?:med)?)\b', re.I)
-BITCOIN_ONLY_SOURCES = {'stackexchange', 'delving', 'bitcoindev', 'github', 'bitcointalk'}
+                      r'|lost my (?:wallet|seed|password)|recover my|help me recover|scam(?:med)?'
+                      r'|trading this|sentiment:|in your inbox|subscribe|repost|affiliates?|invite offer)\b', re.I)
+BITCOIN_ONLY_SOURCES = {'stackexchange', 'delving', 'bitcoindev', 'github'}
 
 
 # ---- text helpers -------------------------------------------------------------------------------------------------
@@ -246,11 +247,7 @@ def src_bitcoindev(since, now):
 
 
 def src_stacker(since, now):
-    return src_feed('stacker', 'https://stacker.news/~bitcoin/rss', since)
-
-
-def src_bitcointalk(since, now):
-    return src_feed('bitcointalk', 'https://bitcointalk.org/index.php?type=rss;board=7;action=.xml', since)
+    return src_feed('stacker', 'https://stacker.news/rss', since)
 
 
 def src_github(since, now):
@@ -329,7 +326,7 @@ class SkipSource(Exception):
 
 
 SOURCES = {'stackexchange': src_stackexchange, 'hn': src_hn, 'delving': src_delving, 'bitcoindev': src_bitcoindev,
-           'github': src_github, 'stacker': src_stacker, 'bitcointalk': src_bitcointalk, 'bluesky': src_bluesky,
+           'github': src_github, 'stacker': src_stacker, 'bluesky': src_bluesky,
            'nostr': src_nostr}
 
 
@@ -378,7 +375,14 @@ def run(store, days=None, only=None, dry_run=False, now=None):
         try:
             got = fn(since, now)
             new = [i for i in sorted(got, key=rank_key) if i['id'] not in known]
-            uniq = list({i['id']: i for i in new}.values())[:PER_SOURCE_CAP]
+            uniq, ids, wordings = [], set(), set()
+            for i in new:                                   # bot reposts: one copy of identical wording
+                w = re.sub(r'\W+', ' ', i['questions'][0].lower()).strip()
+                if w not in wordings and i['id'] not in ids:
+                    wordings.add(w)
+                    ids.add(i['id'])
+                    uniq.append(i)
+            uniq = uniq[:PER_SOURCE_CAP]
             items += uniq
             known.update(i['id'] for i in uniq)
             summary[name] = {'status': 'ok', 'kept': len(uniq), 'days': back}
