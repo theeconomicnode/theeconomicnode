@@ -1,37 +1,37 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-chain-cannot-tell",
- "post_sha256": "9e7baf31fd72c282e35f483579ebe727181f883f1058bc1c6a5689e29e7b9c1d",
+ "post_sha256": "4e6326d60b10baf90a64c705064c24bc0df9621970b230f044ffc65f2366e5dc",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-10",
- "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
+ "date": "2026-12-11",
+ "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
  "source_sent": true,
- "cost_usd": 0.0421,
- "verdict": "No publication blocker. The examples and the limit on what rounding can establish are supported, but the posts should distinguish the amount recorded on-chain from its dollar valuation and give each platform a distinct version.",
+ "cost_usd": 0.0448,
+ "verdict": "No publication blocker. The $50 example supports the study’s distinction between amounts and prices, but the posts should make clear that the dollar value is calculated, not recorded on the chain.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“A round $50 on the chain” can make $50 sound like the amount recorded on-chain. The study values outputs at the day’s closing price and uses a band around round dollar figures.",
-   "fix": "Lead with “We value each output at the day’s closing price.” Then introduce the example as “A round $50,” without “on the chain.”"
+   "problem": "“A round $50 on the chain” can read as if the ledger records an exact dollar amount. The study values outputs at the day’s closing price and uses a band around the round dollar figure. This is a precision issue, not a scope error: $50 is an example, not a reported statistic.",
+   "fix": "Describe the example as an output “within 1% of a round dollar figure at that day’s price”, using $50 as the round figure."
   },
   {
    "id": "F2",
    "severity": "minor",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1 opening; X, closing sentence",
-   "problem": "“Doesn't mean anything costs $50” is easy to read as ruling out a $50 price rather than saying the output cannot establish one. X’s “Prices would need evidence from off the chain” leaves implicit that the claim is about what goods or services are priced in.",
-   "fix": "After the examples, state the caveat: “No result here shows that goods or services are priced in dollars, or in bitcoin.” On X, follow it with “Showing that would need evidence from off the chain.”"
+   "rule": 7,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "Bluesky and Nostr repeat the full “A round $50 on the chain” passage verbatim. X repeats the same example and list, adding a sentence about off-chain evidence.",
+   "fix": "Keep the $50 example on one platform. On Nostr, lead with “Outputs, not payments” and “We count coins created by transactions, and change outputs are included.” On X, lead with the need for “evidence from off the chain, such as merchant price lists and wallet defaults.”"
   },
   {
    "id": "F3",
    "severity": "minor",
-   "rule": 7,
+   "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "Bluesky and Nostr repeat the same text verbatim, and X repeats “A round $50 on the chain” and the same list of examples before adding one sentence.",
-   "fix": "Keep the $50 example on X. On Bluesky, use “We value each output at the day’s closing price” and “These numbers describe how amounts are written, not what anything is priced in.” On Nostr, use “Outputs, not payments. We count coins created by transactions, and change outputs are included.” Keep the study links on Bluesky and Nostr."
+   "problem": "“A round $50” is an illustration, not a measured finding. The posts explain the limitation on its own but omit the house signature’s measured result with its population and period.",
+   "fix": "Use the approved observation “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance)”, then retain the caveat that “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
   }
  ],
  "could_not_verify": [],
