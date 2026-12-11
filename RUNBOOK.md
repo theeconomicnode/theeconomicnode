@@ -214,7 +214,7 @@ Selected professional engagements (advisory, consulting, bespoke analysis) are c
 
 - Client work never gets early sight of unpublished findings, draft studies or confirmation data, and never shapes a frozen protocol, method, verdict or publication decision.
 - Conflicts are disclosed by materiality, alongside the study they could affect (`disclosures` in `study.json`). An engagement with a client operating in an area a study covers counts as material.
-- The same applies to any advisory or investment relationship of anyone involved in a study: if it is relevant to a published study's subject or market, it is disclosed by materiality alongside that study. Studies stay aggregate-only and never name companies, so the disclosure describes the relationship and the market, not the company.
+- The same applies to any advisory or investment relationship of anyone involved in a study: if it is relevant to a published study's subject or market, it is disclosed by materiality alongside that study. Studies never name a client, so the disclosure describes the relationship and the market, not the client.
 - Advisory covers strategy, positioning, ecosystem and market analysis, product and business-model economics, early-stage venture assessment and data-driven decisions. It does not include investment banking, fundraising, investment management or investment advice.
 - Scope, confidentiality and conflicts are agreed in writing before work begins.
 - The written engagement terms separate confidential client work from public research: they state which deliverables are confidential to the client and that everything in the public research programme stays outside the engagement.
