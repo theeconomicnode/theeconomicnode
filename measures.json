@@ -1,5 +1,5 @@
 {
- "_note": "Shared measure definitions (founder, December 10, 2026). One stable id per measure; studies cite ids in study.json \"measures\". Versions are append-only: a changed definition is a new version with its own date, never an edit, and it must give its \"reason\" and \"series\": links to both the earlier and the new series, both kept and published (founder, December 10, 2026). sha256 is the hash of the definition text, checked by build.py --check, so a silent edit fails the build. Public page: /methods/measures/.",
+ "_note": "Shared measure definitions (founder, December 10, 2026). One stable id per measure; studies cite ids in study.json \"measures\". Versions are append-only: a changed definition is a new version with its own date, never an edit, and it must give its \"reason\" and \"series\": links to both the earlier and the new series, both kept and published (founder, December 10, 2026). sha256 is the hash of the definition text, checked by build.py --check, so a silent edit fails the build. Public page: /methods/measures/. Registry fields (founder, December 11, 2026): each version also carries formula and denominator (hashed in spec_sha256, so they change only with a new version); each measure carries introduced_by (the study that first used it), coverage, limitations, sensitivities and alternatives, which can grow. The studies that use a measure are read from study.json \"measures\".",
  "measures": [
   {
    "id": "round-usd-net",
@@ -10,8 +10,21 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "Share of counted outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day's closing price, from $0.50, minus half the share in the bands 3–5% away (which are about twice as wide). A net estimate of amounts written in round dollars beyond chance, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator.",
-     "sha256": "b4a62664074c2a7e2bd2091a289faffddfe74a7faa31c3c3e61f276fd4795ba0"
+     "sha256": "b4a62664074c2a7e2bd2091a289faffddfe74a7faa31c3c3e61f276fd4795ba0",
+     "formula": "near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50",
+     "denominator": "All counted outputs in the group (outputs under $0.50 included, never tagged)",
+     "spec_sha256": "23ba8d98e3e587e8df8edbf88d27a61cf6583b9bdbfde4bb92055a38756af61a"
     }
+   ],
+   "introduced_by": "does-anyone-price-in-bitcoin",
+   "coverage": "Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "limitations": "A net estimate, not a count of identified outputs; daily closing prices miss some round amounts on volatile days; outputs, not payments (change included).",
+   "sensitivities": [
+    "Calm days only (calm-day) keep the 2025 crossover with sats rounding.",
+    "Window and background band widths were fixed before the run; other widths are untested."
+   ],
+   "alternatives": [
+    "Mask-aware version with an expected-near baseline per round point (used for currencies near round ratios to the dollar in the currency-rounding study)."
    ]
   },
   {
@@ -23,8 +36,21 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "Share of counted outputs whose amount is an exact multiple of 10,000 sats. Outputs below 10,000 sats cannot pass.",
-     "sha256": "e10ace16121645fe2b8b703d0825ab787b9b49288ee230620ef1ceb4a015adda"
+     "sha256": "e10ace16121645fe2b8b703d0825ab787b9b49288ee230620ef1ceb4a015adda",
+     "formula": "count(amount mod 10,000 sats = 0) ÷ counted outputs",
+     "denominator": "All counted outputs in the group",
+     "spec_sha256": "65b516a1589b7a02e76ea842a0bd86ce7e54a75cb77525f8e5d0129079584ea9"
     }
+   ],
+   "introduced_by": "does-anyone-price-in-bitcoin",
+   "coverage": "Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "limitations": "A fixed sat step: it grows stricter for small outputs as the price rises; outputs below 10,000 sats cannot pass.",
+   "sensitivities": [
+    "The 1,000-sat version (round-sats-1k) reverses the 2025 comparison with dollars for small outputs."
+   ],
+   "alternatives": [
+    "round-sats-1k",
+    "A step that scales with the amount (open question scaling-rounding-test)."
    ]
   },
   {
@@ -36,8 +62,18 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "Share of counted outputs whose amount is an exact multiple of 1,000 sats.",
-     "sha256": "269c365ce90c5f871a4ac78901e6a55fa8899ff3abdafd0e541c2c31bb876335"
+     "sha256": "269c365ce90c5f871a4ac78901e6a55fa8899ff3abdafd0e541c2c31bb876335",
+     "formula": "count(amount mod 1,000 sats = 0) ÷ counted outputs",
+     "denominator": "All counted outputs in the group",
+     "spec_sha256": "289190ac8bd9c08701a26bdc1187e3ea027b05e59c796bdf38c7b9bd5a7eee93"
     }
+   ],
+   "introduced_by": "does-anyone-price-in-bitcoin",
+   "coverage": "Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "limitations": "Includes amounts that are round only by chance more often than the 10,000-sat test; no chance correction.",
+   "sensitivities": [],
+   "alternatives": [
+    "round-sats-10k"
    ]
   },
   {
@@ -49,10 +85,19 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "A single output's dollar value at the day's closing price: small under $100, mid $100 to $10,000, large over $10,000.",
-     "sha256": "47436d064eb835bd24668438ef707ea03ce79a830b475ef54e7434cd56d3974f"
+     "sha256": "47436d064eb835bd24668438ef707ea03ce79a830b475ef54e7434cd56d3974f",
+     "formula": "value_sats × close_usd ÷ 100,000,000, classed <100, 100–10,000, >10,000",
+     "spec_sha256": "66341de2e04aebbb621c9f7ad5d2cfbb91fb2232cdca05e61fef25c6e8bc4435"
     }
    ],
-   "note": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions."
+   "note": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions.",
+   "introduced_by": "does-anyone-price-in-bitcoin",
+   "coverage": "Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "limitations": "Uses the daily close, so classes near a boundary shift with intraday moves.",
+   "sensitivities": [],
+   "alternatives": [
+    "size-class-transaction-usd (whole transactions)"
+   ]
   },
   {
    "id": "size-class-transaction-usd",
@@ -63,10 +108,19 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "A transaction's recorded value (the sum of its outputs of 1,000 sats or more, excluding OP_RETURN, change included) at the day's closing price, truncated to whole dollars: small under $100, mid $100 to under $10,000, large $10,000 or more.",
-     "sha256": "f6dc4a5aa0465f838ed15fab02919dccc01ef36d3878bbf7c9dea0efaf955f18"
+     "sha256": "f6dc4a5aa0465f838ed15fab02919dccc01ef36d3878bbf7c9dea0efaf955f18",
+     "formula": "floor(sum of eligible output values in sats × close_usd ÷ 100,000,000), classed <100, 100–10,000, ≥10,000",
+     "spec_sha256": "6151beea5dda5f6e8a4c915d7b347ae9c3fb75081d0487cf689a8747b0b080eb"
     }
    ],
-   "note": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs."
+   "note": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
+   "introduced_by": "why-bitcoin-fees-weigh-more-on-small-transactions",
+   "coverage": "Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "limitations": "Change is included, so a payment and its change count together; a batch is classed by its total; values truncated to whole dollars.",
+   "sensitivities": [],
+   "alternatives": [
+    "size-class-output-usd (single outputs)"
+   ]
   },
   {
    "id": "calm-day",
@@ -77,9 +131,16 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "A UTC day on which the natural log of the Kraken XBTUSD daily high over the daily low is 0.03 or less, so the price moved about 3% or less during the day.",
-     "sha256": "f5fea2291b3c3945e2c495913ffa6abc355e8f2ec87a1cad818bf142a4cd2de5"
+     "sha256": "f5fea2291b3c3945e2c495913ffa6abc355e8f2ec87a1cad818bf142a4cd2de5",
+     "formula": "ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar",
+     "spec_sha256": "4814c24475248a4b7535c74748a0115d10f20b7d00737e29ec7816a17fc141a3"
     }
-   ]
+   ],
+   "introduced_by": "does-anyone-price-in-bitcoin",
+   "coverage": "UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
+   "limitations": "One exchange's range; a calm day can still have a large move outside its trading.",
+   "sensitivities": [],
+   "alternatives": []
   },
   {
    "id": "fee-burden",
@@ -90,8 +151,20 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "Total fees divided by total recorded value, per size class and year (value-weighted), for non-coinbase transactions with at least one output of 1,000 sats or more on days with a closing price.",
-     "sha256": "42fe1ef2e6ba63fba9e20e74ce7746697dd35293c4688e2ed1d599fc8f1d66d0"
+     "sha256": "42fe1ef2e6ba63fba9e20e74ce7746697dd35293c4688e2ed1d599fc8f1d66d0",
+     "formula": "Σ fees ÷ Σ recorded value, per size class and year",
+     "denominator": "Total recorded value of eligible transactions in the class (change included)",
+     "spec_sha256": "10e3feafe9be303c26b531c22cc28a41d58ba3c7c648bd9c70bab5b3d06a2d7b"
     }
+   ],
+   "introduced_by": "why-bitcoin-fees-weigh-more-on-small-transactions",
+   "coverage": "Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "limitations": "Value-weighted, so large transactions in a class dominate it; change raises recorded value; truncation to whole dollars raises the rate slightly.",
+   "sensitivities": [
+    "Share-of-transactions version (high-fee-share) tells the same ordering."
+   ],
+   "alternatives": [
+    "Median fee as a share of value per transaction (not computed)."
    ]
   },
   {
@@ -103,8 +176,18 @@
      "version": "1",
      "date": "2026-12-10",
      "definition": "Share of transactions whose fee is at least 1% of their recorded value, computed in sats; exactly 1% counts.",
-     "sha256": "8ee9a49390b5ff6cbc0494d56d281ae7a76c639adeae23ce7679be03bbb5e837"
+     "sha256": "8ee9a49390b5ff6cbc0494d56d281ae7a76c639adeae23ce7679be03bbb5e837",
+     "formula": "count(fee ≥ 0.01 × value, in sats) ÷ eligible transactions",
+     "denominator": "Eligible transactions in the class",
+     "spec_sha256": "185faffbdfa33615a1f6a0c6219fa6a955486b35f42b7fe4ea28fb6c493a5fe6"
     }
+   ],
+   "introduced_by": "why-bitcoin-fees-weigh-more-on-small-transactions",
+   "coverage": "Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "limitations": "A threshold measure: says nothing about how far above 1% the fee is.",
+   "sensitivities": [],
+   "alternatives": [
+    "fee-burden (value-weighted rate)"
    ]
   }
  ]

@@ -1,8 +1,12 @@
 name: Challenge a study
-description: A methodological objection, replication, contradictory result or correction
+description: A failed replication, alternative calculation, objection, conflicting data, new interpretation or extension
 title: "Challenge: "
 labels: [challenge]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Challenges enter a review queue. Nothing in the published record changes automatically: each one is checked against the study's data and code, and any change it leads to appears in the study's revision log and on /corrections/. Please leave personal details out.
   - type: input
     id: study
     attributes: {label: Study and version, placeholder: "e.g. Does anyone price in bitcoin? v1.0"}
@@ -11,7 +15,7 @@ body:
     id: kind
     attributes:
       label: Type
-      options: [Methodological objection, Alternative classification, Replication, Contradictory result, Factual or numerical error]
+      options: [Failed replication, Successful replication, Alternative calculation, Methodological objection, Conflicting dataset, New interpretation, Extension of a published result, Factual or numerical error]
     validations: {required: true}
   - type: textarea
     id: what
