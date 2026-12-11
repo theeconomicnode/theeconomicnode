@@ -1,53 +1,71 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "4cc0e15ddbb8abc1b0c9b7bf0f66569badac8633449010ce3d7b0e00c64cb221",
+ "translation_sha256": "8a7248c77733e6d87d986ef0c3d054f2711172c13ad23e0d8f87f7a37e69e88e",
+ "source_sha256": "7b6f2662fb42528362e18e6f71f2c252c2b2400882d062e58eea2496661725bf",
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-10",
- "brief_sha256": "fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07",
- "bytes_sent": 24526,
- "tokens_in": 5875,
- "tokens_out": 4288,
- "cost_usd": 0.0546,
- "verdict": "Only after the fixes below. The page title should describe timestamping, not merely dating the tests. The other fixes concern how the tests are documented and how the preregistration example is described.",
+ "date": "2026-12-11",
+ "brief_sha256": "5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea",
+ "bytes_sent": 27687,
+ "tokens_in": 6789,
+ "tokens_out": 3955,
+ "cost_usd": 0.0266,
+ "verdict": "Solo después de aplicar las correcciones indicadas. Los ajustes delimitan con mayor precisión qué se deja por escrito y qué se comprueba en Bitcoin, y unifican el título.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "minor",
    "segment": 1,
-   "problem": "“Fechamos” means dating the tests, not timestamping them. It departs from the glossary and from the wording of the same title in segments 4 and 55.",
+   "problem": "«Sellamos nuestras pruebas» puede entenderse como que se cierran o congelan. No explicita el sentido temporal y difiere del mismo título en los segmentos 4 y 56.",
    "fix": "Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados"
   },
   {
    "id": "F2",
    "severity": "minor",
    "segment": 2,
-   "problem": "“Las pruebas de cada estudio se escriben” can mean that the tests are drafted. “Are written down” emphasizes that they are put on record.",
-   "fix": "las pruebas de cada estudio se dejan por escrito"
+   "problem": "«Se escriben» alude a la redacción de las pruebas, pero «are written down» subraya que quedan documentadas por escrito antes de examinar los datos.",
+   "fix": "las pruebas de cada estudio se dejan por escrito y se sellan en el tiempo en Bitcoin"
   },
   {
    "id": "F3",
    "severity": "minor",
    "segment": 10,
-   "problem": "“Las reglas para determinar si se superan o no las pruebas” makes the individual tests the explicit object of the pass/fail decision. The English “pass/fail rules” does not specify that scope.",
-   "fix": "las reglas que definen qué cuenta como éxito o fracaso"
+   "problem": "«La defensa habitual» expresa frecuencia; «the standard defence» identifica el prerregistro como la medida de referencia.",
+   "fix": "La defensa estándar en la investigación empírica es el prerregistro"
   },
   {
    "id": "F4",
    "severity": "minor",
-   "segment": 10,
-   "problem": "“Revistas destacadas” can mean merely noteworthy journals, whereas “leading journals” places them among the top journals.",
-   "fix": "cuando se repitieron 100 estudios publicados en revistas de primer nivel"
+   "segment": 23,
+   "problem": "«En el momento correspondiente a ese bloque» puede leerse como una referencia a la hora que figura en el bloque. «No later than that block» toma el bloque mismo como límite.",
+   "fix": "que el archivo ya existía cuando ese bloque se incorporó a la cadena"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "segment": 33,
+   "problem": "«Una definición que no se puede calcular» da a entender que se calcula la definición misma, en lugar de que su redacción impide realizar el cálculo correspondiente.",
+   "fix": "por ejemplo, una definición que, tal como está redactada, no permite realizar el cálculo correspondiente"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "segment": 33,
+   "problem": "«Se vuelve a etiquetar como exploratorio» puede leerse como si el análisis ya hubiera tenido esa etiqueta. «Is relabelled exploratory» indica que pasa a llevarla.",
+   "fix": "Cualquier cambio hecho después de ver los resultados se registra y el análisis afectado pasa a etiquetarse como exploratorio."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "segment": 38,
+   "problem": "«Los datos de Bitcoin» puede remitir a los datos analizados en el estudio. En este contexto, «check them against Bitcoin» se refiere al cotejo con lo registrado en Bitcoin.",
+   "fix": "de modo que cualquiera puede cotejarlos con lo registrado en Bitcoin."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not supplied, so I could not check that they were preserved unchanged."
+  "Los dos comandos mencionados en los segmentos 24 y 25 no aparecen en el material suministrado, por lo que no se pudo comprobar si se conservaron intactos."
  ],
- "responses": {
-  "F1": "rejected: segment 1 is only the browser and search-result title, which the site limits to 62 characters; the proposed title has 74. Declined with the same reason in the previous review of this page; the visible heading and the citation carry the full glossary wording.",
-  "F2": "rejected: unchanged segment, already reviewed and accepted in earlier rounds; 'se escriben' before the data is examined already conveys putting them on record.",
-  "F3": "rejected: unchanged wording, already reviewed and accepted in earlier rounds; the meaning matches the English.",
-  "F4": "rejected: 'revistas destacadas' is a normal rendering of 'leading journals' and the difference is stylistic."
- }
+ "responses": {}
 }

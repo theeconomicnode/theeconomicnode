@@ -1,22 +1,25 @@
 # Translation review: /pt/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Reviewer gpt-6.2-sol (OpenAI), 2026-12-10; brief sha256 `fa5de56eb3f90da2510b0ba2a1eec77a761c711f65693a91f3b17b8fe45fdf07`; translation sha256 `39cc9767c66cb6bb0609601460e2187c2d3fee8005ff60dea44a938d2f6508b5`; 5866 tokens in, 3291 out; about $0.04.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-11; brief sha256 `5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea`; translation sha256 `502817384014b47fa200b9e73be03e16880c86a6270ad001ca185fc39a469a93`; 6764 tokens in, 4603 out; about $0.03.
 
 ## Verdict
 
-Publicável como tradução identificada somente após as correções abaixo.
+Only after the fixes below. The translation preserves the findings and their qualifiers, but several phrases should be tightened to match the English, and the statutory name should be left in English.
 
 ## Findings
 
-- **F1** (minor, segment 2): “São escritos” diz que os testes são redigidos, mas não explicita que ficam registrados por escrito, como em “are written down”.  
-  Proposed fix: são registrados por escrito e carimbados no Bitcoin
-- **F2** (minor, segment 10): “Norte-americano” pode designar a região; “US” identifica especificamente os Estados Unidos.  
-  Proposed fix: o registro público dos EUA ClinicalTrials.gov
-- **F3** (minor, segment 15): “A correção para testes múltiplos” nomeia a correção, mas deixa implícito que ela se aplica à realização de vários testes em conjunto (“running several tests at once”).  
-  Proposed fix: os testes, os limiares e a correção para a realização de vários testes em conjunto;
-- **F4** (minor, segment 39): “Lei de Modernização da Food and Drug Administration dos EUA, de 1997” traduz o título oficial da lei citada, em vez de mantê-lo em inglês.  
-  Proposed fix: O registro foi criado nos termos da lei dos EUA intitulada Food and Drug Administration Modernization Act of 1997.
+- **F1** (minor, segment 2): “São escritos” can mean that the tests are drafted. “Written down” specifically says that the tests are put on record.  
+  Proposed fix: “São registrados por escrito e carimbados no Bitcoin”
+- **F2** (minor, segment 9): “Em que o padrão parece mais forte” describes where the pattern looks strongest. The English explicitly says that the choice of window, threshold or comparison group makes it look strongest.  
+  Proposed fix: “Escolher a janela, o limiar ou o grupo de comparação que faz um padrão parecer mais forte do que pareceria com as outras opções.”
+- **F3** (minor, segment 15): “A correção por executar vários testes em conjunto” is awkward and can be read as saying that running the tests together is how the correction is made. The correction is for running multiple tests at once.  
+  Proposed fix: “Os testes, os limiares e a correção para a aplicação de vários testes de uma só vez;”
+- **F4** (minor, segment 29): “Esse registro é nosso” can indicate ownership alone. “Our own record” emphasizes that the project itself keeps the log, which is the point of the caveat.  
+  Proposed fix: “Mas somos nós mesmos que mantemos esse registro.”
+- **F5** (minor, segment 40): “Lei de Modernização da Food and Drug Administration dos EUA, de 1997” partially translates the statute’s proper name instead of retaining it in English.  
+  Proposed fix: “O registro foi criado nos termos da lei dos EUA Food and Drug Administration Modernization Act of 1997.”
 
 ## Could not verify
 
-- Os dois comandos do OpenTimestamps mencionados nos segmentos 24 e 25 não constam do material fornecido.
+- The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked.
+- In segment 9, the English does not specify whether “output size” means the value of an output or its size in bytes. “Tamanho de saída” leaves that distinction open.
