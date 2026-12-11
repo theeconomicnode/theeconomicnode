@@ -1,0 +1,19 @@
+name: Suggest a research question
+description: A question you think our research should take up next (research discovery, not a support request)
+title: "Question: "
+labels: [reader-question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions readers suggest go into the list our future studies are chosen from. Each one still has to pass our normal research checks, so we cannot promise to study it or to reply. We keep only the question text, never your name, handle or address. Please leave personal details out.
+  - type: input
+    id: study
+    attributes: {label: Which study prompted it (optional), placeholder: "e.g. does-anyone-price-in-bitcoin"}
+  - type: textarea
+    id: question
+    attributes: {label: Your question, description: "One question about Bitcoin's economy that data could help answer."}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why it matters (optional)}

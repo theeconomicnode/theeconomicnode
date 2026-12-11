@@ -12,6 +12,7 @@ Sources (all free; each one is official API access or a feed its owner publishes
   delving        Delving Bitcoin (Discourse JSON: /latest.json, /t/<id>.json)
   bitcoindev     bitcoin-dev mailing list archive (public-inbox Atom feed)
   github         GitHub issue search in Bitcoin protocol repositories (Actions token)
+  reader         research questions readers suggest on our study pages (our own reader-question issues)
   stacker        Stacker News RSS (all territories; Bitcoin context required)
   bluesky        Bluesky post search (our own account's app password; skipped without it)
   nostr          NIP-50 search relays (public relay data)
@@ -269,6 +270,41 @@ def src_github(since, now):
     return out
 
 
+def form_sections(body):
+    """Sections of a GitHub issue form body: '### Label' headings followed by the answer."""
+    out, key = {}, None
+    for line in (body or '').splitlines():
+        if line.startswith('### '):
+            key = line[4:].strip().lower(); out[key] = []
+        elif key is not None:
+            out[key].append(line)
+    return {k: '\n'.join(v).strip() for k, v in out.items() if '\n'.join(v).strip() not in ('', '_No response_')}
+
+
+def src_reader(since, now):
+    """Research questions readers suggest on our study pages ("Suggest a research question", founder decision, December
+    11, 2026): issues labelled reader-question on our own repository. Kept whole (no question-mark or keyword filter:
+    triage decides), scrubbed of people; the item records the study that prompted it and origin reader_question.
+    Questions sent by email reach the founder's inbox, not this collector."""
+    token = os.environ.get('GITHUB_TOKEN', '').strip()
+    repo = os.environ.get('GITHUB_REPOSITORY', 'theeconomicnode/theeconomicnode')
+    headers = {'Accept': 'application/vnd.github+json', **({'Authorization': f'Bearer {token}'} if token else {})}
+    d = get(f'https://api.github.com/repos/{repo}/issues', {'labels': 'reader-question', 'state': 'all', 'since': f'{since:%Y-%m-%dT00:00:00Z}', 'per_page': 100}, headers)
+    out = []
+    for i in d:
+        if i.get('pull_request') or parse_time(i['created_at']) < since: continue
+        sec = form_sections(i.get('body') or '')
+        q = scrub(strip_html(sec.get('your question') or i.get('title', '').removeprefix('Question:').strip()))
+        if not q: continue
+        study = re.sub(r'[^a-z0-9-]', '', (sec.get('which study prompted it (optional)') or '').lower())[:120]
+        out.append({'id': hashlib.sha1(i['html_url'].encode()).hexdigest()[:16], 'source': 'reader', 'url': i['html_url'],
+                    'date': parse_time(i['created_at']).strftime('%Y-%m-%d'), 'title': q[:300], 'questions': [q[:600]],
+                    'excerpt': scrub(strip_html(sec.get('why it matters (optional)', '')))[:600],
+                    'econ_terms': sorted({m.group(0).lower() for m in ECON_RE.finditer(q)})[:12],
+                    'signals': {'study': study, 'origin': 'reader_question'}})
+    return out
+
+
 BLUESKY_QUERIES = ['bitcoin economics', 'bitcoin fees', 'bitcoin adoption', 'bitcoin money', 'bitcoin savings',
                    'bitcoin payments', 'bitcoin inflation', 'bitcoin supply', 'bitcoin dollar', 'bitcoin on-chain']
 
@@ -405,7 +441,7 @@ class SkipSource(Exception):
 
 
 SOURCES = {'stackexchange': src_stackexchange, 'hn': src_hn, 'delving': src_delving, 'bitcoindev': src_bitcoindev,
-           'github': src_github, 'stacker': src_stacker, 'bluesky': src_bluesky,
+           'github': src_github, 'reader': src_reader, 'stacker': src_stacker, 'bluesky': src_bluesky,
            'nostr': src_nostr}
 
 
