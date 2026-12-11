@@ -30,6 +30,9 @@ class Text(unittest.TestCase):
     def test_noise_titles_dropped(self):
         self.assertIsNone(C.make_item('stackexchange', 'u', NOW, 'Will BTC hit 200k? Price prediction', '', {}, True))
 
+    def test_bot_and_affiliate_noise(self):
+        self.assertEqual(C.questions_in('Bitcoin collateral loans are up. Sentiment: neutral. Trading this money flow?'), [])
+
     def test_make_item_title_question(self):
         it = C.make_item('stackexchange', 'https://bitcoin.stackexchange.com/q/1', NOW,
                          'How much of the UTXO set is dust at current fee rates', '<p>Body text.</p>', {'score': 3}, True)
