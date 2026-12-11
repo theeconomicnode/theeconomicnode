@@ -300,7 +300,34 @@ def moat(root, reg, R):
     spans.sort(reverse=True)
     reuse = sum(1 for r in R.get('classified', []) if r[0] == 'reuse of a chart, dataset or method')
     cites = len(R.get('citations', []))  # one row per citing work
-    L = ['## Moat indicators', '',
+    # The founder's three guiding questions (December 11, 2026), each with a simple proxy from study.json data
+    sjs = {}
+    for s in pub:
+        f = os.path.join(root, 'studies', s['slug'], 'study.json')
+        sjs[s['slug']] = json.load(open(f)) if os.path.isfile(f) else {}
+    ref = lambda r, s: str(r) in (str(s.get('id')), s.get('slug'))
+    posed = taken = conn = conn_taken = multi = 0
+    for s in pub:
+        sj = sjs[s['slug']]
+        qs = [q.get('id') for q in sj.get('open_questions') or []]
+        cs = [c.get('id') for c in sj.get('connections') or []]
+        posed += len(qs) + len(cs); conn += len(cs)
+        later = [a for x in pub if x['slug'] != s['slug'] for a in sjs[x['slug']].get('addresses') or [] if isinstance(a, dict) and ref(a.get('study'), s)]
+        done = {a.get('question') for a in later}
+        taken += sum(1 for q in qs + cs if q in done); conn_taken += sum(1 for c in cs if c in done)
+        if len({str(r.get('study')) for r in sj.get('related') or [] if isinstance(r, dict) and r.get('relation') in ('synthesises', 'tests', 'qualifies', 'replicates', 'contradicts')}) >= 2:
+            multi += 1
+    findings = sum(len(sjs[s['slug']].get('findings') or []) for s in pub)
+    themes = {(sjs[s['slug']].get('themes') or {}).get('question') for s in pub} - {None}
+    G = ['## Guiding questions', '',
+         'The three questions the founder judges progress by (December 11, 2026), each with a simple proxy. Indicators, not targets.', '',
+         '1. Are new studies generating genuinely worthwhile research questions?',
+         f'   - Next questions and connections posed by published studies: {posed}; taken up by a later published study: {taken}',
+         '2. Are connections between studies producing findings that neither study could establish alone?',
+         f'   - Untested connections posed: {conn}; tested by a later study: {conn_taken}; studies that test, qualify, replicate, contradict or synthesise two or more earlier studies: {multi}',
+         '3. Is the accumulated research making The Economic Node better at answering important economic questions?',
+         f'   - Public findings with ids and status: {findings}; reader questions (research themes) with at least one published study: {len(themes)}', '']
+    L = G + ['## Moat indicators', '',
          'Signs that the record compounds: preserved, verifiable and connected work. Indicators, not targets: nothing here '
          'sets a goal or changes what we research or conclude.', '',
          f'- Published studies and research notes: {len(pub)}',
