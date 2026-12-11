@@ -28,6 +28,29 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(gaps[0][0], 'lightning channel liquidity')
         self.assertIn('Questions no page answers', search.section(rows, self.pages(), 'sc-domain:x'))
 
+    def test_numbers_and_indexing(self):
+        rows = [('bitcoin fees', B + '/research/fees/', 3, 100, 9.0), ('bitcoin fees', B + '/methods/', 1, 100, 11.0)]
+        t = search.top_searches(rows)
+        self.assertIn('| bitcoin fees | 4 | 200 | 2.0% | 10.0 |', t)
+        ins = {B + '/a/': ('PASS', 'Submitted and indexed', '2027-01-02'),
+               B + '/b/': ('NEUTRAL', 'Discovered - currently not indexed', '')}
+        x = search.indexing_section([('https://theeconomicnode.com/sitemap.xml', '2027-01-03', 0, 0, False)], ins, 3)
+        self.assertIn('Checked 2 of 3 sitemap pages: 1 indexed.', x)
+        self.assertIn('- Discovered - currently not indexed: 1 page(s)', x)
+        self.assertNotIn(B + '/a/', x)
+
+    def test_run_with_token_and_indexing(self):
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'sitemap.xml'), 'w').write(f'<urlset><url><loc>{B}/</loc></url></urlset>')
+            open(os.path.join(d, 'index.html'), 'w').write('<title>Home</title><main></main>')
+            out = search.run('2027-01-01', '2027-01-31', d, env={'GSC_ACCESS_TOKEN': 't'},
+                             fetch=lambda *a: ('sc-domain:x', [('q', B + '/', 0, 5, 3.0)]),
+                             index=lambda prop, urls: ([], {u: ('PASS', 'Submitted and indexed', '') for u in urls}))
+            self.assertIn('Top searches', out)
+            self.assertIn('every checked page is indexed', out)
+        self.assertEqual(search.access({'GSC_ACCESS_TOKEN': ' abc '}), 'abc')
+        self.assertFalse(search.check(env={})[0])
+
     def test_not_set_up(self):
         self.assertIn('Not set up', search.run('2027-01-01', '2027-01-31', '/nonexistent', env={}))
 
