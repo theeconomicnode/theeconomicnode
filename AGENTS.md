@@ -5,7 +5,7 @@ The Economic Node is an independent research project. This repository is its pub
 ## Never
 - Commit secrets: API keys, RPC passwords or cookie files, wallet data, `.scanner_rpc`.
 - Commit machine details: home paths, usernames, IP addresses, the node's location, hardware or holdings.
-- Publish anything that identifies a person, company or address. Aggregates only. Public companies' self-published holdings may be cited but never linked to unpublished addresses.
+- Publish anything that identifies a private individual, a private company or an address. Public companies may be named using their own public disclosures, but never linked to addresses they have not published themselves.
 - Edit the governing documents (Charter, Methods, Operations) here; they are maintained by the founder and mirrored in as read-only markdown.
 - Publish a study that has not passed every gate, or change a frozen protocol. Amendments are new, dated, timestamped files.
 - Present a finding as stronger than its evidence, or call AI review "peer review".
@@ -13,6 +13,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Build new marketing automation (new channels, formats, generators, schedules or outreach tools) before 8 studies and research notes are published (founder rule, December 10, 2026). Fixes to what exists, and measurement, are allowed.
 
 ## Always
+- Use external data only under the external-data rule (founder, Dec 11, 2026): it must materially advance a Bitcoin-centred economic investigation and never displace Bitcoin as the subject; document its source, licence, transformations and evidential role; its terms must permit the intended use (if redistribution is not allowed, publish derived results only where the licence allows); label every material empirical claim as node data, proxy or external dataset. Entity-level presentation only where legally permitted and methodologically appropriate.
 - Run `python3 build.py --check` before any commit that touches the site; it must pass.
 - Run `python3 tools/release_check.py studies/<slug>` before marking a study published; it must pass.
 - Package studies exactly as `tools/STUDY-PACKAGE.md` describes.
