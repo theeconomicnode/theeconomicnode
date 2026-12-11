@@ -18,7 +18,7 @@ def disc(i, signal='topic', x='econ%d', cats=('economics', 'academic'), follower
     return {'date': F.iso(NOW), 'platform': 'bluesky', 'id': f'did:plc:{i}', 'handle': f'p{i}.bsky.social',
             'name': f'Person {i}', 'url': '', 'categories': list(cats), 'signal': signal, 'source': 'bitcoin fees',
             'evidence': f'https://bsky.app/profile/p{i}/post/{i}', 'followers': followers,
-            'x_handle': (x % i) if x else None}
+            'x_handle': (x % i) if x else None, 'excerpt': 'Bitcoin fees and the economics of small payments'}
 
 
 class Queue(unittest.TestCase):
@@ -36,6 +36,14 @@ class Queue(unittest.TestCase):
         nxt, _ = A.build_queue(self.cfg, self.d, set(), NOW + dt.timedelta(days=1))
         self.assertTrue(set(r['handle'] for r in nxt).isdisjoint(r['handle'] for r in rows))
         self.assertEqual(len(nxt), 11)
+
+    def test_screen_drops_spam_and_price_talk(self):
+        spam = dict(disc(1), excerpt='Live SOL airdrop! Claim your bitcoin allocation now')
+        price = dict(disc(2), excerpt='Bitcoin is back above $47,000 tonight')
+        good = disc(3)
+        write(os.path.join(self.d, 'discovered.jsonl'), [spam, price, good])
+        rows, _ = A.build_queue(self.cfg, self.d, set(), NOW)
+        self.assertEqual([r['handle'] for r in rows], ['econ3'])
 
     def test_weak_and_vetoed_left_out(self):
         write(os.path.join(self.d, 'discovered.jsonl'), [disc(1, cats=(), followers=99999), disc(2), disc(3, x=None)])
