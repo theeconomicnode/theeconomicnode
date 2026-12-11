@@ -87,12 +87,14 @@ def approval(path):
     return False, f'commit {sha[:7]} did not arrive through a merged pull request'
 
 
-PROFILE_SENDERS = {'nostr': 'nostr_profile', 'bluesky': 'bluesky_profile'}
+PROFILE_SENDERS = {'nostr': 'nostr_profile', 'bluesky': 'bluesky_profile', 'x': 'x_profile', 'email': 'email_profile'}
 
 
 def publish_profile(state, dry, enabled):
-    """Publishes the Nostr profile (kind 0) and the Bluesky description when distribution/profile.toml changes.
-    Mastodon, X and YouTube profiles are edited by hand (SETUP.md)."""
+    """Publishes the Nostr profile (kind 0), the Bluesky description, the X bio and the Buttondown newsletter
+    description when distribution/profile.toml changes. Mastodon and YouTube profiles are edited by hand (SETUP.md):
+    the YouTube token is upload-only. A permanent refusal (P.ProfileRefused) is recorded and not retried until the
+    file changes."""
     if not os.path.isfile(PROFILE):
         return True
     with open(PROFILE, 'rb') as f:
@@ -118,6 +120,9 @@ def publish_profile(state, dry, enabled):
             url = getattr(P, sender)(prof)
             state.put('_profile', platform, {'status': 'posted', 'sha256': digest, 'urls': [url]})
             log(f'[profile] {platform}: published {url}')
+        except P.ProfileRefused as e:
+            state.put('_profile', platform, {'status': 'refused', 'sha256': digest, 'error': str(e)[:300]})
+            log(f'[profile] {platform}: REFUSED (not retried until profile.toml changes): {e}')
         except Exception as e:
             log(f'[profile] {platform}: FAILED {type(e).__name__}: {e}')
             ok = False
