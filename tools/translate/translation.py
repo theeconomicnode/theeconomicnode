@@ -148,8 +148,11 @@ def extract(doc):
                     segs.append({'kind': 'attr', 'en': m.group(1), 'start': s + m.start(1), 'end': s + m.end(1)})
     if not opaque: flush(run, hi)
     segs.sort(key=lambda x: x['start'])
-    t = re.search(r'<title>(.*?)</title>', doc, re.S)
-    d = re.search(r'<meta name="description" content="([^"]*)"', doc)
+    # A page's search title and search description (build.py seo_title, study.json search_description) are English
+    # search metadata: translations keep translating the page's own title and description, carried in these tags.
+    t = (re.search(r'<meta name="ten:translate-title" content="([^"]*)"', doc) or re.search(r'<title>(.*?)</title>', doc, re.S))
+    d = (re.search(r'<meta name="ten:translate-description" content="([^"]*)"', doc)
+         or re.search(r'<meta name="description" content="([^"]*)"', doc))
     head = []
     if t: head.append({'kind': 'title', 'en': re.sub(r'\s*\|\s*The Economic Node$', '', t.group(1).strip()), 'start': None, 'end': None})
     if d: head.append({'kind': 'description', 'en': d.group(1), 'start': None, 'end': None})
@@ -341,6 +344,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     for s, tr in sorted(body, key=lambda x: -x[0]['start']):
         doc = doc[:s['start']] + tr + doc[s['end']:]
     title = title or 'The Economic Node'; desc = desc or ''
+    doc = re.sub(r'\n?<meta name="ten:translate-(?:title|description)" content="[^"]*">', '', doc)
     # relative links and images point back to the English page's files (data, charts, code)
     def rel(m):
         v = m.group(2)

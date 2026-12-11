@@ -1,0 +1,29 @@
+# Search metadata: titles, descriptions, indexing, share images
+
+Founder decision, December 11, 2026. The aim is clicks from the readers we want: people looking for empirical answers to economic questions about Bitcoin. That doesn't mean the biggest Bitcoin audience, and a snippet must never sound more conclusive than the evidence. Google treats lengths as guides rather than cut-offs, and it can rewrite titles and snippets.
+
+## Titles
+- Write each title for what a searcher is looking for and what the page is actually about. Don't force a generic Bitcoin keyword or the brand into every title.
+- Top-level pages (`content/*.html`) carry `"seo_title"` in their front matter, and `python3 build.py --check` fails without it. Generated pages (register, podcast, support, corrections, measures) set it in `build.py`.
+- Study titles are the editorial question, unchanged: `<study title> | The Economic Node`.
+- The page's own `title` stays as the heading and the text the translations work from. The search title is English search metadata only.
+
+## Descriptions
+- About 70 to 160 characters. Say what the page gives the reader, not how it was made.
+- **Studies and research notes:** `study.json` `"search_description"` is required, and `tools/release_check.py` check 22 fails without it. Write it as **question or finding → key qualification → scope**. Never describe the method (no protocol, timestamps, pre-registration or "tested with"), never claim more than the evidence supports, and only state a period or data range that is true for that study. It replaces the page's description and its Open Graph and Twitter descriptions. Translations keep translating the page's own description.
+
+## Indexing (decided page type by page type)
+| Page type | Indexed |
+|---|---|
+| Studies, research notes, register, about, methods, methods notes, measures | Yes |
+| Research materials hub, pre-registered protocol, data guide, red-team review, our responses to reviews | Yes: a researcher could search for these |
+| Protocol amendments, raw test output, outside AI review rounds, artefact checks, a study's licence file (covered by /licence/) | No: supporting artefacts, still public and linked |
+| Thank-you, short links, 404 | No |
+
+The rules are `MATERIAL_RULES` in `build.py`. A study can override any one file in `study.json` `"materials_index": {"<path>.md": true}`. Noindex is not privacy: anything private never goes on the site at all. Every indexable page is in `sitemap.xml`, and `build.py --check` fails if one is missing.
+
+## Share images
+A study's Open Graph and Twitter image is its big-number card `cards/discovery.png` (1200×675). Without one, the site's default card is used.
+
+## Checking it works
+Once Search Console access is live (distribution/SETUP.md §14), the monthly report shows clicks, impressions, click rate and position by search, plus pages Google hasn't indexed. Use that rather than guessing to decide which titles and descriptions to rewrite.

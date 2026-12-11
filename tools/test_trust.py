@@ -365,3 +365,18 @@ class ReadingStructure(unittest.TestCase):
     def test_visible_technical_summary_fails(self):
         self.assertTrue(self.f(self.GOOD.replace('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary>', '<h3>Technical summary</h3>')))
 
+
+
+class SearchDescriptionTests(unittest.TestCase):
+    def test_rules(self):
+        import release_check as rc
+        self.assertTrue(rc.search_description_errors({}))
+        ok = "In 2025–26, small bitcoin amounts were round in dollars more often than in 10,000-sat units. Rounding isn't proof of pricing."
+        self.assertEqual(rc.search_description_errors({'search_description': ok}), [])
+        self.assertTrue(rc.search_description_errors({'search_description': 'Too short.'}))
+        method = 'Are small bitcoin amounts round in dollars? Every block since 2010, tested with predictions frozen before the data was opened.'
+        self.assertTrue(rc.search_description_errors({'search_description': method}))
+
+
+if __name__ == '__main__':
+    unittest.main()
