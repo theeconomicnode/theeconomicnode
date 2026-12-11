@@ -15,6 +15,9 @@ Sources (all free; each one is official API access or a feed its owner publishes
   stacker        Stacker News RSS (all territories; Bitcoin context required)
   bluesky        Bluesky post search (our own account's app password; skipped without it)
   nostr          NIP-50 search relays (public relay data)
+Theory-led track (same run): for the concepts due in <store>/concepts.jsonl (the private concept index), searches
+arXiv (official API) and Crossref (REST API) for each concept and its synonyms together with Bitcoin terms, and saves
+scholarly leads (title, year, venue, link) to <store>/literature/<date>.jsonl for the weekly prior-work check.
 Not used: X (founder refused its API, Dec 10, 2026); Reddit (new API access needs a pre-approved application under
 its Responsible Builder Policy; unauthenticated scraping is not a permitted route); Google Trends (API is an
 invitation-only alpha; scraping is not permitted); Bitcointalk (its RSS answers automated clients with 403
@@ -26,7 +29,7 @@ prints counts per source, never text or links. The output folder is the private 
 
 Usage: collect.py --store <research checkout>/discovery [--days N] [--only src,src] [--dry-run]
 """
-import argparse, datetime as dt, hashlib, html, json, os, re, sys, time
+import argparse, datetime as dt, glob, hashlib, html, json, os, re, sys, time
 import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
@@ -321,6 +324,82 @@ def src_nostr(since, now):
     return out
 
 
+# ---- theory-led track: scholarly leads per concept ------------------------------------------------------------------
+
+CONCEPTS_PER_RUN = 6
+TERMS_PER_CONCEPT = 4
+
+
+def concepts_due(store, state, n=CONCEPTS_PER_RUN):
+    try:
+        with open(os.path.join(store, 'concepts.jsonl')) as f:
+            cs = [json.loads(line) for line in f if line.strip()]
+    except OSError:
+        return []
+    checked = state.get('literature', {})
+    cs = [c for c in cs if c.get('status') in ('indexed', 'assessed')]
+    cs.sort(key=lambda c: (checked.get(c['id'], ''), c.get('priority', 99), c['id']))
+    return cs[:n]
+
+
+def arxiv_search(term):
+    q = f'all:"{term}" AND (all:bitcoin OR all:blockchain OR all:cryptocurrency)'
+    raw = get('https://export.arxiv.org/api/query', {'search_query': q, 'max_results': 10, 'sortBy': 'relevance'},
+              as_json=False)
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    out = []
+    for e in ET.fromstring(raw).findall('a:entry', ns):
+        authors = [a.findtext('a:name', '', ns).split()[-1] for a in e.findall('a:author', ns)][:3]
+        out.append({'title': re.sub(r'\s+', ' ', e.findtext('a:title', '', ns)).strip(),
+                    'year': e.findtext('a:published', '', ns)[:4], 'venue': 'arXiv',
+                    'url': e.findtext('a:id', '', ns), 'authors': authors})
+    return out
+
+
+def crossref_search(term):
+    d = get('https://api.crossref.org/works', {'query.bibliographic': f'{term} bitcoin', 'rows': 10,
+                                               'select': 'DOI,title,issued,container-title,author'})
+    out = []
+    for w in d.get('message', {}).get('items', []):
+        title = (w.get('title') or [''])[0]
+        if not title or not BTC_RE.search(title + ' ' + ' '.join(w.get('container-title') or [])) and 'crypto' not in title.lower():
+            continue
+        out.append({'title': title, 'year': str(((w.get('issued') or {}).get('date-parts') or [[None]])[0][0] or ''),
+                    'venue': (w.get('container-title') or [''])[0], 'url': f'https://doi.org/{w["DOI"]}',
+                    'authors': [a.get('family', '') for a in (w.get('author') or [])][:3]})
+    return out
+
+
+def literature(store, state, now, dry_run=False):
+    due = concepts_due(store, state)
+    seen = set()
+    for path in glob.glob(os.path.join(store, 'literature', '*.jsonl')):
+        with open(path) as f:
+            seen.update((r.get('concept'), r.get('url')) for r in map(json.loads, filter(str.strip, f)))
+    rows, failed = [], 0
+    for c in due:
+        for term in [c['concept']] + c.get('synonyms', [])[:TERMS_PER_CONCEPT - 1]:
+            for name, fn in (('arxiv', arxiv_search), ('crossref', crossref_search)):
+                try:
+                    hits = fn(term)
+                except Exception:
+                    failed += 1
+                    continue
+                for h in hits:
+                    if (c['id'], h['url']) not in seen:
+                        seen.add((c['id'], h['url']))
+                        rows.append({'concept': c['id'], 'term': term, 'source': name, 'found': f'{now:%Y-%m-%d}', **h})
+                time.sleep(3)
+        state.setdefault('literature', {})[c['id']] = now.strftime('%Y-%m-%d')
+    print(f'literature     {len(due)} concepts, {len(rows)} new scholarly leads' + (f', {failed} searches failed' if failed else ''))
+    if rows and not dry_run:
+        os.makedirs(os.path.join(store, 'literature'), exist_ok=True)
+        with open(os.path.join(store, 'literature', f'{now:%Y-%m-%d}.jsonl'), 'a') as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + '\n')
+    return rows
+
+
 class SkipSource(Exception):
     pass
 
@@ -396,6 +475,11 @@ def run(store, days=None, only=None, dry_run=False, now=None):
         print(f'{name:14s} {s["status"]:8s} ' + (f'{s["kept"]} new items ({s["days"]} days)' if s['status'] == 'ok'
                                                     else s.get('reason', '')))
     print(f'total          {len(items)} new items')
+    if not only or 'literature' in only:
+        try:
+            literature(store, state, now, dry_run)
+        except Exception as e:
+            print(f'literature     failed {type(e).__name__}')
     if dry_run:
         return summary, items
     os.makedirs(os.path.join(store, 'raw'), exist_ok=True)

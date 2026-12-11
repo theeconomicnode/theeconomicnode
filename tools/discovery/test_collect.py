@@ -85,6 +85,34 @@ class Run(unittest.TestCase):
             with open(os.path.join(d, 'state.json')) as f:
                 self.assertIn('last_ok', json.load(f)['sources']['stackexchange'])
 
+    def test_concepts_due_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'concepts.jsonl'), 'w') as f:
+                for c in ({'id': 'C-1', 'concept': 'a', 'status': 'indexed', 'priority': 5},
+                          {'id': 'C-2', 'concept': 'b', 'status': 'indexed', 'priority': 1},
+                          {'id': 'C-3', 'concept': 'c', 'status': 'covered', 'priority': 1}):
+                    f.write(json.dumps(c) + '\n')
+            due = C.concepts_due(d, {'literature': {'C-2': '2026-12-01'}}, 5)
+            self.assertEqual([c['id'] for c in due], ['C-1', 'C-2'])
+
+    def test_literature_saves_leads_once(self):
+        saved = (C.arxiv_search, C.crossref_search)
+        C.arxiv_search = lambda t: [{'title': 'T', 'year': '2025', 'venue': 'arXiv', 'url': 'https://arxiv.org/abs/1', 'authors': []}]
+        C.crossref_search = lambda t: []
+        C.time.sleep, sleep = (lambda s: None), C.time.sleep
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                with open(os.path.join(d, 'concepts.jsonl'), 'w') as f:
+                    f.write(json.dumps({'id': 'C-1', 'concept': 'house money', 'synonyms': ['wealth effect'],
+                                        'status': 'indexed'}) + '\n')
+                state = {}
+                self.assertEqual(len(C.literature(d, state, NOW)), 1)
+                self.assertEqual(len(C.literature(d, state, NOW)), 0)
+                self.assertEqual(state['literature']['C-1'], '2026-12-13')
+        finally:
+            C.arxiv_search, C.crossref_search = saved
+            C.time.sleep = sleep
+
     def test_dry_run_writes_nothing(self):
         C.SOURCES.clear()
         C.SOURCES.update({'x': lambda s, n: []})
