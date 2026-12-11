@@ -1,7 +1,7 @@
 name: Translation review
 # Outside AI review of every translation (tools/translate), through OpenAI's Batch API at half price.
 # - On a pull request that changes translations: mechanical check, then submit one batch of the translations that have
-#   no review of their exact current text (at most 3 rounds each). The batch id is committed as translations/_batch.json.
+#   no review of their exact current text (at most 2 rounds each). The batch id is committed as translations/_batch.json.
 # - Hourly: for every open pull request from a claude/translations-* branch with a pending batch, collect the results,
 #   commit review-<lang>.json/.md to the branch, and submit the next round if needed.
 # Commits made here with GITHUB_TOKEN do not start new runs, so it cannot loop. The key is a separate OpenAI project

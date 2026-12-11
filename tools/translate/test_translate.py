@@ -182,6 +182,23 @@ class TestReviewRecord(Base):
         t2 = json.loads(json.dumps(t)); t2['segments'][3]['en'] = 'changed English'
         self.assertEqual(review.rounds_done('/research/t/', 'es', t2), 0)
 
+    def test_no_third_round(self):
+        import review
+        self.assertEqual(review.MAX_ROUNDS, 2)   # founder rule, Dec 11, 2026
+        t = self.fill('es', ES)
+        res = {'choices': [{'message': {'content': json.dumps({'verdict': 'no', 'findings': [
+            {'severity': 'major', 'segment': 1, 'problem': 'synthetic', 'fix': 'synthetic'}]})}}], 'usage': {}}
+        for _ in range(2): review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1)
+        saved = (review.STATE, review.pending, review.GLOSSARY)
+        self.addCleanup(lambda: setattr(review, 'STATE', saved[0]) or setattr(review, 'pending', saved[1]) or setattr(review, 'GLOSSARY', saved[2]))
+        review.STATE = os.path.join(self.tmp.name, '_batch.json')
+        review.GLOSSARY = os.path.join(self.tmp.name, 'g.md'); open(review.GLOSSARY, 'w').close()
+        review.pending = lambda build_first=True: [('/research/t/', PAGE, 'es')]
+        class A: dry_run = False; extra_round = False
+        review.submit(A, 'k')   # would call the API if it tried to send; nothing is sent after round 2
+        self.assertFalse(os.path.isfile(review.STATE))
+        self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
+
     def test_unparseable_review_blocks(self):
         import review
         t = self.fill('es', ES)

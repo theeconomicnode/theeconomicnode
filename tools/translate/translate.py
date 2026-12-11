@@ -40,7 +40,8 @@ def main():
             print(f'{os.path.relpath(f, T.ROOT)}: {todo} segment(s) to translate')
         return
     if a.cmd == 'todo':
-        n = 0
+        n, held = 0, []
+        import review as R
         sys.path.insert(0, T.ROOT); import build as B
         B.build()
         pages = [f'/research/{x["slug"]}/' for x in B.REG['studies'] if x.get('published')] + [m['path'] for m in B.NOTES]
@@ -53,7 +54,12 @@ def main():
                 st, _ = T.status(path, doc, lang)
                 if st in ('missing', 'incomplete'): print(f'{path} {lang} {st}'); n += 1
                 # merged with open review findings: build.py keeps it offline until the findings are fixed or declined
-                elif st == 'blocked': print(f'{path} {lang} blocked (fix or decline the findings in review-{lang}.json)'); n += 1
+                elif st == 'blocked':
+                    if R.rounds_done(path, lang, T.load(T.tfile(path, lang))) >= R.MAX_ROUNDS: held.append(f'{path} {lang}')
+                    else: print(f'{path} {lang} blocked (fix or decline the findings in review-{lang}.json)'); n += 1
+        # blocked after the last allowed round: stays offline (English stays live); no further review round is opened
+        # until its English changes (founder rule, Dec 11, 2026: at most 2 rounds)
+        for h in held: print(f'{h} held offline (review round limit reached; not to prepare)')
         print(f'{n} translation(s) to prepare.' if n else 'Every published page is translated.')
         return
     if not a.no_build: build()

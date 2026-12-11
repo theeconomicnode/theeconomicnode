@@ -6,7 +6,7 @@ hours, at most 24). Same reviewer model as tools/review/review.py.
 Runs in CI (.github/workflows/translation-review.yml) on translation pull requests:
 
   python3 tools/translate/review.py submit     send every translation that passes the mechanical check and has no review
-                                               of its exact current text (at most 3 rounds each) as one batch; the
+                                               of its exact current text (at most 2 rounds each) as one batch; the
                                                batch id is kept in translations/_batch.json on the branch
   python3 tools/translate/review.py collect    if that batch is finished, write translations/<page>/review-<lang>.json
                                                (machine-readable, tied to the translation's sha256) and review-<lang>.md,
@@ -32,7 +32,8 @@ BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
 MAX_BYTES = 400_000
 EFFORT = 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
-MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
+MAX_ROUNDS = 2        # founder rule, Dec 11, 2026 (was 3): at most 2 review rounds per translation of one English version,
+                      # until a language's traffic justifies more (translations/README.md, 'When a language finds readers')
 
 def bundle(path, doc, lang):
     t = T.load(T.tfile(path, lang)); segs = T.extract(doc); trs, _ = T.match(segs, t)
@@ -111,7 +112,8 @@ def submit(a, key):
         done = rounds_done(path, lang, t)
         if done >= MAX_ROUNDS and not a.extra_round:
             print(f'Not sent: {T.tr_path(path, lang)} has had {done} rounds (limit {MAX_ROUNDS}). Restore the last reviewed text and '
-                  'decline the remaining findings with reasons, drop it from this pull request, or use --extra-round for a critical fix.'); continue
+                  'decline the remaining findings that are wrong, with reasons, or leave it blocked: build.py keeps it offline and English stays live. '
+                  '--extra-round is only for a critical fix the founder asks for.'); continue
         if size > MAX_BYTES: print(f'Not sent: {T.tr_path(path, lang)} is {size:,} bytes (limit {MAX_BYTES:,})'); continue
         cid = f'r{len(items)}'
         lines.append(request_line(cid, system, user))
