@@ -12,6 +12,13 @@ class FakeAPI:
 
     def __call__(self, url, headers=None):
         self.calls.append((url, headers))
+        if 'goatcounter.com/counter/' in url:
+            assert headers is None and 'start=2027-01-01' in url and 'end=2027-01-31' in url
+            if '/counter/TOTAL.json' in url:
+                return {'count': '1,234'}
+            if '%2Fresearch%2F.json' in url:
+                return {'count': '56'}
+            return {'count': '7'}
         if 'goatcounter.com' in url:
             assert headers['Authorization'] == 'Bearer gc-token'
             if '/stats/toprefs' in url:
@@ -52,10 +59,23 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(R.channel(''), ('Direct (typed, bookmarked or unknown)', 'follower'))
         self.assertEqual(R.channel('example.net'), R.OTHER)
 
-    def test_unconnected_sources_are_not_guessed(self):
+    def test_public_counter_without_token(self):
         text = R.run('2027-01-01', '2027-01-31', impact=None, env={}, get=FakeAPI())
-        self.assertIn('not connected', text)
+        self.assertIn('Visitors this month: 1234 (GoatCounter public counter)', text)
+        self.assertIn('Visitors to the research register (/research/): 56', text)
+        self.assertIn('| Monthly readers | 1234 |', text)
+        self.assertIn('| Share of readers from discovery channels | not connected |', text)   # channels need the token
         self.assertIn('GOATCOUNTER_API_TOKEN', text)
+        self.assertIn('Buttondown is not connected', text)
+        for head, _ in R.PRIORITIES:
+            self.assertIn(head, text)
+
+    def test_unconnected_sources_are_not_guessed(self):
+        def down(url, headers=None):
+            raise OSError('offline')
+        text = R.run('2027-01-01', '2027-01-31', impact=None, env={}, get=down)
+        self.assertIn('not connected', text)
+        self.assertIn('Could not read: GoatCounter public counter', text)
         for head, _ in R.PRIORITIES:
             self.assertIn(head, text)
         self.assertIn('Footprint (reported at 8 studies)', text)

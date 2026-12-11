@@ -391,12 +391,15 @@ def bluesky_profile(profile):
 def nostr_profile(profile):
     """Publishes the account's profile (kind 0) from distribution/profile.toml."""
     key, pubkey = nostr_keys()
-    meta = {k: v for k, v in profile.items() if k in ('name', 'display_name', 'about', 'website', 'picture', 'nip05')}
+    meta = {k: v for k, v in profile.items() if k in ('name', 'display_name', 'about', 'website', 'picture', 'banner', 'nip05', 'lud16')}
     nostr_send(nostr_event(key, pubkey, 0, json.dumps(meta, ensure_ascii=False), []))
     return f'https://njump.me/{bech32_encode("npub", bytes.fromhex(pubkey))}'
 
 
 # ---- X ------------------------------------------------------------------------------------------------------------
+
+class ProfileRefused(RuntimeError):
+    """The platform refused a profile edit for good (missing scope or plan): retried only when profile.toml changes."""
 
 STATE_DIR = None          # set by publish.py and metrics.py to the distribution-log folder
 _x_token = None
@@ -465,6 +468,22 @@ def x(post, parts):
         return f'https://x.com/i/web/status/{tid}', tid
 
     return _run_thread(parts, send)
+
+
+def x_profile(profile):
+    """Sets the X bio (PUT /2/users/me, description only; name, website and location are left as they are). A 401 or
+    403 means the app's token lacks the scope or plan for profile edits: raised as ProfileRefused so it isn't retried
+    every half hour."""
+    import requests
+    desc = profile['description']
+    if len(desc) > 160:
+        raise ValueError(f'X bio is {len(desc)} characters; the limit is 160')
+    r = requests.put('https://api.x.com/2/users/me', json={'description': desc}, timeout=TIMEOUT,
+                     headers={'Authorization': f'Bearer {x_access_token()}'})
+    if r.status_code in (401, 403):
+        raise ProfileRefused(f'HTTP {r.status_code} from PUT /2/users/me: {r.text[:300]}')
+    _check(r)
+    return 'https://x.com/theeconomicnode'
 
 
 def x_upload_image(path, alt, h):
@@ -565,6 +584,21 @@ def email(post, parts):
     """Sends a correction post's [article] to subscribers. Studies and notes reach them in the weekly digest (digest.py)."""
     art = post.data['article']
     return [send_email(art['title'], art['body'], post.id)]
+
+
+def email_profile(profile):
+    """Sets the Buttondown newsletter description (shown on the archive and subscribe pages) from profile.toml
+    [email]. Only the description field is sent."""
+    import requests
+    h = {'Authorization': f'Token {_env("BUTTONDOWN_API_KEY")}', 'X-API-Version': '2026-04-01'}
+    data = _check(requests.get('https://api.buttondown.com/v1/newsletters', headers=h, timeout=TIMEOUT)).json()
+    items = data.get('results', data) if isinstance(data, dict) else data
+    if not items:
+        raise RuntimeError('Buttondown returned no newsletter for this API key')
+    nl = next((n for n in items if n.get('username') == 'theeconomicnode'), items[0])
+    _check(requests.patch(f'https://api.buttondown.com/v1/newsletters/{nl["id"]}', headers=h, timeout=TIMEOUT,
+                          json={'description': profile['description']}))
+    return f'https://buttondown.com/{nl.get("username") or "theeconomicnode"}'
 
 
 PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x, 'youtube': youtube, 'email': email}

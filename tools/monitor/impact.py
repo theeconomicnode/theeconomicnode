@@ -19,7 +19,8 @@ Looks for what actually happened to the published work, and writes <state>/monit
     <state>/monitor/citations.json), so growth or a stall is visible at a glance
   - Bing (bing.py), when BING_WEBMASTER_API_KEY is set: who links to us, and searches with many views but few clicks
   - readers by channel, under the five six-month priorities, and the footprint reported at 8 studies (readers.py):
-    GoatCounter visitors by channel (GOATCOUNTER_API_TOKEN) and Buttondown subscribers (BUTTONDOWN_API_KEY)
+    GoatCounter visitors by channel (GOATCOUNTER_API_TOKEN; without it, the public counter's totals) and Buttondown
+    subscribers (BUTTONDOWN_API_KEY)
   - moat indicators (moat): timestamped protocols, versioned evidence, years of consistent series, cross-study
     relations, retests, citations and reuse, documented corrections. Indicators, not targets.
 Uncredited reuse on GitHub gets one standard, polite attribution request per repository, opened as an issue from the
