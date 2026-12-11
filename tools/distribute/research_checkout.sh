@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# research_checkout.sh <dir>: sparse checkout of follows/ from the private research repository, using the deploy key in
+# research_checkout.sh <dir> [folder...]: sparse checkout of follows/ (or the folders named) from the private research repository, using the deploy key in
 # $RESEARCH_DEPLOY_KEY (distribution/SETUP.md section 16). Repairs the usual paste damage (Windows line ends, lost line
 # breaks, missing final newline) before use. Prints only the key's fingerprint, never the key.
 set -euo pipefail
@@ -38,6 +38,7 @@ fi
 echo "Deploy key fingerprint: $(ssh-keygen -lf "$key.pub" | cut -d' ' -f2)"
 export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 git clone --quiet --depth 20 --filter=blob:none --sparse git@github.com:theeconomicnode/research.git "$dir"
-git -C "$dir" sparse-checkout set follows
+folders=("${@:2}"); [ ${#folders[@]} -gt 0 ] || folders=(follows)
+git -C "$dir" sparse-checkout set "${folders[@]}"
 git -C "$dir" config core.sshCommand "$GIT_SSH_COMMAND"
-mkdir -p "$dir/follows"
+for f in "${folders[@]}"; do mkdir -p "$dir/$f"; done
