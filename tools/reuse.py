@@ -300,6 +300,13 @@ def _reg(root):
 STATUS_BY_RELATION = {'replicates': 'replicated', 'qualifies': 'qualified', 'contradicts': 'contradicted'}
 
 
+def finding_citation(entry, sj, fid, url):
+    """A stable citation for one finding: the study, its version and the finding's permanent id and anchor. A DOI per
+    finding is added (study.json findings[].doi) once Zenodo deposits are connected."""
+    return (f'The Economic Node ({str(entry.get("date") or "")[:4]}). {entry["title"]}, finding {fid} '
+            f'(version {sj.get("version") or entry.get("version")}). {url}#finding-{fid}')
+
+
 def finding_statuses(root, reg, slug):
     """The study's findings with their current public status. The study's own status stands unless a later published
     study declares that it replicates, qualifies or contradicts the finding (study.json related[].findings): then the
@@ -333,7 +340,8 @@ def facts(root, site, entry, record):
          'claimType': sj.get('claim_type'), 'outcome': sj.get('outcome') or sj.get('finding_type'),
          'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0], 'limitations': sj.get('limitations'),
          'findings': [{'id': f['id'], 'text': f['text'], 'kind': f.get('kind'), 'status': f['status'],
-                       'url': f'{record.get("url")}#finding-{f["id"]}', 'statusFrom': [b['slug'] for b in f['by']] or None}
+                       'url': f'{record.get("url")}#finding-{f["id"]}', 'statusFrom': [b['slug'] for b in f['by']] or None,
+                       'cite': finding_citation(entry, sj, f['id'], record.get('url')), 'doi': f.get('doi')}
                       for f in finding_statuses(root, _reg(root), entry['slug'])] or None,
          'whatItAdds': sj.get('what_it_adds'),
          'source': record.get('url'), 'citation': record.get('citation'), 'doi': sj.get('doi'), 'data': record.get('dataApi'),
