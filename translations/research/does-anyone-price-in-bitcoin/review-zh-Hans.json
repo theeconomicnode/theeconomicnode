@@ -1,570 +1,651 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "zh-Hans",
- "translation_sha256": "952168948b5a19ba78480d8477e555d8562a825defcf7b63e31427e9cc6019f9",
- "source_sha256": "f7345dae21cb3350451ed494476861d3bd1963a2b67b54399017d36dedd08979",
+ "translation_sha256": "270c058bf78117cc3f22de3507baa93894e21472edc25fa3aba840f7becd84c6",
+ "source_sha256": "db54191e1d09d48da915f1135f7c785dcd689aa573ad84722265eb7d5ca51a7b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-11",
  "brief_sha256": "4b278ce0c9118e105e1bdeebc9f4f61fcee3d5430ce2e235e3d7b0670303e109",
- "bytes_sent": 110965,
- "tokens_in": 31436,
- "tokens_out": 16594,
- "cost_usd": 0.1144,
- "verdict": "only after the fixes below — 译文多处把识别已有整额写成对金额执行取整，另有几处改变了证据强度、数值所指的群组或研究流程的披露。应修正下列问题后，再作为标明来源的译文发布。",
+ "bytes_sent": 111441,
+ "tokens_in": 31567,
+ "tokens_out": 18235,
+ "cost_usd": 0.1227,
+ "verdict": "Only after the fixes below. Several passages describe an observed amount as if it had been rounded, rather than classified under a stated rule. The translation also strengthens the evidence in one summary, blurs what the first and second scans did, and changes the meaning of the token sensitivity assumption in one place. Correct these before publishing the page as a labelled translation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“我们检查了……预测……已冻结”把两件事分开说，漏掉了检验是依据事先冻结的预测进行的。",
-   "fix": "我们使用 2010 年以来的每个区块进行检验，所检验的预测在打开数据之前就已冻结。"
+   "problem": "“我们检查了……每个区块” says the blocks were examined but does not say they were used to test the predictions.",
+   "fix": "我们用 2010 年以来的每个区块检验预测；预测在打开数据前已冻结。"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "segment": 9,
-   "problem": "“比特币主要判据”把原文的主要整额单位写成了判据，丢失了计量单位这一层意思。",
-   "fix": "金额如今按美元计为整额的情况，多于按比特币的主要整额单位计为整额的情况"
+   "severity": "major",
+   "segment": 6,
+   "problem": "“按比特币计为整额的金额变少了” can mean that the absolute number fell. The comparison is about how common those amounts were.",
+   "fix": "长期变化主要来自按比特币计为整额的金额占比下降。"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 13,
-   "problem": "“（两者可同时成立）”是本段原文没有的补充；原文在第 52 段另行说明这一点。",
-   "fix": "我们分别判断这些输出是否按美元计为整额、是否按比特币计为整额。"
+   "severity": "minor",
+   "segment": 9,
+   "problem": "“比特币主要判据” loses the reference to the monetary unit or increment in “bitcoin's main round units,” which the sentence contrasts with a finer increment.",
+   "fix": "金额如今按美元计为整额的情况，比按比特币的主要整额单位计为整额更常见"
   },
   {
    "id": "F4",
-   "severity": "major",
+   "severity": "minor",
    "segment": 13,
-   "problem": "“对代币输出做探索性分母敏感性分析”容易让人以为分析对象是已经识别出的代币输出。原文指针对代币输出问题所做的分母敏感性检验。",
-   "fix": "剔除 2015 年的垃圾交易月份或改从 2016 年开始比较时（两项检验均已预注册），占比仍然较低；在针对代币输出问题所做的探索性分母敏感性分析中也是如此。"
+   "problem": "“（两者可同时成立）” adds a disclosure not made in this segment of the English. The separate paragraph on overlap already makes it.",
+   "fix": "我们分别判定 1,000 sats 及以上的输出（不含 OP_RETURN 和 coinbase 输出，仅限有价格的日期）是否按美元计为整额、是否按比特币计为整额。"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“取整到 1,000 sats 的占比”像是把金额舍入到 1,000 sats，而不是统计原本就恰为其整数倍的输出。",
-   "fix": "恰为 1,000 sats 整数倍的输出占比，在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。"
+   "severity": "major",
+   "segment": 13,
+   "problem": "“对代币输出做探索性分母敏感性分析” can imply that the analysis was performed on identified token outputs. It varies the denominator to account for possible token outputs.",
+   "fix": "以及在考虑代币输出影响的探索性分母敏感性分析中，这一下降仍然成立。"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 20,
-   "problem": "“输出远多于……输出”把原文的占比比较写成了两组可识别输出的数量比较；美元一侧是占比估计。",
-   "fix": "按比特币计为整额的占比远高于按美元计为整额的占比，分别为 10.9% 和 0.4%。"
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“取整到 1,000 sats” suggests changing an amount by rounding it, or rounding it to exactly 1,000 sats. The share is of outputs already equal to exact multiples.",
+   "fix": "恰为 1,000 sats 整数倍的输出占比，2015–19 年平均为 21.5%，2022–26 年平均为 6.7%。"
   },
   {
    "id": "F7",
-   "severity": "minor",
-   "segment": 26,
-   "problem": "“主运行”是生硬的直译，在来源说明中没有说清是哪次运行。",
-   "fix": "来源：The Economic Node，2026年12月10日主要分析的运行结果。"
+   "severity": "major",
+   "segment": 21,
+   "problem": "“比特币整额已逐渐变少” can read as a change in the absolute number. The headline describes declining prevalence among small outputs.",
+   "fix": "按比特币计为整额的金额在小额输出中已不那么常见"
   },
   {
    "id": "F8",
    "severity": "minor",
-   "segment": 28,
-   "problem": "“零碎的金额”容易被理解为金额很小或由零钱组成；这里的 “odd” 指金额按 BTC 表示时不成整额。",
-   "fix": "用美元算账的人转出 50 美元，在链上就可能显示为 0.00052381 BTC 这样一个不成整额的金额。"
+   "segment": 24,
+   "problem": "“携带……数据……的小额币” sounds like a category of low-value currencies rather than small outputs carrying data.",
+   "fix": "<dfn>铭文</dfn>输出（携带写入比特币的数据的小额输出，这些数据可以是图片等）"
   },
   {
    "id": "F9",
    "severity": "minor",
-   "segment": 29,
-   "problem": "“主要数字使用简单交易”没有自然地表达这些数字是根据此类交易算出的。",
-   "fix": "主要结果根据<b>简单交易</b>计算（有一个或两个输出，且不是合并交易）。"
+   "segment": 26,
+   "problem": "“2026年12月10日的主运行” is a literal rendering of “main run” that is not clear in a source credit.",
+   "fix": "来源：The Economic Node，2026年12月10日运行的主要分析。"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 32,
-   "problem": "“规模类别”未明确是输出的金额档，也与第 31、128 段的“金额档”不一致。",
-   "fix": "每组对应一个金额档。"
+   "segment": 28,
+   "problem": "“交易创建的一枚币” can be read as one whole bitcoin. The parenthetical defines an output regardless of its amount.",
+   "fix": "<dfn>输出</dfn>（一笔交易生成的一笔比特币资金）"
   },
   {
    "id": "F11",
    "severity": "minor",
-   "segment": 34,
-   "problem": "“主运行”“2025 日历年”和“154.5 百万个”是生硬的直译；应保留完整日历年的口径及以百万计的原数值。",
-   "fix": "来源：The Economic Node，主要分析的运行结果。2025 年全年，简单交易中的输出总数为 154.5（单位：百万个）。"
+   "segment": 29,
+   "problem": "“主要数字使用……一个或两个输出” has an unnatural subject and does not clearly attach the output count to each simple transaction.",
+   "fix": "主要数字根据<b>简单交易</b>得出（这类交易有一个或两个输出，且不是合并交易）。"
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 38,
-   "problem": "“证据表明”比 “the evidence suggests” 更肯定。",
-   "fix": "<b>证据提示：</b>"
+   "severity": "minor",
+   "segment": 32,
+   "problem": "“规模类别” does not tell the reader that the chart groups outputs by monetary amount; “美元才胜过……指标” also leaves the quantities being compared implicit.",
+   "fix": "每组对应一个金额档。……只有在低于 100 美元的金额档，美元整额占比才高于 10,000 sats 整数倍的占比。"
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“判定方法本身”把 “mechanical reasons” 缩窄成规则本身，未涵盖价格波动等因素通过测量方式造成的变化。",
-   "fix": "两项指标的变化可能是测量机制所致，而非人们的行为发生了变化。"
+   "severity": "minor",
+   "segment": 34,
+   "problem": "“主运行” and “154.5 百万个” are literal renderings that read as machine-translated Chinese.",
+   "fix": "来源：The Economic Node，主要分析。2025 年全年，简单交易中的输出共 154,500,000 个。"
   },
   {
    "id": "F14",
-   "severity": "minor",
-   "segment": 40,
-   "problem": "“一笔输入为恰好 50 美元的支付”表述生硬，不清楚是输入框中填的金额，还是支付的实际估值。",
-   "fix": "如果比特币价格在一天内波动，一笔支付即使输入的金额恰好是 50 美元，也可能落在我们的 ±1% 区间之外而未被计入。"
+   "severity": "major",
+   "segment": 36,
+   "problem": "“比特币整额逐渐变少” can mean an absolute count fell. The explanation here is that the exact-multiple share fell.",
+   "fix": "从长期看，美元取得领先主要是因为比特币整额占比下降。"
   },
   {
    "id": "F15",
    "severity": "critical",
-   "segment": 43,
-   "problem": "“波动较大的日期”和“平静日”把 2.8% 和 1.9% 的比较对象泛化了。承接上一句，这里比较的仍是 2025 年波动最大和最平静的两组日期。",
-   "fix": "比特币整额占比在波动最大的日子也略高，从最平静日的 1.9% 升至波动最大日的 2.8%。"
+   "segment": 38,
+   "problem": "“证据表明” is more conclusive than “What the evidence suggests.”",
+   "fix": "<b>证据提示：</b>"
   },
   {
    "id": "F16",
    "severity": "minor",
-   "segment": 44,
-   "problem": "“一个 50 美元的整额究竟是价格，还是有人买入了”把金额和行为直接并列，模糊了原文问的是这个金额代表什么。",
-   "fix": "以及恰为 50 美元的金额代表的是价格，还是一笔价值 50 美元的比特币买入。"
+   "segment": 40,
+   "problem": "“比特币在一天之内波动” leaves the variable unstated, and “一笔输入为恰好……的支付” is a literal rendering of the amount-entry example.",
+   "fix": "如果比特币价格在日内波动，即使一笔支付输入的金额正好是 50 美元，也可能落在我们的 ±1% 区间之外而未被计入。"
   },
   {
    "id": "F17",
-   "severity": "major",
-   "segment": 47,
-   "problem": "“金额是用该货币选定的”容易被读成实际使用了该货币；“chosen in that currency”指以该货币为单位确定金额。",
-   "fix": "这与金额是以该货币为单位确定的解释相符，但并不能证明这一点。"
+   "severity": "minor",
+   "segment": 42,
+   "problem": "“随金额缩放” reads like a graphical resizing operation rather than a test whose criterion varies with the amount.",
+   "fix": "对于 sats 步长问题，需要一种判据随金额大小调整的比特币检验。"
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 51,
-   "problem": "“从金额中扣除手续费”给 “fee deduction” 加上了原文未指定的扣除对象；“币的选择”又可能被误读为选择币种，而非为交易选币。",
-   "fix": "交易所提现和付款、钱包默认设置、手续费扣除方式以及交易选币。"
+   "severity": "minor",
+   "segment": 46,
+   "problem": "“门格尔” and “米塞斯” change proper names for which the supplied glossary gives no Chinese forms.",
+   "fix": "<a href=\"https://mises.org/library/book/origins-money\">Menger</a>和<a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>"
   },
   {
    "id": "F19",
-   "severity": "minor",
-   "segment": 52,
-   "problem": "“在 100,000 美元时”没有在例子里明确这是比特币价格；“没有证据表明……能否”也没有自然地表达证据不足以作出判断。",
-   "fix": "（比特币价格为 100,000 美元时，10,000 sats 等于 10 美元）。我们没有证据可以判断偶然性校正是否抵消了这一效应。"
+   "severity": "major",
+   "segment": 46,
+   "problem": "“任何人心中所想的货币” can mean the currency someone is thinking about. “The currency anyone thinks in” means the unit in which someone thinks about amounts.",
+   "fix": "整额特征无法告诉我们某个金额是不是价格、任何人是按哪种货币单位来考虑金额的，或货币发展到了哪个阶段。"
   },
   {
    "id": "F20",
-   "severity": "major",
-   "segment": 54,
-   "problem": "“时间点与代币协议相符，但这些数据无法识别它们”没有说清比较的是活动时间，也容易把无法识别的对象读成协议名称，而非相关输出。",
-   "fix": "跃升的时间与代币协议活动的时间相符，但这些数据无法识别哪些输出与代币协议有关。"
+   "severity": "minor",
+   "segment": 47,
+   "problem": "“金额是用该货币选定的” is a calque that can be read as referring to the currency used to pay rather than the unit in which the amount was chosen.",
+   "fix": "这与金额是按该货币单位选定的解释相符，但并不能证明这一点。"
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 55,
-   "problem": "“提出这些预测的较早扫描”把探索扫描提供线索写成扫描直接提出预测，混淆了探索结果与研究者据此作出的预测。",
-   "fix": "较早的扫描为提出这些预测提供了线索；检验预测的扫描重新读取了同一条区块链，所以用的并不是独立样本。"
+   "segment": 51,
+   "problem": "“交易所提现和付款” blurs payouts with ordinary payments; “币的选择” can mean choosing a currency rather than selecting coins to spend. “从金额中” adds a detail not specified in this list.",
+   "fix": "交易所提现和款项发放、钱包默认设置、手续费扣除以及选币。"
   },
   {
    "id": "F22",
-   "severity": "minor",
-   "segment": 57,
-   "problem": "“按规模”在这里指按输出金额分档，不是按样本或交易规模；与第 31 段的用语也不一致。",
-   "fix": "我们没有找到一项覆盖比特币整个历史、在同一批输出上按金额档直接比较美元整额与比特币整额的研究。"
+   "severity": "major",
+   "segment": 55,
+   "problem": "“提出这些预测的较早扫描” makes the first scan the source of the predictions themselves. Its results suggested the predictions; the second scan tested them.",
+   "fix": "检验预测的那次扫描与先前为这些预测提供线索的扫描读取了同一条区块链，因此所用数据并非独立样本。"
   },
   {
    "id": "F23",
-   "severity": "major",
-   "segment": 59,
-   "problem": "“以美元取整和以比特币取整”暗示研究改变了金额；“就我们所知”也没有保留原文把首次主张限定于所找到研究的措辞。",
-   "fix": "<b>本研究的贡献：</b>就我们查到的研究而言，这是首次覆盖比特币整个历史，在同一批链上输出中按金额档对照统计按美元计为整额和按比特币计为整额的金额。"
+   "severity": "minor",
+   "segment": 57,
+   "problem": "“在同一批输出上、按规模、跨越整个历史” is a calque, and “按规模” leaves it unclear whether the comparison is by monetary amount or transaction size.",
+   "fix": "我们没有找到覆盖比特币整个历史、对同一批输出按金额档直接比较美元整额与比特币整额的研究。"
   },
   {
    "id": "F24",
-   "severity": "minor",
-   "segment": 60,
-   "problem": "“购买比特币的金额”明说了购买对象，而这句原文只写 “purchases”。",
-   "fix": "美元整额代表的是价格还是一笔购买"
+   "severity": "major",
+   "segment": 59,
+   "problem": "“以美元取整和以比特币取整” describes rounding amounts, not counting existing amounts that meet each criterion. “就我们所知” also loses the reference to the work the authors found.",
+   "fix": "<b>本研究的贡献：</b>在我们找到的研究中，这是首次覆盖比特币整个历史，按金额档对同一批链上输出作并列统计，分别统计按美元计为整额和按比特币计为整额的金额。"
   },
   {
    "id": "F25",
    "severity": "major",
    "segment": 62,
-   "problem": "“取整检验”易被读成检验舍入操作；“讲述同样的故事”是生硬直译。",
-   "fix": "如果比特币整额检验随金额大小调整，结果还会一样吗？"
+   "problem": "“比特币取整检验” can imply a test that rounds amounts; “讲述同样的故事” is an unnatural literal rendering of the question about whether the result holds.",
+   "fix": "如果比特币整额检验的判据随金额大小调整，还会得出同样的结果吗？"
   },
   {
    "id": "F26",
    "severity": "major",
    "segment": 63,
-   "problem": "“固定在美元还是 sats 上”没有说清保持不变的是以相应单位表示的支付金额。",
-   "fix": "定期支付的金额，是以美元计保持不变，还是以 sats 计保持不变？"
+   "problem": "“定期支付是固定在美元还是 sats 上” does not identify what stays fixed. The question is whether the recurring payment amount remains constant in either unit.",
+   "fix": "定期支付的金额是以美元计保持不变，还是以 sats 计保持不变？"
   },
   {
    "id": "F27",
-   "severity": "critical",
+   "severity": "major",
    "segment": 68,
-   "problem": "“很少显示出这种情况”容易被读成比特币很少被用作记账单位；原文说这一项指标几乎没有提供这种用途的迹象，并未测量用途的频率。",
-   "fix": "仅看这一项指标，账本中的小额链上输出并未提供多少比特币被用作记账单位的迹象。"
+   "problem": "“账本在链上小额输出中很少显示出这种情况” can mean that the ledger occasionally shows actual use as a unit of account, rather than that it provides little evidence of such use.",
+   "fix": "单看这一项指标，链上小额输出很少提供比特币被用作记账单位的迹象。"
   },
   {
    "id": "F28",
    "severity": "major",
    "segment": 70,
-   "problem": "“落在美元整额……1% 以内”没有明确 1% 是与目标整额之间的相对偏差，而不是目标金额本身的 1%。",
-   "fix": "按当天收盘价估值，与某个美元整额（（1、2、2.5 或 5）× 10ⁿ 美元）相差不超过 1% 的输出计入美元整额，再减去预计仅凭偶然就会落在这一范围内的输出数量。"
+   "problem": "“落在美元整额……1% 以内” does not clearly say that 1% is the permitted difference from the target, not a fraction of the amount itself.",
+   "fix": "按当天收盘价折算，若输出金额与某个美元整额（即（1、2、2.5 或 5）× 10ⁿ 美元）相差不超过 1%，就计入美元整额一侧，再扣除预期会偶然落入该区间的输出数量。"
   },
   {
    "id": "F29",
    "severity": "minor",
-   "segment": 74,
-   "problem": "“只公布总数”可能被读成只公布一个总计；原文的 “totals” 允许分组汇总，但不公布逐项记录。",
-   "fix": "只公布汇总计数。"
+   "segment": 76,
+   "problem": "“只有 0.4%” adds emphasis to the neutral comparison “against 0.4%.”",
+   "fix": "而按美元计为整额的占 0.4%。"
   },
   {
    "id": "F30",
-   "severity": "critical",
+   "severity": "major",
    "segment": 78,
-   "problem": "“在需要时”给重新评估标记加了原文未写明的触发条件。",
-   "fix": "每周核查会将这些数字与较新区块的数据作比较，并将本研究标记为待重新评估。"
+   "problem": "“并在需要时” adds a condition to the stated reassessment procedure. The English says that the weekly check flags the study and does not state a trigger.",
+   "fix": "每周用较新的区块数据与这些数字作比较，并将本研究标记为待重新评估。"
   },
   {
    "id": "F31",
    "severity": "minor",
    "segment": 89,
-   "problem": "“理解比特币经济，一次一项发现”是生硬的逐词翻译。",
-   "fix": "通过一项项发现，逐步了解比特币经济。"
+   "problem": "“理解比特币经济，一次一项发现” copies the English construction and is not idiomatic Chinese.",
+   "fix": "通过一项项发现，了解比特币经济。"
   },
   {
    "id": "F32",
    "severity": "critical",
    "segment": 91,
-   "problem": "“另附任何更正的通知”容易被理解为更正通知只附在有新出版物的邮件上；原文把更正通知列为每周邮件之外的通知。",
-   "fix": "仅在有新出版物的周发送一封邮件；如有更正，另行通知。"
+   "problem": "“另附任何更正的通知” suggests correction notices are attachments to the weekly publication email. The English promises notice of any correction in addition to the publication emails.",
+   "fix": "只在有新文章发布的周发送邮件，每周一封。如有更正，也会发出通知。"
   },
   {
    "id": "F33",
-   "severity": "critical",
-   "segment": 98,
-   "problem": "“打开第二次扫描的结果”没有保留这里特指扫描产出数据的措辞；“只运行了一次检验”也可能被理解为只做了一项检验，而非整套检验只运行一次。",
-   "fix": "我们在打开第二次扫描生成的数据之前写下预测，并在比特币上加盖时间戳，随后只将各项检验运行了一遍。"
+   "severity": "minor",
+   "segment": 92,
+   "problem": "“这项研究” narrows the support label to the current study. The adjoining text describes support for the research programme and funding the next study.",
+   "fix": "支持我们的研究"
   },
   {
    "id": "F34",
-   "severity": "major",
-   "segment": 98,
-   "problem": "“第一次扫描提出了预测”把探索结果提供线索写成扫描本身提出预测。",
-   "fix": "第一次扫描为提出预测提供了线索，第二次扫描则用来检验这些预测。"
+   "severity": "minor",
+   "segment": 93,
+   "problem": "“可以帮助资助” is a literal rendering of “can help fund” that reads as two overlapping verbs.",
+   "fix": "如果我们的研究对你有用，你可以为下一项研究提供经费支持。"
   },
   {
    "id": "F35",
-   "severity": "critical",
-   "segment": 99,
-   "problem": "“美元取整”“以比特币取整”写成了舍入操作；“1,000 sats 的占比”“10,000 sats 的占比”也可能被读成恰好等于该金额的占比，而不是其整数倍。",
-   "fix": "<b>已确认：</b>在简单交易的小额输出中，2025 年和 2026 年的美元整额净占比高于恰为 10,000 sats 整数倍的输出占比。恰为 1,000 sats 整数倍的输出占比从 2015–19 年到 2022–26 年下降；去掉 2015 年的垃圾交易月份，或改从 2016 年开始比较，下降仍然成立。恰为 10,000 sats 整数倍的输出占比也下降了（仅作描述，未作检验）。大额输出按比特币计为整额的情况远多于按美元计为整额的情况。"
+   "severity": "minor",
+   "segment": 94,
+   "problem": "“支持这项研究” narrows the same support label to the current study.",
+   "fix": "<a class=\"support-btn\" href=\"/support/\" data-support>支持我们的研究</a>"
   },
   {
    "id": "F36",
-   "severity": "major",
-   "segment": 100,
-   "problem": "“比特币取整”暗示舍入；“1,000 sats 水平”也没有明确比较对象是该步长的整数倍占比。",
-   "fix": "<b>未确认：</b>美元整额占比高于恰为 1,000 sats 整数倍的输出占比。按这一较细的判据，比特币整额占比仍然领先。"
+   "severity": "minor",
+   "segment": 95,
+   "problem": "“敏感性表格” sounds as though sensitivity describes the tables themselves, rather than the analyses they report.",
+   "fix": "敏感性分析表"
   },
   {
    "id": "F37",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "“更精细的比特币检验不成立”像是说检验本身无效；原文说采用较细判据时，预测的美元领先未通过检验。“主要交叉”也未说清是哪项比较发生了领先反转。",
-   "fix": "按主要判据，领先关系发生反转，且占比下降成立；但按更细的比特币整额判据，美元领先的预测未通过检验。方案的结果表将这种组合标为“范围更窄”。"
+   "severity": "major",
+   "segment": 100,
+   "problem": "“比特币从 0 到 979,414 的每个区块；有价格日期的输出” does not clearly distinguish the range of block heights scanned from the dated subset of outputs included.",
+   "fix": "比特币区块链上高度为 0 至 979,414 的所有区块；仅纳入有价格数据的日期内的输出（2010年8月16日至2026年12月9日）"
   },
   {
    "id": "F38",
-   "severity": "major",
-   "segment": 102,
-   "problem": "“写入我们代码的总体和定年规则”像是把总体数据写入了代码；“定年”也不是这里所指的领先反转年份判定。",
-   "fix": "平静日检验采用的是运行前在代码中设定的分析总体和交叉年份判定规则（见下文披露）。"
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“打开第二次扫描的结果” blurs the distinction between opening the scan outputs and examining the test results. “第一次扫描提出了预测” also turns exploratory evidence that suggested predictions into predictions from the scan itself.",
+   "fix": "我们在打开第二次扫描生成的输出之前写下预测，并在比特币上加盖时间戳，随后只运行了一次检验。第一次扫描的探索性结果在当时已经知晓，方案也披露了这一点：第一次扫描为形成预测提供了线索，第二次扫描检验了这些预测。"
   },
   {
    "id": "F39",
-   "severity": "minor",
-   "segment": 104,
-   "problem": "“推断借助统计检验超出所统计的数据”缺少超出数据后所得的判断；“证据……限定或反驳”也没有准确表达后续证据可能表明发现需要加以限定，或与发现相矛盾。",
-   "fix": "推断借助统计检验作出超出所统计数据本身的判断；……只有当后续证据复现某项发现、表明该发现需要加以限定，或与该发现相矛盾时，状态才会改变。"
+   "severity": "critical",
+   "segment": 102,
+   "problem": "“美元取整” and “以比特币取整” describe a rounding operation. “10,000 sats 的占比” and “1,000 sats 的占比” can mean shares of those exact amounts rather than shares of exact multiples.",
+   "fix": "<b>已确认：</b>在简单交易的小额输出中，美元整额净占比在 2025 年和 2026 年高于恰为 10,000 sats 整数倍的占比。恰为 1,000 sats 整数倍的占比从 2015–19 年到 2022–26 年下降；去掉 2015 年的垃圾交易月份或从 2016 年开始比较时也是如此。恰为 10,000 sats 整数倍的占比也下降了（仅作描述，未进行检验）。大额输出按比特币计为整额的情况远多于按美元计为整额的情况。"
   },
   {
    "id": "F40",
-   "severity": "critical",
-   "segment": 105,
-   "problem": "“以美元取整”“取整到 10,000 sats”把对既有输出金额的分类写成了舍入操作，改变了两个百分比所指的类别。",
-   "fix": "2025 年简单交易中的小额输出（低于 100 美元）中，按美元计为整额的占比为 3.9%（扣除偶然因素后），恰为 10,000 sats 整数倍的占比为 2.0%。"
+   "severity": "major",
+   "segment": 103,
+   "problem": "“比特币取整仍然领先” describes a rounding operation rather than the share of amounts already round at the finer level.",
+   "fix": "<b>未确认：</b>按 1,000 sats 判据，未确认美元整额占比领先。按这一判据，比特币整额占比仍然领先。"
   },
   {
    "id": "F41",
-   "severity": "critical",
-   "segment": 106,
-   "problem": "“若计入 1,000 sats”可以被读成计入金额恰好等于 1,000 sats 的输出；“以比特币取整”又暗示舍入。",
-   "fix": "若按是否恰为 1,000 sats 的整数倍来判定，同一批输出中有 5.6% 按比特币计为整额，因此按这一更细的判据，比特币整额占比仍然领先。"
+   "severity": "major",
+   "segment": 104,
+   "problem": "“更精细的比特币检验不成立” can mean the test itself is invalid. It is the predicted dollar lead at the finer level that failed the test.",
+   "fix": "当主要比较中的领先反转和占比下降均成立，但更细步长下美元领先的预测未通过检验时，方案的结果表给出这一标签。"
   },
   {
    "id": "F42",
-   "severity": "critical",
-   "segment": 107,
-   "problem": "“取整到 1,000 sats 的小额简单输出”误把整数倍判据写成舍入，也没有明确“简单”指交易形态，不是输出类型。",
-   "fix": "在简单交易的小额输出中，恰为 1,000 sats 整数倍的占比在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。"
+   "severity": "minor",
+   "segment": 105,
+   "problem": "“写入我们代码的总体和定年规则” is a calque. “定年” can suggest dating an object rather than deciding which year qualifies as the crossover.",
+   "fix": "平静日检验采用了运行前在代码中设定的分析总体和交叉年份判定规则（见下文披露）。"
   },
   {
    "id": "F43",
    "severity": "minor",
-   "segment": 108,
-   "problem": "“2015年七月至9月”混用汉字和阿拉伯数字，不符合中文日期格式。",
-   "fix": "2015年7月至9月"
+   "segment": 107,
+   "problem": "“推断借助统计检验超出所统计的数据” leaves the reader to infer what extends beyond the counted data. It is the conclusion.",
+   "fix": "推断借助统计检验得出超出已统计数据本身的结论"
   },
   {
    "id": "F44",
    "severity": "critical",
-   "segment": 109,
-   "problem": "“取整到 10,000 sats”“以美元取整”把两个占比所对应的原有金额特征写成了舍入操作。",
-   "fix": "2025 年简单交易中的大额输出（超过 10,000 美元）中，恰为 10,000 sats 整数倍的占比为 10.9%，按美元计为整额的占比为 0.4%。"
+   "segment": 108,
+   "problem": "“以美元取整” implies an operation on the amounts. “取整到 10,000 sats” can indicate rounding to exactly 10,000 sats rather than observing exact multiples.",
+   "fix": "2025 年简单交易中的小额输出（低于 100 美元）里，按美元计为整额的净占比为 3.9%（已扣除偶然基线），恰为 10,000 sats 整数倍的占比为 2.0%。"
   },
   {
    "id": "F45",
    "severity": "critical",
-   "segment": 110,
-   "problem": "“在 2025 年首次领先”把 “first lead” 按字面译成从未有过的第一次领先，与同段的 2020–22 年领先矛盾。第 53、224 段说明这里指按预定规则持续领先的起点。",
-   "fix": "无论按全部日期还是仅按平静日计算，美元持续领先的起点都是 2025 年；仅按平静日计算，美元在 2020–22 年也曾领先，2023–24 年则持平。"
+   "segment": 109,
+   "problem": "“若计入 1,000 sats” can mean adding only outputs of exactly 1,000 sats. “以比特币取整” again suggests transforming the amounts.",
+   "fix": "若以 1,000 sats 的整数倍为判据，同一批输出中有 5.6% 按比特币计为整额，因此按这一更细的判据，比特币整额占比仍然领先。"
   },
   {
    "id": "F46",
-   "severity": "major",
-   "segment": 111,
-   "problem": "“相对于……取整成立”没有表达比较的是按两个步长判定所得的整额占比，并继续把判定写成舍入。",
-   "fix": "美元整额占比高于恰为 10,000 sats 整数倍的输出占比，但不高于恰为 1,000 sats 整数倍的输出占比。"
+   "severity": "critical",
+   "segment": 110,
+   "problem": "“取整到 1,000 sats 的小额简单输出” makes an exact-multiple observation sound like a rounding operation and applies the simple classification to outputs rather than transactions.",
+   "fix": "简单交易的小额输出中，恰为 1,000 sats 整数倍的占比，2015–19 年平均为 21.5%，2022–26 年平均为 6.7%。"
   },
   {
    "id": "F47",
-   "severity": "critical",
-   "segment": 112,
-   "problem": "“以美元取整的情况多于以比特币取整”把链上观察结果改成了金额被舍入的说法；原文只说金额在哪种单位下呈整额。",
-   "fix": "链上小额输出按美元计为整额的情况多于按比特币计为整额的情况。这与金额以美元为单位确定的解释相符，但不是以美元定价的证据。"
+   "severity": "major",
+   "segment": 111,
+   "problem": "“去掉……以及从……时” can read as one combined exclusion rather than two separate checks. The months also use mixed numeral styles.",
+   "fix": "无论是去掉2015年7月至9月的垃圾交易月份，还是从 2016 年开始比较，下降都依然成立。"
   },
   {
    "id": "F48",
-   "severity": "major",
-   "segment": 113,
-   "problem": "“大额输出的比特币取整”暗示发生了舍入，而此处解读的是大额输出呈现的整额特征。",
-   "fix": "大额输出按比特币计为整额的现象，与托管、交易所及资金库的资金转移相符，但不是定价的证据；数据无法区分这些情况。"
+   "severity": "critical",
+   "segment": 112,
+   "problem": "“取整到 10,000 sats” and “以美元取整” report apparent rounding operations, not shares of outputs meeting the two criteria.",
+   "fix": "2025 年简单交易中的大额输出（超过 10,000 美元）里，恰为 10,000 sats 整数倍的占比为 10.9%，按美元计为整额的占比为 0.4%。"
   },
   {
    "id": "F49",
-   "severity": "minor",
-   "segment": 116,
-   "problem": "“且在有收盘价的日期”缺少与输出相连的动作，没有清楚表明收盘价对应输出产生的那一天。",
-   "fix": "且产生于有收盘价的日期（自2010年8月16日起）。"
+   "severity": "major",
+   "segment": 114,
+   "problem": "“相对于……取整成立” compares the lead to rounding operations rather than to the shares at two measured increments.",
+   "fix": "美元整额占比高于恰为 10,000 sats 整数倍的占比，但不高于恰为 1,000 sats 整数倍的占比。"
   },
   {
    "id": "F50",
-   "severity": "minor",
-   "segment": 119,
-   "problem": "“规模类别”未明确这是按美元价值划分的金额档，与第 31、128 段的译法不一致。",
-   "fix": "金额档"
+   "severity": "critical",
+   "segment": 115,
+   "problem": "“以美元取整的情况多于以比特币取整” describes how amounts were rounded, not how often existing amounts meet the criteria. This matters because the next clause offers an interpretation, not an observation about how the amounts were chosen.",
+   "fix": "链上小额输出按美元计为整额的情况比按比特币计为整额更常见，这与金额是按美元单位选定的解释相符；但这不是以美元定价的证据。"
   },
   {
    "id": "F51",
-   "severity": "minor",
-   "segment": 124,
-   "problem": "“近区间”与表头“近整额区间”指同一区间，定义和表头用词不一致。",
-   "fix": "报告的占比等于近整额区间的占比，减去偏离目标 3–5% 的偶然基线区间合计占比的一半。"
+   "severity": "major",
+   "segment": 116,
+   "problem": "“比特币取整” again describes an operation. “资金库” can suggest a technical storage facility rather than treasury activity, and “尚无定论” blurs the “Unresolved” status with the glossary's separate “Inconclusive” result label.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-I3\">I3</a> · 解读 · <b>尚未解决</b></span><br>大额输出按比特币计为整额的现象，与托管、交易所及财资管理中的资金调拨相符，并不是定价的证据；数据无法区分这些情况。"
   },
   {
    "id": "F52",
-   "severity": "critical",
-   "segment": 131,
-   "problem": "“规模模式和下降的一部分”可被读成固定步长解释了整个金额档差异，只解释了部分下降；原文对两者都只说可能解释一部分。前面的“约 10 美元”也应明确对应步长，而非所有低于该步长的输出。",
-   "fix": "金额低于 10,000 sats 的输出根本无法通过检验（比特币价格为 100,000 美元时，这一步长约合 10 美元）。……不同金额档之间的差异和占比下降，都可能有一部分源于这个机制，而不是行为变化。"
+   "severity": "minor",
+   "segment": 119,
+   "problem": "“且在有收盘价的日期” is an incomplete condition: the output must have been created on such a date.",
+   "fix": "且生成于有收盘价的日期（自2010年8月16日起）。"
   },
   {
    "id": "F53",
    "severity": "minor",
-   "segment": 133,
-   "problem": "“并不对应任何定价”把 “without any price” 从没有对应的价格换成了没有定价行为。",
-   "fix": "会产生并不对应任何价格的美元整额输出。"
+   "segment": 122,
+   "problem": "“规模类别” does not identify monetary value as the basis for the class, despite the immediately following definition in dollars.",
+   "fix": "金额档"
   },
   {
    "id": "F54",
    "severity": "minor",
-   "segment": 134,
-   "problem": "“均匀偶然调整”是生硬直译；原文用百分比表示扣除的基线占比，用百分点表示领先幅度。译文算术含义未变，但没有保留两种量的表达区别。",
-   "fix": "方案根据均匀分布的偶然基线校正 sats 整额占比（10,000 sats 判据减去 0.01% 的基线占比，1,000 sats 判据减去 0.1% 的基线占比）"
+   "segment": 125,
+   "problem": "“每个 UTC 日一个” is a literal construction with an unstated object and unit.",
+   "fix": "每个 UTC 自然日有一个收盘价"
   },
   {
    "id": "F55",
-   "severity": "major",
-   "segment": 137,
-   "problem": "“偶然基线区间的宽度”没有说明 1.933 倍比较的是两侧偶然基线区间的合计宽度，而不是任一单侧区间的宽度。",
-   "fix": "按对数计，两侧偶然基线区间的合计宽度是近整额区间宽度的 1.933 倍，而不是恰好 2 倍。"
+   "severity": "critical",
+   "segment": 127,
+   "problem": "In “后者宽度约为前者的两倍”, the preceding noun phrase is the combined share in the chance bands, not their width. “已识别输出” also leaves out what the outputs would have been identified as.",
+   "fix": "报告的占比等于近整额区间内的占比，减去偏离整额目标 3–5% 的偶然基线区间合计占比的一半。基线区间的总宽度约为近整额区间的两倍。这是净估计值，不是逐个识别为美元整额的输出数量。"
   },
   {
    "id": "F56",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“在 3–5% 偶然区间内”没有指出 3–5% 是相对于美元整额目标的偏离幅度。",
-   "fix": "落在偏离美元整额目标 3–5% 的偶然基线区间内的占比"
+   "severity": "critical",
+   "segment": 134,
+   "problem": "“规模模式和下降的一部分” can say that the entire size pattern, but only part of the decline, has a mechanical explanation. “无法进入……网格” can also mean failing to be a multiple, rather than being below the minimum possible multiple.",
+   "fix": "不同金额档之间的差异和占比下降，都可能有一部分源于这一机制，而不是行为变化。这些数据无法说明具体有多少：冻结的表格未列出小额输出中低于 10,000 sats、因而不可能通过该项检验的占比。"
   },
   {
    "id": "F57",
    "severity": "minor",
-   "segment": 143,
-   "problem": "“净值”没有明确表格这一列仍是占比，而非金额或计数。",
-   "fix": "净占比（报告值）"
+   "segment": 136,
+   "problem": "“并不对应任何定价” refers to a pricing process, whereas “without any price” refers to the output not representing a price.",
+   "fix": "以法币输入金额的钱包，以及按“买入价值 X 美元的比特币”操作的提现，都可能形成不代表任何价格的美元整额输出。"
   },
   {
    "id": "F58",
-   "severity": "minor",
-   "segment": 144,
-   "problem": "“十二月9日”混用汉字和阿拉伯数字，不符合中文日期格式。",
-   "fix": "2026（截至12月9日）"
+   "severity": "major",
+   "segment": 137,
+   "problem": "“均匀偶然调整” does not clearly state the assumption behind the adjustment: the chance baseline for sats assumes a uniform distribution.",
+   "fix": "方案在均匀随机的假设下对 sats 整额占比作校正"
   },
   {
    "id": "F59",
-   "severity": "minor",
-   "segment": 146,
-   "problem": "“价格文件与第一次扫描的逐字节相同”缺少比较对象“文件”。",
-   "fix": "在 T1 之前，我们核实了价格文件与第一次扫描使用的文件逐字节一致"
+   "severity": "major",
+   "segment": 140,
+   "problem": "“不改变任何检验结果” can deny any change in the reported numerical results, even though the example gives such a change. What stays unchanged is the test determination and the ordering.",
+   "fix": "不改变任何检验的判定或各项占比的排序。"
   },
   {
    "id": "F60",
    "severity": "major",
-   "segment": 157,
-   "problem": "“按 1,000 sats 水平”没有说清是更换整额判据，不是把比较限定在金额为 1,000 sats 的输出。",
-   "fix": "同上，但以恰为 1,000 sats 的整数倍作为比特币整额判据"
+   "segment": 142,
+   "problem": "“3–5% 偶然区间” does not state what the percentages refer to: distance from the round-dollar target.",
+   "fix": "落在偏离美元整额目标 3–5% 的偶然基线区间内的占比"
   },
   {
    "id": "F61",
-   "severity": "major",
-   "segment": 176,
-   "problem": "“2014 年比特币领先约 28 个百分点，因此不会影响交叉年份”没有说清不影响交叉年份的是缺失的日期。",
-   "fix": "Kraken 文件缺少 2014 年的十个日期；由于这一年比特币领先约 28 个百分点，缺失这些日期不会影响交叉年份。"
+   "severity": "minor",
+   "segment": 146,
+   "problem": "“净值” is generic and can suggest a monetary net value. This table column reports a net share.",
+   "fix": "净占比（报告值）"
   },
   {
    "id": "F62",
    "severity": "minor",
-   "segment": 176,
-   "problem": "“美元整额会漂出”是生硬的直译，容易让人误以为原始金额在变化，而不是按当天价格估值后落在判定范围之外。",
-   "fix": "在这样的日子里，按当天价格估值后落在我们 ±1% 区间之外的美元整额较少，但仍可能有一些。"
+   "segment": 147,
+   "problem": "“截至十二月9日” mixes numeral styles and departs from the glossary's Chinese date convention.",
+   "fix": "2026 年（截至12月9日）"
   },
   {
    "id": "F63",
    "severity": "minor",
-   "segment": 220,
-   "problem": "“十二月8日”混用汉字和阿拉伯数字，不符合中文日期格式。",
-   "fix": "2026（截至12月8日）"
+   "segment": 149,
+   "problem": "“价格文件与第一次扫描的逐字节相同” leaves the second file implicit in an awkward construction. The byte comparison is between the files used in the two scans.",
+   "fix": "在 T1 之前，我们核实两次扫描所用的价格文件逐字节相同："
   },
   {
    "id": "F64",
    "severity": "minor",
-   "segment": 234,
-   "problem": "“2015年七月至9月”混用汉字和阿拉伯数字，不符合中文日期格式。",
-   "fix": "2015年7月至9月"
+   "segment": 160,
+   "problem": "“按 1,000 sats 水平” is a calque and does not clearly identify 1,000 sats as the increment used in the criterion.",
+   "fix": "同上，改用 1,000 sats 整数倍判据"
   },
   {
    "id": "F65",
    "severity": "minor",
-   "segment": 238,
-   "problem": "“每年 60.0 百万个”是生硬的数字表达；应保留 60.0、以百万个为单位及 2026 年按 343 天折算的口径。",
-   "fix": "2022–26 年，简单交易中的小额输出以 2022 年的数量为上限：每年 60.0（单位：百万个输出），2026 年按 343 天折算。"
+   "segment": 179,
+   "problem": "“美元整额会漂出” makes the amounts sound as though they move. It is the valuation relative to the detection band that can cause an amount to be missed.",
+   "fix": "在这样的日子里，落到我们 ±1% 区间之外的美元整额较少，但仍有一些可能落在区间之外。"
   },
   {
    "id": "F66",
-   "severity": "critical",
-   "segment": 241,
-   "problem": "“2022 年以来新增的小额输出”可能被理解为此后新产生的全部小额输出，而原文只对超出 2022 年基准数量的那部分作假设。",
-   "fix": "代币一行假设，超出 2022 年基准数量的那部分小额输出全部不符合比特币整额判据。"
+   "severity": "minor",
+   "segment": 223,
+   "problem": "“截至十二月8日” mixes numeral styles and departs from the glossary's Chinese date convention.",
+   "fix": "2026 年（截至12月8日）"
   },
   {
    "id": "F67",
-   "severity": "major",
-   "segment": 243,
-   "problem": "“两者都为本页增加了局限”没有区分审查发现并补充披露局限，与审查本身给研究造成局限。“一个与之分开的 AI 红队”也是生硬直译。",
-   "fix": "技术材料审查逐行核查了分析产出，随后另由 AI 红队对照方案、代码和分析产出审查页面草稿。两项审查均未改变检验结果，但都促使我们在本页补充说明研究局限："
+   "severity": "minor",
+   "segment": 237,
+   "problem": "“2015年七月至9月” mixes numeral styles within one date range.",
+   "fix": "从早期时段中去掉2015年7月至9月（2015 年的洪泛攻击）"
   },
   {
    "id": "F68",
-   "severity": "minor",
-   "segment": 245,
-   "problem": "“约 1.28 十亿个”和“推动了额外的精度”是生硬直译；“整枚比特币金额”也可明确为以整枚为单位的金额，避免被读成恰好一枚。",
-   "fix": "它统计了截至区块 613,999 的非零输出的小数精度，输出总数以十亿个计约为 1.28。……恰为整枚比特币整数倍的金额……该研究提出，以法币确定支付金额可能是金额精度提高的原因，但没有测量按法币计为整额的情况。"
+   "severity": "major",
+   "segment": 230,
+   "problem": "“恰为 1,000 sats 整数倍的小额输出占比” can be read as the share of all outputs that are both small and exact multiples. Small outputs are the denominator.",
+   "fix": "每一行都比较两个时段中小额输出里恰为 1,000 sats 整数倍的占比：一个早期时段和 2022–26 年。"
   },
   {
    "id": "F69",
-   "severity": "major",
-   "segment": 246,
-   "problem": "“单笔转账”可能被读成任何单独计数的转账；原文比较的是只含一笔转账的交易与含多笔转账的交易。“187 百万笔”也不符合自然中文表达。",
-   "fix": "转账总笔数以百万计约为 187，其中平均 23.7% 的金额为整美元。只有一笔转账的交易中，转账金额为整美元的比例远高于含多笔转账的交易中的相应比例。"
+   "severity": "minor",
+   "segment": 241,
+   "problem": "“每年 60.0 百万个” is a literal rendering that does not read naturally in Chinese.",
+   "fix": "每年 60,000,000 个，2026 年按 343 天折算"
   },
   {
    "id": "F70",
    "severity": "minor",
-   "segment": 247,
-   "problem": "“按交易形态和规模划分”“按规模的对比”可能被读成按交易规模划分，而这里的第二个维度是输出的金额档。",
-   "fix": "按交易形态和输出金额档划分；……不同金额档的对比……"
+   "segment": 243,
+   "problem": "“简单交易组可能被掏空” can suggest deliberate depletion. The English describes a possible shift in which group contains the outputs.",
+   "fix": "除合并交易外，将所有形态合并计算，以考虑交易所改用批量交易、使原有输出移出简单交易组的可能性。"
   },
   {
    "id": "F71",
-   "severity": "minor",
-   "segment": 258,
-   "problem": "“在第二次扫描上”是生硬直译，没有说清用的是扫描产出的数据。",
-   "fix": "用第二次扫描生成的数据进行确认检验"
+   "severity": "critical",
+   "segment": 244,
+   "problem": "“2022 年以来新增的小额输出全部” can mean all newly created small outputs since 2022. The assumption applies only to the excess above the 2022 count.",
+   "fix": "代币一行假设，超出 2022 年小额输出数量水平的那部分输出全部不符合比特币整额判据。"
   },
   {
    "id": "F72",
    "severity": "minor",
-   "segment": 277,
-   "problem": "“按日期、交易形态和规模的计数”没有说清最后一项是输出金额档，而非交易规模，与第 128 段用词不一致。",
-   "fix": "按日期、交易形态和输出金额档汇总的计数"
+   "segment": 246,
+   "problem": "“一个与之分开的 AI 红队” is a literal construction that obscures the distinction between the two reviews.",
+   "fix": "随后另由 AI 红队对照方案、代码和输出审查了页面草稿。"
   },
   {
    "id": "F73",
    "severity": "major",
-   "segment": 284,
-   "problem": "“以美元取整”把指标名称写成舍入操作，也与第 123 段同一指标的名称不一致。",
-   "fix": "<a href=\"/methods/measures/#round-usd-net\">按美元计为整额（扣除偶然因素）</a> <span class=\"muted\">(第 1 版)</span>"
+   "segment": 246,
+   "problem": "“为本页增加了局限” can mean the reviews introduced limitations rather than documenting them. “重复计数” can also suggest duplicate counts inside one measure, rather than an output counted under both measures.",
+   "fix": "两项审查都促使我们在本页补充局限说明：2023 年的铭文、针对代币输出的敏感性分析、固定的 sats 步长、价格接近美元整额时同一输出可能同时计入两项指标，以及分别有利于两侧指标的偏差。"
   },
   {
    "id": "F74",
-   "severity": "major",
-   "segment": 285,
-   "problem": "“以比特币取整”把指标名称写成舍入操作，也与第 125 段的名称不一致。",
-   "fix": "<a href=\"/methods/measures/#round-sats-10k\">按比特币计为整额（10,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
+   "severity": "minor",
+   "segment": 248,
+   "problem": "“约 1.28 十亿个” copies the English grouping in a form that reads unnaturally in Chinese.",
+   "fix": "它统计了截至区块 613,999 的约 1,280,000,000 个非零输出的小数精度。"
   },
   {
    "id": "F75",
    "severity": "major",
-   "segment": 286,
-   "problem": "“以比特币取整”把指标名称写成舍入操作，也与第 125 段的名称不一致。",
-   "fix": "<a href=\"/methods/measures/#round-sats-1k\">按比特币计为整额（1,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
+   "segment": 248,
+   "problem": "“整枚比特币金额” can be read as amounts of exactly one bitcoin. The comparison refers to outputs amounting to any whole number of bitcoin.",
+   "fix": "金额为整数个 BTC 的输出占比，从 2012 年的约 10% 降至 2019 年以来的约 0.6%。"
   },
   {
    "id": "F76",
    "severity": "minor",
-   "segment": 287,
-   "problem": "“输出的规模类别”与正文中的“金额档”指同一指标，名称不一致。",
-   "fix": "<a href=\"/methods/measures/#size-class-output-usd\">输出金额档（美元）</a> <span class=\"muted\">(第 1 版)</span>"
+   "segment": 248,
+   "problem": "“推动了额外的精度” is a calque that obscures what the cited work suggested had increased.",
+   "fix": "它提出，以法币设定支付金额可能是金额精度提高的原因，但没有测量按法币计为整额的情况。"
   },
   {
    "id": "F77",
-   "severity": "major",
-   "segment": 302,
-   "problem": "“每个提到的来源”比 “every named source” 范围更广；“改由本站托管”则增加了原文没有说明的托管迁移。",
-   "fix": "每个明确列名的来源都加了链接，图表针对手机重新绘制，研究材料由本站托管。"
+   "severity": "minor",
+   "segment": 249,
+   "problem": "“约 187 百万笔” is a literal grouping that does not read naturally in Chinese.",
+   "fix": "约 187,000,000 笔转账"
   },
   {
    "id": "F78",
+   "severity": "critical",
+   "segment": 249,
+   "problem": "“单笔转账金额” can mean the amount of any individual transfer, including one inside a multi-transfer transaction. The cited finding compares transfers in single-transfer transactions with transfers in multi-transfer transactions.",
+   "fix": "只含一笔转账的交易中，转账金额为整美元的比例远高于包含多笔转账的交易中的相应比例。"
+  },
+  {
+   "id": "F79",
+   "severity": "minor",
+   "segment": 250,
+   "problem": "“按交易形态和规模划分” can be read as grouping by transaction size. The size split is by output amount.",
+   "fix": "按交易形态和输出金额档划分"
+  },
+  {
+   "id": "F80",
    "severity": "major",
-   "segment": 302,
-   "problem": "“为提高可读性和开放链接”把 “open links” 写成创始人采取的动作。原文可确定的是链接的开放性属于审查事项。",
-   "fix": "<span class=\"muted\">原因：创始人审查了已发布页面的可读性，并检查了链接的开放可访问性。</span>"
+   "segment": 250,
+   "problem": "“按比特币计为整额的金额变少了” can imply a fall in the count rather than the prevalence of round-bitcoin amounts.",
+   "fix": "长期变化主要来自比特币整额占比下降"
+  },
+  {
+   "id": "F81",
+   "severity": "minor",
+   "segment": 273,
+   "problem": "“质疑者环节与编辑环节” adds a formal two-stage structure not stated in the English label.",
+   "fix": "外部 AI 审查，第 2 轮（质疑者审查及编辑）"
+  },
+  {
+   "id": "F82",
+   "severity": "minor",
+   "segment": 279,
+   "problem": "“研究材料” drops the explicit reference to this study's materials.",
+   "fix": "以下所有内容都在本站托管的<a href=\"/research/does-anyone-price-in-bitcoin/materials/\">本研究的材料</a>中。"
+  },
+  {
+   "id": "F83",
+   "severity": "major",
+   "segment": 280,
+   "problem": "“按日期、交易形态和规模的计数” can imply that the table is grouped by transaction size rather than the dollar size of outputs.",
+   "fix": "按日期、交易形态和输出金额档统计的计数"
+  },
+  {
+   "id": "F84",
+   "severity": "major",
+   "segment": 281,
+   "problem": "“一项修订中规定的检验” says the check was specified in the amendment. “An amendment check” does not make that stronger claim; the page discloses an implementation choice absent from the frozen text.",
+   "fix": "本页的每个数字都对应一项冻结检验、一项与修订有关的检验，或一项已标明为探索性的计算。"
+  },
+  {
+   "id": "F85",
+   "severity": "major",
+   "segment": 287,
+   "problem": "“以美元取整” names a rounding operation rather than the defined condition “Round in dollars.” It is inconsistent with the definition heading.",
+   "fix": "<a href=\"/methods/measures/#round-usd-net\">按美元计为整额（扣除偶然因素）</a>"
+  },
+  {
+   "id": "F86",
+   "severity": "major",
+   "segment": 288,
+   "problem": "“以比特币取整” names a rounding operation rather than the defined condition “Round in bitcoin.”",
+   "fix": "<a href=\"/methods/measures/#round-sats-10k\">按比特币计为整额（10,000 sats）</a>"
+  },
+  {
+   "id": "F87",
+   "severity": "major",
+   "segment": 289,
+   "problem": "“以比特币取整” repeats the same departure from the definition heading for the finer measure.",
+   "fix": "<a href=\"/methods/measures/#round-sats-1k\">按比特币计为整额（1,000 sats）</a>"
+  },
+  {
+   "id": "F88",
+   "severity": "minor",
+   "segment": 290,
+   "problem": "“输出的规模类别” is less explicit than the page's monetary definition and inconsistent with the clearer “金额档” used elsewhere.",
+   "fix": "<a href=\"/methods/measures/#size-class-output-usd\">输出金额档（美元）</a>"
+  },
+  {
+   "id": "F89",
+   "severity": "major",
+   "segment": 305,
+   "problem": "“每个提到的来源” broadens “every named source”; “改由本站托管” implies previous hosting elsewhere; and “为提高可读性和开放链接” turns the topics of the review into actions and leaves “开放链接” unclear.",
+   "fix": "每个点名的来源都加了链接，图表针对手机屏幕重新绘制，研究材料现由本站托管。<span class=\"muted\">原因：创始人审阅了已发布的页面，检查其可读性及链接的可访问性。</span>"
   }
  ],
  "could_not_verify": [
-  "第 82 段未提供链接目标页的正式英文标题，无法判定链接文字是页面标题还是导航说明。若是标题，应保留英文标题并在方括号内附译名。",
-  "第 302 段的 “open links” 未明确指链接能否访问，还是链接目标是否公开可读；建议译法不承诺所有来源正文均可免费获取。",
-  "所给材料不包括实际图表、完整表格或关联文件，无法核对这些材料在发布页面上的呈现是否与所给文字一致。"
+  "Segment 82: The linked page's title is not supplied. If “Why we fix our tests before looking at the results.” is the title rather than descriptive link text, the glossary requires keeping it in English and adding the Chinese translation in square brackets.",
+  "Segment 86: The English does not unambiguously establish whether “each one” refers to each reader question or each future study selected from the list.",
+  "Segment 113: “First lead in 2025” is ambiguous in the same sentence that reports an earlier lead. Elsewhere 2025 is the first year of the lasting lead under the preset rule; the translation follows the literal wording here.",
+  "Segment 177: The English does not establish whether “or above” means coarser test increments or something else. The supplied results report tests at 10,000 and 1,000 sats; the translation reads it as a claim about larger increments.",
+  "Segment 256: The directory listing is not supplied. If “reviews” is the literal folder name rather than a description, it should be retained in English.",
+  "Segment 305: “Open links” could refer to links being accessible or to links to openly available sources. The proposed wording uses accessibility without asserting that the linked sources are open access.",
+  "The chart renderings, linked materials and cited works were not supplied for checking beyond the text and links shown."
  ],
  "responses": {}
 }
