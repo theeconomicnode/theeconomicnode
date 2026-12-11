@@ -87,33 +87,41 @@ def approval(path):
     return False, f'commit {sha[:7]} did not arrive through a merged pull request'
 
 
+PROFILE_SENDERS = {'nostr': 'nostr_profile', 'bluesky': 'bluesky_profile'}
+
+
 def publish_profile(state, dry, enabled):
-    """Publishes the Nostr profile (kind 0) when distribution/profile.toml changes. Bluesky, Mastodon and X profiles
-    are edited by hand when the accounts are created (SETUP.md)."""
-    if not os.path.isfile(PROFILE) or not P.configured('nostr'):
+    """Publishes the Nostr profile (kind 0) and the Bluesky description when distribution/profile.toml changes.
+    Mastodon, X and YouTube profiles are edited by hand (SETUP.md)."""
+    if not os.path.isfile(PROFILE):
         return True
     with open(PROFILE, 'rb') as f:
         raw = f.read()
     digest = hashlib.sha256(raw).hexdigest()
-    rec = state.get('_profile', 'nostr')
-    if rec and rec.get('sha256') == digest:
-        return True
-    prof = tomllib.loads(raw.decode()).get('nostr', {})
-    if dry or not enabled:
-        log(f'[profile] nostr: would publish profile {prof}')
-        return True
-    approved, why = approval(PROFILE)
-    if not approved:
-        log(f'[profile] nostr: not published: not approved ({why})')
-        return True
-    try:
-        url = P.nostr_profile(prof)
-        state.put('_profile', 'nostr', {'status': 'posted', 'sha256': digest, 'urls': [url]})
-        log(f'[profile] nostr: published {url}')
-        return True
-    except Exception as e:
-        log(f'[profile] nostr: FAILED {type(e).__name__}: {e}')
-        return False
+    data = tomllib.loads(raw.decode())
+    ok = True
+    for platform, sender in PROFILE_SENDERS.items():
+        prof = data.get(platform)
+        if not prof or not P.configured(platform):
+            continue
+        rec = state.get('_profile', platform)
+        if rec and rec.get('sha256') == digest:
+            continue
+        if dry or not enabled:
+            log(f'[profile] {platform}: would publish profile {prof}')
+            continue
+        approved, why = approval(PROFILE)
+        if not approved:
+            log(f'[profile] {platform}: not published: not approved ({why})')
+            continue
+        try:
+            url = getattr(P, sender)(prof)
+            state.put('_profile', platform, {'status': 'posted', 'sha256': digest, 'urls': [url]})
+            log(f'[profile] {platform}: published {url}')
+        except Exception as e:
+            log(f'[profile] {platform}: FAILED {type(e).__name__}: {e}')
+            ok = False
+    return ok
 
 
 def main(argv):

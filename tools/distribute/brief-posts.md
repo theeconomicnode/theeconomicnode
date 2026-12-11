@@ -17,6 +17,8 @@ Check the post against these ten editorial rules (PLAYBOOK.md section 7b), and t
 
 Also: transaction outputs, transactions, payments and people are different things; AI review is never "peer review"; no price predictions or advice.
 
+The house voice guide follows this brief. Check the post against it too (the five-part signature, how it sounds, what we never write). A voice problem is minor, unless it is already critical or major under the severity rules below (for example an overclaiming verb that misstates a finding). Use rule 0 for voice findings.
+
 Judge the post as a standalone piece. A short post does not need to reproduce every caveat in the study; it must not become misleading through compression.
 
 Severity (founder decision, December 10, 2026):

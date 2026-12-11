@@ -10,6 +10,8 @@ In practice: every post is generated from a published page and rides in the pull
 
 Never changed by this: every rule below on what a post may and may not say, the claim table, and the rule that distribution never selects research.
 
+**Enough machinery until 8 studies (founder rule, December 10, 2026).** No new marketing automation (channels, formats, generators, schedules, outreach tools) is built until 8 studies and research notes are published. Fixes to what exists, the voice guide (`VOICE.md`) and measurement are allowed. The job until then is to learn which existing channels bring new and returning readers (section 13, "Readers by channel") and to keep everything sounding like one publication.
+
 ## 1. What distribution is for
 
 Distribution helps researchers, journalists and curious readers find published work, and points them to the full study, its methods and its data. It is not research and never selects research. Engagement can break ties between ready posts; it never picks topics, wording or findings (operating rules, section 8).
@@ -71,6 +73,8 @@ support = "<section name>: '<the published sentence, quoted exactly>'"
 `support` quotes the published sentence that backs the claim. The pull request description repeats the table so the founder can check each claim against the page in one pass.
 
 ## 6. Voice
+
+**One-page voice guide: `distribution/VOICE.md`** (founder decision, December 10, 2026). Every generator and every agent writing posts, video text, the digest, dataset cards, translations or profiles follows it; the outside post reviewer receives it (voice problems are minor unless already critical or major under section 7b). Promise line, used beside the Charter tagline in bios, the podcast, the newsletter, video descriptions, feeds and the subscribe box: *Understanding Bitcoin's economy, one finding at a time.* (`site.json` `promise`).
 
 Plain, precise, calm. Write like a careful researcher explaining a result to a smart friend.
 
@@ -336,6 +340,10 @@ Follower counts and likes are not goals; they are a weak signal of reach.
 
 **Moat indicators** (founder decision, December 10, 2026): the monthly impact report has a "Moat indicators" section, read from data we already hold: studies with timestamped protocols and versioned evidence, years of consistent series, declared cross-study relations, retests and replications, citations and reuse, and documented corrections (`tools/monitor/impact.py`, `moat`). They are indicators, not targets.
 
+**Readers by channel, under five priorities** (founder decision, December 10, 2026): channels are judged by what they bring (new readers, returning readers, subscribers), not by activity. The monthly impact report has a "Readers by channel" section (`tools/monitor/readers.py`), organised under the five six-month priorities: (1) recognition of the research identity, (2) connected reading, (3) which channels bring new and returning readers, (4) external citation and dataset reuse, (5) a record of quality and independence. Visitors by channel come from GoatCounter (`GOATCOUNTER_API_TOKEN`, read-only; SETUP §7 step 5), subscribers by channel from Buttondown (the site's signup forms record the page and the referring channel in UTM fields). GoatCounter keeps no visitor identity, so "new" and "returning" are split by channel (follower channels: newsletter, feeds and podcast apps, direct; discovery channels: everything else); returning readers are measured directly only for email (opened or clicked in the month).
+
+**Footprint at 8 studies** (founder decision, December 10, 2026): the milestone is 8 studies plus a measurable footprint. The footprint is a fixed set of measures defined now in `tools/monitor/readers.py` (`FOOTPRINT`): monthly readers, share of readers from discovery channels, channels that bring at least 5% of readers, email subscribers, returning email readers, citations of study DOIs, dataset downloads, and credited reuse plus outside mentions. Every monthly report shows them; at 8 studies `milestones.py` opens the task to report them to the founder. The definitions are never changed after the fact.
+
 **Labels.** Each post may carry labels describing its presentation, which the weekly report groups by:
 
 ```toml
@@ -385,6 +393,7 @@ The report also groups by hour and weekday automatically.
 | Indexing (`tools/monitor/indexing.py`) | Mondays | Per study: Google Scholar citation tags on the live page, OpenAlex and Semantic Scholar indexing, DataCite or Crossref DOI metadata, the Zenodo record and the GitHub links it names, and a study still without a DOI 7 days after publication. Reports only what is missing or wrong | `monitor/indexing/`; a problem emails the repository owner |
 | Podcast health (`tools/monitor/podcast_health.py`) | Daily | Feed valid and complete, every episode's audio loads at the stated size, every merged narration in the feed, episodes listed on Spotify (and Apple once listed) within 3 days | `monitor/podcast/`; alerts only on failure: new problems, then weekly while they last |
 | Impact (`tools/monitor/impact.py`) | 2nd of each month | Citations of study DOIs, Zenodo views and downloads, mentions without a DOI citation, GitHub reuse with and without credit, challenges; every occurrence classified (direct citation, uncited mention, independent corroboration, contradiction or competing explanation, possible misrepresentation, reuse of a chart, dataset or method; the middle three are provisional keyword matches to be read); Search Console internal-linking recommendations (`search.py`, only if its key is ever set); a citation trend per study (OpenAlex and Semantic Scholar, month by month); and from Bing (`bing.py`): sites linking to us (new, broken, likely spam; intelligence only, never a link request) and searches with many views but few clicks, as suggestions for clearer titles that never change a claim | `monitor/impact/` |
+| Readers by channel (`tools/monitor/readers.py`, inside the impact report) | 2nd of each month | Visitors by channel (GoatCounter), new subscribers by channel and returning email readers (Buttondown), under the five six-month priorities; the footprint table reported at 8 studies | `monitor/impact/` |
 | Discovery (`tools/monitor/discovery.py`) | 2nd of each month | New external research on Bitcoin economics (arXiv, OpenAlex) | `monitor/discovery/`; read by the studies workstream for idea generation and literature checks |
 
 Reports count what happened. They never change what we research or conclude (section 13), and discovery is a reading list, not an agenda: no finding is shaped to join a trend.

@@ -9,6 +9,11 @@ import datetime as dt, json, os, re, struct, tomllib, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUEUE = os.path.join(ROOT, 'distribution', 'queue')
 SITE = 'https://theeconomicnode.com'
+PROMISE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8')).get('promise', '')
+# The closing line of every generated video description (founder decision, December 10, 2026: the promise line beside
+# the Charter tagline; conversion path: a link to subscribe). Voice rules: distribution/VOICE.md.
+SIGNOFF = (f'The Economic Node: {PROMISE[:1].lower() + PROMISE[1:]} Independent research into Bitcoin as an economic system. '
+           f'New findings by email: {SITE}/subscribe/\nNot financial advice. CC BY 4.0.')
 PLATFORMS = ('bluesky', 'mastodon', 'nostr', 'x', 'youtube', 'email')
 KINDS = ('test', 'study', 'note', 'statistics', 'correction', 'announcement', 'video')
 MAX_VIDEO_BYTES = 95_000_000      # Bluesky accepts 100 MB; keep a margin
@@ -51,6 +56,12 @@ CAUTION = [
     (r'\bpayments?\b', 'outputs, transactions and payments are different things; check this is the right term'),
     (r'#\w', 'hashtags: at most one, and only where the platform uses them for discovery'),
     (r'\bthread\b.*🧵|🧵', 'no thread emoji'),
+    # Voice guide (distribution/VOICE.md, founder decision, December 10, 2026): advisory, never blocking.
+    (r'\bgame[- ]?changer\b|\brevolutionary\b|\bgroundbreaking\b|\byou won\'t believe\b', 'not our voice (VOICE.md)'),
+    (r"\bwe(?:'re| are) (?:so )?(?:excited|thrilled|proud)\b", 'lead with the finding, not with ourselves (VOICE.md)'),
+    (r'\bthoughts\s*\?|\blike and share\b', 'no engagement bait (VOICE.md)'),
+    (r'(?<![!=])!(?![=\[(])', 'no exclamation marks (VOICE.md)'),
+    (r'\bdebunk(?:s|ed|ing)?\b', 'we describe what the evidence shows; we do not debunk (VOICE.md)'),
 ]
 ADDRESS_RE = re.compile(r'\b(?:bc1|tb1)[02-9ac-hj-np-z]{8,87}\b|\b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b', re.I)
 HEX64_RE = re.compile(r'\b[0-9a-fA-F]{64}\b')

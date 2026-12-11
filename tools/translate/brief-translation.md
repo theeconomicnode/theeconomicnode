@@ -9,7 +9,7 @@ Check every segment, in this order:
 4. Terminology: outputs, payments, transactions and entities are different things and must stay different. Use the glossary for these and other fixed terms. Flag inconsistent translations of the same term across segments.
 5. What numbers refer to: units (sats, BTC, US dollars, percentage points versus percent), periods, block heights, date order, ranges and comparisons ("more than", "at least", "per year").
 6. Labels and names: publication types (study, research note, methods note), result types, test names, file names and proper names must be translated as the glossary says or left as they are.
-7. Forbidden changes: the translation must never call AI review "peer review", add advice, predictions or promotional language, or drop a limitation or disclosure.
+7. Forbidden changes: the translation must never call AI review "peer review", add advice, predictions or promotional language (hype words, exclamation marks, rhetorical hooks the English does not have), or drop a limitation or disclosure. The house voice is calm, plain and precise; the translation keeps it.
 8. Language: natural, neutral register for the target audience (Spanish: Latin American readers; Portuguese: Brazilian readers; Chinese: Simplified Chinese for mainland readers; Japanese: polite です・ます style; Korean: polite 합니다 style). Flag only wording a careful reader would misread or that sounds clearly machine-made; do not flag style preferences.
 
 Output a single JSON object, and nothing else, with these keys:
