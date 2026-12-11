@@ -135,6 +135,12 @@ class Eligibility(unittest.TestCase):
         self.assertFalse(self.ok(cand(1, excerpt='Inflation data for the euro area'))[0])
         self.assertFalse(self.ok(cand(1, labels=['spam']))[0])
 
+    def test_price_talk_and_spam_posts_screened(self):
+        self.assertFalse(self.ok(cand(1, excerpt='Bitcoin is back above $47,000 while the AI trade is cracking'))[0])
+        self.assertFalse(self.ok(cand(1, excerpt='Live SOL airdrop! Claim your bitcoin allocation'))[0])
+        self.assertFalse(self.ok(cand(1, bio='Crypto realtor, writer and developer'))[0])
+        self.assertTrue(self.ok(cand(1, excerpt='Bitcoin is not a store of value, the data shows'))[0])
+
     def test_never_refollow_veto_self_already(self):
         c = cand(1)
         self.assertFalse(self.ok(c, ever={c['id']})[0])
