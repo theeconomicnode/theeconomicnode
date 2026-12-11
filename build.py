@@ -19,7 +19,8 @@ NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
-          ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+          ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml'),
+                       ('Support independent research', '/support/')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -70,6 +71,8 @@ def subs(text):
                 .replace('{{methods_notes}}', notes_list())
                 .replace('{{latest_publication}}', latest_publication())
                 .replace('{{subscribe_form}}', subscribe_form())
+                .replace('{{support_box}}', support_box())
+                .replace('{{support_privacy}}', support_privacy())
                 .replace('{{promise}}', html.escape(S.get('promise', '')))
                 .replace('{{follow_list}}', follow_list())
                 .replace('{{podcast_follow}}', podcast_follow())
@@ -237,6 +240,117 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
             '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
             '<p class="muted">One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, '
             'unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.</p>')
+
+# Reader support routes (site.json support.route). Each needs these processor fields filled before support.active works.
+SUP_ROUTES = {
+    'lightning': ('lightning_address',),  # a Lightning address (name@host) at a hosted provider; one-off, any amount
+    'btcpay': ('btcpay_url', 'store_id'),  # a hosted BTCPay Server store (never on our own node); one-off invoices in USD
+    'links': ('links',),                   # a card processor's payment links, one per amount (monthly and one-off)
+}
+
+SUP_JS = ("<script>(function(){var f=document.currentScript.previousElementSibling;if(!f)return;"
+          "var c=f.querySelector('.sup-other input[type=number]'),o=f.querySelector('.sup-other input[type=radio]');"
+          "if(c&&o)c.addEventListener('focus',function(){o.checked=true});"
+          "f.addEventListener('submit',function(e){if(o&&o.checked&&c&&o.dataset.url===undefined){var v=Math.round(parseFloat(c.value)*100)/100;"
+          "if(!(v>=1)){e.preventDefault();c.focus();return}o.value=String(v)}"
+          "var r=f.querySelector('input[name=sup]:checked'),i=f.querySelector('input[name=sup-often]:checked');"
+          "if(r&&r.dataset.url!==undefined){e.preventDefault();var k=(i?i.value:'monthly')+':'+r.value,u=JSON.parse(f.dataset.links)[k]||JSON.parse(f.dataset.links)['once:other'];"
+          "if(u)location.href=u}})})()</script>")
+
+def support_cfg():
+    return S.get('support') or {}
+
+def support_errors():
+    """An active support route must be complete; an inactive one never sends anyone anywhere."""
+    c = support_cfg(); p = c.get('processor') or {}
+    if not c or not c.get('active'):
+        return []
+    route = c.get('route')
+    if route not in SUP_ROUTES:
+        return [f'site.json support.route must be one of {", ".join(SUP_ROUTES)} when support is active']
+    bad = [f'site.json support.processor.{k} is required for the {route} route' for k in ('name', 'privacy_url') + SUP_ROUTES[route] if not p.get(k)]
+    for k in ('privacy_url', 'btcpay_url'):
+        if p.get(k) and not str(p[k]).startswith('https://'): bad.append(f'site.json support.processor.{k} must be an https URL')
+    if route == 'lightning' and p.get('lightning_address') and not re.fullmatch(r'[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}', p['lightning_address'], re.I):
+        bad.append('site.json support.processor.lightning_address must look like name@host')
+    if route == 'links':
+        for k, u in (p.get('links') or {}).items():
+            if not re.fullmatch(r'(monthly|once):(\d+|other)', k): bad.append(f'site.json support.processor.links key {k!r} must be monthly:<amount>, monthly:other, once:<amount> or once:other')
+            if not str(u).startswith('https://'): bad.append(f'site.json support.processor.links[{k!r}] must be an https URL')
+    if sum(1 for t in c.get('monthly', []) if t.get('suggested')) != 1: bad.append('site.json support.monthly needs exactly one suggested amount')
+    return bad
+
+def _sup_amounts(c, name, sym, other_line, data_url=False, custom_input=True):
+    tiers = ''
+    du = ' data-url=""' if data_url else ''
+    for t in c.get('monthly', []):
+        a = t['amount']
+        tiers += (f'<label class="sup-tier"><input type="radio" name="{name}" value="{a}"{du}{" checked" if t.get("suggested") else ""}>'
+                  f'<span class="sup-amt">{sym}{a}</span><span class="sup-line">{html.escape(t["line"])}</span>'
+                  + ('<span class="sup-sugg">Suggested</span>' if t.get('suggested') else '') + '</label>')
+    if c.get('custom_amount'):
+        tiers += (f'<label class="sup-tier sup-other"><input type="radio" name="{name}" value="other"{du}>'
+                  f'<span class="sup-amt">Other</span><span class="sup-line">{other_line}</span>'
+                  + (f'<input type="number" min="1" step="1" inputmode="decimal" aria-label="Other amount, in US dollars" placeholder="{sym}">' if custom_input else '')
+                  + '</label>')
+    return f'<fieldset class="sup-amounts"><legend>Amount</legend><div class="sup-grid">{tiers}</div></fieldset>'
+
+def _sup_often(c, name='sup-often', monthly=True):
+    if not monthly:
+        return '<p class="sup-once">One-off contributions, in bitcoin.</p>'
+    return (f'<fieldset class="sup-often"><legend>How often</legend>'
+            f'<label><input type="radio" name="{name}" value="monthly" checked> Monthly</label>'
+            + (f'<label><input type="radio" name="{name}" value="once"> One-off</label>' if c.get('one_off') else '') + '</fieldset>')
+
+def support_box():
+    """Reader support (founder decision, December 11, 2026): $5, $10 and $20 a month, all equally visible, $10
+    preselected, plus another amount and one-off. No perks at any amount. While support.active is false (the default
+    until the wallet, privacy, legal and accounting arrangements are verified) the choices are shown but disabled and
+    nothing takes payment. Switched on by configuration alone: support.route (lightning, btcpay or links), the matching
+    processor fields, then active: true. Bitcoin routes take one-off contributions; monthly needs a card processor."""
+    c = support_cfg()
+    if not c:
+        return ''
+    p = c.get('processor') or {}; route = c.get('route')
+    sym = html.escape(c.get('currency_symbol', '$'))
+    if not c.get('active') or support_errors():
+        return ('<form class="support is-off" aria-describedby="sup-status"><fieldset disabled>'
+                f'{_sup_often(c)}{_sup_amounts(c, "sup", sym, "Any amount, in US dollars")}<button type="button">Support opens soon</button></fieldset></form>'
+                '<p class="note" id="sup-status"><b>Support opens soon.</b> We are still setting up a way to accept contributions '
+                'that meets our standards for privacy and accounting. Until then this page takes no payments, and nothing here is needed '
+                'to read or use the research.</p>')
+    name = html.escape(p['name'])
+    fine = (f'<p class="muted">Payments are handled by {name} under <a href="{html.escape(p["privacy_url"])}">its privacy policy</a>. '
+            'What we receive, and why, is set out in our <a href="/privacy/">privacy policy</a>.')
+    if route == 'lightning':
+        addr = html.escape(p['lightning_address'])
+        tiers = ' · '.join(f'{sym}{t["amount"]}' for t in c.get('monthly', []))
+        return (f'<div class="support sup-ln"><p class="sup-once">One-off contributions, in bitcoin over Lightning.</p>'
+                f'<p>Send any amount from a Lightning wallet to <a href="lightning:{addr}"><code>{addr}</code></a>. '
+                f'Suggested: {tiers}, or whatever suits you.</p></div>' + fine + '</p>')
+    if route == 'btcpay':
+        return (f'<form class="support" action="{html.escape(p["btcpay_url"].rstrip("/"))}/api/v1/invoices" method="post">'
+                f'{_sup_often(c, monthly=False)}{_sup_amounts(c, "price", sym, "Any amount, in US dollars")}'
+                f'<input type="hidden" name="storeId" value="{html.escape(p["store_id"])}"><input type="hidden" name="currency" value="USD">'
+                '<input type="hidden" name="checkoutDesc" value="Support independent research">'
+                f'<button type="submit">Continue to payment</button></form>' + SUP_JS + fine + '</p>')
+    links = p.get('links') or {}
+    data = html.escape(json.dumps(links, separators=(',', ':')))
+    noscript = '<noscript><ul>' + ''.join(f'<li><a href="{html.escape(u)}">{html.escape(k.replace(":", ", ").replace("monthly", "Monthly").replace("once", "One-off"))}</a></li>' for k, u in links.items()) + '</ul></noscript>'
+    return (f'<form class="support" action="#" data-links="{data}">{_sup_often(c)}'
+            f'{_sup_amounts(c, "sup", sym, "Choose your amount on the next page", data_url=True, custom_input=False)}'
+            f'<button type="submit">Continue to {name}</button></form>' + SUP_JS + noscript + fine + ' Monthly support can be cancelled at any time.</p>')
+
+def support_privacy():
+    """Privacy page section, shown only once reader support is switched on."""
+    c = support_cfg(); p = c.get('processor') or {}
+    if not c.get('active') or support_errors():
+        return ''
+    return (f'<h2>Reader contributions</h2><p>If you <a href="/support/">support the research</a>, your payment is handled by '
+            f'<a href="{html.escape(p["privacy_url"])}">{html.escape(p["name"])}</a>, which holds your payment details under its own privacy policy. '
+            'We receive only what we need to record and acknowledge a contribution and to meet accounting and legal duties. '
+            'We never publish contributors\' names, sell or share them, or add them to any list, and a contribution gives no access '
+            'to unpublished research.</p>')
 
 def follow_box(slug):
     """'Get the next finding': the last part of a study page's article layer, after Related research and Where to go
@@ -1376,6 +1490,20 @@ def conversion_check():
             bad.append(f'{where}: declares related studies but shows no Related research block')
     return bad
 
+def support_placement_check():
+    """No support ask on study, note or methods pages (founder decision, December 11, 2026): only the footer, About and
+    the support page itself link to /support/ until activation is decided."""
+    bad = []
+    for d, _, fs in os.walk(DIST):
+        for f in fs:
+            if not f.endswith('.html'): continue
+            rel = os.path.relpath(os.path.join(d, f), DIST).replace(os.sep, '/')
+            if rel in ('support/index.html', 'about/index.html', 'privacy/index.html'): continue
+            doc = open(os.path.join(d, f), encoding='utf-8').read()
+            m = re.search(r'<main id="main">(.*)</main>', doc, re.S)
+            if m and 'href="/support/"' in m.group(1): bad.append(f'{rel}: links to /support/ inside the page (footer only)')
+    return bad
+
 def check():
     bad, files = [], []
     for d, _, fs in os.walk(DIST):
@@ -1399,6 +1527,8 @@ def check():
     bad += dataset_check()
     bad += measures_errors()
     bad += conversion_check()
+    bad += support_errors()
+    bad += support_placement_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))

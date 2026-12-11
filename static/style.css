@@ -113,3 +113,19 @@ ul.register .muted{font-size:14px;margin-left:6px}
 .tr-label{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
 .tr-label p{margin:0}
 .listen{margin:-6px 0 24px;font-size:var(--t-small);color:var(--ink2)}.listen summary{cursor:pointer;width:fit-content}.listen summary:hover{color:var(--ink)}.listen audio,.episodes audio{display:block;width:100%;max-width:560px;margin:10px 0 6px}.listen p{margin:0;color:var(--ink3)}
+/* Reader support form (/support/): equal cards, the suggested amount preselected, no colour beyond the link accent */
+form.support{margin:20px 0 8px;font-family:var(--sans)}form.support fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+form.support legend{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px;padding:0}
+.sup-often label{margin-right:18px;font-size:var(--t-small)}
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sup-tier{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.sup-tier input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.sup-tier:has(input[type=radio]:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sup-tier:has(input[type=radio]:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.sup-amt{font:600 1.25rem/1.2 var(--sans);color:var(--ink)}.sup-line{font-size:14px;color:var(--ink2);line-height:1.35}
+.sup-sugg{font:600 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.sup-other input[type=number]{font:inherit;width:100%;margin-top:4px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.support button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+form.support.is-off fieldset[disabled]{margin:0}form.support.is-off .sup-tier{cursor:default}
+form.support.is-off button{background:var(--soft);color:var(--ink2);border:1px solid var(--line);cursor:default}
+.sup-once{font-size:var(--t-small);color:var(--ink2)}
