@@ -1,93 +1,58 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "pt-BR",
- "translation_sha256": "578ea68750fd27bd93be943b9a091751e03eeb4cff84499749d725d92d52b92e",
+ "translation_sha256": "502817384014b47fa200b9e73be03e16880c86a6270ad001ca185fc39a469a93",
  "source_sha256": "7b6f2662fb42528362e18e6f71f2c252c2b2400882d062e58eea2496661725bf",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "brief_sha256": "5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea",
- "bytes_sent": 27462,
- "tokens_in": 6767,
- "tokens_out": 4952,
- "cost_usd": 0.0315,
- "verdict": "Only after the fixes below. The main issue is the update’s description of how readers can verify the study materials: the English says to check them against Bitcoin, not that the files themselves can be found on Bitcoin.",
+ "bytes_sent": 27463,
+ "tokens_in": 6764,
+ "tokens_out": 4603,
+ "cost_usd": 0.0298,
+ "verdict": "Only after the fixes below. The translation preserves the findings and their qualifiers, but several phrases should be tightened to match the English, and the statutory name should be left in English.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "segment": 2,
-   "problem": "“São escritos” can mean that the tests are drafted; “are written down” specifically says they are documented in writing.",
-   "fix": "são registrados por escrito e carimbados no Bitcoin"
+   "problem": "“São escritos” can mean that the tests are drafted. “Written down” specifically says that the tests are put on record.",
+   "fix": "“São registrados por escrito e carimbados no Bitcoin”"
   },
   {
    "id": "F2",
    "severity": "minor",
    "segment": 9,
-   "problem": "“Parecer o mais forte possível” introduces an absolute-sounding maximum. “Look strongest” compares how the pattern looks under the available choices of window, threshold or comparison group.",
-   "fix": "escolher a janela, o limiar ou o grupo de comparação em que o padrão parece mais forte."
+   "problem": "“Em que o padrão parece mais forte” describes where the pattern looks strongest. The English explicitly says that the choice of window, threshold or comparison group makes it look strongest.",
+   "fix": "“Escolher a janela, o limiar ou o grupo de comparação que faz um padrão parecer mais forte do que pareceria com as outras opções.”"
   },
   {
    "id": "F3",
    "severity": "minor",
-   "segment": 10,
-   "problem": "“Norte-americano” commonly means U.S. in Brazilian Portuguese but can also refer to North America more broadly. “US public registry” identifies the country explicitly.",
-   "fix": "o registro público dos Estados Unidos ClinicalTrials.gov foi aberto em 2000 [1]"
+   "segment": 15,
+   "problem": "“A correção por executar vários testes em conjunto” is awkward and can be read as saying that running the tests together is how the correction is made. The correction is for running multiple tests at once.",
+   "fix": "“Os testes, os limiares e a correção para a aplicação de vários testes de uma só vez;”"
   },
   {
    "id": "F4",
    "severity": "minor",
-   "segment": 15,
-   "problem": "“Correção para testes múltiplos” names the standard adjustment but leaves implicit that it is applied because several tests are run together.",
-   "fix": "os testes, os limiares e a correção aplicada ao realizar vários testes em conjunto;"
+   "segment": 29,
+   "problem": "“Esse registro é nosso” can indicate ownership alone. “Our own record” emphasizes that the project itself keeps the log, which is the point of the caveat.",
+   "fix": "“Mas somos nós mesmos que mantemos esse registro.”"
   },
   {
    "id": "F5",
    "severity": "minor",
-   "segment": 29,
-   "problem": "“Um registro que nós mesmos mantemos” says who maintains the log rather than explicitly identifying it as the project’s own record, as “that log is our own record” does.",
-   "fix": "mas esse é um registro do próprio projeto."
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "segment": 38,
-   "problem": "“(“Alguém define preços em bitcoin?”)” uses parentheses and quotation marks. The glossary requires square brackets for the translated title of a cited project page.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]"
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
-   "segment": 38,
-   "problem": "“Para que” frames public verification as the purpose of publishing the materials. Here, “so anyone can” states what their publication now makes possible.",
-   "fix": "de modo que qualquer pessoa pode"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 38,
-   "problem": "“Verificá-los no Bitcoin” can suggest that the protocol, amendment and proof files are themselves on Bitcoin. “Check them against Bitcoin” makes Bitcoin the independent reference for verification.",
-   "fix": "conferi-los usando os registros da blockchain do Bitcoin."
-  },
-  {
-   "id": "F9",
-   "severity": "minor",
    "segment": 40,
-   "problem": "“Lei de Modernização da Food and Drug Administration dos EUA, de 1997” translates the formal name of the Act, which is not given a Portuguese form in the glossary.",
-   "fix": "O registro foi criado nos termos da lei dos EUA intitulada Food and Drug Administration Modernization Act of 1997."
-  },
-  {
-   "id": "F10",
-   "severity": "minor",
-   "segment": 54,
-   "problem": "“Com todas as publicações” can describe publication or listing together. The English says the note is listed in the same register as every other publication.",
-   "fix": "Listada no <a href=\"/research/#methods-notes\">registro de pesquisas</a>, assim como todas as demais publicações"
+   "problem": "“Lei de Modernização da Food and Drug Administration dos EUA, de 1997” partially translates the statute’s proper name instead of retaining it in English.",
+   "fix": "“O registro foi criado nos termos da lei dos EUA Food and Drug Administration Modernization Act of 1997.”"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 are not included, so their exact preservation cannot be checked.",
-  "Segment 9 does not specify whether “output size” means the amount of bitcoin in an output or its serialized size. The translation preserves that ambiguity."
+  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked.",
+  "In segment 9, the English does not specify whether “output size” means the value of an output or its size in bytes. “Tamanho de saída” leaves that distinction open."
  ],
  "responses": {}
 }
