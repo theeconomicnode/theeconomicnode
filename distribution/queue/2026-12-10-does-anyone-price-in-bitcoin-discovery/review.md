@@ -1,18 +1,18 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.05.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-11, about $0.05.
 
-No publication-blocking findings. The figures, measured population and pricing caveat match the study; the main precision edit is to say that the figures are means of yearly shares.
+No publication-blocking findings. The figures, measured population and pricing caveat are supported; clarify how the percentages were averaged and remove the image from the text-only X version.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1 and image alt): “The share round to 1,000 sats averaged” gives the correct figures but leaves open whether each figure is a mean of yearly shares or a share pooled across the period.  
-  Fix: Add: “The period figure is the mean of the yearly shares.”
-- **F2** (major, rule 2, Bluesky, Nostr and X part 1 and image alt): “Worth under $100 in simple transactions” names the correct study group but does not say when the dollar value is measured or what “simple” means.  
-  Fix: Add “at the day's close” to “worth under $100” and define simple transactions as “one or two outputs, not a consolidation.”
-- **F3** (minor, rule 0, Bluesky, Nostr and X part 1 and image alt): “Round to 1,000 sats” matches the study's shorthand but could be read as rounding amounts to the nearest 1,000 sats rather than counting exact multiples.  
-  Fix: Use “the share that are exact multiples of 1,000 sats.”
-- **F4** (minor, rule 7, Bluesky, Nostr and X parts 1 and 2): The three versions repeat the same wording, from “21.5% → 6.7%” to “These numbers describe how amounts are written.”  
-  Fix: Keep the figures and scope. Vary the emphasis using “Round bitcoin amounts have faded among small outputs” on one platform and “Outputs, not payments” on another.
-- **F5** (minor, rule 0, X part 1 image alt): “Data discovery card from The Economic Node” describes an image for a version that is text only by house rule.  
-  Fix: Remove the card and its alt text from X; retain the post text.
+- **F1** (major, rule 2, Bluesky, Nostr and X part 1 and image alt text): “Averaged 21.5% in 2015–19 and 6.7% in 2022–26” does not say whether the study averaged yearly shares or pooled all outputs within each period. It averaged yearly shares.  
+  Fix: Use “The mean of the yearly shares was 21.5% in 2015–19 and 6.7% in 2022–26.”
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1 and image alt text): “Worth under $100” leaves the valuation time unstated. The study assigned the size class at the day's closing price, not at the time of the transaction.  
+  Fix: Use “under $100 at the day's close”.
+- **F3** (minor, rule 0, Bluesky, Nostr and X part 1 and image alt text): “Round to 1,000 sats” can sound like an instruction to round amounts rather than a count of amounts already on that grid. The terms “outputs” and “sats” also go unexplained.  
+  Fix: Use “exact multiples of 1,000 sats”. At first use, describe an output as “a coin that a transaction creates” and a sat as “a hundred-millionth of a bitcoin”.
+- **F4** (minor, rule 7, Bluesky, Nostr and X versions): The same “21.5% → 6.7%” opening and “These numbers describe how amounts are written” follow-up are repeated verbatim across all three platforms.  
+  Fix: Lead with “Round bitcoin amounts have faded among small outputs” on Bluesky and “The blockchain offers little sign that small amounts are increasingly round in bitcoin” on Nostr. Keep the figures and caveat in both.
+- **F5** (minor, rule 0, X part 1 image and alt text): The “Data discovery card from The Economic Node” is supplied as an image for X, where the house format is text only.  
+  Fix: Remove the card and its alt text from X; retain the finding and caveat in the post text.
