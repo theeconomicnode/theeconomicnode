@@ -8,7 +8,7 @@ review_posts.py: the outside AI review of queued posts against the published sou
 
 Runs in CI (.github/workflows/distribution-review.yml) on pull requests that change the queue. For each post that
 draws on a published page (study, note, correction, video) and has no review of its exact current post.toml, it sends
-the brief (brief-posts.md), the post's text on every platform, its claim table, and the source page's text with its
+the brief (brief-posts.md) with the voice guide (distribution/VOICE.md), the post's text on every platform, its claim table, and the source page's text with its
 study.json, and writes review.json and review.md into the post's folder. Nothing else is sent.
 
 A critical finding blocks the post (postqueue.check_post; major and minor findings are warnings in the pull request) until the post is fixed (the next run reviews the
@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 import postqueue as q  # noqa: E402
 
 BRIEF = os.path.join(HERE, 'brief-posts.md')
+VOICE = os.path.join(q.ROOT, 'distribution', 'VOICE.md')
 REVIEWED_KINDS = ('study', 'note', 'correction', 'video')
 MAX_BYTES = 200_000
 
@@ -86,8 +87,17 @@ def post_text(post):
     return '\n'.join(L)
 
 
+def system_prompt():
+    """The brief, then the house voice guide (founder decision, December 10, 2026: the reviewer checks posts against
+    it; voice problems are minor unless already critical or major under the brief's severity rules)."""
+    s = open(BRIEF, encoding='utf-8').read()
+    if os.path.isfile(VOICE):
+        s += '\n\n===== HOUSE VOICE GUIDE (distribution/VOICE.md) =====\n' + open(VOICE, encoding='utf-8').read()
+    return s
+
+
 def brief_sha():
-    return hashlib.sha256(open(BRIEF, encoding='utf-8').read().encode()).hexdigest()
+    return hashlib.sha256(system_prompt().encode()).hexdigest()
 
 
 def todo(posts):
@@ -113,7 +123,7 @@ def main(argv):
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'translate'))
     import review as TR   # the translation review's OpenAI call and model
     key = os.environ.get('OPENAI_API_KEY', '').strip()
-    system = open(BRIEF, encoding='utf-8').read()
+    system = system_prompt()
     brief_sha = hashlib.sha256(system.encode()).hexdigest()
     posts, _ = q.load_all()
     work = todo(posts)

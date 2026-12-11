@@ -89,7 +89,8 @@ def compose(items, today):
     else:
         subject = f'The Economic Node this week: {len(items)} new publications'
     lead = "This week's new publication" if len(items) == 1 else "This week's new publications"
-    L = [f'{lead} from The Economic Node. Each item links to the full page.', '']
+    # The promise line opens every digest (founder decision, December 10, 2026); voice rules: distribution/VOICE.md.
+    L = ([f'*{q.PROMISE}*', ''] if q.PROMISE else []) + [f'{lead} from The Economic Node. Each item links to the full page.', '']
     byline = 'By The Economic Node.'
     for it in items:
         L += ['---', '', f'## [{it["title"]}]({it["url"]})', '']
@@ -135,6 +136,14 @@ def check_text(text):
     return E
 
 
+def voice_warnings(text):
+    """Advisory wording notes (postqueue.CAUTION, which carries the voice guide's patterns, distribution/VOICE.md).
+    Never blocks: the digest is built from published fields only."""
+    stripped = q.URL_RE.sub(' ', re.sub(r'!\[[^\]]*\]', ' ', text))
+    return sorted({f'"{m.group(0)}": {why}' for pat, why in q.CAUTION for m in re.finditer(pat, stripped, re.I)
+                   if 'payments' not in why})
+
+
 def main(argv, approval=None, send=None, today=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--state')
@@ -149,6 +158,8 @@ def main(argv, approval=None, send=None, today=None):
             return 0
         subject, body = compose(items, today)
         print(f'Subject: {subject}\n\n{body}')
+        for w in voice_warnings(subject + body):
+            print(f'  warn  {w}')
         return 0 if not check_text(subject + body) else 1
     if not a.state:
         ap.error('--state is required (or use --preview)')

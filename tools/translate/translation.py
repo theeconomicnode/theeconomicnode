@@ -195,7 +195,8 @@ def prepare(path, doc, lang):
 
 def _numbers(text, lang, en_text='', months=False):
     """Values of every number written in digits, parsed the way the language writes them. Returns (values, errors)."""
-    text = plain(text).replace(' ', ' ').replace(' ', ' ').replace(' ', ' ')
+    # tags become spaces, so a number right after a closing tag (</a><a>2 ...) is still read as its own number
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', text)).replace(' ', ' ').replace(' ', ' ').replace(' ', ' ')
     vals, errs = [], []
     if lang == 'en': dec, grp = '.', ','
     else: dec, grp = LANGS[lang]['decimal'], LANGS[lang]['group']
@@ -226,7 +227,7 @@ def _numbers(text, lang, en_text='', months=False):
         except InvalidOperation: vals.append(tok)
     if lang == 'en' and months:   # month names in dates count as their number (December 9, 2026 -> 12, 9, 2026)
         for m in re.finditer(r'\b(' + '|'.join(MONTHS) + r')\b(?=\s+\d)', text):
-            vals.append(str(MONTHS[m.group(1)]))
+            vals.append(str(Decimal(MONTHS[m.group(1)]).normalize()))   # normalized like every other value (October -> 1E+1)
     return sorted(vals), errs
 
 def _inline(s):

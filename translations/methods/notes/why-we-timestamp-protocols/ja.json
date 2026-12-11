@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
-   "tr": "データの中に見つかったパターンには、ほとんどの場合、後から説明をつけることができます。そこで、結果を確認または否定するデータを調べる前に、その結果をどのように判定するかを正確に書き留め、その文書の指紋（フィンガープリント）をビットコインのブロックチェーンに記録しています。"
+   "tr": "データの中に見つかったパターンには、ほとんどの場合、後から説明をつけることができます。そこで、結果を確認または否定するデータを調べる前に、その結果をどのような手順と基準で判定するのかを明確に定めて書き留め、その文書の指紋（フィンガープリント）をビットコインのブロックチェーンに記録しています。"
   },
   {
    "kind": "attr",
@@ -35,7 +35,7 @@
   {
    "kind": "text",
    "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類を示すラベルも付かず、研究としては数えません。"
+   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類も割り当てられず、研究としては数えません。"
   },
   {
    "kind": "text",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
-   "tr": "ビットコインの台帳は膨大です。年ごと、出力（アウトプット）の大きさごと、一日の中の時刻ごと（一時間刻み）、script の種類ごとに分けていけば、何かしら意外に見えるものが出てきます。結果が見えてから検定を選ぶと、意図しなくても、パターンが最も強く見える期間、しきい値、比較グループを選んでしまいやすくなります。一つひとつの選択はそれぞれ正当化できても、積み重なると雑音を「知見」に変えてしまうことがあります。"
+   "tr": "ビットコインの台帳は膨大です。年、出力（アウトプット）の大きさ、一日の中の時刻（一時間刻み）、script の種類のいずれかで分けると、何かしら意外に見えるものが出てきます。結果が見えてから検定を選ぶと、意図しなくても、パターンが最も強く見える分析範囲、しきい値、比較グループを選んでしまいやすくなります。一つひとつの選択はそれぞれ正当化できても、積み重なると雑音を「知見」に変えてしまうことがあります。"
   },
   {
    "kind": "text",
@@ -70,7 +70,7 @@
   {
    "kind": "text",
    "en": "the exact data: block range, what counts as an observation, and what is excluded;",
-   "tr": "使用するデータの厳密な指定：ブロックの範囲、何を一つの観察として数えるか、何を除外するか"
+   "tr": "使用するデータの厳密な指定：ブロックの範囲、何を一件の観測として扱うか、何を除外するか"
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "Checking a proof takes two commands with the OpenTimestamps client:",
-   "tr": "証明の確認には、OpenTimestamps クライアントで二つのコマンドを使います。"
+   "tr": "証明を確認するには、OpenTimestamps クライアントで次の二つのコマンドを使います。"
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
-   "tr": "この文書のファイルそのものが、遅くともある時点までに存在していたことを証明します。研究の結果がその時点より前には存在し得なかったのであれば、検定は結果より前に固定されていたことになります。また、告知せずに行われた変更も検出できるようになります。後から編集されたプロトコルは、その証明と一致しなくなるからです。"
+   "tr": "この文書が、現在とまったく同じ形で、遅くともある時点までに存在していたことを証明します。研究の結果がその時点より前には存在し得なかったのであれば、結果が出る前に検定が固定されていたことになります。また、告知せずに行われた変更も検出できるようになります。後から編集されたプロトコルは、その証明と一致しなくなるからです。"
   },
   {
    "kind": "text",
@@ -145,12 +145,12 @@
   {
    "kind": "text",
    "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
-   "tr": "<b>誰も確認データを事前に見ていないこと。</b>タイムスタンプが固定するのは文書であって、私たちの行動ではありません。探索データと確認データは分けて管理し、何をいつ調べたかを記録していますが、その記録は私たち自身がつけているものです。"
+   "tr": "<b>誰も事前に見ていなかったこと。</b>タイムスタンプが固定するのは文書であって、私たちの行動ではありません。探索データと確認データは分けて管理し、何をいつ調べたかを記録していますが、その記録は私たち自身がつけているものです。"
   },
   {
    "kind": "text",
    "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
-   "tr": "<b>すべてのプロトコルを公開したこと。</b>複数のプロトコルにタイムスタンプを付け、うまくいった一つだけを公開することもできます。私たちの防御策は、「ヌル（効果なし）」「より限定的」「結論なし」の結果も<a href=\"/research/\">研究登録簿</a>で公開すること、そして各研究のプロトコルを研究と一緒に公開することを約束している点です。"
+   "tr": "<b>すべてのプロトコルを公開したこと。</b>複数のプロトコルにタイムスタンプを付け、うまくいった一つだけを公開することもできます。この問題への対策として、「ヌル（効果なし）」「より限定的」「結論なし」の結果も<a href=\"/research/\">研究登録簿</a>で公開し、各研究のプロトコルをその研究と一緒に公開することを約束しています。"
   },
   {
    "kind": "text",
@@ -180,7 +180,7 @@
   {
    "kind": "text",
    "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
-   "tr": "<b>まだ示されていないこと：</b>研究はまだ一件も公開されていないため、プロジェクト外の人は、プロトコルをその証明と照合したり、公開された結果を、その結果が通過すべきものとされていた検定と比較したりすることがまだできません。最初の研究が公開されると、これらの照合が可能になります。各研究には、そのプロトコル、証明ファイル、そしてプロトコルに厳密に従ったかどうかの記載と、逸脱があればその一覧が含まれます。"
+   "tr": "<b>まだ示されていないこと：</b>研究はまだ一件も公開されていないため、プロジェクト外の人は、プロトコルをその証明と照合したり、公開された結果を、その結果について合格が求められていた検定と比較したりすることがまだできません。最初の研究が公開されると、これらの照合が可能になります。各研究には、そのプロトコル、証明ファイル、そして、プロトコルに厳密に従ったかどうかを明記し、逸脱があればすべて列挙した説明が含まれます。"
   },
   {
    "kind": "text",
@@ -190,7 +190,7 @@
   {
    "kind": "text",
    "en": "<b>Update, December 10, 2026:</b> our first study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, is now published with its confirmation protocol, its amendment and both proof files, so anyone can check them against Bitcoin.",
-   "tr": "<b>2026 年 12 月 10 日の更新：</b>最初の研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>（「ビットコイン建てで価格を付ける人はいるのか？」）を、確認プロトコル、その修正、両方の証明ファイルとともに公開しました。誰でもビットコインに照らして検証できます。"
+   "tr": "<b>2026年12月10日の更新：</b>最初の研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]を、確認プロトコル、その修正、両方の証明ファイルとともに公開しました。これにより、誰でも、確認プロトコル、その修正、両方の証明ファイルをビットコインに照らして確認できます。"
   },
   {
    "kind": "text",
@@ -200,12 +200,12 @@
   {
    "kind": "text",
    "en": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, January–February 2000. The registry was created under the US Food and Drug Administration Modernization Act of 1997.",
-   "tr": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>、2000 年 2 月（一・二月合併号）。この登録システムは、米国の Food and Drug Administration Modernization Act of 1997 に基づいて設けられました。"
+   "tr": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>、2000年一月～2月。この登録システムは、米国の Food and Drug Administration Modernization Act of 1997 に基づいて設けられました。"
   },
   {
    "kind": "text",
    "en": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. The requirement applies to trials that began enrolling on or after 1 July 2005.",
-   "tr": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. この要件は、2005 年 7 月 1 日以降に参加者の登録を開始した試験に適用されます。"
+   "tr": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. この要件は、2005年7月1日以降に参加者の登録を開始した試験に適用されます。"
   },
   {
    "kind": "text",

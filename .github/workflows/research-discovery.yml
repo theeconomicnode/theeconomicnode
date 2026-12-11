@@ -1,0 +1,74 @@
+name: "Research: weekly question discovery"
+# Research tooling, not distribution: collects questions people ask about Bitcoin's economics from free, official or
+# openly published sources (tools/discovery/collect.py lists them and the ones we do not use, with reasons). Questions,
+# links and dates are saved ONLY to the private research repository (discovery/raw/); Claude triages them there each
+# week into the idea intake (research repo discovery/README.md). Nothing is posted, followed or replied to.
+# This log is public, so it shows counts per source only. Started by the founder's PC dispatcher (GitHub's cron drops
+# runs); a change to the collector on main also starts one run.
+on:
+  schedule:
+    - cron: '37 22 * * 0'     # Sunday 5:37 PM New York; Claude triages the same evening
+  push:
+    branches: [main]
+    paths: ['tools/discovery/**', '.github/workflows/research-discovery.yml']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: fetch and count, save nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: research-discovery
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: distribution
+    env:
+      HAS_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - run: python3 -m unittest tools/discovery/test_collect.py
+      - name: Load the private discovery store
+        if: env.HAS_KEY == 'true'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: tools/distribute/research_checkout.sh private discovery
+      - name: Collect
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          NOSTR_SEARCH_RELAYS: ${{ vars.NOSTR_SEARCH_RELAYS }}
+        run: |
+          if [ "$HAS_KEY" != "true" ] || [ "$DRY_RUN" = "true" ]; then
+            [ "$HAS_KEY" = "true" ] || echo "RESEARCH_DEPLOY_KEY is not set (distribution/SETUP.md section 16): dry run only."
+            python3 tools/discovery/collect.py --store "$RUNNER_TEMP/discovery" --dry-run
+          else
+            python3 tools/discovery/collect.py --store private/discovery
+          fi
+      - name: Save to the private repository
+        if: always() && env.HAS_KEY == 'true'
+        run: |
+          [ -d private/.git ] || exit 0
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add discovery
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Discovery: collected questions, run ${{ github.run_id }}"
+            for i in 1 2 3 4; do
+              git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi

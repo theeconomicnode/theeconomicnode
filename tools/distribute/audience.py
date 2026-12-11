@@ -56,7 +56,7 @@ def gather(store_root, cfg, veto, history):
     pool = {}
     for r in read_jsonl(os.path.join(store_root, 'discovered.jsonl')):
         h = (r.get('x_handle') or '').lower()
-        if not h or not HANDLE_RE.match(h):
+        if not h or not HANDLE_RE.match(h) or not F.passes_screen(r, cfg):
             continue
         score = (3 if r['signal'] == 'cited' else 1) + min(len(r.get('categories', [])), 3)
         if r.get('followers') is not None and r['followers'] < 5000:

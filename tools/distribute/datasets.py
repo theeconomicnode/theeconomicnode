@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SITE = 'https://theeconomicnode.com'
 NAME = 'The Economic Node'
+PROMISE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8')).get('promise', '')
 
 
 def published(root=ROOT):
@@ -75,6 +76,12 @@ def card(root, entry):
           + (f' https://doi.org/{doi}' if doi else ''), '',
           'Aggregates only: the data identifies no person, company or address. This copy is mirrored automatically when '
           'the study is published or revised; if it differs from the study page, the study page is right.', '']
+    # Conversion path (founder decision, December 10, 2026): a dataset visitor can always reach the study, the research
+    # around it and the way to hear about the next finding.
+    L += [f'## More from {NAME}', '', f'{PROMISE}', '',
+          f'- The study, with its methods and limitations: {url}',
+          f'- Related studies and findings: {SITE}/research/',
+          f'- New findings by email or RSS: {SITE}/subscribe/', '']
     return '\n'.join(L)
 
 

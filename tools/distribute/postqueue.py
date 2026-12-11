@@ -9,6 +9,11 @@ import datetime as dt, json, os, re, struct, tomllib, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUEUE = os.path.join(ROOT, 'distribution', 'queue')
 SITE = 'https://theeconomicnode.com'
+PROMISE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8')).get('promise', '')
+# The closing line of every generated video description (founder decision, December 10, 2026: the promise line beside
+# the Charter tagline; conversion path: a link to subscribe). Voice rules: distribution/VOICE.md.
+SIGNOFF = (f'The Economic Node: {PROMISE[:1].lower() + PROMISE[1:]} Independent research into Bitcoin as an economic system. '
+           f'New findings by email: {SITE}/subscribe/\nNot financial advice. CC BY 4.0.')
 PLATFORMS = ('bluesky', 'mastodon', 'nostr', 'x', 'youtube', 'email')
 KINDS = ('test', 'study', 'note', 'statistics', 'correction', 'announcement', 'video')
 MAX_VIDEO_BYTES = 95_000_000      # Bluesky accepts 100 MB; keep a margin
@@ -19,12 +24,22 @@ ANNOUNCEMENT_RULE_FROM = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)   # e
 MAX_ANNOUNCEMENT_PARTS = 3          # founder standard, Dec 10, 2026: a publication's announcement is at most three posts
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
 LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle', 'reshare_of'}
-# Weekly cap (founder decision, December 10, 2026): at most four publication days a week, one per day, series included.
-# A post labelled slot = "launch" (a publication's first post), "follow-up" (a later angle on a published study) or
-# "update" (an older study brought back because something real changed) takes that day. Follow-ups and updates use only
-# days left free, so they never crowd out a new publication (PLAYBOOK.md section 10).
+# Slots (founder decisions, December 10 and 11, 2026): one slot post a day. A post labelled slot = "launch" (a
+# publication's first post), "follow-up" (a later angle on a published study) or "update" (an older study brought back
+# because something real changed) takes that day. Follow-ups and updates use only days left free, so they never crowd
+# out a new publication (PLAYBOOK.md section 10).
 SLOTS = ('launch', 'follow-up', 'update')
-MAX_SLOT_DAYS_PER_WEEK = 4
+MAX_SLOT_DAYS_PER_WEEK = 4          # publications (launches) a week; follow-ups and updates never count against it
+# Fixed release days (founder decision, December 11, 2026, from Buffer and Sprout Social 2026 timing data): four a
+# week, spread out so there is working time between them: Monday, Tuesday, Thursday and Saturday (X's strongest
+# weekdays plus Bluesky's strongest day). Studies, research notes and methods notes all count as releases. The launch
+# thread goes out at 9 to 10 AM New York (14:00 to 15:00 UTC in winter; the check allows 13:00 to 16:00 UTC for summer). Smaller posts (follow-ups, bank posts, updates) fill the other
+# days, one a day, and never take a day reserved for a release. Approved studies wait in distribution/releases.toml.
+RELEASE_WEEKDAYS = (0, 1, 3, 5)
+RELEASE_DAY_NAMES = "Monday, Tuesday, Thursday and Saturday"
+RELEASE_WINDOW_UTC = (13, 16)
+RELEASE_RULE_FROM = dt.date(2026, 12, 12)   # launches before this date were scheduled under the old rule
+RELEASES = os.path.join(ROOT, 'distribution', 'releases.toml')
 SOCIAL = ('bluesky', 'mastodon', 'nostr', 'x')
 # The five editorial formats (PLAYBOOK.md section 7a): the fixed angles a study's posts are drawn from.
 ANGLES = ('finding', 'discovery', 'surprise', 'method', 'limits', 'next-question', 'update', 'secondary', 'change',
@@ -51,6 +66,12 @@ CAUTION = [
     (r'\bpayments?\b', 'outputs, transactions and payments are different things; check this is the right term'),
     (r'#\w', 'hashtags: at most one, and only where the platform uses them for discovery'),
     (r'\bthread\b.*🧵|🧵', 'no thread emoji'),
+    # Voice guide (distribution/VOICE.md, founder decision, December 10, 2026): advisory, never blocking.
+    (r'\bgame[- ]?changer\b|\brevolutionary\b|\bgroundbreaking\b|\byou won\'t believe\b', 'not our voice (VOICE.md)'),
+    (r"\bwe(?:'re| are) (?:so )?(?:excited|thrilled|proud)\b", 'lead with the finding, not with ourselves (VOICE.md)'),
+    (r'\bthoughts\s*\?|\blike and share\b', 'no engagement bait (VOICE.md)'),
+    (r'(?<![!=])!(?![=\[(])', 'no exclamation marks (VOICE.md)'),
+    (r'\bdebunk(?:s|ed|ing)?\b', 'we describe what the evidence shows; we do not debunk (VOICE.md)'),
 ]
 ADDRESS_RE = re.compile(r'\b(?:bc1|tb1)[02-9ac-hj-np-z]{8,87}\b|\b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b', re.I)
 HEX64_RE = re.compile(r'\b[0-9a-fA-F]{64}\b')
@@ -477,29 +498,103 @@ def slot_days(posts, exclude=()):
     return out
 
 
-def check_slots(posts):
-    """Queue-wide rule: at most MAX_SLOT_DAYS_PER_WEEK publication days a week, and one slot post per day."""
-    E = []
-    for wk, days in sorted(slot_days(posts).items()):
-        if len(days) > MAX_SLOT_DAYS_PER_WEEK:
-            E.append(f'week {wk[0]}-W{wk[1]:02}: {len(days)} publication days ({", ".join(str(d) for d in sorted(days))}); '
-                     f'at most {MAX_SLOT_DAYS_PER_WEEK}. Move a follow-up or update to a free week (package.py does this itself).')
-        for d, ids in sorted(days.items()):
-            if len(ids) > 1:
-                E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); one a day')
+def load_releases(path=None):
+    """Approved publications and their release days: distribution/releases.toml, [[release]] slug, title, date, status
+    ("scheduled" until the page is live, then "released")."""
+    path = path or RELEASES
+    if not os.path.isfile(path):
+        return []
+    with open(path, 'rb') as f:
+        return tomllib.load(f).get('release', [])
+
+
+def reserved_days(releases=None, exclude_slugs=()):
+    """Release days held for approved publications that are not live yet."""
+    out = set()
+    for r in (load_releases() if releases is None else releases):
+        if r.get('status', 'scheduled') == 'scheduled' and r.get('slug') not in exclude_slugs:
+            d = r.get('date')
+            out.add(d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d)))
+    return out
+
+
+def launch_days(posts):
+    return {p.scheduled.date() for p in slot_posts(posts) if p.labels.get('slot') == 'launch'}
+
+
+def next_release_day(posts, after, releases=None, exclude_slugs=()):
+    """The first release weekday on or after `after` with no launch and no reservation."""
+    taken = launch_days(posts) | reserved_days(releases, exclude_slugs)
+    d = after
+    for _ in range(400):
+        if d.weekday() in RELEASE_WEEKDAYS and d not in taken:
+            return d
+        d += dt.timedelta(days=1)
+    raise RuntimeError('no release day within 400 days')
+
+
+def check_releases(releases=None, posts=None, today=None):
+    """releases.toml: each scheduled release on a fixed release weekday, one per day, not in the past."""
+    E, seen = [], {}
+    today = today or dt.date.today()
+    for r in (load_releases() if releases is None else releases):
+        slug, d = r.get('slug'), r.get('date')
+        if not slug or not d:
+            E.append(f'releases.toml: every release needs slug and date ({r})')
+            continue
+        d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d))
+        if r.get('status', 'scheduled') not in ('scheduled', 'released'):
+            E.append(f'releases.toml: {slug}: status must be scheduled or released')
+        if r.get('status', 'scheduled') != 'scheduled':
+            continue
+        if d.weekday() not in RELEASE_WEEKDAYS:
+            E.append(f'releases.toml: {slug} on {d} ({d:%A}): releases go out on {RELEASE_DAY_NAMES} only')
+        if d < today:
+            E.append(f'releases.toml: {slug} was due {d} and is still "scheduled": publish it or move it '
+                     '(tools/distribute/release_slot.py assign)')
+        if d in seen:
+            E.append(f'releases.toml: {slug} and {seen[d]} share {d}; one release a day')
+        seen[d] = slug
     return E
 
 
-def free_day(posts, after, occupied_extra=(), exclude=()):
-    """The first date on or after `after` that is free and lies in a week with fewer than MAX_SLOT_DAYS_PER_WEEK
-    publication days. occupied_extra: dates already promised (e.g. earlier follow-ups of the same package)."""
+def check_slots(posts, releases=None):
+    """Queue-wide rules: one slot post a day; launches only on release weekdays inside the release window, at most
+    MAX_SLOT_DAYS_PER_WEEK a week; follow-ups and updates never on a day reserved for a release."""
+    E = []
+    reserved = reserved_days(releases)
+    for wk, days in sorted(slot_days(posts).items()):
+        for d, ids in sorted(days.items()):
+            if len(ids) > 1:
+                E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); one a day')
+    weeks = {}
+    for p in slot_posts(posts):
+        d, slot = p.scheduled.date(), p.labels.get('slot')
+        if slot == 'launch':
+            weeks.setdefault(week_of(d), set()).add(d)
+            if d >= RELEASE_RULE_FROM:
+                if d.weekday() not in RELEASE_WEEKDAYS:
+                    E.append(f'{p.id}: launch on {d} ({d:%A}); publications launch on {RELEASE_DAY_NAMES} only')
+                if not RELEASE_WINDOW_UTC[0] <= p.scheduled.hour < RELEASE_WINDOW_UTC[1]:
+                    E.append(f'{p.id}: launch at {p.scheduled:%H:%M} UTC; the release window is '
+                             f'{RELEASE_WINDOW_UTC[0]:02}:00 to {RELEASE_WINDOW_UTC[1]:02}:00 UTC')
+        elif d in reserved:
+            E.append(f'{p.id}: {slot} on {d}, a day reserved for a release (releases.toml); move it to a free day')
+    for wk, days in sorted(weeks.items()):
+        if len(days) > MAX_SLOT_DAYS_PER_WEEK:
+            E.append(f'week {wk[0]}-W{wk[1]:02}: {len(days)} publication days ({", ".join(str(d) for d in sorted(days))}); '
+                     f'at most {MAX_SLOT_DAYS_PER_WEEK}')
+    return E
+
+
+def free_day(posts, after, occupied_extra=(), exclude=(), releases=None):
+    """The first date on or after `after` with no slot post, no promised post (occupied_extra, e.g. earlier
+    follow-ups of the same package) and no reserved release: where smaller posts go, so there is something most days."""
     days = slot_days(posts, exclude)
-    taken = {d for w in days.values() for d in w} | set(occupied_extra)
+    taken = {d for w in days.values() for d in w} | set(occupied_extra) | reserved_days(releases)
     d = after
     for _ in range(400):
-        wk = week_of(d)
-        in_week = {x for x in taken if week_of(x) == wk}
-        if d not in taken and len(in_week) < MAX_SLOT_DAYS_PER_WEEK:
+        if d not in taken:
             return d
         d += dt.timedelta(days=1)
     raise RuntimeError('no free day within 400 days')
