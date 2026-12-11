@@ -327,7 +327,7 @@ def moat(root, reg, R):
          f'   - Untested connections posed: {conn}; tested by a later study: {conn_taken}; studies that test, qualify, replicate, contradict or synthesise two or more earlier studies: {multi}',
          '3. Is the accumulated research making The Economic Node better at answering important economic questions?',
          f'   - Public findings with ids and status: {findings}; reader questions (research themes) with at least one published study: {len(themes)}', '']
-    L = G + ['## Moat indicators', '',
+    L = G + loops(root, pub, sjs, R) + ['## Moat indicators', '',
          'Signs that the record compounds: preserved, verifiable and connected work. Indicators, not targets: nothing here '
          'sets a goal or changes what we research or conclude.', '',
          f'- Published studies and research notes: {len(pub)}',
@@ -341,6 +341,61 @@ def moat(root, reg, R):
          f'- Credited reuse found (GitHub references plus classified reuse): {len(R.get("credited", [])) + reuse}',
          f'- Corrections documented: {len(reg.get("corrections") or []) + changelog_fixes}', '']
     return L
+
+
+def outside_use(root, R):
+    """The external reuse and replication register (founder decision, December 11, 2026): verified outside work from
+    external.json, and this month's candidates from the searches above that are not in it yet. Candidates are leads to
+    read, not uses: an agent reads each one before adding it to external.json, files what it suggests into the idea
+    intake, and sends challenges and contradictory findings to the literature watch. Downloads and views stay aggregate."""
+    f = os.path.join(root, 'external.json')
+    ext = json.load(open(f)) if os.path.isfile(f) else {'entries': []}
+    known = {str((x.get('work') or {}).get('url', '')).lower().rstrip('/') for x in ext.get('entries') or []}
+    norm = lambda u: str(u or '').lower().replace('https://doi.org/', '').rstrip('/')
+    known |= {norm(u) for u in known}
+    cands = [(c[0], c[1], c[3]) for c in R.get('citations', [])] + [('', r[3], r[4]) for r in R.get('classified', []) if r[0] != 'direct citation']
+    cands += [('', r, f'https://github.com/{r}') for r in R.get('credited', [])]
+    seen, new = set(), []
+    for slug, title, url in cands:
+        if norm(url) in known or norm(url) in seen: continue
+        seen.add(norm(url)); new.append(f'- {title} {url}' + (f' ({slug})' if slug else ''))
+    by = {}
+    for x in ext.get('entries') or []:
+        by.setdefault(x.get('evidence'), 0); by[x.get('evidence')] += 1
+    dl = sum(int(r[2] or 0) for r in R.get('stats', []) if str(r[2] or '').isdigit())
+    L = ['## Outside use of our research', '',
+         'From the external reuse and replication register (external.json): outside work we have read that uses, reproduces, extends or '
+         'challenges a study. Downloads are not use, so they are counted separately.', '',
+         f'- Register entries: {len(ext.get("entries") or [])} (independent analyses {by.get("independent_analysis", 0)}, reuse as published {by.get("reuse", 0)}, references only {by.get("reference", 0)})',
+         f'- Replications, extensions, challenges or contradictions: {sum(1 for x in ext.get("entries") or [] if x.get("kind") in ("replication", "failed_replication", "extension", "challenge", "contradiction"))}',
+         f'- Dataset downloads on Zenodo (traffic, not use): {dl}', '',
+         '### Candidates to read before adding to the register', ''] + (new or ['None this month.']) + ['']
+    return L
+
+
+def loops(root, pub, sjs, R):
+    """The three compounding loops (founder, December 11, 2026), each with a cheap proxy. Indicators, not targets."""
+    meas = {}
+    for s in pub:
+        for m in sjs[s['slug']].get('measures') or []:
+            meas.setdefault(m, set()).add(s['slug'])
+    deps = sum(1 for s in pub for d in sjs[s['slug']].get('depends_on') or [] if isinstance(d, dict))
+    f = os.path.join(root, 'external.json')
+    ext = (json.load(open(f)) if os.path.isfile(f) else {}).get('entries') or []
+    origins = {}
+    for s in pub:
+        for q in (sjs[s['slug']].get('open_questions') or []) + (sjs[s['slug']].get('connections') or []):
+            t = (q.get('origin') or {}).get('type') or 'not recorded'
+            origins[t] = origins.get(t, 0) + 1
+    return ['## Three loops', '',
+            '1. Internal (research to findings to connections to new questions): see the guiding questions above.',
+            '   - Where questions came from: ' + (', '.join(f'{k} {v}' for k, v in sorted(origins.items())) or 'none yet'),
+            '2. External (publication to outside use to new evidence):',
+            f'   - Independent analyses, replications, extensions or challenges in the register: {sum(1 for x in ext if x.get("evidence") == "independent_analysis" or x.get("kind") in ("replication", "failed_replication", "extension", "challenge", "contradiction"))}',
+            f'   - Questions from outside use or readers that entered the idea intake: see the research repository\'s idea intake (origin reader_question or external_replication)',
+            '3. Infrastructure (more studies, better measures and data, cheaper stronger studies):',
+            f'   - Shared measures used by two or more published studies: {sum(1 for v in meas.values() if len(v) >= 2)} of {len(meas)}',
+            f'   - Declared dependencies on another study\'s dataset, measure or finding: {deps}', '']
 
 
 def report(R, studies, since, month, requests_on):
@@ -386,6 +441,7 @@ def main(argv):
     rtext = readers.run(a.since, min(until, dt.date.today()).isoformat(), R)
     text += '\n' + rtext
     text += '\n' + '\n'.join(moat(ROOT, json.load(open(os.path.join(ROOT, 'studies.json'))), R))
+    text += '\n' + '\n'.join(outside_use(ROOT, R))
     text += '\n' + '\n'.join(citation_trend(studies, a.state, month))
     import search
     text += '\n' + search.run(a.since, min(until, dt.date.today() - dt.timedelta(days=3)).isoformat(), a.dist)
