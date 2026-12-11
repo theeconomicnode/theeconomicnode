@@ -40,3 +40,8 @@ Cost: about $0.01 to $0.05 per language per round for a methods note at batch pr
 **Merge rule (founder, Dec 10, 2026):** agents may merge their own pull requests for site, tools, translations and fixes once every check passes. New studies and research notes are merged only after the founder says "approve" in chat on the HTML preview. Never merge a pull request that queues distribution posts (`distribution/queue/`); the publisher treats a merge as the founder's approval.
 
 If the English page is corrected later, its translations go offline automatically and the next scheduled run redoes the changed sentences.
+
+## When a language finds readers (founder rule, Dec 11, 2026)
+
+- **Upgrade at about 1,000 visits a month.** When a language's pages reach roughly 1,000 visits a month (GoatCounter), its translations move to a stronger translation model and get a native-speaker review once a quarter, on top of the rule above.
+- **Traffic check in mid-March 2027.** Per-language traffic is reviewed about three months after launch; a language that is barely read is dropped (its pages come down; English stays authoritative).
