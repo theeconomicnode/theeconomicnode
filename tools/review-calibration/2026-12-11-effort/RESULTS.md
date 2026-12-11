@@ -17,3 +17,9 @@ Study #1, five languages, gpt-6.2-sol, Batch API, same brief.
 
 Totals: high 57136 tokens out, $0.45; medium 23157 tokens out, $0.28.
 Segments high flagged critical: 72; of those, flagged by medium at any severity: 53.
+
+## Outcome
+
+Medium **fails** the pass rule set before the run: it flagged 53 of the 72 segments high called critical (74%, below 90%). The translation review stays at high effort (`EFFORT = 'high'` in `tools/translate/review.py`). Medium would have cut the cost by about 38%, but not at the price of missed critical findings.
+
+Side result: with the critical-and-major-only brief, high effort cost $0.45 for all five languages, against $0.66 for study #1's round 1 on Dec 11 with the old brief (the text differs slightly between the two runs, so the comparison is approximate). The temporary workflow that ran this test was removed before merge.
