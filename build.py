@@ -804,6 +804,23 @@ def related_block(slug):
                   for t, _, lab, note in items)
     return f'<nav class="related" aria-label="Related research"><h2>Related research</h2><ul>{lis}</ul></nav>'
 
+def connections_block(slug):
+    """'Possible connections (untested)': study.json "connections" [{id, study, question}] names an earlier published
+    study this result might link to, as an untested question. An empty list (none) shows nothing. A later study that
+    takes one up lists it in "addresses" with question = the connection id, and 'Further studied in' appears under it."""
+    e = html.escape; lis = []
+    for c in study_json(slug).get('connections') or []:
+        t = next((x for x in REG['studies'] if x.get('published') and _match(c.get('study'), x)), None)
+        if not t or t['slug'] == slug: continue
+        later = addressed_by(slug, c.get('id'))
+        further = ('<br><small class="further">Further studied in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)
+                   + '</small>') if later else ''
+        lis.append(f'<li id="c-{e(c.get("id") or "")}">{e(c.get("question") or "")} <span class="muted">With <a href="/research/{t["slug"]}/">{e(t["title"])}</a>.</span>{further}</li>')
+    if not lis: return ''
+    return ('<nav class="connections" aria-label="Possible connections"><h2>Possible connections (untested)</h2>'
+            '<p class="muted">Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.</p>'
+            f'<ul>{"".join(lis)}</ul></nav>')
+
 def addressed_by(slug, qid):
     """Published studies whose study.json "addresses" names this study's open question."""
     me = next((x for x in REG['studies'] if x['slug'] == slug), {'slug': slug})
@@ -944,7 +961,7 @@ def corrections_body():
 BUILD_CSS = ('<style id="build-parts">.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
              'code{overflow-wrap:anywhere}details.layer table:not(.tblwrap table){display:block;overflow-x:auto;max-width:100%}.related{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans)}'
              '.related h2{font-size:1.1rem;margin:0 0 8px}.related ul{margin:0;padding-left:1.1em}.related li{margin:6px 0;font-size:var(--t-small)}'
-             '.related+.where-next{margin-top:24px}.next-q ul{margin-top:0}.further{color:var(--ink2)}.findings{list-style:none;padding:0}.findings li{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}.fmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}</style>')
+             '.related+.where-next,.connections+.where-next,.related+.connections{margin-top:24px}.next-q ul{margin-top:0}.further{color:var(--ink2)}.findings{list-style:none;padding:0}.findings li{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}.fmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}</style>')
 
 def add_build_css(dest):
     """Study pages carry their own stylesheet; the parts build.py adds (related research, findings and revision tables,
@@ -986,7 +1003,7 @@ def add_where_next(dest, paths, slug):
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
     if '<!-- where-next -->' in doc:
-        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + where_next(paths, slug) + follow_box(slug) + support_box(), 1))
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + connections_block(slug) + where_next(paths, slug) + follow_box(slug) + support_box(), 1))
 
 def add_data_through(dest):
     box = data_through_box(dest)
@@ -1069,6 +1086,10 @@ def open_questions_register(pub):
             later = addressed_by(s['slug'], q['id'])
             status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'open'
             lis.append(f'<li><a href="/research/{s["slug"]}/#q-{e(q["id"])}">{e(q["text"])}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
+        for c in study_json(s['slug']).get('connections') or []:
+            later = addressed_by(s['slug'], c.get('id'))
+            status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'untested connection'
+            lis.append(f'<li><a href="/research/{s["slug"]}/#c-{e(c.get("id") or "")}">{e(c.get("question") or "")}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
     if not lis: return ''
     return (f'<details class="openq"><summary>Questions our studies leave open ({len(lis)})</summary><p class="muted">Each published study ends '
             f'with the questions it could not answer. They feed our list of future studies; when a later study takes one up, it is linked here and under the question.</p><ul>{"".join(lis)}</ul></details>')
