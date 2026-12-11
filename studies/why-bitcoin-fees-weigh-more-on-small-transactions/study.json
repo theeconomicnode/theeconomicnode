@@ -232,15 +232,27 @@
  "open_questions": [
   {
    "id": "fragmentation-uneconomic-coins",
-   "text": "How much of the smallest coins becomes uneconomic to spend at high fees?"
+   "text": "How much of the smallest coins becomes uneconomic to spend at high fees?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "Fees take the largest share of small transactions."
+   }
   },
   {
    "id": "post-quantum-priced-out",
-   "text": "Who would be priced out if signatures grow after a quantum-resistance upgrade?"
+   "text": "Who would be priced out if signatures grow after a quantum-resistance upgrade?",
+   "origin": {
+    "type": "literature",
+    "note": "Proposed quantum-resistant signatures are several times larger than today's."
+   }
   },
   {
    "id": "fees-push-payments-off-chain",
-   "text": "Do high fees push small payments off the chain?"
+   "text": "Do high fees push small payments off the chain?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "Only on-chain transactions are seen; payments moved elsewhere or never made are not."
+   }
   }
  ],
  "findings": [
@@ -291,7 +303,11 @@
   {
    "id": "round-dollar-fee-share",
    "study": "1",
-   "question": "Do round-dollar payments, which cluster in small amounts, give up a larger share of their value to fees than other payments of the same size?"
+   "question": "Do round-dollar payments, which cluster in small amounts, give up a larger share of their value to fees than other payments of the same size?",
+   "origin": {
+    "type": "several_studies"
+   }
   }
- ]
+ ],
+ "depends_on": []
 }
