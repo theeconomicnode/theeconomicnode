@@ -38,6 +38,13 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      research_themes.questions), mechanism: [..], measurement: [..]}. "related": a list of {study (id or slug in
      studies.json), relation (builds_on, tests, contrasts_with, provides_context, part_of_theme), note (one plain line
      saying how they relate)}; an empty list states that nothing genuinely relates. Never force a link.
+ 20. Connections: study.json "connections" is a list (empty = none, never forced) of {id, study (an EARLIER published
+     study in studies.json), question (an untested link between this result and that study, ending in "?")}. Shown
+     as "Possible connections (untested)" before Where to go next; filed into idea intake at publication. Missing
+     field = FAIL (state none with []). Connections join next questions in check 19's distinctness test.
+ 19. Next questions are distinct (WARN): each study.json open_questions entry is compared with every other study's in
+     studies/; a near-repeat (half or more of its content words shared) is flagged. Rewrite it as a different angle,
+     or, if this study answers the other's question, use "addresses" instead (research workflow, founder Dec 11).
      "measures": the shared measure ids it reports (measures.json; /methods/measures/). "open_questions": [{id, text}]
      with stable ids (kebab-case) for its next questions, [] if none; "addresses" (optional): [{study, question}] naming
      an earlier study's open question this one takes up, so that study shows "Further studied in" under it.
@@ -50,7 +57,7 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
-import datetime as dt, hashlib, json, os, re, sys
+import datetime as dt, glob, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rebuild_check import rebuild
 import zenodo_meta
@@ -188,6 +195,46 @@ def link_errors(page):
     for m in BROWSE_LINK.finditer(page or ''):
         errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
     return errs[:5]
+
+def connection_errors(meta, reg=None):
+    """Check 20: connections stated (an empty list means none). Entries starting 'WARN ' are warnings."""
+    if 'connections' not in meta:
+        return ['study.json has no "connections": list untested links to earlier published studies, or [] for none']
+    cs = meta.get('connections')
+    if not isinstance(cs, list): return ['"connections" must be a list']
+    reg = reg if reg is not None else json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))
+    errs, seen = [], set()
+    for c in cs:
+        if not isinstance(c, dict) or not c.get('id') or not c.get('study') or not (c.get('question') or '').strip().endswith('?'):
+            errs.append(f'connection {c!r}: needs id, study and a question ending in "?"'); continue
+        if c['id'] in seen: errs.append(f'connection id {c["id"]} repeated')
+        seen.add(c['id'])
+        t = next((x for x in reg.get('studies', []) if str(c['study']) in (str(x.get('id')), x.get('slug'))), None)
+        if not t: errs.append(f'WARN connection {c["id"]}: study {c["study"]!r} not in studies.json yet (not shown until it is published)')
+        elif str(t.get('slug')) == meta.get('slug'): errs.append(f'connection {c["id"]} points at this study itself')
+    return errs
+
+STOP = set('a an and are as at be by can do does for from how in into is it its more most much now of on or over than that the their there these this to what when whether which who why will with would'.split())
+
+def next_question_overlaps(meta, d):
+    """Check 19 (WARN): open questions that near-repeat another study's next question."""
+    words = lambda t: {w for w in re.findall(r"[a-z0-9]+", (t or '').lower()) if w not in STOP and len(w) > 2}
+    qs = lambda m: [(q.get('id'), q.get('text')) for q in m.get('open_questions') or []] + [(c.get('id'), c.get('question')) for c in m.get('connections') or []]
+    mine = [(i, words(t)) for i, t in qs(meta)]
+    hits = []
+    for f in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        if os.path.abspath(os.path.dirname(f)) == os.path.abspath(d):
+            continue
+        try:
+            other = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        for oid, otext in qs(other):
+            ow = words(otext)
+            for qid, mw in mine:
+                if mw and ow and len(mw & ow) / min(len(mw), len(ow)) >= 0.5:
+                    hits.append(f'{qid} repeats {other.get("slug") or os.path.basename(os.path.dirname(f))}:{oid}')
+    return hits
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -354,6 +401,12 @@ def main(d):
     if rw: out('WARN', 'related research: ' + '; '.join(rw))
     out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
         f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
+    ce = connection_errors(meta)
+    cw = [x[5:] for x in ce if x.startswith('WARN ')]; ce = [x for x in ce if not x.startswith('WARN ')]
+    if cw: out('WARN', 'connections: ' + '; '.join(cw))
+    out('FAIL' if ce else 'PASS', 'connections' + (': ' + '; '.join(ce) if ce else f': {len(meta.get("connections") or [])} untested connection(s) stated' + (' (none)' if meta.get('connections') == [] else '')))
+    nq = next_question_overlaps(meta, d)
+    out('WARN' if nq else 'PASS', 'next questions' + (': near-repeats of other studies (rewrite as a different angle or use addresses): ' + '; '.join(nq[:5]) if nq else ': distinct from other studies\' next questions'))
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
