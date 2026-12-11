@@ -1,0 +1,1704 @@
+{
+ "page": "/research/does-anyone-price-in-bitcoin/",
+ "model": "gpt-6.2-sol",
+ "brief_sha256": "40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8",
+ "batch": "batch_6b1c64cf2e108190bc211283df617db5",
+ "results": {
+  "high": {
+   "es": {
+    "tokens_in": 31709,
+    "tokens_out": 10334,
+    "reasoning": 7423,
+    "cost_usd": 0.0834,
+    "verdict": "Solo después de aplicar las correcciones indicadas. La traducción debe distinguir con claridad los datos que produjo el escaneo de los resultados de las pruebas, los múltiplos exactos de los importes redondeados y el inicio de una ventaja sostenida de la primera ventaja histórica.",
+    "findings": [
+     {
+      "severity": "critical",
+      "segment": 2,
+      "problem": "«Cada bloque desde 2010, probado con predicciones fijadas» sugiere que se probó cada bloque por separado y no conserva el carácter congelado de las predicciones. Los bloques son la cobertura del análisis; lo que se pone a prueba son las predicciones.",
+      "fix": "El análisis abarca todos los bloques desde 2010 y pone a prueba predicciones congeladas antes de abrir los datos."
+     },
+     {
+      "severity": "critical",
+      "segment": 13,
+      "problem": "«Antes de abrir los datos del segundo escaneo» no distingue los datos generados por el escaneo de los datos que este leyó. «Con una sensibilidad exploratoria del denominador para las salidas de tokens» tampoco deja claro que se hizo un análisis de sensibilidad modificando el denominador.",
+      "fix": "Cambiar «antes de abrir los datos del segundo escaneo» por «antes de abrir los datos generados por el segundo escaneo» y «y con una sensibilidad exploratoria del denominador para las salidas de tokens» por «y en un análisis exploratorio de sensibilidad que ajusta el denominador para tener en cuenta posibles salidas de tokens»."
+     },
+     {
+      "severity": "critical",
+      "segment": 21,
+      "problem": "«Son cada vez menos frecuentes» afirma que la disminución continúa. «Have faded» solo afirma que los importes se han vuelto menos frecuentes respecto de antes.",
+      "fix": "Los importes redondos en bitcoin se han vuelto menos frecuentes entre las salidas pequeñas"
+     },
+     {
+      "severity": "critical",
+      "segment": 24,
+      "problem": "«Dentro del 1 % de una cifra redonda» no expresa con claridad que el 1 % es la desviación máxima respecto de la cifra, no una fracción de ella.",
+      "fix": "La línea azul cuenta las salidas cuyo valor al precio de ese día se aparta como máximo un 1 % de una cifra redonda en dólares, menos las que cabría esperar en ese intervalo por azar."
+     },
+     {
+      "severity": "major",
+      "segment": 59,
+      "problem": "«Hasta donde encontramos» deja opaca la reserva sobre la novedad, y «el primer recuento, uno junto al otro» no expresa con claridad que se comparan dos medidas sobre las mismas salidas.",
+      "fix": "<b>Qué aporta este estudio:</b> por lo que hemos podido averiguar, este es el primer recuento comparativo de importes redondos en dólares y en bitcoin sobre las mismas salidas en la cadena, por tamaño y a lo largo de toda la historia de Bitcoin."
+     },
+     {
+      "severity": "critical",
+      "segment": 70,
+      "problem": "«Una salida que está dentro del 1 % de una cifra redonda» no deja claro que el porcentaje es la distancia máxima entre el valor de la salida y la cifra redonda.",
+      "fix": "Una salida cuenta como redonda en dólares si, al precio de cierre de ese día, su valor se aparta como máximo un 1 % de una cifra redonda en dólares (1, 2, 2.5 o 5 × 10ⁿ dólares). Del recuento se resta el número de salidas que cabría esperar en ese intervalo por azar."
+     },
+     {
+      "severity": "major",
+      "segment": 98,
+      "problem": "«Los resultados del segundo escaneo» puede leerse como el resultado de las pruebas de confirmación. En ese punto el original se refiere a los datos que generó el escaneo, que no se abrieron hasta después de sellar las predicciones.",
+      "fix": "antes de abrir los datos generados por el segundo escaneo, y después ejecutamos las pruebas una sola vez"
+     },
+     {
+      "severity": "critical",
+      "segment": 101,
+      "problem": "«Pero la prueba de bitcoin más fina no» arrastra el verbo «se mantienen» y puede dar a entender que la prueba dejó de estar en vigor. El criterio para asignar la etiqueta es que la prueba más fina no se superó.",
+      "fix": "<b>Por qué «más acotado»:</b> la tabla de resultados del protocolo asigna esa etiqueta cuando se mantienen el cruce principal y el descenso, pero no se supera la prueba más fina de redondeo en bitcoin."
+     },
+     {
+      "severity": "major",
+      "segment": 104,
+      "problem": "«Una clasificación ordena los resultados» puede entenderse como que los pone en fila o los jerarquiza. La definición se refiere a asignarlos a categorías mediante reglas fijadas de antemano.",
+      "fix": "una clasificación agrupa los resultados en categorías según reglas fijadas de antemano"
+     },
+     {
+      "severity": "critical",
+      "segment": 105,
+      "problem": "«El 2.0 % eran redondas a 10 000 sats» puede leerse como si el hallazgo se refiriera a salidas con un único importe de 10 000 sats o a importes ajustados mediante redondeo. Se cuentan múltiplos exactos.",
+      "fix": "el 3.9 % eran redondas en dólares (descontado el azar) y el 2.0 % tenían importes que eran múltiplos exactos de 10 000 sats."
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "«Contando hasta 1000 sats» hace que 1000 sats parezca un tope de importe. Es el paso del criterio de múltiplos exactos.",
+      "fix": "Al contar como redondas en bitcoin las salidas cuyo importe es un múltiplo exacto de 1000 sats, la proporción es del 5.6 % entre esas mismas salidas. Así, con este criterio más fino, el redondeo en bitcoin sigue por delante."
+     },
+     {
+      "severity": "critical",
+      "segment": 107,
+      "problem": "«Salidas simples pequeñas redondas a 1000 sats» atribuye la categoría «simple» a la salida en vez de a la transacción y no deja claro que se cuentan múltiplos exactos de 1000 sats.",
+      "fix": "Entre las salidas pequeñas de transacciones simples, la proporción con importes que eran múltiplos exactos de 1000 sats promedió el 21.5 % en 2015–19 y el 6.7 % en 2022–26."
+     },
+     {
+      "severity": "critical",
+      "segment": 109,
+      "problem": "«El 10.9 % eran redondas a 10 000 sats» puede referirse a un único importe o a un ajuste por redondeo en lugar de a la proporción de importes que son múltiplos exactos.",
+      "fix": "Entre las salidas grandes (más de 10 000 dólares) en transacciones simples en 2025, el 10.9 % tenían importes que eran múltiplos exactos de 10 000 sats, frente al 0.4 % con importes redondos en dólares."
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "«Pasan por delante por primera vez en 2025» presenta 2025 como la primera ventaja histórica. El inglés «first lead» es ambiguo aquí: la misma frase menciona ventajas anteriores y la regla de los segmentos 53 y 224 fecha el inicio de la ventaja sostenida.",
+      "fix": "La ventaja sostenida de los dólares empieza en 2025 tanto contando todos los días como contando solo los días tranquilos; en los días tranquilos los dólares también iban por delante en 2020–22, y 2023–24 quedaron empatados."
+     },
+     {
+      "severity": "critical",
+      "segment": 111,
+      "problem": "«Frente al redondeo a 10 000 sats, no frente al redondeo a 1000 sats» puede leerse como una operación que redondea importes. La clasificación depende de dos criterios de múltiplos exactos aplicados a los importes observados.",
+      "fix": "La ventaja del dólar se mantiene frente a la proporción de importes que son múltiplos exactos de 10 000 sats, pero no frente a la de múltiplos exactos de 1000 sats."
+     },
+     {
+      "severity": "critical",
+      "segment": 131,
+      "problem": "«Dentro del 1 % de una cifra redonda» no identifica el 1 % como el margen máximo de desviación, que es justamente lo que distingue esta prueba relativa de la prueba absoluta en sats.",
+      "fix": "<b>Relativa frente a absoluta.</b> La prueba del dólar es relativa: el valor puede apartarse como máximo un 1 % de una cifra redonda, con la misma exigencia para cualquier importe."
+     },
+     {
+      "severity": "critical",
+      "segment": 134,
+      "problem": "«Restar 0.01 puntos […] y 0.1» no explicita los porcentajes de referencia del ajuste por azar uniforme. Además, «0.03 puntos» no nombra la unidad de la diferencia y «redondos a 1000 sats» deja ambiguo que se trata de múltiplos exactos.",
+      "fix": "El ajuste por azar uniforme del protocolo para los sats (restar una proporción esperada por azar del 0.01 % en el nivel de 10 000 sats y del 0.1 % en el de 1000 sats) no invierte ningún resultado, pero reduce a 0.03 puntos porcentuales la ventaja en 2026 de los importes que son múltiplos exactos de 1000 sats sobre los redondos en dólares."
+     },
+     {
+      "severity": "critical",
+      "segment": 146,
+      "problem": "«Antes de abrir los datos del segundo escaneo» puede referirse a sus datos de entrada. La declaración de trazabilidad fecha el sellado antes de abrir lo que el segundo escaneo generó.",
+      "fix": "antes de abrir los datos generados por el segundo escaneo"
+     },
+     {
+      "severity": "critical",
+      "segment": 174,
+      "problem": "«Múltiplos de 10 000 sats o mayores» puede hacer que «o mayores» califique los importes, como si bastara con superar 10 000 sats. En el original califica el nivel con que se mide el redondeo.",
+      "fix": "La ventaja del dólar solo se mantiene cuando el nivel de redondeo en bitcoin se fija en 10 000 sats o más"
+     },
+     {
+      "severity": "critical",
+      "segment": 176,
+      "problem": "«Estuvieron a un 3 % aproximadamente uno del otro» describe una diferencia cercana al 3 %, no un límite máximo aproximado que también admite diferencias menores.",
+      "fix": "Aquí, un día tranquilo es aquel en que el máximo y el mínimo diarios de bitcoin (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) no difirieron en más de aproximadamente un 3 %."
+     },
+     {
+      "severity": "critical",
+      "segment": 241,
+      "problem": "«Ninguna de las salidas pequeñas añadidas desde 2022» puede entenderse como todas las salidas nuevas a partir de esa fecha. El supuesto se aplica solo al incremento del recuento por encima del nivel de 2022.",
+      "fix": "La fila de tokens supone que todo el aumento del recuento de salidas pequeñas respecto del nivel de 2022 corresponde a importes no redondos en bitcoin."
+     },
+     {
+      "severity": "major",
+      "segment": 253,
+      "problem": "«Se han respondido un equipo rojo de IA y dos rondas» presenta al equipo y a las rondas como objetos de la respuesta. La declaración de auditoría indica que los autores respondieron a los hallazgos de esas revisiones.",
+      "fix": "Hemos respondido a los hallazgos de un equipo rojo de IA y de dos rondas de revisión externa por IA (revisión por IA, no revisión por pares); en la carpeta de revisiones figuran todos los hallazgos, cada uno con nuestra respuesta."
+     }
+    ]
+   },
+   "pt-BR": {
+    "tokens_in": 31458,
+    "tokens_out": 9830,
+    "reasoning": 7625,
+    "cost_usd": 0.0806,
+    "verdict": "Somente após as correções abaixo. A tradução precisa distinguir os dados gerados pela segunda varredura dos resultados dos testes e deixar inequívocos os critérios de contagem, as unidades e os limites dos achados.",
+    "findings": [
+     {
+      "severity": "major",
+      "segment": 2,
+      "problem": "Em «Cada bloco desde 2010, testando previsões», o gerúndio fica ligado a «cada bloco». O inglês diz que a análise abrange todos os blocos e usa previsões congeladas antes da abertura dos dados.",
+      "fix": "A análise abrange todos os blocos desde 2010 e testa previsões congeladas antes da abertura dos dados."
+     },
+     {
+      "severity": "major",
+      "segment": 3,
+      "problem": "«Versão 1,0» altera o identificador da versão. O ponto de «1.0» separa componentes da versão; não é um separador decimal.",
+      "fix": "Versão 1.0"
+     },
+     {
+      "severity": "critical",
+      "segment": 6,
+      "problem": "«Desaparecimento gradual» sugere que os valores redondos em bitcoin estão deixando de existir. «Fading» indica que ficaram menos frequentes, não que desapareceram ou estejam a caminho de desaparecer.",
+      "fix": "A maior parte da mudança de longo prazo se deve à queda na frequência dos valores redondos em bitcoin."
+     },
+     {
+      "severity": "critical",
+      "segment": 13,
+      "problem": "«Antes de os resultados da segunda varredura serem abertos» pode ser lido como uma afirmação sobre quando se conheceram os resultados dos testes. O marco no inglês é a abertura dos dados produzidos pela varredura.",
+      "fix": "antes de serem abertos os dados gerados pela segunda varredura"
+     },
+     {
+      "severity": "critical",
+      "segment": 19,
+      "problem": "«A parcela redonda em 1.000 sats» pode ser lida como a parcela de valor igual a 1.000 sats. As médias se referem a saídas cujo valor é qualquer múltiplo exato de 1.000 sats.",
+      "fix": "a parcela de saídas com valor múltiplo exato de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
+     },
+     {
+      "severity": "critical",
+      "segment": 28,
+      "problem": "«A cem milionésima parte» não deixa inequívoco que o denominador é cem milhões. Pode ser lido como cem milionésimos, que é outra quantidade.",
+      "fix": "um sat é uma de cem milhões de partes iguais de um bitcoin."
+     },
+     {
+      "severity": "critical",
+      "segment": 98,
+      "problem": "«Resultados da segunda varredura» confunde os dados gerados pela varredura com os resultados dos testes, que só foram executados depois.",
+      "fix": "antes de serem abertos os dados gerados pela segunda varredura"
+     },
+     {
+      "severity": "major",
+      "segment": 104,
+      "problem": "«Uma classificação ordena os resultados» sugere que a classificação põe os resultados em ordem. O inglês define o tipo de achado pela separação dos resultados em classes segundo regras fixadas de antemão.",
+      "fix": "uma classificação separa os resultados em classes segundo regras fixadas de antemão"
+     },
+     {
+      "severity": "major",
+      "segment": 104,
+      "problem": "«Qualificam [...] um achado» não deixa claro que «qualifies» significa introduzir uma ressalva ou restringir o alcance do achado, uma das condições para mudar seu status.",
+      "fix": "O status só muda quando evidências posteriores reproduzem um achado, indicam que ele precisa de ressalvas ou o contradizem; este relatório nunca é reescrito."
+     },
+     {
+      "severity": "critical",
+      "segment": 105,
+      "problem": "«2,0% eram redondas em 10.000 sats» pode indicar que as saídas tinham valor de 10.000 sats. A porcentagem abrange todos os múltiplos exatos de 10.000 sats.",
+      "fix": "2,0% tinham valor múltiplo exato de 10.000 sats."
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "«Contando até 1.000 sats» soa como um limite máximo de valor ou de contagem. O inglês passa a usar um critério mais fino: múltiplos exatos de 1.000 sats.",
+      "fix": "Pelo critério de múltiplos exatos de 1.000 sats, 5,6% das mesmas saídas eram redondas em bitcoin, então nesse nível mais fino o arredondamento em bitcoin ainda lidera."
+     },
+     {
+      "severity": "critical",
+      "segment": 107,
+      "problem": "«Saídas simples pequenas redondas em 1.000 sats» pode indicar saídas de exatamente 1.000 sats e atribui «simples» às saídas, quando o termo classifica as transações.",
+      "fix": "A parcela de saídas pequenas em transações simples com valor múltiplo exato de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
+     },
+     {
+      "severity": "critical",
+      "segment": 109,
+      "problem": "«10,9% eram redondas em 10.000 sats» pode ser lido como se 10,9% das saídas tivessem valor de 10.000 sats, em vez de qualquer múltiplo exato desse valor.",
+      "fix": "10,9% tinham valor múltiplo exato de 10.000 sats, contra 0,4% com valor redondo em dólares."
+     },
+     {
+      "severity": "major",
+      "segment": 134,
+      "problem": "Em «ajuste uniforme de acaso», «uniforme» descreve o ajuste, embora os descontos sejam diferentes nos dois níveis. No inglês, a uniformidade é uma hipótese usada para calcular a parcela esperada por acaso.",
+      "fix": "O ajuste do protocolo para os sats, calculado sob a hipótese de acaso uniforme"
+     },
+     {
+      "severity": "critical",
+      "segment": 139,
+      "problem": "«Faixas de acaso de 3–5%» permite ler 3–5% como a probabilidade de ocorrência por acaso. Os números indicam a distância entre as faixas e o valor redondo de referência.",
+      "fix": "parcela nas faixas usadas para estimar o acaso, situadas a 3–5% de distância do valor redondo em dólares"
+     },
+     {
+      "severity": "critical",
+      "segment": 146,
+      "problem": "«Antes de os resultados da segunda varredura serem abertos» troca os dados produzidos pela varredura pelos resultados. Isso apaga a distinção entre o momento da abertura desses dados e o momento em que os resultados dos testes foram vistos pela primeira vez.",
+      "fix": "antes de serem abertos os dados gerados pela segunda varredura"
+     },
+     {
+      "severity": "critical",
+      "segment": 245,
+      "problem": "«Saídas não nulas» pode significar saídas cujo valor não está ausente. «Non-zero outputs» exclui as saídas de valor zero.",
+      "fix": "cerca de 1,28 bilhão de saídas com valor diferente de zero"
+     },
+     {
+      "severity": "major",
+      "segment": 246,
+      "problem": "«Transferências avulsas» pode significar transferências ocasionais ou não recorrentes. A comparação citada diz respeito ao número de transferências dentro da mesma transação.",
+      "fix": "com valores em dólares inteiros muito mais frequentes nas transações com uma única transferência do que nas transferências em transações com várias transferências"
+     },
+     {
+      "severity": "major",
+      "segment": 247,
+      "problem": "Em «valores redondos em bitcoin terem se tornado menos frequentes, que a BitMEX já tinha visto», «que» pode retomar «valores». O inglês atribui à BitMEX a observação anterior da queda na frequência, não apenas dos valores.",
+      "fix": "A maior parte da mudança de longo prazo se deve à queda na frequência dos valores redondos em bitcoin, uma tendência que a <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> já havia observado pelo lado do bitcoin."
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "«Para facilitar a leitura e abrir os links» apresenta a abertura dos links como uma ação a realizar. O inglês descreve o que o fundador avaliou na página publicada: a legibilidade e a acessibilidade dos links.",
+      "fix": "<span class=\"muted\">Motivo: o fundador revisou a página publicada para verificar a legibilidade e a acessibilidade dos links.</span>"
+     }
+    ]
+   },
+   "zh-Hans": {
+    "tokens_in": 31475,
+    "tokens_out": 12894,
+    "reasoning": 7910,
+    "cost_usd": 0.0959,
+    "verdict": "仅在完成以下修正后，才适合标明为简体中文译本发布。多处把识别已有整额写成了对金额执行取整，改变了读者对研究方法和结果的理解；另有几处改变了领先年份、证据强度或敏感性分析的适用范围。",
+    "findings": [
+     {
+      "severity": "major",
+      "segment": 13,
+      "problem": "“第二次扫描的输出”容易被理解为扫描所统计的交易输出；这里指第二次扫描生成的结果，冻结和加盖时间戳的时间是以这些结果何时打开为参照的。",
+      "fix": "预测在打开第二次扫描生成的结果之前已冻结并加盖时间戳，并在一次运行中接受检验。"
+     },
+     {
+      "severity": "critical",
+      "segment": 19,
+      "problem": "“取整到 1,000 sats”把识别恰为该步长整数倍的金额写成了对金额取整。“每年在 1.7% 到 5.1% 之间变动”也可能被读成每年年内的波动，而原文比较的是各年的占比。",
+      "fix": "<b>比以前少：</b>金额恰为 1,000 sats 整数倍的输出占比，2015–19 年平均为 21.5%，2022–26 年平均为 6.7%。这一下降在我们事先确定的两项检验和另一项敏感性检验中都成立（表格见第 2 层）。美元整额占比的各年数值介于 1.7% 和 5.1% 之间，平均略高于 2015–19 年。"
+     },
+     {
+      "severity": "critical",
+      "segment": 38,
+      "problem": "“证据表明”把 “What the evidence suggests” 的提示性证据写成了更确定的结论。",
+      "fix": "<b>证据提示：</b>"
+     },
+     {
+      "severity": "major",
+      "segment": 51,
+      "problem": "“币的选择”在美元与比特币的对比中容易被误读为选择币种；“coin selection” 指钱包选择花费哪些已有的 UTXO。",
+      "fix": "将“以及币的选择”改为“以及选币（选择花费哪些 UTXO）”。"
+     },
+     {
+      "severity": "major",
+      "segment": 55,
+      "problem": "“提出这些预测的较早扫描”把先前扫描写成了预测的提出者。原文说先前扫描的结果提示了这些预测，第二次扫描才检验它们。",
+      "fix": "<b>同一条链，第二次读取。</b>较早的扫描为提出这些预测提供了线索；检验预测的那次扫描重新读取了同一条区块链，因此使用的并不是独立样本。它检验的是事先确定的预测，并采用了较早扫描没有使用的分组方式。"
+     },
+     {
+      "severity": "major",
+      "segment": 59,
+      "problem": "“统计以美元取整和以比特币取整的金额”把对已有整额的并列统计写成了对金额取整；“按规模”也没有明确是按输出金额分档。",
+      "fix": "<b>本研究的贡献：</b>在我们找到的研究中，这是首次覆盖比特币的整个历史，在同一批链上输出中按输出金额分档，并列统计按美元计为整额和按比特币计为整额的金额。"
+     },
+     {
+      "severity": "major",
+      "segment": 62,
+      "problem": "“比特币取整检验”容易被理解为先换用另一种取整算法再分析；原文问的是，用随金额大小调整的判据来识别比特币整额，是否会得到同样的结论。",
+      "fix": "如果用随金额大小调整的判据来识别比特币整额，会得出同样的结论吗？"
+     },
+     {
+      "severity": "major",
+      "segment": 63,
+      "problem": "“固定在美元还是 sats 上”容易被读成是否固定使用同一种支付货币，原文问的是哪种单位下的金额保持不变。",
+      "fix": "定期支付的金额，是按美元计保持不变，还是按 sats 计保持不变？"
+     },
+     {
+      "severity": "critical",
+      "segment": 70,
+      "problem": "“落在美元整额……1% 以内”可能被读成输出金额不超过目标值的 1%，而不是与目标值的差不超过 1%。",
+      "fix": "按当天收盘价计算，如果输出金额与某个美元整额（（1、2、2.5 或 5）× 10ⁿ 美元）相差不超过 1%，就将该输出计入美元整额，再从总数中扣除预计会偶然落入该范围的输出数量。"
+     },
+     {
+      "severity": "major",
+      "segment": 78,
+      "problem": "“在需要时”给标记待重新评估加上了英文未规定的触发条件。",
+      "fix": "每周的检查会用更新的区块数据与这些数字作比较，并将本研究标记为待重新评估。"
+     },
+     {
+      "severity": "major",
+      "segment": 91,
+      "problem": "“另附任何更正的通知”容易被理解为把更正附在有新出版物时才发送的周邮件里；原文另行承诺会通知任何更正。",
+      "fix": "只有在有新出版物的那一周才发一封邮件；如有任何更正，我们还会另行通知。"
+     },
+     {
+      "severity": "major",
+      "segment": 98,
+      "problem": "“第一次扫描提出了预测”把探索性结果提供的线索写成了扫描直接提出预测，模糊了探索结果与随后写下的待检验预测之间的区别。",
+      "fix": "第一次扫描的探索性结果当时已知，方案也披露了这些结果：第一次扫描为提出这些预测提供了线索，第二次扫描检验了这些预测。"
+     },
+     {
+      "severity": "critical",
+      "segment": 99,
+      "problem": "“美元取整”“以比特币取整”把已有金额的分类写成了对金额取整；“10,000 sats 的占比”和“1,000 sats 的占比”也可能被误读为仅统计恰好等于这些数值的输出。",
+      "fix": "<b>已确认：</b>在简单交易的小额输出中，美元整额的净占比在 2025 年和 2026 年均高于金额恰为 10,000 sats 整数倍的输出占比。金额恰为 1,000 sats 整数倍的输出占比从 2015–19 年到 2022–26 年有所下降；去掉 2015 年的垃圾交易月份或从 2016 年开始比较，下降依然成立。金额恰为 10,000 sats 整数倍的输出占比也下降了（仅为描述性结果，并非检验结果）。大额输出按比特币计为整额的情况远多于按美元计为整额的情况。"
+     },
+     {
+      "severity": "critical",
+      "segment": 100,
+      "problem": "“比特币取整仍然领先”说成了取整操作领先；领先的是按较细判据识别出的比特币整额占比。",
+      "fix": "按这一判据，比特币整额占比仍然领先。"
+     },
+     {
+      "severity": "critical",
+      "segment": 101,
+      "problem": "“更精细的比特币检验不成立”容易被理解为检验本身无效；原文指美元领先的预测在较细的比特币判据下未获支持。“与 10,000 sats 的比较”也没有说清是在比较两种整额占比。",
+      "fix": "<b>为什么是“范围更窄”：</b>当主要判据下的领先反转和占比下降均成立，但按更细的比特币整额判据计算时美元并未领先，方案的结果表就给出这一标签。美元领先的结论仅限于采用 10,000 sats 判据的比较；采用 1,000 sats 判据的结果每次都与之并列说明。"
+     },
+     {
+      "severity": "critical",
+      "segment": 105,
+      "problem": "“以美元取整”和“取整到 10,000 sats”把 F1 中两个关于已有金额的观测比例写成了对这些金额执行取整。",
+      "fix": "2025 年简单交易中的小额输出（低于 100 美元）里，按美元计为整额的净占比为 3.9%（已扣除偶然因素），金额恰为 10,000 sats 整数倍的占比为 2.0%。"
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "“若计入 1,000 sats”可能被读成只额外计入金额恰为 1,000 sats 的输出；“以比特币取整”又把判定已有金额是否为整额写成了取整操作。",
+      "fix": "若以 1,000 sats 的整数倍为判据，同一批输出中有 5.6% 按比特币计为整额，因此在这一更细的判据下，比特币整额占比仍然领先。"
+     },
+     {
+      "severity": "critical",
+      "segment": 107,
+      "problem": "“取整到 1,000 sats 的小额简单输出”既把精确整数倍写成了取整，也把“简单”从交易的结构类别移到了输出本身。",
+      "fix": "在简单交易的小额输出中，金额恰为 1,000 sats 整数倍的占比，2015–19 年平均为 21.5%，2022–26 年平均为 6.7%。"
+     },
+     {
+      "severity": "critical",
+      "segment": 109,
+      "problem": "“取整到 10,000 sats”和“以美元取整”改变了两个百分比所指的对象：这些比例衡量已有金额是否符合相应的整额判据。",
+      "fix": "2025 年简单交易中的大额输出（超过 10,000 美元）里，金额恰为 10,000 sats 整数倍的占比为 10.9%，按美元计为整额的占比为 0.4%。"
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "“2025 年首次领先”把 2025 年写成美元第一次领先的年份。英文的 “first lead” 单独看有歧义，但同一句已说明平静日中美元在 2020–22 年也领先，第 224 段则明确 2025 年是此后每年都领先的起点。",
+      "fix": "无论按全部日期还是仅按平静日计算，美元从 2025 年起每年都领先；仅按平静日计算，美元在 2020–22 年也曾领先，2023–24 年则持平。"
+     },
+     {
+      "severity": "critical",
+      "segment": 111,
+      "problem": "“相对于 10,000 sats 取整成立，相对于 1,000 sats 取整不成立”把研究结果所依赖的两种整额判据写成了两种取整操作。",
+      "fix": "研究结果：已确认，范围更窄。美元整额占比高于按 10,000 sats 整数倍判据计算的比特币整额占比，但不高于按 1,000 sats 整数倍判据计算的占比。"
+     },
+     {
+      "severity": "major",
+      "segment": 112,
+      "problem": "“以美元取整的情况多于以比特币取整”把对链上既有金额的观察写成了取整行为，模糊了观察结果与对金额如何选定的解读之间的界线。",
+      "fix": "链上小额输出按美元计为整额的情况多于按比特币计为整额的情况。这与金额是以美元为单位选定的解释相符，但不是商品或服务以美元定价的证据。"
+     },
+     {
+      "severity": "major",
+      "segment": 113,
+      "problem": "“大额输出的比特币取整”引入了未观察到的取整操作。与资金划转解释相符的是大额输出中观察到的比特币整额现象。",
+      "fix": "在大额输出中观察到的比特币整额现象，与托管、交易所和资金库相关的资金划转相符，但不是定价的证据；数据无法区分这几类划转。"
+     },
+     {
+      "severity": "critical",
+      "segment": 131,
+      "problem": "“规模模式和下降的一部分可能来自这一点”可被读成固定步长可能解释整个金额档差异、但只解释部分下降。原文对两者都明确限定为一部分。",
+      "fix": "不同金额档之间的差异和比特币整额占比的下降，都可能部分源于这一机制，而非行为变化。"
+     },
+     {
+      "severity": "major",
+      "segment": 134,
+      "problem": "“均匀偶然调整”没有清楚说明“均匀”是用于估计偶然命中概率的假设，而不是对占比执行某种均匀调整。",
+      "fix": "将“方案对 sats 的均匀偶然调整”改为“方案在均匀随机假设下对 sats 整额占比作出的偶然基线校正”。"
+     },
+     {
+      "severity": "major",
+      "segment": 138,
+      "problem": "“平静日的区间”容易被读成平静日所在的时间段；原文说的是平静日检验的统计区间，以及这些区间不涵盖的误差。",
+      "fix": "平静日检验的统计区间通过按日重新抽样得到。这些区间不涵盖价格来源、时点或设定方面的误差。"
+     },
+     {
+      "severity": "major",
+      "segment": 146,
+      "problem": "“打开第二次扫描的输出”可能被理解为打开或读取底层交易输出；时间戳所限定的是何时打开第二次扫描生成的结果。",
+      "fix": "将“时间均早于打开第二次扫描的输出”改为“两个时间戳均早于打开第二次扫描生成的结果”。"
+     },
+     {
+      "severity": "critical",
+      "segment": 241,
+      "problem": "“2022 年以来新增的小额输出全部”容易被读成 2022 年以来创建的所有小额输出。原文的假设只适用于输出数量超出 2022 年基准水平的部分。",
+      "fix": "代币敏感性分析这一行假设，2022 年以来每年超出 2022 年基准数量的那部分小额输出，都不符合比特币整额判据。"
+     },
+     {
+      "severity": "major",
+      "segment": 243,
+      "problem": "“逐行检查了输出”和“对照方案、代码和输出”容易被理解为审查人员逐一检查了链上交易输出。这里审查的是运行生成的结果。",
+      "fix": "技术材料审查逐行检查了运行生成的结果。随后，另一个 AI 红队对照方案、代码和运行结果审查了页面草稿。"
+     },
+     {
+      "severity": "critical",
+      "segment": 245,
+      "problem": "“整枚比特币金额”可能被误读为恰好 1 BTC，原文指金额为任意整数 BTC 的输出；“金额写到 satoshi 这一精度”也容易被读成按显示的小数位数统计，而非按表示金额所需的精度统计。",
+      "fix": "需要精确到 satoshi 才能表示的输出占比从 2012 年的约 40% 升至近年的 70% 以上（所有年份合计为 60.1%）；金额为整数 BTC 的输出占比则从 2012 年的约 10% 降至 2019 年以来的约 0.6%。"
+     },
+     {
+      "severity": "major",
+      "segment": 246,
+      "problem": "“单笔转账……多笔转账交易中的转账”没有明确第一组是只含一笔转账的交易。原文按一笔交易所包含的转账笔数划分两组，不是把单笔转账与多笔转账的合计金额作比较。",
+      "fix": "只含一笔转账的交易中，转账金额为整美元的比例，远高于含有多笔转账的交易中的相应比例。"
+     },
+     {
+      "severity": "major",
+      "segment": 247,
+      "problem": "“按交易形态和规模划分”容易被读成两个维度都是交易属性，即交易形态和交易规模；第二个维度实际是按输出金额划分的档位。",
+      "fix": "将“按交易形态和规模划分”改为“按交易形态和输出金额档划分”。"
+     },
+     {
+      "severity": "major",
+      "segment": 277,
+      "problem": "“按日期、交易形态和规模的计数”没有明确数据表按输出金额分档；“平静日检验的冻结输出”又容易被理解为冻结了某些链上输出，而非冻结了检验生成的结果。",
+      "fix": "<b>数据（CC0）：</b>检验读取的<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">每日汇总表</a>（按日期、交易形态和输出金额档汇总的计数，2010年8月16日至2026年12月9日），以及平静日检验生成并冻结的结果。"
+     },
+     {
+      "severity": "major",
+      "segment": 284,
+      "problem": "指标名称“以美元取整（扣除偶然因素）”暗示先对金额取整，与正文中识别已有美元整额并扣除偶然基线的定义不同。",
+      "fix": "<a href=\"/methods/measures/#round-usd-net\">按美元计为整额（扣除偶然因素）</a> <span class=\"muted\">(第 1 版)</span>"
+     },
+     {
+      "severity": "major",
+      "segment": 285,
+      "problem": "指标名称“以比特币取整（10,000 sats）”把识别恰为 10,000 sats 整数倍的金额写成了取整操作。",
+      "fix": "<a href=\"/methods/measures/#round-sats-10k\">按比特币计为整额（10,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
+     },
+     {
+      "severity": "major",
+      "segment": 286,
+      "problem": "指标名称“以比特币取整（1,000 sats）”把识别恰为 1,000 sats 整数倍的金额写成了取整操作。",
+      "fix": "<a href=\"/methods/measures/#round-sats-1k\">按比特币计为整额（1,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "“改由本站托管”暗示曾由其他站点托管，英文只说材料托管在本站。“为提高可读性和开放链接而审阅”也把核查页面可读性和链接可访问性写成了提高可读性、开放链接的行动。",
+      "fix": "发布当天调整了页面呈现：发现现在放在最前面，过程细节移到第 2 层和第 3 层，每个点名的来源都加了链接，图表为手机重新绘制，研究材料托管在本站，并新增了相关研究、发现编号和本记录。<span class=\"muted\">原因：创始人核查了已发布页面的可读性和链接的可访问性。</span>"
+     }
+    ]
+   },
+   "ja": {
+    "tokens_in": 35907,
+    "tokens_out": 11100,
+    "reasoning": 6973,
+    "cost_usd": 0.0914,
+    "verdict": "Only after the fixes below. Several passages blur what was measured, how the comparison was decided, or what was disclosed before testing. In particular, the translation needs to distinguish exact multiples from approximate round amounts, a sustained lead from a first-ever lead, and a statistically undetermined comparison from equality.",
+    "findings": [
+     {
+      "severity": "critical",
+      "segment": 6,
+      "problem": "「ビットコインで切りのいいものが増えている」 can mean that the absolute number is rising. The English asks whether small amounts are increasingly likely to be round in bitcoin.",
+      "fix": "<b>ブロックチェーンには、小口の金額のうちビットコインで切りのいいものの割合が上がっている兆しはほとんどありません。</b>"
+     },
+     {
+      "severity": "major",
+      "segment": 9,
+      "problem": "「ビットコインの主要な単位」 suggests denominations such as BTC and sats, rather than the main increment used to classify amounts as round.",
+      "fix": "その金額は今では、ビットコインの主な刻みを基準に切りがいいと判定される場合よりも、ドルで切りがいい場合のほうが多くなっています。"
+     },
+     {
+      "severity": "critical",
+      "segment": 19,
+      "problem": "「1,000 sats で切りのいい割合」 does not clearly identify what the two period averages are shares of: outputs with amounts that are exact multiples of 1,000 sats.",
+      "fix": "金額が 1,000 sats の整数倍である出力の割合は、2015–19 年には平均 21.5%、2022–26 年には平均 6.7% でした。"
+     },
+     {
+      "severity": "critical",
+      "segment": 19,
+      "problem": "「年 1.7% から 5.1%」 reads like a rate per year. These are the minimum and maximum of the shares measured for individual years.",
+      "fix": "ドルで切りのいい金額の割合は、年ごとに 1.7% から 5.1% の間で推移し、平均すると 2015–19 年よりわずかに高くなっています。"
+     },
+     {
+      "severity": "critical",
+      "segment": 30,
+      "problem": "「小口ではドルで切りがいいものが優勢です」 turns the qualified “small ones lean to dollars” into an unqualified lead. Small outputs favor dollars against the 10,000-sat measure, but not against the 1,000-sat measure.",
+      "fix": "大口出力ではドルよりビットコインで切りのいい金額が多く、小口出力ではドル寄りの傾向が見られます"
+     },
+     {
+      "severity": "major",
+      "segment": 62,
+      "problem": "「端数検定」 suggests a test of fractional remainders or rounding off, not a test of whether amounts are round in bitcoin. 「同じ結果」 can also suggest identical results rather than the same broad pattern.",
+      "fix": "金額に応じて尺度を変え、ビットコインで切りがいいかを判定する検定でも、同じ傾向が見られますか？"
+     },
+     {
+      "severity": "major",
+      "segment": 78,
+      "problem": "「必要なら」 adds a discretionary condition to the description of how the weekly check flags the study for reassessment. The English does not state that condition.",
+      "fix": "毎週のチェックでは、公開した数値を新しいブロックのデータと比較し、この研究に再評価のフラグを付けます。"
+     },
+     {
+      "severity": "critical",
+      "segment": 98,
+      "problem": "「二回目のスキャンの結果を開く前」 can be read as before examining the second scan’s test results. The English places the timestamp before opening the data produced by the scan, and says the tests were run afterward.",
+      "fix": "二回目のスキャンで生成されたデータを開く前に予測を書き留めてビットコイン上でタイムスタンプを付け、その後、検定を一回だけ実行しました。"
+     },
+     {
+      "severity": "critical",
+      "segment": 98,
+      "problem": "「プロトコルにはそのことを開示しています」 says the protocol discloses that the first scan’s results were already known. The English says it discloses the exploratory results themselves.",
+      "fix": "一回目のスキャンの探索的な結果はすでに分かっており、その結果はプロトコルで開示しています。"
+     },
+     {
+      "severity": "critical",
+      "segment": 99,
+      "problem": "「はるかに多くなっています」 can imply that bitcoin rounding among large outputs increased over time. The English makes only a comparison with dollar rounding.",
+      "fix": "大口出力では、ビットコインで切りのいい金額の割合が、ドルで切りのいい金額の割合を大幅に上回ります。"
+     },
+     {
+      "severity": "major",
+      "segment": 100,
+      "problem": "「ビットコインの切りのよさが上回っています」 suggests a greater degree of roundness. The result is about which share is higher.",
+      "fix": "この水準では、ビットコインで切りのいい金額の割合が、今もドルで切りのいい金額の割合を上回っています。"
+     },
+     {
+      "severity": "critical",
+      "segment": 101,
+      "problem": "「より細かいビットコインの検定が成り立たない」 suggests that the test itself is invalid. The test was run; the prediction of a dollar lead did not hold at the finer increment. 「10,000 sats との比較」 also makes it sound as though the comparison is with an amount rather than a share.",
+      "fix": "<b>「より限定的」である理由：</b>プロトコルの結果表では、主指標でドルが逆転し、減少も確認された一方、より細かいビットコインの基準ではドルの優位が確認されなかった場合に、このラベルを付けます。ドルが上回るという主張は、10,000 sats の整数倍の割合との比較に限られ、1,000 sats の結果はどこでも併記しています。"
+     },
+     {
+      "severity": "critical",
+      "segment": 102,
+      "problem": "「互角でした」 reads as an even match. The study defines “tied” as a 95% interval for the difference that includes zero, not as equal shares. The table already uses 「優劣判定なし」 for that status.",
+      "fix": "平穏日に限ると、シンプルなトランザクションでは 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
+     },
+     {
+      "severity": "major",
+      "segment": 105,
+      "problem": "In the standalone finding, 「10,000 sats で切りのいい額」 leaves it unclear whether 2.0% refers to amounts at or near 10,000 sats, or to all exact multiples of that increment.",
+      "fix": "2.0% が 10,000 sats の整数倍でした。"
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "「1,000 sats まで数えると」 can be read as counting amounts only up to 1,000 sats. It refers to changing the rounding increment to 1,000 sats. The lead is in the share of outputs, not the degree of roundness.",
+      "fix": "1,000 sats の整数倍を基準にすると、同じ出力の 5.6% がビットコインで切りのいい額に該当し、このより細かい基準では今もドルで切りのいい額の割合を上回っています。"
+     },
+     {
+      "severity": "major",
+      "segment": 107,
+      "problem": "「シンプルな小口出力」 makes “simple” a property of the output, though it classifies the transaction. 「1,000 sats で切りのいい」 also leaves the exact-multiple criterion unclear.",
+      "fix": "シンプルなトランザクションの小口出力のうち、金額が 1,000 sats の整数倍であるものの割合は、2015–19 年には平均 21.5%、2022–26 年には平均 6.7% でした。"
+     },
+     {
+      "severity": "major",
+      "segment": 109,
+      "problem": "「10,000 sats で切りのいい額」 leaves the basis of the 10.9% unclear in the standalone finding: it is the share of exact multiples of 10,000 sats.",
+      "fix": "2025 年のシンプルなトランザクションの大口出力（10,000 ドル超）では、10.9% が 10,000 sats の整数倍で、ドルで切りのいい額は 0.4% でした。"
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "「ドルが初めて上回るのは 2025 年」 explicitly means the first-ever lead. The same segment reports earlier calm-day leads, and the dating rule in segments 53 and 224 identifies the start of the sustained lead.",
+      "fix": "全日でも平穏日でも、その年以降の毎年でドルが上回る最初の年は 2025 年です。"
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "「2023–24 年は互角でした」 makes the shares sound evenly matched. “Tied” is the defined statistical status that neither share can be declared higher.",
+      "fix": "平穏日には 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
+     },
+     {
+      "severity": "major",
+      "segment": 111,
+      "problem": "「10,000 sats の切りのよさに対して」 and 「1,000 sats の切りのよさに対して」 obscure the comparison: the dollar-round share is compared with two shares of exact multiples.",
+      "fix": "ドルで切りのいい金額の割合は、10,000 sats の整数倍の割合は上回りますが、1,000 sats の整数倍の割合は上回りません。"
+     },
+     {
+      "severity": "critical",
+      "segment": 112,
+      "problem": "「金額がドルで選ばれたことと矛盾しません」 presents the currency used to choose amounts as a fact with which the data do not conflict. The English treats that choice as an interpretation consistent with the observation, not as something established.",
+      "fix": "オンチェーンの小口出力は、ビットコインよりドルで切りがいいことが多く、このパターンは、金額がドルを基準に選ばれたという見方と整合します。ただし、ドル建てで価格が付けられている証拠ではありません。"
+     },
+     {
+      "severity": "critical",
+      "segment": 131,
+      "problem": "In 「10,000 sats 未満の出力（価格が 100,000 ドルのとき約 10 ドル）」, the parenthesis can describe the below-threshold outputs as worth about $10. The $10 equivalence refers to the 10,000-sat threshold itself.",
+      "fix": "10,000 sats（ビットコインの価格が 100,000 ドルのとき約 10 ドル）未満の出力は、この基準をまったく満たせません。"
+     },
+     {
+      "severity": "major",
+      "segment": 135,
+      "problem": "「人々の勘定の仕方」 can mean how people do their arithmetic or bookkeeping. The limitation concerns which currency people use as their reference when choosing amounts.",
+      "fix": "だからこそ 1,000 sats の結果を見出しの数値の横に置き、ドルの優位を、人々がどの通貨を基準に金額を考えているかについての確定した事実ではなく、測定結果に見られるパターンとして記述しています。"
+     },
+     {
+      "severity": "major",
+      "segment": 180,
+      "problem": "「10,000 sats で切りがいい」 does not clearly identify the exact-multiple series in a table where that distinction is the basis of the comparison.",
+      "fix": "10,000 sats の整数倍"
+     },
+     {
+      "severity": "major",
+      "segment": 227,
+      "problem": "「1,000 sats で切りのいい小口出力」 does not state that the sensitivity table compares the share of exact multiples of 1,000 sats, rather than amounts near that figure.",
+      "fix": "各行では、小口出力のうち金額が 1,000 sats の整数倍であるものの割合を、初期の期間と 2022–26 年とで比較しています。"
+     },
+     {
+      "severity": "major",
+      "segment": 243,
+      "problem": "「技術的な成果物のレビューで生成された出力結果」 reads as outputs generated by the review. The outputs were what the review examined, line by line.",
+      "fix": "技術的な成果物のレビューでは、実行結果を一行ずつ確認しました。その後、別の AI レッドチームが、プロトコル、コード、実行結果に照らしてページの草稿をレビューしました。"
+     },
+     {
+      "severity": "major",
+      "segment": 247,
+      "problem": "「トランザクションの形状と規模で分け」 makes both dimensions sound like properties of the transaction. The methods classify the transaction by shape and the individual output by value.",
+      "fix": "トランザクションの形状と出力の金額区分で分け"
+     },
+     {
+      "severity": "major",
+      "segment": 267,
+      "problem": "「25 件の知見」 reads as 25 research findings. This is the number of points raised by the AI red team and answered by the authors, called 「指摘」 in segment 253.",
+      "fix": "完了（2026年12月10日）：25 件の指摘、すべてに回答（第 3 層）"
+     },
+     {
+      "severity": "major",
+      "segment": 269,
+      "problem": "「15 件の知見」 reads as 15 research findings, rather than 15 points raised in the first outside AI review.",
+      "fix": "完了（2026年12月10日）：15 件の指摘、すべてに回答（第 3 層）"
+     },
+     {
+      "severity": "major",
+      "segment": 271,
+      "problem": "「12 件の知見」 reads as 12 research findings, rather than 12 points raised in the second outside AI review.",
+      "fix": "完了（2026年12月10日）：12 件の指摘、すべてに回答（第 3 層）"
+     },
+     {
+      "severity": "major",
+      "segment": 277,
+      "problem": "「日付、トランザクションの形状、規模ごとの件数」 leaves 「規模」 open to being read as transaction size. The daily table groups counts by the individual output’s value class, not the transaction’s total size.",
+      "fix": "（日付、トランザクションの形状、出力の金額区分ごとの件数、2010年8月16日から2026年12月9日まで）"
+     },
+     {
+      "severity": "major",
+      "segment": 280,
+      "problem": "「25 件の知見」 and 「すべての知見への私たちの回答」 conflate reviewer comments with the study’s findings. The materials contain responses to each point raised in review.",
+      "fix": "<b>レビュー：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">成果物のレビュー、AI レッドチーム（25 件の指摘）、二回の外部 AI レビュー</a>。編集を加えず、すべての指摘に対する私たちの回答を付けています。"
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "「リンクの開放のため」 says the founder reviewed the page in order to open up links. The English describes checking the published page for readability and accessible links.",
+      "fix": "<span class=\"muted\">理由：読みやすさとリンク先にアクセスできるかどうかを確認するため、創設者が公開済みのページを見直しました。</span>"
+     }
+    ]
+   },
+   "ko": {
+    "tokens_in": 33890,
+    "tokens_out": 12978,
+    "reasoning": 9060,
+    "cost_usd": 0.0988,
+    "verdict": "Only after the fixes below. The translation needs to distinguish exact multiples from output amounts, statistical ties from equal shares, and descriptive results from tested findings. It also needs to clarify several statements about the study’s procedures and limitations.",
+    "findings": [
+     {
+      "severity": "critical",
+      "segment": 19,
+      "problem": "“1,000 sats로 딱 떨어지는 비율” can be read as the share of outputs worth exactly 1,000 sats. The measure counts exact multiples of 1,000 sats.",
+      "fix": "금액이 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
+     },
+     {
+      "severity": "major",
+      "segment": 19,
+      "problem": "“표는 2층” sends readers to a literal second floor rather than to the methods and results section labelled “2부.”",
+      "fix": "(표는 2부 참고)"
+     },
+     {
+      "severity": "major",
+      "segment": 24,
+      "problem": "“그날 가격으로 딱 떨어지는 달러 금액” attaches the day’s price to the round-dollar target. The day’s price is used to convert the output amount, which is then compared with the target.",
+      "fix": "파란 선은 그날 가격으로 환산한 달러 가치가 딱 떨어지는 달러 금액의 1% 이내인 출력을 센 뒤, 우연히 그 범위에 들어올 것으로 예상되는 출력 수를 뺀 값을 나타냅니다."
+     },
+     {
+      "severity": "major",
+      "segment": 55,
+      "problem": "“그 예측을 처음 시사한 앞선 스캔” can read as saying the first scan pointed to the predictions being correct. The first scan generated the ideas for the predictions; the second tested them.",
+      "fix": "우리의 예측을 검정한 스캔은 그 예측을 세우는 데 단서를 준 첫 번째 스캔과 같은 블록체인을 다시 읽었으므로, 독립된 표본이 아닙니다."
+     },
+     {
+      "severity": "major",
+      "segment": 62,
+      "problem": "“비트코인 끝자리 검정” describes a test of trailing digits. The proposed test asks whether amounts are round in bitcoin using a criterion that scales with the amount; the English does not specify a trailing-digit method.",
+      "fix": "금액에 따라 기준이 달라지는 검정으로 비트코인 금액이 딱 떨어지는지 판정해도 같은 결과가 나올까요?"
+     },
+     {
+      "severity": "major",
+      "segment": 63,
+      "problem": "“달러로 고정될까요, sats로 고정될까요?” can ask which unit payments will be fixed in. The question is whether the amount stays the same from one payment to the next when expressed in either unit.",
+      "fix": "반복되는 지불의 금액은 달러 기준으로 일정하게 유지됩니까, 아니면 sats 기준으로 일정하게 유지됩니까?"
+     },
+     {
+      "severity": "critical",
+      "segment": 68,
+      "problem": "“비트코인으로 딱 떨어지는 금액은 5.6%” makes 5.6% sound like a share of monetary value. Both 5.6% and about 21% are shares of outputs.",
+      "fix": "1,000 sats의 배수까지 세면 비트코인으로 딱 떨어지는 출력의 비율은 5.6%로, 2015–19년의 약 21%보다 낮습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 70,
+      "problem": "“출력을, … 예상되는 수를 뺀 뒤 달러로 딱 떨어진다고 셉니다” makes the chance correction sound like a step in classifying individual outputs. The expected count is subtracted from the aggregate count; it does not determine which individual outputs are round by chance.",
+      "fix": "그날 종가로 환산한 달러 가치가 딱 떨어지는 달러 금액[(1, 2, 2.5, 5 중 하나) × 10ⁿ 달러]의 1% 이내인 출력을 셉니다. 그 집계에서 우연히 해당 범위에 들어올 것으로 예상되는 출력 수를 뺍니다."
+     },
+     {
+      "severity": "major",
+      "segment": 78,
+      "problem": "“재평가가 필요하면” adds a condition for flagging the study that the English does not state.",
+      "fix": "매주 점검에서는 발표된 수치를 더 최근의 블록과 비교하고, 이 연구에 재평가 표시를 붙입니다."
+     },
+     {
+      "severity": "major",
+      "segment": 98,
+      "problem": "“첫 번째 스캔이 예측을 시사했고” blurs the distinction between forming a prediction and finding evidence for it. The exploratory results informed the predictions; the second scan tested them.",
+      "fix": "첫 번째 스캔의 결과를 바탕으로 예측을 세웠고, 두 번째 스캔에서 그 예측을 검정했습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 99,
+      "problem": "“기술적 결과” ordinarily means a technical result. “Descriptive, not a test” limits the claim to describing an observed decline, not a result established by a test.",
+      "fix": "10,000 sats의 배수인 출력의 비율도 떨어졌습니다(관측된 변화를 기술한 것이며, 검정 결과는 아닙니다)."
+     },
+     {
+      "severity": "major",
+      "segment": 100,
+      "problem": "“비트코인 끝자리 맞춤이 앞섭니다” sounds like deliberate adjustment of trailing digits. What leads is the measured share of outputs that are round in bitcoin at the 1,000-sat level.",
+      "fix": "이 기준에서는 금액이 정확히 1,000 sats의 배수인 출력의 비율이 여전히 달러로 딱 떨어지는 출력의 비율보다 높습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 101,
+      "problem": "“더 세밀한 비트코인 검정은 유지되지 않을 때” says the test itself does not hold or continue. The finer test was run; it was the predicted dollar lead that did not hold.",
+      "fix": "프로토콜의 결과표는 주요 기준에서 달러가 앞서는 역전과 비트코인 쪽 비율의 감소는 확인되지만, 더 세밀한 비트코인 기준에서는 달러 우위가 확인되지 않을 때 이 결과로 분류합니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 102,
+      "problem": "“2023–24년은 동률이었습니다” implies equal shares. The study’s defined label means the interval for the difference includes zero, so neither side can be declared ahead.",
+      "fix": "2023–24년에는 어느 쪽이 앞섰는지 판정할 수 없었습니다."
+     },
+     {
+      "severity": "major",
+      "segment": 104,
+      "problem": "“통계적 점검으로 집계된 데이터를 넘어서고” can be parsed as data counted by a statistical check. The check is used to support the inference beyond the counted data, not to count the data.",
+      "fix": "추론은 통계적 점검을 통해 집계 자체가 보여 주는 범위를 넘어 결론을 내리며"
+     },
+     {
+      "severity": "critical",
+      "segment": 105,
+      "problem": "“2.0%는 10,000 sats로 딱 떨어졌습니다” can make 10,000 sats the exact amount of each output. The share includes every exact multiple of 10,000 sats.",
+      "fix": "2.0%는 금액이 정확히 10,000 sats의 배수였습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "“1,000 sats까지 세면” can be read as lowering the minimum output amount counted, rather than counting exact multiples of 1,000 sats in the same group. “끝자리 맞춤” also makes the measured pattern sound like deliberate digit adjustment.",
+      "fix": "1,000 sats의 배수까지 포함하면 같은 출력 집단의 5.6%가 비트코인으로 딱 떨어집니다. 이 더 세밀한 기준에서도 비트코인으로 딱 떨어지는 비율이 달러로 딱 떨어지는 비율보다 높습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 107,
+      "problem": "“1,000 sats로 딱 떨어지는 소액 단순 출력” can mean outputs of exactly 1,000 sats and presents “simple” as a property of the output rather than of the transaction. The shares are for small outputs in simple transactions whose amounts are exact multiples of 1,000 sats.",
+      "fix": "단순 트랜잭션의 소액 출력 중 금액이 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 109,
+      "problem": "“10.9%는 10,000 sats로 딱 떨어졌고” can be read as saying 10.9% of the outputs were worth exactly 10,000 sats. The percentage counts exact multiples of that amount.",
+      "fix": "10.9%는 금액이 정확히 10,000 sats의 배수였고, 달러로 딱 떨어진 것은 0.4%였습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "“달러가 처음 앞서는 해” reads as the first-ever lead, even though the next sentence reports earlier leads. The English “first lead” is ambiguous in isolation; the frozen rule in segment 224 identifies the start of the sustained lead.",
+      "fix": "모든 날을 포함한 경우와 평온한 날만 본 경우 모두, 달러가 그해부터 매년 앞선 첫해는 2025년입니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "“2023–24년은 동률이었습니다” asserts equal shares. Here “tied” is the defined statistical label for an interval that includes zero.",
+      "fix": "평온한 날에는 2020–22년에도 달러가 앞섰고, 2023–24년에는 어느 쪽이 앞섰는지 판정할 수 없었습니다."
+     },
+     {
+      "severity": "major",
+      "segment": 111,
+      "problem": "“10,000 sats 끝자리 맞춤” and “1,000 sats 끝자리 맞춤” obscure that this classification compares two measured shares based on exact multiples, not deliberate matching of trailing digits.",
+      "fix": "달러의 우위는 비트코인 쪽에서 10,000 sats의 배수를 기준으로 할 때는 유지되지만, 1,000 sats의 배수를 기준으로 할 때는 유지되지 않습니다."
+     },
+     {
+      "severity": "major",
+      "segment": 113,
+      "problem": "“비트코인 끝자리 맞춤” suggests deliberate adjustment, and “수탁, 거래소, 재무 자금 이동” can attach “자금 이동” only to the last item. The measured pattern is consistent with movements in each of the three contexts.",
+      "fix": "대액 출력의 금액이 비트코인으로 딱 떨어지는 패턴은 수탁·거래소·재무 관리와 관련된 자금 이동과 부합하지만, 가격 책정의 증거는 아닙니다. 데이터로는 이런 자금 이동을 서로 구별할 수 없습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 124,
+      "problem": "“3–5% 떨어진 구간(폭이 약 두 배)” can read as one background band with roughly twice the width of the near band. The method pools the bands on both sides; it is their combined width that is about twice as large.",
+      "fix": "보고하는 비율은 근접 구간에 속하는 출력의 비율에서, 기준 금액의 양쪽으로 3–5% 떨어진 두 구간에 속하는 출력의 비율을 합한 값의 절반을 뺀 값입니다. 두 구간을 합한 폭은 근접 구간 폭의 약 두 배입니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 128,
+      "problem": "“전체 집계 대상 출력으로 나눈 개수” names the outputs themselves as the divisor. The denominator is the number of all counted outputs in the same shape, size and year.",
+      "fix": "해당 개수를 트랜잭션 형태·규모·연도가 같은 전체 집계 대상 출력의 수로 나눈 값"
+     },
+     {
+      "severity": "critical",
+      "segment": 134,
+      "problem": "“10,000 sats에서 0.01%, 1,000 sats에서 0.1%를 뺌” can read as subtraction from sat amounts. The adjustment subtracts percentage points from the two output shares, not a percentage of the sat amounts or of the shares.",
+      "fix": "(10,000 sats의 배수 비율에서 0.01퍼센트포인트, 1,000 sats의 배수 비율에서 0.1퍼센트포인트를 뺌)"
+     },
+     {
+      "severity": "critical",
+      "segment": 137,
+      "problem": "“우연 구간의 폭은 … 1.933배” does not say that 1.933 describes the combined width of the chance bands, not the width of either band alone.",
+      "fix": "로그 기준으로 두 우연 구간을 합한 폭은 근접 구간 폭의 1.933배이며, 정확히 2배가 아닙니다."
+     },
+     {
+      "severity": "major",
+      "segment": 145,
+      "problem": "“보기 전에 무엇을 검정했나” reads as saying the tests were run before looking. In context, what happened before the results were opened was the selection and freezing of the tests.",
+      "fix": "결과를 보기 전에 어떤 검정을 정했습니까?"
+     },
+     {
+      "severity": "major",
+      "segment": 151,
+      "problem": "“첫 번째 스캔의 개수” can mean the number of scans. T1 tests whether the second scan reproduces the counts obtained in the first scan.",
+      "fix": "두 번째 스캔이 첫 번째 스캔의 집계 수치를 정확히 재현한다"
+     },
+     {
+      "severity": "major",
+      "segment": 240,
+      "problem": "“단순 트랜잭션 집단에서 출력이 빠져나갔을 가능성” describes some outputs leaving the group. “Emptied” describes the possibility that the shift to batching substantially depleted the group.",
+      "fix": "거래소가 배치 트랜잭션으로 전환하면서 단순 트랜잭션 집단의 출력이 대거 빠져나갔을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것"
+     },
+     {
+      "severity": "critical",
+      "segment": 245,
+      "problem": "“플러드 공격 탓으로 보았고” presents the prior study’s attribution as an opinion. “Traced … to” says that the researchers traced the anomalies to those sources.",
+      "fix": "초기 이상치의 원인을 추적해 코인베이스 보상, 주사위 도박, 2015년 7월의 플러드 공격과 연결했고"
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "“2층과 3층” means literal floors and does not match the section labels readers need to find.",
+      "fix": "과정의 세부 사항은 2부와 3부로 옮겼으며"
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "“링크 공개” says the founder reviewed the page to make links public. The English distinguishes adding links from reviewing the page for readability and whether the links can be opened.",
+      "fix": "<span class=\"muted\">이유: 읽기 쉽고 링크를 열 수 있는지 확인하기 위해 창립자가 발행된 페이지를 검토함.</span>"
+     }
+    ]
+   }
+  },
+  "medium": {
+   "es": {
+    "tokens_in": 31709,
+    "tokens_out": 4146,
+    "reasoning": 1701,
+    "cost_usd": 0.0524,
+    "verdict": "Solo después de aplicar las correcciones indicadas. Los cambios necesarios afectan principalmente a qué salidas cuentan como redondas en bitcoin, qué datos se abrieron después de congelar las predicciones y cómo se definió un día tranquilo.",
+    "findings": [
+     {
+      "severity": "critical",
+      "segment": 13,
+      "problem": "«Antes de abrir los datos del segundo escaneo» confunde los resultados generados por ese escaneo con los datos de entrada. La afirmación sobre la congelación de las predicciones se refiere a la apertura de los resultados.",
+      "fix": "Las predicciones se congelaron y se sellaron en el tiempo antes de abrir los resultados generados por el segundo escaneo, y se pusieron a prueba en una sola ejecución."
+     },
+     {
+      "severity": "major",
+      "segment": 13,
+      "problem": "«Con una sensibilidad exploratoria del denominador para las salidas de tokens» no deja claro que se trata de un análisis que modifica el denominador para explorar el posible efecto de esas salidas.",
+      "fix": "y también en un análisis exploratorio de sensibilidad que modifica el denominador para evaluar el posible efecto de las salidas de tokens."
+     },
+     {
+      "severity": "critical",
+      "segment": 21,
+      "problem": "«Son cada vez menos frecuentes» afirma que la disminución sigue en curso. «Have faded» constata que se han vuelto menos frecuentes, sin afirmar que sigan disminuyendo.",
+      "fix": "Los importes redondos en bitcoin se han vuelto menos frecuentes entre las salidas pequeñas"
+     },
+     {
+      "severity": "major",
+      "segment": 104,
+      "problem": "«Una clasificación ordena los resultados» puede entenderse como que los coloca en un orden, cuando se refiere a clasificarlos según reglas fijadas de antemano.",
+      "fix": "una clasificación agrupa los resultados en categorías según reglas fijadas de antemano"
+     },
+     {
+      "severity": "critical",
+      "segment": 105,
+      "problem": "«Eran redondas a 10 000 sats» puede leerse como un redondeo al valor de 10 000 sats. El 2.0 % corresponde a salidas cuyos importes ya eran múltiplos exactos de esa unidad.",
+      "fix": "y el 2.0 % tenía importes que eran múltiplos exactos de 10 000 sats."
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "«Contando hasta 1000 sats» sugiere que 1000 sats es un máximo. Es el paso de la medida más fina, no un límite superior del importe.",
+      "fix": "Al contar como redondas las salidas con importes que son múltiplos exactos de 1000 sats, la proporción entre esas mismas salidas fue del 5.6 %, así que el redondeo en bitcoin sigue por delante con esa medida más fina."
+     },
+     {
+      "severity": "critical",
+      "segment": 107,
+      "problem": "«Salidas simples pequeñas redondas a 1000 sats» atribuye la clase «simple» a las salidas y no a las transacciones, y no identifica claramente los múltiplos exactos a los que corresponden los porcentajes.",
+      "fix": "Entre las salidas pequeñas en transacciones simples, la proporción con importes que eran múltiplos exactos de 1000 sats fue, en promedio, del 21.5 % en 2015–19 y del 6.7 % en 2022–26."
+     },
+     {
+      "severity": "critical",
+      "segment": 109,
+      "problem": "«Eran redondas a 10 000 sats» no expresa con claridad que el 10.9 % tenía importes que ya eran múltiplos exactos, no importes redondeados a ese valor.",
+      "fix": "Entre las salidas grandes (más de 10 000 dólares) en transacciones simples en 2025, el 10.9 % tenía importes que eran múltiplos exactos de 10 000 sats, frente al 0.4 % con importes redondos en dólares."
+     },
+     {
+      "severity": "major",
+      "segment": 111,
+      "problem": "«Redondeo a 10 000 sats» y «redondeo a 1000 sats» pueden leerse como operaciones que modifican los importes. La clasificación compara proporciones de importes que ya son múltiplos exactos.",
+      "fix": "La ventaja del dólar se mantiene frente a la medida basada en múltiplos exactos de 10 000 sats, pero no frente a la basada en múltiplos exactos de 1000 sats."
+     },
+     {
+      "severity": "major",
+      "segment": 113,
+      "problem": "«No es evidencia de precios» puede entenderse como que no hay evidencia de que existan precios. La limitación es que el patrón no demuestra que se fijen precios en bitcoin.",
+      "fix": "El redondeo en bitcoin de las salidas grandes es compatible con movimientos de custodia, de exchanges y de tesorería, pero no demuestra que se fijen precios en bitcoin; los datos no permiten distinguir esos movimientos entre sí."
+     },
+     {
+      "severity": "major",
+      "segment": 134,
+      "problem": "«Restar 0.01 puntos [...] y 0.1» y «0.03 puntos» no especifican la unidad. Se restan proporciones esperadas por azar, no porcentajes relativos de las proporciones observadas; la ventaja restante se expresa en puntos porcentuales.",
+      "fix": "El ajuste del protocolo por azar uniforme para los sats (restar una proporción esperada por azar del 0.01 % en el nivel de 10 000 sats y del 0.1 % en el de 1000 sats) no invierte ningún resultado, pero en 2026 reduce a 0.03 puntos porcentuales la ventaja de los múltiplos de 1000 sats sobre los importes redondos en dólares."
+     },
+     {
+      "severity": "critical",
+      "segment": 146,
+      "problem": "«Antes de abrir los datos del segundo escaneo» cambia el objeto de la limitación temporal: lo que aún no se había abierto eran los resultados generados por el segundo escaneo, no sus datos de entrada.",
+      "fix": "antes de abrir los resultados generados por el segundo escaneo."
+     },
+     {
+      "severity": "critical",
+      "segment": 174,
+      "problem": "«En múltiplos de 10 000 sats o mayores» permite interpretar «o mayores» como una condición sobre el importe de la salida. Se refiere al paso con el que se mide si el importe es redondo.",
+      "fix": "La ventaja del dólar solo se mantiene cuando el redondeo en bitcoin se mide con un paso de 10 000 sats o más, el resultado de 1000 sats se indica junto a la cifra principal y el descenso se mantiene."
+     },
+     {
+      "severity": "critical",
+      "segment": 176,
+      "problem": "«Estuvieron a un 3 % aproximadamente uno del otro» sugiere que la diferencia debe rondar el 3 %. El original incluye todas las diferencias que no superen aproximadamente ese umbral.",
+      "fix": "Aquí, un día tranquilo es aquel en que el máximo y el mínimo diarios de bitcoin (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) difirieron como máximo en aproximadamente un 3 %."
+     },
+     {
+      "severity": "major",
+      "segment": 241,
+      "problem": "«Ninguna de las salidas pequeñas añadidas desde 2022» sugiere que se identificaron salidas concretas como añadidas. El supuesto se aplica al aumento del recuento respecto del nivel de 2022.",
+      "fix": "La fila de tokens supone que todo el aumento del número de salidas pequeñas respecto del nivel de 2022 corresponde a salidas con importes no redondos en bitcoin."
+     },
+     {
+      "severity": "major",
+      "segment": 247,
+      "problem": "En «se hicieron menos frecuentes, que BitMEX ya había visto», el antecedente de «que» queda confuso. A BitMEX se le atribuye haber observado la menor frecuencia de los importes redondos en bitcoin, no haber medido la diferencia entre las dos monedas.",
+      "fix": "La mayor parte del cambio a largo plazo se debe a que los importes redondos en bitcoin se hicieron menos frecuentes. <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> ya había observado esa disminución al analizar los importes en bitcoin."
+     },
+     {
+      "severity": "major",
+      "segment": 253,
+      "problem": "«Se han respondido un equipo rojo de IA y dos rondas» no expresa en español que los autores respondieron a las observaciones de esas revisiones.",
+      "fix": "Hemos respondido a los hallazgos de un equipo rojo de IA y de dos rondas de revisión externa por IA (revisión por IA, no revisión por pares); cada hallazgo y nuestra respuesta están en la carpeta de revisiones."
+     },
+     {
+      "severity": "major",
+      "segment": 262,
+      "problem": "«Código y datos fijados» puede entenderse como código y datos elegidos de antemano, sin indicar que se usaron versiones específicas para la reproducción independiente.",
+      "fix": "Reproducción independiente de ambas ejecuciones con las versiones específicas del código y de los datos que se habían fijado"
+     },
+     {
+      "severity": "major",
+      "segment": 277,
+      "problem": "«Cambiar la licencia» se refiere a modificar una licencia existente. El aviso indica que el proyecto no está facultado para conceder una licencia sobre esas dos series de terceros.",
+      "fix": "No estamos facultados para distribuir las dos series de precios bajo una nueva licencia:"
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "«Para mejorar la legibilidad y abrir los enlaces» presenta abrir los enlaces como una acción que motivó la revisión. El original habla de revisar la página en cuanto a su legibilidad y a la accesibilidad de los enlaces.",
+      "fix": "<span class=\"muted\">Por qué: revisión del fundador de la página publicada para comprobar la legibilidad y el acceso a los enlaces.</span>"
+     }
+    ]
+   },
+   "pt-BR": {
+    "tokens_in": 31458,
+    "tokens_out": 3462,
+    "reasoning": 1024,
+    "cost_usd": 0.0488,
+    "verdict": "Publicar como tradução identificada somente após as correções abaixo. É preciso explicitar que 2025 marca o início da liderança sustentada, não a primeira vez em que os dólares ficaram à frente; distinguir os dados gerados pela segunda varredura dos resultados dos testes; e tornar inequívocas as referências aos múltiplos de sats.",
+    "findings": [
+     {
+      "severity": "major",
+      "segment": 2,
+      "problem": "Em “Cada bloco desde 2010, testando previsões”, o gerúndio fica ligado a “cada bloco” e não deixa claro que todos os blocos foram analisados para testar as previsões.",
+      "fix": "Analisamos todos os blocos desde 2010 para testar previsões congeladas antes da abertura dos dados."
+     },
+     {
+      "severity": "major",
+      "segment": 3,
+      "problem": "“Versão 1,0” trata o identificador de versão “1.0” como número decimal. O ponto faz parte do identificador da publicação.",
+      "fix": "<span class=\"badge b-study\">Estudo</span> <span class=\"muted\">Versão 1.0 · Publicado em 10 de dezembro de 2026 · Última reavaliação em 10 de dezembro de 2026</span>"
+     },
+     {
+      "severity": "critical",
+      "segment": 6,
+      "problem": "“Desaparecimento gradual” sugere que os valores redondos em bitcoin estão deixando de existir. “Fading” descreve uma queda na frequência, não um desaparecimento.",
+      "fix": "A maior parte da mudança de longo prazo vem da menor frequência dos valores redondos em bitcoin."
+     },
+     {
+      "severity": "critical",
+      "segment": 13,
+      "problem": "“Antes de os resultados da segunda varredura serem abertos” não distingue os dados gerados pela varredura dos resultados dos testes. O marco temporal do inglês é a abertura dos dados gerados.",
+      "fix": "As previsões foram congeladas e receberam carimbo de tempo antes da abertura dos dados gerados pela segunda varredura e foram testadas em uma única execução."
+     },
+     {
+      "severity": "major",
+      "segment": 18,
+      "problem": "“Incluindo também os múltiplos de 1.000 sats” pode sugerir que se somou uma segunda categoria à primeira. Os 5,6% são a parcela calculada pelo critério de 1.000 sats, que já inclui os múltiplos de 10.000 sats.",
+      "fix": "Pelo critério de múltiplos exatos de 1.000 sats, 5,6% eram redondas em bitcoin."
+     },
+     {
+      "severity": "major",
+      "segment": 19,
+      "problem": "“A parcela redonda em 1.000 sats” não deixa claro que o percentual inclui todos os múltiplos exatos de 1.000 sats, não só saídas de 1.000 sats.",
+      "fix": "A parcela de saídas com valores que eram múltiplos exatos de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
+     },
+     {
+      "severity": "critical",
+      "segment": 28,
+      "problem": "“A cem milionésima parte” não expressa de forma inequívoca a unidade “a hundred-millionth”: uma parte de um total de cem milhões.",
+      "fix": "Os valores em bitcoin são contados em <dfn>sats</dfn>: um sat é uma de cem milhões de partes iguais de um bitcoin."
+     },
+     {
+      "severity": "major",
+      "segment": 42,
+      "problem": "“As duas explicações” fixa um referente que o inglês deixa implícito. Pode levar o leitor a entender que as verificações separam os dois mecanismos entre si, em vez de avaliar se o padrão é mecânico ou comportamental.",
+      "fix": "<b>Como distinguir essas possibilidades:</b>"
+     },
+     {
+      "severity": "major",
+      "segment": 51,
+      "problem": "“Dedução da taxa do valor enviado” acrescenta que a dedução é feita do valor enviado. Neste trecho, o inglês lista apenas “fee deduction”, sem especificar de onde a taxa é deduzida.",
+      "fix": "dedução de taxas e seleção de moedas."
+     },
+     {
+      "severity": "major",
+      "segment": 83,
+      "problem": "“Cada achado é [...] reexecutado” diz que se reexecuta o achado. Nesse contexto, o que se repete é a execução dos testes que sustentam o achado.",
+      "fix": "<b>Veja como a pesquisa é feita.</b> <a href=\"/methods/\">Nossos métodos: como testamos cada achado, repetimos a execução dos testes e revisamos os achados.</a>"
+     },
+     {
+      "severity": "critical",
+      "segment": 98,
+      "problem": "“Resultados da segunda varredura” não distingue o material gerado pela varredura do resultado dos testes confirmatórios. A abertura desse material é o marco temporal descrito.",
+      "fix": "Registramos por escrito nossas previsões e aplicamos a elas um carimbo de tempo no Bitcoin antes da abertura dos dados gerados pela segunda varredura. Depois, executamos os testes uma única vez."
+     },
+     {
+      "severity": "major",
+      "segment": 104,
+      "problem": "“Uma classificação ordena os resultados” descreve uma ordenação. Aqui, “sorts results by rules” significa classificar os resultados segundo regras definidas de antemão, não colocá-los em ordem.",
+      "fix": "uma classificação agrupa os resultados em categorias segundo regras fixadas de antemão"
+     },
+     {
+      "severity": "major",
+      "segment": 105,
+      "problem": "“Eram redondas em 10.000 sats” pode ser lido como referência a saídas de 10.000 sats, não a todos os múltiplos exatos desse valor.",
+      "fix": "e 2,0% tinham valores que eram múltiplos exatos de 10.000 sats."
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "“Contando até 1.000 sats” apresenta 1.000 sats como um limite máximo de valor. O inglês usa 1.000 sats como o passo do critério mais fino.",
+      "fix": "Pelo critério de múltiplos exatos de 1.000 sats, 5,6% das mesmas saídas eram redondas em bitcoin, de modo que o arredondamento em bitcoin ainda lidera nesse nível mais fino."
+     },
+     {
+      "severity": "major",
+      "segment": 107,
+      "problem": "“Saídas simples pequenas redondas em 1.000 sats” aplica “simples” à saída, e não à transação, e não deixa claro que se contam múltiplos de 1.000 sats.",
+      "fix": "Entre as saídas pequenas em transações simples, a parcela com valores que eram múltiplos exatos de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
+     },
+     {
+      "severity": "major",
+      "segment": 109,
+      "problem": "“Eram redondas em 10.000 sats” pode ser lido como referência a saídas de 10.000 sats, não a todos os múltiplos exatos desse valor.",
+      "fix": "10,9% tinham valores que eram múltiplos exatos de 10.000 sats, contra 0,4% com valores redondos em dólares."
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "“Passam à frente pela primeira vez em 2025” dá sentido absoluto ao ambíguo “first lead”, embora a mesma frase mencione uma liderança anterior em 2020–22. A regra explicitada nos segmentos 53 e 224 identifica o início da liderança sustentada.",
+      "fix": "A liderança sustentada dos dólares começa em 2025, tanto considerando todos os dias quanto considerando apenas os dias calmos. Nos dias calmos, os dólares também estavam à frente em 2020–22, e houve empate em 2023–24."
+     },
+     {
+      "severity": "major",
+      "segment": 111,
+      "problem": "“Arredondamento em 10.000 sats” e “arredondamento em 1.000 sats” não deixam claro que os dois critérios verificam múltiplos exatos. A distinção é a base da classificação do resultado.",
+      "fix": "A vantagem dos dólares se mantém na comparação com os múltiplos exatos de 10.000 sats, mas não na comparação com os múltiplos exatos de 1.000 sats."
+     },
+     {
+      "severity": "critical",
+      "segment": 146,
+      "problem": "“Antes de os resultados da segunda varredura serem abertos” pode ser lido como referência aos resultados dos testes. O inglês distingue a abertura dos dados gerados pela segunda varredura do momento em que os resultados foram vistos pela primeira vez.",
+      "fix": "O protocolo de confirmação e sua emenda receberam carimbos de tempo no Bitcoin nos blocos 979.441 (9 de dezembro de 2026, 15:59 UTC) e 979.463 (19:38 UTC), antes da abertura dos dados gerados pela segunda varredura."
+     },
+     {
+      "severity": "major",
+      "segment": 225,
+      "problem": "“Têm poucos dados” pode sugerir registros faltantes. No contexto dos dias com uma única negociação, “are thin” se refere à baixa atividade de negociação nos primeiros dias.",
+      "fix": "Nos primeiros dias da <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> (outubro de 2013), houve poucas negociações, e dias com uma única negociação contam como calmos."
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "“Para facilitar a leitura e abrir os links” sugere que a finalidade da revisão era abrir os links. “For readability and open links” descreve a legibilidade e a acessibilidade dos links como aspectos verificados na revisão.",
+      "fix": "<span class=\"muted\">Motivo: revisão da página publicada pelo fundador para verificar a legibilidade e o acesso aos links.</span>"
+     }
+    ]
+   },
+   "zh-Hans": {
+    "tokens_in": 31475,
+    "tokens_out": 5915,
+    "reasoning": 1677,
+    "cost_usd": 0.0611,
+    "verdict": "Only after the fixes below. The translation repeatedly describes amounts as having been rounded rather than as meeting a round-amount criterion. It also needs corrections to the confirmation result, the interpretation of the calm-day comparisons, and several methodological disclosures.",
+    "findings": [
+     {
+      "severity": "major",
+      "segment": 13,
+      "problem": "“打开第二次扫描的输出” can be read as referring to transaction outputs, the meaning of “输出” elsewhere in this paragraph. Here the English refers to data produced by the scan.",
+      "fix": "预测在查看第二次扫描生成的数据之前已冻结并加盖时间戳，并在一次运行中接受检验。"
+     },
+     {
+      "severity": "critical",
+      "segment": 19,
+      "problem": "“取整到 1,000 sats” implies that amounts were rounded. The percentages refer to amounts already equal to exact multiples of 1,000 sats.",
+      "fix": "恰为 1,000 sats 整数倍的输出占比，2015–19 年平均为 21.5%，2022–26 年平均为 6.7%。"
+     },
+     {
+      "severity": "critical",
+      "segment": 38,
+      "problem": "“证据表明” makes the conclusion more definitive than “What the evidence suggests.”",
+      "fix": "<b>证据提示：</b>"
+     },
+     {
+      "severity": "critical",
+      "segment": 52,
+      "problem": "“没有证据表明偶然性校正能否抵消这一点” can be read as saying there is no evidence that the correction works. The English leaves both possibilities open.",
+      "fix": "对于偶然性校正是否能抵消这一影响，我们没有证据可作判断。"
+     },
+     {
+      "severity": "major",
+      "segment": 55,
+      "problem": "“提出这些预测的较早扫描” says the earlier scan put forward the predictions. The English says its results suggested them, distinguishing exploratory evidence from the formulation of predictions.",
+      "fix": "检验我们预测的那次扫描重新读取了同一条区块链；这些预测的线索来自较早的扫描，因此第二次扫描并不构成独立样本。"
+     },
+     {
+      "severity": "major",
+      "segment": 59,
+      "problem": "“以美元取整和以比特币取整的金额” describes amounts that were rounded, not amounts found to be round. “按规模” also leaves the grouping variable unclear.",
+      "fix": "<b>本研究的贡献：</b>据我们查到的资料，这是首次覆盖比特币整个历史、在同一批链上输出中按输出金额分组，并列统计按美元计为整额和按比特币计为整额的情况。"
+     },
+     {
+      "severity": "major",
+      "segment": 62,
+      "problem": "“比特币取整检验” suggests a test that rounds amounts rather than one that checks whether amounts qualify as round.",
+      "fix": "如果采用随金额大小调整的比特币整额判据，结果会一样吗？"
+     },
+     {
+      "severity": "major",
+      "segment": 63,
+      "problem": "“定期支付是固定在美元还是 sats 上” does not make clear that the question is whether the amount stays constant over successive payments when expressed in dollars or in sats.",
+      "fix": "定期支付的金额是按美元计保持不变，还是按 sats 计保持不变？"
+     },
+     {
+      "severity": "major",
+      "segment": 74,
+      "problem": "“只公布总数” suggests that only a single overall count is published. “Totals only” refers to aggregate counts rather than individual records.",
+      "fix": "不会。我们统计符合条件的输出的金额和日期，只公布汇总计数。不识别任何地址、个人或公司。"
+     },
+     {
+      "severity": "critical",
+      "segment": 78,
+      "problem": "“在需要时” adds a discretionary condition to the English statement that the weekly check flags the study for reassessment.",
+      "fix": "每周都会用更新的区块数据与这些数字作比较，并将本研究标记为待重新评估。"
+     },
+     {
+      "severity": "major",
+      "segment": 91,
+      "problem": "“另附任何更正的通知” suggests that correction notices are attached to the weekly publication email. The English promises notices of corrections in addition to that email.",
+      "fix": "只有当周有新出版内容时才发送一封邮件；如有更正，也会发送通知。"
+     },
+     {
+      "severity": "major",
+      "segment": 98,
+      "problem": "“打开第二次扫描的结果” blurs the distinction between data produced by the scan and results of the tests run afterward. “第一次扫描提出了预测” also turns an exploratory basis for the predictions into their formal formulation.",
+      "fix": "<b>结果：已确认，范围更窄。</b>我们在查看第二次扫描生成的数据之前写下预测，并在比特币上加盖时间戳，随后只运行了一次检验。第一次扫描的探索性结果当时已经知道，方案中对此作了披露：第一次扫描为预测提供了线索，第二次扫描检验了这些预测。"
+     },
+     {
+      "severity": "critical",
+      "segment": 99,
+      "problem": "“美元取整”“以比特币取整” imply rounding operations, and “1,000 sats 的占比”“10,000 sats 的占比” can be mistaken for shares of outputs with those exact amounts instead of shares meeting the exact-multiple criteria.",
+      "fix": "<b>已确认：</b>在简单交易的小额输出中，2025 年和 2026 年，美元整额的净占比高于恰为 10,000 sats 整数倍的输出占比。恰为 1,000 sats 整数倍的输出占比从 2015–19 年到 2022–26 年有所下降；去掉 2015 年的垃圾交易月份或从 2016 年开始比较，下降依然成立。恰为 10,000 sats 整数倍的输出占比也下降了（这是描述性结果，并非检验结果）。大额输出按比特币计为整额的情况远多于按美元计为整额的情况。"
+     },
+     {
+      "severity": "major",
+      "segment": 100,
+      "problem": "“比特币取整仍然领先” describes a rounding operation rather than the observed share under the 1,000-sat criterion.",
+      "fix": "<b>未确认：</b>美元整额占比高于恰为 1,000 sats 整数倍的输出占比。按这一判据，比特币整额占比仍然领先。"
+     },
+     {
+      "severity": "critical",
+      "segment": 101,
+      "problem": "“更精细的比特币检验不成立” suggests the test itself is invalid. The test was run; the prediction of a dollar lead did not hold under the finer criterion.",
+      "fix": "当主要判据下的领先关系反转和占比下降都得到支持、但美元在更精细的比特币判据下并未领先时，方案的结果表给出这一标签。"
+     },
+     {
+      "severity": "critical",
+      "segment": 102,
+      "problem": "“2023–24 年则持平” implies equal shares. The study defines “tied” as the interval including zero, not as equality.",
+      "fix": "在平静日，简单交易中美元在 2020–22 年也领先，2023–24 年则无法判定哪一方领先。"
+     },
+     {
+      "severity": "critical",
+      "segment": 105,
+      "problem": "“以美元取整”“取整到 10,000 sats” imply amounts were rounded. The figures report a net estimate for dollar-round amounts and the share already equal to exact multiples of 10,000 sats.",
+      "fix": "在 2025 年简单交易中的小额输出（低于 100 美元）里，按美元计为整额的净占比为 3.9%（已扣除偶然因素），恰为 10,000 sats 整数倍的占比为 2.0%。"
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "“若计入 1,000 sats” can mean including outputs of exactly 1,000 sats, and “以比特币取整” implies rounding. The 5.6% refers to all exact multiples of 1,000 sats in the same group.",
+      "fix": "按 1,000 sats 的整数倍判定时，同一批输出中有 5.6% 按比特币计为整额，因此按这一更精细的判据，比特币整额占比仍然领先。"
+     },
+     {
+      "severity": "critical",
+      "segment": 107,
+      "problem": "“取整到 1,000 sats 的小额简单输出” describes rounding and obscures that “simple” refers to the transaction, not the output.",
+      "fix": "简单交易中的小额输出里，恰为 1,000 sats 整数倍的占比在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。"
+     },
+     {
+      "severity": "critical",
+      "segment": 109,
+      "problem": "“取整到 10,000 sats”“以美元取整” misstate what the 10.9% and 0.4% measure: existing amounts that meet the respective criteria, not amounts subjected to rounding.",
+      "fix": "在 2025 年简单交易中的大额输出（超过 10,000 美元）里，恰为 10,000 sats 整数倍的占比为 10.9%，按美元计为整额的占比为 0.4%。"
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "“首次领先” reads as the first lead ever and clashes with the earlier leads stated in the same sentence. The dating rule elsewhere defines 2025 as the start of the sustained lead. “持平” also implies equality rather than an inability to distinguish a lead.",
+      "fix": "无论按全部日期还是只按平静日计算，美元持续领先的起点均为 2025 年；在平静日，美元在 2020–22 年也曾领先，2023–24 年则无法判定哪一方领先。"
+     },
+     {
+      "severity": "critical",
+      "segment": 111,
+      "problem": "“10,000 sats 取整”“1,000 sats 取整” make the two criteria sound like operations that change amounts. The outcome depends on which exact-multiple share is used for comparison.",
+      "fix": "研究结果：已确认，范围更窄。美元整额占比高于恰为 10,000 sats 整数倍的输出占比，但不高于恰为 1,000 sats 整数倍的输出占比。"
+     },
+     {
+      "severity": "critical",
+      "segment": 112,
+      "problem": "“以美元取整”“以比特币取整” turn the observed roundness of amounts into an apparent action. This matters here because the observation is only consistent with, and does not establish, a way of choosing amounts.",
+      "fix": "链上小额输出按美元计为整额的情况多于按比特币计为整额的情况。这与用美元选定金额的解释相符，但不是以美元定价的证据。"
+     },
+     {
+      "severity": "major",
+      "segment": 113,
+      "problem": "“大额输出的比特币取整” suggests an action rather than the observed roundness that is consistent with several possible kinds of funds movement.",
+      "fix": "大额输出按比特币计为整额的现象与托管、交易所和资金库的资金转移相符，并非定价的证据；数据无法区分这些情况。"
+     },
+     {
+      "severity": "major",
+      "segment": 146,
+      "problem": "“打开第二次扫描的输出” can be mistaken for a reference to transaction outputs. The timing disclosure concerns access to the data files or results produced by the scan, separately from when test results were first viewed.",
+      "fix": "时间均早于查看第二次扫描生成的数据。"
+     },
+     {
+      "severity": "critical",
+      "segment": 176,
+      "problem": "The label “持平” ordinarily implies equality, which the English explicitly rules out. The label should express the statistical decision and match the table entries.",
+      "fix": "“无法判定哪一方领先”指按日自助抽样得到的差值的 95% 区间包含零（10,000 次抽取，固定种子）；这并不表示两个占比相等。"
+     },
+     {
+      "severity": "critical",
+      "segment": 213,
+      "problem": "“持平” implies equality. The interval includes zero, so the table does not identify a leader.",
+      "fix": "无法判定哪一方领先"
+     },
+     {
+      "severity": "critical",
+      "segment": 216,
+      "problem": "“持平” implies equality. The interval includes zero, so the table does not identify a leader.",
+      "fix": "无法判定哪一方领先"
+     },
+     {
+      "severity": "critical",
+      "segment": 224,
+      "problem": "“两个持平年份” implies that the shares were equal in 2023–24, whereas the defined result is that the check cannot determine which share is higher.",
+      "fix": "而 2023–24 年这两个无法判定哪一方领先的年份，正是我们怀疑结果可能受到扭曲的年份。"
+     },
+     {
+      "severity": "critical",
+      "segment": 241,
+      "problem": "“2022 年以来新增的小额输出全部” can mean all small outputs created after 2022. The sensitivity check applies only to the excess in the count above the 2022 level.",
+      "fix": "代币一行假设，小额输出数量超出 2022 年水平的那一部分全部不符合比特币整额判据。"
+     },
+     {
+      "severity": "major",
+      "segment": 243,
+      "problem": "“逐行检查了输出”“对照方案、代码和输出” can be read as references to transaction outputs; the review disclosure refers to technical artifacts generated by the analysis.",
+      "fix": "一次技术材料审查逐行检查了分析生成的材料，随后一个独立于该审查的 AI 红队对照方案、代码和分析生成的材料审查了页面草稿。"
+     },
+     {
+      "severity": "major",
+      "segment": 247,
+      "problem": "“按交易形态和规模划分” can be read as grouping by transaction shape and transaction size. The size classification here is based on output amount.",
+      "fix": "美元一侧扣除偶然因素，按交易形态和输出金额分组"
+     },
+     {
+      "severity": "major",
+      "segment": 277,
+      "problem": "“按日期、交易形态和规模” does not identify output amount as the size variable, and “平静日检验的冻结输出” risks confusing a frozen research artifact with transaction outputs.",
+      "fix": "<b>数据（CC0）：</b>检验读取的<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">每日汇总表</a>（按日期、交易形态和输出金额档汇总的计数，2010年8月16日至2026年12月9日），以及平静日检验生成并冻结的结果。"
+     },
+     {
+      "severity": "major",
+      "segment": 284,
+      "problem": "The measure label “以美元取整” names an operation rather than a criterion for classifying existing amounts.",
+      "fix": "<a href=\"/methods/measures/#round-usd-net\">按美元计为整额（扣除偶然因素）</a> <span class=\"muted\">（第 1 版）</span>"
+     },
+     {
+      "severity": "major",
+      "segment": 285,
+      "problem": "The measure label “以比特币取整” names an operation rather than the criterion for classifying existing amounts.",
+      "fix": "<a href=\"/methods/measures/#round-sats-10k\">按比特币计为整额（10,000 sats）</a> <span class=\"muted\">（第 1 版）</span>"
+     },
+     {
+      "severity": "major",
+      "segment": 286,
+      "problem": "The measure label “以比特币取整” names an operation rather than the criterion for classifying existing amounts.",
+      "fix": "<a href=\"/methods/measures/#round-sats-1k\">按比特币计为整额（1,000 sats）</a> <span class=\"muted\">（第 1 版）</span>"
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "“开放链接” suggests making links public instead of checking that they open. “改由本站托管” adds that the materials were previously hosted elsewhere; the English states only where they are hosted.",
+      "fix": "发布当天调整了页面呈现：先呈现研究发现，过程细节移到第 2 层和第 3 层，每个点名的来源都加了链接，图表为手机重新绘制，研究材料由本站托管，并增加了相关研究、发现编号和本记录。<span class=\"muted\">原因：创始人审阅了已发布的页面，检查页面是否易读、链接是否可以打开。</span>"
+     }
+    ]
+   },
+   "ja": {
+    "tokens_in": 35907,
+    "tokens_out": 4356,
+    "reasoning": 2048,
+    "cost_usd": 0.0577,
+    "verdict": "Only after the fixes below. The Japanese needs to distinguish a lasting lead from the first year of any lead, use the defined statistical meaning of “tied,” and preserve what the protocol disclosed about the first scan. Several findings and audit labels also need clearer wording to prevent readers from misidentifying what was measured or reviewed.",
+    "findings": [
+     {
+      "severity": "major",
+      "segment": 9,
+      "problem": "「ビットコインの主要な単位」 sounds like Bitcoin’s principal denominations. The English refers to the main criterion for counting an amount as round, contrasted with a finer criterion.",
+      "fix": "Replace 「ビットコインの主要な単位で切りがいい場合よりも」 with 「ビットコインの主要な基準で切りがいいと判定される場合よりも」."
+     },
+     {
+      "severity": "major",
+      "segment": 30,
+      "problem": "「小口ではドルで切りがいいものが優勢です」 makes the small-output comparison sound categorical. The English says small outputs “lean to dollars”; the direction depends on the bitcoin measure.",
+      "fix": "大口の出力はドルよりビットコインで切りがいい割合が高く、小口の出力はドル寄りです"
+     },
+     {
+      "severity": "major",
+      "segment": 62,
+      "problem": "「端数検定」 sounds like a test of remainders or fractional amounts, not a test of whether bitcoin amounts are round.",
+      "fix": "ビットコインで切りのいい額を判定する基準を金額に応じて変えても、同じ傾向が見られますか？"
+     },
+     {
+      "severity": "critical",
+      "segment": 78,
+      "problem": "「必要なら」 adds a condition to the statement that the weekly check flags the study for reassessment. The English does not state that condition.",
+      "fix": "毎週のチェックでは、公開済みの数値を新しいブロックのデータと比較し、この研究に再評価の印を付けます。"
+     },
+     {
+      "severity": "critical",
+      "segment": 98,
+      "problem": "「プロトコルにはそのことを開示しています」 says the protocol discloses that the first scan’s results were already known. The English says it discloses the exploratory results themselves.",
+      "fix": "一回目のスキャンで得た探索的な結果はすでに分かっており、その結果自体をプロトコルで開示しています。"
+     },
+     {
+      "severity": "critical",
+      "segment": 99,
+      "problem": "「はるかに多くなっています」 can state an increase over time. The English states a difference between currencies for large outputs, not a temporal increase.",
+      "fix": "大口の出力では、ドルで切りのいい金額よりも、ビットコインで切りのいい金額のほうがはるかに多く見られます。"
+     },
+     {
+      "severity": "major",
+      "segment": 101,
+      "problem": "「より細かいビットコインの検定が成り立たない」 can suggest that the finer test is invalid. It was run and did not confirm the predicted dollar lead.",
+      "fix": "プロトコルの結果表では、主要な基準でドルが上回り、減少も確認された一方、より細かいビットコインの基準ではドルの優位が確認されなかった場合に、このラベルを付けます。"
+     },
+     {
+      "severity": "critical",
+      "segment": 102,
+      "problem": "「2023–24 年は互角でした」 can imply that the shares were equal or effectively equal. “Tied” is defined in segment 176 as a bootstrap interval that includes zero, not equality.",
+      "fix": "平穏日に限ると、シンプルなトランザクションでは 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "「1,000 sats まで数えると」 can be read as counting amounts up to 1,000 sats. The 5.6% is the share of the same outputs whose amounts are exact multiples of 1,000 sats.",
+      "fix": "1,000 sats の整数倍を基準にすると、同じ出力の 5.6% がビットコインで切りのいい金額に当たり、このより細かい基準では、今もその割合がドルで切りのいい金額の割合を上回っています。"
+     },
+     {
+      "severity": "major",
+      "segment": 107,
+      "problem": "「シンプルな小口出力」 makes “simple” a property of the output, not of the transaction. The reported averages concern small outputs in structurally classified simple transactions.",
+      "fix": "シンプルなトランザクションの小口出力のうち、金額が 1,000 sats の整数倍であるものの割合は、2015–19 年の平均が 21.5%、2022–26 年の平均が 6.7% でした。"
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "「初めて上回るのは 2025 年」 makes 2025 the first year of any lead, then says there was a lead in 2020–22. The English “first lead” is itself ambiguous in isolation; segments 53 and 224 define 2025 as the start of the lasting lead. 「互角」 also fails to preserve the defined status “tied.”",
+      "fix": "<span class=\"fmeta\"><a href=\"#finding-I4\">I4</a> · 推論 · <b>支持</b></span><br>全日でも平穏日でも、ドルの優位が続き始める年は 2025 年です。平穏日には 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
+     },
+     {
+      "severity": "critical",
+      "segment": 112,
+      "problem": "「金額がドルで選ばれたことと矛盾しません」 presents selection in dollars as an event that happened, rather than as an interpretation consistent with the observation.",
+      "fix": "オンチェーンの小口出力は、ビットコインよりドルで切りがいいことが多く、この観察は、金額がドルを基準に選ばれたという見方と整合します。ただし、ドル建てで価格が付けられている証拠ではありません。"
+     },
+     {
+      "severity": "major",
+      "segment": 243,
+      "problem": "「技術的な成果物のレビューで生成された出力結果」 can attach 「レビューで」 to 「生成された」, implying that the review produced the results rather than inspecting them.",
+      "fix": "技術的な成果物のレビューでは、実行結果を一行ずつ確認しました。その後、別の AI レッドチームが、プロトコル、コード、実行結果に照らしてページの草稿をレビューしました。"
+     },
+     {
+      "severity": "major",
+      "segment": 267,
+      "problem": "「25 件の知見」 makes the count sound like research findings. It counts issues raised by the AI red team, each of which received a response.",
+      "fix": "完了（2026年12月10日）：指摘 25 件、すべてに回答（第 3 層）"
+     },
+     {
+      "severity": "major",
+      "segment": 269,
+      "problem": "「15 件の知見」 makes the count sound like research findings. It counts issues raised in the first outside AI review.",
+      "fix": "完了（2026年12月10日）：指摘 15 件、すべてに回答（第 3 層）"
+     },
+     {
+      "severity": "major",
+      "segment": 271,
+      "problem": "「12 件の知見」 makes the count sound like research findings. It counts issues raised in the second outside AI review.",
+      "fix": "完了（2026年12月10日）：指摘 12 件、すべてに回答（第 3 層）"
+     },
+     {
+      "severity": "major",
+      "segment": 280,
+      "problem": "「25 件の知見」 and 「すべての知見への私たちの回答」 confuse issues raised in reviews with the study’s research findings. Segment 253 correctly calls the review items 「指摘」.",
+      "fix": "<b>レビュー：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">成果物のレビュー、AI レッドチーム（指摘 25 件）、二回の外部 AI レビュー</a>を編集せずに掲載し、すべての指摘に私たちの回答を付けています。"
+     },
+     {
+      "severity": "major",
+      "segment": 302,
+      "problem": "「リンクの開放」 suggests that links were unlocked or access restrictions were removed. The English gives link accessibility as a purpose of the review, not the removal of restrictions as an action.",
+      "fix": "<span class=\"muted\">理由：読みやすさとリンク先へのアクセスのしやすさを確認するため、創設者が公開済みのページを見直しました。</span>"
+     }
+    ]
+   },
+   "ko": {
+    "tokens_in": 33890,
+    "tokens_out": 5278,
+    "reasoning": 2048,
+    "cost_usd": 0.0603,
+    "verdict": "Only after the fixes below. The translation currently risks misreporting statistical ties as equal shares, the start of a sustained lead as the first lead ever, and a measured property of output amounts as deliberate rounding. The methods and audit-trail corrections are also needed before publication as a labelled translation.",
+    "findings": [
+     {
+      "severity": "critical",
+      "segment": 19,
+      "problem": "“1,000 sats로 딱 떨어지는 비율” can be read as the share of outputs worth exactly 1,000 sats. The reported averages are for exact multiples of 1,000 sats.",
+      "fix": "정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 38,
+      "problem": "“금액이 … 금액보다 많습니다” can be read as a comparison of total monetary values. “Outnumber” compares how many outputs meet the respective criteria.",
+      "fix": "이제 달러로 딱 떨어지는 출력이 비트코인 쪽의 주요 기준을 충족하는 출력보다 더 많습니다."
+     },
+     {
+      "severity": "major",
+      "segment": 51,
+      "problem": "“반드시 50달러라는 가격은 아닙니다” can sound as if a price of $50 is categorically ruled out. The point is that the observed round amount need not represent a price.",
+      "fix": "딱 떨어지는 50달러가 꼭 50달러로 매겨진 가격을 뜻하는 것은 아닙니다. 누군가 50달러어치 비트코인을 샀거나, 달러로 금액을 입력할 수 있는 지갑에서 나온 금액일 수도 있습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 54,
+      "problem": "“토큰 프로토콜과 맞아떨어지지만” suggests a close or exact match, stronger than “the timing fits.” “그것을 식별할 수 없습니다” also leaves unclear what the data cannot identify.",
+      "fix": "증가 시점은 토큰 프로토콜의 영향 가능성과 부합하지만, 이 데이터로는 어떤 출력이 토큰 프로토콜과 관련되는지 식별할 수 없습니다."
+     },
+     {
+      "severity": "major",
+      "segment": 62,
+      "problem": "“비트코인 끝자리 검정” describes a test of trailing digits. The proposed test concerns whether an amount is round in bitcoin under a criterion that scales with the amount; the English does not specify a trailing-digit test.",
+      "fix": "금액의 크기에 따라 비트코인으로 딱 떨어지는지 판정하는 기준을 조정해도 같은 결과가 나올까요?"
+     },
+     {
+      "severity": "major",
+      "segment": 63,
+      "problem": "“정기 지불은 … 고정될까요” can ask whether periodic payments will become fixed. The question is whether repeated payments retain the same amount in one denomination or the other.",
+      "fix": "반복되는 지불의 금액은 달러 기준으로 일정하게 유지될까요, 아니면 sats 기준으로 일정하게 유지될까요?"
+     },
+     {
+      "severity": "critical",
+      "segment": 70,
+      "problem": "“출력을, … 수를 뺀 뒤 달러로 딱 떨어진다고 셉니다” attaches the chance subtraction to classifying an output. The subtraction applies to the aggregate count; it does not determine which individual outputs are round by chance.",
+      "fix": "그날 종가 기준으로 딱 떨어지는 달러 금액[(1, 2, 2.5, 5 중 하나) × 10ⁿ 달러]의 1% 이내에 있는 출력을 셉니다. 달러로 딱 떨어지는 출력의 추정치는 이 집계에서 우연히 그 범위에 들어올 것으로 예상되는 출력 수를 뺀 값입니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 78,
+      "problem": "“2026년 12월 9일까지의 데이터로 미리 고정한 코드” can be read as saying the data were used to fix the code. The English says that the code was fixed in advance and run once on data through that date.",
+      "fix": "발표된 수치는 미리 고정해 둔 코드를 2026년 12월 9일까지의 데이터에 적용해 한 번 실행한 결과입니다."
+     },
+     {
+      "severity": "major",
+      "segment": 91,
+      "problem": "“소식을 보내기 위해서만 우리를 대신해” places the exclusivity on the purpose of sending updates but does not clearly retain the undertaking that Buttondown acts solely on the project's behalf.",
+      "fix": "Buttondown은 오직 우리를 대신해 구독 소식을 보내는 데에만 이메일 주소를 처리합니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 98,
+      "problem": "“두 번째 스캔의 결과를 열기 전에” can mean before viewing the test results. The disclosure puts the timestamp before opening the second scan's output files, and the tests were run afterward.",
+      "fix": "우리는 두 번째 스캔의 산출물을 열기 전에 예측을 기록하고 비트코인에 타임스탬프를 찍었으며, 그 뒤 검정을 한 번만 실행했습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 99,
+      "problem": "“기술적 결과” ordinarily reads as a technical result, not a descriptive result. This obscures the distinction between the observed 10,000-sat decline and a result established by a test.",
+      "fix": "10,000 sats의 배수인 출력의 비율도 떨어졌습니다(관측된 변화를 기술한 것이며, 검정 결과는 아닙니다)."
+     },
+     {
+      "severity": "critical",
+      "segment": 100,
+      "problem": "“비트코인 끝자리 맞춤” suggests deliberate adjustment of trailing digits. The result concerns the observed share of outputs meeting the finer bitcoin criterion.",
+      "fix": "그 기준에서는 비트코인으로 딱 떨어지는 출력의 비율이 여전히 달러 쪽 비율보다 높습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 101,
+      "problem": "“더 세밀한 비트코인 검정은 유지되지 않을 때” makes it sound as if the test itself was not retained or did not remain valid. The narrower label applies because the predicted dollar lead does not hold at the finer level.",
+      "fix": "프로토콜의 결과표는 주요 기준에서의 역전과 감소는 확인되지만 더 세밀한 비트코인 기준과 비교하면 달러 우위가 확인되지 않을 때 이 분류를 적용합니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 102,
+      "problem": "“2023–24년은 동률이었습니다” says the shares were equal. Here “tied” means that the bootstrap interval of the difference includes zero, not that the shares are equal.",
+      "fix": "평온한 날을 기준으로 단순 트랜잭션에서는 2020–22년에도 달러가 앞섰고, 2023–24년에는 우열을 판정할 수 없었습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 105,
+      "problem": "“2.0%는 10,000 sats로 딱 떨어졌습니다” can be read as saying 2.0% were exactly 10,000 sats rather than exact multiples of that amount.",
+      "fix": "2.0%는 정확히 10,000 sats의 배수였습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 106,
+      "problem": "“1,000 sats까지 세면” can sound like an upper amount limit, and “비트코인 끝자리 맞춤” suggests deliberate digit adjustment. The finding uses exact multiples of 1,000 sats in the same output population.",
+      "fix": "1,000 sats의 배수를 기준으로 세면 같은 집단에 속한 출력의 5.6%가 비트코인으로 딱 떨어집니다. 따라서 이 더 세밀한 기준에서도 비트코인 쪽 비율이 여전히 달러 쪽 비율보다 높습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 107,
+      "problem": "“1,000 sats로 딱 떨어지는 소액 단순 출력” leaves the unit ambiguous and attaches “simple” to outputs rather than transactions.",
+      "fix": "단순 트랜잭션의 소액 출력 가운데 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 109,
+      "problem": "“10.9%는 10,000 sats로 딱 떨어졌고” can be read as identifying outputs of exactly 10,000 sats. The numerator counts exact multiples of 10,000 sats.",
+      "fix": "10.9%는 정확히 10,000 sats의 배수였고, 달러로 딱 떨어진 것은 0.4%였습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 110,
+      "problem": "“처음 앞서는 해” reads as the first lead ever, although the same entry reports earlier leads. The intended rule is the start of the sustained lead, as defined in segment 224. “동률” also implies equal shares rather than an indeterminate ordering.",
+      "fix": "모든 날을 포함한 분석과 평온한 날만 포함한 분석 모두에서, 달러가 그해부터 이후 모든 해에 앞서는 시점은 2025년입니다. 평온한 날에는 2020–22년에도 달러가 앞섰고, 2023–24년에는 우열을 판정할 수 없었습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 111,
+      "problem": "“10,000 sats 끝자리 맞춤” and “1,000 sats 끝자리 맞춤” make the outcome sound like a comparison with intentional digit adjustment rather than with observed shares under two exact-multiple criteria.",
+      "fix": "달러 쪽 비율은 정확히 10,000 sats의 배수인 출력의 비율보다 높지만, 정확히 1,000 sats의 배수인 출력의 비율보다 높지는 않습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 112,
+      "problem": "“금액을 달러로 정했다는 것과 부합합니다” can present the choice of dollars as a fact. The English treats it only as an explanation consistent with the observed pattern.",
+      "fix": "이는 금액을 달러로 정했을 가능성과 부합하지만, 가격이 달러로 매겨졌다는 증거는 아닙니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 113,
+      "problem": "“비트코인 끝자리 맞춤” implies deliberate adjustment rather than observed amounts. Also, “수탁, 거래소, 재무 자금 이동” does not clearly say that all three are possible contexts for funds movements.",
+      "fix": "대액 출력의 금액이 비트코인으로 딱 떨어지는 현상은 수탁·거래소·재무 관련 자금 이동과 부합하지만, 가격 책정의 증거는 아닙니다. 이 데이터로는 이들 자금 이동을 서로 구별할 수 없습니다."
+     },
+     {
+      "severity": "critical",
+      "segment": 128,
+      "problem": "“전체 집계 대상 출력으로 나눈 개수” names the outputs themselves as the divisor and leaves the numerator unspecified. The share divides the qualifying count by the total output count in the same group.",
+      "fix": "해당 기준을 충족하는 출력의 개수를 같은 트랜잭션 형태·규모 구간·연도에 속하는 전체 집계 대상 출력의 개수로 나눈 값"
+     },
+     {
+      "severity": "critical",
+      "segment": 131,
+      "problem": "In “10,000 sats 미만의 출력(가격이 100,000달러일 때 약 10달러),” the parenthesis can describe the below-threshold outputs as worth about $10. About $10 is the value of the 10,000-sat threshold itself.",
+      "fix": "10,000 sats 미만인 출력은 이 검정을 아예 통과할 수 없습니다. 비트코인 가격이 100,000달러일 때 10,000 sats는 약 10달러에 해당합니다. 가격이 오르면서 첫 배수에 미치지 못하는 소액 출력이 늘었습니다."
+     },
+     {
+      "severity": "major",
+      "segment": 151,
+      "problem": "“첫 번째 스캔의 개수” can mean the number of first scans. T1 tests whether the second scan reproduces the counts produced by the first scan.",
+      "fix": "두 번째 스캔이 첫 번째 스캔에서 얻은 집계 수치를 정확히 재현한다"
+     },
+     {
+      "severity": "major",
+      "segment": 240,
+      "problem": "“출력이 빠져나갔을 가능성” says only that some outputs may have moved out. “Emptied the simple group” describes the stronger possibility that the migration depleted the group, which is the reason for pooling shapes.",
+      "fix": "거래소가 배치 트랜잭션으로 옮겨 가면서 단순 트랜잭션 집단의 출력이 크게 줄었을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것"
+     }
+    ]
+   }
+  }
+ }
+}
