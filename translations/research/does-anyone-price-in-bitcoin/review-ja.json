@@ -1,738 +1,696 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "0392a84139ea45cc60732f60d68f764e75456f50994642356aea8ca1a688a981",
- "source_sha256": "5dd2379b04afbec16f4359d593954fee4f5d5e72c95a46fd375bc83a847f3c8c",
+ "translation_sha256": "c42c69e2166465c0a0a6a4de92c713c3b84668bc8b0bc199124d269811482c17",
+ "source_sha256": "f7345dae21cb3350451ed494476861d3bd1963a2b67b54399017d36dedd08979",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-11",
  "brief_sha256": "4b278ce0c9118e105e1bdeebc9f4f61fcee3d5430ce2e235e3d7b0670303e109",
- "bytes_sent": 127032,
- "tokens_in": 35484,
- "tokens_out": 21471,
- "cost_usd": 0.1428,
- "verdict": "Only after the fixes below. Several passages change what was measured, what the protocol confirmed, or what the data cannot establish. The statistical labels, glossary usage, and reader-facing Japanese also need to be made consistent before publication.",
+ "bytes_sent": 128429,
+ "tokens_in": 35868,
+ "tokens_out": 20609,
+ "cost_usd": 0.1389,
+ "verdict": "Only after the fixes below. The translation needs corrections to the scope and wording of several findings, the interpretation of the calm-day results, and the audit disclosures. In particular, it must distinguish a comparison of shares from a change over time, a failure to establish a lead from equality, and review comments from research findings.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "segment": 1,
-   "problem": "「人はいるのか？」 uses the plain form in a direct question to the reader.",
-   "fix": "ビットコイン建てで価格を付ける人はいるのでしょうか？"
+   "problem": "「人はいるのか？」 is a direct question in plain form, not the required です・ます register.",
+   "fix": "ビットコイン建てで価格を付ける人はいますか？"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "「凍結した予測を検定しました」 makes the predictions the object of the testing and loses the English framing: the blocks were tested against those predictions. 「小口のビットコイン金額」 is also an awkward opening.",
-   "fix": "少額のビットコインは、今ではドルで切りのいい金額なのでしょうか。それともビットコインで切りのいい金額なのでしょうか。2010 年以降の全ブロックを対象に、データを開く前に凍結した予測に照らして検定しました。"
+   "problem": "「凍結した予測を検定しました」 says the predictions were what was tested. The English description foregrounds testing every block using those predictions. 「小口のビットコイン金額」 is also a calque, and the opening question is in plain form.",
+   "fix": "ビットコインの少額の送金は今、ドルで切りのいい金額になっていますか、それともビットコインで切りのいい金額になっていますか。データを開く前に凍結した予測に照らし、2010 年以降の全ブロックを検定しました。"
   },
   {
    "id": "F3",
    "severity": "minor",
    "segment": 4,
-   "problem": "The repeated title 「人はいるのか？」 is again in the plain form.",
-   "fix": "ビットコイン建てで価格を付ける人はいるのでしょうか？"
+   "problem": "As in the page title, 「人はいるのか？」 is a direct question in plain form.",
+   "fix": "ビットコイン建てで価格を付ける人はいますか？"
   },
   {
    "id": "F4",
    "severity": "minor",
    "segment": 5,
-   "problem": "「示唆に富む一部分」 sounds like a literal rendering rather than a part that helps answer the question. Both direct questions use plain forms.",
-   "fix": "<b>読者の問い：ビットコインは実際にお金として使われているのでしょうか？</b> この研究では、その問いに答える手がかりとなる一つの側面を調べます。人々が少額を送るとき、その金額はビットコインで切りがいいのでしょうか、それともドルで切りがいいのでしょうか？"
+   "problem": "Both direct questions, 「使われているのか？」 and 「切りがいいのか」, use plain form. 「問いのうち示唆に富む一部分」 also makes the object sound like part of the wording of the question rather than an aspect that can shed light on it.",
+   "fix": "<b>読者の問い：ビットコインは実際にお金として使われていますか？</b> この研究では、その問いを考える手がかりになる一面を調べます。少額を送るとき、その金額はビットコインで切りがいいですか、それともドルで切りがいいですか？"
   },
   {
    "id": "F5",
    "severity": "critical",
    "segment": 6,
-   "problem": "「切りのいいものが増えている」 can mean the number of such amounts is rising. The English is about whether small amounts are becoming more likely to be round in bitcoin.",
-   "fix": "<b>小口の金額がビットコインで切りのいい額である割合が高まっている兆しは、ブロックチェーン上ではほとんど見られません。</b>"
+   "problem": "「切りのいいものが増えている」 can refer to an increase in the number of outputs, rather than their prevalence. 「2025 年と 2026 年のこれまでについて」 does not clearly restrict 'so far' to 2026.",
+   "fix": "冒頭を「<b>ブロックチェーンには、小口の金額が以前よりビットコインで切りのいい額になる傾向を示す兆しはほとんどありません。</b>」とし、「2025 年および 2026 年の集計時点までのデータでは」に変更してください。"
   },
   {
    "id": "F6",
    "severity": "critical",
    "segment": 9,
-   "problem": "「ビットコインの主要な単位」 loses the particular roundness grid, and 「多くなっています」 can imply that dollar rounding itself has increased, rather than stating which share is now higher.",
-   "fix": "<b>人々が少額のビットコインを送るとき、今では、ドルで切りのいい金額の割合が、ビットコインの主要な刻みで切りのいい金額の割合を上回っています。主な理由は、ビットコインで切りのいい金額が十年前よりずっと珍しくなったことです。ビットコインの刻みをさらに細かくすると、今もビットコインで切りのいい金額の割合が上回ります。</b>"
+   "problem": "「主要な単位」 loses the fact that these are units used to judge roundness; it can mean BTC or sats themselves. 「場合のほうが多くなっています」 can also suggest that dollar rounding has increased, rather than that it is now more frequent than the comparison measure.",
+   "fix": "<b>人々が少額のビットコインを送るとき、その金額は今では、ビットコイン側の主要な刻みで切りがいい場合よりも、ドルで切りがいい場合のほうが多いです。主な理由は、ビットコインで切りのいい金額が十年前よりずっと少なくなったことです。ビットコイン側をより細かい刻みで数えると、今もビットコイン側の割合が上回ります。</b>"
   },
   {
    "id": "F7",
    "severity": "minor",
    "segment": 11,
-   "problem": "Glossary consistency: segment 6 uses 「出力（アウトプット）」, but 「トランザクション出力」 here and bare 「出力」 throughout the remaining segments shorten the fixed term without a stated short-form rule. Software scan and test outputs are a different sense.",
-   "fix": "Use 「出力（アウトプット）」 wherever the English means a transaction output, including compounds and definitions: e.g. 「トランザクションの出力（アウトプット）」, 「小口の出力（アウトプット）」, 「おつりの出力（アウトプット）」, and in segment 28 「<dfn>出力（アウトプット）</dfn>」. Do not apply this rule to scan results, test artefacts, or the folder name 「outputs」."
+   "problem": "Recurring glossary departure: the fixed form 「出力（アウトプット）」 appears in segment 6, but the same Bitcoin term is shortened to 「トランザクション出力」, 「出力」 or a compound using 「出力」 here and elsewhere.",
+   "fix": "Use 「トランザクションの出力（アウトプット）」 here. Apply the fixed form to Bitcoin outputs, including compounds, in 13, 18, 20–22, 24, 28–31, 34, 36, 38, 40–41, 46–47, 49–50, 52–54, 57–59, 68, 70, 74–76, 97, 99, 105–107, 109, 112–113, 115–116, 118, 124, 128, 131–134, 137–139, 154, 160, 169, 176, 225, 227, 238, 241, 243, 245–247 and 287. Do not apply the Bitcoin term to files or results generated by a scan, script or review."
   },
   {
    "id": "F8",
    "severity": "minor",
    "segment": 11,
-   "problem": "「いくら送るかを決めるとき、金額を考えるときに基準とする」 repeats the act of deciding the amount and reads like a literal translation.",
-   "fix": "人は送る金額を決めるとき、ふだん金額を考えるのに使う通貨で切りのいい数字を選びがちです。"
+   "problem": "「いくら送るかを決めるとき、金額を考えるときに」 duplicates the act of deciding the amount and makes the opening sound machine-translated.",
+   "fix": "人は送る金額を決めるとき、普段の金額の基準にしている通貨で切りのいい数字を選びがちです。"
   },
   {
    "id": "F9",
    "severity": "major",
    "segment": 13,
-   "problem": "「ドル建ての規模」 can imply denomination rather than size after conversion. 「ドルの割合」「10,000 sats の割合」「1,000 sats の割合」 also leave the measured categories implicit in a stand-alone technical summary.",
-   "fix": "Use 「出力（アウトプット）は、トランザクションの形状と、ドル換算した金額の区分で分けます。」 In the results, use 「ドルで切りのいい金額の割合」, 「10,000 sats の整数倍の割合」, and 「1,000 sats の整数倍の割合」 respectively."
+   "problem": "「ドル建ての規模」 can be read as the original denomination rather than a size class based on dollar value. 「ドルの割合」「10,000 sats の割合」「1,000 sats の割合」 also leave the objects of the technical comparisons unclear.",
+   "fix": "「出力（アウトプット）は、トランザクションの形状とドル換算した金額の区分で分けます。」としてください。比較の初出では「ドルで切りのいい金額の割合」「10,000 sats の整数倍の割合」「1,000 sats の整数倍の割合」と明示し、後続の比較でも同じ意味で用いてください。"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "「1,000 sats で切りのいい割合」 does not say that the criterion is an exact multiple. 「年 1.7% から 5.1%」 can be read as a rate per year rather than the range of annual shares.",
-   "fix": "「1,000 sats の整数倍に当たる出力（アウトプット）の割合は、2015–19 年の平均が 21.5%、2022–26 年の平均が 6.7% でした。」／「ドルで切りのいい金額の割合は、年ごとに 1.7% から 5.1% の間で推移し、平均すると 2015–19 年よりわずかに高くなっています。」"
+   "severity": "minor",
+   "segment": 14,
+   "problem": "「この研究の層」 is an opaque standalone navigation label.",
+   "fix": "この研究の層構成"
   },
   {
    "id": "F11",
-   "severity": "minor",
-   "segment": 24,
-   "problem": "「初期の年」 is a calque. 「目盛は小さな数値を引き伸ばし」 can sound as if the values themselves are being inflated, rather than the spacing on the chart.",
-   "fix": "初期には、サイコロ賭博やスパムの活動も含まれます。小さな値の間隔が広がる目盛を使い、三本の線がすべて見えるようにしています。"
+   "severity": "critical",
+   "segment": 19,
+   "problem": "「1,000 sats で切りのいい割合」 does not clearly identify exact multiples. 「年 1.7% から 5.1%」 can read as an annual rate rather than the range of year-by-year shares.",
+   "fix": "「1,000 sats の整数倍に当たる割合は、2015–19 年に平均 21.5%、2022–26 年に平均 6.7% でした。」「ドルで切りのいい金額の割合は、年ごとに 1.7% から 5.1% の間で推移し、平均では 2015–19 年よりわずかに高くなっています。」"
   },
   {
    "id": "F12",
    "severity": "minor",
-   "segment": 26,
-   "problem": "「本実行」 is an opaque calque for the run that produced the published results; it recurs in segment 34.",
-   "fix": "出典：The Economic Node、2026年12月10日に実行した本分析。2026 年のデータは通年ではありません（1月1日から12月9日まで）。"
+   "segment": 24,
+   "problem": "「目盛は小さな数値を引き伸ばし」 reads as though the scale changes the values themselves, rather than the spacing on the chart.",
+   "fix": "小さな値の間隔が広く表示される目盛を使い、三本の線がすべて見えるようにしています。"
   },
   {
    "id": "F13",
    "severity": "minor",
-   "segment": 28,
-   "problem": "「どの通貨で切りがいいのかを問いました」 reads as a literal act of asking, not an examination of the outputs.",
-   "fix": "そこで、ビットコインの全期間のブロックを調べ、各<dfn>出力（アウトプット）</dfn>（トランザクションが生み出すコイン）の金額が、どの通貨で切りがいいかを調べました。"
+   "segment": 26,
+   "problem": "「本実行」 is a calque that does not clearly identify the main analysis run.",
+   "fix": "出典：The Economic Node、2026年12月10日に実行した主解析。2026 年のデータは通年ではありません（1月1日から12月9日まで）。"
   },
   {
    "id": "F14",
    "severity": "minor",
-   "segment": 29,
-   "problem": "「取引所、決済代行業者、カストディサービスはいずれも」 lists the three kinds of provider but does not explicitly retain “any” provider within those kinds.",
-   "fix": "バッチは、どの取引所、決済代行業者、カストディサービスからでも生じ得ます。"
+   "segment": 28,
+   "problem": "「各<dfn>出力</dfn>について……を問いました」 is a literal rendering of 'asked' that makes the measurement procedure sound like a question put to each output.",
+   "fix": "そこで私たちはビットコインの歴史上のすべてのブロックを調べ、各<dfn>出力（アウトプット）</dfn>（トランザクションが生み出すコイン）について、その金額がどの通貨で切りがいいかを判定しました。"
   },
   {
    "id": "F15",
    "severity": "critical",
    "segment": 30,
-   "problem": "「小口ではドルで切りがいいものが優勢です」 turns the qualified “lean to dollars” into an unqualified lead, even though the finding depends on the bitcoin grid used.",
-   "fix": "大口の出力（アウトプット）はドルよりビットコインで切りがいいことが多く、小口ではドル寄りの傾向があります。"
+   "problem": "「小口では……優勢です」 makes 'small ones lean to dollars' categorical. That matters here because the finer bitcoin measure still leads.",
+   "fix": "大口の出力（アウトプット）はドルよりビットコインで切りのいい場合が多く、小口ではドル寄りの傾向が見られます"
   },
   {
    "id": "F16",
    "severity": "minor",
-   "segment": 32,
-   "problem": "The cross-reference 「二つの指標は比較できるか？」 should match the corrected heading in segment 126.",
-   "fix": "（「二つの指標は比較できますか？」を参照）"
+   "segment": 34,
+   "problem": "「本実行」 is the same opaque calque as in segment 26. 「出力 154.5 百万個」 is also awkward Japanese for a count.",
+   "fix": "出典：The Economic Node、主解析。対象は暦年 2025 年。シンプルなトランザクションの出力（アウトプット）数は、百万件単位で 154.5 です。"
   },
   {
    "id": "F17",
    "severity": "minor",
-   "segment": 34,
-   "problem": "「本実行」「154.5 百万個」 are literal renderings. Use standard digit grouping without converting to 万 or 億.",
-   "fix": "出典：The Economic Node、本分析の実行結果。2025年（暦年）。シンプルなトランザクションの出力（アウトプット）154,500,000 件。"
+   "segment": 36,
+   "problem": "「本物だがもろい証拠」 sounds like a contrast between authentic and counterfeit evidence, rather than evidence that exists but is not robust.",
+   "fix": "チェーンには、人々が金額を考えるときにどの通貨を基準にしているかを示す証拠がありますが、その証拠は頑健ではありません。見出しの数値が一つだけだと、答えがどれほど定義に左右されるかが見えなくなることがあります。"
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 36,
-   "problem": "「本物だがもろい証拠」 sounds like a claim about authenticity followed by physical fragility. The English says the evidence is real but not robust. 「最後の一歩」 also reads like a milestone rather than the final change in the comparison.",
-   "fix": "「最後の変化に当たる 2024 年から 2025 年への動きには、両方の割合が寄与しました。」／「チェーンには、人々がどの通貨を基準に金額を考えているかをうかがわせる証拠がありますが、その証拠は確固としたものではありません。」"
+   "severity": "minor",
+   "segment": 39,
+   "problem": "「変化している」 drops the sense of movement over time conveyed by 'drifting.'",
+   "fix": "二つの指標が徐々に変動しているのは、人々の行動ではなく、測定の仕組みそのものが原因かもしれません。"
   },
   {
    "id": "F19",
    "severity": "minor",
    "segment": 40,
-   "problem": "「ちょうど 50 ドルと入力された支払い」 makes the payment itself the thing entered, rather than its amount.",
-   "fix": "ビットコインの価格が一日のうちに変動すると、支払いの金額をちょうど 50 ドルと入力しても、換算額が ±1% の帯から外れて集計されないことがあります。"
+   "problem": "「ボラティリティはドルの切りのよさを隠し」 is a calque that obscures what goes undetected: amounts that are round in dollars.",
+   "fix": "そのため、価格の変動によって、ドルで切りのいい金額の一部が検出されなくなります。変動の大きさは年によって異なります。"
   },
   {
    "id": "F20",
    "severity": "critical",
-   "segment": 42,
-   "problem": "「次のスキャンで行います」 promises to perform the test, whereas this sentence says the next scan will provide what the current data cannot. 「両者」 also has an unclear referent after two mechanisms have been described.",
-   "fix": "<b>二つの要因を見分ける方法：</b> … このデータではその検定はできませんが、次のスキャンでは検定に必要なデータが得られます。"
+   "segment": 43,
+   "problem": "「1.9% から 2.8% になった」 reads as a change over time, but the comparison is between groups of days. 「交差年は動きません」 is also opaque about what is unchanged.",
+   "fix": "「ドルで切りのいい金額の割合はその日の値幅と強く関連していますが、ドルの優位が持続し始める年は変わりません。」「ビットコイン側の割合も、変動の大きい日にはやや高く、1.9% に対して 2.8% でした。つまり、平穏日と変動の大きい日では、検出のされ方だけでなく、活動の中身も異なります。」"
   },
   {
    "id": "F21",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "「変動の大きい日にやや上がり、1.9% から 2.8% になった」 can read as a change over time on volatile days. The numbers compare groups of days. 「交差年は動きません」 is also an opaque rendering of the dating result.",
-   "fix": "「ドルで切りのいい金額の割合はその日の値幅と強く関連していますが、優位が逆転する年は変わりません。」／「ビットコインで切りのいい金額の割合も、値動きの小さい日の 1.9% に対して、値動きの大きい日は 2.8% と、やや高くなっています。」"
+   "severity": "minor",
+   "segment": 46,
+   "problem": "「頭の中で考えている通貨」 sounds like a currency someone is thinking about, rather than the currency in which they think about amounts. The proper names 「メンガー」 and 「ミーゼス」 also differ from the source spellings without a glossary entry.",
+   "fix": "Use 「誰かが金額を考えるときに基準にしている通貨」 and restore the linked names as <a href=\"https://mises.org/library/book/origins-money\">Menger</a> and <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>."
   },
   {
    "id": "F22",
    "severity": "minor",
-   "segment": 46,
-   "problem": "「影響力ある擁護論のエッセイ」 is a calque. The two personal names 「メンガー」「ミーゼス」 are not given Japanese forms in the glossary.",
-   "fix": "<a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a>（2018）は、影響力のある擁護論を展開したエッセイで、<a href=\"https://mises.org/library/book/origins-money\">Menger</a> と <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a> の議論を踏まえ、お金は段階を追って成熟すると主張します。"
+   "segment": 50,
+   "problem": "The service name 'Lightning' is rendered as 「ライトニング」 rather than retained as a proper name. The same departure occurs in segment 133.",
+   "fix": "Use 「Lightning」 in the heading and body here and in segment 133."
   },
   {
    "id": "F23",
-   "severity": "minor",
-   "segment": 50,
-   "problem": "「ライトニング」 localizes the proper name Lightning without a glossary entry. This recurs in segment 130.",
-   "fix": "Use 「Lightning」 in the heading and body, including in segment 130."
+   "severity": "major",
+   "segment": 51,
+   "problem": "「出金や支払い」 uses the fixed word for ordinary 'payments' for the distinct service operation 'payouts.' The contrast in the opening question is between buying bitcoin and paying a price, not simply between that purchase and paying for something else.",
+   "fix": "Use 「<b>ビットコインを買うための金額ですか、それとも何かの価格を支払った金額ですか？</b>」 and 「取引所からの出金や払い出し、ウォレットの既定設定、手数料の差し引き、コイン選択などです。」"
   },
   {
    "id": "F24",
-   "severity": "major",
-   "segment": 51,
-   "problem": "「何かの代金か？」 blurs the distinction between a price and an amount paid. 「ドルで金額を入力するウォレット」 makes the wallet the agent entering the amount, and 「出金や支払い」 blurs payouts with ordinary payments.",
-   "fix": "Use 「<b>ビットコインを買ったのでしょうか、それとも何かの価格を支払ったのでしょうか？</b>」, 「ドルで金額を入力できるウォレット」, and 「取引所からの出金や払い出し」."
-  },
-  {
-   "id": "F25",
    "severity": "minor",
    "segment": 53,
-   "problem": "「ドルが上回ったのはいつか？」 uses the plain form in a direct question.",
+   "problem": "The direct question 「上回ったのはいつか？」 is in plain form.",
    "fix": "<b>ドルが上回ったのはいつですか？</b>"
   },
   {
-   "id": "F26",
+   "id": "F25",
    "severity": "critical",
    "segment": 54,
-   "problem": "「時期はトークンプロトコルによるもの」 sounds as if the timing itself was caused by the protocols, and 「それを特定できません」 leaves it unclear what the data cannot identify.",
-   "fix": "急増の時期はトークンプロトコルの動きと整合しますが、このデータではトークンプロトコルに由来する出力（アウトプット）を識別できません。"
+   "problem": "「このデータではそれを特定できません」 most naturally refers back to whether token protocols caused the increase. The source separately discloses that the data cannot identify the token-related outputs. The timing match is not that identification.",
+   "fix": "急増の時期はトークンプロトコルの動きと合いますが、このデータでは、どれがトークン出力（アウトプット）なのかを特定できません。"
+  },
+  {
+   "id": "F26",
+   "severity": "minor",
+   "segment": 59,
+   "problem": "「この研究が加えるもの」 is a literal heading that does not clearly signal that the paragraph states the study's contribution.",
+   "fix": "<b>この研究で新たに示したこと：</b>"
   },
   {
    "id": "F27",
-   "severity": "major",
-   "segment": 55,
-   "problem": "「予測のきっかけとなった」 loses that the first scan suggested the predictions, and the sentence makes the second scan itself, rather than the data it uses, the non-independent sample.",
-   "fix": "先のスキャンから予測の手がかりが得られ、予測を検定したスキャンは同じブロックチェーンを読み直しました。そのため、検定に使ったデータは独立した標本ではありません。"
+   "severity": "minor",
+   "segment": 61,
+   "problem": "「今後の研究リストにつながります」 loses the concrete point that these questions feed the list used to plan future studies.",
+   "fix": "<b>次の問い</b>（今後取り組む研究の候補リストに加えます）："
   },
   {
    "id": "F28",
-   "severity": "minor",
-   "segment": 59,
-   "problem": "「この研究が加えるもの」「並べて数えた」 are calques; the latter can be read as arranging the amounts rather than presenting two counts side by side.",
-   "fix": "<b>この研究の新しい点：</b>私たちが調べた限り、ビットコインの全期間にわたり、同じオンチェーンの出力（アウトプット）を対象に、ドルで切りのいい金額とビットコインで切りのいい金額を規模別に集計し、並べて示したのはこれが初めてです。"
+   "severity": "major",
+   "segment": 62,
+   "problem": "「端数検定」 suggests a test for fractional remainders rather than for round amounts. 「同じ結果」 suggests numerical replication more strongly than 'tell the same story.' The direct question is also in plain form.",
+   "fix": "金額に応じて基準が変わる検定で、ビットコインで切りのいい金額を調べても、同じ傾向が見られますか？"
   },
   {
    "id": "F29",
    "severity": "major",
-   "segment": 61,
-   "problem": "「今後の研究リストにつながります」 states a vague connection; the English says the questions feed into that list.",
-   "fix": "<b>次の問い</b>（今後の研究候補のリストに反映します）："
+   "segment": 63,
+   "problem": "「固定されている」 does not clearly ask whether the amount stays constant as the payments recur. The direct question is in plain form.",
+   "fix": "繰り返し行われる支払いは、ドルで見た金額が毎回同じですか、それとも sats で見た金額が毎回同じですか？"
   },
   {
    "id": "F30",
-   "severity": "major",
-   "segment": 62,
-   "problem": "「端数検定」 sounds like a test for fractional parts, not a test of roundness in bitcoin. The question also uses the plain form.",
-   "fix": "金額に応じて基準が変わる検定で、ビットコインで切りがいいかを調べても、同じ傾向が見られますか？"
+   "severity": "critical",
+   "segment": 65,
+   "problem": "「人々が物の価格を付ける日常のお金」 leaves implicit that the claimed prices are set in bitcoin. 「十年前より少なく」 can refer to fewer outputs, whereas the English says that rounding occurs less often.",
+   "fix": "ビットコインが日常のお金になり、人々が物の価格をビットコイン建てで付けていると聞いても、ビットコイン自体の台帳はその話を裏付けていません。オンチェーンの小口の金額がビットコインで切りのいい額であることはまれで、その割合は十年前より低くなっています。"
   },
   {
    "id": "F31",
    "severity": "minor",
-   "segment": 63,
-   "problem": "「固定されているのか」 uses the plain form and leaves the quantity that stays fixed implicit.",
-   "fix": "定期的な支払いでは、ドルでの金額が一定ですか、それとも sats での金額が一定ですか？"
+   "segment": 66,
+   "problem": "「よくある質問」 adds that the questions are frequently asked; the source label is just 'Questions.'",
+   "fix": "質問"
   },
   {
    "id": "F32",
-   "severity": "major",
-   "segment": 65,
-   "problem": "「人々が物の価格を付ける日常のお金」 does not clearly say that prices are set *in bitcoin*. 「十年前より少なく」 can also refer to the number of such amounts, not their frequency.",
-   "fix": "「ビットコインは日常のお金になり、人々は物の価格をビットコイン建てで付けている、と聞いても、ビットコインの台帳自体はその主張を裏付けていません。オンチェーンの小口の金額がビットコインで切りがいいことはまれで、その頻度は十年前より低くなっています。」"
+   "severity": "minor",
+   "segment": 67,
+   "problem": "「使われているのか？」 is a direct question in plain form.",
+   "fix": "ビットコインは計算単位として使われていますか？"
   },
   {
    "id": "F33",
-   "severity": "minor",
-   "segment": 66,
-   "problem": "「よくある質問」 adds that the questions are frequently asked.",
-   "fix": "質問"
+   "severity": "critical",
+   "segment": 68,
+   "problem": "「その兆しはほとんどありません」 omits that it is specifically the ledger that shows little sign of this. The English limits this assessment to what the ledger shows on one measure.",
+   "fix": "この一つの指標で見る限り、台帳上の小口のオンチェーン出力（アウトプット）には、その兆しはほとんど見られません。"
   },
   {
    "id": "F34",
    "severity": "minor",
-   "segment": 67,
-   "problem": "「使われているのか？」 uses a plain-form question.",
-   "fix": "ビットコインは計算単位として使われていますか？"
+   "segment": 69,
+   "problem": "「どうやって分かるのか？」 is a direct question in plain form.",
+   "fix": "金額がどの通貨で切りがいいかは、どうやって分かりますか？"
   },
   {
    "id": "F35",
-   "severity": "major",
-   "segment": 68,
-   "problem": "「その兆しはほとんどありません」 omits the ledger as the source and limit of the observation.",
-   "fix": "この一つの指標で見る限り、オンチェーンの小口出力（アウトプット）について、台帳にはその兆しがほとんど見られません。"
+   "severity": "minor",
+   "segment": 71,
+   "problem": "「なぜ……報告するのか？」 is a direct question in plain form.",
+   "fix": "なぜビットコイン側では二つの刻みの結果を報告するのですか？"
   },
   {
    "id": "F36",
    "severity": "minor",
-   "segment": 69,
-   "problem": "「どうやって分かるのか？」 uses a plain-form question.",
-   "fix": "金額がどの通貨で切りがいいかは、どうやって分かりますか？"
+   "segment": 73,
+   "problem": "「特定するのか？」 is a direct question in plain form.",
+   "fix": "送金の送り手を特定しますか？"
   },
   {
    "id": "F37",
-   "severity": "minor",
-   "segment": 71,
-   "problem": "「報告するのか？」 uses a plain-form question.",
-   "fix": "なぜビットコインの刻みを二つ報告するのですか？"
+   "severity": "major",
+   "segment": 74,
+   "problem": "「金額と日付に基づいて集計」 can be read as publishing a breakdown by exact amount and date. The source distinguishes the fields counted across eligible outputs from the aggregate-only disclosure.",
+   "fix": "いいえ。対象となる出力（アウトプット）の金額と日付をもとに件数を数え、公表するのは集計値だけです。アドレス、個人、企業は特定しません。"
   },
   {
    "id": "F38",
    "severity": "minor",
-   "segment": 73,
-   "problem": "「送金した人」 can narrow “who sends” to individuals, although the following answer includes companies. The question is also in the plain form.",
-   "fix": "送金者を特定しますか？"
+   "segment": 75,
+   "problem": "「なぜ……様子が違うのか？」 is a direct question in plain form.",
+   "fix": "大口の出力（アウトプット）では、なぜ傾向が異なるのですか？"
   },
   {
    "id": "F39",
    "severity": "minor",
-   "segment": 75,
-   "problem": "「様子が違うのか？」 is a plain-form question, and 「様子」 is vague in this context.",
-   "fix": "なぜ大口の出力（アウトプット）では傾向が異なるのですか？"
-  },
-  {
-   "id": "F40",
-   "severity": "minor",
    "segment": 77,
-   "problem": "「変わるのか？」 uses a plain-form question.",
+   "problem": "「変わるのか？」 is a direct question in plain form.",
    "fix": "これらの数値は変わりますか？"
   },
   {
-   "id": "F41",
-   "severity": "critical",
+   "id": "F40",
+   "severity": "major",
    "segment": 78,
-   "problem": "「必要なら」 introduces a condition on flagging the study for reassessment that the English does not state. 「データによる 事前に固定したコードによる」 also obscures which item was fixed in advance.",
-   "fix": "いいえ。公開した数値は、事前に固定したコードを、2026年12月9日までのデータを使って一回実行して得たものです。毎週のチェックでは、その数値を新しいブロックと照合し、この研究を再評価の対象として記録します。変更がある場合は、元の版を残したうえで、日付入りの新しい版として公開します。"
+   "problem": "「データによる 事前に固定したコードによる」 obscures the relationship between the fixed code and the data cutoff. 「必要なら」 introduces an explicit condition on the reassessment flag that the source does not state here.",
+   "fix": "いいえ。公開した数値は、事前に固定したコードを、2026年12月9日までのデータを使って一回実行して得たものです。毎週のチェックでは、公開値をより新しいブロックと照合し、この研究に再評価のフラグを付けます。"
+  },
+  {
+   "id": "F41",
+   "severity": "minor",
+   "segment": 82,
+   "problem": "「私たちの進め方は初めてですか？」 makes the method itself sound as if it is new to the reader's practice, rather than asking whether the reader is new to learning about it.",
+   "fix": "<b>私たちの研究の進め方をご覧になるのは初めてですか？</b>"
   },
   {
    "id": "F42",
-   "severity": "minor",
-   "segment": 82,
-   "problem": "「私たちの進め方は初めてですか？」 sounds as if a way of working can itself be someone's first time.",
-   "fix": "<b>私たちの研究の進め方を初めてご覧になる方へ。</b>"
+   "severity": "major",
+   "segment": 83,
+   "problem": "「各知見を……再実行」 makes a finding itself the thing rerun, rather than the analysis or test behind it.",
+   "fix": "<a href=\"/methods/\">私たちの研究方法：知見ごとに、どのように検定し、その検定を再実行し、レビューするか。</a>"
   },
   {
    "id": "F43",
-   "severity": "major",
-   "segment": 83,
-   "problem": "「各知見を…再実行」 makes a finding itself something executable. The rerun is of the test or analysis underlying the finding.",
-   "fix": "<b>研究の進め方を見る。</b><a href=\"/methods/\">私たちの研究方法：各知見をどう検定し、その検定をどう再実行し、知見をどうレビューするか。</a>"
+   "severity": "minor",
+   "segment": 89,
+   "problem": "「一つずつの知見で理解する」 is a conspicuous calque of 'one finding at a time.'",
+   "fix": "知見を一つずつ積み重ねながら、ビットコインの経済を理解していきます。"
   },
   {
    "id": "F44",
    "severity": "minor",
-   "segment": 86,
-   "problem": "「一つずつの知見で理解する」 is machine-like, and 「や」 makes the named distribution routes sound like examples rather than retaining the stated list.",
-   "fix": "知見を一つずつ積み重ねて、ビットコインの経済を理解していきます。新しい研究は、メール、または <a href=\"/feed.xml\">RSS</a> と <a href=\"/subscribe/\">そのほかのチャンネル</a>でお届けします。"
+   "segment": 91,
+   "problem": "「新しい公開がある週」 is machine-like and does not clearly name the event that triggers the weekly email: a new publication.",
+   "fix": "新しい発表があった週に限り、メールを週に一通お送りします。訂正があれば、その通知もお送りします。"
   },
   {
    "id": "F45",
-   "severity": "major",
-   "segment": 88,
-   "problem": "「新しい公開がある週」 is unclear about what is published. In the disclosure, 「ためだけに、私たちに代わって」 attaches exclusivity only to the purpose, whereas the English also makes clear that Buttondown acts solely on the project's behalf.",
-   "fix": "「新しい研究などを公開した週に限り、メールを週に一通お送りします。訂正があれば、その通知もお送りします。」／「Buttondown は、更新情報を配信するため、私たちに代わってのみメールアドレスを処理します。」"
+   "severity": "critical",
+   "segment": 98,
+   "problem": "「そのことを開示」 means that the protocol discloses the fact that the prior results were already known; the English says it discloses the exploratory results themselves. For the timing claim, 「スキャンの結果」 also does not clearly distinguish opening the generated data from examining interpreted findings.",
+   "fix": "<b>結果：確認、より限定的。</b> 二回目のスキャンで生成されたデータを開く前に予測を書き留め、ビットコイン上でタイムスタンプを付けました。その後、検定を一回だけ実行しました。一回目のスキャンの探索的な結果はすでに分かっており、その結果はプロトコルで開示しています。一回目のスキャンが予測を立てる手がかりとなり、二回目のスキャンでその予測を検定しました。"
   },
   {
    "id": "F46",
    "severity": "critical",
-   "segment": 95,
-   "problem": "「そのことを開示しています」 says the protocol discloses that the exploratory results were already known. The English says it discloses the exploratory results themselves.",
-   "fix": "一回目のスキャンで得られた探索的な結果はすでに分かっており、その結果をプロトコルで開示しています。一回目のスキャンから予測の手がかりを得て、二回目のスキャンで予測を検定しました。"
+   "segment": 99,
+   "problem": "「はるかに多くなっています」 can assert an increase over time for large outputs. The English only compares the two currencies. The abbreviated sat shares also leave the comparison categories implicit.",
+   "fix": "Use 「10,000 sats の整数倍の割合」 and 「1,000 sats の整数倍の割合」 for the named shares, and end with 「大口の出力（アウトプット）では、ドルで切りのいい金額よりも、ビットコインで切りのいい金額のほうがはるかに多いです。」"
   },
   {
    "id": "F47",
-   "severity": "critical",
-   "segment": 96,
-   "problem": "「ドルで切りのいい正味の割合」 misplaces the modifier, and 「10,000 sats の割合」 leaves the criterion unstated. 「はるかに多くなっています」 also adds a change over time to the large-output finding.",
-   "fix": "「シンプルなトランザクションの小口出力（アウトプット）では、ドルで切りのいい金額の正味の割合が、2025 年と 2026 年に 10,000 sats の整数倍の割合を上回ります。」 Use 「1,000 sats の整数倍の割合」 and 「10,000 sats の整数倍の割合」 in the following sentences. End with 「大口の出力（アウトプット）は、ドルよりビットコインで切りがいいことがはるかに多いです。」"
+   "severity": "major",
+   "segment": 100,
+   "problem": "「ビットコインの切りのよさが上回っています」 can mean that the amounts are rounder in bitcoin, not that a larger share meets the bitcoin criterion.",
+   "fix": "この水準では、ビットコインで切りのいい金額の割合が、今もドルで切りのいい金額の割合を上回っています。"
   },
   {
    "id": "F48",
-   "severity": "major",
-   "segment": 97,
-   "problem": "「ビットコインの切りのよさが上回っています」 sounds like a comparison of how round the amounts are, rather than how often they meet the criteria.",
-   "fix": "この水準では、今もビットコインで切りのいい金額の割合が、ドルで切りのいい金額の割合を上回っています。"
+   "severity": "critical",
+   "segment": 101,
+   "problem": "「検定が成り立たない」 suggests that the finer test is invalid or cannot be performed, not that the predicted dollar lead fails against the finer criterion. 「主要な交差」 is also opaque.",
+   "fix": "プロトコルの結果表では、主要な比較でドルが逆転して上回り、減少も確認される一方、ビットコイン側のより細かい基準ではドルが上回らない場合に、このラベルを付けます。"
   },
   {
    "id": "F49",
    "severity": "critical",
-   "segment": 98,
-   "problem": "「より細かいビットコインの検定が成り立たない」 implies that the test is invalid. It was the predicted dollar lead that failed at the finer grid. 「主要な交差」 is also unclear in Japanese.",
-   "fix": "プロトコルの結果表では、主比較でドルが逆転して上回り、減少も確認される一方、より細かいビットコインの基準ではドルの優位が確認されなかった場合に、このラベルを付けます。"
+   "segment": 102,
+   "problem": "「2023–24 年は互角」 implies that the two shares were equal or effectively equal. 'Tied' is a defined result label in segment 176: the bootstrap interval includes zero, not that the shares are equal.",
+   "fix": "平穏日に限ると、シンプルなトランザクションでは 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
   },
   {
    "id": "F50",
    "severity": "critical",
-   "segment": 99,
-   "problem": "「互角でした」 can mean the shares were equal. “Tied” is a defined bootstrap status, translated as 「優劣判定なし」 in segments 173, 210, and 213.",
-   "fix": "平穏日に限ると、シンプルなトランザクションでは 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
+   "segment": 104,
+   "problem": "「知見を……否定した」 is stronger than later evidence that 'contradicts' a finding; conflicting evidence can change status without definitively disproving the finding.",
+   "fix": "ステータスが変わるのは、その後の証拠が知見を再現したり、知見に留保を加えたり、知見と矛盾したりしたときに限られます。"
   },
   {
    "id": "F51",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "「否定した」 makes an outright refutation sound necessary for a status change; the English says later evidence can contradict the finding. 「数えたデータの先まで踏み込み」 also obscures the role of the statistical check.",
-   "fix": "「推論では、統計的なチェックを用いて、集計データから直接分かる範囲を超えた判断をします。」／「ステータスが変わるのは、後から得られた証拠が知見を再現したり、その適用範囲などに留保を付したり、知見と矛盾したりした場合に限られます。」"
+   "severity": "major",
+   "segment": 105,
+   "problem": "「10,000 sats で切りのいい額」 leaves it unclear whether 2.0% refers to exact multiples or a looser roundness rule.",
+   "fix": "「2.0% が 10,000 sats の整数倍でした。」"
   },
   {
    "id": "F52",
-   "severity": "major",
-   "segment": 102,
-   "problem": "「10,000 sats で切りのいい額」 does not identify the exact-multiple criterion in the finding itself and is less clear than segment 18.",
-   "fix": "2.0% が 10,000 sats の整数倍でした。"
+   "severity": "critical",
+   "segment": 106,
+   "problem": "「1,000 sats まで数える」 can be read as an upper cutoff. 「ビットコインの切りのよさが上回る」 compares degree of roundness rather than the shares of the same set of outputs.",
+   "fix": "1,000 sats の整数倍まで含めると、同じ対象の出力（アウトプット）の 5.6% がビットコインで切りのいい金額でした。この細かい基準では、今もビットコイン側の割合がドル側を上回っています。"
   },
   {
    "id": "F53",
    "severity": "critical",
-   "segment": 103,
-   "problem": "「1,000 sats まで数える」 can be read as an upper limit on amounts counted. 「切りのよさが上回る」 then compares a degree of roundness instead of the shares.",
-   "fix": "1,000 sats の整数倍まで対象にすると、同じ出力（アウトプット）の 5.6% がビットコインで切りのいい金額に当たります。この細かい基準では、今もビットコインで切りのいい金額の割合がドルの割合を上回っています。"
+   "segment": 107,
+   "problem": "「シンプルな小口出力」 assigns the structural class to the output instead of to the transaction. 「1,000 sats で切りのいい」 is imprecise about the exact-multiple rule, and 「平均」 is attached only to the first period.",
+   "fix": "シンプルなトランザクションの小口出力（アウトプット）のうち、1,000 sats の整数倍に当たる割合は、2015–19 年に平均 21.5%、2022–26 年に平均 6.7% でした。"
   },
   {
    "id": "F54",
-   "severity": "major",
-   "segment": 104,
-   "problem": "「シンプルな小口出力」 attaches “simple” to the output rather than the transaction. 「1,000 sats で切りのいい」 leaves the exact-multiple criterion vague.",
-   "fix": "シンプルなトランザクションの小口出力（アウトプット）のうち、1,000 sats の整数倍の割合は、2015–19 年の平均が 21.5%、2022–26 年の平均が 6.7% でした。"
+   "severity": "minor",
+   "segment": 108,
+   "problem": "「2015年七月〜9月」 mixes written-out and digit months instead of using the glossary's Japanese date format.",
+   "fix": "2015年7月から9月"
   },
   {
    "id": "F55",
-   "severity": "minor",
-   "segment": 105,
-   "problem": "「2015年七月〜9月」 mixes kanji and digits in one date range, and 「スパムの月」 is a calque.",
-   "fix": "この減少は、スパムが発生した 2015年7月〜9月を除いても、比較を 2016 年から始めても成り立ちます。"
+   "severity": "major",
+   "segment": 109,
+   "problem": "「10,900 sats」 is not at issue; the ambiguity is in 「10,000 sats で切りのいい額」, which does not explicitly tie 10.9% to exact multiples of the named step.",
+   "fix": "「10.9% が 10,000 sats の整数倍で、ドルで切りのいい金額の割合は 0.4% でした。」"
   },
   {
    "id": "F56",
-   "severity": "major",
-   "segment": 106,
-   "problem": "「10,000 sats で切りのいい額」 leaves the criterion implicit in a citable observation.",
-   "fix": "10.9% が 10,000 sats の整数倍で、ドルで切りのいい金額は 0.4% でした。"
+   "severity": "critical",
+   "segment": 110,
+   "problem": "「初めて上回るのは 2025 年」 reads as the first lead ever, contradicting the earlier leads in the same finding. The English 'first' is ambiguous in isolation; segments 53 and 224 define the intended date as the start of the lasting lead. 「互角」 also mistranslates the defined category 'tied.'",
+   "fix": "すべての日を対象にした場合も、平穏日に限った場合も、ドルの優位が持続し始めるのは 2025 年です。平穏日では 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
   },
   {
    "id": "F57",
    "severity": "critical",
-   "segment": 107,
-   "problem": "「初めて上回るのは 2025 年」 reads as the first occurrence ever, contradicting the next sentence. Segments 53 and 221 identify the intended date as the start of the lasting lead. 「互角」 also needs the defined status label.",
-   "fix": "事前に定めたルールでは、ドルがその後も毎年上回るようになった最初の年は、全日でも平穏日でも 2025 年です。平穏日には 2020–22 年にもドルが上回り、2023–24 年は優劣判定なしでした。"
+   "segment": 111,
+   "problem": "「10,000 sats の切りのよさに対して」 and 「1,000 sats の切りのよさに対して」 compare roundness as a property. The classification compares the shares at the two criteria.",
+   "fix": "研究結果：確認、より限定的。ドルで切りのいい金額の割合は、10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。"
   },
   {
    "id": "F58",
-   "severity": "major",
-   "segment": 108,
-   "problem": "「10,000 sats の切りのよさに対して」 and the parallel 1,000-sat wording sound like a comparison against an abstract degree of roundness.",
-   "fix": "ドルで切りのいい金額の割合は、10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。"
+   "severity": "critical",
+   "segment": 112,
+   "problem": "「金額がドルで選ばれたことと矛盾しません」 can presuppose that the amounts were in fact chosen in dollars. The English presents that as an interpretation consistent with the observation.",
+   "fix": "これは、金額がドルを基準に選ばれたという見方と整合します。ただし、ドル建てで価格が付けられている証拠ではありません。"
   },
   {
    "id": "F59",
-   "severity": "critical",
-   "segment": 109,
-   "problem": "「金額がドルで選ばれたことと矛盾しません」 can presuppose that the amounts were chosen in dollars. The English treats that as an interpretation consistent with the observation, not as an established event.",
-   "fix": "これは、金額がドルを基準に決められたという見方と整合します。"
+   "severity": "minor",
+   "segment": 129,
+   "problem": "The direct question 「比較できるか？」 is in plain form. Apply the same correction to the corresponding quoted cross-reference in segment 32.",
+   "fix": "二つの指標は比較できますか？"
   },
   {
    "id": "F60",
    "severity": "minor",
-   "segment": 117,
-   "problem": "「ドル建て価値」 risks suggesting denomination in dollars; the definition is a conversion at the close.",
-   "fix": "その日の終値でドルに換算した価値：小口は 100 ドル未満、中口は 100–10,000 ドル、大口は 10,000 ドル超"
+   "segment": 130,
+   "problem": "「慎重に比べる場合に限り、できます」 is an unnatural literal translation of 'Only with care.'",
+   "fix": "比較はできますが、慎重に行う必要があります。二つの検定は仕組みが異なり、偏りは両方向に働きます。"
   },
   {
    "id": "F61",
-   "severity": "critical",
-   "segment": 121,
-   "problem": "「±1%（対数で対称）以内、0.50 ドル以上」 leaves the reader to infer what the minimum applies to. 「生の割合」 is also a literal rendering of the unadjusted shares.",
-   "fix": "「ドル換算額が 0.50 ドル以上の出力（アウトプット）について、切りのいいドル額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた額）から ±1% 以内（対数で対称）です。」 Retain the separate statement that outputs under 0.50 dollars remain in the denominator. Use 「補正前の割合は下の表にあります」."
+   "severity": "major",
+   "segment": 134,
+   "problem": "「どちらにも働く点」 asserts that the effects work in both directions; 'Either way' introduces caveats relevant whichever measure is considered. 「偶然の背景」 also obscures what was subtracted.",
+   "fix": "Use 「<b>どちらの指標にも関わる注意点：</b>」 and 「ドル側の数値は偶然の一致として見込まれる分を差し引いた正味の値ですが、ビットコイン側の数値は未補正です。」"
   },
   {
    "id": "F62",
-   "severity": "minor",
-   "segment": 126,
-   "problem": "「比較できるか？」 uses a plain-form question.",
-   "fix": "二つの指標は比較できますか？"
+   "severity": "major",
+   "segment": 135,
+   "problem": "「人々の勘定の仕方」 can refer broadly to bookkeeping or payment habits. The limitation is specifically about the money in which people reckon amounts.",
+   "fix": "ドルの優位は測定で得られたパターンであり、人々が金額を考えるときにどの通貨を基準にするかについての確定した事実ではない、と記述しています。"
   },
   {
    "id": "F63",
    "severity": "minor",
-   "segment": 127,
-   "problem": "「慎重に比べる場合に限り、できます」 is a literal construction that obscures the caution.",
-   "fix": "比較するには注意が必要です。二つの検定は仕組みが異なり、偏りは両方向に働きます。"
+   "segment": 136,
+   "problem": "「不確実性はどの程度か？」 is a direct question in plain form.",
+   "fix": "不確実性はどの程度ですか？"
   },
   {
    "id": "F64",
-   "severity": "major",
-   "segment": 128,
-   "problem": "「規模だけでなく金額の分布によって決まります」 can affirm that size is itself a determining factor. The English says size alone does not decide whether the amount is a multiple.",
-   "fix": "最小の刻みを超える金額が整数倍かどうかは、規模だけでは決まらず、金額の分布によります。"
+   "severity": "critical",
+   "segment": 137,
+   "problem": "「偶然の帯の幅は……1.933 倍」 can attribute the ratio to each band. The ratio in English is for the chance bands together, as the definition in segment 124 also indicates.",
+   "fix": "対数尺度では、偶然の一致を見積もる帯を合わせた幅は、近傍帯の 1.933 倍であり、ちょうど 2 倍ではありません。"
   },
   {
    "id": "F65",
    "severity": "major",
-   "segment": 131,
-   "problem": "「どちらにも働く点」 suggests that the following features operate on both measures in the same way. 「偶然の背景」「生の値」 obscure the contrast between an adjusted dollar estimate and an unadjusted bitcoin share.",
-   "fix": "Use 「<b>両者を比較する際の注意点：</b>」 and 「また、ドルの数値は偶然に一致すると見込まれる分を差し引いた正味の値ですが、ビットコインの数値は補正前の値です。」"
+   "segment": 138,
+   "problem": "「出力で重み付けした系列」 does not clearly say how the series is weighted. 「価格の情報源、タイミング、仕様の誤差」 can also be read as attaching 'error' only to specification.",
+   "fix": "出力（アウトプット）を一件ずつ数える系列では、繰り返し行われる自動処理の影響が支配的になることがあります。平穏日の区間には、価格データの出所、価格を取る時点、検定仕様に由来する誤差は含まれません。"
   },
   {
    "id": "F66",
    "severity": "major",
-   "segment": 132,
-   "problem": "「人々の勘定の仕方」 can refer to bookkeeping or calculation practices generally, rather than the currency people use as a reference for amounts.",
-   "fix": "だからこそ、1,000 sats の結果を見出しの数値の横に示し、ドルの優位を、人々がどの通貨を基準に金額を考えているかについての確定した事実ではなく、測定で見られたパターンとして記述しています。"
+   "segment": 139,
+   "problem": "「近傍から背景の半分を引いたもの」 omits that the two operands are shares, not band widths or raw counts.",
+   "fix": "「このページで使う正味の割合（近傍帯の割合から、偶然の一致を見積もる帯の割合の半分を引いた値）。」"
   },
   {
    "id": "F67",
    "severity": "minor",
-   "segment": 133,
-   "problem": "「どの程度か？」 uses a plain-form question.",
-   "fix": "不確実性はどの程度ありますか？"
+   "segment": 142,
+   "problem": "「偶然の帯」 is opaque as a standalone column label and inconsistent with the explanation in segment 139.",
+   "fix": "偶然の一致を見積もる帯"
   },
   {
    "id": "F68",
-   "severity": "major",
-   "segment": 136,
-   "problem": "「ドルの生の割合」 is a calque. 「近傍から背景の半分を引いた」 does not identify the operands as shares of outputs in the respective bands.",
-   "fix": "<b>ドルの補正前の割合。</b>シンプルなトランザクションの小口出力（アウトプット）について、切りのいいドル額の ±1% 以内にある割合、そこから 3–5% 離れた偶然の一致を見積もる帯に入る割合、およびこのページで使う正味の割合（近傍帯の割合から、偶然の一致を見積もる帯の割合の半分を差し引いた値）を示します。"
+   "severity": "minor",
+   "segment": 144,
+   "problem": "「十二月9日」 mixes word and digit forms for the date.",
+   "fix": "2026（12月9日まで）"
   },
   {
    "id": "F69",
-   "severity": "minor",
-   "segment": 139,
-   "problem": "「偶然の帯」 does not tell the reader that the bands are used to estimate chance matches. The same short form occurs in segment 134.",
-   "fix": "偶然の一致を見積もる帯"
+   "severity": "major",
+   "segment": 146,
+   "problem": "「両スキャンは同じファイル、SHA-256 … を使っており、これは……記録されています」 can make the hash sound like the file used, and leaves what was recorded unclear.",
+   "fix": "両方のスキャンで同じファイルを使いました。使用したファイルの SHA-256 ハッシュは <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code> で、12月9日の意思決定ログと実行ログに記録されています。"
   },
   {
    "id": "F70",
    "severity": "minor",
-   "segment": 141,
-   "problem": "「十二月9日」 mixes kanji and digits in a date, contrary to the Japanese date format.",
-   "fix": "2026（12月9日まで）"
+   "segment": 151,
+   "problem": "「正確に再現」 is less explicit than 'exactly' in a prediction of identical counts, not merely sufficiently accurate counts.",
+   "fix": "二回目のスキャンの件数が、一回目のスキャンの件数と完全に一致する"
   },
   {
    "id": "F71",
-   "severity": "minor",
-   "segment": 157,
-   "problem": "「バッチ形状とシンプルなトランザクションの比較」 compares a shape with transactions rather than naming the two transaction classes whose outputs are compared.",
-   "fix": "小口出力（アウトプット）：バッチ形状のトランザクションとシンプルなトランザクションの比較（報告のみ、合否判定なし）"
+   "severity": "critical",
+   "segment": 174,
+   "problem": "「10,000 sats 以上の刻み」 specifically reads as a claim about step sizes greater than 10,000 sats. The English 'at 10,000 sats or above' is ambiguous on that point, and the stated tests do not establish a general result for coarser steps.",
+   "fix": "ドルの優位が成り立つのは、ビットコイン側を 10,000 sats 以上の水準で集計した場合に限られます。1,000 sats の結果は見出しの数値の横に示しており、減少も確認されています。"
   },
   {
    "id": "F72",
-   "severity": "major",
-   "segment": 158,
-   "problem": "「ドル 4.97%、10,000 sats 2.80%、1,000 sats 8.75%」 leaves the percentages attached to currency names and amounts rather than to the three roundness criteria.",
-   "fix": "バッチ：ドルで切りのいい金額の割合、10,000 sats の整数倍の割合、1,000 sats の整数倍の割合の順に、4.97%、2.80%、8.75%（2025 年）、4.27%、3.64%、8.48%（2026 年、通年ではない）。シンプル：T2 と T3 のとおり"
+   "severity": "minor",
+   "segment": 175,
+   "problem": "「交差は説明できるか？」 is in plain form, and 「交差」 alone can sound like a geometric reference rather than the change in which measure leads.",
+   "fix": "ドル側が上回るようになったことは、ボラティリティで説明できますか？"
   },
   {
    "id": "F73",
-   "severity": "minor",
-   "segment": 163,
-   "problem": "「ギャンブルとスパムの月」 is a literal rendering; the excluded months are months with that activity.",
-   "fix": "2015 年にギャンブルやスパムが見られた月を除いても、比較を 2016 年から始めても、T5 が成り立つ"
-  },
-  {
-   "id": "F74",
    "severity": "major",
-   "segment": 166,
-   "problem": "「割合がドルを上回る」 compares a proportion to a currency, not to the dollar-round proportion.",
-   "fix": "シンプルなトランザクションの大口出力（アウトプット）：ビットコインで切りのいい金額の割合が、ドルで切りのいい金額の割合を上回る"
-  },
-  {
-   "id": "F75",
-   "severity": "minor",
-   "segment": 169,
-   "problem": "「交差年」 is an opaque calque for the year of the reversal. The same term recurs in segments 99, 173, 222, and 257.",
-   "fix": "平穏日（一日の値幅がおよそ 3% 以内）に限っても、優位が逆転する年は変わらない。 Use 「逆転年」 or 「優位が逆転する年」 consistently in the other references."
-  },
-  {
-   "id": "F76",
-   "severity": "critical",
-   "segment": 171,
-   "problem": "「低下…は凍結した検定ではなく」 compares a decline with a test. The limitation is that the decline was not covered by a frozen test at that grid.",
-   "fix": "10,000 sats の整数倍の割合の低下（2015–19 年の 16.24% に対し 2022–26 年は 2.99%）は、凍結した検定の対象ではなく、記述的な結果にすぎません。"
-  },
-  {
-   "id": "F77",
-   "severity": "minor",
-   "segment": 172,
-   "problem": "「交差は説明できるか？」 is both a calque and a plain-form question.",
-   "fix": "ボラティリティで優位の逆転を説明できますか？"
-  },
-  {
-   "id": "F78",
-   "severity": "critical",
-   "segment": 173,
-   "problem": "「10,000 回の抽出」 can be read as the number of individual days drawn rather than bootstrap replicates. 「日を一日ずつ再標本化」 can likewise suggest a separate resampling for each date instead of days being the resampling unit.",
-   "fix": "「優劣判定なし」とは、日を単位にブートストラップ法で求めた差の 95% 区間がゼロを含むこと（再標本化 10,000 回、シード固定）を意味し、割合が等しいことを意味するわけではありません。一日を抽出単位とするため、隣り合う日の関連は考慮されず、区間はやや狭すぎます。"
-  },
-  {
-   "id": "F79",
-   "severity": "major",
-   "segment": 177,
-   "problem": "「10,000 sats で切りがいい」 does not clearly identify the rule behind the column; it can be read as a rounding precision rather than an exact-multiple test.",
+   "segment": 180,
+   "problem": "「10,000 sats で切りがいい」 does not give a reader scanning the table the exact-multiple rule used for this column.",
    "fix": "10,000 sats の整数倍"
   },
   {
-   "id": "F80",
+   "id": "F74",
    "severity": "minor",
-   "segment": 217,
-   "problem": "「十二月8日」 mixes kanji and digits in a date.",
+   "segment": 220,
+   "problem": "「十二月8日」 mixes word and digit forms for the date.",
    "fix": "2026（12月8日まで）"
+  },
+  {
+   "id": "F75",
+   "severity": "critical",
+   "segment": 225,
+   "problem": "「交差が起こり得た 2014 年以降のどの年にも」 can take all years from 2014 onward as possible crossover years. The English qualifies the years being discussed. It also refers to the defined dating of the lasting lead, not any crossing of the two lines.",
+   "fix": "これは、2014 年以降でドルの優位が持続し始めた年に当たり得る年の判定には、影響しません。"
+  },
+  {
+   "id": "F76",
+   "severity": "minor",
+   "segment": 226,
+   "problem": "「どれだけ頑健か？」 is in plain form. The question introduces sensitivity to changes in the setup, rather than a general claim of robustness.",
+   "fix": "条件を変えると、減少の結果はどの程度変わりますか？"
+  },
+  {
+   "id": "F77",
+   "severity": "major",
+   "segment": 227,
+   "problem": "「1,000 sats で切りのいい小口出力」 leaves the criterion for the sensitivity table imprecise.",
+   "fix": "各行では、小口出力（アウトプット）のうち 1,000 sats の整数倍に当たる割合を、初期期間と 2022–26 年とで比較しています。"
+  },
+  {
+   "id": "F78",
+   "severity": "minor",
+   "segment": 234,
+   "problem": "「2015年七月〜9月」 mixes written-out and digit months.",
+   "fix": "初期の期間から2015年7月から9月までを除外（2015 年のフラッド攻撃）"
+  },
+  {
+   "id": "F79",
+   "severity": "minor",
+   "segment": 237,
+   "problem": "「トークンの感度分析」 can sound like a sensitivity analysis of the tokens themselves, rather than a check of how the estimate changes under an assumption about token outputs.",
+   "fix": "トークン出力（アウトプット）を考慮した感度分析（探索的）"
+  },
+  {
+   "id": "F80",
+   "severity": "major",
+   "segment": 238,
+   "problem": "「2022–26 年の……数を……頭打ちにし」 does not as clearly attach the cap to each year's denominator. The 2026 prorating applies to that annual cap.",
+   "fix": "2022–26 年の各年について、シンプルなトランザクションの小口出力（アウトプット）の件数に、2022 年の水準を上限として適用します（年 60.0 百万件、2026 年は 343 日分に按分）。上限を超える分はすべて、ビットコインで切りのいい金額ではないものとして扱います。これにより最近の年の分母が小さくなるため、最近の年の割合は上がります。"
   },
   {
    "id": "F81",
    "severity": "major",
-   "segment": 221,
-   "problem": "「私たちが歪みを疑っている年」 leaves it unclear what may have been distorted. 「検出の効果」 is also too vague to connect the association to missed dollar-round amounts.",
-   "fix": "「そして、優劣判定なしの 2023–24 年は、集計結果に歪みがあった可能性を私たちが疑っている二年です。」／「これは一日の値幅との関連であり、ドルで切りのいい金額が検出から漏れるという説明と整合しますが、その影響と活動の構成の変化による影響は切り分けられません。」"
+   "segment": 240,
+   "problem": "「グループが空になった可能性」 reads literally as no simple transactions remaining. In this comparison, 'emptied' refers to the concern that an exchange move to batching depleted the simple group, which the study still measures.",
+   "fix": "取引所がバッチトランザクションに移行し、それまでシンプルなトランザクションのグループに入っていた取引所由来の出力（アウトプット）が抜けた可能性を考慮し、統合を除くすべての形状をまとめたもの"
   },
   {
    "id": "F82",
-   "severity": "minor",
-   "segment": 223,
-   "problem": "「減少はどれだけ頑健か？」 uses a plain-form question.",
-   "fix": "条件を変えても減少はどの程度確かめられますか？"
+   "severity": "critical",
+   "segment": 243,
+   "problem": "「レビューで生成された出力結果」 says the review generated the results. The English says the technical-artefact review inspected the existing results line by line.",
+   "fix": "技術的な成果物のレビューでは、実行結果を一行ずつ確認しました。その後、別の AI レッドチームが、プロトコル、コード、実行結果に照らしてページの草稿をレビューしました。"
   },
   {
    "id": "F83",
-   "severity": "major",
-   "segment": 224,
-   "problem": "「初期の期間に 1,000 sats で切りのいい小口出力」 is awkward and does not state the exact-multiple criterion used in every row.",
-   "fix": "各行では、1,000 sats の整数倍に当たる小口出力（アウトプット）の割合を、初期の期間と 2022–26 年で比較しています。"
+   "severity": "minor",
+   "segment": 245,
+   "problem": "「ビットコインの整数枚の金額」 and 「より細かい桁の原因」 are conspicuous calques. The quantities at issue are the share of outputs with integer BTC amounts and the increased precision with which amounts were written.",
+   "fix": "Use 「BTC の整数額に当たる出力（アウトプット）の割合は、2012 年の約 10% から 2019 年以降は約 0.6% に下がりました。」 and 「法定通貨で金額を決めた支払いが、より細かい桁まで金額が記されるようになった一因だと示唆しました」, with 「一因」 replaced by 「理由」 to retain the source's 'drove.'"
   },
   {
    "id": "F84",
    "severity": "minor",
-   "segment": 231,
-   "problem": "「2015年七月〜9月」 again mixes kanji and digits within the date range.",
-   "fix": "初期の期間から2015年7月〜9月を除外（2015 年のフラッド攻撃）"
+   "segment": 246,
+   "problem": "「Kappos らによる共著」 awkwardly substitutes a description of a jointly authored work for the author citation. 「ユーザーはしばしばドルで考える」 can be read as a claim about thinking in general rather than thinking about amounts.",
+   "fix": "Use <a href=\"https://arxiv.org/abs/2403.00523\">Kappos ら</a> and render the translated quotation as 「ユーザーは金額を考える際、しばしばドルを基準にする」."
   },
   {
    "id": "F85",
-   "severity": "minor",
-   "segment": 233,
-   "problem": "「ダイスギャンブルとスパムの年の後の」 is a literal construction that makes the timing hard to read.",
-   "fix": "サイコロ賭博やスパムが見られた時期の後に当たる 2016 年を、初期の期間の開始年とする"
+   "severity": "major",
+   "segment": 247,
+   "problem": "「平穏日のチェックを行います」 suggests a future or standing procedure; the English names a check already carried out in this study. 「トランザクションの形状と規模」 also leaves it unclear that size is the output's dollar value, not transaction size.",
+   "fix": "「トランザクションの形状と出力（アウトプット）のドル換算額の区分で分け、2010 年以降のすべてのブロックを対象にしました。確認のための実行の前に予測を定めてタイムスタンプを付け、価格変動の影響を確かめるために平穏日のチェックも行いました。」"
   },
   {
    "id": "F86",
    "severity": "minor",
-   "segment": 235,
-   "problem": "「年 60.0 百万件」「水準で頭打ちにし」 are machine-like renderings of the annual cap.",
-   "fix": "2022–26 年のシンプルなトランザクションの小口出力（アウトプット）の件数は、2022 年の水準（年 60,000,000 件、2026 年は 343 日分に按分）を上限とします。"
+   "segment": 248,
+   "problem": "「この研究が加えないもの」 is a literal heading that does not clearly cover both the things that are not new and the things the study cannot establish.",
+   "fix": "<b>新しくない点と、この研究の対象外：</b>"
   },
   {
    "id": "F87",
-   "severity": "major",
-   "segment": 237,
-   "problem": "「グループが空になった」 reads as literally zero observations. Here “emptied” describes the possible depletion of the simple group as exchanges shifted to batches.",
-   "fix": "取引所がバッチトランザクションに移行して、シンプルなトランザクションのグループから出力（アウトプット）が大幅に減った可能性を考慮し、統合を除くすべての形状をまとめたもの"
+   "severity": "minor",
+   "segment": 254,
+   "problem": "「問いを書き留める」 reads as an instruction or future task. The English audit label describes a step performed before the full results.",
+   "fix": "全結果を見る前に問いを記録"
   },
   {
    "id": "F88",
-   "severity": "major",
-   "segment": 240,
-   "problem": "「レビューで生成された出力結果」 says the review generated the results; it went through the existing artefacts line by line. 「別の AI レッドチーム」 can also imply a previous AI red team rather than a review separate from the artefact review.",
-   "fix": "技術的な成果物のレビューでは、実行結果を一行ずつ確認しました。その後、それとは別に AI レッドチームが、プロトコル、コード、実行結果に照らしてページの草稿をレビューしました。"
+   "severity": "minor",
+   "segment": 256,
+   "problem": "「タイムスタンプを付ける」 reads as an instruction. The English audit label describes timestamping that took place.",
+   "fix": "確認プロトコルと修正へのビットコイン上でのタイムスタンプ付与"
   },
   {
    "id": "F89",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "「ビットコインの整数枚の金額は…下がりました」 makes the amounts rather than their share the thing that fell. 「約 1.28 十億個のゼロでない出力」 is machine-like and should identify the amounts as nonzero.",
-   "fix": "「ブロック 613,999 までの、金額がゼロではない約 1,280,000,000 件の出力（アウトプット）について、金額が小数点以下の何桁まで記されているかを集計したものです。」／「整数 BTC の金額を持つ出力（アウトプット）の割合は、2012 年の約 10% から、2019 年以降は約 0.6% に低下しました。」"
+   "severity": "minor",
+   "segment": 263,
+   "problem": "「正確に再現」 is less explicit than the audit claim that every reproduced number matched exactly.",
+   "fix": "完了：再実行で得たすべての数値が元の数値と完全に一致"
   },
   {
    "id": "F90",
    "severity": "major",
-   "segment": 243,
-   "problem": "「Kappos らによる共著」 names a co-authored work rather than the people who make the assumption. 「約 187 百万件」 and 「ちょうどの整数ドル」 are machine-like.",
-   "fix": "Use 「<a href=\"https://arxiv.org/abs/2403.00523\">Kappos ら</a>（2024、arXiv 2403.00523）は、アドレスクラスタリングの手法を扱った研究で、」, 「約 187,000,000 件の送金」, and 「端数のない整数ドル額」."
+   "segment": 267,
+   "problem": "「25 件の知見」 makes the red team's review points sound like substantive research findings. These are the review comments called 「指摘」 in segment 253.",
+   "fix": "完了（2026年12月10日）：25 件の指摘、すべてに回答（第 3 層）"
   },
   {
    "id": "F91",
-   "severity": "critical",
-   "segment": 244,
-   "problem": "「平穏日のチェックを行います」 makes a completed check sound prospective. 「ドルで切りのいい正味の割合」「10,000 sats の割合」 also obscure the quantities being compared.",
-   "fix": "Use 「価格変動の影響を調べるため、平穏日でのチェックも行いました。」 In the comparison, use 「ドルで切りのいい金額の正味の割合」 and 「10,000 sats の整数倍の割合」／「1,000 sats の整数倍の割合」."
+   "severity": "major",
+   "segment": 269,
+   "problem": "「15 件の知見」 labels the outside AI review's comments as research findings rather than points raised during review.",
+   "fix": "完了（2026年12月10日）：15 件の指摘、すべてに回答（第 3 層）"
   },
   {
    "id": "F92",
-   "severity": "minor",
-   "segment": 245,
-   "problem": "「この研究が加えないもの」「答えの方向」 are literal calques. The heading introduces what is not new and what the study does not establish.",
-   "fix": "<b>この研究で新たに示していないこと。</b>問い、データの出所、答えの大筋は新しいものではありません。"
+   "severity": "major",
+   "segment": 271,
+   "problem": "「12 件の知見」 similarly labels review points as research findings.",
+   "fix": "完了（2026年12月10日）：12 件の指摘、すべてに回答（第 3 層）"
   },
   {
    "id": "F93",
    "severity": "minor",
-   "segment": 250,
-   "problem": "「レビューフォルダー」 translates the apparent folder name, and 「AI のレッドチーム」 is inconsistent with the label 「AI レッドチーム」 elsewhere. Here 「指摘」 appropriately identifies items raised by reviewers, unlike 「知見」 in segments 264, 266, 268, and 277.",
-   "fix": "AI レッドチームと二回の外部 AI レビュー（AI によるレビューであり、査読ではありません）に回答済みです。すべての指摘と私たちの回答は reviews フォルダーにあります。"
+   "segment": 273,
+   "problem": "「Kappos らによる共著」 describes a work rather than retaining the author citation, as in segment 246.",
+   "fix": "<a href=\"https://arxiv.org/abs/2403.00523\">Kappos ら</a>（2024）"
   },
   {
    "id": "F94",
    "severity": "minor",
-   "segment": 251,
-   "problem": "「問いを書き留める」 reads as an instruction or planned task. “Questions written” identifies a completed audit step.",
-   "fix": "全結果を見る前に問いを書き留めました"
+   "segment": 276,
+   "problem": "「研究資料」 omits that the link is specifically to this study's materials.",
+   "fix": "以下のものはすべて、このサイトで公開している<a href=\"/research/does-anyone-price-in-bitcoin/materials/\">この研究の資料</a>にあります。"
   },
   {
    "id": "F95",
-   "severity": "minor",
-   "segment": 253,
-   "problem": "「タイムスタンプを付ける」 likewise reads as an instruction rather than something already done.",
-   "fix": "確認プロトコルと修正にビットコイン上でタイムスタンプを付けました"
+   "severity": "major",
+   "segment": 280,
+   "problem": "「25 件の知見」 and 「すべての知見への……回答」 again refer to review points, not to the study's findings. 「編集を加えず」 can also attach to the act of adding the responses rather than to publishing the reviews unedited.",
+   "fix": "<b>レビュー：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">成果物のレビュー、AI レッドチーム（25 件の指摘）、二回の外部 AI レビュー</a>を編集せずに掲載し、各指摘に対する私たちの回答を添えています。"
   },
   {
    "id": "F96",
    "severity": "major",
-   "segment": 264,
-   "problem": "「25 件の知見」 reads as research findings, whereas these are items raised by the AI red team and answered by the authors.",
-   "fix": "完了（2026年12月10日）：25 件の指摘、すべてに回答（第 3 層）"
-  },
-  {
-   "id": "F97",
-   "severity": "major",
-   "segment": 266,
-   "problem": "「15 件の知見」 conflates review findings with the study's research findings and is inconsistent with 「指摘」 in segment 250.",
-   "fix": "完了（2026年12月10日）：15 件の指摘、すべてに回答（第 3 層）"
-  },
-  {
-   "id": "F98",
-   "severity": "major",
-   "segment": 268,
-   "problem": "「12 件の知見」 again labels reviewer observations as research findings.",
-   "fix": "完了（2026年12月10日）：12 件の指摘、すべてに回答（第 3 層）"
-  },
-  {
-   "id": "F99",
-   "severity": "minor",
-   "segment": 270,
-   "problem": "「Kappos らによる共著」 names a work instead of the cited authors, as in segment 243.",
-   "fix": "<a href=\"https://arxiv.org/abs/2403.00523\">Kappos ら</a>（2024）"
-  },
-  {
-   "id": "F100",
-   "severity": "major",
-   "segment": 277,
-   "problem": "「25 件の知見」「すべての知見への…回答」 again imply research findings rather than review items.",
-   "fix": "<b>レビュー：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">成果物のレビュー、AI レッドチーム（25 件の指摘）、二回の外部 AI レビュー</a>。編集を加えず、すべての指摘に対する私たちの回答を付けています。"
-  },
-  {
-   "id": "F101",
-   "severity": "major",
-   "segment": 280,
-   "problem": "「すべての研究とともに掲載」 can imply that the measures page hosts the studies themselves. The English says each study that uses the shared definitions is listed there.",
-   "fix": "共通の定義は、それを使っているすべての研究の一覧と併せて、<a href=\"/methods/measures/\">指標のページ</a>に掲載しています。"
-  },
-  {
-   "id": "F102",
-   "severity": "major",
-   "segment": 299,
-   "problem": "「言及したすべての情報源」 broadens “every named source” to all sources mentioned. 「リンクの開放」 sounds like a change to permissions rather than a review of whether readers could open the links.",
-   "fix": "Use 「名前を挙げたすべての情報源にリンクを付け」 and 「<span class=\"muted\">理由：読みやすさとリンク先へのアクセスを確認するため、創設者が公開済みページを見直しました。</span>」."
+   "segment": 302,
+   "problem": "「リンクの開放」 suggests a change to permissions or access policy. The English describes the purpose of the founder's review of the already published page.",
+   "fix": "<span class=\"muted\">理由：読みやすさと、リンク先にアクセスできることを確認するため、創設者が公開後のページを見直しました。</span>"
   }
  ],
  "could_not_verify": [
-  "Segment 121: the later sentence establishes that outputs below $0.50 are never tagged. The supplied wording does not independently settle whether “from $0.50” also specifies the smallest reference figure used to generate the bands.",
-  "Segment 267: the label alone does not establish whether “challenger and edit” names two roles, two stages, or two review documents.",
-  "The linked materials were not supplied, so I could not verify whether “reviews” is the literal folder name or whether the internal link text in segments 82 and 83 is a formal page title subject to the bilingual citation convention."
+  "Segment 174: The supplied text does not establish whether 'or above' means higher step sizes, higher output amounts, or shorthand for the headline criterion. Confirm before making the Japanese more specific than the English.",
+  "Segment 82: The excerpt does not establish whether the linked sentence is the official title of the methods note or descriptive navigation copy. If it is a cited page title, retain the English title and append the Japanese translation in square brackets.",
+  "Segment 302: 'Open links' does not specify whether the founder checked that links worked or that their destinations were publicly accessible. The proposed wording does not assume a change in access policy."
  ],
  "responses": {}
 }
