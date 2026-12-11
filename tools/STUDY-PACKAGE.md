@@ -73,6 +73,7 @@ One standard for every Zenodo deposit, generated from `study.json` by `tools/zen
 | id, slug, title | study number, URL name, title |
 | version, date | e.g. "1.0", ISO date of this version |
 | question, short_answer | the research question and the one-sentence answer |
+| search_description | 70-160 characters for search results and share cards: question or finding, key qualification, scope; no method wording (SEARCH-METADATA.md; release check 22) |
 | finding_type | confirmed · confirmed-narrower · null · inconclusive |
 | outcome | the protocol's outcome class, verbatim |
 | unit, population, period | what is counted, which outputs, which dates (mark partial years) |

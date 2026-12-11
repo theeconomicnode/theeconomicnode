@@ -341,21 +341,28 @@ The podcast is built and costs nothing: a free, open-weight voice (Kokoro) reads
 
 The AI voice is disclosed at the start and end of every episode and in the show and episode descriptions, as Apple's content rule 1.11 requires. Nothing else is needed afterwards. Other apps (Pocket Casts, Overcast, Podcast Index) pick the show up from Apple's directory.
 
-## 14. Google Search Console: read access for the monthly report (dropped December 10, 2026: the service account email was not accepted; Bing, section 18, gives the search data instead)
+## 14. Google Search Console: read access for the monthly report (15 minutes, once; retried December 11, 2026)
 
-The monthly impact report can then say which pages people find in Google and which of our own pages should link to them. It only reads search data; it can't change anything in Search Console. Do this in the Google Cloud project you made for YouTube.
+The monthly report then shows which searches find us in Google (clicks, impressions, click rate, position), which of our pages should link better, and which pages Google has not indexed and why. It only reads; it can't change anything in Search Console.
 
-1. Go to https://console.cloud.google.com, pick the project `theeconomicnode-publisher` (top bar), then **APIs & Services → Library**, search **Google Search Console API**, and click **Enable**.
-2. **IAM & Admin → Service Accounts → Create service account**. Name: `search-report`. Click **Create and continue**, skip the optional role and user steps, then **Done**.
-3. Click the new account, copy its email address (it ends in `iam.gserviceaccount.com`), then open **Keys → Add key → Create new key → JSON → Create**. A file downloads.
-4. Go to https://search.google.com/search-console, pick the theeconomicnode.com property, then **Settings → Users and permissions → Add user**. Paste the email from step 3, permission **Restricted**, **Add**.
-5. GitHub: the repository's **Settings → Environments → distribution → Add environment secret**. Name `GSC_SERVICE_ACCOUNT_JSON`; value: open the downloaded file in a text editor and paste all of it. Save.
-6. Delete the downloaded file. On your PC, paste:
-   ```
-   shred -u ~/Downloads/theeconomicnode-publisher-*.json
-   ```
+No key is stored anywhere: GitHub proves to Google that the request comes from our repository's workflow (Workload Identity Federation), so there is no GitHub secret to add. Why the first try (December 10) failed: since April 2026 Search Console often rejects the email of a newly created service account ("email not found"), a known Google bug; it accepts the same email after a few hours to a few days.
 
-Nothing else is needed: the report on the 2nd of each month picks the property up by itself. If Google says key creation is disabled for the project, tell me and I'll give the alternative.
+**A. Google Cloud** (https://console.cloud.google.com, project `theeconomicnode-publisher` picked in the top bar)
+1. **APIs & Services → Library**: search and **Enable** each of: **Google Search Console API**, **IAM Service Account Credentials API**, **Security Token Service API**.
+2. **IAM & Admin → Service Accounts**. If `search-report` is already listed, use it (older accounts are accepted more readily) and go to step 3. Otherwise **Create service account**, name `search-report`, **Create and continue**, skip the optional steps, **Done**. Create no key.
+3. Copy the account's email (ends in `iam.gserviceaccount.com`).
+4. **IAM & Admin → Workload Identity Federation → Create pool** (or **Get started**). Name `github`, **Continue**.
+5. Provider: **OpenID Connect (OIDC)**. Name `github-actions`. Issuer URL `https://token.actions.githubusercontent.com`. Audiences: **Default audience**. **Continue**.
+6. Attribute mapping: `google.subject` = `assertion.sub`; **Add mapping**: `attribute.repository` = `assertion.repository`. Attribute condition: `assertion.repository=='theeconomicnode/theeconomicnode'`. **Save**.
+7. On the `github` pool page: **Grant access → Grant access using service account impersonation**. Service account `search-report`. Principals: attribute name `repository`, value `theeconomicnode/theeconomicnode`. **Save**, then **Dismiss** the configure-your-application window.
+8. Copy the **Project number** (12 digits) from the project dashboard (the **Project info** card, or the top-bar project picker).
+
+**B. Search Console** (https://search.google.com/search-console, property theeconomicnode.com)
+9. **Settings → Users and permissions → Add user**. Paste the email from step 3, permission **Restricted**, **Add**. If it says the email was not found, that is the Google bug: try again in a few hours (and the next day if needed). Nothing else depends on it.
+
+**C. Tell Claude** the project number (step 8) and the service account email (step 3). Neither is a secret. Claude writes them to `tools/monitor/gsc.json`; the workflow "Monitor: Search Console connection" then proves the access works and runs daily, and the monthly report on the 2nd picks it up.
+
+(The older route, a JSON key in the secret `GSC_SERVICE_ACCOUNT_JSON`, still works in the code but is not needed.)
 
 ## 15. Kaggle and Hugging Face: dataset mirrors (15 minutes, once; approved December 10, 2026)
 
