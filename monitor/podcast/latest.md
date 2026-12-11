@@ -1,6 +1,6 @@
-# Podcast health, 2026-12-10
+# Podcast health, 2026-12-11
 
 **All checks passed**
 
 - Apple Podcasts: not listed yet (site.json podcast), not checked.
-- 1 episode(s) in the feed; 1 merged.
+- 2 episode(s) in the feed; 2 merged.
