@@ -90,6 +90,13 @@ MILESTONES = [{
              '(the Challenge issue template). Not a paid competition and not an error bounty. We keep editorial control: '
              'a contribution enters the research record only through our normal review, credited as its author wishes. '
              'The question text goes to the founder for approval with the HTML preview of the challenge page.\n\n'
+             'Also make the challenge intake structured (founder, December 11, 2026); the Challenge issue template already '
+             'carries the types: failed or successful replication, alternative calculation, methodological objection, '
+             'conflicting dataset, new interpretation, extension of a published result, factual or numerical error. Each '
+             'submission enters a review queue and NEVER changes the published record automatically: rerun it against the '
+             'study\'s data and code, answer it, record the result in external.json (kind challenge, contradiction, '
+             'replication or extension; status answered with a link) and, if it changes a study, publish a new dated version '
+             'with a revision-log entry and a /corrections/ line. Say this on /challenge/.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'annual-synthesis', 'min_published': 1, 'not_before': '2027-12-01', 'repeat_days': 365,
@@ -227,6 +234,23 @@ MILESTONES = [{
              'that states the finding with its "what this does not show" line and links the data and code. Send the founder, '
              'in one message, the paste-ready title, URL and comment, and suggest a weekday morning US time. Nothing else on '
              'Hacker News: no repeat posts, no vote requests, no other forums.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'mempool-data-request', 'min_published': 25,
+    'title': 'Ask the founder about requesting mempool.space\'s historical data',
+    'body': ('{n} studies and research notes are published, the checkpoint the founder set on December 11, 2026 for asking '
+             'mempool.space for its historical mempool and fee-queue data, free, in return for attribution and promotion in a '
+             'study (we run no mempool collector of our own). Task: draft, for the founder\'s approval only, (1) the economic '
+             'question the data would answer, checked against the Roadmap and idea intake, (2) what history is needed, (3) the '
+             'attribution and promotion offered, and (4) a short request written as The Economic Node. Nothing is sent until '
+             'the founder approves it; outreach goes out only as The Economic Node.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'mempool-data-request-50', 'min_published': 50,
+    'title': 'Ask the founder again about mempool.space\'s historical data (if still needed)',
+    'body': ('{n} studies and research notes are published, the second checkpoint the founder set on December 11, 2026. '
+             'If the request at 25 studies was not made or did not succeed and the data is still needed, repeat that task; '
+             'otherwise close this issue with a note saying why.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }]
 

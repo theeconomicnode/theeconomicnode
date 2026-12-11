@@ -258,11 +258,21 @@
  "open_questions": [
   {
    "id": "scaling-rounding-test",
-   "text": "Does a bitcoin rounding test that scales with the amount tell the same story?"
+   "text": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "origin": {
+    "type": "measurement_limit",
+    "ref": "limitations",
+    "note": "The bitcoin test is a fixed sat step whose effect is untested."
+   }
   },
   {
    "id": "recurring-payments-unit",
-   "text": "Do recurring payments stay fixed in dollars or in sats?"
+   "text": "Do recurring payments stay fixed in dollars or in sats?",
+   "origin": {
+    "type": "measurement_limit",
+    "ref": "limitations",
+    "note": "Outputs, not payments: the data cannot follow a payment that repeats."
+   }
   }
  ],
  "findings": [
@@ -342,5 +352,6 @@
    "affects": "Layout, links and charts only; no number, finding or conclusion changed."
   }
  ],
- "connections": []
+ "connections": [],
+ "depends_on": []
 }
