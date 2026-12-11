@@ -72,33 +72,57 @@ def slot_post(root, pid, day, slot, platforms='["bluesky", "nostr"]'):
 
 
 class SlotTests(unittest.TestCase):
-    def test_cap_and_one_a_day(self):
+    def test_release_days_and_one_a_day(self):
         with tempfile.TemporaryDirectory() as root:
             for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15']):
                 slot_post(root, f'p{i}', d, 'launch')
             slot_post(root, 'dup', '2027-01-11', 'follow-up')
-            slot_post(root, 'yt', '2027-01-16', 'follow-up', '["youtube"]')    # YouTube only: outside the cap
-            E = q.check_slots(q.load_all(root)[0])
-            self.assertTrue(any('5 publication days' in e for e in E))
+            slot_post(root, 'sun', '2027-01-17', 'follow-up')                   # smaller posts use the days between
+            slot_post(root, 'yt', '2027-01-18', 'follow-up', '["youtube"]')    # YouTube only: outside the slots
+            E = q.check_slots(q.load_all(root)[0], releases=[])
+            self.assertTrue(any('p4: launch on 2027-01-15 (Friday)' in e for e in E), E)
             self.assertTrue(any('2 slot posts on one day' in e for e in E))
+            self.assertFalse(any('sun' in e for e in E))
+            self.assertTrue(any('p2: launch on 2027-01-13 (Wednesday)' in e for e in E))
 
-    def test_free_day_skips_full_weeks(self):
+    def test_follow_up_never_on_a_reserved_release_day(self):
         with tempfile.TemporaryDirectory() as root:
-            for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14']):
-                slot_post(root, f'p{i}', d, 'launch')
-            self.assertEqual(q.free_day(q.load_all(root)[0], dt.date(2027, 1, 12)), dt.date(2027, 1, 18))
+            slot_post(root, 'f', '2027-01-12', 'follow-up')
+            rel = [{'slug': 'x', 'date': dt.date(2027, 1, 12), 'status': 'scheduled'}]
+            self.assertTrue(any('reserved for a release' in e for e in q.check_slots(q.load_all(root)[0], releases=rel)))
+            self.assertEqual(q.free_day(q.load_all(root)[0], dt.date(2027, 1, 12), releases=rel), dt.date(2027, 1, 13))
+
+    def test_next_release_day(self):
+        with tempfile.TemporaryDirectory() as root:
+            slot_post(root, 'l', '2027-01-11', 'launch')
+            slot_post(root, 'f', '2027-01-12', 'follow-up')                    # a follow-up does not block a release
+            rel = [{'slug': 'x', 'date': dt.date(2027, 1, 13), 'status': 'scheduled'}]
+            posts = q.load_all(root)[0]
+            self.assertEqual(q.next_release_day(posts, dt.date(2027, 1, 11), rel), dt.date(2027, 1, 12))
+            self.assertEqual(q.next_release_day(posts, dt.date(2027, 1, 12), [{'slug': 'x', 'date': dt.date(2027, 1, 12)}]), dt.date(2027, 1, 14))   # Wed is not a release day
+            self.assertEqual(q.next_release_day(posts, dt.date(2027, 1, 15), rel), dt.date(2027, 1, 16))   # Fri -> Sat
+
+    def test_check_releases(self):
+        rel = [{'slug': 'a', 'date': dt.date(2027, 1, 15)}, {'slug': 'b', 'date': dt.date(2027, 1, 12)},
+               {'slug': 'c', 'date': dt.date(2027, 1, 12)}, {'slug': 'd', 'date': dt.date(2027, 1, 4)},
+               {'slug': 'e', 'date': dt.date(2027, 1, 4), 'status': 'released'}]
+        E = q.check_releases(rel, today=dt.date(2027, 1, 10))
+        self.assertTrue(any('a on 2027-01-15 (Friday)' in e for e in E))
+        self.assertTrue(any('share 2027-01-12' in e for e in E))
+        self.assertTrue(any('d was due 2027-01-04' in e for e in E))
+        self.assertFalse(any(' e ' in e for e in E))
 
     def test_launch_moves_follow_ups(self):
         import package
         with tempfile.TemporaryDirectory() as root:
-            for i, d in enumerate(['2027-01-11', '2027-01-12', '2027-01-13']):
+            for i, d in enumerate(['2027-01-11', '2027-01-12']):
                 slot_post(root, f'l{i}', d, 'launch')
-            slot_post(root, 'f', '2027-01-14', 'follow-up')
+            slot_post(root, 'f', '2027-01-13', 'follow-up')
             posts = q.load_all(root)[0]
-            moved = package.reschedule_for_launch(posts, dt.date(2027, 1, 15), set(), dt.datetime(2027, 1, 1, tzinfo=UTC))
-            self.assertEqual(moved, [('f', dt.date(2027, 1, 14), dt.date(2027, 1, 18))])
-            self.assertIn('2027-01-18T14:50:00Z', open(os.path.join(root, 'f', 'post.toml')).read())
-            moved = package.reschedule_for_launch(q.load_all(root)[0], dt.date(2027, 1, 13), set(), dt.datetime(2027, 1, 1, tzinfo=UTC))
+            moved = package.reschedule_for_launch(posts, dt.date(2027, 1, 13), set(), dt.datetime(2027, 1, 1, tzinfo=UTC))
+            self.assertEqual(moved, [('f', dt.date(2027, 1, 13), dt.date(2027, 1, 14))])
+            self.assertIn('2027-01-14T14:50:00Z', open(os.path.join(root, 'f', 'post.toml')).read())
+            moved = package.reschedule_for_launch(q.load_all(root)[0], dt.date(2027, 1, 12), set(), dt.datetime(2027, 1, 1, tzinfo=UTC))
             self.assertEqual(moved, [])             # launches never move each other
 
 
