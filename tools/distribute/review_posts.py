@@ -114,6 +114,31 @@ def todo(posts):
     return out
 
 
+MULTI = ('This request holds several posts that draw on the same published source. Review each post on its own, exactly '
+         'as the brief says, as if it were the only post. Answer with JSON only: {"posts": [{"post": "<post id>", "verdict": ..., '
+         '"findings": [...], "could_not_verify": [...]}, ...]}, one entry per post, each with the fields the brief asks for.')
+
+
+def write(p, out, brief_sha, source_sent, cost, shared):
+    findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
+                 'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
+                for i, f in enumerate(out.get('findings') or [], 1)]
+    rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR_MODEL[0], 'date': dt.date.today().isoformat(),
+           'brief_sha256': brief_sha, 'source_sent': source_sent, 'reviewed_with': shared, 'cost_usd': round(cost, 4),
+           'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
+    json.dump(rec, open(os.path.join(p.dir, 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    md = [f'# Outside review of {p.id}', '', f'Outside AI review against the published source and the ten editorial rules; '
+          f'not peer review. {rec["model"]}, {rec["date"]}, about ${cost:.2f}'
+          + (f' (one call shared by {shared} posts on the same source)' if shared > 1 else '') + '.', '', rec['verdict'], '', '## Findings', '']
+    md += [f'- **{x["id"]}** ({x["severity"]}, rule {x["rule"]}, {x["where"]}): {x["problem"]}  \n  Fix: {x["fix"]}' for x in findings] or ['None.']
+    open(os.path.join(p.dir, 'review.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    blocking = sum(x['severity'] == 'critical' for x in findings)
+    print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical (blocking), about ${cost:.2f}')
+
+
+TR_MODEL = ['']
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--max', type=int, default=12)
@@ -122,6 +147,7 @@ def main(argv):
     a = ap.parse_args(argv)
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'translate'))
     import review as TR   # the translation review's OpenAI call and model
+    TR_MODEL[0] = TR.MODEL
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     system = system_prompt()
     brief_sha = hashlib.sha256(system.encode()).hexdigest()
@@ -136,36 +162,48 @@ def main(argv):
     if not work:
         print('Nothing to review: every post has a review of its current text.')
         return 0
+    # One call per source page (founder, Dec 11, 2026, to cut cost): the page text is sent once with every post that
+    # draws on it, instead of once per post. The brief and the severity rules are unchanged.
+    groups = {}
     for p in work[:a.max]:
-        src = source_text(p)
-        user = post_text(p) + '\n\n' + (src or '(no published source text found for this post)')
-        size = len(user.encode()) + len(system.encode())
-        if size > MAX_BYTES or a.dry_run or not key:
-            why = 'too large' if size > MAX_BYTES else 'dry run' if a.dry_run else 'no key (secret OPENAI_TRANSLATION_KEY not set)'
-            print(f'Not reviewed ({why}): {p.id}, {size:,} bytes')
-            continue
-        res = call(TR, key, system, user)
-        msg = res['choices'][0]['message']['content']
-        u = res.get('usage', {})
-        try:
-            out = json.loads(msg)
-        except ValueError:
-            out = {'verdict': 'Reviewer did not return JSON; treated as blocking.',
-                   'findings': [{'severity': 'critical', 'rule': 0, 'where': '', 'problem': 'unparseable review', 'fix': 'rerun'}]}
-        findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
-                     'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
-                    for i, f in enumerate(out.get('findings') or [], 1)]
-        cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
-        rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR.MODEL, 'date': dt.date.today().isoformat(),
-               'brief_sha256': brief_sha, 'source_sent': bool(src), 'cost_usd': round(cost, 4), 'verdict': out.get('verdict', ''),
-               'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
-        json.dump(rec, open(os.path.join(p.dir, 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-        md = [f'# Outside review of {p.id}', '', f'Outside AI review against the published source and the ten editorial rules; '
-              f'not peer review. {TR.MODEL}, {rec["date"]}, about ${cost:.2f}.', '', rec['verdict'], '', '## Findings', '']
-        md += [f'- **{x["id"]}** ({x["severity"]}, rule {x["rule"]}, {x["where"]}): {x["problem"]}  \n  Fix: {x["fix"]}' for x in findings] or ['None.']
-        open(os.path.join(p.dir, 'review.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
-        blocking = sum(x['severity'] == 'critical' for x in findings)
-        print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical (blocking), about ${cost:.2f}')
+        groups.setdefault(p.source or '', []).append(p)
+    for src_url, group in groups.items():
+        src = source_text(group[0])
+        while group:
+            batch, size = [], len(system.encode()) + len(src.encode()) + len(MULTI.encode())
+            for p in list(group):
+                t = post_text(p)
+                if batch and size + len(t.encode()) > MAX_BYTES:
+                    break
+                batch.append((p, t)); size += len(t.encode()); group.remove(p)
+            ids = ', '.join(p.id for p, _ in batch)
+            if size > MAX_BYTES or a.dry_run or not key:
+                why = 'too large' if size > MAX_BYTES else 'dry run' if a.dry_run else 'no key (secret OPENAI_TRANSLATION_KEY not set)'
+                print(f'Not reviewed ({why}): {ids}, {size:,} bytes')
+                continue
+            user = (MULTI + '\n\n' + '\n\n'.join(f'===== POST {p.id} =====\n{t}' for p, t in batch) + '\n\n'
+                    + (src or '(no published source text found for these posts)'))
+            res = call(TR, key, system, user)
+            msg = res['choices'][0]['message']['content']
+            u = res.get('usage', {})
+            cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
+            try:
+                out = json.loads(msg)
+                per = {str(x.get('post')): x for x in out.get('posts') or [] if isinstance(x, dict)}
+            except ValueError:
+                per = {}
+            if len(batch) == 1 and not per:
+                try:
+                    one = json.loads(msg)
+                    if 'posts' not in one:   # the reviewer answered in the single-post shape of the brief
+                        per = {batch[0][0].id: one}
+                except ValueError:
+                    pass
+            for p, _ in batch:
+                if p.id not in per:
+                    print(f'No review returned for {p.id}; the next run reviews it again.')
+                    continue
+                write(p, per[p.id], brief_sha, bool(src), cost / len(batch), len(batch))
     if len(work) > a.max:
         print(f'{len(work) - a.max} more waiting for the next run.')
     return 0
