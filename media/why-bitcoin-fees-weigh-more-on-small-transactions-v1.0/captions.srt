@@ -35,626 +35,634 @@ Two transfers that take the same space and bid the same price
 pay the same fee, whether they move $20 or $50,000.
 
 10
-00:00:43,882 --> 00:00:49,790
-In every year from 2012 to 2025, transactions under $100 gave up a
+00:00:43,552 --> 00:00:49,172
+Pricing scarce settlement space by size rather than by value decides who can afford
 
 11
-00:00:49,790 --> 00:00:55,698
-far larger share of their recorded value to fees than transactions
+00:00:49,172 --> 00:00:54,048
+to use it: when blocks fill, the burden rises most for the small sender.
 
 12
-00:00:55,698 --> 00:01:01,247
-of $10,000 or more, usually by a factor of a thousand or more.
+00:00:54,698 --> 00:01:00,606
+In every year from 2012 to 2025, transactions under $100 gave up a
 
 13
-00:01:01,567 --> 00:01:07,136
-In 2021, three in four small transactions paid at least 1% of their
+00:01:00,606 --> 00:01:06,514
+far larger share of their recorded value to fees than transactions
 
 14
-00:01:07,136 --> 00:01:11,957
-value in fees; fewer than one in a hundred large ones did.
+00:01:06,514 --> 00:01:12,063
+of $10,000 or more, usually by a factor of a thousand or more.
 
 15
-00:01:12,277 --> 00:01:15,711
-The burden falls as the transaction's value rises.
+00:01:12,383 --> 00:01:17,952
+In 2021, three in four small transactions paid at least 1% of their
 
 16
-00:01:16,031 --> 00:01:21,109
-It is a pattern in transactions, not a measure of what individual people pay.
+00:01:17,952 --> 00:01:22,773
+value in fees; fewer than one in a hundred large ones did.
 
 17
-00:01:22,259 --> 00:01:24,029
-The finding in one sentence
+00:01:23,093 --> 00:01:26,527
+The burden falls as the transaction's value rises.
 
 18
-00:01:24,829 --> 00:01:31,060
-On Bitcoin's own chain, small transactions gave up a far larger share of their
+00:01:26,847 --> 00:01:31,925
+It is a pattern in transactions, not a measure of what individual people pay.
 
 19
-00:01:31,060 --> 00:01:37,051
-recorded value to fees than large ones in every year from 2012 to 2025, and
+00:01:33,075 --> 00:01:34,845
+The finding in one sentence
 
 20
-00:01:37,051 --> 00:01:42,323
-the gap was wider still in each of the three costliest fee months.
+00:01:35,645 --> 00:01:41,876
+On Bitcoin's own chain, small transactions gave up a far larger share of their
 
 21
-00:01:43,473 --> 00:01:44,838
-In plain language
+00:01:41,876 --> 00:01:47,867
+recorded value to fees than large ones in every year from 2012 to 2025, and
 
 22
-00:01:45,638 --> 00:01:48,951
-A Bitcoin fee works like postage priced by the
+00:01:47,867 --> 00:01:53,139
+the gap was wider still in each of the three costliest fee months.
 
 23
-00:01:48,951 --> 00:01:51,761
-envelope's size, not by what is inside.
+00:01:54,289 --> 00:01:55,654
+In plain language
 
 24
-00:01:52,081 --> 00:01:57,000
-If a $20 transaction and a $20,000 one take the same room in a
+00:01:56,454 --> 00:01:59,767
+A Bitcoin fee works like postage priced by the
 
 25
-00:01:57,000 --> 00:02:01,681
-block and bid the same price for it, they pay the same fee.
+00:01:59,767 --> 00:02:02,577
+envelope's size, not by what is inside.
 
 26
-00:02:02,001 --> 00:02:07,949
-We measured what that means in practice, for every eligible
+00:02:02,897 --> 00:02:07,816
+If a $20 transaction and a $20,000 one take the same room in a
 
 27
-00:02:07,949 --> 00:02:13,999
-transaction from 2012 to 2025, split into three sizes: under
+00:02:07,816 --> 00:02:12,497
+block and bid the same price for it, they pay the same fee.
 
 28
-00:02:13,999 --> 00:02:18,939
-$100, $100 to under $10,000, and $10,000 or more.
+00:02:12,817 --> 00:02:18,765
+We measured what that means in practice, for every eligible
 
 29
-00:02:19,259 --> 00:02:23,590
-The smallest group always paid by far the most relative to what it moved.
+00:02:18,765 --> 00:02:24,815
+transaction from 2012 to 2025, split into three sizes: under
 
 30
-00:02:23,910 --> 00:02:27,962
-In high-fee years most small transactions paid at least
+00:02:24,815 --> 00:02:29,755
+$100, $100 to under $10,000, and $10,000 or more.
 
 31
-00:02:27,962 --> 00:02:31,867
-1% of their value, while large ones almost never did.
+00:02:30,075 --> 00:02:34,406
+The smallest group always paid by far the most relative to what it moved.
 
 32
-00:02:32,187 --> 00:02:37,147
-One limit matters from the start: these are transactions grouped by their
+00:02:34,726 --> 00:02:38,778
+In high-fee years most small transactions paid at least
 
 33
-00:02:37,147 --> 00:02:42,242
-recorded value, including any change returned to the sender, not individual
+00:02:38,778 --> 00:02:42,683
+1% of their value, while large ones almost never did.
 
 34
-00:02:42,242 --> 00:02:46,182
-payments, and not a measure of what individual people pay.
+00:02:43,003 --> 00:02:47,963
+One limit matters from the start: these are transactions grouped by their
 
 35
-00:02:46,502 --> 00:02:51,978
-A $50 withdrawal from an exchange can sit inside one large bulk transaction,
+00:02:47,963 --> 00:02:53,058
+recorded value, including any change returned to the sender, not individual
 
 36
-00:02:51,978 --> 00:02:56,806
-and the ledger doesn't show what the exchange charged its customer.
+00:02:53,058 --> 00:02:56,998
+payments, and not a measure of what individual people pay.
 
 37
-00:02:57,956 --> 00:02:59,257
-In 30 seconds
+00:02:57,318 --> 00:03:02,794
+A $50 withdrawal from an exchange can sit inside one large bulk transaction,
 
 38
-00:03:00,057 --> 00:03:08,005
-Regressive every year: in each of the 14 years from 2012 to 2025, transactions
+00:03:02,794 --> 00:03:07,622
+and the ledger doesn't show what the exchange charged its customer.
 
 39
-00:03:08,005 --> 00:03:16,360
-under $100 had the highest fee rate (total fees over total value) and transactions
+00:03:08,772 --> 00:03:10,073
+In 30 seconds
 
 40
-00:03:16,360 --> 00:03:22,372
-of $10,000 or more the lowest, by a factor of 454 to 8,259.
+00:03:10,873 --> 00:03:18,821
+Regressive every year: in each of the 14 years from 2012 to 2025, transactions
 
 41
-00:03:23,022 --> 00:03:32,224
-In 2021: 76% of transactions under $100 paid at least 1% of their value in fees,
+00:03:18,821 --> 00:03:27,176
+under $100 had the highest fee rate (total fees over total value) and transactions
 
 42
-00:03:32,224 --> 00:03:40,046
-against 27% of mid-sized ones and 0.55% of those of $10,000 or more.
+00:03:27,176 --> 00:03:33,188
+of $10,000 or more the lowest, by a factor of 454 to 8,259.
 
 43
-00:03:40,366 --> 00:03:46,441
-Summed over all small transactions that year, fees came to 7.7% of their total
+00:03:33,838 --> 00:03:43,040
+In 2021: 76% of transactions under $100 paid at least 1% of their value in fees,
 
 44
-00:03:46,441 --> 00:03:51,737
-value (a pooled figure, not the fee of a typical small transaction).
+00:03:43,040 --> 00:03:50,862
+against 27% of mid-sized ones and 0.55% of those of $10,000 or more.
 
 45
-00:03:52,387 --> 00:03:57,946
-In 2025: 42% of small transactions still paid
+00:03:51,182 --> 00:03:57,257
+Summed over all small transactions that year, fees came to 7.7% of their total
 
 46
-00:03:57,946 --> 00:04:03,011
-at least 1%, against 0.03% of large ones.
+00:03:57,257 --> 00:04:02,553
+value (a pooled figure, not the fee of a typical small transaction).
 
 47
-00:04:03,661 --> 00:04:09,490
-Costliest months: in each of the three months with the highest average fee
+00:04:03,203 --> 00:04:08,762
+In 2025: 42% of small transactions still paid
 
 48
-00:04:09,490 --> 00:04:15,556
-per transaction, the gap between small and large transactions was larger than
+00:04:08,762 --> 00:04:13,827
+at least 1%, against 0.03% of large ones.
 
 49
-00:04:15,556 --> 00:04:20,834
-in the three months before, by 13.2, 1.2 and 9.5 percentage points.
+00:04:14,477 --> 00:04:20,306
+Costliest months: in each of the three months with the highest average fee
 
 50
-00:04:21,984 --> 00:04:23,093
-What we measured
+00:04:20,306 --> 00:04:26,372
+per transaction, the gap between small and large transactions was larger than
 
 51
-00:04:23,893 --> 00:04:29,760
-Bitcoin records transactions in blocks of limited size, about one every ten minutes.
+00:04:26,372 --> 00:04:31,650
+in the three months before, by 13.2, 1.2 and 9.5 percentage points.
 
 52
-00:04:30,080 --> 00:04:34,800
-That room, block space, is scarce, so senders bid for it: the fee is
+00:04:32,800 --> 00:04:33,909
+What we measured
 
 53
-00:04:34,800 --> 00:04:39,104
-a price per unit of space times the space a transaction takes.
+00:04:34,709 --> 00:04:40,576
+Bitcoin records transactions in blocks of limited size, about one every ten minutes.
 
 54
-00:04:39,424 --> 00:04:43,671
-The space depends mainly on how many coins a transaction spends
+00:04:40,896 --> 00:04:45,616
+That room, block space, is scarce, so senders bid for it: the fee is
 
 55
-00:04:43,671 --> 00:04:47,851
-and creates, and of what type, not on how much money it moves.
+00:04:45,616 --> 00:04:49,920
+a price per unit of space times the space a transaction takes.
 
 56
-00:04:48,171 --> 00:04:51,297
-So, at a given price, the fee doesn't grow with the
+00:04:50,240 --> 00:04:54,487
+The space depends mainly on how many coins a transaction spends
 
 57
-00:04:51,297 --> 00:04:53,995
-amount, and it weighs more on small amounts.
+00:04:54,487 --> 00:04:58,667
+and creates, and of what type, not on how much money it moves.
 
 58
-00:04:54,315 --> 00:04:59,469
-A charge like that is regressive in the sense we use here: it takes a larger
+00:04:58,987 --> 00:05:02,113
+So, at a given price, the fee doesn't grow with the
 
 59
-00:04:59,469 --> 00:05:04,149
-share of smaller transactions, as a flat fee on a bank transfer does.
+00:05:02,113 --> 00:05:04,811
+amount, and it weighs more on small amounts.
 
 60
-00:05:04,469 --> 00:05:08,288
-(We mean by transaction value, not by anyone's income.)
+00:05:05,131 --> 00:05:10,285
+A charge like that is regressive in the sense we use here: it takes a larger
 
 61
-00:05:08,938 --> 00:05:13,247
-Simple arithmetic points to the direction; the size was unknown.
+00:05:10,285 --> 00:05:14,965
+share of smaller transactions, as a flat fee on a bank transfer does.
 
 62
-00:05:13,567 --> 00:05:19,677
-So we sorted every eligible transaction from 2012 to 2025 into three size classes
+00:05:15,285 --> 00:05:19,104
+(We mean by transaction value, not by anyone's income.)
 
 63
-00:05:19,677 --> 00:05:25,788
-(an analysis choice), by the dollar value of its outputs at that day's price, and
+00:05:19,754 --> 00:05:24,063
+Simple arithmetic points to the direction; the size was unknown.
 
 64
-00:05:25,788 --> 00:05:31,671
-asked two things for each year: how much of their recorded value went to fees,
+00:05:24,383 --> 00:05:30,493
+So we sorted every eligible transaction from 2012 to 2025 into three size classes
 
 65
-00:05:31,671 --> 00:05:36,650
-and what share of transactions gave up at least 1% of their value.
+00:05:30,493 --> 00:05:36,604
+(an analysis choice), by the dollar value of its outputs at that day's price, and
 
 66
-00:05:36,970 --> 00:05:40,853
-We use transactions because that is what the ledger records.
+00:05:36,604 --> 00:05:42,487
+asked two things for each year: how much of their recorded value went to fees,
 
 67
-00:05:41,173 --> 00:05:46,250
-A transaction is not the same as a payment or a person (see "What we can't tell").
+00:05:42,487 --> 00:05:47,466
+and what share of transactions gave up at least 1% of their value.
 
 68
-00:05:47,400 --> 00:05:48,872
-The surprising part
+00:05:47,786 --> 00:05:51,669
+We use transactions because that is what the ledger records.
 
 69
-00:05:49,672 --> 00:05:57,558
-Even in 2012–16, when small transactions' pooled fee rate was under 0.5%, between
+00:05:51,989 --> 00:05:57,066
+A transaction is not the same as a payment or a person (see "What we can't tell").
 
 70
-00:05:57,558 --> 00:06:05,736
-22% and 32% of them paid at least 1% of their value, while almost no large ones did.
+00:05:58,216 --> 00:05:59,688
+The surprising part
 
 71
-00:06:06,056 --> 00:06:09,000
-The gap was there from the start of the series; in
+00:06:00,488 --> 00:06:08,374
+Even in 2012–16, when small transactions' pooled fee rate was under 0.5%, between
 
 72
-00:06:09,000 --> 00:06:11,709
-the three costliest months it was wider still.
+00:06:08,374 --> 00:06:16,552
+22% and 32% of them paid at least 1% of their value, while almost no large ones did.
 
 73
-00:06:12,029 --> 00:06:18,414
-In April 2021 the gap between the two shares reached 97.4 percentage
+00:06:16,872 --> 00:06:19,816
+The gap was there from the start of the series; in
 
 74
-00:06:18,414 --> 00:06:24,423
-points, already 96.2 in the three months before: at least 97% of
+00:06:19,816 --> 00:06:22,525
+the three costliest months it was wider still.
 
 75
-00:06:24,423 --> 00:06:29,117
-small transactions crossed the 1% line that month.
+00:06:22,845 --> 00:06:29,230
+In April 2021 the gap between the two shares reached 97.4 percentage
 
 76
-00:06:30,267 --> 00:06:32,102
-The strongest counterargument
+00:06:29,230 --> 00:06:35,239
+points, already 96.2 in the three months before: at least 97% of
 
 77
-00:06:32,902 --> 00:06:37,652
-What it suggests: moving small amounts directly on Bitcoin's main
+00:06:35,239 --> 00:06:39,933
+small transactions crossed the 1% line that month.
 
 78
-00:06:37,652 --> 00:06:42,182
-chain is relatively expensive, measured as fees against value.
+00:06:41,083 --> 00:06:42,918
+The strongest counterargument
 
 79
-00:06:42,502 --> 00:06:47,489
-What else could explain it: the small class is a mix: gambling bets
+00:06:43,718 --> 00:06:48,468
+What it suggests: moving small amounts directly on Bitcoin's main
 
 80
-00:06:47,489 --> 00:06:52,402
-in the early years, inscriptions since 2023, sweeps of tiny coins,
+00:06:48,468 --> 00:06:52,998
+chain is relatively expensive, measured as fees against value.
 
 81
-00:06:52,402 --> 00:06:56,497
-and wallet habits in how coins are chosen and fees bid.
+00:06:53,318 --> 00:06:58,305
+What else could explain it: the small class is a mix: gambling bets
 
 82
-00:06:56,817 --> 00:07:02,237
-Many small amounts never appear as their own transaction: they arrive inside an
+00:06:58,305 --> 00:07:03,218
+in the early years, inscriptions since 2023, sweeps of tiny coins,
 
 83
-00:07:02,237 --> 00:07:07,931
-exchange's bulk withdrawal, or move on second layers such as the Lightning Network.
+00:07:03,218 --> 00:07:07,313
+and wallet habits in how coins are chosen and fees bid.
 
 84
-00:07:08,251 --> 00:07:12,554
-What tells them apart: the ordering holds in every year, including
+00:07:07,633 --> 00:07:13,053
+Many small amounts never appear as their own transaction: they arrive inside an
 
 85
-00:07:12,554 --> 00:07:16,923
-those before inscriptions, so it doesn't depend on them; we haven't
+00:07:13,053 --> 00:07:18,747
+exchange's bulk withdrawal, or move on second layers such as the Lightning Network.
 
 86
-00:07:16,923 --> 00:07:19,857
-measured how much each kind of activity adds.
+00:07:19,067 --> 00:07:23,370
+What tells them apart: the ordering holds in every year, including
 
 87
-00:07:20,177 --> 00:07:24,937
-Unresolved: the note describes what transactions of a given recorded
+00:07:23,370 --> 00:07:27,739
+those before inscriptions, so it doesn't depend on them; we haven't
 
 88
-00:07:24,937 --> 00:07:29,137
-size paid on the chain, not what any person paid in the end.
+00:07:27,739 --> 00:07:30,673
+measured how much each kind of activity adds.
 
 89
-00:07:30,287 --> 00:07:31,332
-What it means
+00:07:30,993 --> 00:07:35,753
+Unresolved: the note describes what transactions of a given recorded
 
 90
-00:07:32,132 --> 00:07:35,512
-Charges that don't scale with the amount fall hardest
+00:07:35,753 --> 00:07:39,953
+size paid on the chain, not what any person paid in the end.
 
 91
-00:07:35,512 --> 00:07:37,999
-on small amounts in any payment system.
+00:07:41,103 --> 00:07:42,148
+What it means
 
 92
-00:07:38,319 --> 00:07:45,327
-One familiar example: the US cap on the interchange fee that large banks may charge
+00:07:42,948 --> 00:07:46,328
+Charges that don't scale with the amount fall hardest
 
 93
-00:07:45,327 --> 00:07:52,166
-merchants on a debit card purchase is 21 cents plus 0.05% of the purchase, plus a
+00:07:46,328 --> 00:07:48,815
+on small amounts in any payment system.
 
 94
-00:07:52,166 --> 00:07:58,329
-one-cent fraud adjustment for banks that qualify (Federal Reserve, 2011).
+00:07:49,135 --> 00:07:56,143
+One familiar example: the US cap on the interchange fee that large banks may charge
 
 95
-00:07:58,649 --> 00:08:05,647
-That part alone is about 2% of a $10 purchase and almost nothing on a $1,000 one.
+00:07:56,143 --> 00:08:02,982
+merchants on a debit card purchase is 21 cents plus 0.05% of the purchase, plus a
 
 96
-00:08:05,967 --> 00:08:10,212
-It is a charge on merchants, not a like-for-like comparison.
+00:08:02,982 --> 00:08:09,145
+one-cent fraud adjustment for banks that qualify (Federal Reserve, 2011).
 
 97
-00:08:10,532 --> 00:08:15,882
-What Bitcoin adds is visibility: every fee and every amount is public, so
+00:08:09,465 --> 00:08:16,441
+That part alone is about 2% of a $10 purchase and almost nothing on a $1,000 one.
 
 98
-00:08:15,882 --> 00:08:21,231
-the fee paid relative to recorded value can be measured on every eligible
+00:08:16,761 --> 00:08:21,007
+It is a charge on merchants, not a like-for-like comparison.
 
 99
-00:08:21,231 --> 00:08:26,361
-on-chain transaction for 14 years rather than estimated from averages.
+00:08:21,327 --> 00:08:26,676
+What Bitcoin adds is visibility: every fee and every amount is public, so
 
 100
-00:08:26,681 --> 00:08:29,777
-And because Bitcoin's fee is set by bidding for
+00:08:26,676 --> 00:08:32,026
+the fee paid relative to recorded value can be measured on every eligible
 
 101
-00:08:29,777 --> 00:08:32,676
-scarce space, its level changes with demand.
+00:08:32,026 --> 00:08:37,156
+on-chain transaction for 14 years rather than estimated from averages.
 
 102
-00:08:33,326 --> 00:08:38,177
-For Bitcoin itself, this puts numbers on a long-running argument: the
+00:08:37,476 --> 00:08:40,572
+And because Bitcoin's fee is set by bidding for
 
 103
-00:08:38,177 --> 00:08:42,606
-main chain is a relatively costly place for small transactions.
+00:08:40,572 --> 00:08:43,471
+scarce space, its level changes with demand.
 
 104
-00:08:42,926 --> 00:08:48,321
-Batching and second layers are often presented as ways around that cost; this note
+00:08:44,121 --> 00:08:48,972
+For Bitcoin itself, this puts numbers on a long-running argument: the
 
 105
-00:08:48,321 --> 00:08:53,123
-doesn't measure what they cost or whether fees caused anyone to use them.
+00:08:48,972 --> 00:08:53,401
+main chain is a relatively costly place for small transactions.
 
 106
-00:08:53,443 --> 00:08:58,279
-Whether the pattern is a sensible design trade-off or a barrier depends on
+00:08:53,721 --> 00:08:59,115
+Batching and second layers are often presented as ways around that cost; this note
 
 107
-00:08:58,279 --> 00:09:02,787
-what you think the base layer is for, and the data can't settle that.
+00:08:59,115 --> 00:09:03,918
+doesn't measure what they cost or whether fees caused anyone to use them.
 
 108
-00:09:03,937 --> 00:09:05,303
-What we can't tell
+00:09:04,238 --> 00:09:09,073
+Whether the pattern is a sensible design trade-off or a barrier depends on
 
 109
-00:09:06,103 --> 00:09:10,419
-The most important limit is the one above: these are transactions
+00:09:09,073 --> 00:09:13,582
+what you think the base layer is for, and the data can't settle that.
 
 110
-00:09:10,419 --> 00:09:13,740
-grouped by recorded value, not payments or people.
+00:09:14,732 --> 00:09:16,097
+What we can't tell
 
 111
-00:09:14,060 --> 00:09:19,408
-A batch that pays 200 withdrawals of $50 is one transaction, classed
+00:09:16,897 --> 00:09:21,214
+The most important limit is the one above: these are transactions
 
 112
-00:09:19,408 --> 00:09:24,599
-by its total, and how the exchange passes the fee on is invisible.
+00:09:21,214 --> 00:09:24,535
+grouped by recorded value, not payments or people.
 
 113
-00:09:24,919 --> 00:09:30,050
-Change returned to the sender is counted in value; that can lower a transaction's
+00:09:24,855 --> 00:09:30,203
+A batch that pays 200 withdrawals of $50 is one transaction, classed
 
 114
-00:09:30,050 --> 00:09:35,244
-fee share and move it into a larger class, and we haven't measured the net effect.
+00:09:30,203 --> 00:09:35,393
+by its total, and how the exchange passes the fee on is invisible.
 
 115
-00:09:35,564 --> 00:09:38,498
-The note sees only what settled on the chain,
+00:09:35,713 --> 00:09:40,844
+Change returned to the sender is counted in value; that can lower a transaction's
 
 116
-00:09:38,498 --> 00:09:41,367
-not payments routed elsewhere or never made.
+00:09:40,844 --> 00:09:46,039
+fee share and move it into a larger class, and we haven't measured the net effect.
 
 117
-00:09:41,687 --> 00:09:46,423
-We published three size classes, so the curve within each class isn't shown.
+00:09:46,359 --> 00:09:49,293
+The note sees only what settled on the chain,
 
 118
-00:09:47,573 --> 00:09:50,986
-What changed in our understanding, and what comes next
+00:09:49,293 --> 00:09:52,161
+not payments routed elsewhere or never made.
 
 119
-00:09:51,786 --> 00:09:56,287
-Before this note, "fees weigh on small transactions" was an argument.
+00:09:52,481 --> 00:09:57,217
+We published three size classes, so the curve within each class isn't shown.
 
 120
-00:09:56,607 --> 00:10:01,814
-Now it has a size and a history: a burden that was there in every year, that was
+00:09:58,367 --> 00:10:01,781
+What changed in our understanding, and what comes next
 
 121
-00:10:01,814 --> 00:10:06,957
-wider in each of the three costliest months than in the months before, and that
+00:10:02,581 --> 00:10:07,082
+Before this note, "fees weigh on small transactions" was an argument.
 
 122
-00:10:06,957 --> 00:10:11,903
-falls by a factor of hundreds to thousands from small to large transactions.
+00:10:07,402 --> 00:10:12,609
+Now it has a size and a history: a burden that was there in every year, that was
 
 123
-00:10:12,553 --> 00:10:17,615
-What this study adds: As far as we found, no earlier work tabulates the fee
+00:10:12,609 --> 00:10:17,751
+wider in each of the three costliest months than in the months before, and that
 
 124
-00:10:17,615 --> 00:10:23,014
-share of recorded value by transaction size for every year of Bitcoin's history,
+00:10:17,751 --> 00:10:22,698
+falls by a factor of hundreds to thousands from small to large transactions.
 
 125
-00:10:23,014 --> 00:10:27,401
-with the costliest fee months compared against the months before.
+00:10:23,348 --> 00:10:28,410
+What this study adds: As far as we found, no earlier work tabulates the fee
 
 126
-00:10:28,051 --> 00:10:31,465
-Next questions (these feed our list of future studies):
+00:10:28,410 --> 00:10:33,809
+share of recorded value by transaction size for every year of Bitcoin's history,
 
 127
-00:10:32,115 --> 00:10:36,808
-How much of the smallest coins becomes uneconomic to spend at high fees?
+00:10:33,809 --> 00:10:38,196
+with the costliest fee months compared against the months before.
 
 128
-00:10:37,458 --> 00:10:42,215
-Who would be priced out if signatures grow after a quantum-resistance upgrade?
+00:10:38,846 --> 00:10:42,259
+Next questions (these feed our list of future studies):
 
 129
-00:10:42,865 --> 00:10:45,959
-Do high fees push small payments off the chain?
+00:10:42,909 --> 00:10:47,603
+How much of the smallest coins becomes uneconomic to spend at high fees?
 
 130
-00:10:47,109 --> 00:10:48,581
-What this means for you
+00:10:48,253 --> 00:10:53,010
+Who would be priced out if signatures grow after a quantum-resistance upgrade?
 
 131
-00:10:49,381 --> 00:10:55,343
-If you send small amounts on Bitcoin's main chain, fees can take a noticeable share,
+00:10:53,660 --> 00:10:56,753
+Do high fees push small payments off the chain?
 
 132
-00:10:55,343 --> 00:11:00,453
-and in the costliest months most small transactions gave up at least 1%.
+00:10:57,903 --> 00:10:59,375
+What this means for you
 
 133
-00:11:00,773 --> 00:11:04,911
-Fees are set by bidding for space, so they change with demand.
+00:11:00,175 --> 00:11:06,126
+If you send small amounts on Bitcoin's main chain, fees can take a noticeable share,
 
 134
-00:11:05,231 --> 00:11:09,455
-For large transfers the same fee is a tiny share of the amount.
+00:11:06,126 --> 00:11:11,226
+and in the costliest months most small transactions gave up at least 1%.
 
 135
-00:11:09,775 --> 00:11:13,487
-None of this is a judgement on bitcoin as an investment.
+00:11:11,546 --> 00:11:15,685
+Fees are set by bidding for space, so they change with demand.
 
 136
-00:11:14,637 --> 00:11:15,597
-Questions
+00:11:16,005 --> 00:11:20,229
+For large transfers the same fee is a tiny share of the amount.
 
 137
-00:11:16,897 --> 00:11:19,308
-Why are Bitcoin fees not a percentage?
+00:11:20,549 --> 00:11:24,261
+None of this is a judgement on bitcoin as an investment.
 
 138
-00:11:20,108 --> 00:11:23,394
-Block space is limited, and miners generally favour
+00:11:25,411 --> 00:11:26,371
+Questions
 
 139
-00:11:23,394 --> 00:11:26,423
-transactions that offer more per unit of space.
+00:11:27,671 --> 00:11:30,081
+Why are Bitcoin fees not a percentage?
 
 140
-00:11:26,743 --> 00:11:30,931
-A transaction's size depends on its inputs and outputs, not
+00:11:30,881 --> 00:11:34,168
+Block space is limited, and miners generally favour
 
 141
-00:11:30,931 --> 00:11:34,764
-on the amount, so the fee is quoted per unit of space.
+00:11:34,168 --> 00:11:37,196
+transactions that offer more per unit of space.
 
 142
-00:11:35,914 --> 00:11:38,175
-Is 1% a meaningful line?
+00:11:37,516 --> 00:11:41,704
+A transaction's size depends on its inputs and outputs, not
 
 143
-00:11:38,975 --> 00:11:41,919
-We set it in advance as a simple round line.
+00:11:41,704 --> 00:11:45,537
+on the amount, so the fee is quoted per unit of space.
 
 144
-00:11:42,239 --> 00:11:46,356
-It is a yardstick, not a judgement about what is too expensive,
+00:11:46,687 --> 00:11:48,927
+Is 1% a meaningful line?
 
 145
-00:11:46,356 --> 00:11:49,493
-and not a comparison with other payment systems.
+00:11:49,727 --> 00:11:52,671
+We set it in advance as a simple round line.
 
 146
-00:11:50,643 --> 00:11:53,331
-Did SegWit or Taproot make fees fairer?
+00:11:52,991 --> 00:11:57,108
+It is a yardstick, not a judgement about what is too expensive,
 
 147
-00:11:54,131 --> 00:11:55,304
-We can't say.
+00:11:57,108 --> 00:12:00,245
+and not a comparison with other payment systems.
 
 148
-00:11:55,624 --> 00:12:01,643
-The gap was a little wider in the year after SegWit than before, and much narrower
+00:12:01,395 --> 00:12:04,083
+Did SegWit or Taproot make fees fairer?
 
 149
-00:12:01,643 --> 00:12:07,075
-in the year after Taproot, but fee demand changed at the same time in both
+00:12:04,883 --> 00:12:06,056
+We can't say.
 
 150
-00:12:07,075 --> 00:12:11,773
-cases; the year before Taproot includes the April 2021 fee peak.
+00:12:06,376 --> 00:12:12,395
+The gap was a little wider in the year after SegWit than before, and much narrower
 
 151
-00:12:12,093 --> 00:12:15,677
-The comparisons are in layer 2 as descriptions only.
+00:12:12,395 --> 00:12:17,827
+in the year after Taproot, but fee demand changed at the same time in both
 
 152
-00:12:16,827 --> 00:12:18,683
-Do you identify anyone?
+00:12:17,827 --> 00:12:22,525
+cases; the year before Taproot includes the April 2021 fee peak.
 
 153
-00:12:19,483 --> 00:12:23,271
-No. The scan reads every transaction on our own node,
+00:12:22,845 --> 00:12:26,429
+The comparisons are in layer 2 as descriptions only.
 
 154
-00:12:23,271 --> 00:12:26,843
-but only daily totals by size class are published.
+00:12:27,579 --> 00:12:29,435
+Do you identify anyone?
 
 155
-00:12:27,163 --> 00:12:30,598
-No address, transaction or person is identified.
+00:12:30,235 --> 00:12:34,023
+No. The scan reads every transaction on our own node,
 
 156
-00:12:31,748 --> 00:12:33,455
-Will these numbers change?
+00:12:34,023 --> 00:12:37,595
+but only daily totals by size class are published.
 
 157
-00:12:34,255 --> 00:12:38,535
-No. The published numbers come from one run of code fixed
+00:12:37,915 --> 00:12:41,350
+No address, transaction or person is identified.
 
 158
-00:12:38,535 --> 00:12:41,913
-in advance, with yearly results through 2025.
+00:12:42,500 --> 00:12:44,207
+Will these numbers change?
 
 159
-00:12:42,233 --> 00:12:47,140
-Any revision would be published as a new, dated version, with this one kept.
+00:12:45,007 --> 00:12:49,287
+No. The published numbers come from one run of code fixed
 
 160
-00:12:47,790 --> 00:12:53,516
-That was "Why Bitcoin fees are more on small transactions", a research
+00:12:49,287 --> 00:12:52,665
+in advance, with yearly results through 2025.
 
 161
-00:12:53,516 --> 00:12:58,179
-note published by The Economic Node on December 11, 2026.
+00:12:52,985 --> 00:12:57,892
+Any revision would be published as a new, dated version, with this one kept.
 
 162
-00:12:58,499 --> 00:13:01,955
-You heard an AI-generated voice reading the published
+00:12:58,542 --> 00:13:04,268
+That was "Why Bitcoin fees are more on small transactions", a research
 
 163
-00:13:01,955 --> 00:13:04,302
-text, which a human editor approved.
+00:13:04,268 --> 00:13:08,931
+note published by The Economic Node on December 11, 2026.
 
 164
-00:13:04,622 --> 00:13:10,233
-The full research note, with its data and code, is at theeconomicnode.com.
+00:13:09,251 --> 00:13:12,707
+You heard an AI-generated voice reading the published
 
 165
-00:13:10,553 --> 00:13:12,707
+00:13:12,707 --> 00:13:15,054
+text, which a human editor approved.
+
+166
+00:13:15,374 --> 00:13:20,985
+The full research note, with its data and code, is at theeconomicnode.com.
+
+167
+00:13:21,305 --> 00:13:23,459
 Research, not financial advice.
 
