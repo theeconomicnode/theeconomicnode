@@ -6,8 +6,6 @@ The reader's question: Is Bitcoin actually being used as money? This study looks
 
 The blockchain offers little sign that small amounts are increasingly round in bitcoin. Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.
 
-Human economic behaviour · Every Bitcoin block from 0 to 979,414; outputs on days with a price, August 16, 2010 to December 9, 2026 · Outputs in simple transactions · Data from our own full node · Published: December 10, 2026 · Last reassessed: December 10, 2026
-
 ## The finding in one sentence
 
 When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.
@@ -20,7 +18,7 @@ When people choose how much to send, they tend to pick round numbers in the mone
 
 Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.
 
-Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both pre-registered checks and in one exploratory sensitivity (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.
+Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.
 
 Large outputs (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.
 
@@ -44,9 +42,9 @@ Dollar detection. We value each output at the day's closing price. When bitcoin 
 
 The fixed sat step. The bitcoin test is a fixed step of 10,000 sats. As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can't pass it at all. The test grew mechanically stricter for small outputs.
 
-What would tell them apart: for detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We wrote this check down and timestamped it before opening the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.
+What would tell them apart: for detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.
 
-What the checks found: the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the frozen rule, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.
+What the checks found: the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.
 
 What remains unresolved: how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.
 
@@ -66,11 +64,11 @@ Buying bitcoin or paying a price? A round $50 could be someone buying $50 of bit
 
 An output can count in both units. When the price sits near a round dollar figure, round-bitcoin amounts also look round in dollars (at $100,000, 10,000 sats is $10). We have no evidence on whether the chance correction offsets this.
 
-When did dollars pull ahead? On all days, dollars lead in every year since 2025 (2026 partial), and also led in 2021 and 2022. On calm days dollars were ahead in 2020–22 as well, and 2023–24 were too close to call. The frozen rule therefore dates the lasting lead to 2025. Inscription and token outputs may have affected 2023–24, but this data can't test that.
+When did dollars pull ahead? On all days, dollars lead in every year since 2025 (2026 partial), and also led in 2021 and 2022. On calm days dollars were ahead in 2020–22 as well, and 2023–24 were too close to call. The rule we set in advance therefore dates the lasting lead to 2025. Inscription and token outputs may have affected 2023–24, but this data can't test that.
 
 Token outputs. The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a sensitivity under one assumption, not a bound on the true token effect (layer 2).
 
-Same chain, second reading. The confirmatory scan re-read the same blockchain as the exploratory scan, so it isn't an independent sample. It confirms predictions fixed in advance, using splits the first scan didn't have.
+Same chain, second reading. The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample. It tests predictions fixed in advance, using splits the earlier scan didn't have.
 
 ## What changed in our understanding, and what comes next
 
@@ -78,9 +76,15 @@ Before: BitMEX Research (2020) showed that bitcoin amounts were being written to
 
 Now: we can say that among small on-chain outputs, the net round-dollar share is above the main round-bitcoin share. Over ten years, most of the change in the gap came from bitcoin rounding fading; the final 2024–25 step came from both sides. The fall survives dropping the 2015 spam months or starting the comparison in 2016. Large outputs are round in bitcoin far more often than in dollars, but how much of that comes from the measure itself is open.
 
+What this study adds: As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.
+
 Still unknown: how much the fixed sat step drives the pattern, whether round-dollar amounts are prices or purchases, and what happens off the chain.
 
-Next questions: does a bitcoin rounding test that scales with the amount tell the same story? Do recurring payments stay fixed in dollars or in sats? These feed our list of future studies.
+Next questions (these feed our list of future studies):
+
+Does a bitcoin rounding test that scales with the amount tell the same story?
+
+Do recurring payments stay fixed in dollars or in sats?
 
 ## What this means for you
 
@@ -110,6 +114,6 @@ About 11% of large simple outputs are exact multiples of 10,000 sats, such as 0.
 
 ## Will these numbers change?
 
-No. The published numbers come from one frozen run, with data through December 9, 2026. A weekly check compares them with newer blocks and flags the study for reassessment. Any change would be published as a new, dated version, with the original kept.
+No. The published numbers come from one run of code fixed in advance, with data through December 9, 2026. A weekly check compares them with newer blocks and flags the study for reassessment. Any change would be published as a new, dated version, with the original kept.
 
 That was "Does anyone price in bitcoin?", a study published by The Economic Node on December 10, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.

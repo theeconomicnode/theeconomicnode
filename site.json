@@ -1,6 +1,8 @@
 {
   "name": "The Economic Node",
   "tagline": "Independent research into Bitcoin as an economic system",
+  "promise": "Understanding Bitcoin's economy, one finding at a time.",
+  "_promise_note": "Reader-facing promise line (founder decision, December 10, 2026): bios, podcast, newsletter, video descriptions, feeds and the subscribe box. It sits beside the Charter tagline and never replaces it. Voice rules: distribution/VOICE.md.",
   "domain": "theeconomicnode.com",
   "base_url": "https://theeconomicnode.com",
   "og_image": "/og/default.png",
@@ -28,9 +30,18 @@
     "spotify_url": "https://open.spotify.com/show/6VHo6obzy6rpqBxpF6nIeL",
     "youtube_playlist_url": null
   },
+  "repec": {
+    "archive_code": null,
+    "note": "Three-letter code RePEc assigns on registration (RUNBOOK.md, RePEc). Until set, no RePEc files are built."
+  },
   "where_next": {
-    "_note": "The 'Where to go next' block on every study page, after layer 1 (standard reading structure, founder decision December 10, 2026). build.py replaces <!-- where-next --> with the entries whose href the build produces; an entry with 'until' is shown only while that page doesn't exist yet, so the guide and reading paths replace the stand-ins automatically when they launch.",
+    "_note": "The 'Where to go next' block on every study page, after layer 1 (standard reading structure, founder decision December 10, 2026). build.py replaces <!-- where-next --> with the entries whose href the build produces; an entry with 'until' is shown only while that page doesn't exist yet, so the guide and reading paths replace the stand-ins automatically when they launch. Order (founder, December 10, 2026): \"Explore the research\" first.",
     "entries": [
+      {
+        "lead": "Explore the research.",
+        "text": "Browse other studies and findings in the research register.",
+        "href": "/research/"
+      },
       {
         "lead": "New to Bitcoin economics?",
         "text": "Start with our guide to what Bitcoin's blockchain can, and cannot, tell us.",
@@ -38,7 +49,7 @@
       },
       {
         "lead": "New to how we work?",
-        "text": "Read why we timestamp our tests before looking at the results.",
+        "text": "Why we fix our tests before looking at the results.",
         "href": "/methods/notes/why-we-timestamp-protocols/",
         "until": "/guide/"
       },
@@ -49,15 +60,57 @@
       },
       {
         "lead": "See how the research is done.",
-        "text": "Our methods: tests frozen and timestamped in advance, independent reruns and published reviews.",
+        "text": "Our methods: how each finding is tested, rerun and reviewed.",
         "href": "/methods/",
         "until": "/start/"
-      },
-      {
-        "lead": "Explore the research.",
-        "text": "Browse other studies and findings in the research register.",
-        "href": "/research/"
       }
     ]
+  },
+  "research_relations": {
+    "_note": "Typed links between studies (study.json \"related\"; release check 18). Label as shown on the page.",
+    "builds_on": "Builds on",
+    "tests": "Tests",
+    "contrasts_with": "Contrasts with",
+    "provides_context": "Provides context",
+    "part_of_theme": "Part of the same theme",
+    "replicates": "Replicates",
+    "qualifies": "Qualifies",
+    "contradicts": "Contradicts",
+    "synthesises": "Synthesises"
+  },
+  "research_themes": {
+    "_note": "Allowed values for study.json themes.question: the reader questions the research is organised by. They seed the reading paths at 8 studies. Add a theme here before a study uses it.",
+    "questions": [
+      "How Bitcoin functions as money",
+      "The economics of Bitcoin transactions",
+      "Understanding what the blockchain reveals"
+    ]
+  },
+  "research_relations_inverse": {
+    "_note": "Label shown on the other study's page when only one side declares the relation (built automatically; build.py --check lists such one-way links).",
+    "builds_on": "Built on by",
+    "tests": "Tested by",
+    "contrasts_with": "Contrasts with",
+    "provides_context": "Gives context to",
+    "part_of_theme": "Part of the same theme",
+    "replicates": "Replicated by",
+    "qualifies": "Qualified by",
+    "contradicts": "Contradicted by",
+    "synthesises": "Synthesised in"
+  },
+  "finding_kinds": {
+    "_note": "Evidence type of each main conclusion (study.json findings[].kind). Shown in layer 2 only, never in the article.",
+    "observation": "Observation",
+    "classification": "Classification",
+    "interpretation": "Interpretation",
+    "inference": "Inference"
+  },
+  "finding_statuses": {
+    "_note": "Public status of each finding (study.json findings[].status, or set by a later study that replicates, qualifies or contradicts it). The original report is never rewritten.",
+    "supported": "Supported",
+    "replicated": "Replicated",
+    "qualified": "Qualified",
+    "contradicted": "Contradicted",
+    "unresolved": "Unresolved"
   }
 }

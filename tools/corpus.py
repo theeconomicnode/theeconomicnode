@@ -38,6 +38,7 @@ def study_record(root, site, reg, s):
     url = f'{b}/research/{s["slug"]}/'
     sj = _sj(root, s['slug'])
     by_id = {str(x['id']): f'{b}/research/{x["slug"]}/' for x in _published(reg)}
+    by_id.update({x['slug']: f'{b}/research/{x["slug"]}/' for x in _published(reg)})
     rec = {
         '@type': 'ScholarlyArticle', '@id': url + '#article', 'url': url, 'name': s['title'],
         'genre': {'study': 'Study', 'research-note': 'Research note'}.get(s.get('kind') or 'study', 'Study'),
@@ -51,7 +52,10 @@ def study_record(root, site, reg, s):
         'measure': {'unit': sj.get('unit'), 'population': sj.get('population'), 'period': sj.get('period')},
         'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
         'limitations': sj.get('limitations') or [], 'strongestAlternative': sj.get('counterargument'),
-        'openQuestions': sj.get('next_questions') or [],
+        'openQuestions': ([{'id': q['id'], 'text': q['text'], 'url': f'{url}#q-{q["id"]}'} for q in sj['open_questions']]
+                          if sj.get('open_questions') else sj.get('next_questions') or []),
+        'measures': [f'{b}/methods/measures/#{m}' for m in sj.get('measures') or []] or None,
+        'addresses': sj.get('addresses'),
         'protocol': ({'url': url + 'protocol/protocol.md', 'sha256': (sj.get('protocol') or {}).get('sha256'),
                       'timestamped': (sj.get('protocol') or {}).get('timestamped_utc'), 'proof': url + 'protocol/protocol.md.ots'}
                      if sj.get('protocol') else None),
@@ -63,9 +67,12 @@ def study_record(root, site, reg, s):
                    for c in ([sj['key_chart']] if sj.get('key_chart') else []) + [c for c in sj.get('charts', [])
                    if c.get('file') != (sj.get('key_chart') or {}).get('file')] if c.get('file')],
         'reusePackage': url + 'press.md',
+        'facts': f'{b}/data/{s["slug"]}/facts.json',
         'dataApi': (f'{b}/data/{s["slug"]}/v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1') + '/index.json'
                     if _files(root, s['slug'], 'data', '.csv') else None),
-        'related': [by_id[str(r)] for r in sj.get('related') or [] if str(r) in by_id],
+        'related': [{'url': by_id[str(r['study'])], 'relation': r.get('relation'), 'note': r.get('note')} if isinstance(r, dict) else by_id[str(r)]
+                    for r in sj.get('related') or [] if str(r['study'] if isinstance(r, dict) else r) in by_id],
+        'themes': sj.get('themes'),
         'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
         'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
                     + (f' https://doi.org/{sj.get("doi") or s.get("doi")}' if (sj.get('doi') or s.get('doi')) else ''),
@@ -131,7 +138,7 @@ def json_feed(root, site, reg, notes):
                           '_economicnode': {'type': 'correction'}})
     items.sort(key=lambda x: x['date_published'], reverse=True)
     return {'version': 'https://jsonfeed.org/version/1.1', 'title': site['name'], 'home_page_url': b + '/',
-            'feed_url': b + '/feed.json', 'description': site['tagline'] + '. New studies, datasets, new versions, corrections and methods notes.',
+            'feed_url': b + '/feed.json', 'description': ((site['promise'] + ' ') if site.get('promise') else '') + site['tagline'] + '. New studies, datasets, new versions, corrections and methods notes.',
             'language': 'en', 'authors': [{'name': site['name'], 'url': b + '/'}], 'items': items}
 
 
@@ -141,6 +148,8 @@ def data_api(root, site, reg, dist):
       /data/<slug>/v<major>/index.json         the study's record (catalogue fields) and its files
       /data/<slug>/v<major>/<name>.csv         the CC0 file as published
       /data/<slug>/v<major>/<name>.json        the same rows as JSON: {"columns": [...], "rows": [[...], ...]}
+      /data/<slug>/v<major>/datapackage.json   column types and meanings, licence, version (tools/reuse.py), plus
+                                               README.md with Python, R and DuckDB examples and <name>.parquet
     A new major version of a study gets a new path, so a link to /v1/ never silently starts returning different data;
     earlier versions stay available through the study's Zenodo version DOIs. Returns the top-level index."""
     import csv, shutil
@@ -148,6 +157,7 @@ def data_api(root, site, reg, dist):
     top = {'name': site['name'] + ' data API', 'description': 'Static, versioned JSON and CSV endpoints for the aggregate '
            'data behind each published study. CC0 1.0. No key, no rate limit: plain files.',
            'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'catalogue': b + '/research/catalogue.json',
+           'changes': {'atom': b + '/data/feed.xml', 'json': b + '/data/feed.json'},
            'studies': []}
     for s in _published(reg):
         files = _files(root, s['slug'], 'data', '.csv')
@@ -169,18 +179,27 @@ def data_api(root, site, reg, dist):
                       ensure_ascii=False, separators=(',', ':'))
             eps.append({'name': stem, 'csv': f'{b}/{rel}/{f}', 'json': f'{b}/{rel}/{stem}.json', 'rows': max(len(rows) - 1, 0)})
         rec = study_record(root, site, reg, s)
+        import reuse  # datapackage.json, README.md with examples, Parquet copies (tools/reuse.py)
+        parquet, ex = reuse.data_package(root, site, s, sj, rel, out, files, rec.get('citation'))
+        download = reuse.download_zip(root, site, s, sj, out, rel, rec.get('citation'), files)
+        for ep in eps:
+            if ep['name'] in parquet:
+                ep['parquet'] = parquet[ep['name']]
         doc = {'study': rec['url'], 'title': s['title'], 'version': rec.get('version'), 'apiVersion': major,
+               'download': download, 'datapackage': f'{b}/{rel}/datapackage.json', 'readme': f'{b}/{rel}/README.md', 'examples': ex,
+               'updatePolicy': reuse.UPDATE_POLICY,
                'question': rec.get('question'), 'finding': rec.get('findingSentence') or rec.get('shortAnswer'),
                'doesNotShow': rec.get('doesNotShow'), 'measure': rec.get('measure'), 'citation': rec.get('citation'),
                'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'files': eps}
         json.dump({k: v for k, v in doc.items() if v}, open(os.path.join(out, 'index.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
-        top['studies'].append({'study': rec['url'], 'title': s['title'], 'index': f'{b}/{rel}/index.json', 'apiVersion': major})
+        top['studies'].append({'study': rec['url'], 'title': s['title'], 'index': f'{b}/{rel}/index.json', 'apiVersion': major,
+                               'facts': f'{b}/data/{s["slug"]}/facts.json'})
     os.makedirs(os.path.join(dist, 'data'), exist_ok=True)
     json.dump(top, open(os.path.join(dist, 'data', 'index.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     return top
 
 
-def press(root, site, reg, entry):
+def press(root, site, reg, entry, card=None):
     """The reuse package for one study, served at /research/<slug>/press.md: the finding, the key chart, what it means,
     the one-line "what this does not show", the study and its data, and how to credit it. Every sentence comes from
     study.json, so it says only what the published page says. For journalists, newsletter writers, educators and
@@ -213,6 +232,15 @@ def press(root, site, reg, entry):
         L.append(f'- Code: {rec["code"]}')
     if rec.get('protocol'):
         L.append(f'- Protocol, timestamped before the test: {rec["protocol"]["url"]}')
+    import reuse
+    fc = card
+    if fc:
+        L += ['', '## Embed the finding', '', f'A static card of the key number, with its caveat and credit (version {rec.get("version")}; it never changes):',
+              '', f'- Image: {fc[0]}', f'- HTML snippet: {fc[1]}']
+    md, htm = reuse.badge_markdown(site, entry, rec.get('version'))
+    L += ['', '## Badge for a repository that uses this data', '', 'Markdown:', '', f'    {md}', '', 'HTML:', '', f'    {htm}']
+    if rec.get('dataApi'):
+        L += ['', f'Facts file (the finding, population, period, measure and caveat, word for word): {site["base_url"]}/data/{entry["slug"]}/facts.json']
     L += ['', '## Reuse and credit', '',
           'Text and charts: CC BY 4.0. Data: CC0 1.0. Code: MIT. Quote, republish, teach or adapt freely with credit.',
           '', f'Suggested credit: {rec["citation"]}', '',
@@ -254,9 +282,10 @@ def chart_stem(file):
 
 
 def embeds(root, site, entry, dest):
-    """Writes the embed files for each reusable chart into dest/embed/ and returns (section, inline): section is the
-    page's central "Embed this chart" section (one box per chart, id embed-<stem>); inline maps each chart's figure id
-    to the small "Embed this chart" control placed directly under that chart. Both outside narration and translation."""
+    """Writes the embed files for each reusable chart into dest/embed/ and returns ('', inline): inline maps each chart's
+    figure id to the "Embed this chart" control placed directly under that chart (id embed-<stem>: embed code, image URL,
+    SVG/PNG, data, HTML snippet, credit). There is no central section (founder decision, December 10, 2026). Outside
+    narration and translation."""
     sj = _sj(root, entry['slug'])
     url = f'{site["base_url"]}/research/{entry["slug"]}/'
     blocks, inline = [], {}
@@ -290,25 +319,19 @@ def embeds(root, site, entry, dest):
                    f'<figcaption>{e(c.get("caption", ""))} Source: <a href="{url}">The Economic Node, &quot;{e(entry["title"])}&quot;</a>'
                    f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>')
         open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
-        blocks.append(f'<details class="embed" id="embed-{stem}" data-audio="skip"><summary>Embed this chart: {e(c.get("caption", ""))}</summary><p>Free to reuse under CC BY 4.0; '
-                      f'the credit is drawn into the image. <a href="{img}">SVG</a>'
-                      + (f' · <a href="{png}">PNG</a>' if png else '') + f' · <a href="{dlink}">data</a> · <a href="{url}embed/{stem}-embed.txt">HTML snippet</a>'
-                      f' · <a href="{url}press.md">reuse package</a> (the finding, what it does not show, data and credit)</p>'
-                      f'<pre><code>{e(snippet)}</code></pre></details>')
+        blocks.append(stem)
         if c.get('figure'):
             inline[c['figure']] = (
-                f'<!--tr--><details class="embed-here" data-audio="skip"><summary>Embed this chart</summary><p class="embed-acts">'
+                f'<!--tr--><details class="embed-here" id="embed-{stem}" data-audio="skip"><summary>Embed this chart <span class="muted reuse-note">· Free to reuse with credit</span></summary><p class="embed-acts">'
                 f'<button type="button" class="cbtn" data-copytext="{e(snippet)}">Copy HTML embed code</button> '
                 f'<button type="button" class="cbtn" data-copytext="{e(img)}">Copy image URL</button> '
                 f'<a class="cbtn" href="{img}" download="{stem}.svg">Download SVG</a> '
-                f'<a class="cbtn" href="#embed-{stem}">Data and attribution</a></p>'
-                f'<p class="muted">Free to reuse under CC BY 4.0. The credit and a link to this study are drawn into the image.</p></details><!--/tr-->\n')
-    if not blocks:
-        return '', {}
-    section = ('<!--tr--><section class="embeds" id="embed" aria-label="Embed this chart" data-audio="skip"><h2>Embed this chart</h2>'
-               '<p>Every reusable chart in this study, with its embed code, image files, data and credit.</p>'
-               + ''.join(blocks) + '</section><!--/tr-->\n')
-    return section, inline
+                + (f'<a class="cbtn" href="{png}" download>Download PNG</a> ' if png else '')
+                + f'<a class="cbtn" href="{dlink}">Data</a> <a class="cbtn" href="{url}embed/{stem}-embed.txt">HTML snippet file</a></p>'
+                f'<p class="muted">Free to reuse under CC BY 4.0. The credit and a link to this study are drawn into the image. '
+                f'The <a href="{url}press.md">reuse package</a> has the finding, what it does not show, data and credit.</p></details><!--/tr-->\n')
+    # No central section at the end of the page (founder decision, December 10, 2026): each chart's own control has it all.
+    return '', inline
 
 
 def _fit(text, char_px, w):

@@ -19,6 +19,7 @@ Credentials come only from environment variables, which the GitHub Action fills 
 """
 import asyncio, datetime as dt, hashlib, json, os, re, time
 
+import communities as C
 import postqueue as q
 
 TIMEOUT = 30
@@ -120,10 +121,12 @@ def bluesky(post, parts):
 
     def send(part, prev):
         nonlocal root
-        text = part.get('text', '')
+        text, tag_facets = part.get('text', ''), []
+        if not prev:                  # community feed tag on the first post only (communities.py)
+            text, tag_facets = C.bluesky_tag(post, text)
         rec = {'$type': 'app.bsky.feed.post', 'text': text, 'langs': ['en'],
                'createdAt': dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}
-        if f := facets(text):
+        if f := facets(text) + tag_facets:
             rec['facets'] = f
         images = []
         for img in part.get('images', []):
@@ -341,6 +344,8 @@ def nostr(post, parts):
             tags.append(['imeta', f'url {img["url"]}', f'm {mime}', f'dim {w}x{h}', f'alt {img["alt"]}'])
         if prev:                         # NIP-10 marked threading
             tags += [['e', root, '', 'root'], ['e', prev, '', 'reply'], ['p', pubkey]]
+        else:                            # hashtag topics on the first note (communities.py)
+            tags += C.nostr_topics(post)
         ev = nostr_event(key, pubkey, 1, text, tags)
         relays = nostr_send(ev)
         root = root or ev['id']
@@ -355,6 +360,32 @@ def nostr(post, parts):
         raise Partial([article] + e.sent, e.error)
     except Exception as e:           # the article went out but the thread did not: never resend the article
         raise Partial([article], f'{type(e).__name__}: {e}')
+
+
+def bluesky_profile(profile):
+    """Sets the Bluesky account's description from distribution/profile.toml [bluesky], keeping every other field of
+    the profile record (display name, avatar, banner). Swaps on the record's current version, so a concurrent edit in
+    the app is never overwritten silently."""
+    import requests
+    desc = profile['description']
+    if len(desc) > 256:
+        raise ValueError(f'Bluesky description is {len(desc)} characters; the limit is 256')
+    service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
+    s = requests.Session()
+    sess = _check(s.post(f'{service}/xrpc/com.atproto.server.createSession', timeout=TIMEOUT,
+                         json={'identifier': _env('BLUESKY_HANDLE'), 'password': _env('BLUESKY_APP_PASSWORD')})).json()
+    s.headers['Authorization'] = f'Bearer {sess["accessJwt"]}'
+    did, handle = sess['did'], sess['handle']
+    r = s.get(f'{service}/xrpc/com.atproto.repo.getRecord', timeout=TIMEOUT,
+              params={'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self'})
+    cur = _check(r).json() if r.status_code != 400 else {}
+    rec = dict(cur.get('value') or {'$type': 'app.bsky.actor.profile'})
+    rec['description'] = desc
+    body = {'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self', 'record': rec}
+    if cur.get('cid'):
+        body['swapRecord'] = cur['cid']
+    _check(s.post(f'{service}/xrpc/com.atproto.repo.putRecord', timeout=TIMEOUT, json=body))
+    return f'https://bsky.app/profile/{handle}'
 
 
 def nostr_profile(profile):
@@ -425,12 +456,36 @@ def x(post, parts):
         body = {'text': tag_text(part.get('text', ''), 'x', post.id)}
         if post.data.get('video') and not prev:
             body['media'] = {'media_ids': [x_upload_video(os.path.join(post.dir, post.data['video']['file']), h)]}
+        elif part.get('images'):
+            body['media'] = {'media_ids': [x_upload_image(post.image_path(img), img.get('alt', ''), h)
+                                           for img in part['images'][:4]]}
         if prev:
             body['reply'] = {'in_reply_to_tweet_id': prev}
         tid = _check(requests.post('https://api.x.com/2/tweets', json=body, headers=h, timeout=TIMEOUT)).json()['data']['id']
         return f'https://x.com/i/web/status/{tid}', tid
 
     return _run_thread(parts, send)
+
+
+def x_upload_image(path, alt, h):
+    """One chart or card image on X (founder standard, December 10, 2026: announcements carry their charts on every
+    platform). X v2 media upload (initialize, append, finalize; images need no processing), then the alt text. Needs the
+    media.write scope, which the video upload already uses."""
+    import requests
+    mime = q.image_info(path)[0]
+    size = os.path.getsize(path)
+    mid = _check(requests.post('https://api.x.com/2/media/upload/initialize', headers=h, timeout=TIMEOUT, json={
+        'media_type': mime, 'total_bytes': size, 'media_category': 'tweet_image'})).json()['data']['id']
+    with open(path, 'rb') as f:
+        _check(requests.post(f'https://api.x.com/2/media/upload/{mid}/append', headers=h, timeout=120,
+                             data={'segment_index': 0}, files={'media': f.read()}))
+    _check(requests.post(f'https://api.x.com/2/media/upload/{mid}/finalize', headers=h, timeout=TIMEOUT))
+    if alt:
+        r = requests.post('https://api.x.com/2/media/metadata', headers=h, timeout=TIMEOUT,
+                          json={'id': mid, 'metadata': {'alt_text': {'text': alt[:1000]}}})
+        if not r.ok:
+            print(f'X alt text not set for {os.path.basename(path)}: HTTP {r.status_code} {r.text[:200]}')
+    return mid
 
 
 def x_upload_video(path, h):

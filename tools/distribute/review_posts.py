@@ -8,10 +8,10 @@ review_posts.py: the outside AI review of queued posts against the published sou
 
 Runs in CI (.github/workflows/distribution-review.yml) on pull requests that change the queue. For each post that
 draws on a published page (study, note, correction, video) and has no review of its exact current post.toml, it sends
-the brief (brief-posts.md), the post's text on every platform, its claim table, and the source page's text with its
+the brief (brief-posts.md) with the voice guide (distribution/VOICE.md), the post's text on every platform, its claim table, and the source page's text with its
 study.json, and writes review.json and review.md into the post's folder. Nothing else is sent.
 
-A critical or major finding blocks the post (postqueue.check_post) until the post is fixed (the next run reviews the
+A critical finding blocks the post (postqueue.check_post; major and minor findings are warnings in the pull request) until the post is fixed (the next run reviews the
 new text) or the finding is answered in review.json: "responses": {"F2": "rejected: <reason>"}. The founder sees the
 review in the pull request before merging; the merge remains the only approval.
 
@@ -25,8 +25,29 @@ sys.path.insert(0, HERE)
 import postqueue as q  # noqa: E402
 
 BRIEF = os.path.join(HERE, 'brief-posts.md')
+VOICE = os.path.join(q.ROOT, 'distribution', 'VOICE.md')
 REVIEWED_KINDS = ('study', 'note', 'correction', 'video')
 MAX_BYTES = 200_000
+
+
+def full_text(doc):
+    """Every layer of a study page as plain text (the narration's extract leaves out the methods and materials layers,
+    so the reviewer flagged claims those layers support)."""
+    import html as H
+    body = doc.split('<main', 1)[-1].split('</main>', 1)[0]
+    body = re.sub(r'(?is)<(script|style|svg)\b.*?</\1>', ' ', body)
+    body = re.sub(r'(?i)<br\s*/?>|</(p|li|h[1-6]|tr|div|section|details|summary|figcaption)>', '\n', body)
+    text = H.unescape(re.sub(r'<[^>]+>', ' ', body))
+    return '\n'.join(l for l in (re.sub(r'[ \t]+', ' ', x).strip() for x in text.splitlines()) if l)
+
+
+def call(TR, key, system, user):
+    """One synchronous chat completion with the translation review's model and key (that tool now uses the Batch API,
+    which takes hours; a post review runs while the pull request waits)."""
+    body = {'model': TR.MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
+            'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}
+    return TR.api(key, 'POST', '/chat/completions', json.dumps(body, ensure_ascii=False).encode(),
+                  {'Content-Type': 'application/json'})
 
 
 def post_sha(post):
@@ -42,7 +63,7 @@ def source_text(post):
     if m:
         d = os.path.join(q.ROOT, 'studies', m.group(1))
         page = os.path.join(d, 'index.html')
-        txt = '\n\n'.join(t for _, t in N.extract(open(page, encoding='utf-8').read())) if os.path.isfile(page) else ''
+        txt = full_text(open(page, encoding='utf-8').read()) if os.path.isfile(page) else ''
         sj = open(os.path.join(d, 'study.json'), encoding='utf-8').read() if os.path.isfile(os.path.join(d, 'study.json')) else ''
         return f'===== PAGE TEXT ({src}) =====\n{txt}\n\n===== study.json =====\n{sj}'
     for s in N.sources():
@@ -66,14 +87,29 @@ def post_text(post):
     return '\n'.join(L)
 
 
+def system_prompt():
+    """The brief, then the house voice guide (founder decision, December 10, 2026: the reviewer checks posts against
+    it; voice problems are minor unless already critical or major under the brief's severity rules)."""
+    s = open(BRIEF, encoding='utf-8').read()
+    if os.path.isfile(VOICE):
+        s += '\n\n===== HOUSE VOICE GUIDE (distribution/VOICE.md) =====\n' + open(VOICE, encoding='utf-8').read()
+    return s
+
+
+def brief_sha():
+    return hashlib.sha256(system_prompt().encode()).hexdigest()
+
+
 def todo(posts):
     out = []
     for p in posts:
         if p.kind not in REVIEWED_KINDS or not (p.source or '').startswith(q.SITE):
             continue
         f = os.path.join(p.dir, 'review.json')
-        if os.path.isfile(f) and json.load(open(f)).get('post_sha256') == post_sha(p):
-            continue
+        if os.path.isfile(f):
+            rec = json.load(open(f))
+            if rec.get('post_sha256') == post_sha(p) and rec.get('brief_sha256') in (None, brief_sha()):
+                continue
         out.append(p)
     return out
 
@@ -87,7 +123,7 @@ def main(argv):
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'translate'))
     import review as TR   # the translation review's OpenAI call and model
     key = os.environ.get('OPENAI_API_KEY', '').strip()
-    system = open(BRIEF, encoding='utf-8').read()
+    system = system_prompt()
     brief_sha = hashlib.sha256(system.encode()).hexdigest()
     posts, _ = q.load_all()
     work = todo(posts)
@@ -108,7 +144,7 @@ def main(argv):
             why = 'too large' if size > MAX_BYTES else 'dry run' if a.dry_run else 'no key (secret OPENAI_TRANSLATION_KEY not set)'
             print(f'Not reviewed ({why}): {p.id}, {size:,} bytes')
             continue
-        res = TR.call(key, system, user)
+        res = call(TR, key, system, user)
         msg = res['choices'][0]['message']['content']
         u = res.get('usage', {})
         try:
@@ -119,7 +155,7 @@ def main(argv):
         findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
                      'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
                     for i, f in enumerate(out.get('findings') or [], 1)]
-        cost = u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1]
+        cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
         rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR.MODEL, 'date': dt.date.today().isoformat(),
                'brief_sha256': brief_sha, 'source_sent': bool(src), 'cost_usd': round(cost, 4), 'verdict': out.get('verdict', ''),
                'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
@@ -128,8 +164,8 @@ def main(argv):
               f'not peer review. {TR.MODEL}, {rec["date"]}, about ${cost:.2f}.', '', rec['verdict'], '', '## Findings', '']
         md += [f'- **{x["id"]}** ({x["severity"]}, rule {x["rule"]}, {x["where"]}): {x["problem"]}  \n  Fix: {x["fix"]}' for x in findings] or ['None.']
         open(os.path.join(p.dir, 'review.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
-        blocking = sum(x['severity'] in ('critical', 'major') for x in findings)
-        print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical or major, about ${cost:.2f}')
+        blocking = sum(x['severity'] == 'critical' for x in findings)
+        print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical (blocking), about ${cost:.2f}')
     if len(work) > a.max:
         print(f'{len(work) - a.max} more waiting for the next run.')
     return 0

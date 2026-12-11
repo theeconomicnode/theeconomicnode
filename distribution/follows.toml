@@ -1,0 +1,70 @@
+# Automated following (founder decision, December 10, 2026). Rules: distribution/PLAYBOOK.md section 12d.
+# Read by tools/distribute/follows.py. Topics and keywords only: no person, account or list is ever named here.
+# The log of who was followed and why, and the veto list, live in the private research repository (follows/).
+
+# The switch. false stops every follow on every platform from the next run. The repository variable
+# FOLLOWS_ENABLED=false does the same without a pull request. DISTRIBUTION_ENABLED must also be true.
+enabled = true
+
+daily_cap = 20          # per platform per UTC day; the tool never goes above 20, whatever this says
+per_run_max = 3         # follows per platform in one hourly run
+# Hours (UTC) the workflow runs, about 6 AM to 10 PM New York. Must match the cron line in distribution-follows.yml.
+run_hours_utc = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2]
+spread_minutes = 50     # follows in one run go out at random moments within this many minutes
+max_post_age_days = 14  # the post that justifies a follow must be this recent
+min_followers = 50      # Bluesky only (Nostr has no follower counts)
+queries_per_run = 4     # topic searches per platform per run, picked at random from the active topics
+seeds_per_run = 2       # second-degree discovery: accounts whose follows and followers are searched each run
+# Follow-farm screen: an account following more than this many, at more than `farm_ratio` times its followers, is skipped.
+farm_following = 2000
+farm_ratio = 10
+
+# The daily X list for the founder to follow by hand (tools/distribute/audience.py). Free only: X is never called.
+[x_queue]
+size = 20               # at most 20 a day
+min_score = 3           # weaker candidates are left out rather than used to fill the list
+
+[keywords]
+# A "topic" candidate's profile must contain one of these (it says what they do: research, economics, data, journalism).
+# A candidate who cited or discussed our own work needs none of them.
+# Tightened Dec 11, 2026 after the first day's log: generic words (data, developer, engineer, writer, author, fintech,
+# payments) let in product accounts and traders, so they now need a qualifier.
+professional = [
+  "economist", "economics", "econ ", "researcher", "research", "professor", "prof.", "phd", "ph.d", "lecturer",
+  "scholar", "academic", "scientist", "data scientist", "data journalist", "data analyst", "analyst", "statistic",
+  "journalist", "reporter", "correspondent", "editor", "columnist", "historian", "fellow", "policy", "monetary",
+  "central bank", "payments research", "quant",
+]
+# Any of these in the name or profile rules an account out.
+spam = [
+  "giveaway", "airdrop", "100x", "1000x", "pump", "signals", "dm for", "dm me", "follow back", "followback", "f4f",
+  "#ifb", "casino", "betting", "onlyfans", "nsfw", "forex", "presale", "memecoin", "meme coin", "shill",
+  "paid promo", "promotion", "collab", "nft drop", "bot account", "automated account", "free crypto", "copy trade",
+  "copytrade", "investment opportunity", "guaranteed", "recovery expert", "hacked account",
+  "claim your", "your allocation", "verify your", "realtor", "real estate", "condo", "trading strateg", "trade setup",
+  "price prediction", "price target", "not financial advice", "qr code", "breaking news", "news bot",
+  "morning brief", "$sol", "altcoin", "100% human", "totally human",
+]
+# The justifying post must also have an economic angle, not only a price move (checked with topic_terms; the spam
+# list is checked against the post too). A post that cited or discussed our own work needs neither.
+economic_terms = [
+  "economic", "economy", "monetary", "money", "inflation", "unit of account", "medium of exchange", "store of value",
+  "payment", "paying", "priced in", "prices in", "merchant", "fees", "fee market", "adoption", "savings", "wages",
+  "remittance", "central bank", "fed ", "interest rate", "research", "study", "paper", "evidence", "data shows",
+  "survey", "history", "historian", "gold standard", "currency", "dollar", "velocity", "spending", "spend",
+]
+# A "topic" post must mention one of these, so a loose search match is not enough.
+topic_terms = ["bitcoin", "btc", "lightning network", "sats", "satoshi", "on-chain", "onchain", "mempool"]
+
+# Searches. study = "*" is the project's whole scope; a study's own searches are used only once it is published.
+[[topics]]
+study = "*"
+queries = [
+  "bitcoin economics", "bitcoin monetary economics", "bitcoin economist", "bitcoin research paper",
+  "bitcoin on-chain data", "bitcoin adoption data", "bitcoin fees", "bitcoin transaction fees",
+  "bitcoin medium of exchange", "bitcoin store of value evidence",
+]
+
+[[topics]]
+study = "does-anyone-price-in-bitcoin"
+queries = ["priced in bitcoin", "bitcoin unit of account", "prices in sats", "paying in bitcoin", "bitcoin merchants"]

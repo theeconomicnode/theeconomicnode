@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SITE = 'https://theeconomicnode.com'
 NAME = 'The Economic Node'
+PROMISE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8')).get('promise', '')
 
 
 def published(root=ROOT):
@@ -75,6 +76,12 @@ def card(root, entry):
           + (f' https://doi.org/{doi}' if doi else ''), '',
           'Aggregates only: the data identifies no person, company or address. This copy is mirrored automatically when '
           'the study is published or revised; if it differs from the study page, the study page is right.', '']
+    # Conversion path (founder decision, December 10, 2026): a dataset visitor can always reach the study, the research
+    # around it and the way to hear about the next finding.
+    L += [f'## More from {NAME}', '', f'{PROMISE}', '',
+          f'- The study, with its methods and limitations: {url}',
+          f'- Related studies and findings: {SITE}/research/',
+          f'- New findings by email or RSS: {SITE}/subscribe/', '']
     return '\n'.join(L)
 
 
@@ -129,12 +136,22 @@ def upload_kaggle(out, slug, env, first):
     return f'https://www.kaggle.com/datasets/{env["KAGGLE_USERNAME"]}/{mirror_slug(slug)}'
 
 
-PLATFORMS = {'huggingface': (('HF_TOKEN', 'HF_NAMESPACE'), upload_hf), 'kaggle': (('KAGGLE_API_TOKEN', 'KAGGLE_USERNAME'), None)}
+def push_kaggle_notebook(out, slug, env):
+    """The study's "reproduce" notebook as a public Kaggle notebook linked to its dataset (tools/distribute/repro_notebook.py)."""
+    import repro_notebook as notebook
+    entry = next(s for s in notebook.published(ROOT) if s['slug'] == slug)
+    link = notebook.kaggle_folder(ROOT, entry, out, env['KAGGLE_USERNAME'], mirror_slug(slug))
+    subprocess.run(['kaggle', 'kernels', 'push', '-p', out], check=True, env={**os.environ, 'KAGGLE_API_TOKEN': env['KAGGLE_API_TOKEN']})
+    return link
+
+
+PLATFORMS = {'huggingface': (('HF_TOKEN', 'HF_NAMESPACE'), upload_hf), 'kaggle': (('KAGGLE_API_TOKEN', 'KAGGLE_USERNAME'), None),
+             'kaggle-notebook': (('KAGGLE_API_TOKEN', 'KAGGLE_USERNAME'), None)}
 
 
 def run(state, env=os.environ, root=ROOT, dry=False, uploaders=None):
     """Returns [(platform, slug, action)]."""
-    uploaders = uploaders or {'huggingface': upload_hf, 'kaggle': upload_kaggle}
+    uploaders = uploaders or {'huggingface': upload_hf, 'kaggle': upload_kaggle, 'kaggle-notebook': push_kaggle_notebook}
     out = []
     if env.get('DATASETS_ENABLED', '').lower() != 'true' and not dry:
         return [('all', '-', 'DATASETS_ENABLED is not "true": nothing sent')]
@@ -148,9 +165,17 @@ def run(state, env=os.environ, root=ROOT, dry=False, uploaders=None):
             slug = entry['slug']
             if not study_files(root, slug):
                 continue
+            if platform == 'kaggle-notebook':
+                import repro_notebook as notebook
+                if not any(n['slug'] == slug for n in notebook.published(root)):
+                    continue
             with tempfile.TemporaryDirectory() as d:
-                folder(root, entry, d)
-                h = digest(d)
+                if platform == 'kaggle-notebook':
+                    import repro_notebook as notebook
+                    h = hashlib.sha256(notebook.text(notebook.build(root, entry)).encode()).hexdigest()
+                else:
+                    folder(root, entry, d)
+                    h = digest(d)
                 if sent.get(slug, {}).get('sha256') == h:
                     continue
                 if dry:

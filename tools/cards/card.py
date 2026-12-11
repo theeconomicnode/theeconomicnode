@@ -143,6 +143,9 @@ def bar_chart(spec, W, H):
     bar = min(28, band * 0.6)
     vmax = max(vals) or 1
     pw = W - pad_l - 120
+    # Bar labels share one precision, as the source prints them (2.0% next to 3.9%, never 2%).
+    dec = max((len(f'{v}'.split('.')[1].rstrip('0')) if '.' in f'{v}' else 0) for v in vals)
+    label = (lambda v: f'{v:,.{dec}f}{unit}') if 0 < dec <= 2 and max(abs(v) for v in vals) < 1e4 else (lambda v: fmt(v, unit))
     out = []
     for i, (lab, v) in enumerate(zip(labels, vals)):
         cy = band * i + band / 2
@@ -153,7 +156,7 @@ def bar_chart(spec, W, H):
         d = f'M{x0},{y0} H{x0+w-r} Q{x0+w},{y0} {x0+w},{y0+r} V{y0+bar-r} Q{x0+w},{y0+bar} {x0+w-r},{y0+bar} H{x0} Z'
         out.append(f'<text x="{pad_l-16}" y="{cy+7:.1f}" text-anchor="end" font-size="20" fill="{INK}">{html.escape(str(lab))}</text>'
                    f'<path d="{d}" fill="{SERIES[0]}"/>'
-                   f'<text x="{x0+w+12:.1f}" y="{cy+7:.1f}" font-size="20" font-weight="600" fill="{INK}">{fmt(v, unit)}</text>')
+                   f'<text x="{x0+w+12:.1f}" y="{cy+7:.1f}" font-size="20" font-weight="600" fill="{INK}">{label(v)}</text>')
     out.append(f'<line x1="{pad_l}" x2="{pad_l}" y1="0" y2="{H}" stroke="{LINE}" stroke-width="1"/>')
     return ''.join(out)
 
@@ -197,13 +200,13 @@ def chart_card(spec):
 <div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
 {stamp}
 <div style="position:absolute;left:72px;right:72px;top:48px">
-  <div style="font:600 17px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS[spec['kind']])}</div>
+  <div style="font:600 20px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS[spec['kind']])}</div>
   <div style="margin-top:16px;font:600 44px/1.12 {SERIF};color:{INK};letter-spacing:-0.01em;max-height:100px;overflow:hidden;text-wrap:balance">{html.escape(spec['title'])}</div>
   <div style="margin-top:10px;font:400 21px/1.3 {SANS};color:{INK2}">{html.escape(spec.get('subtitle', ''))}</div>
 </div>
 <svg style="position:absolute;left:72px;top:250px;font-family:{SANS}" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}" role="img">{plot}</svg>
 <div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
-  <div style="font:400 16px/1.35 {SANS};color:{INK3}">Source: {html.escape(src_txt)}{('<br>' + html.escape(spec['note'])) if spec.get('note') else ''}</div>
+  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src_txt)}{('<br>' + html.escape(spec['note'])) if spec.get('note') else ''}</div>
   <div style="flex:none">{wordmark(24)}</div>
 </div>'''
     return shell(w, h, body), (w, h), spec['alt']
@@ -225,13 +228,13 @@ def discovery_card(spec):
     body = f'''
 <div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>
 <div style="position:absolute;left:72px;right:72px;top:48px">
-  <div style="font:600 17px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
+  <div style="font:600 20px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
   <div style="margin-top:56px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap">{html.escape(spec['number'])}</div>
   <div style="margin-top:34px;font:500 34px/1.3 {SANS};color:{INK};max-height:132px;overflow:hidden;text-wrap:balance">{html.escape(spec["sentence"])}</div>
-  <div style="margin-top:18px;font:400 21px/1.35 {SANS};color:{INK2};max-height:58px;overflow:hidden">What this does not show: {html.escape(spec['caveat'])}</div>
+  <div style="margin-top:18px;font:400 26px/1.35 {SANS};color:{INK2};max-height:72px;overflow:hidden">What this does not show: {html.escape(spec['caveat'])}</div>
 </div>
 <div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
-  <div style="font:400 16px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
+  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
   <div style="flex:none">{wordmark(24)}</div>
 </div>'''
     alt = (f'Data discovery card from The Economic Node. In large type: {spec["number"]}. {spec["sentence"]} '

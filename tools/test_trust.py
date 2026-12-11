@@ -174,14 +174,19 @@ class Zenodo(unittest.TestCase):
         self.assertIn(('cites', 'https://doi.org/10.1000/xyz'), rel)
         self.assertIn(('cites', 'arXiv:2605.21316'), rel)
         self.assertIn(('isDerivedFrom', 'https://example.org/ohlc'), rel)
-        self.assertIn(('isSupplementTo', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
+        self.assertIn(('isCompiledBy', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
+        self.assertIn(('isSupplementedBy', 'https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/datapackage.json'), rel)
         self.assertEqual(len(m['references']), 3)
         self.assertIn('not peer review', m['notes'])
 
     def test_minimal_study_has_no_empty_identifiers(self):
         sj = {k: v for k, v in STUDY.items() if k not in ('concept_doi', 'doi', 'references', 'sources', 'provenance')}
         m = json.loads(zenodo_meta.zenodo(sj))
-        self.assertEqual([r['relation'] for r in m['related_identifiers']], ['isVariantFormOf'])
+        rels = [r['relation'] for r in m['related_identifiers']]
+        # the page, the code folder (no commit recorded) and the dataset links (this study has data); nothing empty
+        self.assertEqual(rels[:2], ['isVariantFormOf', 'isCompiledBy'])
+        self.assertEqual(set(rels[2:]), {'isSupplementedBy'})
+        self.assertTrue(all(r['identifier'] for r in m['related_identifiers']))
         self.assertNotIn('references', m)
         self.assertNotIn('doi', m)
 
@@ -203,6 +208,104 @@ class Zenodo(unittest.TestCase):
         self.assertIn('doi: "10.5281/zenodo.101"', text)
         self.assertIn('  - name: "The Economic Node"', text)
 
+
+
+class Layer1Wording(unittest.TestCase):
+    """release_check 15: no process or audit wording in layer 1."""
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.layer1_errors
+
+    def test_story_passes_and_collapsed_audit_is_ignored(self):
+        page = ('<main><p class="outcome">Research outcome <b>Confirmed, narrower.</b> Tested against predictions fixed before '
+                'the results were examined.</p><p>Token protocols may matter.</p><details class="layer" id="evidence"><summary>L2'
+                '</summary><p>The protocol was timestamped; an AI red team reviewed it.</p><details><summary>x</summary></details>'
+                '<p>Confirmatory run.</p></details></main>')
+        self.assertEqual(self.f(page), [])
+
+    def test_audit_wording_in_article_fails(self):
+        for text in ('Confirmed under the frozen protocol, then reviewed.', 'An AI red team answered.', 'both pre-registered checks',
+                     'the confirmatory scan re-read'):
+            self.assertTrue(self.f(f'<main><p>{text}</p></main>'), text)
+
+
+class MentionLinks(unittest.TestCase):
+    """release_check 16: named sources are linked wherever mentioned."""
+    META = {'mentions': [{'name': 'B', 'text': ['Vijay Boyapati', 'Boyapati'], 'url': 'https://example.org/b'}],
+            'references': [{'citation': 'B (2018)', 'url': 'https://example.org/b'}]}
+
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.mention_errors
+
+    def test_linked_everywhere_passes(self):
+        page = '<main><p>An essay by <a href="https://example.org/b">Vijay Boyapati</a> argues.</p><li>See <a href="https://example.org/b">Boyapati</a>.</li></main>'
+        self.assertEqual(self.f(self.META, page), [])
+
+    def test_unlinked_mention_fails(self):
+        page = '<main><p>An essay by <a href="https://example.org/b">Vijay Boyapati</a>.</p><p>Boyapati again, unlinked.</p></main>'
+        self.assertTrue(self.f(self.META, page))
+
+    def test_missing_list_or_reference_url_fails(self):
+        self.assertTrue(self.f({}, '<main></main>'))
+        self.assertTrue(self.f({**self.META, 'references': [{'citation': 'X'}]}, '<main></main>'))
+
+
+class OpenLinks(unittest.TestCase):
+    """release_check 17: no links that need a sign-in."""
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = release_check.link_errors
+
+    def test_site_links_pass(self):
+        self.assertEqual(self.f('<a href="/research/s/materials/#reviews">r</a> <a href="https://github.com/o/r/releases/download/x/a.mp3">a</a>'), [])
+
+    def test_private_and_browse_links_fail(self):
+        self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/research/blob/main/x.md">x</a>'))
+        self.assertTrue(self.f('<a href="https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/s/reviews">x</a>'))
+
+class Relations(unittest.TestCase):
+    """release_check 18: themes and typed relations."""
+    SITE = {'research_relations': {'_note': 'x', 'builds_on': 'Builds on', 'provides_context': 'Provides context', 'qualifies': 'Qualifies'},
+            'finding_kinds': {'observation': 'Observation'}, 'finding_statuses': {'supported': 'Supported'},
+            'research_themes': {'questions': ['How Bitcoin functions as money']}}
+    REG = {'studies': [{'id': '1', 'slug': 'a'}, {'id': '8', 'slug': 'b'}]}
+    TH = {'question': 'How Bitcoin functions as money', 'mechanism': ['unit of account'], 'measurement': ['round amounts']}
+    BASE = {'measures': ['fee-burden'], 'open_questions': [{'id': 'next-one', 'text': 'A question?'}], 'what_it_adds': 'A first count.',
+            'findings': [{'id': 'F1', 'kind': 'observation', 'status': 'supported', 'text': 'Something counted.'}]}
+    def setUp(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        self.f = lambda m: release_check.relation_errors(dict(self.BASE, **m), self.SITE, self.REG)
+
+    def test_measures_and_question_ids(self):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        g = lambda m: release_check.relation_errors(dict({'id': '1', 'themes': self.TH, 'related': []}, **m), self.SITE, self.REG)
+        self.assertTrue(g({'open_questions': []}))                                   # no measures
+        self.assertTrue(g({'measures': ['no-such-measure'], 'open_questions': []}))
+        self.assertTrue(g({'measures': ['fee-burden'], 'open_questions': [{'id': 'Bad Id', 'text': 'x'}]}))
+        self.assertEqual(g(dict(self.BASE, open_questions=[])), [])
+
+    def test_findings_and_changelog(self):
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'findings': [{'id': 'f-1', 'kind': 'observation', 'status': 'supported', 'text': 'x'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'findings': [{'id': 'F1', 'kind': 'guess', 'status': 'supported', 'text': 'x'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'changelog': [{'date': '2026-12-10', 'type': 'correction', 'text': 'x'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': 'b', 'relation': 'builds_on', 'note': 'Reuses the same size classes on fees.', 'findings': ['F1']}]}))
+
+    def test_explicit_none_and_typed_pass(self):
+        self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': []}), [])
+        self.assertTrue(all(e.startswith('WARN') for e in self.f({'id': '1', 'themes': self.TH, 'related': [{'study': '99', 'relation': 'builds_on', 'note': 'Not published yet but planned.'}]})))
+        self.assertEqual(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': 'b', 'relation': 'builds_on', 'note': 'Reuses the same size classes on fees.'}]}), [])
+
+    def test_missing_bare_or_bad_fail(self):
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': ['8']}))
+        self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': '8', 'relation': 'similar', 'note': 'Reuses the same size classes on fees.'}]}))
+        self.assertTrue(self.f({'id': '1', 'themes': dict(self.TH, question='Other'), 'related': []}))
 
 if __name__ == '__main__':
     unittest.main()
@@ -234,7 +337,7 @@ class PriorWorkGate(unittest.TestCase):
 
 class ReadingStructure(unittest.TestCase):
     """release_check 14: technical summary and layers 2-3 collapsed, where-next after layer 1."""
-    GOOD = ('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary><p>x</p></details>'
+    GOOD = ('<h2>The finding in one sentence</h2><p>f</p><details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary><p>x</p></details>'
             '<p>article</p><!-- where-next --><details class="layer" id="evidence"><summary class="layer-h">L2</summary></details>'
             '<details class="layer" id="materials"><summary class="layer-h">L3</summary></details>')
 
@@ -253,6 +356,11 @@ class ReadingStructure(unittest.TestCase):
         self.assertTrue(self.f(self.GOOD.replace('<!-- where-next -->', '')))
         moved = self.GOOD.replace('<!-- where-next -->', '') + '<!-- where-next -->'
         self.assertTrue(self.f(moved))
+
+    def test_outcome_line_or_layers_menu_before_finding_fails(self):
+        self.assertTrue(self.f('<main><p class="outcome">Research outcome</p>' + self.GOOD + '</main>'))
+        self.assertTrue(self.f('<nav class="layers"></nav>' + self.GOOD))
+        self.assertEqual(self.f(self.GOOD.replace('<!-- where-next -->', '<!-- where-next --><nav class="layers"></nav>')), [])
 
     def test_visible_technical_summary_fails(self):
         self.assertTrue(self.f(self.GOOD.replace('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary>', '<h3>Technical summary</h3>')))

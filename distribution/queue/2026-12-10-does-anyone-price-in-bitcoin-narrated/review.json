@@ -1,0 +1,61 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-narrated",
+ "post_sha256": "3289c4d18ee05d8d867f4fef21e9c3962b2be9ea632608d5b8861bd6f8e78f11",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
+ "source_sent": true,
+ "cost_usd": 0.0509,
+ "verdict": "No critical issues in the supplied copy. The lead matches the study’s approved short answer, keeps both sat thresholds in view, and does not turn a result about outputs into a claim about prices; the narration and chart cards still need a production check.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, opening finding and claim table",
+   "problem": "“2026 so far” matches the approved short answer, but in a video scheduled for December 12 it leaves the data cutoff unclear. The comparison uses data through December 9.",
+   "fix": "Replace “in 2025 and 2026 so far” with “in 2025 and 2026 (to December 9).”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, fixed-step caveat",
+   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison at two thresholds without saying which threshold has the exclusion described on the page. Outputs below 10,000 sats cannot pass that test; the 1,000-sat measure has no such exclusion.",
+   "fix": "Use “The bitcoin test is a fixed step of 10,000 sats. … The test grew mechanically stricter for small outputs.” Keep “The fixed-step effect remains untested.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video, chart cards described in the alt text",
+   "problem": "The alt text says the video shows “the study’s charts,” but the supplied copy does not show whether the cards retain the source, units, date range and meaningful caption. The December 9 cutoff and the distinction between the net dollar estimate and the sat-multiple shares matter to reading the charts.",
+   "fix": "Check each card against its published share heading, “How to read this” caption and “Source” line. Keep “2014–2026 (2026 to December 9)” on the trend chart and “Calendar year 2025” on the size chart."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description, narration disclosure",
+   "problem": "“The study’s text” and “Tables and code are left out” can make the narration sound like it covers all three layers apart from those omissions. The chapter list names article sections but does not establish the full coverage. The page’s founder approval is for the study, not evidence that the narration script was approved.",
+   "fix": "Confirm the narrated scope and script approval before publication. If only layer 1 is read, use the source’s label “The article” in place of “The study’s text.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, paragraph order",
+   "problem": "The production disclosure beginning “The study’s text, read by an AI-generated voice” interrupts the finding before its interpretation and caveats.",
+   "fix": "Move the narration disclosure below the study link."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the voice is Kokoro and whether the model used is open source.",
+  "Whether the narration is verbatim outside the opening and closing, which sections are omitted, and whether a human editor approved the narration script.",
+  "Whether the video is 18:21 long, whether the chapter timestamps match, and whether the title card, section cards, charts and sentence-by-sentence subtitles appear as described.",
+  "Whether the rendered chart cards retain the published source, units, date range and captions.",
+  "Whether CC BY 4.0 applies to the video; the source specifies CC0 for the study data and MIT for the code but does not state a video license."
+ ],
+ "responses": {}
+}

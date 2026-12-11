@@ -29,13 +29,13 @@ Writes `dist/`, then checks internal links, required files and private paths. Se
 ## Publish a study
 
 1. The study passes every gate (decision log in the Record tab).
-2. Its package is complete in `studies/<slug>/` (see `tools/STUDY-PACKAGE.md`), including `key_chart` (the register thumbnail) and a `freshness` block. Every chart in `study.json` `charts` names its `figure` (the id of its `<figure>` on the page): reuse features go next to the content they belong to, so build.py puts "Embed this chart" under each chart and a "Use this study" bar (cite, data, reuse package, embed) at the top; the release check and `build.py --check` fail a reusable chart without its link. Bring its data to the last complete week with `python3 tools/freshness/check.py --research <research checkout> --apply studies/<slug>`.
+2. Its package is complete in `studies/<slug>/` (see `tools/STUDY-PACKAGE.md`), including `key_chart` (the register thumbnail) and a `freshness` block. Every chart in `study.json` `charts` names its `figure` (the id of its `<figure>` on the page): reuse features go next to the content they belong to, so build.py puts "Embed this chart" under each chart and a "Use this study" bar (cite, data, reuse package) at the top; there is no central embed section at the end of the page; the release check and `build.py --check` fail a reusable chart without its link. Bring its data to the last complete week with `python3 tools/freshness/check.py --research <research checkout> --apply studies/<slug>`.
 3. `python3 tools/zenodo_meta.py studies/<slug>` writes its deposit metadata; then `python3 tools/release_check.py studies/<slug>` passes (it includes the byte-for-byte rebuild and the metadata check).
 4. In `studies.json`, set `published: true` and fill version, date, finding type and summary.
 5. Translations are not part of this pull request. A scheduled task translates each newly published page into five languages the next day and opens one pull request for it (`translations/README.md`).
-6. `python3 build.py --check` passes.
+6. `python3 tools/distribute/repro_notebook.py write` (the study's "reproduce" notebook in `notebooks/`, also pushed to Kaggle by the dataset mirror workflow), then `python3 build.py --check` passes.
 7. Claude opens a pull request; the founder approves it. Approval publishes the study. `tools/distribute/package.py` (run in that pull request) also makes the study's narration: podcast episode, long video, transcript and subtitles (`tools/media/make_media.py`; the `media.yml` workflow does it if the agent couldn't). The merge publishes them with the study.
-8. Deposit the study package on Zenodo with the metadata in `studies/<slug>/zenodo.json` (the deposit standard; creator "The Economic Node", never a person), add the DOI and concept DOI to `study.json`, regenerate with `tools/zenodo_meta.py` and open a small follow-up pull request. The repository-level `.zenodo.json` covers archives of the whole repository, not individual studies. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
+8. Automatic since December 10, 2026: the workflow `distribution-zenodo.yml` (`tools/distribute/zenodo_deposit.py`) deposits each newly published study or research note on Zenodo and opens a pull request writing its DOI back; an agent merges it once `release_check.py` and `build.py --check` pass (a pull request opened by the workflow token starts no other workflow, so run them on the branch). If the workflow could not open the pull request it opens an `escalation` issue naming the branch. The weekly indexing check reports any study still without a DOI 7 days after publication. What the workflow does, and what was done by hand before: deposit the study package on Zenodo with the metadata in `studies/<slug>/zenodo.json` (the deposit standard; creator "The Economic Node", never a person), add the DOI and concept DOI to `study.json`, regenerate with `tools/zenodo_meta.py` and open a small follow-up pull request. The repository-level `.zenodo.json` covers archives of the whole repository, not individual studies. Its DOIs flow on to DataCite, OpenAIRE, OpenAlex and Google Scholar without further steps. `CITATION.cff` gives GitHub's "Cite this repository" box the same author.
 
 ## Protocol ledger
 
@@ -105,7 +105,7 @@ Each published page is read aloud by a free, disclosed AI voice; see `distributi
 
 Posts go to Bluesky, Nostr and X (Mastodon supported, switched off) from `distribution/queue/`. Ranked channel plan, including scholarly indexes and resource lists: `distribution/CHANNELS.md`. Rules: `distribution/PLAYBOOK.md`. Account and key setup: `distribution/SETUP.md`.
 
-- An agent opens a pull request with a batch of posts; the founder merges it; merging is the approval.
+- An agent opens a pull request with a batch of posts and merges it itself once the outside review shows no open critical finding and every check passes (founder decision, December 10, 2026; PLAYBOOK section 2). Posts inside a study or research note's pull request wait for the founder's "approve" on its preview.
 - `.github/workflows/distribution-publish.yml` runs every 30 minutes and on each merge. It sends due posts that arrived through a pull request merged by someone in `DISTRIBUTION_APPROVERS`, once per platform, and records each send on the `distribution-log` branch.
 - Keys are secrets in the `distribution` GitHub environment, restricted to `main`. Master switch: the `DISTRIBUTION_ENABLED` variable; set it to `false` to stop all posting.
 - `.github/workflows/distribution-metrics.yml` runs on Mondays and writes public engagement counts to `metrics/REPORT.md` on `distribution-log`. Visits per post are on the public GoatCounter dashboard (Campaigns), once `goatcounter` is set in `site.json`.
@@ -127,11 +127,45 @@ Work the founder deferred until the archive is big enough is raised automaticall
 | `mcp-server` (founder decision, December 10, 2026) | 8 published studies or research notes | A read-only MCP server over published studies, datasets and citations, built from the static catalogue and data API; every answer returns the source URL, version and citation and quotes published text. No interpretations, no unpublished material, no tracking. Hosting proposed for the founder to decide. |
 | `timely-commentary` (founder decision, December 10, 2026) | 8 published studies or research notes | Switch on the weekly timely-commentary watch and its calendar of predictable moments (see "Timely research commentary" below). |
 
+| `list-submissions` (founder decisions, December 9, 2026) | 8 published studies or research notes | Re-check the verified lists in `distribution/targets.toml`, prepare the first submissions, and ask the founder in one message for the three one-time steps: record the standing decision (CHANNELS.md) in the decision log, create the bot account (SETUP.md section 10), and set `SUBMISSIONS_ENABLED` and `ATTRIBUTION_REQUESTS_ENABLED`. |
+| `glossary` (founder decision, December 9, 2026) | 8 published studies or research notes | One `/glossary/` page of the terms our published work uses, economic meaning first, built only from published definitions, linked from study pages. |
+| `people-list` (founder decision, December 9, 2026) | 8 published studies or research notes | The private people-and-communities list in the research repository (`outreach/people/`), used only by automated channels (follow candidates, podcast show matching). No outreach emails or relationship tracking. |
+| `research-map` (founder decisions, December 10, 2026) | 20 published studies or research notes | The visual research map at `/map/`, drawn only from declared `related`/`supersedes` links in the catalogue, never a settled-knowledge framing; plus one paste-ready Hacker News submission for the founder to post by hand |
+
 Add a milestone to `MILESTONES` in that file, with its decision date, when the founder defers something to a count. A milestone with `repeat_days` is raised again that many days after its last issue was opened.
+
+## RePEc
+
+RePEc (IDEAS, EconPapers) is the index economists search (CHANNELS.md, row 3). `tools/repec.py` builds our archive into the site at `/RePEc/<code>/` on every deploy: an archive template, one series (studies and research notes), one template per published study or research note, and a plain file listing in each folder (GitHub Pages has no directory browsing). Methods notes are left out. The author is "The Economic Node", never a person. A new publication is indexed on its own at RePEc's next harvest; nothing is sent per study.
+
+**Switching it on (once):**
+1. The founder sends the email below from research@theeconomicnode.com. RePEc archives are for institutions, and they assign the three-letter code.
+2. When RePEc replies with the code, an agent sets `site.json` `repec.archive_code` to it in an ordinary pull request and merges it (the files go live with the next deploy).
+3. The agent drafts the one-line confirmation reply ("Our templates are live at https://theeconomicnode.com/RePEc/<code>/") for the founder to send.
+4. Once RePEc lists the series, add its IDEAS link to `llms.txt` and the research register.
+
+Preview without a code: `python3 tools/repec.py --code xxx --out /tmp/repec`.
+
+**Registration email** (to repec@repec.org; if it bounces, use an address from the foot of repec.org):
+
+> Subject: New RePEc archive request: The Economic Node
+>
+> Hello,
+>
+> We would like to register a RePEc archive for The Economic Node (https://theeconomicnode.com), an independent research project publishing empirical studies on Bitcoin as an economic system. Each study is tested against a timestamped, pre-registered protocol and published with its data (CC0) and code (MIT). Our register is at https://theeconomicnode.com/research/.
+>
+> We will maintain one working paper series of studies and research notes, served as ReDIF templates from our own site at https://theeconomicnode.com/RePEc/<code>/ with a file listing in each folder. If the code "ten" is free we would be glad to have it; otherwise any code you assign is fine.
+>
+> Maintainer: The Economic Node research team, research@theeconomicnode.com
+>
+> Thank you,
+> The Economic Node research team
 
 ## Annual synthesis
 
 Once a year, starting January 2028 after a full year of archive and data (founder decision, December 10, 2026), one publication brings together what the year's published studies found about Bitcoin as an economic system: denomination, transaction behaviour, saving and holding, block space and change over time. It quotes the studies' own published findings and versions, keeps each one's "what this does not show", separates any outside evidence, and ends with the questions that remain and what the chain cannot observe. It makes no new empirical claim and is not presented as a settled "state of knowledge". It is a publication: HTML preview, merged only after the founder's "approve". The weekly monitor opens the task each December 1.
+
+The synthesis is not a list of articles. It has four sections (founder decision, December 10, 2026): what we changed our mind about, what was replicated or challenged, where studies contradict, and how the state of evidence changed. An empty section says so; no connection or change of mind is forced.
 
 ## Most read
 

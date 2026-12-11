@@ -23,7 +23,29 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication.
  14. Reading structure: the technical summary and layers 2 and 3 sit in disclosures closed by default, and the page has
-     the <!-- where-next --> marker after layer 1 (tools/STUDY-PACKAGE.md, "Reading structure").
+     the <!-- where-next --> marker after layer 1; the page leads with "The finding in one sentence" (before the layers
+     menu), and the research outcome line and study metadata sit in layer 2 (tools/STUDY-PACKAGE.md, "Reading structure").
+ 15. Layer 1 tells the story, not the process: no audit or process wording (protocol, timestamps, hashes, red team,
+     AI reviews, confirmatory/exploratory scans, pre-registration, frozen runs) outside the collapsed disclosures. The
+     outcome line, its explanation and the study metadata go in layer 2; the audit trail in layer 3.
+ 16. Links: every other report, page, author or source the page names is linked wherever it is mentioned. study.json
+     "mentions" lists each one ({name, text: [the names used on the page], url}); every paragraph, list item, table
+     cell or heading that names one must link to its url, and every references/sources entry needs a url, doi or arxiv.
+ 17. Open links: no link into the private research repository, and no GitHub browse link (tree/blob) for study
+     materials: data, code, protocol and reviews are linked on this site (/research/<slug>/materials/), so every
+     link opens without an account or sign-in.
+ 18. Related research: study.json states the study's place in the research. "themes": {question (one of site.json
+     research_themes.questions), mechanism: [..], measurement: [..]}. "related": a list of {study (id or slug in
+     studies.json), relation (builds_on, tests, contrasts_with, provides_context, part_of_theme), note (one plain line
+     saying how they relate)}; an empty list states that nothing genuinely relates. Never force a link.
+     "measures": the shared measure ids it reports (measures.json; /methods/measures/). "open_questions": [{id, text}]
+     with stable ids (kebab-case) for its next questions, [] if none; "addresses" (optional): [{study, question}] naming
+     an earlier study's open question this one takes up, so that study shows "Further studied in" under it.
+     "findings": [{id, text, kind (observation, classification, interpretation, inference), status (supported,
+     replicated, qualified, contradicted, unresolved)}] with stable ids (the ledger's, e.g. F1, N1, I3); shown in layer 2
+     only. A related entry that replicates, qualifies or contradicts may name the target's "findings" ids, which sets
+     their public status. "what_it_adds": one plain sentence, word for word in layer 1, no broader than the prior-work
+     review supports. "changelog" entries need date, type, text, why and affects_conclusion.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
@@ -77,11 +99,166 @@ def structure_errors(page_text):
             errs.append(f'{name} is not a <details class="layer" id="{lid}"> disclosure')
         elif re.search(r'\bopen\b', m.group(0)):
             errs.append(f'{name} must be closed by default')
+    fs = t.find('<h2>The finding in one sentence</h2>')
+    if fs < 0:
+        errs.append('no "The finding in one sentence" section')
+    elif (lay := t.find('<nav class="layers"')) >= 0 and lay < fs:
+        errs.append('the page must lead with "The finding in one sentence", before the layers menu')
+    if 'class="outcome"' in layer1_html(t):
+        errs.append('the research outcome line belongs in layer 2 ("What the research outcome means"), not at the top')
     wn = t.find('<!-- where-next -->')
     if wn < 0:
         errs.append('no <!-- where-next --> marker')
     elif (ev := t.find('id="evidence"')) >= 0 and wn > ev:
         errs.append('<!-- where-next --> must come after layer 1, before layer 2')
+    return errs
+
+AUDIT_WORDING = re.compile(r"\b(?:the|our|frozen|confirmation) protocol\b|\bprotocol's|timestamp|SHA-256|\bsha256\b|red team|"
+                           r"\bAI reviews?\b|outside review|artefact review|peer review|confirmatory (?:run|scan|test)s?|"
+                           r"exploratory (?:scan|result)s?|pre-?registered|OpenTimestamps|frozen (?:run|rule|code|test|protocol)s?|"
+                           r"review responses|audit trail", re.I)
+
+def layer1_html(page):
+    """Layer 1 markup: <main> without <details> disclosures, scripts and styles."""
+    m = re.search(r'<main\b[^>]*>(.*)</main>', page or '', re.S | re.I)
+    t = m.group(1) if m else (page or '')
+    t = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', t)
+    out, depth = [], 0
+    for tok in re.split(r'(?i)(<details\b[^>]*>|</details>)', t):
+        low = tok.lower()
+        if low.startswith('<details'): depth += 1
+        elif low == '</details>': depth = max(0, depth - 1)
+        elif depth == 0: out.append(tok)
+    return ''.join(out)
+
+def layer1_text(page):
+    """Visible text of layer 1: <main> without <details> disclosures (summary, layers 2-3), scripts and styles."""
+    m = re.search(r'<main\b[^>]*>(.*)</main>', page or '', re.S | re.I)
+    t = m.group(1) if m else (page or '')
+    t = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', t)
+    out, depth = [], 0
+    for tok in re.split(r'(?i)(<details\b[^>]*>|</details>)', t):
+        low = tok.lower()
+        if low.startswith('<details'): depth += 1
+        elif low == '</details>': depth = max(0, depth - 1)
+        elif depth == 0: out.append(tok)
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ''.join(out)))
+
+def layer1_errors(page):
+    """Check 15: process and audit wording stays out of the main reading path."""
+    t = layer1_text(page)
+    hits = []
+    for m in AUDIT_WORDING.finditer(t):
+        hits.append(f'"{m.group(0)}" in "…{t[max(0, m.start() - 40):m.end() + 30].strip()}…"')
+    if hits:
+        return ['process/audit wording in layer 1 (move it to layer 2 or 3): ' + '; '.join(hits[:5])]
+    return []
+
+def mention_errors(meta, page):
+    """Check 16: every named source is linked inline wherever the page mentions it."""
+    errs = []
+    for r in (meta.get('references') or []) + (meta.get('sources') or []):
+        if not (r.get('url') or r.get('doi') or r.get('arxiv')):
+            errs.append(f'{str(r.get("citation") or r.get("name"))[:50]}: no url, doi or arxiv')
+    ments = meta.get('mentions')
+    if not isinstance(ments, list) or not ments:
+        return errs + ['study.json has no "mentions" list (each source the page names, with the names used and its url)']
+    m = re.search(r'<main\b[^>]*>(.*)</main>', page or '', re.S | re.I)
+    body = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', m.group(1) if m else (page or ''))
+    blocks = [b.group(0) for b in re.finditer(r'(?s)<(p|li|td|h3|summary)\b[^>]*>.*?</\1>', body)]
+    for mt in ments:
+        url, names = mt.get('url'), [t for t in (mt.get('text') or []) if t]
+        if not url or not names:
+            errs.append(f'mention {mt.get("name")!r}: needs text and url'); continue
+        pat = re.compile(r'\b(?:' + '|'.join(re.escape(t) for t in names) + r')\b')
+        for b in blocks:
+            text = re.sub(r'<[^>]+>', '', b)
+            if pat.search(text) and f'href="{url}"' not in b:
+                errs.append(f'"{pat.search(text).group(0)}" is not linked in "…{text[:70].strip()}…"'); break
+    return errs
+
+PRIVATE_LINK = re.compile(r'github\.com/theeconomicnode/research\b|raw\.githubusercontent\.com/theeconomicnode/research\b', re.I)
+BROWSE_LINK = re.compile(r'href="https://github\.com/[^"]+/(?:tree|blob)/[^"]*"', re.I)
+
+def link_errors(page):
+    """Check 17: every link opens without a sign-in."""
+    errs = []
+    if PRIVATE_LINK.search(page or ''):
+        errs.append('links into the private research repository (it needs a sign-in): publish the file in the study package')
+    for m in BROWSE_LINK.finditer(page or ''):
+        errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
+    return errs[:5]
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def relation_errors(meta, site=None, reg=None):
+    """Check 18: themes and typed relations are stated (an empty related list means none). Entries starting 'WARN ' are warnings."""
+    site = site if site is not None else json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
+    reg = reg if reg is not None else json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))
+    kinds = {k for k in (site.get('research_relations') or {}) if not k.startswith('_')}
+    questions = (site.get('research_themes') or {}).get('questions') or []
+    errs = []
+    th = meta.get('themes')
+    if not isinstance(th, dict):
+        errs.append('no "themes" {question, mechanism, measurement}')
+    else:
+        if th.get('question') not in questions: errs.append(f'themes.question must be one of site.json research_themes.questions ({"; ".join(questions)})')
+        for k in ('mechanism', 'measurement'):
+            if not (isinstance(th.get(k), list) and th[k] and all(isinstance(x, str) and x.strip() for x in th[k])): errs.append(f'themes.{k} needs at least one tag')
+    rel = meta.get('related')
+    if not isinstance(rel, list):
+        return errs + ['no "related" list: state each typed relation, or [] when nothing genuinely relates']
+    ids = {str(x.get('id')) for x in reg.get('studies', [])} | {x.get('slug') for x in reg.get('studies', [])}
+    for r in rel:
+        if not isinstance(r, dict):
+            errs.append(f'related entry {r!r} is a bare id: give {{study, relation, note}}'); continue
+        if str(r.get('study')) not in ids: errs.append(f'WARN related study {r.get("study")!r} is not in studies.json yet: shown once it is published')
+        if str(r.get('study')) in (str(meta.get('id')), meta.get('slug')): errs.append('a study cannot relate to itself')
+        if r.get('relation') not in kinds: errs.append(f'relation {r.get("relation")!r} is not one of {", ".join(sorted(kinds))}')
+        n = (r.get('note') or '').strip()
+        if not 20 <= len(n) <= 300: errs.append(f'related {r.get("study")!r}: note must say in one plain line (20-300 characters) how they relate')
+        if r.get('findings') is not None:
+            if r.get('relation') not in ('replicates', 'qualifies', 'contradicts'):
+                errs.append(f'related {r.get("study")!r}: "findings" only goes with replicates, qualifies or contradicts')
+            t = next((x for x in reg.get('studies', []) if str(r.get('study')) in (str(x.get('id')), x.get('slug'))), None)
+            tp = os.path.join(ROOT, 'studies', t['slug'], 'study.json') if t else ''
+            if tp and os.path.isfile(tp):
+                have = {f.get('id') for f in json.load(open(tp, encoding='utf-8')).get('findings') or []}
+                errs += [f'related {r.get("study")!r}: no finding {x!r} there' for x in r['findings'] if x not in have]
+    kinds_f = {k for k in (site.get('finding_kinds') or {}) if not k.startswith('_')}
+    sts = {k for k in (site.get('finding_statuses') or {}) if not k.startswith('_')}
+    fs = meta.get('findings')
+    if not (isinstance(fs, list) and fs): errs.append('no "findings": list each main conclusion with a stable id, kind and status')
+    else:
+        fids = [f.get('id') for f in fs]
+        if len(set(fids)) != len(fids) or not all(isinstance(i, str) and re.fullmatch(r'[A-Z][0-9]+[a-z]?', i) for i in fids):
+            errs.append('findings need unique ids like F1, N1, I3 (the ledger\'s)')
+        for f in fs:
+            if f.get('kind') not in kinds_f: errs.append(f'finding {f.get("id")}: kind must be one of {", ".join(sorted(kinds_f))}')
+            if f.get('status') not in sts: errs.append(f'finding {f.get("id")}: status must be one of {", ".join(sorted(sts))}')
+            if not (f.get('text') or '').strip(): errs.append(f'finding {f.get("id")}: text missing')
+    if not (meta.get('what_it_adds') or '').strip(): errs.append('no "what_it_adds": one plain sentence, as narrow as the prior-work review supports')
+    for c in meta.get('changelog') or []:
+        miss = [k for k in ('date', 'type', 'text', 'why') if not c.get(k)] + ([] if isinstance(c.get('affects_conclusion'), bool) else ['affects_conclusion'])
+        if miss: errs.append(f'changelog {c.get("date")}: missing {", ".join(miss)}')
+    mp = os.path.join(ROOT, 'measures.json')
+    known = {m['id'] for m in json.load(open(mp, encoding='utf-8'))['measures']} if os.path.isfile(mp) else set()
+    ms = meta.get('measures')
+    if not (isinstance(ms, list) and ms): errs.append('no "measures": list the shared measure ids this study reports (measures.json; add a new measure there first)')
+    else: errs += [f'measure {x!r} is not in measures.json' for x in ms if x not in known]
+    oq = meta.get('open_questions')
+    if not isinstance(oq, list): errs.append('no "open_questions" list: [{id, text}] for the next questions, or [] if none')
+    else:
+        ids_q = [q.get('id') for q in oq if isinstance(q, dict)]
+        if len(ids_q) != len(oq) or len(set(ids_q)) != len(ids_q) or not all(isinstance(i, str) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', i) for i in ids_q):
+            errs.append('open_questions need unique kebab-case ids')
+        if any(not (q.get('text') or '').strip() for q in oq if isinstance(q, dict)): errs.append('every open question needs its text')
+    for a in meta.get('addresses') or []:
+        t = next((x for x in reg.get('studies', []) if isinstance(a, dict) and str(a.get('study')) in (str(x.get('id')), x.get('slug'))), None)
+        if not t: errs.append(f'WARN addresses {a!r}: study not in studies.json yet'); continue
+        tp = os.path.join(ROOT, 'studies', t['slug'], 'study.json')
+        if os.path.isfile(tp) and a.get('question') not in {q.get('id') for q in json.load(open(tp, encoding='utf-8')).get('open_questions') or []}:
+            errs.append(f'addresses {a!r}: {t["slug"]} has no open question with that id')
     return errs
 
 def main(d):
@@ -165,6 +342,20 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
+    le = layer1_errors(page)
+    out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
+    ke = link_errors(page)
+    out('FAIL' if ke else 'PASS', 'open links' + (': ' + '; '.join(ke) if ke else ': no private-repository or GitHub browse links'))
+    wa = (meta.get('what_it_adds') or '').strip()
+    if wa and ' '.join(wa.split()) not in ' '.join(layer1_text(page).split()):
+        out('FAIL', 'what this study adds: study.json what_it_adds must appear word for word in layer 1')
+    re_ = relation_errors(meta)
+    rw = [x[5:] for x in re_ if x.startswith('WARN ')]; re_ = [x for x in re_ if not x.startswith('WARN ')]
+    if rw: out('WARN', 'related research: ' + '; '.join(rw))
+    out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
+        f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
+    me = mention_errors(meta, page)
+    out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')

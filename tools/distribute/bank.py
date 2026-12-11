@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""
+bank.py: each study's content bank of supporting posts (founder standard "Study-to-Social Content Agent", December 10,
+2026; PLAYBOOK.md section 7d).
+
+  python3 tools/distribute/bank.py check [distribution/bank/<slug>.toml ...]   validate banks (all when none given)
+  python3 tools/distribute/bank.py queue distribution/bank/<slug>.toml         queue the bank's "initial" posts
+  python3 tools/distribute/bank.py release [--count 1] [--after YYYY-MM-DD]    queue the next reserve posts (rolling queue)
+  python3 tools/distribute/bank.py plan                                        show every bank: queued, sent, reserve
+
+A study's announcement is its launch thread (package.py). The bank holds six or seven distinct supporting posts, each
+one finding, comparison, change, method point, limit or implication that stands on its own, written for curious
+general readers in natural language (not copied sentences), with a graphic where it helps. Three or four are marked
+"initial" and go out on free publication days after the launch; the rest are "reserve" and are released later, a few at
+a time, between launches (`release`, run by package.py for each new study and by any agent filling a quiet week).
+
+Integrity is enforced here and in check.py, not left to style:
+  - every figure in a post's text or graphic must appear on the published page (numbers check);
+  - every post carries a claim table pointing at the page;
+  - no post may repeat the announcement or another post of the bank (word-overlap check);
+  - graphics are published charts (rendered to PNG) or cards built only from figures on the page;
+  - the outside AI review (review_posts.py) runs on each queued post, and the merge of the pull request that adds the
+    bank (or releases from it) is the approval, as for any post.
+
+Bank file (TOML): slug, and one [[post]] per candidate:
+  id (short, unique), type (one of TYPES), priority (essential|high|optional), status (initial|reserve),
+  text (Bluesky/Nostr, ends with the link), x_text (optional; X without the link, X is text only),
+  reshare_of (optional): the bank post id, "announcement" or "discovery" this post gives a second life to (reshare.py
+  picks the post; the new text is written afresh, says something the first did not, and carries a chart; status reserve)
+  graphic: chart = "<file in outputs/>" or card = {card.py chart spec}; or use = "announcement" / "discovery" when the
+  launch thread or the data-discovery post already carries the candidate (recorded, never queued twice)
+
+Optional [announcement] (the standard for new studies): the launch thread, at most three posts, each [[announcement.part]]
+with text (Bluesky/Nostr; the last ends with the link), x_text (without the link) and chart or card; [[announcement.claims]]., alt (for a card), [[post.claims]] claim/support.
+"""
+import argparse, datetime as dt, json, os, re, shutil, sys, tomllib
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import postqueue as q  # noqa: E402
+
+BANK = os.path.join(q.ROOT, 'distribution', 'bank')
+TYPES = {   # founder's content types -> post angle label
+    'main-finding': 'finding', 'secondary-finding': 'secondary', 'historical-change': 'change',
+    'unexpected': 'surprise', 'method': 'method', 'limitation': 'limits', 'implication': 'implication',
+    'cross-study': 'cross-study', 'open-question': 'next-question',
+    'myth-vs-data': 'myth'}   # a common claim, stated as a claim, answered by one published chart (PLAYBOOK 7d)
+RESHARE_FROM = ('announcement', 'discovery')   # besides bank post ids, what reshare_of may name
+PRIORITIES = ('essential', 'high', 'optional')
+MIN_POSTS, MAX_POSTS, MIN_INITIAL, MAX_INITIAL = 6, 7, 3, 4
+GAP_DAYS = 2          # suggested spacing between a study's supporting posts
+SIMILAR = 0.5         # word-overlap (Jaccard) above which two posts count as the same post rewritten
+POST_TIME = dt.time(14, 50)
+CARRIED = ('announcement', 'discovery')   # candidates another post of the package already carries
+NUM = re.compile(r'(?<![\w.])\$?\d[\d,]*(?:\.\d+)?%?')
+STOP = set('a an the of in and or to is are was were be been that this it its as at by for on with from than not no but '
+           'we our they them their there what which who how why do does did can could would will about into more most '
+           'much less very so if when then also only just one two all any each other some such'.split())
+
+
+def load(path):
+    with open(path, 'rb') as f:
+        b = tomllib.load(f)
+    b['_path'] = path
+    return b
+
+
+def all_banks():
+    return [load(os.path.join(BANK, f)) for f in sorted(os.listdir(BANK)) if f.endswith('.toml')] if os.path.isdir(BANK) else []
+
+
+def study_dir(slug):
+    return os.path.join(q.ROOT, 'studies', slug)
+
+
+def page_text(slug):
+    import package as P
+    return P.page_text(study_dir(slug))
+
+
+def norm_num(s):
+    return s.replace('$', '').replace(',', '').rstrip('%').rstrip('.')
+
+
+def numbers(text):
+    """Figures in a text: amounts, percentages, years. Small counting words written as digits (1-9) are left out."""
+    out = []
+    for m in NUM.findall(text):
+        n = norm_num(m)
+        if n and not (n.isdigit() and int(n) < 10 and '%' not in m):
+            out.append(m)
+    return out
+
+
+def missing_numbers(text, page):
+    have = {norm_num(m) for m in NUM.findall(page)}
+    return sorted({m for m in numbers(text) if norm_num(m) not in have})
+
+
+def words(text):
+    text = re.sub(r'https?://\S+', ' ', text.lower())
+    return {w for w in re.findall(r"[a-z][a-z'-]+", text) if w not in STOP and len(w) > 2}
+
+
+def overlap(a, b):
+    A, B = words(a), words(b)
+    return len(A & B) / len(A | B) if A and B else 0.0
+
+
+def announcement(slug):
+    posts, _ = q.load_all()
+    th = sorted((p for p in posts if p.id.endswith(f'-{slug}-thread')), key=lambda p: p.id)
+    return '\n'.join(part.get('text', '') for part in th[-1].data.get('parts', [])) if th else ''
+
+
+def card_values(spec):
+    vals = [str(v) for s in spec.get('series', []) for v in s.get('values', [])]
+    return ' '.join(vals + [str(x) for x in spec.get('x', [])] + [spec.get('title', ''), spec.get('subtitle', ''), spec.get('note', '')])
+
+
+def check(b, page=None, ann=None):
+    """Errors for one bank (a list of strings)."""
+    E, slug = [], b.get('slug', '')
+    sd = study_dir(slug)
+    if not slug or not os.path.isfile(os.path.join(sd, 'study.json')):
+        return [f'{b["_path"]}: slug {slug!r} is not a study in studies/']
+    page = page if page is not None else page_text(slug)
+    ann = ann if ann is not None else announcement(slug)
+    allposts = b.get('post', [])
+    posts = [p for p in allposts if not p.get('reshare_of')]   # reshares (reshare.py) sit outside the 6-7 standard
+    if not MIN_POSTS <= len(posts) <= MAX_POSTS:
+        E.append(f'{slug}: {len(posts)} candidates; the standard is {MIN_POSTS} or {MAX_POSTS}')
+    initial = [p for p in posts if p.get('status') == 'initial' and p.get('use') != 'announcement']
+    if not MIN_INITIAL <= len(initial) <= MAX_INITIAL:
+        E.append(f'{slug}: {len(initial)} marked initial; the standard is {MIN_INITIAL} or {MAX_INITIAL}')
+    ids = [p.get('id') for p in allposts]
+    seen_of = set()
+    for p in allposts:
+        if not (of := p.get('reshare_of')):
+            continue
+        w = f'{slug}/{p.get("id")}'
+        if of not in RESHARE_FROM and of not in [x.get('id') for x in posts]:
+            E.append(f'{w}: reshare_of must name a bank post or one of {", ".join(RESHARE_FROM)}')
+        if of in seen_of:
+            E.append(f'{w}: {of} already has a reshare; one per post')
+        seen_of.add(of)
+        if p.get('status') != 'reserve':
+            E.append(f'{w}: a reshare has status reserve (bank.py release queues it)')
+        if not (p.get('chart') or p.get('card')):
+            E.append(f'{w}: a reshare carries a chart or card')
+    for p in allposts:
+        if p.get('type') == 'myth-vs-data' and p.get('use') not in CARRIED and not (p.get('chart') or p.get('card')):
+            E.append(f'{slug}/{p.get("id")}: a myth-vs-data post answers the claim with a published chart or card')
+    if len(set(ids)) != len(ids):
+        E.append(f'{slug}: candidate ids must be unique')
+    url = f'{q.SITE}/research/{slug}/'
+    for p in allposts:
+        w = f'{slug}/{p.get("id")}'
+        if not re.fullmatch(r'[a-z0-9-]{2,30}', str(p.get('id', ''))):
+            E.append(f'{w}: id must be 2-30 lowercase letters, digits or hyphens')
+        if p.get('type') not in TYPES:
+            E.append(f'{w}: type must be one of {", ".join(TYPES)}')
+        if p.get('priority') not in PRIORITIES:
+            E.append(f'{w}: priority must be one of {", ".join(PRIORITIES)}')
+        if p.get('status') not in ('initial', 'reserve'):
+            E.append(f'{w}: status must be initial or reserve')
+        if p.get('use') in CARRIED:
+            continue
+        text, xt = p.get('text', ''), p.get('x_text', '')
+        if not text.rstrip().endswith(url):
+            E.append(f'{w}: text must end with the study link {url}')
+        if q.text_length('bluesky', text) > q.LIMITS['bluesky']:
+            E.append(f'{w}: text is {q.text_length("bluesky", text)} characters on Bluesky (limit {q.LIMITS["bluesky"]})')
+        if xt and q.text_length('x', xt) > q.LIMITS['x']:
+            E.append(f'{w}: x_text is {q.text_length("x", xt)} characters (limit {q.LIMITS["x"]})')
+        if xt and 'http' in xt:
+            E.append(f'{w}: x_text goes without the link, as on every X post')
+        for t, label in ((text, 'text'), (xt, 'x_text')):
+            if (miss := missing_numbers(t, page)):
+                E.append(f'{w}: {label} has figures not on the published page: {", ".join(miss)}')
+        if not p.get('claims'):
+            E.append(f'{w}: needs a [[post.claims]] table (claim and where the page supports it)')
+        if p.get('chart'):
+            f = os.path.join(sd, 'outputs', p['chart'])
+            if not os.path.isfile(f):
+                E.append(f'{w}: chart {p["chart"]} is not in studies/{slug}/outputs/')
+        if p.get('card'):
+            if (miss := missing_numbers(card_values(p['card']), page)):
+                E.append(f'{w}: card has figures not on the published page: {", ".join(miss)}')
+            if not p['card'].get('alt'):
+                E.append(f'{w}: card needs alt text')
+        if ann and overlap(text, ann) > SIMILAR:
+            E.append(f'{w}: repeats the announcement ({overlap(text, ann):.0%} word overlap); say something new')
+    an = b.get('announcement')
+    if an:
+        parts = an.get('part', [])
+        if not 1 <= len(parts) <= q.MAX_ANNOUNCEMENT_PARTS:
+            E.append(f'{slug}: the announcement has {len(parts)} posts; at most {q.MAX_ANNOUNCEMENT_PARTS}')
+        if parts and not parts[-1].get('text', '').rstrip().endswith(url):
+            E.append(f'{slug}: the announcement\'s last post must end with the study link {url}')
+        if not an.get('claims'):
+            E.append(f'{slug}: the announcement needs [[announcement.claims]]')
+        for n, ap in enumerate(parts, 1):
+            for t, label in ((ap.get('text', ''), 'text'), (ap.get('x_text', ''), 'x_text')):
+                if (miss := missing_numbers(t, page)):
+                    E.append(f'{slug}/announcement {n}: {label} has figures not on the published page: {", ".join(miss)}')
+            if ap.get('card') and (miss := missing_numbers(card_values(ap['card']), page)):
+                E.append(f'{slug}/announcement {n}: card has figures not on the published page: {", ".join(miss)}')
+    texts = [(p['id'], p.get('text', '')) for p in allposts if p.get('use') not in CARRIED and p.get('id')]
+    for i, (a, ta) in enumerate(texts):
+        for c, tc in texts[i + 1:]:
+            if overlap(ta, tc) > SIMILAR:
+                E.append(f'{slug}: {a} and {c} overlap {overlap(ta, tc):.0%}; each post must add something different')
+    return E
+
+
+def queued_ids(slug):
+    posts, _ = q.load_all()
+    return {p.id.rsplit('-bank-', 1)[1]: p for p in posts if f'-{slug}-bank-' in p.id}
+
+
+def sent_ids(slug, state):
+    root = os.path.join(state, 'posts') if state else ''
+    return {d.rsplit('-bank-', 1)[1] for d in (os.listdir(root) if root and os.path.isdir(root) else []) if f'-{slug}-bank-' in d}
+
+
+def render_graphic(b, p, url, folder):
+    """Returns the [[parts.images]] lines and copies the PNG into the post folder; None when the post is text only."""
+    import package as P
+    sd = study_dir(b['slug'])
+    if p.get('chart'):
+        st = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
+        c = next((x for x in st.get('charts', []) if x.get('file') == p['chart']), {'file': p['chart'], 'alt': p.get('alt', '')})
+        c = P.postable(sd, {**c, 'alt': p.get('alt') or c.get('alt', '')}, url)
+        shutil.copy(c['src'], os.path.join(folder, c['file']))
+        return ['[[parts.images]]', f'file = "{c["file"]}"', f'alt = {P.toml_str(c["alt"])}', f'url = "{c["url"]}"']
+    if p.get('card'):
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
+        import card as C
+        doc, size, alt = C.chart_card(p['card'])
+        name = f'bank-{p["id"]}.png'
+        out = os.path.join(sd, 'cards', name)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        C.render(doc, size, out)
+        shutil.copy(out, os.path.join(folder, name))
+        return ['[[parts.images]]', f'file = "{name}"', f'alt = {P.toml_str(alt)}', f'url = "{url}cards/{name}"']
+    return None
+
+
+def write_post(b, p, when, slot, launch):
+    import package as P
+    slug = b['slug']
+    url = f'{q.SITE}/research/{slug}/'
+    pid = f'{launch}-{slug}-bank-{p["id"]}'
+    folder = os.path.join(q.QUEUE, pid)
+    os.makedirs(folder, exist_ok=True)
+    platforms = ['bluesky', 'nostr'] + (['x'] if p.get('x_text') else [])
+    img = render_graphic(b, p, url, folder)
+    L = [f'# From the content bank distribution/bank/{slug}.toml ({p["type"]}, {p["priority"]}, {p["status"]}). PLAYBOOK.md section 7d.',
+         f'id = "{pid}"', 'kind = "study"', f'scheduled = {dt.datetime.combine(when, POST_TIME).strftime("%Y-%m-%dT%H:%M:00Z")}',
+         f'platforms = {json.dumps(platforms)}', f'source = "{url}"', '', '[labels]', 'format = "single"',
+         f'hook = "{"number" if numbers(p["text"]) else "question" if "?" in p["text"] else "finding"}"',
+         f'angle = "{TYPES[p["type"]]}"', f'slot = "{slot}"', f'visual = "{"chart" if img else "none"}"', 'link_position = "last"']
+    if p.get('reshare_of'):
+        L.append(f'reshare_of = "{p["reshare_of"]}"')
+    L += P.claim_lines([(None, c['claim'], c['support']) for c in p['claims']])
+    L += ['', '[[parts]]', f'text = {P.toml_str(p["text"].strip())}']
+    if img:
+        L += img
+    if p.get('x_text'):
+        L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}'] + [
+            x.replace('[[parts.images]]', '[[variants.x.parts.images]]') for x in (img or [])]
+    P.write(q.QUEUE, pid, L)
+    return pid
+
+
+def launch_day(slug):
+    posts, _ = q.load_all()
+    th = sorted(p.id for p in posts if p.id.endswith(f'-{slug}-thread'))
+    if th:
+        return th[-1][:10]
+    st = json.load(open(os.path.join(study_dir(slug), 'study.json'), encoding='utf-8'))
+    return st['date']
+
+
+def queue_initial(b, after=None, extra_taken=()):
+    """Queues the bank's initial posts (essential first, then high) on free days, GAP_DAYS apart, from launch + 3 (the
+    discovery post takes launch + 2). Returns [(post id, date)]."""
+    slug = b['slug']
+    launch = launch_day(slug)
+    done = queued_ids(slug)
+    todo = [p for p in b['post'] if p.get('status') == 'initial' and p.get('use') not in CARRIED and p['id'] not in done]
+    todo.sort(key=lambda p: PRIORITIES.index(p['priority']))
+    posts, _ = q.load_all()
+    promised = set(extra_taken)
+    nxt = after or dt.date.fromisoformat(launch) + dt.timedelta(days=3)
+    out = []
+    for p in todo:
+        when = q.free_day(posts, nxt, occupied_extra=promised)
+        promised.add(when)
+        out.append((write_post(b, p, when, 'follow-up', launch), when))
+        nxt = when + dt.timedelta(days=GAP_DAYS)
+    return out
+
+
+def release(count=1, after=None, state=None, exclude=()):
+    """The rolling queue: queues the next `count` reserve posts across all banks (oldest study first, then priority),
+    one per free day from `after`, GAP_DAYS apart. Returns [(post id, date)]."""
+    cands = []
+    for b in all_banks():
+        if b['slug'] in exclude:
+            continue
+        done = set(queued_ids(b['slug'])) | sent_ids(b['slug'], state)
+        for p in b.get('post', []):
+            if p.get('status') == 'reserve' and p.get('use') not in CARRIED and p['id'] not in done:
+                cands.append((not p.get('reshare_of'), launch_day(b['slug']), PRIORITIES.index(p['priority']), b, p))
+    cands.sort(key=lambda c: c[:3])   # reshares first: an agent wrote them on purpose (reshare.py)
+    posts, _ = q.load_all()
+    nxt = after or (dt.date.today() + dt.timedelta(days=1))
+    promised, out = set(), []
+    for _, launch, _, b, p in cands[:count]:
+        when = q.free_day(posts, nxt, occupied_extra=promised)
+        promised.add(when)
+        out.append((write_post(b, p, when, 'update', launch), when))
+        nxt = when + dt.timedelta(days=GAP_DAYS)
+    return out
+
+
+def plan(state=None):
+    for b in all_banks():
+        slug = b['slug']
+        qd, sent = queued_ids(slug), sent_ids(slug, state)
+        print(f'{slug}:')
+        for p in b.get('post', []):
+            where = (f'carried by the {p["use"]} post' if p.get('use') in CARRIED else 'sent' if p['id'] in sent
+                     else f'queued for {qd[p["id"]].scheduled:%Y-%m-%d}' if p['id'] in qd else p['status'])
+            print(f'  {p["id"]:<22} {p["type"]:<18} {p["priority"]:<9} {where}')
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    c = sub.add_parser('check'); c.add_argument('banks', nargs='*')
+    qq = sub.add_parser('queue'); qq.add_argument('bank')
+    r = sub.add_parser('release'); r.add_argument('--count', type=int, default=1); r.add_argument('--after'); r.add_argument('--state')
+    pl = sub.add_parser('plan'); pl.add_argument('--state')
+    a = ap.parse_args(argv)
+    if a.cmd == 'check':
+        banks = [load(x) for x in a.banks] if a.banks else all_banks()
+        errs = [e for b in banks for e in check(b)]
+        for e in errs:
+            print('ERROR', e)
+        print(f'{len(banks)} bank(s) checked: {"FAILED" if errs else "passed"}')
+        return 1 if errs else 0
+    if a.cmd == 'queue':
+        b = load(a.bank)
+        if (errs := check(b)):
+            sys.exit('Bank refused:\n  ' + '\n  '.join(errs))
+        for pid, when in queue_initial(b):
+            print(f'queued {pid} for {when}')
+        return 0
+    if a.cmd == 'release':
+        for pid, when in release(a.count, dt.date.fromisoformat(a.after) if a.after else None, a.state):
+            print(f'released {pid} for {when}')
+        return 0
+    plan(a.state)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

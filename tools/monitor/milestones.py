@@ -26,6 +26,17 @@ Milestones:
   timely-commentary 8 published studies or research notes (founder decision, December 10, 2026): switch on the weekly
                   watch that drafts short research commentaries when an event or claim makes published findings
                   relevant, plus a calendar of predictable moments (halvings, upgrades, annual reviews) (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
+  list-submissions  8 published studies or research notes (founder decisions, December 9, 2026; the gate submit.py
+                  enforces): get resource-list submissions and attribution requests switched on. The founder records the
+                  standing decision drafted in CHANNELS.md, creates the bot account (SETUP.md section 10) and sets the switches.
+  glossary        8 published studies or research notes (founder decision, December 9, 2026, "evergreen glossary and
+                  territory pages, deferred until there is enough published research"): build the glossary of terms by their
+                  economic meaning, from published definitions only.
+  footprint-report 8 published studies or research notes (founder decision, December 10, 2026): report the footprint
+                  metrics (readers.py FOOTPRINT) against their history, and recommend which channels to keep.
+  people-list     8 published studies or research notes (founder decision, December 9, 2026): build the private
+                  people-and-communities list in the private research repository, used only by automated channels (follow
+                  candidates, podcast show matching). No outreach emails, no relationship tracking.
 Needs GITHUB_TOKEN with issues: write and GITHUB_REPOSITORY (both supplied by the Action).
 """
 import argparse, datetime as dt, json, os, sys, urllib.parse, urllib.request
@@ -40,8 +51,13 @@ MILESTONES = [{
              '(/research/catalogue.json). Show each path on the study pages it contains and on the research register. '
              'A path is an organisation of the work, not a statement of what is known: no "what we know" or "established '
              'findings" language. Each path may note where a finding changed in a later version, where results remain '
-             'uncertain or conflict, and what the chain cannot show, in the studies\' own published words. No list of '
-             'questions under investigation. Paths only link published work and add no claims. The reading paths page '
+             'uncertain or conflict, and what the chain cannot show, in the studies\' own published words. Use the reader '
+             'questions in site.json research_themes and each study\'s themes. Each path opens with a short reference '
+             'answer (founder decision, December 10, 2026): a few sentences backed by the published findings (link their '
+             'finding ids and show their current status), separating what the evidence supports from what is unresolved, '
+             'with a visible "Last reviewed" date that changes only when someone reviews the answer. The path may list '
+             'the open questions its studies leave (study.json open_questions). Paths only link published work and add no '
+             'new claims. The reading paths page '
              'becomes the site\'s "Start here" page (founder decision, December 10, 2026): link it as "Start here" from the '
              'homepage and navigation. The build goes in an ordinary pull request.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
@@ -83,7 +99,14 @@ MILESTONES = [{
              'Task: draft one publication that brings together what the year\'s published studies found about Bitcoin as an '
              'economic system (denomination, transaction behaviour, saving and holding, block space, changes over time), '
              'in their own published words and versions; clearly separate any outside evidence; give each finding its '
-             '"what this does not show"; and end with the questions that remain and what the chain cannot observe. No new '
+             '"what this does not show"; and end with the questions that remain and what the chain cannot observe. It is not a '
+             'list of articles: it has four sections (founder decision, December 10, 2026): "What we changed our mind about" '
+             '(earlier interpretations a later study or version revised, with both versions linked); "What was replicated or '
+             'challenged" (retests, replications, outside challenges and their outcome, from study.json related links, the '
+             'challenge page and the impact reports); "Where studies contradict" (findings in tension, stated plainly, '
+             'unresolved where they are unresolved); and "How the state of evidence changed" (what is better measured, '
+             'longer observed or more qualified than a year ago, and what is still open). Empty sections say so; never '
+             'force a connection or invent a change of mind. No new '
              'empirical claims and no "state of knowledge" overclaiming. It is a publication: HTML preview to the founder, '
              'merged only after "approve". It counts toward the weekly publication slots.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
@@ -122,6 +145,85 @@ MILESTONES = [{
              'founder says "approve". It uses a free weekly publication slot.\n'
              '5. Before the first one, propose how commentaries appear on the site (the three publication types are '
              'fixed today), for the founder to decide.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'list-submissions', 'min_published': 8,
+    'title': 'Switch on resource-list submissions and attribution requests',
+    'body': ('{n} studies and research notes are published, the gate the founder set on December 9, 2026 for resource-list '
+             'submissions (enforced by tools/distribute/submit.py) and automated attribution requests.\n\n'
+             'Task:\n'
+             '1. Re-check every `verified` target in distribution/targets.toml: read its README, contributing rules and pull '
+             'request template again, and mark any list that has closed or now forbids self-promotion `not-a-fit`. Promote '
+             'a `candidate` only after the same check. This is an agent-merged pull request.\n'
+             '2. Run `python3 tools/distribute/submit.py --check` and prepare the first submission files '
+             '(distribution/submissions/<id>.toml): one line per list, the study\'s own title, a description no stronger '
+             'than its published summary.\n'
+             '3. Ask the founder, in ONE message with paste-ready steps, for the three one-time steps only they can do: '
+             'record the standing decision drafted in CHANNELS.md ("Resource-list submissions") in the decision log (Record '
+             'tab); create the bot account and its token (SETUP.md section 10, secret BOT_GITHUB_TOKEN); and set the '
+             'variables SUBMISSIONS_ENABLED and ATTRIBUTION_REQUESTS_ENABLED to true in the distribution environment '
+             '(PLAYBOOK section 15). Nothing is submitted, and no attribution request is opened, until all three are done.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'glossary', 'min_published': 8,
+    'title': 'Build the evergreen glossary',
+    'body': ('{n} studies and research notes are published, enough for the evergreen glossary the founder accepted on '
+             'December 9, 2026 and deferred until there was enough published research.\n\n'
+             'Task: one glossary page (/glossary/) of the terms our published work uses (for example unit of account, '
+             'transaction output, fee rate, dust, UTXO), each explained by its economic meaning first and its technical '
+             'definition second, under the Audience and Language Standard (PLAYBOOK section 7c). Every definition comes from, '
+             'or agrees with, the definition on a published page and links every study that uses the term; study pages link '
+             'a term to its entry the first time it appears. No new claims, no "what we know" framing, no list of open '
+             'questions. Add the page to the sitemap, llms.txt and the research catalogue; translations follow through the '
+             'usual next-day run. An ordinary site pull request, merged by the agent once checks pass.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'people-list', 'min_published': 8,
+    'title': 'Build the private people-and-communities list',
+    'body': ('{n} studies and research notes are published, the gate the founder set on December 9, 2026 for the private '
+             'people-and-communities list.\n\n'
+             'Task, in the private research repository (outreach/people/), never in this public repository: a list of '
+             'public accounts and communities whose readers are likely to value our published work (economists, data '
+             'journalists, Bitcoin researchers, open-data and reproducibility groups), each with the public page it came '
+             'from, its platform and the published studies it relates to. It is used only by automated channels: as a '
+             'source of follow candidates for tools/distribute/follows.py (within its daily cap and veto list) and of show '
+             'matching for podcast outreach. Not done: outreach emails, DMs, replies, relationship tracking, scoring people, '
+             'or anything that names a person on the public site or in public logs. Keep a do-not-contact list; an opt-out '
+             'is final. Agent-merged pull request in the research repository.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'footprint-report', 'min_published': 8,
+    'title': 'Report the footprint: 8 studies or research notes are published',
+    'body': ('{n} studies and research notes are published, the milestone the founder set on December 10, 2026: "8 studies '
+             'plus a measurable footprint".\n\n'
+             'Task: write a one-page footprint report for the founder from the monthly reports on the distribution-log '
+             'branch (monitor/impact/ and monitor/readers/): each footprint measure defined in tools/monitor/readers.py '
+             '(FOOTPRINT), its value at launch of reporting and now, month by month, using the definitions exactly as '
+             'written (never redefined after the fact), plus which channels brought new and returning readers and '
+             'subscribers. Say plainly where a source was not connected. Then propose, as recommendations only, which '
+             'channels to keep, change or drop, and whether the pause on new marketing automation (founder rule, '
+             'December 10, 2026) should end. Recommendations are not decisions until the founder records them.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'research-map', 'min_published': 20,
+    'title': 'Build the visual research map and prepare the Hacker News post',
+    'body': ('{n} studies and research notes are published, the checkpoint the founder set on December 10, 2026 for the visual '
+             'research map and the first Hacker News post.\n\n'
+             'Task 1, the visual research map (/map/): a static diagram of how our published work connects, drawn ONLY from '
+             'declared relationships: study.json `related` and `supersedes`, as listed in /research/catalogue.json. Nodes are '
+             'publications (title, type badge, version, link); edges are the declared relations, labelled with the relation. '
+             'Group by the reader questions used for the reading paths. Never a "settled knowledge", "what we know" or '
+             'knowledge-map framing: no verdict colours, no "proven" or "established" labels, nulls and inconclusive results '
+             'shown exactly like positive ones, and each node carries its "what this does not show" line on hover or focus. '
+             'Built at build time from the catalogue (no live data, no tracking), with a plain list version for screen readers '
+             'and mobile. Before building, audit every published study.json `related` list for missing or one-sided links and '
+             'fix them in the same pull request. An ordinary site pull request, merged by the agent once checks pass.\n\n'
+             'Task 2, Hacker News (founder decision, December 10, 2026: post once 20 reports are published). Posting there is '
+             'by hand only (automation is banned there and by our rules). Prepare ONE submission: the strongest published study '
+             'or the research register, its own title (no editorialising), and a short first comment written as The Economic Node '
+             'that states the finding with its "what this does not show" line and links the data and code. Send the founder, '
+             'in one message, the paste-ready title, URL and comment, and suggest a weekday morning US time. Nothing else on '
+             'Hacker News: no repeat posts, no vote requests, no other forums.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }]
 

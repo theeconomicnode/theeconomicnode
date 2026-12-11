@@ -36,13 +36,14 @@ published page) and the chart files in outputs/. Nothing is
 reworded beyond joining published sentences, so every claim's support is the field it was copied from. Then run
 check.py --preview, which applies the playbook's rules, as for any post.
 """
-import argparse, datetime as dt, json, os, re, shutil, subprocess, sys
+import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import postqueue as q  # noqa: E402
 
 SITE = q.SITE
+SITE_HOST = re.sub(r"^https?://", "", SITE).rstrip("/")
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
 
@@ -165,15 +166,29 @@ def thread_parts(st, entry, url, ed, chart, with_link=True):
 
 
 def split_long(parts, platform):
-    """Splits a part over the platform's limit at its blank line or its labelled sentences; refuses if a piece is still
-    too long (fit())."""
+    """Splits a part over the platform's limit at its blank lines, then between whole sentences; refuses if a single
+    sentence is still too long (fit())."""
     out = []
     for p in parts:
         if q.text_length(platform, p) <= q.LIMITS[platform]:
             out.append(p)
             continue
-        pieces = p.split('\n\n') if '\n\n' in p else p.replace('. What we counted', '.\x00What we counted').split('\x00')
-        out += [fit(x, platform) for x in pieces]
+        for piece in p.split('\n\n'):
+            if q.text_length(platform, piece) <= q.LIMITS[platform]:
+                out.append(piece)
+                continue
+            # Still too long: split between whole sentences, joining neighbours again while they fit. Nothing is reworded.
+            piece = re.sub(r'(?<=[.?!])\s+(?=[A-Z(])', '\x00', piece)
+            buf = ''
+            for s in piece.split('\x00'):
+                joined = f'{buf} {s}' if buf else s
+                if buf and q.text_length(platform, joined) > q.LIMITS[platform]:
+                    out.append(fit(buf, platform))
+                    buf = s
+                else:
+                    buf = joined
+            if buf:
+                out.append(fit(buf, platform))
     return out
 
 
@@ -278,6 +293,47 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     return alt
 
 
+STRIP_H = 64   # the link strip under every chart posted to social media
+
+
+def short_url(study_dir):
+    """theeconomicnode.com/s/<id>: the short address (a redirect page built by build.py short_links()) of the study."""
+    st = json.load(open(os.path.join(study_dir, 'study.json'), encoding='utf-8'))
+    return SITE_HOST + f'/s/{str(st.get("id", "")).lstrip("0") or "0"}'
+
+
+def link_strip(study_dir):
+    """A thin band under the chart: our wordmark and the study's short address, so a screenshot shared anywhere, without
+    its post, still leads back to the study (founder approval, December 10, 2026)."""
+    import card as C
+    return (f'<div style="height:{STRIP_H}px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;'
+            f'padding:0 40px;border-top:1px solid {C.LINE};background:#fff">{C.wordmark(26)}'
+            f'<span style="font:500 24px/1 {C.SANS};color:{C.INK2}">{html.escape(short_url(study_dir))}</span></div>')
+
+
+def postable(study_dir, c, url):
+    """Social platforms take PNG or JPEG only. A chart published as SVG is rendered once to studies/<slug>/cards/<name>.png
+    (published with the study, so Nostr can link it); returns the chart with 'src' (local file) and 'url' set."""
+    src = os.path.join(study_dir, 'outputs', c['file'])
+    if c['file'].lower().endswith(('.png', '.jpg', '.jpeg')):
+        return {**c, 'src': src, 'url': f'{url}outputs/{c["file"]}'}
+    if not c['file'].lower().endswith('.svg'):
+        sys.exit(f'chart {c["file"]}: social platforms need PNG, JPEG or an SVG to render')
+    name = os.path.splitext(c['file'])[0] + '.png'
+    out_dir = os.path.join(study_dir, 'cards')
+    os.makedirs(out_dir, exist_ok=True)
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
+    import card as C
+    svg = open(src, encoding='utf-8').read()
+    doc = ('<!DOCTYPE html><html><head><style>' + C.FONT_FACES + 'html,body{margin:0;background:#fff}'
+           'svg{display:block;width:1440px;height:auto}</style></head><body>' + svg + link_strip(study_dir) + '</body></html>')
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    h = round(1440 * float(m.group(2)) / float(m.group(1))) if m else 800
+    h += STRIP_H
+    C.render(doc, (1440, h), os.path.join(out_dir, name))
+    return {**c, 'file': name, 'src': os.path.join(out_dir, name), 'url': f'{url}cards/{name}'}
+
+
 def write(qdir, pid, lines):
     d = os.path.join(qdir, pid)
     os.makedirs(d, exist_ok=True)
@@ -321,35 +377,66 @@ def main(argv):
     for pid_, old, new in reschedule_for_launch(existing, day, mine, now):
         print(f'moved {pid_} from {old} to {new}: the launch of {slug} takes precedence')
 
-    def img_lines(c):
-        return ['[[parts.images]]', f'file = "{c["file"]}"', f'alt = {toml_str(c["alt"])}', f'url = "{url}outputs/{c["file"]}"']
+    if kc:
+        kc = postable(a.study_dir, kc, url)
 
-    # 1. Launch thread, "the finding" format, + Nostr long-form summary. (Email: the weekly digest, digest.py.)
-    parts = split_long(thread_parts(st, entry, url, ed, kc), 'bluesky')
-    xparts = split_long(thread_parts(st, entry, url, ed, kc, with_link=False), 'x')
-    if len(parts) > 6:
-        sys.exit(f'launch thread has {len(parts)} parts; the playbook allows 6. Shorten the published sentences.')
+    def img_lines(c):
+        return ['[[parts.images]]', f'file = "{c["file"]}"', f'alt = {toml_str(c["alt"])}', f'url = "{c["url"]}"']
+
+    # 1. The announcement: at most three posts, carrying the charts (founder standard, December 10, 2026; PLAYBOOK.md
+    #    section 7a), + the Nostr long-form summary. Written by the agent in the content bank's [announcement] when there
+    #    is one (the standard); otherwise built from published fields: the short answer with the key chart, the second
+    #    chart with its caption, the caveat with the link. (Email: the weekly digest, digest.py.)
+    bank_file = os.path.join(q.ROOT, 'distribution', 'bank', f'{slug}.toml')
+    ann = None
+    if os.path.isfile(bank_file):
+        import bank as B
+        ann = B.load(bank_file).get('announcement')
     art = article(st, entry, url, ed)
     pid = f'{day}-{slug}-thread'
+    folder = os.path.join(a.queue, pid)
+    os.makedirs(folder, exist_ok=True)
     L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Approved by the study\'s publication merge.',
          f'id = "{pid}"', 'kind = "study"', f'scheduled = {at(0, 14, 45)}',
          'platforms = ["bluesky", "nostr", "x"]', f'source = "{url}"', '',
          '[labels]', 'format = "thread"', 'hook = "finding"', 'angle = "finding"', 'slot = "launch"', 'link_position = "last"']
     if kc:
         L.append('visual = "chart"')
-    L += claim_lines(claims(st, entry, ed, kc))
-    attached = False
-    for p in parts:
-        L += ['', '[[parts]]', f'text = {toml_str(p)}']
-        if kc and not attached and kc['caption'] in p:
-            L += img_lines(kc)
-            attached = True
-    for p in xparts:
-        L += ['', '[[variants.x.parts]]', f'text = {toml_str(p)}']
+    if ann:
+        import bank as B
+        aparts = ann.get('part', [])
+        if not 1 <= len(aparts) <= q.MAX_ANNOUNCEMENT_PARTS:
+            sys.exit(f'the announcement has {len(aparts)} posts; the standard is at most {q.MAX_ANNOUNCEMENT_PARTS}')
+        L += claim_lines([(None, c['claim'], c['support']) for c in ann.get('claims', [])] or claims(st, entry, ed, kc))
+        rows = []
+        for n, ap_ in enumerate(aparts):
+            img = B.render_graphic({'slug': slug}, {**ap_, 'id': f'announcement-{n + 1}'}, url, folder)
+            rows.append((fit(ap_['text'].strip(), 'bluesky'), fit((ap_.get('x_text') or ap_['text']).strip(), 'x'), img))
+    else:
+        charts2 = [c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')
+                   and (not kc or c['file'] != st.get('key_chart', {}).get('file'))]
+        c2 = postable(a.study_dir, charts2[0], url) if charts2 else None
+        p3 = f'What this does not show: {caveat(st, ed)}'
+        trip = [(st['short_answer'], kc), (c2['caption'], c2) if c2 else None, (p3 + '\n\n' + url, None)]
+        rows = []
+        for t in [x for x in trip if x]:
+            try:
+                b_ = fit(t[0], 'bluesky'); x_ = fit(t[0].replace('\n\n' + url, ''), 'x')
+            except SystemExit as e:
+                sys.exit(f'{e}\nWrite the announcement in the content bank instead ([announcement], PLAYBOOK.md section 7d).')
+            img = None
+            if t[1]:
+                shutil.copy(t[1]['src'], os.path.join(folder, t[1]['file']))
+                img = img_lines(t[1])
+            rows.append((b_, x_, img))
+        L += claim_lines(claims(st, entry, ed, kc))
+    for b_, _, img in rows:
+        L += ['', '[[parts]]', f'text = {toml_str(b_)}'] + (img or [])
+    for _, x_, img in rows:
+        L += ['', '[[variants.x.parts]]', f'text = {toml_str(x_)}'] + [x.replace('[[parts.images]]', '[[variants.x.parts.images]]')
+                                                                       for x in (img or [])]
     L += ['', '[article]', f'title = {toml_str(art["title"])}', f'summary = {toml_str(art["summary"])}', f'body = {toml_str(art["body"])}']
     made.append(write(a.queue, pid, L))
-    if kc:
-        shutil.copy(os.path.join(a.study_dir, 'outputs', kc['file']), os.path.join(made[-1], kc['file']))
 
     # 1b. The standalone data discovery: one number, one sentence, one caveat, the link, with a big-number card. On every
     #     social platform (X as text), on the first free day after the launch.
@@ -383,12 +470,29 @@ def main(argv):
         shutil.copy(os.path.join(a.study_dir, 'cards', 'discovery.png'), os.path.join(made[-1], 'discovery.png'))
         made.append(os.path.join(a.study_dir, 'cards', 'discovery.png'))
 
-    # 2. Follow-ups: the other editorial formats, one standalone post each, on free days only (at least 3 days apart,
-    #    in weeks with fewer than four publication days), so they never crowd out a new publication.
+    # 2. Supporting posts. The standard (PLAYBOOK.md section 7d): the study's content bank, distribution/bank/<slug>.toml,
+    #    written by the agent before this run: six or seven candidates, the strongest three or four queued now on free
+    #    days, the rest kept in reserve. One reserve post from an older study's bank joins the rolling queue with each
+    #    launch. Without a bank (older studies, tests) the fixed follow-up formats below are used instead.
+    bank_file = os.path.join(q.ROOT, 'distribution', 'bank', f'{slug}.toml')
+    use_bank = os.path.isfile(bank_file) and os.path.abspath(a.queue) == os.path.abspath(q.QUEUE)
+    if use_bank:
+        import bank as B
+        b = B.load(bank_file)
+        if (errs := B.check(b)):
+            sys.exit('Content bank refused:\n  ' + '\n  '.join(errs))
+        for pid_, d in B.queue_initial(b, after=when + dt.timedelta(days=1), extra_taken=promised):
+            made.append(os.path.join(a.queue, pid_)); promised.add(d)
+        for pid_, d in B.release(1, after=day + dt.timedelta(days=1), exclude={slug}):
+            made.append(os.path.join(a.queue, pid_)); print(f'released {pid_} for {d} from an older study\'s reserve')
+    elif os.path.abspath(a.queue) == os.path.abspath(q.QUEUE):
+        print(f'No content bank at distribution/bank/{slug}.toml: write one (PLAYBOOK.md section 7d) and rerun; '
+              'using the fixed follow-up formats for now.')
     after = when + dt.timedelta(days=3)
-    for angle, hook, fparts, chart, cl in followups(st, entry, url, ed):
+    for angle, hook, fparts, chart, cl in ([] if use_bank else followups(st, entry, url, ed)):
+        chart = postable(a.study_dir, chart, url) if chart else None
         try:
-            fparts = [fit(x, 'bluesky') for x in fparts]
+            fparts = split_long(fparts, 'bluesky')
         except SystemExit as e:
             print(f'left out the {angle} follow-up: {e}')
             continue
@@ -407,7 +511,7 @@ def main(argv):
                 L += img_lines(chart)
         made.append(write(a.queue, pid, L))
         if chart:
-            shutil.copy(os.path.join(a.study_dir, 'outputs', chart['file']), os.path.join(made[-1], chart['file']))
+            shutil.copy(chart['src'], os.path.join(made[-1], chart['file']))
 
     charts = [c for c in st.get('charts', []) if c.get('file') and c.get('caption') and c.get('alt')][:3]
     for c in charts:
@@ -428,14 +532,16 @@ def main(argv):
         title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
         alt = ('Captioned video, no sound. Title card "' + entry['title'] + '", then ' + str(len(slides)) +
                ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
-        desc = (f'{st["short_answer"]}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n'
-                'The Economic Node: independent research into Bitcoin as an economic system. Not financial advice. CC BY 4.0.')
+        desc = (f'{st["short_answer"]}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n' + q.SIGNOFF)
+        vtext = st['short_answer'] + '\n\n' + url
+        if q.text_length('bluesky', vtext) > q.LIMITS['bluesky']:
+            vtext = fit(st['short_answer'], 'bluesky')   # the link stays in the launch thread; the sentence is kept whole
         L = [f'# Generated by tools/distribute/package.py from studies/{slug}/ (published). Sent only when VIDEO_ENABLED is true.',
              f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(1, 15, 0)}', 'platforms = ["bluesky", "x", "youtube"]',
              f'source = "{url}"', '', '[labels]', 'format = "video"', 'hook = "finding"', 'visual = "chart"', '',
              '[video]', 'file = "video.mp4"', f'title = {toml_str(title)}', f'alt = {toml_str(alt)}']
         L += claim_lines([claims(st, entry)[1]] + [(None, c['caption'], f'study.json charts caption: \'{c["caption"]}\'') for c in charts])
-        L += ['', '[[parts]]', f'text = {toml_str(fit(st["short_answer"] + chr(10) + chr(10) + url, "bluesky"))}',
+        L += ['', '[[parts]]', f'text = {toml_str(vtext)}',
               '', '[[variants.x.parts]]', f'text = {toml_str(fit(st["short_answer"], "x"))}',
               '', '[[variants.youtube.parts]]', f'text = {toml_str(desc)}']
         made.append(write(a.queue, pid, L))
@@ -461,7 +567,7 @@ def main(argv):
                     f'published text, approved by a human editor. Tables and code are left out; the page is the authoritative version.\n\n'
                     f'The study, its frozen protocol, data, code and reviews: {url}\n\n'
                     + (f'Chapters\n{chap}\n\n' if len(ep.get('chapters', [])) >= 3 else '')
-                    + 'The Economic Node: independent research into Bitcoin as an economic system. Not financial advice. CC BY 4.0.')
+                    + q.SIGNOFF)
             title = f'{entry["title"]} (narrated study)'
             title = title if len(title) <= 100 else entry['title'][:100]
             alt = (f'Narrated video, {M.clock(ep["duration_s"])} long. An AI-generated voice reads the study "{entry["title"]}" over '
@@ -500,7 +606,7 @@ def main(argv):
                    + ', then an end card with the link.')[:1000]
             desc = ('\n\n'.join(meta['lines']) + f'\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n'
                     'Read by an AI-generated voice (Kokoro, an open-source text-to-speech model) from the published text, approved by '
-                    'a human editor. The Economic Node: independent research into Bitcoin as an economic system. Not financial advice. CC BY 4.0.')
+                    'a human editor.\n\n' + q.SIGNOFF)
             L = [f'# Generated by tools/distribute/package.py and tools/media/shorts.py from studies/{slug}/ (published).',
                  '# Sent only when VIDEO_ENABLED and YOUTUBE_ENABLED are true. YouTube only: outside the social posting caps.',
                  f'id = "{pid}"', 'kind = "video"', f'scheduled = {at(d_off, 15, 0)}', 'platforms = ["youtube"]',

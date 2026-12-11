@@ -10,7 +10,7 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 2. Confirm the email Bluesky sends.
 3. **Settings → Privacy and security → Two-factor authentication**: turn on email two-factor.
 4. **Settings → Privacy and security → App passwords → Add app password**. Name it `github-publisher`. Leave "Allow access to your direct messages" **off**. Copy the app password into NordPass (a note on the Bluesky entry). It's shown once.
-5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
+5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. Methods and data open. Not financial advice. theeconomicnode.com` (the bio in `distribution/profile.toml`; since December 10, 2026 the Action keeps the Bluesky description in step with that file, and X and YouTube use the `[bio]` text, which fits X's 160 characters)
 6. Optional, later, recommended: use the domain as the handle (`@theeconomicnode.com`), which proves the account is ours. **Settings → Account → Handle → I have my own domain**, enter `theeconomicnode.com`, choose **DNS panel**. Bluesky shows a TXT record. In Namecheap: **Domain List → Manage → Advanced DNS → Add new record**: type `TXT Record`, host `_atproto`, value exactly as Bluesky shows it (starts `did=did:plc:`). Save, wait a few minutes, then **Verify DNS record** in Bluesky. If you do this, update the `BLUESKY_HANDLE` variable in step 5 to `theeconomicnode.com`.
 
 ## 2. Mastodon (skip)
@@ -250,6 +250,7 @@ GoatCounter counts visits without cookies or personal data. We make the counts p
 2. In GoatCounter click **Settings** (top menu), find **Dashboard viewable by**, choose **Public**, and click **Save** at the bottom of the page.
 3. Done for code `theeconomicnode`: the site now loads the counter. Set the variable `LINK_TAGGING` to `true` (step 5).
 4. For the "Most read" list on the research register (added December 10, 2026; 1 minute): in GoatCounter **Settings**, tick **Allow adding visitor counts on your website** and click **Save**. Until then the list simply stays hidden.
+5. For the monthly "Readers by channel" report (added December 10, 2026; 2 minutes): in GoatCounter open **Settings → API**, click **New API key**, name it `monthly report`, tick only **Read statistics**, and click **Create**. Copy the key. On GitHub open the repository **Settings → Environments → distribution → Add environment secret**, name `GOATCOUNTER_API_TOKEN`, paste the key, **Add secret**. Until then the report says "not connected" for visitors; subscriber counts from Buttondown work without this step.
 
 ## 8. Tell me the public account names
 
@@ -263,15 +264,9 @@ Gives every published study version a citable DOI automatically, the highest-ret
 2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
 3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
 
-## 10. Bot account for resource-list submissions (5 minutes, once; needed only when 8 studies are published)
+## 10. Bot account for resource-list submissions: DO NOT DO THIS STEP
 
-Resource-list pull requests are opened from an institution account rather than your personal one, which keeps you out of them. GitHub allows one machine account per person for automation.
-
-1. Sign out of GitHub (or use a private window) and go to https://github.com/signup. Username `theeconomicnode-bot` (or close). Email: research@theeconomicnode.com once forwarding works. NordPass password. Turn on two-factor authentication.
-2. Profile: name `The Economic Node (submission tool)`, bio `Opens pull requests adding The Economic Node's published research to resource lists.`, website `https://theeconomicnode.com`.
-3. **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**. Note `submissions`, expiration 1 year (put a renewal reminder in your calendar), scope: tick only **`public_repo`**. Copy the token into NordPass.
-4. Don't add this account to the `theeconomicnode` organisation; it only needs to open pull requests elsewhere.
-5. In the `distribution` environment (step 5): secret `BOT_GITHUB_TOKEN` = the token; variable `SUBMISSIONS_ENABLED` = `true` once you have recorded the standing decision (`CHANNELS.md`, "Resource-list submissions").
+Withdrawn on December 10, 2026. When the founder created the bot account, GitHub suspended both it and his main account within minutes. Never ask for, or create, another GitHub account. Directory and resource-list submissions need another route that uses no extra account (PLAYBOOK.md 12a); until one exists they are found, checked and recorded but not sent.
 
 ## 11. Buttondown: email signup (5 minutes)
 
@@ -346,7 +341,7 @@ The podcast is built and costs nothing: a free, open-weight voice (Kokoro) reads
 
 The AI voice is disclosed at the start and end of every episode and in the show and episode descriptions, as Apple's content rule 1.11 requires. Nothing else is needed afterwards. Other apps (Pocket Casts, Overcast, Podcast Index) pick the show up from Apple's directory.
 
-## 14. Google Search Console: read access for the monthly report (10 minutes, once; approved December 10, 2026)
+## 14. Google Search Console: read access for the monthly report (dropped December 10, 2026: the service account email was not accepted; Bing, section 18, gives the search data instead)
 
 The monthly impact report can then say which pages people find in Google and which of our own pages should link to them. It only reads search data; it can't change anything in Search Console. Do this in the Google Cloud project you made for YouTube.
 
@@ -390,6 +385,34 @@ GitHub: **Settings → Secrets and variables → Actions → Variables → New r
 | `DATASETS_ENABLED` | `true` |
 
 That's all. Optional check: **Actions → Distribution: dataset mirrors → Run workflow** (dry run on) lists what would be uploaded. You can do one platform only: the other is skipped while its token is missing.
+
+## 16. Follow log key (3 minutes, once; approved December 10, 2026)
+
+The follow tool (PLAYBOOK.md section 12d) keeps its record of who was followed and why, and your veto list, in the private research repository, because those records name accounts. It needs one key that can write there. Until the key exists the tool only does dry runs and follows nobody.
+
+On your PC, paste this into a terminal. It makes the key in a temporary folder, shows the two parts, and deletes them when you press Enter:
+
+```
+d=$(mktemp -d) && ssh-keygen -q -t ed25519 -N '' -C follows-log -f "$d/k" && echo && echo "=== 1. PUBLIC KEY: paste at https://github.com/theeconomicnode/research/settings/keys/new (title: follows log, tick Allow write access) ===" && cat "$d/k.pub" && echo && echo "=== 2. PRIVATE KEY: paste all lines as environment secret RESEARCH_DEPLOY_KEY (theeconomicnode repo: Settings, Environments, distribution, Add environment secret) ===" && cat "$d/k" && echo && read -p "Pasted both? Press Enter to delete the key files. " _ && shred -u "$d/k" "$d/k.pub" && rmdir "$d" && echo "Deleted."
+```
+
+That's all: the next hourly run starts following. If a run says the key is not readable, run the command again and paste the new private key over the old secret (then delete the old key on the research repository's Deploy keys page). To see who was followed and why: `follows/FOLLOWS.md` in the research repository. To veto someone, tell Claude in chat (or add a line to `follows/veto.txt`). To stop everything, tell Claude, or set the repository variable `FOLLOWS_ENABLED` to `false`.
+
+## 17. Zenodo token: automatic DOIs (3 minutes, once; approved December 10, 2026)
+
+Each published study and research note is deposited on Zenodo automatically, and its DOI is written back to the site (`tools/distribute/zenodo_deposit.py`, workflow `distribution-zenodo.yml`). Until this is done, studies have no DOI, so Google Scholar, OpenAlex and DataCite have nothing to pick up.
+
+1. Sign in to https://zenodo.org (the account already linked to GitHub). Top right menu → **Applications** → **Personal access tokens** → **New token**. Name `theeconomicnode-deposits`. Tick only **deposit:write** and **deposit:actions**. Create, and copy the token.
+2. In GitHub, **Settings → Environments → distribution** (https://github.com/theeconomicnode/theeconomicnode/settings/environments): add secret `ZENODO_TOKEN` = the token, and variable `ZENODO_ENABLED` = `true`.
+
+Study #1 is deposited on the next daily run (11:29 UTC) or straight away if an agent starts the workflow.
+
+## 18. Bing Webmaster API key: who links to us, and searches with few clicks (2 minutes, once; approved December 10, 2026)
+
+1. Sign in to https://www.bing.com/webmasters (theeconomicnode.com is already verified). Click the **gear (Settings)** at the top right → **API access** → **API Key** → **Generate**. Copy the key.
+2. In the same `distribution` environment, add secret `BING_WEBMASTER_API_KEY` = the key.
+
+The monthly impact report then lists the sites linking to us (new ones, broken ones, likely spam) and the searches where we are seen but rarely clicked (`tools/monitor/bing.py`).
 
 ## What happens afterwards
 

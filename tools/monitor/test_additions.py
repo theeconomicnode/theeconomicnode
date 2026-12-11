@@ -92,13 +92,19 @@ class PodcastTests(unittest.TestCase):
 class IndexingTests(unittest.TestCase):
     S = {'slug': 's', 'title': 'Does anyone price in bitcoin?', 'date': '2027-01-14', 'version': '1.0', 'doi': '10.5281/zenodo.5'}
 
-    def get(self, openalex=200, creator='The Economic Node', related=True, files=True):
+    def get(self, openalex=200, creator='The Economic Node', related=True, files=True, s2=200, openaire=1):
         page = ''.join(f'<meta name="{t}" content="x">' for t in indexing.SCHOLAR_TAGS + ('citation_doi',))
         def get(url, method='GET'):
             if url == B + '/research/s/':
                 return 200, page
             if 'openalex' in url:
                 return (openalex, json.dumps({'display_name': self.S['title']})) if openalex == 200 else (openalex, '')
+            if 'semanticscholar' in url:
+                return s2, '{}'
+            if 'openaire' in url:
+                return 200, json.dumps({'header': {'numFound': openaire}})
+            if 'base-search' in url:
+                return 200, f'<a href="https://doi.org/{self.S["doi"]}">'
             if 'datacite' in url:
                 return 200, json.dumps({'data': {'attributes': {'titles': [{'title': self.S['title'] + ' (v1.0)'}],
                     'creators': [{'name': creator}], 'publicationYear': 2027,
@@ -125,6 +131,21 @@ class IndexingTests(unittest.TestCase):
         P, N = indexing.check_study(self.S, dt.date(2027, 1, 20), self.get(openalex=404))
         self.assertEqual(P, []); self.assertTrue(any('OpenAlex' in n for n in N))
 
+    def test_semantic_scholar_missing_after_grace(self):
+        P, _ = indexing.check_study(self.S, dt.date(2027, 3, 30), self.get(s2=404))
+        self.assertTrue(any('Semantic Scholar' in p for p in P))
+
+    def test_openaire_missing_after_grace(self):
+        P, _ = indexing.check_study(self.S, dt.date(2027, 3, 30), self.get(openaire=0))
+        self.assertTrue(any('OpenAIRE' in p for p in P))
+
+    def test_missing_doi_after_seven_days(self):
+        no_doi = {k: v for k, v in self.S.items() if k != 'doi'}
+        P, N = indexing.check_study(no_doi, dt.date(2027, 1, 18), self.get())
+        self.assertEqual(P, []); self.assertTrue(any('no DOI yet' in n for n in N))
+        P, _ = indexing.check_study(no_doi, dt.date(2027, 1, 22), self.get())
+        self.assertTrue(any('no DOI 8 days' in p for p in P))
+
 
 class ClassifyTests(unittest.TestCase):
     def test_classes(self):
@@ -147,8 +168,42 @@ class MilestoneTests(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertIn('opened', milestones.run(8, env, call)[0][1])
         posted = [c[2]['labels'] for c in calls if c[0] == 'POST']
-        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['mcp-server'], ['timely-commentary']])
+        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['mcp-server'], ['timely-commentary'], ['list-submissions'], ['glossary'], ['people-list'], ['footprint-report']])  # research-map waits for 20
         self.assertIn('already', milestones.run(9, env, lambda m, p, t, b=None: [{'number': 1}])[0][1])
+
+    def test_research_map_at_twenty(self):
+        env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
+        posts = []
+        def call(method, path, token, body=None):
+            if method == 'POST':
+                posts.append(body['labels'][0]); return {'html_url': 'u'}
+            return []
+        milestones.run(19, env, call); self.assertNotIn('research-map', posts)
+        milestones.run(20, env, call); self.assertIn('research-map', posts)
+        m = next(x for x in milestones.MILESTONES if x['label'] == 'research-map')
+        self.assertIn('`related`', m['body']); self.assertIn('Never a "settled knowledge"', m['body']); self.assertIn('Hacker News', m['body'])
+
+    def test_annual_synthesis_has_evidence_sections(self):
+        b = next(x for x in milestones.MILESTONES if x['label'] == 'annual-synthesis')['body']
+        for h in ('What we changed our mind about', 'What was replicated or challenged', 'Where studies contradict',
+                  'How the state of evidence changed'):
+            self.assertIn(h, b)
+        self.assertIn('not a list of articles', b)
+
+    def test_moat_indicators(self):
+        with tempfile.TemporaryDirectory() as root:
+            d = os.path.join(root, 'studies', 's'); os.makedirs(os.path.join(d, 'protocol')); os.makedirs(os.path.join(d, 'data'))
+            open(os.path.join(d, 'protocol', 'p.md.ots'), 'w').write('x')
+            json.dump({'version': '1.0', 'protocol': {'file': 'protocol/p.md'}, 'provenance': {'data_sha256': 'h'},
+                       'related': [{'study': '2', 'relation': 'retests'}, {'study': '3', 'relation': 'provides_context'}],
+                       'changelog': [{'date': '2027-01-01', 'type': 'correction', 'text': 'x'}]}, open(os.path.join(d, 'study.json'), 'w'))
+            open(os.path.join(d, 'data', 't.csv'), 'w').write('day,n\n2015-01-01,1\n2026-01-01,2\n')
+            reg = {'studies': [{'slug': 's', 'title': 'S', 'published': True}], 'corrections': [{'x': 1}]}
+            L = '\n'.join(impact.moat(root, reg, {'citations': [1, 2], 'classified': [], 'credited': ['r']}))
+            for want in ('timestamped protocol (OpenTimestamps proof): 1 of 1', 'versioned evidence (version plus data hash): 1 of 1',
+                         '11 years (S)', 'cross-study relations: 2', 'qualifications between studies: 1', 'this window: 2',
+                         'classified reuse): 1', 'Corrections documented: 2', 'Indicators, not targets'):
+                self.assertIn(want, L)
 
     def test_annual_synthesis_waits_for_its_date(self):
         env = {'GITHUB_TOKEN': 't', 'GITHUB_REPOSITORY': 'o/r'}
