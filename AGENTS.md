@@ -10,6 +10,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Publish a study that has not passed every gate, or change a frozen protocol. Amendments are new, dated, timestamped files.
 - Present a finding as stronger than its evidence, or call AI review "peer review".
 - Post automatically to forums, give financial advice or make price predictions.
+- Build new marketing automation (new channels, formats, generators, schedules or outreach tools) before 8 studies and research notes are published (founder rule, December 10, 2026). Fixes to what exists, and measurement, are allowed.
 
 ## Always
 - Run `python3 build.py --check` before any commit that touches the site; it must pass.
@@ -20,6 +21,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Use precise terms: outputs, payments, transactions and entities are different things.
 - Translations (Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean) are made after a page is published, in their own pull request per page, never in the publication pull request: `translations/README.md`. The English is authoritative; at most 3 outside-review rounds per translation; never publish a translation by any route other than `build.py`, which only builds translations that pass the number check and the outside review.
 - Merging (founder rule, Dec 10, 2026): agents may merge their own pull requests for site, tools, translations and fixes once every check passes. New studies and research notes are merged only after the founder says "approve" in chat on the HTML preview. Pull requests that only add or change distribution posts are merged by the agent once no critical outside-review finding is open and every check passes; major findings are warnings listed in the pull request (founder decision, December 10, 2026; PLAYBOOK section 2). Posts inside a study or research note's pull request wait for the founder's "approve".
+- Everything written for readers outside a study page (posts, video and podcast text, the digest, dataset cards, translations, profiles) follows the one-page voice guide `distribution/VOICE.md`, with the promise line "Understanding Bitcoin's economy, one finding at a time." beside the Charter tagline, never replacing it.
 - Distribution posts follow `distribution/PLAYBOOK.md`: generated only from published work, queued in `distribution/queue/` in the pull request that publishes their source (for a study: first its content bank `distribution/bank/<slug>.toml` per PLAYBOOK section 7d, checked with `python3 tools/distribute/bank.py check`, then `python3 tools/distribute/package.py studies/<slug>`), and checked with `python3 tools/distribute/check.py --preview`. The founder's "approve" of that publication approves them, and later post-only pull requests are agent-merged (PLAYBOOK section 2); there is no recurring human step in distribution; never push posts straight to `main`.
 
 ## Commands

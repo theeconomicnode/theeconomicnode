@@ -362,6 +362,32 @@ def nostr(post, parts):
         raise Partial([article], f'{type(e).__name__}: {e}')
 
 
+def bluesky_profile(profile):
+    """Sets the Bluesky account's description from distribution/profile.toml [bluesky], keeping every other field of
+    the profile record (display name, avatar, banner). Swaps on the record's current version, so a concurrent edit in
+    the app is never overwritten silently."""
+    import requests
+    desc = profile['description']
+    if len(desc) > 256:
+        raise ValueError(f'Bluesky description is {len(desc)} characters; the limit is 256')
+    service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
+    s = requests.Session()
+    sess = _check(s.post(f'{service}/xrpc/com.atproto.server.createSession', timeout=TIMEOUT,
+                         json={'identifier': _env('BLUESKY_HANDLE'), 'password': _env('BLUESKY_APP_PASSWORD')})).json()
+    s.headers['Authorization'] = f'Bearer {sess["accessJwt"]}'
+    did, handle = sess['did'], sess['handle']
+    r = s.get(f'{service}/xrpc/com.atproto.repo.getRecord', timeout=TIMEOUT,
+              params={'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self'})
+    cur = _check(r).json() if r.status_code != 400 else {}
+    rec = dict(cur.get('value') or {'$type': 'app.bsky.actor.profile'})
+    rec['description'] = desc
+    body = {'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self', 'record': rec}
+    if cur.get('cid'):
+        body['swapRecord'] = cur['cid']
+    _check(s.post(f'{service}/xrpc/com.atproto.repo.putRecord', timeout=TIMEOUT, json=body))
+    return f'https://bsky.app/profile/{handle}'
+
+
 def nostr_profile(profile):
     """Publishes the account's profile (kind 0) from distribution/profile.toml."""
     key, pubkey = nostr_keys()

@@ -168,7 +168,7 @@ class MilestoneTests(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertIn('opened', milestones.run(8, env, call)[0][1])
         posted = [c[2]['labels'] for c in calls if c[0] == 'POST']
-        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['mcp-server'], ['timely-commentary'], ['list-submissions'], ['glossary'], ['people-list']])  # research-map waits for 20
+        self.assertEqual(posted, [['reading-paths'], ['podcast-outreach'], ['research-challenge'], ['mcp-server'], ['timely-commentary'], ['list-submissions'], ['glossary'], ['people-list'], ['footprint-report']])  # research-map waits for 20
         self.assertIn('already', milestones.run(9, env, lambda m, p, t, b=None: [{'number': 1}])[0][1])
 
     def test_research_map_at_twenty(self):
