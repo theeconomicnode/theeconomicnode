@@ -207,7 +207,21 @@ Selected professional engagements (advisory, consulting, bespoke analysis) are c
 - Scope, confidentiality and conflicts are agreed in writing before work begins.
 - The written engagement terms separate confidential client work from public research: they state which deliverables are confidential to the client and that everything in the public research programme stays outside the engagement.
 - The terms also state that a client can never withhold, delay, edit or veto a public finding, including one that is unfavourable to the client or its market. An engagement that would require this is declined.
-- The site describes the capability only: no service pages, packages, prices, testimonials, prominent calls to action, personal backgrounds or claims of expertise beyond published work. Enquiries go through the Contact page; there is no payment mechanism on the site.
+- The site describes the capability only: no service pages, packages, prices, testimonials, prominent calls to action, personal backgrounds or claims of expertise beyond published work. Enquiries go through the Contact page; advisory work is never paid through the site.
+
+## Reader support
+
+Founder decision, December 11, 2026: the capability is built in from the start, the ask stays quiet.
+
+- **What exists:** a footer link "Support independent research" to `/support/` (`content/support.html`), and one sentence in About's funding paragraph. The page says the research, findings, data and code stay free; contributions buy no influence over questions, methods or findings; no perks, early access, private findings or paywall at any amount.
+- **Amounts:** $5, $10 and $20 a month, all equally visible, $10 preselected as the suggestion, plus another amount and one-off (`site.json` `support.monthly`). No benefits are ever attached to an amount.
+- **Inactive until the founder switches it on.** While `support.active` is false the choices are shown disabled with "Support opens soon" and nothing takes payment. Activation waits until the wallet, privacy, legal and accounting arrangements are verified and there is a body of published studies and a returning audience. Treat any conversion rate (for example 1% of loyal readers) as a planning scenario, not an expectation; reader support is not the business plan.
+- **Switching on is configuration only.** In `site.json` set `support.route` and the matching `support.processor` fields, then `active: true`:
+  - `lightning`: `lightning_address` at a hosted provider. One-off, any amount.
+  - `btcpay`: `btcpay_url` of a hosted BTCPay Server (never on our own node) and `store_id`. One-off invoices in USD.
+  - `links`: a card processor's payment links keyed `monthly:5`, `monthly:10`, `monthly:20`, `monthly:other`, `once:other`. The only route with monthly support.
+  Every route also needs `name` and `privacy_url`. `build.py --check` refuses an incomplete route; once active, the privacy page gains a "Reader contributions" section automatically. Changing the page text takes its translations offline until they are redone.
+- **Never** put a support ask on study, note or methods pages (`build.py --check` fails if one links to `/support/` inside the page), in social posts, the digest or videos, until the founder decides activation. The founder's name never appears on the site; a processor account in the founder's own name is private paperwork.
 
 ## Accounts and security
 

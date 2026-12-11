@@ -23,6 +23,38 @@
   "newsletter": {
     "buttondown_username": "theeconomicnode"
   },
+  "support": {
+    "_note": "Reader support (founder decision, December 11, 2026): a quiet footer link to /support/. Research, findings, data and code stay free; contributions buy no influence, perks, early access or paywalled content. Kept INACTIVE until the wallet, privacy, legal and accounting arrangements are verified and there is a body of studies and a returning audience (RUNBOOK 'Reader support'). To switch on: set route (lightning, btcpay or links), fill the processor fields for it and set active to true; build.py --check refuses an incomplete processor. No support ask on study pages or in posts.",
+    "active": false,
+    "currency_symbol": "$",
+    "monthly": [
+      {
+        "amount": 5,
+        "line": "Support independent research"
+      },
+      {
+        "amount": 10,
+        "line": "Help sustain the research programme",
+        "suggested": true
+      },
+      {
+        "amount": 20,
+        "line": "Make a stronger contribution to independent research"
+      }
+    ],
+    "custom_amount": true,
+    "one_off": true,
+    "route": null,
+    "processor": {
+      "_note": "Fill the fields for the chosen route, then set support.active to true. lightning: lightning_address (name@host at a hosted provider). btcpay: btcpay_url (a hosted BTCPay Server, never our own node) and store_id; one-off invoices in USD. links: card processor payment links keyed monthly:5, monthly:10, monthly:20, monthly:other, once:other. Every route needs name and privacy_url. Bitcoin routes are one-off only; monthly support needs the links route.",
+      "name": null,
+      "privacy_url": null,
+      "lightning_address": null,
+      "btcpay_url": null,
+      "store_id": null,
+      "links": {}
+    }
+  },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
   "podcast": {
     "_note": "Directory links shown on /podcast/ and /subscribe/ once the show is listed (distribution/SETUP.md section 13). The feed is /podcast/feed.xml.",
