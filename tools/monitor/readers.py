@@ -11,7 +11,8 @@ returning readers, subscribers), not by activity; organise the monthly report un
 
 Sources, read only, aggregates only (never an email address, an account or a person):
   - GoatCounter (GOATCOUNTER_API_TOKEN, a read-only API token; site.json "goatcounter"): visitors by referrer and by
-    campaign (our posts carry ?ref=<platform> when LINK_TAGGING is on), and visitors per page.
+    campaign (our posts carry ?ref=<platform> when LINK_TAGGING is on), and visitors per page. Without the token, the
+    public visitor counter (no key) gives the month's visitors for the site and per page, but not channels.
   - Buttondown (BUTTONDOWN_API_KEY, already used by the digest): new subscribers by the channel recorded at signup (the
     site's forms send utm_source and the page in utm_campaign), active subscribers, unsubscribes, and subscribers who
     opened or clicked an email in the month.
@@ -26,7 +27,7 @@ people find us (search, social posts, data and code sites, scholarly indexes, AI
 posts reach followers as well as new people, so they count as discovery here; the report says so. Returning readers
 are measured directly only for email: subscribers who opened or clicked an email in the month.
 """
-import argparse, datetime as dt, json, os, re, sys, urllib.parse, urllib.request
+import argparse, datetime as dt, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UA = 'TheEconomicNode-readers/1.0 (+https://theeconomicnode.com)'
@@ -114,6 +115,30 @@ def goatcounter(code, token, since, until, get=http):
             'total': int(total.get('total') or 0)}
 
 
+def goatcounter_public(code, since, until, paths, get=None):
+    """Without an API token: GoatCounter's public visitor counter (the "Allow adding visitor counts on your website"
+    setting, already on for the "Most read" list). It gives visitors per page and for the whole site in a date range,
+    but no referrers, so channels stay unmeasured. {'public': True, 'refs': [], 'pages': [(path, n)], 'total': n}."""
+    def fetch(path):
+        url = (f'https://{code}.goatcounter.com/counter/{urllib.parse.quote(path, safe="")}.json?'
+               + urllib.parse.urlencode({'start': since, 'end': until}))
+        try:
+            r = (get or http)(url)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return 0
+            raise
+        return int(re.sub(r'\D', '', str(r.get('count', ''))) or 0)
+    return {'public': True, 'refs': [], 'pages': [(p, fetch(p)) for p in paths], 'total': fetch('TOTAL')}
+
+
+def public_paths(root=ROOT):
+    """The home page, the research register and every published page that the "Most read" list ranks."""
+    sys.path.insert(0, os.path.join(root, 'tools'))
+    import most_read
+    return ['/', '/research/'] + [it['path'] for it in most_read.pages(root)]
+
+
 def by_channel(refs, total):
     """{channel: {'kind', 'visitors'}}; visitors without a referrer row count as direct."""
     out = {}
@@ -175,7 +200,9 @@ def pct(a, b):
 def footprint(gc, bd, impact):
     """{key: value or None}; None means the source is not connected."""
     F = dict.fromkeys(k for k, _, _ in FOOTPRINT)
-    if gc:
+    if gc and gc.get('public'):
+        F['readers'] = gc['total']
+    elif gc:
         ch = by_channel(gc['refs'], gc['total'])
         tot = sum(v['visitors'] for v in ch.values())
         F['readers'] = tot
@@ -199,16 +226,22 @@ def report(gc, bd, impact, repo, month, errors=()):
          'Founder decision, December 10, 2026: judge channels by the readers and subscribers they bring, not by activity. '
          'Counts, not targets: nothing here changes what we research or conclude (PLAYBOOK.md section 13). No new marketing '
          'automation is built until 8 studies are published; this section is how we learn what works first.', '']
-    gc_note = None if gc else ('GoatCounter is not connected for reports: add the secret GOATCOUNTER_API_TOKEN '
-                               '(distribution/SETUP.md section 7, step 5).')
+    public = bool(gc and gc.get('public'))
+    gc_note = None if gc else ('GoatCounter could not be read (public visitor counter off, or no goatcounter code in '
+                               'site.json).')
+    ch_note = (None if gc and not public else 'Visitors by channel need a GoatCounter API token (secret '
+               'GOATCOUNTER_API_TOKEN, distribution/SETUP.md section 7, step 5): the public counter gives visitor totals '
+               'per page, not where visitors came from.')
     bd_note = None if bd else 'Buttondown is not connected for reports (BUTTONDOWN_API_KEY).'
-    ch = by_channel(gc['refs'], gc['total']) if gc else {}
-    tot = sum(v['visitors'] for v in ch.values())
+    ch = by_channel(gc['refs'], gc['total']) if gc and not public else {}
+    tot = gc['total'] if public else sum(v['visitors'] for v in ch.values())
     pages = dict(gc['pages']) if gc else {}
 
     # 1. Recognition
     L += [f'### {PRIORITIES[0][0]}', '', PRIORITIES[0][1], '']
-    if gc:
+    if public:
+        L += [f'- Visitors this month: {tot} (GoatCounter public counter)']
+    elif gc:
         d = ch.get('Direct (typed, bookmarked or unknown)', {}).get('visitors', 0)
         L += [f'- Visitors this month: {tot}', f'- Direct visits (typed, bookmarked or unknown): {d} ({pct(d, tot)})']
     else:
@@ -233,23 +266,24 @@ def report(gc, bd, impact, repo, month, errors=()):
     L += [f'### {PRIORITIES[2][0]}', '', PRIORITIES[2][1] + ' Follower channels are routes used by people who already '
           'follow us; discovery channels are routes by which people find us. GoatCounter keeps no visitor identity, so '
           'this split is by channel, and social posts (which also reach followers) count as discovery.', '']
-    if gc or bd:
+    gch = gc and not public
+    if gch or bd:
         new = bd['new'] if bd else {}
         names = sorted(set(ch) | set(new), key=lambda c: (-ch.get(c, {}).get('visitors', 0), c))
         L += ['| Channel | Kind | Visitors | Share | New subscribers |', '|---|---|---:|---:|---:|']
         for c in names:
             v = ch.get(c, {}).get('visitors', 0)
             kind = ch.get(c, {}).get('kind') or dict((x[0], x[1]) for x in CHANNELS).get(c, '')
-            L.append(f'| {c} | {kind} | {v if gc else "n/a"} | {pct(v, tot) if gc else "n/a"} | {new.get(c, 0) if bd else "n/a"} |')
+            L.append(f'| {c} | {kind} | {v if gch else "n/a"} | {pct(v, tot) if gch else "n/a"} | {new.get(c, 0) if bd else "n/a"} |')
         L.append('')
-        if gc:
+        if gch:
             disc = sum(v['visitors'] for v in ch.values() if v['kind'] == 'discovery')
             L += [f'- Discovery channels: {disc} visitors ({pct(disc, tot)}); follower channels: {tot - disc} ({pct(tot - disc, tot)})']
         if bd:
             L += [f'- Email: {bd["active"]} active subscribers; {sum(bd["new"].values())} new and {bd["unsubscribed"]} '
                   f'unsubscribed this month; returning email readers (opened or clicked this month): '
                   f'{bd["returning"]}, of whom {bd["clicked"]} clicked through']
-    for n in (gc_note, bd_note):
+    for n in (gc_note, ch_note, bd_note):
         if n:
             L.append(f'- {n}')
     L.append('')
@@ -260,7 +294,7 @@ def report(gc, bd, impact, repo, month, errors=()):
     L += [f'### {PRIORITIES[3][0]}', '', PRIORITIES[3][1], '',
           f'- Citations of study DOIs found: {len(impact.get("citations", []))}',
           f'- Zenodo downloads (all studies): {dl}',
-          f'- Visitors sent by data and code sites (Kaggle, Hugging Face, Zenodo, GitHub): {data_visits if gc else "n/a"}',
+          f'- Visitors sent by data and code sites (Kaggle, Hugging Face, Zenodo, GitHub): {data_visits if gc and not public else "n/a (needs the API token)"}',
           f'- Credited reuse found: {len(impact.get("credited", [])) + sum(1 for r in impact.get("classified", []) if r[0] == "reuse of a chart, dataset or method")}',
           f'- Uncredited reuse of our dataset files on GitHub: {len(impact.get("uncredited", []))}', '']
 
@@ -276,7 +310,8 @@ def report(gc, bd, impact, repo, month, errors=()):
     n = repo.get('published', 0)
     L += ['## Footprint (reported at 8 studies)', '',
           f'The measurable footprint the founder will review when 8 studies and research notes are published ({n} now). '
-          'Defined December 10, 2026; the definitions do not change once reported. "not connected" means the source has no key.', '',
+          'Defined December 10, 2026; the definitions do not change once reported. "not connected" means the source has no key '
+          'or, for the channel measures, that only GoatCounter\'s public counter is available.', '',
           '| Measure | This month | Definition |', '|---|---:|---|']
     for k, label, defn in FOOTPRINT:
         v = F.get(k)
@@ -311,6 +346,11 @@ def run(since, until, impact=None, env=os.environ, get=http, root=ROOT):
             gc = goatcounter(code, tok, since, until, get)
         except Exception as e:
             errors.append(f'GoatCounter: {type(e).__name__}: {e}')
+    elif code:
+        try:
+            gc = goatcounter_public(code, since, until, public_paths(root), get)
+        except Exception as e:
+            errors.append(f'GoatCounter public counter: {type(e).__name__}: {e}')
     key = env.get('BUTTONDOWN_API_KEY', '').strip()
     if key:
         try:
