@@ -26,3 +26,4 @@ jobs:
           git add tools/review-calibration/2026-12-11-effort
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Effort test results" || exit 0
           for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase -q; done
+# run 2

@@ -12,7 +12,7 @@ critical, and (2) its output tokens are clearly lower. Run variation means neith
 """
 import json, os, subprocess, sys, time, uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
 import translation as T, review as R
 
