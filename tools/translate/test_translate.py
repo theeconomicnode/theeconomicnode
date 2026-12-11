@@ -77,6 +77,9 @@ class TestCJK(Base):
         self.assertEqual(T._numbers(en, 'en', months=True)[0], T._numbers('2026年12月9日、1,234件の出力（3.2%）が端数のない値でした。', 'ja')[0])
         self.assertEqual(T._numbers(en, 'en', months=True)[0], T._numbers('2026년 12월 9일, 1,234개 출력(3.2%)이 딱 떨어지는 값이었습니다.', 'ko')[0])
         self.assertNotEqual(T._numbers(en, 'en', months=True)[0], T._numbers('2026年12月19日，1,234个输出（3.2%）。', 'zh-Hans')[0])
+        # October normalizes like any other 10; a number right after a tag is still read
+        self.assertEqual(T._numbers('Thin days (October 2013).', 'en', months=True)[0], T._numbers('稀少（2013年10月）。', 'zh-Hans')[0])
+        self.assertEqual(T._numbers('<a>1 · The article</a><a>2 · Methods</a>', 'en')[0], ['1', '2'])
 
     def test_peer_review_and_lengths(self):
         segs = [{'kind': 'text', 'en': 'Reviewed by AI.'}, {'kind': 'description', 'en': 'x' * 60}]

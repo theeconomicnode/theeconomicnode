@@ -1,0 +1,1531 @@
+{
+ "lang": "pt-BR",
+ "source": "/research/does-anyone-price-in-bitcoin/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Does anyone price in bitcoin?",
+   "tr": "Alguém define preços em bitcoin?"
+  },
+  {
+   "kind": "description",
+   "en": "Are small bitcoin amounts now round in dollars or in bitcoin? Every block since 2010, tested with predictions frozen before the data was opened.",
+   "tr": "Os valores pequenos em bitcoin hoje são redondos em dólares ou em bitcoin? Cada bloco desde 2010, testando previsões congeladas antes de abrir os dados."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.0 · Published December 10, 2026 · Last reassessed December 10, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Estudo</span> <span class=\"muted\">Versão 1,0 · Publicado em 10 de dezembro de 2026 · Última reavaliação em 10 de dezembro de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Does anyone price in bitcoin?",
+   "tr": "Alguém define preços em bitcoin?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The reader's question: Is Bitcoin actually being used as money?</b> This study looks at one telling part of that question. When people send small amounts, are the amounts round in bitcoin, or round in dollars?",
+   "tr": "<b>A pergunta do leitor: o Bitcoin está mesmo sendo usado como dinheiro?</b> Este estudo examina uma parte reveladora dessa pergunta. Quando as pessoas enviam valores pequenos, eles são redondos em bitcoin ou redondos em dólares?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The blockchain offers little sign that small amounts are increasingly round in bitcoin.</b> Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.",
+   "tr": "<b>O blockchain dá poucos sinais de que os valores pequenos estejam cada vez mais redondos em bitcoin.</b> Entre as saídas de menos de US$ 100 em transações simples, em 2025 e até agora em 2026, a parcela estimada de saídas redondas em dólares (descontado o acaso) supera a parcela das que são múltiplos exatos de 10.000 sats. Ela não supera a parcela dos múltiplos de 1.000 sats. A maior parte da mudança de longo prazo vem do desaparecimento gradual dos valores redondos em bitcoin. Esses números descrevem como os valores são escritos, não em que moeda algo tem preço."
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Resumo"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "O achado em uma frase"
+  },
+  {
+   "kind": "text",
+   "en": "<b>When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.</b>",
+   "tr": "<b>Quando as pessoas enviam pequenos valores em bitcoin, esses valores hoje são redondos em dólares com mais frequência do que em bitcoin pelo critério principal de arredondamento, sobretudo porque os valores redondos em bitcoin ficaram muito mais raros do que há dez anos; por uma medida mais fina em bitcoin, o bitcoin ainda está à frente.</b>"
+  },
+  {
+   "kind": "text",
+   "en": "In plain language",
+   "tr": "Em linguagem simples"
+  },
+  {
+   "kind": "text",
+   "en": "When people choose how much to send, they tend to pick round numbers in the money they count in. We checked Bitcoin's transaction outputs since 2010 for amounts that are round in dollars (like $20) or round in bitcoin (like 0.001 BTC). For small amounts, round-bitcoin figures have become much rarer than ten years ago, while round-dollar figures have moved around a low level, between about 2% and 5% a year since 2014. So round dollars now beat the main round-bitcoin measure. With a finer definition of \"round in bitcoin\", bitcoin still comes out ahead. The chain shows little sign that round-bitcoin amounts are spreading, but it can't say what anything is priced in or which currency people had in mind, and the two measures don't behave exactly alike (see layer 2).",
+   "tr": "Quando as pessoas escolhem quanto enviar, tendem a escolher números redondos no dinheiro em que fazem as contas. Verificamos as saídas das transações de Bitcoin desde 2010 em busca de valores redondos em dólares (como US$ 20) ou redondos em bitcoin (como 0,001 BTC). Nos valores pequenos, os números redondos em bitcoin ficaram muito mais raros do que há dez anos, enquanto a proporção de números redondos em dólares oscilou em um nível baixo, entre cerca de 2% e 5% ao ano desde 2014. Assim, a parcela redonda em dólares hoje supera a principal medida de bitcoin redondo. Com uma definição mais fina de “redondo em bitcoin”, o bitcoin ainda sai na frente. A cadeia mostra poucos sinais de que os valores redondos em bitcoin estejam se espalhando, mas não consegue dizer em que moeda algo tem preço nem que moeda as pessoas tinham em mente, e as duas medidas não se comportam exatamente da mesma forma (veja a camada 2)."
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "Resumo técnico <span>métodos e principais resultados</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
+   "tr": "Usando todos os blocos de 0 a 979.414, classificamos como redondas em dólares ou redondas em bitcoin as saídas de 1.000 sats ou mais em dias com preço, excluindo saídas OP_RETURN e coinbase. Redondo em dólares significa estar a até ±1% de 1, 2, 2,5 ou 5 × 10ⁿ USD no fechamento diário, descontada uma linha de base do acaso tirada de faixas a 3–5% de distância. Redondo em bitcoin significa um múltiplo exato de 10.000 ou de 1.000 sats. Dividimos as saídas por formato de transação e por tamanho em dólares. As previsões foram congeladas e carimbadas no tempo antes de os resultados da segunda varredura serem abertos, e testadas em uma única execução. Entre as saídas pequenas em transações simples, a parcela em dólares supera a de 10.000 sats em 2025 e 2026, mas não a de 1.000 sats. A parcela de 1.000 sats caiu de uma média de 21,5% em 2015–19 para 6,7% em 2022–26. A queda se mantém quando os meses de spam de 2015 são removidos ou o período começa em 2016 (ambos pré-registrados), e em uma análise exploratória de sensibilidade do denominador para saídas de tokens. A parcela em dólares teve média de 3,50% em 2022–26 contra 2,75% em 2015–19, enquanto a de 10.000 sats caiu de 16,24% para 2,99%. Resultado sob o protocolo: confirmado, mais restrito."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Camadas deste estudo"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Este estudo em três camadas:</span><a href=\"#article\">1 · O artigo</a><a href=\"#evidence\">2 · Métodos e resultados completos</a><a href=\"#materials\">3 · Materiais de pesquisa, código e dados</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Principais achados"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "Em 30 segundos"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Small outputs (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.",
+   "tr": "<b>Saídas pequenas (menos de US$ 100) em transações simples, 2025:</b> 3,9% eram redondas em dólares e 2,0% eram múltiplos exatos de 10.000 sats. Incluindo também os múltiplos de 1.000 sats, 5,6% eram redondas em bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
+   "tr": "<b>Menos do que antes:</b> a parcela redonda em 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26. A queda se mantém nas duas verificações que fixamos de antemano e em uma verificação de sensibilidade adicional (tabela na camada 2). A parcela em dólares variou entre 1,7% e 5,1% ao ano, um pouco mais alta em média do que em 2015–19."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Large outputs (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>Saídas grandes (mais de US$ 10.000) em transações simples, 2025:</b> muito mais frequentemente redondas em bitcoin do que em dólares, 10,9% contra 0,4%. A maioria não é redonda em nenhuma das duas. Os dados mostram a diferença no arredondamento, não o seu motivo: não conseguem distinguir poupança, pagamentos ou transferências entre contas."
+  },
+  {
+   "kind": "text",
+   "en": "Round bitcoin amounts have faded among small outputs",
+   "tr": "Os valores redondos em bitcoin minguaram entre as saídas pequenas"
+  },
+  {
+   "kind": "text",
+   "en": "Share of small outputs (under $100) in simple transactions that are a round amount, by year, 2014–2026 (2026 to December 9)",
+   "tr": "Parcela das saídas pequenas (menos de US$ 100) em transações simples com valor redondo, por ano, 2014–2026 (2026 até 9 de dezembro)"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, log scale. Round to 1,000 sats falls from 37% in 2014 to 2.5% in 2026. Round to 10,000 sats falls from 31% to 0.9%. Round in dollars stays between 1.7% and 5.1% with no clear trend. It passes the 10,000-sat line in 2021–22, falls behind in 2023–24, and is ahead again in 2025 and 2026.",
+   "tr": "Gráfico de linhas, escala logarítmica. A parcela de múltiplos de 1.000 sats cai de 37% em 2014 para 2,5% em 2026. A de múltiplos de 10.000 sats cai de 31% para 0,9%. Redondo em dólares fica entre 1,7% e 5,1%, sem tendência clara. Ultrapassa a linha de 10.000 sats em 2021–22, fica para trás em 2023–24 e volta a ficar à frente em 2025 e 2026."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the solid orange line counts outputs that are an exact multiple of 10,000 sats (0.0001 BTC). The dashed orange line also counts multiples of 1,000 sats. The blue line counts outputs within 1% of a round dollar figure at that day's price, minus the ones expected there by chance. The bitcoin side in 2023 may be inflated by <dfn>inscription</dfn> outputs (small coins carrying data, such as images, written into Bitcoin), whose common default is exactly 10,000 sats. We can't separate them in this data. The early years include dice-gambling and spam activity. The scale stretches small numbers so all three lines stay visible.",
+   "tr": "<b>Como ler:</b> a linha laranja contínua conta as saídas que são um múltiplo exato de 10.000 sats (0,0001 BTC). A linha laranja tracejada também conta os múltiplos de 1.000 sats. A linha azul conta as saídas a até 1% de um valor redondo em dólares pelo preço daquele dia, menos as que seriam esperadas ali por acaso. O lado do bitcoin em 2023 pode estar inflado por saídas de <dfn>inscrições</dfn> (moedas de pequeno valor que carregam dados, como imagens, gravados no Bitcoin), para as quais 10.000 sats é um valor padrão comum. Não conseguimos separá-las nestes dados. Os primeiros anos incluem atividade de apostas em jogos de dados e spam. A escala estica os números pequenos para que as três linhas continuem visíveis."
+  },
+  {
+   "kind": "text",
+   "en": "<button class=\"cbtn\" data-t=\"t1\">Show the numbers</button><button class=\"cbtn\" data-copy=\"csv1\">Copy data (CSV)</button>",
+   "tr": "<button class=\"cbtn\" data-t=\"t1\">Mostrar os números</button><button class=\"cbtn\" data-copy=\"csv1\">Copiar dados (CSV)</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).",
+   "tr": "Fonte: The Economic Node, execução principal de 10 de dezembro de 2026. 2026 é parcial (de 1º de janeiro a 9 de dezembro)."
+  },
+  {
+   "kind": "text",
+   "en": "What we measured",
+   "tr": "O que medimos"
+  },
+  {
+   "kind": "text",
+   "en": "People tend to pick round numbers in the money they count in. Someone counting in dollars sends $50, which shows up on the chain as an odd amount like 0.00052381 BTC. Someone counting in bitcoin sends a clean 0.001 BTC. So we went through every block in Bitcoin's history and asked, for each <dfn>output</dfn> (a coin that a transaction creates), which currency its amount is round in. Bitcoin amounts are counted in <dfn>sats</dfn>: one sat is a hundred-millionth of a bitcoin.",
+   "tr": "As pessoas tendem a escolher números redondos no dinheiro em que fazem as contas. Quem faz as contas em dólares envia US$ 50, que aparecem na cadeia como um valor quebrado, por exemplo 0,00052381 BTC. Quem faz as contas em bitcoin envia o valor redondo de 0,001 BTC. Então percorremos cada bloco da história do Bitcoin e perguntamos, para cada <dfn>saída</dfn> (uma moeda que uma transação cria), em que moeda seu valor é redondo. Os valores em bitcoin são contados em <dfn>sats</dfn>: um sat é a cem milionésima parte de um bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "The headline numbers use <b>simple transactions</b> (one or two outputs, not a consolidation). Shape is a structural class, not a label for payments or for who sent them: a simple transaction can carry a payment, a withdrawal or a self-transfer, usually with a change output. Outputs in batch-shaped transactions (ten or more outputs) are reported separately in layer 2. Batches can come from any exchange, payment processor or custodial service.",
+   "tr": "Os números principais usam <b>transações simples</b> (uma ou duas saídas, sem ser uma consolidação). O formato é uma classe estrutural: não identifica pagamentos nem quem fez o envio; uma transação simples pode conter um pagamento, um saque ou uma transferência para si mesmo, geralmente com uma saída de troco. As saídas em transações em formato de lote (dez ou mais saídas) são apresentadas separadamente na camada 2. Os lotes podem vir de qualquer corretora, processador de pagamentos ou serviço custodial."
+  },
+  {
+   "kind": "text",
+   "en": "Large outputs are round in bitcoin more often; small ones lean to dollars",
+   "tr": "As saídas grandes são redondas em bitcoin com mais frequência; as pequenas pendem para os dólares"
+  },
+  {
+   "kind": "text",
+   "en": "Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close",
+   "tr": "Parcela das saídas em transações simples que são redondas em cada moeda, 2025, por tamanho em dólares no fechamento diário"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each group is one size class. Blue is round in dollars. Solid orange is round to 10,000 sats, and the lighter bar also counts 1,000-sat multiples. Only under $100 do dollars beat the 10,000-sat measure. Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts (see \"Can the two measures be compared?\").",
+   "tr": "<b>Como ler:</b> cada grupo é uma classe de tamanho. A barra azul mostra a parcela redonda em dólares. A laranja sólida mostra os múltiplos exatos de 10.000 sats, e a barra mais clara também conta os múltiplos de 1.000 sats. Só abaixo de US$ 100 os dólares superam a medida de 10.000 sats. Parte desse padrão pode vir de como o teste do bitcoin funciona: é mais fácil passar nele com valores grandes (veja “As duas medidas podem ser comparadas?”)."
+  },
+  {
+   "kind": "text",
+   "en": "<button class=\"cbtn\" data-copy=\"csv2\">Copy data (CSV)</button>",
+   "tr": "<button class=\"cbtn\" data-copy=\"csv2\">Copiar dados (CSV)</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, main run. Calendar year 2025; 154.5 million outputs in simple transactions.",
+   "tr": "Fonte: The Economic Node, execução principal. Ano civil de 2025; 154,5 milhões de saídas em transações simples."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "A parte surpreendente"
+  },
+  {
+   "kind": "text",
+   "en": "Whether dollars or bitcoin \"win\" depends on a choice that looks technical: how round an amount must be to count as round in bitcoin. At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does. We fixed both levels before running the test, and we report both. A second surprise: over the long run, dollars took the lead mostly because round-bitcoin amounts faded. Between 2015–19 and 2022–26, the 10,000-sat share fell by about 13 points while the dollar share rose by less than 1. The last step, from 2024 to 2025, came from both sides: dollars up 2.3 points, bitcoin down 0.7. The lesson goes beyond this study. The chain carries real but fragile evidence about which money people count in, and one headline number can hide how much the answer depends on definitions.",
+   "tr": "Se os dólares ou o bitcoin “vencem” depende de uma escolha que parece técnica: quão redondo um valor precisa ser para contar como redondo em bitcoin. Com múltiplos de 10.000 sats (0,0001 BTC), os dólares lideram entre as saídas pequenas. Com múltiplos de 1.000 sats, lidera o bitcoin. Fixamos os dois níveis antes de executar o teste e apresentamos ambos. Uma segunda surpresa: no longo prazo, os dólares assumiram a liderança sobretudo porque os valores redondos em bitcoin minguaram. Entre 2015–19 e 2022–26, a parcela de 10.000 sats caiu cerca de 13 pontos percentuais, enquanto a parcela em dólares subiu menos de 1. O último passo, de 2024 para 2025, veio dos dois lados: a parcela em dólares subiu 2,3 pontos e a de bitcoin caiu 0,7. A lição vai além deste estudo. A cadeia traz evidências reais, mas frágeis, sobre em que dinheiro as pessoas fazem as contas, e um único número de destaque pode esconder o quanto a resposta depende das definições."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "O contra-argumento mais forte"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the evidence suggests:</b> among small on-chain outputs, round amounts in bitcoin have become rare, and round amounts in dollars now outnumber the main round-bitcoin measure.",
+   "tr": "<b>O que a evidência sugere:</b> entre as saídas pequenas na cadeia, os valores redondos em bitcoin se tornaram raros, e os valores redondos em dólares hoje são mais numerosos do que os classificados como redondos em bitcoin pela medida principal."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What else could explain it:</b> the two measures could be drifting for mechanical reasons, not behavioural ones. Two mechanisms matter most.",
+   "tr": "<b>O que mais poderia explicar isso:</b> as duas medidas podem estar mudando por razões mecânicas, não comportamentais. Dois mecanismos importam mais."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Dollar detection.</b> We value each output at the day's closing price. When bitcoin swings within a day, a payment typed as exactly $50 can land outside our ±1% band and go uncounted. Volatility therefore hides dollar rounding, and it changes from year to year.",
+   "tr": "<b>Detecção de valores redondos em dólares.</b> Avaliamos cada saída pelo preço de fechamento do dia. Quando o bitcoin oscila ao longo do dia, um pagamento digitado como exatamente US$ 50 pode cair fora da nossa faixa de ±1% e não ser contado. Portanto, a volatilidade esconde o arredondamento em dólares, e ela muda de ano para ano."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The fixed sat step.</b> The bitcoin test is a fixed step of 10,000 sats. As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can't pass it at all. The test grew mechanically stricter for small outputs.",
+   "tr": "<b>O passo fixo em sats.</b> O teste do bitcoin usa um passo fixo de 10.000 sats. À medida que o preço subiu, esse passo passou a ser uma fatia maior de um pagamento pequeno. Aos preços de 2025, saídas abaixo de cerca de US$ 10 não conseguem passar nele de jeito nenhum. O teste ficou mecanicamente mais rigoroso para as saídas pequenas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What would tell them apart:</b> for detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.",
+   "tr": "<b>O que permitiria distinguir as duas explicações:</b> para a detecção, repetir a comparação em dias calmos, quando o preço se move menos e menos valores redondos em dólares deixam de ser contados (menos, mas não nenhum). Fixamos essa verificação antes de olhar os dados. Para o passo em sats, é preciso um teste de bitcoin que acompanhe a escala do valor. Estes dados não permitem isso; nossa próxima varredura permitirá."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the checks found:</b> the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.",
+   "tr": "<b>O que as verificações encontraram:</b> a parcela em dólares está fortemente associada à amplitude de preço do dia, mas o ano de cruzamento não se altera. Nos dias calmos a parcela em dólares é muito maior: em 2025 foi de 5,5% nos dias mais calmos e de 1,2% nos mais voláteis. A parcela em bitcoin também foi um pouco maior nos dias voláteis, 2,8% ante 1,9%, então dias calmos e voláteis têm atividades diferentes, não apenas detecção diferente. Sob a regra que fixamos de antemano, os dólares continuam à frente a partir de 2025 nos dias calmos. O efeito do passo fixo continua sem teste."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What remains unresolved:</b> how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.",
+   "tr": "<b>O que continua sem resposta:</b> quanto da queda e do padrão por tamanho o passo fixo explica, e se US$ 50 redondos são um preço ou a compra de US$ 50 de bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "O que isso significa"
+  },
+  {
+   "kind": "text",
+   "en": "An influential advocacy essay by <a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a> (2018), drawing on <a href=\"https://mises.org/library/book/origins-money\">Menger</a> and <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>, argues that money matures in stages: first something people save in, then spend with, and only then price things in. That account is a hypothesis this study can't test: rounding doesn't identify prices, the currency anyone thinks in, or a monetary stage. The most we can say is that this one measure shows no sign of round-bitcoin amounts spreading among small on-chain outputs.",
+   "tr": "Um influente ensaio de defesa do bitcoin de <a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a> (2018), apoiado em <a href=\"https://mises.org/library/book/origins-money\">Menger</a> e <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>, argumenta que o dinheiro amadurece em estágios: primeiro algo em que as pessoas poupam, depois algo com que gastam e só então algo em que dão preço às coisas. Esse relato é uma hipótese que este estudo não pode testar: o arredondamento não identifica preços, a moeda em que alguém pensa nem um estágio monetário. O máximo que podemos dizer é que esta medida específica não mostra sinal de que valores redondos em bitcoin estejam se espalhando entre as saídas pequenas na cadeia."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this establishes, and what it doesn't.</b> The ledger shows which currency output amounts are round in. That is consistent with amounts being chosen in that currency, but it doesn't prove it. <b>No result here shows that goods or services are priced in dollars, or in bitcoin.</b> Showing that would need evidence from off the chain, such as merchant price lists and wallet defaults.",
+   "tr": "<b>O que isto estabelece e o que não estabelece.</b> O registro contábil mostra em que moeda os valores das saídas são redondos. Isso é compatível com os valores terem sido escolhidos nessa moeda, mas não prova isso. <b>Nenhum resultado aqui mostra que bens ou serviços têm preço em dólares, ou em bitcoin.</b> Mostrar isso exigiria evidências de fora da cadeia, como tabelas de preços de lojistas e configurações padrão das carteiras."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "O que não conseguimos saber"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Outputs, not payments.</b> We count coins created by transactions, and change outputs are included. Change can land in the bitcoin count, near a round dollar figure, or in the background band, so it could shift either share. This data can't separate it.",
+   "tr": "<b>Saídas, não pagamentos.</b> Contamos moedas criadas por transações, e as saídas de troco estão incluídas. O troco pode ser contado como redondo em bitcoin, ficar perto de um valor redondo em dólares ou cair na faixa de fundo, então pode deslocar qualquer uma das parcelas. Estes dados não conseguem separá-lo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lightning and exchanges are invisible.</b> Payments over Lightning or inside custodial accounts aren't visible one by one on the chain; only the transactions that fund or settle them are. People who count in sats may have moved their small payments there as fees rose, which would lower on-chain bitcoin rounding. These are small <i>on-chain</i> outputs only.",
+   "tr": "<b>Lightning e corretoras são invisíveis.</b> Pagamentos pela Lightning ou dentro de contas custodiais não são visíveis um a um na cadeia; só as transações que os financiam ou liquidam são. Quem faz as contas em sats pode ter levado seus pagamentos pequenos para lá à medida que as taxas subiam, o que reduziria o arredondamento em bitcoin na cadeia. Aqui estão apenas saídas pequenas <i>na cadeia</i>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Buying bitcoin or paying a price?</b> A round $50 could be someone buying $50 of bitcoin, or a wallet with dollar entry, not a $50 price. Service conventions can move either share without any change in pricing: exchange withdrawals and payouts, wallet defaults, fee deduction and coin selection.",
+   "tr": "<b>Comprar bitcoin ou pagar um preço?</b> Um valor redondo de US$ 50 pode ser alguém comprando US$ 50 de bitcoin, ou uma carteira em que se digita o valor em dólares, e não um preço de US$ 50. Convenções dos serviços podem mover qualquer uma das parcelas sem nenhuma mudança na forma de definir preços: saques e pagamentos de corretoras, configurações padrão das carteiras, dedução da taxa do valor enviado e seleção de moedas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>An output can count in both units.</b> When the price sits near a round dollar figure, round-bitcoin amounts also look round in dollars (at $100,000, 10,000 sats is $10). We have no evidence on whether the chance correction offsets this.",
+   "tr": "<b>Uma saída pode contar nas duas unidades.</b> Quando o preço está perto de um valor redondo em dólares, os valores redondos em bitcoin também parecem redondos em dólares (a US$ 100.000, 10.000 sats valem US$ 10). Não temos evidência sobre se a correção do acaso compensa isso."
+  },
+  {
+   "kind": "text",
+   "en": "<b>When did dollars pull ahead?</b> On all days, dollars lead in every year since 2025 (2026 partial), and also led in 2021 and 2022. On calm days dollars were ahead in 2020–22 as well, and 2023–24 were too close to call. The rule we set in advance therefore dates the lasting lead to 2025. Inscription and token outputs may have affected 2023–24, but this data can't test that.",
+   "tr": "<b>Quando os dólares passaram à frente?</b> Considerando todos os dias, os dólares lideram em todos os anos desde 2025 (2026 parcial), e também lideraram em 2021 e 2022. Nos dias calmos, os dólares também estavam à frente em 2020–22, e em 2023–24 as duas parcelas ficaram próximas demais para decidir. Por isso a regra que fixamos de antemano data a liderança duradoura em 2025. Saídas de inscrições e de tokens podem ter afetado 2023–24, mas estes dados não permitem testar isso."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a sensitivity under one assumption, not a bound on the true token effect (layer 2).",
+   "tr": "<b>Saídas de tokens.</b> O número de saídas pequenas dá um salto em 2024 e 2026. O momento é compatível com protocolos de tokens, mas estes dados não conseguem identificá-los. Se supusermos que nenhuma das saídas que excedem a contagem de 2022 tem arredondamento em bitcoin, a queda ainda se mantém: 21,5% em 2015–19 contra 8,7% em 2022–26. Trata-se de uma análise de sensibilidade sob uma suposição, não de um limite para o verdadeiro efeito dos tokens (camada 2)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Same chain, second reading.</b> The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample. It tests predictions fixed in advance, using splits the earlier scan didn't have.",
+   "tr": "<b>Mesma cadeia, segunda leitura.</b> A varredura que testou nossas previsões releu o mesmo blockchain que a varredura anterior que as sugeriu, então não é uma amostra independente. Ela testa previsões fixadas de antemano, usando divisões que a varredura anterior não tinha."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding, and what comes next",
+   "tr": "O que mudou na nossa compreensão e o que vem a seguir"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Before:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. We found no direct comparison of rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.",
+   "tr": "<b>Antes:</b> a <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) mostrou que os valores em bitcoin estavam sendo escritos com precisão cada vez maior, o que era um indício contra a ideia de o bitcoin estar se tornando unidade de conta, e um estudo de 2024 sobre agrupamento de endereços partiu do pressuposto de que as pessoas escolhem os valores em dólares. Nenhum dos dois mediu o arredondamento em dólares. Não encontramos nenhuma comparação direta entre arredondamento em dólares e em bitcoin nas mesmas saídas, por tamanho, ao longo de toda a história."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Now:</b> we can say that among small on-chain outputs, the net round-dollar share is above the main round-bitcoin share. Over ten years, most of the change in the gap came from bitcoin rounding fading; the final 2024–25 step came from both sides. The fall survives dropping the 2015 spam months or starting the comparison in 2016. Large outputs are round in bitcoin far more often than in dollars, but how much of that comes from the measure itself is open.",
+   "tr": "<b>Agora:</b> podemos dizer que, entre as saídas pequenas na cadeia, a parcela líquida redonda em dólares está acima da principal parcela redonda em bitcoin. Em dez anos, a maior parte da mudança na diferença veio da menor frequência de valores redondos em bitcoin; o passo final de 2024–25 veio dos dois lados. A queda resiste quando se retiram os meses de spam de 2015 ou se começa a comparação em 2016. As saídas grandes são redondas em bitcoin com muito mais frequência do que em dólares, mas quanto disso vem da própria medida segue em aberto."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds:</b> As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.",
+   "tr": "<b>O que este estudo acrescenta:</b> até onde encontramos, esta é a primeira contagem lado a lado de valores redondos em dólares e redondos em bitcoin nas mesmas saídas na cadeia, por tamanho, ao longo de toda a história do Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Still unknown:</b> how much the fixed sat step drives the pattern, whether round-dollar amounts are prices or purchases, and what happens off the chain.",
+   "tr": "<b>Ainda desconhecido:</b> quanto o passo fixo em sats contribui para o padrão, se os valores redondos em dólares são preços ou compras, e o que acontece fora da cadeia."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>Próximas perguntas</b> (elas alimentam nossa lista de estudos futuros):"
+  },
+  {
+   "kind": "text",
+   "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "tr": "Um teste de arredondamento em bitcoin que acompanhe a escala do valor conta a mesma história?"
+  },
+  {
+   "kind": "text",
+   "en": "Do recurring payments stay fixed in dollars or in sats?",
+   "tr": "Os pagamentos recorrentes ficam fixos em dólares ou em sats?"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "O que isso significa para você"
+  },
+  {
+   "kind": "text",
+   "en": "If you hear that bitcoin has become everyday money that people price things in, its own ledger doesn't back that up. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges, and it says nothing about bitcoin as an investment.",
+   "tr": "Se você ouvir que o bitcoin virou dinheiro do dia a dia em que as pessoas dão preço às coisas, o próprio registro contábil dele não sustenta isso. Valores pequenos na cadeia raramente são redondos em bitcoin, e com menos frequência do que há dez anos. Se você ouvir que ninguém faz contas em bitcoin, isso também vai longe demais: pela medida mais fina de 1.000 sats, os valores redondos em bitcoin ainda superam em número os redondos em dólares. Se você mesmo usa bitcoin, os valores que digita na carteira, em dólares ou em sats, são o que este estudo conta. O que podemos mostrar é como os valores são escritos na cadeia. Não é o que uma loja cobra, e não diz nada sobre o bitcoin como investimento."
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Perguntas"
+  },
+  {
+   "kind": "text",
+   "en": "Is bitcoin used as a unit of account?",
+   "tr": "O bitcoin é usado como unidade de conta?"
+  },
+  {
+   "kind": "text",
+   "en": "On this one measure, the ledger shows little sign of it among small on-chain outputs. In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars. Counting 1,000-sat amounts too, bitcoin rounding reaches 5.6%, down from about 21% in 2015–19. Rounding shows how amounts were written, not what people intended.",
+   "tr": "Por esta medida específica, o registro contábil mostra poucos sinais disso entre as saídas pequenas na cadeia. Em 2025, 2,0% das saídas pequenas em transações simples eram múltiplos exatos de 10.000 sats, contra 3,9% redondas em dólares. Contando também os múltiplos de 1.000 sats, o arredondamento em bitcoin chega a 5,6%, ante cerca de 21% em 2015–19. O arredondamento mostra como os valores foram escritos, não o que as pessoas pretendiam."
+  },
+  {
+   "kind": "text",
+   "en": "How do you know which currency an amount is round in?",
+   "tr": "Como vocês sabem em que moeda um valor é redondo?"
+  },
+  {
+   "kind": "text",
+   "en": "An output within 1% of a round dollar figure (1, 2, 2.5 or 5 × 10ⁿ dollars) at that day's closing price counts as round in dollars, after subtracting the number expected there by chance. An exact multiple of 10,000 sats counts as round in bitcoin. We also report the 1,000-sat level.",
+   "tr": "Uma saída a até 1% de um valor redondo em dólares (1, 2, 2,5 ou 5 × 10ⁿ dólares) pelo preço de fechamento daquele dia conta como redonda em dólares, depois de subtraído o número esperado ali por acaso. Um múltiplo exato de 10.000 sats conta como redondo em bitcoin. Também apresentamos o nível de 1.000 sats."
+  },
+  {
+   "kind": "text",
+   "en": "Why report two bitcoin levels?",
+   "tr": "Por que apresentar dois níveis de bitcoin?"
+  },
+  {
+   "kind": "text",
+   "en": "We fixed in advance that the headline uses 10,000 sats and that the 1,000-sat result is shown beside it. At 1,000 sats bitcoin rounding still leads. We say so rather than pick the level that flatters one answer.",
+   "tr": "Fixamos de antemão que o número principal usa 10.000 sats e que o resultado de 1.000 sats aparece ao lado. A 1.000 sats, o arredondamento em bitcoin ainda lidera. Dizemos isso em vez de escolher o nível que favorece uma das respostas."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify who sends the money?",
+   "tr": "Vocês identificam quem envia o dinheiro?"
+  },
+  {
+   "kind": "text",
+   "en": "No. We count amounts and dates across eligible outputs and publish totals only. No addresses, people or companies are identified.",
+   "tr": "Não. Contamos valores e datas das saídas elegíveis e publicamos apenas totais. Nenhum endereço, pessoa ou empresa é identificado."
+  },
+  {
+   "kind": "text",
+   "en": "Why do large outputs look different?",
+   "tr": "Por que as saídas grandes parecem diferentes?"
+  },
+  {
+   "kind": "text",
+   "en": "About 11% of large simple outputs are exact multiples of 10,000 sats, such as 0.25 or 1.5 BTC, against 0.4% round in dollars. Small outputs can fall below the 10,000-sat grid, large ones never do, and the chain can't tell savings from payments or moves between accounts. So we don't read this as evidence of pricing either way.",
+   "tr": "Cerca de 11% das saídas grandes em transações simples são múltiplos exatos de 10.000 sats, como 0,25 ou 1,5 BTC, contra 0,4% redondas em dólares. Saídas pequenas podem ficar abaixo da grade de 10.000 sats, as grandes nunca ficam, e a cadeia não distingue poupança de pagamentos ou de transferências entre contas. Por isso não interpretamos isso como evidência de que os preços sejam definidos em uma moeda ou na outra."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "Esses números vão mudar?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The published numbers come from one run of code fixed in advance, with data through December 9, 2026. A weekly check compares them with newer blocks and flags the study for reassessment. Any change would be published as a new, dated version, with the original kept.",
+   "tr": "Não. Os números publicados vêm de uma única execução de código fixado de antemano, com dados até 9 de dezembro de 2026. Uma verificação semanal os compara com blocos mais recentes e sinaliza o estudo para reavaliação. Qualquer mudança seria publicada como uma nova versão datada, mantendo a original."
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Para onde ir agora"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Para onde ir agora"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Explore a pesquisa.</b> <a href=\"/research/\">Veja outros estudos e achados no registro de pesquisas.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>Ainda não conhece nosso modo de trabalhar?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Por que fixamos nossos testes antes de olhar os resultados.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>Veja como a pesquisa é feita.</b> <a href=\"/methods/\">Nossos métodos: como cada achado é testado, reexecutado e revisado.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Receba o próximo achado"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Receba o próximo achado"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Entender a economia do Bitcoin, um achado de cada vez. Novos estudos por e-mail, ou por <a href=\"/feed.xml\">RSS</a> e <a href=\"/subscribe/\">nossos outros canais</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/does-anyone-price-in-bitcoin/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">Endereço de e-mail</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/does-anyone-price-in-bitcoin/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Inscrever-se</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "Um e-mail por semana, só nas semanas com uma nova publicação, mais um aviso de qualquer correção. Sem anúncios; cancele com um clique. Nunca vendemos endereços. A Buttondown os processa exclusivamente em nosso nome para enviar as novidades."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Layer 2 · optional</span><span class=\"lt\">Methods and full results</span><span class=\"ld\">Definitions, the frozen tests and their results, the calm-day check, sensitivity tables, prior work and how this was checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"label\">Camada 2 · opcional</span><span class=\"lt\">Métodos e resultados completos</span><span class=\"ld\">Definições, os testes congelados e seus resultados, a verificação em dias calmos, tabelas de sensibilidade, trabalhos anteriores e como o estudo foi verificado. Para especialistas; o artigo acima pode ser lido sem esta camada.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Métodos e resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Métodos e resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "O que significa o resultado da pesquisa"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Confirmed, narrower.</b> Tested against predictions fixed before the results were examined.",
+   "tr": "<span class=\"label\">Resultado da pesquisa</span> <b>Confirmado, mais restrito.</b> Testado contra previsões fixadas antes de os resultados serem examinados."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Human economic behaviour · Every Bitcoin block from 0 to 979,414; outputs on days with a price, August 16, 2010 to December 9, 2026 · Outputs in simple transactions · Data from our own full node",
+   "tr": "Território: comportamento econômico humano · Todos os blocos do Bitcoin de 0 a 979.414; saídas em dias com preço, de 16 de agosto de 2010 a 9 de dezembro de 2026 · Saídas em transações simples · Dados do nosso próprio nó completo"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Outcome: confirmed, narrower.</b> We wrote our predictions down and timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once. The first scan's exploratory results were already known, and the protocol discloses them: the first scan suggested the predictions, the second tested them.",
+   "tr": "<b>Resultado: confirmado, mais restrito.</b> Escrevemos nossas previsões e as carimbamos no tempo no Bitcoin antes de os resultados da segunda varredura serem abertos, e depois executamos os testes uma única vez. Os resultados exploratórios da primeira varredura já eram conhecidos, e o protocolo os declara: a primeira varredura sugeriu as previsões, a segunda as testou."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmed:</b> among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026. The 1,000-sat share fell from 2015–19 to 2022–26, also without the 2015 spam months and when the comparison starts in 2016. The 10,000-sat share fell too (descriptive, not a test). Large outputs are round in bitcoin far more often than in dollars.",
+   "tr": "<b>Confirmado:</b> entre as saídas pequenas em transações simples, a parcela líquida redonda em dólares está acima da parcela de 10.000 sats em 2025 e 2026. A parcela de 1.000 sats caiu de 2015–19 para 2022–26, também sem os meses de spam de 2015 e quando a comparação começa em 2016. A parcela de 10.000 sats também caiu (descritivo, não um teste). As saídas grandes são redondas em bitcoin com muito mais frequência do que em dólares."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not confirmed:</b> the dollar lead at the 1,000-sat level. Bitcoin rounding still leads there.",
+   "tr": "<b>Não confirmado:</b> a vantagem do dólar no nível de 1.000 sats. Ali o arredondamento em bitcoin ainda lidera."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Why \"narrower\":</b> the protocol's outcome table gives that label when the main crossover and the decline hold but the finer bitcoin test does not. The claim is limited to the 10,000-sat comparison, and the 1,000-sat result is stated beside it everywhere.",
+   "tr": "<b>Por que “mais restrito”:</b> a tabela de resultados do protocolo dá esse rótulo quando o cruzamento principal e a queda se mantêm, mas o teste mais fino em bitcoin não. A afirmação se limita à comparação com 10.000 sats, e o resultado de 1.000 sats aparece ao lado dela em toda parte."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Implementation details that affect interpretation:</b> the calm-day check used the population and dating rule set in our code before the run (disclosed below). It gave the same crossover year, 2025, for both the amendment's population and our primary group. On calm days dollars were also ahead in 2020–22 among simple transactions, and 2023–24 were tied.",
+   "tr": "<b>Detalhes de implementação que afetam a interpretação:</b> a verificação em dias calmos usou a população e a regra de datação fixadas no nosso código antes da execução (explicadas abaixo). Ela deu o mesmo ano de cruzamento, 2025, tanto para a população da emenda quanto para o nosso grupo principal. Nos dias calmos, os dólares também estavam à frente em 2020–22 entre as transações simples, e 2023–24 ficaram empatados."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Achados e seu status"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Cada conclusão principal tem um identificador permanente, para que possa ser citada e acompanhada. O tipo diz que tipo de afirmação ela é: uma observação conta o que a cadeia mostra, uma classificação ordena os resultados por regras fixadas de antemano, uma inferência vai além dos dados contados com uma verificação estatística, e uma interpretação lê o que o padrão significa. O status só muda quando evidências posteriores replicam, qualificam ou contradizem um achado; este relatório nunca é reescrito."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observation · <b>Supported</b></span><br>Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observação · <b>Sustentado</b></span><br>Entre as saídas pequenas (menos de US$ 100) em transações simples em 2025, 3,9% eram redondas em dólares (descontado o acaso) e 2,0% eram redondas em 10.000 sats."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Observation · <b>Supported</b></span><br>Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Observação · <b>Sustentado</b></span><br>Contando até 1.000 sats, 5,6% das mesmas saídas eram redondas em bitcoin, então nesse nível mais fino o arredondamento em bitcoin ainda lidera."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Observation · <b>Supported</b></span><br>The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Observação · <b>Sustentado</b></span><br>A parcela de saídas simples pequenas redondas em 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · Observation · <b>Supported</b></span><br>The decline holds without the July–September 2015 spam months and when the comparison starts in 2016.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · Observação · <b>Sustentado</b></span><br>A queda se mantém sem os meses de spam de julho a setembro de 2015 e quando a comparação começa em 2016."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Observation · <b>Supported</b></span><br>Among large outputs (over $10,000) in simple transactions in 2025, 10.9% were round to 10,000 sats against 0.4% round in dollars.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Observação · <b>Sustentado</b></span><br>Entre as saídas grandes (mais de US$ 10.000) em transações simples em 2025, 10,9% eram redondas em 10.000 sats, contra 0,4% redondas em dólares."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I4\">I4</a> · Inference · <b>Supported</b></span><br>Dollars first lead in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I4\">I4</a> · Inferência · <b>Sustentado</b></span><br>Os dólares passam à frente pela primeira vez em 2025 tanto considerando todos os dias quanto nos dias calmos; nos dias calmos, os dólares também estavam à frente em 2020–22, e 2023–24 ficaram empatados."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Classification · <b>Supported</b></span><br>Research outcome: confirmed, narrower. The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Classificação · <b>Sustentado</b></span><br>Resultado da pesquisa: confirmado, mais restrito. A vantagem do dólar se mantém contra o arredondamento em 10.000 sats, não contra o arredondamento em 1.000 sats."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretation · <b>Supported</b></span><br>Small on-chain outputs are round in dollars more often than in bitcoin, consistent with amounts chosen in dollars; this is not evidence of prices set in dollars.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretação · <b>Sustentado</b></span><br>As saídas pequenas na cadeia são redondas em dólares com mais frequência do que em bitcoin, o que é compatível com valores escolhidos em dólares; isso não é evidência de preços definidos em dólares."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I3\">I3</a> · Interpretation · <b>Unresolved</b></span><br>The bitcoin rounding of large outputs is consistent with custody, exchange and treasury movements, not evidence of pricing; the data cannot tell these apart.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I3\">I3</a> · Interpretação · <b>Sem resposta</b></span><br>O arredondamento em bitcoin das saídas grandes é compatível com movimentações de custódia, de corretoras e de tesouraria, e não é evidência de preços; os dados não conseguem distingui-las."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "Definições"
+  },
+  {
+   "kind": "text",
+   "en": "Output counted",
+   "tr": "Saída contada"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction output of 1,000 sats or more, not OP_RETURN, not from a coinbase transaction, on a day with a closing price (from August 16, 2010). Change outputs are included: nothing separates them",
+   "tr": "Uma saída de transação de 1.000 sats ou mais, que não seja OP_RETURN nem venha de uma transação coinbase, em um dia com preço de fechamento (a partir de 16 de agosto de 2010). As saídas de troco estão incluídas: os dados não permitem distingui-las"
+  },
+  {
+   "kind": "text",
+   "en": "Simple transaction",
+   "tr": "Transação simples"
+  },
+  {
+   "kind": "text",
+   "en": "One or two outputs, not a consolidation. Batch: ten or more outputs. Consolidation: one output from three or more inputs",
+   "tr": "Uma ou duas saídas, sem ser uma consolidação. Lote: dez ou mais saídas. Consolidação: uma saída a partir de três ou mais entradas"
+  },
+  {
+   "kind": "text",
+   "en": "Size class",
+   "tr": "Classe de tamanho"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar value at the day's close: small under $100, mid $100–10,000, large over $10,000",
+   "tr": "Valor em dólares no fechamento do dia: pequena, abaixo de US$ 100; média, de US$ 100 a 10.000; grande, acima de US$ 10.000"
+  },
+  {
+   "kind": "text",
+   "en": "Price",
+   "tr": "Preço"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://bitview.space\">Bitview</a>'s daily US dollar closing price (bitview.space), one per UTC day, the same file for both scans (SHA-256 <code>95c8d6aa…ca75</code>), matched by block time. Calm days are classified from a second source, <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD daily highs and lows",
+   "tr": "Preço diário de fechamento em dólares americanos da <a href=\"https://bitview.space\">Bitview</a> (bitview.space), um por dia UTC, o mesmo arquivo para as duas varreduras (SHA-256 <code>95c8d6aa…ca75</code>), associado pelo horário do bloco. Os dias calmos são classificados com uma segunda fonte, as máximas e mínimas diárias da <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD"
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars",
+   "tr": "Redondo em dólares"
+  },
+  {
+   "kind": "text",
+   "en": "Within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars, from $0.50. The reported share is the near-band share minus half the share in the bands 3–5% away, which are about twice as wide. It is a net estimate, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator. Raw shares are in the table below",
+   "tr": "A até ±1% (simétrico na escala logarítmica) de 1, 2, 2,5 ou 5 × 10ⁿ dólares, a partir de US$ 0,50. A parcela apresentada é a parcela da faixa próxima menos metade da parcela nas faixas a 3–5% de distância, cuja largura total é cerca do dobro da faixa próxima. É uma estimativa líquida, não uma contagem de saídas identificadas. As saídas abaixo de US$ 0,50 nunca são marcadas, mas permanecem no denominador. As parcelas brutas estão na tabela abaixo"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin",
+   "tr": "Redondo em bitcoin"
+  },
+  {
+   "kind": "text",
+   "en": "Exact multiple of 10,000 sats (headline) or of 1,000 sats (reported beside it)",
+   "tr": "Múltiplo exato de 10.000 sats (número principal) ou de 1.000 sats (apresentado ao lado)"
+  },
+  {
+   "kind": "text",
+   "en": "Share",
+   "tr": "Parcela"
+  },
+  {
+   "kind": "text",
+   "en": "Count divided by all counted outputs in the same shape, size and year",
+   "tr": "Contagem dividida por todas as saídas contadas no mesmo formato, tamanho e ano"
+  },
+  {
+   "kind": "text",
+   "en": "Can the two measures be compared?",
+   "tr": "As duas medidas podem ser comparadas?"
+  },
+  {
+   "kind": "text",
+   "en": "Only with care. The two tests are built differently, and the biases run in both directions.",
+   "tr": "Só com cuidado. Os dois testes são construídos de formas diferentes, e os vieses vão nas duas direções."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Relative against absolute.</b> The dollar test is relative: within 1% of a round figure, equally strict at any size. The bitcoin test is absolute: a multiple of 10,000 sats. Outputs below 10,000 sats (about $10 at a $100,000 price) can't pass it at all, and as the price rose, more small outputs fell below that grid. Above the grid, whether an amount is an exact multiple depends on how amounts are distributed, not on size alone. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats. Part of the size pattern and part of the decline can come from this rather than from behaviour. How much, this data can't say: the share of small outputs too small for the 10,000-sat grid isn't in the frozen tables. A test that scales with the amount, applied to both currencies, is planned for the next scan.",
+   "tr": "<b>Relativo contra absoluto.</b> O teste do dólar é relativo: a até 1% de um valor redondo, igualmente rigoroso em qualquer tamanho. O teste do bitcoin é absoluto: um múltiplo de 10.000 sats. Saídas abaixo de 10.000 sats (cerca de US$ 10 a um preço de US$ 100.000) não conseguem passar nele de jeito nenhum, e, à medida que o preço subiu, mais saídas pequenas ficaram abaixo dessa grade. Acima da grade, se um valor é um múltiplo exato depende de como os valores se distribuem, não só do tamanho. A medida de 1.000 sats não tem essa exclusão, porque toda saída contada tem pelo menos 1.000 sats. Parte do padrão por tamanho e parte da queda podem vir disso, e não do comportamento. Quanto, estes dados não conseguem dizer: a parcela de saídas pequenas demais para a grade de 10.000 sats não está nas tabelas congeladas. Um teste que acompanhe a escala do valor, aplicado às duas moedas, está planejado para a próxima varredura."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Against the dollar side:</b> volatility hides dollar-round amounts (tested on calm days). Inscription outputs inflate the bitcoin side in 2023. The dollar set is narrow ($30, $40 and $75 don't count), while every 10,000-sat multiple does.",
+   "tr": "<b>Contra o lado do dólar:</b> a volatilidade esconde valores redondos em dólares (testado em dias calmos). Saídas de inscrições inflam o lado do bitcoin em 2023. O conjunto de valores aceitos como redondos em dólares é estreito (US$ 30, US$ 40 e US$ 75 não contam), enquanto todo múltiplo de 10.000 sats conta."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For the dollar side:</b> the fixed sat step above. Fee pressure and Lightning may have moved sat-counting users off the chain. Fiat-entry wallets and \"buy $X\" withdrawals create round-dollar outputs without any price. Sat-denominated wallets often use amounts like 5,000 or 21,000 sats, which count only at the 1,000-sat level.",
+   "tr": "<b>A favor do lado do dólar:</b> o passo fixo em sats descrito acima. A pressão das taxas e a Lightning podem ter tirado da cadeia usuários que fazem as contas em sats. Carteiras em que se digita o valor em moeda fiduciária e saques do tipo “comprar US$ X de bitcoin” criam saídas redondas em dólares que não correspondem a nenhum preço. Carteiras denominadas em sats costumam usar valores como 5.000 ou 21.000 sats, que só contam no nível de 1.000 sats."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Either way:</b> an output can count in both units when the price sits near a round dollar level. And the dollar figure is net of a chance background while the bitcoin figure is raw. The protocol's uniform-chance adjustment for sats (subtract 0.01% at 10,000 sats, 0.1% at 1,000) doesn't reverse any result, but it narrows the 2026 lead of 1,000-sat amounts over dollars to 0.03 points.",
+   "tr": "<b>Nas duas direções:</b> uma saída pode contar nas duas unidades quando o preço está perto de um nível redondo em dólares. E o número do dólar desconta o que se espera por acaso, enquanto o do bitcoin é bruto. O ajuste uniforme de acaso do protocolo para os sats (subtrair 0,01 ponto da parcela de 10.000 sats e 0,1 da de 1.000) não inverte nenhum resultado, mas reduz para 0,03 ponto a vantagem de 2026 dos múltiplos de 1.000 sats sobre os valores redondos em dólares."
+  },
+  {
+   "kind": "text",
+   "en": "The net direction of these biases is not known. That is why the 1,000-sat result sits beside the headline, and why we describe the dollar lead as a measured pattern, not a settled fact about how people count.",
+   "tr": "A direção líquida desses vieses não é conhecida. É por isso que o resultado de 1.000 sats fica ao lado do número principal, e por isso descrevemos a vantagem do dólar como um padrão medido, não como um fato estabelecido sobre como as pessoas fazem as contas."
+  },
+  {
+   "kind": "text",
+   "en": "How uncertain is this?",
+   "tr": "Qual é a incerteza?"
+  },
+  {
+   "kind": "text",
+   "en": "With millions of outputs a year, sampling error is negligible. The larger uncertainties are of three kinds. <b>Classification:</b> what an output represents (payment, change, purchase, self-transfer, token). <b>Measurement:</b> the price source and its timing, and the chance correction. <b>Specification:</b> which round figures and sat levels count. One example we can put a number on: in log terms the chance bands are 1.933 times as wide as the near band, not exactly 2. Using the exact ratio lowers each year's dollar share by about 0.1 points (2025: 3.94% to 3.82%) and changes no test or ordering.",
+   "tr": "Com milhões de saídas por ano, o erro amostral é desprezível. As incertezas maiores são de três tipos. <b>Classificação:</b> o que uma saída representa (pagamento, troco, compra, transferência para si mesmo, token). <b>Medição:</b> a fonte de preços, o momento a que os preços se referem e a correção do acaso. <b>Especificação:</b> quais valores redondos e quais níveis de sats contam. Um exemplo que conseguimos quantificar: em termos logarítmicos, a largura total das faixas de acaso é 1,933 vez a da faixa próxima, não exatamente 2. Usar a razão exata reduz a parcela em dólares de cada ano em cerca de 0,1 ponto (2025: de 3,94% para 3,82%) e não muda o resultado de nenhum teste nem a ordem das medidas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the numbers generalize to.</b> Millions of outputs make the counts precise, but outputs aren't independent observations of people or payments. Repeated automated activity can dominate an output-weighted series, and neighbouring days are related. The calm-day intervals resample days. They don't cover price-source, timing or specification error. Results apply to eligible on-chain outputs, and only to dollars against bitcoin. Other currencies weren't tested.",
+   "tr": "<b>Até onde os números podem ser generalizados.</b> Milhões de saídas tornam as contagens precisas, mas as saídas não são observações independentes de pessoas ou pagamentos. Atividade automatizada repetida pode dominar uma série ponderada por saídas, e dias vizinhos são relacionados. Os intervalos dos dias calmos são calculados por reamostragem de dias. Eles não cobrem erros da fonte de preços, do momento dos preços ou de especificação. Os resultados valem para saídas elegíveis na cadeia, e apenas para dólares contra bitcoin. Outras moedas não foram testadas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Raw dollar shares.</b> Small outputs in simple transactions: share within ±1% of a round dollar figure, share in the 3–5% chance bands, and the net share used on this page (near minus half the background).",
+   "tr": "<b>Parcelas brutas em dólares.</b> Saídas pequenas em transações simples: parcela a até ±1% de um valor redondo em dólares, parcela nas faixas de acaso de 3–5% e a parcela líquida usada nesta página (a parcela da faixa próxima menos metade da parcela nas faixas de acaso)."
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Ano"
+  },
+  {
+   "kind": "text",
+   "en": "Near band",
+   "tr": "Faixa próxima"
+  },
+  {
+   "kind": "text",
+   "en": "Chance bands",
+   "tr": "Faixas de acaso"
+  },
+  {
+   "kind": "text",
+   "en": "Net (reported)",
+   "tr": "Líquida (apresentada)"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Dec 9)",
+   "tr": "2026 (até 9 de dezembro)"
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "O que testamos, antes de olhar"
+  },
+  {
+   "kind": "text",
+   "en": "The confirmation protocol and its amendment were timestamped on Bitcoin in blocks 979,441 (December 9, 2026, 15:59 UTC) and 979,463 (19:38 UTC), before the second scan's outputs were opened. Before T1, the price file was checked to be byte-identical to the first scan's: both scans used the same file, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>, recorded in our decision log on December 9 and in the run log. The timestamps prove when the protocol documents existed. They can't prove when results were first looked at; our run log records that. The tests ran once, unchanged, on December 10 at 11:16 UTC (calm-day check at 14:51 UTC). 2026 figures are partial: to December 9 (to December 8 for calm days).",
+   "tr": "O protocolo de confirmação e sua emenda foram carimbados no tempo no Bitcoin nos blocos 979.441 (9 de dezembro de 2026, 15:59 UTC) e 979.463 (19:38 UTC), antes de os resultados da segunda varredura serem abertos. Antes do T1, verificou-se que o arquivo de preços era idêntico byte a byte ao da primeira varredura: as duas varreduras usaram o mesmo arquivo, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>, registrado no nosso registro de decisões em 9 de dezembro e no registro de execução. Os carimbos de tempo provam quando os documentos do protocolo existiam. Não podem provar quando os resultados foram vistos pela primeira vez; isso fica no nosso registro de execução. Os testes foram executados uma vez, sem alterações, em 10 de dezembro às 11:16 UTC (verificação em dias calmos às 14:51 UTC). Os números de 2026 são parciais: até 9 de dezembro (até 8 de dezembro para os dias calmos)."
+  },
+  {
+   "kind": "text",
+   "en": "Test",
+   "tr": "Teste"
+  },
+  {
+   "kind": "text",
+   "en": "Prediction",
+   "tr": "Previsão"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "Resultado"
+  },
+  {
+   "kind": "text",
+   "en": "T1",
+   "tr": "T1"
+  },
+  {
+   "kind": "text",
+   "en": "The second scan reproduces the first scan's counts exactly",
+   "tr": "A segunda varredura reproduz exatamente as contagens da primeira"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: all 8 counts identical",
+   "tr": "Aprovado: as 8 contagens idênticas"
+  },
+  {
+   "kind": "text",
+   "en": "T2",
+   "tr": "T2"
+  },
+  {
+   "kind": "text",
+   "en": "Small simple outputs: dollars ahead of 10,000-sat bitcoin in 2025 and 2026",
+   "tr": "Saídas pequenas em transações simples: dólares à frente dos múltiplos de 10.000 sats em 2025 e 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 3.94% vs 2.04% (2025); 2.38% vs 0.94% (2026, partial)",
+   "tr": "Aprovado: 3,94% contra 2,04% (2025); 2,38% contra 0,94% (2026, parcial)"
+  },
+  {
+   "kind": "text",
+   "en": "T3",
+   "tr": "T3"
+  },
+  {
+   "kind": "text",
+   "en": "Same, at the 1,000-sat level",
+   "tr": "O mesmo, no nível de 1.000 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fail:</b> 3.94% vs 5.61% (2025); 2.38% vs 2.51% (2026, partial)",
+   "tr": "<b>Reprovado:</b> 3,94% contra 5,61% (2025); 2,38% contra 2,51% (2026, parcial)"
+  },
+  {
+   "kind": "text",
+   "en": "T4",
+   "tr": "T4"
+  },
+  {
+   "kind": "text",
+   "en": "Small outputs, batch-shaped against simple (reported, not pass/fail)",
+   "tr": "Saídas pequenas, transações em formato de lote contra simples (apresentado, sem classificação de aprovado ou reprovado)"
+  },
+  {
+   "kind": "text",
+   "en": "Batch: dollars 4.97%, 10,000-sat 2.80%, 1,000-sat 8.75% (2025); 4.27%, 3.64%, 8.48% (2026, partial). Simple: as T2 and T3",
+   "tr": "Lote: dólares 4,97%, 10.000 sats 2,80%, 1.000 sats 8,75% (2025); 4,27%, 3,64%, 8,48% (2026, parcial). Simples: como em T2 e T3"
+  },
+  {
+   "kind": "text",
+   "en": "T5",
+   "tr": "T5"
+  },
+  {
+   "kind": "text",
+   "en": "1,000-sat share lower in 2022–26 than 2015–19",
+   "tr": "Parcela de múltiplos de 1.000 sats menor em 2022–26 do que em 2015–19"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 6.71% vs 21.46%",
+   "tr": "Aprovado: 6,71% contra 21,46%"
+  },
+  {
+   "kind": "text",
+   "en": "A1",
+   "tr": "A1"
+  },
+  {
+   "kind": "text",
+   "en": "T5 still holds without the 2015 gambling and spam months, and from 2016",
+   "tr": "T5 continua valendo sem os meses de apostas e spam de 2015, e também ao começar em 2016"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 21.46% and 18.37% vs 6.71%",
+   "tr": "Aprovado: 21,46% e 18,37% contra 6,71%"
+  },
+  {
+   "kind": "text",
+   "en": "T6",
+   "tr": "T6"
+  },
+  {
+   "kind": "text",
+   "en": "Large simple outputs: bitcoin ahead of dollars",
+   "tr": "Saídas grandes em transações simples: bitcoin à frente dos dólares"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 10.87% vs 0.41% (2025); 9.92% vs 0.82% (2026, partial)",
+   "tr": "Aprovado: 10,87% contra 0,41% (2025); 9,92% contra 0,82% (2026, parcial)"
+  },
+  {
+   "kind": "text",
+   "en": "A2",
+   "tr": "A2"
+  },
+  {
+   "kind": "text",
+   "en": "Crossover year holds on calm days (daily range within about 3%)",
+   "tr": "O ano de cruzamento se mantém nos dias calmos (amplitude diária de até cerca de 3%)"
+  },
+  {
+   "kind": "text",
+   "en": "Class C1: 2025 on all days, on calm days and on very calm days",
+   "tr": "Classe C1: 2025 considerando todos os dias, nos dias calmos e nos dias muito calmos"
+  },
+  {
+   "kind": "text",
+   "en": "Under the protocol's outcome table, this combination is <b>\"confirmed, narrower\"</b>. The dollar lead holds only when bitcoin rounding is counted at 10,000 sats or above, the 1,000-sat result is stated next to the headline, and the decline stands. No result here shows that goods or services are priced in dollars. The 10,000-sat decline (16.24% in 2015–19 against 2.99% in 2022–26) was not a frozen test and is descriptive only.",
+   "tr": "Pela tabela de resultados do protocolo, essa combinação é <b>“confirmado, mais restrito”</b>. A vantagem do dólar só se mantém quando o critério de arredondamento em bitcoin usa um passo de 10.000 sats ou mais, o resultado de 1.000 sats é informado ao lado do número principal, e a queda se mantém. Nenhum resultado aqui mostra que bens ou serviços têm preço em dólares. A queda na parcela de múltiplos de 10.000 sats (16,24% em 2015–19 contra 2,99% em 2022–26) não foi um teste congelado e é apenas descritiva."
+  },
+  {
+   "kind": "text",
+   "en": "Does volatility explain the crossover?",
+   "tr": "A volatilidade explica o cruzamento?"
+  },
+  {
+   "kind": "text",
+   "en": "A calm day here is one when bitcoin's daily high and low (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) were within about 3% of each other. On such days fewer dollar-round amounts drift out of our ±1% band, though some still can. The table repeats the small simple-output comparison on calm days only, for every year from the first full Kraken year (2014; ten 2014 dates are missing from the Kraken file. 2014 is bitcoin-ahead by about 28 points, so it can't affect the crossover year). \"Tied\" means the 95% day-bootstrap interval of the difference includes zero (10,000 draws, fixed seed); it doesn't mean the shares are equal. The bootstrap resamples single days, so it ignores links between neighbouring days and the intervals are somewhat too narrow. The last column compares the calm-day bitcoin share with the all-days share. The amendment's composition flag would trigger if more than a third of years fell outside 0.8–1.25. None do.",
+   "tr": "Aqui, um dia calmo é aquele em que a máxima e a mínima diárias do bitcoin (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) ficaram a até cerca de 3% uma da outra. Nesses dias, menos valores redondos em dólares escapam da nossa faixa de ±1%, embora alguns ainda possam escapar. A tabela repete a comparação das saídas pequenas em transações simples só nos dias calmos, para cada ano a partir do primeiro ano completo da Kraken (2014; faltam dez datas de 2014 no arquivo da Kraken. Em 2014 o bitcoin está à frente por cerca de 28 pontos percentuais, então isso não pode afetar o ano de cruzamento). “Empate” significa que o intervalo de 95% da diferença, calculado por bootstrap de dias, inclui o zero (10.000 sorteios, semente fixa); não significa que as parcelas sejam iguais. O bootstrap reamostra dias isolados, então ignora as ligações entre dias vizinhos e os intervalos ficam um pouco estreitos demais. A última coluna compara a parcela do bitcoin nos dias calmos com a parcela em todos os dias. O alerta de composição da emenda seria acionado se essa razão ficasse fora de 0,8–1,25 em mais de um terço dos anos. Nenhum ano fica fora."
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Ano"
+  },
+  {
+   "kind": "text",
+   "en": "Calm days",
+   "tr": "Dias calmos"
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars",
+   "tr": "Redondo em dólares"
+  },
+  {
+   "kind": "text",
+   "en": "Round to 10,000 sats",
+   "tr": "Múltiplos de 10.000 sats"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval, dollars minus bitcoin (points)",
+   "tr": "Intervalo de 95%, dólares menos bitcoin (pontos percentuais)"
+  },
+  {
+   "kind": "text",
+   "en": "Which leads",
+   "tr": "Quem lidera"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin share, calm / all days",
+   "tr": "Parcela redonda em bitcoin, dias calmos / todos os dias"
+  },
+  {
+   "kind": "text",
+   "en": "110 of 355",
+   "tr": "110 de 355"
+  },
+  {
+   "kind": "text",
+   "en": "-29.53 to -28.18",
+   "tr": "-29,53 a -28,18"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin à frente"
+  },
+  {
+   "kind": "text",
+   "en": "150 of 365",
+   "tr": "150 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "-25.30 to -23.82",
+   "tr": "-25,30 a -23,82"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin à frente"
+  },
+  {
+   "kind": "text",
+   "en": "230 of 366",
+   "tr": "230 de 366"
+  },
+  {
+   "kind": "text",
+   "en": "-19.01 to -18.22",
+   "tr": "-19,01 a -18,22"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin à frente"
+  },
+  {
+   "kind": "text",
+   "en": "52 of 365",
+   "tr": "52 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "-13.27 to -11.83",
+   "tr": "-13,27 a -11,83"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin à frente"
+  },
+  {
+   "kind": "text",
+   "en": "83 of 365",
+   "tr": "83 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "-3.50 to -2.98",
+   "tr": "-3,50 a -2,98"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin à frente"
+  },
+  {
+   "kind": "text",
+   "en": "109 of 365",
+   "tr": "109 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "-2.65 to -2.06",
+   "tr": "-2,65 a -2,06"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin à frente"
+  },
+  {
+   "kind": "text",
+   "en": "116 of 366",
+   "tr": "116 de 366"
+  },
+  {
+   "kind": "text",
+   "en": "+0.38 to +0.99",
+   "tr": "+0,38 a +0,99"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dólares à frente"
+  },
+  {
+   "kind": "text",
+   "en": "26 of 365",
+   "tr": "26 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "+4.14 to +5.75",
+   "tr": "+4,14 a +5,75"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dólares à frente"
+  },
+  {
+   "kind": "text",
+   "en": "110 of 365",
+   "tr": "110 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "+4.04 to +4.72",
+   "tr": "+4,04 a +4,72"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dólares à frente"
+  },
+  {
+   "kind": "text",
+   "en": "210 of 365",
+   "tr": "210 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "-0.33 to +1.60",
+   "tr": "-0,33 a +1,60"
+  },
+  {
+   "kind": "text",
+   "en": "tied",
+   "tr": "empate"
+  },
+  {
+   "kind": "text",
+   "en": "130 of 366",
+   "tr": "130 de 366"
+  },
+  {
+   "kind": "text",
+   "en": "-1.30 to +0.48",
+   "tr": "-1,30 a +0,48"
+  },
+  {
+   "kind": "text",
+   "en": "tied",
+   "tr": "empate"
+  },
+  {
+   "kind": "text",
+   "en": "195 of 365",
+   "tr": "195 de 365"
+  },
+  {
+   "kind": "text",
+   "en": "+2.70 to +3.30",
+   "tr": "+2,70 a +3,30"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dólares à frente"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Dec 8)",
+   "tr": "2026 (até 8 de dezembro)"
+  },
+  {
+   "kind": "text",
+   "en": "174 of 342",
+   "tr": "174 de 342"
+  },
+  {
+   "kind": "text",
+   "en": "+1.80 to +2.12",
+   "tr": "+1,80 a +2,12"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dólares à frente"
+  },
+  {
+   "kind": "text",
+   "en": "Under the frozen rule, the year from which dollars lead in every later year is 2025 on calm days, the same as on all days (class C1 in the amendment). It is also 2025 on very calm days (range within 2%), where 2021 has too few days to judge and 2023 is dollars ahead. Two differences from all days stand out. On calm days dollars lead in 2020 (on all days, bitcoin does). And the two tied years, 2023–24, are the ones we suspect of distortion. The dollar share is much higher on calm days. That is an association with the daily range: it fits the detection effect, but it can't separate detection from changes in the mix of activity. The bitcoin share is also somewhat higher on volatile days. Full calm and very-calm tables, with all four range bands, are released with the study.",
+   "tr": "Sob a regra congelada, o ano a partir do qual os dólares lideram em todos os anos seguintes é 2025 nos dias calmos, o mesmo obtido considerando todos os dias (classe C1 da emenda). Também é 2025 nos dias muito calmos (amplitude de até 2%), em que 2021 tem poucos dias demais para avaliar e 2023 tem os dólares à frente. Duas diferenças em relação a todos os dias se destacam. Nos dias calmos, os dólares lideram em 2020 (considerando todos os dias, lidera o bitcoin). E os dois anos empatados, 2023–24, são justamente os que suspeitamos estarem distorcidos. A parcela em dólares é muito maior nos dias calmos. Isso é uma associação com a amplitude diária: é compatível com o efeito de detecção, mas não consegue separar a detecção de mudanças na composição da atividade. A parcela do bitcoin também é um pouco maior nos dias voláteis. As tabelas completas de dias calmos e muito calmos, com as quatro faixas de amplitude, são publicadas com o estudo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population and rules:</b> the amendment names all shapes combined (outputs under $100) as the calm-day population, with the shape split secondary. Our code used simple transactions as primary. That choice was committed and logged before the run, but it isn't in the frozen text. Both give 2025 and class C1. With all shapes except consolidations, dollars first lead in every later year from 2025, both on all days (3.66% against 2.34%) and on calm days (4.74% against 2.30%), and no composition flag triggers. On calm days this group shows bitcoin ahead in 2020 and dollars ahead in 2021–22. The all-days crossover year uses point estimates; the calm-day year uses the bootstrap status. A point-estimate rule on calm days also gives 2025. <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s earliest days (October 2013) are thin, and single-trade days count as calm. This doesn't affect any year from 2014 on in which the crossover could fall.",
+   "tr": "<b>População e regras:</b> a emenda define todos os formatos combinados (saídas abaixo de US$ 100) como a população dos dias calmos, com a divisão por formato como secundária. Nosso código usou as transações simples como principal. Essa escolha foi incluída em um commit do código e anotada no log antes da execução, mas não está no texto congelado. As duas dão 2025 e a classe C1. Com todos os formatos exceto as consolidações, os dólares passam a liderar em todos os anos seguintes a partir de 2025, tanto considerando todos os dias (3,66% contra 2,34%) quanto nos dias calmos (4,74% contra 2,30%), e nenhum alerta de composição é acionado. Nos dias calmos, esse grupo mostra o bitcoin à frente em 2020 e os dólares à frente em 2021–22. O ano de cruzamento de todos os dias usa estimativas pontuais; o dos dias calmos usa a classificação obtida pelo bootstrap. Uma regra de estimativa pontual nos dias calmos também dá 2025. Os primeiros dias da <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> (outubro de 2013) têm poucos dados, e dias com uma única negociação contam como calmos. Isso não afeta nenhum ano a partir de 2014 em que o cruzamento poderia cair."
+  },
+  {
+   "kind": "text",
+   "en": "How sensitive is the decline?",
+   "tr": "Quão sensível é a queda?"
+  },
+  {
+   "kind": "text",
+   "en": "Each row compares the share of small outputs round to 1,000 sats in an early period with the same share in 2022–26. The first three rows were fixed before the data was opened. The last two are exploratory.",
+   "tr": "Cada linha compara a parcela de saídas pequenas com valor múltiplo de 1.000 sats em um período inicial com a mesma parcela em 2022–26. As três primeiras linhas foram fixadas antes de abrir os dados. As duas últimas são exploratórias."
+  },
+  {
+   "kind": "text",
+   "en": "Check",
+   "tr": "Verificação"
+  },
+  {
+   "kind": "text",
+   "en": "What changes",
+   "tr": "O que muda"
+  },
+  {
+   "kind": "text",
+   "en": "Early",
+   "tr": "Inicial"
+  },
+  {
+   "kind": "text",
+   "en": "Main test (T5)",
+   "tr": "Teste principal (T5)"
+  },
+  {
+   "kind": "text",
+   "en": "Simple transactions, nothing removed. The period figure is the mean of the yearly shares",
+   "tr": "Transações simples, nada removido. O número do período é a média das parcelas anuais"
+  },
+  {
+   "kind": "text",
+   "en": "A1, gambling and spam",
+   "tr": "A1, apostas e spam"
+  },
+  {
+   "kind": "text",
+   "en": "July–September 2015 removed from the early period (the 2015 flood attack)",
+   "tr": "Julho–setembro de 2015 removidos do período inicial (o ataque de inundação de 2015)"
+  },
+  {
+   "kind": "text",
+   "en": "A1, later start",
+   "tr": "A1, início posterior"
+  },
+  {
+   "kind": "text",
+   "en": "Early period starts in 2016, after the dice-gambling and spam years",
+   "tr": "O período inicial começa em 2016, depois dos anos de apostas em jogos de dados e spam"
+  },
+  {
+   "kind": "text",
+   "en": "Token sensitivity (exploratory)",
+   "tr": "Análise de sensibilidade para tokens (exploratória)"
+  },
+  {
+   "kind": "text",
+   "en": "The count of small simple outputs in 2022–26 is capped at the 2022 level (60.0 million a year, pro-rated over 343 days for 2026), and every output above that is treated as having no bitcoin rounding. This shrinks recent denominators, so recent shares rise",
+   "tr": "O número de saídas pequenas em transações simples em 2022–26 é limitado ao nível de 2022 (60,0 milhões por ano, proporcional a 343 dias em 2026), e cada saída que excede essa contagem é tratada como sem arredondamento em bitcoin. Isso encolhe os denominadores recentes, então as parcelas recentes sobem"
+  },
+  {
+   "kind": "text",
+   "en": "All shapes (exploratory)",
+   "tr": "Todos os formatos (análise exploratória)"
+  },
+  {
+   "kind": "text",
+   "en": "All shapes except consolidations pooled, in case exchanges moving to batch transactions emptied the simple group",
+   "tr": "Todos os formatos exceto consolidações, agrupados, caso a migração das corretoras para transações em lote tenha esvaziado o grupo simples"
+  },
+  {
+   "kind": "text",
+   "en": "The token row assumes all growth in small outputs since 2022 carries no bitcoin rounding. It shows the result under that assumption; it isn't a bound on the real effect of token outputs. Pooling all shapes, dollars also lead at 10,000 sats in 2025 (3.66% against 2.34%) and 2026 (2.63% against 1.65%). None of these checks addresses the fixed sat step.",
+   "tr": "A linha de tokens supõe que nenhuma das saídas pequenas que excedem a contagem de 2022 tem arredondamento em bitcoin. Ela mostra o resultado sob essa suposição; não é um limite para o efeito real das saídas de tokens. Agrupando todos os formatos, os dólares também lideram a 10.000 sats em 2025 (3,66% contra 2,34%) e em 2026 (2,63% contra 1,65%). Nenhuma dessas verificações trata do passo fixo em sats."
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "O que verificamos depois da execução"
+  },
+  {
+   "kind": "text",
+   "en": "A technical-artefact review went through the outputs line by line, and a separate AI red team then reviewed the draft page against the protocol, the code and the outputs. Neither changed a test result. Both added limitations to this page: inscriptions in 2023, the token sensitivity, the fixed sat step, double counting near round dollar prices, and the both-directions list of biases. The 2024 dollar share (1.7%) is the lowest of recent years. On calm days it is 2.2%, still low, so volatility explains at most part of it. Possible causes, none testable in this data: the token-output wave, fee spikes after the April 2024 halving, and wallets that deduct fees from the amount sent. Fixed-denomination CoinJoin outputs probably sit mostly in batch and other shapes, though some could fall in simple transactions.",
+   "tr": "Uma revisão de artefatos técnicos examinou os resultados gerados linha por linha, e depois uma equipe vermelha (red team) de IA separada revisou o rascunho da página em relação ao protocolo, ao código e aos resultados gerados. Nenhuma das duas alterou o resultado de um teste. Ambas acrescentaram limitações a esta página: inscrições em 2023, a análise de sensibilidade para tokens, o passo fixo em sats, a contagem dupla perto de preços redondos em dólares e a lista de vieses nas duas direções. A parcela em dólares de 2024 (1,7%) é a mais baixa dos últimos anos. Nos dias calmos ela é de 2,2%, ainda baixa, então a volatilidade explica no máximo parte disso. Causas possíveis, nenhuma testável nestes dados: a onda de saídas de tokens, os picos de taxas após o halving de abril de 2024 e carteiras que deduzem as taxas do valor enviado. Saídas de CoinJoin de denominação fixa provavelmente estão sobretudo em lotes e outros formatos, embora algumas possam cair em transações simples."
+  },
+  {
+   "kind": "text",
+   "en": "What's new in this analysis",
+   "tr": "O que há de novo nesta análise"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Closest prior work.</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>, \"Growth in the level of precision of Bitcoin spending\" (January 27, 2020). It counted the decimal precision of about 1.28 billion non-zero outputs up to block 613,999. The share written to the full satoshi rose from about 40% in 2012 to over 70% in recent years (60.1% across all years), and whole-bitcoin amounts fell from about 10% of outputs in 2012 to about 0.6% from 2019. It traced early anomalies to coinbase rewards, dice gambling and the July 2015 flood attack, and concluded that unit-of-account status was \"still somewhat of a fantasy\". It suggested that payments set in fiat currency drove the extra precision, but it did not measure fiat rounding. Our fall in round-bitcoin amounts agrees with it.",
+   "tr": "<b>Trabalho anterior mais próximo.</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>, \"Growth in the level of precision of Bitcoin spending\" (27 de janeiro de 2020). Ele mediu a precisão decimal de cerca de 1,28 bilhão de saídas não nulas até o bloco 613.999. A parcela escrita até o último satoshi subiu de cerca de 40% em 2012 para mais de 70% nos anos recentes (60,1% no conjunto de todos os anos), e os valores em bitcoins inteiros caíram de cerca de 10% das saídas em 2012 para cerca de 0,6% a partir de 2019. Atribuiu as anomalias do início da série às recompensas coinbase, às apostas em jogos de dados e ao ataque de inundação de julho de 2015, e concluiu que o status de unidade de conta era \"still somewhat of a fantasy\" (“ainda uma espécie de fantasia”). Sugeriu que pagamentos definidos em moeda fiduciária impulsionavam a precisão extra, mas não mediu o arredondamento em moeda fiduciária. A queda que encontramos nos valores redondos em bitcoin está de acordo com esse trabalho."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other work we compared.</b> <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> (2024, arXiv 2403.00523), a study of address-clustering methods, start from the assumption that \"users frequently think in terms of dollars\": one of their rules picks out the payment in a transaction as the output that is round on a satoshi grid scaled to about $1 at that day's price. They use the idea as a tool and do not measure how often amounts are round in dollars. \"<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts\" (<i>Applied Economics Letters</i>, 2026) measures whole-dollar amounts in dollar stablecoin transfers on Ethereum in 2025: about 187 million transfers, 23.7% of them whole dollars on average, with single transfers far more often whole than transfers inside multi-transfer transactions. Our split of simple from batch transactions makes the same kind of contrast. That paper does not study bitcoin, and its amounts are already in dollars, so no exchange rate is involved; its measure (exact whole dollars) also differs from ours, so its levels can't be set against our shares. We worked from its abstract and its full public replication package (code, data outputs and revision results), since the article text is behind a paywall.",
+   "tr": "<b>Outros trabalhos que comparamos.</b> <a href=\"https://arxiv.org/abs/2403.00523\">Kappos e coautores</a> (2024, arXiv 2403.00523), um estudo sobre métodos de agrupamento de endereços, partem do pressuposto de que \"users frequently think in terms of dollars\" (“os usuários frequentemente pensam em dólares”): uma de suas regras identifica o pagamento em uma transação como a saída que é redonda em uma grade de satoshis ajustada para cerca de US$ 1 ao preço daquele dia. Eles usam a ideia como ferramenta e não medem com que frequência os valores são redondos em dólares. \"<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts\" (<i>Applied Economics Letters</i>, 2026) mede valores em dólares inteiros em transferências de stablecoins em dólar no Ethereum em 2025: cerca de 187 milhões de transferências, 23,7% delas em dólares inteiros em média, com valores em dólares inteiros muito mais frequentes nas transferências avulsas do que nas transferências dentro de transações com várias transferências. Nossa divisão entre transações simples e em lote faz o mesmo tipo de contraste. Esse artigo não estuda o bitcoin, e seus valores já estão em dólares, então não há taxa de câmbio envolvida; sua medida (dólares inteiros exatos) também difere da nossa, então seus níveis não podem ser confrontados com nossas parcelas. Trabalhamos a partir do resumo e do pacote público completo de replicação (código, dados gerados e resultados da revisão), já que o texto do artigo é pago."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds.</b> Among the work we found, none measures rounding in dollars and in bitcoin on the same Bitcoin outputs. We do that: net of chance on the dollar side, split by transaction shape and size, across every block since 2010, with predictions fixed and timestamped before the confirmatory run, and with a calm-day check against price swings. The new result is narrow. Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026 so far, on all days and on calm days, but not above the 1,000-sat share. Most of the long-run change comes from round-bitcoin amounts fading, which <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> had already seen from the bitcoin side. The contrast by size, with large outputs far more often round in bitcoin, is also a new measurement, though part of it may come from the fixed sat step.",
+   "tr": "<b>O que este estudo acrescenta.</b> Entre os trabalhos que encontramos, nenhum mede o arredondamento em dólares e em bitcoin nas mesmas saídas do Bitcoin. Nós fazemos isso, descontando o acaso na medida em dólares e separando as saídas por formato de transação e tamanho, em todos os blocos desde 2010, com previsões fixadas e carimbadas no tempo antes da execução confirmatória, e com uma verificação em dias calmos contra as oscilações de preço. O resultado novo é restrito. Entre as saídas pequenas em transações simples, a parcela líquida redonda em dólares está acima da de 10.000 sats em 2025 e até agora em 2026, tanto considerando todos os dias quanto só os dias calmos, mas não acima da de 1.000 sats. A maior parte da mudança de longo prazo vem de os valores redondos em bitcoin terem se tornado menos frequentes, que a <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> já tinha visto pelo lado do bitcoin. O contraste por tamanho, com as saídas grandes muito mais frequentemente redondas em bitcoin, também é uma medição nova, embora parte dele possa vir do passo fixo em sats."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't add.</b> The question, the data source and the direction of the answer aren't new. We don't identify who sets amounts, we have no merchant price or invoice data, and we test only dollars against bitcoin. Novelty: a methodological contribution, with one narrow new measurement.",
+   "tr": "<b>O que ele não acrescenta.</b> A pergunta, a fonte de dados e a direção da resposta não são novas. Não identificamos quem define os valores, não temos dados de preços de lojistas nem de faturas, e testamos apenas dólares contra bitcoin. Novidade: uma contribuição metodológica, com uma medição nova e restrita."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Layer 3 · optional</span><span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocols and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"label\">Camada 3 · opcional</span><span class=\"lt\">Materiais de pesquisa, código e dados</span><span class=\"ld\">Os dados, o código, os protocolos carimbados no tempo e cada revisão com nossas respostas, e como citar este estudo.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Materiais de pesquisa, código e dados"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Materiais de pesquisa, código e dados"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "Trilha de auditoria: como isto foi verificado"
+  },
+  {
+   "kind": "text",
+   "en": "An AI red team and two rounds of outside AI review (AI review, not peer review) have been answered; every finding and our response are in the reviews folder.",
+   "tr": "Uma equipe vermelha (red team) de IA e duas rodadas de revisão externa por IA (revisão por IA, não revisão por pares) foram respondidas; cada achado e a nossa resposta estão na pasta de revisões."
+  },
+  {
+   "kind": "text",
+   "en": "Questions written before the full results",
+   "tr": "Perguntas escritas antes dos resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 8, 2026)",
+   "tr": "Feito (8 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation protocol and amendment timestamped on Bitcoin",
+   "tr": "Protocolo de confirmação e emenda carimbados no tempo no Bitcoin"
+  },
+  {
+   "kind": "text",
+   "en": "Done (blocks 979,441 and 979,463, December 9, 2026)",
+   "tr": "Feito (blocos 979.441 e 979.463, 9 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation tests on the second scan",
+   "tr": "Testes de confirmação na segunda varredura"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): confirmed, narrower",
+   "tr": "Feito (10 de dezembro de 2026): confirmado, mais restrito"
+  },
+  {
+   "kind": "text",
+   "en": "Calm-day check of the crossover year",
+   "tr": "Verificação do ano de cruzamento em dias calmos"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): class C1, 2025",
+   "tr": "Feito (10 de dezembro de 2026): classe C1, 2025"
+  },
+  {
+   "kind": "text",
+   "en": "Independent rerun of both runs from pinned code and data",
+   "tr": "Reexecução independente das duas execuções a partir de código e dados fixados"
+  },
+  {
+   "kind": "text",
+   "en": "Done: every number reproduced exactly",
+   "tr": "Feito: todos os números reproduzidos exatamente"
+  },
+  {
+   "kind": "text",
+   "en": "Technical-artefact review",
+   "tr": "Revisão de artefatos técnicos"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026)",
+   "tr": "Feito (10 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "AI red team",
+   "tr": "Equipe vermelha (red team) de IA"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): 25 findings, each answered (layer 3)",
+   "tr": "Feito (10 de dezembro de 2026): 25 achados, cada um respondido (camada 3)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, round 1",
+   "tr": "Revisão externa por IA, rodada 1"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): 15 findings, each answered (layer 3)",
+   "tr": "Feito (10 de dezembro de 2026): 15 achados, cada um respondido (camada 3)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, round 2 (challenger and edit)",
+   "tr": "Revisão externa por IA, rodada 2 (contestador e edição)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): 12 findings, each answered (layer 3)",
+   "tr": "Feito (10 de dezembro de 2026): 12 achados, cada um respondido (camada 3)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "Trabalhos anteriores lidos e comparados"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020), <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> (2024), \"<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>\" (2026)",
+   "tr": "Feito (10 de dezembro de 2026): <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020), <a href=\"https://arxiv.org/abs/2403.00523\">Kappos e coautores</a> (2024), \"<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>\" (2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "Aprovação do fundador para publicar"
+  },
+  {
+   "kind": "text",
+   "en": "Given (December 10, 2026)",
+   "tr": "Concedida (10 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Everything below is in the <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">study's research materials</a>, hosted on this site.",
+   "tr": "Tudo o que vem a seguir está nos <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">materiais de pesquisa do estudo</a>, hospedados neste site."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">the daily aggregate table</a> the tests read (counts by day, transaction shape and size, 2010-08-16 to 2026-12-09) and the calm-day check's frozen output. The two price series are not ours to relicense: the daily USD close from <a href=\"https://bitview.space\">Bitview</a> and the daily high and low from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s public XBT/USD trade history. The data notes say how to rebuild them.",
+   "tr": "<b>Dados (CC0):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">a tabela diária agregada</a> que os testes leem (contagens por dia, formato de transação e tamanho, de 2010-08-16 a 2026-12-09) e o resultado congelado da verificação em dias calmos. As duas séries de preços não são nossas para relicenciar: o fechamento diário em USD da <a href=\"https://bitview.space\">Bitview</a> e a máxima e mínima diárias do histórico público de negociações XBT/USD da <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>. As notas dos dados explicam como reconstruí-las."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">both frozen test scripts</a> and the rebuild script, which reruns the frozen tests on the daily table and redraws every table and chart in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Our checks rerun it on every change and compare the result byte for byte. Every number on this page is tied to a frozen test, an amendment check or a labelled exploratory calculation.",
+   "tr": "<b>Código (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">os dois scripts de teste congelados</a> e o script de reconstrução, que reexecuta os testes congelados na tabela diária e redesenha cada tabela e gráfico em <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Nossas verificações o reexecutam a cada mudança e comparam o resultado byte a byte. Cada número desta página está ligado a um teste congelado, a uma verificação da emenda ou a um cálculo exploratório identificado como tal."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> confirmation protocol v1.2, SHA-256 <code>08938231…8614</code>, and its amendment, SHA-256 <code>9d11bd5b…b117</code>, each with its <a href=\"https://opentimestamps.org\">OpenTimestamps</a> proof, in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">the study's protocol folder</a>.",
+   "tr": "<b>Protocolo:</b> protocolo de confirmação v1.2, SHA-256 <code>08938231…8614</code>, e sua emenda, SHA-256 <code>9d11bd5b…b117</code>, cada um com sua prova <a href=\"https://opentimestamps.org\">OpenTimestamps</a>, na <a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">pasta de protocolo do estudo</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">the artefact review, the AI red team (25 findings) and both outside AI reviews</a>, unedited, with our response to every finding.",
+   "tr": "<b>Revisões:</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">a revisão de artefatos, a equipe vermelha (red team) de IA (25 achados) e as duas revisões externas por IA</a>, sem edição, com nossa resposta a cada achado."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>Como citar</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Medidas usadas"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Definições compartilhadas, listadas com cada estudo que as usa na nossa <a href=\"/methods/measures/\">página de medidas</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-usd-net\">Round in dollars, net of chance</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-usd-net\">Redondo em dólares, descontado o acaso</a> <span class=\"muted\">(versão 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-sats-10k\">Round in bitcoin (10,000 sats)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-sats-10k\">Redondo em bitcoin (10.000 sats)</a> <span class=\"muted\">(versão 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-sats-1k\">Round in bitcoin (1,000 sats)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-sats-1k\">Redondo em bitcoin (1.000 sats)</a> <span class=\"muted\">(versão 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#size-class-output-usd\">Size class of an output (dollars)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#size-class-output-usd\">Classe de tamanho de uma saída (dólares)</a> <span class=\"muted\">(versão 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#calm-day\">Calm day</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#calm-day\">Dia calmo</a> <span class=\"muted\">(versão 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Registro de revisões"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Toda mudança neste estudo após a publicação, com o motivo e se ela afeta a conclusão. Todas as correções da nossa pesquisa estão na <a href=\"/corrections/\">página de correções</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "Data"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Versão"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tipo"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "O que mudou"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "Afeta a conclusão?"
+  },
+  {
+   "kind": "text",
+   "en": "December 10, 2026",
+   "tr": "10 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revisão"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: Release after the frozen tests, the calm-day check and the reviews.</span>",
+   "tr": "Primeira publicação. <span class=\"muted\">Motivo: publicação após os testes congelados, a verificação em dias calmos e as revisões.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "Não. Não há nada anterior: primeira versão."
+  },
+  {
+   "kind": "text",
+   "en": "December 10, 2026",
+   "tr": "10 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revisão"
+  },
+  {
+   "kind": "text",
+   "en": "Page presentation changed on the day of publication: the finding now leads, process details moved to layers 2 and 3, every named source is linked, charts were redrawn for phones, research materials are hosted on this site, and related research, finding ids and this log were added. <span class=\"muted\">Why: Founder review of the published page for readability and open links.</span>",
+   "tr": "A apresentação da página mudou no dia da publicação: o achado agora vem primeiro, os detalhes do processo foram para as camadas 2 e 3, toda fonte citada tem link, os gráficos foram redesenhados para celulares, os materiais de pesquisa estão hospedados neste site, e foram acrescentados a pesquisa relacionada, os identificadores dos achados e este registro. <span class=\"muted\">Motivo: revisão da página publicada pelo fundador, para facilitar a leitura e abrir os links.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Layout, links and charts only; no number, finding or conclusion changed.",
+   "tr": "Não. Apenas layout, links e gráficos; nenhum número, achado ou conclusão mudou."
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Cópias independentes"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Na publicação, a página, seus dados e seu código são salvos em arquivos públicos independentes, para que continuem disponíveis mesmo que este site não esteja."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/*/https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/*/https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/\">Esta página, no Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/*/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.0.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/*/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.0.zip\">O download dos dados, no Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">O repositório de código e dados, no Software Heritage</a>"
+  }
+ ]
+}

@@ -6,6 +6,7 @@ bank.py: each study's content bank of supporting posts (founder standard "Study-
   python3 tools/distribute/bank.py check [distribution/bank/<slug>.toml ...]   validate banks (all when none given)
   python3 tools/distribute/bank.py queue distribution/bank/<slug>.toml         queue the bank's "initial" posts
   python3 tools/distribute/bank.py release [--count 1] [--after YYYY-MM-DD]    queue the next reserve posts (rolling queue)
+  python3 tools/distribute/bank.py fill [--days 14]                           one reserve post on every free day ahead
   python3 tools/distribute/bank.py plan                                        show every bank: queued, sent, reserve
 
 A study's announcement is its launch thread (package.py). The bank holds six or seven distinct supporting posts, each
@@ -326,6 +327,22 @@ def release(count=1, after=None, state=None, exclude=()):
     return out
 
 
+def fill(days=14, state=None):
+    """Keeps something on the calendar between releases (founder decision, December 11, 2026): releases reserve posts,
+    one per free day (no slot post, no reserved release day) over the next `days` days, until the banks run out."""
+    today = dt.date.today()
+    horizon, out = today + dt.timedelta(days=days), []
+    while True:
+        posts, _ = q.load_all()
+        d = q.free_day(posts, today + dt.timedelta(days=1))
+        if d > horizon:
+            return out
+        got = release(1, after=d, state=state)
+        if not got or got[0][1] != d:
+            return out
+        out += got
+
+
 def plan(state=None):
     for b in all_banks():
         slug = b['slug']
@@ -342,6 +359,7 @@ def main(argv):
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('check'); c.add_argument('banks', nargs='*')
     qq = sub.add_parser('queue'); qq.add_argument('bank')
+    fl = sub.add_parser('fill'); fl.add_argument('--days', type=int, default=14); fl.add_argument('--state')
     r = sub.add_parser('release'); r.add_argument('--count', type=int, default=1); r.add_argument('--after'); r.add_argument('--state')
     pl = sub.add_parser('plan'); pl.add_argument('--state')
     a = ap.parse_args(argv)
@@ -358,6 +376,10 @@ def main(argv):
             sys.exit('Bank refused:\n  ' + '\n  '.join(errs))
         for pid, when in queue_initial(b):
             print(f'queued {pid} for {when}')
+        return 0
+    if a.cmd == 'fill':
+        for pid, when in fill(a.days, a.state):
+            print(f'released {pid} for {when}')
         return 0
     if a.cmd == 'release':
         for pid, when in release(a.count, dt.date.fromisoformat(a.after) if a.after else None, a.state):

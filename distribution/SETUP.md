@@ -10,7 +10,7 @@ Nothing posts until step 6 is done. Steps 7 and 8 are for measuring and verifica
 2. Confirm the email Bluesky sends.
 3. **Settings → Privacy and security → Two-factor authentication**: turn on email two-factor.
 4. **Settings → Privacy and security → App passwords → Add app password**. Name it `github-publisher`. Leave "Allow access to your direct messages" **off**. Copy the app password into NordPass (a note on the Bluesky entry). It's shown once.
-5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice. theeconomicnode.com`
+5. Profile (**Profile → Edit profile**): avatar `static/brand/avatar.png`, banner `static/brand/banner-bluesky.png` (both in the repository; download them from GitHub); display name `The Economic Node`; description: `Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. Methods and data open. Not financial advice. theeconomicnode.com` (the bio in `distribution/profile.toml`; since December 10, 2026 the Action keeps the Bluesky description in step with that file, and X and YouTube use the `[bio]` text, which fits X's 160 characters)
 6. Optional, later, recommended: use the domain as the handle (`@theeconomicnode.com`), which proves the account is ours. **Settings → Account → Handle → I have my own domain**, enter `theeconomicnode.com`, choose **DNS panel**. Bluesky shows a TXT record. In Namecheap: **Domain List → Manage → Advanced DNS → Add new record**: type `TXT Record`, host `_atproto`, value exactly as Bluesky shows it (starts `did=did:plc:`). Save, wait a few minutes, then **Verify DNS record** in Bluesky. If you do this, update the `BLUESKY_HANDLE` variable in step 5 to `theeconomicnode.com`.
 
 ## 2. Mastodon (skip)
@@ -250,6 +250,7 @@ GoatCounter counts visits without cookies or personal data. We make the counts p
 2. In GoatCounter click **Settings** (top menu), find **Dashboard viewable by**, choose **Public**, and click **Save** at the bottom of the page.
 3. Done for code `theeconomicnode`: the site now loads the counter. Set the variable `LINK_TAGGING` to `true` (step 5).
 4. For the "Most read" list on the research register (added December 10, 2026; 1 minute): in GoatCounter **Settings**, tick **Allow adding visitor counts on your website** and click **Save**. Until then the list simply stays hidden.
+5. For the monthly "Readers by channel" report (added December 10, 2026; 2 minutes): in GoatCounter open **Settings → API**, click **New API key**, name it `monthly report`, tick only **Read statistics**, and click **Create**. Copy the key. On GitHub open the repository **Settings → Environments → distribution → Add environment secret**, name `GOATCOUNTER_API_TOKEN`, paste the key, **Add secret**. Until then the report says "not connected" for visitors; subscriber counts from Buttondown work without this step.
 
 ## 8. Tell me the public account names
 

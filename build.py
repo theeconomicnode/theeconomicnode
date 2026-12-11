@@ -70,6 +70,7 @@ def subs(text):
                 .replace('{{methods_notes}}', notes_list())
                 .replace('{{latest_publication}}', latest_publication())
                 .replace('{{subscribe_form}}', subscribe_form())
+                .replace('{{promise}}', html.escape(S.get('promise', '')))
                 .replace('{{follow_list}}', follow_list())
                 .replace('{{podcast_follow}}', podcast_follow())
                 .replace('{{licence_text}}', html.escape(S['licence_text']))
@@ -90,6 +91,8 @@ def org_ld():
     org = {'@type': 'Organization', '@id': b + '/#org', 'name': S['name'], 'url': b + '/', 'description': S['tagline'] + '.',
            'logo': {'@type': 'ImageObject', 'url': b + '/brand/avatar.png', 'width': 1000, 'height': 1000},
            'sameAs': social_urls()}
+    if S.get('promise'):
+        org['slogan'] = S['promise']
     if S.get('contact_email'):
         org['contactPoint'] = {'@type': 'ContactPoint', 'contactType': 'research enquiries', 'email': S['contact_email']}
     return org
@@ -213,18 +216,40 @@ SOCIAL = [('bluesky', 'Bluesky', 'https://bsky.app/profile/{}'), ('mastodon', 'M
           ('nostr_npub', 'Nostr', 'https://njump.me/{}'), ('x', 'X', 'https://x.com/{}'),
           ('youtube', 'YouTube', 'https://www.youtube.com/@{}')]
 
-def subscribe_form():
-    """Email signup. Buttondown (free up to 100 subscribers, sends from our domain); plain HTML form, no script."""
+SUB_SOURCE_JS = ("<script>(function(){var f=document.currentScript.previousElementSibling,s=new URLSearchParams(location.search),"
+                 "r=s.get('ref')||s.get('utm_source')||'';if(!r&&document.referrer){try{var h=new URL(document.referrer).hostname;"
+                 "if(h!==location.hostname)r=h.replace(/^www\\./,'')}catch(e){}}if(r&&f)f.querySelector('[name=utm_source]').value=r.slice(0,60)})()</script>")
+
+def subscribe_form(page='/subscribe/', fid='sub-email'):
+    """Email signup. Buttondown (free up to 100 subscribers, sends from our domain); plain HTML form. Measurement
+    (founder decision, December 10, 2026: judge channels by the readers and subscribers they bring): hidden UTM fields
+    tell Buttondown which page the signup came from (utm_campaign) and, when the visitor arrived from outside, the
+    channel that sent them (utm_source: our posts' ?ref= tag, else the referring site's host name). No cookies or
+    storage; the form works without the script."""
     user = (S.get('newsletter') or {}).get('buttondown_username')
     if not user:
         return ('<div class="note">Email updates open soon. Until then, follow new research with the '
                 '<a href="/feed.xml">RSS feed</a>.</div>')
     return (f'<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(user)}" method="post">'
-            '<label for="sub-email">Email address</label> '
-            '<input type="email" name="email" id="sub-email" required autocomplete="email"> '
-            '<button type="submit">Subscribe</button></form>'
+            f'<label for="{fid}">Email address</label> '
+            f'<input type="email" name="email" id="{fid}" required autocomplete="email"> '
+            '<input type="hidden" name="utm_medium" value="site">'
+            f'<input type="hidden" name="utm_campaign" value="{html.escape(page)}">'
+            '<input type="hidden" name="utm_source" value="">'
+            '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
             '<p class="muted">One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, '
             'unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.</p>')
+
+def follow_box(slug):
+    """'Get the next finding': the last part of a study page's article layer, after Related research and Where to go
+    next (conversion path, founder decision, December 10, 2026: finding -> study -> related research -> subscribe)."""
+    if not (S.get('newsletter') or {}).get('buttondown_username'):
+        return ''
+    lead = S.get('promise') or 'Get new research when it is published.'
+    return (f'<aside class="follow-box" aria-label="Get the next finding"><h2>Get the next finding</h2>'
+            f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
+            f'<a href="/subscribe/">our other channels</a>.</p>'
+            + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
 
 def follow_list():
     soc = S.get('social') or {}
@@ -266,7 +291,7 @@ def note_page(meta, body):
 
 # ---- podcast ------------------------------------------------------------------------------------------------------
 
-PODCAST_DESC = ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
+PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
                 'study, research note or methods note, narrated by an AI-generated voice (Kokoro, an open-source '
                 'text-to-speech model). Apart from a fixed opening and closing that say so, every word is the published '
                 'text, which a human editor approved. The page is the authoritative version; the audio adds nothing to it. '
@@ -384,7 +409,7 @@ def podcast_feed():
             f'<title>{e(S["name"])}</title><link>{b}/podcast/</link><atom:link href="{feed_url}" rel="self" type="application/rss+xml"/>'
             f'<language>en-gb</language><copyright>{e("CC BY 4.0, " + S["name"])}</copyright>'
             f'<description>{e(PODCAST_DESC)}</description><itunes:summary>{e(PODCAST_DESC)}</itunes:summary>'
-            f'<itunes:subtitle>Independent research into Bitcoin as an economic system, read by an AI voice</itunes:subtitle>'
+            f'<itunes:subtitle>{e(S.get("promise") or S["tagline"])} Read by an AI voice.</itunes:subtitle>'
             f'<itunes:author>{e(S["name"])}</itunes:author><itunes:owner><itunes:name>{e(S["name"])}</itunes:name>'
             f'<itunes:email>{e(owner)}</itunes:email></itunes:owner>'
             f'<itunes:image href="{b}/podcast/cover.jpg"/><image><url>{b}/podcast/cover.jpg</url><title>{e(S["name"])}</title><link>{b}/podcast/</link></image>'
@@ -447,7 +472,7 @@ def feed():
                       f'<category term="{k}" label="{e(CATS[k][0]) if k in CATS else "Correction"}"/>'
                       f'<summary>{e(sm)}</summary></entry>\n' for d, u, i, t, sm, k in items)
     return (f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
-            f'<title>{e(S["name"])}</title><subtitle>{e(S["tagline"])}</subtitle>'
+            f'<title>{e(S["name"])}</title><subtitle>{e((S.get("promise", "") + " " + S["tagline"] + ".").strip())}</subtitle>'
             f'<link href="{S["base_url"]}/feed.xml" rel="self"/><link href="{S["base_url"]}/"/>'
             f'<id>{S["base_url"]}/</id><updated>{updated}</updated><author><name>{e(S["name"])}</name></author>'
             f'<rights>{e(S["licence_text"])}</rights>\n{entries}</feed>\n')
@@ -737,13 +762,13 @@ def findings_block(entry):
     rows = []
     for f in fs:
         by = (' (' + ', '.join(f'{e(sts.get(x["status"], x["status"]).lower())} by <a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in f['by']) + ')') if f['by'] else ''
-        rows.append(f'<tr id="finding-{e(f["id"])}"><td><a href="#finding-{e(f["id"])}">{e(f["id"])}</a></td><td>{e(f["text"])}</td>'
-                    f'<td>{e(kinds.get(f.get("kind"), ""))}</td><td>{e(sts.get(f["status"], f["status"]))}{by}</td></tr>')
+        rows.append(f'<li id="finding-{e(f["id"])}"><span class="fmeta"><a href="#finding-{e(f["id"])}">{e(f["id"])}</a> · {e(kinds.get(f.get("kind"), ""))} · '
+                    f'<b>{e(sts.get(f["status"], f["status"]))}</b>{by}</span><br>{e(f["text"])}</li>')
     return ('<h3 id="findings">Findings and their status</h3><p>Each main conclusion has a permanent id, so it can be cited and tracked. '
             'The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules '
             'set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the '
             'pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.</p>'
-            '<div class="tblwrap"><table><thead><tr><th>Id</th><th>Finding</th><th>Type</th><th>Status</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+            '<ul class="findings">' + ''.join(rows) + '</ul>')
 
 def add_findings(entry, dest):
     """Inserts the findings table in layer 2, right after "What the research outcome means"."""
@@ -784,6 +809,20 @@ def corrections_body():
             'and whether it affects a conclusion. Earlier versions stay available, and a correction never silently replaces a published number.</p>')
     return body + ('<ul class="corrections">' + ''.join(h for _, h in items) + '</ul>' if items else '<p>None yet.</p>')
 
+BUILD_CSS = ('<style id="build-parts">.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
+             'code{overflow-wrap:anywhere}details.layer table:not(.tblwrap table){display:block;overflow-x:auto;max-width:100%}.related{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans)}'
+             '.related h2{font-size:1.1rem;margin:0 0 8px}.related ul{margin:0;padding-left:1.1em}.related li{margin:6px 0;font-size:var(--t-small)}'
+             '.related+.where-next{margin-top:24px}.next-q ul{margin-top:0}.further{color:var(--ink2)}.findings{list-style:none;padding:0}.findings li{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}.fmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}</style>')
+
+def add_build_css(dest):
+    """Study pages carry their own stylesheet; the parts build.py adds (related research, findings and revision tables,
+    next questions) get their small style block here."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read()
+    if 'id="build-parts"' not in doc and '</head>' in doc:
+        open(f, 'w', encoding='utf-8').write(doc.replace('</head>', BUILD_CSS + '</head>', 1))
+
 def add_layer3_extra(entry, dest):
     """Appends measures used and independent copies at the end of layer 3 (<details class="layer" id="materials">)."""
     f = os.path.join(dest, 'index.html')
@@ -815,7 +854,7 @@ def add_where_next(dest, paths, slug):
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
     if '<!-- where-next -->' in doc:
-        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + where_next(paths, slug), 1))
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + where_next(paths, slug) + follow_box(slug), 1))
 
 def add_data_through(dest):
     box = data_through_box(dest)
@@ -1119,6 +1158,7 @@ def build():
             add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])
             add_findings(s, os.path.join(DIST, 'research', s['slug']))
             add_layer3_extra(s, os.path.join(DIST, 'research', s['slug']))
+            add_build_css(os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
@@ -1318,6 +1358,26 @@ def dataset_check():
                 bad.append(f'{where}: Dataset download {u} does not resolve in the built site')
     return bad
 
+def conversion_check():
+    """Conversion path (founder decision, December 10, 2026: finding -> study -> related research -> subscribe): every
+    published study or research note page links to the research register after its article and ends that layer with
+    the "Get the next finding" box (when the newsletter is set up), with Related research shown whenever the study
+    declares relations."""
+    bad = []
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        f = os.path.join(DIST, 'research', s['slug'], 'index.html')
+        if not os.path.isfile(f): continue
+        doc = open(f, encoding='utf-8').read()
+        art = doc.split('id="evidence"', 1)[0]
+        where = f'research/{s["slug"]}'
+        if 'href="/research/"' not in art: bad.append(f'{where}: no link to the research register after the article')
+        if (S.get('newsletter') or {}).get('buttondown_username') and 'class="follow-box"' not in art:
+            bad.append(f'{where}: no "Get the next finding" subscribe box after the article')
+        if relations(json.load(open(os.path.join(ROOT, 'studies', s['slug'], 'study.json'), encoding='utf-8'))) and 'aria-label="Related research"' not in art:
+            bad.append(f'{where}: declares related studies but shows no Related research block')
+    return bad
+
 def check():
     bad, files = [], []
     for d, _, fs in os.walk(DIST):
@@ -1340,6 +1400,7 @@ def check():
     bad += embed_check()
     bad += dataset_check()
     bad += measures_errors()
+    bad += conversion_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))

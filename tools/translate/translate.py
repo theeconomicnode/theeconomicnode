@@ -52,6 +52,8 @@ def main():
             for lang in T.LANGS:
                 st, _ = T.status(path, doc, lang)
                 if st in ('missing', 'incomplete'): print(f'{path} {lang} {st}'); n += 1
+                # merged with open review findings: build.py keeps it offline until the findings are fixed or declined
+                elif st == 'blocked': print(f'{path} {lang} blocked (fix or decline the findings in review-{lang}.json)'); n += 1
         print(f'{n} translation(s) to prepare.' if n else 'Every published page is translated.')
         return
     if not a.no_build: build()
