@@ -276,14 +276,15 @@ def suggest_box(slug, title):
 # Without JavaScript the button is a plain link to /support/, which shows the same options.
 
 SUPPORT_AMOUNTS = (('5', '$5'), ('10', '$10'), ('25', '$25'), ('custom', 'Other amount'))
+BTC_ADDRESS = re.compile(r'^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$')
 LN_ADDRESS = re.compile(r'^[a-z0-9._-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$', re.I)
 
 def support_cfg():
     c = S.get('support') or {}
     url = lambda u: u if isinstance(u, str) and u.startswith('https://') else None
     amounts = lambda k: [(lab, url((c.get(k) or {}).get(a))) for a, lab in SUPPORT_AMOUNTS if url((c.get(k) or {}).get(a))]
-    addr = c.get('lightning_address')
-    return {'monthly': amounts('card_monthly'), 'once': amounts('card_once'), 'onchain': url(c.get('bitcoin_onchain_url')),
+    addr, btc = c.get('lightning_address'), c.get('bitcoin_address')
+    return {'btc_addr': btc if isinstance(btc, str) and BTC_ADDRESS.match(btc) else None,'monthly': amounts('card_monthly'), 'once': amounts('card_once'), 'onchain': url(c.get('bitcoin_onchain_url')),
             'ln_url': url(c.get('lightning_url')), 'ln_addr': addr if isinstance(addr, str) and LN_ADDRESS.match(addr) else None}
 
 def support_on():
@@ -312,6 +313,14 @@ def support_options(h='h3'):
         out.append(f'<section class="sopt"><{h}>Bitcoin <span>— on-chain</span></{h}><p>Generate a payment address for your chosen amount.</p>'
                    f'<a class="samt sprimary" href="{e(c["onchain"])}" rel="noopener" data-rail="onchain">Pay with bitcoin</a>'
                    '<p class="sfine">Opens a hosted checkout with a fresh address, QR code and payment status. Unpaid checkouts expire.</p></section>')
+    if c['btc_addr'] and not c['onchain']:
+        # A reusable address (founder's choice, December 11, 2026): simpler than a hosted checkout, at the cost of
+        # address privacy; no amount or payment status is shown.
+        a = e(c['btc_addr'])
+        out.append(f'<section class="sopt"><{h}>Bitcoin <span>— on-chain</span></{h}><p>Send any amount from a Bitcoin wallet.</p>'
+                   f'<p class="slabel">Bitcoin address</p><p class="saddr"><code>{a}</code> '
+                   f'<button type="button" class="scopy" data-copy="{a}">Copy</button> '
+                   f'<a href="bitcoin:{a}" data-rail="onchain">Open in wallet</a></p></section>')
     if c['ln_url'] or c['ln_addr']:
         body = ''
         if c['ln_url']:
@@ -329,8 +338,9 @@ def support_button(cls=''):
 def support_box():
     """End of a study's article layer, after "Get the next finding"."""
     if not support_on(): return ''
-    return ('<aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
-            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside>')
+    # English-only (tools/translate MARK): translated pages keep the footer button but drop this box.
+    return ('<!--en-only--><aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
+            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside><!--/en-only-->')
 
 SUPPORT_CSS = ('.support-btn{display:inline-block;margin-top:12px;padding:7px 14px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);'
                'font:500 14px/1.3 var(--sans);text-decoration:none;cursor:pointer;background:none}'
