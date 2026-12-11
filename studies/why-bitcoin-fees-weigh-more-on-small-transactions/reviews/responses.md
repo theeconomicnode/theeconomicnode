@@ -1,4 +1,4 @@
-# Why Bitcoin fees cost more on small transactions: our response to every review finding
+# Why Bitcoin fees are more on small transactions: our response to every review finding
 
 Each review is reproduced unedited in this folder. Fixed means the page or package changed; rejected gives the reason; limitation means it is stated on the page. AI review, not peer review. No finding changed the frozen result ("regressive in every year", 14 of 14).
 
@@ -40,7 +40,7 @@ Items 9 (methods) and 9 (editorial), "will be fixed in the package": fixed. The 
 
 ## Outside AI review, round 2 (challenger; openai-round2-2026-12-10.md)
 
-The founder approved publication after round 1 with one required change, the title ("Fees as a regressive tax" became "Why Bitcoin fees weigh more on small transactions", so the tax analogy left the page; on December 11, before publication, the founder shortened it to "Why Bitcoin fees cost more on small transactions"), and no further broad editorial pass. We read round 2 for errors of fact and for anything that overstates the evidence, and fixed those with wording changes; nothing changed a number or the result.
+The founder approved publication after round 1 with one required change, the title ("Fees as a regressive tax" became "Why Bitcoin fees weigh more on small transactions", so the tax analogy left the page; on December 11, before publication, the founder changed it to "Why Bitcoin fees are more on small transactions"), and no further broad editorial pass. We read round 2 for errors of fact and for anything that overstates the evidence, and fixed those with wording changes; nothing changed a number or the result.
 
 1. Population in the scope line. **Fixed:** the metadata line in layer 2 now states the qualifying-output rule. The scanner (econ_scan.py) is not in this package; its SHA-256 is in study.json and the rule is quoted in data/README.md. Exclusion tallies: **limitation**, the daily table counts only included transactions.
 2. Spike selection and freshness. **Fixed:** outputs/months.csv ranks every candidate month (counts, fees, mean fee, rank, selected, the partial December 2026). Freshness: the data run to December 8, 2026, past the last complete week (ending December 6) before publication, so COMMON rule 6 needed no refresh; the annual test ends with 2025.
