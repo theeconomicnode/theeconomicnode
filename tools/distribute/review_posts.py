@@ -44,10 +44,18 @@ def full_text(doc):
 def call(TR, key, system, user):
     """One synchronous chat completion with the translation review's model and key (that tool now uses the Batch API,
     which takes hours; a post review runs while the pull request waits)."""
-    body = {'model': TR.MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
-            'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}
-    return TR.api(key, 'POST', '/chat/completions', json.dumps(body, ensure_ascii=False).encode(),
-                  {'Content-Type': 'application/json'})
+    # The fixed brief and voice guide come first with one explicit cache breakpoint (TR.cached_messages), so only that
+    # prefix is written to OpenAI's prompt cache and later calls in the run read it cheaply. If OpenAI ever rejects the
+    # cache fields, the call is repeated without them.
+    for cache in (True, False):
+        body = {'model': TR.MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
+                **TR.cached_messages(system, user, cache=cache)}
+        try:
+            return TR.api(key, 'POST', '/chat/completions', json.dumps(body, ensure_ascii=False).encode(),
+                          {'Content-Type': 'application/json'})
+        except SystemExit as e:
+            if not (cache and TR.cache_rejected(str(e))): raise
+            print('OpenAI rejected the prompt-cache fields; retrying without them.')
 
 
 def post_sha(post):

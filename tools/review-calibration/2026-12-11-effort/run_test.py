@@ -24,7 +24,7 @@ def main():
     if not key: sys.exit('no key')
     subprocess.run([sys.executable, os.path.join(ROOT, 'build.py')], cwd=ROOT, check=True, capture_output=True)
     doc = open(T.dist_file(os.path.join(ROOT, 'dist'), PAGE), encoding='utf-8').read()
-    system = open(R.BRIEF, encoding='utf-8').read()
+    system = R.system_prompt()   # brief + glossary (the glossary moved out of the user message on Dec 11, 2026)
     lines = []
     for lang in T.LANGS:
         user, _ = R.bundle(PAGE, doc, lang)
