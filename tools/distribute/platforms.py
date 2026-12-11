@@ -391,7 +391,7 @@ def bluesky_profile(profile):
 def nostr_profile(profile):
     """Publishes the account's profile (kind 0) from distribution/profile.toml."""
     key, pubkey = nostr_keys()
-    meta = {k: v for k, v in profile.items() if k in ('name', 'display_name', 'about', 'website', 'picture', 'nip05')}
+    meta = {k: v for k, v in profile.items() if k in ('name', 'display_name', 'about', 'website', 'picture', 'banner', 'nip05', 'lud16')}
     nostr_send(nostr_event(key, pubkey, 0, json.dumps(meta, ensure_ascii=False), []))
     return f'https://njump.me/{bech32_encode("npub", bytes.fromhex(pubkey))}'
 
