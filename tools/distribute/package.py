@@ -228,20 +228,15 @@ def followups(st, entry, url, ed):
 
 def reschedule_for_launch(posts, launch, keep_ids, now):
     """A new publication takes precedence over follow-ups and updates (founder decision, December 10, 2026): if its
-    launch day is taken by one, or its week already has the maximum of publication days, move the latest future
-    follow-ups or updates in that week to the next free days. Rewrites their post.toml `scheduled` line; the founder's
+    launch day is taken by one, move it to the next free day. Rewrites their post.toml `scheduled` line; the founder's
     merge of this pull request approves the move. Returns [(post id, old date, new date)]."""
     moved = []
-    wk = q.week_of(launch)
     while True:
-        days = q.slot_days(posts, exclude=keep_ids).get(wk, {})
-        movable = sorted((p for p in q.slot_posts(posts) if p.id not in keep_ids and q.week_of(p.scheduled.date()) == wk
-                          and p.labels.get('slot') in ('follow-up', 'update') and p.scheduled > now),
-                         key=lambda p: (p.scheduled.date() != launch, p.scheduled), reverse=True)
-        clash = launch in days or len(set(days) | {launch}) > q.MAX_SLOT_DAYS_PER_WEEK
-        if not clash or not movable:
+        on_day = [p for p in q.slot_posts(posts) if p.id not in keep_ids and p.scheduled.date() == launch
+                  and p.labels.get('slot') in ('follow-up', 'update') and p.scheduled > now]
+        if not on_day:
             return moved
-        p = next((x for x in movable if x.scheduled.date() == launch), movable[0])
+        p = on_day[0]
         new = q.free_day(posts, launch + dt.timedelta(days=1), occupied_extra={launch}, exclude={p.id} | set(keep_ids))
         new_dt = dt.datetime.combine(new, p.scheduled.time(), p.scheduled.tzinfo)
         raw = open(p.path, encoding='utf-8').read()
@@ -363,6 +358,9 @@ def main(argv):
     slug = st['slug']
     url = f'{SITE}/research/{slug}/'
     day = dt.date.fromisoformat(a.date or st['date'])
+    if day >= q.RELEASE_RULE_FROM and day.weekday() not in q.RELEASE_WEEKDAYS:
+        sys.exit(f'{day} is a {day:%A}: publications launch on {q.RELEASE_DAY_NAMES} only (PLAYBOOK section 10). '
+                 f'Next release day: python3 tools/distribute/release_slot.py next')
     at = lambda d, hh, mm: dt.datetime.combine(day + dt.timedelta(days=d), dt.time(hh, mm)).strftime('%Y-%m-%dT%H:%M:00Z')
     made = []
 
