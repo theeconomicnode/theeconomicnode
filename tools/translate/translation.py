@@ -85,7 +85,9 @@ BLOCK = set('p li h1 h2 h3 h4 h5 h6 dt dd td th caption figcaption blockquote di
             'rect path line polyline polygon circle ellipse image foreignobject'.split())
 OPAQUE = set('pre script style math noscript template textarea'.split())
 ATTRS = ('alt', 'title', 'aria-label')
-MARK = re.compile(r'<!--tr-->.*?<!--/tr-->\n?', re.S)   # blocks this tool injects; removed before extracting
+# blocks this tool injects (<!--tr-->), and English-only blocks build.py marks (<!--en-only-->, e.g. the reader-support
+# box, whose payment pages are English): removed before extracting and from translated pages
+MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
 
 def sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
 

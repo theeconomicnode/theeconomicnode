@@ -338,8 +338,9 @@ def support_button(cls=''):
 def support_box():
     """End of a study's article layer, after "Get the next finding"."""
     if not support_on(): return ''
-    return ('<aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
-            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside>')
+    # English-only (tools/translate MARK): translated pages keep the footer button but drop this box.
+    return ('<!--en-only--><aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
+            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside><!--/en-only-->')
 
 SUPPORT_CSS = ('.support-btn{display:inline-block;margin-top:12px;padding:7px 14px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);'
                'font:500 14px/1.3 var(--sans);text-decoration:none;cursor:pointer;background:none}'
