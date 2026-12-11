@@ -1,0 +1,28 @@
+name: "TEMP: translation review effort test"
+# Temporary (removed before merge): runs tools/review-calibration/2026-12-11-effort/run_test.py once on this PR.
+on:
+  pull_request:
+    paths: ['.github/workflows/tmp-effort-test.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run the test
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
+        run: python3 tools/review-calibration/2026-12-11-effort/run_test.py
+      - name: Commit results
+        run: |
+          git add tools/review-calibration/2026-12-11-effort
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Effort test results" || exit 0
+          for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase -q; done

@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
 MAX_BYTES = 400_000
+EFFORT = 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
 MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
 
 def bundle(path, doc, lang):
@@ -47,9 +48,9 @@ def api(key, method, path, body=None, headers=None, raw=False):
         sys.exit(f'OpenAI error {e.code}: {e.read().decode(errors="replace")[:400]}')
     return data if raw else json.loads(data)
 
-def request_line(cid, system, user):
+def request_line(cid, system, user, effort=None):
     return json.dumps({'custom_id': cid, 'method': 'POST', 'url': '/v1/chat/completions',
-                       'body': {'model': MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
+                       'body': {'model': MODEL, 'reasoning_effort': effort or EFFORT, 'response_format': {'type': 'json_object'},
                                 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}},
                       ensure_ascii=False)
 

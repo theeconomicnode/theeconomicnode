@@ -14,7 +14,7 @@ Check every segment, in this order:
 
 Output a single JSON object, and nothing else, with these keys:
 - "verdict": one paragraph: is the translation faithful enough to publish as a labelled translation (yes / only after the fixes below / no)?
-- "findings": a list; each item has "severity" ("critical": changes a finding, number reference, limitation or claim strength; "major": a reader would likely misunderstand something; "minor": wording or consistency), "segment" (the segment number), "problem" (what is wrong, quoting the words concerned), and "fix" (the corrected wording for that segment or the part of it at fault).
+- "findings": a list of critical and major problems only; each item has "severity" ("critical": changes a finding, number reference, limitation or claim strength; "major": a reader would likely misunderstand something), "segment" (the segment number), "problem" (what is wrong, quoting the words concerned), and "fix" (the corrected wording for that segment or the part of it at fault).
 - "could_not_verify": a list of anything you could not check from the material given.
 
-Be specific and concise. Do not praise. Do not review the English itself, except to say where it is ambiguous enough that the translation had to guess.
+Report only critical and major findings. Do not report minor wording, style or consistency preferences that would not mislead a reader: they do not block publication, and listing them only lengthens the review. Be specific and concise. Do not praise. Do not review the English itself, except to say where it is ambiguous enough that the translation had to guess.
