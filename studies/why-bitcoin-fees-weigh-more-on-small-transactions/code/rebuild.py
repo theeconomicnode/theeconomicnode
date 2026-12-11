@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of "Why Bitcoin fees weigh more on small transactions" (#8).
+"""Rebuild every published table and chart of "Why Bitcoin fees cost more on small transactions" (#8).
 
     python3 code/rebuild.py <output folder>
 
