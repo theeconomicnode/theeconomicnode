@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
-   "tr": "ビットコインの台帳は膨大です。年、出力（アウトプット）の大きさ、一日の中の時刻（一時間刻み）、script の種類のいずれかで分けると、何かしら意外に見えるものが出てきます。結果が見えてから検定を選ぶと、意図しなくても、パターンが最も強く見える分析範囲、しきい値、比較グループを選んでしまいやすくなります。一つひとつの選択はそれぞれ正当化できても、積み重なると雑音を「知見」に変えてしまうことがあります。"
+   "tr": "ビットコインの台帳は膨大です。年、出力（アウトプット）の大きさ、一日の中の時刻（一時間刻み）、script の種類のいずれかで分けると、何かしら意外に見えるものが出てきます。結果が見えてから検定を選ぶと、意図しなくても、パターンが最も強く見える分析区間、しきい値、比較グループを選んでしまいやすくなります。一つひとつの選択はそれぞれ正当化できても、積み重なると雑音を「知見」に変えてしまうことがあります。"
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
-   "tr": "この文書が、現在とまったく同じ形で、遅くともある時点までに存在していたことを証明します。研究の結果がその時点より前には存在し得なかったのであれば、結果が出る前に検定が固定されていたことになります。また、告知せずに行われた変更も検出できるようになります。後から編集されたプロトコルは、その証明と一致しなくなるからです。"
+   "tr": "この文書と完全に同一のものが、遅くともある時点までに存在していたことを証明します。研究の結果がその時点より前には存在し得なかったのであれば、結果が出る前に検定が固定されていたことになります。また、告知せずに行われた変更も検出できるようになります。後から編集されたプロトコルは、その証明と一致しなくなるからです。"
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
-   "tr": "プロトコルの欠陥が後になって明らかになることもあります。たとえば、書かれたとおりには計算できない定義などです。凍結したファイルは決して編集しません。訂正が必要な場合は、確認結果を調べる前に、日付を記した新たな修正を作成し、その修正自体にタイムスタンプを付けます。結果を見た後に行った変更はすべて記録し、影響を受けた分析には「探索的」というラベルを付け直します。"
+   "tr": "プロトコルの欠陥が後になって明らかになることもあります。たとえば、書かれたとおりには計算できない定義などです。凍結したファイルは決して編集しません。訂正が必要な場合は、確認データに基づく結果を調べる前に、日付を記した新たな修正を作成し、その修正自体にタイムスタンプを付けます。結果を見た後に行った変更はすべて記録し、影響を受けた分析には「探索的」というラベルを付け直します。"
   },
   {
    "kind": "text",
@@ -175,12 +175,12 @@
   {
    "kind": "text",
    "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
-   "tr": "<b>完了：</b>最初の研究群の確認プロトコルは2026年12月に作成し、タイムスタンプを付けました。いずれも、それぞれの研究の確認データを調べる前に行いました。そのうち一つのプロトコルはすでに修正が必要になりました。修正は別のファイルとして作成し、そのファイル自体にタイムスタンプを付けました。この作成とタイムスタンプの付与も、確認結果を一つも調べていない段階で行いました。"
+   "tr": "<b>完了：</b>最初の研究群の確認プロトコルは2026年12月に作成し、タイムスタンプを付けました。いずれも、それぞれの研究の確認データを調べる前に行いました。そのうち一つのプロトコルはすでに修正が必要になりました。修正は別のファイルとして作成し、そのファイル自体にタイムスタンプを付けました。この作成とタイムスタンプの付与も、確認データに基づく結果を一つも調べていない段階で行いました。"
   },
   {
    "kind": "text",
    "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
-   "tr": "<b>まだ示されていないこと：</b>研究はまだ一件も公開されていないため、プロジェクト外の人は、プロトコルをその証明と照合したり、公開された結果を、その結果について合格が求められていた検定と比較したりすることがまだできません。最初の研究が公開されると、これらの照合が可能になります。各研究には、そのプロトコル、証明ファイル、そして、プロトコルに厳密に従ったかどうかを明記し、逸脱があればすべて列挙した説明が含まれます。"
+   "tr": "<b>まだ示されていないこと：</b>研究はまだ一件も公開されていないため、プロジェクト外の人は、プロトコルをその証明と照合したり、公開された結果を、その結果が合格すべきだった検定と比較したりすることがまだできません。最初の研究が公開されると、これらの照合が可能になります。各研究には、そのプロトコル、証明ファイル、そして、プロトコルに厳密に従ったかどうかを明記し、逸脱があればすべて列挙した説明が含まれます。"
   },
   {
    "kind": "text",
