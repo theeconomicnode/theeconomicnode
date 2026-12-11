@@ -1,4 +1,4 @@
-# Data for "Why Bitcoin fees weigh more on small transactions"
+# Data for "Why Bitcoin fees cost more on small transactions"
 
 Aggregates only: totals per UTC day and size class. No addresses, transaction ids or amounts of individual transactions. CC0 1.0.
 
