@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write            # keyless Google sign-in for Search Console (tools/monitor/gsc.json)
   issues: write              # escalation issues on this repository; challenge issues are read
 concurrency:
   group: distribution
@@ -39,8 +40,25 @@ jobs:
         run: |
           pip install --quiet cryptography
           python3 build.py
+      - name: Read Search Console settings
+        id: gsc
+        run: |
+          echo "provider=$(jq -r '.workload_identity_provider // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+          echo "account=$(jq -r '.service_account // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+      - name: Google sign-in for Search Console (keyless; the report says if it failed)
+        id: gauth
+        if: steps.gsc.outputs.provider != ''
+        continue-on-error: true
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ steps.gsc.outputs.provider }}
+          service_account: ${{ steps.gsc.outputs.account }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
       - name: Impact, attribution and search
         env:
+          GSC_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
