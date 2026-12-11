@@ -55,6 +55,8 @@ def study_record(root, site, reg, s):
         'openQuestions': ([{'id': q['id'], 'text': q['text'], 'url': f'{url}#q-{q["id"]}'} for q in sj['open_questions']]
                           if sj.get('open_questions') else sj.get('next_questions') or []),
         'measures': [f'{b}/methods/measures/#{m}' for m in sj.get('measures') or []] or None,
+        'connections': [{'id': c.get('id'), 'study': c.get('study'), 'text': c.get('question'), 'url': f'{url}#c-{c.get("id")}', 'status': 'untested'}
+                        for c in sj.get('connections') or []] or None,
         'addresses': sj.get('addresses'),
         'protocol': ({'url': url + 'protocol/protocol.md', 'sha256': (sj.get('protocol') or {}).get('sha256'),
                       'timestamped': (sj.get('protocol') or {}).get('timestamped_utc'), 'proof': url + 'protocol/protocol.md.ots'}
