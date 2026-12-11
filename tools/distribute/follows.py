@@ -83,7 +83,7 @@ def load_config(path=CONFIG):
         cfg = tomllib.load(f)
     cfg['daily_cap'] = max(0, min(int(cfg.get('daily_cap', HARD_CAP)), HARD_CAP))
     cfg['per_run_max'] = max(0, min(int(cfg.get('per_run_max', 3)), cfg['daily_cap']))
-    for k in ('professional', 'spam', 'topic_terms'):
+    for k in ('professional', 'spam', 'topic_terms', 'economic_terms'):
         cfg.setdefault('keywords', {}).setdefault(k, [])
     return cfg
 
@@ -364,11 +364,28 @@ def eligible(c, cfg, veto, ever, already, self_ids, now):
             return False, 'follow-farm screen'
     if c['signal'] == 'cited':
         return True, ''
+    if has_any(c.get('excerpt', ''), kw['spam']):
+        return False, 'spam screen (post)'
     if not has_any(c.get('excerpt', ''), kw['topic_terms']):
         return False, 'post not on topic'
+    if kw.get('economic_terms') and not has_any(c.get('excerpt', ''), kw['economic_terms']):
+        return False, 'post has no economic angle (price talk only)'
     if not has_any(c.get('bio', ''), kw['professional']):
         return False, 'profile does not say research, economics, data or journalism'
     return True, ''
+
+
+def passes_screen(rec, cfg):
+    """The same content screen as eligible(), for a saved discovered.jsonl record (name, handle, excerpt; the bio is
+    not saved, so its category stands in). Used by audience.py so the X list meets the follow rules."""
+    kw = cfg['keywords']
+    text = f'{rec.get("name", "")} {rec.get("handle", "")} {rec.get("excerpt", "")}'
+    if has_any(text, kw['spam']):
+        return False
+    if rec.get('signal') == 'cited':
+        return True
+    return bool(has_any(rec.get('excerpt', ''), kw['topic_terms'])) and (
+        not kw.get('economic_terms') or bool(has_any(rec.get('excerpt', ''), kw['economic_terms'])))
 
 
 def score(c, cfg):

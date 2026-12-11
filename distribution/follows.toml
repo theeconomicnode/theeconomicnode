@@ -22,16 +22,18 @@ farm_ratio = 10
 # The daily X list for the founder to follow by hand (tools/distribute/audience.py). Free only: X is never called.
 [x_queue]
 size = 20               # at most 20 a day
-min_score = 2           # weaker candidates are left out rather than used to fill the list
+min_score = 3           # weaker candidates are left out rather than used to fill the list
 
 [keywords]
 # A "topic" candidate's profile must contain one of these (it says what they do: research, economics, data, journalism).
 # A candidate who cited or discussed our own work needs none of them.
+# Tightened Dec 11, 2026 after the first day's log: generic words (data, developer, engineer, writer, author, fintech,
+# payments) let in product accounts and traders, so they now need a qualifier.
 professional = [
   "economist", "economics", "econ ", "researcher", "research", "professor", "prof.", "phd", "ph.d", "lecturer",
-  "scholar", "academic", "scientist", "data", "analyst", "statistic", "journalist", "reporter", "correspondent",
-  "editor", "columnist", "historian", "fellow", "policy", "monetary", "central bank", "payments", "fintech",
-  "author", "writer", "quant", "engineer", "developer",
+  "scholar", "academic", "scientist", "data scientist", "data journalist", "data analyst", "analyst", "statistic",
+  "journalist", "reporter", "correspondent", "editor", "columnist", "historian", "fellow", "policy", "monetary",
+  "central bank", "payments research", "quant",
 ]
 # Any of these in the name or profile rules an account out.
 spam = [
@@ -39,6 +41,17 @@ spam = [
   "#ifb", "casino", "betting", "onlyfans", "nsfw", "forex", "presale", "memecoin", "meme coin", "shill",
   "paid promo", "promotion", "collab", "nft drop", "bot account", "automated account", "free crypto", "copy trade",
   "copytrade", "investment opportunity", "guaranteed", "recovery expert", "hacked account",
+  "claim your", "your allocation", "verify your", "realtor", "real estate", "condo", "trading strateg", "trade setup",
+  "price prediction", "price target", "not financial advice", "qr code", "breaking news", "news bot",
+  "morning brief", "$sol", "altcoin", "100% human", "totally human",
+]
+# The justifying post must also have an economic angle, not only a price move (checked with topic_terms; the spam
+# list is checked against the post too). A post that cited or discussed our own work needs neither.
+economic_terms = [
+  "economic", "economy", "monetary", "money", "inflation", "unit of account", "medium of exchange", "store of value",
+  "payment", "paying", "priced in", "prices in", "merchant", "fees", "fee market", "adoption", "savings", "wages",
+  "remittance", "central bank", "fed ", "interest rate", "research", "study", "paper", "evidence", "data shows",
+  "survey", "history", "historian", "gold standard", "currency", "dollar", "velocity", "spending", "spend",
 ]
 # A "topic" post must mention one of these, so a loose search match is not enough.
 topic_terms = ["bitcoin", "btc", "lightning network", "sats", "satoshi", "on-chain", "onchain", "mempool"]
