@@ -138,7 +138,7 @@ def json_feed(root, site, reg, notes):
                           '_economicnode': {'type': 'correction'}})
     items.sort(key=lambda x: x['date_published'], reverse=True)
     return {'version': 'https://jsonfeed.org/version/1.1', 'title': site['name'], 'home_page_url': b + '/',
-            'feed_url': b + '/feed.json', 'description': site['tagline'] + '. New studies, datasets, new versions, corrections and methods notes.',
+            'feed_url': b + '/feed.json', 'description': ((site['promise'] + ' ') if site.get('promise') else '') + site['tagline'] + '. New studies, datasets, new versions, corrections and methods notes.',
             'language': 'en', 'authors': [{'name': site['name'], 'url': b + '/'}], 'items': items}
 
 

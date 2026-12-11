@@ -18,6 +18,8 @@ Looks for what actually happened to the published work, and writes <state>/monit
   - citation trend: each study's citation count in OpenAlex and Semantic Scholar, month by month (kept in
     <state>/monitor/citations.json), so growth or a stall is visible at a glance
   - Bing (bing.py), when BING_WEBMASTER_API_KEY is set: who links to us, and searches with many views but few clicks
+  - readers by channel, under the five six-month priorities, and the footprint reported at 8 studies (readers.py):
+    GoatCounter visitors by channel (GOATCOUNTER_API_TOKEN) and Buttondown subscribers (BUTTONDOWN_API_KEY)
   - moat indicators (moat): timestamped protocols, versioned evidence, years of consistent series, cross-study
     relations, retests, citations and reuse, documented corrections. Indicators, not targets.
 Uncredited reuse on GitHub gets one standard, polite attribution request per repository, opened as an issue from the
@@ -352,10 +354,13 @@ def main(argv):
     R = run(studies, a.since, a.state)
     month = dt.date.fromisoformat(a.since).strftime('%Y-%m')
     text = report(R, studies, a.since, month, os.environ.get('ATTRIBUTION_REQUESTS_ENABLED', '').lower() == 'true')
+    import readers
+    until = (dt.date.fromisoformat(a.since).replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+    rtext = readers.run(a.since, min(until, dt.date.today()).isoformat(), R)
+    text += '\n' + rtext
     text += '\n' + '\n'.join(moat(ROOT, json.load(open(os.path.join(ROOT, 'studies.json'))), R))
     text += '\n' + '\n'.join(citation_trend(studies, a.state, month))
     import search
-    until = (dt.date.fromisoformat(a.since).replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
     text += '\n' + search.run(a.since, min(until, dt.date.today() - dt.timedelta(days=3)).isoformat(), a.dist)
     import bing
     text += '\n' + bing.run(a.state, a.dist)

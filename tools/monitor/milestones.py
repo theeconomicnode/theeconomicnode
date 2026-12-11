@@ -32,6 +32,8 @@ Milestones:
   glossary        8 published studies or research notes (founder decision, December 9, 2026, "evergreen glossary and
                   territory pages, deferred until there is enough published research"): build the glossary of terms by their
                   economic meaning, from published definitions only.
+  footprint-report 8 published studies or research notes (founder decision, December 10, 2026): report the footprint
+                  metrics (readers.py FOOTPRINT) against their history, and recommend which channels to keep.
   people-list     8 published studies or research notes (founder decision, December 9, 2026): build the private
                   people-and-communities list in the private research repository, used only by automated channels (follow
                   candidates, podcast show matching). No outreach emails, no relationship tracking.
@@ -188,6 +190,19 @@ MILESTONES = [{
              'matching for podcast outreach. Not done: outreach emails, DMs, replies, relationship tracking, scoring people, '
              'or anything that names a person on the public site or in public logs. Keep a do-not-contact list; an opt-out '
              'is final. Agent-merged pull request in the research repository.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'footprint-report', 'min_published': 8,
+    'title': 'Report the footprint: 8 studies or research notes are published',
+    'body': ('{n} studies and research notes are published, the milestone the founder set on December 10, 2026: "8 studies '
+             'plus a measurable footprint".\n\n'
+             'Task: write a one-page footprint report for the founder from the monthly reports on the distribution-log '
+             'branch (monitor/impact/ and monitor/readers/): each footprint measure defined in tools/monitor/readers.py '
+             '(FOOTPRINT), its value at launch of reporting and now, month by month, using the definitions exactly as '
+             'written (never redefined after the fact), plus which channels brought new and returning readers and '
+             'subscribers. Say plainly where a source was not connected. Then propose, as recommendations only, which '
+             'channels to keep, change or drop, and whether the pause on new marketing automation (founder rule, '
+             'December 10, 2026) should end. Recommendations are not decisions until the founder records them.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'research-map', 'min_published': 20,

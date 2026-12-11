@@ -1,9 +1,17 @@
-# Account profile text. Bluesky, Mastodon and X profiles are typed in by hand when each account is created
-# (SETUP.md, using the text below). The Nostr profile is published by the Action whenever this file changes on main.
+# Account profile text. One bio everywhere (PLAYBOOK section 14), opening with the promise line (founder decision,
+# December 10, 2026; site.json "promise"). The Nostr profile and the Bluesky description are published by the Action
+# whenever this file changes on main. X, Mastodon and YouTube profiles are typed in by hand (SETUP.md), using [bio].
+
+[bio]
+text = "Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. Methods and data open. Not financial advice."
 
 [nostr]
 name = "theeconomicnode"
 display_name = "The Economic Node"
-about = "Independent research into Bitcoin as an economic system. Aggregate measurements from the public ledger, with methods and data published. Not financial advice."
+about = "Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. Methods and data open. Not financial advice."
 website = "https://theeconomicnode.com"
 nip05 = "_@theeconomicnode.com"
+
+[bluesky]
+# Only the description is changed; the display name, avatar and banner set at account creation are kept.
+description = "Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. Methods and data open. Not financial advice. theeconomicnode.com"
