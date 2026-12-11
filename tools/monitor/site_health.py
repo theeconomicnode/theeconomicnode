@@ -12,7 +12,8 @@ Checks, from the sitemap outwards:
   - each published study's DOI resolves at doi.org, and its machine-readable record (study.json) loads with the
     required fields
 Writes a Markdown report and exits 1 if anything failed, so GitHub emails the repository owner (the escalation).
-Not covered: whether Google has indexed a page. That needs a Search Console API key, which is not set up.
+Not covered here: whether Google has indexed each page. The monthly report checks that through Search Console
+(tools/monitor/search.py) once SETUP section 14 is done.
 """
 import argparse, datetime as dt, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -119,7 +120,7 @@ def report(base, pages, checked, fails, notes, today):
         L += ['## Problems', ''] + [f'- {f}' for f in fails] + ['']
     if notes:
         L += ['## Notes', ''] + [f'- {n}' for n in notes] + ['']
-    L += ['Not covered: whether Google has indexed each page (needs a Search Console API key). Bing and others are '
+    L += ['Not covered: whether Google has indexed each page (monthly report, Search Console section). Bing and others are '
           'pinged through IndexNow on every deploy.']
     return '\n'.join(L) + '\n'
 

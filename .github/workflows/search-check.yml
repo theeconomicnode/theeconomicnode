@@ -1,0 +1,41 @@
+name: "Monitor: Search Console connection"
+# Proves the keyless Search Console access works (tools/monitor/search.py --check): a token through Workload Identity
+# Federation, the property, last 28 days' numbers, one URL inspection. Runs when tools/monitor/gsc.json changes and
+# daily; does nothing while gsc.json is empty. Read-only. Not escalated: the monthly report says if access breaks.
+on:
+  push:
+    branches: [main]
+    paths: ['tools/monitor/gsc.json', 'tools/monitor/search.py', '.github/workflows/search-check.yml']
+  schedule:
+    - cron: '17 13 * * *'    # daily 13:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write            # lets Google check this workflow really is ours (no stored key)
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Search Console settings
+        id: gsc
+        run: |
+          echo "provider=$(jq -r '.workload_identity_provider // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+          echo "account=$(jq -r '.service_account // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+      - name: Google sign-in (keyless)
+        id: gauth
+        if: steps.gsc.outputs.provider != ''
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ steps.gsc.outputs.provider }}
+          service_account: ${{ steps.gsc.outputs.account }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+      - name: Search Console check
+        if: steps.gsc.outputs.provider != ''
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+        run: python3 tools/monitor/search.py --check

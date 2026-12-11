@@ -17,17 +17,28 @@ build.py), and recommends only changes that help readers find research that alre
     workstream's idea generation, under the challenge note like any idea; never a reason to write a generic article.
 Search demand never selects research or changes a finding (operating rules, section 8; PLAYBOOK.md section 13).
 
-Setup (once, distribution/SETUP.md section 14): a Google service account with read access to the Search Console
-property; its JSON key in the secret GSC_SERVICE_ACCOUNT_JSON. Optional variable GSC_PROPERTY (e.g.
-sc-domain:theeconomicnode.com); otherwise the first property the account can read that matches our domain is used.
-Needs the `cryptography` package to sign the service account's token request.
+It also gives the plain numbers (top searches with clicks, impressions, click rate and position) and an indexing
+section: the sitemap's status in Google and, for every page in our sitemap, whether Google has indexed it and why not
+(URL Inspection API).
+
+  python3 tools/monitor/search.py --check      prove the connection works (used by search-check.yml); exit 1 if not
+
+Setup (once, distribution/SETUP.md section 14): a Google service account with Restricted (read) access to the Search
+Console property. Credentials, first found wins:
+  GSC_ACCESS_TOKEN          a short-lived token minted in the workflow by google-github-actions/auth through Workload
+                            Identity Federation (no stored key; the pool and account names are in tools/monitor/gsc.json)
+  GSC_SERVICE_ACCOUNT_JSON  the account's JSON key as a secret (the older route; needs the `cryptography` package)
+Optional variable GSC_PROPERTY (e.g. sc-domain:theeconomicnode.com); otherwise the first property the account can read
+that matches our domain is used.
 """
-import argparse, base64, collections, html, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, base64, collections, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 S = json.load(open(os.path.join(ROOT, 'site.json')))
 SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly'
 API = 'https://www.googleapis.com/webmasters/v3'
+INSPECT = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect'
+MAX_INSPECT = 1000           # URL Inspection allows 2,000 a day per property; leave room for a manual check the same day
 MIN_IMPRESSIONS = 20         # a page or search below this is noise for a month
 FEW_INLINKS = 3              # pages with fewer in-content links from our own pages than this
 STOP = set('a an and are as at be by can do does for from has have how i in is it its of on or the to was what when where '
@@ -67,16 +78,33 @@ def _get(url, tok):
         return json.load(r)
 
 
-def fetch_rows(since, until, env=os.environ, get=_get, post=_post):
-    """[(query, page, clicks, impressions, position)] for the window, from the Search Analytics API."""
-    tok = token(env['GSC_SERVICE_ACCOUNT_JSON'], post=lambda u, d, c: post(u, d, c))
+def configured(env=os.environ):
+    return bool(env.get('GSC_ACCESS_TOKEN', '').strip() or env.get('GSC_SERVICE_ACCOUNT_JSON', '').strip())
+
+
+def access(env=os.environ, post=_post):
+    """An access token: the one the workflow minted (Workload Identity Federation), else one signed with the JSON key."""
+    if env.get('GSC_ACCESS_TOKEN', '').strip():
+        return env['GSC_ACCESS_TOKEN'].strip()
+    return token(env['GSC_SERVICE_ACCOUNT_JSON'], post=lambda u, d, c: post(u, d, c))
+
+
+def find_property(tok, env=os.environ, get=_get):
     prop = env.get('GSC_PROPERTY', '').strip()
     if not prop:
         sites = [s['siteUrl'] for s in get(f'{API}/sites', tok).get('siteEntry', [])]
         want = [f'sc-domain:{S["domain"]}', S['base_url'] + '/']
         prop = next((w for w in want if w in sites), None)
         if not prop:
-            raise RuntimeError(f'the service account can read no Search Console property for {S["domain"]} (it sees: {sites or "none"})')
+            raise RuntimeError(f'the service account can read no Search Console property for {S["domain"]} (it sees: {sites or "none"}); '
+                               'add its email as a user in Search Console (SETUP section 14, step 9)')
+    return prop
+
+
+def fetch_rows(since, until, env=os.environ, get=_get, post=_post, tok=None):
+    """(property, [(query, page, clicks, impressions, position)]) for the window, from the Search Analytics API."""
+    tok = tok or access(env, post)
+    prop = find_property(tok, env, get)
     rows, start = [], 0
     while True:
         body = json.dumps({'startDate': since, 'endDate': until, 'dimensions': ['query', 'page'], 'rowLimit': 25000,
@@ -87,6 +115,74 @@ def fetch_rows(since, until, env=os.environ, get=_get, post=_post):
         if len(got) < 25000:
             return prop, rows
         start += len(got)
+
+
+def sitemap_status(prop, tok, get=_get):
+    """[(path, last downloaded, errors, warnings, pending)] for the sitemaps Google knows for the property."""
+    res = get(f'{API}/sites/{urllib.parse.quote(prop, safe="")}/sitemaps', tok)
+    return [(m.get('path', ''), (m.get('lastDownloaded') or 'never')[:10], int(m.get('errors', 0) or 0), int(m.get('warnings', 0) or 0),
+             bool(m.get('isPending'))) for m in res.get('sitemap', [])]
+
+
+def inspect(urls, prop, tok, post=_post, pause=0.12):
+    """{url: (verdict, coverage state, last crawl date)} from the URL Inspection API; stops quietly at the quota."""
+    out = {}
+    for u in urls[:MAX_INSPECT]:
+        body = json.dumps({'inspectionUrl': u, 'siteUrl': prop}).encode()
+        try:
+            r = post(INSPECT, body, 'application/json', tok).get('inspectionResult', {}).get('indexStatusResult', {})
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                break
+            out[u] = ('ERROR', f'HTTP {e.code}', '')
+            continue
+        out[u] = (r.get('verdict', 'UNKNOWN'), r.get('coverageState', ''), (r.get('lastCrawlTime') or '')[:10])
+        time.sleep(pause)
+    return out
+
+
+def sitemap_urls(dist):
+    try:
+        return re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(dist, 'sitemap.xml'), encoding='utf-8').read())
+    except OSError:
+        return []
+
+
+def indexing_section(maps, inspected, total):
+    """Markdown: sitemap status, then every page Google has not indexed, grouped by Google's reason."""
+    L = ['### Indexing: pages Google has not indexed', '']
+    if maps:
+        L += [f'- Sitemap {p}: last read by Google {d}, {e} error(s), {w} warning(s){", waiting to be read" if pend else ""}'
+              for p, d, e, w, pend in maps]
+    else:
+        L += ['- Google lists no sitemap for this property: submit sitemap.xml in Search Console (RUNBOOK, Search engines).']
+    ok = [u for u, v in inspected.items() if v[0] == 'PASS']
+    L += ['', f'Checked {len(inspected)} of {total} sitemap pages: {len(ok)} indexed.'
+          + (f' The other {total - len(inspected)} are checked next month (daily quota).' if total > len(inspected) else ''), '']
+    by_state = collections.defaultdict(list)
+    for u, (verdict, state, crawl) in inspected.items():
+        if verdict != 'PASS':
+            by_state[state or verdict].append((u, crawl))
+    for state, us in sorted(by_state.items(), key=lambda x: -len(x[1])):
+        L += [f'- {state}: {len(us)} page(s)'] + [f'  - {u}' + (f' (last crawled {c})' if c else '') for u, c in sorted(us)[:20]]
+        if len(us) > 20:
+            L.append(f'  - and {len(us) - 20} more')
+    if not by_state:
+        L.append('None: every checked page is indexed.')
+    L += ['', '"Discovered" or "Crawled - currently not indexed" on a page a few days old is normal; the same state two months '
+          'running is worth a look (internal links, page summary).']
+    return '\n'.join(L) + '\n'
+
+
+def top_searches(rows, n=10):
+    by_q = collections.defaultdict(lambda: [0, 0, 0.0])
+    for qy, page, clicks, impr, pos in rows:
+        d = by_q[qy]
+        d[0] += clicks; d[1] += impr; d[2] += pos * impr
+    top = sorted(by_q.items(), key=lambda x: (-x[1][0], -x[1][1]))[:n]
+    L = ['### Top searches', '', '| Search | Clicks | Impressions | Click rate | Average position |', '|---|---:|---:|---:|---:|']
+    L += [f'| {q} | {c:,} | {i:,} | {(c / i if i else 0):.1%} | {(p / i if i else 0):.1f} |' for q, (c, i, p) in top]
+    return '\n'.join(L if top else ['### Top searches', '', 'No searches with impressions yet.']) + '\n'
 
 
 def site_pages(dist):
@@ -188,26 +284,70 @@ def section(rows, pages, prop):
     return '\n'.join(L) + '\n'
 
 
-def run(since, until, dist, env=os.environ, fetch=None):
+def run(since, until, dist, env=os.environ, fetch=None, index=None):
     """The report section, or a one-line note saying why there is none. Never raises."""
-    if not env.get('GSC_SERVICE_ACCOUNT_JSON', '').strip():
-        return ('## Search: pages that should link better\n\nNot set up: the secret GSC_SERVICE_ACCOUNT_JSON is missing '
-                '(distribution/SETUP.md section 14).\n')
+    if not configured(env):
+        return ('## Search: pages that should link better\n\nNot set up: no Search Console access (tools/monitor/gsc.json is '
+                'empty and GSC_SERVICE_ACCOUNT_JSON is missing; distribution/SETUP.md section 14).\n')
     try:
-        prop, rows = (fetch or fetch_rows)(since, until, env)
+        tok = None if fetch else access(env)
+        prop, rows = fetch(since, until, env) if fetch else fetch_rows(since, until, env, tok=tok)
     except Exception as e:
         return f'## Search: pages that should link better\n\nCould not read Search Console: {type(e).__name__}: {e}\n'
     if not os.path.isdir(dist):
         return '## Search: pages that should link better\n\nThe built site (dist/) is missing; run python3 build.py first.\n'
-    return section(rows, site_pages(dist), prop)
+    text = section(rows, site_pages(dist), prop) + '\n' + top_searches(rows) + '\n'
+    urls = sitemap_urls(dist)
+    try:
+        maps, inspected = index(prop, urls) if index else (sitemap_status(prop, tok), inspect(urls, prop, tok))
+        text += indexing_section(maps, inspected, len(urls))
+    except Exception as e:
+        text += f'### Indexing: pages Google has not indexed\n\nCould not read indexing status: {type(e).__name__}: {e}\n'
+    return text
+
+
+def check(env=os.environ, get=_get, post=_post):
+    """Prove the connection: token, property, last week's numbers, one URL inspection. (ok, lines)."""
+    L = []
+    if not configured(env):
+        return False, ['Not set up: no GSC_ACCESS_TOKEN or GSC_SERVICE_ACCOUNT_JSON (tools/monitor/gsc.json empty?).']
+    try:
+        tok = access(env, post)
+        L.append('Token: ok')
+        prop = find_property(tok, env, get)
+        L.append(f'Property: {prop}')
+        import datetime as dt
+        end = dt.date.today() - dt.timedelta(days=3)
+        _, rows = fetch_rows((end - dt.timedelta(days=27)).isoformat(), end.isoformat(), env, get, post, tok=tok)
+        L.append(f'Last 28 days: {len(rows)} search/page rows, {sum(r[3] for r in rows):,} impressions, {sum(r[2] for r in rows):,} clicks')
+        maps = sitemap_status(prop, tok, get)
+        L.append(f'Sitemaps Google knows: {len(maps)}')
+        home = S['base_url'] + '/'
+        v = inspect([home], prop, tok, post).get(home, ('?', '?', ''))
+        L.append(f'URL inspection of {home}: {v[0]} ({v[1]})')
+        return v[0] != 'ERROR', L
+    except Exception as e:
+        L.append(f'FAILED: {type(e).__name__}: {e}')
+        if isinstance(e, urllib.error.HTTPError) and e.code == 403:
+            L.append('A 403 usually means the service account is not yet a user of the property (SETUP 14, step 9).')
+        return False, L
 
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--since', required=True)
-    ap.add_argument('--until', required=True)
+    ap.add_argument('--since')
+    ap.add_argument('--until')
+    ap.add_argument('--check', action='store_true')
     ap.add_argument('--dist', default=os.path.join(ROOT, 'dist'))
     a = ap.parse_args(argv)
+    if a.check:
+        ok, lines = check()
+        print('\n'.join(lines))
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('## Search Console check\n\n' + '\n'.join(f'- {x}' for x in lines) + '\n')
+        return 0 if ok else 1
+    if not (a.since and a.until):
+        ap.error('--since and --until are needed unless --check')
     print(run(a.since, a.until, a.dist))
     return 0
 

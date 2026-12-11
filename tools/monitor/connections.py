@@ -188,6 +188,18 @@ def bing():
     return ('ok', 'API key accepted') if r.ok else ('fail', f'API key refused ({short(r)})')
 
 
+def search_console():
+    try:
+        g = json.load(open(os.path.join(ROOT, 'tools', 'monitor', 'gsc.json')))
+    except Exception:
+        g = {}
+    if g.get('workload_identity_provider'):
+        return 'ok', 'keyless (Workload Identity Federation); tested daily by "Monitor: Search Console connection"'
+    if env('GSC_SERVICE_ACCOUNT_JSON'):
+        return 'ok', 'JSON key set (not exercised)'
+    return 'off', 'not set: founder steps pending (SETUP 14)'
+
+
 def optional(name, why):
     return lambda: (('ok', 'set (not exercised)') if env(name) else ('off', f'not set: {why}'))
 
@@ -197,7 +209,7 @@ CHECKS = [
     ('OpenAI (translation and review key)', openai_key), ('Hugging Face', huggingface), ('Kaggle', kaggle),
     ('GoatCounter', goatcounter), ('IndexNow', indexnow),
     ('Zenodo (DOIs)', zenodo), ('Bing Webmaster (links and searches)', bing),
-    ('Search Console', optional('GSC_SERVICE_ACCOUNT_JSON', 'optional; dropped Dec 10, 2026 (Bing used instead)')),
+    ('Search Console', search_console),
     ('Anthropic (AI-answer sample)', optional('ANTHROPIC_API_KEY', 'optional')),
     ('Perplexity (AI-answer sample)', optional('PERPLEXITY_API_KEY', 'optional')),
     ('Bot GitHub token (list submissions)', optional('BOT_GITHUB_TOKEN', 'dormant until 8 studies')),

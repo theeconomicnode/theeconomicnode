@@ -12,6 +12,9 @@ Runs in CI (.github/workflows/translation-review.yml) on translation pull reques
                                                (machine-readable, tied to the translation's sha256) and review-<lang>.md,
                                                and remove _batch.json
   python3 tools/translate/review.py submit --dry-run    show what would be sent
+  python3 tools/translate/review.py submit --changed-since origin/main
+                                               only the translations this branch changes (CI), so parallel translation
+                                               pull requests never pay for the same review twice
 
 Nothing is sent but the published English text and its translation. The key comes from the environment (GitHub secret
 OPENAI_TRANSLATION_KEY: a separate OpenAI project key with a hard monthly budget, never the founder's main key).
@@ -31,13 +34,34 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
 MAX_BYTES = 400_000
+EFFORT = 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
 MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
+
+NO_CACHE = os.path.join(T.TDIR, '_no_cache_options')   # written by collect if OpenAI ever rejects the cache fields
+
+def system_prompt():
+    """The fixed part of every request: the brief, then the glossary. It is identical across requests and comes first,
+    so OpenAI can cache it (prompt caching works on an identical prefix); the page-specific text follows in the user message."""
+    return (open(BRIEF, encoding='utf-8').read() + '\n\n===== GLOSSARY =====\n' + open(GLOSSARY, encoding='utf-8').read())
 
 def bundle(path, doc, lang):
     t = T.load(T.tfile(path, lang)); segs = T.extract(doc); trs, _ = T.match(segs, t)
     rows = [f'[{i}] ({s["kind"]})\nEN: {s["en"]}\nTR: {tr}' for i, (s, tr) in enumerate(zip(segs, trs), 1)]
-    return (f'Target language: {lang} ({T.LANGS[lang]["name"]})\nPage: {path}\n\n===== GLOSSARY =====\n'
-            + open(GLOSSARY, encoding='utf-8').read() + '\n\n===== SEGMENTS =====\n\n' + '\n\n'.join(rows)), t
+    return (f'Target language: {lang} ({T.LANGS[lang]["name"]})\nPage: {path}\n\n===== SEGMENTS =====\n\n' + '\n\n'.join(rows)), t
+
+def cached_messages(system, user, cache=True):
+    """Chat messages with one explicit cache breakpoint after the fixed system text, and the request-level options that
+    turn off OpenAI's default (implicit) breakpoint at the end of the user message. Without this, every request was
+    written to the cache in full at 1.25 times the input price and never read back (RUN.json usage, Dec 2026: cached_tokens 0,
+    cache_write_tokens = all input). Now only the fixed prefix is written; later requests read it at a small fraction."""
+    if not cache:
+        return {'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}
+    return {'prompt_cache_options': {'mode': 'explicit'},
+            'messages': [{'role': 'system', 'content': [{'type': 'text', 'text': system, 'prompt_cache_breakpoint': {'mode': 'explicit'}}]},
+                         {'role': 'user', 'content': user}]}
+
+def cache_rejected(err):
+    return 'prompt_cache' in json.dumps(err or '')
 
 def api(key, method, path, body=None, headers=None, raw=False):
     req = urllib.request.Request(API + path, data=body, method=method, headers={'Authorization': 'Bearer ' + key, **(headers or {})})
@@ -47,10 +71,10 @@ def api(key, method, path, body=None, headers=None, raw=False):
         sys.exit(f'OpenAI error {e.code}: {e.read().decode(errors="replace")[:400]}')
     return data if raw else json.loads(data)
 
-def request_line(cid, system, user):
+def request_line(cid, system, user, effort=None):
     return json.dumps({'custom_id': cid, 'method': 'POST', 'url': '/v1/chat/completions',
-                       'body': {'model': MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
-                                'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}},
+                       'body': {'model': MODEL, 'reasoning_effort': effort or EFFORT, 'response_format': {'type': 'json_object'},
+                                **cached_messages(system, user, cache=not os.path.isfile(NO_CACHE))}},
                       ensure_ascii=False)
 
 def source_sha(t): return T.sha(json.dumps([s['en'] for s in t['segments']], ensure_ascii=False))
@@ -84,6 +108,18 @@ def write_review(path, lang, t, res, brief_sha, size):
     with open(f[:-5] + '.md', 'w', encoding='utf-8') as fh: fh.write('\n'.join(md) + '\n')
     return rec
 
+def changed_since(ref):
+    """(page key, lang) of the translations this branch changes against ref. A translation pull request reviews only
+    its own pages, so two open pull requests never send the same text (before Dec 11, 2026, each sent every unreviewed
+    translation in the repository, and parallel pull requests paid for the same review twice)."""
+    r = subprocess.run(['git', 'diff', '--name-only', f'{ref}...HEAD', '--', 'translations'], cwd=T.ROOT, capture_output=True, text=True)
+    if r.returncode: sys.exit(f'git diff against {ref} failed (fetch it first):\n{r.stderr}')
+    out = set()
+    for f in r.stdout.split():
+        d, name = os.path.split(os.path.relpath(os.path.join(T.ROOT, f), T.TDIR))
+        if name.endswith('.json') and name[:-5] in T.LANGS: out.add((d, name[:-5]))
+    return out
+
 def pending(build_first=True):
     """Translations waiting for a review: [(path, doc, lang)]."""
     if build_first:
@@ -103,9 +139,15 @@ def pending(build_first=True):
 def submit(a, key):
     if os.path.isfile(STATE):
         print(f'A review batch is already pending ({T.load(STATE)["batch"]}); collect it first.'); return
-    system = open(BRIEF, encoding='utf-8').read()
+    system = system_prompt(); brief = open(BRIEF, encoding='utf-8').read()
     lines, items = [], []
-    for path, doc, lang in pending():
+    work = pending()
+    if getattr(a, 'changed_since', None):
+        mine = changed_since(a.changed_since)
+        skip = [(p, l) for p, _, l in work if (os.path.relpath(os.path.dirname(T.tfile(p, l)), T.TDIR), l) not in mine]
+        for p, l in skip: print(f'Left to its own pull request (unchanged here): {T.tr_path(p, l)}')
+        work = [w for w in work if (w[0], w[2]) not in skip]
+    for path, doc, lang in work:
         user, t = bundle(path, doc, lang); size = len(user.encode()) + len(system.encode())
         done = rounds_done(path, lang, t)
         if done >= MAX_ROUNDS and not a.extra_round:
@@ -126,7 +168,7 @@ def submit(a, key):
     up = api(key, 'POST', '/files', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
     batch = api(key, 'POST', '/batches', json.dumps({'input_file_id': up['id'], 'endpoint': '/v1/chat/completions',
                                                      'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
-    state = {'batch': batch['id'], 'submitted': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'brief_sha256': T.sha(system), 'items': items}
+    state = {'batch': batch['id'], 'submitted': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'brief_sha256': T.sha(brief), 'items': items}
     with open(STATE, 'w', encoding='utf-8') as fh: fh.write(json.dumps(state, ensure_ascii=False, indent=1) + '\n')
     print(f'Submitted {len(items)} review(s) as batch {batch["id"]}.')
 
@@ -146,6 +188,9 @@ def collect(a, key):
     for it in st['items']:
         t = T.load(T.tfile(it['page'], it['lang']))
         res = results.get(it['id'])
+        if res and cache_rejected((res.get('response') or {}).get('body') or res.get('error')) and not os.path.isfile(NO_CACHE):
+            open(NO_CACHE, 'w').write('OpenAI rejected the prompt-cache fields; requests on this branch are sent without them.\n')
+            print('OpenAI rejected the prompt-cache fields; the next batch is sent without them.')
         if not res or (res.get('response') or {}).get('status_code') != 200:
             print(f'No result for {T.tr_path(it["page"], it["lang"])}; it will be resubmitted.'); continue
         if not t or T.tr_hash(t) != it['translation_sha256']:
@@ -160,6 +205,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('cmd', choices=['submit', 'collect'])
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--changed-since', metavar='REF', help='submit only translations this branch changes against REF (CI: origin/main)')
     ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
     a = ap.parse_args()
     key = os.environ.get('OPENAI_API_KEY', '').strip()
