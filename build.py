@@ -186,7 +186,7 @@ def page(meta, body):
 <main id="main">
 {body}
 </main>
-{footer()}
+{footer()}{support_snippet(meta['path'] != '/support/')}
 </body>
 </html>
 '''
@@ -204,7 +204,7 @@ def footer():
             items += f'<li class="social">{" · ".join(social)}</li>'
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
     return f'''<footer><div class="in">
-<div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p></div>
+<div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p>{support_button()}</div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
 <div class="flegal"><p>Research, not financial advice. <a href="/independence/">Independence policy</a></p>
 <p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p></div>
@@ -248,6 +248,140 @@ def follow_box(slug):
             f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
             f'<a href="/subscribe/">our other channels</a>.</p>'
             + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
+
+# ---- reader support -----------------------------------------------------------------------------------------------
+# One persistent "Support the research" button (footer of every page, end of every study's article), never a popup on
+# page load (founder design, December 11, 2026). It opens a small dialog with three separate payment rails, each with
+# its own hosted checkout: card (Stripe Payment Links, monthly emphasised, one-time kept), bitcoin on-chain (hosted
+# BTCPay checkout, a fresh address per payment) and Lightning. An option appears only once its URL is set in
+# site.json "support"; with none set there is no button, dialog or /support/ page, so nothing broken ever shows.
+# Without JavaScript the button is a plain link to /support/, which shows the same options.
+
+SUPPORT_AMOUNTS = (('5', '$5'), ('10', '$10'), ('25', '$25'), ('custom', 'Other amount'))
+LN_ADDRESS = re.compile(r'^[a-z0-9._-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$', re.I)
+
+def support_cfg():
+    c = S.get('support') or {}
+    url = lambda u: u if isinstance(u, str) and u.startswith('https://') else None
+    amounts = lambda k: [(lab, url((c.get(k) or {}).get(a))) for a, lab in SUPPORT_AMOUNTS if url((c.get(k) or {}).get(a))]
+    addr = c.get('lightning_address')
+    return {'monthly': amounts('card_monthly'), 'once': amounts('card_once'), 'onchain': url(c.get('bitcoin_onchain_url')),
+            'ln_url': url(c.get('lightning_url')), 'ln_addr': addr if isinstance(addr, str) and LN_ADDRESS.match(addr) else None}
+
+def support_on():
+    return any(support_cfg().values())
+
+SUPPORT_INTRO = ('Help fund independent research into Bitcoin as an economic system. Contributions support the publication '
+                 'and do not influence its findings.')
+SUPPORT_FOOT = 'Contributions support independent research. No membership or special access is provided.'
+
+def support_options(h='h3'):
+    """The three rails, each a clearly separate block. Card amounts link straight to Stripe-hosted checkout pages."""
+    c, e, out = support_cfg(), html.escape, []
+    links = lambda items, cls, suffix: ''.join(
+        f'<a class="samt {cls}" href="{e(u)}" rel="noopener" data-rail="card">{e(lab)}{suffix if lab.startswith("$") else ""}</a>' for lab, u in items)
+    if c['monthly'] or c['once']:
+        rows = ''
+        if c['monthly']: rows += f'<p class="slabel">Monthly</p><div class="samts">{links(c["monthly"], "sprimary", " a month")}</div>'
+        if c['once']: rows += f'<p class="slabel">One-time</p><div class="samts">{links(c["once"], "", "")}</div>'
+        what = ('Choose a recurring monthly contribution or make a one-time payment.' if c['monthly'] and c['once']
+                else 'Choose a recurring monthly contribution.' if c['monthly'] else 'Make a one-time payment.')
+        title = 'monthly or one-time' if c['monthly'] and c['once'] else 'monthly' if c['monthly'] else 'one-time'
+        stop = ' A monthly contribution can be stopped at any time.' if c['monthly'] else ''
+        out.append(f'<section class="sopt"><{h}>Card <span>— {title}</span></{h}><p>{what}</p>{rows}'
+                   f'<p class="sfine">Secure checkout hosted by Stripe, which sends your receipt.{stop}</p></section>')
+    if c['onchain']:
+        out.append(f'<section class="sopt"><{h}>Bitcoin <span>— on-chain</span></{h}><p>Generate a payment address for your chosen amount.</p>'
+                   f'<a class="samt sprimary" href="{e(c["onchain"])}" rel="noopener" data-rail="onchain">Pay with bitcoin</a>'
+                   '<p class="sfine">Opens a hosted checkout with a fresh address, QR code and payment status. Unpaid checkouts expire.</p></section>')
+    if c['ln_url'] or c['ln_addr']:
+        body = ''
+        if c['ln_url']:
+            body += f'<a class="samt sprimary" href="{e(c["ln_url"])}" rel="noopener" data-rail="lightning">Pay with Lightning</a>'
+        if c['ln_addr']:
+            body += (f'<p class="slabel">Lightning address</p><p class="saddr"><code>{e(c["ln_addr"])}</code> '
+                     f'<button type="button" class="scopy" data-copy="{e(c["ln_addr"])}">Copy</button> '
+                     f'<a href="lightning:{e(c["ln_addr"])}" data-rail="lightning">Open in wallet</a></p>')
+        out.append(f'<section class="sopt"><{h}>Bitcoin <span>— Lightning</span></{h}><p>Pay instantly using a Lightning wallet.</p>{body}</section>')
+    return ''.join(out)
+
+def support_button(cls=''):
+    return f'<a class="support-btn{(" " + cls) if cls else ""}" href="/support/" data-support>Support the research</a>' if support_on() else ''
+
+def support_box():
+    """End of a study's article layer, after "Get the next finding"."""
+    if not support_on(): return ''
+    return ('<aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
+            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside>')
+
+SUPPORT_CSS = ('.support-btn{display:inline-block;margin-top:12px;padding:7px 14px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);'
+               'font:500 14px/1.3 var(--sans);text-decoration:none;cursor:pointer;background:none}'
+               'footer a.support-btn{color:var(--acc)}.support-btn:hover,footer a.support-btn:hover{background:var(--acc);color:var(--bg);text-decoration:none}'
+               '.support-box{margin:28px 0 0;padding:16px 20px;border:1px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:var(--t-small)}'
+               '.support-box p{margin:0}.support-box .support-btn{margin-top:10px}'
+               '.support-dlg{max-width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px 24px 18px;'
+               'border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}'
+               '.support-dlg::backdrop{background:rgba(0,0,0,.45)}.support-dlg h2{font:600 1.25rem/1.3 var(--serif);margin:0 32px 6px 0}'
+               '.support-dlg>p{margin:0 0 6px;color:var(--ink2)}.sx{position:absolute;top:10px;right:10px;margin:0}'
+               '.sx button{font:400 24px/1 var(--sans);width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--ink2);cursor:pointer}'
+               '.sx button:hover{background:var(--soft);color:var(--ink)}'
+               '.sopt{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font-family:var(--sans)}'
+               '.sopt h2,.sopt h3{font:600 1rem/1.3 var(--sans);margin:0 0 2px}.sopt h2 span,.sopt h3 span{font-weight:400;color:var(--ink2)}'
+                              '.sopt p{margin:0 0 8px;font-size:14px;color:var(--ink2)}.sopt .slabel{margin:10px 0 6px;font:600 12px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}'
+               '.samts{display:flex;flex-wrap:wrap;gap:8px}.samt{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;'
+               'color:var(--ink);font:500 14px/1.3 var(--sans);text-decoration:none}.samt:hover{border-color:var(--acc);color:var(--acc)}'
+               '.samt.sprimary{background:var(--acc);border-color:var(--acc);color:var(--bg)}.samt.sprimary:hover{opacity:.88;color:var(--bg)}'
+               '.sopt .sfine{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}.saddr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}'
+               '.saddr code{font-size:13px;overflow-wrap:anywhere}.scopy{font:500 13px/1 var(--sans);padding:6px 10px;border:1px solid var(--line);border-radius:6px;'
+               'background:var(--soft);color:var(--ink);cursor:pointer}.sfoot{margin:14px 0 0!important;font-size:13px;color:var(--ink3)!important}'
+               '.support-page .sopt{max-width:560px}')
+
+SUPPORT_JS = ("<script>(function(){var d=document.getElementById('support');"
+              "function gc(p){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}}"
+              "document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-support],[data-copy],[data-rail]');if(!a)return;"
+              "if(a.hasAttribute('data-support')&&d&&d.showModal){ev.preventDefault();d.showModal();gc('support-open')}"
+              "else if(a.hasAttribute('data-copy')&&navigator.clipboard){navigator.clipboard.writeText(a.getAttribute('data-copy')).then(function(){a.textContent='Copied'})}"
+              "else if(a.hasAttribute('data-rail')){gc('support-'+a.getAttribute('data-rail'))}});"
+              "if(d)d.addEventListener('click',function(ev){if(ev.target===d)d.close()})})()</script>")
+
+def support_snippet(dialog=True):
+    """Style, dialog and script added before </body> of every page that shows the button (site and study pages)."""
+    if not support_on(): return ''
+    dlg = (f'<dialog id="support" class="support-dlg" aria-labelledby="support-h"><form method="dialog" class="sx"><button aria-label="Close">×</button></form>'
+           f'<h2 id="support-h">Support {html.escape(S["name"])}</h2><p>{SUPPORT_INTRO}</p>{support_options("h3")}<p class="sfoot">{SUPPORT_FOOT}</p></dialog>') if dialog else ''
+    return f'<style id="support-css">{SUPPORT_CSS}</style>{dlg}{SUPPORT_JS}'
+
+def support_body():
+    return (f'<div class="support-page"><h1>Support the research</h1><p class="lede">{SUPPORT_INTRO}</p>{support_options("h2")}'
+            f'<p class="sfoot">{SUPPORT_FOOT} How we keep funding apart from findings: our <a href="/independence/">independence policy</a>.</p></div>')
+
+def thanks_body():
+    return ('<h1>Thank you</h1><p class="lede">Your contribution helps fund independent research into Bitcoin as an economic system.</p>'
+            '<p>The payment provider sends your receipt by email. Contributions don\'t influence our findings, and no membership or special '
+            'access comes with them: the research stays free for everyone.</p>'
+            '<p>Explore the <a href="/research/">research register</a>, or <a href="/subscribe/">get new research</a> by email or RSS.</p>')
+
+def add_support(dest):
+    """Study pages carry their own footer: add the button to it and the dialog before </body>."""
+    f = os.path.join(dest, 'index.html')
+    if not support_on() or not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read()
+    doc = re.sub(r'(<div class="fid">.*?</p>)(</div>)', lambda m: m.group(1) + support_button() + m.group(2), doc, count=1, flags=re.S)
+    if 'id="support-css"' not in doc and '</body>' in doc:
+        doc = doc.replace('</body>', support_snippet() + '\n</body>', 1)
+    open(f, 'w', encoding='utf-8').write(doc)
+
+def support_check():
+    """With support on, every page with a footer has the button and dialog, and every study ends its article with the box."""
+    if not support_on(): return []
+    bad = []
+    for s in REG['studies']:
+        f = os.path.join(DIST, 'research', s['slug'], 'index.html')
+        if not s.get('published') or not os.path.isfile(f): continue
+        doc = open(f, encoding='utf-8').read()
+        if 'class="support-box"' not in doc.split('id="evidence"', 1)[0]: bad.append(f'research/{s["slug"]}: no support box after the article')
+        if 'id="support"' not in doc or doc.count('href="/support/" data-support') < 2: bad.append(f'research/{s["slug"]}: support button or dialog missing')
+    return bad
 
 def follow_list():
     soc = S.get('social') or {}
@@ -852,7 +986,7 @@ def add_where_next(dest, paths, slug):
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
     if '<!-- where-next -->' in doc:
-        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + where_next(paths, slug) + follow_box(slug), 1))
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + where_next(paths, slug) + follow_box(slug) + support_box(), 1))
 
 def add_data_through(dest):
     box = data_through_box(dest)
@@ -1144,6 +1278,11 @@ def build():
             pages += materials_pages(s)
     pages.append(({'title': 'Corrections and revisions', 'path': '/corrections/', 'nav': 'research',
                    'description': 'Every correction and revision to The Economic Node\'s published research: what changed, when, why and whether it affects a conclusion.'}, corrections_body()))
+    if support_on():
+        pages.append(({'title': 'Support the research', 'path': '/support/',
+                       'description': 'Help fund The Economic Node\'s independent Bitcoin research by card, bitcoin or Lightning. Contributions never influence findings.'}, support_body()))
+    pages.append(({'title': 'Thank you for your support', 'path': '/thank-you/', 'noindex': True,
+                   'description': 'Thank you for supporting The Economic Node\'s independent research into Bitcoin as an economic system.'}, thanks_body()))
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'description': 'The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.'}, measures_body()))
@@ -1159,6 +1298,7 @@ def build():
             add_build_css(os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
+            add_support(os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
             REUSE.citation_files(ROOT, S, s, os.path.join(DIST, 'research', s['slug']))  # cite.bib, cite.ris
     for meta, body in pages:
@@ -1399,6 +1539,7 @@ def check():
     bad += dataset_check()
     bad += measures_errors()
     bad += conversion_check()
+    bad += support_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
