@@ -770,6 +770,35 @@ def relations(sj, published_only=True):
             out.append((t, r['relation'], labels[r['relation']], r.get('note', '')))
     return out
 
+def relations_graph():
+    """/research/relations.json: every relationship between studies as data, for the visual research map (milestone
+    research-map, at 20 published). Nodes are published studies. Edges carry source, target, type, status and a one-line
+    explanation: 'substantiated' = a declared relation (study.json related) or a later study answering a question
+    (addresses), both drawn solid; 'untested' = a connection posed as a question (study.json connections), drawn dashed;
+    'pending' = an edge whose other end is not published yet (left out of the drawing until it is)."""
+    pub = [x for x in REG['studies'] if x.get('published')]
+    ref = lambda r: next((x for x in REG['studies'] if _match(r, x)), None)
+    nodes = [{'id': x['slug'], 'title': x['title'], 'kind': x.get('kind'), 'version': x.get('version'), 'territory': x.get('territory'),
+              'url': f'/research/{x["slug"]}/', 'does_not_show': study_json(x['slug']).get('does_not_show')} for x in pub]
+    edges = []
+    def add(src, tgt_ref, typ, status, why, extra=None):
+        t = ref(tgt_ref)
+        st = status if (t and t.get('published')) else 'pending'
+        edges.append({'source': src['slug'], 'target': t['slug'] if t else str(tgt_ref), 'type': typ, 'status': st, 'explanation': why or '', **(extra or {})})
+    for x in pub:
+        sj = study_json(x['slug'])
+        for r in sj.get('related') or []:
+            if isinstance(r, dict) and r.get('relation') and not str(r.get('relation')).startswith('_'):
+                add(x, r.get('study'), r['relation'], 'substantiated', r.get('note'))
+        for c in sj.get('connections') or []:
+            add(x, c.get('study'), 'possible_connection', 'untested', c.get('question'), {'id': c.get('id')})
+        for a in sj.get('addresses') or []:
+            if isinstance(a, dict):
+                add(x, a.get('study'), 'answers_question', 'substantiated', f'Takes up the question {a.get("question")!r}', {'question': a.get('question')})
+    return {'_note': 'Relationships between published studies, from study.json related, connections and addresses. status: substantiated (solid), '
+                     'untested (dashed: a question, not a finding), pending (other end not published yet). Not a map of settled knowledge.',
+            'nodes': nodes, 'edges': edges}
+
 def inverse_relations(slug):
     """Relations other published studies declare to this one that this one does not declare back: shown with the
     inverse label (site.json research_relations_inverse), so no link is one-way on the page."""
@@ -1333,6 +1362,7 @@ def build():
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
     short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
+    json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
@@ -1546,7 +1576,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'data/index.json', 'data/charts.json', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'llms.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
