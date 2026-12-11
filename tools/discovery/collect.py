@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""
+collect.py: weekly collection for the research-question discovery system (research tooling, not distribution).
+
+Gathers QUESTIONS people ask about Bitcoin's economics from free, official or openly published sources, and writes
+them to the private research repository (<store>/raw/<date>.jsonl). Claude triages them there each week into the idea
+intake (procedure: research repo discovery/README.md). Nothing here writes articles, posts, replies or follows.
+
+Sources (all free; each one is official API access or a feed its owner publishes):
+  stackexchange  Bitcoin Stack Exchange, API v2.3 (no key; shared anonymous quota)
+  hn             Hacker News via the Algolia search API
+  delving        Delving Bitcoin (Discourse JSON: /latest.json, /t/<id>.json)
+  bitcoindev     bitcoin-dev mailing list archive (public-inbox Atom feed)
+  github         GitHub issue search in Bitcoin protocol repositories (Actions token)
+  stacker        Stacker News RSS
+  bitcointalk    Bitcointalk Economics board RSS
+  bluesky        Bluesky post search (our own account's app password; skipped without it)
+  nostr          NIP-50 search relays (public relay data)
+Not used: X (founder refused its API, Dec 10, 2026); Reddit (new API access needs a pre-approved application under
+its Responsible Builder Policy; unauthenticated scraping is not a permitted route); Google Trends (API is an
+invitation-only alpha; scraping is not permitted).
+
+Privacy: stored items keep the question text, a link and a date only. Handles, @mentions, npub/nprofile strings and
+e-mail addresses are removed from text; Bluesky links use the post's DID form, not the handle. This run's public log
+prints counts per source, never text or links. The output folder is the private repository only.
+
+Usage: collect.py --store <research checkout>/discovery [--days N] [--only src,src] [--dry-run]
+"""
+import argparse, datetime as dt, hashlib, html, json, os, re, sys, time
+import urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+
+UA = 'TheEconomicNode-research-discovery/1.0 (+https://theeconomicnode.com)'
+TIMEOUT = 30
+PER_SOURCE_CAP = 200
+FIRST_RUN_DAYS = 90          # no state yet: look back this far once, to seed recurrence
+DEFAULT_DAYS = 8             # weekly run, one day of overlap (duplicates are dropped by id)
+
+# A question is kept only if it touches an economic subject. Bitcoin context is required for general sources.
+ECON_TERMS = [
+    r'fees?', r'fee ?rates?', r'mempool', r'block ?space', r'utxos?', r'coin ?age', r'dust', r'consolidat\w*', r'batch\w*',
+    r'hodl\w*', r'hold(?:ing|ers?)', r'sav(?:e|ing|ings|ers?)', r'spend\w*', r'velocity', r'adoption', r'merchants?',
+    r'payments?', r'salar\w*', r'wages?', r'denominat\w*', r'unit of account', r'medium of exchange', r'store of value',
+    r'inflation\w*', r'deflation\w*', r'supply', r'halving\w*', r'subsid\w*', r'miner revenue', r'security budget',
+    r'issuance', r'lost coins?', r'dormant', r'concentrat\w*', r'inequalit\w*', r'distribution', r'gini', r'whales?',
+    r'custod\w*', r'self[- ]custody', r'stablecoins?', r'dollars?', r'currenc\w*', r'remittances?', r'capital controls?',
+    r'econom\w*', r'monetary', r'money', r'hyperbitcoini[sz]ation', r'gresham', r'cantillon', r'thiers', r'incentives?',
+    r'demand', r'prices? in (?:bitcoin|btc|sats)', r'priced in', r'round (?:numbers?|amounts?)', r'exchange rates?',
+    r'transaction (?:sizes?|volume|count)s?', r'on-?chain (?:activity|volume|data|use)', r'ordinals?', r'inscriptions?',
+    r'quantum', r'cost', r'wealth', r'treasur\w*', r'etfs?', r'collateral', r'lending', r'debt', r'savers?',
+]
+ECON_RE = re.compile(r'\b(?:' + '|'.join(ECON_TERMS) + r')\b', re.I)
+BTC_RE = re.compile(r'\b(?:bitcoin|btc|sats?|satoshis?|on-?chain|utxos?|mempool|lightning|halving|segwit|taproot)\b', re.I)
+# Speculation and personal-finance asks are not research questions.
+NOISE_RE = re.compile(r'\b(?:should i (?:buy|sell)|price (?:target|prediction)|will (?:btc|bitcoin) (?:hit|reach|go)'
+                      r'|to the moon|when moon|airdrop|giveaway|pump|signals? group|which (?:coin|altcoin)|altcoins?'
+                      r'|lost my (?:wallet|seed|password)|recover my|help me recover|scam(?:med)?)\b', re.I)
+BITCOIN_ONLY_SOURCES = {'stackexchange', 'delving', 'bitcoindev', 'github', 'bitcointalk'}
+
+
+# ---- text helpers -------------------------------------------------------------------------------------------------
+
+def strip_html(s):
+    s = re.sub(r'<(script|style|pre|code)\b.*?</\1>', ' ', s or '', flags=re.S | re.I)
+    s = re.sub(r'<br\s*/?>|</p>|</li>|</h\d>', '\n', s, flags=re.I)
+    return html.unescape(re.sub(r'<[^>]+>', ' ', s))
+
+
+def scrub(s):
+    """Remove what could identify a person: e-mails, @handles, nostr keys and profile links, quoted reply headers."""
+    s = re.sub(r'(?m)^\s*(?:On .{0,200}wrote:|>.*)$', ' ', s or '')
+    s = re.sub(r'[\w.+-]+@[\w-]+\.[\w.-]+', '[email]', s)
+    s = re.sub(r'(?:nostr:)?n(?:pub|profile)1[02-9ac-hj-np-z]{20,}', '[account]', s)
+    s = re.sub(r'https?://\S*(?:/profile/|/user/|/u/|/users/|/@)\S*', '[account link]', s)
+    s = re.sub(r'(?<![\w/])@[A-Za-z0-9_][\w.-]{1,40}', '@[account]', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def sentences(text):
+    return [p.strip() for p in re.split(r'(?<=[.?!])\s+(?=[A-Z0-9"“(])', text) if p.strip()]
+
+
+def questions_in(text, max_q=4):
+    """Sentences that end in a question mark, 6-60 words, economic subject, not noise."""
+    out = []
+    for s in sentences(text):
+        if not s.endswith('?'):
+            continue
+        n = len(s.split())
+        if 6 <= n <= 60 and ECON_RE.search(s) and not NOISE_RE.search(s):
+            out.append(s[:400])
+        if len(out) >= max_q:
+            break
+    return out
+
+
+def relevant(source, title, body):
+    text = f'{title}\n{body}'
+    if NOISE_RE.search(title or ''):
+        return False
+    if source not in BITCOIN_ONLY_SOURCES and not BTC_RE.search(text):
+        return False
+    return bool(ECON_RE.search(text))
+
+
+def make_item(source, url, when, title='', body='', signals=None, title_is_question=False):
+    title, body = scrub(strip_html(title)), scrub(strip_html(body))
+    if not relevant(source, title, body):
+        return None
+    qs = []
+    if title and (title_is_question or title.endswith('?')) and not NOISE_RE.search(title):
+        qs.append(title[:400])
+    qs += [q for q in questions_in(body) if q not in qs]
+    if not qs:
+        return None
+    return {'id': hashlib.sha1(url.encode()).hexdigest()[:16], 'source': source, 'url': url,
+            'date': when.strftime('%Y-%m-%d'), 'title': title[:300], 'questions': qs, 'excerpt': body[:600],
+            'econ_terms': sorted({m.group(0).lower() for m in ECON_RE.finditer(f'{title} {body}')})[:12],
+            'signals': signals or {}}
+
+
+# ---- HTTP ---------------------------------------------------------------------------------------------------------
+
+def get(url, params=None, headers=None, as_json=True):
+    if params:
+        url += ('&' if '?' in url else '?') + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Encoding': 'identity', **(headers or {})})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        raw = r.read()
+    return json.loads(raw) if as_json else raw
+
+
+def ts(t):
+    return dt.datetime.fromtimestamp(int(t), dt.timezone.utc)
+
+
+def parse_time(s):
+    s = (s or '').strip()
+    for fmt in ('%Y-%m-%dT%H:%M:%S%z', '%Y-%m-%dT%H:%M:%S.%f%z', '%a, %d %b %Y %H:%M:%S %z', '%a, %d %b %Y %H:%M:%S %Z'):
+        try:
+            t = dt.datetime.strptime(s.replace('Z', '+00:00'), fmt)
+            return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+# ---- sources ------------------------------------------------------------------------------------------------------
+
+def src_stackexchange(since, now):
+    out, page = [], 1
+    while page <= 10:
+        d = get('https://api.stackexchange.com/2.3/questions', {
+            'site': 'bitcoin', 'fromdate': int(since.timestamp()), 'todate': int(now.timestamp()), 'sort': 'creation',
+            'order': 'desc', 'pagesize': 100, 'page': page, 'filter': 'withbody'})
+        for q in d.get('items', []):
+            it = make_item('stackexchange', q['link'], ts(q['creation_date']), q.get('title', ''), q.get('body', ''),
+                           {'score': q.get('score', 0), 'answers': q.get('answer_count', 0),
+                            'answered': bool(q.get('is_answered')), 'views': q.get('view_count', 0),
+                            'tags': q.get('tags', [])}, title_is_question=True)
+            if it:
+                out.append(it)
+        if not d.get('has_more'):
+            break
+        time.sleep(max(1, d.get('backoff', 0)))
+        page += 1
+    return out
+
+
+def src_hn(since, now):
+    out = []
+    for tags in ('story', 'comment'):
+        for page in range(5):
+            d = get('https://hn.algolia.com/api/v1/search_by_date', {
+                'query': 'bitcoin', 'tags': tags, 'hitsPerPage': 200, 'page': page,
+                'numericFilters': f'created_at_i>{int(since.timestamp())},created_at_i<{int(now.timestamp())}'})
+            for h in d.get('hits', []):
+                url = f'https://news.ycombinator.com/item?id={h["objectID"]}'
+                it = make_item('hn', url, ts(h['created_at_i']), h.get('title') or '',
+                               h.get('story_text') or h.get('comment_text') or '',
+                               {'points': h.get('points') or 0, 'comments': h.get('num_comments') or 0, 'kind': tags})
+                if it:
+                    out.append(it)
+            if page + 1 >= d.get('nbPages', 0):
+                break
+    return out
+
+
+def src_delving(since, now):
+    out, base = [], 'https://delvingbitcoin.org'
+    for page in range(4):
+        d = get(f'{base}/latest.json', {'page': page, 'order': 'created'})
+        topics = d.get('topic_list', {}).get('topics', [])
+        fresh = [t for t in topics if (parse_time(t.get('created_at')) or now) >= since]
+        for t in fresh:
+            time.sleep(1)
+            try:
+                td = get(f'{base}/t/{t["id"]}.json')
+                first = (td.get('post_stream', {}).get('posts') or [{}])[0].get('cooked', '')
+            except Exception:
+                first = t.get('excerpt', '')
+            it = make_item('delving', f'{base}/t/{t.get("slug", "topic")}/{t["id"]}', parse_time(t['created_at']),
+                           t.get('title', ''), first, {'replies': t.get('posts_count', 1) - 1, 'views': t.get('views', 0),
+                                                        'likes': t.get('like_count', 0)})
+            if it:
+                out.append(it)
+        if len(fresh) < len(topics) or not topics:
+            break
+    return out
+
+
+def atom_or_rss(xml_bytes):
+    """(title, link, time, body) for each entry of an Atom or RSS feed."""
+    root = ET.fromstring(xml_bytes)
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    rows = []
+    for e in root.findall('.//a:entry', ns):
+        link = e.find('a:link', ns)
+        body = e.find('a:content', ns) if e.find('a:content', ns) is not None else e.find('a:summary', ns)
+        rows.append((e.findtext('a:title', '', ns), link.get('href') if link is not None else '',
+                     parse_time(e.findtext('a:published', '', ns) or e.findtext('a:updated', '', ns)),
+                     ''.join(body.itertext()) if body is not None else ''))
+    for e in root.findall('.//item'):
+        rows.append((e.findtext('title', ''), e.findtext('link', ''), parse_time(e.findtext('pubDate', '')),
+                     e.findtext('description', '')))
+    return rows
+
+
+def src_feed(source, url, since):
+    out, seen_subjects = [], set()
+    for title, link, when, body in atom_or_rss(get(url, as_json=False)):
+        if not link or not when or when < since:
+            continue
+        subject = re.sub(r'^(?:re|fwd?):\s*', '', title or '', flags=re.I).strip().lower()
+        if source == 'bitcoindev' and subject in seen_subjects:
+            continue                       # one item per thread a week; replies add questions to the first
+        seen_subjects.add(subject)
+        it = make_item(source, link, when, title, body)
+        if it:
+            out.append(it)
+    return out
+
+
+def src_bitcoindev(since, now):
+    return src_feed('bitcoindev', 'https://mailing-list.bitcoindevs.xyz/bitcoindev/new.atom', since)
+
+
+def src_stacker(since, now):
+    return src_feed('stacker', 'https://stacker.news/~bitcoin/rss', since)
+
+
+def src_bitcointalk(since, now):
+    return src_feed('bitcointalk', 'https://bitcointalk.org/index.php?type=rss;board=7;action=.xml', since)
+
+
+def src_github(since, now):
+    token = os.environ.get('GITHUB_TOKEN', '').strip()
+    headers = {'Accept': 'application/vnd.github+json', **({'Authorization': f'Bearer {token}'} if token else {})}
+    out = []
+    for terms in ('fee OR fees OR mempool OR dust OR utxo', 'economic OR incentive OR consolidation OR batching'):
+        q = f'{terms} org:bitcoin created:>={since:%Y-%m-%d}'
+        d = get('https://api.github.com/search/issues', {'q': q, 'per_page': 100}, headers)
+        for i in d.get('items', []):
+            it = make_item('github', i['html_url'], parse_time(i['created_at']), i.get('title', ''), i.get('body') or '',
+                           {'comments': i.get('comments', 0), 'reactions': (i.get('reactions') or {}).get('total_count', 0)})
+            if it:
+                out.append(it)
+        time.sleep(3)
+    return out
+
+
+BLUESKY_QUERIES = ['bitcoin economics', 'bitcoin fees', 'bitcoin adoption', 'bitcoin money', 'bitcoin savings',
+                   'bitcoin payments', 'bitcoin inflation', 'bitcoin supply', 'bitcoin dollar', 'bitcoin on-chain']
+
+
+def src_bluesky(since, now):
+    if not (os.environ.get('BLUESKY_HANDLE') and os.environ.get('BLUESKY_APP_PASSWORD')):
+        raise SkipSource('no Bluesky login in this environment')
+    service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
+    req = urllib.request.Request(f'{service}/xrpc/com.atproto.server.createSession', method='POST',
+                                 data=json.dumps({'identifier': os.environ['BLUESKY_HANDLE'].strip(),
+                                                  'password': os.environ['BLUESKY_APP_PASSWORD'].strip()}).encode(),
+                                 headers={'Content-Type': 'application/json', 'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        jwt = json.loads(r.read())['accessJwt']
+    out = []
+    for q in BLUESKY_QUERIES:
+        d = get(f'{service}/xrpc/app.bsky.feed.searchPosts', {
+            'q': q, 'sort': 'top', 'limit': 100, 'since': since.strftime('%Y-%m-%dT%H:%M:%SZ'), 'lang': 'en'},
+            {'Authorization': f'Bearer {jwt}'})
+        for p in d.get('posts', []):
+            did, rkey = p['author']['did'], p['uri'].rsplit('/', 1)[1]
+            it = make_item('bluesky', f'https://bsky.app/profile/{did}/post/{rkey}',
+                           parse_time(p.get('indexedAt') or p['record'].get('createdAt')), '', p['record'].get('text', ''),
+                           {'likes': p.get('likeCount', 0), 'replies': p.get('replyCount', 0), 'reposts': p.get('repostCount', 0)})
+            if it:
+                out.append(it)
+        time.sleep(1)
+    return out
+
+
+NOSTR_QUERIES = ['bitcoin economics', 'bitcoin fees', 'bitcoin adoption', 'bitcoin savings', 'bitcoin payments',
+                 'bitcoin money', 'bitcoin inflation', 'bitcoin utxo']
+
+
+def src_nostr(since, now):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'distribute'))
+    try:
+        import follows
+    except Exception as e:                                  # websockets/coincurve missing outside CI
+        raise SkipSource(f'Nostr helpers unavailable ({type(e).__name__})')
+    relays = (os.environ.get('NOSTR_SEARCH_RELAYS', '').strip() or follows.DEFAULT_SEARCH_RELAYS).split()
+    out = []
+    for q in NOSTR_QUERIES:
+        evs, _ = follows.query_relays(relays, [{'kinds': [1], 'search': q, 'since': int(since.timestamp()), 'limit': 100}])
+        words = q.lower().split()
+        for ev in evs:
+            text = ev.get('content', '')
+            if not all(w in text.lower() for w in words[:1]):
+                continue                                    # relays without search support return anything
+            it = make_item('nostr', f'https://njump.me/{ev["id"]}', ts(ev['created_at']), '', text, {})
+            if it:
+                out.append(it)
+    return out
+
+
+class SkipSource(Exception):
+    pass
+
+
+SOURCES = {'stackexchange': src_stackexchange, 'hn': src_hn, 'delving': src_delving, 'bitcoindev': src_bitcoindev,
+           'github': src_github, 'stacker': src_stacker, 'bitcointalk': src_bitcointalk, 'bluesky': src_bluesky,
+           'nostr': src_nostr}
+
+
+def rank_key(it):
+    s = it['signals']
+    return -(s.get('score', 0) * 3 + s.get('answers', 0) + s.get('points', 0) + s.get('comments', 0) + s.get('replies', 0)
+             + s.get('likes', 0) + s.get('views', 0) / 500 + len(it['questions']))
+
+
+# ---- run ----------------------------------------------------------------------------------------------------------
+
+def load_state(store):
+    try:
+        with open(os.path.join(store, 'state.json')) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def seen_ids(store):
+    ids = set()
+    raw = os.path.join(store, 'raw')
+    if os.path.isdir(raw):
+        for name in os.listdir(raw):
+            if name.endswith('.jsonl'):
+                with open(os.path.join(raw, name)) as f:
+                    for line in f:
+                        try:
+                            ids.add(json.loads(line)['id'])
+                        except (ValueError, KeyError):
+                            pass
+    return ids
+
+
+def run(store, days=None, only=None, dry_run=False, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    state = load_state(store)
+    known = seen_ids(store)
+    summary, items = {}, []
+    for name, fn in SOURCES.items():
+        if only and name not in only:
+            continue
+        last = parse_time(state.get('sources', {}).get(name, {}).get('last_ok', ''))
+        back = days if days is not None else (DEFAULT_DAYS if last else FIRST_RUN_DAYS)
+        since = now - dt.timedelta(days=back)
+        try:
+            got = fn(since, now)
+            new = [i for i in sorted(got, key=rank_key) if i['id'] not in known]
+            uniq = list({i['id']: i for i in new}.values())[:PER_SOURCE_CAP]
+            items += uniq
+            known.update(i['id'] for i in uniq)
+            summary[name] = {'status': 'ok', 'kept': len(uniq), 'days': back}
+            state.setdefault('sources', {})[name] = {'last_ok': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'kept': len(uniq)}
+        except SkipSource as e:
+            summary[name] = {'status': 'skipped', 'reason': str(e)}
+        except Exception as e:                              # one source failing never stops the others
+            summary[name] = {'status': 'failed', 'reason': f'{type(e).__name__}: {str(e)[:120]}'}
+            state.setdefault('sources', {}).setdefault(name, {})['last_error'] = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+    for name, s in summary.items():                         # counts only: this log is public
+        print(f'{name:14s} {s["status"]:8s} ' + (f'{s["kept"]} new items ({s["days"]} days)' if s['status'] == 'ok'
+                                                    else s.get('reason', '')))
+    print(f'total          {len(items)} new items')
+    if dry_run:
+        return summary, items
+    os.makedirs(os.path.join(store, 'raw'), exist_ok=True)
+    if items:
+        path = os.path.join(store, 'raw', f'{now:%Y-%m-%d}.jsonl')
+        with open(path, 'a') as f:
+            for it in items:
+                f.write(json.dumps(it, ensure_ascii=False) + '\n')
+    state['last_run'] = {'at': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'items': len(items), 'sources': summary}
+    with open(os.path.join(store, 'state.json'), 'w') as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+        f.write('\n')
+    return summary, items
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('--store', required=True, help='discovery folder of the private research checkout')
+    ap.add_argument('--days', type=int, help='look back this many days (default: 8, or 90 on the first run)')
+    ap.add_argument('--only', help='comma-separated source names')
+    ap.add_argument('--dry-run', action='store_true', help='fetch and count, write nothing')
+    a = ap.parse_args()
+    summary, _ = run(a.store, a.days, set(a.only.split(',')) if a.only else None, a.dry_run)
+    ok = sum(1 for s in summary.values() if s['status'] == 'ok')
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
