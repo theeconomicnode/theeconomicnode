@@ -43,6 +43,12 @@ Charts: each reusable chart's "Embed this chart" control sits directly under it 
 
 Materials open without an account: build.py hosts every package file on the site at `/research/<slug>/materials/` (grouped data, code, outputs, protocol, reviews, citation) and renders each Markdown file (reviews, protocol, data notes) as a readable page beside it. Study pages link there, never to GitHub tree/blob pages (anonymous GitHub browsing can hit a sign-in wall) and never to the private research repository: release check 17 and `build.py --check` fail either.
 
+## Chart rhythm
+
+Founder rule, December 12, 2026 (after study #1 read as charts first, then a wall of text): layer 1 carries about one chart per 450 words of article text, counted from the top to the "Questions" section. Under 900 words, 2 charts; 900 to 1,400 words, 3; over 1,400 words, 4. No run of more than about 500 words goes without a chart, so the second half of the article gets charts too. Put each chart beside the paragraph it illustrates, not in a block of charts. Every chart shows a result from the study's own published data (its `outputs/`, written by `rebuild.py`), carries a sentence from the page as its caption and earns its place; no decorative charts and no new analysis to fill a slot. If the study's results can't honestly fill the count, use fewer charts and say why in the pull request. The release check warns ("chart rhythm"). Study #1 (about 1,900 words, 4 charts) is the reference.
+
+Layer labels: the disclosures read "Layer 2" and "Layer 3" with their titles, never "optional" (founder, December 12, 2026); the release check fails a label that says "optional".
+
 ## Charts on phones
 
 Founder rule, December 10, 2026: every chart reads on a 390px-wide phone screen, in light and dark mode. Check it before publishing (Playwright at 390x844, both `colorScheme` values).
