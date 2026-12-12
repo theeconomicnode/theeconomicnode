@@ -1,0 +1,61 @@
+<!--{"title":"Embedding a chart that keeps its credit","description":"How to reuse a chart from a Bitcoin study on a website, in Markdown, slides or print, with its credit, link and caveat kept, under CC BY 4.0.","path":"/methods/notes/embedding-our-charts/","nav":"methods","kind":"methods-note","date":"2026-12-12","seo_title":"Embedding a chart that keeps its credit | The Economic Node"}-->
+<h1>Embedding a chart that keeps its credit</h1>
+<p class="lede">Every chart in our studies is free to reuse, in an article, a newsletter, a lecture or a slide deck, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The only condition is credit. We draw that credit into the image itself, so it travels with the chart wherever it ends up. This note shows the ways to reuse a chart, using study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, as the example.</p>
+
+<h2>Where to find it</h2>
+<p>Under each reusable chart on a study page is a collapsed control, <b>Embed this chart</b>, with:</p>
+<ul>
+<li><b>Download SVG:</b> the chart with a credit band drawn underneath it: the study's title and period, the licence and the study's address;</li>
+<li><b>Copy image URL</b> and <b>Copy HTML embed code</b>, for linking the same image from your own page;</li>
+<li><b>Data:</b> the exact numbers behind the chart, as CSV;</li>
+<li><b>HTML snippet file:</b> the embed code as a plain-text file.</li>
+</ul>
+<p>Every reusable chart from every study is also listed in one file, <a href="/data/charts.json">/data/charts.json</a>, with its image, embed SVG, snippet, data, caption, alt text, credit, licence and the study's "does not show" line.</p>
+
+<h2>The most portable option: the SVG with the credit drawn in</h2>
+<p>An SVG is an open, plain-text image format supported by current browsers and many publishing tools. It scales to any size without blurring. Because the credit is part of the picture, not a caption beside it, it survives being copied, cropped from a web page, pasted into a document or screenshotted. Study #1's main chart is at <a href="/research/does-anyone-price-in-bitcoin/embed/trend.svg">embed/trend.svg</a>; its credit band reads:</p>
+<pre><code>Source: The Economic Node, "Does anyone price in bitcoin?"
+(2010-08-16 to 2026-12-09 (blocks 0 to 979,414; 2026 partial)). CC BY 4.0
+theeconomicnode.com/research/does-anyone-price-in-bitcoin/</code></pre>
+<p>Please don't crop the band off. It is the attribution the licence asks for, and it points readers to the limitations that go with the chart.</p>
+
+<h2>On a web page</h2>
+<p>The HTML snippet is a standard <code>&lt;figure&gt;</code>: the image, linked to the study, with a caption that carries the finding, the credit and the licence. It works in any page or any publishing tool that accepts HTML, and needs no script and no tracking. Study #1's main chart:</p>
+<pre><code>&lt;figure style="margin:0;max-width:600px"&gt;
+  &lt;a href="https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"&gt;
+    &lt;img src="https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/embed/trend.svg"
+         alt="Line chart, 2014 to 2026, of outputs under $100 in simple transactions: …"
+         width="600" height="656" style="max-width:100%;height:auto" loading="lazy"&gt;
+  &lt;/a&gt;
+  &lt;figcaption&gt;When people send small amounts of bitcoin, … Source: &lt;a href="…"&gt;The Economic Node,
+    "Does anyone price in bitcoin?"&lt;/a&gt; (…), &lt;a href="https://creativecommons.org/licenses/by/4.0/"&gt;CC BY 4.0&lt;/a&gt;.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+<p>(Shortened here at the "…"; copy the full snippet from the page.) The alt text describes what the chart shows, numbers included, so readers using screen readers get the same information. Keep it.</p>
+
+<h2>In Markdown</h2>
+<p>For a blog, wiki or notes tool that uses Markdown, link the image to the study and put the credit beneath it. This short script, using Python's standard library only, prints a ready-made Markdown block for every chart in <code>charts.json</code>:</p>
+<pre><code>import json, urllib.request
+URL = "https://theeconomicnode.com/data/charts.json"
+for c in json.load(urllib.request.urlopen(URL))["charts"]:
+    print(f'[![{c["alt"]}]({c["embedSvg"]})]({c["study"]})')
+    print(f'*{c["credit"]}*\n')</code></pre>
+<p>Its first block, shortened at the "…":</p>
+<pre><code>[![Line chart, 2014 to 2026, of outputs under $100 in simple transactions: …](https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/embed/trend.svg)](https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/)
+*Source: The Economic Node, "Does anyone price in bitcoin?" (2010-08-16 to 2026-12-09 (blocks 0 to 979,414; 2026 partial)). CC BY 4.0*</code></pre>
+
+<h2>In slides and print</h2>
+<p>Many presentation programs, including the open-source <a href="https://www.libreoffice.org/discover/impress/">LibreOffice Impress</a>, accept SVG directly. Where a picture file is needed, convert it with a free, open-source tool such as <a href="https://gitlab.gnome.org/GNOME/librsvg">rsvg-convert</a>; <code>--zoom 2</code> doubles the resolution for sharp printing:</p>
+<pre><code>rsvg-convert --zoom 2 -o trend.png trend.svg</code></pre>
+<p>That gives a 1,200 by 1,376 pixel image of study #1's main chart, with the three credit lines in full at the bottom; printed six inches wide, they are about the size of ordinary body text. Opening the SVG in a browser and printing it, or exporting it from <a href="https://inkscape.org/">Inkscape</a>, works too.</p>
+
+<h2>The finding card</h2>
+<p>Each study also has a finding card: a single image with the key number, the "what this does not show" line and the credit. Study #1's is <a href="/research/does-anyone-price-in-bitcoin/embed/finding-v1.0.svg">embed/finding-v1.0.svg</a>. The version is in its file name and the card never changes, so it suits places where an image should stay exactly as it was when you posted it. The study's <a href="/research/does-anyone-price-in-bitcoin/press.md">reuse package</a> has the card, the main chart, the finding, its caveat, the data and the credit in one page.</p>
+
+<h2>Linking or copying</h2>
+<p>An image linked by its address is served from our site, so it appears as we publish it. If you need a copy that can't change, for an archive, a paper or a printed handout, download the SVG or use the versioned finding card. Either way the credit is inside the image.</p>
+
+<h2>Keep the caveat with the chart</h2>
+<p>A chart shows a pattern; the study says what it does and doesn't mean. Study #1's main chart shows bitcoin-round amounts falling, but "no result here shows that goods or services are priced in dollars, or in bitcoin." When a chart is used to support an argument, linking or quoting that line keeps the argument from going further than the evidence. If you redraw a chart from our data in your own style, credit the study as the source of the data, and describe the measure as the study does: outputs, not payments.</p>
+
+<h2>What this note does not cover</h2>
+<p>Citing a study, its dataset or a single finding in writing, and working with the data itself, have their own notes. The licence terms in full are on our <a href="/licence/">licence page</a>.</p>
