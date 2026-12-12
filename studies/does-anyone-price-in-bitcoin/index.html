@@ -220,6 +220,28 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 </ul>
 <p><b>What would tell them apart:</b> for detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.</p>
 <p><b>What the checks found:</b> the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.</p>
+<figure class="fig" id="chart-calm">
+<p class="ctitle">Dollar rounding shows most on calm days</p>
+<p class="csub">Share of small outputs (under $100) in simple transactions that are round in each currency, 2025, by how far the price moved between the day's high and low</p>
+<div class="bars">
+<div class="brow"><b>Price moved under 2% (calmest days)</b>
+<div class="bline"><i style="width:56.5%;background:var(--usd)"></i><span>Dollars 5.5%</span></div>
+<div class="bline"><i style="width:19.2%;background:var(--btc)"></i><span>10,000 sats 1.9%</span></div></div>
+<div class="brow"><b>Price moved 2% to 4%</b>
+<div class="bline"><i style="width:42.2%;background:var(--usd)"></i><span>Dollars 4.1%</span></div>
+<div class="bline"><i style="width:21.5%;background:var(--btc)"></i><span>10,000 sats 2.1%</span></div></div>
+<div class="brow"><b>Price moved 4% to 8%</b>
+<div class="bline"><i style="width:20.9%;background:var(--usd)"></i><span>Dollars 2.0%</span></div>
+<div class="bline"><i style="width:21.8%;background:var(--btc)"></i><span>10,000 sats 2.1%</span></div></div>
+<div class="brow"><b>Price moved over 8% (most volatile days)</b>
+<div class="bline"><i style="width:12.3%;background:var(--usd)"></i><span>Dollars 1.2%</span></div>
+<div class="bline"><i style="width:28.6%;background:var(--btc)"></i><span>10,000 sats 2.8%</span></div></div>
+</div>
+<p class="read"><b>How to read this:</b> each group is a set of days in 2025, from the calmest to the most volatile. Blue is round in dollars (net of chance); orange is an exact multiple of 10,000 sats. The blue bars shrink as the price moves more, partly because a payment typed in dollars is easier to miss when the price swings within the day. The orange bars grow a little, so calm and volatile days also carry different activity, not only different detection.</p>
+<div class="acts"><button class="cbtn" data-copy="csv3">Copy data (CSV)</button></div>
+<p class="src">Source: The Economic Node, calm-day check of December 10, 2026. Daily high and low from <a href="https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-">Kraken</a> XBTUSD.</p>
+</figure>
+
 <p><b>What remains unresolved:</b> how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.</p>
 
 <h2>What it means</h2>
@@ -240,7 +262,6 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <h2>What changed in our understanding, and what comes next</h2>
 <p><b>Before:</b> <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. We found no direct comparison of rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.</p>
 <p><b>Now:</b> we can say that among small on-chain outputs, the net round-dollar share is above the main round-bitcoin share. Over ten years, most of the change in the gap came from bitcoin rounding fading; the final 2024–25 step came from both sides. The fall survives dropping the 2015 spam months or starting the comparison in 2016. Large outputs are round in bitcoin far more often than in dollars, but how much of that comes from the measure itself is open.</p>
-<p><b>What this study adds:</b> As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.</p>
 <p><b>Still unknown:</b> how much the fixed sat step drives the pattern, whether round-dollar amounts are prices or purchases, and what happens off the chain.</p>
 <div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
 <!-- next-questions -->
@@ -329,7 +350,8 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <p>The token row assumes all growth in small outputs since 2022 carries no bitcoin rounding. It shows the result under that assumption; it isn't a bound on the real effect of token outputs. Pooling all shapes, dollars also lead at 10,000 sats in 2025 (3.66% against 2.34%) and 2026 (2.63% against 1.65%). None of these checks addresses the fixed sat step.</p>
 <h3>What we checked after the run</h3>
 <p>A technical-artefact review went through the outputs line by line, and a separate AI red team then reviewed the draft page against the protocol, the code and the outputs. Neither changed a test result. Both added limitations to this page: inscriptions in 2023, the token sensitivity, the fixed sat step, double counting near round dollar prices, and the both-directions list of biases. The 2024 dollar share (1.7%) is the lowest of recent years. On calm days it is 2.2%, still low, so volatility explains at most part of it. Possible causes, none testable in this data: the token-output wave, fee spikes after the April 2024 halving, and wallets that deduct fees from the amount sent. Fixed-denomination CoinJoin outputs probably sit mostly in batch and other shapes, though some could fall in simple transactions.</p>
-<h3>What's new in this analysis</h3>
+<h3>What this adds to earlier work</h3>
+<p>As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.</p>
 <p><b>Closest prior work.</b> <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research</a>, "Growth in the level of precision of Bitcoin spending" (January 27, 2020). It counted the decimal precision of about 1.28 billion non-zero outputs up to block 613,999. The share written to the full satoshi rose from about 40% in 2012 to over 70% in recent years (60.1% across all years), and whole-bitcoin amounts fell from about 10% of outputs in 2012 to about 0.6% from 2019. It traced early anomalies to coinbase rewards, dice gambling and the July 2015 flood attack, and concluded that unit-of-account status was "still somewhat of a fantasy". It suggested that payments set in fiat currency drove the extra precision, but it did not measure fiat rounding. Our fall in round-bitcoin amounts agrees with it.</p>
 <p><b>Other work we compared.</b> <a href="https://arxiv.org/abs/2403.00523">Kappos and co-authors</a> (2024, arXiv 2403.00523), a study of address-clustering methods, start from the assumption that "users frequently think in terms of dollars": one of their rules picks out the payment in a transaction as the output that is round on a satoshi grid scaled to about $1 at that day's price. They use the idea as a tool and do not measure how often amounts are round in dollars. "<a href="https://doi.org/10.1080/13504851.2026.2770819">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts" (<i>Applied Economics Letters</i>, 2026) measures whole-dollar amounts in dollar stablecoin transfers on Ethereum in 2025: about 187 million transfers, 23.7% of them whole dollars on average, with single transfers far more often whole than transfers inside multi-transfer transactions. Our split of simple from batch transactions makes the same kind of contrast. That paper does not study bitcoin, and its amounts are already in dollars, so no exchange rate is involved; its measure (exact whole dollars) also differs from ours, so its levels can't be set against our shares. We worked from its abstract and its full public replication package (code, data outputs and revision results), since the article text is behind a paywall.</p>
 <p><b>What this study adds.</b> Among the work we found, none measures rounding in dollars and in bitcoin on the same Bitcoin outputs. We do that: net of chance on the dollar side, split by transaction shape and size, across every block since 2010, with predictions fixed and timestamped before the confirmatory run, and with a calm-day check against price swings. The new result is narrow. Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026 so far, on all days and on calm days, but not above the 1,000-sat share. Most of the long-run change comes from round-bitcoin amounts fading, which <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX</a> had already seen from the bitcoin side. The contrast by size, with large outputs far more often round in bitcoin, is also a new measurement, though part of it may come from the fixed sat step.</p>
@@ -418,7 +440,8 @@ const draw=()=>{
 new ResizeObserver(draw).observe(s);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.t);t.classList.toggle('on');b.textContent=t.classList.contains('on')?'Hide the numbers':'Show the numbers'}));
-const texts={csv1,csv2};
+const csv3='daily_price_range,pct_round_dollars_net,pct_round_10000_sats\nUnder 2%,5.470,1.855\n2% to 4%,4.086,2.080\n4% to 8%,2.019,2.107\nOver 8%,1.188,2.771';
+const texts={csv1,csv2,csv3};
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const old=b.textContent;try{await navigator.clipboard.writeText(texts[b.dataset.copy]);b.textContent='Copied'}catch(e){b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent=old,1600)}));
 }
 </script>

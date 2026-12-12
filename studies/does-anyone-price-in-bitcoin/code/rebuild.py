@@ -7,7 +7,8 @@
    aggregate table, in a temporary folder, and keeps its outputs minus the wall-clock run time:
    yearly.csv (unchanged), tests.json and tests.md.
 2. Writes the chart tables and charts on the page: trend.csv / trend.svg (outputs of 1,000 sats or more under
-   $100 in simple transactions, by year) and size.csv / size.svg (2025, by size).
+   $100 in simple transactions, by year), size.csv / size.svg (2025, by size) and calm.csv / calm.svg (2025, small
+   simple outputs by the day's price range, read unchanged from the frozen calm-day output data/calm_day_results.json).
 3. Writes sensitivity.csv: the two exploratory sensitivities on the page (token denominator cap, pooled shapes).
 
 Standard library only. The calm-day check (A2) needs the Kraken daily high/low file, which we do not
@@ -61,6 +62,11 @@ write_csv('trend.csv', ['year', 'partial_year_end', 'pct_round_dollars_net', 'pc
 SIZES = [('small', 'Under $100'), ('mid', '$100 to $10,000'), ('large', 'Over $10,000')]
 size = [[label, p3(usd(G[2025, 'simple', s])), p3(b10(G[2025, 'simple', s])), p3(b1(G[2025, 'simple', s]))] for s, label in SIZES]
 write_csv('size.csv', ['size', 'pct_round_dollars_net', 'pct_round_10000_sats', 'pct_round_1000_sats'], size)
+# Calm-day strata (A2): small outputs in simple transactions, 2025, by the day's price range ln(high/low). Read as published.
+STRATA = json.load(open(os.path.join(HERE, '..', 'data', 'calm_day_results.json')))['strata']['2025']
+BANDS = [('0-0.02', 'Under 2%'), ('0.02-0.04', '2% to 4%'), ('0.04-0.08', '4% to 8%'), ('0.08-inf', 'Over 8%')]
+calm = [[label, p3(STRATA[k]['D']), p3(STRATA[k]['B'])] for k, label in BANDS]
+write_csv('calm.csv', ['daily_price_range', 'pct_round_dollars_net', 'pct_round_10000_sats'], calm)
 
 # 3. Sensitivities (exploratory, labelled on the page).
 CAP = n_(G[2022, 'simple', 'small'])
@@ -161,7 +167,44 @@ def size_svg():
     return '\n'.join(s) + '\n'
 
 
+def calm_svg():
+    W, H = 600, 590
+    T, gap, bh, L, R = 140, 14, 30, 20, 96
+    xmax = 6.0
+    x = lambda v: L + (W - L - R) * v / xmax
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+         f'aria-labelledby="t d"><title id="t">Round amounts by the day\'s price range, 2025</title>'
+         f'<desc id="d">Share of outputs under $100 in simple transactions in 2025 that are round in dollars (net of chance) '
+         f'and multiples of 10,000 sats, on days grouped by how far the price moved between the day\'s high and low.</desc>',
+         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+         f'<text x="20" y="36" {FONT} font-size="22" font-weight="650" fill="{INK}">Dollar rounding shows most on calm days</text>',
+         f'<text x="20" y="62" {FONT} font-size="16" fill="{MUTED}">Small outputs (under &#36;100) in simple transactions, 2025,</text>',
+         f'<text x="20" y="84" {FONT} font-size="16" fill="{MUTED}">by the day\'s price range (high to low)</text>']
+    legend = [(C_USD, 'Dollars (net of chance)'), (C_B10, '10,000 sats')]
+    lx = 20
+    for colour, label in legend:
+        s.append(f'<rect x="{lx}" y="102" width="16" height="16" fill="{colour}"/>')
+        s.append(f'<text x="{lx + 22}" y="116" {FONT} font-size="16" fill="{INK}">{label}</text>')
+        lx += 22 + 9 * len(label) + 26
+    top = T + 14
+    for k, row in enumerate(calm):
+        note = ' (calmest)' if k == 0 else ' (most volatile)' if k == len(calm) - 1 else ''
+        s.append(f'<text x="{L}" y="{f1(top)}" {FONT} font-size="17" font-weight="650" fill="{INK}">Price moved {row[0].lower()}{note}</text>')
+        top += 12
+        for j, colour in enumerate((C_USD, C_B10)):
+            v = float(row[1 + j])
+            s.append(f'<rect x="{L}" y="{f1(top)}" width="{f1(max(x(v) - L, 2))}" height="{bh - 6}" fill="{colour}"/>')
+            s.append(f'<text x="{f1(x(v) + 8)}" y="{f1(top + bh / 2 + 3)}" {FONT} font-size="16" fill="{INK}">{v:.1f}%</text>')
+            top += bh
+        top += gap + 22
+    s.append(f'<text x="20" y="{H - 14}" {FONT} font-size="13" fill="{MUTED}">Source: The Economic Node, own full node; daily high and low from Kraken.</text>')
+    s.append('</svg>')
+    return '\n'.join(s) + '\n'
+
+
 with open(os.path.join(OUT, 'trend.svg'), 'w') as f:
     f.write(trend_svg())
 with open(os.path.join(OUT, 'size.svg'), 'w') as f:
     f.write(size_svg())
+with open(os.path.join(OUT, 'calm.svg'), 'w') as f:
+    f.write(calm_svg())
