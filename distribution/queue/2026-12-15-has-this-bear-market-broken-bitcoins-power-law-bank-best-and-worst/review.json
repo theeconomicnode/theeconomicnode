@@ -1,0 +1,56 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-bank-best-and-worst",
+ "post_sha256": "738cc8db66729865af65a4b38abc293c9292f669bc0ba65597f0241138bba988",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0376,
+ "usage": {
+  "prompt_tokens": 25686,
+  "completion_tokens": 6154,
+  "total_tokens": 31840,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3716,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. All six figures match the study, and the post correctly limits 2025 to the 11 forecasts that could be scored. Name the month-end sample and make clear that the year-by-year comparison was added after the main run.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "\"One-year power-law forecasts by year made\" gives the horizon and scoring cut-off but does not identify the forecasts as those made at month-end using the published 2019 formula. That would make the sample, including the 11 scorable forecasts from 2025, clearer.",
+   "fix": "Specify \"forecasts made at each month-end\" and \"the 2019 power-law formula\"."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The comparison ending with \"the 11 scorable from 2025\" is descriptive. The post does not say that the year-by-year breakdown was a check added after the main run, rather than part of the main test.",
+   "fix": "Add \"Checks added after the main run.\""
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "\"Missed by 1.27 and 1.22 times\" and \"typical miss 1.27 and 1.22 times\" leave it less clear that these are factors by which a forecast was off, not percentage errors or misses in one direction. \"No change\" is also left undefined.",
+   "fix": "Use \"missed by a factor of\" and introduce the comparator as \"no change\" (\"the last price\")."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

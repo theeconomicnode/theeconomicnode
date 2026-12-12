@@ -1,0 +1,92 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-video",
+ "post_sha256": "9a5e46f70656f526569dacdaf0b965c646cfc82041dcc9a9ad4983f56f8afabd",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0376,
+ "usage": {
+  "prompt_tokens": 25686,
+  "completion_tokens": 6154,
+  "total_tokens": 31840,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3716,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker in the supplied copy. The summary matches the study, but the Bluesky version needs the study link, and the video should distinguish the scoring label from the break test and carry the long-horizon caveat with the chart.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky part 1",
+   "problem": "The post ends at \"a break can't be decided\" without linking to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "\"Classed 'consistent' (lowest mean error at 12 and 24 months; 92.3% of days in its pre-2020 band)\" matches the approved short answer, but it does not say that this is the study's rule for forecasts and range, not a result about structural stability. The comparison behind \"lowest mean error\" is with the main test's simple benchmarks, not every model examined. The copy already says the break question is unresolved.",
+   "fix": "Use \"by the rule we set\" and identify the comparison as against \"simple rules\". Keep the distinction \"a label about forecasts and range, not about whether the relationship has changed\"."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "\"2020–26 record\" leaves the denominator for 92.3% less explicit than the study does. \"Its pre-2020 band\" and \"below it\" also leave room to confuse the study's band with the formula's centre line or Burger's published corridor.",
+   "fix": "Use \"2020 to December 8, 2026\", call it \"the band that held 90% of days before 2020\", and say \"below the band\"."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Video, horizon chart and alt text",
+   "problem": "The chart description gives the correct factors at \"6, 12, 24, 36 and 48 months\", but leaves out the qualification that changes how much weight the apparent advantage at three and four years deserves. The approved short caption about six months does not supply that context.",
+   "fix": "Keep the published chart guidance: \"Long horizons rest on one or two independent periods, so their points carry less weight than they appear to.\""
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video, first and second charts",
+   "problem": "The alt text says each chart has \"its published caption\", but the only explicit source line in the supplied description credits the third chart's horizon follow-up. That credit does not cover the price-multiple chart or the main-run forecast chart.",
+   "fix": "Retain \"Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.\" on the first chart and \"Source: The Economic Node, main run of December 10, 2026.\" on the second."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X part 1",
+   "problem": "\"Unresolved.\" depends on the video title or title card for its question. The platform copy is harder to follow on its own and repeats the same answer at the end with \"a break can't be decided\".",
+   "fix": "Lead with the observed result and close once with \"whether the relationship itself has changed is unresolved\"."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, study link and sign-off",
+   "problem": "\"With its frozen protocol, data, code and reviews\" adds methods detail to the finding description, and \"The Economic Node: understanding Bitcoin's economy, one finding at a time\" does not retain the promise line verbatim as a standalone line.",
+   "fix": "Use \"The full study:\" before the link and set the promise line as written: \"Understanding Bitcoin's economy, one finding at a time.\""
+  }
+ ],
+ "could_not_verify": [
+  "Whether the finished video is silent and captioned, and whether each rendered chart retains its published caption and full source credit; only the title and descriptive text were supplied.",
+  "Whether \"CC BY 4.0\" is the licence for the video itself. The study explicitly applies that licence to Bitview's daily price file.",
+  "Whether the study link will be live at the scheduled December 16 posting time: the page and study date say December 15, but the changelog says \"First published\" on December 17."
+ ],
+ "responses": {}
+}
