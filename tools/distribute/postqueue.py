@@ -271,6 +271,7 @@ def check_post(post, published=None):
     E2, W2 = check_review(post)
     E += E2
     W += W2
+    W += check_mirrors(post)
 
     allow_hex = set(d.get('allow_hex', []))
     for platform in post.platforms or []:
@@ -619,3 +620,77 @@ def check_review(post):
     return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],
             [f'outside review {x["id"]} ({x["severity"]}): {x.get("problem", "")[:120]}' for x in rec.get('findings', [])
              if x.get('severity') in ('major', 'minor') and x['id'] not in answered])
+
+
+# ---- mirrored platforms (TikTok, Instagram, Threads, Facebook via Buffer) -------------------------------------------
+# Founder decision, December 12, 2026: these four get the same approved content as the platforms a post names, without
+# any post.toml listing them, so every post already in the queue and every future package reaches them once each account
+# is connected. Sent through Buffer (platforms.py), each behind its own switch. Nothing is written for them by hand.
+#   tiktok     vertical videos only: the captioned chart video and the narrated Shorts
+#   instagram  the same videos as Reels, and posts that carry chart images (one image, or a carousel of up to 4)
+#   threads    social posts as a thread (Bluesky's text, which fits Threads' 500 characters), images included
+#   facebook   social posts as one Page post (parts joined, images included), and the vertical videos
+# The long narrated 16:9 video stays YouTube only. Test posts, email-only posts and articles are never mirrored.
+MIRRORS = ('tiktok', 'instagram', 'threads', 'facebook')
+MIRROR_LIMITS = {'tiktok': 2200, 'instagram': 2200, 'threads': 500, 'facebook': 10000}
+MIRROR_TAGS = {'tiktok': '#Bitcoin #Economics #Research', 'instagram': '#Bitcoin #Economics #Research'}
+AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'
+
+
+def _vertical_video(post):
+    vid = post.data.get('video')
+    return isinstance(vid, dict) and not vid.get('release') and vid.get('file', '').endswith('.mp4')
+
+
+def _base_parts(post):
+    """The text the mirrors start from: Bluesky's version when the post goes there, else the default parts, else
+    (YouTube-only videos such as the Shorts) the YouTube description."""
+    for p in ('bluesky', 'mastodon', 'nostr', 'x', 'youtube'):
+        if p in post.platforms:
+            return post.parts(p)
+    return post.data.get('parts', [])
+
+
+def mirror_platforms(post):
+    """The mirrored platforms this post goes to, on top of its own platforms."""
+    if post.kind == 'test' or not set(post.platforms or []) - {'email'}:
+        return []
+    if post.data.get('video'):
+        if not _vertical_video(post):
+            return []
+        # The Shorts (YouTube only) carry a long description: Threads takes only the captioned video, whose text fits.
+        return ['tiktok', 'instagram', 'facebook'] + (['threads'] if set(post.platforms) & set(SOCIAL) else [])
+    if not set(post.platforms) & set(SOCIAL):
+        return []
+    has_images = any(part.get('images') for part in _base_parts(post))
+    return ['threads', 'facebook'] + (['instagram'] if has_images else [])
+
+
+def mirror_parts(post, platform):
+    """Parts for a mirrored platform. Threads keeps the thread; the others get one post whose text is the parts joined,
+    with every image (at most 4). Tags go on TikTok and Instagram; a synthetic voice is always disclosed."""
+    base = [dict(p) for p in _base_parts(post)]
+    vid = post.data.get('video') or {}
+    if platform == 'threads':
+        return base
+    text = '\n\n'.join(p.get('text', '').strip() for p in base if p.get('text', '').strip())
+    if vid.get('synthetic') and 'AI-generated voice' not in text:
+        text += '\n\n' + AI_VOICE_NOTE
+    if MIRROR_TAGS.get(platform):
+        text += '\n\n' + MIRROR_TAGS[platform]
+    imgs = [img for p in base for img in p.get('images', [])][:MAX_IMAGES]
+    return [{'text': text, **({'images': imgs} if imgs and not vid else {})}]
+
+
+def check_mirrors(post):
+    """Warnings only: a mirrored copy that doesn't fit is skipped by the publisher, never sent cut."""
+    W = []
+    for p in mirror_platforms(post):
+        for i, part in enumerate(mirror_parts(post, p), 1):
+            if len(part.get('text', '')) > MIRROR_LIMITS[p]:
+                W.append(f'{p} part {i}: {len(part["text"])} characters; over {MIRROR_LIMITS[p]}, so it will not be mirrored there')
+    return W
+
+
+def mirror_fits(post, platform):
+    return all(len(part.get('text', '')) <= MIRROR_LIMITS[platform] for part in mirror_parts(post, platform))
