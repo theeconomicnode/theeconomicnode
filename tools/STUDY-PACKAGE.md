@@ -47,6 +47,17 @@ Materials open without an account: build.py hosts every package file on the site
 
 Founder rule, December 12, 2026 (after study #1 read as charts first, then a wall of text): layer 1 carries about one chart per 450 words of article text, counted from the top to the "Questions" section. Under 900 words, 2 charts; 900 to 1,400 words, 3; over 1,400 words, 4. No run of more than about 500 words goes without a chart, so the second half of the article gets charts too. Put each chart beside the paragraph it illustrates, not in a block of charts. Every chart shows a result from the study's own published data (its `outputs/`, written by `rebuild.py`), carries a sentence from the page as its caption and earns its place; no decorative charts and no new analysis to fill a slot. If the study's results can't honestly fill the count, use fewer charts and say why in the pull request. The release check warns ("chart rhythm"). Study #1 (about 1,900 words, 4 charts) is the reference.
 
+### Vary the chart form (founder rule, December 12, 2026)
+
+Study pages had become runs of horizontal bar charts. Pick the form that fits each comparison, and vary it within a page and across studies, while keeping the house style professional, readable on a phone and correct in light and dark mode:
+- **Over time:** a line chart (one or a few series), or small multiples when several groups each have a time path.
+- **Before and after, or two periods:** a slope chart or a dot (dumbbell) chart, not paired bars.
+- **Ranking or comparison across groups:** a dot plot, or bars when the values are counts or shares that start at zero.
+- **An estimate and its uncertainty:** points with interval whiskers, with the pre-stated meaningful effect as a reference line.
+- **A distribution:** a histogram or a strip/box summary.
+- **Composition:** a stacked bar or a 100% bar, only with few parts.
+No two neighbouring charts on a page share a form unless the comparison truly calls for it, and a page with four charts uses at least two forms. Every chart still comes from `outputs/` through `rebuild.py`, has a phone layout and a written caption. Applies to every new or revised page, including the v1.1 of #9, #8, #160 and #6.
+
 Layer labels: the disclosures read "Layer 2" and "Layer 3" with their titles, never "optional" (founder, December 12, 2026); the release check fails a label that says "optional".
 
 ## Charts on phones
