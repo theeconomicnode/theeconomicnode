@@ -161,7 +161,7 @@ def data_api(root, site, reg, dist):
     import csv, shutil
     b = site['base_url']
     top = {'name': site['name'] + ' data API', 'description': 'Static, versioned JSON and CSV endpoints for the aggregate '
-           'data behind each published study. CC0 1.0. No key, no rate limit: plain files.',
+           'data behind each published study. CC0 1.0. No API key or sign-up: plain files.',
            'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'catalogue': b + '/research/catalogue.json',
            'changes': {'atom': b + '/data/feed.xml', 'json': b + '/data/feed.json'},
            'studies': []}
@@ -306,6 +306,9 @@ def embeds(root, site, entry, dest):
         band = 96
         mime = {'.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}[os.path.splitext(src)[1].lower()]
         data = base64.b64encode(open(src, 'rb').read()).decode()
+        # The link line drops its suffix rather than run past the image (a long study address was cut off at the right).
+        link = url.replace('https://', '') + ' · data, methods and limitations'
+        if len(link) * 10.5 > w - 48: link = url.replace('https://', '')
         credit = f'Source: The Economic Node, "{entry["title"]}" ({sj.get("period") or entry.get("date")}). CC BY 4.0'
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h + band}" '
                f'viewBox="0 0 {w} {h + band}" role="img" aria-label="{e(c.get("alt", ""))}"><title>{e(c.get("caption", ""))}</title>'
@@ -313,8 +316,8 @@ def embeds(root, site, entry, dest):
                f'<image width="{w}" height="{h}" href="data:{mime};base64,{data}"/>'
                f'<rect y="{h}" width="{w}" height="{band}" fill="#f6f5f2"/><rect y="{h}" width="{w}" height="3" fill="#f7931a"/>'
                f'<text x="24" y="{h + 40}" font-family="Inter,Arial,sans-serif" font-size="22" fill="#191919"{_fit(credit, 11.5, w)}>{e(credit)}</text>'
-               f'<text x="24" y="{h + 74}" font-family="Inter,Arial,sans-serif" font-size="20" fill="#1f5fae">'
-               f'{e(url.replace("https://", ""))} · data, methods and limitations</text></svg>\n')
+               f'<text x="24" y="{h + 74}" font-family="Inter,Arial,sans-serif" font-size="20" fill="#1f5fae"{_fit(link, 10.5, w)}>'
+               f'{e(link)}</text></svg>\n')
         open(os.path.join(dest, 'embed', f'{stem}.svg'), 'w', encoding='utf-8').write(svg)
         img = f'{url}embed/{stem}.svg'
         png = f'{url}outputs/{c["file"]}' if mime == 'image/png' else ''
