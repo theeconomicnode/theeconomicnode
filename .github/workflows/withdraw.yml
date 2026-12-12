@@ -1,0 +1,59 @@
+name: "Withdraw a study's external copies"
+# Founder decision, December 12, 2026: a study taken down before release comes off every mirror we control.
+# Adding distribution/withdrawn/<slug>.json (merged through a pull request) deletes its narration release and tag,
+# its Hugging Face dataset and its Kaggle dataset and notebook. Each step reports success or failure in the log and
+# the job summary; a failure never stops the others.
+on:
+  push:
+    branches: [main]
+    paths: ['distribution/withdrawn/*.json']
+permissions:
+  contents: write        # delete the narration release and its tag
+jobs:
+  withdraw:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet huggingface_hub kaggle six
+      - name: Withdraw
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_NAMESPACE: ${{ vars.HF_NAMESPACE }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'distribution/withdrawn/*.json'); do
+            echo "== $f" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 - "$f" <<'PY' 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, subprocess, sys
+          w = json.load(open(sys.argv[1]))
+          def step(name, fn):
+              try:
+                  fn(); print(f'- {name}: deleted')
+              except Exception as e:
+                  print(f'- {name}: FAILED ({type(e).__name__}: {str(e)[:300]})')
+          def sh(*cmd):
+              r = subprocess.run(cmd, capture_output=True, text=True)
+              if r.returncode: raise RuntimeError((r.stderr or r.stdout).strip())
+          tag = w.get('github_release_tag')
+          if tag:
+              step(f'GitHub release {tag}', lambda: sh('gh', 'release', 'delete', tag, '--yes', '--cleanup-tag'))
+          if w.get('huggingface_dataset'):
+              from huggingface_hub import HfApi
+              repo = f"{os.environ['HF_NAMESPACE']}/{w['huggingface_dataset']}"
+              step(f'Hugging Face dataset {repo}', lambda: HfApi(token=os.environ['HF_TOKEN']).delete_repo(repo, repo_type='dataset'))
+          u = os.environ.get('KAGGLE_USERNAME')
+          if w.get('kaggle_kernel'):
+              step(f"Kaggle notebook {u}/{w['kaggle_kernel']}", lambda: sh('kaggle', 'kernels', 'delete', f"{u}/{w['kaggle_kernel']}", '-y'))
+          if w.get('kaggle_dataset'):
+              step(f"Kaggle dataset {u}/{w['kaggle_dataset']}", lambda: sh('kaggle', 'datasets', 'delete', f"{u}/{w['kaggle_dataset']}", '-y'))
+          PY
+          done
