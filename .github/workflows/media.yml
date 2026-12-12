@@ -3,25 +3,35 @@ name: Narration (podcast episode and long video)
 # free, open-weight Kokoro voice, then commit the transcript, subtitles, chapters and episode.json to the pull request
 # and put the audio and the long video in a DRAFT release. Nothing is public until the founder merges: the site
 # deploy then publishes the release after checking every file (pages.yml, `make_media.py publish`).
-# Pages that already have current media are skipped, so this costs nothing on unrelated pull requests.
+# A pull request narrates only the pages it changes; another page's stale narration never holds it up, and a failed
+# render never fails the pull request (the narration step is non-blocking). On main, the catch-up job narrates every
+# missing or stale page and opens a pull request with the text files (daily, and after each merge that touches pages).
 on:
   pull_request:
     paths: ['studies.json', 'studies/**', 'content/methods-notes/**', 'tools/media/**', 'media/**', '.github/workflows/media.yml']
+  push:
+    branches: [main]
+    paths: ['studies.json', 'studies/**', 'content/methods-notes/**', 'tools/media/**']
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
-  group: media-${{ github.head_ref }}
-  cancel-in-progress: true
+  group: media-${{ github.head_ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   narrate:
     # Same-repository branches only (a fork's branch can't be written to, and gets no write token).
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -34,7 +44,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 tools/media/make_media.py pending | tee pending.txt
+          git fetch --quiet origin "${{ github.base_ref }}"
+          python3 tools/media/make_media.py pending --changed-since "origin/${{ github.base_ref }}" | tee pending.txt
           if [ -s pending.txt ]; then echo "make=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/cache@v4
         if: steps.todo.outputs.make == 'true'
@@ -46,13 +57,18 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install --quiet -r tools/media/requirements.txt
-      - name: Narrate, render the long video, upload both to a draft release
+      - id: narrate
+        name: Narrate, render the long video, upload both to a draft release (non-blocking; main catches up)
         if: steps.todo.outputs.make == 'true'
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/media/make_media.py make --missing
+        run: python3 tools/media/make_media.py make --missing --changed-since "origin/${{ github.base_ref }}"
+      - name: Narration failed
+        if: steps.narrate.outcome == 'failure'
+        run: echo "::warning::Narration failed on this pull request. It does not block the merge; the main-branch catch-up job (media.yml, daily and after merges) remakes it and opens a pull request."
       - name: Commit the transcript, subtitles, chapters and episode.json to this pull request
-        if: steps.todo.outputs.make == 'true'
+        if: steps.narrate.outcome == 'success'
         run: |
           python3 tools/media/make_media.py check
           git config user.name "github-actions[bot]"
@@ -66,3 +82,63 @@ jobs:
             sleep $((i * 5)); git pull --rebase --quiet origin "${{ github.head_ref }}"
           done
           exit 1
+
+  catch-up:
+    # Main branch: narrate every page whose media are missing or stale (a pull request may have skipped or failed it),
+    # upload to draft releases, and open a pull request with the text files. An agent merges it; the site deploy then
+    # publishes the releases (pages.yml, make_media.py publish). Pull requests opened by the workflow token start no
+    # other workflows, so this can't loop.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: todo
+        name: Which pages need a narration?
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/media/make_media.py pending | tee pending.txt
+          open=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("narration/"))]|length')
+          if [ "$open" != "0" ]; then echo "A narration pull request is already open; merge it first."; exit 0; fi
+          if [ -s pending.txt ]; then echo "make=true" >> "$GITHUB_OUTPUT"; fi
+        shell: bash
+      - uses: actions/cache@v4
+        if: steps.todo.outputs.make == 'true'
+        with:
+          path: ~/.cache/theeconomicnode/kokoro
+          key: kokoro-v1.0-${{ hashFiles('tools/media/tts.py') }}
+      - name: Install ffmpeg and the voice
+        if: steps.todo.outputs.make == 'true'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet -r tools/media/requirements.txt
+      - name: Narrate and upload to draft releases
+        if: steps.todo.outputs.make == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/media/make_media.py make --missing
+      - name: Open the narration pull request
+        if: steps.todo.outputs.make == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/media/make_media.py check
+          git add media/
+          if git diff --cached --quiet; then echo "No narration change."; exit 0; fi
+          branch="narration/catch-up-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet -b "$branch"
+          git commit --quiet -m "Narration: remake missing or stale episodes ($(tr -s ' ' < pending.txt | cut -d' ' -f2 | paste -sd, -))"
+          git push --quiet origin "$branch"
+          body="The main-branch narration catch-up (media.yml, run ${{ github.run_id }}) remade: $(paste -sd';' pending.txt). Audio and long video are in draft releases; merging publishes them on the next deploy. Text files only (transcript, captions, chapters, episode.json). An agent merges this once \`python3 tools/media/make_media.py check\` passes on the branch. Narrated posts in distribution/queue that name an older release must be updated to the new one."
+          if ! gh api "repos/${{ github.repository }}/pulls" -f title="Narration: remake missing or stale episodes" \
+                -f head="$branch" -f base=main -f body="$body" --jq .html_url; then
+            gh api "repos/${{ github.repository }}/issues" -f title="Merge narration from branch $branch" \
+              -f body="The workflow could not open a pull request. Open one from \`$branch\` and merge it. $body" \
+              -f "labels[]=escalation" --jq .html_url
+          fi
