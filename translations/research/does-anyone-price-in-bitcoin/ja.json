@@ -210,7 +210,7 @@
   {
    "kind": "text",
    "en": "<b>What would tell them apart:</b> for detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.",
-   "tr": "<b>両者を見分ける方法：</b>検出については、価格の動きが小さく、見逃されるドルで切りのいい金額が少ない（ゼロではなく、少ない）平穏日に比較を繰り返します。このチェックは、データを見る前に定めました。sats の刻みについては、金額に応じて尺度が変わるビットコインの検定が必要です。このデータではその検定はできませんが、次のスキャンではできるようになります。"
+   "tr": "<b>両者を見分ける方法：</b>検出については、価格の動きが小さく、見逃されるドルで切りのいい金額が少ない（ゼロではなく、少ない）平穏日に比較を繰り返します。このチェックは、データを見る前に定めました。sats の刻みについては、金額に応じて尺度が変わるビットコインの検定が必要です。このデータではその検定はできませんが、次のスキャンではその検定を行います。"
   },
   {
    "kind": "text",
@@ -225,7 +225,7 @@
   {
    "kind": "text",
    "en": "Share of small outputs (under $100) in simple transactions that are round in each currency, 2025, by how far the price moved between the day's high and low",
-   "tr": "シンプルなトランザクションの小口出力（100 ドル未満）のうち、各通貨で切りのいい額の割合、2025年、その日の高値と安値の間で価格がどれだけ動いたか別"
+   "tr": "シンプルなトランザクションの小口出力（100 ドル未満）のうち、各通貨で切りのいい額の割合、2025年、日中の高値と安値の差（値幅）別"
   },
   {
    "kind": "text",
@@ -375,7 +375,7 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> bars to the right mean more small outputs were round in dollars; bars to the left, more were exact multiples of 10,000 sats. The second bar in each year counts calm days only. On calm days dollars were ahead earlier, in 2020–22, but 2023–24 were too close to call, so the rule we set in advance dates the lasting lead to 2025. Before 2018 bitcoin led by much more: see the first chart.",
-   "tr": "<b>読み方：</b>棒が右に伸びていれば、ドルで切りのいい小口出力のほうが多く、左なら 10,000 sats のちょうど整数倍のほうが多いことを示します。各年の二本目の棒は平穏な日だけを数えたものです。平穏な日では 2020–22年にすでにドルが上回っていましたが、2023–24年は差が小さすぎて判定できなかったため、事前に定めたルールでは持続的なリードは 2025年からとなります。2018年より前はビットコインがはるかに大きく上回っていました。最初のグラフを参照してください。"
+   "tr": "<b>読み方：</b>棒が右に伸びていれば、ドルで切りのいい小口出力のほうが多く、左なら 10,000 sats のちょうど整数倍のほうが多いことを示します。各年の二本目の棒は、平穏な日の出力だけを対象に集計した割合の差を示します。平穏な日では 2020–22年にすでにドルが上回っていましたが、2023–24年は差が小さすぎて判定できなかったため、事前に定めたルールでは持続的なリードは 2025年からとなります。2018年より前はビットコインがはるかに大きく上回っていました。最初のグラフを参照してください。"
   },
   {
    "kind": "text",
@@ -415,7 +415,7 @@
   {
    "kind": "text",
    "en": "<b>Still unknown:</b> how much the fixed sat step drives the pattern, whether round-dollar amounts are prices or purchases, and what happens off the chain.",
-   "tr": "<b>まだ分からないこと：</b>固定された sats の刻みがパターンをどれだけ左右しているか、ドルで切りのいい金額が何かの価格を表すのか、それともビットコインを購入する際に指定したドル額を表すのか、そしてチェーンの外で何が起きているか。"
+   "tr": "<b>まだ分からないこと：</b>固定された sats の刻みがパターンをどれだけ左右しているか、ドルで切りのいい金額が何かの価格を表すのか、それともビットコインの購入額を表すのか、そしてチェーンの外で何が起きているか。"
   },
   {
    "kind": "text",
@@ -430,7 +430,7 @@
   {
    "kind": "text",
    "en": "Do recurring payments stay fixed in dollars or in sats?",
-   "tr": "定期的な支払いの金額は、ドル建てと sats 建てのどちらで一定に保たれているか？"
+   "tr": "定期的な支払いの金額は、ドルまたは sats で表したときに一定のままか？"
   },
   {
    "kind": "text",
@@ -770,7 +770,7 @@
   {
    "kind": "text",
    "en": "<b>Relative against absolute.</b> The dollar test is relative: within 1% of a round figure, equally strict at any size. The bitcoin test is absolute: a multiple of 10,000 sats. Outputs below 10,000 sats (about $10 at a $100,000 price) can't pass it at all, and as the price rose, more small outputs fell below that grid. Above the grid, whether an amount is an exact multiple depends on how amounts are distributed, not on size alone. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats. Part of the size pattern and part of the decline can come from this rather than from behaviour. How much, this data can't say: the share of small outputs too small for the 10,000-sat grid isn't in the frozen tables. A test that scales with the amount, applied to both currencies, is planned for the next scan.",
-   "tr": "<b>相対と絶対。</b>ドルの検定は相対的です。切りのいい額の 1% 以内であり、どの規模でも同じ厳しさです。ビットコインの検定は絶対的で、10,000 sats の整数倍です。10,000 sats 未満の出力（価格が 100,000 ドルのとき約 10 ドル）はまったく合格できず、価格が上がるにつれて、この最小の刻みを下回る小口出力が増えました。刻みを超える金額が整数倍になるかどうかは、金額の大きさだけでは決まらず、金額の分布に左右されます。1,000 sats の指標では、金額が刻みに届かないために基準を満たせない出力はありません。集計対象はすべて 1,000 sats 以上だからです。規模別のパターンの一部と減少の一部は、行動ではなくこの点から来ているかもしれません。どれだけかは、このデータでは分かりません。10,000 sats の最小の刻みに届かない小口出力の割合は、凍結した表に含まれていないからです。次のスキャンでは、金額に応じて尺度が変わる検定を両方の通貨に適用する予定です。"
+   "tr": "<b>相対と絶対。</b>ドルの検定は相対的です。切りのいい額の 1% 以内であり、どの規模でも同じ厳しさです。ビットコインの検定は絶対的で、10,000 sats の整数倍です。10,000 sats（ビットコイン価格が 100,000 ドルのとき約 10 ドル）未満の出力はこの基準をまったく満たせず、価格が上がるにつれて、この最小の刻みを下回る小口出力が増えました。刻みを超える金額が整数倍になるかどうかは、金額の大きさだけでは決まらず、金額の分布に左右されます。1,000 sats の指標では、金額が刻みに届かないために基準を満たせない出力はありません。集計対象はすべて 1,000 sats 以上だからです。規模別のパターンの一部と減少の一部は、行動ではなくこの点から来ているかもしれません。どれだけかは、このデータでは分かりません。10,000 sats の最小の刻みに届かない小口出力の割合は、凍結した表に含まれていないからです。次のスキャンでは、金額に応じて尺度が変わる検定を両方の通貨に適用する予定です。"
   },
   {
    "kind": "text",
@@ -785,7 +785,7 @@
   {
    "kind": "text",
    "en": "<b>Either way:</b> an output can count in both units when the price sits near a round dollar level. And the dollar figure is net of a chance background while the bitcoin figure is raw. The protocol's uniform-chance adjustment for sats (subtract 0.01% at 10,000 sats, 0.1% at 1,000) doesn't reverse any result, but it narrows the 2026 lead of 1,000-sat amounts over dollars to 0.03 points.",
-   "tr": "<b>比較の際に共通して注意すべき点：</b>価格が切りのいいドル水準の近くにあると、一つの出力が両方の単位で数えられることがあります。また、ドルの数値は偶然の背景を差し引いた正味の値ですが、ビットコインの数値は生の値です。プロトコルが定める 偶然の一致が一様に起きると仮定した sats の補正（10,000 sats では 0.01%、1,000 sats では 0.1% を差し引く）はどの結果も覆しませんが、2026 年に 1,000 sats の整数倍の割合がドルの割合を上回る幅を 0.03 パーセントポイントまで縮めます。"
+   "tr": "<b>比較の際に共通して注意すべき点：</b>価格が切りのいいドル水準の近くにあると、一つの出力が両方の単位で数えられることがあります。また、ドルの数値は偶然の背景を差し引いた正味の値ですが、ビットコインの数値は生の値です。プロトコルが定める 偶然の一致が一様に起きると仮定した sats の補正（10,000 sats の整数倍の割合から 0.01 パーセントポイント、1,000 sats の整数倍の割合から 0.1 パーセントポイントを差し引く）はどの結果も覆しませんが、2026 年に 1,000 sats の整数倍の割合がドルの割合を上回る幅を 0.03 パーセントポイントまで縮めます。"
   },
   {
    "kind": "text",
@@ -805,12 +805,12 @@
   {
    "kind": "text",
    "en": "<b>What the numbers generalize to.</b> Millions of outputs make the counts precise, but outputs aren't independent observations of people or payments. Repeated automated activity can dominate an output-weighted series, and neighbouring days are related. The calm-day intervals resample days. They don't cover price-source, timing or specification error. Results apply to eligible on-chain outputs, and only to dollars against bitcoin. Other currencies weren't tested.",
-   "tr": "<b>数値が一般化できる範囲。</b>数百万の出力によって件数は精密になりますが、出力は人や支払いの独立した観測ではありません。繰り返される自動化された活動が出力で重み付けした系列を支配することがあり、隣り合う日は互いに関連しています。平穏日についての区間は、日を単位に再標本化して求めています。価格の情報源、タイミング、仕様の誤差はカバーしていません。結果が当てはまるのは対象となるオンチェーンの出力であり、ドル対ビットコインの比較に限られます。ほかの通貨は検定していません。"
+   "tr": "<b>数値が一般化できる範囲。</b>数百万の出力によって件数は精密になりますが、出力は人や支払いの独立した観測ではありません。各出力を金額にかかわらず同じ重みで数えた時系列では、繰り返される自動化された活動が系列を支配することがあり、隣り合う日は互いに関連しています。平穏日についての区間は、日を単位に再標本化して求めています。価格の情報源、タイミング、仕様の誤差はカバーしていません。結果が当てはまるのは対象となるオンチェーンの出力であり、ドル対ビットコインの比較に限られます。ほかの通貨は検定していません。"
   },
   {
    "kind": "text",
    "en": "<b>Raw dollar shares.</b> Small outputs in simple transactions: share within ±1% of a round dollar figure, share in the 3–5% chance bands, and the net share used on this page (near minus half the background).",
-   "tr": "<b>ドルの未補正の割合。</b>シンプルなトランザクションの小口出力：切りのいいドル額の ±1% 以内に入る割合、そこから 3–5% 離れた、偶然の一致を見積もる帯に入る割合、およびこのページで使う正味の割合（近傍帯の割合から、偶然の一致を見積もる帯の割合の半分を引いた値）。"
+   "tr": "<b>ドルの未補正の割合。</b>シンプルなトランザクションの小口出力：切りのいいドル額の ±1% 以内に入る割合、基準となる切りのいいドル額から 3–5% 離れた、偶然の一致を見積もる帯に入る割合、およびこのページで使う正味の割合（近傍帯の割合から、偶然の一致を見積もる帯の割合の半分を引いた値）。"
   },
   {
    "kind": "text",
@@ -845,7 +845,7 @@
   {
    "kind": "text",
    "en": "The confirmation protocol and its amendment were timestamped on Bitcoin in blocks 979,441 (December 9, 2026, 15:59 UTC) and 979,463 (19:38 UTC), before the second scan's outputs were opened. Before T1, the price file was checked to be byte-identical to the first scan's: both scans used the same file, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>, recorded in our decision log on December 9 and in the run log. The timestamps prove when the protocol documents existed. They can't prove when results were first looked at; our run log records that. The tests ran once, unchanged, on December 10 at 11:16 UTC (calm-day check at 14:51 UTC). 2026 figures are partial: to December 9 (to December 8 for calm days).",
-   "tr": "二回目のスキャンで生成されたデータを開く前に、確認プロトコルとその修正に、それぞれビットコインのブロック 979,441（2026年12月9日 15:59 UTC）と 979,463（19:38 UTC）でタイムスタンプを付けました。T1 の前に、価格ファイルが一回目のスキャンのものとバイト単位で同一であることを確認しました。両スキャンで使った同一のファイル（SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>）は、12月9日の意思決定ログと実行ログに記録されています。タイムスタンプが証明するのは、プロトコル文書がいつ存在していたかです。結果が初めて見られたのがいつかは証明できず、それは実行ログに記録しています。検定は12月10日 11:16 UTC に、変更なしで 一回実行しました（平穏日のチェックは 14:51 UTC）。2026 年の数値は通年ではなく、12月9日まで（平穏日は12月8日まで）です。"
+   "tr": "二回目のスキャンで生成されたデータを開く前に、確認プロトコルとその修正に、それぞれビットコインのブロック 979,441（2026年12月9日 15:59 UTC）と 979,463（19:38 UTC）でタイムスタンプを付けました。T1 の前に、価格ファイルが一回目のスキャンのものとバイト単位で同一であることを確認しました。両スキャンで使った同一のファイル（SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>）は、12月9日に意思決定ログに記録され、実行ログにも記録されています。タイムスタンプが証明するのは、プロトコル文書がいつ存在していたかです。結果が初めて見られたのがいつかは証明できず、それは実行ログに記録しています。検定は12月10日 11:16 UTC に、変更なしで 一回実行しました（平穏日のチェックは 14:51 UTC）。2026 年の数値は通年ではなく、12月9日まで（平穏日は12月8日まで）です。"
   },
   {
    "kind": "text",

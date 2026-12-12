@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
-   "tr": "<b>比以前少：</b>金额恰为 1,000 sats 整数倍的输出占比，在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。这一下降在我们事先确定的两项检验和另一项敏感性检验中都成立（表格见第 2 层）。美元占比每年在 1.7% 到 5.1% 之间变动，平均略高于 2015–19 年。"
+   "tr": "<b>比以前少：</b>金额恰为 1,000 sats 整数倍的输出占比，在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。这一下降在我们事先确定的两项检验和另一项敏感性检验中都成立（表格见第 2 层）。按美元计为整额的年度占比在 1.7% 到 5.1% 之间波动，平均略高于 2015–19 年。"
   },
   {
    "kind": "text",
@@ -205,7 +205,7 @@
   {
    "kind": "text",
    "en": "<b>The fixed sat step.</b> The bitcoin test is a fixed step of 10,000 sats. As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can't pass it at all. The test grew mechanically stricter for small outputs.",
-   "tr": "<b>固定的 sats 步长。</b>比特币检验采用固定的 10,000 sats 步长。随着价格上涨，这一步长在小额支付中所占比例越来越大。按 2025 年的价格，低于约 10 美元的输出根本无法通过。因此，仅就检验方法本身而言，小额输出更难通过了。"
+   "tr": "<b>固定的 sats 步长。</b>比特币检验采用固定的 10,000 sats 步长。随着比特币价格上涨，这一步长折算成美元后，相当于一笔小额支付金额中越来越大的比例。按 2025 年的价格，低于约 10 美元的输出根本无法通过。因此，仅就检验方法本身而言，小额输出更难通过了。"
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "<b>What the checks found:</b> the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.",
-   "tr": "<b>检验发现：</b>美元占比与当天的价格波幅密切相关，但交叉年份没有改变。在平静日，美元占比要高得多：2025 年在最平静的日子为 5.5%，在波动最大的日子为 1.2%。比特币整额占比在波动较大的日期也略高（2.8%，平静日为 1.9%），因此平静日和波动日不仅识别程度不同，活动本身也不同。按我们事先确定的规则，在平静日美元自 2025 年起仍然领先。固定步长的影响尚未检验。"
+   "tr": "<b>检验发现：</b>美元占比与当天的价格波幅密切相关，但交叉年份没有改变。在平静日，美元占比要高得多：2025 年在最平静的日子为 5.5%，在波动最大的日子为 1.2%。比特币整额占比也随波动幅度略有上升，从波动最小一组的 1.9% 升至波动最大一组的 2.8%，因此平静日和波动日不仅识别程度不同，活动本身也不同。按我们事先确定的规则，在平静日美元自 2025 年起仍然领先。固定步长的影响尚未检验。"
   },
   {
    "kind": "text",
@@ -780,7 +780,7 @@
   {
    "kind": "text",
    "en": "<b>For the dollar side:</b> the fixed sat step above. Fee pressure and Lightning may have moved sat-counting users off the chain. Fiat-entry wallets and \"buy $X\" withdrawals create round-dollar outputs without any price. Sat-denominated wallets often use amounts like 5,000 or 21,000 sats, which count only at the 1,000-sat level.",
-   "tr": "<b>有利于美元一侧：</b>上述固定的 sats 步长。手续费压力和闪电网络可能促使用 sats 算账的用户转向链外。以法币输入金额的钱包和“买入价值 X 美元的比特币”式的提现会产生并不对应任何定价的美元整额输出。以 sats 为金额单位的钱包常用 5,000 或 21,000 sats 之类的金额，它们只在 1,000 sats 水平上计入。"
+   "tr": "<b>有利于美元一侧：</b>上述固定的 sats 步长。手续费压力和闪电网络可能促使用 sats 算账的用户转向链外。以法币输入金额的钱包和“买入价值 X 美元的比特币”式的提现，都能在没有对应价格的情况下产生按美元计为整额的输出。以 sats 为金额单位的钱包常用 5,000 或 21,000 sats 之类的金额，它们只在 1,000 sats 水平上计入。"
   },
   {
    "kind": "text",
@@ -1330,7 +1330,7 @@
   {
    "kind": "text",
    "en": "A technical-artefact review went through the outputs line by line, and a separate AI red team then reviewed the draft page against the protocol, the code and the outputs. Neither changed a test result. Both added limitations to this page: inscriptions in 2023, the token sensitivity, the fixed sat step, double counting near round dollar prices, and the both-directions list of biases. The 2024 dollar share (1.7%) is the lowest of recent years. On calm days it is 2.2%, still low, so volatility explains at most part of it. Possible causes, none testable in this data: the token-output wave, fee spikes after the April 2024 halving, and wallets that deduct fees from the amount sent. Fixed-denomination CoinJoin outputs probably sit mostly in batch and other shapes, though some could fall in simple transactions.",
-   "tr": "一次技术材料审查逐行检查了程序生成的结果，随后由另一个 AI 红队对照方案、代码和程序生成的结果审查了页面草稿。两者都没有改变任何检验结果。两者都促使我们在本页补充局限说明：2023 年的铭文、针对代币输出的敏感性分析、固定的 sats 步长、价格接近美元整额时同一输出可能同时计入两项指标，以及分别有利于两侧指标的偏差。2024 年的美元占比（1.7%）是近年来最低的。在平静日为 2.2%，仍然偏低，因此波动最多只能解释其中一部分。可能的原因（均无法用这些数据检验）：代币输出浪潮、2024年4月减半后的手续费飙升，以及从发送金额中扣除手续费的钱包。固定面额的 CoinJoin 输出很可能主要出现在批量形态和其他形态的交易中，不过也可能有一部分出现在简单交易中。"
+   "tr": "一次技术材料审查逐行检查了程序生成的结果；随后另行开展了 AI 红队审查，对照方案、代码和程序生成的结果核查页面草稿。两者都没有改变任何检验结果。两者都促使我们在本页补充局限说明：2023 年的铭文、针对代币输出的敏感性分析、固定的 sats 步长、价格接近美元整额时同一输出可能同时计入两项指标，以及分别有利于两侧指标的偏差。2024 年按美元计为整额的净占比为 1.7%，是近年来最低的。仅按平静日计算，这一占比为 2.2%，仍然偏低，因此波动最多只能解释其中一部分。可能的原因（均无法用这些数据检验）：代币输出浪潮、2024年4月减半后的手续费飙升，以及从发送金额中扣除手续费的钱包。固定面额的 CoinJoin 输出很可能主要出现在批量形态和其他形态的交易中，不过也可能有一部分出现在简单交易中。"
   },
   {
    "kind": "text",
@@ -1345,7 +1345,7 @@
   {
    "kind": "text",
    "en": "<b>Closest prior work.</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>, \"Growth in the level of precision of Bitcoin spending\" (January 27, 2020). It counted the decimal precision of about 1.28 billion non-zero outputs up to block 613,999. The share written to the full satoshi rose from about 40% in 2012 to over 70% in recent years (60.1% across all years), and whole-bitcoin amounts fell from about 10% of outputs in 2012 to about 0.6% from 2019. It traced early anomalies to coinbase rewards, dice gambling and the July 2015 flood attack, and concluded that unit-of-account status was \"still somewhat of a fantasy\". It suggested that payments set in fiat currency drove the extra precision, but it did not measure fiat rounding. Our fall in round-bitcoin amounts agrees with it.",
-   "tr": "<b>最接近的已有研究。</b><a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>，“Growth in the level of precision of Bitcoin spending”（2020年1月27日）。它统计了截至区块 613,999 约 1.28 十亿个非零输出的小数精度。金额写到 satoshi 这一精度的占比从 2012 年的约 40% 升至近年的 70% 以上（所有年份合计为 60.1%），金额为整数个 BTC 的输出占比从 2012 年的约 10% 降至 2019 年以来的约 0.6%。它将早期异常归因于 coinbase 奖励、骰子赌博和2015年7月的洪泛攻击，并得出结论：记账单位地位“still somewhat of a fantasy”（“在某种程度上仍是幻想”）。它提出，以法币确定金额的支付可能推动了额外的精度，但没有测量按法币计为整额的情况。我们观察到按比特币计为整额的金额变少，与该研究一致。"
+   "tr": "<b>最接近的已有研究。</b><a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>，“Growth in the level of precision of Bitcoin spending”（2020年1月27日）。它统计了截至区块 613,999 约 1.28 十亿个非零输出的小数精度。金额精确表示时须用到 satoshi 位的输出占比，从 2012 年的约 40% 升至该研究所考察的最近几年的 70% 以上（所有年份合计为 60.1%），金额为整数个 BTC 的输出占比从 2012 年的约 10% 降至 2019 年以来的约 0.6%。它将早期异常归因于 coinbase 奖励、骰子赌博和2015年7月的洪泛攻击，并得出结论：记账单位地位“still somewhat of a fantasy”（“在某种程度上仍是幻想”）。它提出，以法币确定金额的支付可能推动了额外的精度，但没有测量按法币计为整额的情况。我们观察到按比特币计为整额的金额变少，与该研究一致。"
   },
   {
    "kind": "text",
@@ -1510,7 +1510,7 @@
   {
    "kind": "text",
    "en": "<b>Code (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">both frozen test scripts</a> and the rebuild script, which reruns the frozen tests on the daily table and redraws every table and chart in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Our checks rerun it on every change and compare the result byte for byte. Every number on this page is tied to a frozen test, an amendment check or a labelled exploratory calculation.",
-   "tr": "<b>代码（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">两个冻结的检验脚本</a>和重建脚本；重建脚本在每日汇总表上重跑冻结检验，并重新生成 <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> 中的每张表格和图表。我们的检查在每次改动时重跑它，并逐字节比较结果。本页的每个数字都对应一项冻结检验、一项修订检验，或一项已标明为探索性的计算。"
+   "tr": "<b>代码（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">两个冻结的检验脚本</a>和重建脚本；重建脚本在每日汇总表上重跑冻结检验，并重新生成 <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> 中的每张表格和图表。我们的检查在每次改动时重跑它，并逐字节比较结果。本页的每个数字都对应一项冻结检验、一项修订中规定的检验，或一项已标明为探索性的计算。"
   },
   {
    "kind": "text",
