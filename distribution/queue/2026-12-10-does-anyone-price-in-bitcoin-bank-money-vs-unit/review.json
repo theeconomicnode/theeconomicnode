@@ -1,74 +1,66 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit",
- "post_sha256": "f51099bd6824c5b5d24dca62f34f49b5acb9c196baa8a3b0445e8cebe2002641",
+ "post_sha256": "0b339045cbc3fa8fe7ff238d41480bd4c4bf16e3d1ca2ae536f3e09c72c496c7",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0219,
+ "reviewed_with": 3,
+ "cost_usd": 0.0331,
  "usage": {
-  "prompt_tokens": 23060,
-  "completion_tokens": 8525,
-  "total_tokens": 31585,
+  "prompt_tokens": 20130,
+  "completion_tokens": 5902,
+  "total_tokens": 26032,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2037,
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3859,
+   "reasoning_tokens": 3506,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the scope correction. The study supports the narrow reading of the rounding measure, not an answer about whether Bitcoin has reached a monetary stage.",
+ "verdict": "No publication blocker. The study supports the narrow answer about small on-chain outputs. Put a measured result in the body and keep the limits explicit when connecting rounding to use as a unit of account.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1 and image alt; claim table, first claim",
-   "problem": "“How small amounts are written on the chain” makes the interpretation sound like it applies to small on-chain amounts generally. The chart description narrows it to “outputs under $100 in simple transactions” but still presents the percentages without the 1,000-sat floor.",
-   "fix": "Tie the interpretation and chart figures to eligible “outputs of 1,000 sats or more” worth “under $100” in “simple transactions.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“We see little sign of it” is supported as an answer about this one measure, and “not prices” keeps it from becoming a pricing claim. The copy is less explicit than the page that the measure also cannot tell which currency people count in, and that part of the decline could come from the fixed sat step rather than behaviour.",
+   "fix": "Use the narrower interpretation “this one measure shows no sign of round-bitcoin amounts spreading among small on-chain outputs” and retain “These numbers describe how amounts are written, not what anything is priced in.” If retaining the broader unit-of-account interpretation, add “Part of the size pattern and part of the decline can come from this rather than from behaviour” after identifying the fixed sat step."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“One window on the question, not the answer” signals a limit, but doesn't say that rounding cannot identify the unit anyone thinks or prices in. X's Lightning caveat explains what's missing from the ledger, not what can't be inferred from the outputs that are visible.",
-   "fix": "Keep “On this one measure” and add “Rounding shows how amounts were written, not what people intended.”"
+   "rule": 2,
+   "where": "X part 1 and claim table",
+   "problem": "“Lightning payments aren’t visible on the chain” is less precise than the claim table and the page. Individual payments are not visible one by one, but the transactions that fund or settle them are.",
+   "fix": "Use “Payments over Lightning … aren’t visible one by one on the chain; only the transactions that fund or settle them are.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 2,
+   "severity": "minor",
+   "rule": 0,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Little sign of bitcoin as a unit of account” is supported as a narrow interpretation, but the post gives no finding in the text to show what “little” means. It also leaves out that bitcoin rounding still leads at the finer step, even after the long-run decline.",
-   "fix": "Use the source's figures: “In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars. Counting 1,000-sat amounts too, bitcoin rounding reaches 5.6%,” with the study population and “net of chance” on the dollar share."
+   "problem": "The body moves from “Is bitcoin used as a unit of account?” to “we see little sign of it” without giving the measured result. “Unit of account”, “outputs” and “sats” are also left unexplained. The evidence currently sits in the chart description.",
+   "fix": "Use the study’s plain question “Does anyone price in bitcoin?” and put a finding before the interpretation: “the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.” Keep the small-output and simple-transaction scope and identify 2026 as partial."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X image alt",
-   "problem": "“2014 to 2026” doesn't say that the final annual point stops on December 9. The supplied chart description also omits the source credit.",
-   "fix": "Retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).”"
-  },
-  {
-   "id": "F5",
    "severity": "minor",
-   "rule": 9,
-   "where": "X image alt",
-   "problem": "The “Line chart, 2014 to 2026” alt text indicates an image is planned for a text-only X version.",
-   "fix": "Put the measured finding in the X text and remove the image and its alt text."
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The supplied “Line chart, 2014 to 2026” alt text indicates a chart for a version that should be text only.",
+   "fix": "Omit the chart and alt text on X and carry a published numerical result in the body."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered line chart carries the published source credit, caption and partial-year label."
+  "The rendered line chart is not supplied, so its visible source credit, units, date range and caption cannot be checked independently of the alt text."
  ],
  "responses": {}
 }
