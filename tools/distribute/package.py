@@ -379,7 +379,7 @@ def main(argv):
     slug = st['slug']
     url = f'{SITE}/research/{slug}/'
     day = dt.date.fromisoformat(a.date or st['date'])
-    if day >= q.RELEASE_RULE_FROM and day.weekday() not in q.RELEASE_WEEKDAYS:
+    if day >= q.RELEASE_RULE_FROM and day.weekday() not in q.RELEASE_WEEKDAYS and day not in q.FOUNDER_RELEASE_DAYS:
         sys.exit(f'{day} is a {day:%A}: publications launch on {q.RELEASE_DAY_NAMES} only (PLAYBOOK section 10). '
                  f'Next release day: python3 tools/distribute/release_slot.py next')
     at = lambda d, hh, mm: dt.datetime.combine(day + dt.timedelta(days=d), dt.time(hh, mm)).strftime('%Y-%m-%dT%H:%M:00Z')
