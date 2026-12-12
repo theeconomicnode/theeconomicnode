@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 digest.py: the weekly email to newsletter subscribers. One email a week that lists the week's new publications
-(studies, research notes, methods notes; at most four a week at the current pace), sent only in a week with at least
+(studies and methods notes; at most four a week at the current pace), sent only in a week with at least
 one. It replaced the per-study email (founder decision, December 10, 2026).
 
   python3 tools/distribute/digest.py --state <dir>             send (the weekly Action runs this, Mondays 13:30 UTC)
@@ -30,7 +30,7 @@ import postqueue as q  # noqa: E402
 
 SITE = q.SITE
 WINDOW_DAYS = 14
-LABEL = {'study': 'Study', 'research-note': 'Research note (preliminary)', 'methods-note': 'Methods note'}
+LABEL = {'study': 'Study', 'methods-note': 'Methods note'}
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
 
@@ -41,7 +41,7 @@ def long_date(iso):
 
 
 def publications(root=None):
-    """Every published study, research note and methods note: dicts with id, kind, title, date, url, file and the text
+    """Every published study and methods note: dicts with id, kind, title, date, url, file and the text
     fields the email uses."""
     root = root or q.ROOT
     out = []
@@ -99,8 +99,6 @@ def compose(items, today):
         if it['kind'] == 'methods-note':
             L += [it['description'], '', 'A methodological explanation, not an empirical finding.', '']
         else:
-            if it['kind'] == 'research-note':
-                L += ['A preliminary research note: narrower and less tested than a study.', '']
             # Founder decision, December 10, 2026: each new study carries the central finding, one chart, why it matters
             # and what it doesn't show, inside the weekly digest (no separate email, no new schedule).
             if it.get('question'):

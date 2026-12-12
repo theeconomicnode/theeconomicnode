@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-zenodo_deposit.py: deposits each published study or research note on Zenodo and writes its DOI back. Standard library only.
+zenodo_deposit.py: deposits each published study on Zenodo and writes its DOI back. Standard library only.
 
   python3 tools/distribute/zenodo_deposit.py deposit --state <dir> [--dry-run]   deposit what has no DOI yet
   python3 tools/distribute/zenodo_deposit.py apply --state <dir>                 write recorded DOIs into the study files
@@ -8,7 +8,7 @@ zenodo_deposit.py: deposits each published study or research note on Zenodo and 
 Why: RUNBOOK "Publish a study", step 8, was a manual deposit, and agents cannot create GitHub releases, so study #1
 went out without a DOI and the scholarly indexes (DataCite, OpenAlex, Google Scholar) had nothing to pick up.
 
-deposit: for every study in studies.json that is published, is a study or research note, has no DOI in study.json,
+deposit: for every study in studies.json that is published, is a study, has no DOI in study.json,
 and has no published deposit recorded in <state>/zenodo/<slug>-v<version>.json:
   1. zips studies/<slug>/ (page, data, code, protocol and its timestamp proof, reviews, licence, citation file);
   2. creates the deposit (a new version of concept_doi when the study already has one), uploads the zip, and sets the
@@ -27,7 +27,7 @@ import argparse, io, json, os, sys, urllib.error, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-KINDS = ('study', 'research-note')
+KINDS = ('study',)
 UA = 'TheEconomicNode-zenodo/1.0 (+https://theeconomicnode.com)'
 
 

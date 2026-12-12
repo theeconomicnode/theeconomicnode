@@ -1,5 +1,5 @@
 name: "Distribution: Zenodo deposits (DOIs)"
-# Deposits each published study or research note on Zenodo and writes its DOI back in a pull request
+# Deposits each published study on Zenodo and writes its DOI back in a pull request
 # (tools/distribute/zenodo_deposit.py; RUNBOOK.md "Publish a study", step 8). Off until ZENODO_ENABLED is "true" and
 # the secret ZENODO_TOKEN is set (distribution/SETUP.md section 17). Deposit records live on distribution-log, so a
 # study is never deposited twice. Runs on each change to the register, daily as a retry, and by hand.

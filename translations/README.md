@@ -1,6 +1,6 @@
 # Translations
 
-Spanish (`es`, `/es/...`), Brazilian Portuguese (`pt-BR`, `/pt/...`), Simplified Chinese (`zh-Hans`, `/zh/...`), Japanese (`ja`, `/ja/...`) and Korean (`ko`, `/ko/...`) versions of published studies, research notes and methods notes. The English page is authoritative; every translated page says so at the top and links back to it.
+Spanish (`es`, `/es/...`), Brazilian Portuguese (`pt-BR`, `/pt/...`), Simplified Chinese (`zh-Hans`, `/zh/...`), Japanese (`ja`, `/ja/...`) and Korean (`ko`, `/ko/...`) versions of published studies and methods notes. The English page is authoritative; every translated page says so at the top and links back to it.
 
 ## The rule
 
@@ -37,7 +37,7 @@ Cost: about $0.01 to $0.05 per language per round for a methods note at batch pr
 
 **Finish the English before translating (founder, Dec 11, 2026, to cut cost).** Any change to a translated page's English restarts all five reviews at round 1 (about $1 to $1.40 for a study) and takes its translations offline until they pass again. So: make every planned English edit before the translation pull request opens; after translations exist, edit a published page's English only for a correction or a change that cannot wait, and group several edits into one change rather than a series. Edits made inside `<!--en-only-->` blocks do not affect translations.
 
-**Merge rule (founder, Dec 10, 2026):** agents may merge their own pull requests for site, tools, translations and fixes once every check passes. New studies and research notes are merged only after the founder says "approve" in chat on the HTML preview. Never merge a pull request that queues distribution posts (`distribution/queue/`); the publisher treats a merge as the founder's approval.
+**Merge rule (founder, Dec 10, 2026):** agents may merge their own pull requests for site, tools, translations and fixes once every check passes. New studies are merged only after the founder says "approve" in chat on the HTML preview. Never merge a pull request that queues distribution posts (`distribution/queue/`); the publisher treats a merge as the founder's approval.
 
 If the English page is corrected later, its translations go offline automatically and the next scheduled run redoes the changed sentences.
 

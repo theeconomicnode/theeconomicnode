@@ -371,7 +371,7 @@ def check():
         if not ep.get('voice', {}).get('ai_generated'): bad.append(f'{ep["id"]}: voice must be marked ai_generated')
         src = srcs.get(ep['id'])
         if not src:
-            bad.append(f'{ep["id"]}: its page is not a published study, research note or methods note'); continue
+            bad.append(f'{ep["id"]}: its page is not a published study or methods note'); continue
         if N.state(src) == 'stale':
             warn.append(f'{ep["id"]}: the page text changed since this narration was made; run make_media.py make --missing')
         tr = open(os.path.join(d, 'transcript.txt'), encoding='utf-8').read()
