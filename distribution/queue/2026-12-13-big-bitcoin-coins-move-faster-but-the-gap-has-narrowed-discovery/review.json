@@ -1,0 +1,50 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-discovery",
+ "post_sha256": "a9ed5db391d9b679384ecb8e727dea35ca0d823f2db48ddf571320cb52e1528f",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0282,
+ "usage": {
+  "prompt_tokens": 22251,
+  "completion_tokens": 6828,
+  "total_tokens": 29079,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3999,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No blocking finding. The figures and caveat match the study, but the post and card never name the measure behind the gap.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt",
+   "problem": "'54× → 6.5×' and 'the top-to-bottom gap' do not say what was measured. Even with the caveat in part 2, a standalone reader cannot tell that this is turnover rather than, for example, age at spending.",
+   "fix": "Label the figure 'Turnover by coin size'. Name the measure in the sentence: 'on a line fitted across all eight sizes, the top-to-bottom turnover gap was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.'"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X parts 1–2; Bluesky and Nostr card alt",
+   "problem": "The freestanding sentence starts with lowercase 'on', and 'What this does not show: This is about coins, not people' makes a direct caveat harder to read.",
+   "fix": "Start with 'On a line fitted across all eight sizes' and give the caveat directly: 'This is about coins, not people, and coin movement includes transfers between one owner's own wallets.'"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered discovery card matches its alt text, including the source credit and caveat."
+ ],
+ "responses": {}
+}
