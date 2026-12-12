@@ -246,6 +246,27 @@ def reschedule_for_launch(posts, launch, keep_ids, now):
         p.scheduled = new_dt
 
 
+def video_slides(st, study_dir, page):
+    """study.json "video": {"slides": [{"chart": "<file in outputs/>", "caption": "<sentences word for word on the page>"}]}.
+    Founder rule, December 12, 2026: a clip carries the finding, the qualification that materially changes how it should
+    be read, and why it matters, in published sentences that stay accurate heard on their own."""
+    by_file = {c.get('file'): c for c in st.get('charts', [])}
+    charts, slides = [], []
+    flat = re.sub(r'\s+', ' ', page)
+    for i, sl in enumerate(st['video'].get('slides') or []):
+        c = by_file.get(sl.get('chart'))
+        if not c or not os.path.isfile(os.path.join(study_dir, 'outputs', c['file'])):
+            sys.exit(f'study.json video slide {i + 1}: chart {sl.get("chart")} is not a published chart of this study')
+        for sent in re.split(r'(?<=[.?!])\s+', sl.get('caption', '').strip()):
+            if sent and sent not in flat:
+                sys.exit(f'study.json video slide {i + 1}: "{sent[:70]}..." is not word for word on the published page')
+        charts.append({**c, 'caption': sl['caption']})
+        slides.append({'image': os.path.join(study_dir, 'outputs', c['file']), 'caption': sl['caption']})
+    if not slides:
+        sys.exit('study.json video: no slides')
+    return charts, slides
+
+
 def claims(st, entry, ed=None, chart=None):
     ed = ed or {}
     extra = []
@@ -516,6 +537,8 @@ def main(argv):
         if not os.path.isfile(os.path.join(a.study_dir, 'outputs', c['file'])):
             sys.exit(f'chart {c["file"]} is listed in study.json but not in outputs/')
     slides = [{'image': os.path.join(a.study_dir, 'outputs', c['file']), 'caption': c['caption']} for c in charts]
+    if st.get('video'):   # chosen clip captions (PLAYBOOK 12b, short-clip rule): page sentences that stay accurate alone
+        charts, slides = video_slides(st, a.study_dir, text)
 
     # 3. Captioned video of the same charts (Bluesky, X, YouTube), the day after the thread.
     if slides and not a.no_video:
