@@ -1,85 +1,109 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-narrated",
- "post_sha256": "c6a54a2ed74cd0f8139339f34eb4047ddb14957cca19d872330d7ed5a330c963",
+ "post_sha256": "d7214b7be6d03507f8412fe5d31d03ad6aca3e60eaf28d3127b05cdd7d01ce82",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0707,
+ "cost_usd": 0.0681,
  "usage": {
   "prompt_tokens": 18438,
-  "completion_tokens": 3383,
-  "total_tokens": 21821,
+  "completion_tokens": 3121,
+  "total_tokens": 21559,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 2037,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2243,
+   "reasoning_tokens": 1914,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No critical issue in the supplied text. The headline matches the study, keeps the 1,000-sat comparison beside the 10,000-sat result, and does not infer pricing from rounding; the narration and chart presentation still need a human check.",
+ "verdict": "No critical research-claim issues. The description preserves both rounding thresholds and makes clear that the study counts outputs, not payments or prices; confirm the narration scope, chart labels and licence against the video before release.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, fixed-step caveat",
-   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison at two sat levels without specifying which one has this limitation. Outputs below 10,000 sats cannot pass the headline test, but every counted output is at least 1,000 sats, so the finer test has no such exclusion.",
-   "fix": "Use the source’s specific wording: “The bitcoin test is a fixed step of 10,000 sats.” Keep the qualification that the fixed-step effect remains untested."
+   "where": "YouTube description, opening finding",
+   "problem": "“2026 so far” matches the published short answer, but it is a moving reference in a video description. The main comparison uses data through December 9, 2026.",
+   "fix": "Use “2025 and 2026 (to December 9)” in place of “2025 and 2026 so far”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 10,
-   "where": "YouTube part 1 and video alt, narration coverage",
-   "problem": "“The study’s text” and “Tables and code are left out” could lead readers to expect all three layers apart from those exclusions. The chapters list article sections but do not identify the methods or research-materials layers. The finished narration is needed to settle what was included.",
-   "fix": "If only layer 1 is narrated, use the page’s label “The article” in the description and alt text. Check the verbatim claim against the published version actually used."
+   "rule": 2,
+   "where": "YouTube description, fixed-step caveat",
+   "problem": "“The bitcoin test is a fixed sat step” leaves it unclear which of the two thresholds just named grew mechanically stricter. The study identifies the exclusion for the 10,000-sat test; the 1,000-sat test has no such exclusion among counted outputs.",
+   "fix": "Change “a fixed sat step” to “a fixed step of 10,000 sats”."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "Video, chart cards",
-   "problem": "The alt says the video shows “the study’s charts”, but the cards were not supplied. The study’s charts have different periods and units; in particular, the size chart covers 2025 only, while the description’s headline covers 2025 and part of 2026.",
-   "fix": "Check each finished card against its published chart and retain its source, units, date range and meaningful caption. For the size chart, retain “Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close” and the published source line."
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, opening finding",
+   "problem": "“Exceeds the share” and “does not exceed the share” give the ordering but no measured shares. The two sat thresholds define the measures; they are not the numerical result.",
+   "fix": "Add the published 2025 evidence: “Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, opening and paragraph order",
-   "problem": "“Exceeds the share” gives the ordering but not the measured shares, and “The study’s text, read by an AI-generated voice” interrupts the finding before the evidence and caveat. “2026 so far” is supported but less precise than the published cut-off.",
-   "fix": "After the opening, give the published 2025 shares for the same outputs: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats and 5.6% round to 1,000 sats. Use “2026 (to Dec 9)”. Keep the caveat and study link together, then give the narration details."
+   "where": "YouTube description, opening finding",
+   "problem": "“Outputs”, “simple transactions” and “sats” appear without a plain-language gloss at first use.",
+   "fix": "Use the study’s definitions where first needed: an output is “a coin that a transaction creates”; simple transactions have “one or two outputs, not a consolidation”; “one sat is a hundred-millionth of a bitcoin”."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, opening terminology",
-   "problem": "“Outputs”, “simple transactions” and “sats” appear before they are explained. “We count outputs, not payments” makes the distinction but does not tell a newcomer what an output is.",
-   "fix": "Use the source’s glosses at first use: an output is “a coin that a transaction creates”; simple transactions have “one or two outputs, not a consolidation”; “one sat is a hundred-millionth of a bitcoin.”"
+   "where": "YouTube description, narration disclosure",
+   "problem": "“The study’s text, read by an AI-generated voice from its published text” repeats itself and puts production details between the finding and the caveat.",
+   "fix": "Delete “from its published text” and move the disclosure below the study link, before the chapters."
   },
   {
    "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description and video alt, narration scope",
+   "problem": "“Every word is the published text” and “Tables and code are left out” can leave readers expecting all three layers apart from those omissions. The listed chapters follow the article and do not identify the methods or research-materials layers.",
+   "fix": "Check the narration against the published page. If it covers layer 1 only, call it “the article” rather than “the study’s text”."
+  },
+  {
+   "id": "F7",
+   "severity": "note",
+   "rule": 5,
+   "where": "Video charts and alt text",
+   "problem": "“The study’s charts” identifies the visuals generally but does not show whether the video retains each chart’s source, units, date range and caption.",
+   "fix": "Check each chart in the video against the published chart and retain its source, units, date range and explanatory caption."
+  },
+  {
+   "id": "F8",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, sign-off",
-   "problem": "“The Economic Node: independent research into Bitcoin as an economic system” uses the tagline but omits the standard promise line required in video descriptions.",
-   "fix": "Add the promise line verbatim: “Understanding Bitcoin’s economy, one finding at a time.”"
+   "where": "YouTube description, sign-off",
+   "problem": "“The Economic Node: independent research into Bitcoin as an economic system” gives the tagline, but the video description omits the standard promise line.",
+   "fix": "Add “Understanding Bitcoin’s economy, one finding at a time.” to the sign-off."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description, licence in sign-off",
+   "problem": "“CC BY 4.0” is unqualified and is not established by the supplied source. The page separately lists the data as CC0 and the code as MIT, and says the price series are not ours to relicense.",
+   "fix": "Remove “CC BY 4.0” pending confirmation of what it covers."
   }
  ],
  "could_not_verify": [
-  "Whether the video uses an AI-generated Kokoro voice and whether the stated open-source status applies to the model used.",
-  "Whether every narrated word outside the introduction and closing matches the published version, which layers are included, whether tables and code are omitted, and whether a human editor approved the narration. The source records approval of the study, not of the video.",
-  "The 18:06 runtime, chapter timestamps, title and section cards, which charts appear, whether those charts retain their published labels and captions, and whether every sentence is subtitled.",
-  "The video’s CC BY 4.0 licence. The source specifies CC0 for the study data and MIT for the code, but does not state a licence for the video."
+  "Whether the video uses Phonon or whether the model used is open source.",
+  "Whether the narration is verbatim apart from the opening and closing, exactly what was omitted, or whether a human editor approved the narration. The page records approval to publish the study.",
+  "The 16:30 runtime, chapter timestamps, title and section cards, charts as shown, and sentence-by-sentence subtitles.",
+  "Whether CC BY 4.0 applies to the video or any of its components."
  ],
  "responses": {}
 }
