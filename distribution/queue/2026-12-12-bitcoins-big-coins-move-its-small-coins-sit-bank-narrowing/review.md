@@ -2,19 +2,21 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.04 (one call shared by 2 posts on the same source).
 
-Hold for a measurement correction. The 9.6 and 2.0 ratios match the study, but the post and alt text do not say that the averages are weighted by value.
+Hold the X version until the text identifies the ratios as value-weighted. The Bluesky and Nostr versions report the adjusted result correctly; the main improvements are to state what the check does not measure and retain the chart attribution.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1 and image alt): “Coins of 1,000-9,999 sats were about 9.6 times older when spent” and “Mean age at spending by coin size with the same mix of transaction kinds” leave out that larger outputs carry more weight within each band. Holding the transaction mix fixed is not the same as weighting by value; the study's other age chart counts each spent coin equally.  
-  Fix: Name the measure as “mean age at spending, weighted by value, with the same mix of transaction kinds” in the post and wherever the chart is described.
-- **F2** (major, rule 2, Bluesky, Nostr and X part 1): “In 2023-2025: about 2.0 times” is correct with the same mix of transaction kinds. The recent result was different within simple one-coin sends, useful context for a post specifically about how the gap changed.  
-  Fix: If space permits, add: “In 2023–2025, within one-coin sends, small coins were no longer older than large ones when spent (0.78 times).”
-- **F3** (major, rule 5, Bluesky and Nostr chart and image alt): “Mean age at spending by coin size with the same mix of transaction kinds” describes the measure, and the alt gives days and both periods, but the supplied chart copy does not identify the construction check as the source.  
-  Fix: Retain the published caption and credit: “Source: The Economic Node, construction check of December 12, 2026.”
-- **F4** (minor, rule 0, Bluesky, Nostr and X part 1): “The size gap has narrowed” sounds as though the difference in coin sizes narrowed. The finding is about age at spending. The standalone copy also leaves “coins” and “sats” unexplained.  
-  Fix: Lead with “The gap in age at spending has narrowed.” Where space permits, use the study's definitions: a coin is an “unspent transaction output” used up whole when spent, and “A sat is a hundred-millionth of a bitcoin.”
-- **F5** (minor, rule 5, Bluesky, Nostr and X image alt): “1,000-10,000 sats” follows the published chart shorthand, but the standalone alt does not carry the note that the upper bound is excluded. “The smallest coins” also reads more clearly when tied to the bands tested.  
-  Fix: Use “1,000–9,999 sats” and “the smallest coins we tested”.
-- **F6** (minor, rule 0, X part 1 image): The entry “x part 1 image alt” indicates an image attachment, but the house format for X is text only.  
-  Fix: Remove the X image and alt text; keep the finding in the post.
+- **F1** (critical, rule 2, X part 1): “Coins of 1,000-9,999 sats were about 9.6 times older when spent” leaves the weighting out of the standalone text. These are ratios of value-weighted mean ages, not of mean ages counting each coin equally. The image alt supplies that distinction, but the X text does not.  
+  Fix: Replace “The size gap has narrowed” with “The gap in value-weighted mean age at spending has narrowed.”
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1): The comparison “about 9.6 times” versus “about 2.0 times” correctly describes age at spending with the same transaction mix. The copy does not say that this check leaves turnover unmeasured and tells us nothing about who holds the coins.  
+  Fix: Add: “This check measures age at spending, not turnover, and it still can't say who holds the coins.”
+- **F3** (major, rule 5, Bluesky, Nostr and X part 1 image alt): “Mean age at spending by coin size” gives the measure, units, periods and takeaway, but the supplied alt does not credit the construction check. The rendered chart is not supplied.  
+  Fix: Retain the chart's source line: “Source: The Economic Node, construction check of December 12, 2026.”
+- **F4** (minor, rule 5, Bluesky, Nostr and X part 1 image alt): The alt uses the published chart shorthand “1,000-10,000 sats”, while the post text gives the exact band, “1,000-9,999 sats”. The chart shorthand is supported, but a reader seeing both may think the comparisons use different bands.  
+  Fix: Use “1,000–9,999 sats” in the alt as well.
+- **F5** (minor, rule 0, Bluesky and Nostr part 1 opening): “Value-weighted age at spending, same mix of transaction kinds” leads with a methods fragment. It does not explain what keeping the mix the same means.  
+  Fix: Lead with “The gap has narrowed a lot recently.” Use “gives every coin size the same share of simple sends, batched payouts, consolidations and other kinds” to explain “same mix” where space permits.
+- **F6** (minor, rule 0, X part 1 image alt): An image alt is supplied for the X version, which is text-only by house rule.  
+  Fix: Keep the comparison in the post text and remove the X image and its alt.
+- **F7** (minor, rule 7, Bluesky and Nostr part 1): The two versions repeat the same “Value-weighted age at spending” copy, chart alt and link verbatim.  
+  Fix: Give one version the chart's own angle: “In 2023–2025 coins from 0.001 BTC upward were spent much older than before, so the gap between the smallest and largest coins fell to about 2 times.” Keep the same-mix and value-weighted qualifications.
