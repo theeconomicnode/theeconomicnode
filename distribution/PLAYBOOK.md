@@ -187,6 +187,21 @@ The objective is not to make every reader consume every layer. It is to make the
 
 The test to keep coming back to: could someone who knows very little about Bitcoin read the main article, understand what was discovered, and tell another person why it matters? Study #1's language level is the benchmark (no rewrite of #1).
 
+### Reading level and the three-reader target (founder decision, December 12, 2026)
+
+Keep the current tone and reading level for every published, approved and future article. Reading level is part of what makes The Economic Node hard to copy: accessible writing on top of research that is not simplified. The articles read like specialist newspaper or magazine journalism supported by a technical research record, not like academic papers, and not like a basic Bitcoin explainer.
+
+**The target.** A person who knows nothing about Bitcoin should be able to understand the question and the main finding. A Bitcoin professional should find the economic interpretation useful. A researcher should be able to inspect and challenge the evidence. This replaces any school-grade target: never aim for, or report, a Flesch-Kincaid or similar grade.
+
+**The benchmark.** Study #8's clarity in explaining a mechanism (the postage analogy gives the reader a mental model before the results arrive: the fee is priced by the envelope's size, not by what is inside, so a $20 and a $20,000 transfer pay the same), combined with Study #1's care about what the blockchain cannot establish (it describes how amounts are written, not what anyone thinks or prices in).
+
+**Three things every article does.**
+1. *Explain specialist terms at the point of use.* A reader should never need another tab to understand an important paragraph. Where a term such as block space, output (or coin), sat, fee rate, inscription, change, confirmation, regressive, power law or a statistical word (placebo, interval) first matters in layer 1, give a short plain gloss in the same sentence or the next one, as #9 does for outputs and sats and #6 does for outputs and change. A term used in a heading, a key-finding label or the opening paragraphs is explained there, not four paragraphs later. Don't stack several new terms in one sentence. Gloss a term once; don't redefine it in every section.
+2. *Make the economic significance explicit.* The reader should finish knowing not just what the chart shows but why the finding matters: what it says about money, prices, costs, incentives or behaviour, within what the evidence supports. Where a mechanism drives the result, give the reader the mechanism (an analogy if it helps) before the numbers.
+3. *Keep the three layers distinct.* Layer 1, the article, for a general audience: the question, the finding, the explanation, why it matters and the essential limitations. Layer 2, evidence and methods, for informed and professional readers: definitions, sample construction, tests, statistical results, alternative explanations and robustness. Layer 3, research materials, for researchers and technical users: protocols, code, datasets, replication materials, citations and review history. Not every reader needs every test; every reader needs to understand the finding, and the full evidence stays one click away.
+
+**What not to do.** Don't simplify an article until it sounds like a basic explainer: the publication stays intellectually substantial and only asks the reader to work less hard. Don't remove every unfamiliar concept: a newcomer may still need to learn what a transaction, an output or a sat is, and accessibility means making that learning manageable. Don't rewrite a page that already meets this standard; fix only specific gaps.
+
 
 ## 7d. Study-to-social content bank (founder standard, December 10, 2026)
 
