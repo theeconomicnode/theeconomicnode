@@ -1,23 +1,30 @@
 """
-tts.py: reads a narration aloud with Kokoro, a free, open-weight text-to-speech model, on the CPU (no paid service).
+tts.py: reads a narration aloud with Phonon, a free, open-weight text-to-speech model, on the CPU (no paid service).
 
-Model: Kokoro-82M v1.0 (weights Apache 2.0, hexgrad), as the ONNX export published with kokoro-onnx (MIT). The files
-are downloaded once from that project's GitHub release, checked against the sha256 sums below, and cached in
-$MEDIA_MODEL_DIR (default ~/.cache/theeconomicnode/kokoro). kokoro-onnx turns text into phonemes with espeak-ng (GPL),
-run as a separate tool; the audio it helps produce is ours to license (CC BY 4.0 like the text).
+Model: Gradium Phonon 31M English (weights, tokenizer and voices Apache 2.0), run with the ptts runtime (MIT or
+Apache 2.0). The model and the one voice used are downloaded from Hugging Face on first use, at the commits pinned
+below, and cached in the Hugging Face cache (~/.cache/huggingface). Text normalisation (numbers, currency) is ptts's own;
+narration.speak handles our pronunciations first. The audio is ours to license (CC BY 4.0 like the text).
 
 One voice for every episode, so listeners hear one consistent, plainly synthetic narrator. Changing VOICE or the model
-changes every future episode, not published ones (their episode.json records what made them).
-"""
-import hashlib, os, sys, urllib.request
+changes every future episode, and makes every published episode stale, so the media workflow remakes them into new
+releases (their episode.json records what made them).
 
-ENGINE = 'kokoro-onnx 0.6.1'
-VOICE, LANG, SPEED = 'am_michael', 'en-us', 1.0   # male narrator (founder choice, December 10, 2026)
+History: Kokoro-82M v1.0 (kokoro-onnx 0.6.1), voice am_michael, December 10 to 12, 2026. Phonon, voice Miles, from
+December 12, 2026 (founder's choice by ear between free voices; tools/media/voice_samples.py makes such comparisons).
+"""
+import os, sys
+
+NAME, NAME_URL = 'Phonon', 'https://huggingface.co/gradium/phonon-31m-en'
+ENGINE = 'ptts 0.8.5'
+VOICE, LANG, SPEED = 'Miles', 'en', 1.0   # male narrator (founder choice by ear, December 12, 2026)
 RATE = 24000
-RELEASE = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
-FILES = {'kokoro-v1.0.onnx': '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5',
-         'voices-v1.0.bin': 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d'}
-MODEL = 'Kokoro-82M v1.0 (kokoro-v1.0.onnx)'
+REVISION = '92741c5b07d085ff840e26fea8ce43110b87852f'          # gradium/phonon-31m-en
+VOICES_REVISION = 'a0637bef1714e5a42545a52932fedd71ed9ed522'   # gradium/phonon-voices
+MODEL_REF = f'hf://gradium/phonon-31m-en@{REVISION}'
+VOICE_CATALOG = f'hf://gradium/phonon-voices@{VOICES_REVISION}'
+MODEL = f'Phonon 31M English (gradium/phonon-31m-en@{REVISION[:12]}, q8)'
+SEED = 0   # same text, same audio
 
 # Silence, in seconds, after each kind of block, and between sentences inside a block.
 PAUSE = {'intro': 0.9, 'title': 1.1, 'heading': 0.8, 'para': 0.65, 'outro': 0.5}
@@ -25,29 +32,13 @@ BEFORE_HEADING = 0.5
 SENTENCE_GAP = 0.32
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as f:
-        for chunk in iter(lambda: f.read(1 << 20), b''):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def model_dir():
-    d = os.environ.get('MEDIA_MODEL_DIR') or os.path.join(os.path.expanduser('~'), '.cache', 'theeconomicnode', 'kokoro')
-    os.makedirs(d, exist_ok=True)
-    for name, want in FILES.items():
-        p = os.path.join(d, name)
-        if os.path.isfile(p) and sha256(p) == want:
-            continue
-        print(f'downloading {name} ...', file=sys.stderr)
-        urllib.request.urlretrieve(RELEASE + name, p + '.part')
-        got = sha256(p + '.part')
-        if got != want:
-            os.remove(p + '.part')
-            sys.exit(f'{name}: sha256 {got} does not match the pinned {want}; refusing to use it')
-        os.replace(p + '.part', p)
-    return d
+def load():
+    """The pinned model with the narrator's voice, and a say(text) -> float32 samples at RATE."""
+    import numpy as np
+    import ptts
+    t = ptts.TTS(MODEL_REF, lang=LANG, quant='q8', voice_catalog=VOICE_CATALOG)
+    assert t.sample_rate == RATE, t.sample_rate
+    return lambda text: np.asarray(t.synth(text, voice=VOICE, seed=SEED), dtype=np.float32).reshape(-1)
 
 
 def synthesize(blocks):
@@ -55,11 +46,9 @@ def synthesize(blocks):
     cues  = [(start_s, end_s, written sentence)] for subtitles;
     marks = [(start_s, kind, written text)], one per block, for chapters and video slides."""
     import numpy as np
-    from kokoro_onnx import Kokoro
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from narration import speak, split_sentences
-    d = model_dir()
-    k = Kokoro(os.path.join(d, 'kokoro-v1.0.onnx'), os.path.join(d, 'voices-v1.0.bin'))
+    say = load()
     out, cues, marks, t = [], [], [], 0.0
 
     def silence(sec):
@@ -76,10 +65,9 @@ def synthesize(blocks):
             spoken = speak(s)
             if b['kind'] in ('title', 'heading') and not spoken.endswith(('.', '?', '!')):
                 spoken += '.'
-            audio, rate = k.create(spoken, voice=VOICE, speed=SPEED, lang=LANG)
-            assert rate == RATE, rate
+            audio = say(spoken)
             start = t
-            out.append(audio.astype(np.float32)); t += len(audio) / RATE
+            out.append(audio); t += len(audio) / RATE
             cues.append((start, t, s))
             if j < len(sents) - 1:
                 silence(SENTENCE_GAP)

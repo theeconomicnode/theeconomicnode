@@ -20,12 +20,27 @@ import tts as T
 DEFAULT_PAGE = 'does-anyone-price-in-bitcoin-v1.0'
 
 
+def current(voices):
+    # The narrator in use now (tts.py), always file 1 of a comparison.
+    say = T.load()
+    yield f'{T.NAME}-{T.VOICE}', (lambda s: (say(s), T.RATE))
+
+
+KOKORO = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
+
+
 def kokoro(voices):
+    # Kokoro-82M v1.0 (Apache 2.0) via kokoro-onnx: the narrator until December 12, 2026. Needs: pip install kokoro-onnx
+    import urllib.request
     from kokoro_onnx import Kokoro
-    d = T.model_dir()
+    d = os.path.join(os.path.expanduser('~'), '.cache', 'theeconomicnode', 'kokoro')
+    os.makedirs(d, exist_ok=True)
+    for f in ('kokoro-v1.0.onnx', 'voices-v1.0.bin'):
+        if not os.path.isfile(os.path.join(d, f)):
+            urllib.request.urlretrieve(KOKORO + f, os.path.join(d, f))
     k = Kokoro(os.path.join(d, 'kokoro-v1.0.onnx'), os.path.join(d, 'voices-v1.0.bin'))
-    for v in voices or [T.VOICE]:
-        yield v, (lambda s, v=v: k.create(s, voice=v, speed=T.SPEED, lang=T.LANG))
+    for v in voices or ['am_michael']:
+        yield v, (lambda s, v=v: k.create(s, voice=v, speed=1.0, lang='en-us'))
 
 
 def phonon(voices):
@@ -65,7 +80,7 @@ def qwen(voices):
         yield v, say
 
 
-ENGINES = {'kokoro': kokoro, 'phonon': phonon, 'pocket': pocket, 'qwen': qwen}
+ENGINES = {'current': current, 'kokoro': kokoro, 'phonon': phonon, 'pocket': pocket, 'qwen': qwen}
 
 
 def render(say, blocks):
