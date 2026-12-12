@@ -369,7 +369,9 @@ def assemble(doc, path, lang, trs, segs, base, langs):
 
 def mark_english(doc, path, base, langs):
     """Adds hreflang links and a small language switch (under the title) to the English page."""
-    doc = MARK.sub('', doc)
+    # remove only a language switch left by an earlier pass; the page's own <!--tr-->/<!--en-only--> blocks (byline,
+    # listen box, use-this-study bar, per-chart embed links, support box) belong to the English page and must stay
+    doc = re.sub(r'<!--tr--><p class="langs">.*?<!--/tr-->\n?', '', doc, flags=re.S)
     doc = doc.replace('</head>', hreflang_block(base, path, langs) + '</head>', 1)
     links = ' · '.join(f'<a href="{tr_path(path, l)}" hreflang="{LANGS[l]["html_lang"]}" lang="{LANGS[l]["html_lang"]}">{LANGS[l]["name"]}</a>' for l in langs)
     switch = f'<!--tr--><p class="langs">Also in {links} <span class="muted">(translations; English is authoritative)</span></p><!--/tr-->\n'
