@@ -131,7 +131,7 @@ NARR = ('Since 2023, large coins are spent older', 'Mean age at spending, days, 
 CONS_DESC = ('Ratio of mean age at spending, 1,000-10,000 sats to 100 BTC or more: 13.9 unadjusted, 4.8 with the same mix of transaction kinds, '
              '4.4 within simple one-coin sends; 9.6 in 2014-2022 and 2.0 in 2023-2025. A gap of 2 was fixed in advance as meaningful.')
 NARR_DESC = ('Mean age at spending by coin size with the same mix of transaction kinds: in 2014-2022 from 55 days for 1,000-10,000 sats to 6 days for '
-             '100 BTC or more; in 2023-2025 from 45 days to 23 days, with 0.1-1 BTC highest at 41 days.')
+             '100 BTC or more; in 2023-2025 from 45 days to 23 days. The smallest coins were still the oldest when spent.')
 
 
 def p009b():
