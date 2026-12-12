@@ -189,6 +189,77 @@
    "alternatives": [
     "fee-burden (value-weighted rate)"
    ]
+  },
+  {
+   "id": "value-turnover-by-band",
+   "name": "Value turnover by output size band",
+   "unit": "times per year",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-11",
+     "definition": "For an output size band in sats, the sats spent from the band over a period divided by the number of years, over the mean of the band's yearly average daily stock in sats (stock = cumulative sats created minus spent in the band, rebuilt from the first block).",
+     "sha256": "a8b2127a6cacdd5657679dd8eacb400166c4d7f394a6352f70a1f6a268bed56d",
+     "formula": "(Σ sats spent from band over the period ÷ years) ÷ mean of yearly average daily stock in sats",
+     "denominator": "Mean yearly average daily stock of the band, in sats",
+     "spec_sha256": "33ff72cb8145ddcbb5f0fef77537d7fd1466b37220c1793648590f396e9e347c"
+    }
+   ],
+   "introduced_by": "bitcoins-big-coins-move-its-small-coins-sit",
+   "coverage": "Every output of 1,000 sats or more from block 0 to 979,414; flows 2014 to 2025; stock rebuilt from genesis.",
+   "limitations": "Turnover of outputs, not of people; one operator moving a working balance many times raises a band's turnover; bands are fixed in sats, so their dollar value drifts with the price.",
+   "sensitivities": [
+    "Count turnover (count-turnover-by-band) gives the same ordering of bands."
+   ],
+   "alternatives": [
+    "count-turnover-by-band"
+   ]
+  },
+  {
+   "id": "count-turnover-by-band",
+   "name": "Count turnover by output size band",
+   "unit": "times per year",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-11",
+     "definition": "As value turnover by output size band, with numbers of outputs instead of sats: outputs used up per year over the mean of the band's yearly average daily number of unspent outputs.",
+     "sha256": "7fa4070ef52e95dd917a0ff8442e6c99c7cb2cc24653391163c1c5f54c0be488",
+     "formula": "(outputs used up per year) ÷ mean yearly average daily number of unspent outputs in the band",
+     "denominator": "Mean yearly average daily number of unspent outputs in the band",
+     "spec_sha256": "23423d64cf6d556d6bc21071f214d889db536969bae4ae170cc6dec8599ee553"
+    }
+   ],
+   "introduced_by": "bitcoins-big-coins-move-its-small-coins-sit",
+   "coverage": "As value-turnover-by-band.",
+   "limitations": "Each output counts once whatever its value; dust and spam waves move it.",
+   "sensitivities": [],
+   "alternatives": [
+    "value-turnover-by-band"
+   ]
+  },
+  {
+   "id": "age-at-spending",
+   "name": "Mean age at spending",
+   "unit": "days",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-11",
+     "definition": "For outputs used up in a period, the mean of (spending block height minus creating block height), each output weighted equally, divided by 144 blocks per day.",
+     "sha256": "87cc5ab473a48f97a129c8046e80bf590e5e8e1f46e7d2f836179dfb6bcd227c",
+     "formula": "mean(spending height − creating height) ÷ 144",
+     "denominator": "Outputs used up in the period (equal weights)",
+     "spec_sha256": "4b2666e1b545e859d096fa66852c05dacb815f5910da0ee8343964c3a60c390d"
+    }
+   ],
+   "introduced_by": "bitcoins-big-coins-move-its-small-coins-sit",
+   "coverage": "As value-turnover-by-band.",
+   "limitations": "A mean only (the scan keeps a daily sum per band, no distribution); 144 blocks a day is an approximation.",
+   "sensitivities": [],
+   "alternatives": [
+    "Median age at spending (needs a per-output scan, not computed)."
+   ]
   }
  ]
 }
