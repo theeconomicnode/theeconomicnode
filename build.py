@@ -1436,7 +1436,7 @@ def shared_line(slug):
         return recs[hits[-1]] if hits else {}
     e = html.escape
     parts = []
-    if (v := find('narrated').get('youtube')):
+    if S.get('podcast', {}).get('youtube_public') and (v := find('narrated').get('youtube')):
         parts.append(f'<a href="{e(v)}">Watch the narrated study on YouTube</a>')
     thread = find('thread')
     links = [f'<a href="{e(thread[k])}">{n}</a>' for k, n in SHARED_NAMES.items() if k != 'youtube' and thread.get(k)]
