@@ -1,0 +1,50 @@
+name: Voice samples (compare free narration voices)
+# Renders the opening of a published page with the current narrator (Kokoro) and candidate free, open-weight voices,
+# and puts the MP3s and a speed report in a DRAFT release (never public) so the founder can compare them by ear.
+# Started by hand (workflow_dispatch) or by the quarterly voice check; it changes nothing in the site or the podcast.
+on:
+  workflow_dispatch:
+    inputs:
+      engines:
+        description: 'Engines, comma-separated (kokoro, phonon, pocket, qwen)'
+        default: 'kokoro,phonon,pocket,qwen'
+      voices:
+        description: 'Voices (blank = each engine''s default set)'
+        default: ''
+      extra_pip:
+        description: 'Extra pip packages for a new candidate engine (blank = none)'
+        default: ''
+  push:
+    branches: ['claude/**']
+    paths: ['tools/media/voice_samples.py', '.github/workflows/voice-samples.yml']
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg and the engines (CPU only)
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet -r tools/media/requirements.txt
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchaudio || true
+          pip install --quiet ptts pocket-tts || true
+          pip install --quiet qwen-tts || true
+          if [ -n "${{ inputs.extra_pip }}" ]; then pip install --quiet ${{ inputs.extra_pip }} || true; fi
+      - name: Render the samples
+        run: |
+          python3 tools/media/voice_samples.py samples --only "${{ inputs.engines || 'kokoro,phonon,pocket,qwen' }}" \
+            ${{ inputs.voices && format('--voices "{0}"', inputs.voices) || '' }}
+          cat samples/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Put them in a draft release (not public)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="voice-samples-${{ github.run_id }}"
+          gh release create "$tag" --draft --title "Voice samples ${{ github.run_id }} (not public)" \
+            --notes-file samples/report.md --target "${{ github.sha }}" samples/*.mp3 samples/report.md
