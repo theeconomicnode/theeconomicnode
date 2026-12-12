@@ -1,18 +1,16 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-bank-definition
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.02 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.03 (one call shared by 3 posts on the same source).
 
-Hold for the denominator correction. All three 2025 percentages and the reversal between rounding levels match the study.
+No publication blocker. All three shares match the published 2025 result, and the post preserves the distinction between rounding and pricing. Add the chart credit and make the comparison easier to read.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1 and image alt; claim table, first claim): “Outputs under $100 in simple transactions, 2025” presents the three percentages as shares of the entire size class in those transactions. The study counted eligible outputs of at least 1,000 sats, which is especially important to the 1,000-sat comparison.  
-  Fix: Specify “eligible” outputs “of 1,000 sats or more” in the population label.
-- **F2** (major, rule 3, Bluesky, Nostr and X part 1): “Which ‘wins’” and “the answer flips” work for the ordering of the measured rounding shares, not for which currency people price things in. The post gives the ordering but doesn't explicitly mark that limit.  
-  Fix: Use “At multiples of 10,000 sats ... dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does.” Add “These numbers describe how amounts are written, not what anything is priced in.”
-- **F3** (major, rule 5, Bluesky, Nostr and X image alt): “Bar chart of outputs under $100 in simple transactions in 2025” gives the year and percentages, but the supplied chart material does not give the source credit.  
-  Fix: Retain “Source: The Economic Node, main run. Calendar year 2025.”
-- **F4** (minor, rule 0, Bluesky, Nostr and X part 1): “Round to 10,000 sats,” “round to 1,000 sats” and “Move the line” are less clear than the alt text. The tests count exact multiples; they don't round the observed amounts.  
-  Fix: Use “exact multiples of 10,000 sats” and “multiples of 1,000 sats.” If defining the unit, use “one sat is a hundred-millionth of a bitcoin.”
-- **F5** (minor, rule 9, X image alt): The “Bar chart of outputs under $100” alt text indicates an image is planned for a text-only X version.  
-  Fix: Keep the three percentages in the X text and remove the image and its alt text.
+- **F1** (major, rule 5, Bluesky, Nostr and X part 1 image alt): “Bar chart of outputs of 1,000 sats or more, under $100, in simple transactions in 2025” supplies the population, period and shares, but the supplied chart description has no source credit.  
+  Fix: For the versions carrying the chart, add “Source: The Economic Node, main run.”
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1): “Which leads depends on what counts as round” is supported, and “net of chance” correctly qualifies the dollar share. The comparison would be more informative if it noted why the two bitcoin cutoffs are not just interchangeable labels: an output below 10,000 sats cannot pass the coarser test.  
+  Fix: Add “Outputs below 10,000 sats … can’t pass it at all.”
+- **F3** (minor, rule 0, Bluesky and Nostr part 1; X part 1 for the terminology): “Outputs of 1,000+ sats under $100 in simple transactions” assumes readers know the unit being counted. Bluesky and Nostr also leave readers to infer the reversal from the three figures.  
+  Fix: Gloss “an output (a coin that a transaction creates)” and “one sat is a hundred-millionth of a bitcoin.” State the result plainly: “At multiples of 10,000 sats … dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does.”
+- **F4** (minor, rule 0, X part 1 image alt): The supplied “Bar chart” alt text indicates a chart for a version that should be text only. The body already contains all three figures.  
+  Fix: Keep the three figures in the X text and omit the chart and alt text.
