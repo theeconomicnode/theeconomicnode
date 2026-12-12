@@ -320,7 +320,7 @@ The X authorisation from step 4 didn't include permission to upload media. Run s
    curl -fsSL https://raw.githubusercontent.com/theeconomicnode/theeconomicnode/main/tools/distribute/youtube_auth.py | python3 -I -
    ```
 6. In the `distribution` environment: secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (from the file, then `shred -u ~/youtube-theeconomicnode.txt`); variables `YOUTUBE_ENABLED` = `true` and `VIDEO_ENABLED` = `true`.
-7. **The audit.** Until Google audits the project, YouTube locks every API upload to private, with no appeal. Submit the audit form once: https://support.google.com/youtube/contact/yt_api_form. Describe exactly what it does: "Uploads one short captioned chart video per published research study to our own channel; no other users; no data collected." Google gives no timeline. Until it passes, the uploads exist but stay private; the Bluesky and X videos are unaffected.
+7. **The audit.** Until Google audits the project, YouTube locks every API upload to private, with no appeal. Submit the audit form once: https://support.google.com/youtube/contact/yt_api_form. Describe exactly what it does: "Uploads one short captioned chart video per published research study to our own channel; no other users; no data collected." Google gives no timeline. Until it passes, the uploads exist but stay private; the Bluesky and X videos are unaffected. When it passes and the uploads are public, an agent sets `podcast.youtube_public` to `true` in `site.json`, which turns on the "Watch the narrated study on YouTube" link on study pages.
 
 ## 13. Podcast: list the show on Apple Podcasts and Spotify (10 minutes, once; approved December 10, 2026)
 

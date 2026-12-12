@@ -43,6 +43,12 @@ Charts: each reusable chart's "Embed this chart" control sits directly under it 
 
 Materials open without an account: build.py hosts every package file on the site at `/research/<slug>/materials/` (grouped data, code, outputs, protocol, reviews, citation) and renders each Markdown file (reviews, protocol, data notes) as a readable page beside it. Study pages link there, never to GitHub tree/blob pages (anonymous GitHub browsing can hit a sign-in wall) and never to the private research repository: release check 17 and `build.py --check` fail either.
 
+## Chart rhythm
+
+Founder rule, December 12, 2026 (after study #1 read as charts first, then a wall of text): layer 1 carries about one chart per 450 words of article text, counted from the top to the "Questions" section. Under 900 words, 2 charts; 900 to 1,400 words, 3; over 1,400 words, 4. No run of more than about 500 words goes without a chart, so the second half of the article gets charts too. Put each chart beside the paragraph it illustrates, not in a block of charts. Every chart shows a result from the study's own published data (its `outputs/`, written by `rebuild.py`), carries a sentence from the page as its caption and earns its place; no decorative charts and no new analysis to fill a slot. If the study's results can't honestly fill the count, use fewer charts and say why in the pull request. The release check warns ("chart rhythm"). Study #1 (about 1,900 words, 4 charts) is the reference.
+
+Layer labels: the disclosures read "Layer 2" and "Layer 3" with their titles, never "optional" (founder, December 12, 2026); the release check fails a label that says "optional".
+
 ## Charts on phones
 
 Founder rule, December 10, 2026: every chart reads on a 390px-wide phone screen, in light and dark mode. Check it before publishing (Playwright at 390x844, both `colorScheme` values).
@@ -92,7 +98,7 @@ One standard for every Zenodo deposit, generated from `study.json` by `tools/zen
 | origin (on each open_questions and connections entry) | `{type, ref, note}`: where the question came from, type from site.json `question_origins` (unexpected_finding, contradiction, reused_dataset, external_replication, measurement_limit, several_studies, reader_question, public_question, literature, founder). Data only, not shown on the page; carried in relations.json `questions` (question lineage; founder, Dec 11) |
 | addresses | optional `[{study, question}]`: an earlier study's open question this one takes up; that study then shows "Further studied in" under the question |
 | findings | `[{id, text, kind, status}]`: each main conclusion with the ledger's stable id (F1, N1, I3…), kind observation / classification / interpretation / inference, status supported / replicated / qualified / contradicted / unresolved. build.py shows them in layer 2 only (anchors `#finding-<id>`), and facts.json carries them. A later study changes a status through its own `related` entry (relation replicates / qualifies / contradicts plus `findings: [ids]`); the original is never rewritten |
-| what_it_adds | one plain sentence in layer 1, word for word, no broader than the prior-work review supports |
+| what_it_adds | one plain sentence, word for word in the methods layer (layer 2) under "What this adds to earlier work", in a section that names and links the closest earlier work; no broader than the prior-work review supports. Follows the originality standard below |
 | changelog | `[{date, version, type: revision / correction / methodology, text, why, affects_conclusion: true/false, affects}]`: the revision log in layer 3 and the site-wide /corrections/ page |
 | related | typed links: `[{study: id or slug, relation: builds_on / tests / contrasts_with / provides_context / part_of_theme / replicates / qualifies / contradicts / synthesises, note: one plain line on how they relate}]`; `[]` states that nothing genuinely relates. Never force a link (release check 18) |
 | references | optional: literature cited, list of {citation, doi or arxiv or url}; becomes Zenodo `references` and `cites` links |
@@ -116,3 +122,16 @@ One standard for every Zenodo deposit, generated from `study.json` by `tools/zen
 | next_questions | optional: one or two genuine open questions the study raises, word for word on the page ("What comes next"). Become the "question that remains" post, and the research catalogue's openQuestions, which article idea generation reads |
 | shorts | optional: [{angle: finding or limits, lines: [sentences word for word on the page]}] to replace the default lines of a narrated Short (tools/media/shorts.py) |
 | charts | list of {file (in outputs/), figure (the id of the `<figure>` the chart is drawn in on the page), caption (a sentence from the page), alt (alt text, 40 to 1,000 characters)}. Every image chart here (and key_chart, which also takes `figure`) is reusable: build.py puts an "Embed this chart" control directly under its figure (copy embed code, copy image URL, download SVG, data and attribution) and a box in the central "Embed this chart" section. The release check fails a reusable chart without `figure` or whose figure is not on the page. `tools/distribute/package.py` turns the first three into chart cards and the video |
+
+## Originality standard (founder decision, December 12, 2026)
+
+Applies to `what_it_adds`, `prior_work` and every page, post and package:
+
+1. Don't claim to be first unless the literature review supports it.
+2. Don't present established phenomena as new discoveries.
+3. Acknowledge closely related work.
+4. Explain clearly what the study adds: updated evidence, a different measurement, a new comparison, an economic interpretation, or a challenge to an earlier result.
+5. Make the work reproducible and transparent to the extent practical.
+6. Don't imply peer review or academic validation that hasn't taken place.
+
+Academic novelty is never a reason to reject useful research: a rigorous, well-explained update to a five-year-old finding can be more useful to the public than an obscure, technically novel metric. Similar research existing is not by itself a reason to drop a study; a record of what was searched and when is not proof that no comparable work exists.

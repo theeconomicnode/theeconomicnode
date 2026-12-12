@@ -55,8 +55,11 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      "findings": [{id, text, kind (observation, classification, interpretation, inference), status (supported,
      replicated, qualified, contradicted, unresolved)}] with stable ids (the ledger's, e.g. F1, N1, I3); shown in layer 2
      only. A related entry that replicates, qualifies or contradicts may name the target's "findings" ids, which sets
-     their public status. "what_it_adds": one plain sentence, word for word in layer 1, no broader than the prior-work
-     review supports. "changelog" entries need date, type, text, why and affects_conclusion.
+     their public status. "what_it_adds": one plain sentence, word for word in the methods layer (layer 2) under
+     <h3>What this adds to earlier work</h3>, whose section links the closest earlier work inline; no broader than the
+     prior-work review supports (originality standard, founder Dec 12, 2026: no "first" unless the literature review
+     supports it; say what TEN adds: updated evidence, a different measurement, a new comparison, an economic
+     interpretation or a challenge to an earlier result). "changelog" entries need date, type, text, why and affects_conclusion.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
  22. Search description: study.json "search_description" (70-160 characters) is what Google and social cards show:
@@ -113,6 +116,8 @@ def structure_errors(page_text):
             errs.append(f'{name} is not a <details class="layer" id="{lid}"> disclosure')
         elif re.search(r'\bopen\b', m.group(0)):
             errs.append(f'{name} must be closed by default')
+    if re.search(r'<span class="label">[^<]*\boptional\b', t, re.I):
+        errs.append('layer labels read "Layer 2" and "Layer 3", without "optional" (founder, Dec 12, 2026)')
     fs = t.find('<h2>The finding in one sentence</h2>')
     if fs < 0:
         errs.append('no "The finding in one sentence" section')
@@ -167,6 +172,45 @@ def layer1_errors(page):
     if hits:
         return ['process/audit wording in layer 1 (move it to layer 2 or 3): ' + '; '.join(hits[:5])]
     return []
+
+RHYTHM_GAP = 500   # words
+
+def rhythm_warnings(page):
+    """Chart rhythm (founder, Dec 12, 2026; STUDY-PACKAGE "Chart rhythm"): about one chart per 450 words of layer 1, and
+    no run of more than about 500 words without one. Counted from the top to the "Questions" section. A warning only."""
+    t = layer1_html(page).split('<h2>Questions</h2>')[0]
+    parts = re.split(r'(?is)<figure\b.*?</figure>', t)
+    words = [len(re.sub(r'<[^>]+>', ' ', x).split()) for x in parts]
+    charts, total = len(parts) - 1, sum(words)
+    want = 2 if total < 900 else 3 if total < 1400 else 4
+    w = []
+    if charts < want: w.append(f'{charts} chart(s) for {total} words of layer 1: aim for {want}')
+    long = [n for n in words if n > RHYTHM_GAP]
+    if long: w.append(f'{len(long)} run(s) of text without a chart longer than {RHYTHM_GAP} words (longest {max(long)})')
+    return w, charts, total
+
+ADDS_H3 = 'What this adds to earlier work'
+ADDS_SINCE = '2026-12-12'
+
+def adds_errors(meta, page):
+    """Check 18 (originality standard, founder Dec 12, 2026): what_it_adds sits word for word in the methods layer
+    (layer 2) under <h3>What this adds to earlier work</h3>, and that section links the closest earlier work."""
+    wa = ' '.join((meta.get('what_it_adds') or '').split())
+    if not wa: return []
+    if str(meta.get('date') or '') < ADDS_SINCE and wa in ' '.join(layer1_text(page).split()):
+        # published before the standard: the line moves with the page's next English edit, so its translations are
+        # re-reviewed once (translations/README.md, "Finish the English before translating")
+        return ['WARN published before Dec 12, 2026 with the line in layer 1: move it to layer 2 at the next English edit']
+    m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)</details>', page or '')
+    if not m: return ['no methods layer (layer 2) to hold it']
+    h = re.search(rf'<h3[^>]*>\s*{re.escape(ADDS_H3)}\s*</h3>(.*?)(?=<h3\b|</section>|$)', m.group(1), re.S)
+    if not h: return [f'layer 2 has no <h3>{ADDS_H3}</h3> section']
+    errs = []
+    if wa not in ' '.join(re.sub(r'<[^>]+>', ' ', h.group(1)).split()).replace(' .', '.').replace(' ,', ','):
+        errs.append('study.json what_it_adds must appear word for word in that section')
+    if not re.search(r'<a\s[^>]*href="https?://', h.group(1)):
+        errs.append('the section must name and link the closest earlier work')
+    return errs
 
 def mention_errors(meta, page):
     """Check 16: every named source is linked inline wherever the page mentions it."""
@@ -428,13 +472,16 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
+    rw_, nc, nw = rhythm_warnings(page)
+    out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     le = layer1_errors(page)
     out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
     ke = link_errors(page)
     out('FAIL' if ke else 'PASS', 'open links' + (': ' + '; '.join(ke) if ke else ': no private-repository or GitHub browse links'))
-    wa = (meta.get('what_it_adds') or '').strip()
-    if wa and ' '.join(wa.split()) not in ' '.join(layer1_text(page).split()):
-        out('FAIL', 'what this study adds: study.json what_it_adds must appear word for word in layer 1')
+    ae = adds_errors(meta, page)
+    aw = [x[5:] for x in ae if x.startswith('WARN ')]; ae = [x for x in ae if not x.startswith('WARN ')]
+    if aw: out('WARN', 'what this adds to earlier work: ' + '; '.join(aw))
+    if ae: out('FAIL', 'what this adds to earlier work: ' + '; '.join(ae))
     re_ = relation_errors(meta)
     rw = [x[5:] for x in re_ if x.startswith('WARN ')]; re_ = [x for x in re_ if not x.startswith('WARN ')]
     if rw: out('WARN', 'related research: ' + '; '.join(rw))
