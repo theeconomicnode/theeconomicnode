@@ -38,6 +38,14 @@ MAX_SLOT_DAYS_PER_WEEK = 4          # publications (launches) a week; follow-ups
 RELEASE_WEEKDAYS = (0, 1, 3, 5)
 RELEASE_DAY_NAMES = "Monday, Tuesday, Thursday and Saturday"
 RELEASE_WINDOW_UTC = (13, 16)
+# Launches the founder moved outside the usual rules by name (post id -> reason). Exempt from the release window and the
+# one-slot-post-a-day rule only; everything else still applies.
+FOUNDER_EXCEPTIONS = {
+    '2026-12-12-bitcoins-big-coins-move-its-small-coins-sit-thread':
+        'founder, Dec 12 2026 20:33Z: release #9 today at 4 PM New York, posts aligned with the page going live',
+    '2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit':
+        'sent at 14:50Z on Dec 12, before the founder moved #9 to that day',
+}
 RELEASE_RULE_FROM = dt.date(2026, 12, 12)   # launches before this date were scheduled under the old rule
 RELEASES = os.path.join(ROOT, 'distribution', 'releases.toml')
 SOCIAL = ('bluesky', 'mastodon', 'nostr', 'x')
@@ -566,7 +574,7 @@ def check_slots(posts, releases=None):
     reserved = reserved_days(releases)
     for wk, days in sorted(slot_days(posts).items()):
         for d, ids in sorted(days.items()):
-            if len(ids) > 1:
+            if len([i for i in ids if i not in FOUNDER_EXCEPTIONS]) > 1 or (len(ids) > 1 and not any(i in FOUNDER_EXCEPTIONS for i in ids)):
                 E.append(f'{d}: {len(ids)} slot posts on one day ({", ".join(ids)}); one a day')
     weeks = {}
     for p in slot_posts(posts):
@@ -576,10 +584,10 @@ def check_slots(posts, releases=None):
             if d >= RELEASE_RULE_FROM:
                 if d.weekday() not in RELEASE_WEEKDAYS:
                     E.append(f'{p.id}: launch on {d} ({d:%A}); publications launch on {RELEASE_DAY_NAMES} only')
-                if not RELEASE_WINDOW_UTC[0] <= p.scheduled.hour < RELEASE_WINDOW_UTC[1]:
+                if not RELEASE_WINDOW_UTC[0] <= p.scheduled.hour < RELEASE_WINDOW_UTC[1] and p.id not in FOUNDER_EXCEPTIONS:
                     E.append(f'{p.id}: launch at {p.scheduled:%H:%M} UTC; the release window is '
                              f'{RELEASE_WINDOW_UTC[0]:02}:00 to {RELEASE_WINDOW_UTC[1]:02}:00 UTC')
-        elif d in reserved:
+        elif d in reserved and p.id not in FOUNDER_EXCEPTIONS:
             E.append(f'{p.id}: {slot} on {d}, a day reserved for a release (releases.toml); move it to a free day')
     for wk, days in sorted(weeks.items()):
         if len(days) > MAX_SLOT_DAYS_PER_WEEK:

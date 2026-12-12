@@ -1,0 +1,141 @@
+# Content bank for study #9 (PLAYBOOK.md section 7d). Launch thread (announcement) carries the main finding with the
+# turnover chart; four posts go out first (spent young, construction check, narrowing since 2023, coins not people),
+# three stay in reserve. Every figure is on the published page. Coins and transactions, never people.
+slug = "bitcoins-big-coins-move-its-small-coins-sit"
+
+[announcement]
+[[announcement.part]]
+chart = "turnover.svg"
+text = """Do big bitcoin amounts sit like $100 bills in a safe? On Bitcoin's chain it is closer to the other way round.
+
+Over 2014 to 2025, bitcoin in coins of 100 BTC or more was spent about 45 times a year relative to its stock. Bitcoin in coins of 1,000 to 10,000 sats: about once a year."""
+x_text = """Do big bitcoin amounts sit like $100 bills in a safe? On the chain it is closer to the other way round.
+
+Over 2014 to 2025, bitcoin in coins of 100 BTC or more was spent about 45 times a year relative to its stock. Bitcoin in coins of 1,000 to 10,000 sats: about once a year."""
+[[announcement.part]]
+text = """This is about coins, not people: a transfer between two wallets of the same service counts as spending, and the chain doesn't show who holds what or why it moves.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """This is about coins, not people: a transfer between two wallets of the same service counts as spending, and the chain doesn't show who holds what or why it moves."""
+[[announcement.claims]]
+claim = "Over 2014 to 2025, bitcoin in coins of 100 BTC or more was spent about 45 times a year relative to its stock; coins of 1,000 to 10,000 sats about once a year"
+support = "Page lede: 'Over 2014 to 2025, the bitcoin held in the smallest coins we tested was spent about once a year relative to how much of it there was, and the bitcoin in coins of 100 BTC or more about 45 times a year.'"
+[[announcement.claims]]
+claim = "Coins, not people; same-service transfers count as spending"
+support = "Page lede: 'This is about coins, not people: a transfer between two wallets of the same service counts as spending, and the chain doesn't show who holds what.'"
+
+[[post]]
+id = "spent-young"
+type = "secondary-finding"
+priority = "essential"
+status = "initial"
+chart = "age.svg"
+text = """Large bitcoin coins that get spent don't wait long. Coins of 10 BTC or more had existed about a week on average (7 to 8 days) when spent, 2014 to 2025. The smallest coins we tested: 96 days.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """Large bitcoin coins that get spent don't wait long.
+
+Coins of 10 BTC or more had existed about a week on average (7 to 8 days) when spent, 2014 to 2025. The smallest coins we tested: 96 days."""
+[[post.claims]]
+claim = "Coins of 10 BTC or more spent after 7-8 days on average; smallest coins 96 days"
+support = "Page, 'In 30 seconds': 'coins of 10 BTC or more that were spent had been held about a week on average (7–8 days), against 96 days for the smallest coins.'"
+
+[[post]]
+id = "construction-check"
+type = "method"
+priority = "essential"
+status = "initial"
+chart = "construction.svg"
+text = """Is it just how transactions are built? Giving every coin size the same mix of transaction kinds shrinks the age gap from about 14 times to about 5, still above the 2 times we set as the bar.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """Could it just be how transactions are built (change, batching, consolidation)?
+
+We tested it in advance. Giving every coin size the same mix of transaction kinds shrinks the age gap from about 14 times to about 5.
+
+Still well above the 2 times we set as the bar."""
+[[post.claims]]
+claim = "Same mix of transaction kinds shrinks the age gap from about 14 times to about 5, above the 2 times bar"
+support = "Page, 'In 30 seconds': 'giving every size band the same mix of transaction kinds shrinks the age gap from about 14 times to about 5, still well above the 2 times we set as the bar for a gap that matters'"
+
+[[post]]
+id = "narrowing"
+type = "historical-change"
+priority = "high"
+status = "reserve"
+chart = "narrowing.svg"
+text = """Value-weighted age at spending, same mix of transaction kinds: coins of 1,000-9,999 sats were about 9.6 times older than coins of 100 BTC or more in 2014-2022, about 2.0 times in 2023-2025.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """The size gap has narrowed.
+
+Mean age at spending, weighted by value, with the same mix of transaction kinds: coins of 1,000-9,999 sats were about 9.6 times older than coins of 100 BTC or more in 2014-2022. In 2023-2025: about 2.0 times."""
+[[post.claims]]
+claim = "Adjusted gap about 9.6 times in 2014-2022 and about 2.0 times in 2023-2025"
+support = "Page: 'With the same adjustment it was about 9.6 times in 2014–2022 and about 2.0 times in 2023–2025, a fifth as large'"
+
+[[post]]
+id = "coins-not-people"
+type = "limitation"
+priority = "high"
+status = "initial"
+text = """What this measure can't tell: who holds a coin, or why it moved. Change, consolidations and moves between one service's own wallets all count as spending. A busy size band can still contain many coins that never move.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """What this measure can't tell: who holds a coin, or why it moved.
+
+Change, consolidations and moves between one service's own wallets all count as spending. A busy size band can still contain many coins that never move."""
+[[post.claims]]
+claim = "Can't say who holds a band or why it moves; change, consolidations and same-service moves count as spending"
+support = "Page, 'What we can't tell': 'we can't say who holds a band or why it moves ... Change, consolidations and moves between one service's own wallets all count as spending.'"
+[[post.claims]]
+claim = "A busy band can contain many coins that never move"
+support = "Chart note: 'A busy band can still contain many coins that never move.'"
+
+[[post]]
+id = "where-money-sits"
+type = "unexpected"
+priority = "high"
+status = "reserve"
+text = """More than half of all bitcoin, about 57%, sat in about 22,700 coins of 100 BTC or more at the end of our scan. Yet over 2014 to 2025 that band had the highest turnover of all. The quiet end is the smallest coins.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """About 57% of all bitcoin sat in about 22,700 coins of 100 BTC or more at the end of our scan.
+
+Yet over 2014 to 2025 that band had the highest turnover of all. The quiet end is the smallest coins."""
+[[post.claims]]
+claim = "About 22,700 coins of 100 BTC or more held 57% of all bitcoin; that band had the highest turnover"
+support = "Page, 'The surprising part' and 'In 30 seconds': 'about 22,700 coins of 100 BTC or more held about 11.5 million BTC, 57% of all bitcoin then in existence'"
+
+[[post]]
+id = "every-year"
+type = "secondary-finding"
+priority = "optional"
+status = "reserve"
+text = """Not a one-off average. In each year from 2014 to 2025 the smallest coins we tested were the quietest and larger ones busier, though the order was perfect only in 2016, 2017 and 2019.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """Not a one-off average: in each year from 2014 to 2025 the smallest bitcoin coins we tested were the quietest and larger ones busier.
+
+The order was perfect only in 2016, 2017 and 2019."""
+[[post.claims]]
+claim = "Smallest coins quietest every year 2014-2025; order perfect only in 2016, 2017 and 2019"
+support = "Page, 'In 30 seconds': 'in each year from 2014 to 2025 the smallest coins were the quietest and larger coins busier, but the order was perfect only in 2016, 2017 and 2019'"
+
+[[post]]
+id = "current-account"
+type = "implication"
+priority = "optional"
+status = "reserve"
+text = """In cash, big notes tend to sit in safes. On Bitcoin's chain, large coins are where bitcoin moves most, closer to money in a business's current account than to banknotes in a safe.
+
+https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/"""
+x_text = """In cash, big notes tend to sit in safes.
+
+On Bitcoin's chain, large coins are where bitcoin moves most: closer to a business's current account than to banknotes in a safe. Coin size alone can't tell working balances from savings."""
+[[post.claims]]
+claim = "Large coins are where bitcoin moves most, closer to a business's current account than banknotes in a safe"
+support = "Page, counterargument: 'on Bitcoin's chain, large coins are where bitcoin moves most, closer to money in a business's current account than to banknotes in a safe.'"
+[[post.claims]]
+claim = "Coin size alone can't tell working balances from savings"
+support = "Page, 'What it means': 'coin size alone can't be used to tell working balances from savings'"
