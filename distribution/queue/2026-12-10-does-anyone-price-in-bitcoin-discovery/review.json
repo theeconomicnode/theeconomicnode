@@ -1,57 +1,82 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
- "post_sha256": "7f9861dbba3b8c1796551d3f1c3cb040e5c7f98d02d3b308a38f842e245b96f3",
+ "post_sha256": "3075b357f3793776eac5cff93a4059f00589c9ca77a7185a9de2fab2a8b55399",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
- "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "cost_usd": 0.0541,
- "verdict": "No publication-blocking findings. The figures, measured population and pricing caveat are supported; clarify how the percentages were averaged and remove the image from the text-only X version.",
+ "reviewed_with": 1,
+ "cost_usd": 0.0554,
+ "usage": {
+  "prompt_tokens": 18641,
+  "completion_tokens": 1809,
+  "total_tokens": 20450,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1081,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The figures match the study, the post keeps the finding scoped to small outputs in simple transactions, and the pricing caveat is intact.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X part 1 and image alt text",
-   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” does not say whether the study averaged yearly shares or pooled all outputs within each period. It averaged yearly shares.",
-   "fix": "Use “The mean of the yearly shares was 21.5% in 2015–19 and 6.7% in 2022–26.”"
+   "problem": "“Worth under $100” gives the right size class but does not say that the study valued outputs at the day's closing price.",
+   "fix": "Use “worth under $100 at the day's close”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
+   "rule": 4,
    "where": "Bluesky, Nostr and X part 1 and image alt text",
-   "problem": "“Worth under $100” leaves the valuation time unstated. The study assigned the size class at the day's closing price, not at the time of the transaction.",
-   "fix": "Use “under $100 at the day's close”."
+   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” is accurate, but does not distinguish an average of yearly shares from a share calculated by pooling all outputs in each period.",
+   "fix": "Use “The period figure is the mean of the yearly shares.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1 and image alt text",
-   "problem": "“Round to 1,000 sats” can sound like an instruction to round amounts rather than a count of amounts already on that grid. The terms “outputs” and “sats” also go unexplained.",
-   "fix": "Use “exact multiples of 1,000 sats”. At first use, describe an output as “a coin that a transaction creates” and a sat as “a hundred-millionth of a bitcoin”."
+   "where": "Bluesky, Nostr and X part 1 opening",
+   "problem": "“21.5% → 6.7%” is the approved figure, but as an opener it does not tell readers what fell.",
+   "fix": "Lead with “Round bitcoin amounts have faded among small outputs”."
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X versions",
-   "problem": "The same “21.5% → 6.7%” opening and “These numbers describe how amounts are written” follow-up are repeated verbatim across all three platforms.",
-   "fix": "Lead with “Round bitcoin amounts have faded among small outputs” on Bluesky and “The blockchain offers little sign that small amounts are increasingly round in bitcoin” on Nostr. Keep the figures and caveat in both."
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 and image alt text",
+   "problem": "“The share round to 1,000 sats” may sound as though the amounts were rounded for the analysis. The study counted amounts that were already exact multiples.",
+   "fix": "Use “the share that are exact multiples of 1,000 sats”."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1 image and alt text",
-   "problem": "The “Data discovery card from The Economic Node” is supplied as an image for X, where the house format is text only.",
-   "fix": "Remove the card and its alt text from X; retain the finding and caveat in the post text."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Among outputs of 1,000 sats or more” introduces two specialist terms without explaining either.",
+   "fix": "Gloss an output as “a coin that a transaction creates” and a sat with “one sat is a hundred-millionth of a bitcoin”."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt text",
+   "problem": "“Data discovery card from The Economic Node” indicates an image is planned for X, where the house format is text only.",
+   "fix": "Use the text-only version. Carry “2026 to December 9” into the post text in place of “2026 partial”."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered discovery cards retain the source, units, date ranges and caption described in the supplied alt text."
+  "The supplied alt text gives the discovery card's source, units, date ranges and caption, but the rendered image was not supplied, so those details cannot be checked on the card itself."
  ],
  "responses": {}
 }
