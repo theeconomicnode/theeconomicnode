@@ -1,0 +1,314 @@
+{
+ "id": "8",
+ "slug": "why-bitcoin-fees-weigh-more-on-small-transactions",
+ "kind": "research-note",
+ "title": "Why Bitcoin fees are more on small transactions",
+ "version": "1.0",
+ "date": "2026-12-11",
+ "reader_question": "Is Bitcoin cheap to use if you only move small amounts?",
+ "question": "How large is the fee burden on small Bitcoin transactions relative to large ones, year by year from 2012 to 2025, and how did the gap move around SegWit, Taproot and the costliest fee months?",
+ "short_answer": "In every year from 2012 to 2025, transactions under $100 gave up a far larger share of their recorded value to fees than transactions of $10,000 or more (fee-rate ratio 454× to 8,259×), and the gap in the share paying at least 1% was wider in each of the three costliest fee months than in the three months before.",
+ "finding_sentence": "On Bitcoin's own chain, small transactions gave up a far larger share of their recorded value to fees than large ones in every year from 2012 to 2025, and the gap was wider still in each of the three costliest fee months.",
+ "does_not_show": "It is a pattern in transactions, not a measure of what individual people pay.",
+ "why_it_matters": "Charges that don't scale with the amount fall hardest on small amounts in any payment system.",
+ "for_you": "If you send small amounts on Bitcoin's main chain, fees can take a noticeable share, and in the costliest months most small transactions gave up at least 1%. Fees are set by bidding for space, so they change with demand. For large transfers the same fee is a tiny share of the amount. None of this is a judgement on bitcoin as an investment.",
+ "discovery": {
+  "number": "76% vs 0.55%",
+  "sentence": "In 2021: 76% of transactions under $100 paid at least 1% of their value in fees, against 27% of mid-sized ones and 0.55% of those of $10,000 or more."
+ },
+ "surprise": {
+  "text": "Even in 2012–16, when small transactions' pooled fee rate was under 0.5%, between 22% and 32% of them paid at least 1% of their value, while almost no large ones did.",
+  "chart": "burden.svg"
+ },
+ "counterargument": "Many small amounts never appear as their own transaction: they arrive inside an exchange's bulk withdrawal, or move on second layers such as the Lightning Network.",
+ "finding_type": "confirmed",
+ "outcome": "Regressive in every year (14 of 14)",
+ "unit": "non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded): fee rate (total fees over total recorded value) and share paying at least 1% of value",
+ "population": "every eligible transaction on UTC days with a closing price, by recorded value at the daily close: under $100, $100 to under $10,000, $10,000 or more (change included)",
+ "period": "annual results 2012-01-01 to 2025-12-31; costliest-month candidates to 2026-12-08 (blocks to 979,414)",
+ "claim_type": "descriptive",
+ "territory": "Economic constraints",
+ "provenance": {
+  "core_version": "/Satoshi:31.1.0/",
+  "block_range": [
+   0,
+   979414
+  ],
+  "scan_script": "econ_scan.py",
+  "scan_script_sha256": "3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e",
+  "price_file": "Bitview daily USD close",
+  "price_file_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "data_sha256": "1eff3c3dc277b0b1b10c9cbfd8d7517b2849ff09f5cf23cc58e702aad2ea6ebe",
+  "test_code_sha256": "d1fc3790dc84d891ac0b489279f8e06d1aabfeee1e27c96c798c72f684e920de",
+  "extraction_date": "2026-12-10"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "04c12a2a33a5a864c80e8b508fcb1e609b394a98dd8545d8334afb8f29397499",
+  "timestamped_utc": "2026-12-09T21:51Z",
+  "manifest": "protocol/MANIFEST-2026-12-10.txt",
+  "manifest_sha256": "a90ebe23588b4402bed483c3d5d45021542bf45edcbb18586ea1b7e3c7483d74",
+  "manifest_files": {
+   "protocols/scan2/COMMON.md": "9442044491475488cf73c921b1a9204f7bc1be65f08ae0c2accd73bad8541eda",
+   "protocols/scan2/P03-payday.md": "28dc27c37300aeab9e59a82ba6329e32c2cb0c93408d609b531aafe37cc2fc72",
+   "protocols/scan2/P05-clock.md": "9835a37861c3293638c0b6be33c08486e4af514795a269723110460441e036f5",
+   "protocols/scan2/P08-fees.md": "04c12a2a33a5a864c80e8b508fcb1e609b394a98dd8545d8334afb8f29397499",
+   "protocols/scan2/P09-coins.md": "fd9a09a748b817dff0f3cccc836391f902652bfe27c36b33501357c64edacb0d",
+   "protocols/scan2/scan2_studies.py": "d1fc3790dc84d891ac0b489279f8e06d1aabfeee1e27c96c798c72f684e920de",
+   "protocols/scan2/synthetic_test_data.py": "6e77abfd3afdc62c21ec4c8cc00092e9860621d38309d793b5edee621185f93b",
+   "protocols/p160/P160-power-law.md": "cc91e726819c171d96c2f6bc0ab882067f9772b4cabed55c87c8ca696c757edf",
+   "protocols/p160/study160.py": "3685e9584d47eba7549f7b2c0088d6f00987981873852f57e52aa65b10a6fd31"
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "technical-artefact review (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/artefact-review-2026-12-10.md"
+  },
+  {
+   "reviewer": "AI red team (Claude, adversarial pass)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/red-team-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, methods, round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.08,
+   "file": "reviews/openai-methods-round1-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, editorial (three readers), round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "14dc198c725b7724c40e5d301a0f46a2c42da961135e57ad75e5af7bda582c54",
+   "cost_usd": 0.03,
+   "file": "reviews/openai-editorial-round1-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, round 2 (challenger)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.09,
+   "file": "reviews/openai-round2-2026-12-10.md"
+  }
+ ],
+ "limitations": [
+  "It is a pattern in transactions, not a measure of what individual people pay.",
+  "Transactions are grouped by recorded value, change included; a batch is classed by its total, and exchange charges to customers are invisible.",
+  "Inscriptions (2023–24) and dice gambling (2012–13) are in the small class in unmeasured proportion.",
+  "Values are truncated to whole dollars per transaction, which raises the pooled fee rate by an unmeasured amount; the 1% share is computed in sats.",
+  "The SegWit, Taproot and costliest-month comparisons are descriptive, not causal.",
+  "Only on-chain transactions are seen; payments on second layers or never made are not."
+ ],
+ "related": [
+  {
+   "study": "1",
+   "relation": "builds_on",
+   "note": "Uses the same dollar size classes at the daily close as the study of round amounts, applied here to whole transactions to measure how much of each transaction's value goes to fees."
+  }
+ ],
+ "references": [
+  {
+   "citation": "Möser, M. and Böhme, R. (2015). Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees. Financial Cryptography and Data Security workshops (BITCOIN 2015).",
+   "doi": "10.1007/978-3-662-48051-9_2"
+  },
+  {
+   "citation": "Lehar, A. and Parlour, C. A. (2025). Market Power and the Bitcoin Protocol. Working paper.",
+   "url": "https://www.aeaweb.org/conference/2026/preliminary/1956"
+  },
+  {
+   "citation": "Board of Governors of the Federal Reserve System (2011). Regulation II: Debit Card Interchange Fees and Routing.",
+   "url": "https://www.federalreserve.gov/paymentsystems/regii-about.htm"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bitview daily bitcoin price in US dollars (close)",
+   "url": "https://bitview.space"
+  }
+ ],
+ "keywords": [
+  "transaction fees",
+  "fee incidence",
+  "block space",
+  "regressive charges",
+  "payment costs"
+ ],
+ "prior_work": [
+  {
+   "citation": "Möser and Böhme (2015), Trends, Tips, Tolls",
+   "status": "read",
+   "how": "full text",
+   "note": "Fees 2011–2014 under 0.1% of value overall, averaged across transactions; notes micropayment concern; no split by value."
+  },
+  {
+   "citation": "Lehar and Parlour (2025), Market Power and the Bitcoin Protocol",
+   "status": "read",
+   "how": "full text (working paper)",
+   "note": "Fee-market structure; controls for value but reports no burden by value class."
+  },
+  {
+   "citation": "Federal Reserve Regulation II (2011)",
+   "status": "read",
+   "how": "full text of the rule summary and cap",
+   "note": "Debit interchange cap 21 cents + 0.05% (+1 cent fraud adjustment); context only, not like-for-like."
+  }
+ ],
+ "mentions": [
+  {
+   "name": "Möser and Böhme (2015)",
+   "text": [
+    "Möser and Böhme"
+   ],
+   "url": "https://doi.org/10.1007/978-3-662-48051-9_2"
+  },
+  {
+   "name": "Lehar and Parlour (2025)",
+   "text": [
+    "Lehar and Parlour"
+   ],
+   "url": "https://www.aeaweb.org/conference/2026/preliminary/1956"
+  },
+  {
+   "name": "Federal Reserve Regulation II (2011)",
+   "text": [
+    "Federal Reserve"
+   ],
+   "url": "https://www.federalreserve.gov/paymentsystems/regii-about.htm"
+  },
+  {
+   "name": "Bitview daily USD close",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  }
+ ],
+ "key_chart": {
+  "file": "burden.svg",
+  "figure": "chart-burden",
+  "caption": "On Bitcoin's own chain, small transactions gave up a far larger share of their recorded value to fees than large ones in every year from 2012 to 2025, and the gap was wider still in each of the three costliest fee months.",
+  "alt": "Line chart, 2014 to 2025, of the share of transactions paying at least 1% of their value in fees. Under $100: between 22% and 86% a year, 42% in 2025. $100 to under $10,000: under 28% every year. $10,000 or more: under 0.6% every year, 0.03% in 2025."
+ },
+ "charts": [
+  {
+   "file": "burden.svg",
+   "figure": "chart-burden",
+   "caption": "On Bitcoin's own chain, small transactions gave up a far larger share of their recorded value to fees than large ones in every year from 2012 to 2025, and the gap was wider still in each of the three costliest fee months.",
+   "alt": "Line chart, 2014 to 2025, of the share of transactions paying at least 1% of their value in fees, by size: under $100 between 22% and 86%, $100 to under $10,000 under 28%, $10,000 or more under 0.6%."
+  },
+  {
+   "file": "spikes.svg",
+   "figure": "chart-spikes",
+   "caption": "These are three comparisons, not a rule about every spike.",
+   "alt": "Bar chart of the gap, in percentage points, between small and large transactions paying at least 1%, three months before and during each costliest month: December 2017 83.5 then 96.8; April 2021 96.2 then 97.4; December 2023 88.7 then 98.2."
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fee incidence",
+   "block space pricing"
+  ],
+  "measurement": [
+   "fee share of recorded value"
+  ]
+ },
+ "measures": [
+  "size-class-transaction-usd",
+  "fee-burden",
+  "high-fee-share"
+ ],
+ "open_questions": [
+  {
+   "id": "fragmentation-uneconomic-coins",
+   "text": "How much of the smallest coins becomes uneconomic to spend at high fees?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "Fees take the largest share of small transactions."
+   }
+  },
+  {
+   "id": "post-quantum-priced-out",
+   "text": "Who would be priced out if signatures grow after a quantum-resistance upgrade?",
+   "origin": {
+    "type": "literature",
+    "note": "Proposed quantum-resistant signatures are several times larger than today's."
+   }
+  },
+  {
+   "id": "fees-push-payments-off-chain",
+   "text": "Do high fees push small payments off the chain?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "Only on-chain transactions are seen; payments moved elsewhere or never made are not."
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Transactions under $100 gave up a larger share of their recorded value to fees than transactions of $10,000 or more in every year from 2012 to 2025 (14 of 14 years)."
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In 2021, 76% of transactions under $100 paid at least 1% of their value in fees, against 27% of mid-sized ones and 0.55% of those of $10,000 or more."
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In each of the three costliest fee months (December 2017, April 2021, December 2023) the gap between small and large transactions was wider than in the months before."
+  },
+  {
+   "id": "N1",
+   "kind": "observation",
+   "status": "qualified",
+   "text": "Before-and-after comparisons around SegWit and Taproot are descriptive only: demand moved at the same time, so no effect of either upgrade is claimed."
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "A per-transaction cost that does not scale with value is the likely mechanism; the pattern is about transactions, not what individual people pay, since batching and custodial services spread fees."
+  }
+ ],
+ "what_it_adds": "As far as we found, no earlier work tabulates the fee share of recorded value by transaction size for every year of Bitcoin's history, with the costliest fee months compared against the months before.",
+ "changelog": [
+  {
+   "date": "2026-12-11",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "Release after the frozen tests, the artefact review, the red team and two outside AI review rounds, approved by the founder.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "connections": [
+  {
+   "id": "round-dollar-fee-share",
+   "study": "1",
+   "question": "Do round-dollar payments, which cluster in small amounts, give up a larger share of their value to fees than other payments of the same size?",
+   "origin": {
+    "type": "several_studies"
+   }
+  }
+ ],
+ "depends_on": [],
+ "search_description": "Small Bitcoin transactions lose a far larger share of their value to fees than large ones, every year 2012–2025; a pattern in transactions, not people."
+}
