@@ -9,6 +9,7 @@ can say anything the approved page does not.
   python3 tools/media/make_media.py make --missing             make media for every source that has none, is stale,
                                                           or whose release is gone (needs GITHUB_TOKEN for that check)
   python3 tools/media/make_media.py pending               list those sources (exit 0 even when none)
+  ... pending|make --missing --changed-since origin/main      only pages this branch changed (pull requests)
         --no-upload   keep the audio and video local (media/<id>/), skip the draft release
         --no-video    audio, transcript and subtitles only
   python3 tools/media/make_media.py publish                    on main: publish the draft releases that merged episodes
@@ -40,6 +41,7 @@ import narration as N  # noqa: E402
 
 ROOT, MEDIA, S = N.ROOT, N.MEDIA, N.S
 W, H, FPS = 1920, 1080, 24
+VIDEO_FPS = 10      # the long video is still slides under subtitles: 10 frames a second keeps cues sharp and the render small
 MP3_KBPS = 64
 LIVE = os.path.join(MEDIA, 'live.json')
 TEXT_FILES = ('episode.json', 'transcript.txt', 'captions.vtt', 'captions.srt', 'chapters.json')
@@ -187,23 +189,27 @@ def frames(src, marks, blocks, total):
 
 
 def make_video(src, marks, blocks, cues, mp3, total, out):
+    """Still slides with burned-in subtitles over the narration. One streamed input (ffmpeg's concat demuxer) at a low
+    frame rate and a fast preset: an 18-minute study used to need one looped input per slide at 24 frames a second and
+    outlived GitHub's runners (killed twice on study #1, Dec 10 and Dec 12, 2026)."""
     from card import render
     slides = frames(src, marks, blocks, total)
     with tempfile.TemporaryDirectory() as d:
-        cmd = ['ffmpeg', '-y', '-loglevel', 'error']
+        lst = []
         for i, (start, doc) in enumerate(slides):
-            p = os.path.join(d, f's{i}.png'); render(doc, (W, H), p)
+            p = f's{i}.png'; render(doc, (W, H), os.path.join(d, p))
             end = slides[i + 1][0] if i + 1 < len(slides) else total
-            cmd += ['-loop', '1', '-framerate', str(FPS), '-t', f'{max(0.5, end - start):.3f}', '-i', p]
+            lst += [f"file '{p}'", f'duration {max(0.5, end - start):.3f}']
+        lst.append(f"file 's{len(slides) - 1}.png'")   # the concat demuxer needs the last file again for its duration
+        open(os.path.join(d, 'slides.txt'), 'w', encoding='utf-8').write('\n'.join(lst) + '\n')
         open(os.path.join(d, 'subs.ass'), 'w', encoding='utf-8').write(ass(cues))
         fonts = os.path.join(ROOT, 'static', 'fonts')
-        n = len(slides)
-        filt = (''.join(f'[{i}:v]scale={W}:{H},format=yuv420p,setsar=1[v{i}];' for i in range(n))
-                + ''.join(f'[v{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=0[cat];'
-                + f"[cat]subtitles=subs.ass:fontsdir='{fonts}'[v]")
-        cmd += ['-i', mp3, '-filter_complex', filt, '-map', '[v]', '-map', f'{n}:a', '-c:v', 'libx264', '-preset', 'medium',
-                '-tune', 'stillimage', '-crf', '28', '-r', str(FPS), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
-                '-shortest', '-movflags', '+faststart', '-map_metadata', '-1', '-fflags', '+bitexact', os.path.abspath(out)]
+        vf = f"fps={VIDEO_FPS},scale={W}:{H},format=yuv420p,setsar=1,subtitles=subs.ass:fontsdir='{fonts}'"
+        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'slides.txt', '-i', mp3,
+               '-vf', vf, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage',
+               '-crf', '28', '-r', str(VIDEO_FPS), '-g', str(VIDEO_FPS * 10), '-pix_fmt', 'yuv420p', '-threads', '2',
+               '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', '-map_metadata', '-1',
+               '-fflags', '+bitexact', os.path.abspath(out)]
         subprocess.run(cmd, check=True, cwd=d)
 
 
@@ -413,6 +419,17 @@ def pending():
     return out
 
 
+def changed_only(items, ref):
+    """Keeps the sources whose page or study folder differs between `ref` and HEAD: a pull request narrates only what it
+    changes, so another page's stale narration never holds it up (the main-branch run catches up on those)."""
+    files = subprocess.run(['git', 'diff', '--name-only', f'{ref}...HEAD'], cwd=ROOT, capture_output=True, text=True,
+                           check=True).stdout.split()
+    def touched(s):
+        dirs = [s.get('study_dir')] if s.get('study_dir') else []
+        return any(f == s['file'] or any(f.startswith(x.rstrip('/') + '/') for x in dirs) for f in files)
+    return [(st, s) for st, s in items if touched(s)]
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description='One narration, every audio and video asset.')
     ap.add_argument('cmd', choices=['list', 'make', 'pending', 'publish', 'check', 'cover'])
@@ -420,17 +437,19 @@ def main(argv):
     ap.add_argument('--missing', action='store_true')
     ap.add_argument('--no-upload', action='store_true')
     ap.add_argument('--no-video', action='store_true')
+    ap.add_argument('--changed-since', metavar='REF', help='with pending or make --missing: only pages changed since REF')
     a = ap.parse_args(argv)
+    todo = lambda: changed_only(pending(), a.changed_since) if a.changed_since else pending()
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
     if a.cmd == 'list':
         N.main(['list'])
     elif a.cmd == 'make':
-        srcs = [s for _, s in pending()] if a.missing else [N.find(x) for x in a.args]
+        srcs = [s for _, s in todo()] if a.missing else [N.find(x) for x in a.args]
         if not srcs: print('Nothing to make: every published page has current media.')
         for s in srcs:
             make(s, upload=not a.no_upload, video=not a.no_video)
     elif a.cmd == 'pending':
-        for st, s in pending():
+        for st, s in todo():
             print(f'{st:10} {s["id"]}')
     elif a.cmd == 'publish':
         publish()

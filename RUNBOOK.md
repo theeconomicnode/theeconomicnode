@@ -96,6 +96,7 @@ A separate publication category (founder decision, Dec 9, 2026): short explanati
 
 Each published page is read aloud by a free, disclosed AI voice; see `distribution/PLAYBOOK.md` 12c.
 - `python3 tools/media/make_media.py list`: which pages have current, stale or missing narrations.
+- A pull request narrates only the pages it changes, and a failed render never blocks it (`media.yml`, Dec 12, 2026). On main, the catch-up job (daily 07:17 UTC, after merges that touch pages, or by hand from the Actions tab) narrates every missing or stale page and opens a `narration/catch-up-*` pull request with the text files; an agent merges it once `make_media.py check` passes, and the next deploy publishes the audio and video.
 - `python3 tools/media/narration.py script <slug>`: the exact text a page would be read as (check this when a page has tables or code; mark screen-only passages `data-audio="skip"`).
 - `pip install -r tools/media/requirements.txt`, then `python3 tools/media/make_media.py make <slug>`: narrate, render, upload to a draft release (`--no-upload` keeps the files in `media/<id>/` for a preview).
 - The site deploy publishes merged drafts (`make_media.py publish`); a missing or mismatched release leaves that episode out of the feed with a warning, never blocks the site.
