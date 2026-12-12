@@ -1,0 +1,96 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test",
+ "post_sha256": "c58139a55827bfd2fc61cdf16b916d2c7edd3b701463ab04e7fa0c539c07aea5",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0607,
+ "usage": {
+  "prompt_tokens": 17511,
+  "completion_tokens": 2572,
+  "total_tokens": 20083,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 1968,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1306,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the 2025 percentages identify what was counted and all three versions explain what crossed over. The figures are supported, but the unchanged year is the start of a lasting lead over the 10,000-sat measure, not the first year dollars were ahead.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "X part 1; claim table, second claim",
+   "problem": "“The dollar share was 5.5% on the calmest days and 1.2% on the most volatile” leaves the denominator unstated and does not say that the shares are net of chance. These are estimates for outputs under $100 in simple transactions, not for Bitcoin outputs generally or a raw count of round amounts.",
+   "fix": "Use “Among small outputs (under $100) in simple transactions, in 2025 the share round in dollars (net of chance) was 5.5% on the calmest days and 1.2% on the most volatile.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; claim table, second claim",
+   "problem": "“The crossover year didn't move” leaves out the year, the population and the bitcoin measure. The result is a lasting lead from 2025 over exact multiples of 10,000 sats, not a lead over the finer 1,000-sat measure. It is not the first year dollars were ahead: on calm days they were already ahead in 2020–22.",
+   "fix": "Use “Among small outputs (under $100) in simple transactions, the rule we set in advance dates the lasting lead over 10,000-sat rounding to 2025, on all days and on calm days. At 1,000 sats, bitcoin rounding still leads.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "X part 1",
+   "problem": "Putting “A daily closing price misses some on volatile days” immediately before the 5.5% and 1.2% contrast invites readers to attribute the entire gap to missed rounding. The study finds an association and cannot separate detection from changes in the mix of activity.",
+   "fix": "After the contrast, add “Calm and volatile days carry different activity, not only different detection.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1; claim table, first claim",
+   "problem": "“Before we opened the data” can read as before any results were seen. The study says the first scan's exploratory results were already known and the check was written down before the second scan's outputs were opened.",
+   "fix": "Replace “before we opened the data” with “before the second scan's outputs were opened.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "Flag “a check written down before we opened the data” and “a check written down in advance” for human approval if retained. The calm-day check was specified in advance, but the amendment named all shapes combined as its population. The code's choice to use simple transactions as primary was logged before the run but was not in the frozen text. Both populations gave 2025.",
+   "fix": "Drop the process aside, or clarify: “The amendment names all shapes combined (outputs under $100) as the calm-day population. Our code used simple transactions as primary. Both give 2025.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 2,
+   "where": "X part 1",
+   "problem": "The move from “we reran it on calm days” to “5.5% on the calmest days” can make 5.5% sound like the share for the main calm-day check. It is the figure for the under-2% band; the main check used days when the high and low were within about 3%.",
+   "fix": "Specify “5.5% when the price moved under 2% and 1.2% when it moved over 8%.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“So we repeated the comparison on calm days, a check written down before we opened the data” gives the procedure but no measured comparison. Put the evidence before the conclusion so the post delivers a result without requiring the reader to follow the link.",
+   "fix": "Replace the process aside with the 2025 gap over the 10,000-sat share: “+1.9 percentage points on all days and +3.0 on calm days.”"
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The Bluesky and Nostr versions repeat the same text verbatim, from “Could price swings hide dollar-round amounts?” through “The crossover year didn't move.”",
+   "fix": "Use a different supported lead on one platform: “Since 2025, dollars lead on all days and on calm days.” Keep the population and the 10,000-sat comparison beside it."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
