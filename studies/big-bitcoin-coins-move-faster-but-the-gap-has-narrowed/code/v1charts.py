@@ -206,9 +206,9 @@ def heldout_svg(r, th, W=600, bare=False, desc=''):
 
 
 CHARTS = {
-    'eras': (eras_svg, 'Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25, log scale. The smallest coins turned over 0.7, 0.6 and 1.9 times a year; coins of 100 BTC or more 43.7, 74.4 and 16.8 times. In 2023-25 the middle sizes slowed and the dots for all sizes sit much closer together.'),
-    'heatmap': (heat_svg, 'Heatmap of turnover per year for eight coin sizes, 2014 to 2026. Darker cells are faster. The largest sizes are darkest in every year, but from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.'),
-    'slope': (slope_svg, 'Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.7, 0.6, 1.9. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.'),
+    'eras': (eras_svg, 'Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25, log scale. The smallest coins turned over 0.66, 0.65 and 1.95 times a year; coins of 100 BTC or more 43.7, 74.4 and 16.8 times. In 2023-25 the middle sizes slowed and the dots for all sizes sit much closer together.'),
+    'heatmap': (heat_svg, 'Heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.'),
+    'slope': (slope_svg, 'Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.'),
     'largest': (largest_svg, 'Columns: share of all bitcoin spent from coins of 100 BTC or more that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25. Mean age of those coins when spent, a simple average over coins: 31 days, 0.7 days, 19 days.'),
     'heldout': (heldout_svg, 'Lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test.'),
 }
