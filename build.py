@@ -419,11 +419,21 @@ def follow_list():
     items = [f'<li><a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a></li>' for k, t, u in SOCIAL if soc.get(k)]
     return f'<ul>{"".join(items)}</ul>' if items else '<p>Our accounts will be listed here once they are live.</p>'
 
+NOTE_SERIES = [('process', 'How we work'), ('use', 'Using our research')]
+
 def notes_list():
-    """Methods notes explain how we work. A separate category: not research, not counted with studies."""
+    """Methods notes explain how we work. A separate category: not research, not counted with studies.
+    One publication type in two series (founder, Dec 12, 2026): how we work, and guides to using our research.
+    A note's header sets "series": "use" for the guides; anything else is a process note."""
     if not NOTES:
         return '<p>None yet.</p>'
-    return '<ul class="pubs">' + ''.join(pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in NOTES) + '</ul>'
+    out = []
+    for key, label in NOTE_SERIES:
+        group = [m for m in NOTES if (m.get('series') == 'use') == (key == 'use')]
+        if group:
+            out.append(f'<h3 id="notes-{key}">{label}</h3><ul class="pubs">' + ''.join(
+                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul>')
+    return ''.join(out)
 
 def pub_item(kind, href, title, date, summary):
     return (f'<li>{badge(kind)} <span class="muted">{long_date(date)}</span><br><a class="pt" href="{href}">{html.escape(title)}</a>'
@@ -431,6 +441,14 @@ def pub_item(kind, href, title, date, summary):
 
 NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
               'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+# Guides in the "Using our research" series carry a plainer label (founder, Dec 12, 2026); same publication type.
+NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a guide to reusing our research, not an empirical finding.</b> '
+                  'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+
+def note_type(meta):
+    """The one-line type statement for a methods note, by series."""
+    return ('Guide to reusing our research, not an empirical finding' if meta.get('series') == 'use'
+            else 'Methodological explanation, not an empirical finding')
 
 def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
@@ -438,12 +456,13 @@ def note_page(meta, body):
     kicker = (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
               f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
     m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
-    body = body[:m.end()] + NOTE_LABEL + listen(meta['path']) + body[m.end():] if m else NOTE_LABEL + listen(meta['path']) + body
+    label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
+    body = body[:m.end()] + label + listen(meta['path']) + body[m.end():] if m else label + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
     year = meta['date'][:4]
     upd = f'<dt>Updated</dt><dd>{long_date(meta["updated"])}</dd>' if meta.get('updated') else ''
     about = (f'<section class="pubmeta" aria-labelledby="about-note"><h2 id="about-note">About this note</h2><dl>'
-             f'<dt>Type</dt><dd>{badge("methods-note")} Methodological explanation, not an empirical finding</dd>'
+             f'<dt>Type</dt><dd>{badge("methods-note")} {note_type(meta)}</dd>'
              f'<dt>Published</dt><dd>{long_date(meta["date"])}</dd>{upd}'
              f'<dt>Publisher</dt><dd>{html.escape(S["name"])}</dd>'
              f'<dt>Licence</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
@@ -1311,7 +1330,7 @@ def register_body():
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="methods-notes">Methods notes</h2>'
-               '<p>How we work. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
+               '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="corrections">Corrections and revisions</h2><p>All of them, with reasons, are on the <a href="/corrections/">corrections page</a>.</p>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
