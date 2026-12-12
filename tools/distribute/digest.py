@@ -62,18 +62,7 @@ def publications(root=None):
                     'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
                     'chart': ({'url': f'{url}outputs/{kc["file"]}', 'alt': kc.get('alt', ''), 'caption': kc.get('caption', '')}
                               if kc.get('file') else None)})
-    notes = os.path.join(root, 'content', 'methods-notes')
-    for fn in sorted(os.listdir(notes)) if os.path.isdir(notes) else []:
-        if not fn.endswith('.html'):
-            continue
-        m = re.match(r'<!--(\{.*?\})-->\n', open(os.path.join(notes, fn), encoding='utf-8').read(), re.S)
-        meta = json.loads(m.group(1)) if m else {}
-        if meta.get('kind') != 'methods-note' or meta.get('noindex') or not meta.get('date'):
-            continue
-        slug = meta['path'].strip('/').split('/')[-1]
-        out.append({'id': f'methods-note:{slug}:{meta["date"]}', 'kind': 'methods-note', 'title': meta['title'],
-                    'date': meta['date'], 'url': SITE + meta['path'], 'file': os.path.join('content', 'methods-notes', fn),
-                    'description': meta.get('description', '')})
+    # Methods notes are reference pages on the site only: never in the email digest or social posts (founder, Dec 12, 2026).
     return sorted(out, key=lambda x: (x['date'], x['id']))
 
 

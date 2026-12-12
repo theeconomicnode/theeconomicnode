@@ -89,7 +89,9 @@ A separate publication category (founder decision, Dec 9, 2026): short explanati
 - **Demonstrations** carry real, small, reproducible material: a dataset, code or a worked example in the repository, never a hypothetical.
 - **Reviewer material** is published with enough context to make the criticism intelligible, after checking it for credentials, confidential information and operational details.
 - **Files.** `content/methods-notes/<slug>.html` with `"kind": "methods-note"` and `"date"` in its header, path `/methods/notes/<slug>/`. `build.py` lists notes on the Methods page and adds them to the feed and `llms.txt`.
-- **Approval.** A pull request; the founder's merge publishes it. No schedule.
+- **Approval.** An HTML preview in chat; the founder's "approve" (or "approve with corrections", once applied) publishes it, and an agent merges the pull request. No release slot and no schedule.
+- **Reference only (founder decision, December 12, 2026).** Methods notes live on the site for reference: no social posts, no email digest, no narration, podcast episode or video. `narration.py` and `digest.py` leave them out.
+- **Order and series (December 12, 2026).** Process notes first, then one note per reuse feature (citations, data, AI handoff, chart embeds, reproduction), each showing how to make the most of that feature on a real study and leading with the most open-source, portable tool before any proprietary one.
 - **Backlog.** Kept in the project's research files (methods-notes backlog). It is also a source for the article idea-generation step when research ideas run out; an idea taken from it still goes through the challenge note like any other.
 
 ## Podcast and narrated video
