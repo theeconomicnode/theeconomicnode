@@ -30,7 +30,7 @@ page's Listen line then point to it. GitHub releases have no bandwidth or total-
 releases"), so hosting stays free at any audience size; the feed itself lives on our own domain, so it can move to
 any other host without listeners resubscribing.
 
-Requires: ffmpeg, and for `make` the packages in tools/media/requirements.txt (Kokoro, free and open-weight, on the
+Requires: ffmpeg, and for `make` the packages in tools/media/requirements.txt (Phonon, free and open-weight, on the
 CPU) and Chrome or Chromium for the video frames.
 """
 import argparse, datetime as dt, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
@@ -230,7 +230,7 @@ def make(src, upload=True, video=True):
                     '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', f'{MP3_KBPS}k',
                     '-map_metadata', '-1', '-fflags', '+bitexact', '-id3v2_version', '3',
                     '-metadata', f'title={title}', '-metadata', f'artist={S["name"]}', '-metadata', f'album={S["name"]}',
-                    '-metadata', 'comment=Read by an AI-generated voice (Kokoro) from the published text.',
+                    '-metadata', f'comment=Read by an AI-generated voice ({tts.NAME}) from the published text.',
                     '-metadata', f'copyright=CC BY 4.0, {S["name"]}', mp3], input=pcm, check=True)
     shown = chunk_cues(cues)
     open(os.path.join(d, 'transcript.txt'), 'w', encoding='utf-8').write(N.script_text(blocks))
@@ -249,7 +249,7 @@ def make(src, upload=True, video=True):
           'source_file': src['file'], 'version': src.get('version'), 'date': src['date'],
           'duration_s': round(total, 2), 'words': N.words(blocks), 'script_sha256': N.script_sha(blocks),
           'voice': {'engine': tts.ENGINE, 'model': tts.MODEL, 'voice': tts.VOICE, 'lang': tts.LANG, 'speed': tts.SPEED,
-                    'ai_generated': True, 'model_sha256': tts.FILES['kokoro-v1.0.onnx']},
+                    'ai_generated': True, 'model_revision': tts.REVISION},
           'release': tag(src['id'], N.script_sha(blocks), tts.VOICE), 'assets': assets,
           'chapters': [[c['startTime'], c['title']] for c in ch]}
     json.dump(ep, open(os.path.join(d, 'episode.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

@@ -1,6 +1,6 @@
 name: Narration (podcast episode and long video)
 # On a pull request that publishes or changes a study, research note or methods note: read the page aloud with the
-# free, open-weight Kokoro voice, then commit the transcript, subtitles, chapters and episode.json to the pull request
+# free, open-weight Phonon voice (tools/media/tts.py), then commit the transcript, subtitles, chapters and episode.json to the pull request
 # and put the audio and the long video in a DRAFT release. Nothing is public until the founder merges: the site
 # deploy then publishes the release after checking every file (pages.yml, `make_media.py publish`).
 # A pull request narrates only the pages it changes; another page's stale narration never holds it up, and a failed
@@ -51,8 +51,8 @@ jobs:
       - uses: actions/cache@v4
         if: steps.todo.outputs.make == 'true'
         with:
-          path: ~/.cache/theeconomicnode/kokoro
-          key: kokoro-v1.0-${{ hashFiles('tools/media/tts.py') }}
+          path: ~/.cache/huggingface
+          key: voice-${{ hashFiles('tools/media/tts.py', 'tools/media/requirements.txt') }}
       - name: Install ffmpeg and the voice
         if: steps.todo.outputs.make == 'true'
         run: |
@@ -110,8 +110,8 @@ jobs:
       - uses: actions/cache@v4
         if: steps.todo.outputs.make == 'true'
         with:
-          path: ~/.cache/theeconomicnode/kokoro
-          key: kokoro-v1.0-${{ hashFiles('tools/media/tts.py') }}
+          path: ~/.cache/huggingface
+          key: voice-${{ hashFiles('tools/media/tts.py', 'tools/media/requirements.txt') }}
       - name: Install ffmpeg and the voice
         if: steps.todo.outputs.make == 'true'
         run: |

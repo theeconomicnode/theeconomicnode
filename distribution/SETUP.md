@@ -324,7 +324,7 @@ The X authorisation from step 4 didn't include permission to upload media. Run s
 
 ## 13. Podcast: list the show on Apple Podcasts and Spotify (10 minutes, once; approved December 10, 2026)
 
-The podcast is built and costs nothing: a free, open-weight voice (Kokoro) reads each published page in GitHub Actions, the audio sits in the repository's public releases (no bandwidth or storage limit), and the feed is ours at `https://theeconomicnode.com/podcast/feed.xml`. Listing it in the two big apps is the only step, and every new episode then appears in them by itself. Do it after the pull request that adds the podcast is merged and the feed is live (open the feed URL: it should show the first episode).
+The podcast is built and costs nothing: a free, open-weight voice (Phonon) reads each published page in GitHub Actions, the audio sits in the repository's public releases (no bandwidth or storage limit), and the feed is ours at `https://theeconomicnode.com/podcast/feed.xml`. Listing it in the two big apps is the only step, and every new episode then appears in them by itself. Do it after the pull request that adds the podcast is merged and the feed is live (open the feed URL: it should show the first episode).
 
 **Apple Podcasts (5 minutes, free; needs an Apple Account)**
 1. Go to https://podcasters.apple.com and sign in with an Apple Account kept for the institution.

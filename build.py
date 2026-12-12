@@ -454,7 +454,7 @@ def note_page(meta, body):
 # ---- podcast ------------------------------------------------------------------------------------------------------
 
 PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
-                'study, research note or methods note, narrated by an AI-generated voice (Kokoro, an open-source '
+                'study, research note or methods note, narrated by an AI-generated voice (Phonon, an open-source '
                 'text-to-speech model). Apart from a fixed opening and closing that say so, every word is the published '
                 'text, which a human editor approved. The page is the authoritative version; the audio adds nothing to it. '
                 'Research, not financial advice.')
@@ -502,7 +502,7 @@ def podcast_body():
     return ('<h1>Podcast</h1>\n<p class="lede">Our published research, read aloud. Each episode is the full text of one '
             'study, research note or methods note.</p>\n'
             '<aside class="kind-note" aria-label="About the voice"><p><b>Read by an AI-generated voice.</b> The narrator is '
-            '<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an open-source text-to-speech model, not a person. '
+            '<a href="https://huggingface.co/gradium/phonon-31m-en">Phonon</a>, an open-source text-to-speech model, not a person. '
             'Apart from a fixed opening and closing that say so, every word is the published text, which a human editor approved; '
             'tables, code and charts are left out. The written page is the authoritative version, and pronunciation can be imperfect.</p></aside>\n'
             f'<h2>Subscribe</h2><ul>{subs_}</ul>\n'
