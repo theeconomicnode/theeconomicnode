@@ -1,4 +1,4 @@
-<!--{"title":"When a transaction is not a payment","description":"Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.","path":"/methods/notes/when-a-transaction-is-not-a-payment/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"Why a Bitcoin transaction is not a payment | The Economic Node"}-->
+<!--{"title":"When a transaction is not a payment","description":"Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.","path":"/methods/notes/when-a-transaction-is-not-a-payment/","nav":"methods","kind":"methods-note","date":"2026-12-12","seo_title":"When a transaction is not a payment | The Economic Node"}-->
 <h1>When a transaction is not a payment</h1>
 <p class="lede">The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say "outputs" and "transactions" where others might say "payments" or "people". This note explains why, using the published data of study #1.</p>
 
@@ -6,7 +6,7 @@
 <p>A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.</p>
 <p>Four ordinary patterns break the link between an output and a payment:</p>
 <ul>
-<li><b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment, two outputs, and only one of them is a payment.</li>
+<li><b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.</li>
 <li><b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.</li>
 <li><b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.</li>
 <li><b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.</li>
