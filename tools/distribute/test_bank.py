@@ -56,6 +56,12 @@ class BankTests(unittest.TestCase):
         self.assertTrue(any('must end with the study link' in x for x in e))
         self.assertTrue(any('x_text goes without the link' in x for x in e))
 
+    def test_fill_includes_today_before_the_window(self):
+        import datetime as dt
+        utc = dt.timezone.utc
+        self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 9, 50, tzinfo=utc)), dt.date(2026, 12, 12))
+        self.assertEqual(B.first_fill_day(dt.datetime(2026, 12, 12, 13, 0, tzinfo=utc)), dt.date(2026, 12, 13))
+
     def test_numbers_ignores_small_counting_digits(self):
         self.assertEqual(B.numbers('3 checks found 10.9% in 2025'), ['10.9%', '2025'])
 
