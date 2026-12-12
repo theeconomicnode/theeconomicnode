@@ -23,7 +23,7 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication.
  14. Reading structure: layers 2 and 3 sit in disclosures closed by default, and the page has the <!-- where-next -->
-     marker after layer 1; the page leads with one lede (the reader's question), "The finding in one sentence", then
+     marker after layer 1; the page leads with the title, at most one short lede (no label, no "study", not repeating the title), "The finding in one sentence", then
      "In 30 seconds" as the single results summary, then the layers menu; no "In plain language" block; the technical
      summary (id="technical-summary") opens layer 2; the research outcome line and study metadata sit in layer 2
      (tools/STUDY-PACKAGE.md, "Reading structure"; founder, Dec 12, 2026).
@@ -121,8 +121,16 @@ def structure_errors(page_text):
     l1 = layer1_html(t)
     if re.search(r'<h[23][^>]*>\s*In plain language\s*</h[23]>', l1):
         errs.append('no "In plain language" block at the top: "In 30 seconds" is the single results summary')
-    if len(re.findall(r'<p class="lede"', l1)) > 1:
-        errs.append('one lede paragraph (the reader\'s question); the answer comes in "The finding in one sentence"')
+    ledes = re.findall(r'<p class="lede"[^>]*>(.*?)</p>', l1, re.S)
+    if len(ledes) > 1:
+        errs.append('at most one lede paragraph; the answer comes in "The finding in one sentence"')
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+    for lede in ledes:  # founder, Dec 12, 2026: no labels, no "study", no repeat of the title's question
+        txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', lede)).strip()
+        if re.search(r"reader'?s question|\bthis study\b|\bthe study\b", txt, re.I):
+            errs.append('the lede has no label ("The reader\'s question") and does not call the page "a study"')
+        if h1 and re.sub(r'<[^>]+>', '', h1.group(1)).strip().lower() in txt.lower():
+            errs.append('the lede repeats the title\'s question')
     for lid, name in (('evidence', 'layer 2'), ('materials', 'layer 3')):
         m = re.search(rf'<details class="layer"[^>]*\bid="{lid}"[^>]*>', t)
         if not m:
