@@ -328,25 +328,65 @@ def finding_statuses(root, reg, slug):
     return out
 
 
+EVIDENCE = {'confirmatory': 'tested once against a prediction written down and timestamped before the data was opened',
+            'exploratory': 'found while looking at the data; not tested against a prediction fixed in advance',
+            'interpretive': 'a reading of what the tested results mean; not itself a statistical test'}
+
+
+def measure_definitions(root, ids, base='https://theeconomicnode.com'):
+    """The current definition of each shared measure a study reports (measures.json), so a reader or an assistant gets
+    the exact TEN definition next to the finding instead of guessing what "round in dollars" means."""
+    p = os.path.join(root, 'measures.json')
+    if not ids or not os.path.isfile(p): return None
+    by = {m['id']: m for m in json.load(open(p, encoding='utf-8')).get('measures') or []}
+    out = []
+    for i in ids:
+        m = by.get(i)
+        if not m: continue
+        cur = m['versions'][-1]
+        out.append({k: v for k, v in {'id': i, 'name': m.get('name'), 'version': cur.get('version'), 'unit': m.get('unit'),
+                    'definition': cur.get('definition'), 'url': f'{base}/methods/measures/#{i}'}.items() if v})
+    return out or None
+
+
+def method_summary(sj, url):
+    """How the result was reached, in fields rather than prose: outcome, protocol and its timestamp, data source."""
+    pr, pv = sj.get('protocol') or {}, sj.get('provenance') or {}
+    m = {'outcome': sj.get('outcome'), 'claimType': sj.get('claim_type'),
+         'protocol': f'{url}protocol/protocol.md' if pr.get('file') and url else None,
+         'protocolTimestamped': pr.get('timestamped_utc'), 'protocolSha256': pr.get('sha256'),
+         'amendment': f'{url}{pr["amendment"]["file"]}' if (pr.get('amendment') or {}).get('file') and url else None,
+         'blockRange': pv.get('block_range'), 'dataSource': 'Bitcoin Core full node (public ledger), aggregates only' if pv.get('core_version') else None,
+         'evidenceKinds': EVIDENCE}
+    m = {k: v for k, v in m.items() if v not in (None, '', [], {})}
+    return m if len(m) > 1 else None
+
+
 def facts(root, site, entry, record):
     """The study's facts file, /data/<slug>/facts.json: what an assistant, a journalist or a fact-checker needs to state the
     finding correctly, every value word for word from the published study."""
     sj = _sj(root, entry['slug'])
     disc = sj.get('discovery') or {}
-    f = {'title': entry['title'], 'type': record.get('genre'), 'version': record.get('version'), 'published': record.get('datePublished'),
+    f = {'studyNumber': str(entry['id']) if entry.get('id') else None, 'title': entry['title'], 'type': record.get('genre'),
+         'version': record.get('version'), 'published': record.get('datePublished'), 'updated': record.get('dateModified'),
          'question': sj.get('question'), 'finding': sj.get('finding_sentence') or sj.get('short_answer'),
          'shortAnswer': sj.get('short_answer'), 'keyNumber': ({'number': disc.get('number'), 'sentence': disc.get('sentence')} if disc else None),
          'population': sj.get('population'), 'period': sj.get('period'), 'measurement': sj.get('unit'),
          'claimType': sj.get('claim_type'), 'outcome': sj.get('outcome') or sj.get('finding_type'),
          'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0], 'limitations': sj.get('limitations'),
          'findings': [{'id': f['id'], 'text': f['text'], 'kind': f.get('kind'), 'status': f['status'],
+                       'evidence': (f.get('basis') or {}).get('evidence'), 'test': (f.get('basis') or {}).get('test'),
                        'url': f'{record.get("url")}#finding-{f["id"]}', 'statusFrom': [b['slug'] for b in f['by']] or None,
                        'cite': finding_citation(entry, sj, f['id'], record.get('url')), 'doi': f.get('doi')}
                       for f in finding_statuses(root, _reg(root), entry['slug'])] or None,
          'whatItAdds': sj.get('what_it_adds'),
+         'measures': measure_definitions(root, sj.get('measures'), site['base_url']),
+         'method': method_summary(sj, record.get('url')),
+         'related': record.get('related'), 'connections': record.get('connections'),
          'source': record.get('url'), 'citation': record.get('citation'), 'doi': sj.get('doi'), 'data': record.get('dataApi'),
          'license': CCBY, 'note': 'Every value is quoted from the published study. State the finding with its population, period '
-         'and "does not show" line; the study page is authoritative.'}
+         'and "does not show" line, and keep confirmatory findings apart from exploratory ones and from interpretations '
+         '(findings[].evidence); the study page is authoritative.'}
     return {k: v for k, v in f.items() if v not in (None, '', [], {})}
 
 
@@ -486,3 +526,45 @@ def download_url(site, entry, sj):
     version = str(sj.get('version') or entry.get('version') or '1.0')
     major = 'v' + (version.split('.')[0] or '1')
     return f'{site["base_url"]}/data/{entry["slug"]}/{major}/{entry["slug"]}-v{version}.zip'
+
+
+def llms_full(site, facts_list, notes):
+    """/llms-full.txt: every published finding in plain text, one file, for AI tools that read a site's llms files
+    instead of crawling it. Built only from the facts files (word for word from each study), never written by hand."""
+    b = site['base_url']
+    L = [f'# {site["name"]}: published findings in full', '',
+         f'> {site.get("tagline") or site["name"]}. Every value below is quoted from the published study; the study page is authoritative. '
+         f'Index: {b}/llms.txt. Machine-readable: {b}/research/catalogue.json and /data/<study>/facts.json.', '',
+         'How to read the evidence labels: ' + '; '.join(f'{k}: {v}' for k, v in EVIDENCE.items()) + '. '
+         'Statuses change only when a later study replicates, qualifies or contradicts a finding.', '']
+    for f in facts_list:
+        L += [f'## {f["title"]}', '',
+              f'- {f.get("type") or "Study"}{" " + f["studyNumber"] if f.get("studyNumber") else ""}, version {f.get("version")}, '
+              f'published {f.get("published")}' + (f', updated {f["updated"]}' if f.get('updated') and f.get('updated') != f.get('published') else ''),
+              f'- URL: {f.get("source")}']
+        if f.get('doi'): L.append(f'- DOI: https://doi.org/{f["doi"]}')
+        for k, lab in (('question', 'Research question'), ('finding', 'Finding in one sentence'), ('outcome', 'Research outcome'),
+                       ('population', 'Population'), ('period', 'Period'), ('measurement', 'Measurement'),
+                       ('doesNotShow', 'What it does not show'), ('whatItAdds', 'What it adds')):
+            if f.get(k): L.append(f'- {lab}: {f[k]}')
+        if f.get('findings'):
+            L += ['', 'Findings (id, type, evidence, status):']
+            L += [f'- {x["id"]} ({x.get("kind")}; {x.get("evidence") or "evidence basis not recorded"}'
+                  + (f', test {x["test"]}' if x.get('test') else '') + f'; {x.get("status")}): {x["text"]} {x.get("url")}' for x in f['findings']]
+        if f.get('limitations'):
+            L += ['', 'Limitations:'] + [f'- {x}' for x in f['limitations']]
+        if f.get('measures'):
+            L += ['', 'Measures (TEN definitions):'] + [f'- {m.get("name")} ({m["id"]}, version {m.get("version")}): {m.get("definition")} {m.get("url")}' for m in f['measures']]
+        m = f.get('method') or {}
+        if m.get('protocol'):
+            L += ['', f'Method: predictions in {m["protocol"]}' + (f', timestamped {m["protocolTimestamped"]}' if m.get('protocolTimestamped') else '')
+                  + (f'; amendment {m["amendment"]}' if m.get('amendment') else '') + '.']
+        rel = [r if isinstance(r, str) else f'{r.get("url")} ({r.get("relation")}): {r.get("note") or ""}'.strip() for r in f.get('related') or []]
+        if rel: L += ['', 'Related studies:'] + [f'- {r}' for r in rel]
+        if f.get('data'): L.append(f'Data (CC0): {f["data"]}')
+        L += [f'Cite: {f.get("citation")}', '']
+    if not facts_list: L += ['No study is published yet.', '']
+    if notes:
+        L += ['## Methods notes (how we work; not findings)', ''] + [f'- {n["title"]}: {n["description"]} {b}{n["path"]}' for n in notes] + ['']
+    L += [f'Licence: text and charts CC BY 4.0, data CC0, code MIT. {b}/licence/']
+    return '\n'.join(L) + '\n'

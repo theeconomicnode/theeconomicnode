@@ -266,32 +266,70 @@ class MilestoneTests(unittest.TestCase):
 
 
 class AiAnswersTests(unittest.TestCase):
-    def test_scores_citations_and_mentions(self):
+    FACTS = {'title': 'Does anyone price in bitcoin?', 'finding': 'Small amounts are now more often round in dollars.'}
+    Q = [{'id': 'g1', 'text': 'q1', 'study': None}, {'id': 's1', 'text': 'q2', 'study': 'does-anyone-price-in-bitcoin'}]
+
+    def test_scores_citations_accuracy_and_modes(self):
         import ai_answers as A
         def ask_cited(q, env):
-            return ('See The Economic Node.', ['https://www.theeconomicnode.com/research/s/', 'https://example.org/x'])
+            return ('See The Economic Node.', ['https://www.theeconomicnode.com/research/does-anyone-price-in-bitcoin/', 'https://example.org/x'])
         def ask_not(q, env):
             return ('Nothing here.', ['https://example.org/y'])
         def ask_fail(q, env):
             raise TimeoutError()
-        engines = [('A', 'KA', ask_cited), ('B', 'KB', ask_not), ('C', 'KC', ask_fail), ('D', 'KD', ask_cited)]
-        L, t = A.run({'KA': 'x', 'KB': 'x', 'KC': 'x'}, questions=['q1', 'q2'], engines=engines, n_published=1)
-        self.assertEqual(t['A'], (2, 2, 2))
-        self.assertEqual(t['B'], (0, 0, 2))
+        graded = []
+        def grader(q, text, urls, facts, env):
+            graded.append(facts.get('title', 'general'))
+            return {'accurate': 'yes', 'evidence_kept_apart': 'yes', 'definitions': 'n.a.', 'other_research': 'yes', 'invented': []}
+        engines = [('A', 'KA', 'search', ask_cited), ('B', 'KB', 'search', ask_not), ('C', 'KC', 'search', ask_fail),
+                   ('D', 'KD', 'search', ask_cited), ('A', 'KA', 'memory', ask_not)]
+        L, t = A.run({'KA': 'x', 'KB': 'x', 'KC': 'x', 'OPENAI_API_KEY': 'k'}, questions=self.Q, engines=engines, n_published=1,
+                     grader=grader, facts_for=lambda slug: self.FACTS)
+        self.assertEqual((t['A (search)']['cited'], t['A (search)']['right'], t['A (search)']['accurate'], t['A (search)']['study_qs']), (2, 1, 1, 1))
+        self.assertEqual(t['B (search)']['cited'], 0)
+        self.assertEqual(t['A (memory)']['mentioned'], 0)
+        self.assertEqual(sorted(graded), ['Does anyone price in bitcoin?', 'general'])   # graded only when cited or named
         text = '\n'.join(L)
         self.assertIn('error: TimeoutError', text)
         self.assertIn('Not configured (KD is not set)', text)
         self.assertIn('example.org (2)', text)
+        self.assertLess(text.index('AI search and research assistants'), text.index('Models answering from memory'))
         L, t = A.run({'KA': 'x'}, questions=['q'], engines=engines, n_published=0)
         self.assertEqual(t, {})
         self.assertIn('nothing to cite', '\n'.join(L))
 
-    def test_urls_found_anywhere(self):
+    def test_wrong_or_invented_is_not_accurate_and_is_flagged(self):
+        import ai_answers as A
+        def ask(q, env):
+            return ('The Economic Node proved people price in dollars.', ['https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/'])
+        def grader(q, text, urls, facts, env):
+            return {'accurate': 'no', 'evidence_kept_apart': 'no', 'definitions': 'n.a.', 'other_research': 'no',
+                    'invented': ['proved people price in dollars'], 'note': 'Study says it does not show pricing.'}
+        L, t = A.run({'K': 'x', 'OPENAI_API_KEY': 'k'}, questions=self.Q[1:], engines=[('E', 'K', 'search', ask)], n_published=1,
+                     grader=grader, facts_for=lambda slug: self.FACTS)
+        self.assertEqual((t['E (search)']['right'], t['E (search)']['accurate'], t['E (search)']['invented']), (1, 0, 1))
+        text = '\n'.join(L)
+        self.assertIn('"proved people price in dollars"', text)
+        self.assertIn('Study says it does not show pricing.', text)
+
+    def test_right_study_needs_link_or_named_title(self):
+        import ai_answers as A
+        self.assertTrue(A.right_study('', ['https://theeconomicnode.com/data/s/v1/x.csv'], {}, 's'))
+        self.assertFalse(A.right_study('', ['https://theeconomicnode.com/research/other/'], {}, 's'))
+        self.assertTrue(A.right_study('The Economic Node asked: does anyone price in bitcoin', [], self.FACTS, 's'))
+        self.assertFalse(A.right_study('Does anyone price in bitcoin? Few do.', [], self.FACTS, 's'))   # title alone, no name
+
+    def test_question_set_and_urls(self):
         import ai_answers as A
         res = {'output': [{'type': 'message', 'content': [{'annotations': [{'url': 'https://theeconomicnode.com/a'}]}]},
                           {'type': 'search_results', 'results': [{'url': 'https://b.org/'}]}]}
         self.assertEqual(sorted(A.domain(u) for u in A.urls_in(res)), ['b.org', 'theeconomicnode.com'])
-        self.assertTrue(A.QUESTIONS and all('Economic Node' not in q for q in A.QUESTIONS))
+        qs = json.load(open(A.QUESTION_FILE, encoding='utf-8'))['questions']
+        self.assertEqual(len({q['id'] for q in qs}), len(qs))
+        self.assertTrue(all('economic node' not in q['text'].lower() and 'theeconomicnode' not in q['text'].lower() for q in qs))
+        reg = json.load(open(os.path.join(A.ROOT, 'studies.json'), encoding='utf-8'))
+        slugs = {s['slug'] for s in reg['studies']}
+        self.assertTrue(all(q['study'] is None or q['study'] in slugs for q in qs))
 
 
 if __name__ == '__main__':
