@@ -1,56 +1,66 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit",
- "post_sha256": "fd21aac8af08e31082f4812a988fc097b5af2f1d7cc86198322b11916526892a",
+ "post_sha256": "f51099bd6824c5b5d24dca62f34f49b5acb9c196baa8a3b0445e8cebe2002641",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0547,
+ "reviewed_with": 2,
+ "cost_usd": 0.0436,
  "usage": {
-  "prompt_tokens": 16260,
-  "completion_tokens": 2219,
-  "total_tokens": 18479,
+  "prompt_tokens": 18607,
+  "completion_tokens": 4995,
+  "total_tokens": 23602,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 1968,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1626,
+   "reasoning_tokens": 3308,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The source supports the qualified interpretation, but each version should show what was measured and say explicitly that rounding does not establish what anything is priced in.",
+ "verdict": "No blocking error. The interpretation is supported as a reading of one measure, but the post should put the measured population, a published figure and the limit of the inference in the text itself.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1 — interpretation and caveat",
-   "problem": "“We see little sign” of bitcoin as a unit of account is a qualified interpretation supported by the page, not a direct observation about pricing. “One window on the question, not the answer” leaves that distinction implicit. X adds a supported caveat about Lightning, but rounding cannot identify prices or intent even for the outputs the study can see. If the unit-of-account framing is retained, flag it for human approval.",
-   "fix": "Replace the closing caveat with: “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Can bitcoin be used as money without becoming the unit people count in?” is a question the study cannot answer. “One window … not the answer” signals caution without saying why. X's Lightning caveat is accurate, but even for visible outputs, rounding does not identify prices or what people intended.",
+   "fix": "Use the study's measured question: “When people send small amounts, are the amounts round in bitcoin, or round in dollars?” State the limit directly: “Rounding shows how amounts were written, not what people intended.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1 — evidence",
-   "problem": "“How small amounts are written on the chain” does not tell a standalone reader that the study measured rounding in transaction outputs, or give a published figure, population or period. If using the dollar comparison, keep both bitcoin thresholds: which measure leads depends on the threshold.",
-   "fix": "Use the published comparison: “Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“How small amounts are written on the chain” leaves the under-$100 and simple-transaction scope to the alt text. The body also gives no figure behind “little sign,” so it does not show that the comparison depends on which bitcoin rounding measure is used.",
+   "fix": "Put the published comparison in the body: “In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars.” Specify “under $100” and “net of chance,” and retain “Counted down to 1,000 sats, 5.6% were round in bitcoin.”"
   },
   {
    "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“2014 to 2026” matches the approved alt text, and the percentages are supported. The supplied chart description does not carry the source or indicate that the final year is partial.",
+   "fix": "Retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).”"
+  },
+  {
+   "id": "F4",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and Nostr, part 1 — full text",
-   "problem": "The two versions repeat the same copy and link verbatim, from “Can bitcoin be used as money” to “One window on the question, not the answer.”",
-   "fix": "Lead one version with the longer-run finding instead: “The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.” Retain the study link."
+   "rule": 0,
+   "where": "X, part 1 image alt",
+   "problem": "The supplied “Line chart, 2014 to 2026” alt text indicates a possible image attachment for a text-only X version.",
+   "fix": "Use the published finding in the text instead: “The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.” Omit the chart and alt text on X."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered chart carries its source, caption and partial-2026 label; only the alt text was supplied."
+ ],
  "responses": {}
 }
