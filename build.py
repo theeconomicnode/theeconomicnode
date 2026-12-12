@@ -252,7 +252,8 @@ def follow_box(slug):
             + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
 
 def suggest_box(slug, title):
-    """'Suggest a research question' (founder, December 11, 2026): a route from readers into research discovery, not
+    """Not shown on study pages since December 12, 2026 (founder: the page is busy enough); kept for reference.
+    'Suggest a research question' (founder, December 11, 2026): a route from readers into research discovery, not
     a reader-support channel, so nothing promises an answer. Submissions (a GitHub issue form, or email) go into the
     idea intake (tools/discovery/collect.py source "reader") and pass the normal research gates. Only the question
     text is kept, never a name or address."""
@@ -1165,7 +1166,7 @@ def add_where_next(dest, paths, slug):
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read()
     if '<!-- where-next -->' in doc:
-        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + connections_block(slug) + where_next(paths, slug) + suggest_box(slug, _title(slug)) + follow_box(slug) + support_box(), 1))
+        open(page_f, 'w', encoding='utf-8').write(doc.replace('<!-- where-next -->', related_block(slug) + connections_block(slug) + where_next(paths, slug) + follow_box(slug) + support_box(), 1))
 
 def add_data_through(dest):
     box = data_through_box(dest)
@@ -1218,10 +1219,9 @@ def add_embeds(entry, dest):
     m = re.search(r'<nav class="layers"[^>]*>.*?</nav>\n?', doc, re.S)
     if use and m: doc = doc[:m.end()] + use + doc[m.end():]
     more = use_more(entry)
-    for anchor in ('<nav class="where-next"', '<h2>Suggest a research question', '<details class="layer" id="evidence"'):
+    for anchor in ('<nav class="where-next"', '<aside class="follow-box"', '<details class="layer" id="evidence"'):
         if anchor in doc:
             i = doc.find(anchor)
-            if anchor.startswith('<h2'): i = doc.rfind('<', 0, i)  # the box that holds the heading
             doc = doc[:i] + more + doc[i:]; break
     open(page_f, 'w', encoding='utf-8').write(doc)
 
