@@ -1,29 +1,28 @@
 # Translation review: /pt/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-12; brief sha256 `40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8`; translation sha256 `ccb0e7270788b744444d087d1e7a51e1e02e9ac617921e584a6b3fa234570627`; 34202 tokens in, 7854 out; about $0.07.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-12; brief sha256 `40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8`; translation sha256 `97e08a66a332139139e73cc7288aaaef788895ce0a471ac16b6662d43e2c6007`; 34224 tokens in, 7731 out; about $0.07.
 
 ## Verdict
 
-Somente após as correções abaixo. A descrição precisa distinguir a abertura dos dados do momento em que eles foram vistos, e o título do gráfico precisa deixar claro que a liderança é medida por ano, não em cada dia individual.
+Publicável como tradução identificada somente após as correções abaixo. É preciso preservar a distinção entre um empate estatístico e a igualdade das parcelas, deixar claro o que as porcentagens em dólares medem e manter a transferência como unidade de análise na comparação com o estudo anterior.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Analisamos [...] com previsões congeladas antes de ver os dados” não deixa claro que as previsões foram testadas e troca o marco verificável da abertura dos dados pelo momento em que alguém os viu. O estudo distingue expressamente esses dois eventos.  
-  Proposed fix: Os valores pequenos em bitcoin hoje são redondos em dólares ou em bitcoin? Testamos as previsões, congeladas antes da abertura dos dados, usando todos os blocos desde 2010.
-- **F2** (major, segment 3): “Versão 1,0” altera o identificador da versão publicada. “1.0” é um rótulo de versão, não um número decimal a ser localizado; ele também aparece no nome do arquivo de dados.  
-  Proposed fix: <span class="badge b-study">Estudo</span> <span class="muted">Versão 1.0 · Publicado em 10 de dezembro de 2026 · Última reavaliação em 10 de dezembro de 2026</span>
-- **F3** (critical, segment 71): “Os dólares lideram em todos os dias” pode ser lido como liderança em cada dia desde 2025. O achado compara, por ano, a série que inclui todos os dias com a série restrita aos dias calmos.  
-  Proposed fix: Desde 2025, os dólares lideram na comparação anual, tanto considerando todos os dias quanto considerando apenas os dias calmos
-- **F4** (major, segment 75): “2023–24 ficaram próximos demais para decidir” põe os anos como objeto da comparação. O que ficou próximo demais para determinar a liderança foram as duas parcelas em cada um desses anos.  
-  Proposed fix: Nos dias calmos, os dólares já estavam à frente em 2020–22, mas, em 2023–24, as duas parcelas ficaram próximas demais para determinar qual liderava. Por isso, a regra que fixamos de antemão situa em 2025 o início da liderança duradoura.
-- **F5** (major, segment 106): “Cada achado é [...] reexecutado” atribui a reexecução ao achado, em vez de à análise que o produziu, e obscurece o procedimento de verificação descrito no link.  
-  Proposed fix: <b>Veja como a pesquisa é feita.</b> <a href="/methods/">Nossos métodos: como testamos cada achado, repetimos a análise que o produziu e revisamos o achado.</a>
-- **F6** (major, segment 270): “Transferências avulsas” pode indicar transferências não recorrentes. O contraste do trabalho citado é estrutural: uma única transferência na transação, em oposição a várias transferências na mesma transação.  
-  Proposed fix: com valores em dólares inteiros muito mais frequentes nas transações com uma única transferência do que nas transações com várias transferências
-- **F7** (major, segment 330): “Variação de preço do dia” pode indicar a mudança entre a abertura e o fechamento, ou entre fechamentos. O gráfico agrupa os dias pela amplitude entre a máxima e a mínima do próprio dia.  
-  Proposed fix: os valores redondos segundo a amplitude entre a máxima e a mínima do preço de cada dia em 2025
+- **F1** (major, segment 19): “A parcela em dólares variou entre 1,7% e 5,1%” pode ser lido como a parcela denominada em dólares. A faixa anual se refere às saídas com valores classificados como redondos em dólares.  
+  Proposed fix: A parcela de saídas com valores redondos em dólares variou entre 1,7% e 5,1% ao ano, um pouco mais alta em média do que em 2015–19.
+- **F2** (major, segment 43): “A parcela em dólares” e “a parcela em bitcoin” podem sugerir uma divisão das saídas por moeda. A verificação compara dois critérios de arredondamento aplicados às mesmas saídas.  
+  Proposed fix: A parcela de saídas com valores redondos em dólares está fortemente associada à amplitude de preço do dia, mas o ano de cruzamento não se altera. Nos dias calmos, essa parcela é muito maior: em 2025, foi de 5,5% nos dias mais calmos e de 1,2% nos mais voláteis. A parcela de saídas com valores redondos em bitcoin também foi um pouco maior nos dias voláteis, 2,8% ante 1,9%.
+- **F3** (critical, segment 125): “Houve empate entre as duas medidas em cada ano de 2023–24” sugere que as parcelas foram iguais. “Tied” é a classificação definida no segmento 199: o intervalo da diferença inclui zero, sem implicar igualdade.  
+  Proposed fix: Nos dias calmos, os dólares também estavam à frente em 2020–22 entre as transações simples, e o resultado foi classificado como “empate” em 2023 e 2024.
+- **F4** (critical, segment 133): “Houve empate entre as duas medidas em cada ano de 2023–24” apresenta como igualdade das medidas o que o inglês relata como uma classificação estatística.  
+  Proposed fix: Nos dias calmos, os dólares também estavam à frente em 2020–22, e o resultado foi classificado como “empate” em 2023 e 2024.
+- **F5** (critical, segment 247): “Anos em que houve empate entre as duas medidas” perde a distinção entre os anos classificados como “tied” e anos em que as parcelas teriam sido iguais.  
+  Proposed fix: E os dois anos classificados como “empate”, 2023–24, são justamente aqueles em que suspeitamos de distorção.
+- **F6** (major, segment 266): “A parcela em dólares de 2024 (1,7%)” não deixa claro que 1,7% mede a frequência de valores redondos em dólares, e não a proporção de saídas denominadas em dólares.  
+  Proposed fix: Em 2024, a parcela de saídas com valores redondos em dólares (1,7%) foi a mais baixa dos últimos anos.
+- **F7** (critical, segment 270): “Valores em dólares inteiros muito mais frequentes nas transações com uma única transferência do que nas transações com várias transferências” permite ler a comparação como uma frequência por transação. O inglês compara transferências individuais nos dois grupos.  
+  Proposed fix: cerca de 187 milhões de transferências, 23,7% delas em dólares inteiros em média, com uma proporção muito maior de valores em dólares inteiros entre as transferências feitas isoladamente do que entre as transferências incluídas em transações com várias transferências.
 
 ## Could not verify
 
-- No segmento 133, “first lead” não pode ser entendido literalmente como a primeira liderança histórica sem entrar em conflito com a liderança anterior mencionada na mesma frase. “Vantagem duradoura” segue a regra explicitada nos segmentos 70 e 247.
-- No segmento 326, o inglês “open links” não esclarece se a revisão verificou o funcionamento dos links ou se eles levavam a materiais de acesso aberto. O trecho não permite confirmar qual sentido “acessibilidade dos links” deve preservar.
+- No segmento 271, o inglês não deixa claro se a comparação com o critério de 1.000 sats também se aplica aos dias calmos. A tradução mantém essa ambiguidade.
