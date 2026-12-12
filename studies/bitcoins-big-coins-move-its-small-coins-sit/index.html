@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Do big bitcoin holdings sit like $100 bills? On the chain, bitcoin in large coins was spent far more often than bitcoin in small ones, 2014–2025.">
+<title>Bitcoin's big coins move, its small coins sit</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-research-note">Research note</span> <span class="muted">Version 1.0 · Published December 12, 2026 · Last reassessed December 10, 2026</span></p>
+<h1>Bitcoin's big coins move, its small coins sit</h1>
+<p class="lede" style="margin-bottom:.4em"><b>The reader's question: Do people hoard big amounts of bitcoin the way they hoard $100 bills?</b> In cash, small notes change hands all the time and large notes tend to sit in drawers and safes. Bitcoin has no notes, but every balance is held in pieces of very different sizes: each transaction creates new amounts, called outputs, and each is used up whole when it is spent, with any change returned as a new output. We call them coins here. They range from tiny amounts to hundreds of bitcoin. Taking cash as the comparison that suggests the question, we asked whether the large ones sit and the small ones circulate.</p>
+<p class="lede"><b>They don't: on Bitcoin's chain it is closer to the other way round.</b> Over 2014 to 2025, the bitcoin held in the smallest coins we tested was spent about once a year relative to how much of it there was, and the bitcoin in coins of 100 BTC or more about 45 times a year. In every single year, the smallest coins were the quietest and larger coins busier, though not always in perfect order. This is about coins, not people: a transfer between two wallets of the same service counts as spending, and the chain doesn't show who holds what.</p>
+
+<div id="article">
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>On Bitcoin's chain, the bitcoin held in large coins is spent far more often, relative to how much of it exists, than the bitcoin held in small ones: over 2014 to 2025, about 45 times a year for coins of 100 BTC or more against about once a year for coins of 1,000 to 10,000 sats, the reverse of what the cash comparison would predict.</b></p>
+<h3>In plain language</h3>
+<p>A <dfn>sat</dfn> is a hundred-millionth of a bitcoin. We sorted every coin of 1,000 sats or more into eight size bands, from 1,000–10,000 sats up to 100 BTC or more, rebuilt how much bitcoin each band held on every day from the start of the chain, and measured, for 2014 to 2025, how much of each band's bitcoin was spent per year compared with how much it held. If coin sizes worked like cash, the big bands would be the quiet ones. Instead the smallest band was the quietest in every year, and over the whole period the biggest band was the busiest. Big coins that were spent were also spent young: on average after about a week, against about three months for the smallest coins. The data can't say why. Possible reasons include large services moving working balances between their own wallets, large payments returning large change, and small coins that cost too much in fees to move, but none of these is measured here.</p>
+<details class="tech" id="technical-summary"><summary>Technical summary <span>methods and principal results</span></summary>
+<p>From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band in sats (b1 1,000–10,000 sats … b8 100 BTC or more; b0, under 1,000 sats, is excluded), with the summed age of spent outputs. A coin keeps its band for life, so each band's stock is cumulative creation minus spending; the reconstructed total stock is 99.9996% of the subsidy issued to that height, with no negative band-days (check T0 passed). Turnover V = (sats spent in 2014–2025 / 12) / (mean over the 12 years of each year's average daily stock); mean age at spending A = summed age in blocks / coins spent / 144. Predictions were frozen and timestamped on Bitcoin before the data were opened, and run once. H1 (turnover falls with size; supported if Spearman ρ ≤ −0.8, partial if −0.8 < ρ < −0.4) and H2 (age at spending rises with size; supported if ρ ≥ 0.8, partial if 0.4 < ρ < 0.8) are each not supported. The observed signs are the opposite of the predictions: ρ = +1.00 for turnover (1.14 per year for b1 to 44.7 for b8) and −0.98 for age (96 days for b1 to 7–8 days for b7–b8). Exploratory checks after the run: yearly turnover ρ between +0.76 and +1.00, with b1 lowest and b8 above b1 in every year, though the order is strictly increasing only in 2016, 2017 and 2019; count turnover, pooled the same way, 1.09 to 36.0 per year. Construction check (protocol P009b, frozen and timestamped before its data were opened, run once on 1.25 billion transactions outside the exploration sample, 2014–2025): standardising every band to the same mix of transaction kinds, the b1/b8 ratio of value-weighted mean age at spending falls from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99; ρ = −1.00), within simple one-input sends 4.40 (2.89–7.16), against a pre-stated meaningful factor of 2: outcome "gradient survives construction". The standardised ratio was 9.63 in 2014–2022 and 1.98 in 2023–2025 (ratio 0.21, 0.15–0.30).</p>
+</details>
+</section>
+
+<nav class="layers" aria-label="Layers of this note"><span>This note in three layers:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>Turnover rises with size:</b> averaged over 2014–2025, money in coins of 1,000–10,000 sats was spent about 1.1 times a year relative to its stock; in coins of 100 BTC or more, 44.7 times a year.</li>
+<li><b>Big coins are spent young:</b> coins of 10 BTC or more that were spent had been held about a week on average (7–8 days), against 96 days for the smallest coins.</li>
+<li><b>Every year, roughly:</b> in each year from 2014 to 2025 the smallest coins were the quietest and larger coins busier, but the order was perfect only in 2016, 2017 and 2019; in 2025, for example, coins of 10–100 BTC turned over faster than coins of 100 BTC or more. Counting coins instead of weighting by value gives the same pooled ordering.</li>
+<li><b>Not just how transactions are built:</b> giving every size band the same mix of transaction kinds shrinks the age gap from about 14 times to about 5, still well above the 2 times we set as the bar for a gap that matters; the gap has narrowed sharply since 2023.</li>
+<li><b>Where the money sits:</b> at the end of the scan (block 979,414, December 9, 2026), about 22,700 coins of 100 BTC or more held about 11.5 million BTC, 57% of all bitcoin then in existence.</li>
+</ul>
+</section>
+
+<figure class="fig" id="chart-turnover">
+<p class="ctitle">Bigger coins turn over faster</p>
+<p class="csub">Times a year each size band was spent relative to its stock, 2014–2025 average</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 614" width="600" height="614" role="img">
+<rect x="16" y="6" width="16" height="16" fill="var(--btc)"/><text x="38" y="20" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">Value turnover</text>
+<rect x="184" y="6" width="16" height="16" fill="var(--usd)"/><text x="206" y="20" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">Count turnover</text>
+<text x="16" y="54" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">1k–10k sats</text>
+<rect x="16" y="60" width="12.4" height="16" fill="var(--btc)"/>
+<text x="34.4" y="73.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">1.1×</text>
+<rect x="16" y="80" width="11.8" height="16" fill="var(--usd)"/>
+<text x="33.8" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">1.1×</text>
+<text x="16" y="124" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">10k–100k sats</text>
+<rect x="16" y="130" width="41.0" height="16" fill="var(--btc)"/>
+<text x="63.0" y="143.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">3.8×</text>
+<rect x="16" y="150" width="31.2" height="16" fill="var(--usd)"/>
+<text x="53.2" y="163.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">2.9×</text>
+<text x="16" y="194" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.001–0.01 BTC</text>
+<rect x="16" y="200" width="73.8" height="16" fill="var(--btc)"/>
+<text x="95.8" y="213.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">6.8×</text>
+<rect x="16" y="220" width="68.1" height="16" fill="var(--usd)"/>
+<text x="90.1" y="233.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">6.3×</text>
+<text x="16" y="264" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.01–0.1 BTC</text>
+<rect x="16" y="270" width="90.3" height="16" fill="var(--btc)"/>
+<text x="112.3" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">8.4×</text>
+<rect x="16" y="290" width="83.5" height="16" fill="var(--usd)"/>
+<text x="105.5" y="303.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">7.7×</text>
+<text x="16" y="334" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.1–1 BTC</text>
+<rect x="16" y="340" width="133.0" height="16" fill="var(--btc)"/>
+<text x="155.0" y="353.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">12.3×</text>
+<rect x="16" y="360" width="116.4" height="16" fill="var(--usd)"/>
+<text x="138.4" y="373.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">10.8×</text>
+<text x="16" y="404" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">1–10 BTC</text>
+<rect x="16" y="410" width="250.9" height="16" fill="var(--btc)"/>
+<text x="272.9" y="423.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">23.2×</text>
+<rect x="16" y="430" width="191.8" height="16" fill="var(--usd)"/>
+<text x="213.8" y="443.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">17.8×</text>
+<text x="16" y="474" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">10–100 BTC</text>
+<rect x="16" y="480" width="273.6" height="16" fill="var(--btc)"/>
+<text x="295.6" y="493.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">25.3×</text>
+<rect x="16" y="500" width="308.9" height="16" fill="var(--usd)"/>
+<text x="330.9" y="513.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">28.6×</text>
+<text x="16" y="544" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">100+ BTC</text>
+<rect x="16" y="550" width="482.7" height="16" fill="var(--btc)"/>
+<text x="504.7" y="563.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">44.7×</text>
+<rect x="16" y="570" width="388.2" height="16" fill="var(--usd)"/>
+<text x="410.2" y="583.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">36.0×</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 701" width="420" height="701" role="img">
+<rect x="16" y="6" width="18" height="18" fill="var(--btc)"/><text x="41" y="22" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">Value turnover</text>
+<rect x="209" y="6" width="18" height="18" fill="var(--usd)"/><text x="234" y="22" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">Count turnover</text>
+<text x="16" y="61" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">1k–10k sats</text>
+<rect x="16" y="67" width="7.6" height="19" fill="var(--btc)"/>
+<text x="29.6" y="81.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">1.1×</text>
+<rect x="16" y="90" width="7.3" height="19" fill="var(--usd)"/>
+<text x="29.3" y="104.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">1.1×</text>
+<text x="16" y="140" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">10k–100k sats</text>
+<rect x="16" y="146" width="25.3" height="19" fill="var(--btc)"/>
+<text x="47.3" y="160.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">3.8×</text>
+<rect x="16" y="169" width="19.2" height="19" fill="var(--usd)"/>
+<text x="41.2" y="183.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">2.9×</text>
+<text x="16" y="219" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.001–0.01 BTC</text>
+<rect x="16" y="225" width="45.6" height="19" fill="var(--btc)"/>
+<text x="67.6" y="239.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">6.8×</text>
+<rect x="16" y="248" width="42.1" height="19" fill="var(--usd)"/>
+<text x="64.1" y="262.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">6.3×</text>
+<text x="16" y="298" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.01–0.1 BTC</text>
+<rect x="16" y="304" width="55.8" height="19" fill="var(--btc)"/>
+<text x="77.8" y="318.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">8.4×</text>
+<rect x="16" y="327" width="51.6" height="19" fill="var(--usd)"/>
+<text x="73.6" y="341.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">7.7×</text>
+<text x="16" y="377" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.1–1 BTC</text>
+<rect x="16" y="383" width="82.1" height="19" fill="var(--btc)"/>
+<text x="104.1" y="397.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">12.3×</text>
+<rect x="16" y="406" width="71.9" height="19" fill="var(--usd)"/>
+<text x="93.9" y="420.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">10.8×</text>
+<text x="16" y="456" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">1–10 BTC</text>
+<rect x="16" y="462" width="154.9" height="19" fill="var(--btc)"/>
+<text x="176.9" y="476.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">23.2×</text>
+<rect x="16" y="485" width="118.4" height="19" fill="var(--usd)"/>
+<text x="140.4" y="499.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">17.8×</text>
+<text x="16" y="535" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">10–100 BTC</text>
+<rect x="16" y="541" width="168.9" height="19" fill="var(--btc)"/>
+<text x="190.9" y="555.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">25.3×</text>
+<rect x="16" y="564" width="190.8" height="19" fill="var(--usd)"/>
+<text x="212.8" y="578.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">28.6×</text>
+<text x="16" y="614" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">100+ BTC</text>
+<rect x="16" y="620" width="298.1" height="19" fill="var(--btc)"/>
+<text x="320.1" y="634.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">44.7×</text>
+<rect x="16" y="643" width="239.8" height="19" fill="var(--usd)"/>
+<text x="261.8" y="657.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">36.0×</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> value turnover divides the bitcoin spent from a band per year by the average amount held in that band; count turnover does the same with numbers of coins. 44.7× means the bitcoin spent from coins of 100 BTC or more in a year was about 45 times what that band held on an average day. It is not how often any one coin moved (each coin is spent only once), and moves between one owner's own wallets count. A busy band can still contain many coins that never move.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Coin size</th><th>Value turnover per year</th><th>Count turnover per year</th><th>Mean age at spending</th></tr></thead><tbody><tr><td>1k–10k sats</td><td>1.1</td><td>1.1</td><td>96 days</td></tr><tr><td>10k–100k sats</td><td>3.8</td><td>2.9</td><td>59 days</td></tr><tr><td>0.001–0.01 BTC</td><td>6.8</td><td>6.3</td><td>31 days</td></tr><tr><td>0.01–0.1 BTC</td><td>8.4</td><td>7.7</td><td>24 days</td></tr><tr><td>0.1–1 BTC</td><td>12.3</td><td>10.8</td><td>18 days</td></tr><tr><td>1–10 BTC</td><td>23.2</td><td>17.8</td><td>13 days</td></tr><tr><td>10–100 BTC</td><td>25.3</td><td>28.6</td><td>7 days</td></tr><tr><td>100+ BTC</td><td>44.7</td><td>36.0</td><td>8 days</td></tr></tbody></table></div></details>
+<p class="src">Bands include their lower bound and exclude their upper bound. Source: The Economic Node, main run of December 10, 2026; count turnover is a check added after it.</p>
+</figure>
+
+<h2>What we measured</h2>
+<p>A bitcoin balance is held as a set of <b>coins</b>, each created by one transaction and used up whole by a later one. Coin sizes aren't fixed like banknotes: they come out of whatever amounts people and services send, plus the change returned to the sender. So we grouped coins into eight size bands by their amount in sats. A coin never changes band, so by adding up every coin created and spent since the first block we could track how much bitcoin each band held on every day, including coins never spent, and how much of it was spent in each year from 2014 to 2025.</p>
+<p>Two measures answer the question. <b>Turnover</b> is the bitcoin spent from a band per year divided by the bitcoin the band held on an average day, like the velocity of money for one slice of the money stock. <b>Age at spending</b> is how long, on average, a coin had existed when it was spent. If Bitcoin's large coins behaved like $100 bills, they would have low turnover and old age at spending.</p>
+
+<figure class="fig" id="chart-age">
+<p class="ctitle">Bigger coins are spent younger</p>
+<p class="csub">Mean age of coins when they were spent, in days, 2014–2025</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 424" width="600" height="424" role="img">
+<text x="16" y="24" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">1k–10k sats</text>
+<rect x="16" y="30" width="482.7" height="16" fill="var(--btc)"/>
+<text x="504.7" y="43.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">96 days</text>
+<text x="16" y="74" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">10k–100k sats</text>
+<rect x="16" y="80" width="294.1" height="16" fill="var(--btc)"/>
+<text x="316.1" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">59 days</text>
+<text x="16" y="124" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.001–0.01 BTC</text>
+<rect x="16" y="130" width="155.1" height="16" fill="var(--btc)"/>
+<text x="177.1" y="143.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">31 days</text>
+<text x="16" y="174" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.01–0.1 BTC</text>
+<rect x="16" y="180" width="119.6" height="16" fill="var(--btc)"/>
+<text x="141.6" y="193.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">24 days</text>
+<text x="16" y="224" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.1–1 BTC</text>
+<rect x="16" y="230" width="89.1" height="16" fill="var(--btc)"/>
+<text x="111.1" y="243.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">18 days</text>
+<text x="16" y="274" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">1–10 BTC</text>
+<rect x="16" y="280" width="62.9" height="16" fill="var(--btc)"/>
+<text x="84.9" y="293.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">13 days</text>
+<text x="16" y="324" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">10–100 BTC</text>
+<rect x="16" y="330" width="35.3" height="16" fill="var(--btc)"/>
+<text x="57.3" y="343.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">7 days</text>
+<text x="16" y="374" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">100+ BTC</text>
+<rect x="16" y="380" width="41.6" height="16" fill="var(--btc)"/>
+<text x="63.6" y="393.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">8 days</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 483" width="420" height="483" role="img">
+<text x="16" y="27" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">1k–10k sats</text>
+<rect x="16" y="33" width="298.1" height="19" fill="var(--btc)"/>
+<text x="320.1" y="47.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">96 days</text>
+<text x="16" y="83" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">10k–100k sats</text>
+<rect x="16" y="89" width="181.6" height="19" fill="var(--btc)"/>
+<text x="203.6" y="103.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">59 days</text>
+<text x="16" y="139" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.001–0.01 BTC</text>
+<rect x="16" y="145" width="95.8" height="19" fill="var(--btc)"/>
+<text x="117.8" y="159.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">31 days</text>
+<text x="16" y="195" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.01–0.1 BTC</text>
+<rect x="16" y="201" width="73.9" height="19" fill="var(--btc)"/>
+<text x="95.9" y="215.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">24 days</text>
+<text x="16" y="251" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.1–1 BTC</text>
+<rect x="16" y="257" width="55.0" height="19" fill="var(--btc)"/>
+<text x="77.0" y="271.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">18 days</text>
+<text x="16" y="307" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">1–10 BTC</text>
+<rect x="16" y="313" width="38.9" height="19" fill="var(--btc)"/>
+<text x="60.9" y="327.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">13 days</text>
+<text x="16" y="363" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">10–100 BTC</text>
+<rect x="16" y="369" width="21.8" height="19" fill="var(--btc)"/>
+<text x="43.8" y="383.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">7 days</text>
+<text x="16" y="419" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">100+ BTC</text>
+<rect x="16" y="425" width="25.7" height="19" fill="var(--btc)"/>
+<text x="47.7" y="439.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">8 days</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the average counts only coins that were spent between 2014 and 2025, each coin equally, with ages converted from blocks at 144 blocks a day. A coin that has never moved doesn't enter it, so this is not the age of the coins people hold now.</p>
+<p class="src">Source: The Economic Node, main run of December 10, 2026.</p>
+</figure>
+
+<h2>The surprising part</h2>
+<p>More than half of all bitcoin sits in about 22,700 coins of 100 BTC or more, yet over 2014 to 2025 that band had the highest turnover of all, not the lowest. The quiet end is the smallest coins, the opposite of where cash keeps its idle money.</p>
+
+<h2>The strongest counterargument</h2>
+<p><b>What it suggests:</b> on Bitcoin's chain, large coins are where bitcoin moves most, closer to money in a business's current account than to banknotes in a safe. <b>What else could explain it:</b> the mechanics of how coins are made and moved. Services may shift large balances between their own wallets; large payments return large change that may be spent again soon; wallets' coin-selection rules, batching and fee levels decide which coins get spent; and small coins can be left alone when fees approach their value. Some of these raise the spending side of a band, some its stock, and some both, so their net effect on the comparison is unknown. Large cold-storage holdings and lost coins work the other way, lowering the turnover of the bands they sit in. Part of the answer may therefore be mechanical rather than behavioural: change outputs and services' internal moves create and spend large coins quickly without anyone deciding to spend more, and showing that would be a finding in itself. <b>What tells them apart:</b> we can't identify holders, by design, so we can't separate most of these readings. One of them we could test: that the pattern comes from how transactions are built. The next section gives the result. <b>Unresolved:</b> whether people who hold large amounts for themselves leave them still, as banknote holders do, is not visible in this measure.</p>
+
+<h2>Is it just how transactions are built?</h2>
+<p>Partly, but not mostly. Change, batching and consolidation are ways of building a transaction, and they could make large coins look busy without anyone choosing to spend more. To check, we sorted the spends of 2014 to 2025 into kinds of transaction (simple sends, batched payouts, consolidations and others), using about 1.25 billion transactions that we had not looked at while exploring, and a test we fixed in advance. We then gave every coin-size band the same mix of transaction kinds and compared how old coins were when they were spent.</p>
+<p>The gap shrinks but stays large. Without the adjustment, coins of 1,000–9,999 sats were about 14 times older when spent than coins of 100 BTC or more; with it, about 4.8 times (95% interval 3.9 to 6.0). Within the plainest kind of transaction, one coin in and one or two out, the gap was about 4.4 times (2.9 to 7.2). Our bar for a gap that matters was 2 times.</p>
+
+<figure class="fig" id="chart-construction">
+<p class="ctitle">How transactions are built explains part of the gap, not most</p>
+<p class="csub">How many times older coins of 1,000–10,000 sats were when spent than coins of 100 BTC or more</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" width="600" height="274" role="img">
+<text x="16" y="24" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">No adjustment</text>
+<rect x="16" y="30" width="482.7" height="16" fill="var(--btc)"/>
+<text x="504.7" y="43.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">13.9×</text>
+<text x="16" y="74" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">Same mix of transaction kinds</text>
+<rect x="16" y="80" width="166.4" height="16" fill="var(--btc)"/>
+<text x="188.4" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">4.8×</text>
+<text x="16" y="124" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">Simple one-coin sends only</text>
+<rect x="16" y="130" width="153.2" height="16" fill="var(--btc)"/>
+<text x="175.2" y="143.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">4.4×</text>
+<text x="16" y="174" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">Same mix, 2014–2022</text>
+<rect x="16" y="180" width="335.0" height="16" fill="var(--btc)"/>
+<text x="357.0" y="193.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">9.6×</text>
+<text x="16" y="224" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">Same mix, 2023–2025</text>
+<rect x="16" y="230" width="68.8" height="16" fill="var(--btc)"/>
+<text x="90.8" y="243.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">2.0×</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 312" width="420" height="312" role="img">
+<text x="16" y="27" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">No adjustment</text>
+<rect x="16" y="33" width="298.1" height="19" fill="var(--btc)"/>
+<text x="320.1" y="47.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">13.9×</text>
+<text x="16" y="83" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">Same mix of transaction kinds</text>
+<rect x="16" y="89" width="102.8" height="19" fill="var(--btc)"/>
+<text x="124.8" y="103.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">4.8×</text>
+<text x="16" y="139" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">Simple one-coin sends only</text>
+<rect x="16" y="145" width="94.6" height="19" fill="var(--btc)"/>
+<text x="116.6" y="159.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">4.4×</text>
+<text x="16" y="195" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">Same mix, 2014–2022</text>
+<rect x="16" y="201" width="206.9" height="19" fill="var(--btc)"/>
+<text x="228.9" y="215.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">9.6×</text>
+<text x="16" y="251" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">Same mix, 2023–2025</text>
+<rect x="16" y="257" width="42.5" height="19" fill="var(--btc)"/>
+<text x="64.5" y="271.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">2.0×</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each bar is one ratio. "Same mix" gives every coin size the same share of simple sends, batched payouts, consolidations and other kinds; "simple one-coin sends" compares only transactions with one coin in and one or two out. We set a gap of 2 times in advance as the smallest that matters. Ages here are weighted by value, so the days differ from the chart "Bigger coins are spent younger".</p>
+<p class="src">Source: The Economic Node, construction check of December 12, 2026, on transactions outside the exploration sample.</p>
+</figure>
+<p>The gap has narrowed a lot recently. With the same adjustment it was about 9.6 times in 2014–2022 and about 2.0 times in 2023–2025, a fifth as large (95% interval 0.15 to 0.30 of the earlier gap). In 2023–2025, within one-coin sends, small coins were no longer older than large ones when spent (0.78 times). This check measures age at spending, not turnover, and it still can't say who holds the coins.</p>
+
+<figure class="fig" id="chart-narrowing">
+<p class="ctitle">Since 2023, large coins are spent older</p>
+<p class="csub">Mean age of coins when spent, in days, weighted by value, with the same mix of transaction kinds</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 614" width="600" height="614" role="img">
+<rect x="16" y="6" width="16" height="16" fill="var(--btc)"/><text x="38" y="20" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">2014–2022</text>
+<rect x="141" y="6" width="16" height="16" fill="var(--usd)"/><text x="163" y="20" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">2023–2025</text>
+<text x="16" y="54" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">1k–10k sats</text>
+<rect x="16" y="60" width="482.7" height="16" fill="var(--btc)"/>
+<text x="504.7" y="73.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">55 days</text>
+<rect x="16" y="80" width="393.8" height="16" fill="var(--usd)"/>
+<text x="415.8" y="93.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">45 days</text>
+<text x="16" y="124" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">10k–100k sats</text>
+<rect x="16" y="130" width="187.8" height="16" fill="var(--btc)"/>
+<text x="209.8" y="143.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">21 days</text>
+<rect x="16" y="150" width="176.6" height="16" fill="var(--usd)"/>
+<text x="198.6" y="163.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">20 days</text>
+<text x="16" y="194" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.001–0.01 BTC</text>
+<rect x="16" y="200" width="97.5" height="16" fill="var(--btc)"/>
+<text x="119.5" y="213.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">11 days</text>
+<rect x="16" y="220" width="202.7" height="16" fill="var(--usd)"/>
+<text x="224.7" y="233.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">23 days</text>
+<text x="16" y="264" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.01–0.1 BTC</text>
+<rect x="16" y="270" width="83.3" height="16" fill="var(--btc)"/>
+<text x="105.3" y="283.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">9 days</text>
+<rect x="16" y="290" width="285.6" height="16" fill="var(--usd)"/>
+<text x="307.6" y="303.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">32 days</text>
+<text x="16" y="334" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">0.1–1 BTC</text>
+<rect x="16" y="340" width="71.5" height="16" fill="var(--btc)"/>
+<text x="93.5" y="353.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">8 days</text>
+<rect x="16" y="360" width="361.9" height="16" fill="var(--usd)"/>
+<text x="383.9" y="373.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">41 days</text>
+<text x="16" y="404" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">1–10 BTC</text>
+<rect x="16" y="410" width="63.0" height="16" fill="var(--btc)"/>
+<text x="85.0" y="423.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">7 days</text>
+<rect x="16" y="430" width="223.7" height="16" fill="var(--usd)"/>
+<text x="245.7" y="443.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">25 days</text>
+<text x="16" y="474" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">10–100 BTC</text>
+<rect x="16" y="480" width="58.8" height="16" fill="var(--btc)"/>
+<text x="80.8" y="493.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">7 days</text>
+<rect x="16" y="500" width="155.3" height="16" fill="var(--usd)"/>
+<text x="177.3" y="513.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">18 days</text>
+<text x="16" y="544" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="var(--ink)">100+ BTC</text>
+<rect x="16" y="550" width="50.1" height="16" fill="var(--btc)"/>
+<text x="72.1" y="563.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">6 days</text>
+<rect x="16" y="570" width="199.2" height="16" fill="var(--usd)"/>
+<text x="221.2" y="583.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink)">23 days</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 701" width="420" height="701" role="img">
+<rect x="16" y="6" width="18" height="18" fill="var(--btc)"/><text x="41" y="22" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">2014–2022</text>
+<rect x="160" y="6" width="18" height="18" fill="var(--usd)"/><text x="185" y="22" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">2023–2025</text>
+<text x="16" y="61" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">1k–10k sats</text>
+<rect x="16" y="67" width="298.1" height="19" fill="var(--btc)"/>
+<text x="320.1" y="81.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">55 days</text>
+<rect x="16" y="90" width="243.2" height="19" fill="var(--usd)"/>
+<text x="265.2" y="104.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">45 days</text>
+<text x="16" y="140" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">10k–100k sats</text>
+<rect x="16" y="146" width="116.0" height="19" fill="var(--btc)"/>
+<text x="138.0" y="160.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">21 days</text>
+<rect x="16" y="169" width="109.1" height="19" fill="var(--usd)"/>
+<text x="131.1" y="183.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">20 days</text>
+<text x="16" y="219" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.001–0.01 BTC</text>
+<rect x="16" y="225" width="60.2" height="19" fill="var(--btc)"/>
+<text x="82.2" y="239.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">11 days</text>
+<rect x="16" y="248" width="125.2" height="19" fill="var(--usd)"/>
+<text x="147.2" y="262.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">23 days</text>
+<text x="16" y="298" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.01–0.1 BTC</text>
+<rect x="16" y="304" width="51.5" height="19" fill="var(--btc)"/>
+<text x="73.5" y="318.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">9 days</text>
+<rect x="16" y="327" width="176.4" height="19" fill="var(--usd)"/>
+<text x="198.4" y="341.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">32 days</text>
+<text x="16" y="377" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">0.1–1 BTC</text>
+<rect x="16" y="383" width="44.2" height="19" fill="var(--btc)"/>
+<text x="66.2" y="397.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">8 days</text>
+<rect x="16" y="406" width="223.5" height="19" fill="var(--usd)"/>
+<text x="245.5" y="420.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">41 days</text>
+<text x="16" y="456" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">1–10 BTC</text>
+<rect x="16" y="462" width="38.9" height="19" fill="var(--btc)"/>
+<text x="60.9" y="476.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">7 days</text>
+<rect x="16" y="485" width="138.2" height="19" fill="var(--usd)"/>
+<text x="160.2" y="499.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">25 days</text>
+<text x="16" y="535" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">10–100 BTC</text>
+<rect x="16" y="541" width="36.3" height="19" fill="var(--btc)"/>
+<text x="58.3" y="555.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">7 days</text>
+<rect x="16" y="564" width="95.9" height="19" fill="var(--usd)"/>
+<text x="117.9" y="578.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">18 days</text>
+<text x="16" y="614" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="650" fill="var(--ink)">100+ BTC</text>
+<rect x="16" y="620" width="31.0" height="19" fill="var(--btc)"/>
+<text x="53.0" y="634.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">6 days</text>
+<rect x="16" y="643" width="123.0" height="19" fill="var(--usd)"/>
+<text x="145.0" y="657.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="var(--ink)">23 days</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> in 2014–2022 age at spending fell steadily with coin size, from 55 days to 6. In 2023–2025 coins from 0.001 BTC upward were spent much older than before, so the gap between the smallest and largest coins fell to about 2 times. The smallest coins were still the oldest when spent.</p>
+<p class="src">Source: The Economic Node, construction check of December 12, 2026.</p>
+</figure>
+
+<h2>What it means</h2>
+<p>Economists split money holdings into balances kept for paying and balances kept for saving. With cash the comparison is suggestive rather than measured here: the <a href="https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html">European Central Bank</a> estimated that about 80% of the value of euro banknotes in 2019 was not used for payments inside the euro area (it was held as savings or abroad), with large notes widely held as a store of value. Coin sizes on Bitcoin's chain don't line up the same way, so coin size alone can't be used to tell working balances from savings, and an active on-chain balance need not mean active payments. Small amounts are also costly to move on the main chain, as our study of fees found.</p>
+<p>A related study on four other blockchains, <a href="https://arxiv.org/abs/2201.13416">Campajola, D'Errico and Tessone</a>, found that estimated entities holding more coins had higher velocity. That is about entities, not output sizes; our measure is the output-size view for Bitcoin, 2014 to 2025, without trying to identify anyone.</p>
+
+<h2>What we can't tell</h2>
+<p>The data count <b>coins, not people</b>: we can't say who holds a band or why it moves. Averages hide the spread inside each band, so a band can be busy on average while many of its coins never move. Change, consolidations and moves between one service's own wallets all count as spending. The bands are in bitcoin units, so their dollar value changed a great deal: at the average price of each year, 1,000–10,000 sats was worth about half a cent to five cents in 2014 and about $1 to $10 in 2025. The smallest band was still the quietest in every year. Coins under 1,000 sats were left out by a rule set in advance; whether including them would change the picture is not known. Payments on second layers such as the Lightning Network don't appear.</p>
+
+<h2>What changed in our understanding, and what comes next</h2>
+<p>We expected Bitcoin's coin sizes to work like denominations, with big coins as savings. The chain says otherwise: over 2014 to 2025, measured by size, Bitcoin's coin stock was busiest at the top and quietest at the bottom.</p>
+<p><b>What this study adds:</b> Among the work we reviewed, we found no measurement of turnover by output size on Bitcoin; this note adds one for 2014–2025, with the earlier record used to rebuild the starting stock, and a test fixed in advance showing that how transactions are built explains part, but not most, of the size gap.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
+<!-- next-questions -->
+<ul><li>How much of the large-coin movement comes from a few operators' working balances?</li><li>Do the smallest coins start moving when fees drop, or do they stay put?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>When you see on-chain activity described by coin size, remember that big coins moving is not the same as big holders spending: much of it can be services and change. This tells you nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>What is a coin here?</h3><p>An unspent transaction output: an amount locked by a transaction until a later one spends it whole. A wallet balance is usually several coins.</p></div>
+<div class="qa"><h3>Why leave out coins under 1,000 sats?</h3><p>We decided in advance to start at 1,000 sats, where many outputs are technical minimum amounts. They are still counted when we rebuild the total stock.</p></div>
+<div class="qa"><h3>Does this mean big holders are spending?</h3><p>Not necessarily. Whenever a transaction uses up coins, they count as spent, even if the bitcoin goes to the sender's own wallet or comes back as change in a new coin. We measure coins being used up, not people buying or selling.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. Only daily totals by size band are published. No address, transaction or holder is identified.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>No. The published numbers come from one run of code fixed in advance, with yearly results through 2025. Any revision would be published as a new, dated version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, every band and year, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>H1 not supported; H2 not supported.</b> The observed signs are the opposite of both predictions. Tested against predictions fixed before the data were examined.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Research note · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025; stock snapshot at block 979,414 · Data from our own full node</p>
+<ul class="notes">
+<li><b>Reconstruction check (T0): passed.</b> The total stock of all bands, including outputs under 1,000 sats, at block 979,414 is 99.9996% of the bitcoin issued to that height; and no day had a negative coin count in bands b1–b8.</li>
+<li><b>H1, turnover falls with size: not supported.</b> Spearman ρ = +1.00 across the eight bands; the protocol required ρ ≤ −0.8.</li>
+<li><b>H2, age at spending rises with size: not supported.</b> ρ = −0.98; the protocol required ρ ≥ 0.8.</li>
+<li><b>Opposite signs:</b> a description of the observed ρ, not a third test. With eight bands, ρ is descriptive; no p-value is claimed.</li>
+<li><b>Why a research note:</b> the founder narrowed #9 to a research note before the protocol was frozen (December 9, 2026): it reports a measurement whose explanation this data can't test.</li>
+<li><b>Freshness:</b> the tests cover 2014–2025, so a week of new blocks can't change them. Rerunning the reconstruction with the weekly update to block 979,564 (December 10, 2026) gives 99.9996% of issuance and no negative coin counts.</li>
+</ul>
+<h3>Definitions</h3>
+<p><b>Coin:</b> a spendable transaction output of 1,000 sats or more, from any transaction including coinbase. OP_RETURN data outputs (script type nulldata, whatever amount they carry) and zero-value outputs are not counted. Three early coinbase outputs that can never be spent, the genesis output and two duplicated 2010 coinbase outputs (150 BTC in all), stay in the 10–100 BTC band's stock, where they are 0.003% of it and change no result. <b>Band:</b> by amount in sats: b1 1,000–9,999; b2 10,000–99,999; b3 0.001–0.01 BTC; b4 0.01–0.1; b5 0.1–1; b6 1–10; b7 10–100; b8 100 BTC or more. <b>Stock:</b> for each band and UTC day, cumulative coins and sats created minus spent. <b>Value turnover V:</b> total sats spent from the band in 2014–2025 divided by 12, over the mean of the band's twelve yearly average daily stocks (a ratio of means, so not the simple average of the yearly ratios in the table below: for b8, 44.70 against 44.57; for b1, 1.14 against 1.03). <b>Mean age at spending A:</b> summed age in blocks of spent coins divided by coins spent, over 2014–2025, divided by 144 blocks per day. <b>Count turnover (exploratory):</b> the same ratio of means with numbers of coins instead of sats.</p>
+<h3>What we tested, before looking</h3>
+<p>T0: reconstructed stock between 99.9% and 100% of issuance at block 979,414 and no negative band-day, else stop. H1: Spearman ρ between band and V; supported if ρ ≤ −0.8, partial if −0.8 < ρ < −0.4, not supported otherwise. H2: ρ between band and A; supported if ρ ≥ 0.8, partial if 0.4 < ρ < 0.8, not supported otherwise. The frozen script also writes the yearly values shown below. The protocol named holder type, change churn and consolidation as the main confounds and the banknote comparison as an analogy only. Its exploratory list was: by year (in the frozen output), by era, and in dollar bands. Dollar bands were not run: the size table has no dollar values.</p>
+<h3>Full results by band</h3>
+<div class="tbl on"><table><thead><tr><th>Coin size</th><th>Value turnover per year</th><th>Count turnover per year</th><th>Mean age at spending</th></tr></thead><tbody><tr><td>1k–10k sats</td><td>1.1</td><td>1.1</td><td>96 days</td></tr><tr><td>10k–100k sats</td><td>3.8</td><td>2.9</td><td>59 days</td></tr><tr><td>0.001–0.01 BTC</td><td>6.8</td><td>6.3</td><td>31 days</td></tr><tr><td>0.01–0.1 BTC</td><td>8.4</td><td>7.7</td><td>24 days</td></tr><tr><td>0.1–1 BTC</td><td>12.3</td><td>10.8</td><td>18 days</td></tr><tr><td>1–10 BTC</td><td>23.2</td><td>17.8</td><td>13 days</td></tr><tr><td>10–100 BTC</td><td>25.3</td><td>28.6</td><td>7 days</td></tr><tr><td>100+ BTC</td><td>44.7</td><td>36.0</td><td>8 days</td></tr></tbody></table></div>
+<h3>By year (value turnover)</h3>
+<div class="tbl on"><table><thead><tr><th>Year</th><th>1k–10k sats</th><th>10k–100k sats</th><th>0.001–0.01 BTC</th><th>0.01–0.1 BTC</th><th>0.1–1 BTC</th><th>1–10 BTC</th><th>10–100 BTC</th><th>100+ BTC</th></tr></thead><tbody><tr><td>2014</td><td>1.2</td><td>4.1</td><td>8.1</td><td>13.1</td><td>24.6</td><td>27.4</td><td>16.8</td><td>21.1</td></tr><tr><td>2015</td><td>1.1</td><td>3.8</td><td>7.8</td><td>12.2</td><td>31.7</td><td>45.7</td><td>35.7</td><td>38.8</td></tr><tr><td>2016</td><td>0.6</td><td>2.4</td><td>9.3</td><td>19.1</td><td>34.8</td><td>49.2</td><td>49.9</td><td>83.1</td></tr><tr><td>2017</td><td>0.2</td><td>1.8</td><td>9.3</td><td>17.4</td><td>29.5</td><td>45.0</td><td>53.3</td><td>63.2</td></tr><tr><td>2018</td><td>0.9</td><td>2.1</td><td>7.8</td><td>10.5</td><td>15.8</td><td>30.1</td><td>25.4</td><td>24.3</td></tr><tr><td>2019</td><td>0.6</td><td>2.3</td><td>8.4</td><td>11.3</td><td>15.8</td><td>26.2</td><td>28.6</td><td>31.2</td></tr><tr><td>2020</td><td>0.5</td><td>2.7</td><td>8.0</td><td>11.6</td><td>14.7</td><td>23.3</td><td>20.6</td><td>35.9</td></tr><tr><td>2021</td><td>0.6</td><td>4.6</td><td>8.0</td><td>7.9</td><td>9.0</td><td>17.0</td><td>17.5</td><td>79.7</td></tr><tr><td>2022</td><td>0.8</td><td>4.0</td><td>6.9</td><td>6.5</td><td>7.2</td><td>14.8</td><td>16.8</td><td>106.8</td></tr><tr><td>2023</td><td>2.1</td><td>4.1</td><td>5.9</td><td>5.5</td><td>5.4</td><td>12.7</td><td>13.5</td><td>18.9</td></tr><tr><td>2024</td><td>2.2</td><td>4.8</td><td>5.2</td><td>3.9</td><td>4.4</td><td>10.0</td><td>11.3</td><td>19.1</td></tr><tr><td>2025</td><td>1.5</td><td>5.5</td><td>4.7</td><td>3.0</td><td>4.1</td><td>8.9</td><td>16.1</td><td>12.7</td></tr></tbody></table></div>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>Year by year:</b> turnover ρ between +0.76 and +1.00 in every year 2014–2025; age ρ between −0.60 and −1.00. b1 is the lowest band and b8 is above b1 in every year; the order is strictly increasing only in 2016, 2017 and 2019, and b8 is not the highest in 2014, 2015, 2018 and 2025.</li>
+<li><b>Eras (listed in the protocol):</b> ρ +0.98 for 2014–17, +0.98 for 2018–21, +0.88 for 2022–25; b1 lowest and b8 highest in each.</li>
+<li><b>Count instead of value, pooled the same way:</b> 1.09 to 36.0 coins used up per year per coin held, strictly increasing across the eight bands (the yearly count tables are not all monotone).</li>
+<li><b>Never spent, by count, among all outputs ever created in each band to block 979,414:</b> b1 9.26%, b2 3.37%, b3 1.95%, b4 1.54%, b5 1.10%, b6 0.53%, b7 0.25%, b8 0.21% (b0, untested, 28%). These mix outputs created at different times, so they are not shares of today's stock and do not rule out dormant value in any band.</li>
+<li><b>Large coins over time:</b> b8 turnover was high in 2016 (83.1), 2021 (79.7) and 2022 (106.8, the maximum) and 12.7 in 2025; no cause is asserted.</li>
+<li><b>2023–24:</b> b1 turnover rose to 2.1–2.2 per year from 0.5–0.9; this table can't say why.</li>
+</ul>
+<h3>Construction check (protocol P009b, added before release)</h3>
+<p>Frozen and timestamped on December 12, 2026 before the confirmation data were opened; run once on December 12, 2026 (19:08 UTC) on every non-coinbase transaction outside the 1-in-100 exploration sample, blocks 276,000–931,000, months 2014-01 to 2025-12 (1,251,096,310 transactions). Measure: value-weighted mean age at spending (days) by size band, standardised to the pooled 2014–2025 mix of transaction kinds (simple one-input, simple, multi-input, batch, consolidation, inscription, other). R = band b1 (1,000–9,999 sats) ÷ band b8 (100 BTC or more). Uncertainty: month block bootstrap, 1,000 resamples. Meaningful effect fixed in advance: a factor of 2.</p>
+<div class="tbl on"><table><thead><tr><th>Test (fixed in advance)</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>H1: standardised R lower 95% bound ≥ 2 and Spearman ρ ≤ −0.7 across b1–b8</td><td>R = 4.78 (3.91–5.99); ρ = −1.00 (−1.00 to −0.93)</td><td>Supported</td></tr>
+<tr><td>H2: R within simple one-input sends, lower 95% bound ≥ 2</td><td>R = 4.40 (2.89–7.16)</td><td>Supported</td></tr>
+<tr><td>H3: R(2023–25) ÷ R(2014–22), upper 95% bound &lt; 0.5</td><td>0.21 (0.15–0.30); R 9.63 in 2014–22, 1.98 in 2023–25</td><td>Supported (weakening)</td></tr>
+</tbody></table></div>
+<p>Outcome class fixed in advance: <b>gradient survives construction</b>. Unadjusted R = 13.9. Standardised mean age at spending, b1 to b8: 33.7, 17.8, 13.6, 13.4, 12.2, 9.4, 8.2, 7.1 days. Within simple one-input sends in 2023–2025, R = 0.78. This is the spent side only; turnover (flow ÷ stock), the note's main measure, is not recomputed here. Transactions, not people.</p>
+<h3>What this adds to earlier work</h3>
+<p>Among the work we reviewed, we found no measurement of turnover by output size on Bitcoin; this note adds one for 2014–2025, with the earlier record used to rebuild the starting stock, and a test fixed in advance showing that how transactions are built explains part, but not most, of the size gap. <a href="https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf">Delgado-Segura and co-authors</a> described the size and age of the unspent coin set at one moment in 2017 and noted that how fast coins are spent is hard to determine; <a href="https://arxiv.org/abs/1712.10287">Smith</a> measured Bitcoin's average dormancy and turnover without splitting by size; <a href="https://arxiv.org/abs/2103.00173">Liu, Zhang and Zhao</a> studied coin lifespans by age cohort, also without size. <a href="https://arxiv.org/abs/2201.13416">Campajola, D'Errico and Tessone</a> found on four other blockchains that wealthier clustered agents have higher velocity. The banknote pattern comes from the <a href="https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html">European Central Bank</a> and the <a href="https://www.imf.org/Publications/fandd/issues/2019/06/what-makes-the-US-100-bill-so-popular-currency">IMF</a>'s account of the $100 bill. Campajola and co-authors measured estimated entities; this note measures outputs, which no work we reviewed had done for Bitcoin. Novelty: a new Bitcoin measurement.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The data, code, timestamped protocol and every review with our responses, and how to cite this note.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Protocol P09 frozen with the scan-2 batch and timestamped on Bitcoin before the data were opened</td><td>Done (block 979,472, December 9, 2026, 21:51 UTC)</td></tr>
+<tr><td>Main run, once, unchanged</td><td>Done (December 10, 2026): T0 passed; H1 and H2 not supported, opposite direction</td></tr>
+<tr><td>Rerun from the published data and code</td><td>Done: tests.json (the study9 part of the main run's results.json) reproduced exactly</td></tr>
+<tr><td>Technical-artefact review</td><td>Done (December 10, 2026)</td></tr>
+<tr><td>AI red team</td><td>Done (December 10, 2026)</td></tr>
+<tr><td>Prior work read and compared</td><td>Done (December 10, 2026)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 10–11, 2026): methods and editorial, responses published</td></tr>
+<tr><td>Construction check P009b frozen and timestamped on Bitcoin before its confirmation data were opened</td><td>Done (December 12, 2026)</td></tr>
+<tr><td>P009b run, once, unchanged</td><td>Done (December 12, 2026, 19:08 UTC): gradient survives construction; weakening 2023–2025</td></tr>
+<tr><td>Founder approval to publish</td><td>Pending</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/bitcoins-big-coins-move-its-small-coins-sit/materials/#data">the daily table by size band</a>: coins and sats created and spent, and summed age of spent coins, 2009-01-03 to 2026-12-09.</li>
+<li><b>Code (MIT):</b> <a href="/research/bitcoins-big-coins-move-its-small-coins-sit/materials/#code">the frozen analysis script</a> (SHA-256 <code>d1fc3790…20de</code>) and the rebuild script for every table and chart in <a href="/research/bitcoins-big-coins-move-its-small-coins-sit/materials/#outputs">outputs</a>.</li>
+<li><b>Protocol:</b> P09 (SHA-256 <code>fd9a09a7…cb0d</code>) and the common rules, frozen in the batch manifest of December 9, 2026 (SHA-256 <code>a90ebe23…3d74</code>), with its OpenTimestamps proof, in <a href="/research/bitcoins-big-coins-move-its-small-coins-sit/materials/#protocol">the protocol folder</a>.</li>
+<li><b>Reviews:</b> <a href="/research/bitcoins-big-coins-move-its-small-coins-sit/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). Bitcoin's big coins move, its small coins sit: turnover by coin size on the Bitcoin blockchain, 2014 to 2025. Research note, version 1.0. https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/</pre></div>
+</section>
+</details>
+</main>
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
