@@ -1,87 +1,80 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ko",
- "translation_sha256": "fa911b7e92a985e272015c2d6adb118a83cb9369d962038d2460c7b6792ab9ae",
+ "translation_sha256": "564ab08c9efb575845da7bc40c4e400d808f4d85c4a1a2a909ea4cfda8baf615",
  "source_sha256": "7cac2924c8c20a2c8b70fc1e86093eccadff8794c8584efde1b48260e3b4275a",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8",
- "bytes_sent": 133142,
- "tokens_in": 37037,
- "tokens_out": 8509,
- "cost_usd": 0.0796,
+ "bytes_sent": 133289,
+ "tokens_in": 37061,
+ "tokens_out": 9203,
+ "cost_usd": 0.0831,
  "usage": {
-  "prompt_tokens": 37037,
-  "completion_tokens": 8509,
-  "total_tokens": 45546,
+  "prompt_tokens": 37061,
+  "completion_tokens": 9203,
+  "total_tokens": 46264,
   "prompt_tokens_details": {
    "cached_tokens": 2376,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7420,
+   "reasoning_tokens": 8222,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation preserves the main comparison, but several passages need to distinguish annual from pooled results, identify what the chance correction applies to, and avoid overstating what the evidence establishes.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the distinction between the two bitcoin tests, avoid extending a result to an unverified subgroup, and state the weighting and sensitivity-check rationale precisely.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 6,
-   "problem": "“2025년과 2026년의 현재까지 집계분을 보면” can be read as a pooled result for the two years. The English says the comparison holds in 2025 and separately in the available part of 2026.",
-   "fix": "단순 트랜잭션에 속한 100달러 미만 출력을 2025년 전체와 2026년 현재까지의 기간으로 각각 집계하면, 두 기간 모두 달러로 딱 떨어지는 출력의 추정 비율(우연에 의한 몫을 뺀 값)이 정확히 10,000 sats의 배수인 출력의 비율보다 높습니다. 그러나 1,000 sats의 배수인 출력의 비율보다 높지는 않습니다."
+   "segment": 32,
+   "problem": "“큰 금액일수록 통과하기 쉽기 때문입니다” says that the larger the amount, the easier it is to pass. The English compares large with small amounts; it does not say the test becomes progressively easier as size increases.",
+   "fix": "큰 금액은 작은 금액보다 이 검정을 통과하기 쉽기 때문입니다."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 58,
-   "problem": "“달러로 딱 떨어지는 금액(우연에 의한 몫을 뺀 값)” attaches the chance correction to monetary amounts. The blue bars show a corrected share of outputs, not corrected amounts.",
-   "fix": "파란색은 달러로 딱 떨어지는 출력의 비율(우연에 의한 몫을 뺀 값)이고, 주황색은 금액이 정확히 10,000 sats의 배수인 출력의 비율입니다."
+   "segment": 82,
+   "problem": "“격차가 달라진 주된 이유” identifies the main cause but drops the quantitative claim that fading bitcoin rounding accounted for most of the change in the gap.",
+   "fix": "십 년 동안 격차가 변한 폭의 대부분은 비트코인으로 딱 떨어지는 금액이 드물어진 데서 비롯됐습니다."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 63,
-   "problem": "“물건의 가격을 매기는 수단” describes money as a tool for setting prices. The hypothesis is that people eventually express prices in that money, the distinction at the center of the study.",
-   "fix": "먼저 사람들이 그 화폐로 저축하고, 다음으로 그 화폐로 지출하며, 그 뒤에야 그 화폐를 단위로 가격을 매긴다는 것입니다."
+   "segment": 85,
+   "problem": "“판정 기준을 조정해도, 비트코인으로 딱 떨어지는 금액에 대해 같은 결론이 나올까요?” leaves unspecified which test changes and narrows the question to a conclusion about round-bitcoin amounts. The English asks whether changing the bitcoin test reproduces the same overall pattern.",
+   "fix": "비트코인으로 딱 떨어지는지를 판정하는 검정의 기준을 금액에 따라 조정해도 같은 양상이 나타날까요?"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 78,
-   "problem": "“증가 시점은 토큰 프로토콜과 맞아떨어지지만” suggests a close or exact match. “The timing fits” says only that the timing is consistent with the possible explanation.",
-   "fix": "증가 시점은 토큰 프로토콜이 영향을 미쳤을 가능성과 부합하지만, 이 데이터로는 어느 출력이 토큰 프로토콜과 관련됐는지 식별할 수 없습니다."
+   "severity": "major",
+   "segment": 161,
+   "problem": "“출력 수를 기준으로 집계한 시계열” can read as a series of output counts. “Output-weighted” identifies the weighting that lets repeated automated activity dominate the series.",
+   "fix": "반복되는 자동화 활동이 출력 수로 가중한 시계열을 좌우할 수 있고, 인접한 날들은 서로 연관되어 있습니다."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 114,
-   "problem": "In “소식을 보내기 위해서만 우리를 대신해,” the exclusivity applies to the purpose of processing. The English explicitly says Buttondown processes the addresses solely on the project's behalf.",
-   "fix": "Buttondown은 오직 저희를 대신해서만 이메일 주소를 처리하며, 그 목적은 소식을 보내는 것입니다."
+   "severity": "major",
+   "segment": 263,
+   "problem": "“단순 트랜잭션 집단의 출력이 크게 줄었을 가능성” frames the rationale as a large drop in the group's total output count. The concern is that exchanges moving to batch transactions may have drained their activity from the simple group.",
+   "fix": "거래소가 배치 트랜잭션으로 전환하면서 단순 트랜잭션 집단에서 거래소 출력이 빠져나갔을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 157,
-   "problem": "“비율에서 0.01%를 … 0.1%를 뺌” can be read as reducing each share by a relative percentage. The adjustment subtracts a fixed baseline from the share, in percentage points.",
-   "fix": "10,000 sats 기준 비율에서 0.01퍼센트포인트를, 1,000 sats 기준 비율에서 0.1퍼센트포인트를 뺌"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 197,
-   "problem": "“그보다 큰 간격을 기준으로 삼아 그 간격의 정확한 배수만 셀 때” makes the English “or above” into an explicit exact-multiple rule for larger grids. The supplied protocol results report only the 10,000-sat and 1,000-sat levels.",
-   "fix": "달러 우위는 비트코인으로 딱 떨어지는지를 10,000 sats 이상의 단위에서 판정할 때에만 유지됩니다. 1,000 sats 결과는 대표 수치 옆에 밝히며, 감소는 유지됩니다."
+   "segment": 271,
+   "problem": "By putting “모든 날을 포함하든 평온한 날만 포함하든” before both comparisons, the Korean explicitly claims that dollars do not lead at the 1,000-sat level even on calm days. The English places the day-group qualifier with the 10,000-sat comparison and does not clearly extend it to the 1,000-sat result.",
+   "fix": "단순 트랜잭션의 소액 출력에서 달러로 딱 떨어지는 순비율은 2025년과 2026년 현재까지 모든 날을 집계했을 때도, 평온한 날만 집계했을 때도 10,000 sats의 배수인 출력의 비율보다 높습니다. 다만 1,000 sats의 배수인 출력의 비율보다는 높지 않습니다."
   }
  ],
  "could_not_verify": [
-  "Segment 197: The supplied text does not establish what “or above” is intended to cover beyond the tested 10,000-sat level."
+  "Whether the authors intended the 1,000-sat comparison in segment 271 to apply specifically to calm days. The supplied calm-day table reports the 10,000-sat comparison, not the 1,000-sat comparison."
  ],
  "responses": {}
 }

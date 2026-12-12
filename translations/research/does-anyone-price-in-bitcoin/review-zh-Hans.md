@@ -1,31 +1,24 @@
 # Translation review: /zh/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-12; brief sha256 `40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8`; translation sha256 `6a9976bac199651d1fe7fb546422768b2cc25781ad08f643329de479e7a4fd01`; 34348 tokens in, 8901 out; about $0.08.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-12; brief sha256 `40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8`; translation sha256 `5d6b439373f889106d2704755376d4705d1f6de285c1b1b7119401eb1e61f877`; 34409 tokens in, 10004 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation can be published as a labelled translation once it makes the annual and volatility-group comparisons unambiguous and corrects the wording about the fixed-step effect, the review process and the source of the checks.
+Only after the fixes below. The translation should distinguish output value from the daily bitcoin price, avoid suggesting that ordinary transactions issue new bitcoin, and preserve the source’s distinctions between a descriptive result, a test, and a hypothetical explanation.
 
 ## Findings
 
-- **F1** (critical, segment 19): “美元占比每年在 1.7% 到 5.1% 之间变动” can be read as a range of fluctuations within each year. The English gives the range across annual shares of outputs classified as round in dollars, not a share of dollars.  
-  Proposed fix: 按美元计为整额的年度占比在 1.7% 到 5.1% 之间波动，平均略高于 2015–19 年。
-- **F2** (major, segment 41): “这一步长在小额支付中所占比例越来越大” can be read as saying the step accounts for a growing fraction of small payments. The English compares the value of the fixed step with the value of a small payment.  
-  Proposed fix: 随着比特币价格上涨，这一步长折算成美元后，相当于一笔小额支付金额中越来越大的比例。
-- **F3** (critical, segment 43): “在波动较大的日期也略高（2.8%，平静日为 1.9%）” makes the percentages sound like results for broadly defined volatile and calm days. The figures refer to the two extreme groups: the calmest and most volatile days.  
-  Proposed fix: 比特币整额占比也随波动幅度略有上升，从波动最小一组的 1.9% 升至波动最大一组的 2.8%。
-- **F4** (major, segment 156): “并不对应任何定价” substitutes the act or practice of setting prices for a price itself. The limitation is that these mechanisms can produce a round-dollar output even when it does not correspond to a price.  
-  Proposed fix: 以法币输入金额的钱包和“买入价值 X 美元的比特币”式的提现，都能在没有对应价格的情况下产生按美元计为整额的输出。
-- **F5** (major, segment 266): “另一个 AI 红队” implies that a first AI red team already conducted the technical-artefact review. The English identifies the AI red-team review as a separate step without identifying the first reviewer as an AI red team.  
-  Proposed fix: 一次技术材料审查逐行检查了程序生成的结果；随后另行开展了 AI 红队审查，对照方案、代码和程序生成的结果核查页面草稿。
-- **F6** (major, segment 266): “2024 年的美元占比（1.7%）” does not identify what the percentage measures and can be read as the share denominated in dollars. Both percentages in this passage refer to the estimated share of outputs that are round in dollars.  
-  Proposed fix: 2024 年按美元计为整额的净占比为 1.7%，是近年来最低的。仅按平静日计算，这一占比为 2.2%，仍然偏低，因此价格波动最多只能解释其中一部分。
-- **F7** (major, segment 269): “金额写到 satoshi 这一精度” can be read as merely recording the amounts at satoshi resolution. The reported shares concern outputs whose amounts actually use the final satoshi place, not every output that can be expressed in satoshis.  
-  Proposed fix: 金额精确表示时须用到 satoshi 位的输出占比，从 2012 年的约 40% 升至该研究所考察的最近几年的 70% 以上（所有年份合计为 60.1%）。
-- **F8** (major, segment 302): “一项修订检验” can be read as a test that was revised. The English refers to a check specified in the amendment, a distinction that matters for tracing where each number comes from.  
-  Proposed fix: 本页的每个数字都对应一项冻结检验、一项修订中规定的检验，或一项已标明为探索性的计算。
+- **F1** (major, segment 24): In “按当天价格与某个美元整额相差不超过 1% 的输出,” it is unclear what is compared with the round dollar figure. The English compares each output’s dollar value at that day’s price, not the daily bitcoin price itself.  
+  Proposed fix: 蓝线统计按当天价格折算后与某个美元整额相差不超过 1% 的输出金额所对应的输出，并扣除预计会偶然落入该范围的输出数量。
+- **F2** (major, segment 58): “以美元输入的付款” does not make clear that it is the amount that was entered in dollars, not that the payment was made in dollars. It also uses “付款” instead of the glossary term “支付.”  
+  Proposed fix: 价格波动越大，蓝色柱子越短，部分原因是价格在日内波动时，以美元输入金额的支付更容易漏计。
+- **F3** (major, segment 66): “交易创建的币” can be read as newly issued bitcoin. Here “coins created by transactions” means transaction outputs, including change, not newly minted bitcoin.  
+  Proposed fix: 我们统计的是交易生成的输出，其中包括找零输出。
+- **F4** (critical, segment 122): “未进行检验” says that no test was performed on the decline. “Descriptive, not a test” instead classifies the reported result: the decline stated here is descriptive and is not presented as a test result.  
+  Proposed fix: 恰为 10,000 sats 整数倍的占比也下降了（仅为描述性结果，不是检验结果）。
+- **F5** (critical, segment 263): “交易所改用批量交易后……可能被掏空” can make the exchange switch sound established and leave only the depletion of the simple group hypothetical. The English gives the whole mechanism as a possibility that motivates pooling the groups.  
+  Proposed fix: 将除合并交易外的所有交易形态合并统计，以考虑这样一种可能性：交易所转用批量交易，导致简单交易组被掏空
 
 ## Could not verify
 
-- The rendered charts, downloadable files and linked pages were not supplied; their translated labels and contents could not be checked beyond the text provided.
-- Whether “reviews” in segment 277 is the literal directory name or a descriptive label; no directory listing was supplied.
+- Segment 133: The English says “first lead in 2025” but also reports earlier calm-day leads in 2020–22. The translation reads “first” as the start of the lasting lead, consistent with segments 70 and 247. The English sentence alone does not establish that reading.

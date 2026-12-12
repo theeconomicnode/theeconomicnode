@@ -1,108 +1,57 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "9d6ac240286b5d7d1d60efd593432b04a5ae7bd6255f335ad36c6d1372ee2264",
+ "translation_sha256": "9d4edb0ec61dea62b85f254ef58a4f7bfb67d70eb1e431039c898bf96d310ce8",
  "source_sha256": "7cac2924c8c20a2c8b70fc1e86093eccadff8794c8584efde1b48260e3b4275a",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8",
- "bytes_sent": 139740,
- "tokens_in": 39181,
- "tokens_out": 8600,
- "cost_usd": 0.0822,
+ "bytes_sent": 139933,
+ "tokens_in": 39235,
+ "tokens_out": 6863,
+ "cost_usd": 0.0736,
  "usage": {
-  "prompt_tokens": 39181,
-  "completion_tokens": 8600,
-  "total_tokens": 47781,
+  "prompt_tokens": 39235,
+  "completion_tokens": 6863,
+  "total_tokens": 46098,
   "prompt_tokens_details": {
    "cached_tokens": 2376,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7253,
+   "reasoning_tokens": 6252,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes how several chart quantities and adjustments are defined, adds assumptions to two open research questions, and alters the wording of two methodological disclosures.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish the limited set of dollar benchmarks from a narrow range of amounts, state what was recorded in the audit logs, and avoid adding a claim about the effect of missing dates.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 42,
-   "problem": "「次のスキャンではできるようになります」 says the next scan will make the amount-scaled test possible. The English says the next scan will provide that test.",
-   "fix": "このデータではその検定はできませんが、次のスキャンではその検定を行います。"
+   "severity": "major",
+   "segment": 155,
+   "problem": "「基準額の範囲は狭く」 suggests that the benchmark amounts span a narrow range. The English says that the set of accepted benchmark amounts is limited, not that the amounts are close together.",
+   "fix": "ドル側では、切りのいい額として使う基準額が限られています（30 ドル、40 ドル、75 ドルは数えません）。一方、10,000 sats の整数倍はすべて数えます。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 45,
-   "problem": "「その日の高値と安値の間で価格がどれだけ動いたか別」 can be read as movement within the day's range. The groups are defined by the width of the range itself: the difference between the daily high and low.",
-   "fix": "シンプルなトランザクションの小口出力（100 ドル未満）のうち、各通貨で切りのいい金額の割合、2025 年、日中の高値と安値の差（値幅）別"
+   "severity": "major",
+   "segment": 169,
+   "problem": "「同一のファイル（SHA-256 …）は、…ログに記録され」 makes the price file itself the subject of the logging statement. The English identifies the file by its SHA-256 hash; the wording should not imply that the price data are stored in the logs.",
+   "fix": "両スキャンで同じファイルを使いました。そのファイルの SHA-256 ハッシュ <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code> は、12月9日に意思決定ログに記録され、実行ログにも記録されています。"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 75,
-   "problem": "「平穏な日だけを数えたもの」 reads as a count of calm days. The second bar shows the difference between the two output shares, calculated using only outputs on calm days.",
-   "fix": "各年の二本目の棒は、平穏な日の出力だけを対象に集計した割合の差を示します。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 83,
-   "problem": "「ビットコインを購入する際に指定したドル額」 adds that someone specified a dollar amount when buying bitcoin. The English leaves open whether the amounts reflect prices or purchases; it does not specify how a purchase amount was entered or chosen.",
-   "fix": "ドルで切りのいい金額が何かの価格を表すのか、それともビットコインの購入額を表すのか"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 86,
-   "problem": "「どちらで一定に保たれているか」 presupposes that the amount stays fixed in one of the two units. The English asks whether it stays fixed in dollars or in sats, leaving open that it might stay fixed in neither.",
-   "fix": "定期的な支払いの金額は、ドルまたは sats で表したときに一定のままですか？"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 154,
-   "problem": "In 「10,000 sats 未満の出力（価格が 100,000 ドルのとき約 10 ドル）」, the parenthesis can be read as valuing the below-threshold outputs themselves at about $10. The conversion refers to the 10,000-sat threshold.",
-   "fix": "10,000 sats（ビットコイン価格が 100,000 ドルのとき約 10 ドル）未満の出力は、この基準をまったく満たせません。"
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 157,
-   "problem": "「0.01%、1,000 sats では 0.1% を差し引く」 can be read as reducing each share by that percentage of its value. The adjustment subtracts those amounts directly from the shares, in percentage points.",
-   "fix": "（10,000 sats の整数倍の割合から 0.01 パーセントポイント、1,000 sats の整数倍の割合から 0.1 パーセントポイントを差し引く）"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 161,
-   "problem": "「出力で重み付けした系列」 leaves it unclear whether larger amounts get greater weight. The limitation is that each output counts once, so repeated automated activity can dominate the series by generating many outputs.",
-   "fix": "各出力を金額にかかわらず同じ重みで数えた時系列では、繰り返される自動化された活動が系列を支配することがあり、隣り合う日は互いに関連しています。"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 162,
-   "problem": "「そこから 3–5% 離れた」 can refer back to the ±1% near band. The 3–5% distance is measured from the round-dollar reference amount, not from the near band.",
-   "fix": "基準となる切りのいいドル額から 3–5% 離れた、偶然の一致を見積もる帯に入る割合"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 169,
-   "problem": "「12月9日の意思決定ログと実行ログ」 leaves room to read December 9 as the date of both logs. The English dates the act of recording the file in the decision log and gives no date for its entry in the run log.",
-   "fix": "は、12月9日に意思決定ログに記録され、実行ログにも記録されています。"
+   "segment": 199,
+   "problem": "「これらの欠けた日は…判定には影響しません」 claims that the missing dates cannot affect the determination. The English says that 2014, a year in which bitcoin leads by about 28 percentage points, cannot affect the crossover year. It does not separately establish what effect the missing dates could have.",
+   "fix": "2014 年はビットコインが約 28 パーセントポイント上回っているため、この年はドルの優位が持続し始めた年の判定に影響しません。"
   }
  ],
- "could_not_verify": [
-  "The supplied segments do not include the rendered charts, linked research materials, or underlying code and logs, so their contents and the translation as rendered on the live page could not be checked."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
