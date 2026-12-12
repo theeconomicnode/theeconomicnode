@@ -28,7 +28,9 @@
     "_note": "Directory links shown on /podcast/ and /subscribe/ once the show is listed (distribution/SETUP.md section 13). The feed is /podcast/feed.xml.",
     "apple_url": null,
     "spotify_url": "https://open.spotify.com/show/6VHo6obzy6rpqBxpF6nIeL",
-    "youtube_playlist_url": null
+    "youtube_playlist_url": null,
+    "_youtube_note": "YouTube locks API uploads to private until Google's API audit passes (distribution/SETUP.md, YouTube). Set youtube_public to true once the audit passes and the uploads are made public; until then study pages show no 'Watch the narrated study on YouTube' link, which would lead readers to a private video.",
+    "youtube_public": false
   },
   "support": {
     "_note": "Reader support (founder design, December 11, 2026): \"Support the research\" button in the footer and after each study, opening a dialog with three separate hosted checkouts. Each option shows only once its https URL is set here; with none set there is no button, dialog or /support/ page. card_*: Stripe Payment Link URLs (Stripe-hosted; set each link's after-payment redirect to https://theeconomicnode.com/thank-you/). bitcoin_onchain_url: hosted checkout (fresh address per payment), preferred; else bitcoin_address: one reusable on-chain address (founder accepted the privacy trade-off, December 11, 2026). Lightning: lightning_url (hosted invoice page) and/or lightning_address (name@domain). Never put keys or secrets here: these are public links.",
