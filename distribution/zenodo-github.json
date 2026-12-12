@@ -1,0 +1,6 @@
+{
+ "repository_switch": "on",
+ "why": "Zenodo's GitHub integration archives every published release of a repository switched On, pre-releases included; only drafts are skipped. Podcast and narration audio are published as GitHub releases, so each one became a Zenodo record or failed draft (December 12, 2026). Study DOIs do not need the switch: they are deposited through the Zenodo API (tools/distribute/zenodo_deposit.py, SETUP.md section 17).",
+ "while_on": "tools/media/make_media.py publish leaves new media releases as drafts (already published episodes stay live) and voice-model-mirror.yml makes no release.",
+ "set_off_when": "the founder confirms that zenodo.org, account menu, GitHub, shows theeconomicnode/theeconomicnode switched Off. An agent then changes repository_switch to \"off\" in a pull request."
+}

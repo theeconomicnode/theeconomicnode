@@ -256,13 +256,13 @@ GoatCounter counts visits without cookies or personal data. We make the counts p
 
 Send me in chat (all public): the Bluesky handle, the X handle and the Nostr `npub1...`. I'll put them in `site.json`, which adds "Follow our published research" links to every page's footer and makes `theeconomicnode.com` a verified Nostr name (NIP-05).
 
-## 9. Zenodo: permanent DOIs (5 minutes, once)
+## 9. Zenodo: GitHub integration stays OFF (changed December 12, 2026)
 
-Gives every published study version a citable DOI automatically, the highest-return channel we have (`CHANNELS.md`, item 2).
+Study DOIs come from the Zenodo API with a token (section 17), not from GitHub releases. Zenodo's GitHub integration archives **every** published release of a repository switched On (pre-releases too; only drafts are skipped), and our podcast and narration audio are published as GitHub releases, so each one became a Zenodo record or a failed draft.
 
-1. Go to https://zenodo.org and choose **Log in → Log in with GitHub**. When GitHub asks which organisations Zenodo may access, click **Grant** next to `theeconomicnode` (or **Request** if Grant isn't offered, then approve it in the organisation's settings).
-2. In Zenodo: your account menu → **GitHub**. Click **Sync now**, find `theeconomicnode/theeconomicnode` and switch it **On**.
-3. That's all. From now on, each GitHub release an agent makes for a published study gets a DOI, and the agent adds it to the study page.
+1. Sign in to https://zenodo.org (if "Log in with GitHub" fails while GitHub is suspended, use **Forgot password?** with the email the Zenodo emails arrive at). Account menu (top right) → **GitHub**. Find `theeconomicnode/theeconomicnode` and switch it **Off**. If it shows an error because GitHub can't be reached, the switch still counts once the page shows Off.
+2. Tell Claude in chat it is Off. An agent then sets `distribution/zenodo-github.json` to `"off"`; until then new podcast episodes wait as draft releases, so nothing more reaches Zenodo.
+3. Clean-up of what already arrived: account menu → **GitHub** lists each release and its status, and **Dashboard → Uploads** shows records and drafts. Delete every record or draft whose title or release starts with `media-` or `voice-model-` (open it → **Delete**). Zenodo lets you delete a published record yourself only while it is less than 30 days old; after that it takes a request to Zenodo support.
 
 ## 10. Bot account for resource-list submissions: DO NOT DO THIS STEP
 
