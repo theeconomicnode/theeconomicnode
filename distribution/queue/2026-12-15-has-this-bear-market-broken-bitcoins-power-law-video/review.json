@@ -1,0 +1,100 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-video",
+ "post_sha256": "e8109c8e106b6f91a175b4679b8bf55e55036682568213cb36855156a0745983",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0206,
+ "usage": {
+  "prompt_tokens": 28532,
+  "completion_tokens": 8682,
+  "total_tokens": 37214,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3937,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold until the recent-day count is anchored to the scored window. The qualified outcome is supported; Bluesky also needs the study link, and the chart credits and video licence need verification.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube, part 1",
+   "problem": "“40 of the last 41 days” can be read as the 41 days immediately before the video post. The study counted 40 of the 41 scored days from October 29 to December 8, 2026, and “2020–26” does not give that cutoff.",
+   "fix": "Use “40 of the 41 days from October 29 to December 8, 2026”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, X and YouTube, part 1",
+   "problem": "“Classed ‘consistent’ (lowest mean error at 12 and 24 months, 92.3% of days in its pre-2020 band)” gives the result and retains the unresolved-break caveat, but does not name the comparison set or explain what the label classifies.",
+   "fix": "Name the “simple benchmarks” for the forecast comparison and clarify that “ ‘Consistent’ is the rule's label, not a finding about structural stability.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky, part 1",
+   "problem": "The description ending “a break cannot be decided” contains no link to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt and chart captions",
+   "problem": "“3 charts from the study, each with its published caption” is followed by chart descriptions, but only the horizon chart has a specific source line in the alt. The rendered captions and credits are not supplied for inspection.",
+   "fix": "Retain each published caption. Credit the price chart with “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.” Credit the forecast-miss bars with “Source: The Economic Node, main run of December 10, 2026.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky and X, part 1",
+   "problem": "“Unresolved. The 2019 formula's” relies on the video title to tell readers the subject. The text alone names neither Bitcoin nor the power law.",
+   "fix": "Name the “2019 power-law formula” and bitcoin's price in the opening."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube, video descriptions",
+   "problem": "Bluesky and X omit the video-description sign-off. YouTube folds “understanding Bitcoin's economy, one finding at a time” into a byline rather than using the exact promise line as a sentence.",
+   "fix": "Use the standard sign-off with “Understanding Bitcoin's economy, one finding at a time.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube, part 1 sign-off",
+   "problem": "“CC BY 4.0” reads as the video licence. The source specifies that licence for Bitview's daily price file, not for the finished video, and requires credit to Bitview for that file.",
+   "fix": "Remove “CC BY 4.0” from the video sign-off unless the video licence is verified. Retain Bitview's credit for the daily prices."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, X and YouTube, scheduled release",
+   "problem": "The December 16 video date is after the page's “Published December 15, 2026” date but before the changelog's December 17 “First published” entry.",
+   "fix": "Confirm which date is “First published” and release the video only after the study is public."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the finished video is silent and captioned and whether all three rendered charts carry their published captions, sources, units and date ranges.",
+  "Whether the finished video is licensed CC BY 4.0.",
+  "Whether the study was public at the scheduled December 16 posting time; the supplied publication records disagree."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,58 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-discovery",
+ "post_sha256": "429dcbb20a05bf098731bba06dda11a4f5ce52677ba6abdfba0d5a37b2851142",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0206,
+ "usage": {
+  "prompt_tokens": 28532,
+  "completion_tokens": 8682,
+  "total_tokens": 37214,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3937,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publishable with edits. The figures match the study; defining the band and giving its asymmetry would make the one-sided exits easier to interpret.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, image alt",
+   "problem": "“Inside the band, close to the 90% before, but every day outside it was below” omits that the 90% is the share the study used to set the band from 2010–19 prices. The band also extends much further up than down, so exits in the two directions do not represent equal-distance departures.",
+   "fix": "Identify it as “our own range around” the line, “which held 90% of daily prices from 2010 to 2019”, and add “The band reaches further above the line (5×) than below (0.42×).”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, image alt",
+   "problem": "“78%” on its own does not say 78% of what. “The price” and “the line” leave the subject and model unnamed in the text, especially on X.",
+   "fix": "Lead with “On 78% of days the price was under the line” and name bitcoin's price, the 2019 power-law line and the scored dates in the same part."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, image alt",
+   "problem": "“What this does not show: None of this says” introduces the same caveat twice.",
+   "fix": "Use “None of this says where the price goes next.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered discovery card retains the study credit, the dates, the units and the caveat described in the alt text."
+ ],
+ "responses": {}
+}

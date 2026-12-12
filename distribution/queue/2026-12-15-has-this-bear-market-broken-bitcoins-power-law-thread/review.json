@@ -1,0 +1,91 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-thread",
+ "post_sha256": "75f546e907c356bf7300b73cef17088055dc47d5ff80205e78c0e6f3780b4e57",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0206,
+ "usage": {
+  "prompt_tokens": 28532,
+  "completion_tokens": 8682,
+  "total_tokens": 37214,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3937,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publishable with edits, subject to a release-date check. The central finding and record low are supported; separate the main forecast comparison from the longer-horizon follow-up and retain the chart credit.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“From a year ahead it beat simple rules on average, but not by a margin we can tell from luck against ‘no change’” follows the page's summary, but compresses horizons with different evidence. At one and two years the intervals against no change include zero. Longer horizons have only one or two independent periods and do not support a clear edge for that reason.",
+   "fix": "Use “a year or two ahead” for the comparison with simple rules and the caveat that “Against ‘no change’ the edge could be chance.” Keep the six-month result separate."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“We scored the 2019 formula, as published” correctly says it was not refitted, but does not distinguish the formula being fixed before the scored prices from the study rules being set after those prices were public.",
+   "fix": "Add “Not a prospective test” and “our rules were written in December 2026, after the prices we score were public, though before the scoring was run.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 2",
+   "problem": "“The record is too short to decide” retains the unresolved result but drops why seven years provide so little independent evidence.",
+   "fix": "Use “the price record is too short and too persistent to decide it.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Line chart of bitcoin's month-end price divided by the 2019 power-law line” retains units, dates and the endpoint caveat, but leaves out the chart's attribution.",
+   "fix": "Retain “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1 text",
+   "problem": "“Power law” and “no change” are not glossed for a reader who has not seen the study.",
+   "fix": "Explain that it “gives a dollar price for each day from the age of the Bitcoin network alone” and use “the price stays where it is” for the comparator."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image",
+   "problem": "The “Line chart of bitcoin's month-end price” alt indicates an image is planned for a text-only X post.",
+   "fix": "Keep the X version text only; retain the December 5 observation and its record scope in part 2."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, scheduled release",
+   "problem": "The December 15 posting date matches the page's “Published December 15, 2026”, but precedes the study.json changelog's December 17 “First published” entry.",
+   "fix": "Confirm which date is “First published” and release the thread only after the study is public."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered price-multiple chart retains its credit, units, date range and caption.",
+  "Whether the study was public at the scheduled December 15 posting time; the supplied publication records disagree."
+ ],
+ "responses": {}
+}
