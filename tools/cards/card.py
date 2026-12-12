@@ -25,10 +25,9 @@ SERIF = "'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia
 SANS = "Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,'Liberation Sans','DejaVu Sans',sans-serif"
 
 # What a card may say it is. Labels follow the operating rules and match the site's publication badges (build.py CATS):
-# studies, research notes and methods notes stay distinct.
+# studies and methods notes stay distinct.
 KINDS = {
     'research': 'Study',
-    'research-note': 'Research note · preliminary',
     'methods-note': 'Methods note · how we work',
     'statistics': 'The Week on Chain · statistics update',
     'example': 'Example · synthetic data, not a finding',
@@ -167,8 +166,8 @@ def validate(spec):
     if spec.get('kind') and spec['kind'] not in KINDS: errs.append(f'kind must be one of {", ".join(KINDS)}')
     if spec.get('chart') not in (None, 'line', 'bar'): errs.append('chart must be "line" or "bar"')
     src = spec.get('source') or {}
-    if spec.get('kind') in ('research', 'research-note', 'methods-note', 'statistics') and not (src.get('title') and src.get('url')):
-        errs.append('source needs a title and url (a published study, research note or statistics page)')
+    if spec.get('kind') in ('research', 'methods-note', 'statistics') and not (src.get('title') and src.get('url')):
+        errs.append('source needs a title and url (a published study or statistics page)')
     if src.get('url') and not src['url'].startswith(SITE['base_url'] + '/'):
         errs.append(f'source url must be on {SITE["base_url"]}')
     if spec.get('kind') == 'research' and not src.get('version'): errs.append('research cards need source.version')

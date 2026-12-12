@@ -273,7 +273,7 @@ Withdrawn on December 10, 2026. When the founder created the bot account, GitHub
 Buttondown is free for the first 100 subscribers, shows no ads, and can send from our own domain. When the free tier is outgrown it costs about $9 a month; that's a later decision.
 
 1. Go to https://buttondown.com and sign up. Username `theeconomicnode` (it appears in the signup form). Email: research@theeconomicnode.com once forwarding works. NordPass password; turn on two-factor authentication in settings.
-2. Newsletter name `The Economic Node`, description `One email when a study, research note or correction is published.` Upload `static/brand/avatar.png` as the icon.
+2. Newsletter name `The Economic Node`, description `One email when a study or correction is published.` Upload `static/brand/avatar.png` as the icon.
 3. In the settings, turn **off** open and click tracking if your plan offers the switch.
 4. Sending from our domain (do this once forwarding works): **Settings → Domains → Sending domain**, enter `theeconomicnode.com`. Buttondown shows a few DNS records; add each one in Namecheap (**Domain List → Manage → Advanced DNS → Add new record**), exactly as shown, then click **Verify** in Buttondown.
 5. Tell me the username (it's public). I'll set it in `site.json`, which switches on the form on the new "Get new research" page.
@@ -407,7 +407,7 @@ That's all: the next hourly run starts following. If a run says the key is not r
 
 ## 17. Zenodo token: automatic DOIs (3 minutes, once; approved December 10, 2026)
 
-Each published study and research note is deposited on Zenodo automatically, and its DOI is written back to the site (`tools/distribute/zenodo_deposit.py`, workflow `distribution-zenodo.yml`). Until this is done, studies have no DOI, so Google Scholar, OpenAlex and DataCite have nothing to pick up.
+Each published study is deposited on Zenodo automatically, and its DOI is written back to the site (`tools/distribute/zenodo_deposit.py`, workflow `distribution-zenodo.yml`). Until this is done, studies have no DOI, so Google Scholar, OpenAlex and DataCite have nothing to pick up.
 
 1. Sign in to https://zenodo.org (the account already linked to GitHub). Top right menu → **Applications** → **Personal access tokens** → **New token**. Name `theeconomicnode-deposits`. Tick only **deposit:write** and **deposit:actions**. Create, and copy the token.
 2. In GitHub, **Settings → Environments → distribution** (https://github.com/theeconomicnode/theeconomicnode/settings/environments): add secret `ZENODO_TOKEN` = the token, and variable `ZENODO_ENABLED` = `true`.

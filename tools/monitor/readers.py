@@ -7,7 +7,7 @@ footprint metrics reported at 8 studies. Standard library only. Called by impact
 
 Founder decisions, December 10, 2026 (brand and marketing review): judge channels by what they bring (new readers,
 returning readers, subscribers), not by activity; organise the monthly report under five priorities; define a small
-"footprint" now and report it when 8 studies and research notes are published.
+"footprint" now and report it when 8 studies are published.
 
 Sources, read only, aggregates only (never an email address, an account or a person):
   - GoatCounter (GOATCOUNTER_API_TOKEN, a read-only API token; site.json "goatcounter"): visitors by referrer and by
@@ -62,7 +62,7 @@ PRIORITIES = [
     ('5. A record of quality and independence', 'Is the record of checks, corrections and challenges growing?'),
 ]
 
-# The footprint (founder decision, December 10, 2026): a small fixed set, reported when 8 studies and research notes are
+# The footprint (founder decision, December 10, 2026): a small fixed set, reported when 8 studies are
 # published (milestones.py opens the task) and in every monthly report until then. Cumulative values are since launch.
 FOOTPRINT = [
     ('readers', 'Monthly readers', 'GoatCounter visitors in the month'),
@@ -300,7 +300,7 @@ def report(gc, bd, impact, repo, month, errors=()):
 
     # 5. Quality and independence
     L += [f'### {PRIORITIES[4][0]}', '', PRIORITIES[4][1], '',
-          f'- Published studies and research notes: {repo.get("published", 0)}',
+          f'- Published studies: {repo.get("published", 0)}',
           f'- With a timestamped protocol: {repo.get("protocols", 0)}',
           f'- Corrections documented: {repo.get("corrections", 0)}',
           f'- Challenges opened by readers this window: {len(impact.get("challenges", []))}', '']
@@ -309,7 +309,7 @@ def report(gc, bd, impact, repo, month, errors=()):
     F = footprint(gc, bd, impact if impact else None)
     n = repo.get('published', 0)
     L += ['## Footprint (reported at 8 studies)', '',
-          f'The measurable footprint the founder will review when 8 studies and research notes are published ({n} now). '
+          f'The measurable footprint the founder will review when 8 studies are published ({n} now). '
           'Defined December 10, 2026; the definitions do not change once reported. "not connected" means the source has no key '
           'or, for the channel measures, that only GoatCounter\'s public counter is available.', '',
           '| Measure | This month | Definition |', '|---|---:|---|']

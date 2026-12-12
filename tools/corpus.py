@@ -1,10 +1,10 @@
 """
 corpus.py: the machine-readable research corpus, built by build.py from the published files only (standard library).
 
-  /research/catalogue.json   one JSON-LD index (schema.org DataCatalog) of every published study, research note and
+  /research/catalogue.json   one JSON-LD index (schema.org DataCatalog) of every published study and
                              methods note: question, short answer, finding type, measure, limitations, open questions,
                              datasets, code, protocol, DOIs, charts, and links between studies (related, supersedes)
-  /feed.json                 JSON Feed 1.1 of new studies, research notes and methods notes, new datasets, new versions
+  /feed.json                 JSON Feed 1.1 of new studies and methods notes, new datasets, new versions
                              (reassessments), corrections, and data-through updates, with the same metadata under
                              "_economicnode"
   /research/<slug>/embed/    for the key chart (and any chart listed in study.json "embed", at most two): an SVG with the
@@ -41,7 +41,7 @@ def study_record(root, site, reg, s):
     by_id.update({x['slug']: f'{b}/research/{x["slug"]}/' for x in _published(reg)})
     rec = {
         '@type': 'ScholarlyArticle', '@id': url + '#article', 'url': url, 'name': s['title'],
-        'genre': {'study': 'Study', 'research-note': 'Research note'}.get(s.get('kind') or 'study', 'Study'),
+        'genre': 'Study',
         'version': str(sj.get('version') or s.get('version') or ''), 'datePublished': s['date'],
         'dateModified': sj.get('updated') or s['date'], 'about': s.get('territory'),
         'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],

@@ -1,5 +1,5 @@
 """
-translation.py: Translations of published pages (Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean) (studies, research notes, methods notes).
+translation.py: Translations of published pages (Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean) (studies and methods notes).
 
 How it works (details in translations/README.md):
   1. The English page is built as usual. Its readable text is split into segments: each run of text between block

@@ -18,7 +18,6 @@ Fixed terms for every translation: Spanish (es), Brazilian Portuguese (pt-BR), S
 | English | Español | Português (Brasil) | 简体中文 | 日本語 | 한국어 |
 |---|---|---|---|---|---|
 | study | estudio | estudo | 研究 | 研究 | 연구 |
-| research note | nota de investigación | nota de pesquisa | 研究笔记 | 研究ノート | 연구 노트 |
 | methods note | nota metodológica | nota metodológica | 方法说明 | 方法ノート | 방법론 노트 |
 | finding | hallazgo | achado | 发现 | 知見 (a point raised by a review: 指摘事項) | 발견 |
 | candidate observation | observación candidata | observação candidata | 候选观察 | 候補観察 | 후보 관찰 |

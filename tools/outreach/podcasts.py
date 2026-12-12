@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-podcasts.py: checks and schedules a podcast outreach campaign. DORMANT until 8 studies or research notes are published.
+podcasts.py: checks and schedules a podcast outreach campaign. DORMANT until 8 studies are published.
 
   python3 tools/outreach/podcasts.py check    <dir> --campaign <name>                 check shows and one campaign
   python3 tools/outreach/podcasts.py schedule <dir> --campaign <name> --start <date>  spread its sends over weeks
 
 Founder decision, December 10, 2026 (CHANNELS.md, "Podcast outreach"): a recurring, low-frequency campaign that offers
 podcasts an audio-only interview with The Economic Node about one specific published study. First campaign after 8
-published studies or research notes, then twice a year; between campaigns, a short list of priority shows may be
+published studies, then twice a year; between campaigns, a short list of priority shows may be
 pitched when a genuinely strong finding appears. Every batch of pitches is approved by the founder before anything is
 sent (one pull request in the private research repository), and sends are drip-fed so replies do not all land in the
 same week. No mass email, ever.
@@ -47,7 +47,7 @@ PERSONAL_INTRO = re.compile(r'\bmy name is\b|\bfounder\b', re.I)
 def published(root=q.ROOT):
     reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
     return {s['slug'] for s in reg['studies']
-            if s.get('published') and (s.get('kind') or 'study') in ('study', 'research-note') and s.get('slug')}
+            if s.get('published') and (s.get('kind') or 'study') == 'study' and s.get('slug')}
 
 
 def load(path):
@@ -93,7 +93,7 @@ def check_campaign(meta, pitches, shows, pub, today):
     E = []
     kind = meta.get('kind')
     if len(pub) < MIN_PUBLISHED:
-        E.append(f'dormant: {len(pub)} of {MIN_PUBLISHED} studies or research notes are published')
+        E.append(f'dormant: {len(pub)} of {MIN_PUBLISHED} studies are published')
     if kind not in ('scheduled', 'priority'):
         E.append('campaign kind must be "scheduled" or "priority"')
     cap = MAX_PRIORITY_BATCH if kind == 'priority' else MAX_PER_CAMPAIGN

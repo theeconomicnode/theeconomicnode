@@ -8,7 +8,7 @@ S = {'name': 'The Economic Node', 'tagline': 'Independent research into Bitcoin 
 REG = {'studies': [
     {'id': '1', 'slug': 'a', 'kind': 'study', 'title': 'A?', 'published': True, 'date': '2026-12-10', 'version': '1.0',
      'doi': '10.5281/zenodo.1', 'summary': 'Line one.\nKeywords: not a field'},
-    {'id': '2', 'slug': 'b', 'kind': 'research-note', 'title': 'B', 'published': False, 'date': '2026-12-11'},
+    {'id': '2', 'slug': 'b', 'kind': 'study', 'title': 'B', 'published': False, 'date': '2026-12-11'},
     {'id': 'm1', 'slug': 'c', 'kind': 'methods-note', 'title': 'C', 'published': True, 'date': '2026-12-09'}]}
 
 

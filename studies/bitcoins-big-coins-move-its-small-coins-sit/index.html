@@ -80,7 +80,6 @@ form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;b
 /* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
 .badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
 .b-study{background:var(--ink);color:var(--bg)}
-.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
 .b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
 .kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
 dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
@@ -152,7 +151,6 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 .qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
 .cite pre{white-space:pre-wrap}
 
-.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
 .chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
 .chart .narrow{display:none}
 @media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
@@ -165,7 +163,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
-<p class="kicker"><span class="badge b-research-note">Research note</span> <span class="muted">Version 1.0 · Published December 12, 2026 · Last reassessed December 10, 2026</span></p>
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · Published December 12, 2026 · Last reassessed December 10, 2026</span></p>
 <h1>Bitcoin's big coins move, its small coins sit</h1>
 <p class="lede" style="margin-bottom:.4em"><b>The reader's question: Do people hoard big amounts of bitcoin the way they hoard $100 bills?</b> In cash, small notes change hands all the time and large notes tend to sit in drawers and safes. Bitcoin has no notes, but every balance is held in pieces of very different sizes: each transaction creates new amounts, called outputs, and each is used up whole when it is spent, with any change returned as a new output. We call them coins here. They range from tiny amounts to hundreds of bitcoin. Taking cash as the comparison that suggests the question, we asked whether the large ones sit and the small ones circulate.</p>
 <p class="lede"><b>They don't: on Bitcoin's chain it is closer to the other way round.</b> Over 2014 to 2025, the bitcoin held in the smallest coins we tested was spent about once a year relative to how much of it there was, and the bitcoin in coins of 100 BTC or more about 45 times a year. In every single year, the smallest coins were the quietest and larger coins busier, though not always in perfect order. This is about coins, not people: a transfer between two wallets of the same service counts as spending, and the chain doesn't show who holds what.</p>
@@ -537,13 +535,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2 class="vh">Methods and full results</h2>
 <h3 id="outcome">What the research outcome means</h3>
 <p class="outcome"><span class="label">Research outcome</span> <b>H1 not supported; H2 not supported.</b> The observed signs are the opposite of both predictions. Tested against predictions fixed before the data were examined.</p>
-<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Research note · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025; stock snapshot at block 979,414 · Data from our own full node</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Study · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025; stock snapshot at block 979,414 · Data from our own full node</p>
 <ul class="notes">
 <li><b>Reconstruction check (T0): passed.</b> The total stock of all bands, including outputs under 1,000 sats, at block 979,414 is 99.9996% of the bitcoin issued to that height; and no day had a negative coin count in bands b1–b8.</li>
 <li><b>H1, turnover falls with size: not supported.</b> Spearman ρ = +1.00 across the eight bands; the protocol required ρ ≤ −0.8.</li>
 <li><b>H2, age at spending rises with size: not supported.</b> ρ = −0.98; the protocol required ρ ≥ 0.8.</li>
 <li><b>Opposite signs:</b> a description of the observed ρ, not a third test. With eight bands, ρ is descriptive; no p-value is claimed.</li>
-<li><b>Why a research note:</b> the founder narrowed #9 to a research note before the protocol was frozen (December 9, 2026): it reports a measurement whose explanation this data can't test.</li>
 <li><b>Freshness:</b> the tests cover 2014–2025, so a week of new blocks can't change them. Rerunning the reconstruction with the weekly update to block 979,564 (December 10, 2026) gives 99.9996% of issuance and no negative coin counts.</li>
 </ul>
 <h3>Definitions</h3>
@@ -600,7 +597,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Reviews:</b> <a href="/research/bitcoins-big-coins-move-its-small-coins-sit/materials/#reviews">every review, unedited, with our responses</a>.</li>
 </ul>
 <div class="cite note"><b>How to cite</b>
-<pre>The Economic Node (2026). Bitcoin's big coins move, its small coins sit: turnover by coin size on the Bitcoin blockchain, 2014 to 2025. Research note, version 1.0. https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/</pre></div>
+<pre>The Economic Node (2026). Bitcoin's big coins move, its small coins sit: turnover by coin size on the Bitcoin blockchain, 2014 to 2025. Version 1.0, 12 December 2026. https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/</pre></div>
 </section>
 </details>
 </main>
