@@ -1,0 +1,60 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-short-limits",
+ "post_sha256": "c162b9f4f851d12b7049c8b62cf10341c642d344cb1220b873f5911ddfd053c5",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.033,
+ "usage": {
+  "prompt_tokens": 19625,
+  "completion_tokens": 5968,
+  "total_tokens": 25593,
+  "prompt_tokens_details": {
+   "cached_tokens": 1968,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3108,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The limitations are supported, and the Short does not claim that the study identifies prices or payments. A brief statement of the measured result would clarify which comparison the limitations apply to.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, scope and rounding test",
+   "problem": "“The bitcoin test is a fixed step of 10,000 sats” and “These are small on-chain outputs only” lack their article context. As standalone copy, they leave unclear that 10,000 sats is the headline test, that a finer test is also reported, and that the headline comparison concerns outputs under $100 in simple transactions.",
+   "fix": "Supply the result before its limitations: “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.” Follow with “Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, fixed-step explanation",
+   "problem": "“The test grew mechanically stricter for small outputs” is accurate, but the sequence does not explain why or distinguish the known mechanical restriction from its untested contribution to the decline.",
+   "fix": "Add “As the price rose, that step became a bigger share of a small payment.” Then use “Part of the size pattern and part of the decline can come from this rather than from behaviour. How much, this data can't say”."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, first use of sats and sign-off",
+   "problem": "“10,000 sats” uses a Bitcoin unit without explaining it. The promise line is folded into “The Economic Node: understanding Bitcoin's economy, one finding at a time.” rather than given as the standard sentence.",
+   "fix": "Use “one sat is a hundred-millionth of a bitcoin” and keep “Understanding Bitcoin's economy, one finding at a time.” as a standalone sentence."
+  }
+ ],
+ "could_not_verify": [
+  "The Short's duration, whether the narration and subtitles match the published sentences, and whether the end card displays the study link.",
+  "Use of Kokoro, its open-source status, and human approval of the narration or edit. The page records approval to publish the study, not the Short.",
+  "The Short's CC BY 4.0 licence."
+ ],
+ "responses": {}
+}
