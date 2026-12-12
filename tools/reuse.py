@@ -328,9 +328,12 @@ def finding_statuses(root, reg, slug):
     return out
 
 
-EVIDENCE = {'confirmatory': 'tested once against a prediction written down and timestamped before the data was opened',
-            'exploratory': 'found while looking at the data; not tested against a prediction fixed in advance',
-            'interpretive': 'a reading of what the tested results mean; not itself a statistical test'}
+# Wording: founder, December 12, 2026. A prediction fixed in advance does not by itself mean the test was blind to
+# earlier exploration; each study states that separately.
+EVIDENCE = {'confirmatory': 'tested against a prediction and decision rules specified before the confirming test was run; '
+                            'whether the test was designed before the relevant data was examined is stated separately in the study',
+            'exploratory': 'noticed or investigated without that prior confirmation design',
+            'interpretive': 'a reading of what the results mean; not itself a statistical test'}
 
 
 def measure_definitions(root, ids, base='https://theeconomicnode.com'):
