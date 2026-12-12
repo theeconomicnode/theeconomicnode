@@ -32,6 +32,8 @@ Milestones:
   glossary        8 published studies or research notes (founder decision, December 9, 2026, "evergreen glossary and
                   territory pages, deferred until there is enough published research"): build the glossary of terms by their
                   economic meaning, from published definitions only.
+  measures-glossary 8 published studies or research notes (founder decision, December 12, 2026): publish a citable,
+                  versioned glossary of TEN operational definitions from measures.json, only if enough mature measures exist.
   footprint-report 8 published studies or research notes (founder decision, December 10, 2026): report the footprint
                   metrics (readers.py FOOTPRINT) against their history, and recommend which channels to keep.
   people-list     8 published studies or research notes (founder decision, December 9, 2026): build the private
@@ -183,6 +185,24 @@ MILESTONES = [{
              'a term to its entry the first time it appears. No new claims, no "what we know" framing, no list of open '
              'questions. Add the page to the sitemap, llms.txt and the research catalogue; translations follow through the '
              'usual next-day run. An ordinary site pull request, merged by the agent once checks pass.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'measures-glossary', 'min_published': 8,
+    'title': 'Publish the citable measures glossary (TEN operational definitions)',
+    'body': ('{n} studies and research notes are published, the point the founder set on December 12, 2026 for a citable, '
+             'versioned glossary of TEN\'s measures.\n\n'
+             'First decide whether there are enough mature, reusable measures in measures.json to justify it (measures '
+             'used by at least one published study, with coverage and limitations filled). If not, say so on this issue '
+             'with the count and leave it open for the next milestone check; do not publish a thin glossary.\n\n'
+             'Task: one page (/measures/), built from measures.json only (never retyped), labelled "TEN operational '
+             'definitions", not universally accepted economic definitions; publishing it does not make them authoritative. '
+             'Each entry: measure name and stable id, precise operational definition, calculation and classification rules, '
+             'data requirements, known limitations and interpretive cautions, originating study (linked), and version '
+             'history with the reason for each change. Make it independently citable: a stable version number for the '
+             'glossary as a whole, a "Cite this glossary" block (BibTeX/RIS like the studies) and a Zenodo deposit with its '
+             'own DOI through the existing archive workflow; every entry links its originating research. Distinct from the '
+             'evergreen glossary of terms (label glossary), which explains words for readers; this page defines '
+             'measures for researchers. An ordinary site pull request, merged by the agent once checks pass.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'people-list', 'min_published': 8,
