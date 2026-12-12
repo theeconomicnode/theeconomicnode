@@ -4,7 +4,8 @@ name: Translation review
 #   no review of their exact current text (at most 3 rounds each), counting only the translations the pull request
 #   itself changes, so parallel translation pull requests never send the same text twice. The batch id is committed as translations/_batch.json.
 # - Hourly: for every open pull request from a claude/translations-* branch with a pending batch, collect the results,
-#   commit review-<lang>.json/.md to the branch, and submit the next round if needed.
+#   commit review-<lang>.json/.md to the branch, and submit the next round if needed. Other claude/* branches (a page
+#   edit that changed translated text) are collected the same way, but only once their pull request submitted a batch.
 # Commits made here with GITHUB_TOKEN do not start new runs, so it cannot loop. The key is a separate OpenAI project
 # key with a hard monthly budget (secret OPENAI_TRANSLATION_KEY).
 on:
@@ -70,9 +71,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for br in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
-                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref | select(startswith("claude/translations-"))'); do
+                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref | select(startswith("claude/"))'); do
             echo "::group::$br"
             git fetch -q origin "$br" && git checkout -q -B "$br" FETCH_HEAD
+            # other agent branches: only collect a batch their pull request already submitted
+            case "$br" in claude/translations-*) ;; *) [ -f translations/_batch.json ] || { echo "::endgroup::"; continue; } ;; esac
             if [ -f translations/_batch.json ]; then
               python3 tools/translate/review.py collect
               [ -f translations/_batch.json ] || python3 tools/translate/review.py submit --changed-since origin/main
