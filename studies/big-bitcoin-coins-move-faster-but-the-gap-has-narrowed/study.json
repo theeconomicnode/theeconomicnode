@@ -1,0 +1,493 @@
+{
+ "id": "9",
+ "slug": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+ "kind": "study",
+ "title": "Big bitcoin coins move faster, but the gap has narrowed",
+ "version": "1",
+ "date": "2026-12-13",
+ "reader_question": "Does the size of a bitcoin coin predict how often it moves, and has that changed?",
+ "question": "Does turnover (bitcoin spent per year relative to average stock) rise with output size on Bitcoin, and did the size-turnover relationship change across 2014–19, 2020–22 and 2023–25?",
+ "short_answer": "Yes, and yes: coins of 100 BTC or more turned over 39 times as fast as the smallest coins over 2014–2025, but the fitted gap fell from about 54 times in 2014–19 to 6.5 times in 2023–25.",
+ "finding_sentence": "On Bitcoin's chain, the bitcoin held in large coins turns over far faster than the bitcoin held in small ones, but the gap is not fixed: measured across all eight coin sizes, it was about 54 times in 2014–19, 38 times in 2020–22 and only about 6.5 times in 2023–25.",
+ "does_not_show": "This is about coins, not people, and coin movement includes transfers between one owner's own wallets.",
+ "why_it_matters": "Economists split money holdings into balances kept for paying and balances kept for saving.",
+ "for_you": "When you see on-chain activity described by coin size, remember two things: big coins moving is not the same as big holders spending, and a pattern from one period may not hold in the next.",
+ "discovery": {
+  "number": "54× → 6.5×",
+  "sentence": "Measured across all eight sizes, bitcoin in the largest coins turned over about 54 times as fast as in the smallest in 2014–19, about 38 times in 2020–22 and about 6.5 times in 2023–25."
+ },
+ "surprise": {
+  "text": "After 2022 the coin sizes moved toward each other, and not only at the top.",
+  "chart": "eras.svg"
+ },
+ "counterargument": "The narrowing could come from a few large operators changing how they manage wallets, from fees making small coins costlier or cheaper to move in different years, or from more bitcoin settling into middle-sized coins that are held, without any change in how often anyone spends.",
+ "finding_type": "supported (gradient and era dependence); extreme-coin sensitivity not supported",
+ "outcome": "P009c: H1 supported, H2 supported, H3 not supported, H4 supported (descriptive); P09: H1 and H2 not supported (opposite signs); P009b: gradient survives construction",
+ "unit": "transaction outputs of 1,000 sats or more, by size band in sats (b1 1,000–9,999 … b8 100 BTC or more); value and count turnover, mean age at spending",
+ "population": "every output created and spent from block 0 to 979,414 (stock rebuilt from genesis); tests on bands b1–b8, flows 2014–2025, 2026 to December 8 held out",
+ "period": "flows 2014-01-01 to 2025-12-31 in three periods (2014–19, 2020–22, 2023–25); 2026-01-01 to 2026-12-08 held out",
+ "claim_type": "descriptive",
+ "territory": "Monetary structure",
+ "provenance": {
+  "core_version": "/Satoshi:31.1.0/",
+  "block_range": [
+   0,
+   979414
+  ],
+  "scan_script": "econ_scan.py",
+  "scan_script_sha256": "3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e",
+  "price_file": "Bitview daily USD close",
+  "price_file_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "data_sha256": "1983b3a206578abfadc80f4bbe02a27da5be87a712030b03f3f1cd163ed9bf81",
+  "test_code_sha256": "d1fc3790dc84d891ac0b489279f8e06d1aabfeee1e27c96c798c72f684e920de",
+  "extraction_date": "2026-12-10"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "fd9a09a748b817dff0f3cccc836391f902652bfe27c36b33501357c64edacb0d",
+  "timestamped_utc": "2026-12-09T21:51Z",
+  "manifest": "protocol/MANIFEST-2026-12-10.txt",
+  "manifest_sha256": "a90ebe23588b4402bed483c3d5d45021542bf45edcbb18586ea1b7e3c7483d74",
+  "manifest_files": {
+   "protocols/scan2/COMMON.md": "9442044491475488cf73c921b1a9204f7bc1be65f08ae0c2accd73bad8541eda",
+   "protocols/scan2/P03-payday.md": "28dc27c37300aeab9e59a82ba6329e32c2cb0c93408d609b531aafe37cc2fc72",
+   "protocols/scan2/P05-clock.md": "9835a37861c3293638c0b6be33c08486e4af514795a269723110460441e036f5",
+   "protocols/scan2/P08-fees.md": "04c12a2a33a5a864c80e8b508fcb1e609b394a98dd8545d8334afb8f29397499",
+   "protocols/scan2/P09-coins.md": "fd9a09a748b817dff0f3cccc836391f902652bfe27c36b33501357c64edacb0d",
+   "protocols/scan2/scan2_studies.py": "d1fc3790dc84d891ac0b489279f8e06d1aabfeee1e27c96c798c72f684e920de",
+   "protocols/scan2/synthetic_test_data.py": "6e77abfd3afdc62c21ec4c8cc00092e9860621d38309d793b5edee621185f93b",
+   "protocols/p160/P160-power-law.md": "cc91e726819c171d96c2f6bc0ab882067f9772b4cabed55c87c8ca696c757edf",
+   "protocols/p160/study160.py": "3685e9584d47eba7549f7b2c0088d6f00987981873852f57e52aa65b10a6fd31"
+  },
+  "additional": [
+   {
+    "id": "P009b",
+    "file": "protocol/P009b-protocol.md"
+   },
+   {
+    "id": "P009c",
+    "file": "protocol/P009c-protocol.md",
+    "manifest": "protocol/MANIFEST-2026-12-12-p009c.txt",
+    "manifest_sha256": "17c4969763e884137100ca5d4b0cec2ca9652cf84f98e65abe47c113b1b22325",
+    "frozen": "git commit 3a7674b, 2026-12-12; Bitcoin timestamp to follow"
+   }
+  ]
+ },
+ "reviews": [
+  {
+   "reviewer": "technical-artefact review (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/artefact-review-2026-12-10.md"
+  },
+  {
+   "reviewer": "AI red team (Claude, adversarial pass)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/red-team-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, methods, round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.1,
+   "file": "reviews/openai-methods-round1-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, editorial (three readers), round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "14dc198c725b7724c40e5d301a0f46a2c42da961135e57ad75e5af7bda582c54",
+   "cost_usd": 0.04,
+   "file": "reviews/openai-editorial-round1-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, methods, version 1, round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-12",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/openai-methods-v1-round1-2026-12-12.md"
+  }
+ ],
+ "limitations": [
+  "This is about coins, not people: turnover counts coin movement, including transfers between one owner's own wallets and change, and the chain doesn't show who holds what.",
+  "Turnover is bitcoin spent per year relative to average stock, not how often any coin moves.",
+  "Bootstrap intervals describe sensitivity to particular months, not population sampling uncertainty; the periods are historical stretches, not independent samples.",
+  "Stock of coins created at 10,000 BTC or more is known only within bounds, so H3 is decided by the most favourable bound.",
+  "2026 runs to December 8 and is a descriptive check, not proof of a permanent change.",
+  "Bands are in sats; their dollar value rose about 200-fold between 2014 and 2025.",
+  "Outputs under 1,000 sats are excluded by a rule set in advance; second-layer payments don't appear."
+ ],
+ "related": [
+  {
+   "study": "8",
+   "relation": "provides_context",
+   "note": "The fee study shows small transactions give up a larger share of their value to fees, one possible reason small coins are spent less."
+  }
+ ],
+ "references": [
+  {
+   "citation": "Delgado-Segura, S., Pérez-Solà, C., Navarro-Arribas, G. and Herrera-Joancomartí, J. (2018). Analysis of the Bitcoin UTXO set. Financial Cryptography workshops.",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf"
+  },
+  {
+   "citation": "Smith, C. (2017). Measuring Bitcoin dormancy and velocity (arXiv 1712.10287).",
+   "arxiv": "1712.10287"
+  },
+  {
+   "citation": "Liu, Zhang and Zhao (2021). Lifespan of Bitcoin coins by age cohort (arXiv 2103.00173).",
+   "arxiv": "2103.00173"
+  },
+  {
+   "citation": "Campajola, C., D'Errico, M. and Tessone, C. J. (2022). MicroVelocity: rethinking the velocity of money for digital currencies (arXiv 2201.13416).",
+   "arxiv": "2201.13416"
+  },
+  {
+   "citation": "Zamora-Pérez, A. (2021). The paradox of banknotes: understanding the demand for cash beyond transactional use. ECB Economic Bulletin 2/2021.",
+   "url": "https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html"
+  },
+  {
+   "citation": "IMF Finance & Development (2019). What makes the US $100 bill so popular.",
+   "url": "https://www.imf.org/Publications/fandd/issues/2019/06/what-makes-the-US-100-bill-so-popular-currency"
+  },
+  {
+   "citation": "Maddrey, N., Waters, K. and the Coin Metrics team (2022). On-chain volume: a deep dive into Coin Metrics' transfer value heuristics.",
+   "url": "https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf"
+  },
+  {
+   "citation": "Llanos, D. R. (2026). Open Bitcoin Metrics: verifiable full-node-derived Bitcoin time series for economic research (arXiv 2607.03124).",
+   "arxiv": "2607.03124"
+  }
+ ],
+ "sources": [],
+ "keywords": [
+  "velocity of money",
+  "UTXO",
+  "coin size",
+  "turnover",
+  "store of value",
+  "banknotes"
+ ],
+ "prior_work": [
+  {
+   "citation": "Delgado-Segura et al. (2018), Analysis of the Bitcoin UTXO set",
+   "status": "read",
+   "how": "full text",
+   "note": "Size and age of the unspent set at one moment (2017); no turnover by size."
+  },
+  {
+   "citation": "Smith (2017), arXiv 1712.10287",
+   "status": "read",
+   "how": "full text",
+   "note": "Aggregate dormancy and velocity, not by size."
+  },
+  {
+   "citation": "Liu, Zhang and Zhao (2021), arXiv 2103.00173",
+   "status": "read",
+   "how": "full text",
+   "note": "Lifespans by age cohort, not by size."
+  },
+  {
+   "citation": "Campajola, D'Errico and Tessone (2022), arXiv 2201.13416",
+   "status": "read",
+   "how": "full text",
+   "note": "Velocity rises with wealth of estimated entities on four other chains; entity level, not output size."
+  },
+  {
+   "citation": "Zamora-Pérez (2021), ECB Economic Bulletin",
+   "status": "read",
+   "how": "full text",
+   "note": "Most euro banknote value not used for domestic payments; context for the analogy."
+  },
+  {
+   "citation": "IMF F&D (2019), the $100 bill",
+   "status": "read",
+   "how": "full text",
+   "note": "Most $100 notes held abroad; context for the analogy."
+  },
+  {
+   "citation": "Coin Metrics (2022), On-chain volume heuristics",
+   "status": "read",
+   "how": "full text",
+   "note": "Change and self-churn inflate raw transfer value; early-spend heuristic."
+  },
+  {
+   "citation": "Llanos (2026), arXiv 2607.03124",
+   "status": "read",
+   "how": "full text (first 100k characters of the PDF text; dataset description)",
+   "note": "Open dormancy and CDD-by-age series; no size bands, no findings on the period."
+  }
+ ],
+ "mentions": [
+  {
+   "name": "Delgado-Segura et al. (2018)",
+   "text": [
+    "Delgado-Segura"
+   ],
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf"
+  },
+  {
+   "name": "Smith (2017)",
+   "text": [
+    "Smith"
+   ],
+   "url": "https://arxiv.org/abs/1712.10287"
+  },
+  {
+   "name": "Liu, Zhang and Zhao (2021)",
+   "text": [
+    "Liu, Zhang and Zhao"
+   ],
+   "url": "https://arxiv.org/abs/2103.00173"
+  },
+  {
+   "name": "Campajola, D'Errico and Tessone (2022)",
+   "text": [
+    "Campajola"
+   ],
+   "url": "https://arxiv.org/abs/2201.13416"
+  },
+  {
+   "name": "European Central Bank (2021)",
+   "text": [
+    "European Central Bank"
+   ],
+   "url": "https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html"
+  },
+  {
+   "name": "IMF (2019)",
+   "text": [
+    "IMF"
+   ],
+   "url": "https://www.imf.org/Publications/fandd/issues/2019/06/what-makes-the-US-100-bill-so-popular-currency"
+  },
+  {
+   "name": "Coin Metrics (2022)",
+   "text": [
+    "Coin Metrics"
+   ],
+   "url": "https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf"
+  },
+  {
+   "name": "Llanos (2026)",
+   "text": [
+    "Llanos"
+   ],
+   "url": "https://arxiv.org/pdf/2607.03124"
+  }
+ ],
+ "charts": [
+  {
+   "file": "heatmap.svg",
+   "figure": "chart-heatmap",
+   "caption": "Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.",
+   "alt": "Heatmap of turnover per year for eight coin sizes, 2014 to 2026. Darker cells are faster. The largest sizes are darkest in every year, but from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023."
+  },
+  {
+   "file": "eras.svg",
+   "figure": "chart-eras",
+   "caption": "Measured across all eight coin sizes, the turnover gap between the largest and smallest coins was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.",
+   "alt": "Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25, log scale. The smallest coins turned over 0.7, 0.6 and 1.9 times a year; coins of 100 BTC or more 43.7, 74.4 and 16.8 times. In 2023-25 the middle sizes slowed and the dots for all sizes sit much closer together."
+  },
+  {
+   "file": "slope.svg",
+   "figure": "chart-slope",
+   "caption": "Across the three periods the lines for big and small coins converge: 100 BTC or more went 43.7, 74.4, 16.8 a year; 1,000–10,000 sats 0.7, 0.6, 1.9.",
+   "alt": "Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.7, 0.6, 1.9. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times."
+  },
+  {
+   "file": "largest.svg",
+   "figure": "chart-largest",
+   "caption": "Coins of 10,000 BTC or more made up 54% of spending from coins of 100 BTC or more in 2020–22, re-spent after about 0.7 days, against 5% in 2014–19.",
+   "alt": "Columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25, 22% in 2026 to December 8. Their mean age when spent: 31 days, 0.7 days, 19 days, 11 days."
+  },
+  {
+   "file": "heldout.svg",
+   "figure": "chart-heldout",
+   "caption": "In 2026 to December 8, coins of 100 BTC or more turned over 18 times a year, close to 2023–25 (17) and far below 2020–22 (74).",
+   "alt": "Lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test."
+  }
+ ],
+ "key_chart": {
+  "file": "eras.svg",
+  "figure": "chart-eras",
+  "caption": "Measured across all eight coin sizes, the turnover gap between the largest and smallest coins was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.",
+  "alt": "Dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25."
+ },
+ "themes": {
+  "question": "How Bitcoin functions as money",
+  "mechanism": [
+   "velocity of money",
+   "store of value versus means of payment"
+  ],
+  "measurement": [
+   "turnover by output size",
+   "age at spending"
+  ]
+ },
+ "measures": [
+  "value-turnover-by-band",
+  "count-turnover-by-band",
+  "age-at-spending"
+ ],
+ "open_questions": [
+  {
+   "id": "middle-coin-stock-growth",
+   "text": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "Middle sizes slowed largely because their stock grew 2.7-4.6 times."
+   }
+  },
+  {
+   "id": "small-coins-speed-up-2023",
+   "text": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "b1 turnover rose from under 1 to about 2 a year in 2023-25."
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Value turnover 2014–2025 rose with output size, from 1.14 a year (1,000–9,999 sats) to 44.7 a year (100 BTC or more), Spearman ρ +1.00 across eight bands.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P09 (frozen Dec 9, 2026)"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Mean age at spending fell with size, from 96 days to 7–8 days for 10 BTC or more (ρ −0.98).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P09 (frozen Dec 9, 2026)"
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "classification",
+   "status": "supported",
+   "text": "Both frozen predictions (turnover falls with size; age rises with size) are not supported.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P09 (frozen Dec 9, 2026)"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "qualified",
+   "text": "In every year the smallest band had the lowest turnover and the largest band exceeded it; the order was strictly increasing only in 2016, 2017 and 2019 (exploratory).",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "year-by-year check after the run"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Holding the mix of transaction kinds fixed, coins of 1,000–9,999 sats were 4.78 times older when spent than coins of 100 BTC or more (95% interval 3.91–5.99; unadjusted 13.9), and 4.40 times within simple one-input sends (2.89–7.16), 2014–2025.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P009b H1, H2 (frozen Dec 12, 2026)"
+   }
+  },
+  {
+   "id": "F5",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The construction-adjusted age gap narrowed from 9.63 times in 2014–2022 to 1.98 times in 2023–2025 (ratio 0.21, 95% interval 0.15–0.30).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P009b H3 (frozen Dec 12, 2026)"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "qualified",
+   "text": "Service transfers, change, coin selection and fees are possible mechanisms. Transaction construction was tested (P009b): it explains part but not most of the age gap; holders cannot be identified.",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "P009b informs it; holders not identifiable"
+   }
+  },
+  {
+   "id": "F6",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Turnover b8 ÷ b1 over 2014–2025 was 39.1 (27.0–56.5, month bootstrap), Spearman ρ 1.00 across eight bands.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P009c H1 (frozen Dec 12, 2026)"
+   }
+  },
+  {
+   "id": "F7",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The fitted top-to-bottom turnover ratio was 53.9 (2014–19), 38.5 (2020–22) and 6.5 (2023–25); max ÷ min 8.3 (5.9–11.3).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P009c H2"
+   }
+  },
+  {
+   "id": "F8",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Coins created at 10,000 BTC or more made up 54% of 100+ BTC spent value in 2020–22 (coin-weighted mean age 0.7 days); removing them cuts 2020–22 100+ BTC turnover by at most 47% (daily-grid check 47.2%), below the 50% bar, and the data set no floor on the cut (H3 not supported).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P009c H3 (frozen Dec 12, 2026): not supported; the frozen output's \"supported\" label is corrected in a separate file, not a rerun"
+   }
+  },
+  {
+   "id": "F9",
+   "kind": "observation",
+   "status": "supported",
+   "text": "100+ BTC turnover in 2026 to December 8 was 18.0, against 74.4 (2020–22) and 16.8 (2023–25).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P009c H4 (descriptive check on held-out 2026)"
+   }
+  }
+ ],
+ "what_it_adds": "Among the work we reviewed, we found no measurement of turnover by coin size relative to each size's stock across Bitcoin's history; this study adds one for 2014–2025, shows that the size gap narrowed sharply in 2023–25, and bounds how much of the 2020–22 peak rests on the very largest coins.",
+ "changelog": [
+  {
+   "date": "2026-12-14",
+   "version": "1",
+   "type": "revision",
+   "text": "First published.",
+   "why": "Release after frozen tests P09, P009b and P009c, exploration sessions, prior-research checks and reviews, approved by the founder.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "connections": [
+  {
+   "id": "fee-era-coin-dormancy",
+   "study": "8",
+   "question": "Do coins created when fees were high sit unspent longer than coins of the same size created when fees were low?",
+   "origin": {
+    "type": "several_studies"
+   }
+  }
+ ],
+ "depends_on": [],
+ "search_description": "Does a bitcoin coin's size predict how often it moves? Large coins turned over far faster, 2014–2025, but the gap fell from 54× to 6.5× in 2023–25."
+}
