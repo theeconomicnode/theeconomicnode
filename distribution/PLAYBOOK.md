@@ -258,6 +258,14 @@ Whenever a study, research note, article or post names another report, page, aut
 | Threads | Replies to the first post | Replies, public | Replies (NIP-10) | Replies |
 | Notes | Use the custom-domain handle once set | One hashtag at most | Profile is published from `distribution/profile.toml` | On (founder approved paying, Dec 9, 2026). One link per thread, last part only |
 
+**Mirrored platforms: TikTok, Instagram, Threads, Facebook** (founder decision, December 12, 2026). They are never named in a
+post file: `postqueue.mirror_platforms` sends each approved post to them as well, through Buffer (SETUP.md section 19).
+TikTok takes only the vertical videos (captioned chart video, narrated Shorts); Instagram takes those videos as Reels and
+posts with chart images; Threads takes the social posts as a thread (Bluesky's text) and the captioned video; Facebook
+takes the social posts as one Page post with their images, and the vertical videos. The long narrated video stays on
+YouTube. TikTok and Instagram captions end with `#Bitcoin #Economics #Research`; any AI-voice video says so in its caption.
+A copy over the platform limit is skipped (check.py warns), never cut. No follows on these four: no API allows it.
+
 Use a per-platform variant (`[[variants.x.parts]]`) when a platform needs different text, typically shorter for X or without the link. The message must stay the same.
 
 ## 8a. Brand kit

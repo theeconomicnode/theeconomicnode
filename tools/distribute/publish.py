@@ -148,7 +148,7 @@ def main(argv):
         log(f'ERROR {e}')
         ok = False
     published = q.published_slugs()
-    configured = {p: P.configured(p) for p in q.PLATFORMS}
+    configured = {p: P.configured(p) for p in q.PLATFORMS + q.MIRRORS}
     log('Platforms switched on: ' + (', '.join(p for p, c in configured.items() if c) or 'none'))
     ok &= publish_profile(state, dry, enabled)
 
@@ -164,7 +164,8 @@ def main(argv):
         if not post.due(now):
             log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
             continue
-        pending = [p for p in post.platforms if not state.get(post.id, p)
+        targets = post.platforms + q.mirror_platforms(post)
+        pending = [p for p in targets if not state.get(post.id, p)
                    or (state.get(post.id, p)['status'] == 'failed' and state.get(post.id, p).get('attempts', 0) < MAX_ATTEMPTS)]
         if not pending:
             continue
@@ -185,7 +186,12 @@ def main(argv):
             if not configured[p]:
                 log(f'[{post.id}] {p}: platform not switched on; waiting')
                 continue
-            parts = post.parts(p)
+            parts = q.mirror_parts(post, p) if p in q.MIRRORS else post.parts(p)
+            if p in q.MIRRORS and not q.mirror_fits(post, p):
+                log(f'[{post.id}] {p}: too long to mirror; recorded as skipped')
+                if not dry:
+                    state.put(post.id, p, {'status': 'skipped', 'reason': 'text over the platform limit; not mirrored'})
+                continue
             if dry:
                 log(f'[{post.id}] {p}: would send {len(parts)} part(s)')
                 continue

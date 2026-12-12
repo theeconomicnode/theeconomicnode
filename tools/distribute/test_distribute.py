@@ -227,7 +227,7 @@ class PublishTests(unittest.TestCase):
                 self.sent.append((post.id, platform))
                 return [{'url': f'https://{platform}/{post.id}', 'id': 'id1'}]
             return send
-        pubs = {p: fake(p) for p in q.PLATFORMS}
+        pubs = {p: fake(p) for p in q.PLATFORMS + q.MIRRORS}
         env = {'DISTRIBUTION_ENABLED': 'true', **env}
         with mock.patch.dict(os.environ, env, clear=True), \
              mock.patch.object(q, 'QUEUE', self.queue), \
@@ -312,6 +312,41 @@ text = "t"
             self.assertFalse(self.P.configured('email'))
         with mock.patch.dict(os.environ, {'BUTTONDOWN_API_KEY': 'k', 'EMAIL_ENABLED': 'true'}, clear=True):
             self.assertTrue(self.P.configured('email'))
+
+    def test_mirrors_need_buffer_and_switch(self):
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish({**env, 'BUFFER_API_KEY': 'k'})                  # key alone: no mirror goes out
+        self.assertEqual([s for s in self.sent if s[1] in q.MIRRORS], [])
+        self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
+        self.assertIn(('due', 'threads'), self.sent)
+        self.assertIn(('due', 'facebook'), self.sent)
+        self.assertNotIn(('due', 'instagram'), self.sent)                 # no image: Instagram is not a target
+        self.assertNotIn(('due', 'tiktok'), self.sent)                    # not a video
+
+    def test_mirror_targets_and_parts(self):
+        now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
+        d = write_post(self.queue, 'short', f'''id = "short"
+kind = "video"
+scheduled = {now:%Y-%m-%dT%H:%M:%SZ}
+platforms = ["youtube"]
+[video]
+file = "short.mp4"
+synthetic = true
+title = "A title"
+alt = "Vertical narrated Short of a published chart with subtitles of published sentences."
+[[parts]]
+text = "A published sentence. https://theeconomicnode.com/research/x/"
+''', [('short.mp4', b'0' * 100)])
+        post = q.Post(os.path.join(d, 'post.toml'), q.tomllib.load(open(os.path.join(d, 'post.toml'), 'rb')))
+        self.assertEqual(q.mirror_platforms(post), ['tiktok', 'instagram', 'facebook'])
+        text = q.mirror_parts(post, 'tiktok')[0]['text']
+        self.assertIn(q.AI_VOICE_NOTE, text)
+        self.assertIn('#Bitcoin', text)
+        self.assertNotIn('#Bitcoin', q.mirror_parts(post, 'facebook')[0]['text'])
+        post.data['video']['release'] = 'r1'                              # long narrated 16:9 video: YouTube only
+        self.assertEqual(q.mirror_platforms(post), [])
+        post.kind = 'test'
+        self.assertEqual(q.mirror_platforms(post), [])
 
 
 class VideoEmailCheckTests(unittest.TestCase):

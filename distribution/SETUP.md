@@ -421,6 +421,27 @@ Study #1 is deposited on the next daily run (11:29 UTC) or straight away if an a
 
 The monthly impact report then lists the sites linking to us (new ones, broken ones, likely spam) and the searches where we are seen but rarely clicked (`tools/monitor/bing.py`).
 
+## 19. TikTok, Instagram, Threads and Facebook through Buffer (10 minutes, once; approved December 12, 2026)
+
+These four accounts receive the same approved posts as Bluesky and X, automatically (`postqueue.mirror_platforms`): the
+captioned chart video and the narrated Shorts on TikTok, Instagram (as Reels) and Facebook; chart posts on Instagram,
+Threads and Facebook; the launch thread on Threads. Nothing is written for them by hand. TikTok only lets audited apps
+post publicly and won't audit a tool that posts to its own accounts, so all four go through Buffer's public API.
+
+Accounts use the name **The Economic Node** and the handle **theeconomicnode**, the avatar and bio from
+`distribution/profile.toml` (Instagram and Threads: drop "Not financial advice." to fit 150 characters; TikTok: "Independent
+research into Bitcoin as an economic system."). Never link them to a personal account.
+
+1. Sign up at buffer.com (Free plan holds 3 accounts; Essentials is $5 a month per account) and connect each account.
+2. Buffer → Settings → API (publish.buffer.com/settings/api) → create a key. In GitHub: repository → Settings →
+   Environments → `distribution` → Add secret **BUFFER_API_KEY**.
+3. For each connected account add a variable in the same environment: **TIKTOK_ENABLED**, **INSTAGRAM_ENABLED**,
+   **THREADS_ENABLED**, **FACEBOOK_ENABLED** = `true`. A platform without its variable stays off.
+4. Only if Buffer holds two accounts of the same service: set `BUFFER_CHANNEL_<NAME>` to the channel id to use.
+
+Posts expire 72 hours after their time, so switching an account on later sends only recent posts. No follows: none of
+these platforms offers following through an API, and their rules ban automating it.
+
 ## What happens afterwards
 
 Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
