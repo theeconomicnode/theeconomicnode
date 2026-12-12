@@ -1,0 +1,57 @@
+name: "Monitor: daily audit"
+# Daily: is everything that was agreed actually running? (founder request, Dec 12, 2026; tools/monitor/daily_audit.py)
+# Escalations, missed or failing scheduled workflows, a post (and an X post) for each of the next 7 days, archive
+# copies of every published study (re-requests the archive workflow when one is missing), freshness coverage and
+# held-back translations. Writes monitor/audit/latest.md and latest.json on distribution-log; the "Daily audit"
+# scheduled Claude task reads them at 6:23 AM New York, fixes what it can and notifies the founder only when needed.
+# Never fails on a finding: the report carries the result.
+on:
+  schedule:
+    - cron: '53 10 * * *'    # daily 10:53 UTC, after the morning session's fill (09:47 UTC) and the 09:29 audience run
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: read
+  actions: write             # re-request "Archive published studies" when a copy is missing
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the log branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=$(date -u +%F)
+          python3 tools/monitor/daily_audit.py --dispatch --out state/monitor/audit/$d.md --json state/monitor/audit/latest.json
+          cp state/monitor/audit/$d.md state/monitor/audit/latest.md
+          cat state/monitor/audit/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the report
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Monitor: daily audit ${{ github.run_id }}"
+            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+          fi
