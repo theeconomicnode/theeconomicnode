@@ -1,99 +1,92 @@
 {
  "post": "2026-12-12-bitcoins-big-coins-move-its-small-coins-sit-video",
- "post_sha256": "72630f081706fb542df2d203be2672cc4454482f0ae8718d30270cd79b12dfbb",
+ "post_sha256": "d9f100430ecc4caeae1ceb033cad195f2ce2ea219872e3059823f5d52e951bbe",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0167,
+ "reviewed_with": 2,
+ "cost_usd": 0.0396,
  "usage": {
-  "prompt_tokens": 19804,
-  "completion_tokens": 7714,
-  "total_tokens": 27518,
+  "prompt_tokens": 16085,
+  "completion_tokens": 4709,
+  "total_tokens": 20794,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3796,
+   "reasoning_tokens": 2719,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the copy separates the two size cutoffs and restores the turnover denominator and caveat. The figures are in the source, but the standalone wording can attach them to the wrong population or measure.",
+ "verdict": "Hold for two qualifications: explain what counts as on-chain spending, and distinguish the value-weighted construction chart from the chart that counts each spent coin equally. The headline figures and title match the study.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
    "where": "Bluesky, X and YouTube part 1",
-   "problem": "“44.7 a year for outputs of 100 BTC or more” gives a frequency without saying what is divided by what. It can read as how often an output moves, or as a payment rate. The study measures bitcoin spent relative to the band's average stock; each output is spent only once, and self-transfers count.",
-   "fix": "Use “the bitcoin in coins of 100 BTC or more” and “about 45 times a year relative to how much of it there was”. Follow the comparison with “This is about coins, not people: a transfer between two wallets of the same service counts as spending, and the chain doesn't show who holds what.”"
+   "problem": "“Spent about once a year … about 45 times a year” gives the supported stock-relative comparison, but “This is about coins, not people” alone does not say that spending includes transfers to the same owner's wallet. Without that qualification, the figures can be read as rates of payment rather than on-chain turnover.",
+   "fix": "Use the full published caveat: “This is about coins, not people: a transfer between two wallets of the same service counts as spending, and the chain doesn't show who holds what.”"
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, X and YouTube part 1",
-   "problem": "“And mean age at spending fell from 96 to 7–8 days” follows the 100 BTC or more cutoff without giving a different cutoff for age. The 7–8 day range covers the two bands from 10 BTC upwards; the 100 BTC or more band alone averaged 8 days.",
-   "fix": "Use “coins of 10 BTC or more that were spent had been held about a week on average (7–8 days), against 96 days for the smallest coins.”"
+   "where": "Video alt, transition from the second chart to the third",
+   "problem": "“Ratio of mean age at spending” follows the chart with “96 days” and “7–8 days” without telling readers that the measure changes. The second chart counts each spent coin equally; the construction ratios, including the unadjusted 13.9, are weighted by value.",
+   "fix": "Use the published distinction for the construction chart: “Ages here are weighted by value, so the days differ from the chart ‘Bigger coins are spent younger’.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, X and YouTube part 1",
-   "problem": "“No” has no question to answer, “rose” and “fell” can sound like changes over time rather than comparisons across size bands, and “both frozen predictions” never identifies the predictions. The video also includes a separate construction check whose predictions were supported.",
-   "fix": "Use “Value turnover 2014–2025 rose with output size” and “Mean age at spending fell with size”. If keeping the outcome, say “Both frozen predictions (turnover falls with size; age rises with size) are not supported.”"
+   "rule": 5,
+   "where": "Video alt, all three charts",
+   "problem": "“3 charts from the study, each with its published caption” does not identify which run produced which chart. The construction chart also lists “13.9 unadjusted, 4.8 with the same mix of transaction kinds, 4.4 within simple one-coin sends; 9.6 in 2014-2022 and 2.0 in 2023-2025” without explicitly dating the pooled ratios or saying that both period ratios use the same adjustment.",
+   "fix": "Retain the published captions and source lines: “The Economic Node, main run of December 10, 2026” for the first two charts and “The Economic Node, construction check of December 12, 2026, on transactions outside the exploration sample” for the third. Identify the first three ratios as 2014–2025 results and the two period ratios as results “with the same adjustment”."
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 2,
-   "where": "Video alt, age and construction charts",
-   "problem": "The video places “mean age at spending” and “Ratio of mean age at spending” next to each other without distinguishing their weighting. The latter uses value-weighted ages, not the per-coin average shown in the preceding chart.",
-   "fix": "Retain “the average counts only coins that were spent between 2014 and 2025, each coin equally” for the age chart, and “Ages here are weighted by value, so the days differ from the chart ‘Bigger coins are spent younger’” for the construction chart."
+   "rule": 9,
+   "where": "Bluesky part 1",
+   "problem": "The description ends at “This is about coins, not people” without linking to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/ after the caveat."
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 5,
-   "where": "Video chart descriptions and alt",
-   "problem": "“3 charts from the study, each with its published caption” introduces descriptions matching the study's alt fields, not its caption fields. The supplied descriptions also omit chart-specific source lines and do not explicitly date the pooled construction ratios.",
-   "fix": "Keep the published captions and source lines with the charts: “main run of December 10, 2026” for turnover and age, and “construction check of December 12, 2026, on transactions outside the exploration sample” for construction. Label the pooled ratios “2014–2025”."
+   "rule": 8,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“The smallest coins we tested” does not tell a reader of the description which size band the once-a-year figure describes.",
+   "fix": "Name the band: “coins of 1,000–9,999 sats”."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "rule": 9,
-   "where": "Bluesky part 1",
-   "problem": "The description ends at “both frozen predictions are not supported” without linking to the original study.",
-   "fix": "Add https://theeconomicnode.com/research/bitcoins-big-coins-move-its-small-coins-sit/ after the caveat."
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt, all three charts",
+   "problem": "“1,000–10,000 sats” follows the published chart shorthand, but without the band note it can be read as including 10,000 sats.",
+   "fix": "Use the study's exact band definition: “1,000–9,999 sats”."
   },
   {
    "id": "F7",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, X and YouTube part 1",
-   "problem": "“Spearman ρ +1.00” and “ρ −0.98” are unglossed specialist notation in the short answer. The study uses them to describe ordering across eight bands, not as significance tests.",
-   "fix": "Use “Turnover rises with size” and “Big coins were also spent young” in the short answer; leave the rank statistics to the methods."
-  },
-  {
-   "id": "F8",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube part 1 link and sign-off",
-   "problem": "“The full study, with its frozen protocol, data, code and reviews” foregrounds process in the finding description, and “The Economic Node: understanding Bitcoin's economy, one finding at a time” does not use the promise line verbatim as a standalone sentence.",
-   "fix": "Use “The full study” at the link and “Understanding Bitcoin's economy, one finding at a time.” in the sign-off."
+   "where": "YouTube part 1, study link and sign-off",
+   "problem": "“With its frozen protocol, data, code and reviews” puts methods detail into a finding description. The sign-off also renders the fixed promise line as “understanding Bitcoin's economy, one finding at a time” rather than preserving it as written.",
+   "fix": "Keep the study link and use the exact promise line: “Understanding Bitcoin's economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "Whether the video is silent and captioned, or whether its actual title card, chart order, visible captions and source lines match the description.",
-  "Whether the video is licensed CC BY 4.0. The supplied source identifies CC0 for the study data and MIT for the code, not a licence for the video."
+  "Whether the actual video is silent and captioned and whether the charts on screen retain their published captions, source credits, units and date ranges; no video was supplied.",
+  "Whether the video is licensed CC BY 4.0. The supplied source lists CC0 for the data and MIT for the code, not a licence for the video.",
+  "Whether the email signup at the supplied subscribe URL is active."
  ],
  "responses": {}
 }
