@@ -1,22 +1,30 @@
 <!--{"title":"How our methods work","description":"How our Bitcoin studies are tested: hypotheses set in advance, timestamped protocols, reproducible data and code, open challenge and corrections.","path":"/methods/","nav":"methods","seo_title":"How we research Bitcoin | The Economic Node"}-->
 <h1>How our methods work</h1>
-<p class="lede">Most analysis finds a pattern and then explains it. We decide in advance what would prove us wrong, then check. This is the path every study takes before it is published.</p>
+<p class="lede">Most analysis finds a pattern and then explains it. We decide in advance what would prove us wrong, and how large an effect would matter, then check. This is the path every study takes before it is published.</p>
+
+<h2>What we aim for</h2>
+<p>We ask questions about how Bitcoin's economy behaves, not whether it behaves the way we hope. Each question is set so that a positive, qualified, contradictory or null result would all be informative, and the published conclusion is the strongest one the evidence supports: no weaker, to look cautious, and no stronger, to look interesting. A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't.</p>
 
 <h2>The path of every study</h2>
 <ol class="steps">
 <li><b>Challenge.</b> Before any work, the question is tested against the strongest case that it is wrong, uninteresting or already answered elsewhere.</li>
-<li><b>Exploration.</b> Early results are treated as candidate observations, never findings.</li>
-<li><b>A frozen protocol.</b> The tests, definitions and pass/fail rules are written down before the confirming data is examined. The document's fingerprint is timestamped on Bitcoin with OpenTimestamps, so anyone can verify it existed before the results.</li>
+<li><b>Prior research check.</b> When a study opens, we search for work that already asks the same question, studies the same behaviour, uses a similar measurement or tests the same explanation, and record what was searched and when. Similar work existing is not a reason to drop a useful study; it decides whether we extend, update, deepen or differentiate from it. A search record is not proof that nothing comparable exists.</li>
+<li><b>Exploration.</b> Early results are treated as candidate observations, never findings. Before the protocol is frozen, the earlier work is searched again against these preliminary results.</li>
+<li><b>A frozen protocol.</b> The tests, definitions and pass/fail rules are written down before the confirming data is examined, together with the smallest effect that would matter economically and the smallest effect the test can detect. If the test can't detect an effect that would matter, a null result is reported as "could not tell", never as "no effect". Protocols frozen before December 11, 2026 did not state these two effect sizes in advance; where a study's protocol lacks them, the study states them afterwards and says so. The document's fingerprint is timestamped on Bitcoin with OpenTimestamps, so anyone can verify it existed before the results.</li>
 <li><b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.</li>
 <li><b>Technical review</b> of the code, data and definitions.</li>
 <li><b>Independent challenge.</b> Two AI reviews from different model families, run separately; for major studies, an independent human expert where available. This is not peer review, and we don't call it that. AI reviews are adversarial checks of the reasoning, code and wording, not independent empirical replication: replication means someone else rebuilding the result from the data.</li>
 <li><b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and responses are published with the study.</li>
 <li><b>Reproducibility check.</b> Every chart and table is rebuilt from the released data before publication.</li>
-<li><b>Decision.</b> A human editor approves publication. "Not informative enough to publish" is a legitimate outcome.</li>
+<li><b>Contribution check.</b> The results are compared in full with the earlier work, and the study's statement of what it adds is narrowed to what the results and the sources support.</li>
+<li><b>Decision.</b> A human editor approves publication, judging three things separately: whether the result is statistically reliable, whether it is large enough to matter economically, and whether it changes what is known. Passing one never implies passing the others. "Not informative enough to publish" is a legitimate outcome.</li>
 </ol>
 
 <h2>What our measurements are, and aren't</h2>
 <p>The ledger records transaction outputs: amounts sent to scripts at a moment in time. An output is not a payment, a person or a purchase. Each study says which it counts, what that can and can't show, and whether a finding is descriptive, predictive or causal.</p>
+
+<h2>What a study claims to add</h2>
+<p>We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study acknowledges the closest related work, links it, and says in its methods section, under "What this adds to earlier work", what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.</p>
 
 <h2>Versions and corrections</h2>
 <p>Each study has a version and a permanent identifier. Revised studies keep their earlier versions available, with a dated note of what changed and why.</p>
