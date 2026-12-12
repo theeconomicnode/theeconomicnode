@@ -398,6 +398,10 @@ class ReadingStructure(unittest.TestCase):
     def test_repeated_summaries_fail(self):
         self.assertTrue(self.f(self.GOOD.replace('<h2>In 30 seconds</h2>', '<h3>In plain language</h3><p>p</p><h2>In 30 seconds</h2>')))
         self.assertTrue(self.f(self.GOOD.replace('<p class="lede">q</p>', '<p class="lede">q</p><p class="lede">answer</p>')))
+        self.assertTrue(self.f(self.GOOD.replace('<p class="lede">q</p>', '<p class="lede"><b>The reader\'s question: q?</b></p>')))
+        self.assertTrue(self.f(self.GOOD.replace('<p class="lede">q</p>', '<p class="lede">This study looks at q.</p>')))
+        self.assertTrue(self.f(self.GOOD.replace('<main>', '<main><h1>Does it?</h1>').replace('<p class="lede">q</p>', '<p class="lede">Does it? We look.</p>')))
+        self.assertEqual(self.f(self.GOOD.replace('<p class="lede">q</p>', '')), [])
         self.assertTrue(self.f(self.GOOD.replace('<h2>In 30 seconds</h2>', '<h2>Key results</h2>')))
         self.assertTrue(self.f(self.GOOD.replace('<nav class="layers"></nav>', '').replace('<h2>The finding', '<nav class="layers"></nav><h2>The finding')))
 
