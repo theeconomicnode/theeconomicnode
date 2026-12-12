@@ -1,0 +1,76 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-short-finding",
+ "post_sha256": "1d4982cb7d5b03e997270dd90d490eab58bd08edf2eaafdb324a52c50a98ee7e",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-10",
+ "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
+ "source_sent": true,
+ "cost_usd": 0.0601,
+ "verdict": "Block publication as written: the YouTube description turns a result about eligible outputs into a claim about people sending bitcoin, omits the chance correction, and drops the distinction between rounding and pricing. The claim table contains the needed qualifications, but it does not establish that viewers will hear or see them.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube description, Short answer",
+   "problem": "“When people send small amounts of bitcoin” expands the finding from outputs under $100 in simple transactions to people sending small amounts generally. The study counts outputs, including change; it does not count people or identify payments. “Now” also leaves the measured years unstated.",
+   "fix": "Use “Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far” and add “Outputs, not payments. We count coins created by transactions, and change outputs are included.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube description, Short answer",
+   "problem": "“More often round in dollars than in bitcoin's main round units” and “by a finer bitcoin measure, bitcoin still leads” leave out both sat thresholds and the fact that the dollar share is a net estimate. The chance correction matters: in 2025 the raw dollar near-band share was 7.452%, above the 5.61% 1,000-sat share; the reported net dollar share was 3.94%, below it.",
+   "fix": "Use “the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube title and description, taken together",
+   "problem": "“The finding: Does anyone price in bitcoin?” uses the study's title, but the description moves from the rounding comparison to “Result: Confirmed” without saying what was not confirmed. As a standalone post, it can be read as answering the pricing question with evidence that measures only rounding.",
+   "fix": "Before the result label and study link, add “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "YouTube description, Short answer",
+   "problem": "“Mainly because round-bitcoin amounts have become much rarer than ten years ago” is supported as a description of the long-run change in the gap. It does not explain why bitcoin rounding declined, and it is not the account of the final 2024–25 step, which came from both sides. The description omits the untested fixed-step effect that could explain part of the decline.",
+   "fix": "Use “Most of the long-run change comes from round-bitcoin amounts fading.” Follow with “The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "YouTube video alt, key chart",
+   "problem": "“Shown as subtitles over the study's key chart” gives no chart caption, units, date range or source in the alt text. The rendered Short was not supplied, so verify that these details survive the vertical layout and subtitle overlay rather than assuming they are missing on screen.",
+   "fix": "Retain “Round bitcoin amounts have faded among small outputs,” “Share of small outputs (under $100) in simple transactions that are a round amount, by year, 2014–2026 (2026 to December 9),” and “Source: The Economic Node, main run of December 10, 2026.” Retain the chart's percentage scale and its explanation of the three lines."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube claim table, Short answer",
+   "problem": "The table cites “study.json finding_sentence” for the scoped comparison and caveats, but that field contains the broader sentence used in the description. The table's precise claims are supported elsewhere in the supplied source; they are not present in the submitted description.",
+   "fix": "Use the table's scoped answer and caveats in the description. Cite “short_answer” for the comparison, “does_not_show” for the pricing caveat, and “limitations” for the output, off-chain and fixed-step caveats."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, result label",
+   "problem": "“Confirmed, narrower than first stated” leaves “first stated” undefined. The source uses a protocol outcome label for a prediction that did not hold at the finer threshold, not a label for a correction to a previously published finding.",
+   "fix": "Use “Confirmed, narrower.”"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered Short's 43-second runtime, exact narration and subtitles, or whether the end card displays the study link. The link in the YouTube description matches the source.",
+  "Whether the chart as rendered retains readable source, units, date range, caption and line explanations.",
+  "Whether the Short uses Kokoro, whether the model is open source, and whether a human editor approved the Short. The page records founder approval of the study, not of the video.",
+  "Whether CC BY 4.0 applies to the Short. The source identifies CC0 for the study data and MIT for the code but does not establish the video's license."
+ ],
+ "responses": {}
+}

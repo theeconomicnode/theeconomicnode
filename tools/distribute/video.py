@@ -40,12 +40,17 @@ def frame_title(spec):
 
 def frame_slide(slide, i, n):
     img = 'file://' + os.path.abspath(slide['image'])
+    words = len(slide['caption'].split())   # the chart sits above its caption and never under it; long captions get smaller type
+    size = 56 if words <= 24 else 48 if words <= 36 else 42
+    img_h = 1000 if words <= 24 else 880 if words <= 36 else 760
     return shell(W, H, f'''
 <div style="position:absolute;inset:0;background:#fff"></div>
 <div style="position:absolute;left:72px;top:110px">{wordmark(34)}</div>
 <div style="position:absolute;right:72px;top:118px;font:500 28px/1 {SANS};color:{INK3}">{i} / {n}</div>
-<img src="{img}" style="position:absolute;left:40px;top:330px;width:1000px;border:1px solid #e3e1dc;border-radius:12px">
-<div style="position:absolute;left:72px;right:72px;top:1020px;font:500 56px/1.3 {SANS};color:{INK};text-wrap:pretty">{html.escape(slide["caption"])}</div>''')
+<div style="position:absolute;left:40px;right:40px;top:200px;bottom:90px;display:flex;flex-direction:column;align-items:center;gap:48px">
+ <img src="{img}" style="display:block;width:1000px;height:auto;max-height:{img_h}px;min-height:0;flex:0 1 auto;object-fit:contain;background:#fff;border:1px solid #e3e1dc;border-radius:12px">
+ <div style="align-self:stretch;padding:0 32px;font:500 {size}px/1.3 {SANS};color:{INK};text-wrap:pretty">{html.escape(slide["caption"])}</div>
+</div>''')
 
 
 def frame_end(spec):
@@ -63,9 +68,9 @@ def frame_end(spec):
 
 
 def durations(spec):
-    """Seconds per frame: 4 s title, reading time per caption (about 2.6 words a second, 7 to 14 s), 5 s end card,
+    """Seconds per frame: 4 s title, reading time per caption (about 2.6 words a second, 7 to 20 s), 5 s end card,
     scaled to land between 30 and 60 seconds in total."""
-    slides = [min(14.0, max(7.0, len(s['caption'].split()) / 2.6 + 3)) for s in spec['slides']]
+    slides = [min(20.0, max(7.0, len(s['caption'].split()) / 2.6 + 3)) for s in spec['slides']]
     total = 4 + sum(slides) + 5
     k = MAX_TOTAL / total if total > MAX_TOTAL else (MIN_TOTAL / total if total < MIN_TOTAL else 1)
     return [4 * k] + [d * k for d in slides] + [5 * k]
