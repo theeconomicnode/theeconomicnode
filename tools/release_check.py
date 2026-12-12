@@ -59,6 +59,9 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      review supports. "changelog" entries need date, type, text, why and affects_conclusion.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
+ 22. Search description: study.json "search_description" (70-160 characters) is what Google and social cards show:
+     the question or the finding, its key qualification, its scope; never the method, never stronger than the
+     evidence (SEARCH-METADATA.md). Missing, wrong length or process wording = FAIL.
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
 import datetime as dt, glob, hashlib, json, os, re, sys
@@ -190,6 +193,18 @@ def mention_errors(meta, page):
 
 PRIVATE_LINK = re.compile(r'github\.com/theeconomicnode/research\b|raw\.githubusercontent\.com/theeconomicnode/research\b', re.I)
 BROWSE_LINK = re.compile(r'href="https://github\.com/[^"]+/(?:tree|blob)/[^"]*"', re.I)
+
+SEARCH_PROCESS = re.compile(r'\b(protocol|pre-?regist\w*|timestamp\w*|frozen|red[- ]team|confirmatory|exploratory|'
+                            r'hypothes\w*|tested with|predictions?)\b', re.I)
+
+def search_description_errors(meta):
+    d = (meta.get('search_description') or '').strip()
+    if not d:
+        return ['study.json search_description is missing (the question or finding, its key qualification, its scope; SEARCH-METADATA.md)']
+    bad = [] if 70 <= len(d) <= 160 else [f'search_description is {len(d)} characters (want 70-160)']
+    if (m := SEARCH_PROCESS.search(d)):
+        bad.append(f'search_description describes the method ("{m.group(0)}"): lead with the question or finding instead')
+    return bad
 
 def link_errors(page):
     """Check 17: every link opens without a sign-in."""
@@ -435,6 +450,8 @@ def main(d):
     out('FAIL' if le else 'PASS', 'lineage' + (': ' + '; '.join(le[:5]) if le else f': origins and {len(meta.get("depends_on") or [])} dependency(ies) stated'))
     nq = next_question_overlaps(meta, d)
     out('WARN' if nq else 'PASS', 'next questions' + (': near-repeats of other studies (rewrite as a different angle or use addresses): ' + '; '.join(nq[:5]) if nq else ': distinct from other studies\' next questions'))
+    sd = search_description_errors(meta)
+    out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')

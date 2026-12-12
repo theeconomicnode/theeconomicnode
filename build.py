@@ -9,7 +9,7 @@ Inputs: site.json (settings), content/*.html (page bodies with a JSON header com
 studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS, preview images).
 A page header may set image, image_alt, image_width, image_height and og_type to override the site's preview card.
 """
-import datetime as dt, hashlib, html, json, os, re, shutil, sys
+import datetime as dt, glob, hashlib, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -133,10 +133,12 @@ def page_ld(meta, url, title):
 def page(meta, body):
     url = S['base_url'] + meta['path'].replace('index.html', '')
     nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if meta.get("nav") == k else ""}>{t}</a>' for t, h, k in NAV)
-    # Titles: "Page | The Economic Node", unless that runs past about 60 characters (search results cut it), then the page title alone.
+    # Titles: a page's "seo_title" when it has one (written for what searchers look for: SEARCH-METADATA.md), else
+    # "Page | The Economic Node", unless that runs past about 60 characters, then the page title alone.
     full = f'{meta["title"]} | {S["name"]}'
-    title = meta['title'] if meta['path'] == '/' or len(full) > 62 else full
+    title = meta.get('seo_title') or (meta['title'] if meta['path'] == '/' or len(full) > 62 else full)
     ld = page_ld(meta, url, meta['title'])
+    tr_title = (f'\n<meta name="ten:translate-title" content="{html.escape(meta["title"])}">' if meta.get('seo_title') else '')
     # max-image-preview:large lets Google Discover and News show the large preview image, which they require.
     robots = ('<meta name="robots" content="noindex">' if meta.get('noindex')
               else '<meta name="robots" content="max-image-preview:large">')
@@ -153,7 +155,7 @@ def page(meta, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
+<title>{html.escape(title)}</title>{tr_title}
 <meta name="description" content="{html.escape(meta['description'])}">
 <link rel="canonical" href="{url}">{robots}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -276,14 +278,15 @@ def suggest_box(slug, title):
 # Without JavaScript the button is a plain link to /support/, which shows the same options.
 
 SUPPORT_AMOUNTS = (('5', '$5'), ('10', '$10'), ('25', '$25'), ('custom', 'Other amount'))
+BTC_ADDRESS = re.compile(r'^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$')
 LN_ADDRESS = re.compile(r'^[a-z0-9._-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$', re.I)
 
 def support_cfg():
     c = S.get('support') or {}
     url = lambda u: u if isinstance(u, str) and u.startswith('https://') else None
     amounts = lambda k: [(lab, url((c.get(k) or {}).get(a))) for a, lab in SUPPORT_AMOUNTS if url((c.get(k) or {}).get(a))]
-    addr = c.get('lightning_address')
-    return {'monthly': amounts('card_monthly'), 'once': amounts('card_once'), 'onchain': url(c.get('bitcoin_onchain_url')),
+    addr, btc = c.get('lightning_address'), c.get('bitcoin_address')
+    return {'btc_addr': btc if isinstance(btc, str) and BTC_ADDRESS.match(btc) else None,'monthly': amounts('card_monthly'), 'once': amounts('card_once'), 'onchain': url(c.get('bitcoin_onchain_url')),
             'ln_url': url(c.get('lightning_url')), 'ln_addr': addr if isinstance(addr, str) and LN_ADDRESS.match(addr) else None}
 
 def support_on():
@@ -312,6 +315,14 @@ def support_options(h='h3'):
         out.append(f'<section class="sopt"><{h}>Bitcoin <span>— on-chain</span></{h}><p>Generate a payment address for your chosen amount.</p>'
                    f'<a class="samt sprimary" href="{e(c["onchain"])}" rel="noopener" data-rail="onchain">Pay with bitcoin</a>'
                    '<p class="sfine">Opens a hosted checkout with a fresh address, QR code and payment status. Unpaid checkouts expire.</p></section>')
+    if c['btc_addr'] and not c['onchain']:
+        # A reusable address (founder's choice, December 11, 2026): simpler than a hosted checkout, at the cost of
+        # address privacy; no amount or payment status is shown.
+        a = e(c['btc_addr'])
+        out.append(f'<section class="sopt"><{h}>Bitcoin <span>— on-chain</span></{h}><p>Send any amount from a Bitcoin wallet.</p>'
+                   f'<p class="slabel">Bitcoin address</p><p class="saddr"><code>{a}</code> '
+                   f'<button type="button" class="scopy" data-copy="{a}">Copy</button> '
+                   f'<a href="bitcoin:{a}" data-rail="onchain">Open in wallet</a></p></section>')
     if c['ln_url'] or c['ln_addr']:
         body = ''
         if c['ln_url']:
@@ -329,8 +340,9 @@ def support_button(cls=''):
 def support_box():
     """End of a study's article layer, after "Get the next finding"."""
     if not support_on(): return ''
-    return ('<aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
-            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside>')
+    # English-only (tools/translate MARK): translated pages keep the footer button but drop this box.
+    return ('<!--en-only--><aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
+            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside><!--/en-only-->')
 
 SUPPORT_CSS = ('.support-btn{display:inline-block;margin-top:12px;padding:7px 14px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);'
                'font:500 14px/1.3 var(--sans);text-decoration:none;cursor:pointer;background:none}'
@@ -743,6 +755,10 @@ def materials_pages(entry):
     slug = entry['slug']; src = os.path.join(ROOT, 'studies', slug); base = f'/research/{slug}/'
     files = sorted(os.path.relpath(os.path.join(d, f), src).replace(os.sep, '/') for d, _, fs in os.walk(src) for f in fs)
     files = [f for f in files if f != 'index.html' and not f.startswith(('data/latest/', 'cards/'))]
+    try:
+        sj_policy = json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')).get('materials_index') or {}
+    except (OSError, ValueError):
+        sj_policy = {}
     pages, groups = [], []
     for key, title, note in MATERIAL_GROUPS:
         sel = [f for f in files if (f.startswith(key + '/') if key else '/' not in f)]
@@ -754,10 +770,11 @@ def materials_pages(entry):
             extra = ''
             if f.endswith('.md'):
                 rp = base + f[:-3] + '/'
-                ft = f'{os.path.basename(f)[:-3].replace("-", " ").capitalize()}: {entry["title"]}'
-                if len(ft) > 62: ft = f'{os.path.basename(f)[:-3].replace("-", " ").capitalize()} (research materials)'[:62]
-                pages.append(({'title': ft,
-                               'description': f'{title} file {f} from the published study "{entry["title"]}", The Economic Node.'[:158],
+                label, indexed = material_label(f, sj_policy)
+                ft = f'{label}: {entry["title"]}'
+                if len(ft) > 62: ft = f'{label} (research materials)'[:62]
+                pages.append(({'title': ft, 'noindex': not indexed,
+                               'description': material_description(label, f, entry['title']),
                                'path': rp, 'nav': 'research'},
                               f'<p class="kicker"><a href="{base}materials/">Research materials</a> · <a href="{base}">{html.escape(entry["title"])}</a></p>'
                               f'<h1>{html.escape(os.path.basename(f)[:-3].replace("-", " ").capitalize())}</h1>'
@@ -1313,6 +1330,66 @@ def study_head(entry, sj, files, head_doc=''):
     return (''.join(f'\n<meta name="{k}" content="{e(str(v))}">' for k, v in tags) + share_tags(head_doc, url, sj, kind)
             + f'\n<script type="application/ld+json">{json.dumps(ld, separators=(",", ":"), ensure_ascii=False)}</script>\n')
 
+# Which rendered research-materials pages search engines may index (decided page type by page type, founder Dec 11,
+# 2026; SEARCH-METADATA.md). Indexed: pages a researcher could search for on their own (the protocol, the data guide,
+# the red-team review and our responses to reviews). Not indexed (still public, linked and in the materials list):
+# supporting artefacts (amendments, raw test output, AI review rounds, artefact checks, the licence file, which
+# /licence/ covers). A study can override any file in study.json "materials_index": {"reviews/x.md": true}.
+MATERIAL_RULES = [  # (path pattern, readable label, indexed)
+    (r'protocol/protocol\.md$', 'Pre-registered protocol', True),
+    (r'protocol/amendment[^/]*\.md$', 'Protocol amendment', False),
+    (r'data/README\.md$', 'Data guide', True),
+    (r'reviews/red-team[^/]*\.md$', 'Red-team review', True),
+    (r'reviews/responses\.md$', 'Our responses to reviews', True),
+    (r'reviews/openai-round(\d+)[^/]*\.md$', 'Outside AI review, round {0}', False),
+    (r'reviews/artefact-review[^/]*\.md$', 'Artefact check', False),
+    (r'outputs/[^/]*\.md$', 'Test results', False),
+    (r'LICENSE\.md$', 'Licence', False),
+]
+
+def material_label(f, policy=None):
+    """(readable label, indexed?) for a rendered materials file; unknown files are not indexed by default."""
+    label, indexed = os.path.basename(f)[:-3].replace('-', ' ').capitalize(), False
+    for pat, lab, idx in MATERIAL_RULES:
+        if (m := re.search(pat, f)):
+            label, indexed = lab.format(*m.groups()), idx
+            break
+    if policy and f in policy:
+        indexed = bool(policy[f])
+    return label, indexed
+
+def material_description(label, f, title):
+    d = {'Pre-registered protocol': f'The tests for "{title}", written down and timestamped before the confirming data was examined.',
+         'Data guide': f'What each data file behind "{title}" contains: columns, units, coverage and how to reuse it.',
+         'Red-team review': f'The adversarial review of "{title}": the strongest objections raised before publication.',
+         'Our responses to reviews': f'How we answered every review of "{title}": what changed, what did not, and why.'}.get(label)
+    return (d or f'{label} for the published study "{title}" by The Economic Node ({f}).')[:158]
+
+def search_meta(dest, sj):
+    """A study page's search and share metadata from study.json: "search_description" (the question or finding, its
+    key qualification, its scope; SEARCH-METADATA.md) replaces the page's description, Open Graph and Twitter
+    descriptions; its big-number card (cards/discovery.png) replaces the default share image."""
+    page_f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(page_f): return
+    doc = open(page_f, encoding='utf-8').read(); head, sep, rest = doc.partition('</head>')
+    if not sep: return
+    if (d := (sj.get('search_description') or '').strip()):
+        d = html.escape(d)
+        if (old := re.search(r'<meta name="description" content="([^"]*)"', head)) and 'ten:translate-description' not in head:
+            head += f'<meta name="ten:translate-description" content="{old.group(1)}">\n'
+        for probe in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+            head = re.sub(r'(<meta ' + probe + r' content=")[^"]*(")', lambda m: m.group(1) + d + m.group(2), head)
+    card = os.path.join(dest, 'cards', 'discovery.png')
+    if os.path.isfile(card):
+        img = f'{S["base_url"]}/research/{sj["slug"]}/cards/discovery.png'
+        for probe in ('property="og:image"', 'name="twitter:image"'):
+            head = re.sub(r'(<meta ' + probe + r' content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), head)
+        head = re.sub(r'(<meta property="og:image:width" content=")\d+', r'\g<1>1200', head)
+        head = re.sub(r'(<meta property="og:image:height" content=")\d+', r'\g<1>675', head)
+        alt = html.escape(f'{sj.get("title", "")}: ' + ((sj.get('discovery') or {}).get('sentence') or ''))[:300]
+        head = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), head)
+    open(page_f, 'w', encoding='utf-8').write(head + sep + rest)
+
 def share_tags(head, url, sj, kind):
     """Canonical, description, Open Graph and Twitter tags a study page lacks, filled from study.json."""
     e = html.escape; img = S['base_url'] + S['og_image']; t = e(sj['title']); d = e(sj.get('short_answer', ''))
@@ -1433,29 +1510,36 @@ def build():
         if meta.get('kind') == 'methods-note':
             meta.setdefault('og_type', 'article'); body = note_page(meta, body)
         pages.append((meta, subs(body)))
-    pages.append(({'title': 'Research register', 'description': 'All published Economic Node studies with result types, versions, corrections and superseded findings.',
+    pages.append(({'title': 'Research register', 'seo_title': f'Bitcoin economics studies and findings | {S["name"]}',
+                   'description': "Browse empirical studies of Bitcoin's monetary structure, economic behaviour, transaction costs and changing use, with findings, data and code.",
                    'path': '/research/', 'nav': 'research'}, register_body()))
     if EPISODES:
-        pages.append(({'title': 'Podcast', 'description': 'Our published Bitcoin research read aloud: each study and note narrated, with transcripts, by a disclosed AI voice.',
+        pages.append(({'title': 'Podcast', 'seo_title': f'Bitcoin research podcast | {S["name"]}',
+                       'description': 'Listen to published Economic Node studies and research notes, read aloud from the original text with transcripts and a disclosed AI voice.',
                        'path': '/podcast/'}, podcast_body()))
     for s in REG['studies']:
         if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
             pages += materials_pages(s)
     pages.append(({'title': 'Corrections and revisions', 'path': '/corrections/', 'nav': 'research',
+                   'seo_title': f'Corrections to our Bitcoin research | {S["name"]}',
                    'description': 'Every correction and revision to The Economic Node\'s published research: what changed, when, why and whether it affects a conclusion.'}, corrections_body()))
     if support_on():
-        pages.append(({'title': 'Support the research', 'path': '/support/',
-                       'description': 'Help fund The Economic Node\'s independent Bitcoin research by card, bitcoin or Lightning. Contributions never influence findings.'}, support_body()))
+        sc = support_cfg()
+        rails = ('by card, bitcoin or Lightning' if sc['monthly'] or sc['once'] else 'with an on-chain bitcoin or Lightning contribution')
+        pages.append(({'title': 'Support the research', 'path': '/support/', 'seo_title': f'Support independent Bitcoin research | {S["name"]}',
+                       'description': f"Support independent research into Bitcoin's economy {rails}. No membership or special access."}, support_body()))
     pages.append(({'title': 'Thank you for your support', 'path': '/thank-you/', 'noindex': True,
                    'description': 'Thank you for supporting The Economic Node\'s independent research into Bitcoin as an economic system.'}, thanks_body()))
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
+                       'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
                        'description': 'The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.'}, measures_body()))
     for s in REG['studies']:
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
+            search_meta(os.path.join(DIST, 'research', s['slug']), json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])
             add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])
             add_findings(s, os.path.join(DIST, 'research', s['slug']))
@@ -1682,6 +1766,17 @@ def conversion_check():
             bad.append(f'{where}: declares related studies but shows no Related research block')
     return bad
 
+def search_title_check():
+    """Every indexable top-level page in content/ states a "seo_title" written for what searchers look for
+    (SEARCH-METADATA.md), so a new page can't ship with a brand-only or generic title."""
+    bad = []
+    for f in sorted(glob.glob(os.path.join(ROOT, 'content', '*.html'))):
+        m = re.match(r'<!--(\{.*?\})-->', open(f, encoding='utf-8').read(), re.S)
+        meta = json.loads(m.group(1)) if m else {}
+        if not meta.get('noindex') and not meta.get('seo_title'):
+            bad.append(f'content/{os.path.basename(f)}: no seo_title (SEARCH-METADATA.md)')
+    return bad
+
 def check():
     bad, files = [], []
     for d, _, fs in os.walk(DIST):
@@ -1700,6 +1795,7 @@ def check():
     leaks = [f for f in files if re.search(r'/home/|osuser|research@(?!(mail\.)?' + re.escape(S['domain']) + r')|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
+    bad += search_title_check()
     bad += podcast_check()
     bad += embed_check()
     bad += dataset_check()

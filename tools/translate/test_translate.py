@@ -161,6 +161,57 @@ class TestBatch(Base):
         self.assertFalse(os.path.isfile(review.STATE))
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'ready')
 
+class TestReviewCostRules(Base):
+    """Dec 11, 2026: a pull request reviews only its own translations; the fixed prompt is cached explicitly."""
+    def stub(self, results=None):
+        import review
+        sent = {}
+        def fake_api(key, method, path, body=None, headers=None, raw=False):
+            if path == '/files': sent['body'] = body; return {'id': 'file-in'}
+            if path == '/batches': return {'id': 'batch_1'}
+            if path == '/batches/batch_1': return {'status': 'completed', 'output_file_id': 'file-out'}
+            if path == '/files/file-out/content': return (json.dumps(results) + '\n').encode()
+        names = ('api', 'STATE', 'pending', 'GLOSSARY', 'NO_CACHE', 'changed_since')
+        saved = {n: getattr(review, n) for n in names}
+        self.addCleanup(lambda: [setattr(review, n, v) for n, v in saved.items()])
+        review.api, review.STATE = fake_api, os.path.join(self.tmp.name, '_batch.json')
+        review.NO_CACHE = os.path.join(self.tmp.name, '_no_cache_options')
+        review.pending = lambda build_first=True: [('/research/t/', PAGE, 'es')]
+        review.GLOSSARY = os.path.join(self.tmp.name, 'g.md'); open(review.GLOSSARY, 'w').write('GLOSSARY TEXT')
+        return review, sent
+
+    def test_fixed_prompt_first_with_one_breakpoint(self):
+        review, sent = self.stub(); self.fill('es', ES)
+        class A: dry_run = False; extra_round = False; changed_since = None
+        review.submit(A, 'k')
+        line = json.loads(sent['body'].split(b'\r\n\r\n', 2)[2].split(b'\r\n--')[0])
+        body = line['body']
+        self.assertEqual(body['prompt_cache_options'], {'mode': 'explicit'})
+        sys_part = body['messages'][0]['content'][0]
+        self.assertIn('GLOSSARY TEXT', sys_part['text']); self.assertEqual(sys_part['prompt_cache_breakpoint'], {'mode': 'explicit'})
+        self.assertNotIn('GLOSSARY TEXT', body['messages'][1]['content'])
+
+    def test_only_own_translations_are_sent(self):
+        review, sent = self.stub(); self.fill('es', ES)
+        review.changed_since = lambda ref: set()          # this branch changes no translation
+        class A: dry_run = False; extra_round = False; changed_since = 'origin/main'
+        review.submit(A, 'k')
+        self.assertNotIn('body', sent); self.assertFalse(os.path.isfile(review.STATE))
+        review.changed_since = lambda ref: {('research/t', 'es')}
+        review.submit(A, 'k')
+        self.assertTrue(os.path.isfile(review.STATE))
+
+    def test_rejected_cache_fields_fall_back(self):
+        review, sent = self.stub({'custom_id': 'r0', 'response': {'status_code': 400, 'body': {
+            'error': {'message': "Unrecognized request argument supplied: prompt_cache_options"}}}})
+        self.fill('es', ES)
+        class A: dry_run = False; extra_round = False; changed_since = None
+        review.submit(A, 'k'); review.collect(A, 'k')
+        self.assertTrue(os.path.isfile(review.NO_CACHE))
+        review.submit(A, 'k')
+        line = json.loads(sent['body'].split(b'\r\n\r\n', 2)[2].split(b'\r\n--')[0])
+        self.assertNotIn('prompt_cache_options', line['body']); self.assertIsInstance(line['body']['messages'][0]['content'], str)
+
 class TestReviewRecord(Base):
     def test_write_review_ties_findings_to_text(self):
         import review

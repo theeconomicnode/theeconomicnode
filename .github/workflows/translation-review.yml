@@ -1,32 +1,44 @@
 name: Translation review
 # Outside AI review of every translation (tools/translate), through OpenAI's Batch API at half price.
-# - On a pull request that changes translations: mechanical check, then submit one batch of the translations that have
-#   no review of their exact current text (at most 3 rounds each). The batch id is committed as translations/_batch.json.
-# - Hourly: for every open pull request from a claude/translations-* branch with a pending batch, collect the results,
-#   commit review-<lang>.json/.md to the branch, and submit the next round if needed.
+# Founder rule, Dec 12, 2026 (cost): translations are reviewed only once the English page has his final approval, and
+# reviews are SENT ONCE A DAY, never per edit or per push. Review quality is unchanged (same model, effort, brief,
+# at most 3 rounds per translation of one English version).
+# - On a pull request: free checks only (tool tests and the mechanical check). Nothing is sent to OpenAI.
+# - Nightly at 04:00 UTC (11 PM New York; founder, Dec 12): anything approved or fixed that day goes in that night's batch. For each open claude/translations-* pull request
+#   whose branch does not change the English (approved English is what is on main), submit one batch of the
+#   translations that pull request changes and that have no review of their current text. A branch that edits English
+#   waits until that edit is approved and merged. The batch id is committed as translations/_batch.json.
+# - Hourly: for every open pull request with a pending batch (any branch), collect the results and commit
+#   review-<lang>.json/.md to the branch. Collecting is free; batches are already paid for.
+# - Manual run (workflow_dispatch): collect only, unless the input submit is true.
 # Commits made here with GITHUB_TOKEN do not start new runs, so it cannot loop. The key is a separate OpenAI project
 # key with a hard monthly budget (secret OPENAI_TRANSLATION_KEY).
 on:
   pull_request:
     paths: ['translations/**', 'content/**', 'studies/**', 'studies.json', 'tools/translate/**', 'build.py']
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 * * * *'    # collect
+    - cron: '0 4 * * *'     # nightly submit (and collect): 11 PM New York (EST)
   workflow_dispatch:
+    inputs:
+      submit:
+        description: 'Also submit new review batches now (normally once a day)'
+        type: boolean
+        default: false
 permissions:
   contents: write
   pull-requests: read
 concurrency:
-  group: translation-review-${{ github.head_ref || github.ref_name }}-${{ github.event_name == 'schedule' && 'collect' || 'submit' }}
+  group: translation-review-${{ github.head_ref || github.ref_name }}-${{ github.event_name == 'pull_request' && 'check' || 'batch' }}
   cancel-in-progress: false
 jobs:
-  submit:
-    # never for pull requests from forks: they get no secrets and must not write to branches
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+  check:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -34,48 +46,42 @@ jobs:
         run: python3 -m unittest tools/translate/test_translate.py -v
       - name: Mechanical check (numbers, links, formatting, missing or stale text)
         run: python3 tools/translate/translate.py check
-      - name: Submit a review batch for new or changed translations
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
-        run: python3 tools/translate/review.py submit
-      - name: Commit the batch id to this branch
-        run: |
-          git add translations
-          if git diff --cached --quiet; then echo "Nothing submitted."; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Translation review: batch submitted"
-          # Narration also commits to this branch; rebase onto it and retry.
-          for i in 1 2 3 4; do
-            git push && exit 0
-            sleep $((i * 5)); git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" pull --rebase --quiet
-          done
-          exit 1
-  collect:
+      - name: Note
+        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted once a night (04:00 UTC, 11 PM New York) and collected hourly."
+  batch:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collect finished batches on open translation pull requests
+      - name: Collect finished batches (hourly); submit approved translations (daily)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
           GH_TOKEN: ${{ github.token }}
+          SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Submit new batches in this run: $SUBMIT"
           for br in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
-                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref | select(startswith("claude/translations-"))'); do
-            echo "::group::$br"
+                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref'); do
             git fetch -q origin "$br" && git checkout -q -B "$br" FETCH_HEAD
-            if [ -f translations/_batch.json ]; then
-              python3 tools/translate/review.py collect
-              [ -f translations/_batch.json ] || python3 tools/translate/review.py submit
-            else
-              python3 tools/translate/review.py submit
+            case "$br" in claude/translations-*) tr=1 ;; *) tr=0 ;; esac
+            if [ ! -f translations/_batch.json ] && { [ "$tr" = 0 ] || [ "$SUBMIT" != true ]; }; then continue; fi
+            echo "::group::$br"
+            [ -f translations/_batch.json ] && python3 tools/translate/review.py collect
+            if [ ! -f translations/_batch.json ] && [ "$tr" = 1 ] && [ "$SUBMIT" = true ]; then
+              if ! git diff --quiet origin/main...HEAD -- content studies studies.json; then
+                echo "Not submitted: this branch changes the English; it is reviewed once that edit is approved and merged."
+              else
+                python3 tools/translate/review.py submit --changed-since origin/main
+              fi
             fi
             git add translations
-            if ! git diff --cached --quiet; then git commit -q -m "Translation review: results collected" && git push -q origin "$br"; fi
+            if ! git diff --cached --quiet; then git commit -q -m "Translation review: results collected or batch submitted" && git push -q origin "$br"; fi
             echo "::endgroup::"
           done
