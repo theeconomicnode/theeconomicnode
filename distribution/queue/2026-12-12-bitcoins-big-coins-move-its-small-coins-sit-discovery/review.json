@@ -1,0 +1,40 @@
+{
+ "post": "2026-12-12-bitcoins-big-coins-move-its-small-coins-sit-discovery",
+ "post_sha256": "a3ebc34e814f8bf46b0814c906b04caaed9e830c1bb357b6b2198b2ab44d11cd",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0167,
+ "usage": {
+  "prompt_tokens": 19804,
+  "completion_tokens": 7714,
+  "total_tokens": 27518,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3796,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures, stock-relative interpretation and coins-not-people caveat match the source. Label the lead figures so readers can pair them immediately with their bands.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt",
+   "problem": "“44.7× vs 1.1×” gives the large band first, while the explanation gives the small band first. The explanation resolves the pairing, but the lead figures have no labels, and “the smallest coins we tested” leaves one band unnamed.",
+   "fix": "Label 44.7× with “100 BTC or more” and 1.1× with “1,000–10,000 sats”; use “times a year relative to its stock” for the comparison."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

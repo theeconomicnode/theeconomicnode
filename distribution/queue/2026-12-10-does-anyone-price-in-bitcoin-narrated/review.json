@@ -1,61 +1,85 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-narrated",
- "post_sha256": "3289c4d18ee05d8d867f4fef21e9c3962b2be9ea632608d5b8861bd6f8e78f11",
+ "post_sha256": "c6a54a2ed74cd0f8139339f34eb4047ddb14957cca19d872330d7ed5a330c963",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-10",
- "brief_sha256": "0b0d3dbb55f956c7e10fd3ed03fd0c4a1457f536881384a685c31809b3e1eba5",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "cost_usd": 0.0509,
- "verdict": "No critical issues in the supplied copy. The lead matches the study’s approved short answer, keeps both sat thresholds in view, and does not turn a result about outputs into a claim about prices; the narration and chart cards still need a production check.",
+ "reviewed_with": 1,
+ "cost_usd": 0.0707,
+ "usage": {
+  "prompt_tokens": 18438,
+  "completion_tokens": 3383,
+  "total_tokens": 21821,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2243,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical issue in the supplied text. The headline matches the study, keeps the 1,000-sat comparison beside the 10,000-sat result, and does not infer pricing from rounding; the narration and chart presentation still need a human check.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "YouTube description, opening finding and claim table",
-   "problem": "“2026 so far” matches the approved short answer, but in a video scheduled for December 12 it leaves the data cutoff unclear. The comparison uses data through December 9.",
-   "fix": "Replace “in 2025 and 2026 so far” with “in 2025 and 2026 (to December 9).”"
+   "where": "YouTube part 1, fixed-step caveat",
+   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison at two sat levels without specifying which one has this limitation. Outputs below 10,000 sats cannot pass the headline test, but every counted output is at least 1,000 sats, so the finer test has no such exclusion.",
+   "fix": "Use the source’s specific wording: “The bitcoin test is a fixed step of 10,000 sats.” Keep the qualification that the fixed-step effect remains untested."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "YouTube description, fixed-step caveat",
-   "problem": "“The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison at two thresholds without saying which threshold has the exclusion described on the page. Outputs below 10,000 sats cannot pass that test; the 1,000-sat measure has no such exclusion.",
-   "fix": "Use “The bitcoin test is a fixed step of 10,000 sats. … The test grew mechanically stricter for small outputs.” Keep “The fixed-step effect remains untested.”"
+   "rule": 10,
+   "where": "YouTube part 1 and video alt, narration coverage",
+   "problem": "“The study’s text” and “Tables and code are left out” could lead readers to expect all three layers apart from those exclusions. The chapters list article sections but do not identify the methods or research-materials layers. The finished narration is needed to settle what was included.",
+   "fix": "If only layer 1 is narrated, use the page’s label “The article” in the description and alt text. Check the verbatim claim against the published version actually used."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Video, chart cards described in the alt text",
-   "problem": "The alt text says the video shows “the study’s charts,” but the supplied copy does not show whether the cards retain the source, units, date range and meaningful caption. The December 9 cutoff and the distinction between the net dollar estimate and the sat-multiple shares matter to reading the charts.",
-   "fix": "Check each card against its published share heading, “How to read this” caption and “Source” line. Keep “2014–2026 (2026 to December 9)” on the trend chart and “Calendar year 2025” on the size chart."
+   "rule": 10,
+   "where": "Video, chart cards",
+   "problem": "The alt says the video shows “the study’s charts”, but the cards were not supplied. The study’s charts have different periods and units; in particular, the size chart covers 2025 only, while the description’s headline covers 2025 and part of 2026.",
+   "fix": "Check each finished card against its published chart and retain its source, units, date range and meaningful caption. For the size chart, retain “Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close” and the published source line."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube description, narration disclosure",
-   "problem": "“The study’s text” and “Tables and code are left out” can make the narration sound like it covers all three layers apart from those omissions. The chapter list names article sections but does not establish the full coverage. The page’s founder approval is for the study, not evidence that the narration script was approved.",
-   "fix": "Confirm the narrated scope and script approval before publication. If only layer 1 is read, use the source’s label “The article” in place of “The study’s text.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, opening and paragraph order",
+   "problem": "“Exceeds the share” gives the ordering but not the measured shares, and “The study’s text, read by an AI-generated voice” interrupts the finding before the evidence and caveat. “2026 so far” is supported but less precise than the published cut-off.",
+   "fix": "After the opening, give the published 2025 shares for the same outputs: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats and 5.6% round to 1,000 sats. Use “2026 (to Dec 9)”. Keep the caveat and study link together, then give the narration details."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube description, paragraph order",
-   "problem": "The production disclosure beginning “The study’s text, read by an AI-generated voice” interrupts the finding before its interpretation and caveats.",
-   "fix": "Move the narration disclosure below the study link."
+   "where": "YouTube part 1, opening terminology",
+   "problem": "“Outputs”, “simple transactions” and “sats” appear before they are explained. “We count outputs, not payments” makes the distinction but does not tell a newcomer what an output is.",
+   "fix": "Use the source’s glosses at first use: an output is “a coin that a transaction creates”; simple transactions have “one or two outputs, not a consolidation”; “one sat is a hundred-millionth of a bitcoin.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: independent research into Bitcoin as an economic system” uses the tagline but omits the standard promise line required in video descriptions.",
+   "fix": "Add the promise line verbatim: “Understanding Bitcoin’s economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "Whether the voice is Kokoro and whether the model used is open source.",
-  "Whether the narration is verbatim outside the opening and closing, which sections are omitted, and whether a human editor approved the narration script.",
-  "Whether the video is 18:21 long, whether the chapter timestamps match, and whether the title card, section cards, charts and sentence-by-sentence subtitles appear as described.",
-  "Whether the rendered chart cards retain the published source, units, date range and captions.",
-  "Whether CC BY 4.0 applies to the video; the source specifies CC0 for the study data and MIT for the code but does not state a video license."
+  "Whether the video uses an AI-generated Kokoro voice and whether the stated open-source status applies to the model used.",
+  "Whether every narrated word outside the introduction and closing matches the published version, which layers are included, whether tables and code are omitted, and whether a human editor approved the narration. The source records approval of the study, not of the video.",
+  "The 18:06 runtime, chapter timestamps, title and section cards, which charts appear, whether those charts retain their published labels and captions, and whether every sentence is subtitled.",
+  "The video’s CC BY 4.0 licence. The source specifies CC0 for the study data and MIT for the code, but does not state a licence for the video."
  ],
  "responses": {}
 }

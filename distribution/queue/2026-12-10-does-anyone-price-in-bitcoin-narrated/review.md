@@ -1,18 +1,20 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.05.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.07.
 
-No critical issues in the supplied copy. The lead matches the study’s approved short answer, keeps both sat thresholds in view, and does not turn a result about outputs into a claim about prices; the narration and chart cards still need a production check.
+No critical issue in the supplied text. The headline matches the study, keeps the 1,000-sat comparison beside the 10,000-sat result, and does not infer pricing from rounding; the narration and chart presentation still need a human check.
 
 ## Findings
 
-- **F1** (major, rule 2, YouTube description, opening finding and claim table): “2026 so far” matches the approved short answer, but in a video scheduled for December 12 it leaves the data cutoff unclear. The comparison uses data through December 9.  
-  Fix: Replace “in 2025 and 2026 so far” with “in 2025 and 2026 (to December 9).”
-- **F2** (major, rule 2, YouTube description, fixed-step caveat): “The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison at two thresholds without saying which threshold has the exclusion described on the page. Outputs below 10,000 sats cannot pass that test; the 1,000-sat measure has no such exclusion.  
-  Fix: Use “The bitcoin test is a fixed step of 10,000 sats. … The test grew mechanically stricter for small outputs.” Keep “The fixed-step effect remains untested.”
-- **F3** (major, rule 5, Video, chart cards described in the alt text): The alt text says the video shows “the study’s charts,” but the supplied copy does not show whether the cards retain the source, units, date range and meaningful caption. The December 9 cutoff and the distinction between the net dollar estimate and the sat-multiple shares matter to reading the charts.  
-  Fix: Check each card against its published share heading, “How to read this” caption and “Source” line. Keep “2014–2026 (2026 to December 9)” on the trend chart and “Calendar year 2025” on the size chart.
-- **F4** (major, rule 10, YouTube description, narration disclosure): “The study’s text” and “Tables and code are left out” can make the narration sound like it covers all three layers apart from those omissions. The chapter list names article sections but does not establish the full coverage. The page’s founder approval is for the study, not evidence that the narration script was approved.  
-  Fix: Confirm the narrated scope and script approval before publication. If only layer 1 is read, use the source’s label “The article” in place of “The study’s text.”
-- **F5** (minor, rule 0, YouTube description, paragraph order): The production disclosure beginning “The study’s text, read by an AI-generated voice” interrupts the finding before its interpretation and caveats.  
-  Fix: Move the narration disclosure below the study link.
+- **F1** (major, rule 2, YouTube part 1, fixed-step caveat): “The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose” follows a comparison at two sat levels without specifying which one has this limitation. Outputs below 10,000 sats cannot pass the headline test, but every counted output is at least 1,000 sats, so the finer test has no such exclusion.  
+  Fix: Use the source’s specific wording: “The bitcoin test is a fixed step of 10,000 sats.” Keep the qualification that the fixed-step effect remains untested.
+- **F2** (major, rule 10, YouTube part 1 and video alt, narration coverage): “The study’s text” and “Tables and code are left out” could lead readers to expect all three layers apart from those exclusions. The chapters list article sections but do not identify the methods or research-materials layers. The finished narration is needed to settle what was included.  
+  Fix: If only layer 1 is narrated, use the page’s label “The article” in the description and alt text. Check the verbatim claim against the published version actually used.
+- **F3** (major, rule 10, Video, chart cards): The alt says the video shows “the study’s charts”, but the cards were not supplied. The study’s charts have different periods and units; in particular, the size chart covers 2025 only, while the description’s headline covers 2025 and part of 2026.  
+  Fix: Check each finished card against its published chart and retain its source, units, date range and meaningful caption. For the size chart, retain “Share of outputs in simple transactions that are round in each currency, 2025, by size at the daily close” and the published source line.
+- **F4** (minor, rule 0, YouTube part 1, opening and paragraph order): “Exceeds the share” gives the ordering but not the measured shares, and “The study’s text, read by an AI-generated voice” interrupts the finding before the evidence and caveat. “2026 so far” is supported but less precise than the published cut-off.  
+  Fix: After the opening, give the published 2025 shares for the same outputs: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats and 5.6% round to 1,000 sats. Use “2026 (to Dec 9)”. Keep the caveat and study link together, then give the narration details.
+- **F5** (minor, rule 0, YouTube part 1, opening terminology): “Outputs”, “simple transactions” and “sats” appear before they are explained. “We count outputs, not payments” makes the distinction but does not tell a newcomer what an output is.  
+  Fix: Use the source’s glosses at first use: an output is “a coin that a transaction creates”; simple transactions have “one or two outputs, not a consolidation”; “one sat is a hundred-millionth of a bitcoin.”
+- **F6** (minor, rule 0, YouTube part 1, sign-off): “The Economic Node: independent research into Bitcoin as an economic system” uses the tagline but omits the standard promise line required in video descriptions.  
+  Fix: Add the promise line verbatim: “Understanding Bitcoin’s economy, one finding at a time.”
