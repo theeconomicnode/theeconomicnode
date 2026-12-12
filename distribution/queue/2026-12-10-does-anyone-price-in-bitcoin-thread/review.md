@@ -1,22 +1,18 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-thread
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-10, about $0.08.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.02 (one call shared by 6 posts on the same source).
 
-The public threads report the approved figures, give both sat thresholds, and preserve the distinction between output rounding and pricing. No wording blocks publication, but clarify what the second scan tested and verify the release timing before the thread goes live.
+No publication blocker. The thread gives the measured population, reports both rounding levels and directly states that neither result establishes pricing.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X, part 5): “Before the second scan's outputs were opened, then ran the tests once” gives the correct sequence but leaves out that the first scan's exploratory results were already known and that the second scan reread the same blockchain. Readers could mistake the confirmation for a test on fresh data.  
-  Fix: Add: “The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample.”
-- **F2** (major, rule 10, Bluesky, Nostr and X, part 5 and scheduled release): “Then ran the tests once” could include the calm-day check. The source records that check at 14:51 UTC, six minutes after the scheduled post. The main confirmation tests ran at 11:16 UTC, so their completion is not in doubt.  
-  Fix: Limit the completion statement to “Confirmation tests on the second scan.”
-- **F3** (major, rule 2, Bluesky, Nostr and X, part 3): “The bitcoin test is a fixed sat step, which grew stricter for small outputs” is ambiguous after part 2 reports two sat thresholds. The mechanical exclusion described on the page is specific to the 10,000-sat grid; every counted output is already at least 1,000 sats.  
+- **F1** (major, rule 4, Bluesky, Nostr and X part 2; claim table, first claim): “Count 1,000-sat amounts too” could mean adding only outputs of exactly 1,000 sats to the 10,000-sat count. The 5.6% figure is for all exact multiples of 1,000 sats.  
+  Fix: Use “At multiples of 1,000 sats,” and retain “5.6% of the same outputs were round in bitcoin.”
+- **F2** (major, rule 2, Bluesky, Nostr and X part 3): “The bitcoin test is a fixed sat step, which grew stricter for small outputs” could apply the below-grid limitation to both rounding levels. Every counted output meets the 1,000-sat floor, so this exclusion applies to the 10,000-sat grid, not the finer one.  
   Fix: Use “The bitcoin test is a fixed step of 10,000 sats” and “The fixed-step effect remains untested.”
-- **F4** (major, rule 3, Bluesky, Nostr and X, part 2): “3.9% were round in dollars (net of chance)” keeps the chance qualification, but “were” can still sound like a count of identified outputs. The dollar share is an estimate after subtraction; the sat shares are raw counts divided by the eligible output count.  
-  Fix: Use “the estimated share that are round in dollars (net of chance)” for the 3.9% figure.
-- **F5** (major, rule 10, Claim table, opening figures row and repeated finding-sentence and chart-caption rows): “Outputs under $100” leaves the 1,000-sat minimum to a later row, and “When people send small amounts of bitcoin” is broader than the measured population if reused on its own. The public copy restores the scope; the claim labels should carry it too.  
-  Fix: Use “transaction outputs of 1,000 sats or more” and “outputs worth under $100 in simple transactions” in the claim labels.
-- **F6** (minor, rule 0, Bluesky, Nostr and X, part 2): “Count 1,000-sat amounts too” can be read as adding only outputs of exactly 1,000 sats, rather than counting exact multiples of 1,000 sats.  
-  Fix: Use “also counts multiples of 1,000 sats.”
-- **F7** (minor, rule 7, Bluesky, Nostr and X, parts 1–5): All three threads repeat the same copy, from “Is bitcoin becoming the money people count in?” to “then ran the tests once.” The required omission of the link on X is the only text difference.  
-  Fix: Give one version a different observation using the approved result: “Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.”
+- **F3** (major, rule 2, Claim table, both entries beginning “When people send small amounts of bitcoin”): The wording is reproduced from the source, but in the claim table it is broader than the thread's actual claim. “When people send” can be read as a claim about payments or people, and “bitcoin's main round units” leaves the threshold implicit.  
+  Fix: Use “Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026,” followed by “At 1,000 sats bitcoin rounding still leads.” Remove the duplicate entry.
+- **F4** (minor, rule 0, Bluesky, Nostr and X part 5): “Timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once” is supported, but is methods detail at the end of a findings thread. If it is kept, the earlier exploratory scan and the reuse of the same chain matter to its interpretation.  
+  Fix: Use “Confirmed, narrower” and, on Bluesky and Nostr, keep “The study, data and code” with the study link. If retaining the methods detail, add “the first scan suggested the predictions, the second tested them” and “it isn't an independent sample.”
+- **F5** (minor, rule 0, Bluesky, Nostr and X part 2): “Outputs” and “sats” appear at the first numerical result without a plain explanation. “We count outputs, not payments” later draws the distinction but does not define either term.  
+  Fix: At first use, gloss an output as “a coin that a transaction creates” and a sat as “a hundred-millionth of a bitcoin.”

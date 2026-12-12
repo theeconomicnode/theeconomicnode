@@ -4,63 +4,71 @@
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
- "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0436,
+ "reviewed_with": 6,
+ "cost_usd": 0.0219,
  "usage": {
-  "prompt_tokens": 18607,
-  "completion_tokens": 4995,
-  "total_tokens": 23602,
+  "prompt_tokens": 23060,
+  "completion_tokens": 8525,
+  "total_tokens": 31585,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 1968,
+   "cache_write_tokens": 2037,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3308,
+   "reasoning_tokens": 3859,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No blocking error. The interpretation is supported as a reading of one measure, but the post should put the measured population, a published figure and the limit of the inference in the text itself.",
+ "verdict": "Hold for the scope correction. The study supports the narrow reading of the rounding measure, not an answer about whether Bitcoin has reached a monetary stage.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Can bitcoin be used as money without becoming the unit people count in?” is a question the study cannot answer. “One window … not the answer” signals caution without saying why. X's Lightning caveat is accurate, but even for visible outputs, rounding does not identify prices or what people intended.",
-   "fix": "Use the study's measured question: “When people send small amounts, are the amounts round in bitcoin, or round in dollars?” State the limit directly: “Rounding shows how amounts were written, not what people intended.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1 and image alt; claim table, first claim",
+   "problem": "“How small amounts are written on the chain” makes the interpretation sound like it applies to small on-chain amounts generally. The chart description narrows it to “outputs under $100 in simple transactions” but still presents the percentages without the 1,000-sat floor.",
+   "fix": "Tie the interpretation and chart figures to eligible “outputs of 1,000 sats or more” worth “under $100” in “simple transactions.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“How small amounts are written on the chain” leaves the under-$100 and simple-transaction scope to the alt text. The body also gives no figure behind “little sign,” so it does not show that the comparison depends on which bitcoin rounding measure is used.",
-   "fix": "Put the published comparison in the body: “In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars.” Specify “under $100” and “net of chance,” and retain “Counted down to 1,000 sats, 5.6% were round in bitcoin.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“One window on the question, not the answer” signals a limit, but doesn't say that rounding cannot identify the unit anyone thinks or prices in. X's Lightning caveat explains what's missing from the ledger, not what can't be inferred from the outputs that are visible.",
+   "fix": "Keep “On this one measure” and add “Rounding shows how amounts were written, not what people intended.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 image alt",
-   "problem": "“2014 to 2026” matches the approved alt text, and the percentages are supported. The supplied chart description does not carry the source or indicate that the final year is partial.",
-   "fix": "Retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Little sign of bitcoin as a unit of account” is supported as a narrow interpretation, but the post gives no finding in the text to show what “little” means. It also leaves out that bitcoin rounding still leads at the finer step, even after the long-run decline.",
+   "fix": "Use the source's figures: “In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars. Counting 1,000-sat amounts too, bitcoin rounding reaches 5.6%,” with the study population and “net of chance” on the dollar share."
   },
   {
    "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“2014 to 2026” doesn't say that the final annual point stops on December 9. The supplied chart description also omits the source credit.",
+   "fix": "Retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).”"
+  },
+  {
+   "id": "F5",
    "severity": "minor",
-   "rule": 0,
-   "where": "X, part 1 image alt",
-   "problem": "The supplied “Line chart, 2014 to 2026” alt text indicates a possible image attachment for a text-only X version.",
-   "fix": "Use the published finding in the text instead: “The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.” Omit the chart and alt text on X."
+   "rule": 9,
+   "where": "X image alt",
+   "problem": "The “Line chart, 2014 to 2026” alt text indicates an image is planned for a text-only X version.",
+   "fix": "Put the measured finding in the X text and remove the image and its alt text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart carries its source, caption and partial-2026 label; only the alt text was supplied."
+  "Whether the rendered line chart carries the published source credit, caption and partial-year label."
  ],
  "responses": {}
 }
