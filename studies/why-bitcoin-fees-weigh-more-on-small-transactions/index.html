@@ -175,7 +175,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2>The finding in one sentence</h2>
 <p><b>On Bitcoin's own chain, small transactions gave up a far larger share of their recorded value to fees than large ones in every year from 2012 to 2025, and the gap was wider still in each of the three costliest fee months.</b></p>
 <h3>In plain language</h3>
-<p>A Bitcoin fee works like postage priced by the envelope's size, not by what is inside. If a $20 transaction and a $20,000 one take the same room in a block and bid the same price for it, they pay the same fee. We measured what that means in practice, for every eligible transaction from 2012 to 2025, split into three sizes: under $100, $100 to under $10,000, and $10,000 or more. The smallest group always paid by far the most relative to what it moved. In high-fee years most small transactions paid at least 1% of their value, while large ones almost never did. One limit matters from the start: these are transactions grouped by their recorded value, including any change returned to the sender, not individual payments, and not a measure of what individual people pay. A $50 withdrawal from an exchange can sit inside one large bulk transaction, and the ledger doesn't show what the exchange charged its customer.</p>
+<p>A Bitcoin fee works like postage priced by the envelope's size, not by what is inside. If a $20 transaction and a $20,000 one take the same room in a block and bid the same price for it, they pay the same fee. We measured what that means in practice, for every eligible transaction from 2012 to 2025, split into three sizes: under $100, $100 to under $10,000, and $10,000 or more. The smallest group always paid by far the most relative to what it moved. In high-fee years most small transactions paid at least 1% of their value, while large ones almost never did. One limit matters from the start: these are transactions grouped by their recorded value, including any change returned to the sender (the leftover part of the coins spent, which a transaction pays back to its sender), not individual payments, and not a measure of what individual people pay. A $50 withdrawal from an exchange can sit inside one large bulk transaction, and the ledger doesn't show what the exchange charged its customer.</p>
 <details class="tech" id="technical-summary"><summary>Technical summary <span>methods and principal results</span></summary>
 <p>From a full scan of the chain (blocks to 979,414), each non-coinbase transaction on a day with a price and with at least one output of 1,000 sats or more (OP_RETURN excluded) is classed by the dollar value of those outputs at the daily close, change included: under $100, $100 to under $10,000, $10,000 or more. For each class and year we compute the fee rate (total fees over total value) and the share of transactions paying at least 1% of value. Predictions were frozen and timestamped on Bitcoin before the data were opened, and run once. The fee rate fell in the order small &gt; mid &gt; large in all 14 years, 2012–2025, with small-to-large ratios from 454× to 8,259× (above 1,000× in 11 of 14 years). The share of small transactions paying at least 1% ranged from 22.4% (2012) to 85.7% (2023); for large transactions it never exceeded 0.6%. The gap between the two shares was larger in each of the three months with the highest mean fee per transaction (December 2017, April 2021, December 2023) than in the three months before. Comparisons around SegWit and Taproot are descriptive only, because fee demand moved at the same time.</p>
 </details>
@@ -185,7 +185,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Regressive every year:</b> in each of the 14 years from 2012 to 2025, transactions under $100 had the highest fee rate (total fees over total value) and transactions of $10,000 or more the lowest, by a factor of 454 to 8,259.</li>
+<li><b>Regressive every year</b> (smaller transactions give up a larger share of their value)<b>:</b> in each of the 14 years from 2012 to 2025, transactions under $100 had the highest fee rate (total fees over total value) and transactions of $10,000 or more the lowest, by a factor of 454 to 8,259.</li>
 <li><b>In 2021:</b> 76% of transactions under $100 paid at least 1% of their value in fees, against 27% of mid-sized ones and 0.55% of those of $10,000 or more. Summed over all small transactions that year, fees came to 7.7% of their total value (a pooled figure, not the fee of a typical small transaction).</li>
 <li><b>In 2025:</b> 42% of small transactions still paid at least 1%, against 0.03% of large ones.</li>
 <li><b>Costliest months:</b> in each of the three months with the highest average fee per transaction, the gap between small and large transactions was larger than in the three months before, by 13.2, 1.2 and 9.5 percentage points.</li>
@@ -322,14 +322,84 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>What it means</h2>
 <p>Charges that don't scale with the amount fall hardest on small amounts in any payment system. One familiar example: the US cap on the interchange fee that large banks may charge merchants on a debit card purchase is 21 cents plus 0.05% of the purchase, plus a one-cent fraud adjustment for banks that qualify (<a href="https://www.federalreserve.gov/paymentsystems/regii-about.htm">Federal Reserve</a>, 2011). That part alone is about 2% of a $10 purchase and almost nothing on a $1,000 one. It is a charge on merchants, not a like-for-like comparison. What Bitcoin adds is visibility: every fee and every amount is public, so the fee paid relative to recorded value can be measured on every eligible on-chain transaction for 14 years rather than estimated from averages. And because Bitcoin's fee is set by bidding for scarce space, its level changes with demand.</p>
-<p>For Bitcoin itself, this puts numbers on a long-running argument: the main chain is a relatively costly place for small transactions. Batching and second layers are often presented as ways around that cost; this note doesn't measure what they cost or whether fees caused anyone to use them. Whether the pattern is a sensible design trade-off or a barrier depends on what you think the base layer is for, and the data can't settle that.</p>
+<p>For Bitcoin itself, this puts numbers on a long-running argument: the main chain is a relatively costly place for small transactions. Batching and second layers are often presented as ways around that cost; this note doesn't measure what they cost or whether fees caused anyone to use them. Because the ordering follows from pricing space rather than value, it should persist for as long as fees are set that way; what changes from year to year is its size, which rises and falls with demand for space. Whether the pattern is a sensible design trade-off or a barrier depends on what you think the base layer is for, and the data can't settle that.</p>
+
+<figure class="fig" id="chart-feerate">
+<p class="ctitle">The fee bite shrinks as transactions grow</p>
+<p class="csub">Fees as a share of the value moved, by transaction size, 2014–2025, on a log scale (2025 values in the legend)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 468" width="600" height="468" role="img" aria-labelledby="ft fd"><title id="ft">Fees as a share of value moved, by transaction size, 2014 to 2025, log scale</title><desc id="fd">Under &#36;100: between 0.17% and 8.7% a year, 1.3% in 2025. &#36;100 to under &#36;10,000: between 0.004% and 0.44%, 0.085% in 2025. &#36;10,000 or more: between 0.00017% and 0.0068%, 0.00027% in 2025.</desc>
+<line x1="20" x2="52" y1="21" y2="21" stroke="var(--btc)" stroke-width="4"/>
+<text x="62" y="26" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">Under &#36;100: <tspan font-weight="650">1.3% in 2025</tspan></text>
+<line x1="20" x2="52" y1="47" y2="47" stroke="var(--usd)" stroke-width="4"/>
+<text x="62" y="52" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">&#36;100 to under &#36;10,000: <tspan font-weight="650">0.085% in 2025</tspan></text>
+<line x1="20" x2="52" y1="73" y2="73" stroke="var(--ink2)" stroke-width="4"/>
+<text x="62" y="78" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink)">&#36;10,000 or more: <tspan font-weight="650">0.00027% in 2025</tspan></text>
+<line x1="78" x2="578" y1="404.0" y2="404.0" stroke="var(--line)" stroke-width="1"/>
+<text x="70" y="409.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">0.0001%</text>
+<line x1="78" x2="578" y1="344.0" y2="344.0" stroke="var(--line)" stroke-width="1"/>
+<text x="70" y="349.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">0.001%</text>
+<line x1="78" x2="578" y1="284.0" y2="284.0" stroke="var(--line)" stroke-width="1"/>
+<text x="70" y="289.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">0.01%</text>
+<line x1="78" x2="578" y1="224.0" y2="224.0" stroke="var(--line)" stroke-width="1"/>
+<text x="70" y="229.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">0.1%</text>
+<line x1="78" x2="578" y1="164.0" y2="164.0" stroke="var(--line)" stroke-width="1"/>
+<text x="70" y="169.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">1%</text>
+<line x1="78" x2="578" y1="104.0" y2="104.0" stroke="var(--line)" stroke-width="1"/>
+<text x="70" y="109.0" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="end">10%</text>
+<text x="78.0" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2014</text>
+<text x="168.9" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2016</text>
+<text x="259.8" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2018</text>
+<text x="350.7" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2020</text>
+<text x="441.6" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2022</text>
+<text x="578.0" y="430" font-family="Inter, system-ui, sans-serif" font-size="15" fill="var(--ink3)" text-anchor="middle">2025</text>
+<polyline points="78.0,379.8 123.5,390.5 168.9,370.3 214.4,293.9 259.8,304.8 305.3,337.1 350.7,325.7 396.2,339.7 441.6,389.3 487.1,317.6 532.5,334.0 578.0,378.3" fill="none" stroke="var(--ink2)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="378.3" r="5" fill="var(--ink2)"/>
+<polyline points="78.0,292.4 123.5,305.8 168.9,277.7 214.4,199.3 259.8,213.7 305.3,229.0 350.7,214.1 396.2,187.2 441.6,231.7 487.1,189.0 532.5,185.5 578.0,228.2" fill="none" stroke="var(--usd)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="228.2" r="5" fill="var(--usd)"/>
+<polyline points="78.0,198.7 123.5,210.3 168.9,186.1 214.4,118.6 259.8,141.2 305.3,149.8 350.7,134.7 396.2,110.7 441.6,154.2 487.1,107.6 532.5,115.3 578.0,157.5" fill="none" stroke="var(--btc)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="578.0" cy="157.5" r="5" fill="var(--btc)"/>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 514" width="420" height="514" role="img" aria-labelledby="ft2 fd2"><title id="ft2">Fees as a share of value moved, by transaction size, 2014 to 2025, log scale</title><desc id="fd2">Under &#36;100: between 0.17% and 8.7% a year, 1.3% in 2025. &#36;100 to under &#36;10,000: between 0.004% and 0.44%, 0.085% in 2025. &#36;10,000 or more: between 0.00017% and 0.0068%, 0.00027% in 2025.</desc>
+<line x1="20" x2="52" y1="23" y2="23" stroke="var(--btc)" stroke-width="4"/>
+<text x="62" y="28" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">Under &#36;100: <tspan font-weight="650">1.3%</tspan></text>
+<line x1="20" x2="52" y1="52" y2="52" stroke="var(--usd)" stroke-width="4"/>
+<text x="62" y="57" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">&#36;100 to under &#36;10,000: <tspan font-weight="650">0.085%</tspan></text>
+<line x1="20" x2="52" y1="81" y2="81" stroke="var(--ink2)" stroke-width="4"/>
+<text x="62" y="86" font-family="Inter, system-ui, sans-serif" font-size="18" fill="var(--ink)">&#36;10,000 or more: <tspan font-weight="650">0.00027%</tspan></text>
+<line x1="85" x2="398" y1="444.0" y2="444.0" stroke="var(--line)" stroke-width="1"/>
+<text x="77" y="449.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">0.0001%</text>
+<line x1="85" x2="398" y1="378.0" y2="378.0" stroke="var(--line)" stroke-width="1"/>
+<text x="77" y="383.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">0.001%</text>
+<line x1="85" x2="398" y1="312.0" y2="312.0" stroke="var(--line)" stroke-width="1"/>
+<text x="77" y="317.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">0.01%</text>
+<line x1="85" x2="398" y1="246.0" y2="246.0" stroke="var(--line)" stroke-width="1"/>
+<text x="77" y="251.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">0.1%</text>
+<line x1="85" x2="398" y1="180.0" y2="180.0" stroke="var(--line)" stroke-width="1"/>
+<text x="77" y="185.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">1%</text>
+<line x1="85" x2="398" y1="114.0" y2="114.0" stroke="var(--line)" stroke-width="1"/>
+<text x="77" y="119.0" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="end">10%</text>
+<text x="85.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2014</text>
+<text x="170.4" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2017</text>
+<text x="255.7" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2020</text>
+<text x="341.1" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2023</text>
+<text x="398.0" y="472" font-family="Inter, system-ui, sans-serif" font-size="16" fill="var(--ink3)" text-anchor="middle">2025</text>
+<polyline points="85.0,417.4 113.5,429.1 141.9,407.0 170.4,322.9 198.8,334.9 227.3,370.4 255.7,357.8 284.2,373.2 312.6,427.8 341.1,349.0 369.5,367.0 398.0,415.7" fill="none" stroke="var(--ink2)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="415.7" r="5" fill="var(--ink2)"/>
+<polyline points="85.0,321.2 113.5,336.0 141.9,305.0 170.4,218.8 198.8,234.6 227.3,251.5 255.7,235.1 284.2,205.5 312.6,254.5 341.1,207.5 369.5,203.7 398.0,250.6" fill="none" stroke="var(--usd)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="250.6" r="5" fill="var(--usd)"/>
+<polyline points="85.0,218.2 113.5,231.0 141.9,204.3 170.4,130.1 198.8,154.9 227.3,164.4 255.7,147.7 284.2,121.4 312.6,169.3 341.1,117.9 369.5,126.4 398.0,172.9" fill="none" stroke="var(--btc)" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398.0" cy="172.9" r="5" fill="var(--btc)"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the vertical scale is logarithmic: each gridline is ten times the one below. The top and bottom lines sit three to four gridlines apart, so small transactions gave up roughly a thousand times more of their value to fees than large ones.</p>
+<p class="src">Source: The Economic Node, main run of December 10, 2026. Every year's figures in layer 2.</p>
+</figure>
 
 <h2>What we can't tell</h2>
 <p>The most important limit is the one above: these are <b>transactions grouped by recorded value, not payments or people</b>. A batch that pays 200 withdrawals of $50 is one transaction, classed by its total, and how the exchange passes the fee on is invisible. Change returned to the sender is counted in value; that can lower a transaction's fee share and move it into a larger class, and we haven't measured the net effect. The note sees only what settled on the chain, not payments routed elsewhere or never made. We published three size classes, so the curve within each class isn't shown.</p>
 
 <h2>What changed in our understanding, and what comes next</h2>
 <p>Before this note, "fees weigh on small transactions" was an argument. Now it has a size and a history: a burden that was there in every year, that was wider in each of the three costliest months than in the months before, and that falls by a factor of hundreds to thousands from small to large transactions.</p>
-<p><b>What this study adds:</b> As far as we found, no earlier work tabulates the fee share of recorded value by transaction size for every year of Bitcoin's history, with the costliest fee months compared against the months before.</p>
 <div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
 <!-- next-questions -->
 <ul><li>How much of the smallest coins becomes uneconomic to spend at high fees?</li><li>Who would be priced out if signatures grow after a quantum-resistance upgrade?</li><li>Do high fees push small payments off the chain?</li></ul>
@@ -349,7 +419,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <!-- where-next -->
 
 <details class="layer" id="evidence">
-<summary class="layer-h"><span class="label">Layer 2 · optional</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, every year's numbers, the event comparisons and what we checked. For specialists; the article above stands on its own.</span></summary>
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, every year's numbers, the event comparisons and what we checked. For specialists; the article above stands on its own.</span></summary>
 <section aria-label="Methods and full results">
 <h2 class="vh">Methods and full results</h2>
 <h3 id="outcome">What the research outcome means</h3>
@@ -385,13 +455,14 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Batching and consolidation:</b> a batch shares one fee across recipients and is classed by its total value; consolidations pay a fee with no payment. Both are limits on reading transactions as payments; we have not tested the ordering for ordinary payments alone.</li>
 <li><b>Other unmeasured influences:</b> fee bidding habits, wallet and exchange conventions, changing script types and transaction weights, and the daily-close conversion, which affects both class membership and the ranking of costliest months.</li>
 </ul>
-<h3>What's new in this analysis</h3>
+<h3>What this adds to earlier work</h3>
+<p><a href="https://doi.org/10.1007/978-3-662-48051-9_2">Möser and Böhme</a> (2015) measured fees against value from 2011 to 2014, averaged across all transactions; this note adds a split by transaction size for every year from 2012 to 2025, and compares the three costliest fee months with the months before.</p>
 <p><a href="https://doi.org/10.1007/978-3-662-48051-9_2">Möser and Böhme</a>'s study of fees from 2011 to 2014 found fees below 0.1% of value moved overall, averaged across all transactions, and noted that fixed fees could make micropayments uneconomical; they did not split by size. Later economics of the fee market (for example <a href="https://www.aeaweb.org/conference/2026/preliminary/1956">Lehar and Parlour</a>'s work on miners' market power) controls for value but does not report the burden by value class. Among the work we reviewed, we found no measurement of fee incidence by transaction size over this period. This note adds that table for eligible transactions in 2012–2025, with comparisons around protocol changes and the costliest months fixed in advance. Novelty: a new Bitcoin measurement. The direction of the result is not new.</p>
 </section>
 </details>
 
 <details class="layer" id="materials">
-<summary class="layer-h"><span class="label">Layer 3 · optional</span><span class="lt">Research materials, code and data</span><span class="ld">The data, code, timestamped protocol and every review with our responses, and how to cite this note.</span></summary>
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The data, code, timestamped protocol and every review with our responses, and how to cite this note.</span></summary>
 <section aria-label="Research materials, code and data">
 <h2 class="vh">Research materials, code and data</h2>
 <h3>Audit trail: how this was checked</h3>

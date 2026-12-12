@@ -9,11 +9,12 @@
 2. Writes the tables behind the page from the same daily table: yearly.csv (counts, sums and both measures by year
    and size class, 2012-2025), months.csv (every candidate month for the costliest-month rule, with its rank and
    whether it was selected) and events.csv (the five pre-specified comparisons, from tests.json).
-3. Draws the two published charts, burden.svg and spikes.svg (600 wide, legend above the plot).
+3. Draws the published charts, burden.svg, feerate.svg (added Dec 12, 2026; drawn from yearly.csv, no new
+   analysis) and spikes.svg (600 wide, legend above the plot).
 
 Standard library only. No timestamps, sorted rows, fixed number formats: the output is byte-for-byte reproducible.
 """
-import csv, datetime as dt, json, os, random, sys
+import csv, datetime as dt, json, math, os, random, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, '..', 'data')
@@ -141,6 +142,53 @@ def burden_svg(yearly, theme='file', W=600, scale=1.0, bare=False):
     return '\n'.join(s) + '\n'
 
 
+def feerate_svg(yearly, theme='file', W=600, scale=1.0, bare=False):
+    """Pooled fee rate (total fees over total value) by size class and year, on a log scale (added Dec 12, 2026)."""
+    c = THEMES[theme]
+    fs = lambda v: f'{v * scale:.0f}'
+    narrow = W < 500
+    top0 = -int(72 * scale) if bare else 0
+    L, R, T, B = int(78 * scale), 22, int(176 * scale) + top0, int(64 * scale)
+    H = T + int(300 * scale) + B
+    rate = {(r[0], r[1]): float(r[6]) for r in yearly}
+    LO, HI = -4, 1  # 0.0001% to 10%
+    x = lambda i: L + i * (W - L - R) / (len(CHART_YEARS) - 1)
+    y = lambda v: T + (H - T - B) * (HI - math.log10(v)) / (HI - LO)
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+         f'aria-labelledby="ft fd"><title id="ft">Fees as a share of value moved, by transaction size, 2014 to 2025, log scale</title>'
+         f'<desc id="fd">Under &#36;100: between 0.17% and 8.7% a year, 1.3% in 2025. &#36;100 to under &#36;10,000: between 0.004% and 0.44%, 0.085% in 2025. '
+         f'&#36;10,000 or more: between 0.00017% and 0.0068%, 0.00027% in 2025.</desc>']
+    if c['bg']:
+        s.append(f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>')
+    if not bare:
+        s.append(f'<text x="20" y="{fs(36)}" {FONT} font-size="{fs(22)}" font-weight="650" fill="{c["ink"]}">The fee bite shrinks as transactions grow</text>')
+        s.append(f'<text x="20" y="{fs(62)}" {FONT} font-size="{fs(16)}" fill="{c["muted"]}">Fees as a share of value moved, by size (log scale)</text>')
+    for k, (sc, label) in enumerate(SIZES):
+        ly = int((98 + k * 26) * scale) + top0
+        v = rate[(2025, sc)]
+        val = f'{v:.2g}%' if v < 1 else f'{v:.1f}%'
+        s.append(f'<line x1="20" x2="52" y1="{ly - 5}" y2="{ly - 5}" stroke="{c[sc]}" stroke-width="4"/>')
+        s.append(f'<text x="62" y="{ly}" {FONT} font-size="{fs(16)}" fill="{c["ink"]}">{esc(label)}: <tspan font-weight="650">{val}{"" if narrow else " in 2025"}</tspan></text>')
+    for e in range(LO, HI + 1):
+        v = 10.0 ** e
+        lab = f'{v:g}%' if v >= 1 else f'{v:.{-e}f}%'
+        s.append(f'<line x1="{L}" x2="{W - R}" y1="{f1(y(v))}" y2="{f1(y(v))}" stroke="{c["grid"]}" stroke-width="1"/>')
+        s.append(f'<text x="{L - 8}" y="{f1(y(v) + 5)}" {FONT} font-size="{fs(15)}" fill="{c["muted"]}" text-anchor="end">{lab}</text>')
+    step = 3 if narrow else 2
+    labels = [yr for yr in CHART_YEARS if (yr - 2014) % step == 0 and 2025 - yr >= 2] + [2025]
+    for i, yr in enumerate(CHART_YEARS):
+        if yr in labels:
+            s.append(f'<text x="{f1(x(i))}" y="{H - B + int(26 * scale)}" {FONT} font-size="{fs(15)}" fill="{c["muted"]}" text-anchor="middle">{yr}</text>')
+    for sc, _ in reversed(SIZES):
+        pts = ' '.join(f'{f1(x(i))},{f1(y(rate[(yr, sc)]))}' for i, yr in enumerate(CHART_YEARS))
+        s.append(f'<polyline points="{pts}" fill="none" stroke="{c[sc]}" stroke-width="3.5" stroke-linejoin="round"/>')
+        s.append(f'<circle cx="{f1(x(len(CHART_YEARS) - 1))}" cy="{f1(y(rate[(2025, sc)]))}" r="5" fill="{c[sc]}"/>')
+    if not bare:
+        s.append(f'<text x="20" y="{H - 12}" {FONT} font-size="{fs(13)}" fill="{c["muted"]}">Each gridline is ten times the one below. Source: The Economic Node.</text>')
+    s.append('</svg>')
+    return '\n'.join(s) + '\n'
+
+
 def spikes_svg(events, theme='file', W=600, scale=1.0, bare=False):
     c = THEMES[theme]
     fs = lambda v: f'{v * scale:.0f}'
@@ -207,6 +255,8 @@ def main(out):
     write_csv('events.csv', ['comparison', 'before', 'after', 'gap_before_pp', 'gap_after_pp', 'change_pp', 'ci95_low_pp', 'ci95_high_pp'], events)
     with open(os.path.join(out, 'burden.svg'), 'w') as f:
         f.write(burden_svg(yearly))
+    with open(os.path.join(out, 'feerate.svg'), 'w') as f:
+        f.write(feerate_svg(yearly))
     with open(os.path.join(out, 'spikes.svg'), 'w') as f:
         f.write(spikes_svg(events))
 
