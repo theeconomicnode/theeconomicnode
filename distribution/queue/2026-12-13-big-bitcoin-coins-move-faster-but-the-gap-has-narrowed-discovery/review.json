@@ -1,0 +1,42 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-discovery",
+ "post_sha256": "c366e0ef466ee4048f194c81ac2d4f18794d84c41ccf6db583e2b43e6be156dd",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0186,
+ "usage": {
+  "prompt_tokens": 23936,
+  "completion_tokens": 8260,
+  "total_tokens": 32196,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3277,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold until the text and card label the ratios as fitted. The numbers are supported, but the standalone wording invites readers to take them as direct comparisons of the largest and smallest bands.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr discovery card and image alt",
+   "problem": "«Measured across all eight sizes, bitcoin in the largest coins turned over about 54 times as fast as in the smallest» repeats the approved discovery sentence, but reads as an observed comparison of those two bands. The fitted ratios are about 54, 38 and 6.5; the observed end-band ratios are about 66, 115 and 9. The distinction even changes the ordering of the first two periods.",
+   "fix": "Keep «54× → 6.5×» and use «On a line fitted across all eight sizes, the top-to-bottom gap was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.»"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered discovery card matches its supplied alt text."
+ ],
+ "responses": {}
+}

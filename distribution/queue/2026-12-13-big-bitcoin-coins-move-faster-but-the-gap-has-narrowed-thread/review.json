@@ -1,0 +1,82 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread",
+ "post_sha256": "0ec49900058f18e88ebc5da8a1a6f58409b6a8a58bc8dffad2995faa8900374b",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0186,
+ "usage": {
+  "prompt_tokens": 23936,
+  "completion_tokens": 8260,
+  "total_tokens": 32196,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3277,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold the X copy for the missing fitted-gap qualification and reconcile the dot-plot alt with the full results. The coins-not-people caveat and study links are intact.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "X part 1",
+   "problem": "«The gap is not fixed: about 54 times … 38 times … 6.5 times» follows a large-versus-small comparison without saying these are fitted ratios across eight bands. The direct end-band comparison gives about 66, 115 and 9 times.",
+   "fix": "Use «On a line fitted across all eight sizes, the top-to-bottom gap was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.»"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "«Measured across all eight coin sizes» preserves the scope of the calculation but still does not tell a newcomer that the figures come from a fitted line rather than a division of the two observed end-band rates.",
+   "fix": "Replace «measured across all eight coin sizes» with «on a line fitted across all eight sizes»."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "«The smallest coins turned over 0.7, 0.6 and 1.9 times a year» copies the chart alt, but the full results table gives 0.7, not 0.6, for 2020–22.",
+   "fix": "Reconcile the chart with «Turnover by period (P009c)». Until then, use «The smallest coins, 1,000 to 10,000 sats, sped up from less than once a year to about twice.»"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 image alt",
+   "problem": "«Dot plot of turnover per year by coin size» gives the units, date ranges and a reading of the chart but does not retain its source credit.",
+   "fix": "Add «Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.»"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 opening",
+   "problem": "«Big notes tend to sit in safes» turns the source's point about banknotes held as savings into a claim about where they are kept.",
+   "fix": "Use «large notes widely held as savings»."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X part 1 image",
+   "problem": "The «Dot plot» is listed as an X attachment, although the house X version is text only.",
+   "fix": "Keep the text and omit the image attachment."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered Bluesky and Nostr dot plots retain the published credit, units, periods and caption."
+ ],
+ "responses": {}
+}
