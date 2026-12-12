@@ -20,8 +20,9 @@ import re
 from urllib.parse import quote
 
 CONTEXT_NAME = 'ai-context.md'
-NOTE_UNOFFICIAL = ('These links use ChatGPT\'s and Claude\'s unofficial prefill links, which may change or stop working. '
-                   'The prompt is also copied, so you can paste it if it doesn\'t appear.')
+NOTE = ('Opens your assistant with a prompt that points it to this study\'s published findings and limitations. '
+        'The prompt is also copied, so paste it if it doesn\'t appear '
+        '(these prefill links are unofficial and may change). Answers come from the assistant, not from us.')
 
 
 def _text(fragment):
@@ -163,18 +164,14 @@ def prompt(site, facts):
 
 
 def menu(site, facts):
-    """The collapsed item for the "Use this study" bar."""
+    """The collapsed "Ask your AI" item, in the compact section at the end of the article (build.py use_more)."""
     p = prompt(site, facts); e = html.escape
-    gpt = 'https://chatgpt.com/?q=' + quote(p, safe='')
-    cl = 'https://claude.ai/new?q=' + quote(p, safe='')
-    return ('<details class="ask-ai"><summary>Ask your AI about this study</summary>'
-            '<p class="muted" style="margin:6px 0">Open a conversation in your own AI assistant, briefed with this study\'s '
-            f'<a href="{facts["source"]}{CONTEXT_NAME}">published findings and limitations</a>. Free; nothing is sent by us.</p>'
-            '<div class="embed-acts">'
-            f'<a class="cbtn" href="{e(gpt)}" target="_blank" rel="noopener" data-copyfirst="{e(p)}">ChatGPT</a>'
-            f'<a class="cbtn" href="{e(cl)}" target="_blank" rel="noopener" data-copyfirst="{e(p)}">Claude</a>'
-            f'<button type="button" class="cbtn" data-copytext="{e(p)}">Copy prompt</button></div>'
-            f'<p class="muted" style="margin:4px 0 0;font-size:13px">{e(NOTE_UNOFFICIAL)} '
-            'Answers come from the assistant, not from us; the study page is authoritative.</p></details>'
+    links = (('ChatGPT', 'https://chatgpt.com/?q=' + quote(p, safe='')),
+             ('Claude', 'https://claude.ai/new?q=' + quote(p, safe='')))
+    return ('<details class="ask-ai" id="ask-ai"><summary>Ask your AI about this study</summary><div class="embed-acts">'
+            + ''.join(f'<a class="cbtn" href="{e(u)}" target="_blank" rel="noopener" data-copyfirst="{e(p)}">{n}</a>' for n, u in links)
+            + f'<button type="button" class="cbtn" data-copytext="{e(p)}">Copy prompt</button></div>'
+            f'<p class="muted" style="margin:4px 0 0;font-size:13px">{e(NOTE)} '
+            f'<a href="{facts["source"]}{CONTEXT_NAME}">What the assistant reads</a>.</p></details>'
             '<script>document.querySelectorAll("[data-copyfirst]").forEach(a=>a.addEventListener("click",()=>{'
             'try{navigator.clipboard.writeText(a.dataset.copyfirst)}catch(e){}}));</script>')

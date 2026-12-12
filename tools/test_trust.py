@@ -364,10 +364,11 @@ class PriorWorkGate(unittest.TestCase):
             self.assertTrue(self.f(meta, text), text)
 
 class ReadingStructure(unittest.TestCase):
-    """release_check 14: technical summary and layers 2-3 collapsed, where-next after layer 1."""
-    GOOD = ('<h2>The finding in one sentence</h2><p>f</p><details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary><p>x</p></details>'
-            '<p>article</p><!-- where-next --><details class="layer" id="evidence"><summary class="layer-h">L2</summary></details>'
-            '<details class="layer" id="materials"><summary class="layer-h">L3</summary></details>')
+    """release_check 14: finding, "In 30 seconds", layers menu; technical summary opens layer 2; layers collapsed."""
+    GOOD = ('<main><p class="lede">q</p><h2>The finding in one sentence</h2><p>f</p><h2>In 30 seconds</h2><ul><li>r</li></ul>'
+            '<nav class="layers"></nav><p>article</p><!-- where-next --><details class="layer" id="evidence"><summary class="layer-h">L2</summary>'
+            '<h3 id="technical-summary">Technical summary <span>m</span></h3><p>x</p></details>'
+            '<details class="layer" id="materials"><summary class="layer-h">L3</summary></details></main>')
 
     def setUp(self):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -382,17 +383,23 @@ class ReadingStructure(unittest.TestCase):
 
     def test_missing_marker_or_wrong_place_fails(self):
         self.assertTrue(self.f(self.GOOD.replace('<!-- where-next -->', '')))
-        moved = self.GOOD.replace('<!-- where-next -->', '') + '<!-- where-next -->'
+        moved = self.GOOD.replace('<!-- where-next -->', '').replace('</main>', '<!-- where-next --></main>')
         self.assertTrue(self.f(moved))
 
     def test_outcome_line_or_layers_menu_before_finding_fails(self):
-        self.assertTrue(self.f('<main><p class="outcome">Research outcome</p>' + self.GOOD + '</main>'))
-        self.assertTrue(self.f('<nav class="layers"></nav>' + self.GOOD))
-        self.assertEqual(self.f(self.GOOD.replace('<!-- where-next -->', '<!-- where-next --><nav class="layers"></nav>')), [])
+        self.assertTrue(self.f(self.GOOD.replace('<main>', '<main><p class="outcome">Research outcome</p>')))
+        self.assertTrue(self.f(self.GOOD.replace('<main>', '<main><nav class="layers"></nav>')))
 
-    def test_visible_technical_summary_fails(self):
-        self.assertTrue(self.f(self.GOOD.replace('<details class="tech" id="technical-summary"><summary>Technical summary <span>m</span></summary>', '<h3>Technical summary</h3>')))
+    def test_technical_summary_in_article_fails(self):
+        moved = self.GOOD.replace('<h3 id="technical-summary">Technical summary <span>m</span></h3><p>x</p>', '')
+        self.assertTrue(self.f(moved))
+        self.assertTrue(self.f(moved.replace('<nav class="layers">', '<details class="tech" id="technical-summary"><summary>Technical summary</summary></details><nav class="layers">')))
 
+    def test_repeated_summaries_fail(self):
+        self.assertTrue(self.f(self.GOOD.replace('<h2>In 30 seconds</h2>', '<h3>In plain language</h3><p>p</p><h2>In 30 seconds</h2>')))
+        self.assertTrue(self.f(self.GOOD.replace('<p class="lede">q</p>', '<p class="lede">q</p><p class="lede">answer</p>')))
+        self.assertTrue(self.f(self.GOOD.replace('<h2>In 30 seconds</h2>', '<h2>Key results</h2>')))
+        self.assertTrue(self.f(self.GOOD.replace('<nav class="layers"></nav>', '').replace('<h2>The finding', '<nav class="layers"></nav><h2>The finding')))
 
 
 class SearchDescriptionTests(unittest.TestCase):

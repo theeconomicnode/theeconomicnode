@@ -22,9 +22,11 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
      "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication.
- 14. Reading structure: the technical summary and layers 2 and 3 sit in disclosures closed by default, and the page has
-     the <!-- where-next --> marker after layer 1; the page leads with "The finding in one sentence" (before the layers
-     menu), and the research outcome line and study metadata sit in layer 2 (tools/STUDY-PACKAGE.md, "Reading structure").
+ 14. Reading structure: layers 2 and 3 sit in disclosures closed by default, and the page has the <!-- where-next -->
+     marker after layer 1; the page leads with one lede (the reader's question), "The finding in one sentence", then
+     "In 30 seconds" as the single results summary, then the layers menu; no "In plain language" block; the technical
+     summary (id="technical-summary") opens layer 2; the research outcome line and study metadata sit in layer 2
+     (tools/STUDY-PACKAGE.md, "Reading structure"; founder, Dec 12, 2026).
  15. Layer 1 tells the story, not the process: no audit or process wording (protocol, timestamps, hashes, red team,
      AI reviews, confirmatory/exploratory scans, pre-registration, frozen runs) outside the collapsed disclosures. The
      outcome line, its explanation and the study metadata go in layer 2; the audit trail in layer 3.
@@ -108,8 +110,19 @@ def structure_errors(page_text):
     """Check 14: the standard reading structure (technical summary and layers 2-3 collapsed, where-next after layer 1)."""
     t = page_text or ''
     errs = []
-    if not re.search(r'<details class="tech"[^>]*>\s*<summary>Technical summary', t):
-        errs.append('technical summary is not in a closed <details class="tech"> disclosure')
+    # founder, Dec 12, 2026: the technical summary opens layer 2; layer 1's top is the finding in one sentence, then
+    # "In 30 seconds" as the single results summary (no lede restating the answer, no "In plain language" block)
+    ev = re.search(r'<details class="layer"[^>]*\bid="evidence"[^>]*>', t)
+    ts = t.find('id="technical-summary"')
+    if ts < 0:
+        errs.append('no technical summary (id="technical-summary") at the start of layer 2')
+    elif not ev or ts < ev.start():
+        errs.append('the technical summary belongs at the start of layer 2, not in the article')
+    l1 = layer1_html(t)
+    if re.search(r'<h[23][^>]*>\s*In plain language\s*</h[23]>', l1):
+        errs.append('no "In plain language" block at the top: "In 30 seconds" is the single results summary')
+    if len(re.findall(r'<p class="lede"', l1)) > 1:
+        errs.append('one lede paragraph (the reader\'s question); the answer comes in "The finding in one sentence"')
     for lid, name in (('evidence', 'layer 2'), ('materials', 'layer 3')):
         m = re.search(rf'<details class="layer"[^>]*\bid="{lid}"[^>]*>', t)
         if not m:
@@ -123,6 +136,11 @@ def structure_errors(page_text):
         errs.append('no "The finding in one sentence" section')
     elif (lay := t.find('<nav class="layers"')) >= 0 and lay < fs:
         errs.append('the page must lead with "The finding in one sentence", before the layers menu')
+    s30 = t.find('<h2>In 30 seconds</h2>')
+    if s30 < 0:
+        errs.append('no "In 30 seconds" section')
+    elif fs >= 0 and (s30 < fs or (0 <= t.find('<nav class="layers"') < s30)):
+        errs.append('"In 30 seconds" follows "The finding in one sentence", before the layers menu')
     if 'class="outcome"' in layer1_html(t):
         errs.append('the research outcome line belongs in layer 2 ("What the research outcome means"), not at the top')
     wn = t.find('<!-- where-next -->')
