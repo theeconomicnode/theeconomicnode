@@ -1,83 +1,98 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test",
- "post_sha256": "5f09cf7ce3f4a8934b23cce34637496db7b2b6161b4dc3b5eeadcc97d232f8e2",
+ "post_sha256": "c0bb568eab87ce8c0acd7f81494ff4eb4d6658d947c86263d3a0e7fd2358282f",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0436,
+ "reviewed_with": 1,
+ "cost_usd": 0.0748,
  "usage": {
-  "prompt_tokens": 18607,
-  "completion_tokens": 4995,
-  "total_tokens": 23602,
+  "prompt_tokens": 17966,
+  "completion_tokens": 3888,
+  "total_tokens": 21854,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 1968,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3308,
+   "reasoning_tokens": 2666,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the Bluesky and Nostr versions until the 1,000-sat result is clearly identified as an all-days comparison. The 2025 bar values and the 10,000-sat calm-day finding match the study.",
+ "verdict": "Hold the post until the Bluesky and Nostr copy makes clear that the $100 cutoff applies to individual outputs, not whole transactions. The figures match the study, but the X version should also carry the 1,000-sat comparison.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and Nostr, part 1; first claim-table entry",
-   "problem": "Immediately after the calm-day finding, “At 1,000 sats, bitcoin leads” reads as a result for the same calm-day subset. The cited lede and the results table establish the strict 1,000-sat lead on all days; the published calm-day table compares dollars only with 10,000-sat rounding.",
-   "fix": "Use “On all days” before “At 1,000 sats bitcoin rounding still leads.” Make the same distinction in the claim table."
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Under $100, in simple transactions” leaves out what is under $100. It can be read as a finding about whole transactions worth under $100, but the study classifies individual outputs by value. The alt text names the correct population; the post body does not.",
+   "fix": "Use “Among outputs worth under $100 in simple transactions”."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "X, part 1",
-   "problem": "“Dollars lead 10,000-sat rounding from 2025” names the right comparator, but leaves out the finer result the study reports alongside the headline. The comparison reverses at 1,000 sats on all days.",
-   "fix": "Add the all-days contrast: “It does not exceed the share that are multiples of 1,000 sats.”"
+   "where": "X part 1, closing sentence",
+   "problem": "“Dollars lead 10,000-sat rounding” correctly names the threshold, but leaves out the adjacent comparison that makes the result narrower: on all days, the ordering reverses at 1,000 sats.",
+   "fix": "Add the all-days qualification: “At 1,000 sats bitcoin rounding still leads.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“From 2025” is the start of the lasting lead under the dating rule, not the first time dollars were ahead on calm days. It also leaves the end of the measured period implicit: the calm-day series ends on December 8, 2026.",
-   "fix": "Use “the rule we set in advance dates the lasting lead to 2025” and specify “2026 (to Dec 8).”"
+   "where": "Bluesky, Nostr and X part 1, crossover wording",
+   "problem": "“From 2025” is the date of the lasting lead under the study’s rule, not the first time dollars led. They were also ahead on calm days in 2020–22. The calm-day comparison ends on December 8, 2026, rather than covering all of 2026.",
+   "fix": "Say “the rule we set in advance dates the lasting lead to 2025” and give the calm-day endpoint as “2026 (to Dec 8)”."
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "“Do price swings hide dollar-round amounts?” sets up a question about detection, but “dollars … still lead” answers whether the crossover holds, not how much volatility hides. The check cannot separate missed dollar rounding from differences in activity.",
-   "fix": "Add: “It fits the detection effect, but it can't separate detection from changes in the mix of activity.”"
+   "where": "Bluesky and Nostr part 1 and chart alt; X part 1",
+   "problem": "“Do price swings hide dollar-round amounts?” asks about detection, while the chart shows an association. X acknowledges a difference in activity but does not give the evidence for it. Also, the 5.5% figure is for the calmest band, under 2%, not for the crossover check’s calm-day group, within about 3%.",
+   "fix": "Distinguish “Price moved under 2% (calmest days)” from the calm-day check, where the daily high and low “were within about 3% of each other”. For the interpretation, use “The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%” and “it can’t separate detection from changes in the mix of activity”."
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 image alt",
-   "problem": "The bar values, units and year match the approved alt text, but “5.5% round in dollars” does not identify the dollar series as net of chance in the chart description itself. The supplied chart text also omits the source and does not distinguish the under-2% bar from the calm-day test's roughly 3% cutoff.",
-   "fix": "Label the series “round in dollars (net of chance)” and retain “Source: The Economic Node, calm-day check of December 10, 2026. Daily high and low from Kraken XBTUSD.” In the post, define calm days as “daily range within about 3%.”"
+   "rule": 10,
+   "where": "Bluesky and Nostr part 1, “by our advance rule”",
+   "problem": "Flag for human approval: the dating rule was set in advance, but this wording could also be read as saying that the frozen amendment specified simple transactions as the primary population. That choice was logged before the run, not written into the amendment. Both populations gave the same crossover year.",
+   "fix": "Tie the advance rule specifically to the date: “the rule we set in advance dates the lasting lead to 2025”."
   },
   {
    "id": "F6",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 image alt and supplied chart text",
+   "problem": "The alt text gives the year, population and percentages, but the supplied chart text has no source credit and labels the dollar series “round in dollars” without saying the percentages are net of chance.",
+   "fix": "Label the series “round in dollars (net of chance)” and retain the caption “Dollar rounding shows most on calm days” with “Source: The Economic Node, calm-day check of December 10, 2026. Daily high and low from Kraken XBTUSD.”"
+  },
+  {
+   "id": "F7",
    "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 image alt",
-   "problem": "The supplied “Bar chart for 2025” alt text indicates a possible image attachment for a text-only X version.",
-   "fix": "Keep the 5.5% and 1.2% figures in the text; omit the chart and alt text on X."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The copy uses “sats” without explaining the unit. X also gives a “dollar share (net of chance)” without saying in the sentence that it is the estimated share of outputs round in dollars.",
+   "fix": "Use “estimated share that are round in dollars (net of chance)” and, on first use of sats, “one sat is a hundred-millionth of a bitcoin”."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The supplied image alt text suggests a chart attachment, but the house format for X is text only.",
+   "fix": "Omit the chart attachment and keep the published 2025 figures in the text."
   }
  ],
  "could_not_verify": [
-  "Whether the 1,000-sat share strictly exceeds the net round-dollar share on calm days in both 2025 and partial 2026; the supplied calm-day tables do not report that comparison.",
-  "Whether the rendered chart carries the source, series labels and caption; only the alt text was supplied."
+  "Whether the chart artwork itself already includes the source credit, caption and net-of-chance label; only the alt text was supplied."
  ],
  "responses": {}
 }
