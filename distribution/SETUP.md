@@ -360,6 +360,10 @@ No key is stored anywhere: GitHub proves to Google that the request comes from o
 **B. Search Console** (https://search.google.com/search-console, property theeconomicnode.com)
 9. **Settings → Users and permissions → Add user**. Paste the email from step 3, permission **Restricted**, **Add**. If it says the email was not found, that is the Google bug: try again in a few hours (and the next day if needed). Nothing else depends on it.
 
+**If step 9 keeps saying "email not found"** (the route used December 12, 2026): the account proves ownership itself by DNS instead.
+10. Google Cloud → **APIs & Services → Library**: enable **Site Verification API**.
+11. Claude runs the token step and gives you a TXT value starting `google-site-verification=`. In Namecheap → **Advanced DNS → Add New Record → TXT Record**, Host `@`, paste the value, save (keep the existing TXT records). Claude then runs the verify step; the account appears in Search Console as an Owner. It has no key and only our repository's workflow can use it; the monthly report reads with a read-only token.
+
 **C. Tell Claude** the project number (step 8) and the service account email (step 3). Neither is a secret. Claude writes them to `tools/monitor/gsc.json`; the workflow "Monitor: Search Console connection" then proves the access works and runs daily, and the monthly report on the 2nd picks it up.
 
 (The older route, a JSON key in the secret `GSC_SERVICE_ACCOUNT_JSON`, still works in the code but is not needed.)
