@@ -4,7 +4,7 @@ name: Translation review
 # reviews are SENT ONCE A DAY, never per edit or per push. Review quality is unchanged (same model, effort, brief,
 # at most 3 rounds per translation of one English version).
 # - On a pull request: free checks only (tool tests and the mechanical check). Nothing is sent to OpenAI.
-# - Daily at 19:41 UTC (after the 1:41 PM New York translation run): for each open claude/translations-* pull request
+# - Nightly at 04:00 UTC (11 PM New York; founder, Dec 12): anything approved or fixed that day goes in that night's batch. For each open claude/translations-* pull request
 #   whose branch does not change the English (approved English is what is on main), submit one batch of the
 #   translations that pull request changes and that have no review of their current text. A branch that edits English
 #   waits until that edit is approved and merged. The batch id is committed as translations/_batch.json.
@@ -18,7 +18,7 @@ on:
     paths: ['translations/**', 'content/**', 'studies/**', 'studies.json', 'tools/translate/**', 'build.py']
   schedule:
     - cron: '23 * * * *'    # collect
-    - cron: '41 19 * * *'   # daily submit (and collect)
+    - cron: '0 4 * * *'     # nightly submit (and collect): 11 PM New York (EST)
   workflow_dispatch:
     inputs:
       submit:
@@ -47,7 +47,7 @@ jobs:
       - name: Mechanical check (numbers, links, formatting, missing or stale text)
         run: python3 tools/translate/translate.py check
       - name: Note
-        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted once a day (19:41 UTC) and collected hourly."
+        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted once a night (04:00 UTC, 11 PM New York) and collected hourly."
   batch:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -62,7 +62,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
           GH_TOKEN: ${{ github.token }}
-          SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '41 19 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
+          SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
