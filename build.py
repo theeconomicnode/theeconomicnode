@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import corpus as CORPUS  # noqa: E402
 import repec as REPEC  # noqa: E402
 import reuse as REUSE  # noqa: E402
+import ai_context as AICTX  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -1181,6 +1182,20 @@ def add_press(entry, dest):
     card = REUSE.finding_card(ROOT, S, entry, dest)  # embed/finding-v<version>.svg, static and versioned
     open(os.path.join(dest, 'press.md'), 'w', encoding='utf-8').write(CORPUS.press(ROOT, S, REG, entry, card))
 
+def study_facts(entry):
+    return REUSE.facts(ROOT, S, entry, CORPUS.study_record(ROOT, S, REG, entry))
+
+def add_ai_context(entry, dest):
+    """/research/<slug>/ai-context.md for "Ask your AI about this study" (tools/ai_context.py; founder, Dec 12, 2026:
+    every published study). Built only from the published record: the facts file, the built English page and the
+    published output files."""
+    page_f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(page_f): return
+    outs = os.path.join(ROOT, 'studies', entry['slug'], 'outputs')
+    files = sorted(f'outputs/{f}' for f in os.listdir(outs) if f.endswith(('.md', '.csv', '.json'))) if os.path.isdir(outs) else []
+    open(os.path.join(dest, AICTX.CONTEXT_NAME), 'w', encoding='utf-8').write(
+        AICTX.context(S, study_facts(entry), study_json(entry['slug']), open(page_f, encoding='utf-8').read(), files))
+
 def add_embeds(entry, dest):
     """Distribution features sit next to what they belong to (founder rule, December 10, 2026):
     - under each reusable chart, an "Embed this chart" control (copy embed code, copy image URL, download SVG, data and
@@ -1217,6 +1232,7 @@ def use_bar(entry, has_embeds):
              f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>']
     if data: parts.append(f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data (CSV + README, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
     parts.append(f'<a href="{url}press.md">Reuse package</a>')
+    parts.append(AICTX.menu(S, study_facts(entry)))
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
@@ -1549,6 +1565,7 @@ def build():
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_support(os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
+            add_ai_context(s, os.path.join(DIST, 'research', s['slug']))
             REUSE.citation_files(ROOT, S, s, os.path.join(DIST, 'research', s['slug']))  # cite.bib, cite.ris
     for meta, body in pages:
         p = meta['path']
@@ -1722,6 +1739,13 @@ def embed_check():
             if not m: bad.append(f'research/{st["slug"]}: no <figure id="{c["figure"]}"> on the page for chart {c["file"]}')
             elif 'class="embed-here"' not in m.group(1): bad.append(f'research/{st["slug"]}: chart {c["file"]} has no "Embed this chart" link under it')
         if 'class="use-bar"' not in doc: bad.append(f'research/{st["slug"]}: no "Use this study" bar')
+        if 'class="ask-ai"' not in doc: bad.append(f'research/{st["slug"]}: no "Ask your AI about this study" item in the use bar')
+        ctx_f = os.path.join(DIST, 'research', st['slug'], AICTX.CONTEXT_NAME)
+        if not os.path.isfile(ctx_f): bad.append(f'research/{st["slug"]}: no {AICTX.CONTEXT_NAME}')
+        else:
+            extra = AICTX.unsourced_numbers(open(ctx_f, encoding='utf-8').read(), doc, json.dumps(study_facts(st), ensure_ascii=False),
+                                            json.dumps(study_json(st['slug']), ensure_ascii=False))
+            if extra: bad.append(f'research/{st["slug"]}: {AICTX.CONTEXT_NAME} has numbers found nowhere in the published study: {", ".join(sorted(extra)[:8])}')
         if re.search(r'github\.com/theeconomicnode/research\b', doc):
             bad.append(f'research/{st["slug"]}: a link into the private research repository (needs a sign-in)')
         if 'class="embeds"' in doc or '<!-- embed -->' in doc:
