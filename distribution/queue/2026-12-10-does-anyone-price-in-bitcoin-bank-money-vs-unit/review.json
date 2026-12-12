@@ -1,0 +1,64 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit",
+ "post_sha256": "6525b05a9d6a19b06b8f66841a84552093a8fa3ffcc42a87600ef1729fb9a196",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0489,
+ "usage": {
+  "prompt_tokens": 16253,
+  "completion_tokens": 1635,
+  "total_tokens": 17888,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 1968,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1022,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the X version and claim table distinguish individual off-chain payments from the on-chain transactions that fund or settle them. The unit-of-account interpretation is supported as a qualified reading, but all three versions should name what was measured, give a published result and state what rounding cannot show.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "X part 1; claim table, second claim",
+   "problem": "“Lightning is invisible on the chain” and “Lightning and custodial accounts are invisible on the chain” drop the qualification that it is individual payments that are not visible. The transactions that fund or settle them are visible.",
+   "fix": "Use the page’s qualification: “Payments over Lightning or inside custodial accounts aren't visible one by one on the chain; only the transactions that fund or settle them are.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky part 1; Nostr part 1; X part 1",
+   "problem": "“One window on the question, not the answer” signals caution but does not say why “little sign of bitcoin as a unit of account” is an interpretation rather than a direct finding about pricing. The Lightning caveat on X addresses coverage, not what rounding can tell us.",
+   "fix": "State the limitation directly: “These numbers describe how amounts are written, not what anything is priced in.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 1; Nostr part 1; X part 1",
+   "problem": "“How small amounts are written on the chain” does not identify the measured unit or the headline population. The headline result is about outputs under $100 in simple transactions, not a count of small payments.",
+   "fix": "Name the population as “small outputs (under $100) in simple transactions”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1; Nostr part 1; X part 1",
+   "problem": "“Little sign” gives readers an interpretation but no published figure or period to show what it rests on.",
+   "fix": "Add the published finding: “The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
