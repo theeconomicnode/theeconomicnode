@@ -7,7 +7,7 @@ on:
     inputs:
       engines:
         description: 'Engines, comma-separated (kokoro, phonon, pocket, qwen)'
-        default: 'kokoro,phonon,pocket,qwen'
+        default: 'kokoro,phonon,pocket'
       voices:
         description: 'Voices (blank = each engine''s default set)'
         default: ''
@@ -38,7 +38,7 @@ jobs:
           if [ -n "${{ inputs.extra_pip }}" ]; then pip install --quiet ${{ inputs.extra_pip }} || true; fi
       - name: Render the samples
         run: |
-          python3 tools/media/voice_samples.py samples --only "${{ inputs.engines || 'kokoro,phonon,pocket,qwen' }}" \
+          python3 tools/media/voice_samples.py samples --only "${{ inputs.engines || 'phonon' }}" \
             ${{ inputs.voices && format('--voices "{0}"', inputs.voices) || '' }}
           cat samples/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Put them in a draft release (not public)

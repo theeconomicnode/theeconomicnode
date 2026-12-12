@@ -10,7 +10,7 @@ An engine that fails to install or load is reported and skipped; the others stil
 
 Only engines whose weights allow commercial use are listed. Samples are never published: they go to a draft release.
 """
-import os, subprocess, sys, time, traceback
+import os, re, subprocess, sys, time, traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -32,8 +32,13 @@ def phonon(voices):
     # Gradium Phonon 31M English: weights, tokenizer and voices Apache 2.0; runtime MIT or Apache 2.0.
     import ptts
     t = ptts.TTS('hf://gradium/phonon-31m-en', lang='en', quant='q8')
-    print('phonon voices:', ', '.join(t.voices), file=sys.stderr)
-    for v in voices or t.voices:
+    if not voices:   # the catalog's English voices, male ones first when the catalog says so
+        cat = [c for c in ptts.catalog_voices() if str(c.get('language') or 'en').lower().startswith('en')]
+        for c in cat:
+            print('phonon catalog:', c, file=sys.stderr)
+        male = [c['name'] for c in cat if re.search(r'\bmale\b|\bman\b|\bmasculine\b', str(c.get('description')), re.I)]
+        voices = male or [c['name'] for c in cat]
+    for v in voices:
         yield v, (lambda s, v=v: (t.synth(s, voice=v, seed=0), t.sample_rate))
 
 
@@ -48,7 +53,8 @@ def pocket(voices):
 
 
 def qwen(voices):
-    # Qwen3-TTS 0.6B CustomVoice (Apache 2.0). Larger and slower: here to measure whether CPU is feasible at all.
+    # Qwen3-TTS 0.6B CustomVoice (Apache 2.0). Measured Dec 12 2026: 0.2x real time on 4 GitHub CPUs, too slow for
+    # full episodes; kept so a later check can re-measure it.
     import torch
     from qwen_tts import Qwen3TTSModel
     m = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice', device_map='cpu', dtype=torch.float32)
