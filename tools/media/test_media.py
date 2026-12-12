@@ -56,9 +56,9 @@ class Script(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 N.script(self.src(root, bad))
 
-    def test_published_methods_note_has_a_source(self):
+    def test_methods_notes_are_not_narrated(self):
         ids = [s['id'] for s in N.sources()]
-        self.assertIn('why-we-timestamp-protocols', ids)
+        self.assertNotIn('why-we-timestamp-protocols', ids)
 
 
 class Subtitles(unittest.TestCase):

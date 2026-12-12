@@ -648,19 +648,19 @@ def study_json(slug):
     return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
 
 def latest_publication():
-    """Homepage card for the newest publication in the register (study or methods note), from its
-    published fields only, so it changes with each new publication. Before anything is published: the status box."""
+    """Homepage card for the newest published STUDY, from its published fields only, so it changes with each new
+    study. Never a methods note (founder rule, December 12, 2026: methods notes are reference pages, not headlines;
+    latest_check enforces it). Before any study is published: the status box."""
     e = html.escape
     items = [(s['date'], kind_of(s), f'/research/{s["slug"]}/', s['title'],
               study_json(s['slug']).get('finding_sentence') or s.get('summary') or '')
              for s in REG['studies'] if s.get('published') and s.get('date')]
-    items += [(m['date'], 'methods-note', m['path'], m['title'], m['description']) for m in NOTES]
     if not items:
         return ('<aside class="status" aria-label="Status"><p class="label">Pre-publication</p>'
                 '<p class="head">Research programme underway</p><p>Our first studies are in confirmation testing. Each will be '
                 'published with its methods, limitations and supporting materials, once it has passed technical review and '
                 'independent challenge. Nothing is published to fill a calendar.</p></aside>')
-    date, kind, href, title, text = max(items, key=lambda x: (x[0], x[1] != 'methods-note'))
+    date, kind, href, title, text = max(items, key=lambda x: x[0])
     more = 'Read the study' if kind == 'study' else f'Read the {CATS[kind][0].lower()}'
     return (f'<aside class="status latest" aria-label="Latest publication"><p class="label">Latest publication · '
             f'{badge(kind)} <span class="muted">{long_date(date)}</span></p>'
@@ -1740,6 +1740,21 @@ def seo_check(files):
     for u in sorted(sitemap - indexable): bad.append(f'sitemap lists {u}, which is not an indexable page')
     return bad
 
+def latest_check():
+    """The homepage "Latest publication" slot shows the newest published study, never a methods note (founder rule,
+    December 12, 2026)."""
+    doc = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
+    m = re.search(r'<aside class="status latest".*?</aside>', doc, re.S)
+    pub = sorted((s for s in REG['studies'] if s.get('published') and s.get('date') and kind_of(s) == 'study'),
+                 key=lambda s: s['date'])
+    if not pub: return []
+    if not m: return ['index.html: no "Latest publication" card although a study is published']
+    bad = ['index.html: "Latest publication" shows a methods note'] if '/methods/notes/' in m.group(0) else []
+    newest = pub[-1]['date']
+    if not any(f'/research/{s["slug"]}/' in m.group(0) for s in pub if s['date'] == newest):
+        bad.append(f'index.html: "Latest publication" is not the newest study (published {newest})')
+    return bad
+
 def embed_check():
     """Every reusable chart of a published study has its "Embed this chart" control directly under the chart."""
     bad = []
@@ -1848,6 +1863,7 @@ def check():
     bad += search_title_check()
     bad += podcast_check()
     bad += embed_check()
+    bad += latest_check()
     bad += dataset_check()
     bad += measures_errors()
     bad += external_errors()

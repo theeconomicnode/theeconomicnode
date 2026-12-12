@@ -131,6 +131,9 @@ def split_sentences(text):
     return [s.replace('․', '.').strip() for s in parts if s.strip()]
 
 
+NARRATE_METHODS_NOTES = False
+
+
 def sources():
     """Every published page that gets a narration, newest first."""
     out = []
@@ -145,8 +148,9 @@ def sources():
                     'description': s.get('summary') or '', 'date': s.get('date'), 'version': ver,
                     'path': f'/research/{s["slug"]}/', 'file': os.path.relpath(page, ROOT),
                     'study_dir': os.path.relpath(os.path.dirname(page), ROOT)})
+    # Methods notes are reference pages on the site only: no narration, podcast episode or video (founder, Dec 12, 2026).
     notes = os.path.join(ROOT, 'content', 'methods-notes')
-    for fn in sorted(os.listdir(notes)) if os.path.isdir(notes) else []:
+    for fn in (sorted(os.listdir(notes)) if os.path.isdir(notes) and NARRATE_METHODS_NOTES else []):
         if not fn.endswith('.html'): continue
         raw = open(os.path.join(notes, fn), encoding='utf-8').read()
         m = re.match(r'<!--(\{.*?\})-->\n', raw, re.S)

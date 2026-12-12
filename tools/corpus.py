@@ -161,7 +161,7 @@ def data_api(root, site, reg, dist):
     import csv, shutil
     b = site['base_url']
     top = {'name': site['name'] + ' data API', 'description': 'Static, versioned JSON and CSV endpoints for the aggregate '
-           'data behind each published study. CC0 1.0. No key, no rate limit: plain files.',
+           'data behind each published study. CC0 1.0. No API key or sign-up: plain files.',
            'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'catalogue': b + '/research/catalogue.json',
            'changes': {'atom': b + '/data/feed.xml', 'json': b + '/data/feed.json'},
            'studies': []}
@@ -303,18 +303,25 @@ def embeds(root, site, entry, dest):
         os.makedirs(os.path.join(dest, 'embed'), exist_ok=True)
         stem = chart_stem(c['file'])
         w, h = _size(src)
-        band = 96
         mime = {'.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}[os.path.splitext(src)[1].lower()]
         data = base64.b64encode(open(src, 'rb').read()).decode()
+        # Credit band: three lines whose font size is chosen so each fits the width without textLength, which some
+        # converters (rsvg-convert, older viewers) ignore, cutting the credit off at the right edge.
         credit = f'Source: The Economic Node, "{entry["title"]}" ({sj.get("period") or entry.get("date")}). CC BY 4.0'
+        line1 = f'Source: The Economic Node, "{entry["title"]}"'
+        line2 = f'({sj.get("period") or entry.get("date")}). CC BY 4.0'
+        link = url.replace('https://', '') + ' · data, methods and limitations'
+        if len(link) * 0.56 * 18 > w - 48: link = url.replace('https://', '')
+        band = 128
+        fs = lambda text, top: max(9, min(top, int((w - 48) / (len(text) * 0.56))))
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h + band}" '
                f'viewBox="0 0 {w} {h + band}" role="img" aria-label="{e(c.get("alt", ""))}"><title>{e(c.get("caption", ""))}</title>'
                f'<desc>{e(c.get("alt", ""))} {e(credit)}. {url}</desc><rect width="100%" height="100%" fill="#fff"/>'
                f'<image width="{w}" height="{h}" href="data:{mime};base64,{data}"/>'
                f'<rect y="{h}" width="{w}" height="{band}" fill="#f6f5f2"/><rect y="{h}" width="{w}" height="3" fill="#f7931a"/>'
-               f'<text x="24" y="{h + 40}" font-family="Inter,Arial,sans-serif" font-size="22" fill="#191919"{_fit(credit, 11.5, w)}>{e(credit)}</text>'
-               f'<text x="24" y="{h + 74}" font-family="Inter,Arial,sans-serif" font-size="20" fill="#1f5fae">'
-               f'{e(url.replace("https://", ""))} · data, methods and limitations</text></svg>\n')
+               f'<text x="24" y="{h + 38}" font-family="Inter,Arial,sans-serif" font-size="{fs(line1, 20)}" font-weight="600" fill="#191919">{e(line1)}</text>'
+               f'<text x="24" y="{h + 68}" font-family="Inter,Arial,sans-serif" font-size="{fs(line2, 17)}" fill="#191919">{e(line2)}</text>'
+               f'<text x="24" y="{h + 104}" font-family="Inter,Arial,sans-serif" font-size="{fs(link, 18)}" fill="#1f5fae">{e(link)}</text></svg>\n')
         open(os.path.join(dest, 'embed', f'{stem}.svg'), 'w', encoding='utf-8').write(svg)
         img = f'{url}embed/{stem}.svg'
         png = f'{url}outputs/{c["file"]}' if mime == 'image/png' else ''

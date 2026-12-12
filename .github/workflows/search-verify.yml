@@ -1,0 +1,39 @@
+name: "Search Console: ownership by DNS"
+# One-off: makes the keyless service account a verified owner of the domain by a DNS TXT record and adds the Search
+# Console property (tools/monitor/gsc_verify.py), because Search Console's "Add user" rejects new service-account
+# emails. Runs when tools/monitor/gsc.json changes and its "verify_step" is "token" or "verify"; empty = does nothing.
+on:
+  push:
+    branches: [main]
+    paths: ['tools/monitor/gsc.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read settings
+        id: gsc
+        run: |
+          echo "provider=$(jq -r '.workload_identity_provider // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+          echo "account=$(jq -r '.service_account // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+          echo "step=$(jq -r '.verify_step // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+      - name: Google sign-in (keyless)
+        id: gauth
+        if: steps.gsc.outputs.step != '' && steps.gsc.outputs.provider != ''
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ steps.gsc.outputs.provider }}
+          service_account: ${{ steps.gsc.outputs.account }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/siteverification,https://www.googleapis.com/auth/webmasters
+          create_credentials_file: false
+      - name: Ownership step
+        if: steps.gsc.outputs.step != '' && steps.gsc.outputs.provider != ''
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+        run: python3 tools/monitor/gsc_verify.py "${{ steps.gsc.outputs.step }}"
