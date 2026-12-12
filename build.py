@@ -1120,7 +1120,7 @@ def corrections_body():
 BUILD_CSS = ('<style id="build-parts">.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
              'code{overflow-wrap:anywhere}details.layer table:not(.tblwrap table){display:block;overflow-x:auto;max-width:100%}.related{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans)}'
              '.related h2{font-size:1.1rem;margin:0 0 8px}.related ul{margin:0;padding-left:1.1em}.related li{margin:6px 0;font-size:var(--t-small)}'
-             '.related+.where-next,.connections+.where-next,.related+.connections{margin-top:24px}.next-q ul{margin-top:0}.further{color:var(--ink2)}.findings{list-style:none;padding:0}.findings li{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}.fmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}</style>')
+             '.related+.where-next,.connections+.where-next,.related+.connections{margin-top:24px}.next-q ul{margin-top:0}.further{color:var(--ink2)}.findings{list-style:none;padding:0}.findings li{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}.fmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}#technical-summary span{font-weight:400;color:var(--ink3);margin-left:6px;font-size:var(--t-small)}</style>')
 
 def add_build_css(dest):
     """Study pages carry their own stylesheet; the parts build.py adds (related research, findings and revision tables,
@@ -1217,24 +1217,39 @@ def add_embeds(entry, dest):
     use = use_bar(entry, bool(block))
     m = re.search(r'<nav class="layers"[^>]*>.*?</nav>\n?', doc, re.S)
     if use and m: doc = doc[:m.end()] + use + doc[m.end():]
+    more = use_more(entry)
+    for anchor in ('<nav class="where-next"', '<h2>Suggest a research question', '<details class="layer" id="evidence"'):
+        if anchor in doc:
+            i = doc.find(anchor)
+            if anchor.startswith('<h2'): i = doc.rfind('<', 0, i)  # the box that holds the heading
+            doc = doc[:i] + more + doc[i:]; break
     open(page_f, 'w', encoding='utf-8').write(doc)
 
 def use_bar(entry, has_embeds):
-    """The "Use this study" bar near the top of a study page: the reuse features a reader would otherwise find only in
-    layer 3 or at the end. Every link is to a published file; the citation is the register's (tools/corpus.py)."""
+    """The "Use this study" bar near the top of a study page: short links only (founder, Dec 12, 2026: less density at
+    the top). The citation formats and "Ask your AI about this study" sit in the compact section at the end of the
+    article (use_more), which the "Cite" link opens. Every link is to a published file (tools/corpus.py)."""
     e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
-    tc = REUSE.text_citations(S, entry, study_json(entry['slug']))
-    parts = [f'<details class="cite-here"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
-             + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre>{e(v)}</pre>' for k, v in tc.items())
-             + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
-             f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>']
+    parts = ['<a href="#cite">Cite</a>']
     if data: parts.append(f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data (CSV + README, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
     parts.append(f'<a href="{url}press.md">Reuse package</a>')
-    parts.append(AICTX.menu(S, study_facts(entry)))
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
-            + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
+            + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + '<!--/tr-->\n')
+
+def use_more(entry):
+    """Compact, collapsed section at the end of the article, before "Where to go next": cite this study (formats) and
+    ask your AI about it (tools/ai_context.py)."""
+    e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
+    rec = CORPUS.study_record(ROOT, S, REG, entry)
+    tc = REUSE.text_citations(S, entry, study_json(entry['slug']))
+    cite = (f'<details class="cite-here" id="cite"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
+            + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre>{e(v)}</pre>' for k, v in tc.items())
+            + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
+            f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>')
+    return ('<!--tr--><section class="use-more" aria-label="Cite or ask about this study" data-audio="skip">' + cite
+            + AICTX.menu(S, study_facts(entry)) + '</section>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
 def most_read():
     """The "Most read" list (founder decision, December 10, 2026): published work ranked by GoatCounter's public page
@@ -1620,7 +1635,7 @@ def build():
     if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
         open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
     # Spanish and Portuguese versions (tools/translate): only those that pass the number check and the outside review
-    # for the current English text are built; the English page then gets hreflang links and a language switch.
+    # for the current English text are built; the English page then gets hreflang links (no visible language switch).
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
     from translation import build_translations
     translated = build_translations(DIST, S['base_url'])
