@@ -1,0 +1,107 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video",
+ "post_sha256": "8232238bd8069c9bf5d37a51d9f1f017c49522ff74e2c49422e36df4c9d7a04a",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0186,
+ "usage": {
+  "prompt_tokens": 23936,
+  "completion_tokens": 8260,
+  "total_tokens": 32196,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3277,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a clearer statement of what the 39-times figure measures and correction of the chart alt. The fitted-gap result and title are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "«Coins of 100 BTC or more turned over 39 times as fast as the smallest coins» copies the study's short answer but, without the article's definition, reads as a statement about how often individual coins moved. The figure compares bitcoin spent relative to bitcoin held by each band, not the frequency with which a coin is spent.",
+   "fix": "Use «Over 2014–2025, bitcoin held in coins of 100 BTC or more was spent about 39 times as often, relative to the amount held, as bitcoin in coins of 1,000–10,000 sats»."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1; video title and chart sequence",
+   "problem": "Neither «turned over 39 times as fast» nor «move faster» explains that movement includes transfers between one owner's own wallets. Without that caveat, the standalone description invites a reading about money changing hands.",
+   "fix": "Add «This is about coins, not people, and coin movement includes transfers between one owner's own wallets.»"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube part 1 opening",
+   "problem": "«Yes, and yes» answers two questions that are not stated in the post or title.",
+   "fix": "Open with the finding: «Bigger coins, higher turnover»."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Video alt, heatmap",
+   "problem": "«The largest sizes are darkest in every year» implies a stronger annual ranking than the results show. The 100 BTC or more band was busiest in 8 of the 12 complete years.",
+   "fix": "Use «Coins of 100 BTC or more were the busiest band in 8 of the 12 years and never lower than third.»"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Video alt, heatmap",
+   "problem": "«Turnover per year for eight coin sizes, 2014 to 2026» does not distinguish the partial, annualised 2026 row from the complete years.",
+   "fix": "Add «The 2026 row runs to December 8 and is annualised.»"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 3,
+   "where": "Video alt, heatmap",
+   "problem": "«From 2020 the middle sizes … fade while the smallest sizes darken slightly» gives the changes a shared start in 2020. The published reading locates the clearest middle slowdown and smallest-band rise after 2022.",
+   "fix": "Use «Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.»"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Video alt, dot plot and slope chart; slope-chart caption in the claim table",
+   "problem": "Both alt descriptions and the cited slope caption give the smallest band's sequence as «0.7, 0.6, 1.9». The chart metadata and the full results table conflict: the latter gives 0.7 for 2020–22.",
+   "fix": "Reconcile both charts and the slope caption with «Turnover by period (P009c)». Until then, use «The smallest coins, 1,000 to 10,000 sats, sped up from less than once a year to about twice.»"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, chart sequence",
+   "problem": "«3 charts from the study» does not retain the chart source line. The slope description's «across three eras» also leaves readers to infer the periods and the per-year units from preceding chart descriptions.",
+   "fix": "Retain «Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.» Label the slope chart «Turnover per year of each coin size in three periods (log scale)» and name «2014–19, 2020–22, 2023–25»."
+  },
+  {
+   "id": "F9",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 sign-off",
+   "problem": "«The Economic Node: understanding Bitcoin's economy, one finding at a time» folds the fixed promise line into the byline and changes its opening capital.",
+   "fix": "Keep «Understanding Bitcoin's economy, one finding at a time.» as written in the house sign-off."
+  }
+ ],
+ "could_not_verify": [
+  "The video's CC BY 4.0 licence. The supplied study lists CC0 for its data and MIT for its code, not a licence for the video.",
+  "Whether the rendered video has no sound and shows all three charts with their published captions, source credits, units and date ranges."
+ ],
+ "responses": {}
+}
