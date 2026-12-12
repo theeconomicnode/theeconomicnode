@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Are small bitcoin amounts now round in dollars or in bitcoin? Every block since 2010, tested with predictions frozen before the data was opened.",
-   "tr": "如今小额比特币金额是按美元计为整额，还是按比特币计为整额？我们检查了 2010 年以来的每个区块，预测在打开数据前已冻结。"
+   "tr": "如今小额比特币金额是按美元计为整额，还是按比特币计为整额？我们用 2010 年以来的每个区块检验预测；预测在打开数据前已冻结。"
   },
   {
    "kind": "text",
@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>The blockchain offers little sign that small amounts are increasingly round in bitcoin.</b> Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.",
-   "tr": "<b>区块链上很少有迹象表明，小额金额按比特币计为整额的情况越来越常见。</b>在简单交易中价值低于 100 美元的输出里，2025 年和 2026 年迄今，按美元计为整额的估计占比（扣除偶然因素后）高于恰为 10,000 sats 整数倍的占比，但不高于 1,000 sats 整数倍的占比。长期变化主要是因为按比特币计为整额的金额变少了。这些数字描述的是金额如何书写，而不是任何东西以什么计价。"
+   "tr": "<b>区块链上很少有迹象表明，小额金额按比特币计为整额的情况越来越常见。</b>在简单交易中价值低于 100 美元的输出里，2025 年和 2026 年迄今，按美元计为整额的估计占比（扣除偶然因素后）高于恰为 10,000 sats 整数倍的占比，但不高于 1,000 sats 整数倍的占比。长期变化主要来自按比特币计为整额的金额占比下降。这些数字描述的是金额如何书写，而不是任何东西以什么计价。"
   },
   {
    "kind": "attr",
@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
-   "tr": "利用从 0 到 979,414 的每个区块，我们把 1,000 sats 及以上的输出（不含 OP_RETURN 和 coinbase 输出，仅限有价格的日期）分别判断其是否按美元计为整额、是否按比特币计为整额（两者可同时成立）。按美元计为整额指按每日收盘价，金额落在 （1、2、2.5 或 5）× 10ⁿ 美元的 ±1% 以内，并扣除取自相距 3–5% 的区间的偶然基线。按比特币计为整额指恰为 10,000 或 1,000 sats 的整数倍。我们按交易形态和输出的美元价值划分输出。预测在打开第二次扫描的输出之前已冻结并加盖时间戳，并在一次运行中检验。在简单交易的小额输出中，美元整额占比在 2025 年和 2026 年高于 10,000 sats 整数倍的占比，但不高于 1,000 sats 整数倍的占比。1,000 sats 整数倍的占比从 2015–19 年平均 21.5% 降至 2022–26 年的 6.7%。去掉 2015 年的垃圾交易月份或从 2016 年开始计算时（两者均已预注册），以及对代币输出做探索性分母敏感性分析时，这一下降仍然成立。美元占比 2022–26 年平均为 3.50%，2015–19 年为 2.75%，而 10,000 sats 整数倍的占比从 16.24% 降至 2.99%。按方案得出的结果：已确认，范围更窄。"
+   "tr": "利用从 0 到 979,414 的每个区块，我们把 1,000 sats 及以上的输出（不含 OP_RETURN 和 coinbase 输出，仅限有价格的日期）分别判断其是否按美元计为整额、是否按比特币计为整额（两者可同时成立）。按美元计为整额指按每日收盘价，金额落在 （1、2、2.5 或 5）× 10ⁿ 美元的 ±1% 以内，并扣除取自相距 3–5% 的区间的偶然基线。按比特币计为整额指恰为 10,000 或 1,000 sats 的整数倍。我们按交易形态和输出的美元价值划分输出。预测在打开第二次扫描的输出之前已冻结并加盖时间戳，并在一次运行中检验。在简单交易的小额输出中，美元整额占比在 2025 年和 2026 年高于 10,000 sats 整数倍的占比，但不高于 1,000 sats 整数倍的占比。1,000 sats 整数倍的占比从 2015–19 年平均 21.5% 降至 2022–26 年的 6.7%。去掉 2015 年的垃圾交易月份或从 2016 年开始计算时（两者均已预注册），以及在针对代币输出可能造成的影响而调整分母的探索性敏感性分析中，这一下降仍然成立。美元占比 2022–26 年平均为 3.50%，2015–19 年为 2.75%，而 10,000 sats 整数倍的占比从 16.24% 降至 2.99%。按方案得出的结果：已确认，范围更窄。"
   },
   {
    "kind": "attr",
@@ -90,12 +90,12 @@
   {
    "kind": "text",
    "en": "<b>Small outputs (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.",
-   "tr": "<b>简单交易中的小额输出（低于 100 美元），2025 年：</b>3.9% 按美元计为整额，2.0% 恰为 10,000 sats 整数倍。若计入 1,000 sats 的整数倍，5.6% 按比特币计为整额。"
+   "tr": "<b>简单交易中的小额输出（低于 100 美元），2025 年：</b>3.9% 按美元计为整额，2.0% 恰为 10,000 sats 整数倍。若以 1,000 sats 的整数倍为判据，5.6% 按比特币计为整额。"
   },
   {
    "kind": "text",
    "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
-   "tr": "<b>比以前少：</b>取整到 1,000 sats 的占比 2015–19 年平均为 21.5%，2022–26 年为 6.7%。这一下降在我们事先确定的两项检验和另一项敏感性检验中都成立（表格见第 2 层）。美元占比每年在 1.7% 到 5.1% 之间变动，平均略高于 2015–19 年。"
+   "tr": "<b>比以前少：</b>金额恰为 1,000 sats 整数倍的输出占比，在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。这一下降在我们事先确定的两项检验和另一项敏感性检验中都成立（表格见第 2 层）。美元占比每年在 1.7% 到 5.1% 之间变动，平均略高于 2015–19 年。"
   },
   {
    "kind": "text",
@@ -105,7 +105,7 @@
   {
    "kind": "text",
    "en": "Round bitcoin amounts have faded among small outputs",
-   "tr": "小额输出中比特币整额已逐渐变少"
+   "tr": "小额输出中按比特币计为整额的金额已不那么常见"
   },
   {
    "kind": "text",
@@ -140,7 +140,7 @@
   {
    "kind": "text",
    "en": "People tend to pick round numbers in the money they count in. Someone counting in dollars sends $50, which shows up on the chain as an odd amount like 0.00052381 BTC. Someone counting in bitcoin sends a clean 0.001 BTC. So we went through every block in Bitcoin's history and asked, for each <dfn>output</dfn> (a coin that a transaction creates), which currency its amount is round in. Bitcoin amounts are counted in <dfn>sats</dfn>: one sat is a hundred-millionth of a bitcoin.",
-   "tr": "人们往往会在自己用来算账的货币中选择整额。用美元算账的人转出 50 美元，在链上显示为一个零碎的金额，例如 0.00052381 BTC。用比特币算账的人则转出整整 0.001 BTC。因此，我们查看了比特币历史上的每个区块，并判断每个<dfn>输出</dfn>（交易创建的一枚币）的金额按哪种货币计为整额。比特币金额以 <dfn>sats</dfn> 计：一个 sat 是一枚比特币的一亿分之一。"
+   "tr": "人们往往会在自己用来算账的货币中选择整额。用美元算账的人转出 50 美元，在链上显示为一个零碎的金额，例如 0.00052381 BTC。用比特币算账的人则转出整整 0.001 BTC。因此，我们查看了比特币历史上的每个区块，并判断每个<dfn>输出</dfn>（一笔交易生成的一笔比特币资金，金额不限）的金额按哪种货币计为整额。比特币金额以 <dfn>sats</dfn> 计：一个 sat 是一枚比特币的一亿分之一。"
   },
   {
    "kind": "text",
@@ -180,7 +180,7 @@
   {
    "kind": "text",
    "en": "Whether dollars or bitcoin \"win\" depends on a choice that looks technical: how round an amount must be to count as round in bitcoin. At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does. We fixed both levels before running the test, and we report both. A second surprise: over the long run, dollars took the lead mostly because round-bitcoin amounts faded. Between 2015–19 and 2022–26, the 10,000-sat share fell by about 13 points while the dollar share rose by less than 1. The last step, from 2024 to 2025, came from both sides: dollars up 2.3 points, bitcoin down 0.7. The lesson goes beyond this study. The chain carries real but fragile evidence about which money people count in, and one headline number can hide how much the answer depends on definitions.",
-   "tr": "美元还是比特币“胜出”，取决于一个看似技术性的选择：要用多大的步长来判定金额按比特币计是否为整额。以 10,000 sats（0.0001 BTC）的整数倍计，小额输出中美元领先。以 1,000 sats 的整数倍计，则比特币领先。我们在运行检验前就确定了这两个水平，并同时报告。第二个意外是：从长期看，美元取得领先主要是因为比特币整额逐渐变少。从 2015–19 年到 2022–26 年，恰为 10,000 sats 整数倍的输出占比下降了约 13 个百分点，而美元整额占比的上升不到 1 个百分点。从 2024 年到 2025 年的最后一次变化来自两项占比：美元上升 2.3 个百分点，比特币下降 0.7 个百分点。这一教训不限于本研究。链上记录着关于人们用哪种货币算账的真实但脆弱的证据，而只突出一个主要数字，可能掩盖答案在多大程度上取决于定义。"
+   "tr": "美元还是比特币“胜出”，取决于一个看似技术性的选择：要用多大的步长来判定金额按比特币计是否为整额。以 10,000 sats（0.0001 BTC）的整数倍计，小额输出中美元领先。以 1,000 sats 的整数倍计，则比特币领先。我们在运行检验前就确定了这两个水平，并同时报告。第二个意外是：从长期看，美元取得领先主要是因为比特币整额占比下降。从 2015–19 年到 2022–26 年，恰为 10,000 sats 整数倍的输出占比下降了约 13 个百分点，而美元整额占比的上升不到 1 个百分点。从 2024 年到 2025 年的最后一次变化来自两项占比：美元上升 2.3 个百分点，比特币下降 0.7 个百分点。这一教训不限于本研究。链上记录着关于人们用哪种货币算账的真实但脆弱的证据，而只突出一个主要数字，可能掩盖答案在多大程度上取决于定义。"
   },
   {
    "kind": "text",
@@ -190,7 +190,7 @@
   {
    "kind": "text",
    "en": "<b>What the evidence suggests:</b> among small on-chain outputs, round amounts in bitcoin have become rare, and round amounts in dollars now outnumber the main round-bitcoin measure.",
-   "tr": "<b>证据表明：</b>在链上小额输出中，按比特币计为整额的金额已变得罕见，而按美元计为整额的输出如今在数量上超过了按主要比特币判据计为整额的输出。"
+   "tr": "<b>证据提示：</b>在链上小额输出中，按比特币计为整额的金额已变得罕见，而按美元计为整额的输出如今在数量上超过了按主要比特币判据计为整额的输出。"
   },
   {
    "kind": "text",
@@ -230,7 +230,7 @@
   {
    "kind": "text",
    "en": "An influential advocacy essay by <a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a> (2018), drawing on <a href=\"https://mises.org/library/book/origins-money\">Menger</a> and <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>, argues that money matures in stages: first something people save in, then spend with, and only then price things in. That account is a hypothesis this study can't test: rounding doesn't identify prices, the currency anyone thinks in, or a monetary stage. The most we can say is that this one measure shows no sign of round-bitcoin amounts spreading among small on-chain outputs.",
-   "tr": "<a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a>（2018）的一篇颇具影响力的倡导性文章借鉴<a href=\"https://mises.org/library/book/origins-money\">门格尔</a>和<a href=\"https://mises.org/library/book/theory-money-and-credit\">米塞斯</a>的观点，认为货币分阶段成熟：先用于储蓄，再用于支出，最后才用于定价。这一说法是本研究无法检验的假说：整额特征并不能识别价格、任何人心中所想的货币或货币发展阶段。我们最多只能说，这一项指标没有显示比特币整额在链上小额输出中扩散的迹象。"
+   "tr": "<a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a>（2018）的一篇颇具影响力的倡导性文章借鉴<a href=\"https://mises.org/library/book/origins-money\">门格尔</a>和<a href=\"https://mises.org/library/book/theory-money-and-credit\">米塞斯</a>的观点，认为货币分阶段成熟：先用于储蓄，再用于支出，最后才用于定价。这一说法是本研究无法检验的假说：整额特征并不能识别价格、任何人是按哪种货币单位来考虑金额的，或货币发展到了哪个阶段。我们最多只能说，这一项指标没有显示比特币整额在链上小额输出中扩散的迹象。"
   },
   {
    "kind": "text",
@@ -255,7 +255,7 @@
   {
    "kind": "text",
    "en": "<b>Buying bitcoin or paying a price?</b> A round $50 could be someone buying $50 of bitcoin, or a wallet with dollar entry, not a $50 price. Service conventions can move either share without any change in pricing: exchange withdrawals and payouts, wallet defaults, fee deduction and coin selection.",
-   "tr": "<b>是购买比特币，还是按某个价格付款？</b>一个 50 美元的整额可能表示有人买入了价值 50 美元的比特币，或是使用以美元输入金额的钱包，而不是 50 美元的价格。即使定价方式毫无变化，服务惯例也可能使任一占比发生变化：交易所提现和付款、钱包默认设置、从金额中扣除手续费以及币的选择。"
+   "tr": "<b>是购买比特币，还是按某个价格付款？</b>一个 50 美元的整额可能表示有人买入了价值 50 美元的比特币，或是使用以美元输入金额的钱包，而不是 50 美元的价格。即使定价方式毫无变化，服务惯例也可能使任一占比发生变化：交易所提现和款项发放、钱包默认设置、手续费扣除以及选币（选择要花费的 UTXO）。"
   },
   {
    "kind": "text",
@@ -275,7 +275,7 @@
   {
    "kind": "text",
    "en": "<b>Same chain, second reading.</b> The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample. It tests predictions fixed in advance, using splits the earlier scan didn't have.",
-   "tr": "<b>同一条链，第二次读取。</b>检验我们预测的那次扫描，重新读取了与提出这些预测的较早扫描相同的区块链，因此不是独立样本。它检验的是事先确定的预测，并使用了较早扫描所没有的划分。"
+   "tr": "<b>同一条链，第二次读取。</b>检验我们预测的那次扫描，重新读取了与较早那次扫描相同的区块链，因此不是独立样本；较早那次扫描的结果为制定这些预测提供了线索。它检验的是事先确定的预测，并使用了较早扫描所没有的划分。"
   },
   {
    "kind": "text",
@@ -295,7 +295,7 @@
   {
    "kind": "text",
    "en": "<b>What this study adds:</b> As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.",
-   "tr": "<b>本研究的贡献：</b>就我们所知，这是首次在同一批链上输出上、按规模、覆盖比特币整个历史，并排统计以美元取整和以比特币取整的金额。"
+   "tr": "<b>本研究的贡献：</b>据我们查到的资料，这是首次覆盖比特币整个历史，在同一批链上输出中按输出金额档并列统计有多少金额按美元计为整额、又有多少按比特币计为整额。"
   },
   {
    "kind": "text",
@@ -310,12 +310,12 @@
   {
    "kind": "text",
    "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
-   "tr": "随金额缩放的比特币取整检验会讲述同样的故事吗？"
+   "tr": "如果用随金额大小调整的判据来识别比特币整额，会得到同样的结果吗？"
   },
   {
    "kind": "text",
    "en": "Do recurring payments stay fixed in dollars or in sats?",
-   "tr": "定期支付是固定在美元还是 sats 上？"
+   "tr": "定期支付的金额是以美元计保持不变，还是以 sats 计保持不变？"
   },
   {
    "kind": "text",
@@ -340,7 +340,7 @@
   {
    "kind": "text",
    "en": "On this one measure, the ledger shows little sign of it among small on-chain outputs. In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars. Counting 1,000-sat amounts too, bitcoin rounding reaches 5.6%, down from about 21% in 2015–19. Rounding shows how amounts were written, not what people intended.",
-   "tr": "就这一项指标而言，账本在链上小额输出中很少显示出这种情况。2025 年，简单交易中的小额输出有 2.0% 恰为 10,000 sats 整数倍，而按美元计为整额的为 3.9%。若按 1,000 sats 的整数倍判定，比特币整额占比为 5.6%，低于 2015–19 年的约 21%。整额特征显示的是金额如何书写，而不是人们的意图。"
+   "tr": "单看这一项指标，链上小额输出很少提供比特币被用作记账单位的迹象。2025 年，简单交易中的小额输出有 2.0% 恰为 10,000 sats 整数倍，而按美元计为整额的为 3.9%。若按 1,000 sats 的整数倍判定，比特币整额占比为 5.6%，低于 2015–19 年的约 21%。整额特征显示的是金额如何书写，而不是人们的意图。"
   },
   {
    "kind": "text",
@@ -350,7 +350,7 @@
   {
    "kind": "text",
    "en": "An output within 1% of a round dollar figure (1, 2, 2.5 or 5 × 10ⁿ dollars) at that day's closing price counts as round in dollars, after subtracting the number expected there by chance. An exact multiple of 10,000 sats counts as round in bitcoin. We also report the 1,000-sat level.",
-   "tr": "按当天收盘价，落在美元整额（（1、2、2.5 或 5）× 10ⁿ 美元）1% 以内的输出计为美元整额，并减去按偶然情况预计会落在那里的数量。恰为 10,000 sats 整数倍的输出计为比特币整额。我们也报告按 1,000 sats 步长计算的结果。"
+   "tr": "按当天收盘价折算，若输出金额与某个美元整额（（1、2、2.5 或 5）× 10ⁿ 美元）相差不超过 1%，就计为美元整额，再减去预计会偶然落入该区间的输出数量。恰为 10,000 sats 整数倍的输出计为比特币整额。我们也报告按 1,000 sats 步长计算的结果。"
   },
   {
    "kind": "text",
@@ -390,7 +390,7 @@
   {
    "kind": "text",
    "en": "No. The published numbers come from one run of code fixed in advance, with data through December 9, 2026. A weekly check compares them with newer blocks and flags the study for reassessment. Any change would be published as a new, dated version, with the original kept.",
-   "tr": "不会。公布的数字来自一次运行，所用代码事先已固定，数据截至2026年12月9日。每周都会用更新的区块数据与这些数字作比较，并在需要时将本研究标记为待重新评估。任何改动都将作为新的、注明日期的版本发布，并保留原版本。"
+   "tr": "不会。公布的数字来自一次运行，所用代码事先已固定，数据截至2026年12月9日。每周都会用更新的区块数据与这些数字作比较，并将本研究标记为待重新评估。任何改动都将作为新的、注明日期的版本发布，并保留原版本。"
   },
   {
    "kind": "attr",
@@ -455,7 +455,7 @@
   {
    "kind": "text",
    "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
-   "tr": "每周一封邮件，只在有新发布的那一周发送，另附任何更正的通知。没有广告，一键退订。我们从不出售邮箱地址。Buttondown 仅代表我们处理这些地址，用于发送更新。"
+   "tr": "每周一封邮件，只在有新发布的那一周发送；如有任何更正，还会另行通知。没有广告，一键退订。我们从不出售邮箱地址。Buttondown 仅代表我们处理这些地址，用于发送更新。"
   },
   {
    "kind": "attr",
@@ -500,32 +500,32 @@
   {
    "kind": "text",
    "en": "Territory: Human economic behaviour · Every Bitcoin block from 0 to 979,414; outputs on days with a price, August 16, 2010 to December 9, 2026 · Outputs in simple transactions · Data from our own full node",
-   "tr": "领域：人类经济行为 · 比特币从 0 到 979,414 的每个区块；有价格日期的输出，2010年8月16日至2026年12月9日 · 简单交易中的输出 · 数据来自我们自己的全节点"
+   "tr": "领域：人类经济行为 · 比特币区块链上高度为 0 至 979,414 的所有区块；仅纳入有价格数据的日期内的输出，2010年8月16日至2026年12月9日 · 简单交易中的输出 · 数据来自我们自己的全节点"
   },
   {
    "kind": "text",
    "en": "<b>Outcome: confirmed, narrower.</b> We wrote our predictions down and timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once. The first scan's exploratory results were already known, and the protocol discloses them: the first scan suggested the predictions, the second tested them.",
-   "tr": "<b>结果：已确认，范围更窄。</b>我们在打开第二次扫描的结果之前写下预测，并在比特币上加盖时间戳，随后只运行了一次检验。第一次扫描的探索性结果当时已经知道，方案中对此作了披露：第一次扫描提出了预测，第二次扫描对其进行了检验。"
+   "tr": "<b>结果：已确认，范围更窄。</b>我们在打开第二次扫描生成的输出之前写下预测，并在比特币上加盖时间戳，随后只运行了一次检验。第一次扫描的探索性结果当时已经知晓，方案也披露了这一点：第一次扫描为形成预测提供了线索，第二次扫描检验了这些预测。"
   },
   {
    "kind": "text",
    "en": "<b>Confirmed:</b> among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026. The 1,000-sat share fell from 2015–19 to 2022–26, also without the 2015 spam months and when the comparison starts in 2016. The 10,000-sat share fell too (descriptive, not a test). Large outputs are round in bitcoin far more often than in dollars.",
-   "tr": "<b>已确认：</b>在简单交易的小额输出中，美元取整的净占比在 2025 年和 2026 年高于 10,000 sats 的占比。1,000 sats 的占比从 2015–19 年到 2022–26 年下降，去掉 2015 年的垃圾交易月份或从 2016 年开始比较时也是如此。10,000 sats 的占比也下降了（描述性，不是检验）。大额输出以比特币取整的情况远多于以美元取整。"
+   "tr": "<b>已确认：</b>在简单交易的小额输出中，美元整额的净占比在 2025 年和 2026 年均高于恰为 10,000 sats 整数倍的占比。恰为 1,000 sats 整数倍的占比从 2015–19 年到 2022–26 年下降；去掉 2015 年的垃圾交易月份或从 2016 年开始比较时，下降仍然成立。恰为 10,000 sats 整数倍的占比也下降了（仅作描述，未进行检验）。大额输出按比特币计为整额的情况远多于按美元计为整额的情况。"
   },
   {
    "kind": "text",
    "en": "<b>Not confirmed:</b> the dollar lead at the 1,000-sat level. Bitcoin rounding still leads there.",
-   "tr": "<b>未确认：</b>美元在 1,000 sats 水平上的领先。在这一水平上，比特币取整仍然领先。"
+   "tr": "<b>未确认：</b>按 1,000 sats 判据，美元整额占比的领先未得到确认。按这一判据，比特币整额占比仍然较高。"
   },
   {
    "kind": "text",
    "en": "<b>Why \"narrower\":</b> the protocol's outcome table gives that label when the main crossover and the decline hold but the finer bitcoin test does not. The claim is limited to the 10,000-sat comparison, and the 1,000-sat result is stated beside it everywhere.",
-   "tr": "<b>为什么是“范围更窄”：</b>当主要交叉和下降成立、但更精细的比特币检验不成立时，方案的结果表给出这一标签。结论仅限于与 10,000 sats 的比较，而且 1,000 sats 的结果在每处都并列说明。"
+   "tr": "<b>为什么是“范围更窄”：</b>当主要比较中的交叉和占比下降均成立，但采用更精细的比特币判据时美元领先的预测未通过检验，方案的结果表给出这一标签。结论仅限于与 10,000 sats 的比较，而且 1,000 sats 的结果在每处都并列说明。"
   },
   {
    "kind": "text",
    "en": "<b>Implementation details that affect interpretation:</b> the calm-day check used the population and dating rule set in our code before the run (disclosed below). It gave the same crossover year, 2025, for both the amendment's population and our primary group. On calm days dollars were also ahead in 2020–22 among simple transactions, and 2023–24 were tied.",
-   "tr": "<b>影响解读的实现细节：</b>平静日检验使用了运行前写入我们代码的总体和定年规则（见下文披露）。它对修订规定的总体和我们的主要组别给出了相同的交叉年份：2025 年。在平静日，简单交易中美元在 2020–22 年也领先，2023–24 年则持平。"
+   "tr": "<b>影响解读的实现细节：</b>平静日检验使用了运行前写入我们代码的总体和定年规则（见下文披露）。它对修订规定的总体和我们的主要组别给出了相同的交叉年份：2025 年。在平静日，简单交易中美元在 2020–22 年也领先，而 2023–24 年无法判定哪一方领先。"
   },
   {
    "kind": "text",
@@ -535,52 +535,52 @@
   {
    "kind": "text",
    "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
-   "tr": "每项主要结论都有一个永久编号，便于引用和追踪。类型说明它属于哪种论断：观察统计链上显示的情况，分类按事先确定的规则对结果归类，推断借助统计检验超出所统计的数据，解读则说明这一模式意味着什么。只有当后来的证据重现、限定或反驳某项发现时，状态才会改变；本报告永不改写。"
+   "tr": "每项主要结论都有一个永久编号，便于引用和追踪。类型说明它属于哪种论断：观察统计链上显示的情况，分类按事先确定的规则对结果归类，推断借助统计检验得出超出直接计数所能说明范围的结论，解读则说明这一模式意味着什么。只有当后来的证据重现、限定或反驳某项发现时，状态才会改变；本报告永不改写。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observation · <b>Supported</b></span><br>Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · 观察 · <b>得到支持</b></span><br>2025 年简单交易中的小额输出（低于 100 美元）里，3.9% 以美元取整（扣除偶然因素后），2.0% 取整到 10,000 sats。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · 观察 · <b>得到支持</b></span><br>2025 年简单交易中的小额输出（低于 100 美元）里，按美元计为整额的净占比为 3.9%（已扣除偶然因素），金额恰为 10,000 sats 整数倍的占比为 2.0%。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Observation · <b>Supported</b></span><br>Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · 观察 · <b>得到支持</b></span><br>若计入 1,000 sats，同一批输出中有 5.6% 以比特币取整，因此在这一更精细的水平上比特币取整仍然领先。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · 观察 · <b>得到支持</b></span><br>若以 1,000 sats 的整数倍为判据，同一批输出中有 5.6% 按比特币计为整额，因此按这一更细的判据，比特币整额占比仍然领先。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Observation · <b>Supported</b></span><br>The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · 观察 · <b>得到支持</b></span><br>取整到 1,000 sats 的小额简单输出占比，2015–19 年平均为 21.5%，2022–26 年为 6.7%。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · 观察 · <b>得到支持</b></span><br>在简单交易的小额输出中，金额恰为 1,000 sats 整数倍的占比在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · Observation · <b>Supported</b></span><br>The decline holds without the July–September 2015 spam months and when the comparison starts in 2016.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · 观察 · <b>得到支持</b></span><br>去掉2015年七月至9月的垃圾交易月份，以及从 2016 年开始比较时，下降依然成立。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · 观察 · <b>得到支持</b></span><br>无论是去掉2015年七月至9月的垃圾交易月份，还是从 2016 年开始比较，下降都依然成立。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Observation · <b>Supported</b></span><br>Among large outputs (over $10,000) in simple transactions in 2025, 10.9% were round to 10,000 sats against 0.4% round in dollars.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · 观察 · <b>得到支持</b></span><br>2025 年简单交易中的大额输出（超过 10,000 美元）里，10.9% 取整到 10,000 sats，以美元取整的为 0.4%。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · 观察 · <b>得到支持</b></span><br>2025 年简单交易中的大额输出（超过 10,000 美元）里，10.9% 的金额恰为 10,000 sats 的整数倍，按美元计为整额的占比为 0.4%。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-I4\">I4</a> · Inference · <b>Supported</b></span><br>Dollars first lead in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-I4\">I4</a> · 推断 · <b>得到支持</b></span><br>无论按全部日期还是平静日，美元都在 2025 年首次领先；在平静日，美元在 2020–22 年也领先，2023–24 年持平。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I4\">I4</a> · 推断 · <b>得到支持</b></span><br>无论按全部日期还是平静日，美元的持续领先都始于 2025 年；在平静日，美元在 2020–22 年也领先，而 2023–24 年无法判定哪一方领先。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Classification · <b>Supported</b></span><br>Research outcome: confirmed, narrower. The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · 分类 · <b>得到支持</b></span><br>研究结果：已确认，范围更窄。美元领先相对于 10,000 sats 取整成立，相对于 1,000 sats 取整不成立。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · 分类 · <b>得到支持</b></span><br>研究结果：已确认，范围更窄。美元整额占比高于恰为 10,000 sats 整数倍的占比，但不高于恰为 1,000 sats 整数倍的占比。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretation · <b>Supported</b></span><br>Small on-chain outputs are round in dollars more often than in bitcoin, consistent with amounts chosen in dollars; this is not evidence of prices set in dollars.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · 解读 · <b>得到支持</b></span><br>链上小额输出以美元取整的情况多于以比特币取整，这与金额以美元选定的情况相符；但这不是以美元定价的证据。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · 解读 · <b>得到支持</b></span><br>链上小额输出按美元计为整额的情况比按比特币计为整额更常见；这与金额以美元选定的解释相符，但不是价格以美元设定的证据。"
   },
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-I3\">I3</a> · Interpretation · <b>Unresolved</b></span><br>The bitcoin rounding of large outputs is consistent with custody, exchange and treasury movements, not evidence of pricing; the data cannot tell these apart.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-I3\">I3</a> · 解读 · <b>尚无定论</b></span><br>大额输出的比特币取整与托管、交易所和资金库的资金转移相符，不是定价的证据；数据无法区分这些情况。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I3\">I3</a> · 解读 · <b>尚未解决</b></span><br>大额输出按比特币计为整额的现象，与托管、交易所及财资管理中的资金调拨相符，并不是定价的证据；数据无法区分这些情况。"
   },
   {
    "kind": "text",
@@ -635,7 +635,7 @@
   {
    "kind": "text",
    "en": "Within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars, from $0.50. The reported share is the near-band share minus half the share in the bands 3–5% away, which are about twice as wide. It is a net estimate, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator. Raw shares are in the table below",
-   "tr": "在（1、2、2.5 或 5）× 10ⁿ 美元的 ±1%（对数对称）以内，从 0.50 美元起。报告的占比是近区间占比减去偏离目标 3–5% 的偶然基线区间合计占比的一半，后者宽度约为前者的两倍。这是净估计，而不是已识别输出的计数。低于 0.50 美元的输出从不标记，但保留在分母中。原始占比见下表"
+   "tr": "在（1、2、2.5 或 5）× 10ⁿ 美元的 ±1%（对数对称）以内，从 0.50 美元起。报告的占比等于近整额区间内的占比，减去偏离整额目标 3–5% 的偶然基线区间合计占比的一半；基线区间的总宽度约为近整额区间的两倍。这是净估计值，不是逐个识别为美元整额的输出数量。低于 0.50 美元的输出从不标记，但保留在分母中。原始占比见下表"
   },
   {
    "kind": "text",
@@ -670,7 +670,7 @@
   {
    "kind": "text",
    "en": "<b>Relative against absolute.</b> The dollar test is relative: within 1% of a round figure, equally strict at any size. The bitcoin test is absolute: a multiple of 10,000 sats. Outputs below 10,000 sats (about $10 at a $100,000 price) can't pass it at all, and as the price rose, more small outputs fell below that grid. Above the grid, whether an amount is an exact multiple depends on how amounts are distributed, not on size alone. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats. Part of the size pattern and part of the decline can come from this rather than from behaviour. How much, this data can't say: the share of small outputs too small for the 10,000-sat grid isn't in the frozen tables. A test that scales with the amount, applied to both currencies, is planned for the next scan.",
-   "tr": "<b>相对与绝对。</b>美元检验是相对的：与某个美元整额相差不超过 1%，无论金额大小，判据同样严格。比特币检验是绝对的：10,000 sats 的整数倍。低于 10,000 sats 的输出（价格为 100,000 美元时约 10 美元）根本无法通过，而随着价格上涨，越来越多的小额输出落到这一网格之下。在网格之上，一个金额是否恰为整数倍取决于金额的分布，而不仅仅取决于规模。1,000 sats 指标没有这种排除，因为每个计入的输出至少为 1,000 sats。规模模式和下降的一部分可能来自这一点，而非行为。具体多少，这些数据无法说明：冻结的表格中没有小到无法进入 10,000 sats 网格的小额输出占比。计划在下一次扫描中对两种货币都采用一种按金额大小调整的检验。"
+   "tr": "<b>相对与绝对。</b>美元检验是相对的：与某个美元整额相差不超过 1%，无论金额大小，判据同样严格。比特币检验是绝对的：10,000 sats 的整数倍。低于 10,000 sats 的输出（价格为 100,000 美元时约 10 美元）根本无法通过，而随着价格上涨，越来越多的小额输出落到这一网格之下。在网格之上，一个金额是否恰为整数倍取决于金额的分布，而不仅仅取决于规模。1,000 sats 指标没有这种排除，因为每个计入的输出至少为 1,000 sats。不同金额档之间的差异有一部分可能源于这一点，而非行为变化；占比下降也有一部分可能出于同一原因。具体有多少，这些数据无法说明：冻结的表格未列出小额输出中低于 10,000 sats、因而不可能通过该项检验的占比。计划在下一次扫描中对两种货币都采用一种按金额大小调整的检验。"
   },
   {
    "kind": "text",
@@ -685,7 +685,7 @@
   {
    "kind": "text",
    "en": "<b>Either way:</b> an output can count in both units when the price sits near a round dollar level. And the dollar figure is net of a chance background while the bitcoin figure is raw. The protocol's uniform-chance adjustment for sats (subtract 0.01% at 10,000 sats, 0.1% at 1,000) doesn't reverse any result, but it narrows the 2026 lead of 1,000-sat amounts over dollars to 0.03 points.",
-   "tr": "<b>两侧都需考虑：</b>当价格接近某个美元整额水平时，同一个输出可能同时符合两项整额判据。而且美元数字是扣除偶然背景后的净值，而比特币数字是原始值。方案对 sats 的均匀偶然调整（按 10,000 sats 判据计算的占比减去 0.01 个百分点，按 1,000 sats 判据计算的占比减去 0.1 个百分点）没有逆转任何结果，但使 2026 年按 1,000 sats 判据计算的比特币整额占比相对美元整额占比的领先缩小到 0.03 个百分点。"
+   "tr": "<b>两侧都需考虑：</b>当价格接近某个美元整额水平时，同一个输出可能同时符合两项整额判据。而且美元数字是扣除偶然背景后的净值，而比特币数字是原始值。方案中基于均匀随机假设对 sats 整额占比所作的校正（按 10,000 sats 判据计算的占比减去 0.01 个百分点，按 1,000 sats 判据计算的占比减去 0.1 个百分点）没有逆转任何结果，但使 2026 年按 1,000 sats 判据计算的比特币整额占比相对美元整额占比的领先缩小到 0.03 个百分点。"
   },
   {
    "kind": "text",
@@ -700,7 +700,7 @@
   {
    "kind": "text",
    "en": "With millions of outputs a year, sampling error is negligible. The larger uncertainties are of three kinds. <b>Classification:</b> what an output represents (payment, change, purchase, self-transfer, token). <b>Measurement:</b> the price source and its timing, and the chance correction. <b>Specification:</b> which round figures and sat levels count. One example we can put a number on: in log terms the chance bands are 1.933 times as wide as the near band, not exactly 2. Using the exact ratio lowers each year's dollar share by about 0.1 points (2025: 3.94% to 3.82%) and changes no test or ordering.",
-   "tr": "每年有数百万个输出，抽样误差可以忽略。更大的不确定性有三类。<b>分类：</b>一个输出代表什么（支付、找零、购买、自我转账、代币）。<b>测量：</b>价格来源及其时点，以及偶然性校正。<b>设定：</b>哪些整额目标值和 sats 步长纳入统计。一个可以量化的例子：按对数计，偶然基线区间的宽度是近整额区间的 1.933 倍，而不是恰好 2 倍。使用精确比例会使每年的美元占比降低约 0.1 个百分点（2025 年：从 3.94% 降至 3.82%），不改变任何检验结果或排序。"
+   "tr": "每年有数百万个输出，抽样误差可以忽略。更大的不确定性有三类。<b>分类：</b>一个输出代表什么（支付、找零、购买、自我转账、代币）。<b>测量：</b>价格来源及其时点，以及偶然性校正。<b>设定：</b>哪些整额目标值和 sats 步长纳入统计。一个可以量化的例子：按对数计，偶然基线区间的宽度是近整额区间的 1.933 倍，而不是恰好 2 倍。使用精确比例会使每年的美元占比降低约 0.1 个百分点（2025 年：从 3.94% 降至 3.82%），不改变任何检验的判定或各项占比的排序。"
   },
   {
    "kind": "text",
@@ -710,7 +710,7 @@
   {
    "kind": "text",
    "en": "<b>Raw dollar shares.</b> Small outputs in simple transactions: share within ±1% of a round dollar figure, share in the 3–5% chance bands, and the net share used on this page (near minus half the background).",
-   "tr": "<b>美元原始占比。</b>简单交易中的小额输出：在美元整额 ±1% 以内的占比、在 3–5% 偶然区间内的占比，以及本页使用的净占比（近整额区间的占比减去偶然基线区间占比的一半）。"
+   "tr": "<b>美元原始占比。</b>简单交易中的小额输出：在美元整额 ±1% 以内的占比、落在偏离美元整额 3–5% 的偶然基线区间内的占比，以及本页使用的净占比（近整额区间的占比减去偶然基线区间占比的一半）。"
   },
   {
    "kind": "text",
@@ -1150,7 +1150,7 @@
   {
    "kind": "text",
    "en": "Each row compares the share of small outputs round to 1,000 sats in an early period with the same share in 2022–26. The first three rows were fixed before the data was opened. The last two are exploratory.",
-   "tr": "每一行比较早期时段恰为 1,000 sats 整数倍的小额输出占比与 2022–26 年的同一占比。前三行在打开数据前已确定。后两行为探索性分析。"
+   "tr": "每一行都比较两个时段中小额输出里恰为 1,000 sats 整数倍的占比：一个早期时段和 2022–26 年。前三行在打开数据前已确定。后两行为探索性分析。"
   },
   {
    "kind": "text",
@@ -1220,7 +1220,7 @@
   {
    "kind": "text",
    "en": "The token row assumes all growth in small outputs since 2022 carries no bitcoin rounding. It shows the result under that assumption; it isn't a bound on the real effect of token outputs. Pooling all shapes, dollars also lead at 10,000 sats in 2025 (3.66% against 2.34%) and 2026 (2.63% against 1.65%). None of these checks addresses the fixed sat step.",
-   "tr": "代币一行假设，2022 年以来新增的小额输出全部不符合比特币整额判据。它显示的是在该假设下的结果；并不是代币输出真实影响的界限。合并所有形态后，美元在 10,000 sats 水平上同样领先，2025 年（3.66% 对 2.34%）和 2026 年（2.63% 对 1.65%）都是如此。这些检验都没有考察固定 sats 步长的影响。"
+   "tr": "代币一行假设，小额输出数量超出 2022 年水平的那部分输出全部不符合比特币整额判据。它显示的是在该假设下的结果；并不是代币输出真实影响的界限。合并所有形态后，美元整额占比同样高于恰为 10,000 sats 整数倍的占比，2025 年（3.66% 对 2.34%）和 2026 年（2.63% 对 1.65%）都是如此。这些检验都没有考察固定 sats 步长的影响。"
   },
   {
    "kind": "text",
@@ -1230,7 +1230,7 @@
   {
    "kind": "text",
    "en": "A technical-artefact review went through the outputs line by line, and a separate AI red team then reviewed the draft page against the protocol, the code and the outputs. Neither changed a test result. Both added limitations to this page: inscriptions in 2023, the token sensitivity, the fixed sat step, double counting near round dollar prices, and the both-directions list of biases. The 2024 dollar share (1.7%) is the lowest of recent years. On calm days it is 2.2%, still low, so volatility explains at most part of it. Possible causes, none testable in this data: the token-output wave, fee spikes after the April 2024 halving, and wallets that deduct fees from the amount sent. Fixed-denomination CoinJoin outputs probably sit mostly in batch and other shapes, though some could fall in simple transactions.",
-   "tr": "一次技术材料审查逐行检查了输出，随后一个与之分开的 AI 红队对照方案、代码和输出审查了页面草稿。两者都没有改变任何检验结果。两者都为本页增加了局限：2023 年的铭文、针对代币输出的敏感性分析、固定的 sats 步长、价格接近美元整额时的重复计数，以及双向偏差清单。2024 年的美元占比（1.7%）是近年来最低的。在平静日为 2.2%，仍然偏低，因此波动最多只能解释其中一部分。可能的原因（均无法用这些数据检验）：代币输出浪潮、2024年4月减半后的手续费飙升，以及从发送金额中扣除手续费的钱包。固定面额的 CoinJoin 输出很可能主要出现在批量形态和其他形态的交易中，不过也可能有一部分出现在简单交易中。"
+   "tr": "一次技术材料审查逐行检查了输出，随后一个与之分开的 AI 红队对照方案、代码和输出审查了页面草稿。两者都没有改变任何检验结果。两者都促使我们在本页补充局限说明：2023 年的铭文、针对代币输出的敏感性分析、固定的 sats 步长、价格接近美元整额时同一输出可能同时计入两项指标，以及分别有利于两侧指标的偏差。2024 年的美元占比（1.7%）是近年来最低的。在平静日为 2.2%，仍然偏低，因此波动最多只能解释其中一部分。可能的原因（均无法用这些数据检验）：代币输出浪潮、2024年4月减半后的手续费飙升，以及从发送金额中扣除手续费的钱包。固定面额的 CoinJoin 输出很可能主要出现在批量形态和其他形态的交易中，不过也可能有一部分出现在简单交易中。"
   },
   {
    "kind": "text",
@@ -1240,17 +1240,17 @@
   {
    "kind": "text",
    "en": "<b>Closest prior work.</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>, \"Growth in the level of precision of Bitcoin spending\" (January 27, 2020). It counted the decimal precision of about 1.28 billion non-zero outputs up to block 613,999. The share written to the full satoshi rose from about 40% in 2012 to over 70% in recent years (60.1% across all years), and whole-bitcoin amounts fell from about 10% of outputs in 2012 to about 0.6% from 2019. It traced early anomalies to coinbase rewards, dice gambling and the July 2015 flood attack, and concluded that unit-of-account status was \"still somewhat of a fantasy\". It suggested that payments set in fiat currency drove the extra precision, but it did not measure fiat rounding. Our fall in round-bitcoin amounts agrees with it.",
-   "tr": "<b>最接近的已有研究。</b><a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>，“Growth in the level of precision of Bitcoin spending”（2020年1月27日）。它统计了截至区块 613,999 约 1.28 十亿个非零输出的小数精度。金额写到 satoshi 这一精度的占比从 2012 年的约 40% 升至近年的 70% 以上（所有年份合计为 60.1%），整枚比特币金额从 2012 年约占输出的 10% 降至 2019 年以来的约 0.6%。它将早期异常归因于 coinbase 奖励、骰子赌博和2015年7月的洪泛攻击，并得出结论：记账单位地位“still somewhat of a fantasy”（“在某种程度上仍是幻想”）。它提出，以法币确定金额的支付可能推动了额外的精度，但没有测量按法币计为整额的情况。我们观察到按比特币计为整额的金额变少，与该研究一致。"
+   "tr": "<b>最接近的已有研究。</b><a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>，“Growth in the level of precision of Bitcoin spending”（2020年1月27日）。它统计了截至区块 613,999 约 1.28 十亿个非零输出的小数精度。金额写到 satoshi 这一精度的占比从 2012 年的约 40% 升至近年的 70% 以上（所有年份合计为 60.1%），金额为整数个 BTC 的输出占比从 2012 年的约 10% 降至 2019 年以来的约 0.6%。它将早期异常归因于 coinbase 奖励、骰子赌博和2015年7月的洪泛攻击，并得出结论：记账单位地位“still somewhat of a fantasy”（“在某种程度上仍是幻想”）。它提出，以法币确定金额的支付可能推动了额外的精度，但没有测量按法币计为整额的情况。我们观察到按比特币计为整额的金额变少，与该研究一致。"
   },
   {
    "kind": "text",
    "en": "<b>Other work we compared.</b> <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> (2024, arXiv 2403.00523), a study of address-clustering methods, start from the assumption that \"users frequently think in terms of dollars\": one of their rules picks out the payment in a transaction as the output that is round on a satoshi grid scaled to about $1 at that day's price. They use the idea as a tool and do not measure how often amounts are round in dollars. \"<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts\" (<i>Applied Economics Letters</i>, 2026) measures whole-dollar amounts in dollar stablecoin transfers on Ethereum in 2025: about 187 million transfers, 23.7% of them whole dollars on average, with single transfers far more often whole than transfers inside multi-transfer transactions. Our split of simple from batch transactions makes the same kind of contrast. That paper does not study bitcoin, and its amounts are already in dollars, so no exchange rate is involved; its measure (exact whole dollars) also differs from ours, so its levels can't be set against our shares. We worked from its abstract and its full public replication package (code, data outputs and revision results), since the article text is behind a paywall.",
-   "tr": "<b>我们比较的其他研究。</b><a href=\"https://arxiv.org/abs/2403.00523\">Kappos 及合著者</a>（2024，arXiv 2403.00523）在一项关于地址聚类方法的研究中，以“users frequently think in terms of dollars”（“用户常常以美元为单位考虑金额”）为出发假设：他们的一条规则把金额恰好落在 satoshi 网格上的输出识别为交易中的支付；该网格的步长按当天价格折算约为 1 美元。他们把这一想法当作工具使用，并没有测量金额按美元计为整额的频率。“<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts”（<i>Applied Economics Letters</i>，2026）测量了 2025 年以太坊上美元稳定币转账中的整美元金额：约 187 百万笔转账，平均 23.7% 为整美元，单笔转账金额为整美元的比例远高于多笔转账交易中的转账。我们将简单交易与批量交易分开，也是同一类对比。该论文没有研究比特币，其金额本身就以美元计，因此不涉及汇率；它的指标（恰好的整美元）也与我们的不同，因此其水平无法与我们的占比直接对比。由于论文正文需要付费，我们依据的是其摘要和完整的公开复现包（代码、数据输出和修订结果）。"
+   "tr": "<b>我们比较的其他研究。</b><a href=\"https://arxiv.org/abs/2403.00523\">Kappos 及合著者</a>（2024，arXiv 2403.00523）在一项关于地址聚类方法的研究中，以“users frequently think in terms of dollars”（“用户常常以美元为单位考虑金额”）为出发假设：他们的一条规则把金额恰好落在 satoshi 网格上的输出识别为交易中的支付；该网格的步长按当天价格折算约为 1 美元。他们把这一想法当作工具使用，并没有测量金额按美元计为整额的频率。“<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts”（<i>Applied Economics Letters</i>，2026）测量了 2025 年以太坊上美元稳定币转账中的整美元金额：约 187 百万笔转账，平均 23.7% 为整美元，只含一笔转账的交易中，转账金额为整美元的比例远高于含多笔转账的交易中的相应比例。我们将简单交易与批量交易分开，也是同一类对比。该论文没有研究比特币，其金额本身就以美元计，因此不涉及汇率；它的指标（恰好的整美元）也与我们的不同，因此其水平无法与我们的占比直接对比。由于论文正文需要付费，我们依据的是其摘要和完整的公开复现包（代码、数据输出和修订结果）。"
   },
   {
    "kind": "text",
    "en": "<b>What this study adds.</b> Among the work we found, none measures rounding in dollars and in bitcoin on the same Bitcoin outputs. We do that: net of chance on the dollar side, split by transaction shape and size, across every block since 2010, with predictions fixed and timestamped before the confirmatory run, and with a calm-day check against price swings. The new result is narrow. Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026 so far, on all days and on calm days, but not above the 1,000-sat share. Most of the long-run change comes from round-bitcoin amounts fading, which <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> had already seen from the bitcoin side. The contrast by size, with large outputs far more often round in bitcoin, is also a new measurement, though part of it may come from the fixed sat step.",
-   "tr": "<b>本研究的贡献。</b>在我们找到的研究中，没有一项在同一批比特币输出上同时测量美元整额和比特币整额。本研究在同一批输出上测量了这两项指标：美元一侧扣除偶然因素，按交易形态和规模划分，覆盖 2010 年以来的每个区块，预测在确认性运行之前已确定并加盖时间戳，并通过平静日检验核查价格波动的影响。新的结果范围很窄。在简单交易的小额输出中，2025 年和 2026 年迄今，无论按全部日期还是只按平静日计算，美元整额的净占比都高于 10,000 sats 整数倍的占比，但不高于 1,000 sats 整数倍的占比。长期变化主要是因为按比特币计为整额的金额变少了，<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> 已从比特币一侧看到了这一点。按规模的对比（大额输出按比特币计为整额的情况多得多）也是一项新的测量，尽管其中一部分可能来自固定的 sats 步长。"
+   "tr": "<b>本研究的贡献。</b>在我们找到的研究中，没有一项在同一批比特币输出上同时测量美元整额和比特币整额。本研究在同一批输出上测量了这两项指标：美元一侧扣除偶然因素，按交易形态和输出金额档划分，覆盖 2010 年以来的每个区块，预测在确认性运行之前已确定并加盖时间戳，并通过平静日检验核查价格波动的影响。新的结果范围很窄。在简单交易的小额输出中，2025 年和 2026 年迄今，无论按全部日期还是只按平静日计算，美元整额的净占比都高于 10,000 sats 整数倍的占比，但不高于 1,000 sats 整数倍的占比。长期变化主要来自比特币整额占比的下降；<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> 此前在研究比特币金额时已观察到这一下降。按规模的对比（大额输出按比特币计为整额的情况多得多）也是一项新的测量，尽管其中一部分可能来自固定的 sats 步长。"
   },
   {
    "kind": "text",
@@ -1400,12 +1400,12 @@
   {
    "kind": "text",
    "en": "<b>Data (CC0):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">the daily aggregate table</a> the tests read (counts by day, transaction shape and size, 2010-08-16 to 2026-12-09) and the calm-day check's frozen output. The two price series are not ours to relicense: the daily USD close from <a href=\"https://bitview.space\">Bitview</a> and the daily high and low from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s public XBT/USD trade history. The data notes say how to rebuild them.",
-   "tr": "<b>数据（CC0）：</b>检验读取的<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">每日汇总表</a>（按日期、交易形态和规模的计数，2010年8月16日至2026年12月9日），以及平静日检验的冻结输出。我们无权为这两个价格序列重新授予许可：来自 <a href=\"https://bitview.space\">Bitview</a> 的每日美元收盘价，以及来自 <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> 公开 XBT/USD 成交历史的每日最高价和最低价。数据说明解释了如何重建它们。"
+   "tr": "<b>数据（CC0）：</b>检验读取的<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">每日汇总表</a>（按日期、交易形态和输出金额档汇总的计数，2010年8月16日至2026年12月9日），以及平静日检验的冻结输出。我们无权为这两个价格序列重新授予许可：来自 <a href=\"https://bitview.space\">Bitview</a> 的每日美元收盘价，以及来自 <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> 公开 XBT/USD 成交历史的每日最高价和最低价。数据说明解释了如何重建它们。"
   },
   {
    "kind": "text",
    "en": "<b>Code (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">both frozen test scripts</a> and the rebuild script, which reruns the frozen tests on the daily table and redraws every table and chart in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Our checks rerun it on every change and compare the result byte for byte. Every number on this page is tied to a frozen test, an amendment check or a labelled exploratory calculation.",
-   "tr": "<b>代码（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">两个冻结的检验脚本</a>和重建脚本；重建脚本在每日汇总表上重跑冻结检验，并重新生成 <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> 中的每张表格和图表。我们的检查在每次改动时重跑它，并逐字节比较结果。本页的每个数字都对应一项冻结检验、一项修订中规定的检验，或一项已标明为探索性的计算。"
+   "tr": "<b>代码（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">两个冻结的检验脚本</a>和重建脚本；重建脚本在每日汇总表上重跑冻结检验，并重新生成 <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> 中的每张表格和图表。我们的检查在每次改动时重跑它，并逐字节比较结果。本页的每个数字都对应一项冻结检验、一项与修订有关的检验，或一项已标明为探索性的计算。"
   },
   {
    "kind": "text",
@@ -1435,17 +1435,17 @@
   {
    "kind": "text",
    "en": "<a href=\"/methods/measures/#round-usd-net\">Round in dollars, net of chance</a> <span class=\"muted\">(version 1)</span>",
-   "tr": "<a href=\"/methods/measures/#round-usd-net\">以美元取整（扣除偶然因素）</a> <span class=\"muted\">(第 1 版)</span>"
+   "tr": "<a href=\"/methods/measures/#round-usd-net\">按美元计为整额（扣除偶然因素）</a> <span class=\"muted\">(第 1 版)</span>"
   },
   {
    "kind": "text",
    "en": "<a href=\"/methods/measures/#round-sats-10k\">Round in bitcoin (10,000 sats)</a> <span class=\"muted\">(version 1)</span>",
-   "tr": "<a href=\"/methods/measures/#round-sats-10k\">以比特币取整（10,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
+   "tr": "<a href=\"/methods/measures/#round-sats-10k\">按比特币计为整额（10,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
   },
   {
    "kind": "text",
    "en": "<a href=\"/methods/measures/#round-sats-1k\">Round in bitcoin (1,000 sats)</a> <span class=\"muted\">(version 1)</span>",
-   "tr": "<a href=\"/methods/measures/#round-sats-1k\">以比特币取整（1,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
+   "tr": "<a href=\"/methods/measures/#round-sats-1k\">按比特币计为整额（1,000 sats）</a> <span class=\"muted\">(第 1 版)</span>"
   },
   {
    "kind": "text",
@@ -1525,7 +1525,7 @@
   {
    "kind": "text",
    "en": "Page presentation changed on the day of publication: the finding now leads, process details moved to layers 2 and 3, every named source is linked, charts were redrawn for phones, research materials are hosted on this site, and related research, finding ids and this log were added. <span class=\"muted\">Why: Founder review of the published page for readability and open links.</span>",
-   "tr": "发布当天调整了页面呈现：发现现在放在最前面，过程细节移到第 2 层和第 3 层，每个提到的来源都加了链接，图表为手机重新绘制，研究材料改由本站托管，并增加了相关研究、发现编号和本记录。<span class=\"muted\">原因：创始人为提高可读性和开放链接而审阅了已发布的页面。</span>"
+   "tr": "发布当天调整了页面呈现：发现现在放在最前面，过程细节移到第 2 层和第 3 层，每个具名来源都加了链接，图表针对手机屏幕重新绘制，研究材料现由本站托管，并增加了相关研究、发现编号和本记录。<span class=\"muted\">原因：创始人审阅了已发布的页面，检查其可读性以及链接是否可访问。</span>"
   },
   {
    "kind": "text",
