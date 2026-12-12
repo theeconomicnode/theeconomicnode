@@ -12,11 +12,11 @@ On Bitcoin's own chain, small transactions gave up a far larger share of their r
 
 ## In plain language
 
-A Bitcoin fee works like postage priced by the envelope's size, not by what is inside. If a $20 transaction and a $20,000 one take the same room in a block and bid the same price for it, they pay the same fee. We measured what that means in practice, for every eligible transaction from 2012 to 2025, split into three sizes: under $100, $100 to under $10,000, and $10,000 or more. The smallest group always paid by far the most relative to what it moved. In high-fee years most small transactions paid at least 1% of their value, while large ones almost never did. One limit matters from the start: these are transactions grouped by their recorded value, including any change returned to the sender, not individual payments, and not a measure of what individual people pay. A $50 withdrawal from an exchange can sit inside one large bulk transaction, and the ledger doesn't show what the exchange charged its customer.
+A Bitcoin fee works like postage priced by the envelope's size, not by what is inside. If a $20 transaction and a $20,000 one take the same room in a block and bid the same price for it, they pay the same fee. We measured what that means in practice, for every eligible transaction from 2012 to 2025, split into three sizes: under $100, $100 to under $10,000, and $10,000 or more. The smallest group always paid by far the most relative to what it moved. In high-fee years most small transactions paid at least 1% of their value, while large ones almost never did. One limit matters from the start: these are transactions grouped by their recorded value, including any change returned to the sender (the leftover part of the coins spent, which a transaction pays back to its sender), not individual payments, and not a measure of what individual people pay. A $50 withdrawal from an exchange can sit inside one large bulk transaction, and the ledger doesn't show what the exchange charged its customer.
 
 ## In 30 seconds
 
-Regressive every year: in each of the 14 years from 2012 to 2025, transactions under $100 had the highest fee rate (total fees over total value) and transactions of $10,000 or more the lowest, by a factor of 454 to 8,259.
+Regressive every year (smaller transactions give up a larger share of their value): in each of the 14 years from 2012 to 2025, transactions under $100 had the highest fee rate (total fees over total value) and transactions of $10,000 or more the lowest, by a factor of 454 to 8,259.
 
 In 2021: 76% of transactions under $100 paid at least 1% of their value in fees, against 27% of mid-sized ones and 0.55% of those of $10,000 or more. Summed over all small transactions that year, fees came to 7.7% of their total value (a pooled figure, not the fee of a typical small transaction).
 
@@ -42,7 +42,7 @@ What it suggests: moving small amounts directly on Bitcoin's main chain is relat
 
 Charges that don't scale with the amount fall hardest on small amounts in any payment system. One familiar example: the US cap on the interchange fee that large banks may charge merchants on a debit card purchase is 21 cents plus 0.05% of the purchase, plus a one-cent fraud adjustment for banks that qualify (Federal Reserve, 2011). That part alone is about 2% of a $10 purchase and almost nothing on a $1,000 one. It is a charge on merchants, not a like-for-like comparison. What Bitcoin adds is visibility: every fee and every amount is public, so the fee paid relative to recorded value can be measured on every eligible on-chain transaction for 14 years rather than estimated from averages. And because Bitcoin's fee is set by bidding for scarce space, its level changes with demand.
 
-For Bitcoin itself, this puts numbers on a long-running argument: the main chain is a relatively costly place for small transactions. Batching and second layers are often presented as ways around that cost; this note doesn't measure what they cost or whether fees caused anyone to use them. Whether the pattern is a sensible design trade-off or a barrier depends on what you think the base layer is for, and the data can't settle that.
+For Bitcoin itself, this puts numbers on a long-running argument: the main chain is a relatively costly place for small transactions. Batching and second layers are often presented as ways around that cost; this note doesn't measure what they cost or whether fees caused anyone to use them. Because the ordering follows from pricing space rather than value, it should persist for as long as fees are set that way; what changes from year to year is its size, which rises and falls with demand for space. Whether the pattern is a sensible design trade-off or a barrier depends on what you think the base layer is for, and the data can't settle that.
 
 ## What we can't tell
 
@@ -51,8 +51,6 @@ The most important limit is the one above: these are transactions grouped by rec
 ## What changed in our understanding, and what comes next
 
 Before this note, "fees weigh on small transactions" was an argument. Now it has a size and a history: a burden that was there in every year, that was wider in each of the three costliest months than in the months before, and that falls by a factor of hundreds to thousands from small to large transactions.
-
-What this study adds: As far as we found, no earlier work tabulates the fee share of recorded value by transaction size for every year of Bitcoin's history, with the costliest fee months compared against the months before.
 
 Next questions (these feed our list of future studies):
 
@@ -88,4 +86,4 @@ No. The scan reads every transaction on our own node, but only daily totals by s
 
 No. The published numbers come from one run of code fixed in advance, with yearly results through 2025. Any revision would be published as a new, dated version, with this one kept.
 
-That was "Why Bitcoin fees are more on small transactions", a research note published by The Economic Node on December 11, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full research note, with its data and code, is at theeconomicnode.com. Research, not financial advice.
+That was "Why Bitcoin fees are more on small transactions", a research note published by The Economic Node on December 19, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full research note, with its data and code, is at theeconomicnode.com. Research, not financial advice.
