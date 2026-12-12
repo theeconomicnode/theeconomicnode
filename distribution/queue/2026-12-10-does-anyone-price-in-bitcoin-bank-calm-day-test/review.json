@@ -1,88 +1,83 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test",
- "post_sha256": "9c8249a4252e8ffae99fde9be59a42de0802a921326d9a25383354952bcee79b",
+ "post_sha256": "5f09cf7ce3f4a8934b23cce34637496db7b2b6161b4dc3b5eeadcc97d232f8e2",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
  "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.074,
+ "reviewed_with": 2,
+ "cost_usd": 0.0436,
  "usage": {
-  "prompt_tokens": 17622,
-  "completion_tokens": 3877,
-  "total_tokens": 21499,
+  "prompt_tokens": 18607,
+  "completion_tokens": 4995,
+  "total_tokens": 23602,
   "prompt_tokens_details": {
-   "cached_tokens": 1968,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 1968,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2883,
+   "reasoning_tokens": 3308,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker: the calm-day crossover and X’s 2025 figures are supported. Bound the crossover to the observed period, report the 1,000-sat result on X, and distinguish the volatility association from what the check can explain.",
+ "verdict": "Hold the Bluesky and Nostr versions until the 1,000-sat result is clearly identified as an all-days comparison. The 2025 bar values and the 10,000-sat calm-day finding match the study.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; claim table, first claim",
-   "problem": "“From 2025” gives the start of the lasting lead but leaves its endpoint unstated. The calm-day result covers 2025 and partial 2026, through December 8; it does not date the first time dollars ever led.",
-   "fix": "Replace “from 2025” with “in 2025 and 2026 (to Dec 8)”."
+   "where": "Bluesky and Nostr, part 1; first claim-table entry",
+   "problem": "Immediately after the calm-day finding, “At 1,000 sats, bitcoin leads” reads as a result for the same calm-day subset. The cited lede and the results table establish the strict 1,000-sat lead on all days; the published calm-day table compares dollars only with 10,000-sat rounding.",
+   "fix": "Use “On all days” before “At 1,000 sats bitcoin rounding still leads.” Make the same distinction in the claim table."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "X part 1, closing sentence",
-   "problem": "“Dollars lead 10,000-sat rounding” correctly names the comparator but omits the result at 1,000 sats. The study reports the finer comparison beside the headline because the ordering reverses.",
-   "fix": "Add “At 1,000 sats bitcoin rounding still leads.”"
+   "where": "X, part 1",
+   "problem": "“Dollars lead 10,000-sat rounding from 2025” names the right comparator, but leaves out the finer result the study reports alongside the headline. The comparison reverses at 1,000 sats on all days.",
+   "fix": "Add the all-days contrast: “It does not exceed the share that are multiples of 1,000 sats.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "X part 1, volatility figures and closing sentence",
-   "problem": "“The calmest days” used for the 5.5% figure are not the same group as “calm days” used for the crossover. The figures are correct, but the two cutoffs are left implicit.",
-   "fix": "Use “Price moved under 2% (calmest days)” and “Price moved over 8% (most volatile days)” for the figures, and “daily range within about 3%” for the calm-day crossover."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“From 2025” is the start of the lasting lead under the dating rule, not the first time dollars were ahead on calm days. It also leaves the end of the measured period implicit: the calm-day series ends on December 8, 2026.",
+   "fix": "Use “the rule we set in advance dates the lasting lead to 2025” and specify “2026 (to Dec 8).”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky and Nostr part 1, opening question",
-   "problem": "“Do price swings hide dollar-round amounts?” asks about detection, but the copy answers whether the crossover holds on calm days. That result does not separate missed dollar-round amounts from differences in the mix of activity.",
-   "fix": "Use the study’s question “Does volatility explain the crossover?” and retain its caveat: “it fits the detection effect, but it can't separate detection from changes in the mix of activity.”"
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Do price swings hide dollar-round amounts?” sets up a question about detection, but “dollars … still lead” answers whether the crossover holds, not how much volatility hides. The check cannot separate missed dollar rounding from differences in activity.",
+   "fix": "Add: “It fits the detection effect, but it can't separate detection from changes in the mix of activity.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky and Nostr part 1; claim table, first claim",
-   "problem": "“By the rule we set in advance” can be read as saying the frozen amendment named simple transactions as the primary population. The code choice was committed before the run, but the amendment named all shapes combined. Both give 2025, so this is a protocol wording issue for human review, not a different result.",
-   "fix": "Delete “by the rule we set in advance” from the posts and the corresponding clause from the claim table."
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The bar values, units and year match the approved alt text, but “5.5% round in dollars” does not identify the dollar series as net of chance in the chart description itself. The supplied chart text also omits the source and does not distinguish the under-2% bar from the calm-day test's roughly 3% cutoff.",
+   "fix": "Label the series “round in dollars (net of chance)” and retain “Source: The Economic Node, calm-day check of December 10, 2026. Daily high and low from Kraken XBTUSD.” In the post, define calm days as “daily range within about 3%.”"
   },
   {
    "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and Nostr part 1, finding",
-   "problem": "“Dollars (net of chance) still lead 10,000-sat rounding” gives the ordering and the threshold but no measured share. “10,000-sat rounding” also leaves the exact-multiple test implicit.",
-   "fix": "Give the published 2025 calm-day shares: “Round in dollars” 4.965% and “Round to 10,000 sats” 1.955%. Use “exact multiples of 10,000 sats” to describe the bitcoin measure."
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 1, sentence order",
-   "problem": "“Those days differ in activity, not only detection” puts the caveat before the closing crossover observation.",
-   "fix": "Move “Those days differ in activity, not only detection” after the crossover comparison."
+   "where": "X, part 1 image alt",
+   "problem": "The supplied “Bar chart for 2025” alt text indicates a possible image attachment for a text-only X version.",
+   "fix": "Keep the 5.5% and 1.2% figures in the text; omit the chart and alt text on X."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the 1,000-sat share strictly exceeds the net round-dollar share on calm days in both 2025 and partial 2026; the supplied calm-day tables do not report that comparison.",
+  "Whether the rendered chart carries the source, series labels and caption; only the alt text was supplied."
+ ],
  "responses": {}
 }
