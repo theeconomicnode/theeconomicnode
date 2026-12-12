@@ -1,0 +1,64 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-bank-best-and-worst",
+ "post_sha256": "c17c3b250d902caf41cdcbdf0d22b72b3bf2f60016c9d03fcd04b96ef96a4564",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0219,
+ "usage": {
+  "prompt_tokens": 28306,
+  "completion_tokens": 9636,
+  "total_tokens": 37942,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4660,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The miss factors are supported, but Bluesky and Nostr must identify the 2025 result as covering only the 11 scorable forecasts. X already retains that limit.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“In 2025, 2.38 against 1.42” presents the result like a full-year cohort alongside 2023 and 2024. Only 11 of the 12 monthly one-year forecasts made in 2025 could be scored by the cut-off.",
+   "fix": "Use “The 11 scorable forecasts made during 2025 missed by 2.38, against 1.42 for ‘no change’.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“Best and worst” and “best stretch and its worst” leave the comparison set implicit. These are rankings of typical misses across the scored annual groups of one-year forecasts, not across all horizons or the formula’s entire history.",
+   "fix": "Tie the opening to “12-month forecasts by the year they were made” and to the scored years, 2020 to 2025."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1 figures",
+   "problem": "“Forecasts … missed by 1.27 and 1.22 times” and “missed by a factor of only 1.27 and 1.22” do not identify these as typical misses for the year groups. The figures are averages on a multiplicative scale, not the misses of individual forecasts.",
+   "fix": "Label the figures “typical miss” and use “missed by a factor of” rather than “missed by … times.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“No change” is not glossed, and X’s “only 1.27 and 1.22” adds emphasis the comparison already supplies.",
+   "fix": "Use “the price stays where it is” on first mention and delete “only.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

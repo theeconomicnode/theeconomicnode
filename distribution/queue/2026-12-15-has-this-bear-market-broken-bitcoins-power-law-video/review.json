@@ -1,0 +1,100 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-video",
+ "post_sha256": "f5ac191a1df1c1733b31522e9d65a0db707130d79c460b52f8dd3bf025b4dd03",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0219,
+ "usage": {
+  "prompt_tokens": 28306,
+  "completion_tokens": 9636,
+  "total_tokens": 37942,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4660,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise the standalone descriptions to put the late run below the band alongside the whole-window “consistent” label, and correct the date in the video alt text. Bluesky also needs the study link.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube, part 1",
+   "problem": "“Classed ‘consistent’ … 92.3% of days in its band” reproduces the short-answer field but omits the late run that the full results explicitly say must accompany the class. The whole-window label does not capture that 40 of the last 41 days were below the band. Saying a break cannot be decided does not convey that observed departure.",
+   "fix": "Add “40 of the last 41 days were below the band” alongside the whole-window class, and retain “a break cannot be decided.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube, part 1",
+   "problem": "“Lowest 12- and 24-month errors” leaves the averaging and comparison set implicit, and “its band” could be mistaken for the model’s original corridor. The study compares mean errors against specified simple rules and uses its own pre-2020 band.",
+   "fix": "Use “lowest mean error at 12 and 24 months” against “simple rules” and “92.3% of scored days were inside the pre-2020 5th–95th percentile band.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Video alt, first chart",
+   "problem": "“The last point is 0.24 times the line on December 9, 2026” repeats conflicting study.json alt text. The page’s chart explanation, table and methods all put that point on December 8, the last scored day and not a month-end.",
+   "fix": "Keep “0.24 times the line” and use “The last point is December 8, 2026, the last day scored, not a month-end.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, chart descriptions",
+   "problem": "“3 charts from the study” identifies their general origin but not the published source credits. The horizon chart lists bare miss values, unlike the bar chart’s explicit factors. The alt says the published captions are shown, so their omission from the video is not established.",
+   "fix": "Identify the horizon misses as factors and retain the source credits: “The Economic Node,” “main run of December 10, 2026,” and “horizon follow-up of December 12, 2026,” as applicable. Retain the Burger and Bitview credit on the price chart."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky, part 1",
+   "problem": "The description ends at “a break cannot be decided” without linking to the source study.",
+   "fix": "Add https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky and X, part 1 opening",
+   "problem": "“Unresolved. The 2019 formula’s 2020–26 record” does not name Bitcoin or the power law in the copy. Without the video title a reader has to infer what is unresolved.",
+   "fix": "Use the study’s title, “Has this bear market broken Bitcoin’s power law?”, before the answer, or identify “the 2019 power-law formula” in the finding."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube, part 1 sign-off",
+   "problem": "“CC BY 4.0.” reads as a licence for the video. The study identifies that licence for the Bitview daily price file, not for the video.",
+   "fix": "Remove “CC BY 4.0.” unless the video licence is confirmed for publication."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, part 1 sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin’s economy, one finding at a time” folds the promise line into the byline and changes its prescribed opening.",
+   "fix": "Use the promise line as written: “Understanding Bitcoin’s economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered video is silent and displays each of the three charts with its published caption, units, date range and source credit.",
+  "Whether the video itself is licensed CC BY 4.0.",
+  "Whether the study link will be live at the scheduled posting time on December 16: the page says it was published December 15, but the study.json changelog says “First published” on December 17."
+ ],
+ "responses": {}
+}

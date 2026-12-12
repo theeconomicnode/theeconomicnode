@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-thread",
+ "post_sha256": "394bfb82097ecd770c5879f0de3ed733e3ae88597ef095b04e5ede6fefbb4179",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0219,
+ "usage": {
+  "prompt_tokens": 28306,
+  "completion_tokens": 9636,
+  "total_tokens": 37942,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4660,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Correct the chart endpoint on all platforms and limit the Bluesky and Nostr record-low claim to the study’s own record. The main forecast comparison and unresolved structural conclusion otherwise track the source.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1 chart alt",
+   "problem": "“The last point is 0.24 times the line on December 9, 2026” repeats conflicting study.json alt text. The page’s chart explanation, data table and methods agree that the 0.24× endpoint is December 8. The last point is also an exception to the month-end series.",
+   "fix": "Keep “0.24 times the line” and use “The last point is December 8, 2026, the last day scored, not a month-end.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 2",
+   "problem": "“The furthest below it since August 2010” drops the limit to the study’s daily-close record. The study does not establish a low across all price sources or intraday prices, and explicitly says another source could move the record low.",
+   "fix": "Use “the furthest below the line in our record since August 2010.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“We scored the 2019 formula, as published” correctly says what was fixed in 2019, but omits that the study team’s own rules were written after the scored prices were public. It was out of sample for the formula, not a prospective study.",
+   "fix": "Add “our rules were written in December 2026, after the prices we score were public, though before the scoring was run.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 2",
+   "problem": "“The record is too short to decide” keeps the unresolved result but leaves out persistence, which is why the years in the record provide so few independent observations.",
+   "fix": "Use “the price record is too short and too persistent to decide it.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 chart alt",
+   "problem": "“Line chart of bitcoin’s month-end price divided by the 2019 power-law line” describes the units and date range but does not identify the source or explain what the pre-2020 band held.",
+   "fix": "Retain “the band that held 90% of days before 2020” and the credit “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image",
+   "problem": "The attachment described as a “Line chart” does not fit the text-only X format.",
+   "fix": "Remove the attachment. Keep the dated observation in part 2: “the single day of December 5, 2026, at 0.22 times, is the furthest below the line in our record since August 2010.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered chart carries the published caption and source credit.",
+  "Whether the study link will be live at the scheduled posting time on December 15: the page says it was published December 15, but the study.json changelog says “First published” on December 17."
+ ],
+ "responses": {}
+}
