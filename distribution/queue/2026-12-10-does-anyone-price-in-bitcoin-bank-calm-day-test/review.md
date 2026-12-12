@@ -1,26 +1,22 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.08.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.03 (one call shared by 3 posts on the same source).
 
-No publication blocker: the crossover, the all-days 1,000-sat comparison and the chart figures are supported. Clarify what starts in 2025, distinguish the calm-day test from the chart’s calmest band, and keep the limits of the volatility check with the finding.
+No publication blocker. The figures match the study, but the copy should distinguish the calm-day test from the chart’s volatility bands and make clear what the check does not establish.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1; first claim-table entry): “On calm days from 2025 too” and “On calm days too, dollars lead 10,000-sat rounding from 2025” leave the dating rule implicit. The rule dates the lasting lead, not the first lead: dollars were ahead on calm days in 2020–22. The wording also leaves the end of the measured period unstated, including for “Across all days, bitcoin still leads at 1,000 sats.”  
-  Fix: Use “the rule we set in advance dates the lasting lead to 2025” and specify “2026 figures are partial: to December 9 (to December 8 for calm days).”
-- **F2** (major, rule 2, Bluesky, Nostr and X part 1 and accompanying chart descriptions): “Calm days” in the crossover claim is not the same as “Under 2%” in the chart. The main calm-day test uses a daily range of about 3%; the 5.5% figure is for the narrower, calmest band. Both checks date the lasting lead to 2025.  
-  Fix: For the crossover, specify “calm days (daily range within about 3%)”; keep “Price moved under 2% (calmest days)” for the 5.5% figure.
-- **F3** (major, rule 3, Bluesky, Nostr and X part 1; second claim-table entry): Bluesky and Nostr report the calm-day result without saying what the check can distinguish. X’s “Those days differ in activity, not only detection” follows the article, but leaves out the methods qualification: the difference in the measured dollar share cannot isolate detection from the mix of activity.  
-  Fix: State that the association “fits the detection effect, but it can't separate detection from changes in the mix of activity.”
-- **F4** (major, rule 2, Bluesky, Nostr and X part 1): The claim that dollars “lead 10,000-sat rounding” on calm days does not say that this check leaves the fixed-step effect unresolved. Restricting the comparison to calm days does not test how much the 10,000-sat step itself affects the result.  
-  Fix: Add “The fixed-step effect remains untested.”
-- **F5** (major, rule 2, X part 1, closing sentence): “Dollars lead 10,000-sat rounding from 2025” correctly names the comparison, but X omits the companion result that the study reports beside it: at the finer 1,000-sat level, bitcoin rounding still leads.  
-  Fix: Add “At 1,000 sats, bitcoin rounding still leads” and identify that comparison as “on all days.”
-- **F6** (major, rule 5, Bluesky, Nostr and X part 1 image alt): “Bar chart for 2025” gives the year, population and percentage units, and the figures match the study. The supplied chart descriptions do not give the source, however, and “5.5% round in dollars” does not identify the dollar series as an estimate net of chance.  
-  Fix: Label the dollar series “round in dollars (net of chance)” and retain “Source: The Economic Node, calm-day check of December 10, 2026. Daily high and low from Kraken XBTUSD.”
-- **F7** (minor, rule 0, Bluesky, Nostr and X part 1): “Outputs,” “sats” and “dollars … lead 10,000-sat rounding” make a newcomer work out what was counted. The wording is about rounding, but it does not carry the study’s plain-language distinction between rounding and pricing.  
-  Fix: Use “share that are round in dollars (net of chance)” and “share that are exact multiples of 10,000 sats.” Keep “These numbers describe how amounts are written, not what anything is priced in.”
-- **F8** (minor, rule 8, Bluesky, Nostr and X part 1): “On calm days … too” assumes the reader already knows that dollars also lead the 10,000-sat comparison on all days. Bluesky and Nostr immediately switch to the 1,000-sat comparison, and X never states the all-days baseline.  
-  Fix: Make the comparison explicit with “on all days and on calm days.”
-- **F9** (minor, rule 0, X part 1 image alt): The supplied “Bar chart for 2025” alt text indicates a chart attachment for a text-only X version.  
-  Fix: Remove the chart attachment and its alt text from X; keep the published 5.5% and 1.2% figures in the post text.
+- **F1** (major, rule 2, Bluesky and Nostr part 1; claim table): “On calm days too” and “dates the lasting lead to 2025” give the right result, but leave the test window and the meaning of “calm” implicit. The formal check uses a daily range of about 3%, not the chart’s under-2% band, and the 2026 result is partial.  
+  Fix: Use “in 2025 and 2026 so far” and define calm days as those when “bitcoin’s daily high and low were within about 3% of each other”. If giving the cutoffs, use December 9 for all days and December 8 for calm days.
+- **F2** (major, rule 3, X part 1): “Those days carry different activity, not only different detection” reflects the page’s interpretation, but the text gives only the two dollar shares. The evidence for a different mix of activity is the rise in bitcoin rounding; the check does not tell how much of the dollar gap comes from either explanation.  
+  Fix: Add “The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%” and qualify the dollar comparison with “it fits the detection effect, but it can’t separate detection from changes in the mix of activity.”
+- **F3** (major, rule 2, Bluesky, Nostr and X part 1): The comparison of “dollar-round amounts” and “10,000-sat multiples”, or of the dollar shares across volatility bands, is a comparison of rounding measures. The copy does not say that checking calmer days leaves the fixed-step effect unresolved or that rounding does not identify prices.  
+  Fix: Add “The fixed-step effect remains untested” where the crossover is discussed, and use “These numbers describe how amounts are written, not what anything is priced in.”
+- **F4** (major, rule 10, Bluesky and Nostr part 1; claim table): “Our advance rule” is supported for the dating rule. Flag for human approval if the phrase is retained next to the simple-transaction result: it can sound as though the amendment named simple transactions as the primary population, when that choice was logged in code before the run but was not in the frozen text.  
+  Fix: Keep the result rather than the process: “Since 2025, dollars lead on all days and on calm days.” If discussing the two populations, state “Both give 2025 and class C1.”
+- **F5** (minor, rule 0, Bluesky, Nostr and X part 1): “At 1,000 sats, bitcoin leads on all days” compresses two different ideas: multiples of 1,000 sats, not outputs of exactly that size; and all days pooled, not a lead on every individual day.  
+  Fix: Refer to the “all-days share” and say “At multiples of 1,000 sats, bitcoin” rounding leads.
+- **F6** (minor, rule 0, Bluesky and Nostr part 1): “Outputs of 1,000+ sats under $100 in simple transactions” leads with unexplained terms, and the body gives the rule before showing any measured share. The chart carries the numerical evidence.  
+  Fix: Bring the finding into the text: “In 2025 it was 5.5% on the calmest days and 1.2% on the most volatile.” Where terms first appear, use “an output (a coin that a transaction creates)” and “one sat is a hundred-millionth of a bitcoin.”
+- **F7** (minor, rule 0, X part 1 image alt): The supplied “Bar chart for 2025” alt text indicates a chart for a version that should be text only.  
+  Fix: Keep the X version text only, with the relevant comparison in the body.

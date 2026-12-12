@@ -1,0 +1,91 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-video",
+ "post_sha256": "c9976edf9bb5e357d6caf3ce338054010081b8ffc404f4f0c46522fd8052df69",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0219,
+ "usage": {
+  "prompt_tokens": 23060,
+  "completion_tokens": 8525,
+  "total_tokens": 31585,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3859,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for the population correction. The title and comparisons match the study's video materials, but the standalone copy needs the eligibility floor and the Bluesky version needs the study link.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1; video alt and first slide caption; claim table, first two claims",
+   "problem": "“Among outputs worth under $100 in simple transactions” repeats the published short answer, but as standalone copy it leaves out which outputs were eligible. The video alt likewise presents the chart shares without the 1,000-sat minimum. That expands the stated denominator for both comparisons and the chart figures.",
+   "fix": "Specify eligible “outputs of 1,000 sats or more” in the short answer and chart population labels."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky part 1",
+   "problem": "The copy ends at “multiples of 1,000 sats” without a link to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "The text gives the measured comparison, but doesn't carry the answer to the price question posed by the video title. The study's second slide has the limitation; a reader of the description alone does not get it.",
+   "fix": "Add “These numbers describe how amounts are written, not what anything is priced in.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt and chart captions",
+   "problem": "The size chart is “for 2025,” while its supplied caption discusses “2025 and 2026 so far.” The line chart's “2014 to 2026” omits the partial-year cutoff. Neither chart description names the source, and the size-chart alt does not label all dollar percentages as net of chance.",
+   "fix": "Retain “Source: The Economic Node, main run. Calendar year 2025” on the size chart and “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9)” on the line chart. Label the dollar series “round in dollars (net of chance)” and distinguish the 2025 chart from the two-year statement."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“CC BY 4.0” is not documented for the video in the supplied source. The source identifies CC0 for the aggregate data and MIT for the code, and says the price series are not the project's to relicense.",
+   "fix": "Remove “CC BY 4.0” unless human approval verifies that it applies to the video."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video alt, size chart",
+   "problem": "“5.6% of 1,000 sats” is unclear about what the percentage measures.",
+   "fix": "Use “5.6% of the same outputs were round in bitcoin” at “multiples of 1,000 sats.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, study link and sign-off",
+   "problem": "“With its frozen protocol, data, code and reviews” foregrounds process in a finding description, and “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the standard promise into a different line.",
+   "fix": "Use “The full study” for the link and keep the promise as its own line: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the finished video is silent and whether both slides display the published captions, source credits, units and date labels.",
+  "Whether CC BY 4.0 applies to the finished video."
+ ],
+ "responses": {}
+}
