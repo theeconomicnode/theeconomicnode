@@ -1,60 +1,76 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-short-limits",
- "post_sha256": "c162b9f4f851d12b7049c8b62cf10341c642d344cb1220b873f5911ddfd053c5",
+ "post_sha256": "5c75466831f3cd3c35b3033ec2f0306153be4ec29fb4da5d23f289752e6ff977",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-12",
- "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.033,
+ "reviewed_with": 2,
+ "cost_usd": 0.04,
  "usage": {
-  "prompt_tokens": 19625,
-  "completion_tokens": 5968,
-  "total_tokens": 25593,
+  "prompt_tokens": 18965,
+  "completion_tokens": 4203,
+  "total_tokens": 23168,
   "prompt_tokens_details": {
-   "cached_tokens": 1968,
+   "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3108,
+   "reasoning_tokens": 2243,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The limitations are supported, and the Short does not claim that the study identifies prices or payments. A brief statement of the measured result would clarify which comparison the limitations apply to.",
+ "verdict": "No blocking issues: the stated limits are supported, but the Short does not tell a standalone viewer what result they qualify. Add the measured comparison and distinguish the headline 10,000-sat test from the finer 1,000-sat test.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, scope and rounding test",
-   "problem": "“The bitcoin test is a fixed step of 10,000 sats” and “These are small on-chain outputs only” lack their article context. As standalone copy, they leave unclear that 10,000 sats is the headline test, that a finer test is also reported, and that the headline comparison concerns outputs under $100 in simple transactions.",
-   "fix": "Supply the result before its limitations: “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.” Follow with “Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level.”"
+   "where": "YouTube part 1, fixed-step caveat",
+   "problem": "“The bitcoin test is a fixed step of 10,000 sats” followed by “The test grew mechanically stricter for small outputs” leaves it unclear that this exclusion applies to the headline measure, not to the finer measure reported alongside it.",
+   "fix": "Use “Round in bitcoin: Exact multiple of 10,000 sats (headline) or of 1,000 sats (reported beside it).” Add “The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1, fixed-step explanation",
-   "problem": "“The test grew mechanically stricter for small outputs” is accurate, but the sequence does not explain why or distinguish the known mechanical restriction from its untested contribution to the decline.",
-   "fix": "Add “As the price rose, that step became a bigger share of a small payment.” Then use “Part of the size pattern and part of the decline can come from this rather than from behaviour. How much, this data can't say”."
+   "severity": "minor",
+   "rule": 8,
+   "where": "YouTube part 1, opening and standalone context",
+   "problem": "“No result here shows that goods or services are priced in dollars, or in bitcoin” leads with a caveat without giving the result. “These are small on-chain outputs only” does not tell the viewer the dollar cutoff, transaction shape or year of the headline comparison.",
+   "fix": "Lead with “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.” Follow with “Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level.” Then keep the pricing caveat."
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, first use of sats and sign-off",
-   "problem": "“10,000 sats” uses a Bitcoin unit without explaining it. The promise line is folded into “The Economic Node: understanding Bitcoin's economy, one finding at a time.” rather than given as the standard sentence.",
-   "fix": "Use “one sat is a hundred-millionth of a bitcoin” and keep “Understanding Bitcoin's economy, one finding at a time.” as a standalone sentence."
+   "where": "YouTube part 1, output and change terminology",
+   "problem": "“We count coins created by transactions, and change outputs are included” can leave a newcomer unsure whether the study counts newly issued coins or payments.",
+   "fix": "Lead with the source’s distinction “Outputs, not payments.” Use “a coin that a transaction creates” to define an output and retain “change outputs are included”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, explanation of the fixed step",
+   "problem": "“The test grew mechanically stricter” and “The fixed-step effect remains untested” are accurate but leave unstated what became stricter and what is still unknown.",
+   "fix": "Add “As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can’t pass it at all.” Say what remains unresolved: “how much of the decline and the size pattern the fixed step explains”."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, study link and sign-off",
+   "problem": "“With its frozen protocol, data, code and reviews” adds process detail to the link, and “The Economic Node: understanding Bitcoin’s economy, one finding at a time” does not preserve the promise line as a standalone sentence.",
+   "fix": "Keep “The full study” and the existing study URL. Set the promise line apart as “Understanding Bitcoin’s economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "The Short's duration, whether the narration and subtitles match the published sentences, and whether the end card displays the study link.",
-  "Use of Kokoro, its open-source status, and human approval of the narration or edit. The page records approval to publish the study, not the Short.",
-  "The Short's CC BY 4.0 licence."
+  "Whether the rendered Short is 46 seconds and matches the supplied narration, subtitles and end card.",
+  "Whether Phonon was used, whether it is open source, and whether a human editor approved this Short. The source records approval of the study, not the video.",
+  "Whether CC BY 4.0 is the licence for this Short."
  ],
  "responses": {}
 }
