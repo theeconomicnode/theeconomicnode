@@ -275,7 +275,8 @@ class Relations(unittest.TestCase):
     REG = {'studies': [{'id': '1', 'slug': 'a'}, {'id': '8', 'slug': 'b'}]}
     TH = {'question': 'How Bitcoin functions as money', 'mechanism': ['unit of account'], 'measurement': ['round amounts']}
     BASE = {'measures': ['fee-burden'], 'open_questions': [{'id': 'next-one', 'text': 'A question?'}], 'what_it_adds': 'A first count.',
-            'findings': [{'id': 'F1', 'kind': 'observation', 'status': 'supported', 'text': 'Something counted.'}]}
+            'findings': [{'id': 'F1', 'kind': 'observation', 'status': 'supported', 'text': 'Something counted.',
+                          'basis': {'evidence': 'confirmatory', 'test': 'T1'}}]}
     def setUp(self):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import release_check
@@ -293,6 +294,11 @@ class Relations(unittest.TestCase):
     def test_findings_and_changelog(self):
         self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'findings': [{'id': 'f-1', 'kind': 'observation', 'status': 'supported', 'text': 'x'}]}))
         self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'findings': [{'id': 'F1', 'kind': 'guess', 'status': 'supported', 'text': 'x'}]}))
+        fb = lambda b: self.f({'id': '1', 'themes': self.TH, 'related': [], 'findings': [dict(self.BASE['findings'][0], basis=b)]})
+        self.assertTrue(fb({'evidence': 'confirmed'}))                              # not one of the three labels
+        self.assertTrue(fb({'evidence': 'confirmatory'}))                           # confirmatory must name its test
+        self.assertEqual(fb({'evidence': 'interpretive'}), [])
+        self.assertEqual([x[:4] for x in fb(None)], ['WARN'])                       # missing basis is a warning
         self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [], 'changelog': [{'date': '2026-12-10', 'type': 'correction', 'text': 'x'}]}))
         self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': 'b', 'relation': 'builds_on', 'note': 'Reuses the same size classes on fees.', 'findings': ['F1']}]}))
 
