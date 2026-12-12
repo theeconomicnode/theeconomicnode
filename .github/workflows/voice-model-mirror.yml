@@ -1,0 +1,73 @@
+name: Voice model mirror
+# Copies the narration model and narrator voice pinned in tools/media/tts.py (Phonon 31M English and its catalog voice,
+# Apache 2.0) from Hugging Face into one tarball on a GitHub release of this repository. tts.py falls back to it,
+# checked against the sha256 pinned there, wherever Hugging Face can't be reached (for example agents' sandboxes that
+# render Shorts). Run it again whenever tts.py's REVISION, VOICES_REVISION or VOICE changes, then pin the new sha256.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/voice-model-mirror.yml']
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the pinned model and voice, pack them
+        run: |
+          pip install --quiet huggingface_hub -r tools/media/requirements.txt
+          python3 - <<'EOF'
+          import json, os, shutil, sys, tarfile
+          sys.path.insert(0, 'tools/media')
+          import tts
+          from huggingface_hub import snapshot_download, hf_hub_download
+          name = f'phonon-{tts.REVISION[:12]}-{tts.VOICE.lower()}'
+          root = os.path.join('mirror', name); os.makedirs(root)
+          m = snapshot_download('gradium/phonon-31m-en', revision=tts.REVISION, ignore_patterns=['*.safetensors', '*.bin', '*.pt'])
+          shutil.copytree(m, os.path.join(root, 'model'), symlinks=False)
+          cat = hf_hub_download('gradium/phonon-voices', 'voices.jsonl', revision=tts.VOICES_REVISION)
+          rows = [json.loads(l) for l in open(cat) if l.strip()]
+          row = next(r for r in rows if r['name'].lower() == tts.VOICE.lower())
+          os.makedirs(os.path.join(root, 'voices'))
+          f = hf_hub_download('gradium/phonon-voices', row['filename'], revision=tts.VOICES_REVISION)
+          os.makedirs(os.path.dirname(os.path.join(root, 'voices', row['filename'])) or '.', exist_ok=True)
+          shutil.copy(f, os.path.join(root, 'voices', row['filename']))
+          with open(os.path.join(root, 'voices', 'voices.jsonl'), 'w') as o:
+              o.write(json.dumps(row) + '\n')
+          for lic in ('LICENSE', 'README.md'):
+              p = os.path.join(m, lic)
+              if os.path.isfile(p): shutil.copy(p, os.path.join(root, lic))
+          open(os.path.join(root, 'SOURCE.txt'), 'w').write(
+              f'Mirror of gradium/phonon-31m-en@{tts.REVISION} (files except safetensors) and voice {row["name"]} from '
+              f'gradium/phonon-voices@{tts.VOICES_REVISION}. Apache License 2.0, by Gradium. Unmodified.\n')
+          for dp, dn, fn in os.walk(root):
+              for x in fn: print(os.path.join(dp, x), os.path.getsize(os.path.join(dp, x)))
+          with tarfile.open(f'{name}.tar.gz', 'w:gz') as t:
+              t.add(root, arcname=name)
+          open('name.txt', 'w').write(name)
+          EOF
+          sha256sum "$(cat name.txt).tar.gz" | tee sha.txt
+          echo "sha256: $(cut -d' ' -f1 sha.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the mirror works offline
+        run: |
+          name=$(cat name.txt)
+          rm -rf ~/.cache/huggingface && mkdir -p /tmp/check && tar -xzf "$name.tar.gz" -C /tmp/check
+          HF_HUB_OFFLINE=1 python3 -c "
+          import ptts
+          t = ptts.TTS('/tmp/check/$name/model', lang='en', quant='q8', voice_catalog='/tmp/check/$name/voices/voices.jsonl')
+          a = t.synth('This is a test of the mirrored voice.', voice='$(python3 -c "import sys;sys.path.insert(0,'tools/media');import tts;print(tts.VOICE)")', seed=0)
+          print('ok', len(a))"
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(cat name.txt); tag="voice-model-$name"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --prerelease --title "Narration voice model mirror ($name)" \
+            --notes "Unmodified mirror of the narration model and voice pinned in tools/media/tts.py (Phonon 31M English by Gradium, Apache License 2.0). Used by the narration tools where Hugging Face can't be reached. sha256 $(cut -d' ' -f1 sha.txt)" --target "${{ github.sha }}"
+          gh release upload "$tag" "$name.tar.gz" --clobber
