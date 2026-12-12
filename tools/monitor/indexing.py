@@ -20,7 +20,7 @@ For each published study (studies.json) with its study.json:
                    grace period
   BASE             the DOI appears in a BASE search (BASE feeds many university library search systems). BASE has no
                    open API, so this reads its public search page; a miss is a note, never a problem
-  DOI present      a study or research note published more than DOI_GRACE_DAYS ago without a DOI is a problem: the
+  DOI present      a study published more than DOI_GRACE_DAYS ago without a DOI is a problem: the
                    Zenodo deposit (tools/distribute/zenodo_deposit.py) has not run or its write-back is not merged
 Things that can't be checked yet (no DOI) are notes, not problems. Problems fail the run, so GitHub emails the
 repository owner; the report is also kept at monitor/indexing/<date>.md on the distribution-log branch.
@@ -75,7 +75,7 @@ def check_study(s, today, get=fetch):
                 P.append(f'Google Scholar: {url} lacks <meta name="{t}">')
     age = (today - dt.date.fromisoformat(s['date'])).days if s.get('date') else 0
     if not doi:
-        if age > DOI_GRACE_DAYS and (s.get('kind') or 'study') in ('study', 'research-note'):
+        if age > DOI_GRACE_DAYS and (s.get('kind') or 'study') == 'study':
             P.append(f'{s["slug"]}: no DOI {age} days after publication (more than {DOI_GRACE_DAYS}); check the Zenodo '
                      'deposit workflow and merge its DOI pull request (RUNBOOK.md, "Publish a study", step 8)')
         else:

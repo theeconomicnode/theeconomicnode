@@ -5,7 +5,7 @@ research register (founder decision, December 10, 2026). Standard library only.
 
   python3 tools/most_read.py --out most-read.json      fetch counts and write the ranking (the deploy does this weekly)
 
-For every published study, research note and methods note it asks https://<code>.goatcounter.com/counter/<path>.json,
+For every published study and methods note it asks https://<code>.goatcounter.com/counter/<path>.json,
 GoatCounter's visitor counter (needs "Allow adding visitor counts on your website" ticked in GoatCounter's settings;
 SETUP.md section 7, step 4). A page the counter doesn't know (404) counts as no data. Never fails the build: if GoatCounter
 can't be reached, the file says so and the list stays hidden. build.py shows the list only with at least MIN_ITEMS

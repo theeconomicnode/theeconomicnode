@@ -29,7 +29,7 @@ def _sj(root, slug):
 
 
 def _kind(entry):
-    return 'Research note' if entry.get('kind') == 'research-note' else 'Study'
+    return 'Study'
 
 
 def _bib_escape(t):

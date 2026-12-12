@@ -5,7 +5,7 @@ narration.py: the one narration script behind every audio and video asset of a p
   python3 tools/media/narration.py list                     published sources and the state of their media
   python3 tools/media/narration.py script <source>          print the narration a source would get
 
-A source is a published page: a study or research note (/research/<slug>/, from studies/<slug>/index.html, listed as
+A source is a published page: a study (/research/<slug>/, from studies/<slug>/index.html, listed as
 published in studies.json) or a methods note (/methods/notes/<slug>/, from content/methods-notes/<slug>.html).
 <source> may be that path, the slug, or the folder or file.
 
@@ -29,10 +29,9 @@ S = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-KIND_LABEL = {'study': 'study', 'research-note': 'research note', 'methods-note': 'methods note'}
+KIND_LABEL = {'study': 'study', 'methods-note': 'methods note'}
 # What the closing line says the page offers, by publication type.
 KIND_OFFERS = {'study': 'with its frozen protocol, data, code and reviews',
-               'research-note': 'with its data and code',
                'methods-note': 'with its sources and links'}
 SKIP_TAGS = {'pre', 'table', 'figure', 'script', 'style', 'nav', 'header', 'footer', 'svg', 'details', 'form', 'button',
              'audio', 'video', 'noscript', 'math'}
@@ -165,7 +164,7 @@ def find(arg):
     for s in sources():
         if a in (s['id'], s['slug'], s['path'].rstrip('/'), s['file'], s.get('study_dir'), os.path.relpath(os.path.abspath(a), ROOT)):
             return s
-    sys.exit(f'{arg}: not a published study, research note or methods note')
+    sys.exit(f'{arg}: not a published study or methods note')
 
 
 def long_date(iso):

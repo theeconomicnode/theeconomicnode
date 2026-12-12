@@ -25,11 +25,10 @@ FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/metho
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
 FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wght-normal.woff2')
 
-# The three publication types. Every page, feed entry, card and post uses these names and badges, so a methods
-# explanation is never mistaken for an empirical finding. The research register lists all three.
+# The two publication types (research notes were merged into studies, founder decision December 12, 2026). Every page, feed entry, card and post uses these names and badges, so a methods
+# explanation is never mistaken for an empirical finding. The research register lists both.
 CATS = {
     'study': ('Study', 'Original empirical findings, tested against a frozen, timestamped protocol.'),
-    'research-note': ('Research note', 'Short empirical observations, narrower than a study, labelled as notes and reviewed before publication.'),
     'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. Not findings.'),
 }
 
@@ -454,7 +453,7 @@ def note_page(meta, body):
 # ---- podcast ------------------------------------------------------------------------------------------------------
 
 PODCAST_DESC = ((S['promise'] + ' ') if S.get('promise') else '') + ('Our published research on Bitcoin as an economic system, read aloud. Each episode is the full text of one '
-                'study, research note or methods note, narrated by an AI-generated voice (Phonon, an open-source '
+                'study or methods note, narrated by an AI-generated voice (Phonon, an open-source '
                 'text-to-speech model). Apart from a fixed opening and closing that say so, every word is the published '
                 'text, which a human editor approved. The page is the authoritative version; the audio adds nothing to it. '
                 'Research, not financial advice.')
@@ -500,7 +499,7 @@ def podcast_body():
                     f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
                     f'<small><a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="{e(url)}">MP3</a></small></li>')
     return ('<h1>Podcast</h1>\n<p class="lede">Our published research, read aloud. Each episode is the full text of one '
-            'study, research note or methods note.</p>\n'
+            'study or methods note.</p>\n'
             '<aside class="kind-note" aria-label="About the voice"><p><b>Read by an AI-generated voice.</b> The narrator is '
             '<a href="https://huggingface.co/gradium/phonon-31m-en">Phonon</a>, an open-source text-to-speech model, not a person. '
             'Apart from a fixed opening and closing that say so, every word is the published text, which a human editor approved; '
@@ -620,7 +619,7 @@ def analytics():
     return f'\n<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if gc else ''
 
 def feed():
-    """Atom feed of every published study, research note, methods note and correction: for feed readers, a newsletter service and aggregators."""
+    """Atom feed of every published study, methods note and correction: for feed readers, a newsletter service and aggregators."""
     e = html.escape
     items = [(s['date'], f'{S["base_url"]}/research/{s["slug"]}/', s['title'], s.get('summary') or '', kind_of(s))
              for s in REG['studies'] if s.get('published') and s.get('date')]
@@ -647,7 +646,7 @@ def study_json(slug):
     return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
 
 def latest_publication():
-    """Homepage card for the newest publication in the register (study, research note or methods note), from its
+    """Homepage card for the newest publication in the register (study or methods note), from its
     published fields only, so it changes with each new publication. Before anything is published: the status box."""
     e = html.escape
     items = [(s['date'], kind_of(s), f'/research/{s["slug"]}/', s['title'],
@@ -667,7 +666,7 @@ def latest_publication():
             f'<p><a href="{href}">{more}</a> · <a href="/research/">All publications in the register</a></p></aside>')
 
 def register_item(s):
-    """One published study or research note in the register: its key chart as a thumbnail (the frozen, published chart
+    """One published study in the register: its key chart as a thumbnail (the frozen, published chart
     that best communicates the actual conclusion, never a refreshed or exploratory one), the caption stating the
     principal finding, the title and a link. key_chart in study.json; tools/STUDY-PACKAGE.md."""
     e = html.escape; href = f'/research/{s["slug"]}/'
@@ -1263,7 +1262,7 @@ def register_body():
            '<p class="lede">The authoritative index of everything we publish, including null and narrower results, with each item\'s '
            'current version, corrections and any findings it replaced. Posts, videos and emails link back here or to the permanent page of a study.</p>',
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
-           '<h2 id="findings">Studies and research notes</h2>']
+           '<h2 id="findings">Studies</h2>']
     if pub:
         out.append('<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>')
         out.append(open_questions_register(pub))
@@ -1271,7 +1270,7 @@ def register_body():
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
-    out.append('<h2 id="standard">What each study and research note includes</h2><p>The standard every empirical publication, study or research note, must meet before it is listed here.</p><ul class="includes">'
+    out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type: confirmed, narrower, null or inconclusive.</li>'
                '<li><b>Version and permanent identifier.</b> Each version is dated and keeps its own address; earlier versions stay available.</li>'
                '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with a Bitcoin timestamp showing they were fixed before the confirming data was examined.</li>'
@@ -1516,7 +1515,7 @@ def build():
                    'path': '/research/', 'nav': 'research'}, register_body()))
     if EPISODES:
         pages.append(({'title': 'Podcast', 'seo_title': f'Bitcoin research podcast | {S["name"]}',
-                       'description': 'Listen to published Economic Node studies and research notes, read aloud from the original text with transcripts and a disclosed AI voice.',
+                       'description': 'Listen to published Economic Node studies, read aloud from the original text with transcripts and a disclosed AI voice.',
                        'path': '/podcast/'}, podcast_body()))
     for s in REG['studies']:
         if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
@@ -1622,21 +1621,21 @@ def build():
     pub = [s for s in REG['studies'] if s.get('published')]
     llms = [f'# {S["name"]}', '', f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
-            'Three publication types: studies (original empirical findings), research notes (short, narrower empirical observations) and methods notes (how the research is done; not findings).', '',
-            '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies, research notes and methods notes, with versions and corrections',
+            'Two publication types: studies (original empirical findings) and methods notes (how the research is done; not findings).', '',
+            '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
             f'- [How our methods work]({S["base_url"]}/methods/): pre-registered, timestamped protocols; reproducibility; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
-            f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, research note, methods note and correction',
+            f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
             f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
             f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file',
             f'- [Research catalogue]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
-            f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies and research notes']
+            f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
              f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
@@ -1760,7 +1759,7 @@ def dataset_check():
 
 def conversion_check():
     """Conversion path (founder decision, December 10, 2026: finding -> study -> related research -> subscribe): every
-    published study or research note page links to the research register after its article and ends that layer with
+    published study page links to the research register after its article and ends that layer with
     the "Get the next finding" box (when the newsletter is set up), with Related research shown whenever the study
     declares relations."""
     bad = []

@@ -10,12 +10,12 @@ Founder decision, December 11, 2026. The aim is clicks from the readers we want:
 
 ## Descriptions
 - About 70 to 160 characters. Say what the page gives the reader, not how it was made.
-- **Studies and research notes:** `study.json` `"search_description"` is required, and `tools/release_check.py` check 22 fails without it. Write it as **question or finding → key qualification → scope**. Never describe the method (no protocol, timestamps, pre-registration or "tested with"), never claim more than the evidence supports, and only state a period or data range that is true for that study. It replaces the page's description and its Open Graph and Twitter descriptions. Translations keep translating the page's own description.
+- **Studies:** `study.json` `"search_description"` is required, and `tools/release_check.py` check 22 fails without it. Write it as **question or finding → key qualification → scope**. Never describe the method (no protocol, timestamps, pre-registration or "tested with"), never claim more than the evidence supports, and only state a period or data range that is true for that study. It replaces the page's description and its Open Graph and Twitter descriptions. Translations keep translating the page's own description.
 
 ## Indexing (decided page type by page type)
 | Page type | Indexed |
 |---|---|
-| Studies, research notes, register, about, methods, methods notes, measures | Yes |
+| Studies, register, about, methods, methods notes, measures | Yes |
 | Research materials hub, pre-registered protocol, data guide, red-team review, our responses to reviews | Yes: a researcher could search for these |
 | Protocol amendments, raw test output, outside AI review rounds, artefact checks, a study's licence file (covered by /licence/) | No: supporting artefacts, still public and linked |
 | Thank-you, short links, 404 | No |

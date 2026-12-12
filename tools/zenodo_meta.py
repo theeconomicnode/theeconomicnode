@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-zenodo_meta.py: the one metadata standard for every Zenodo deposit of a study or research note (decision: trust
+zenodo_meta.py: the one metadata standard for every Zenodo deposit of a study (decision: trust
 step E). Generates, from the study's own study.json, so the deposit, the page and GitHub's citation box never
 disagree:
 
@@ -87,7 +87,7 @@ def zenodo(sj):
                       f'https://huggingface.co/datasets/theeconomicnode/{mirror}',
                       f'https://www.kaggle.com/datasets/theeconomicnode/{mirror}'):
             rel.append(_rid(ident, 'isSupplementedBy', 'dataset'))
-    kind = 'Research note' if sj.get('kind') == 'research-note' else 'Study'
+    kind = 'Study'
     desc = [f'<p><b>{kind} {sj["id"]}, version {sj["version"]}.</b> {sj["question"]}</p>', f'<p>{sj["short_answer"]}</p>']
     if sj.get('limitations'):
         desc.append('<p>What this evidence cannot tell us:</p><ul>' + ''.join(f'<li>{l}</li>' for l in sj['limitations']) + '</ul>')

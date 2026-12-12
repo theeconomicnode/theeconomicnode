@@ -333,7 +333,7 @@ def moat(root, reg, R):
     L = G + loops(root, pub, sjs, R) + ['## Moat indicators', '',
          'Signs that the record compounds: preserved, verifiable and connected work. Indicators, not targets: nothing here '
          'sets a goal or changes what we research or conclude.', '',
-         f'- Published studies and research notes: {len(pub)}',
+         f'- Published studies: {len(pub)}',
          f'- With a timestamped protocol (OpenTimestamps proof): {protos} of {len(pub)}',
          f'- With versioned evidence (version plus data hash): {versioned} of {len(pub)}',
          f'- Longest consistent data series: ' + (f'{spans[0][0]} years ({spans[0][1]})' if spans else 'none yet'),

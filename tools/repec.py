@@ -6,8 +6,8 @@ RePEc is the index economists actually search (CHANNELS.md, row 3). It works by 
 from a folder on our own site, so nothing is uploaded anywhere and every new publication is indexed on its own:
 
   /RePEc/<code>/<code>arch.redif         the archive (who we are, who maintains it)
-  /RePEc/<code>/<code>seri.redif         one series: our studies and research notes
-  /RePEc/<code>/wpaper/<code>-<id>.redif one template per published study or research note (never methods notes,
+  /RePEc/<code>/<code>seri.redif         one series: our studies
+  /RePEc/<code>/wpaper/<code>-<id>.redif one template per published study (never methods notes,
                                          which are not findings)
   index.html in each folder              a plain file listing, because GitHub Pages has no directory browsing and
                                          RePEc's harvester needs one (ideas.repec.org/t/httpserver.html)
@@ -21,7 +21,7 @@ register fields (title, summary, date, version, DOI, keywords); the author is th
 import argparse, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KINDS = ('study', 'research-note')
+KINDS = ('study',)
 SERIES = 'wpaper'  # RePEc's conventional six-character name for a working paper series
 
 
@@ -32,7 +32,7 @@ def one_line(text):
 
 def paper(code, base, s, sj):
     num = str(s['id'])
-    kind = 'Research note' if s.get('kind') == 'research-note' else 'Study'
+    kind = 'Study'
     abstract = one_line(sj.get('short_answer') or s.get('summary'))
     if sj.get('does_not_show'):
         abstract += ' What this does not show: ' + one_line(sj['does_not_show'])
@@ -81,18 +81,18 @@ def build(out_root, S, REG, code=None, root=ROOT):
         f'Name: {S["name"]}',
         'Maintainer-Name: The Economic Node research team',
         f'Maintainer-Email: {email}',
-        f'Description: {one_line(S["tagline"]).rstrip(".")}. Studies and research notes tested against timestamped '
+        f'Description: {one_line(S["tagline"]).rstrip(".")}. Studies tested against timestamped '
         'protocols, published with open data and code.',
         f'URL: {base}/RePEc/{code}/',
         f'Homepage: {base}/']) + '\n')
     w(os.path.join(arch, f'{code}seri.redif'), '\n'.join([
         'Template-Type: ReDIF-Series 1.0',
-        f'Name: {S["name"]} Studies and Research Notes',
+        f'Name: {S["name"]} Studies',
         f'Provider-Name: {S["name"]}',
         f'Provider-Homepage: {base}/',
         'Maintainer-Name: The Economic Node research team',
         f'Maintainer-Email: {email}',
-        'Description: Empirical studies and research notes on Bitcoin as an economic system, each tested against a '
+        'Description: Empirical studies on Bitcoin as an economic system, each tested against a '
         f'frozen, timestamped protocol. Full register: {base}/research/',
         'Type: ReDIF-Paper',
         f'Handle: RePEc:{code}:{SERIES}']) + '\n')

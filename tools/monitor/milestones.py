@@ -8,35 +8,35 @@ When a milestone is reached it opens one GitHub issue on this repository, once (
 open or closed, means it was already raised). The issue is the task for the next agent; nothing is built here.
 
 Milestones:
-  reading-paths   8 published studies or research notes (the same gate as directory submissions, submit.py): build
+  reading-paths   8 published studies (the same gate as directory submissions, submit.py): build
                   reader "reading paths", an organisation of all published work by the reader's question, shown on study
                   pages and the research register (founder decision, December 10, 2026; never framed as "what we know").
                   The cross-linking rule (study.json related) is the groundwork.
-  podcast-outreach  8 published studies or research notes, then again every 182 days (founder decision, December 10,
+  podcast-outreach  8 published studies, then again every 182 days (founder decision, December 10,
                   2026): prepare one podcast outreach campaign (tools/outreach/podcasts.py, RUNBOOK.md "Podcast
                   outreach") for the founder to approve. A milestone with repeat_days opens a new issue once that many
                   days have passed since the last one was opened.
-  research-challenge 8 published studies or research notes (founder decision, December 10, 2026): publish one open
+  research-challenge 8 published studies (founder decision, December 10, 2026): publish one open
                   question on the challenge page for readers to investigate with our public data and code.
   annual-synthesis  from December 1, 2027, then yearly (founder decision, December 10, 2026; first one due January
                   2028): draft the annual synthesis of the year's published studies. A milestone with not_before waits
                   for that date as well as its count.
-  mcp-server        8 published studies or research notes (founder decision, December 10, 2026): a read-only MCP
+  mcp-server        8 published studies (founder decision, December 10, 2026): a read-only MCP
                   server over published studies, datasets and citations that always cites its sources.
-  timely-commentary 8 published studies or research notes (founder decision, December 10, 2026): switch on the weekly
+  timely-commentary 8 published studies (founder decision, December 10, 2026): switch on the weekly
                   watch that drafts short research commentaries when an event or claim makes published findings
                   relevant, plus a calendar of predictable moments (halvings, upgrades, annual reviews) (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
-  list-submissions  8 published studies or research notes (founder decisions, December 9, 2026; the gate submit.py
+  list-submissions  8 published studies (founder decisions, December 9, 2026; the gate submit.py
                   enforces): get resource-list submissions and attribution requests switched on. The founder records the
                   standing decision drafted in CHANNELS.md, creates the bot account (SETUP.md section 10) and sets the switches.
-  glossary        8 published studies or research notes (founder decision, December 9, 2026, "evergreen glossary and
+  glossary        8 published studies (founder decision, December 9, 2026, "evergreen glossary and
                   territory pages, deferred until there is enough published research"): build the glossary of terms by their
                   economic meaning, from published definitions only.
-  measures-glossary 8 published studies or research notes (founder decision, December 12, 2026): publish a citable,
+  measures-glossary 8 published studies (founder decision, December 12, 2026): publish a citable,
                   versioned glossary of TEN operational definitions from measures.json, only if enough mature measures exist.
-  footprint-report 8 published studies or research notes (founder decision, December 10, 2026): report the footprint
+  footprint-report 8 published studies (founder decision, December 10, 2026): report the footprint
                   metrics (readers.py FOOTPRINT) against their history, and recommend which channels to keep.
-  people-list     8 published studies or research notes (founder decision, December 9, 2026): build the private
+  people-list     8 published studies (founder decision, December 9, 2026): build the private
                   people-and-communities list in the private research repository, used only by automated channels (follow
                   candidates, podcast show matching). No outreach emails, no relationship tracking.
 Needs GITHUB_TOKEN with issues: write and GITHUB_REPOSITORY (both supplied by the Action).
@@ -46,8 +46,8 @@ import argparse, datetime as dt, json, os, sys, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MILESTONES = [{
     'label': 'reading-paths', 'min_published': 8,
-    'title': 'Build reading paths: 8 studies or research notes are published',
-    'body': ('{n} studies and research notes are now published, which reaches the threshold the founder set on December 10, '
+    'title': 'Build reading paths: 8 studies are published',
+    'body': ('{n} studies are now published, which reaches the threshold the founder set on December 10, '
              '2026 for reading paths.\n\nTask: organise all published work by the reader\'s question (for example "Is '
              'bitcoin used as money?"), using study.json `related` links and the research catalogue '
              '(/research/catalogue.json). Show each path on the study pages it contains and on the research register. '
@@ -66,7 +66,7 @@ MILESTONES = [{
 }, {
     'label': 'podcast-outreach', 'min_published': 8, 'repeat_days': 182,
     'title': 'Prepare the next podcast outreach campaign',
-    'body': ('{n} studies and research notes are published. Podcast outreach campaigns start at 8 and repeat twice a year '
+    'body': ('{n} studies are published. Podcast outreach campaigns start at 8 and repeat twice a year '
              '(founder decision, December 10, 2026; RUNBOOK.md, "Podcast outreach").\n\nTask, in the private research '
              'repository (outreach/podcasts/), never in this public repository:\n'
              '1. Refresh shows.toml: Bitcoin, economics, money, technology and personal-finance shows whose listeners are '
@@ -84,7 +84,7 @@ MILESTONES = [{
 }, {
     'label': 'research-challenge', 'min_published': 8,
     'title': 'Launch the public research challenge',
-    'body': ('{n} studies and research notes are published, the threshold the founder set on December 10, 2026 for a public '
+    'body': ('{n} studies are published, the threshold the founder set on December 10, 2026 for a public '
              'research challenge.\n\nTask: propose ONE open question, taken from a published study\'s "what comes next" '
              '(study.json next_questions, catalogue openQuestions), that readers can investigate with our public data, code '
              'and methods. Publish it on the existing challenge page (/challenge/), not a new section: the question, the '
@@ -104,7 +104,7 @@ MILESTONES = [{
     'label': 'annual-synthesis', 'min_published': 1, 'not_before': '2027-12-01', 'repeat_days': 365,
     'title': 'Prepare the annual synthesis (due in January)',
     'body': ('The annual synthesis is due next month (founder decision, December 10, 2026: the first in January 2028, after '
-             'a year of archive and data; RUNBOOK.md, "Annual synthesis"). {n} studies and research notes are published.\n\n'
+             'a year of archive and data; RUNBOOK.md, "Annual synthesis"). {n} studies are published.\n\n'
              'Task: draft one publication that brings together what the year\'s published studies found about Bitcoin as an '
              'economic system (denomination, transaction behaviour, saving and holding, block space, changes over time), '
              'in their own published words and versions; clearly separate any outside evidence; give each finding its '
@@ -122,8 +122,8 @@ MILESTONES = [{
 }, {
     'label': 'mcp-server', 'min_published': 8,
     'title': 'Build the read-only MCP server over published research',
-    'body': ('{n} studies and research notes are published, the threshold the founder set on December 10, 2026 for an MCP '
-             'server.\n\nTask: a read-only MCP server that lets AI assistants retrieve our PUBLISHED studies, research notes, '
+    'body': ('{n} studies are published, the threshold the founder set on December 10, 2026 for an MCP '
+             'server.\n\nTask: a read-only MCP server that lets AI assistants retrieve our PUBLISHED studies, '
              'datasets and citations, built only from the static files the site already publishes (the research catalogue '
              '/research/catalogue.json, the data API /data/index.json, reuse packages, study pages). Tools such as: search '
              'publications, get a study\'s record (question, finding, what it does not show, limitations, measure, version, '
@@ -135,7 +135,7 @@ MILESTONES = [{
 }, {
     'label': 'timely-commentary', 'min_published': 8,
     'title': 'Switch on the timely research commentary watch',
-    'body': ('{n} studies and research notes are published, the threshold the founder set on December 10, 2026 for timely '
+    'body': ('{n} studies are published, the threshold the founder set on December 10, 2026 for timely '
              'research commentary (RUNBOOK.md, "Timely research commentary").\n\nTask:\n'
              '1. Set up a weekly scheduled agent run. Each run looks for events or widely shared claims that make our '
              'published findings relevant: fee spikes, policy changes, stablecoin moves, claims about bitcoin\'s use as '
@@ -158,7 +158,7 @@ MILESTONES = [{
 }, {
     'label': 'list-submissions', 'min_published': 8,
     'title': 'Switch on resource-list submissions and attribution requests',
-    'body': ('{n} studies and research notes are published, the gate the founder set on December 9, 2026 for resource-list '
+    'body': ('{n} studies are published, the gate the founder set on December 9, 2026 for resource-list '
              'submissions (enforced by tools/distribute/submit.py) and automated attribution requests.\n\n'
              'Task:\n'
              '1. Re-check every `verified` target in distribution/targets.toml: read its README, contributing rules and pull '
@@ -176,7 +176,7 @@ MILESTONES = [{
 }, {
     'label': 'glossary', 'min_published': 8,
     'title': 'Build the evergreen glossary',
-    'body': ('{n} studies and research notes are published, enough for the evergreen glossary the founder accepted on '
+    'body': ('{n} studies are published, enough for the evergreen glossary the founder accepted on '
              'December 9, 2026 and deferred until there was enough published research.\n\n'
              'Task: one glossary page (/glossary/) of the terms our published work uses (for example unit of account, '
              'transaction output, fee rate, dust, UTXO), each explained by its economic meaning first and its technical '
@@ -189,7 +189,7 @@ MILESTONES = [{
 }, {
     'label': 'measures-glossary', 'min_published': 8,
     'title': 'Publish the citable measures glossary (TEN operational definitions)',
-    'body': ('{n} studies and research notes are published, the point the founder set on December 12, 2026 for a citable, '
+    'body': ('{n} studies are published, the point the founder set on December 12, 2026 for a citable, '
              'versioned glossary of TEN\'s measures.\n\n'
              'First decide whether there are enough mature, reusable measures in measures.json to justify it (measures '
              'used by at least one published study, with coverage and limitations filled). If not, say so on this issue '
@@ -207,7 +207,7 @@ MILESTONES = [{
 }, {
     'label': 'people-list', 'min_published': 8,
     'title': 'Build the private people-and-communities list',
-    'body': ('{n} studies and research notes are published, the gate the founder set on December 9, 2026 for the private '
+    'body': ('{n} studies are published, the gate the founder set on December 9, 2026 for the private '
              'people-and-communities list.\n\n'
              'Task, in the private research repository (outreach/people/), never in this public repository: a list of '
              'public accounts and communities whose readers are likely to value our published work (economists, data '
@@ -220,8 +220,8 @@ MILESTONES = [{
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'footprint-report', 'min_published': 8,
-    'title': 'Report the footprint: 8 studies or research notes are published',
-    'body': ('{n} studies and research notes are published, the milestone the founder set on December 10, 2026: "8 studies '
+    'title': 'Report the footprint: 8 studies are published',
+    'body': ('{n} studies are published, the milestone the founder set on December 10, 2026: "8 studies '
              'plus a measurable footprint".\n\n'
              'Task: write a one-page footprint report for the founder from the monthly reports on the distribution-log '
              'branch (monitor/impact/ and monitor/readers/): each footprint measure defined in tools/monitor/readers.py '
@@ -234,7 +234,7 @@ MILESTONES = [{
 }, {
     'label': 'research-map', 'min_published': 20,
     'title': 'Build the visual research map and prepare the Hacker News post',
-    'body': ('{n} studies and research notes are published, the checkpoint the founder set on December 10, 2026 for the visual '
+    'body': ('{n} studies are published, the checkpoint the founder set on December 10, 2026 for the visual '
              'research map and the first Hacker News post.\n\n'
              'Task 1, the visual research map (/map/): a static diagram of how our published work connects, drawn ONLY from '
              'declared relationships, as listed in /research/relations.json (study.json `related`, `addresses`, `connections`; '
@@ -258,7 +258,7 @@ MILESTONES = [{
 }, {
     'label': 'mempool-data-request', 'min_published': 25,
     'title': 'Ask the founder about requesting mempool.space\'s historical data',
-    'body': ('{n} studies and research notes are published, the checkpoint the founder set on December 11, 2026 for asking '
+    'body': ('{n} studies are published, the checkpoint the founder set on December 11, 2026 for asking '
              'mempool.space for its historical mempool and fee-queue data, free, in return for attribution and promotion in a '
              'study (we run no mempool collector of our own). Task: draft, for the founder\'s approval only, (1) the economic '
              'question the data would answer, checked against the Roadmap and idea intake, (2) what history is needed, (3) the '
@@ -268,7 +268,7 @@ MILESTONES = [{
 }, {
     'label': 'mempool-data-request-50', 'min_published': 50,
     'title': 'Ask the founder again about mempool.space\'s historical data (if still needed)',
-    'body': ('{n} studies and research notes are published, the second checkpoint the founder set on December 11, 2026. '
+    'body': ('{n} studies are published, the second checkpoint the founder set on December 11, 2026. '
              'If the request at 25 studies was not made or did not succeed and the data is still needed, repeat that task; '
              'otherwise close this issue with a note saying why.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
@@ -277,7 +277,7 @@ MILESTONES = [{
 
 def published_count(root=ROOT):
     reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
-    return sum(1 for s in reg['studies'] if s.get('published') and (s.get('kind') or 'study') in ('study', 'research-note'))
+    return sum(1 for s in reg['studies'] if s.get('published') and (s.get('kind') or 'study') == 'study')
 
 
 def gh(method, path, token, body=None):

@@ -32,7 +32,7 @@ SLOTS = ('launch', 'follow-up', 'update')
 MAX_SLOT_DAYS_PER_WEEK = 4          # publications (launches) a week; follow-ups and updates never count against it
 # Fixed release days (founder decision, December 11, 2026, from Buffer and Sprout Social 2026 timing data): four a
 # week, spread out so there is working time between them: Monday, Tuesday, Thursday and Saturday (X's strongest
-# weekdays plus Bluesky's strongest day). Studies, research notes and methods notes all count as releases. The launch
+# weekdays plus Bluesky's strongest day). Studies and methods notes all count as releases. The launch
 # thread goes out at 9 to 10 AM New York (14:00 to 15:00 UTC in winter; the check allows 13:00 to 16:00 UTC for summer). Smaller posts (follow-ups, bank posts, updates) fill the other
 # days, one a day, and never take a day reserved for a release. Approved studies wait in distribution/releases.toml.
 RELEASE_WEEKDAYS = (0, 1, 3, 5)
@@ -269,7 +269,7 @@ def check_post(post, published=None):
         if art is None:
             E.append('email sends the [article] (title as subject, body as the email): add one, or remove "email"')
         if post.kind != 'correction':
-            E.append('email is only for correction posts: subscribers get every study, research note and methods note in the '
+            E.append('email is only for correction posts: subscribers get every study and methods note in the '
                      'weekly digest (tools/distribute/digest.py), which replaced per-publication emails (founder decision, '
                      'December 10, 2026)')
     vid = d.get('video')
