@@ -74,6 +74,15 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           EMAIL_ENABLED: ${{ vars.EMAIL_ENABLED }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TIKTOK_ENABLED: ${{ vars.TIKTOK_ENABLED }}
+          INSTAGRAM_ENABLED: ${{ vars.INSTAGRAM_ENABLED }}
+          THREADS_ENABLED: ${{ vars.THREADS_ENABLED }}
+          FACEBOOK_ENABLED: ${{ vars.FACEBOOK_ENABLED }}
+          BUFFER_CHANNEL_TIKTOK: ${{ vars.BUFFER_CHANNEL_TIKTOK }}
+          BUFFER_CHANNEL_INSTAGRAM: ${{ vars.BUFFER_CHANNEL_INSTAGRAM }}
+          BUFFER_CHANNEL_THREADS: ${{ vars.BUFFER_CHANNEL_THREADS }}
+          BUFFER_CHANNEL_FACEBOOK: ${{ vars.BUFFER_CHANNEL_FACEBOOK }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             python3 tools/distribute/publish.py --state state --dry-run

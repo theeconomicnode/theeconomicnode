@@ -14,6 +14,10 @@ Credentials come only from environment variables, which the GitHub Action fills 
   YouTube   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (and YOUTUBE_ENABLED=true). Uploads stay
             private until Google's API audit passes (distribution/SETUP.md, "YouTube").
   Email     BUTTONDOWN_API_KEY (and EMAIL_ENABLED=true): the weekly digest (digest.py), and a correction post's [article].
+  Buffer    BUFFER_API_KEY, plus TIKTOK_ENABLED / INSTAGRAM_ENABLED / THREADS_ENABLED / FACEBOOK_ENABLED = true for each
+            account connected in Buffer (founder decision, December 12, 2026). These four are mirrors: they receive the
+            approved posts of the other platforms (postqueue.mirror_platforms), never their own post files. Optional
+            BUFFER_CHANNEL_<NAME> pins a channel id when Buffer holds more than one account of that service.
   Video     VIDEO_ENABLED=true lets posts with a [video] go out (publish.py); X also needs the media.write scope.
   Optional  LINK_TAGGING=true adds ?ref=<platform>&campaign=<post id> to links to our site (on Bluesky only in the link, not the text)
 """
@@ -48,8 +52,10 @@ def configured(platform):
         'x': ['X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'X_TOKEN_KEY'],
         'youtube': ['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN'],
         'email': ['BUTTONDOWN_API_KEY'],
+        **{m: ['BUFFER_API_KEY'] for m in q.MIRRORS},
     }[platform]
-    switch = {'x': 'X_ENABLED', 'youtube': 'YOUTUBE_ENABLED', 'email': 'EMAIL_ENABLED'}.get(platform)
+    switch = {'x': 'X_ENABLED', 'youtube': 'YOUTUBE_ENABLED', 'email': 'EMAIL_ENABLED',
+              **{m: f'{m.upper()}_ENABLED' for m in q.MIRRORS}}.get(platform)
     if switch and os.environ.get(switch, '').strip().lower() != 'true':
         return False
     return all(os.environ.get(n, '').strip() for n in need)
@@ -601,4 +607,136 @@ def email_profile(profile):
     return f'https://buttondown.com/{nl.get("username") or "theeconomicnode"}'
 
 
-PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x, 'youtube': youtube, 'email': email}
+
+# ---- Buffer: TikTok, Instagram, Threads, Facebook -------------------------------------------------------------------
+# TikTok only lets audited apps post publicly and won't audit a tool that posts to its own accounts, so these four go
+# through Buffer's public API (founder decision, December 12, 2026): https://developers.buffer.com. Media is uploaded to
+# Buffer as bytes (single-request tus upload), then attached by asset id; posts go out at once (mode shareNow), since
+# publish.py already waits for the scheduled time.
+
+BUFFER_API = 'https://api.buffer.com'
+BUFFER_UPLOADS = 'https://uploads.buffer.com/uploads'
+BUFFER_SERVICE = {'tiktok': 'tiktok', 'instagram': 'instagram', 'threads': 'threads', 'facebook': 'facebook'}
+_buffer_cache = {}
+
+
+def _buffer_headers():
+    return {'Authorization': f'Bearer {_env("BUFFER_API_KEY")}', 'Content-Type': 'application/json'}
+
+
+def buffer_gql(query, variables=None):
+    import requests
+    r = _check(requests.post(BUFFER_API, json={'query': query, 'variables': variables or {}},
+                             headers=_buffer_headers(), timeout=TIMEOUT)).json()
+    if r.get('errors'):
+        raise RuntimeError(f'Buffer API: {r["errors"]}'[:600])
+    return r['data']
+
+
+def buffer_org():
+    if 'org' not in _buffer_cache:
+        orgs = buffer_gql('query { account { organizations { id name } } }')['account']['organizations']
+        if not orgs:
+            raise RuntimeError('Buffer returned no organization for this API key')
+        _buffer_cache['org'] = orgs[0]['id']
+    return _buffer_cache['org']
+
+
+def buffer_channel(platform):
+    """The Buffer channel id for one of our accounts: BUFFER_CHANNEL_<NAME> if set, else the only connected channel
+    of that service."""
+    pinned = os.environ.get(f'BUFFER_CHANNEL_{platform.upper()}', '').strip()
+    if pinned:
+        return pinned
+    if 'channels' not in _buffer_cache:
+        _buffer_cache['channels'] = buffer_gql(
+            'query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service name isDisconnected isLocked } }',
+            {'o': buffer_org()})['channels']
+    found = [c for c in _buffer_cache['channels'] if str(c.get('service', '')).lower() == BUFFER_SERVICE[platform]
+             and not c.get('isDisconnected') and not c.get('isLocked')]
+    if len(found) != 1:
+        raise RuntimeError(f'Buffer: expected one connected {platform} channel, found {len(found)} '
+                           f'(set BUFFER_CHANNEL_{platform.upper()} to choose)')
+    return found[0]['id']
+
+
+def buffer_upload(path):
+    """Uploads one file to Buffer (single request, up to 100 MB) and waits until it is ready. Returns the asset id."""
+    import base64, requests
+    name = os.path.basename(path)
+    meta = ','.join(f'{k} {base64.b64encode(v.encode()).decode()}' for k, v in (('filename', name), ('organizationId', buffer_org())))
+    with open(path, 'rb') as f:
+        data = f.read()
+    r = requests.post(BUFFER_UPLOADS, data=data, timeout=600, headers={
+        'Authorization': f'Bearer {_env("BUFFER_API_KEY")}', 'Tus-Resumable': '1.0.0',
+        'Content-Type': 'application/offset+octet-stream', 'Upload-Length': str(len(data)), 'Upload-Metadata': meta})
+    asset = _check(r).json()
+    aid, wait = asset['id'], 5
+    for _ in range(20):
+        if asset.get('status') == 'ready':
+            return aid
+        if asset.get('status') == 'failed':
+            raise RuntimeError(f'Buffer could not process {name}')
+        time.sleep(wait)
+        wait = min(wait * 2, 60)
+        edges = buffer_gql('query($o: OrganizationId!, $i: [AssetId!]!) { assets(input: {organizationId: $o, ids: $i}) '
+                           '{ edges { node { id status } } } }', {'o': buffer_org(), 'i': [aid]})['assets']['edges']
+        asset = edges[0]['node'] if edges else {'status': 'processing'}
+    raise RuntimeError(f'Buffer still processing {name} after the time allowed')
+
+
+def _buffer_assets(post, part, with_video):
+    if with_video:
+        return [{'video': {'id': buffer_upload(os.path.join(post.dir, post.data['video']['file']))}}]
+    out = []
+    for img in part.get('images', [])[:4]:
+        entry = {'id': buffer_upload(post.image_path(img))}
+        if img.get('alt'):
+            entry['metadata'] = {'altText': img['alt'][:1000]}
+        out.append({'image': entry})
+    return out
+
+
+def buffer_create(platform, text, assets=None, metadata=None):
+    inp = {'channelId': buffer_channel(platform), 'text': text, 'schedulingType': 'automatic', 'mode': 'shareNow'}
+    if assets:
+        inp['assets'] = assets
+    if metadata:
+        inp['metadata'] = metadata
+    res = buffer_gql('mutation($input: CreatePostInput!) { createPost(input: $input) { __typename '
+                     '... on PostActionSuccess { post { id } } ... on MutationError { message } } }', {'input': inp})['createPost']
+    if 'post' not in res:
+        raise RuntimeError(f'Buffer refused the {platform} post: {res.get("message") or res}')
+    pid = res['post']['id']
+    return {'url': f'https://publish.buffer.com/post/{pid}', 'id': pid}
+
+
+def _mirror(platform):
+    def send(post, parts):
+        if not q.mirror_fits(post, platform):
+            raise RuntimeError(f'too long for {platform}; not mirrored (see check.py warnings)')
+        video = bool(post.data.get('video'))
+        if platform == 'threads':
+            thread = []
+            for i, part in enumerate(parts):
+                entry = {'text': tag_text(part.get('text', ''), platform, post.id)}
+                assets = _buffer_assets(post, part, video and i == 0)
+                if assets:
+                    entry['assets'] = assets
+                thread.append(entry)
+            return [buffer_create(platform, thread[0]['text'], metadata={'threads': {'thread': thread}})]
+        part = parts[0]
+        meta = None
+        if platform == 'instagram':
+            meta = {'instagram': {'type': 'reel' if video else 'post', 'shouldShareToFeed': True}}
+        return [buffer_create(platform, tag_text(part.get('text', ''), platform, post.id),
+                              _buffer_assets(post, part, video), meta)]
+    send.__name__ = platform
+    return send
+
+
+tiktok, instagram, threads, facebook = (_mirror(m) for m in q.MIRRORS)
+
+
+PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x, 'youtube': youtube, 'email': email,
+              'tiktok': tiktok, 'instagram': instagram, 'threads': threads, 'facebook': facebook}
