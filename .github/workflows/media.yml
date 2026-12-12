@@ -51,7 +51,7 @@ jobs:
       - uses: actions/cache@v4
         if: steps.todo.outputs.make == 'true'
         with:
-          path: ~/.cache/huggingface
+          path: ~/.cache/theeconomicnode/voice
           key: voice-${{ hashFiles('tools/media/tts.py', 'tools/media/requirements.txt') }}
       - name: Install ffmpeg and the voice
         if: steps.todo.outputs.make == 'true'
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/cache@v4
         if: steps.todo.outputs.make == 'true'
         with:
-          path: ~/.cache/huggingface
+          path: ~/.cache/theeconomicnode/voice
           key: voice-${{ hashFiles('tools/media/tts.py', 'tools/media/requirements.txt') }}
       - name: Install ffmpeg and the voice
         if: steps.todo.outputs.make == 'true'
