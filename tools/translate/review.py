@@ -95,6 +95,7 @@ def write_review(path, lang, t, res, brief_sha, size):
     rec = {'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'source_sha256': source_sha(t), 'round': rnd, 'reviewer': 'openai', 'model': MODEL,
            'date': dt.date.today().isoformat(), 'brief_sha256': brief_sha, 'bytes_sent': size,
            'tokens_in': u.get('prompt_tokens'), 'tokens_out': u.get('completion_tokens'), 'cost_usd': round(cost, 4),
+           'usage': u,   # raw usage incl. cached-token details, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [],
            'responses': {}}
     f = T.rfile(path, lang)
@@ -185,6 +186,7 @@ def collect(a, key):
     for line in api(key, 'GET', f'/files/{b["output_file_id"]}/content', raw=True).decode().splitlines():
         if line.strip():
             x = json.loads(line); results[x['custom_id']] = x
+    print(f'Collected batch {st["batch"]}: {len(results)} result(s) for {len(st["items"])} item(s).')   # read by the monthly API cost check
     for it in st['items']:
         t = T.load(T.tfile(it['page'], it['lang']))
         res = results.get(it['id'])

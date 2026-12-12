@@ -1040,8 +1040,9 @@ def archive_links(entry):
     b = S['base_url']; url = f'{b}/research/{entry["slug"]}/'
     zip_url = REUSE.download_url(S, entry, study_json(entry['slug']))
     repo = 'https://github.com/' + S.get('repo', 'theeconomicnode/theeconomicnode')
-    return [('This page, on the Internet Archive', f'https://web.archive.org/web/*/{url}'),
-            ('The data download, on the Internet Archive', f'https://web.archive.org/web/*/{zip_url}'),
+    # /web/<url> opens the newest capture directly (the /web/*/ form is a capture calendar, which reads like a search page)
+    return [('This page, on the Internet Archive', f'https://web.archive.org/web/{url}'),
+            ('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}'),
             ('The code and data repository, on Software Heritage', f'https://archive.softwareheritage.org/browse/origin/?origin_url={repo}')]
 
 def layer3_extra(entry):
@@ -1437,7 +1438,7 @@ def shared_line(slug):
         return recs[hits[-1]] if hits else {}
     e = html.escape
     parts = []
-    if (v := find('narrated').get('youtube')):
+    if S.get('podcast', {}).get('youtube_public') and (v := find('narrated').get('youtube')):
         parts.append(f'<a href="{e(v)}">Watch the narrated study on YouTube</a>')
     thread = find('thread')
     links = [f'<a href="{e(thread[k])}">{n}</a>' for k, n in SHARED_NAMES.items() if k != 'youtube' and thread.get(k)]

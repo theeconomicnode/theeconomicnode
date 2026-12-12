@@ -52,6 +52,7 @@ MIN_POSTS, MAX_POSTS, MIN_INITIAL, MAX_INITIAL = 6, 7, 3, 4
 GAP_DAYS = 2          # suggested spacing between a study's supporting posts
 SIMILAR = 0.5         # word-overlap (Jaccard) above which two posts count as the same post rewritten
 POST_TIME = dt.time(14, 50)
+FILL_TODAY_BEFORE = dt.time(12, 30)   # a post filled for today needs its outside review and merge before POST_TIME
 CARRIED = ('announcement', 'discovery')   # candidates another post of the package already carries
 NUM = re.compile(r'(?<![\w.])\$?\d[\d,]*(?:\.\d+)?%?')
 STOP = set('a an the of in and or to is are was were be been that this it its as at by for on with from than not no but '
@@ -327,14 +328,23 @@ def release(count=1, after=None, state=None, exclude=()):
     return out
 
 
-def fill(days=14, state=None):
+def first_fill_day(now):
+    """Today while there is still time before the posting window, otherwise tomorrow (`now` in UTC)."""
+    return now.date() if now.time() < FILL_TODAY_BEFORE else now.date() + dt.timedelta(days=1)
+
+
+def fill(days=14, state=None, now=None):
     """Keeps something on the calendar between releases (founder decision, December 11, 2026): releases reserve posts,
-    one per free day (no slot post, no reserved release day) over the next `days` days, until the banks run out."""
-    today = dt.date.today()
+    one per free day (no slot post, no reserved release day) over the next `days` days, until the banks run out.
+    Today counts too while there is still time to review and merge before the posting window (FILL_TODAY_BEFORE, UTC):
+    the morning session runs at about 09:50 UTC, so a free today (e.g. a release day whose release is on hold) is not
+    left empty."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    today, first = now.date(), first_fill_day(now)
     horizon, out = today + dt.timedelta(days=days), []
     while True:
         posts, _ = q.load_all()
-        d = q.free_day(posts, today + dt.timedelta(days=1))
+        d = q.free_day(posts, first)
         if d > horizon:
             return out
         got = release(1, after=d, state=state)

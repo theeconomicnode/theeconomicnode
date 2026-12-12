@@ -6,7 +6,7 @@ Fixed terms for every translation: Spanish (es), Brazilian Portuguese (pt-BR), S
 
 | English | Español | Português (Brasil) | 简体中文 | 日本語 | 한국어 |
 |---|---|---|---|---|---|
-| output (transaction output) | salida | saída | 输出 | 出力（アウトプット） | 출력 |
+| output (transaction output) | salida | saída | 输出 | 出力（アウトプット）at first use on a page, then 出力 | 출력 |
 | transaction | transacción | transação | 交易 | トランザクション | 트랜잭션 |
 | payment | pago | pagamento | 支付 | 支払い | 지불 |
 | entity | entidad | entidade | 实体 | エンティティ | 주체 |
@@ -20,7 +20,7 @@ Fixed terms for every translation: Spanish (es), Brazilian Portuguese (pt-BR), S
 | study | estudio | estudo | 研究 | 研究 | 연구 |
 | research note | nota de investigación | nota de pesquisa | 研究笔记 | 研究ノート | 연구 노트 |
 | methods note | nota metodológica | nota metodológica | 方法说明 | 方法ノート | 방법론 노트 |
-| finding | hallazgo | achado | 发现 | 知見 | 발견 |
+| finding | hallazgo | achado | 发现 | 知見 (a point raised by a review: 指摘事項) | 발견 |
 | candidate observation | observación candidata | observação candidata | 候选观察 | 候補観察 | 후보 관찰 |
 | confirmed / narrower / null / inconclusive | confirmado / más acotado / nulo / no concluyente | confirmado / mais restrito / nulo / inconclusivo | 已确认 / 范围更窄 / 无效结果 / 无定论 | 確認 / より限定的 / ヌル（効果なし） / 結論なし | 확인됨 / 더 좁은 범위 / 영(null) 결과 / 결론 불가 |
 | confirmation protocol | protocolo de confirmación | protocolo de confirmação | 确认方案 | 確認プロトコル | 확인 프로토콜 |
