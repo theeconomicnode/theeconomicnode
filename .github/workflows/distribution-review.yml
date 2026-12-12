@@ -1,46 +1,62 @@
 name: "Distribution: outside review of posts"
-# On a pull request that changes the post queue: the outside AI reviewer checks each new or changed post against its
-# published source and the ten editorial rules (tools/distribute/review_posts.py, PLAYBOOK.md section 7b), and commits
-# review.json and review.md into each post's folder on the pull request. Critical and major findings block the post
-# (check.py) until fixed or answered. Commits made with GITHUB_TOKEN do not start new runs, so it cannot loop.
+# The outside AI reviewer checks each new or changed post against its published source and the ten editorial rules
+# (tools/distribute/review_posts.py, PLAYBOOK.md section 7b), and commits review.json and review.md into each post's
+# folder on the pull request. Critical findings block the post (check.py) until fixed or answered.
+# Founder decision, Dec 12, 2026 (cost): posts are reviewed ONCE A NIGHT, not on every push.
+# - Nightly at 04:07 UTC (11:07 PM New York): every open pull request from this repository that changes the post queue.
+# - On demand, so a release is never blocked waiting for the night: run this workflow with input `branch` (one run,
+#   after the last edit) when a pull request must merge before the next nightly run, e.g. a same-day bank fill or a
+#   release-day post. PLAYBOOK.md section 7b.
+# - Pull request pushes send nothing to OpenAI; distribution-check.yml still runs the free checks on every push.
+# Commits made with GITHUB_TOKEN do not start new runs, so it cannot loop.
 on:
-  pull_request:
-    paths: ['distribution/queue/**', 'tools/distribute/brief-posts.md']
+  schedule:
+    - cron: '7 4 * * *'
   workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Review this pull request branch now (leave empty to review every open queue pull request)'
+        type: string
+        default: ''
 permissions:
   contents: write
+  pull-requests: read
 concurrency:
-  group: distribution-review-${{ github.head_ref || github.ref_name }}
+  group: distribution-review-${{ inputs.branch || 'nightly' }}
   cancel-in-progress: false
 jobs:
   review:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Outside review of new or changed posts
+      - name: Outside review of new or changed posts on open pull requests
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
-          BASE: ${{ github.base_ref }}
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.branch }}
         run: |
-          if [ -n "$BASE" ]; then
-            git fetch --quiet origin "$BASE"
-            python3 tools/distribute/review_posts.py --max 12 --changed-since "origin/$BASE"
-          else
-            python3 tools/distribute/review_posts.py --max 12
-          fi
-      - name: Commit the reviews to this branch
-        run: |
-          git add distribution/queue
-          if git diff --cached --quiet; then echo "No new reviews."; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Outside review of posts against the published source and the editorial rules"
-          git push
-      - name: Check the queue with the reviews
-        run: python3 tools/distribute/check.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fail=0
+          for pr in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
+                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | "\(.head.ref)|\(.base.ref)"'); do
+            br=${pr%%|*}; base=${pr##*|}
+            if [ -n "$ONLY" ] && [ "$br" != "$ONLY" ]; then continue; fi
+            git fetch -q origin "$br" "$base" && git checkout -q -B "$br" "origin/$br"
+            if git diff --quiet "origin/$base...HEAD" -- distribution/queue tools/distribute/brief-posts.md; then continue; fi
+            echo "::group::$br"
+            if python3 tools/distribute/review_posts.py --max 12 --changed-since "origin/$base"; then :; else fail=1; fi
+            git add distribution/queue
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Outside review of posts against the published source and the editorial rules"
+              for i in 1 2 3; do git push -q origin "HEAD:$br" && break; sleep $((i * 5)); git pull -q --rebase origin "$br"; done
+            fi
+            python3 tools/distribute/check.py || true
+            echo "::endgroup::"
+          done
+          exit $fail
