@@ -367,6 +367,16 @@ def relation_errors(meta, site=None, reg=None):
             if f.get('kind') not in kinds_f: errs.append(f'finding {f.get("id")}: kind must be one of {", ".join(sorted(kinds_f))}')
             if f.get('status') not in sts: errs.append(f'finding {f.get("id")}: status must be one of {", ".join(sorted(sts))}')
             if not (f.get('text') or '').strip(): errs.append(f'finding {f.get("id")}: text missing')
+            b = f.get('basis')
+            if b is None: errs.append(f'WARN finding {f.get("id")}: no "basis" {{evidence: confirmatory | exploratory | interpretive, test}}; facts.json and the catalogue then cannot tell AI tools and readers whether it was tested')
+            elif not isinstance(b, dict) or b.get('evidence') not in ('confirmatory', 'exploratory', 'interpretive'):
+                errs.append(f'finding {f.get("id")}: basis.evidence must be confirmatory, exploratory or interpretive')
+            elif b['evidence'] == 'confirmatory' and not b.get('test'):
+                errs.append(f'finding {f.get("id")}: a confirmatory finding names its frozen test (basis.test, e.g. T2 or A1)')
+    aq = os.path.join(ROOT, 'tools', 'monitor', 'ai_questions.json')
+    if os.path.isfile(aq) and meta.get('slug') and meta['slug'] not in {q.get('study') for q in json.load(open(aq, encoding='utf-8')).get('questions') or []}:
+        errs.append('WARN no question for this study in tools/monitor/ai_questions.json: add one to three plain reader questions it answers '
+                    '(never naming us), so the monthly AI-answer check can see whether AI tools cite it accurately')
     if not (meta.get('what_it_adds') or '').strip(): errs.append('no "what_it_adds": one plain sentence, as narrow as the prior-work review supports')
     for c in meta.get('changelog') or []:
         miss = [k for k in ('date', 'type', 'text', 'why') if not c.get(k)] + ([] if isinstance(c.get('affects_conclusion'), bool) else ['affects_conclusion'])

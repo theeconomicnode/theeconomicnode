@@ -45,6 +45,7 @@ def study_record(root, site, reg, s):
         'version': str(sj.get('version') or s.get('version') or ''), 'datePublished': s['date'],
         'dateModified': sj.get('updated') or s['date'], 'about': s.get('territory'),
         'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],
+        'studyNumber': str(s['id']) if s.get('id') else None,
         'license': 'https://creativecommons.org/licenses/by/4.0/',
         'question': sj.get('question'), 'shortAnswer': sj.get('short_answer') or s.get('summary'),
         'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
@@ -76,6 +77,9 @@ def study_record(root, site, reg, s):
                     for r in sj.get('related') or [] if str(r['study'] if isinstance(r, dict) else r) in by_id],
         'themes': sj.get('themes'),
         'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
+        'findings': [{k: v for k, v in {'id': f['id'], 'text': f['text'], 'kind': f.get('kind'), 'status': f.get('status'),
+                      'evidence': (f.get('basis') or {}).get('evidence'), 'url': f'{url}#finding-{f["id"]}'}.items() if v}
+                     for f in sj.get('findings') or []] or None,
         'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
                     + (f' https://doi.org/{sj.get("doi") or s.get("doi")}' if (sj.get('doi') or s.get('doi')) else ''),
     }
