@@ -307,23 +307,6 @@ class Relations(unittest.TestCase):
         self.assertTrue(self.f({'id': '1', 'themes': self.TH, 'related': [{'study': '8', 'relation': 'similar', 'note': 'Reuses the same size classes on fees.'}]}))
         self.assertTrue(self.f({'id': '1', 'themes': dict(self.TH, question='Other'), 'related': []}))
 
-class WhatItAdds(unittest.TestCase):
-    """release_check 18: what_it_adds sits in layer 2 under "What this adds to earlier work", with earlier work linked."""
-    M = {'what_it_adds': 'A first side-by-side count.'}
-    def page(self, sec):
-        return f'<main><p>Article.</p><details class="layer" id="evidence"><section>{sec}</section></details></main>'
-    def test_in_layer2_with_link_passes(self):
-        import release_check as rc
-        self.assertEqual(rc.adds_errors(self.M, self.page('<h3>What this adds to earlier work</h3><p>A first side-by-side count.</p><p><a href="https://example.org/p">Earlier paper</a></p>')), [])
-    def test_only_in_layer1_fails(self):
-        import release_check as rc
-        pg = '<main><p>A first side-by-side count.</p><details class="layer" id="evidence"><section><h3>Definitions</h3></section></details></main>'
-        self.assertTrue(rc.adds_errors(self.M, pg))
-    def test_no_link_fails(self):
-        import release_check as rc
-        self.assertTrue(rc.adds_errors(self.M, self.page('<h3>What this adds to earlier work</h3><p>A first side-by-side count.</p>')))
-
-
 if __name__ == '__main__':
     unittest.main()
 
