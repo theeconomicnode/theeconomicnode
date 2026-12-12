@@ -69,8 +69,9 @@ jobs:
         run: |
           # Zenodo archives every non-draft release (pre-releases too) while its GitHub switch is On for this repository.
           if ! grep -q '"repository_switch": "off"' distribution/zenodo-github.json; then
-            echo "No release made: Zenodo's GitHub switch may still be On (distribution/zenodo-github.json)." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
+            echo "::warning::No release made: Zenodo's GitHub switch may still be On (distribution/zenodo-github.json)."
+            echo "No release made: Zenodo's GitHub switch may still be On (distribution/zenodo-github.json)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
           name=$(cat name.txt); tag="voice-model-$name"
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --prerelease --title "Narration voice model mirror ($name)" \
