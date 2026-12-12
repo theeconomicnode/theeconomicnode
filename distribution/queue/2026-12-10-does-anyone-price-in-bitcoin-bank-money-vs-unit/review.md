@@ -1,16 +1,16 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.04 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.03 (one call shared by 3 posts on the same source).
 
-No blocking error. The interpretation is supported as a reading of one measure, but the post should put the measured population, a published figure and the limit of the inference in the text itself.
+No publication blocker. The study supports the narrow answer about small on-chain outputs. Put a measured result in the body and keep the limits explicit when connecting rounding to use as a unit of account.
 
 ## Findings
 
-- **F1** (major, rule 3, Bluesky, Nostr and X, part 1): “Can bitcoin be used as money without becoming the unit people count in?” is a question the study cannot answer. “One window … not the answer” signals caution without saying why. X's Lightning caveat is accurate, but even for visible outputs, rounding does not identify prices or what people intended.  
-  Fix: Use the study's measured question: “When people send small amounts, are the amounts round in bitcoin, or round in dollars?” State the limit directly: “Rounding shows how amounts were written, not what people intended.”
-- **F2** (major, rule 2, Bluesky, Nostr and X, part 1): “How small amounts are written on the chain” leaves the under-$100 and simple-transaction scope to the alt text. The body also gives no figure behind “little sign,” so it does not show that the comparison depends on which bitcoin rounding measure is used.  
-  Fix: Put the published comparison in the body: “In 2025, 2.0% of small simple outputs were round to 10,000 sats, against 3.9% round in dollars.” Specify “under $100” and “net of chance,” and retain “Counted down to 1,000 sats, 5.6% were round in bitcoin.”
-- **F3** (major, rule 5, Bluesky, Nostr and X, part 1 image alt): “2014 to 2026” matches the approved alt text, and the percentages are supported. The supplied chart description does not carry the source or indicate that the final year is partial.  
-  Fix: Retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).”
-- **F4** (minor, rule 0, X, part 1 image alt): The supplied “Line chart, 2014 to 2026” alt text indicates a possible image attachment for a text-only X version.  
-  Fix: Use the published finding in the text instead: “The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.” Omit the chart and alt text on X.
+- **F1** (major, rule 2, Bluesky, Nostr and X part 1): “We see little sign of it” is supported as an answer about this one measure, and “not prices” keeps it from becoming a pricing claim. The copy is less explicit than the page that the measure also cannot tell which currency people count in, and that part of the decline could come from the fixed sat step rather than behaviour.  
+  Fix: Use the narrower interpretation “this one measure shows no sign of round-bitcoin amounts spreading among small on-chain outputs” and retain “These numbers describe how amounts are written, not what anything is priced in.” If retaining the broader unit-of-account interpretation, add “Part of the size pattern and part of the decline can come from this rather than from behaviour” after identifying the fixed sat step.
+- **F2** (major, rule 2, X part 1 and claim table): “Lightning payments aren’t visible on the chain” is less precise than the claim table and the page. Individual payments are not visible one by one, but the transactions that fund or settle them are.  
+  Fix: Use “Payments over Lightning … aren’t visible one by one on the chain; only the transactions that fund or settle them are.”
+- **F3** (minor, rule 0, Bluesky, Nostr and X part 1): The body moves from “Is bitcoin used as a unit of account?” to “we see little sign of it” without giving the measured result. “Unit of account”, “outputs” and “sats” are also left unexplained. The evidence currently sits in the chart description.  
+  Fix: Use the study’s plain question “Does anyone price in bitcoin?” and put a finding before the interpretation: “the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.” Keep the small-output and simple-transaction scope and identify 2026 as partial.
+- **F4** (minor, rule 0, X part 1 image alt): The supplied “Line chart, 2014 to 2026” alt text indicates a chart for a version that should be text only.  
+  Fix: Omit the chart and alt text on X and carry a published numerical result in the body.
