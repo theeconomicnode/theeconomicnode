@@ -1,0 +1,72 @@
+<!--{"title":"How to cite a study, its data or a single finding","description":"How to cite a study from The Economic Node, its dataset or one numbered finding: versions, BibTeX and RIS files, finding links, facts files and DOIs.","path":"/methods/notes/how-to-cite-our-research/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"How to cite Bitcoin economics research | The Economic Node"}-->
+<h1>How to cite a study, its data or a single finding</h1>
+<p class="lede">A citation should take a reader back to exactly what you read: the same version, the same numbers and the same qualifications. Every study we publish comes with citations that are ready to use, for the whole study, for its dataset and for each numbered finding. This note shows how to use them, with study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, as the example throughout.</p>
+
+<h2>Cite the version you read</h2>
+<p>Studies are versioned. If a later version corrects or extends a study, it gets a new version number, and the earlier versions stay available with a dated note of what changed and why (<a href="/methods/">how our methods work</a>). The report itself is never rewritten. So every citation we generate names the version, and yours should too: "version 1.0" tells a reader which numbers you saw, even after version 2 exists.</p>
+<p>The author is always "The Economic Node", written as an organisation and never as a person. In BibTeX the double braces in <code>{{The Economic Node}}</code> stop the name from being split into a first name and surname.</p>
+
+<h2>Ready-made citations on every study page</h2>
+<p>After the article, the collapsed section <b>Cite this study</b> has the citation in three styles (a plain form, APA and Chicago), a button that copies it, and two files:</p>
+<ul>
+<li><b>BibTeX</b> (<code>cite.bib</code>), for LaTeX and most reference software;</li>
+<li><b>RIS</b> (<code>cite.ris</code>), which Zotero, Mendeley and EndNote import directly.</li>
+</ul>
+<p>Both files sit next to the study at a predictable address, <code>/research/&lt;study&gt;/cite.bib</code> and <code>/research/&lt;study&gt;/cite.ris</code>. This is the first entry of study #1's <a href="/research/does-anyone-price-in-bitcoin/cite.bib">cite.bib</a>, shortened only by leaving out its abstract and keywords:</p>
+<pre><code>@techreport{economicnode1v10,
+  author = {{The Economic Node}},
+  title = {{Does anyone price in bitcoin?}},
+  institution = {The Economic Node},
+  type = {Study},
+  number = {1},
+  year = {2026},
+  month = {12},
+  version = {1.0},
+  url = {https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/},
+  note = {Version 1.0. Data CC0 1.0, code MIT, text CC BY 4.0}
+}</code></pre>
+<p>Add the file to your bibliography and cite it with <code>\cite{economicnode1v10}</code>. The key contains the study number and the version (1 and v10 for version 1.0), so a later version gets a different key and an old reference never quietly points to new numbers.</p>
+<p>Each study page also carries standard citation tags in its HTML (the <code>citation_*</code> tags that Google Scholar reads), so reference tools that save from the browser, such as the <a href="https://www.zotero.org/download/connectors">Zotero Connector</a>, pick up the title, author, date, version and report number without any typing.</p>
+
+<h2>Cite the data on its own</h2>
+<p>The same <code>cite.bib</code> and <code>cite.ris</code> files hold a second entry, for the dataset:</p>
+<pre><code>@misc{economicnode1v10data,
+  author = {{The Economic Node}},
+  title = {{Data for ``Does anyone price in bitcoin?''}},
+  year = {2026},
+  howpublished = {Dataset, version 1.0},
+  url = {https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/#data},
+  note = {Aggregate data, CC0 1.0. Underlies study Does anyone price in bitcoin?}
+}</code></pre>
+<p>Use it when you work with the numbers themselves: a new chart, a regression, a comparison with another source. Our datasets are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, so no citation is legally required. We still ask for one, because it is the only way your readers can find the exact table you used. Dataset versions follow the study's: data at a <code>/v1/</code> address never changes, and a revised dataset gets a new path, so a citation to version 1 stays true.</p>
+
+<h2>Cite a single finding</h2>
+<p>A study usually makes several claims of different strength. Each one is numbered, labelled and linkable. In study #1, the decline in bitcoin rounding is finding F2, at <a href="/research/does-anyone-price-in-bitcoin/#finding-F2">#finding-F2</a>. Linking to the finding rather than the top of the page takes your reader to the sentence you relied on, with its label beside it.</p>
+<p>The labels matter when you cite. A <b>confirmatory</b> finding was tested under rules written down before the confirming data was examined. An <b>exploratory</b> one was noticed in the data and has not had that test. An <b>interpretive</b> one is our reading of what a pattern means. A finding's status (supported, qualified, contradicted and so on) can change later, if new evidence replicates or challenges it. Citing an interpretation as if it were a tested result is the most common way a careful study gets misquoted.</p>
+<p>Each study's facts file, <code>/data/&lt;study&gt;/facts.json</code>, holds every finding word for word with its label, status, link and a ready-made citation, plus the study's "does not show" line. These five lines of Python pull them out for finding F2 of study #1:</p>
+<pre><code>import json, urllib.request
+url = "https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/facts.json"
+facts = json.load(urllib.request.urlopen(url))
+f = next(x for x in facts["findings"] if x["id"] == "F2")
+print(f["text"], f["evidence"], f["status"], f["cite"], facts["doesNotShow"], sep="\n")</code></pre>
+<p>Output:</p>
+<pre><code>The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.
+confirmatory
+supported
+The Economic Node (2026). Does anyone price in bitcoin?, finding F2 (version 1.0). https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/#finding-F2
+No result here shows that goods or services are priced in dollars, or in bitcoin.</code></pre>
+<p>If you quote a number, quoting the "does not show" line with it is the simplest way to keep your reader from reading more into it than the study supports.</p>
+
+<h2>DOIs</h2>
+<p>A DOI is a permanent identifier that keeps working even if a web address changes. Each published study is set up to be deposited on <a href="https://zenodo.org/">Zenodo</a>, an open research repository run by CERN, which issues two DOIs: one for the exact version, and one for "all versions" that always resolves to the latest. Cite the version DOI when your argument depends on specific numbers, which is nearly always; use the all-versions DOI only when you mean the study as a continuing piece of work.</p>
+<p>When a study's DOI is assigned, it is added automatically to the page, the BibTeX and RIS files, the citation tags and the facts file. Until then, the versioned web address in the citation is the stable reference. Every published page, its data and its code are also copied to the <a href="https://web.archive.org/">Internet Archive</a> at publication, and the study's materials list those independent copies.</p>
+
+<h2>Three mistakes to avoid</h2>
+<ul>
+<li><b>Dropping the qualification.</b> Study #1 finds that small outputs are more often round in dollars than in 10,000-sat steps, but not more often than in 1,000-sat steps. Quoting the first half alone reverses part of the result.</li>
+<li><b>Calling it peer-reviewed.</b> Our studies are tested against protocols fixed in advance, published with their data and code, and checked by adversarial reviews. They are not journal peer review, and a citation should not imply that they are.</li>
+<li><b>Citing outputs as payments.</b> Our measures count transaction outputs, which include change and batched transfers. Write "outputs" or "transactions" where the study does, not "payments" or "people".</li>
+</ul>
+
+<h2>What this note does not cover</h2>
+<p>Downloading and analysing the data, embedding charts with their credit attached, and asking an AI assistant about a study each have their own note. If a citation file is wrong or missing something, <a href="/contact/">tell us</a>: corrections to how we can be cited are fixed like any other correction.</p>
