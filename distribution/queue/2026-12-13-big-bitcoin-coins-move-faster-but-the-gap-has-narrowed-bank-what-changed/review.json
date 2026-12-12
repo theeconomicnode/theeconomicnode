@@ -1,0 +1,82 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
+ "post_sha256": "8c2183de9d82f5c5d32d95aab1b6af8e0fa20a32a3db0e7e7aaac8270052f365",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0282,
+ "usage": {
+  "prompt_tokens": 22251,
+  "completion_tokens": 6828,
+  "total_tokens": 29079,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3999,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for correction and human approval. The largest-band comparison can be read as using the wrong baseline, and none of the versions says that measured spending includes transfers between one owner's own wallets.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "Under 'After 2022', 'fell from 44 to 17' reads as a drop from the period just before 2023. The 44 figure is for 2014–19; the 2020–22 figure was 74. The copy also leaves the 2023–25 endpoint implicit.",
+   "fix": "Use 'The size gap narrowed after 2022', then date the comparisons explicitly. For the largest band: '100 BTC or more, fell from 44 a year in 2014–19, and 74 in 2020–22, to 17' in 2023–25."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "'Bitcoin spent' is presented as the numerator without saying what counts as spending. Readers can take it to mean payments rather than coin movement that includes self-transfers. X's 'not how often any coin moves' addresses a different limitation.",
+   "fix": "Add 'This is about coins, not people, and coin movement includes transfers between one owner's own wallets.'"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "'Bitcoin spent a year ÷ held' and 'relative to the bitcoin held' omit that holdings are averaged. The rates 'about 2' and '17' should also carry their annual unit.",
+   "fix": "Use 'the bitcoin spent from a band in a year, divided by the bitcoin the band held on an average day'. Use 'about 2 a year' and '17 a year'."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "'Coin sizes moved toward each other' can sound as if the amounts changed size, rather than their turnover rates converging. 'Sats' is also left unexplained.",
+   "fix": "Use 'The size gap narrowed after 2022' and gloss the unit once: 'a sat is a hundred-millionth of a bitcoin'."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "'Across three eras' does not identify all the periods, and 'go 43.7, 74.4, 16.8' gives no unit. The description also lacks a source credit and does not say the fitted gap uses all eight bands.",
+   "fix": "Specify 'Turnover per year', '2014–19, 2020–22 and 2023–25', 'on a line fitted across all eight sizes', and 'Source: The Economic Node.'"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "A 'Slope chart' image alt is supplied for a text-only X version.",
+   "fix": "Keep the X version text only; put the dates and units in part 1."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered slope chart retains the published source credit, units, period labels and caption."
+ ],
+ "responses": {}
+}

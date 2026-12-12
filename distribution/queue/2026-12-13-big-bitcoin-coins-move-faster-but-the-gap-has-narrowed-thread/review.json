@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread",
+ "post_sha256": "3f6eb1c9a672750083354d283ef635e92b6827c6c11fe6ccd21f22a2f8353ad6",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0282,
+ "usage": {
+  "prompt_tokens": 22251,
+  "completion_tokens": 6828,
+  "total_tokens": 29079,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3999,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No blocking finding. The fitted turnover comparison and its caveat match the study. The cash analogy is more specific than the source, and the chart alt lacks attribution.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "'In cash, big notes tend to sit in safes' turns a savings analogy into a claim about where banknotes are kept. The sentence quoted in the claim table is not in the supplied reader's question or page text. The page says large notes are widely held as savings.",
+   "fix": "Use 'large notes widely held as savings' and cite 'What it means' in the claim table."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "'Turns over far faster' leaves the measure unexplained on first use. Part 2 says what coin movement includes, but it does not explain what the fitted comparison divides by.",
+   "fix": "Gloss turnover as 'the bitcoin spent from a band in a year, divided by the bitcoin the band held on an average day'."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "The 'Dot plot of turnover per year' retains the units, dates and a meaningful description, but the alt gives no source credit.",
+   "fix": "Add 'Source: The Economic Node.'"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "A 'Dot plot' image alt is supplied for a text-only X version.",
+   "fix": "Keep the X version text only."
+  }
+ ],
+ "could_not_verify": [
+  "Whether large banknotes tend to be physically kept in safes; the source discusses savings, not storage locations.",
+  "Whether the rendered dot plot retains the published source credit and caption."
+ ],
+ "responses": {}
+}

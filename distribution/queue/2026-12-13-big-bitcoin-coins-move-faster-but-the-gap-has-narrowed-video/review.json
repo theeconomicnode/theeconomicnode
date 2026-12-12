@@ -1,0 +1,99 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video",
+ "post_sha256": "06ff68a350095b22c6d6e26366c371f096f6457bfa9a919262445d59fa1199a8",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-12",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0282,
+ "usage": {
+  "prompt_tokens": 22251,
+  "completion_tokens": 6828,
+  "total_tokens": 29079,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3999,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No blocking finding. The comparisons match the published short answer, but the descriptions should distinguish the two calculations. Bluesky needs the study link, and the video alt needs to be completed.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "'But the fitted gap fell' follows a comparison of just the two end bands. It does not tell readers that the 54-to-6.5 comparison comes from a fit across all eight bands, not the same calculation as the 39-times figure.",
+   "fix": "Use 'about 39 times as often' for the full-period comparison, then introduce the period comparison with 'on a line fitted across all eight sizes, the top-to-bottom gap'."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "'Yes and yes' answers two questions the standalone text never poses.",
+   "fix": "Start with 'Bigger coins, higher turnover: over 2014–2025'."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "'1,000–10,000-sat coins' uses an unexplained unit, and 'incl. own-wallet transfers' compresses the caveat into shorthand.",
+   "fix": "Use 'a sat is a hundred-millionth of a bitcoin' on first use and 'coin movement includes transfers between one owner's own wallets' for the caveat."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky part 1",
+   "problem": "The Bluesky version ends at '6.5 in 2023–25' without linking to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/ after the finding and caveat."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description",
+   "problem": "'With its frozen protocol' gives procedural detail in the study-link line and refers to one protocol where the materials list three.",
+   "fix": "Use 'The full study' and the study link."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube sign-off",
+   "problem": "'The Economic Node: understanding Bitcoin's economy, one finding at a time' embeds the promise line rather than retaining it as written.",
+   "fix": "Use 'Understanding Bitcoin's economy, one finding at a time.' as a standalone sentence."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 2,
+   "where": "Video alt, heatmap",
+   "problem": "'From 2020 the middle sizes ... fade while the smallest sizes darken slightly' repeats the study's chart alt but makes both changes sound concurrent from 2020. The article and published caption put the smallest band's clear rise after 2022.",
+   "fix": "Use the published caption: 'Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.'"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, chart descriptions",
+   "problem": "The alt says the charts have 'each with its published caption' but supplies no source credit and cuts the slope-chart description off at 'The lines converg'. That description also says only 'three eras' and gives turnover values without their annual unit.",
+   "fix": "Complete the slope-chart description with the published caption, specify 'Turnover per year' and '2014–19, 2020–22 and 2023–25', and retain 'Source: The Economic Node.' for each chart."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the video is silent, captioned, and shows all three charts with their published captions, source credits, units and date ranges.",
+  "Whether the video is licensed CC BY 4.0. The source specifies CC0 for data and MIT for code, not a licence for the video."
+ ],
+ "responses": {}
+}
