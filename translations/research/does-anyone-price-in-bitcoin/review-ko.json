@@ -1,235 +1,235 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ko",
- "translation_sha256": "bb301c8900f43e5d673c14e829d0803d677b224438d74f1f614407887469f1b2",
- "source_sha256": "5dd2379b04afbec16f4359d593954fee4f5d5e72c95a46fd375bc83a847f3c8c",
+ "translation_sha256": "b2583a33b8def399e3040e3d5383ac7a467ae043a3646de56842b02cd32931ba",
+ "source_sha256": "f7345dae21cb3350451ed494476861d3bd1963a2b67b54399017d36dedd08979",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "brief_sha256": "4b278ce0c9118e105e1bdeebc9f4f61fcee3d5430ce2e235e3d7b0670303e109",
- "bytes_sent": 120857,
- "tokens_in": 33485,
- "tokens_out": 24103,
- "cost_usd": 0.154,
- "verdict": "Only after the fixes below. The Korean can be published as a labelled translation once it distinguishes exact multiples from exact amounts, preserves the statistical meaning of “tied,” and clearly separates descriptive results from tested findings. The remaining fixes address scope, terminology, and the required Korean register.",
+ "bytes_sent": 122223,
+ "tokens_in": 33851,
+ "tokens_out": 18702,
+ "cost_usd": 0.1274,
+ "verdict": "Only after the fixes below. The translation needs corrections to several findings and disclosures: exact multiples must not read as rounding operations, a statistically unresolved comparison must not read as equality, and the start of a sustained lead must not read as the first lead ever recorded. The review and reassessment language also needs to distinguish opening scan artefacts, examining results, and flagging the study for reassessment.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "segment": 1,
-   "problem": "“있는가?” uses the plain register rather than the required polite register.",
+   "problem": "The plain-form question ending in “있는가?” does not follow the requested polite register.",
    "fix": "비트코인으로 가격을 매기는 사람이 있습니까?"
   },
   {
    "id": "F2",
    "severity": "minor",
    "segment": 2,
-   "problem": "“소액 비트코인 금액” is a machine-like noun stack, and “떨어질까” is in the plain register.",
-   "fix": "소액의 비트코인은 지금 달러로 딱 떨어집니까, 아니면 비트코인으로 딱 떨어집니까?"
+   "problem": "“소액 비트코인 금액” is an unnatural stack of modifiers, and “떨어질까?” uses the plain register.",
+   "fix": "소액의 비트코인은 이제 달러로 딱 떨어집니까, 아니면 비트코인으로 딱 떨어집니까?"
   },
   {
    "id": "F3",
    "severity": "minor",
    "segment": 4,
-   "problem": "“있는가?” is in the plain register. The repeated title should match segment 1.",
+   "problem": "“있는가?” uses the plain register.",
    "fix": "비트코인으로 가격을 매기는 사람이 있습니까?"
   },
   {
    "id": "F4",
    "severity": "minor",
    "segment": 5,
-   "problem": "“쓰이고 있는가?” is in the plain register; “떨어질까요?” also departs from the specified 합니다 style.",
-   "fix": "<b>독자의 질문: 비트코인은 실제로 돈으로 쓰이고 있습니까?</b> 이 연구는 그 질문에 답할 단서가 되는 한 가지 측면을 살펴봅니다. 사람들이 소액을 보낼 때, 그 금액은 비트코인으로 딱 떨어집니까, 아니면 달러로 딱 떨어집니까?"
+   "problem": "“쓰이고 있는가?” switches to the plain register in the opening question.",
+   "fix": "<b>독자의 질문: 비트코인은 실제로 돈으로 쓰이고 있습니까?</b>"
   },
   {
    "id": "F5",
-   "severity": "major",
+   "severity": "minor",
    "segment": 6,
-   "problem": "“2025년과 2026년 현재까지” makes the time scope hard to parse. “100달러 미만 출력” should explicitly make the cutoff a value of the output.",
-   "fix": "2025년과 2026년(현재까지 집계분)에 단순 트랜잭션에서 가치가 100달러 미만인 출력을 보면, 달러로 딱 떨어지는 출력의 추정 비율(우연으로 예상되는 몫을 뺀 값)은 정확히 10,000 sats의 배수인 출력의 비율보다 높습니다."
+   "problem": "“2025년과 2026년 현재까지” does not clearly attach the partial-year qualification to 2026 alone.",
+   "fix": "2025년과 2026년(집계 시점까지)에"
   },
   {
    "id": "F6",
    "severity": "minor",
-   "segment": 6,
-   "problem": "“소액 금액” repeats the same idea and reads like a literal translation.",
-   "fix": "<b>블록체인에서는 소액이 비트코인으로 딱 떨어지는 경우가 늘고 있다는 징후가 거의 보이지 않습니다.</b>"
+   "segment": 11,
+   "problem": "“2014년 이후” can be read as excluding 2014; “since 2014” includes it.",
+   "fix": "2014년부터 해마다 약 2%에서 5% 사이였습니다."
   },
   {
    "id": "F7",
    "severity": "minor",
-   "segment": 8,
-   "problem": "“한 문장으로 본 발견” reads as a literal calque rather than a heading introducing a one-sentence statement.",
-   "fix": "발견을 한 문장으로 요약하면"
+   "segment": 13,
+   "problem": "“2015년의 스팸 달들을” is a literal rendering that obscures the fact that the check removes the months associated with the spam activity.",
+   "fix": "2015년 스팸 활동 기간에 해당하는 달을 제외하거나 기간을 2016년부터 시작해도(둘 다 사전 등록됨)"
   },
   {
    "id": "F8",
-   "severity": "minor",
-   "segment": 9,
-   "problem": "“주요 판정 단위” introduces the idea of an adjudication unit rather than saying that amounts are round at Bitcoin's main units.",
-   "fix": "그 금액은 이제 비트코인의 주요 단위로 딱 떨어지는 경우보다 달러로 딱 떨어지는 경우가 더 많습니다."
+   "severity": "major",
+   "segment": 19,
+   "problem": "“1,000 sats로 딱 떨어지는 비율” can mean outputs equal to 1,000 sats, not outputs whose amounts are multiples of it.",
+   "fix": "금액이 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
   },
   {
    "id": "F9",
    "severity": "minor",
-   "segment": 13,
-   "problem": "“트랜잭션 형태와 달러 규모” leaves it unclear that size is the dollar value of the output.",
-   "fix": "출력은 트랜잭션 형태와 출력의 달러 환산 금액에 따라 나눕니다."
+   "segment": 19,
+   "problem": "“2층” reads as a building floor and does not match this page’s section label “2부.”",
+   "fix": "(2부의 표 참고)"
   },
   {
    "id": "F10",
    "severity": "minor",
-   "segment": 13,
-   "problem": "“2015년의 스팸 달들” is a machine-like rendering of the months affected by spam.",
-   "fix": "2015년에 스팸 활동이 있었던 달을 제외하거나 기간을 2016년부터 시작해도(둘 다 사전 등록됨)"
+   "segment": 20,
+   "problem": "“어느 쪽에서 금액이 더 자주 딱 떨어지는지” describes only which side leads, rather than the observed difference in rounding.",
+   "fix": "데이터는 두 통화 기준에서 금액이 딱 떨어지는 비율의 차이를 보여 줄 뿐, 그 이유는 보여 주지 않습니다."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“1,000 sats로 딱 떨어지는 비율” can be read as the share of outputs worth exactly 1,000 sats instead of the share at any exact multiple of 1,000 sats.",
-   "fix": "정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
+   "severity": "minor",
+   "segment": 22,
+   "problem": "“딱 떨어지는 금액의 비율, 연도별” makes the caption sound like a ratio of monetary amounts; the statistic is a share of outputs.",
+   "fix": "2014–2026년 단순 트랜잭션의 소액 출력(100달러 미만) 중 금액이 딱 떨어지는 출력의 연도별 비율(2026년은 12월 9일까지)"
   },
   {
    "id": "F12",
    "severity": "minor",
-   "segment": 19,
-   "problem": "“2층” denotes a physical floor and is inconsistent with “2부” in the navigation and other cross-references.",
-   "fix": "(표는 2부 참고)"
+   "segment": 24,
+   "problem": "In “비트코인에 기록된 이미지 같은 데이터를 담은,” the modifier can attach only to “이미지”; the English says the data, of which images are an example, are written into Bitcoin.",
+   "fix": "<dfn>인스크립션</dfn> 출력(이미지 등의 데이터를 담은 소액 코인으로, 그 데이터는 비트코인에 기록됩니다)"
   },
   {
    "id": "F13",
    "severity": "minor",
-   "segment": 22,
-   "problem": "“딱 떨어지는 금액의 비율” obscures that the chart measures a share of outputs, not a share of monetary value.",
-   "fix": "단순 트랜잭션의 소액 출력(100달러 미만) 가운데 금액이 딱 떨어지는 출력의 비율, 연도별, 2014–2026년(2026년은 12월 9일까지)"
+   "segment": 26,
+   "problem": "“본 실행” is an opaque literal rendering of the study’s main analysis run.",
+   "fix": "출처: The Economic Node, 2026년 12월 10일에 실행한 주 분석. 2026년은 일부 기간(1월 1일부터 12월 9일까지)만 포함합니다."
   },
   {
    "id": "F14",
    "severity": "minor",
-   "segment": 24,
-   "problem": "“점선” can mean a dotted line; the chart key specifically says dashed.",
-   "fix": "주황색 파선은 1,000 sats의 배수도 셉니다."
+   "segment": 27,
+   "problem": "“무엇을 측정했나” uses a plain-form question where a neutral heading would fit.",
+   "fix": "측정한 내용"
   },
   {
    "id": "F15",
    "severity": "minor",
-   "segment": 26,
-   "problem": "“본 실행” is a literal calque of “main run” and does not clearly identify this as the main analysis.",
-   "fix": "출처: The Economic Node, 2026년 12월 10일에 실행한 주 분석. 2026년 데이터는 1월 1일부터 12월 9일까지의 일부 기간만 포함합니다."
+   "segment": 28,
+   "problem": "“0.00052381 BTC 처럼” incorrectly separates the particle from BTC.",
+   "fix": "0.00052381 BTC처럼"
   },
   {
    "id": "F16",
    "severity": "minor",
-   "segment": 27,
-   "problem": "“측정했나” uses the plain register.",
-   "fix": "측정한 항목"
+   "segment": 32,
+   "problem": "“진한 주황색” adds a claim about shade; the English identifies the solid orange bar.",
+   "fix": "주황색으로 채운 막대는 정확히 10,000 sats의 배수인 출력의 비율을 나타내며, 옅은 막대는 1,000 sats의 배수도 셉니다."
   },
   {
    "id": "F17",
    "severity": "minor",
-   "segment": 28,
-   "problem": "“깔끔하게 0.001 BTC를 보냅니다” makes “clean” describe the act of sending rather than the amount.",
-   "fix": "비트코인으로 계산하는 사람은 딱 떨어지는 금액인 0.001 BTC를 보냅니다."
+   "segment": 32,
+   "problem": "The quoted cross-reference “두 지표를 비교할 수 있는가?” must match the corrected heading in segment 129.",
+   "fix": "(\"두 지표를 비교할 수 있습니까?\" 참고)"
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“지불이나 보낸 사람을 나타내는 표시가 아닙니다” does not clearly convey that shape identifies neither whether there was a payment nor who sent it.",
-   "fix": "형태는 구조에 따른 분류일 뿐, 트랜잭션에 지불이 있었는지 또는 누가 보냈는지를 나타내지 않습니다."
+   "severity": "minor",
+   "segment": 34,
+   "problem": "“본 실행” is opaque and should match the wording in segment 26.",
+   "fix": "출처: The Economic Node, 주 분석 실행 결과."
   },
   {
    "id": "F19",
    "severity": "minor",
-   "segment": 32,
-   "problem": "“진한 주황색” identifies the bar by darkness, while the source identifies it by its solid fill.",
-   "fix": "속을 주황색으로 채운 막대는 정확히 10,000 sats의 배수인 출력의 비율을 나타내며, 옅은 막대는 1,000 sats의 배수도 셉니다."
+   "segment": 36,
+   "problem": "“마지막 단계인 2024년에서 2025년으로의 변화는 양쪽에서 왔습니다” sounds literal and does not identify what changed on both sides until the next sentence.",
+   "fix": "2024년에서 2025년으로 넘어갈 때의 마지막 변화에는 두 비율의 변화가 모두 작용했습니다."
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“큰 금액일수록 통과하기 쉽다” implies a progressively easier test as amounts rise. The source only says the test is easier to pass for large amounts.",
-   "fix": "큰 금액은 이 검정을 통과하기가 더 쉽기 때문입니다("
+   "severity": "major",
+   "segment": 36,
+   "problem": "“실제적이지만 취약한 증거” can mean practical evidence. The English says the evidence is real but fragile, not that it is practical.",
+   "fix": "이 점은 이 연구에만 해당하지 않습니다. 체인에는 사람들이 어떤 통화로 계산하는지 가늠할 근거가 실제로 있지만, 그 근거는 견고하지 않습니다. 하나의 대표 수치만 보면 답이 정의에 얼마나 좌우되는지 놓칠 수 있습니다."
   },
   {
    "id": "F21",
    "severity": "minor",
-   "segment": 34,
-   "problem": "“본 실행” is a calque of “main run,” and “154.5백만 개” reads like a machine-assembled quantity in prose.",
-   "fix": "출처: The Economic Node, 주 분석 결과. 2025년 한 해 전체; 단순 트랜잭션의 출력 수는 백만 개 단위로 154.5입니다."
+   "segment": 38,
+   "problem": "“집계한 금액보다 많습니다” can suggest a comparison of monetary totals rather than how often outputs meet each criterion.",
+   "fix": "이제 달러로 딱 떨어지는 출력이 비트코인 쪽의 주요 기준을 충족하는 출력보다 더 많습니다."
   },
   {
    "id": "F22",
    "severity": "minor",
-   "segment": 36,
-   "problem": "“이 교훈은 이 연구를 넘어섭니다” and “실제적이지만 취약한 증거” are literal calques that obscure the point about real evidence that is not robust.",
-   "fix": "이 점은 이 연구에만 해당하지 않습니다. 사람들이 어떤 통화로 계산하는지에 관한 증거가 체인에 실제로 있지만, 그 증거는 견고하지 않습니다. 대표 수치 하나만으로는 답이 정의에 얼마나 좌우되는지가 가려질 수 있습니다."
+   "segment": 42,
+   "problem": "“놓치는 달러로 딱 떨어지는 금액이 적은” stacks modifiers in a way that makes the detection condition hard to parse.",
+   "fix": "탐지 문제를 살펴보려면 가격 변동이 작은 평온한 날에 비교를 반복합니다. 그런 날에는 달러로 딱 떨어지는 금액이 집계에서 덜 누락되지만, 누락이 전혀 없지는 않습니다."
   },
   {
    "id": "F23",
-   "severity": "major",
-   "segment": 38,
-   "problem": "“집계한 금액보다 많습니다” can sound like a comparison of monetary amounts rather than counts of outputs.",
-   "fix": "이제 달러로 딱 떨어지는 출력이 비트코인 쪽의 주요 기준을 충족하는 출력보다 많습니다."
+   "severity": "minor",
+   "segment": 42,
+   "problem": "“크기가 조정되는 비트코인 검정” leaves it unclear what scales with the amount.",
+   "fix": "sats 간격 문제를 살펴보려면 금액 규모에 따라 판정 기준이 달라지는 비트코인 검정이 필요합니다. 이 데이터로는 그런 검정을 할 수 없으며, 다음 스캔에서 그 검정을 합니다."
   },
   {
    "id": "F24",
    "severity": "minor",
-   "segment": 41,
-   "problem": "“이 간격은 소액 지불에서 차지하는 비중이 커졌습니다” has a malformed topic construction.",
-   "fix": "가격이 오르면서 소액 지불에서 이 간격이 차지하는 비중이 커졌습니다."
+   "segment": 43,
+   "problem": "“평온한 날의 1.9%보다 변동이 큰 날의 2.8%로 다소 높았으므로” mixes the grammar for a comparison with the grammar for a change.",
+   "fix": "비트코인 비율도 평온한 날에는 1.9%, 변동이 큰 날에는 2.8%로, 변동이 큰 날에 다소 높았습니다. 따라서 두 종류의 날은 탐지 정도뿐 아니라 활동 자체도 다릅니다."
   },
   {
    "id": "F25",
-   "severity": "major",
-   "segment": 42,
-   "problem": "“놓치는 달러로 딱 떨어지는 금액이 적은” makes it hard to tell what is missed and why. “그것이 불가능하며, 다음 스캔에서 수행합니다” leaves the planned test vague.",
-   "fix": "<b>둘을 구별할 방법:</b> 탐지 문제를 살펴보려면 가격 변동이 작은 날에 비교를 반복합니다. 그런 날에는 달러로 딱 떨어지는 금액을 덜 놓치지만, 전혀 놓치지 않는 것은 아닙니다. 우리는 이 점검을 데이터를 보기 전에 정했습니다. sats 간격 문제를 살펴보려면 금액 규모에 맞춰 판정 기준을 조정하는 비트코인 검정이 필요합니다. 이 데이터로는 그런 검정을 할 수 없지만, 다음 스캔에서는 이 검정을 실시합니다."
+   "severity": "minor",
+   "segment": 44,
+   "problem": "“50달러가 가격인지 50달러어치 비트코인 구매인지” directly equates a recorded amount with an act of purchase.",
+   "fix": "그리고 딱 떨어지는 50달러라는 금액이 가격을 나타내는지, 50달러어치 비트코인 구매를 나타내는지."
   },
   {
    "id": "F26",
    "severity": "minor",
-   "segment": 43,
-   "problem": "“평온한 날의 1.9%보다 변동이 큰 날의 2.8%로 다소 높았으므로” combines incompatible comparison constructions and makes the reference of the two percentages hard to follow.",
-   "fix": "비트코인 비율도 평온한 날에는 1.9%, 변동이 큰 날에는 2.8%로 변동이 큰 날에 다소 높았습니다. 따라서 두 부류의 날은 탐지 정도뿐 아니라 활동 구성도 다릅니다."
+   "segment": 45,
+   "problem": "“무엇을 의미하나” uses a plain-form question.",
+   "fix": "이 결과가 의미하는 것"
   },
   {
    "id": "F27",
    "severity": "minor",
-   "segment": 45,
-   "problem": "“의미하나” uses the plain register.",
-   "fix": "이 결과가 뜻하는 것"
+   "segment": 46,
+   "problem": "“물건의 가격을 매기는 수단” can restrict the monetary stage to pricing physical goods; the English is about pricing generally.",
+   "fix": "그 뒤에야 가격을 매기는 기준이 된다는 것입니다."
   },
   {
    "id": "F28",
-   "severity": "minor",
-   "segment": 46,
-   "problem": "“물건의 가격” narrows “price things in” to physical goods. “우리가 말할 수 있는 최대치는” is a literal calque of the limit on the claim.",
-   "fix": "먼저 사람들이 그 돈으로 저축하고, 다음으로 그 돈을 써서 지출하며, 그 뒤에야 그 돈을 단위로 가격을 매긴다는 것입니다. … 이 지표 하나로 말할 수 있는 것은 온체인 소액 출력에서 비트코인으로 딱 떨어지는 금액이 늘고 있다는 징후가 보이지 않는다는 데까지입니다."
+   "severity": "critical",
+   "segment": 47,
+   "problem": "“입증하는 것” frames the positive side of the heading as proof, stronger than what the paragraph establishes: what the ledger shows and what is merely consistent with it.",
+   "fix": "<b>이 결과로 확인할 수 있는 것과 확인할 수 없는 것.</b>"
   },
   {
    "id": "F29",
-   "severity": "major",
-   "segment": 47,
-   "problem": "“이것이 입증하는 것과 입증하지 못하는 것” suggests a proof, whereas the section distinguishes what the research establishes from what it merely supports as an interpretation.",
-   "fix": "<b>이 연구로 확인할 수 있는 것과 확인할 수 없는 것.</b>"
+   "severity": "minor",
+   "segment": 49,
+   "problem": "“어느 비율이든 움직일 수 있습니다” is a literal construction that obscures that change outputs could affect either estimate.",
+   "fix": "잔돈은 비트코인 집계에 들어갈 수도, 딱 떨어지는 달러 금액 근처에 들어갈 수도, 배경 구간에 들어갈 수도 있으므로 두 비율 중 어느 쪽에든 영향을 줄 수 있습니다."
   },
   {
    "id": "F30",
-   "severity": "major",
+   "severity": "minor",
    "segment": 50,
-   "problem": "“수수료가 오르자” frames the possible move as a response to rising fees; “as fees rose” gives the timing without establishing that causal link. “그 자금을 넣거나” is also unclear about what the funding transactions do.",
-   "fix": "라이트닝을 통한 지불이나 수탁 계좌 안에서 이루어지는 지불은 체인에서 하나하나 보이지 않으며, 자금을 공급하거나 정산하는 트랜잭션만 보입니다. 수수료가 오르는 동안 sats로 계산하는 사람들이 소액 지불을 그쪽으로 옮겼을 수 있으며, 그랬다면 온체인에서 비트코인으로 딱 떨어지는 금액의 비율은 낮아졌을 것입니다."
+   "problem": "“수수료가 오르자” can state that the rise prompted the move; “as fees rose” places the possible move amid rising fees.",
+   "fix": "수수료가 오르는 가운데 sats로 계산하는 사람들이 소액 지불을 그쪽으로 옮겼을 수 있으며"
   },
   {
    "id": "F31",
    "severity": "major",
    "segment": 51,
-   "problem": "“반드시 50달러라는 가격은 아닙니다” leaves the negation awkwardly scoped. The two alternatives are explanations for the amount other than a price.",
-   "fix": "딱 떨어지는 50달러는 50달러로 정해진 가격이 아니라, 누군가가 50달러어치 비트코인을 샀거나 지갑에 금액을 달러로 입력한 결과일 수 있습니다."
+   "problem": "“반드시 50달러라는 가격은 아닙니다” makes the non-price reading a separate, awkward qualification. The two examples are alternatives to interpreting the recorded amount as a price.",
+   "fix": "딱 떨어지는 50달러는 가격이 아니라, 누군가 50달러어치 비트코인을 샀거나 지갑에 달러로 금액을 입력한 결과일 수 있습니다."
   },
   {
    "id": "F32",
@@ -240,631 +240,575 @@
   },
   {
    "id": "F33",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“시기는 토큰 프로토콜과 맞아떨어지지만” sounds more conclusive than the source's compatibility claim. “그것을 식별할 수 없습니다” does not make clear what the data cannot identify.",
-   "fix": "급증 시점은 토큰 프로토콜이 영향을 미쳤을 가능성과 부합하지만, 이 데이터로는 어떤 출력이 토큰 프로토콜과 관련되는지 식별할 수 없습니다."
+   "severity": "minor",
+   "segment": 53,
+   "problem": "“인스크립션과 토큰 출력” can be read as inscriptions themselves and token outputs. Both modifiers refer to outputs.",
+   "fix": "인스크립션 출력과 토큰 출력이 2023–24년에 영향을 미쳤을 수 있지만, 이 데이터로는 검정할 수 없습니다."
   },
   {
    "id": "F34",
-   "severity": "minor",
-   "segment": 56,
-   "problem": "“새롭게 알게 된 점” says what was newly learned, not how the authors' understanding changed.",
-   "fix": "이해가 어떻게 달라졌는지와 다음 단계"
+   "severity": "major",
+   "segment": 54,
+   "problem": "“소액 출력의 수 가운데 … 초과한 분이 모두 비트코인으로 딱 떨어지지 않는다” applies the classification to part of a count rather than to the excess outputs.",
+   "fix": "소액 출력 중 개수로 보아 2022년 수준을 초과하는 출력은 모두 비트코인으로 딱 떨어지지 않는다고 가정해도 감소는 유지됩니다."
   },
   {
    "id": "F35",
-   "severity": "major",
-   "segment": 57,
-   "problem": "“직접 비교한 연구를 찾지 못했습니다” narrows “we found no direct comparison” to a search for studies. “반하는 방향을 가리켰습니다” is a literal calque.",
-   "fix": "이는 비트코인이 계산 단위로 자리 잡고 있다는 해석에 반하는 정황이었습니다. … 같은 출력을 대상으로 규모별로 비트코인의 전체 역사에 걸쳐 달러 기준과 비트코인 기준을 직접 비교한 사례는 찾지 못했습니다."
+   "severity": "minor",
+   "segment": 54,
+   "problem": "“시기는 토큰 프로토콜과 맞아떨어지지만 … 그것을 식별” suggests an exact match and leaves the thing that cannot be identified unclear.",
+   "fix": "출력 수가 늘어난 시기는 토큰 프로토콜과 부합하지만, 이 데이터로는 토큰 출력을 식별할 수 없습니다."
   },
   {
    "id": "F36",
-   "severity": "major",
-   "segment": 58,
-   "problem": "“비트코인으로 딱 떨어지는 주요 비율” makes “main” describe the ratio rather than the criterion. “마지막 단계는 양쪽에서 왔습니다” does not identify what both sides contributed to.",
-   "fix": "<b>현재:</b> 온체인 소액 출력에서 달러로 딱 떨어지는 순비율은 비트코인 쪽의 주요 기준에 따른 비율보다 높다고 말할 수 있습니다. 십 년 동안 격차 변화의 대부분은 비트코인으로 딱 떨어지는 금액이 드물어진 데서 왔으며, 2024–25년의 마지막 격차 변화에는 양쪽 비율의 변화가 모두 영향을 미쳤습니다."
+   "severity": "minor",
+   "segment": 56,
+   "problem": "“새롭게 알게 된 점” conveys new knowledge but loses the heading’s contrast between the earlier and current understanding.",
+   "fix": "이해가 달라진 점과 다음 단계"
   },
   {
    "id": "F37",
    "severity": "minor",
-   "segment": 58,
-   "problem": "“2015년의 스팸 달들” and “열려 있는 문제입니다” are literal constructions that obscure the exclusion and the remaining uncertainty.",
-   "fix": "이 하락은 2015년에 스팸 활동이 있었던 달을 제외하거나 비교를 2016년부터 시작해도 유지됩니다. 대액 출력은 달러보다 비트코인으로 딱 떨어지는 경우가 훨씬 많지만, 이 차이 중 어느 정도가 지표 자체에서 비롯되는지는 아직 알 수 없습니다."
+   "segment": 57,
+   "problem": "“점점 더 세밀한 정밀도로 적히고” is an unnatural rendering of increasing numerical precision.",
+   "fix": "비트코인 금액이 갈수록 더 세밀한 단위까지 적힌다는 점을 보여 주었으며"
   },
   {
    "id": "F38",
-   "severity": "major",
-   "segment": 62,
-   "problem": "“비트코인 끝자리 검정” suggests a test of trailing digits rather than a roundness test whose criterion scales with the amount. “이야기를 할까요” is a literal rendering here.",
-   "fix": "금액 규모에 맞춰 판정 기준을 조정하는 비트코인 검정에서도 같은 결과가 나옵니까?"
+   "severity": "minor",
+   "segment": 58,
+   "problem": "“마지막 단계는 양쪽에서 왔고” is literal, and “스팸 달들” obscures the periods excluded from the check.",
+   "fix": "십 년 동안 격차 변화의 대부분은 비트코인으로 딱 떨어지는 금액이 드물어진 데서 비롯됐습니다. 다만 2024–25년 사이의 마지막 변화에는 두 비율의 변화가 모두 작용했습니다. 이 감소는 2015년 스팸 활동 기간에 해당하는 달을 제외하거나 비교를 2016년부터 시작해도 유지됩니다."
   },
   {
    "id": "F39",
    "severity": "major",
-   "segment": 63,
-   "problem": "“정기 지불은 달러로 고정될까요” can sound like a question about fixing the payment currency rather than about whether recurring payment amounts stay constant in that currency.",
-   "fix": "반복되는 지불의 금액은 달러 기준으로 일정하게 유지됩니까, 아니면 sats 기준으로 일정하게 유지됩니까?"
+   "segment": 62,
+   "problem": "“크기가 조정되는 비트코인 끝자리 검정” can be read as a test of trailing digits. The question concerns a roundness criterion that scales with the amount.",
+   "fix": "금액 규모에 따라 판정 기준이 달라지는 비트코인 검정에서도 같은 결과가 나올까요?"
   },
   {
    "id": "F40",
-   "severity": "minor",
-   "segment": 64,
-   "problem": "“여러분에게 주는 의미” reads as a literal calque.",
-   "fix": "이 결과가 독자에게 뜻하는 것"
+   "severity": "major",
+   "segment": 63,
+   "problem": "“정기 지불” narrows recurring payments to regular or scheduled payments, and “고정될까요” asks about becoming fixed rather than staying fixed.",
+   "fix": "반복되는 지불의 금액은 달러 기준으로 일정하게 유지됩니까, 아니면 sats 기준으로 일정하게 유지됩니까?"
   },
   {
    "id": "F41",
-   "severity": "critical",
+   "severity": "minor",
    "segment": 65,
-   "problem": "“십 년 전보다 더 적습니다” can be read as a decline in the absolute number rather than in frequency. “비트코인 자신의 원장” and “온체인 소액 금액” are machine-like constructions.",
-   "fix": "비트코인이 일상에서 쓰이는 돈이 되어 사람들이 비트코인으로 가격을 매긴다는 말을 듣는다면, 비트코인 원장 자체는 그 주장을 뒷받침하지 않습니다. 온체인에서 소액이 비트코인으로 딱 떨어지는 경우는 드물며, 그 빈도는 십 년 전보다 더 낮습니다."
+   "problem": "“비트코인 자신의 원장” and “일상의 돈” read as literal calques. “더 적습니다” also leaves the comparison less clearly about frequency.",
+   "fix": "비트코인이 일상에서 가격을 매기는 데 쓰이는 돈이 되었다는 말을 듣는다면, 비트코인 원장은 그 말을 뒷받침하지 않습니다. 소액의 온체인 금액이 비트코인으로 딱 떨어지는 경우는 드물며, 십 년 전보다 더 드뭅니다."
   },
   {
    "id": "F42",
    "severity": "minor",
-   "segment": 66,
-   "problem": "“자주 묻는” adds a claim that these questions are frequently asked.",
-   "fix": "질문"
+   "segment": 65,
+   "problem": "“지갑에 입력하는 금액이 달러든 sats든” treats the amount itself as the unit rather than saying which unit the reader uses to enter it.",
+   "fix": "직접 비트코인을 쓴다면, 달러로 입력하든 sats로 입력하든 지갑에 입력하는 그 금액이 이 연구의 집계 대상입니다."
   },
   {
    "id": "F43",
+   "severity": "minor",
+   "segment": 66,
+   "problem": "“자주 묻는” adds a claim that the questions are frequently asked.",
+   "fix": "질문"
+  },
+  {
+   "id": "F44",
    "severity": "minor",
    "segment": 67,
    "problem": "“쓰이는가?” uses the plain register.",
    "fix": "비트코인은 계산 단위로 쓰입니까?"
   },
   {
-   "id": "F44",
+   "id": "F45",
    "severity": "critical",
    "segment": 68,
-   "problem": "“비트코인으로 딱 떨어지는 금액은 5.6%” attaches the percentage to the amount itself rather than to the share of outputs.",
-   "fix": "1,000 sats의 배수까지 세면 비트코인으로 딱 떨어지는 출력의 비율은 5.6%로, 2015–19년의 약 21%보다 낮습니다."
+   "problem": "“비트코인으로 딱 떨어지는 금액은 5.6%” leaves the percentage attached to amounts rather than explicitly to the share of eligible outputs.",
+   "fix": "1,000 sats의 배수까지 세면 비트코인으로 딱 떨어지는 출력의 비율은 5.6%로, 2015–19년의 약 21%에서 낮아졌습니다."
   },
   {
-   "id": "F45",
+   "id": "F46",
    "severity": "minor",
    "segment": 69,
    "problem": "“어떻게 아는가?” uses the plain register.",
    "fix": "금액이 어느 통화로 딱 떨어지는지 어떻게 알 수 있습니까?"
   },
   {
-   "id": "F46",
-   "severity": "critical",
+   "id": "F47",
+   "severity": "major",
    "segment": 70,
-   "problem": "“출력을, … 수를 뺀 뒤 달러로 딱 떨어진다고 셉니다” blurs the distinction between classifying an individual output and subtracting an expected count from the aggregate.",
-   "fix": "그날 종가 기준으로 딱 떨어지는 달러 금액[(1, 2, 2.5, 5 중 하나) × 10ⁿ 달러]의 1% 이내에 있는 출력의 수에서, 우연히 그 범위에 들어올 것으로 예상되는 출력의 수를 뺍니다. 이렇게 달러로 딱 떨어지는 출력의 수를 추정합니다."
+   "problem": "“출력을, … 수를 뺀 뒤 달러로 딱 떨어진다고 셉니다” can make the chance correction sound like a step in identifying individual outputs. The subtraction is from an aggregate count.",
+   "fix": "그날 종가 기준으로 딱 떨어지는 달러 금액[(1, 2, 2.5, 5 중 하나) × 10ⁿ 달러]의 1% 이내에 있는 출력의 수에서, 우연히 그 범위에 들어올 것으로 예상되는 출력의 수를 뺀 값을 달러로 딱 떨어지는 출력의 집계치로 삼습니다."
   },
   {
-   "id": "F47",
+   "id": "F48",
    "severity": "minor",
    "segment": 71,
    "problem": "“보고하는가?” uses the plain register.",
    "fix": "왜 비트코인 기준을 두 가지로 보고합니까?"
   },
   {
-   "id": "F48",
+   "id": "F49",
    "severity": "minor",
    "segment": 73,
    "problem": "“식별하는가?” uses the plain register.",
    "fix": "돈을 보낸 사람을 식별합니까?"
   },
   {
-   "id": "F49",
+   "id": "F50",
    "severity": "minor",
    "segment": 75,
    "problem": "“보이는가?” uses the plain register.",
    "fix": "대액 출력은 왜 다르게 보입니까?"
   },
   {
-   "id": "F50",
+   "id": "F51",
    "severity": "minor",
    "segment": 76,
-   "problem": "“어느 방향으로든 가격 책정의 증거로 읽지 않습니다” is a literal calque that leaves the contrast unclear.",
-   "fix": "그래서 이 결과를 달러로든 비트코인으로든 가격이 매겨진다는 증거로 해석하지 않습니다."
+   "problem": "“어느 방향으로든 가격 책정의 증거로 읽지 않습니다” is a literal rendering that leaves the price-denomination comparison unclear.",
+   "fix": "따라서 이 결과를 어느 통화로 가격을 매기는지에 대한 증거로 보지 않습니다."
   },
   {
-   "id": "F51",
+   "id": "F52",
    "severity": "minor",
    "segment": 77,
    "problem": "“바뀌는가?” uses the plain register.",
    "fix": "이 수치는 바뀝니까?"
   },
   {
-   "id": "F52",
+   "id": "F53",
    "severity": "critical",
    "segment": 78,
-   "problem": "“데이터로 미리 고정한 코드” can imply that the data were used to fix the code. “재평가가 필요하면” adds a condition to the disclosure about the weekly check, and the translation omits what is compared with newer blocks.",
-   "fix": "아니요. 발표된 수치는 미리 고정한 코드를 한 차례 실행해 얻었으며, 사용한 데이터는 2026년 12월 9일까지입니다. 주간 점검에서는 이 수치를 더 최근 블록과 비교하고 이 연구를 재평가 대상으로 표시합니다. 변경이 있으면 원본을 보존한 채 날짜를 붙인 새 버전으로 발표합니다."
-  },
-  {
-   "id": "F53",
-   "severity": "minor",
-   "segment": 82,
-   "problem": "“우리의 작업 방식이 처음이신가요?” is a literal construction and uses 해요 rather than 합니다 style.",
-   "fix": "<b>저희의 연구 방식을 처음 접하십니까?</b>"
+   "problem": "“2026년 12월 9일까지의 데이터로 미리 고정한 코드” can attach the data to the act of fixing the code. The English says the code was fixed in advance and was then run on the dated dataset.",
+   "fix": "공개된 수치는 미리 고정한 코드를 2026년 12월 9일까지의 데이터에 적용해 한 차례 실행한 결과입니다."
   },
   {
    "id": "F54",
    "severity": "major",
-   "segment": 83,
-   "problem": "“각 발견을 어떻게 검정하고, 다시 실행하고” makes a finding itself sound like the thing that is executed again.",
-   "fix": "<a href=\"/methods/\">우리의 연구 방법: 각 발견을 검정하고, 그 검정을 다시 실행하며, 발견을 검토하는 방법.</a>"
+   "segment": 78,
+   "problem": "“재평가가 필요하면” adds a condition to the reassessment flag that the English does not state.",
+   "fix": "매주 점검에서 이 수치를 더 최근 블록과 비교하고, 이 연구를 재평가 대상으로 표시합니다."
   },
   {
    "id": "F55",
    "severity": "minor",
-   "segment": 86,
-   "problem": "“발견 하나씩 이해합니다” is a calque. “다른 채널” drops “our,” and “받아 보십시오” changes an availability statement into an imperative.",
-   "fix": "발견을 하나씩 살피며 비트코인 경제를 이해합니다. 새 연구는 이메일이나 <a href=\"/feed.xml\">RSS</a> 및 <a href=\"/subscribe/\">저희의 다른 채널</a>을 통해 받아 볼 수 있습니다."
+   "segment": 83,
+   "problem": "“각 발견을 … 다시 실행하고” sounds as if a finding itself is executable.",
+   "fix": "<a href=\"/methods/\">우리의 연구 방법: 각 발견을 어떻게 검정하고, 관련 분석을 어떻게 다시 실행하며, 발견을 어떻게 검토하는지.</a>"
   },
   {
    "id": "F56",
-   "severity": "major",
-   "segment": 88,
-   "problem": "“있는 주에만 매주” makes the mailing frequency awkward to parse. “보내기 위해서만 우리를 대신해” puts the exclusivity on purpose but not clearly on Buttondown acting solely on the project's behalf.",
-   "fix": "새 발행물이 있는 주에만 이메일을 한 통 보내며, 정정이 있으면 별도로 알립니다. 광고가 없고, 클릭 한 번으로 구독을 해지할 수 있습니다. 이메일 주소는 절대 판매하지 않습니다. Buttondown은 오직 저희를 대신해 소식을 보내는 데에만 이메일 주소를 처리합니다."
+   "severity": "minor",
+   "segment": 89,
+   "problem": "“발견 하나씩 이해합니다” is unnatural, and “다른 채널” drops “our.”",
+   "fix": "발견을 하나씩 살펴보며 비트코인 경제를 이해합니다. 새 연구는 이메일이나 <a href=\"/feed.xml\">RSS</a> 및 <a href=\"/subscribe/\">이 프로젝트의 다른 채널</a>을 통해 받아 볼 수 있습니다."
   },
   {
    "id": "F57",
    "severity": "minor",
-   "segment": 89,
-   "problem": "“검증 방법” can imply validation rather than the account of how the work was checked.",
-   "fix": "선행 연구, 그리고 이 연구를 어떻게 점검했는지"
+   "segment": 91,
+   "problem": "“주소를 판매하지 않습니다” omits the emphatic “never” and leaves the type of address implicit in the privacy disclosure.",
+   "fix": "이메일 주소는 절대 판매하지 않습니다."
   },
   {
    "id": "F58",
    "severity": "major",
-   "segment": 95,
-   "problem": "“두 번째 스캔의 결과” can be read as the test results rather than the scan's artefacts. “첫 번째 스캔이 예측을 시사했고” is a calque that obscures how the predictions were formed.",
-   "fix": "우리는 두 번째 스캔의 산출물을 열기 전에 예측을 기록하고 비트코인 블록체인에 타임스탬프를 찍었으며, 그 뒤 검정을 한 번만 실행했습니다. 첫 번째 스캔의 탐색적 결과는 이미 알려져 있었고, 프로토콜에 이를 밝혀 두었습니다. 첫 번째 스캔의 결과를 바탕으로 예측을 세웠고, 두 번째 스캔으로 그 예측을 검정했습니다."
+   "segment": 98,
+   "problem": "“두 번째 스캔의 결과를 열기 전에” blurs the distinction between opening the scan’s generated artefacts and examining the results. Segments 13 and 146 use “산출물” for the same artefacts.",
+   "fix": "두 번째 스캔의 산출물을 열기 전에"
   },
   {
    "id": "F59",
    "severity": "critical",
-   "segment": 96,
-   "problem": "“기술적 결과” normally means a technical result, not a descriptive result. This distinction matters because the decline at this level was not tested.",
-   "fix": "10,000 sats의 배수인 출력의 비율도 떨어졌습니다(관측된 변화를 기술한 것이며, 검정 결과는 아닙니다)."
+   "segment": 99,
+   "problem": "“기술적 결과” ordinarily reads as a technical result, not a descriptive observation. That distinction matters because the 10,000-sat decline was not a test result.",
+   "fix": "10,000 sats의 배수 비율도 떨어졌습니다(변화를 기술한 것이며 검정 결과는 아닙니다)."
   },
   {
    "id": "F60",
    "severity": "minor",
-   "segment": 96,
-   "problem": "“확인된 것” departs from the fixed result label “확인됨,” and “스팸 기간” does not explicitly identify the excluded units as months.",
-   "fix": "Use <b>확인됨:</b> and replace “2015년의 스팸 기간을 빼도” with “2015년에 스팸 활동이 있었던 달을 제외해도”."
+   "segment": 99,
+   "problem": "“2015년의 스팸 기간” drops the reference to months as the excluded periods.",
+   "fix": "2015년 스팸 활동 기간에 해당하는 달을 제외해도"
   },
   {
    "id": "F61",
    "severity": "major",
-   "segment": 97,
-   "problem": "“비트코인 끝자리 맞춤” suggests active adjustment of the last digits rather than the observed share meeting the finer criterion. The negative result label should match the affirmative label.",
-   "fix": "<b>확인되지 않음:</b> 1,000 sats 기준에서 달러가 앞선다는 예측입니다. 이 기준에서는 비트코인으로 딱 떨어지는 출력의 비율이 여전히 앞섭니다."
+   "segment": 100,
+   "problem": "“비트코인 끝자리 맞춤” suggests an action someone took to adjust digits rather than a measured property of outputs.",
+   "fix": "그 기준에서는 여전히 비트코인으로 딱 떨어지는 출력의 비율이 더 높습니다."
   },
   {
    "id": "F62",
    "severity": "critical",
-   "segment": 98,
-   "problem": "“더 세밀한 비트코인 검정은 유지되지 않을 때” sounds as though the test itself was not retained. It was the predicted dollar lead that did not hold at the finer level. “등급” also turns a label into a grade.",
-   "fix": "프로토콜의 결과표는 주요 기준에서 우위가 뒤바뀌고 감소도 확인되지만, 더 세밀한 비트코인 기준에서는 달러 우위가 확인되지 않을 때 이 명칭을 사용합니다."
+   "segment": 101,
+   "problem": "“더 세밀한 비트코인 검정은 유지되지 않을 때” says the test itself does not hold or continue. It is the predicted dollar lead that fails under the finer test. “등급” also suggests a ranking rather than an outcome label.",
+   "fix": "프로토콜의 결과표는 대표 기준에서의 역전과 감소가 확인되지만, 더 세밀한 비트코인 기준에서는 달러 우위가 확인되지 않을 때 이 결과 명칭을 사용합니다."
   },
   {
    "id": "F63",
    "severity": "critical",
-   "segment": 99,
-   "problem": "“동률” asserts equal shares. “Tied” is defined in segment 173 as a statistical status that does not establish equality.",
-   "fix": "평온한 날에는 단순 트랜잭션 가운데 2020–22년에도 달러가 앞섰고, 2023–24년에는 우열을 판정할 수 없었습니다."
+   "segment": 102,
+   "problem": "“동률” suggests equal shares. The study defines “tied” as an interval including zero, not equality.",
+   "fix": "2023–24년에는 우열을 판정할 수 없었습니다."
   },
   {
    "id": "F64",
    "severity": "major",
-   "segment": 101,
-   "problem": "“추론은 통계적 점검으로 집계된 데이터를 넘어서고” can attach “통계적 점검으로” to how the data were counted, rather than to how the inference was checked.",
-   "fix": "추론은 통계적 점검을 거쳐 집계된 데이터가 직접 보여 주는 범위를 넘어서는 결론을 내리며"
+   "segment": 104,
+   "problem": "“통계적 점검으로 집계된 데이터를 넘어서고” can be parsed as saying the data were counted through the statistical check. The check supports the inference beyond the counts.",
+   "fix": "추론은 통계적 점검을 바탕으로 집계된 데이터가 직접 보여 주는 범위를 넘어서는 결론을 내리며"
   },
   {
    "id": "F65",
    "severity": "critical",
-   "segment": 102,
-   "problem": "“2.0%는 10,000 sats로 딱 떨어졌습니다” can be read as outputs of exactly 10,000 sats, not exact multiples.",
-   "fix": "2.0%는 정확히 10,000 sats의 배수였습니다."
+   "segment": 105,
+   "problem": "“2.0%는 10,000 sats로 딱 떨어졌습니다” can be read as saying the amounts were 10,000 sats, rather than exact multiples of 10,000 sats.",
+   "fix": "2.0%는 금액이 정확히 10,000 sats의 배수였습니다."
   },
   {
    "id": "F66",
    "severity": "critical",
-   "segment": 103,
-   "problem": "“1,000 sats까지 세면” can be read as an upper cutoff rather than use of the finer multiple. “끝자리 맞춤” suggests active rounding rather than a measured share.",
-   "fix": "1,000 sats의 배수까지 포함하면 같은 출력의 5.6%가 비트코인으로 딱 떨어집니다. 따라서 이 더 세밀한 기준에서도 비트코인으로 딱 떨어지는 출력의 비율이 앞섭니다."
+   "segment": 106,
+   "problem": "“1,000 sats까지 세면” can read as counting amounts only up to 1,000 sats, and “끝자리 맞춤” suggests deliberate digit adjustment.",
+   "fix": "1,000 sats의 배수까지 세면 같은 출력 집단의 5.6%가 비트코인으로 딱 떨어지므로, 이 더 세밀한 기준에서도 비트코인 쪽 비율이 여전히 앞섭니다."
   },
   {
    "id": "F67",
    "severity": "critical",
-   "segment": 104,
-   "problem": "“1,000 sats로 딱 떨어지는 소액 단순 출력” can be read as an exact amount and makes “simple” sound like a property of the output, not of the transaction.",
-   "fix": "단순 트랜잭션의 소액 출력 중 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
+   "segment": 107,
+   "problem": "“1,000 sats로 딱 떨어지는 소액 단순 출력” obscures both the exact-multiple rule and the fact that “simple” classifies the transaction, not the output.",
+   "fix": "단순 트랜잭션의 소액 출력 가운데 금액이 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다."
   },
   {
    "id": "F68",
    "severity": "minor",
-   "segment": 105,
-   "problem": "“칠월~9월” mixes a spelled-out month with a numeric month, contrary to the Korean date format.",
+   "segment": 108,
+   "problem": "“칠월~9월” mixes a spelled-out month with a numeric month, contrary to the Korean date convention.",
    "fix": "2015년 7월~9월의 스팸 기간"
   },
   {
    "id": "F69",
    "severity": "critical",
-   "segment": 106,
-   "problem": "“10.9%는 10,000 sats로 딱 떨어졌고” can be read as an exact amount rather than an exact multiple.",
-   "fix": "2025년 단순 트랜잭션의 대액 출력(10,000달러 초과) 가운데 10.9%는 정확히 10,000 sats의 배수였고, 달러로 딱 떨어진 것은 0.4%였습니다."
+   "segment": 109,
+   "problem": "“10.9%는 10,000 sats로 딱 떨어졌고” can be read as an exact amount of 10,000 sats rather than an exact multiple.",
+   "fix": "10.9%는 금액이 정확히 10,000 sats의 배수였고"
   },
   {
    "id": "F70",
    "severity": "critical",
-   "segment": 107,
-   "problem": "“처음 앞서는 해” makes 2025 the first-ever lead despite the same sentence giving earlier leads. The English is compressed here; segments 53 and 221 make clear that the rule dates the start of the lasting lead. “동률” also wrongly implies equal shares.",
-   "fix": "모든 날 기준과 평온한 날 기준 모두에서 달러가 이후 매년 앞서기 시작한 해는 2025년입니다. 평온한 날에는 2020–22년에도 달러가 앞섰고, 2023–24년에는 우열을 판정할 수 없었습니다."
+   "segment": 110,
+   "problem": "“달러가 처음 앞서는 해는 2025년” reads as first-ever leadership, contradicting the earlier leads stated in the next sentence. The English “first lead” is ambiguous here; segments 53 and 224 define the intended date as the start of the sustained lead. “동률” also incorrectly suggests equality.",
+   "fix": "전체 날짜를 기준으로 보든 평온한 날만 따로 보든, 달러가 계속 앞서기 시작한 해는 2025년입니다. 평온한 날에는 2020–22년에도 달러가 앞섰고, 2023–24년에는 우열을 판정할 수 없었습니다."
   },
   {
    "id": "F71",
    "severity": "major",
-   "segment": 108,
-   "problem": "“끝자리 맞춤” suggests actively setting digits. The result compares the measured dollar share with the share at each exact-multiple criterion.",
-   "fix": "달러 기준 비율은 10,000 sats의 배수인 출력의 비율보다 높지만, 1,000 sats의 배수인 출력의 비율보다 높지는 않습니다."
+   "segment": 111,
+   "problem": "“끝자리 맞춤” presents the two rounding measures as digit-adjustment operations rather than exact-multiple criteria.",
+   "fix": "달러 쪽 비율은 비트코인 쪽을 10,000 sats의 배수로 집계했을 때는 더 높지만, 1,000 sats의 배수로 집계했을 때는 더 높지 않습니다."
   },
   {
    "id": "F72",
-   "severity": "major",
-   "segment": 109,
-   "problem": "“금액을 달러로 정했다는 것과 부합합니다” can present the choice of currency as an established fact rather than an interpretation consistent with the observation.",
-   "fix": "이는 금액을 달러로 정했다는 해석과 부합합니다. 그러나 가격이 달러로 매겨졌다는 증거는 아닙니다."
+   "severity": "minor",
+   "segment": 112,
+   "problem": "“금액을 달러로 정했다는 것과 부합합니다” leaves the inferred choice sounding more like a fact. The English states compatibility with that interpretation.",
+   "fix": "이는 금액을 달러로 정했다는 해석과 부합합니다."
   },
   {
    "id": "F73",
    "severity": "major",
-   "segment": 110,
-   "problem": "“비트코인 끝자리 맞춤” implies active rounding, while “수탁, 거래소, 재무 자금 이동” leaves it unclear that all three are possible types of movement.",
-   "fix": "대액 출력의 금액이 비트코인으로 딱 떨어지는 현상은 수탁·거래소·재무 관리와 관련된 자금 이동이라는 해석과 부합하지만, 가격 책정의 증거는 아닙니다. 데이터로는 이 세 가지를 구별할 수 없습니다."
+   "segment": 113,
+   "problem": "“비트코인 끝자리 맞춤” implies intentional adjustment, and “수탁, 거래소, 재무 자금 이동” does not clearly make all three categories kinds of movements.",
+   "fix": "대액 출력의 금액이 비트코인으로 딱 떨어지는 양상은 수탁·거래소·재무 관리와 관련한 자금 이동과 부합하지만, 가격 책정의 증거는 아닙니다. 데이터로는 이런 이동을 서로 구별할 수 없습니다."
   },
   {
    "id": "F74",
    "severity": "minor",
-   "segment": 121,
-   "problem": "“3–5% 떨어진 구간(폭이 약 두 배)” leaves open whether each band is twice as wide. The source's plural refers to the chance bands taken together.",
-   "fix": "보고하는 비율은 근접 구간의 비율에서 3–5% 떨어진 양쪽 구간의 비율을 합한 값의 절반을 뺀 것입니다. 두 구간을 합친 폭은 근접 구간의 약 두 배입니다."
+   "segment": 124,
+   "problem": "“폭이 약 두 배” leaves the reference width unstated.",
+   "fix": "3–5% 떨어진 구간(폭이 근접 구간의 약 두 배)의 비율의 절반"
   },
   {
    "id": "F75",
-   "severity": "critical",
-   "segment": 125,
-   "problem": "“전체 집계 대상 출력으로 나눈 개수” says to divide by the outputs, not by the number of outputs, leaving the denominator imprecise.",
-   "fix": "해당 개수를 같은 형태·규모·연도에 속하는 전체 집계 대상 출력의 개수로 나눈 값"
-  },
-  {
-   "id": "F76",
    "severity": "minor",
-   "segment": 126,
-   "problem": "“비교할 수 있는가?” uses the plain register. The cross-reference in segment 32 should use the same heading.",
+   "segment": 129,
+   "problem": "“비교할 수 있는가?” uses the plain register.",
    "fix": "두 지표를 비교할 수 있습니까?"
   },
   {
-   "id": "F77",
+   "id": "F76",
    "severity": "critical",
-   "segment": 128,
-   "problem": "“규모별 패턴과 감소의 일부” can give “part” scope over the decline alone. The source limits the possible mechanical explanation to part of each.",
-   "fix": "규모별 패턴과 감소에는 각각 행동 변화가 아닌 이 검정 방식의 영향이 일부 있을 수 있습니다."
+   "segment": 131,
+   "problem": "In “10,000 sats 미만의 출력(가격이 100,000달러일 때 약 10달러),” the parenthetical can be read as valuing the below-threshold outputs at about $10. It is the cutoff itself that is worth about $10.",
+   "fix": "10,000 sats 미만의 출력은 이 검정을 아예 통과할 수 없습니다. 비트코인 가격이 100,000달러일 때 이 기준값은 약 10달러에 해당합니다. 가격이 오르면서 이 기준값에 못 미치는 소액 출력이 늘었습니다."
+  },
+  {
+   "id": "F77",
+   "severity": "minor",
+   "segment": 131,
+   "problem": "“10,000 sats 격자에 미치지 못할 만큼 작은” is an opaque rendering of being below the smallest qualifying multiple; “크기가 조정되는 검정” likewise leaves the scaling criterion unspecified.",
+   "fix": "첫 배수인 10,000 sats에 못 미치는 소액 출력의 비율이 동결된 표에 없기 때문입니다. 다음 스캔에서는 금액 규모에 따라 판정 기준이 달라지는 검정을 두 통화 모두에 적용할 계획입니다."
   },
   {
    "id": "F78",
-   "severity": "major",
-   "segment": 128,
-   "problem": "“격자에 미치지 못할 만큼 작은 소액 출력” obscures the precise size exclusion. “크기가 조정되는 검정” can mean the size of the test rather than its rounding criterion.",
-   "fix": "얼마나 그런지는 이 데이터로 알 수 없습니다. 10,000 sats 미만이어서 이 검정을 통과할 수 없는 소액 출력의 비율은 동결된 표에 없기 때문입니다. 다음 스캔에서는 금액 규모에 맞춰 판정 기준을 조정하는 검정을 두 통화 모두에 적용할 계획입니다."
+   "severity": "minor",
+   "segment": 134,
+   "problem": "“우연이 균등하게 일어난다고 가정한” obscures that the chance model assumes a uniform distribution.",
+   "fix": "프로토콜이 정한, 균등분포를 가정한 sats 기준 우연 보정"
   },
   {
    "id": "F79",
    "severity": "minor",
-   "segment": 129,
-   "problem": "“평온한 날로 검정함” is a literal construction; the check uses data from calm days.",
-   "fix": "(평온한 날의 자료로 검정했습니다)"
+   "segment": 136,
+   "problem": "“얼마나 되는가?” uses the plain register.",
+   "fix": "불확실성은 어느 정도입니까?"
   },
   {
    "id": "F80",
    "severity": "minor",
-   "segment": 130,
-   "problem": "“수수료 압력” is a calque, and “그 금액이 가격이 아니어도” states a condition instead of clearly saying that these outputs can arise without pricing.",
-   "fix": "수수료 부담과 라이트닝 때문에 sats로 계산하는 사용자들이 체인 밖으로 옮겨 갔을 수 있습니다. 법정화폐로 금액을 입력하는 지갑과 \"X달러어치 구매\"식 출금은 가격 책정 없이도 달러로 딱 떨어지는 출력을 만듭니다."
+   "segment": 137,
+   "problem": "“가격 출처와 그 시점” can attach the timing uncertainty to the source rather than to the price; “설정” is too vague for the choice of test criteria.",
+   "fix": "<b>측정:</b> 가격의 출처와 가격을 적용하는 시점, 그리고 우연 보정. <b>검정 기준:</b> 어떤 금액을 딱 떨어지는 것으로 보고 어떤 sats 단위를 적용하는가."
   },
   {
    "id": "F81",
-   "severity": "critical",
-   "segment": 131,
-   "problem": "“10,000 sats에서 0.01%, 1,000 sats에서 0.1%를 뺌” can read as subtracting from the sat amounts or reducing rates by relative percentages. The deductions are chance shares subtracted from the corresponding measured shares.",
-   "fix": "(10,000 sats 기준 비율에서는 0.01%, 1,000 sats 기준 비율에서는 0.1%를 각각 우연으로 예상되는 몫으로 빼는 방식)"
+   "severity": "major",
+   "segment": 138,
+   "problem": "“출력 가중 계열” is opaque, and “평온한 날 분석의 구간” can be confused with a range of days rather than an interval estimated by resampling days.",
+   "fix": "반복되는 자동화 활동이 출력 수로 가중한 시계열을 지배할 수 있으며, 인접한 날들은 서로 연관되어 있습니다. 평온한 날 분석의 구간을 추정할 때는 날을 단위로 재표본추출합니다. 이 구간에는 가격 출처, 적용 시점 또는 검정 기준에서 비롯되는 오차가 포함되지 않습니다."
   },
   {
    "id": "F82",
    "severity": "minor",
-   "segment": 133,
-   "problem": "“얼마나 되는가?” uses the plain register.",
-   "fix": "불확실성은 얼마나 큽니까?"
+   "segment": 144,
+   "problem": "“십이월 9일” mixes spelled-out and numeric date components.",
+   "fix": "2026년(12월 9일까지)"
   },
   {
    "id": "F83",
    "severity": "major",
-   "segment": 134,
-   "problem": "“가격 출처와 그 시점” can refer to the timing of the source rather than the price observation. “어떤 검정이나 순서도 바뀌지 않습니다” obscures that the correction changes neither test outcomes nor the ordering of the measures.",
-   "fix": "<b>측정:</b> 가격 데이터의 출처와 가격을 관측한 시점, 그리고 우연 보정. … 정확한 비율을 적용하면 각 연도의 달러 비율이 약 0.1퍼센트포인트 낮아지지만(2025년: 3.94%에서 3.82%로) 검정 결과나 지표 간 우열은 바뀌지 않습니다."
+   "segment": 145,
+   "problem": "“보기 전에 무엇을 검정했나” can imply that the tests were run before anyone looked. In context, the heading refers to which tests were set before examination; it also uses the plain register.",
+   "fix": "결과를 보기 전에 정해 둔 검정"
   },
   {
    "id": "F84",
    "severity": "minor",
-   "segment": 135,
-   "problem": "“출력 가중 계열” is an opaque calque for a time series weighted by outputs.",
-   "fix": "반복되는 자동화 활동이 출력 수로 가중한 시계열을 지배할 수 있고"
+   "segment": 151,
+   "problem": "“첫 번째 스캔의 개수” can read as the number of scans rather than the counts obtained from the first scan; “재현한다” is plain-form prose.",
+   "fix": "두 번째 스캔은 첫 번째 스캔에서 집계한 수치를 정확히 재현합니다."
   },
   {
    "id": "F85",
    "severity": "minor",
-   "segment": 141,
-   "problem": "“2026(십이월 9일까지)” departs from the specified Korean date format.",
-   "fix": "2026년(12월 9일까지)"
+   "segment": 154,
+   "problem": "“높다” uses the plain register in a complete prediction sentence.",
+   "fix": "단순 트랜잭션의 소액 출력: 2025년과 2026년에 달러로 딱 떨어지는 출력의 비율이 10,000 sats의 배수인 출력의 비율보다 높습니다."
   },
   {
    "id": "F86",
-   "severity": "critical",
-   "segment": 142,
-   "problem": "“보기 전에 무엇을 검정했나” makes it sound as though the tests were run before the authors looked, rather than that the tests were set in advance. It also uses the plain register.",
-   "fix": "결과를 보기 전에 정한 검정"
+   "severity": "major",
+   "segment": 157,
+   "problem": "“같은 검정” can identify T3 as the same test as T2. In the Prediction column, “Same” carries over the predicted dollar lead while changing the bitcoin criterion.",
+   "fix": "앞의 예측과 같되, 비트코인 쪽은 1,000 sats의 배수를 기준으로 합니다."
   },
   {
    "id": "F87",
    "severity": "minor",
-   "segment": 143,
-   "problem": "“12월 9일 의사결정 기록” can make the date describe the log rather than when the hash was entered.",
-   "fix": "는 12월 9일에 의사결정 기록에 남겼으며 실행 기록에도 남겼습니다."
+   "segment": 160,
+   "problem": "“배치 형태 대 단순 트랜잭션” makes the comparison asymmetric: a shape versus a transaction. Both sides are transaction classes.",
+   "fix": "소액 출력: 배치 형태 트랜잭션과 단순 트랜잭션 비교(결과만 보고하며 통과 여부는 판정하지 않음)"
   },
   {
    "id": "F88",
    "severity": "minor",
-   "segment": 148,
-   "problem": "“첫 번째 스캔의 개수” does not say what was counted, and the full sentence uses the plain register.",
-   "fix": "두 번째 스캔은 첫 번째 스캔의 집계 수치를 정확히 재현합니다."
+   "segment": 163,
+   "problem": "“1,000 sats 비율” is underspecified in this standalone prediction, and “낮다” uses the plain register.",
+   "fix": "1,000 sats의 배수인 출력의 비율은 2015–19년보다 2022–26년에 낮습니다."
   },
   {
    "id": "F89",
    "severity": "minor",
-   "segment": 151,
-   "problem": "The prediction ending “높다” uses the plain register.",
-   "fix": "단순 트랜잭션의 소액 출력: 2025년과 2026년에 달러 비율이 10,000 sats의 배수인 출력의 비율보다 높습니다."
+   "segment": 166,
+   "problem": "“도박·스팸 달들을 빼도” is a literal rendering of excluding the affected months; “유지된다” uses the plain register.",
+   "fix": "2015년 도박·스팸 활동 기간에 해당하는 달을 제외해도, 비교를 2016년부터 시작해도 T5의 결과는 유지됩니다."
   },
   {
    "id": "F90",
-   "severity": "major",
-   "segment": 154,
-   "problem": "“같은 검정” can imply that T2 is simply repeated. What carries over is the prediction of a dollar lead, with the finer bitcoin criterion substituted.",
-   "fix": "같은 예측을 적용하되, 비트코인 쪽은 1,000 sats 기준"
+   "severity": "minor",
+   "segment": 169,
+   "problem": "“앞선다” uses the plain register in a complete prediction sentence.",
+   "fix": "단순 트랜잭션의 대액 출력: 비트코인 쪽 비율이 달러 쪽보다 높습니다."
   },
   {
    "id": "F91",
    "severity": "minor",
-   "segment": 157,
-   "problem": "“배치 형태 대 단순 트랜잭션” pairs a shape label with a transaction type and leaves the objects of comparison awkwardly implicit.",
-   "fix": "배치 형태 트랜잭션과 단순 트랜잭션의 소액 출력 비교(결과만 보고하며 통과 여부는 판정하지 않음)"
+   "segment": 172,
+   "problem": "“교차 연도가 평온한 날 … 에도 유지된다” can sound as though the year holds on individual days. The comparison is repeated on the calm-day subset; the sentence also uses the plain register.",
+   "fix": "평온한 날(하루 변동폭이 약 3% 이내인 날)만 따로 봐도 교차 연도는 같습니다."
   },
   {
    "id": "F92",
    "severity": "minor",
-   "segment": 160,
-   "problem": "The prediction ending “낮다” uses the plain register.",
-   "fix": "1,000 sats의 배수인 출력의 비율은 2015–19년보다 2022–26년에 낮습니다."
-  },
-  {
-   "id": "F93",
-   "severity": "minor",
-   "segment": 163,
-   "problem": "“도박·스팸 달들” is a machine-like calque, and “유지된다” uses the plain register.",
-   "fix": "2015년에 도박과 스팸 활동이 있었던 달을 제외해도, 2016년부터 비교를 시작해도 T5의 결과가 유지됩니다."
-  },
-  {
-   "id": "F94",
-   "severity": "minor",
-   "segment": 166,
-   "problem": "The prediction ending “앞선다” uses the plain register.",
-   "fix": "단순 트랜잭션의 대액 출력: 비트코인이 달러보다 앞섭니다."
-  },
-  {
-   "id": "F95",
-   "severity": "minor",
-   "segment": 169,
-   "problem": "The prediction ending “유지된다” uses the plain register.",
-   "fix": "교차 연도는 평온한 날(하루 변동폭 약 3% 이내)만으로 비교해도 같습니다."
-  },
-  {
-   "id": "F96",
-   "severity": "minor",
-   "segment": 172,
+   "segment": 175,
    "problem": "“설명할 수 있는가?” uses the plain register.",
    "fix": "변동성으로 교차를 설명할 수 있습니까?"
   },
   {
-   "id": "F97",
+   "id": "F93",
+   "severity": "minor",
+   "segment": 176,
+   "problem": "“2014년 날짜 열흘분” is an unnatural description of missing dates in the price file.",
+   "fix": "Kraken 파일에는 2014년 자료가 열흘치 빠져 있습니다."
+  },
+  {
+   "id": "F94",
    "severity": "critical",
-   "segment": 173,
-   "problem": "“0.8–1.25 범위를 벗어난 연도” omits that it is the ratio in the last column, not the year, that is tested against the range.",
-   "fix": "이 비율이 0.8–1.25 범위를 벗어나는 해가 전체의 3분의 1을 넘으면 수정안의 구성 경고가 발동합니다. 이 범위를 벗어나는 해는 없습니다."
+   "segment": 176,
+   "problem": "“0.8–1.25 범위를 벗어난 연도” does not clearly identify the quantity being tested against that range. The threshold applies to the ratio of the two bitcoin shares, not either share alone.",
+   "fix": "마지막 열은 평온한 날의 비트코인 비율을 전체 날짜의 비트코인 비율로 나눈 값입니다. 이 값이 0.8–1.25 범위를 벗어나는 해가 전체의 삼분의 일을 넘으면 수정안의 구성 경고가 발동합니다. 범위를 벗어난 해는 없습니다."
+  },
+  {
+   "id": "F95",
+   "severity": "minor",
+   "segment": 220,
+   "problem": "“십이월 8일” mixes spelled-out and numeric date components.",
+   "fix": "2026년(12월 8일까지)"
+  },
+  {
+   "id": "F96",
+   "severity": "minor",
+   "segment": 225,
+   "problem": "“초기 날들” is a calque, and “2014년 이후” can be read as excluding 2014 even though the English explicitly includes it.",
+   "fix": "<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>의 가장 이른 거래 기록(2013년 10월)은 거래 건수가 적고, 거래가 한 건뿐인 날도 평온한 날로 집계합니다. 이는 2014년부터 교차가 일어날 가능성이 있는 어느 해에도 영향을 주지 않습니다."
+  },
+  {
+   "id": "F97",
+   "severity": "minor",
+   "segment": 226,
+   "problem": "“감소는 얼마나 민감한가?” is a literal heading with a plain-form ending; the section tests sensitivity to changes in analysis conditions.",
+   "fix": "분석 조건을 바꾸면 감소 결과는 얼마나 달라집니까?"
   },
   {
    "id": "F98",
    "severity": "minor",
-   "segment": 217,
-   "problem": "“2026(십이월 8일까지)” departs from the specified Korean date format.",
-   "fix": "2026년(12월 8일까지)"
-  },
-  {
-   "id": "F99",
-   "severity": "minor",
-   "segment": 221,
-   "problem": "“그해부터 이후 모든 해에 … 첫해” is a redundant calque, and “날 수가 너무 적어” obscures that the very-calm subset contains too few days.",
-   "fix": "동결된 규칙에 따르면, 달러가 그해부터 매년 앞서기 시작한 해는 평온한 날 기준과 모든 날 기준에서 모두 2025년입니다(수정안의 분류 C1). 매우 평온한 날(변동폭 2% 이내)만으로 비교해도 2025년입니다. 이 기준에 해당하는 날이 2021년에는 너무 적어 우열을 판단할 수 없었고, 2023년에는 달러가 앞섭니다."
-  },
-  {
-   "id": "F100",
-   "severity": "major",
-   "segment": 222,
-   "problem": "“평온한 날의 연도는” loses the reference to the crossover, and “초기 날들 … 데이터가 적고” can imply missing records rather than sparse trading.",
-   "fix": "교차 연도는 모든 날을 대상으로 할 때는 점추정치로, 평온한 날만 대상으로 할 때는 부트스트랩 판정으로 정합니다. … <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> 자료의 가장 이른 시기(2013년 10월)에는 거래가 드물었으며, 거래가 한 건뿐인 날도 평온한 날로 셉니다."
-  },
-  {
-   "id": "F101",
-   "severity": "minor",
-   "segment": 223,
-   "problem": "“민감한가?” uses the plain register.",
-   "fix": "이 감소는 분석 조건에 얼마나 민감합니까?"
-  },
-  {
-   "id": "F102",
-   "severity": "minor",
-   "segment": 231,
+   "segment": 234,
    "problem": "“칠월~9월” mixes a spelled-out month with a numeric month.",
    "fix": "초기 기간에서 2015년 7월~9월을 제외(2015년 플러드 공격)"
   },
   {
-   "id": "F103",
+   "id": "F99",
    "severity": "minor",
-   "segment": 232,
-   "problem": "“늦은 시작” can mean a delayed start rather than a comparison with a later starting date.",
-   "fix": "A1, 비교 시작 시점을 늦춤"
+   "segment": 235,
+   "problem": "“늦은 시작” can read as a delayed launch rather than a later start year for the comparison period.",
+   "fix": "A1, 시작 연도를 늦춤"
+  },
+  {
+   "id": "F100",
+   "severity": "minor",
+   "segment": 236,
+   "problem": "“주사위 도박과 스팸의 해들” is an unnatural calque.",
+   "fix": "초기 기간의 시작점을 주사위 도박과 스팸 활동이 두드러졌던 시기 이후인 2016년으로 옮김"
+  },
+  {
+   "id": "F101",
+   "severity": "major",
+   "segment": 240,
+   "problem": "“출력이 빠져나갔을 가능성” can mean any loss of outputs. “Emptied the simple group” is a stronger hypothesis about substantial depletion, not an observation that a few outputs moved.",
+   "fix": "거래소가 배치 트랜잭션으로 옮겨 가면서 단순 트랜잭션 집단의 출력이 크게 줄었을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것"
+  },
+  {
+   "id": "F102",
+   "severity": "minor",
+   "segment": 242,
+   "problem": "“무엇을 점검했나” uses a plain-form question.",
+   "fix": "실행 후 점검한 사항"
+  },
+  {
+   "id": "F103",
+   "severity": "major",
+   "segment": 245,
+   "problem": "“satoshi 단위까지 정밀하게 적힌 비율” can be read as all amounts expressed in sats, rather than the share using the smallest decimal place; “정수 BTC 금액은 … 떨어졌습니다” makes the fall sound like a decrease in amounts rather than their share of outputs.",
+   "fix": "satoshi 자리까지 값을 기록한 출력의 비율은 2012년 약 40%에서 최근 몇 년에는 70%를 넘는 수준으로 올랐고(모든 연도를 합친 비율 60.1%), 금액이 정수 BTC인 출력의 비율은 2012년 약 10%에서 2019년부터 약 0.6%로 떨어졌습니다."
   },
   {
    "id": "F104",
    "severity": "minor",
-   "segment": 233,
-   "problem": "“주사위 도박과 스팸의 해들” is a literal calque.",
-   "fix": "주사위 도박과 스팸 활동이 있었던 시기가 지난 뒤인 2016년부터 초기 기간을 집계"
+   "segment": 245,
+   "problem": "“영이 아닌 출력” applies the non-zero condition to the output as a whole rather than to its value.",
+   "fix": "금액이 영이 아닌 출력"
   },
   {
    "id": "F105",
    "severity": "minor",
-   "segment": 235,
-   "problem": "“60.0백만 개” and “최근 분모” read like machine-assembled terms. The latter means the denominators for the recent period.",
-   "fix": "2022년 수준(출력 수는 백만 개 단위로 연간 60.0이며, 2026년에는 집계 기간 343일에 비례해 조정) … 이 때문에 최근 기간의 분모가 작아져 해당 기간의 비율이 높아집니다."
+   "segment": 246,
+   "problem": "“금액이 이미 달러이므로” can identify the assets as actual dollars, rather than state how the stablecoin amounts are denominated.",
+   "fix": "금액이 이미 달러 단위로 표시되므로 환율이 개입하지 않습니다."
   },
   {
    "id": "F106",
-   "severity": "major",
-   "segment": 237,
-   "problem": "“출력이 빠져나갔을 가능성” only implies some departures. “Emptied the simple group” describes a possible substantial depletion, not merely the presence of departures.",
-   "fix": "거래소가 배치 트랜잭션으로 전환하면서 단순 트랜잭션 집단의 출력이 대거 줄었을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것"
+   "severity": "minor",
+   "segment": 247,
+   "problem": "“2025년과 2026년 현재까지” does not clearly attach the partial-period qualification to 2026 alone.",
+   "fix": "2025년과 2026년(집계 시점까지)에"
   },
   {
    "id": "F107",
-   "severity": "major",
-   "segment": 238,
-   "problem": "“10,000 sats에서도” attaches “also” to the threshold and can suggest another threshold also shows the lead. The additional result is that the lead persists when shapes are pooled.",
-   "fix": "이렇게 여러 형태를 합쳐도 10,000 sats 기준에서는 2025년(3.66% 대 2.34%)과 2026년(2.63% 대 1.65%)에 달러가 앞섭니다."
+   "severity": "minor",
+   "segment": 252,
+   "problem": "“검증 방법” suggests validation rather than the broader set of checks and reviews documented in the audit trail.",
+   "fix": "감사 기록: 점검 절차"
   },
   {
    "id": "F108",
-   "severity": "minor",
-   "segment": 239,
-   "problem": "“점검했나” uses the plain register.",
-   "fix": "실행 후 점검한 사항"
+   "severity": "major",
+   "segment": 256,
+   "problem": "“비트코인으로 타임스탬프를 찍음” can mean using bitcoin as the means of payment or as a tool. The English specifies where the timestamp was recorded.",
+   "fix": "확인 프로토콜과 수정안에 비트코인 블록체인상에서 타임스탬프를 찍음"
   },
   {
    "id": "F109",
-   "severity": "major",
-   "segment": 240,
-   "problem": "“딱 떨어지는 달러 가격 근처의 이중 집계” can refer to outputs near round dollar amounts. The limitation concerns double counting when the bitcoin price itself is near a round dollar level.",
-   "fix": "비트코인 가격이 달러로 딱 떨어지는 수준에 가까울 때의 이중 집계"
+   "severity": "minor",
+   "segment": 260,
+   "problem": "“교차 연도의 평온한 날 점검” is an opaque modifier chain: the check dates the crossover using the calm-day subset.",
+   "fix": "평온한 날만 따로 본 교차 연도 점검"
   },
   {
    "id": "F110",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“정수 BTC 금액은 … 10%에서 … 0.6%로 떨어졌습니다” makes the amount, rather than the share of outputs, the thing that fell.",
-   "fix": "정수 BTC 금액으로 적힌 출력의 비율은 2012년 약 10%에서 2019년 이후 약 0.6%로 떨어졌습니다."
+   "severity": "minor",
+   "segment": 276,
+   "problem": "“연구 자료” omits the explicit reference to this study’s materials.",
+   "fix": "아래의 모든 것은 이 사이트에서 제공하는 <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">이 연구의 자료</a>에 있습니다."
   },
   {
    "id": "F111",
-   "severity": "major",
-   "segment": 242,
-   "problem": "“약 1.28십억 개의 영이 아닌 출력” is hard to parse, and “탓으로 보았고” weakens “traced … to” into an opinion about the causes.",
-   "fix": "블록 613,999까지 금액이 0이 아닌 출력(십억 개 단위로 약 1.28)의 소수점 정밀도를 집계했습니다. … 초기 이상치의 원인을 코인베이스 보상, 주사위 도박, 2015년 7월의 플러드 공격에서 찾았고"
+   "severity": "minor",
+   "segment": 283,
+   "problem": "“공유 정의” can mean definitions made available to others, rather than definitions used across studies. The English also links each definition to all studies that use it.",
+   "fix": "<a href=\"/methods/measures/\">지표 페이지</a>에는 여러 연구에서 공통으로 쓰는 정의와 각 정의를 사용하는 모든 연구가 함께 실려 있습니다."
   },
   {
    "id": "F112",
    "severity": "minor",
-   "segment": 243,
-   "problem": "“187백만 건” is awkward in prose, “금액이 이미 달러” can imply the stablecoin transfers are transfers of dollars themselves, and “수준을 … 맞대어” is an opaque calque.",
-   "fix": "전송은 백만 건 단위로 약 187이었으며, 평균 23.7%가 정수 달러 금액이었습니다. … 그 논문은 비트코인을 다루지 않으며, 금액이 처음부터 달러 단위로 표시되므로 환율이 개입하지 않습니다. 그 논문의 지표도 정확히 정수 달러인 금액만 세므로 우리 지표와 다르며, 두 연구의 비율을 직접 비교할 수 없습니다."
+   "segment": 302,
+   "problem": "“2층과 3층” reads as building floors and does not match the page labels “2부” and “3부.”",
+   "fix": "과정의 세부 사항은 2부와 3부로 옮겼으며"
   },
   {
    "id": "F113",
-   "severity": "minor",
-   "segment": 249,
-   "problem": "“검증 방법” can imply validation rather than an audit trail of checks, as in segment 89.",
-   "fix": "감사 기록: 이 연구를 어떻게 점검했는지"
-  },
-  {
-   "id": "F114",
-   "severity": "minor",
-   "segment": 250,
-   "problem": "“검토 폴더” translates the folder name “reviews,” making it harder to identify the named location.",
-   "fix": "모든 발견과 우리의 답변은 reviews 폴더에 있습니다."
-  },
-  {
-   "id": "F115",
    "severity": "major",
-   "segment": 253,
-   "problem": "“비트코인으로” describes Bitcoin as the means used, but the source specifies where the timestamps were recorded.",
-   "fix": "확인 프로토콜과 수정안의 타임스탬프를 비트코인 블록체인에 찍음"
-  },
-  {
-   "id": "F116",
-   "severity": "minor",
-   "segment": 257,
-   "problem": "“교차 연도의 평온한 날 점검” leaves the modifier relationship unclear. The check recalculates the crossover using calm days.",
-   "fix": "평온한 날 기준 교차 연도 점검"
-  },
-  {
-   "id": "F117",
-   "severity": "minor",
-   "segment": 267,
-   "problem": "“이의 제기 및 편집” treats “challenger” as an activity. The English label is compressed, but “challenger” reads as a role.",
-   "fix": "외부 AI 검토, 2차(이의 제기 역할 및 편집)"
-  },
-  {
-   "id": "F118",
-   "severity": "minor",
-   "segment": 273,
-   "problem": "“연구 자료” drops “study's,” making the link less specifically identify this study's materials.",
-   "fix": "아래 항목은 모두 이 사이트에서 제공하는 <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">이 연구의 자료</a>에 있습니다."
-  },
-  {
-   "id": "F119",
-   "severity": "minor",
-   "segment": 280,
-   "problem": "“공유 정의” is a calque; the source describes definitions used across studies and says the page lists every study that uses them.",
-   "fix": "여러 연구에 공통으로 쓰이는 정의입니다. 각 정의와 그 정의를 사용하는 모든 연구는 <a href=\"/methods/measures/\">지표 페이지</a>에 함께 실려 있습니다."
-  },
-  {
-   "id": "F120",
-   "severity": "minor",
-   "segment": 287,
-   "problem": "“그 이유, 결론에 영향을 주는지와 함께” is malformed and makes the two pieces of revision metadata hard to read.",
-   "fix": "발행 후 이 연구의 모든 변경 사항을 기록하고, 변경 이유와 결론에 영향이 있는지도 함께 밝힙니다."
-  },
-  {
-   "id": "F121",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“2층과 3층” is inconsistent with the navigation's “2부” and “3부.” “언급한 모든 출처” is broader than “every named source,” and “링크 공개” implies making links public rather than checking that they can be opened or accessed.",
-   "fix": "과정의 세부 사항은 2부와 3부로 옮겼으며, 이름을 밝힌 모든 출처에 링크를 달고 … <span class=\"muted\">이유: 가독성과 링크 접근성을 확인하기 위해 창립자가 발행된 페이지를 검토함.</span>"
+   "segment": 302,
+   "problem": "“링크 공개를 위해” makes the founder’s review sound like an effort to publish links. The English describes a review for readability and link accessibility.",
+   "fix": "<span class=\"muted\">이유: 창립자가 발행된 페이지의 가독성과 링크 접근성을 점검함.</span>"
   }
  ],
  "could_not_verify": [
-  "The rendered chart fills and line patterns, the live link destinations, and the official titles of internal pages whose titles are not given in the excerpts.",
-  "The underlying code, data, protocol and proof files, logs, review folders, and archive copies were not supplied. Their existence and contents were not independently checked."
+  "The rendered charts and page were not supplied. The review could compare the chart descriptions and HTML strings, but could not verify the visual treatment of the bars or the rendered cross-references.",
+  "The linked research materials, review folder, archives, and citation block were not supplied as content. Their contents, availability, and exact on-site names could not be verified from the segments."
  ],
  "responses": {}
 }

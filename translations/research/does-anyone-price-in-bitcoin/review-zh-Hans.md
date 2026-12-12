@@ -1,193 +1,172 @@
 # Translation review: /zh/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-11; brief sha256 `4b278ce0c9118e105e1bdeebc9f4f61fcee3d5430ce2e235e3d7b0670303e109`; translation sha256 `cfedb5db1116b84ab2f7758a5fd071483579a38a4c8b5fffd9fe80dab5f3b6d7`; 31081 tokens in, 16369 out; about $0.11.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-12; brief sha256 `4b278ce0c9118e105e1bdeebc9f4f61fcee3d5430ce2e235e3d7b0670303e109`; translation sha256 `952168948b5a19ba78480d8477e555d8562a825defcf7b63e31427e9cc6019f9`; 31436 tokens in, 16594 out; about $0.11.
 
 ## Verdict
 
-Only after the fixes below. The main publication risk is that several results describe amounts as being rounded to a value when the study actually counts amounts that already meet a criterion. The translation also strengthens one evidentiary claim and blurs some distinctions that matter to the methods and disclosures. The English wording on the start of the dollar lead and on the scope of the 10,000-sat result needs clarification before those passages are finalized.
+only after the fixes below — 译文多处把识别已有整额写成对金额执行取整，另有几处改变了证据强度、数值所指的群组或研究流程的披露。应修正下列问题后，再作为标明来源的译文发布。
 
 ## Findings
 
-- **F1** (major, segment 1): “用比特币定价” can be read as using Bitcoin to set prices, rather than denominating prices in bitcoin.  
-  Proposed fix: 有人以比特币计价吗？
-- **F2** (major, segment 2): “检查了……预测……已冻结” separates the block inspection from the test of the frozen predictions. “打开数据” is also an overly literal rendering of access to the data.  
-  Proposed fix: 如今，小额比特币金额按美元计是整额，还是按比特币计是整额？检验覆盖 2010 年以来的每个区块，所用预测在查阅数据之前已冻结。
-- **F3** (major, segment 4): As in [1], “用比特币定价” is less precise about the currency in which prices are denominated.  
-  Proposed fix: 有人以比特币计价吗？
-- **F4** (minor, segment 9): “比特币主要判据” leaves out the reference to the main round units; the distinction is between two measurement increments, not two unrelated criteria.  
-  Proposed fix: 金额如今按美元计为整额的情况，多于按比特币的主要整额步长判定为整额的情况
-- **F5** (minor, segment 13): “（两者可同时成立）” adds a statement not made in this summary sentence, even though it is stated later on the page.  
-  Proposed fix: 我们分别判断 1,000 sats 及以上的输出（不含 OP_RETURN 和 coinbase 输出，仅限有价格数据的日期）是否按美元计为整额、是否按比特币计为整额。
-- **F6** (major, segment 13): “取自相距 3–5% 的区间的偶然基线” leaves unclear what the bands are 3–5% away from. The wording also makes the chance deduction sound like part of classifying an individual amount rather than estimating the share.  
-  Proposed fix: 按美元计为整额的判据是：以每日收盘价换算，金额与（1、2、2.5 或 5）× 10ⁿ 美元的目标值相差不超过 ±1%；估算占比时，扣除根据偏离目标值 3–5% 的区间得到的偶然基线。
-- **F7** (major, segment 13): “对代币输出做探索性分母敏感性分析” can imply that the analysis was run on identified token outputs. The sensitivity check changes the denominator under an assumption about token outputs.  
-  Proposed fix: 在考虑代币输出影响的探索性分母敏感性分析中，占比也仍低于早期水平。
-- **F8** (critical, segment 19): “取整到 1,000 sats” describes rounding an amount, not counting outputs whose amounts are already exact multiples. “每年在……之间变动” can also suggest variation within each year rather than variation across annual shares.  
-  Proposed fix: 恰为 1,000 sats 整数倍的输出占比，2015–19 年平均为 21.5%，2022–26 年平均为 6.7%。……美元整额的年度占比在 1.7% 到 5.1% 之间波动，平均略高于 2015–19 年。
-- **F9** (minor, segment 24): “2023 年的比特币一侧” and “小额币” are literal renderings that obscure what may be inflated and what the inscriptions are carried by.  
-  Proposed fix: 2023 年按比特币计为整额的占比可能因<dfn>铭文</dfn>输出（携带写入比特币区块链的数据，例如图片的小额比特币输出）而偏高；这类输出的常见默认金额恰为 10,000 sats。
-- **F10** (minor, segment 26): “2026年12月10日的主运行” reads like a literal software label rather than identifying the main analysis run as the source.  
-  Proposed fix: 来源：The Economic Node 于2026年12月10日进行的主要分析。
-- **F11** (major, segment 28): “交易创建的一枚币” can make each output sound like one whole bitcoin, even though the output can carry a fractional amount.  
-  Proposed fix: 每个<dfn>输出</dfn>（一笔交易生成的一份比特币资金）
-- **F12** (major, segment 29): “主要数字使用……简单交易” is unclear about whether the numbers count transactions or their outputs. “不是支付或发送者的标签” does not clearly express what transaction shape cannot identify.  
-  Proposed fix: 主要数字来自<b>简单交易</b>中的输出（这类交易有一个或两个输出，且不是合并交易）。交易形态只反映结构，不能据此认定交易属于支付，也不能据此判断是谁发送的。
-- **F13** (minor, segment 32): “规模类别” is vague about what is grouped and is inconsistent with “金额档” in [31] and [125].  
+- **F1** (major, segment 2): “我们检查了……预测……已冻结”把两件事分开说，漏掉了检验是依据事先冻结的预测进行的。  
+  Proposed fix: 我们使用 2010 年以来的每个区块进行检验，所检验的预测在打开数据之前就已冻结。
+- **F2** (minor, segment 9): “比特币主要判据”把原文的主要整额单位写成了判据，丢失了计量单位这一层意思。  
+  Proposed fix: 金额如今按美元计为整额的情况，多于按比特币的主要整额单位计为整额的情况
+- **F3** (major, segment 13): “（两者可同时成立）”是本段原文没有的补充；原文在第 52 段另行说明这一点。  
+  Proposed fix: 我们分别判断这些输出是否按美元计为整额、是否按比特币计为整额。
+- **F4** (major, segment 13): “对代币输出做探索性分母敏感性分析”容易让人以为分析对象是已经识别出的代币输出。原文指针对代币输出问题所做的分母敏感性检验。  
+  Proposed fix: 剔除 2015 年的垃圾交易月份或改从 2016 年开始比较时（两项检验均已预注册），占比仍然较低；在针对代币输出问题所做的探索性分母敏感性分析中也是如此。
+- **F5** (critical, segment 19): “取整到 1,000 sats 的占比”像是把金额舍入到 1,000 sats，而不是统计原本就恰为其整数倍的输出。  
+  Proposed fix: 恰为 1,000 sats 整数倍的输出占比，在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。
+- **F6** (major, segment 20): “输出远多于……输出”把原文的占比比较写成了两组可识别输出的数量比较；美元一侧是占比估计。  
+  Proposed fix: 按比特币计为整额的占比远高于按美元计为整额的占比，分别为 10.9% 和 0.4%。
+- **F7** (minor, segment 26): “主运行”是生硬的直译，在来源说明中没有说清是哪次运行。  
+  Proposed fix: 来源：The Economic Node，2026年12月10日主要分析的运行结果。
+- **F8** (minor, segment 28): “零碎的金额”容易被理解为金额很小或由零钱组成；这里的 “odd” 指金额按 BTC 表示时不成整额。  
+  Proposed fix: 用美元算账的人转出 50 美元，在链上就可能显示为 0.00052381 BTC 这样一个不成整额的金额。
+- **F9** (minor, segment 29): “主要数字使用简单交易”没有自然地表达这些数字是根据此类交易算出的。  
+  Proposed fix: 主要结果根据<b>简单交易</b>计算（有一个或两个输出，且不是合并交易）。
+- **F10** (major, segment 32): “规模类别”未明确是输出的金额档，也与第 31、128 段的“金额档”不一致。  
   Proposed fix: 每组对应一个金额档。
-- **F14** (minor, segment 34): “主运行。2025 日历年；……154.5 百万个” is visibly literal. The source is the main analysis run, and the count is of outputs over the full calendar year.  
-  Proposed fix: 来源：The Economic Node 的主要分析。2025 年全年，简单交易中的输出共 154,500,000 个。
-- **F15** (critical, segment 38): “证据表明” is stronger than “What the evidence suggests.”  
-  Proposed fix: <b>证据提示的是：</b>
-- **F16** (major, segment 39): “源于判定方法本身” narrows “mechanical reasons” to the classification rules. The English also allows changes in detection driven by price movements.  
-  Proposed fix: <b>还有哪些可能的解释：</b>两项指标的变化可能由测量机制或判定规则造成，而不一定反映行为变化。最重要的有两个机制。
-- **F17** (minor, segment 40): “一笔输入为恰好 50 美元的支付” is machine-like and obscures that $50 is the amount entered before the output is valued at the close.  
-  Proposed fix: 一笔支付在输入时金额恰为 50 美元，按收盘价换算却可能落在我们的 ±1% 区间之外，因而未被计入。
-- **F18** (minor, segment 42): “随金额缩放的比特币检验” reads as though the test itself is resized. The English means the test criterion scales with the amount.  
-  Proposed fix: 对于 sats 步长问题，需要采用一种比特币整额判据会随金额大小调整的检验。
-- **F19** (critical, segment 43): “波动较大的日期……平静日为 1.9%” loosens the groups to which the bitcoin percentages refer. In context, the English continues the comparison between the calmest and most volatile days.  
-  Proposed fix: 比特币整额占比也从最平静日的 1.9% 略升至波动最大日的 2.8%。
-- **F20** (major, segment 46): “任何人心中所想的货币” means the currency someone is thinking about, rather than the currency in which they mentally reckon amounts.  
-  Proposed fix: 整额特征并不能识别价格，也不能判断人们心里以哪种货币为单位计算，或货币处于哪个发展阶段。
-- **F21** (minor, segment 47): “金额是用该货币选定的” is a literal construction that makes the role of the currency unclear.  
+- **F11** (minor, segment 34): “主运行”“2025 日历年”和“154.5 百万个”是生硬的直译；应保留完整日历年的口径及以百万计的原数值。  
+  Proposed fix: 来源：The Economic Node，主要分析的运行结果。2025 年全年，简单交易中的输出总数为 154.5（单位：百万个）。
+- **F12** (critical, segment 38): “证据表明”比 “the evidence suggests” 更肯定。  
+  Proposed fix: <b>证据提示：</b>
+- **F13** (major, segment 39): “判定方法本身”把 “mechanical reasons” 缩窄成规则本身，未涵盖价格波动等因素通过测量方式造成的变化。  
+  Proposed fix: 两项指标的变化可能是测量机制所致，而非人们的行为发生了变化。
+- **F14** (minor, segment 40): “一笔输入为恰好 50 美元的支付”表述生硬，不清楚是输入框中填的金额，还是支付的实际估值。  
+  Proposed fix: 如果比特币价格在一天内波动，一笔支付即使输入的金额恰好是 50 美元，也可能落在我们的 ±1% 区间之外而未被计入。
+- **F15** (critical, segment 43): “波动较大的日期”和“平静日”把 2.8% 和 1.9% 的比较对象泛化了。承接上一句，这里比较的仍是 2025 年波动最大和最平静的两组日期。  
+  Proposed fix: 比特币整额占比在波动最大的日子也略高，从最平静日的 1.9% 升至波动最大日的 2.8%。
+- **F16** (minor, segment 44): “一个 50 美元的整额究竟是价格，还是有人买入了”把金额和行为直接并列，模糊了原文问的是这个金额代表什么。  
+  Proposed fix: 以及恰为 50 美元的金额代表的是价格，还是一笔价值 50 美元的比特币买入。
+- **F17** (major, segment 47): “金额是用该货币选定的”容易被读成实际使用了该货币；“chosen in that currency”指以该货币为单位确定金额。  
   Proposed fix: 这与金额是以该货币为单位确定的解释相符，但并不能证明这一点。
-- **F22** (minor, segment 49): “交易创建的币” can suggest newly issued coins; “背景区间” also breaks the terminology used for the chance bands in the definitions.  
-  Proposed fix: 我们统计的是交易生成的输出，其中包括找零输出。找零输出可能被计为比特币整额，也可能接近某个美元整额或落入偶然基线区间
-- **F23** (major, segment 51): “币的选择” can mean choosing a cryptocurrency. Here “coin selection” means choosing which UTXOs to spend.  
-  Proposed fix: 以及 UTXO 的选择。
-- **F24** (minor, segment 52): “没有证据表明……能否” is awkward enough to sound like a claim that there is no evidence the correction works, rather than no evidence either way.  
-  Proposed fix: 我们没有证据可用于判断偶然性校正能否抵消这一现象。
-- **F25** (major, segment 54): “时间点与代币协议相符” can read as though the dates conform to protocol rules. The source says the timing is consistent with token-protocol activity, not that the outputs were identified.  
-  Proposed fix: 这些跃升的时间与代币协议相关活动的时间相符，但这些数据无法识别相关输出。
-- **F26** (major, segment 55): “提出这些预测的较早扫描” conflates the exploratory evidence that suggested the predictions with the act of formulating them.  
-  Proposed fix: 检验我们预测的那次扫描，重新读取了较早一次扫描所读取的同一条区块链；这些预测源于较早扫描的结果。因此，第二次扫描并不是独立样本。
-- **F27** (minor, segment 57): “按规模” is ambiguous about the grouping variable, which is output amount.  
-  Proposed fix: 我们没有找到在同一批输出中按金额档分组、覆盖比特币整个历史的美元整额与比特币整额的直接比较。
-- **F28** (critical, segment 59): “以美元取整和以比特币取整” turns classification into numerical rounding. “就我们所知” also loses the explicit qualification that this first-of-its-kind claim is limited to what the search found.  
-  Proposed fix: <b>本研究的贡献：</b>就我们查到的资料而言，这是首次在比特币整个历史范围内，按金额档对同一批链上输出中按美元计为整额和按比特币计为整额的金额作并列统计。
-- **F29** (minor, segment 60): “购买比特币的金额” supplies a specific object for “purchases,” which is left unstated in this summary.  
-  Proposed fix: 美元整额究竟是价格，还是购买时支付的金额
-- **F30** (major, segment 62): “取整检验会讲述同样的故事” suggests a rounding operation and is a literal rendering of the idiom.  
-  Proposed fix: 如果比特币整额的判据随金额大小调整，检验会得出同样的结论吗？
-- **F31** (major, segment 63): “固定在美元还是 sats 上” can ask which unit the payment uses, rather than in which unit its amount stays constant across payments.  
-  Proposed fix: 反复发生的支付，其金额是按美元计保持不变，还是按 sats 计保持不变？
-- **F32** (critical, segment 68): “很少显示出这种情况” can describe how rarely the ledger observes actual use as a unit of account. The English instead says the one measure provides little evidence of such use.  
-  Proposed fix: 就这一项指标而言，链上的小额输出几乎没有提供比特币被用作记账单位的迹象。
-- **F33** (minor, segment 70): “落在美元整额……1% 以内” does not clearly say that 1% is a distance on either side of the target amount.  
-  Proposed fix: 按当天收盘价换算，如果输出的金额与某个美元整额（（1、2、2.5 或 5）× 10ⁿ 美元）相差不超过 1%，就计为美元整额；再减去预计仅因偶然而符合该条件的输出数量。
-- **F34** (minor, segment 72): “如实说明” adds a claim about candor, and “挑选……水平” is unclear about what would be selected.  
-  Proposed fix: 我们把这个结果也列出来，而不是挑选对某个答案有利的判据。
-- **F35** (minor, segment 74): “只公布总数” can mean only one grand total is published. The disclosure is that only aggregate counts are published, not records about individual outputs or senders.  
-  Proposed fix: 我们按金额和日期统计符合条件的输出，只公布汇总计数。
-- **F36** (minor, segment 76): “只有 0.4%” adds emphasis to a comparison stated neutrally in the English.  
-  Proposed fix: 而按美元计为整额的占比为 0.4%。
-- **F37** (major, segment 78): “在需要时” adds an unstated condition to the reassessment flag.  
-  Proposed fix: 每周检查会把这些数字与更新区块中的数据进行比较，并将本研究标记为待重新评估。
-- **F38** (minor, segment 82): “初次了解我们的工作方式？” is a literal question about the act of learning, rather than whether the reader is new to the methods.  
-  Proposed fix: <b>还不熟悉我们的工作方式？</b>
-- **F39** (minor, segment 86): “一次一项发现” is a visible calque of “one finding at a time.”  
+- **F18** (major, segment 51): “从金额中扣除手续费”给 “fee deduction” 加上了原文未指定的扣除对象；“币的选择”又可能被误读为选择币种，而非为交易选币。  
+  Proposed fix: 交易所提现和付款、钱包默认设置、手续费扣除方式以及交易选币。
+- **F19** (minor, segment 52): “在 100,000 美元时”没有在例子里明确这是比特币价格；“没有证据表明……能否”也没有自然地表达证据不足以作出判断。  
+  Proposed fix: （比特币价格为 100,000 美元时，10,000 sats 等于 10 美元）。我们没有证据可以判断偶然性校正是否抵消了这一效应。
+- **F20** (major, segment 54): “时间点与代币协议相符，但这些数据无法识别它们”没有说清比较的是活动时间，也容易把无法识别的对象读成协议名称，而非相关输出。  
+  Proposed fix: 跃升的时间与代币协议活动的时间相符，但这些数据无法识别哪些输出与代币协议有关。
+- **F21** (major, segment 55): “提出这些预测的较早扫描”把探索扫描提供线索写成扫描直接提出预测，混淆了探索结果与研究者据此作出的预测。  
+  Proposed fix: 较早的扫描为提出这些预测提供了线索；检验预测的扫描重新读取了同一条区块链，所以用的并不是独立样本。
+- **F22** (minor, segment 57): “按规模”在这里指按输出金额分档，不是按样本或交易规模；与第 31 段的用语也不一致。  
+  Proposed fix: 我们没有找到一项覆盖比特币整个历史、在同一批输出上按金额档直接比较美元整额与比特币整额的研究。
+- **F23** (major, segment 59): “以美元取整和以比特币取整”暗示研究改变了金额；“就我们所知”也没有保留原文把首次主张限定于所找到研究的措辞。  
+  Proposed fix: <b>本研究的贡献：</b>就我们查到的研究而言，这是首次覆盖比特币整个历史，在同一批链上输出中按金额档对照统计按美元计为整额和按比特币计为整额的金额。
+- **F24** (minor, segment 60): “购买比特币的金额”明说了购买对象，而这句原文只写 “purchases”。  
+  Proposed fix: 美元整额代表的是价格还是一笔购买
+- **F25** (major, segment 62): “取整检验”易被读成检验舍入操作；“讲述同样的故事”是生硬直译。  
+  Proposed fix: 如果比特币整额检验随金额大小调整，结果还会一样吗？
+- **F26** (major, segment 63): “固定在美元还是 sats 上”没有说清保持不变的是以相应单位表示的支付金额。  
+  Proposed fix: 定期支付的金额，是以美元计保持不变，还是以 sats 计保持不变？
+- **F27** (critical, segment 68): “很少显示出这种情况”容易被读成比特币很少被用作记账单位；原文说这一项指标几乎没有提供这种用途的迹象，并未测量用途的频率。  
+  Proposed fix: 仅看这一项指标，账本中的小额链上输出并未提供多少比特币被用作记账单位的迹象。
+- **F28** (major, segment 70): “落在美元整额……1% 以内”没有明确 1% 是与目标整额之间的相对偏差，而不是目标金额本身的 1%。  
+  Proposed fix: 按当天收盘价估值，与某个美元整额（（1、2、2.5 或 5）× 10ⁿ 美元）相差不超过 1% 的输出计入美元整额，再减去预计仅凭偶然就会落在这一范围内的输出数量。
+- **F29** (minor, segment 74): “只公布总数”可能被读成只公布一个总计；原文的 “totals” 允许分组汇总，但不公布逐项记录。  
+  Proposed fix: 只公布汇总计数。
+- **F30** (critical, segment 78): “在需要时”给重新评估标记加了原文未写明的触发条件。  
+  Proposed fix: 每周核查会将这些数字与较新区块的数据作比较，并将本研究标记为待重新评估。
+- **F31** (minor, segment 89): “理解比特币经济，一次一项发现”是生硬的逐词翻译。  
   Proposed fix: 通过一项项发现，逐步了解比特币经济。
-- **F40** (major, segment 88): “另附任何更正的通知” implies that correction notices are attachments to the weekly email. The English promises notice of any correction in addition to the publication emails.  
-  Proposed fix: 只有在有新内容发布的那一周才会发送一封邮件；如有更正，也会发送通知。
-- **F41** (minor, segment 89): “敏感性表格” is a literal label that does not clearly identify tables of sensitivity analyses.  
-  Proposed fix: 敏感性分析表
-- **F42** (minor, segment 94): “比特币从……的每个区块；有价格日期的输出” is machine-like and obscures the distinction between the block range read and the dated subset of outputs with price data.  
-  Proposed fix: 比特币区块链上从 0 到 979,414 的每个区块；只统计有价格数据的日期内产生的输出，日期范围为2010年8月16日至2026年12月9日
-- **F43** (critical, segment 95): “打开第二次扫描的结果” blurs scan outputs with test results; “只运行了一次检验” can mean that only one test was run. “第一次扫描提出了预测” also makes the exploratory scan the author of the predictions rather than their source.  
-  Proposed fix: <b>结果：已确认，范围更窄。</b>我们在打开第二次扫描生成的数据之前写下预测，并在比特币区块链上加盖时间戳；随后只运行了一轮检验。当时已知第一次扫描的探索结果，确认方案也披露了这一点：预测来自第一次扫描的结果，由第二次扫描的数据加以检验。
-- **F44** (critical, segment 96): “美元取整”“以比特币取整” imply numerical operations. “1,000 sats 的占比”和“10,000 sats 的占比” also leave unclear whether the shares are for exactly those amounts or for their multiples.  
-  Proposed fix: <b>已确认：</b>在简单交易的小额输出中，美元整额的净占比在 2025 年和 2026 年高于恰为 10,000 sats 整数倍的占比。恰为 1,000 sats 整数倍的占比从 2015–19 年到 2022–26 年下降；剔除 2015 年的垃圾交易月份或从 2016 年开始比较，下降依然成立。恰为 10,000 sats 整数倍的占比也下降了（仅作描述，不是检验结果）。大额输出按比特币计为整额的比例远高于按美元计为整额的比例。
-- **F45** (major, segment 97): “比特币取整仍然领先” calls the measured pattern a rounding operation.  
-  Proposed fix: <b>未确认：</b>采用 1,000 sats 整数倍判据时，美元整额占比领先的预测。按这一判据，比特币整额占比仍然领先。
-- **F46** (critical, segment 98): “更精细的比特币检验不成立” can mean the test itself is invalid. It is the predicted dollar lead that does not hold under the finer criterion.  
-  Proposed fix: 当主要判据下的领先反转和下降均成立、但按更精细的比特币判据比较时美元并不领先，方案的结果表就给出这一标签。结论中的美元领先仅限于与 10,000 sats 整数倍占比的比较
-- **F47** (major, segment 99): “定年规则” sounds like a method for dating events. Unqualified “持平” can also read as exact equality, rather than the status defined by the bootstrap interval in [173].  
-  Proposed fix: 平静日检验使用运行前写入代码的总体界定和确定持续领先起始年份的规则（见下文披露）。……在平静日，简单交易中美元在 2020–22 年也领先，2023–24 年则判为“持平”。
-- **F48** (minor, segment 101): “永久编号” implies numeric numbering although these are permanent identifiers such as F1 and I4. “推断借助统计检验超出所统计的数据” also reads as an overreach rather than a definition of inference.  
-  Proposed fix: 每项主要结论都有一个永久标识符，便于引用和追踪。……推断借助统计检验得出超出计数数据本身的结论
-- **F49** (critical, segment 102): “以美元取整”“取整到 10,000 sats” change both percentage referents from existing amount patterns to rounding operations.  
-  Proposed fix: 2025 年，简单交易中低于 100 美元的小额输出有 3.9% 按美元计为整额（扣除偶然因素后），有 2.0% 的金额恰为 10,000 sats 的整数倍。
-- **F50** (critical, segment 103): “若计入 1,000 sats” can refer to outputs of exactly 1,000 sats. “以比特币取整” implies that the amounts were changed.  
-  Proposed fix: 以 1,000 sats 的整数倍为判据，同一批输出中有 5.6% 按比特币计为整额，因此采用这一更精细的判据时，比特币整额占比仍然领先。
-- **F51** (critical, segment 104): “取整到 1,000 sats 的小额简单输出占比” misstates the numerator and makes “simple” modify the output rather than the transaction.  
-  Proposed fix: 在简单交易的小额输出中，金额恰为 1,000 sats 整数倍的占比，2015–19 年平均为 21.5%，2022–26 年平均为 6.7%。
-- **F52** (minor, segment 105): “2015年七月至9月” uses mixed month notation, contrary to the Chinese date format.  
+- **F32** (critical, segment 91): “另附任何更正的通知”容易被理解为更正通知只附在有新出版物的邮件上；原文把更正通知列为每周邮件之外的通知。  
+  Proposed fix: 仅在有新出版物的周发送一封邮件；如有更正，另行通知。
+- **F33** (critical, segment 98): “打开第二次扫描的结果”没有保留这里特指扫描产出数据的措辞；“只运行了一次检验”也可能被理解为只做了一项检验，而非整套检验只运行一次。  
+  Proposed fix: 我们在打开第二次扫描生成的数据之前写下预测，并在比特币上加盖时间戳，随后只将各项检验运行了一遍。
+- **F34** (major, segment 98): “第一次扫描提出了预测”把探索结果提供线索写成扫描本身提出预测。  
+  Proposed fix: 第一次扫描为提出预测提供了线索，第二次扫描则用来检验这些预测。
+- **F35** (critical, segment 99): “美元取整”“以比特币取整”写成了舍入操作；“1,000 sats 的占比”“10,000 sats 的占比”也可能被读成恰好等于该金额的占比，而不是其整数倍。  
+  Proposed fix: <b>已确认：</b>在简单交易的小额输出中，2025 年和 2026 年的美元整额净占比高于恰为 10,000 sats 整数倍的输出占比。恰为 1,000 sats 整数倍的输出占比从 2015–19 年到 2022–26 年下降；去掉 2015 年的垃圾交易月份，或改从 2016 年开始比较，下降仍然成立。恰为 10,000 sats 整数倍的输出占比也下降了（仅作描述，未作检验）。大额输出按比特币计为整额的情况远多于按美元计为整额的情况。
+- **F36** (major, segment 100): “比特币取整”暗示舍入；“1,000 sats 水平”也没有明确比较对象是该步长的整数倍占比。  
+  Proposed fix: <b>未确认：</b>美元整额占比高于恰为 1,000 sats 整数倍的输出占比。按这一较细的判据，比特币整额占比仍然领先。
+- **F37** (critical, segment 101): “更精细的比特币检验不成立”像是说检验本身无效；原文说采用较细判据时，预测的美元领先未通过检验。“主要交叉”也未说清是哪项比较发生了领先反转。  
+  Proposed fix: 按主要判据，领先关系发生反转，且占比下降成立；但按更细的比特币整额判据，美元领先的预测未通过检验。方案的结果表将这种组合标为“范围更窄”。
+- **F38** (major, segment 102): “写入我们代码的总体和定年规则”像是把总体数据写入了代码；“定年”也不是这里所指的领先反转年份判定。  
+  Proposed fix: 平静日检验采用的是运行前在代码中设定的分析总体和交叉年份判定规则（见下文披露）。
+- **F39** (minor, segment 104): “推断借助统计检验超出所统计的数据”缺少超出数据后所得的判断；“证据……限定或反驳”也没有准确表达后续证据可能表明发现需要加以限定，或与发现相矛盾。  
+  Proposed fix: 推断借助统计检验作出超出所统计数据本身的判断；……只有当后续证据复现某项发现、表明该发现需要加以限定，或与该发现相矛盾时，状态才会改变。
+- **F40** (critical, segment 105): “以美元取整”“取整到 10,000 sats”把对既有输出金额的分类写成了舍入操作，改变了两个百分比所指的类别。  
+  Proposed fix: 2025 年简单交易中的小额输出（低于 100 美元）中，按美元计为整额的占比为 3.9%（扣除偶然因素后），恰为 10,000 sats 整数倍的占比为 2.0%。
+- **F41** (critical, segment 106): “若计入 1,000 sats”可以被读成计入金额恰好等于 1,000 sats 的输出；“以比特币取整”又暗示舍入。  
+  Proposed fix: 若按是否恰为 1,000 sats 的整数倍来判定，同一批输出中有 5.6% 按比特币计为整额，因此按这一更细的判据，比特币整额占比仍然领先。
+- **F42** (critical, segment 107): “取整到 1,000 sats 的小额简单输出”误把整数倍判据写成舍入，也没有明确“简单”指交易形态，不是输出类型。  
+  Proposed fix: 在简单交易的小额输出中，恰为 1,000 sats 整数倍的占比在 2015–19 年平均为 21.5%，在 2022–26 年平均为 6.7%。
+- **F43** (minor, segment 108): “2015年七月至9月”混用汉字和阿拉伯数字，不符合中文日期格式。  
   Proposed fix: 2015年7月至9月
-- **F53** (critical, segment 106): “10.9% 取整到 10,000 sats，以美元取整的为 0.4%” misstates both percentages as numerical rounding results.  
-  Proposed fix: 2025 年，简单交易中超过 10,000 美元的大额输出有 10.9% 的金额恰为 10,000 sats 的整数倍，按美元计为整额的占比为 0.4%。
-- **F54** (critical, segment 107): “2025 年首次领先” carries over an ambiguity in “first lead”: taken as the first lead ever, it contradicts the earlier leads in the same sentence and elsewhere. The rule in [221] dates the start of the sustained lead.  
-  Proposed fix: 若此处指 [221] 定义的持续领先：无论按全部日期还是仅按平静日统计，美元持续领先的起点都是 2025 年；按平静日统计，美元在 2020–22 年也曾领先，2023–24 年则判为“持平”。
-- **F55** (critical, segment 108): “10,000 sats 取整”“1,000 sats 取整” misstate the two criteria that determine the narrower result.  
-  Proposed fix: 研究结果：已确认，范围更窄。美元整额的占比高于金额恰为 10,000 sats 整数倍的占比，但不高于金额恰为 1,000 sats 整数倍的占比。
-- **F56** (major, segment 109): “以美元取整的情况多于以比特币取整” describes operations performed on the amounts, rather than an observed pattern that is only consistent with dollar-based amount choice.  
-  Proposed fix: 链上小额输出按美元计为整额的比例高于按比特币计为整额的比例，这与金额以美元为单位确定的解释相符；但这不是以美元定价的证据。
-- **F57** (major, segment 110): “大额输出的比特币取整” implies an operation rather than the amount pattern interpreted in this finding.  
-  Proposed fix: 大额输出按比特币计为整额的现象与托管、交易所和资金库的资金转移相符，不是定价的证据；数据无法区分这些情况。
-- **F58** (minor, segment 116): “规模类别” is inconsistent with “金额档” and less clear about the basis for the categories in [117].  
+- **F44** (critical, segment 109): “取整到 10,000 sats”“以美元取整”把两个占比所对应的原有金额特征写成了舍入操作。  
+  Proposed fix: 2025 年简单交易中的大额输出（超过 10,000 美元）中，恰为 10,000 sats 整数倍的占比为 10.9%，按美元计为整额的占比为 0.4%。
+- **F45** (critical, segment 110): “在 2025 年首次领先”把 “first lead” 按字面译成从未有过的第一次领先，与同段的 2020–22 年领先矛盾。第 53、224 段说明这里指按预定规则持续领先的起点。  
+  Proposed fix: 无论按全部日期还是仅按平静日计算，美元持续领先的起点都是 2025 年；仅按平静日计算，美元在 2020–22 年也曾领先，2023–24 年则持平。
+- **F46** (major, segment 111): “相对于……取整成立”没有表达比较的是按两个步长判定所得的整额占比，并继续把判定写成舍入。  
+  Proposed fix: 美元整额占比高于恰为 10,000 sats 整数倍的输出占比，但不高于恰为 1,000 sats 整数倍的输出占比。
+- **F47** (critical, segment 112): “以美元取整的情况多于以比特币取整”把链上观察结果改成了金额被舍入的说法；原文只说金额在哪种单位下呈整额。  
+  Proposed fix: 链上小额输出按美元计为整额的情况多于按比特币计为整额的情况。这与金额以美元为单位确定的解释相符，但不是以美元定价的证据。
+- **F48** (major, segment 113): “大额输出的比特币取整”暗示发生了舍入，而此处解读的是大额输出呈现的整额特征。  
+  Proposed fix: 大额输出按比特币计为整额的现象，与托管、交易所及资金库的资金转移相符，但不是定价的证据；数据无法区分这些情况。
+- **F49** (minor, segment 116): “且在有收盘价的日期”缺少与输出相连的动作，没有清楚表明收盘价对应输出产生的那一天。  
+  Proposed fix: 且产生于有收盘价的日期（自2010年8月16日起）。
+- **F50** (minor, segment 119): “规模类别”未明确这是按美元价值划分的金额档，与第 31、128 段的译法不一致。  
   Proposed fix: 金额档
-- **F59** (critical, segment 128): “规模模式和下降的一部分” can mean the entire size pattern and only part of the decline. “小到无法进入……网格” is unclear about the numerical exclusion: it means amounts below 10,000 sats, not every amount that misses a multiple.  
-  Proposed fix: 不同金额档之间的差异和占比下降，都可能有一部分来自这一因素，而不是行为变化。具体占多少，这些数据无法说明：冻结的表格没有列出小额输出中金额低于 10,000 sats 的比例。
-- **F60** (minor, segment 130): “并不对应任何定价” substitutes the process of setting a price for the absence of a price corresponding to the output amount.  
-  Proposed fix: 会产生并不对应任何价格的美元整额输出
-- **F61** (minor, segment 131): “均匀偶然调整” is a literal rendering that obscures the uniform-chance assumption.  
-  Proposed fix: 方案对 sats 整额占比按均匀随机假设作校正
-- **F62** (minor, segment 136): “3–5% 偶然区间” can read as a probability range rather than bands that are 3–5% away from a round-dollar target.  
-  Proposed fix: 落在偏离美元整额目标值 3–5% 的偶然基线区间内的占比
-- **F63** (minor, segment 140): “净值” can suggest a monetary value; the column is a net share.  
+- **F51** (minor, segment 124): “近区间”与表头“近整额区间”指同一区间，定义和表头用词不一致。  
+  Proposed fix: 报告的占比等于近整额区间的占比，减去偏离目标 3–5% 的偶然基线区间合计占比的一半。
+- **F52** (critical, segment 131): “规模模式和下降的一部分”可被读成固定步长解释了整个金额档差异，只解释了部分下降；原文对两者都只说可能解释一部分。前面的“约 10 美元”也应明确对应步长，而非所有低于该步长的输出。  
+  Proposed fix: 金额低于 10,000 sats 的输出根本无法通过检验（比特币价格为 100,000 美元时，这一步长约合 10 美元）。……不同金额档之间的差异和占比下降，都可能有一部分源于这个机制，而不是行为变化。
+- **F53** (minor, segment 133): “并不对应任何定价”把 “without any price” 从没有对应的价格换成了没有定价行为。  
+  Proposed fix: 会产生并不对应任何价格的美元整额输出。
+- **F54** (minor, segment 134): “均匀偶然调整”是生硬直译；原文用百分比表示扣除的基线占比，用百分点表示领先幅度。译文算术含义未变，但没有保留两种量的表达区别。  
+  Proposed fix: 方案根据均匀分布的偶然基线校正 sats 整额占比（10,000 sats 判据减去 0.01% 的基线占比，1,000 sats 判据减去 0.1% 的基线占比）
+- **F55** (major, segment 137): “偶然基线区间的宽度”没有说明 1.933 倍比较的是两侧偶然基线区间的合计宽度，而不是任一单侧区间的宽度。  
+  Proposed fix: 按对数计，两侧偶然基线区间的合计宽度是近整额区间宽度的 1.933 倍，而不是恰好 2 倍。
+- **F56** (major, segment 139): “在 3–5% 偶然区间内”没有指出 3–5% 是相对于美元整额目标的偏离幅度。  
+  Proposed fix: 落在偏离美元整额目标 3–5% 的偶然基线区间内的占比
+- **F57** (minor, segment 143): “净值”没有明确表格这一列仍是占比，而非金额或计数。  
   Proposed fix: 净占比（报告值）
-- **F64** (minor, segment 141): “十二月9日” mixes spelled-out and digit notation in a date.  
+- **F58** (minor, segment 144): “十二月9日”混用汉字和阿拉伯数字，不符合中文日期格式。  
   Proposed fix: 2026（截至12月9日）
-- **F65** (minor, segment 154): “按 1,000 sats 水平” is a literal and less precise label for the finer criterion.  
-  Proposed fix: 同上，但改用 1,000 sats 整数倍判据
-- **F66** (critical, segment 171): “或更大的步长” resolves the English “at 10,000 sats or above” as a statement about larger test increments. The supplied test results establish the comparison at 10,000 sats and 1,000 sats, not which further increments, if any, the phrase covers.  
-  Proposed fix: 若作者确认此处只指报告中的两种判据，改为“采用 10,000 sats 整数倍判据时美元领先，采用 1,000 sats 整数倍判据时则不领先”；若“or above”另有所指，应先明确其范围再译。
-- **F67** (minor, segment 173): “较少的美元整额会漂出” reads literally and makes the detection issue harder to follow.  
-  Proposed fix: 在这样的日子里，因价格波动而落在我们 ±1% 区间之外的美元整额更少，但仍可能有一些。
-- **F68** (minor, segment 217): “十二月8日” mixes spelled-out and digit notation in a date.  
+- **F59** (minor, segment 146): “价格文件与第一次扫描的逐字节相同”缺少比较对象“文件”。  
+  Proposed fix: 在 T1 之前，我们核实了价格文件与第一次扫描使用的文件逐字节一致
+- **F60** (major, segment 157): “按 1,000 sats 水平”没有说清是更换整额判据，不是把比较限定在金额为 1,000 sats 的输出。  
+  Proposed fix: 同上，但以恰为 1,000 sats 的整数倍作为比特币整额判据
+- **F61** (major, segment 176): “2014 年比特币领先约 28 个百分点，因此不会影响交叉年份”没有说清不影响交叉年份的是缺失的日期。  
+  Proposed fix: Kraken 文件缺少 2014 年的十个日期；由于这一年比特币领先约 28 个百分点，缺失这些日期不会影响交叉年份。
+- **F62** (minor, segment 176): “美元整额会漂出”是生硬的直译，容易让人误以为原始金额在变化，而不是按当天价格估值后落在判定范围之外。  
+  Proposed fix: 在这样的日子里，按当天价格估值后落在我们 ±1% 区间之外的美元整额较少，但仍可能有一些。
+- **F63** (minor, segment 220): “十二月8日”混用汉字和阿拉伯数字，不符合中文日期格式。  
   Proposed fix: 2026（截至12月8日）
-- **F69** (major, segment 221): “在此后每一年都领先的起始年份” can exclude 2025 itself from the uninterrupted lead. “有两点不同” also omits that these two differences stand out.  
-  Proposed fix: 按冻结规则，仅看平静日，美元从 2025 年起每年都领先，起始年份与按全部日期统计时相同（修订中的 C1 类）。……与按全部日期统计的结果相比，有两点差异尤其明显。
-- **F70** (major, segment 222): “已提交并记录” does not clearly convey that the implementation choice was committed in code and logged. “首次在此后每一年都领先” also invites an absolute-first reading or a reading that excludes 2025 itself.  
-  Proposed fix: 这一选择在运行前已提交到代码库并记入日志，但并未写入冻结文本。……若采用除合并交易外的所有形态，美元从 2025 年起每年都领先；无论按全部日期还是仅按平静日统计，持续领先的起点都是这一年。
-- **F71** (critical, segment 224): “恰为 1,000 sats 整数倍的小额输出占比” leaves open whether the denominator is all outputs or only small outputs. The English specifies the share among small outputs.  
-  Proposed fix: 每一行都比较早期时段和 2022–26 年的小额输出中，金额恰为 1,000 sats 整数倍的比例。
-- **F72** (minor, segment 231): “2015年七月至9月” uses mixed month notation.  
+- **F64** (minor, segment 234): “2015年七月至9月”混用汉字和阿拉伯数字，不符合中文日期格式。  
   Proposed fix: 2015年7月至9月
-- **F73** (minor, segment 235): “每年 60.0 百万个” is visibly literal. The annual cap and the prorating should remain explicit.  
-  Proposed fix: （每年 60,000,000 个，2026 年按 343 天折算）
-- **F74** (critical, segment 238): “2022 年以来新增的小额输出全部” can mean all outputs newly created since 2022, rather than the growth above the 2022 count used in the sensitivity check.  
-  Proposed fix: 代币一行假设，小额输出中超出 2022 年数量水平的部分均不符合比特币整额判据。
-- **F75** (major, segment 240): Unqualified “输出” can be confused with blockchain outputs here. “为本页增加了局限” says the reviews created limitations rather than adding disclosures about them.  
-  Proposed fix: 一次技术材料审查逐行检查了运行输出，随后另由一个 AI 红队对照方案、代码和运行输出审查了页面草稿。两项审查均未改变任何检验结果，但都补充了本页对研究局限的说明：
-- **F76** (minor, segment 242): “约 1.28 十亿个” is a visibly literal number construction.  
-  Proposed fix: 它统计了截至区块 613,999 的约 1,280,000,000 个非零输出的小数位精度。
-- **F77** (critical, segment 242): “整枚比特币金额” can be read as amounts of exactly one BTC, rather than amounts that are whole multiples of one BTC.  
-  Proposed fix: 金额为整数 BTC 的输出占比从 2012 年的约 10% 降至 2019 年以来的约 0.6%。
-- **F78** (critical, segment 243): “单笔转账金额为整美元的比例” does not clearly restrict the group to transactions containing only one transfer. The comparison is between transfers in single-transfer and multi-transfer transactions.  
-  Proposed fix: 约 187,000,000 笔转账中，平均有 23.7% 的金额为整数美元。只含一笔转账的交易中，转账金额为整数美元的比例远高于含多笔转账的交易。
-- **F79** (minor, segment 244): “按交易形态和规模划分”“按规模的对比” obscure the output-amount grouping. “情况多得多” can also be read as a raw count, rather than a higher frequency.  
-  Proposed fix: 按交易形态和输出金额档划分……按金额档比较也是一项新的测量：大额输出按比特币计为整额的比例高得多，尽管部分差异可能来自固定的 sats 步长。
-- **F80** (major, segment 251): “获得完整结果之前” can imply that the results did not yet exist, whereas the surrounding audit disclosures distinguish generating results from looking at them.  
-  Proposed fix: 查阅完整结果之前写下的问题
-- **F81** (minor, segment 274): “按日期、交易形态和规模的计数” is unclear about what size measures and is inconsistent with “金额档.”  
+- **F65** (minor, segment 238): “每年 60.0 百万个”是生硬的数字表达；应保留 60.0、以百万个为单位及 2026 年按 343 天折算的口径。  
+  Proposed fix: 2022–26 年，简单交易中的小额输出以 2022 年的数量为上限：每年 60.0（单位：百万个输出），2026 年按 343 天折算。
+- **F66** (critical, segment 241): “2022 年以来新增的小额输出”可能被理解为此后新产生的全部小额输出，而原文只对超出 2022 年基准数量的那部分作假设。  
+  Proposed fix: 代币一行假设，超出 2022 年基准数量的那部分小额输出全部不符合比特币整额判据。
+- **F67** (major, segment 243): “两者都为本页增加了局限”没有区分审查发现并补充披露局限，与审查本身给研究造成局限。“一个与之分开的 AI 红队”也是生硬直译。  
+  Proposed fix: 技术材料审查逐行核查了分析产出，随后另由 AI 红队对照方案、代码和分析产出审查页面草稿。两项审查均未改变检验结果，但都促使我们在本页补充说明研究局限：
+- **F68** (minor, segment 245): “约 1.28 十亿个”和“推动了额外的精度”是生硬直译；“整枚比特币金额”也可明确为以整枚为单位的金额，避免被读成恰好一枚。  
+  Proposed fix: 它统计了截至区块 613,999 的非零输出的小数精度，输出总数以十亿个计约为 1.28。……恰为整枚比特币整数倍的金额……该研究提出，以法币确定支付金额可能是金额精度提高的原因，但没有测量按法币计为整额的情况。
+- **F69** (major, segment 246): “单笔转账”可能被读成任何单独计数的转账；原文比较的是只含一笔转账的交易与含多笔转账的交易。“187 百万笔”也不符合自然中文表达。  
+  Proposed fix: 转账总笔数以百万计约为 187，其中平均 23.7% 的金额为整美元。只有一笔转账的交易中，转账金额为整美元的比例远高于含多笔转账的交易中的相应比例。
+- **F70** (minor, segment 247): “按交易形态和规模划分”“按规模的对比”可能被读成按交易规模划分，而这里的第二个维度是输出的金额档。  
+  Proposed fix: 按交易形态和输出金额档划分；……不同金额档的对比……
+- **F71** (minor, segment 258): “在第二次扫描上”是生硬直译，没有说清用的是扫描产出的数据。  
+  Proposed fix: 用第二次扫描生成的数据进行确认检验
+- **F72** (minor, segment 277): “按日期、交易形态和规模的计数”没有说清最后一项是输出金额档，而非交易规模，与第 128 段用词不一致。  
   Proposed fix: 按日期、交易形态和输出金额档汇总的计数
-- **F82** (critical, segment 275): “一项修订中规定的检验” implies that the amendment specified the implemented check. “An amendment check” is less specific, and [222] discloses a difference between the frozen text and the primary group used in code.  
-  Proposed fix: 本页的每个数字都对应一项冻结检验、一项与修订有关的检验，或一项已标明为探索性的计算。
-- **F83** (major, segment 281): “以美元取整” misnames the linked measure as a rounding operation and is inconsistent with [120].  
-  Proposed fix: <a href="/methods/measures/#round-usd-net">按美元计为整额（扣除偶然因素）</a> <span class="muted">（第 1 版）</span>
-- **F84** (major, segment 282): “以比特币取整” misnames the linked measure and is inconsistent with [122].  
-  Proposed fix: <a href="/methods/measures/#round-sats-10k">按比特币计为整额（10,000 sats）</a> <span class="muted">（第 1 版）</span>
-- **F85** (major, segment 283): “以比特币取整” likewise misnames the finer linked measure.  
-  Proposed fix: <a href="/methods/measures/#round-sats-1k">按比特币计为整额（1,000 sats）</a> <span class="muted">（第 1 版）</span>
-- **F86** (minor, segment 284): “输出的规模类别” is inconsistent with “金额档” and can suggest a structural size rather than an amount band.  
-  Proposed fix: <a href="/methods/measures/#size-class-output-usd">输出的金额档（美元）</a> <span class="muted">（第 1 版）</span>
-- **F87** (minor, segment 299): “每个提到的来源” drops the restriction to named sources. “改由本站托管” also implies a previous host not specified in the English.  
-  Proposed fix: 每个点名的来源都加了链接，图表为手机重新绘制，研究材料由本站托管
-- **F88** (major, segment 299): “为提高可读性和开放链接而审阅” makes opening links sound like an action taken by the founder. The English describes what the founder checked on the published page.  
-  Proposed fix: <span class="muted">原因：创始人审阅已发布的页面，检查可读性以及链接是否可公开访问。</span>
+- **F73** (major, segment 284): “以美元取整”把指标名称写成舍入操作，也与第 123 段同一指标的名称不一致。  
+  Proposed fix: <a href="/methods/measures/#round-usd-net">按美元计为整额（扣除偶然因素）</a> <span class="muted">(第 1 版)</span>
+- **F74** (major, segment 285): “以比特币取整”把指标名称写成舍入操作，也与第 125 段的名称不一致。  
+  Proposed fix: <a href="/methods/measures/#round-sats-10k">按比特币计为整额（10,000 sats）</a> <span class="muted">(第 1 版)</span>
+- **F75** (major, segment 286): “以比特币取整”把指标名称写成舍入操作，也与第 125 段的名称不一致。  
+  Proposed fix: <a href="/methods/measures/#round-sats-1k">按比特币计为整额（1,000 sats）</a> <span class="muted">(第 1 版)</span>
+- **F76** (minor, segment 287): “输出的规模类别”与正文中的“金额档”指同一指标，名称不一致。  
+  Proposed fix: <a href="/methods/measures/#size-class-output-usd">输出金额档（美元）</a> <span class="muted">(第 1 版)</span>
+- **F77** (major, segment 302): “每个提到的来源”比 “every named source” 范围更广；“改由本站托管”则增加了原文没有说明的托管迁移。  
+  Proposed fix: 每个明确列名的来源都加了链接，图表针对手机重新绘制，研究材料由本站托管。
+- **F78** (major, segment 302): “为提高可读性和开放链接”把 “open links” 写成创始人采取的动作。原文可确定的是链接的开放性属于审查事项。  
+  Proposed fix: <span class="muted">原因：创始人审查了已发布页面的可读性，并检查了链接的开放可访问性。</span>
 
 ## Could not verify
 
-- In [107], the English says both that dollars “first lead” in 2025 and that they were ahead on calm days in 2020–22. The proposed wording follows the sustained-lead definition in [221]; the intended reading should be confirmed.
-- In [171], the English does not establish what “or above” covers beyond the 10,000-sat criterion.
-- The target page title in [82] is not supplied, so it is not possible to determine whether the link text is a formal self-citation subject to the bilingual-title rule or a descriptive navigation label.
-- The supplied text does not establish whether “challenger and edit” in [267] names two stages, two roles, or a review and a subsequent edit.
+- 第 82 段未提供链接目标页的正式英文标题，无法判定链接文字是页面标题还是导航说明。若是标题，应保留英文标题并在方括号内附译名。
+- 第 302 段的 “open links” 未明确指链接能否访问，还是链接目标是否公开可读；建议译法不承诺所有来源正文均可免费获取。
+- 所给材料不包括实际图表、完整表格或关联文件，无法核对这些材料在发布页面上的呈现是否与所给文字一致。
