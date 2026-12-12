@@ -270,7 +270,9 @@ RETEST = re.compile(r'retest|replicat|reproduc|qualif|contradict|challeng|extend
 def moat(root, reg, R):
     """The "moat" section (founder decision, December 10, 2026): indicators of an accumulating, verifiable record, read
     from what the repository and this report already hold. Indicators, not targets: nothing here sets a goal or changes
-    what we research."""
+    what we research. The moat itself (founder, December 12, 2026) is the accumulated programme, not the single
+    article: accumulation (a cross-era historical record with consistent methods and transparent limitations),
+    accessibility, breadth, continuity and connection; distribution/PLAYBOOK.md section 13."""
     import csv
     pub = [s for s in reg.get('studies', []) if s.get('published')]
     protos = versioned = relations = retests = changelog_fixes = 0

@@ -53,7 +53,7 @@ The check (`tools/distribute/check.py`) blocks the mechanical cases. The rest is
 
 - Anything not on a published page: no hints about studies in progress, "coming soon" findings, scan progress or provisional numbers.
 - Price predictions, trading signals, "buy" or "sell", or anything that reads as financial advice.
-- Being first, only, or the inventor of empirical Bitcoin economics.
+- Being first, only, or the inventor of empirical Bitcoin economics. A study's own narrow "first" may be repeated only as its page states it, where the literature review supports it (originality standard, December 12, 2026); never present an established phenomenon as a new discovery.
 - Certainty the study doesn't have ("proves", "settles", "debunks", "guaranteed").
 - Anything identifying a person, company, address, transaction or extended key. Aggregates only. Public companies' self-published holdings may be cited only as the study cites them.
 - Anything about the node, its location, the machine, holdings, IP addresses or how the scans are run beyond what Methods publishes.
@@ -342,6 +342,8 @@ The aim is for more of the right people to read, use and cite the research. Opti
 Follower counts and likes are not goals; they are a weak signal of reach.
 
 **Guiding questions** (founder, December 11, 2026): progress is judged by three questions, which head the monthly report's moat section with a proxy each (`impact.py`, `moat`): (1) are new studies generating genuinely worthwhile research questions (next questions and connections posed, and taken up by later studies); (2) are connections between studies producing findings neither could establish alone (connections tested; studies that test, qualify, replicate, contradict or synthesise two or more earlier ones); (3) is the accumulated research making us better at answering important economic questions (public findings with status; reader questions with at least one study). Indicators, not targets.
+
+**The moat** (founder, December 12, 2026): the competitive unit is the accumulated research programme, not the single article. Academics often publish one or several excellent papers on one aspect; few maintain a continuously updated, interconnected public programme across the Bitcoin economy. Our advantage, in order: (1) **accumulation**: a historical record, with consistent methods and transparent limitations, that lets findings be compared across market eras and grows more useful with every study; (2) **accessibility**: research that is understandable and useful beyond the specialist community; (3) **breadth**: a large, continuously expanding empirical programme across many connected dimensions of Bitcoin's economy; (4) **continuity**: full-time, sustained attention that follows developments instead of publishing one snapshot and moving on; (5) **connection**: relationships between findings across investigations. A large programme doesn't make each study distinctive: each still avoids unnecessary duplication and represents earlier findings accurately, but it needn't outperform every individual paper. Posts never claim any of this as being first or only (section 4).
 
 **Moat indicators** (founder decision, December 10, 2026): the monthly impact report has a "Moat indicators" section, read from data we already hold: studies with timestamped protocols and versioned evidence, years of consistent series, declared cross-study relations, retests and replications, citations and reuse, and documented corrections (`tools/monitor/impact.py`, `moat`). They are indicators, not targets.
 
