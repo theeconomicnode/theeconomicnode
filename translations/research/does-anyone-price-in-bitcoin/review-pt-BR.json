@@ -1,599 +1,170 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "pt-BR",
- "translation_sha256": "199219bf2467791bb243d985f55672416c3b22c44f3bd85e5067e0eadc702187",
- "source_sha256": "db54191e1d09d48da915f1135f7c785dcd689aa573ad84722265eb7d5ca51a7b",
+ "translation_sha256": "6d512191e1f9ca5414cb68a231f30e2be799f11b09ac720931553c1371159b98",
+ "source_sha256": "cfad923314f266c49c9c13f831f593f12c697b32913e5488db22d7e4c76ceb3b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
- "brief_sha256": "4b278ce0c9118e105e1bdeebc9f4f61fcee3d5430ce2e235e3d7b0670303e109",
- "bytes_sent": 117569,
- "tokens_in": 31548,
- "tokens_out": 17102,
- "cost_usd": 0.1171,
- "verdict": "Somente após as correções abaixo. Antes da publicação, é preciso distinguir os dados gerados pela segunda varredura dos resultados dos testes, explicitar que os critérios em sats se referem a múltiplos exatos e corrigir as unidades e algumas ressalvas que a tradução deixou ambíguas.",
+ "date": "2026-12-12",
+ "brief_sha256": "40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8",
+ "bytes_sent": 118327,
+ "tokens_in": 31712,
+ "tokens_out": 10765,
+ "cost_usd": 0.0855,
+ "verdict": "Somente após as correções abaixo. A tradução precisa distinguir com clareza os múltiplos exatos de sats de valores únicos ou limites de contagem, preservar a diferença entre queda de frequência e desaparecimento e esclarecer trechos sobre o alcance dos resultados e as regras do estudo.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Cada bloco desde 2010, testando previsões” deixa sem sujeito a ação de testar e não diz claramente que os blocos foram analisados com as previsões já congeladas.",
-   "fix": "A análise cobre todos os blocos desde 2010 e usa previsões congeladas antes da abertura dos dados."
+   "problem": "«Cada bloco desde 2010, testando previsões» deixa o gerúndio ligado a «cada bloco» e não diz claramente que o estudo analisou todos os blocos e testou as previsões congeladas.",
+   "fix": "Analisamos todos os blocos desde 2010 e testamos previsões congeladas antes da abertura dos dados."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "segment": 3,
-   "problem": "“Versão 1,0” aplica a convenção de números decimais a um identificador de versão. O identificador do original é “1.0”, assim como “v1.2” é preservado no segmento 282.",
-   "fix": "Versão 1.0"
+   "severity": "critical",
+   "segment": 6,
+   "problem": "«Desaparecimento gradual» sugere que os valores redondos em bitcoin estão deixando de existir. «Fading» descreve uma perda de frequência, não o desaparecimento.",
+   "fix": "A maior parte da mudança de longo prazo vem da queda na frequência dos valores redondos em bitcoin."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 6,
-   "problem": "“Desaparecimento gradual” pode sugerir que os valores acabaram desaparecendo. “Fading” indica que ficaram menos frequentes.",
-   "fix": "A maior parte da mudança de longo prazo vem da queda na frequência dos valores redondos em bitcoin."
+   "segment": 19,
+   "problem": "«A parcela redonda em 1.000 sats» não deixa claro que as médias se referem a saídas com valores que são múltiplos exatos de 1.000 sats, não apenas a saídas de 1.000 sats.",
+   "fix": "A parcela de saídas com valores que eram múltiplos exatos de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 9,
-   "problem": "“Pelo critério principal de arredondamento” troca a referência às principais unidades redondas do bitcoin por um critério singular, sem explicitar a que moeda ele se aplica.",
-   "fix": "esses valores hoje são redondos em dólares com mais frequência do que nas principais unidades redondas do bitcoin"
+   "segment": 49,
+   "problem": "«Faixa de fundo» pode ser entendida como uma faixa inferior de valores. A expressão se refere à faixa usada como referência para estimar quantas saídas cairiam perto de um valor redondo por acaso.",
+   "fix": "O troco pode ser contado como redondo em bitcoin, ficar perto de um valor redondo em dólares ou cair na faixa de referência usada para estimar o acaso, então pode alterar qualquer uma das parcelas."
   },
   {
    "id": "F5",
-   "severity": "minor",
-   "segment": 11,
-   "problem": "“No dinheiro em que fazem as contas” é um decalque de “in the money they count in”; “medida de bitcoin redondo” faz parecer que é o bitcoin, e não o valor, que é redondo.",
-   "fix": "Use “na moeda em que fazem as contas” e “Assim, a parcela de valores redondos em dólares hoje supera a parcela de valores redondos em bitcoin pelo critério principal.”"
+   "severity": "major",
+   "segment": 50,
+   "problem": "«À medida que as taxas subiam» pode remeter a juros ou a outras taxas. O inglês se refere às taxas de transação, e o glossário fixa «taxa» para «fee».",
+   "fix": "à medida que as taxas de transação subiam"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 13,
-   "problem": "“Resultados da segunda varredura” pode ser entendido como os resultados dos testes. O marco temporal se refere à abertura dos dados produzidos pela varredura.",
-   "fix": "As previsões foram congeladas e receberam carimbo de tempo antes de serem abertos os dados gerados pela segunda varredura. Elas foram testadas em uma única execução."
+   "segment": 51,
+   "problem": "«Dedução da taxa do valor enviado» acrescenta que a taxa é deduzida especificamente do valor enviado. Neste trecho, o inglês menciona a dedução de taxas sem especificar de onde são deduzidas.",
+   "fix": "dedução de taxas e seleção de moedas"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 13,
-   "problem": "Em “os meses de spam de 2015 são removidos ou o período começa em 2016 (ambos pré-registrados)”, “ambos” não tem como antecedente explícito as duas verificações. São elas, não os meses ou o período, que foram pré-registradas.",
-   "fix": "A parcela continua menor quando se excluem os meses de spam de 2015 ou se inicia o período em 2016 (duas verificações pré-registradas), e também na análise exploratória de sensibilidade do denominador para saídas de tokens."
+   "segment": 103,
+   "problem": "«Uma classificação ordena os resultados» sugere que os resultados são postos em ordem. Aqui, as regras definem em que categoria cada resultado se enquadra.",
+   "fix": "uma classificação agrupa os resultados em categorias segundo regras fixadas de antemão"
   },
   {
    "id": "F8",
-   "severity": "minor",
-   "segment": 13,
-   "problem": "“Estar a até ±1% de” sobrepõe a expressão de limite à notação para a faixa em ambos os sentidos.",
-   "fix": "Redondo em dólares significa estar dentro de uma faixa de ±1% em torno de 1, 2, 2,5 ou 5 × 10ⁿ USD no fechamento diário"
-  },
-  {
-   "id": "F9",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Incluindo também os múltiplos de 1.000 sats” pode sugerir somar dois grupos. Os múltiplos de 10.000 sats já fazem parte do conjunto usado para obter 5,6%.",
-   "fix": "Pelo critério de múltiplos exatos de 1.000 sats, 5,6% eram redondas em bitcoin."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“A parcela redonda em 1.000 sats” pode ser lida como a parcela de saídas de valor igual a 1.000 sats, em vez da parcela de múltiplos exatos.",
-   "fix": "a parcela de saídas com valores que são múltiplos exatos de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
-  },
-  {
-   "id": "F11",
-   "severity": "minor",
-   "segment": 23,
-   "problem": "“Redondo em dólares fica entre” omite o substantivo necessário no texto corrido: o que fica na faixa indicada é a parcela.",
-   "fix": "A parcela de saídas redondas em dólares fica entre 1,7% e 5,1%, sem tendência clara."
-  },
-  {
-   "id": "F12",
-   "severity": "minor",
-   "segment": 24,
-   "problem": "“10.000 sats é um valor padrão comum” não preserva a ênfase em “exactly”, relevante porque o teste exige um múltiplo exato.",
-   "fix": "para as quais um valor padrão comum é de exatamente 10.000 sats."
-  },
-  {
-   "id": "F13",
-   "severity": "minor",
-   "segment": 24,
-   "problem": "“A escala estica os números pequenos” pode soar como se a escala modificasse os valores, não sua representação no gráfico.",
-   "fix": "A escala amplia a região dos valores baixos para manter as três linhas visíveis."
-  },
-  {
-   "id": "F14",
-   "severity": "minor",
-   "segment": 28,
-   "problem": "“No dinheiro em que fazem as contas” e “aparecem na cadeia” são decalques que dificultam a leitura do exemplo.",
-   "fix": "As pessoas tendem a escolher números redondos na moeda em que fazem as contas. Quem faz as contas em dólares envia US$ 50, e esse valor aparece na cadeia como um valor quebrado, por exemplo 0,00052381 BTC."
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“A cem milionésima parte” não é uma forma ordinal clara para “a hundred-millionth” e deixa incerta a relação entre sat e bitcoin.",
-   "fix": "Os valores em bitcoin são contados em <dfn>sats</dfn>: um sat corresponde a um bitcoin dividido por cem milhões."
-  },
-  {
-   "id": "F16",
-   "severity": "minor",
-   "segment": 36,
-   "problem": "“Subiu 2,3 pontos e a de bitcoin caiu 0,7” deixa a unidade implícita justamente no trecho que compara duas variações em parcelas percentuais.",
-   "fix": "a parcela em dólares subiu 2,3 pontos percentuais e a de bitcoin caiu 0,7 ponto percentual."
-  },
-  {
-   "id": "F17",
-   "severity": "minor",
-   "segment": 36,
-   "problem": "“Sobre em que dinheiro as pessoas fazem as contas” é um decalque que dificulta a leitura.",
-   "fix": "sobre a moeda em que as pessoas fazem as contas"
-  },
-  {
-   "id": "F18",
-   "severity": "minor",
-   "segment": 40,
-   "problem": "“Um pagamento digitado como exatamente US$ 50” soa mecânico e põe a ação de digitar no pagamento, não no valor informado.",
-   "fix": "um pagamento cujo valor foi digitado como US$ 50 exatos pode ficar fora da nossa faixa de ±1% e não ser contado."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 42,
-   "problem": "“Menos, mas não nenhum” é um decalque que torna pouco clara a ressalva de que alguns valores redondos em dólares ainda ficam de fora.",
-   "fix": "quando o preço oscila menos e menos valores redondos em dólares ficam fora da contagem, embora alguns ainda fiquem."
-  },
-  {
-   "id": "F20",
-   "severity": "minor",
-   "segment": 42,
-   "problem": "“Um teste de bitcoin que acompanhe a escala do valor” não expressa com clareza que é o critério de arredondamento que deve variar com o valor da saída.",
-   "fix": "Para avaliar o efeito do passo em sats, é preciso um teste de arredondamento em bitcoin cujo critério varie de acordo com o valor da saída."
-  },
-  {
-   "id": "F21",
-   "severity": "minor",
-   "segment": 44,
-   "problem": "“Se US$ 50 redondos são um preço ou a compra” equipara o valor observado ao ato da compra, em vez de perguntar o que o valor representa.",
-   "fix": "e se um valor redondo de US$ 50 corresponde a um preço ou à compra de US$ 50 de bitcoin."
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“Algo com que gastam” pode ser lido como aquilo com que as pessoas gastam dinheiro, não como o meio de pagamento. “Dão preço às coisas” também obscurece a ideia de expressar preços naquela moeda.",
-   "fix": "primeiro, algo que as pessoas usam para poupar; depois, para pagar; e só então, para expressar preços."
-  },
-  {
-   "id": "F23",
-   "severity": "minor",
-   "segment": 46,
-   "problem": "“Esse relato” sugere uma narração de fatos, enquanto “that account” retoma a explicação proposta no ensaio.",
-   "fix": "Essa explicação é uma hipótese que este estudo não pode testar:"
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 49,
-   "problem": "“Faixa de fundo” não identifica a faixa de referência usada para estimar a incidência por acaso, já chamada de “faixa de acaso” na parte técnica.",
-   "fix": "O troco pode ser contado como redondo em bitcoin, ficar perto de um valor redondo em dólares ou cair na faixa de referência usada para estimar o acaso"
-  },
-  {
-   "id": "F25",
-   "severity": "minor",
-   "segment": 50,
-   "problem": "“Só as transações que os financiam ou liquidam são” deixa a ressalva com uma elipse pouco natural, e “Aqui estão apenas” não enuncia claramente o escopo dos dados.",
-   "fix": "Use “Na cadeia, só aparecem as transações que financiam ou liquidam esses pagamentos” e “Aqui, os dados se limitam a saídas pequenas <i>na cadeia</i>.”"
-  },
-  {
-   "id": "F26",
-   "severity": "minor",
-   "segment": 51,
-   "problem": "“Um valor redondo de US$ 50 pode ser alguém [...] ou uma carteira” confunde o valor observado com a pessoa ou a ferramenta que pode ter dado origem a ele.",
-   "fix": "Um valor redondo de US$ 50 pode resultar da compra de US$ 50 de bitcoin ou do uso de uma carteira em que se digita o valor em dólares, em vez de corresponder a um preço de US$ 50."
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 51,
-   "problem": "“Dedução da taxa do valor enviado” acrescenta uma restrição que não está em “fee deduction”. O original só especifica essa modalidade no segmento 246.",
-   "fix": "dedução de taxas"
-  },
-  {
-   "id": "F28",
-   "severity": "minor",
-   "segment": 53,
-   "problem": "“Próximas demais para decidir” não explicita o que não foi possível determinar; “data a liderança duradoura em 2025” é um decalque.",
-   "fix": "em 2023–24, as duas parcelas ficaram próximas demais para determinar qual estava à frente. Por isso, a regra que fixamos de antemão situa em 2025 o início da liderança duradoura dos dólares."
-  },
-  {
-   "id": "F29",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "Em “estes dados não conseguem identificá-los”, o pronome remete a “protocolos de tokens”. No contexto da análise de sensibilidade, a limitação é não poder identificar as saídas associadas a tokens. O pronome “them” do original admite as duas leituras.",
-   "fix": "A época desses saltos é compatível com a atividade de protocolos de tokens, mas estes dados não permitem identificar quais saídas estão associadas a tokens."
-  },
-  {
-   "id": "F30",
-   "severity": "minor",
-   "segment": 55,
-   "problem": "“Divisões que a varredura anterior não tinha” soa como se a varredura em si tivesse partes, em vez de se referir aos recortes usados para analisar os dados.",
-   "fix": "Ela testa previsões fixadas de antemão, usando recortes que a varredura anterior não oferecia."
-  },
-  {
-   "id": "F31",
-   "severity": "minor",
-   "segment": 59,
-   "problem": "“Até onde encontramos” é um decalque. A ressalva diz que a afirmação de prioridade se limita ao que a busca encontrou.",
-   "fix": "<b>O que este estudo acrescenta:</b> entre os trabalhos que encontramos, este é o primeiro a contar lado a lado os valores redondos em dólares e em bitcoin nas mesmas saídas na cadeia, por tamanho, ao longo de toda a história do Bitcoin."
-  },
-  {
-   "id": "F32",
-   "severity": "minor",
-   "segment": 62,
-   "problem": "“Acompanhe a escala do valor” torna pouco clara a relação entre o valor da saída e o critério do teste.",
-   "fix": "Um teste de arredondamento em bitcoin cujo critério varie de acordo com o valor da saída conta a mesma história?"
-  },
-  {
-   "id": "F33",
-   "severity": "minor",
-   "segment": 65,
-   "problem": "“Dinheiro do dia a dia em que as pessoas dão preço às coisas” é um decalque que obscurece a denominação dos preços.",
-   "fix": "Se você ouvir que o bitcoin virou dinheiro do dia a dia e que as pessoas expressam preços em bitcoin, o próprio registro contábil do Bitcoin não sustenta essa afirmação."
-  },
-  {
-   "id": "F34",
-   "severity": "major",
-   "segment": 65,
-   "problem": "“Não é o que uma loja cobra” deixa o referente de “é” indefinido. A ressalva distingue a forma como os valores aparecem na cadeia dos preços cobrados por lojas.",
-   "fix": "Isso não mostra quanto uma loja cobra e não diz nada sobre o bitcoin como investimento."
-  },
-  {
-   "id": "F35",
-   "severity": "minor",
-   "segment": 68,
-   "problem": "“Ante cerca de 21%” dá os números, mas deixa implícita a direção da mudança que “down from” enuncia.",
-   "fix": "Pelo critério de múltiplos exatos de 1.000 sats, a parcela redonda em bitcoin chega a 5,6%, abaixo dos cerca de 21% em 2015–19."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 72,
-   "problem": "“A 1.000 sats” pode ser entendido como referência a um valor específico, não ao critério de múltiplos exatos desse valor.",
-   "fix": "Pelo critério de múltiplos exatos de 1.000 sats, o arredondamento em bitcoin ainda lidera."
-  },
-  {
-   "id": "F37",
-   "severity": "minor",
-   "segment": 82,
-   "problem": "Se “Why we fix our tests before looking at the results” for o título da página própria citada, a versão só em português contraria a regra de manter o título em inglês seguido da tradução entre colchetes.",
-   "fix": "Se for o título, use: <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results [Por que fixamos nossos testes antes de olhar os resultados]</a>."
-  },
-  {
-   "id": "F38",
-   "severity": "minor",
-   "segment": 83,
-   "problem": "“Cada achado é [...] reexecutado” soa como se o achado em si fosse um procedimento executável.",
-   "fix": "<a href=\"/methods/\">Nossos métodos: como testamos cada achado, reexecutamos a análise e revisamos o achado.</a>"
-  },
-  {
-   "id": "F39",
-   "severity": "minor",
-   "segment": 95,
-   "problem": "“Pode ser lido sem esta camada” indica que a leitura é possível, mas não transmite com a mesma clareza que o artigo é completo por si só.",
-   "fix": "Para especialistas; o artigo acima não depende desta camada."
-  },
-  {
-   "id": "F40",
-   "severity": "minor",
-   "segment": 99,
-   "problem": "“Testado contra previsões” é um decalque que obscurece a comparação entre o resultado e as previsões.",
-   "fix": "Avaliado por comparação com previsões fixadas antes de os resultados serem examinados."
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "“Antes de os resultados da segunda varredura serem abertos” pode confundir os dados de entrada dos testes com os resultados dos testes. A divulgação dos resultados exploratórios da primeira varredura e a abertura dos dados da segunda são eventos distintos.",
-   "fix": "<b>Resultado: confirmado, mais restrito.</b> Registramos nossas previsões por escrito e as carimbamos no Bitcoin antes de serem abertos os dados gerados pela segunda varredura. Depois, executamos os testes uma única vez. Os resultados exploratórios da primeira varredura já eram conhecidos e são divulgados no protocolo: a primeira varredura sugeriu as previsões, e a segunda as testou."
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 104,
-   "problem": "“Mas o teste mais fino em bitcoin não” pode dar a entender que o teste é inválido. O que não se sustenta é a previsão avaliada por esse teste.",
-   "fix": "quando o cruzamento principal e a queda se mantêm, mas a previsão avaliada pelo critério mais fino de arredondamento em bitcoin não se confirma."
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 105,
-   "problem": "“2023–24 ficaram empatados” pode ser lido como um empate entre os dois anos, não entre as duas medidas em cada ano.",
-   "fix": "Nos dias calmos, os dólares também estavam à frente em 2020–22 entre as transações simples, e houve empate entre as duas medidas em 2023 e em 2024."
-  },
-  {
-   "id": "F44",
-   "severity": "major",
-   "segment": 107,
-   "problem": "“Ordena os resultados” sugere estabelecer uma ordem. “Sorts results by rules” descreve a atribuição de categorias.",
-   "fix": "uma classificação separa os resultados em categorias segundo regras fixadas de antemão"
-  },
-  {
-   "id": "F45",
-   "severity": "major",
-   "segment": 107,
-   "problem": "“Qualificam [...] um achado” pode ser lido como atribuir uma qualificação ou validar o achado. “Qualifies” significa acrescentar ressalvas.",
+   "segment": 103,
+   "problem": "«Qualificam» pode sugerir que evidências posteriores validam um achado. «Qualify» significa, nesse contexto, que elas introduzem ressalvas ao achado.",
    "fix": "O status só muda quando evidências posteriores reproduzem um achado, introduzem ressalvas a ele ou o contradizem; este relatório nunca é reescrito."
   },
   {
-   "id": "F46",
-   "severity": "major",
-   "segment": 108,
-   "problem": "“2,0% eram redondas em 10.000 sats” não deixa claro que 10.000 sats é a unidade do critério, não o valor das saídas.",
+   "id": "F9",
+   "severity": "critical",
+   "segment": 104,
+   "problem": "«2,0% eram redondas em 10.000 sats» deixa ambíguo se a porcentagem se refere ao valor de 10.000 sats ou aos seus múltiplos exatos. O achado usa os múltiplos.",
    "fix": "e 2,0% tinham valores que eram múltiplos exatos de 10.000 sats."
   },
   {
-   "id": "F47",
+   "id": "F10",
    "severity": "critical",
-   "segment": 109,
-   "problem": "“Contando até 1.000 sats” soa como um limite máximo para os valores contados, não como o uso do critério de múltiplos de 1.000 sats.",
-   "fix": "Pelo critério de múltiplos exatos de 1.000 sats, 5,6% das mesmas saídas eram redondas em bitcoin; nesse nível mais fino, o arredondamento em bitcoin ainda lidera."
+   "segment": 105,
+   "problem": "«Contando até 1.000 sats» faz de 1.000 sats um possível limite superior de contagem. O critério usa múltiplos exatos de 1.000 sats, inclusive acima desse valor.",
+   "fix": "Pelo critério dos múltiplos exatos de 1.000 sats, 5,6% das mesmas saídas eram redondas em bitcoin, então o arredondamento em bitcoin ainda lidera nesse nível mais fino."
   },
   {
-   "id": "F48",
-   "severity": "major",
-   "segment": 110,
-   "problem": "“Saídas simples pequenas redondas em 1.000 sats” atribui “simples” às saídas, não às transações, e pode fazer 1.000 sats parecer o valor das saídas, não a unidade do critério.",
+   "id": "F11",
+   "severity": "critical",
+   "segment": 106,
+   "problem": "«Saídas simples pequenas redondas em 1.000 sats» atribui a categoria «simples» às saídas, não às transações, e não identifica 1.000 sats como o passo de uma série de múltiplos exatos.",
    "fix": "Entre as saídas pequenas em transações simples, a parcela com valores que eram múltiplos exatos de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26."
   },
   {
-   "id": "F49",
-   "severity": "major",
+   "id": "F12",
+   "severity": "critical",
+   "segment": 108,
+   "problem": "«10,9% eram redondas em 10.000 sats» deixa ambíguo se a porcentagem se refere ao valor de 10.000 sats ou aos seus múltiplos exatos. O achado usa os múltiplos.",
+   "fix": "10,9% tinham valores que eram múltiplos exatos de 10.000 sats, contra 0,4% com valores redondos em dólares."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 109,
+   "problem": "«Pela primeira vez em 2025» afirma que nunca houve uma vantagem anterior, mas a mesma frase registra uma vantagem em 2020–22 nos dias calmos. O inglês «first lead» é ambíguo aqui; a regra explicitada no segmento 223 aponta para o início da vantagem que se mantém nos anos seguintes.",
+   "fix": "A vantagem duradoura dos dólares começa em 2025, tanto considerando todos os dias quanto considerando apenas os dias calmos; nos dias calmos, os dólares também estavam à frente em 2020–22, e 2023–24 ficaram empatados."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
    "segment": 112,
-   "problem": "“10,9% eram redondas em 10.000 sats” pode ser interpretado como a proporção de saídas de 10.000 sats, não de múltiplos exatos desse valor.",
-   "fix": "10,9% tinham valores que eram múltiplos exatos de 10.000 sats, contra 0,4% redondas em dólares."
+   "problem": "«Não é evidência de preços» pode ser lido como uma afirmação sobre a existência de preços. A limitação é que o padrão não permite tirar conclusões sobre a definição de preços.",
+   "fix": "O arredondamento em bitcoin das saídas grandes é compatível com movimentações de custódia, de corretoras e de tesouraria, mas não constitui evidência sobre a definição de preços; os dados não conseguem distinguir essas movimentações."
   },
   {
-   "id": "F50",
+   "id": "F15",
    "severity": "major",
-   "segment": 113,
-   "problem": "“2023–24 ficaram empatados” pode sugerir que os anos empataram entre si. O empate é entre as medidas, em cada ano.",
-   "fix": "nos dias calmos, os dólares também estavam à frente em 2020–22, e houve empate entre as duas medidas em 2023 e em 2024."
+   "segment": 132,
+   "problem": "«A pressão das taxas» não identifica as taxas de transação e pode ser lida como referência a juros.",
+   "fix": "A pressão das taxas de transação e a Lightning podem ter tirado da cadeia usuários que fazem as contas em sats."
   },
   {
-   "id": "F51",
+   "id": "F16",
    "severity": "major",
-   "segment": 114,
-   "problem": "“Arredondamento em 10.000 sats” e “arredondamento em 1.000 sats” podem sugerir arredondar os valores para essas quantias. O teste conta valores que já são múltiplos exatos.",
-   "fix": "A vantagem do dólar se mantém na comparação com a parcela de múltiplos exatos de 10.000 sats, mas não com a de múltiplos exatos de 1.000 sats."
+   "segment": 133,
+   "problem": "«Ajuste uniforme de acaso» pode sugerir que o ajuste é uniforme, embora as duas subtrações sejam diferentes. A uniformidade é uma hipótese sobre o acaso. «Ponto percentual» também deixa explícita a unidade das subtrações e da diferença restante.",
+   "fix": "O ajuste do protocolo para o acaso nos sats, sob a hipótese de uma distribuição uniforme (subtrair 0,01 ponto percentual da parcela de 10.000 sats e 0,1 ponto percentual da de 1.000), não inverte nenhum resultado, mas reduz para 0,03 ponto percentual a vantagem, em 2026, dos múltiplos de 1.000 sats sobre os valores redondos em dólares."
   },
   {
-   "id": "F52",
+   "id": "F17",
    "severity": "critical",
-   "segment": 116,
-   "problem": "“Não é evidência de preços” troca a limitação sobre “pricing”, a definição dos preços, por uma afirmação imprecisa sobre os preços em si.",
-   "fix": "O arredondamento em bitcoin das saídas grandes é compatível com movimentações de custódia, de corretoras e de tesouraria, mas não constitui evidência sobre a definição de preços; os dados não permitem distinguir essas movimentações."
+   "segment": 240,
+   "problem": "«Os dólares também lideram a 10.000 sats» pode ser lido como um resultado para saídas no valor de 10.000 sats. O resultado compara a parcela redonda em dólares com a parcela de valores múltiplos exatos de 10.000 sats.",
+   "fix": "Agrupando todos os formatos, a parcela redonda em dólares também supera a parcela de múltiplos exatos de 10.000 sats em 2025 (3,66% contra 2,34%) e em 2026 (2,63% contra 1,65%)."
   },
   {
-   "id": "F53",
+   "id": "F18",
    "severity": "major",
-   "segment": 125,
-   "problem": "“Máximas e mínimas diárias da Kraken XBTUSD” faz XBTUSD parecer parte do nome da fonte. Trata-se do par negociado na Kraken.",
-   "fix": "Os dias calmos são classificados com base em uma segunda fonte: as máximas e mínimas diárias do par XBTUSD na <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>"
+   "segment": 242,
+   "problem": "«Picos de taxas após o halving» não identifica as taxas de transação e pode levar o leitor a entender outra taxa como uma das possíveis causas.",
+   "fix": "os picos nas taxas de transação após o halving de abril de 2024 e carteiras que deduzem as taxas de transação do valor enviado"
   },
   {
-   "id": "F54",
-   "severity": "minor",
-   "segment": 127,
-   "problem": "“A até ±1% (simétrico na escala logarítmica) de” combina duas formas de expressar o limite e deixa sem referente claro o adjetivo “simétrico”.",
-   "fix": "Dentro de uma faixa de ±1%, simétrica na escala logarítmica, em torno de 1, 2, 2,5 ou 5 × 10ⁿ dólares, a partir de US$ 0,50."
-  },
-  {
-   "id": "F55",
-   "severity": "minor",
-   "segment": 134,
-   "problem": "“Um teste que acompanhe a escala do valor” não deixa claro que o teste muda de acordo com o valor da saída.",
-   "fix": "Para a próxima varredura, está previsto um teste cujo critério varie de acordo com o valor da saída e que seja aplicado às duas moedas."
-  },
-  {
-   "id": "F56",
-   "severity": "minor",
-   "segment": 136,
-   "problem": "“Tirado da cadeia usuários” soa como se os usuários tivessem sido removidos, em vez de terem possivelmente transferido sua atividade para fora da cadeia.",
-   "fix": "A pressão das taxas e a Lightning podem ter levado usuários que fazem as contas em sats a operar fora da cadeia."
-  },
-  {
-   "id": "F57",
-   "severity": "major",
-   "segment": 137,
-   "problem": "“Nas duas direções” apresenta a dupla classificação como se fosse um viés em ambas as direções. “Either way” introduz uma ressalva que vale independentemente de qual lado seja favorecido.",
-   "fix": "<b>Independentemente da direção do viés:</b>"
-  },
-  {
-   "id": "F58",
+   "id": "F19",
    "severity": "critical",
-   "segment": 137,
-   "problem": "“0,01 ponto [...] e 0,1” não preserva a notação percentual das duas parcelas subtraídas no original; “0,03 ponto” deixa incompleta a unidade da diferença final.",
-   "fix": "O ajuste do protocolo para os sats, sob a hipótese de acaso uniforme (subtrair 0,01% no nível de 10.000 sats e 0,1% no de 1.000 sats), não inverte nenhum resultado, mas reduz para 0,03 ponto percentual a vantagem, em 2026, dos múltiplos de 1.000 sats sobre os valores redondos em dólares."
+   "segment": 245,
+   "problem": "«Saídas não nulas» não explicita o que deve ser diferente de zero. O estudo citado selecionou saídas pelo valor monetário, não por uma classificação da saída como nula ou não nula.",
+   "fix": "O estudo mediu a precisão decimal de cerca de 1,28 bilhão de saídas com valor diferente de zero até o bloco 613.999."
   },
   {
-   "id": "F59",
-   "severity": "minor",
-   "segment": 140,
-   "problem": "“Cerca de 0,1 ponto” deixa implícita a unidade da variação na parcela anual.",
-   "fix": "cerca de 0,1 ponto percentual"
-  },
-  {
-   "id": "F60",
+   "id": "F20",
    "severity": "major",
-   "segment": 142,
-   "problem": "“Faixas de acaso de 3–5%” pode ser lido como a largura das faixas. Os percentuais indicam a distância em relação ao valor redondo.",
-   "fix": "<b>Parcelas brutas em dólares.</b> Saídas pequenas em transações simples: parcela dentro da faixa de ±1% em torno de um valor redondo em dólares, parcela nas faixas de acaso situadas a 3–5% desse valor e parcela líquida usada nesta página (a parcela da faixa próxima menos metade da parcela nas faixas de acaso)."
+   "segment": 302,
+   "problem": "«Para facilitar a leitura e abrir os links» apresenta a abertura dos links como finalidade da revisão. O inglês diz que a revisão verificou a legibilidade e se os links eram acessíveis.",
+   "fix": "<span class=\"muted\">Motivo: revisão da página publicada pelo fundador para verificar a legibilidade e se os links podiam ser abertos.</span>"
   },
   {
-   "id": "F61",
+   "id": "F21",
    "severity": "major",
-   "segment": 148,
-   "problem": "“O que testamos, antes de olhar” pode indicar que os testes foram executados antes de se olhar os dados. A seção trata do que foi definido antes da abertura dos dados da segunda varredura.",
-   "fix": "O que decidimos testar antes de olhar os dados da segunda varredura"
-  },
-  {
-   "id": "F62",
-   "severity": "critical",
-   "segment": 149,
-   "problem": "“Resultados da segunda varredura” pode confundir os dados gerados pela varredura com os resultados dos testes, que o restante do parágrafo menciona separadamente.",
-   "fix": "O protocolo de confirmação e sua emenda receberam carimbo de tempo no Bitcoin nos blocos 979.441 (9 de dezembro de 2026, 15:59 UTC) e 979.463 (19:38 UTC), antes de serem abertos os dados gerados pela segunda varredura."
-  },
-  {
-   "id": "F63",
-   "severity": "minor",
-   "segment": 163,
-   "problem": "“Saídas pequenas, transações em formato de lote contra simples” deixa truncada a relação entre as saídas e os dois grupos de transações.",
-   "fix": "Saídas pequenas: comparação entre transações em formato de lote e transações simples (resultado apresentado, sem classificação de aprovado ou reprovado)"
-  },
-  {
-   "id": "F64",
-   "severity": "minor",
-   "segment": 177,
-   "problem": "“A queda [...] não foi um teste congelado” trata a queda observada como se fosse um teste. A ressalva diz que ela não foi objeto de um teste congelado.",
-   "fix": "A queda na parcela de múltiplos de 10.000 sats (16,24% em 2015–19 contra 2,99% em 2022–26) não foi objeto de um teste congelado e é apenas descritiva."
-  },
-  {
-   "id": "F65",
-   "severity": "minor",
-   "segment": 227,
-   "problem": "“2021 tem poucos dias demais para avaliar e 2023 tem os dólares à frente” é um decalque que torna pouco clara a classificação de cada ano.",
-   "fix": "Também é 2025 nos dias muito calmos (amplitude de até 2%): nesse recorte, houve dias de menos em 2021 para determinar qual medida ficou à frente, e os dólares ficaram à frente em 2023."
-  },
-  {
-   "id": "F66",
-   "severity": "major",
-   "segment": 227,
-   "problem": "“Os dois anos empatados” pode sugerir que 2023 e 2024 empataram entre si, em vez de haver empate entre as duas medidas em cada ano.",
-   "fix": "E 2023 e 2024, anos em que houve empate entre as duas medidas, são justamente os anos em que suspeitamos de distorção."
-  },
-  {
-   "id": "F67",
-   "severity": "major",
-   "segment": 228,
-   "problem": "“Usou as transações simples como principal” deixa implícito o que era principal, e “as duas” não identifica as populações cujos resultados coincidem. A distinção importa porque o código e a emenda não especificam o mesmo grupo principal.",
-   "fix": "Nosso código usou as transações simples como população principal. Essa escolha foi incluída em um commit do código e anotada no log antes da execução, mas não está no texto congelado. As duas populações dão 2025 e a classe C1."
-  },
-  {
-   "id": "F68",
-   "severity": "major",
-   "segment": 228,
-   "problem": "“Têm poucos dados” pode sugerir ausência de dados em geral. No contexto de “single-trade days”, “thin” se refere à escassez de registros de negociação nos primeiros dias.",
-   "fix": "O histórico da <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> registra poucas negociações nos primeiros dias (outubro de 2013), e os dias com uma única negociação contam como calmos."
-  },
-  {
-   "id": "F69",
-   "severity": "minor",
-   "segment": 244,
-   "problem": "“Os dólares também lideram a 10.000 sats” faz 10.000 sats parecer um valor em que ocorre a liderança, não a unidade do critério de comparação.",
-   "fix": "Agrupando todos os formatos, a parcela redonda em dólares também supera a dos múltiplos exatos de 10.000 sats em 2025 (3,66% contra 2,34%) e em 2026 (2,63% contra 1,65%)."
-  },
-  {
-   "id": "F70",
-   "severity": "major",
-   "segment": 246,
-   "problem": "“Em lotes e outros formatos” não diz que lote é uma classificação pelo formato da transação. Isso pode ser lido como identificação de operações de pagamento em lote, algo que o estudo não faz.",
-   "fix": "Saídas de CoinJoin de denominação fixa provavelmente aparecem sobretudo em transações em formato de lote ou em transações de outros formatos, embora algumas possam aparecer em transações simples."
-  },
-  {
-   "id": "F71",
-   "severity": "critical",
-   "segment": 248,
-   "problem": "“Os valores em bitcoins inteiros caíram de cerca de 10% das saídas [...] para cerca de 0,6%” atribui a queda aos valores, quando os percentuais se referem à parcela de saídas com valor em bitcoins inteiros.",
-   "fix": "e a parcela de saídas com valores em bitcoins inteiros caiu de cerca de 10% em 2012 para cerca de 0,6% a partir de 2019."
-  },
-  {
-   "id": "F72",
-   "severity": "minor",
-   "segment": 249,
-   "problem": "“Kappos e coautores [...], um estudo” põe o estudo em aposição aos autores, como se fossem a mesma coisa.",
-   "fix": "<a href=\"https://arxiv.org/abs/2403.00523\">Kappos e coautores</a> (2024, arXiv 2403.00523), em um estudo sobre métodos de agrupamento de endereços, partem do pressuposto de que"
-  },
-  {
-   "id": "F73",
-   "severity": "major",
-   "segment": 250,
-   "problem": "“Uma verificação em dias calmos contra as oscilações de preço” pode ser lido como uma medida para neutralizar as oscilações. É uma verificação da comparação em dias com menor oscilação.",
-   "fix": "e com uma verificação em dias calmos para avaliar se a comparação muda quando o preço oscila menos."
-  },
-  {
-   "id": "F74",
-   "severity": "minor",
-   "segment": 250,
-   "problem": "Em “vem de os valores [...] terem se tornado menos frequentes, que a BitMEX já tinha visto”, o antecedente de “que” não está claro. O trabalho anterior observou a queda na frequência.",
-   "fix": "A maior parte da mudança de longo prazo vem da queda na frequência dos valores redondos em bitcoin, algo que a <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> já havia observado na análise dos valores em bitcoin."
-  },
-  {
-   "id": "F75",
-   "severity": "minor",
-   "segment": 252,
-   "problem": "“Protocolos carimbados no tempo [...] e como citar” combina um decalque com uma enumeração truncada.",
-   "fix": "<span class=\"ld\">Os dados, o código, os protocolos com carimbo de tempo, todas as revisões acompanhadas das nossas respostas e instruções para citar este estudo.</span>"
-  },
-  {
-   "id": "F76",
-   "severity": "minor",
-   "segment": 256,
-   "problem": "“Uma equipe [...] e duas rodadas [...] foram respondidas” soa como se as respostas fossem à equipe ou às rodadas em si, não às avaliações.",
-   "fix": "Respondemos à avaliação da equipe vermelha (red team) de IA e às duas rodadas de revisão externa por IA (revisão por IA, não revisão por pares); cada achado e nossa resposta correspondente estão na pasta de revisões."
-  },
-  {
-   "id": "F77",
-   "severity": "minor",
-   "segment": 259,
-   "problem": "“Carimbados no tempo no Bitcoin” é um decalque. O termo do glossário para o registro é “carimbo de tempo”.",
-   "fix": "Protocolo de confirmação e emenda com carimbo de tempo no Bitcoin"
-  },
-  {
-   "id": "F78",
-   "severity": "minor",
-   "segment": 265,
-   "problem": "“Código e dados fixados” não explicita que “pinned” diz respeito às versões exatas usadas para reproduzir as execuções.",
-   "fix": "Reexecução independente das duas execuções com as versões fixadas do código e dos dados"
-  },
-  {
-   "id": "F79",
-   "severity": "minor",
-   "segment": 280,
-   "problem": "“De 2010-08-16 a 2026-12-09” mantém o formato ISO em um intervalo apresentado em prosa, fora do padrão de datas em pt-BR do glossário.",
-   "fix": "de 16 de agosto de 2010 a 9 de dezembro de 2026"
-  },
-  {
-   "id": "F80",
-   "severity": "minor",
-   "segment": 286,
-   "problem": "Em “cada estudo que as usa na nossa página de medidas”, a posição de “na nossa página de medidas” permite a leitura de que o estudo usa as definições na página, em vez de ser ali listado.",
-   "fix": "Nossa <a href=\"/methods/measures/\">página de medidas</a> lista as definições compartilhadas e, para cada uma, todos os estudos que a usam."
-  },
-  {
-   "id": "F81",
-   "severity": "minor",
-   "segment": 305,
-   "problem": "“Toda fonte citada tem link” amplia “every named source” para qualquer fonte citada, mesmo que não seja mencionada nominalmente.",
-   "fix": "toda fonte mencionada nominalmente tem um link"
-  },
-  {
-   "id": "F82",
-   "severity": "major",
-   "segment": 305,
-   "problem": "“Para facilitar a leitura e abrir os links” transforma “open links” no ato de abrir os links, em vez de indicar a acessibilidade dos links como um critério da revisão.",
-   "fix": "<span class=\"muted\">Motivo: revisão da página publicada pelo fundador, com foco na legibilidade e na acessibilidade dos links.</span>"
+   "segment": 306,
+   "problem": "«Com esse trabalho vinculado» pode significar apenas que o trabalho anterior foi associado ao estudo. O padrão exige que haja um link para o trabalho anterior mencionado.",
+   "fix": "<span class=\"muted\">Por quê: padrão de originalidade (decisão do fundador, 12 de dezembro de 2026): cada estudo informa na camada de métodos o que acrescenta a trabalhos anteriores e inclui links para esses trabalhos.</span>"
   }
  ],
  "could_not_verify": [
-  "Se o texto do link no segmento 82 é o título oficial da página vinculada ou apenas um rótulo descritivo.",
-  "Se “first lead” no segmento 113 é abreviação de “primeiro ano da liderança duradoura”, como definido no segmento 227. A leitura literal de “pela primeira vez” não se concilia com os anos anteriores de liderança citados no próprio segmento 113 e no segmento 53.",
-  "Se “challenger” no segmento 273 é o nome de um papel na revisão ou o rótulo de uma etapa de contestação. O trecho fornecido não permite escolher entre essas leituras.",
-  "O conteúdo dos destinos dos links, dos arquivos de pesquisa e dos elementos da página não incluídos nos segmentos fornecidos."
+  "Os títulos oficiais das páginas internas vinculadas nos segmentos 81 e 82 não foram fornecidos. Não foi possível verificar se o texto dos links cita esses títulos e, portanto, se deve manter o inglês seguido da tradução entre colchetes.",
+  "No segmento 224, o material não permite confirmar se «committed» se refere especificamente a um commit no repositório, como diz a tradução, ou se indica apenas que a escolha foi formalmente fixada antes da execução."
  ],
  "responses": {}
 }

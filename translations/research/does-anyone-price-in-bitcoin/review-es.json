@@ -1,591 +1,169 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "es",
- "translation_sha256": "632d98d69d26119d56170cfd35444893af93cc59e55e44280a38ae37268df12d",
- "source_sha256": "db54191e1d09d48da915f1135f7c785dcd689aa573ad84722265eb7d5ca51a7b",
+ "translation_sha256": "cfdc37632be552167ed2a1ae100dfaaa988bff0c0ba825ed2f2c80ee9782b661",
+ "source_sha256": "cfad923314f266c49c9c13f831f593f12c697b32913e5488db22d7e4c76ceb3b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
- "brief_sha256": "4b278ce0c9118e105e1bdeebc9f4f61fcee3d5430ce2e235e3d7b0670303e109",
- "bytes_sent": 119725,
- "tokens_in": 31798,
- "tokens_out": 16625,
- "cost_usd": 0.1149,
- "verdict": "Solo después de aplicar las correcciones. La traducción todavía puede llevar a interpretar algunos criterios de redondeo como importes exactos o límites de inclusión, presenta 2025 como el primer año de ventaja en vez del inicio de la ventaja sostenida y no siempre distingue los resultados generados por el escaneo de los datos que este analizó.",
+ "date": "2026-12-12",
+ "brief_sha256": "40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8",
+ "bytes_sent": 120459,
+ "tokens_in": 31963,
+ "tokens_out": 8831,
+ "cost_usd": 0.0761,
+ "verdict": "Publicable como traducción identificada solo después de aplicar las correcciones indicadas. Varias afectan a la definición de las medidas, al criterio para seleccionar días tranquilos y a la distinción entre la primera ventaja observada y el inicio de la ventaja sostenida.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "segment": 2,
-   "problem": "«Cada bloque desde 2010, probado con predicciones fijadas» suena a que se puso a prueba cada bloque por separado y no conserva la distinción entre predicciones fijadas y predicciones congeladas.",
-   "fix": "Se analizaron todos los bloques desde 2010 y se pusieron a prueba predicciones congeladas antes de abrir los datos."
+   "severity": "major",
+   "segment": 13,
+   "problem": "«Antes de abrir los datos del segundo escaneo» no distingue los datos que produjo el escaneo de los datos que este leyó. El original vincula la congelación y el sellado de las predicciones con la apertura de los datos generados por el escaneo.",
+   "fix": "Las predicciones se congelaron y se sellaron en el tiempo antes de abrir los datos generados por el segundo escaneo, y se pusieron a prueba en una sola ejecución."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "segment": 9,
-   "problem": "«Con una medida de bitcoin más fina» no deja claro que se refina el criterio de redondeo, no la medición de bitcoin en general.",
-   "fix": "con un criterio más fino de redondeo en bitcoin, bitcoin sigue por delante"
+   "severity": "major",
+   "segment": 13,
+   "problem": "«Una sensibilidad exploratoria del denominador para las salidas de tokens» no deja claro que se hizo un análisis de sensibilidad variando el denominador para examinar el posible efecto de las salidas de tokens.",
+   "fix": "y también en un análisis exploratorio de sensibilidad que ajusta el denominador para examinar el posible efecto de las salidas de tokens."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 11,
-   "problem": "«Los dólares redondos superan a la principal medida de bitcoin redondo» compara literalmente una moneda con una medida; el inglés compara las dos proporciones.",
-   "fix": "Así que hoy la proporción de importes redondos en dólares supera la que da la medida principal de redondeo en bitcoin."
+   "severity": "critical",
+   "segment": 21,
+   "problem": "«Son cada vez menos frecuentes» presenta el descenso como una tendencia que sigue en curso. «Have faded» solo afirma que esos importes se han vuelto menos frecuentes.",
+   "fix": "Los importes redondos en bitcoin se han vuelto menos frecuentes entre las salidas pequeñas"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "«Antes de abrir los datos del segundo escaneo» no especifica que se abrieron los resultados generados por el escaneo, no los datos de entrada. Esa distinción delimita qué no se había consultado al congelar las predicciones.",
-   "fix": "Las predicciones se congelaron y se sellaron en el tiempo antes de abrir los resultados generados por el segundo escaneo, y se pusieron a prueba en una sola ejecución."
+   "severity": "major",
+   "segment": 44,
+   "problem": "«Una compra de 50 dólares de bitcoin» no deja claro que lo que se compra es bitcoin y que los 50 dólares expresan el valor de la compra. Esa distinción es el punto del ejemplo.",
+   "fix": "y si un importe redondo de 50 dólares corresponde a un precio o a una compra de bitcoin por valor de 50 dólares."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "«La proporción de 1000 sats» y «la de 10 000 sats» pueden leerse como proporciones de salidas con esos importes exactos. Las cifras corresponden a todos sus múltiplos exactos.",
-   "fix": "En las frases que presentan los resultados, usar «la proporción de salidas redondas en dólares», «la proporción de múltiplos exactos de 10 000 sats» y «la proporción de múltiplos exactos de 1000 sats» al introducir cada comparación."
+   "severity": "major",
+   "segment": 51,
+   "problem": "«Alguien comprando 50 dólares de bitcoin» deja impreciso qué se compra y qué mide el importe: el ejemplo es una compra de bitcoin por valor de 50 dólares, no una compra de dólares.",
+   "fix": "Un importe redondo de 50 dólares podría corresponder a una compra de bitcoin por valor de 50 dólares o al uso de una billetera que permite introducir el importe en dólares, en vez de corresponder a un precio de 50 dólares."
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "segment": 13,
-   "problem": "«Con una sensibilidad exploratoria del denominador para las salidas de tokens» no suena a una comprobación realizada variando el denominador.",
-   "fix": "y en un análisis exploratorio de sensibilidad que ajusta el denominador para tener en cuenta las salidas de tokens"
+   "severity": "major",
+   "segment": 54,
+   "problem": "«Es una sensibilidad bajo un supuesto, no un límite» no identifica con claridad la naturaleza del resultado: procede de un análisis de sensibilidad y no establece una cota para el efecto real.",
+   "fix": "Ese resultado procede de un análisis de sensibilidad con un solo supuesto; no establece una cota para el efecto real de los tokens (capa 2)."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "«Si se cuentan también los múltiplos de 1000 sats» puede sugerir que se suman dos recuentos. El 5.6 % corresponde al criterio de 1000 sats, que ya incluye los múltiplos de 10 000 sats.",
-   "fix": "Con el criterio más fino, que cuenta los múltiplos exactos de 1000 sats, el 5.6 % eran redondas en bitcoin."
+   "severity": "major",
+   "segment": 103,
+   "problem": "«Una clasificación ordena los resultados» puede entenderse como ponerlos en orden. El original define la clasificación como la asignación de los resultados a categorías según reglas fijadas de antemano.",
+   "fix": "una clasificación agrupa los resultados en categorías según reglas fijadas de antemano"
   },
   {
    "id": "F8",
-   "severity": "minor",
-   "segment": 20,
-   "problem": "«En ninguna de las dos» deja sin antecedente expreso aquello a lo que se refiere «las dos».",
-   "fix": "La mayoría no son redondas en ninguna de las dos monedas."
+   "severity": "critical",
+   "segment": 104,
+   "problem": "«El 2.0 % eran redondas a 10 000 sats» puede leerse como si las salidas se hubieran redondeado a un valor de 10 000 sats. El porcentaje corresponde a salidas cuyos importes ya eran múltiplos exactos de 10 000 sats.",
+   "fix": "y el 2.0 % tenía importes que eran múltiplos exactos de 10 000 sats."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 21,
-   "problem": "«Son cada vez menos frecuentes» sugiere un descenso continuado. «Have faded» constata que han perdido frecuencia, sin afirmar que sigan disminuyendo.",
-   "fix": "Los importes redondos en bitcoin se han vuelto menos frecuentes entre las salidas pequeñas"
+   "segment": 105,
+   "problem": "«Contando hasta 1000 sats» convierte el paso de la medida en un tope para los importes. El 5.6 % corresponde a los múltiplos exactos de 1000 sats entre las mismas salidas, sin ese tope.",
+   "fix": "Al usar el criterio más fino de los múltiplos exactos de 1000 sats, el 5.6 % de esas mismas salidas eran redondas en bitcoin, así que el redondeo en bitcoin sigue por delante con ese criterio."
   },
   {
    "id": "F10",
-   "severity": "minor",
-   "segment": 23,
-   "problem": "«Redondo en dólares se mantiene» usa el nombre del criterio como si fuera la magnitud que se mantiene en ese intervalo.",
-   "fix": "La proporción de salidas redondas en dólares se mantiene entre el 1.7 % y el 5.1 % sin una tendencia clara."
+   "severity": "critical",
+   "segment": 106,
+   "problem": "«Salidas simples pequeñas redondas a 1000 sats» atribuye a las salidas una clasificación que corresponde a las transacciones y no identifica con claridad el criterio de múltiplos exactos que da lugar a los porcentajes.",
+   "fix": "Entre las salidas pequeñas en transacciones simples, la proporción con importes que eran múltiplos exactos de 1000 sats fue, en promedio, del 21.5 % en 2015–19 y del 6.7 % en 2022–26."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 24,
-   "problem": "«Dentro del 1 % de una cifra redonda» no expresa con claridad que el 1 % es la desviación máxima respecto de esa cifra.",
-   "fix": "La línea azul cuenta las salidas cuyo valor al precio de ese día se aparta como máximo un 1 % de una cifra redonda en dólares, menos las que cabría esperar en ese margen por azar."
+   "severity": "critical",
+   "segment": 108,
+   "problem": "«El 10.9 % eran redondas a 10 000 sats» puede leerse como si los importes se hubieran redondeado a ese valor. El 10.9 % corresponde a salidas con importes que ya eran múltiplos exactos de 10 000 sats.",
+   "fix": "Entre las salidas grandes (más de 10 000 dólares) en transacciones simples en 2025, el 10.9 % tenía importes que eran múltiplos exactos de 10 000 sats, frente al 0.4 % con importes redondos en dólares."
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 32,
-   "problem": "«La barra azul cuenta los importes» y «la naranja sólida cuenta» describen recuentos, aunque las barras representan proporciones de salidas.",
-   "fix": "La barra azul representa la proporción de salidas redondas en dólares. La barra naranja de relleno sólido representa la proporción de múltiplos exactos de 10 000 sats, y la más clara representa la proporción con el criterio más fino, que incluye todos los múltiplos de 1000 sats."
+   "severity": "critical",
+   "segment": 109,
+   "problem": "«Por primera vez en 2025» afirma que no hubo ventajas anteriores, pero el mismo segmento las señala. La expresión inglesa «first lead» es ambigua de forma aislada; la regla descrita en los segmentos 53 y 223 aclara que 2025 marca el inicio de la ventaja sostenida.",
+   "fix": "La ventaja sostenida de los dólares comienza en 2025, tanto contando todos los días como contando solo los días tranquilos; en los días tranquilos, los dólares también iban por delante en 2020–22, y 2023–24 se clasificaron como empate."
   },
   {
    "id": "F13",
-   "severity": "minor",
-   "segment": 36,
-   "problem": "«El último paso […] vino de ambos lados» es un calco que no dice con claridad que ambas proporciones contribuyeron al cambio.",
-   "fix": "Al último cambio, de 2024 a 2025, contribuyeron ambas proporciones: la de importes redondos en dólares subió 2.3 puntos porcentuales y la de importes redondos en bitcoin bajó 0.7 puntos porcentuales."
+   "severity": "major",
+   "segment": 112,
+   "problem": "«No es evidencia de precios» no conserva con claridad la distinción entre observar el redondeo y obtener evidencia sobre la fijación de precios.",
+   "fix": "El redondeo en bitcoin de las salidas grandes es coherente con movimientos de custodia, de exchanges y de tesorería, pero no aporta evidencia sobre la fijación de precios; los datos no permiten distinguir esos tipos de movimientos."
   },
   {
    "id": "F14",
-   "severity": "minor",
-   "segment": 39,
-   "problem": "«Podrían estar cambiando» conserva la cautela, pero pierde el matiz gradual de «could be drifting».",
-   "fix": "las dos medidas podrían estar variando gradualmente por razones mecánicas, no de comportamiento"
+   "severity": "major",
+   "segment": 145,
+   "problem": "«Antes de abrir los datos del segundo escaneo» puede referirse a los datos usados como entrada. La afirmación verificable se refiere a cuándo se abrieron los datos que el escaneo produjo.",
+   "fix": "antes de abrir los datos generados por el segundo escaneo."
   },
   {
    "id": "F15",
-   "severity": "minor",
-   "segment": 40,
-   "problem": "«Un pago tecleado como exactamente 50 dólares» es un calco que dificulta identificar qué se introdujo: el importe del pago.",
-   "fix": "Cuando el precio de bitcoin fluctúa a lo largo del día, un pago cuyo importe se tecleó como 50 dólares exactos puede quedar fuera de nuestra banda de ±1 % y no contarse."
+   "severity": "critical",
+   "segment": 173,
+   "problem": "«Múltiplos de 10 000 sats o mayores» permite leer que los importes superiores al umbral cuentan aunque no sean múltiplos exactos. «O mayores» se refiere al paso de la medida de redondeo, no al importe de una salida.",
+   "fix": "La ventaja del dólar solo se mantiene cuando se consideran redondos en bitcoin los múltiplos exactos de un paso de 10 000 sats o más"
   },
   {
    "id": "F16",
-   "severity": "minor",
-   "segment": 41,
-   "problem": "«La prueba de bitcoin es un paso fijo» identifica la prueba con el incremento que utiliza.",
-   "fix": "La prueba de redondeo en bitcoin usa un paso fijo de 10 000 sats."
+   "severity": "critical",
+   "segment": 175,
+   "problem": "«Estuvieron a un 3 % aproximadamente uno del otro» define días con una diferencia cercana al 3 %. El original fija un máximo aproximado y también incluye los días con diferencias menores.",
+   "fix": "Aquí, un día tranquilo es aquel en que la diferencia entre el máximo y el mínimo diarios de bitcoin (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) no superó aproximadamente el 3 %."
   },
   {
    "id": "F17",
-   "severity": "minor",
-   "segment": 42,
-   "problem": "«Menos, no ninguno» es un calco poco natural en una salvedad metodológica.",
-   "fix": "cuando el precio se mueve menos y quedan sin detectar menos importes redondos en dólares, aunque todavía se pasa por alto alguno"
+   "severity": "critical",
+   "segment": 240,
+   "problem": "«Las salidas pequeñas añadidas desde 2022» puede abarcar todas las salidas nuevas desde esa fecha. El supuesto se aplica solo al exceso en el recuento respecto del nivel de 2022.",
+   "fix": "La fila de tokens supone que ninguna de las salidas pequeñas que constituyen el exceso sobre el nivel de 2022 es redonda en bitcoin."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 42,
-   "problem": "«Una prueba de bitcoin que se ajuste al importe» permite entender un ajuste cualquiera. El inglés pide que el criterio de redondeo varíe con la magnitud del importe.",
-   "fix": "Para evaluar el efecto del paso en sats, hace falta una prueba de redondeo en bitcoin cuyo criterio varíe con la magnitud del importe."
+   "segment": 246,
+   "problem": "«Transferencias individuales» puede referirse a cualquier transferencia observada por separado, incluso dentro de una transacción con varias. La comparación es entre transferencias que van solas en su transacción y transferencias incluidas en transacciones con varias.",
+   "fix": "con importes en dólares enteros mucho más frecuentes en las transferencias que van solas en su transacción que en las incluidas en transacciones con varias transferencias."
   },
   {
    "id": "F19",
-   "severity": "minor",
-   "segment": 46,
-   "problem": "«Ensayo de defensa de bitcoin» hace explícito el objeto de la defensa, que «advocacy essay» no enuncia en el texto.",
-   "fix": "En un influyente ensayo en el que defiende su postura, <a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a> (2018), apoyándose en <a href=\"https://mises.org/library/book/origins-money\">Menger</a> y <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>, sostiene que el dinero madura por etapas:"
+   "severity": "major",
+   "segment": 253,
+   "problem": "«Se han respondido un equipo rojo de IA y dos rondas» no deja claro quién respondió a quién. La divulgación indica que los autores respondieron a los hallazgos de las tres revisiones.",
+   "fix": "Hemos respondido a los hallazgos de un equipo rojo de IA y de dos rondas de revisión externa por IA (revisión por IA, no revisión por pares); cada hallazgo y nuestra respuesta figuran en la carpeta de revisiones."
   },
   {
    "id": "F20",
-   "severity": "minor",
-   "segment": 49,
-   "problem": "«Banda de fondo» no usa el mismo nombre que «bandas de azar» en las definiciones, y «separarlo» no deja claro que lo que no puede distinguirse son las salidas de cambio.",
-   "fix": "Una salida de cambio puede contar como redonda en bitcoin, quedar cerca de una cifra redonda en dólares o caer en la banda de azar, así que podría afectar a cualquiera de las dos proporciones. Estos datos no permiten distinguir las salidas de cambio de las demás."
+   "severity": "major",
+   "segment": 277,
+   "problem": "«No tenemos derecho a cambiar la licencia» puede entenderse solo como la imposibilidad de modificar la licencia original. La precisión relevante bajo el encabezado «Datos (CC0)» es que los autores no pueden distribuir las dos series de terceros bajo una licencia nueva.",
+   "fix": "Las dos series de precios no son nuestras y no podemos distribuirlas bajo otra licencia:"
   },
   {
    "id": "F21",
-   "severity": "minor",
-   "segment": 50,
-   "problem": "«Aquí solo hay salidas pequeñas» puede leerse como una afirmación sobre qué salidas existen en los datos, no sobre el alcance de la afirmación.",
-   "fix": "Esto se refiere únicamente a las salidas pequeñas <i>en la cadena</i>."
-  },
-  {
-   "id": "F22",
-   "severity": "minor",
-   "segment": 51,
-   "problem": "«Pagos de exchanges» pierde la distinción entre «payouts» y los pagos en general; «descuento de la comisión del importe» añade de dónde se deduce, algo que el inglés no especifica aquí.",
-   "fix": "retiros y desembolsos de exchanges, configuraciones predeterminadas de billeteras, deducción de comisiones y selección de monedas"
-  },
-  {
-   "id": "F23",
-   "severity": "minor",
-   "segment": 53,
-   "problem": "«Data la ventaja duradera en 2025» es un calco poco claro: la regla sitúa el comienzo de la ventaja sostenida.",
-   "fix": "Por eso la regla que fijamos de antemano sitúa en 2025 el inicio de la ventaja sostenida."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "«Las salidas que exceden el número de 2022» puede leerse como un umbral aplicado a cada salida. El supuesto se aplica al excedente en el recuento total. «Es una sensibilidad bajo un supuesto» tampoco identifica con claridad el tipo de comprobación.",
-   "fix": "Si se supone que ninguna de las salidas correspondientes al excedente sobre el recuento de 2022 es redonda en bitcoin, el descenso se mantiene: 21.5 % en 2015–19 frente a 8.7 % en 2022–26. Es un análisis de sensibilidad basado en un solo supuesto, no una cota del efecto real de los tokens (capa 2)."
-  },
-  {
-   "id": "F25",
-   "severity": "minor",
-   "segment": 55,
-   "problem": "«Cadena de bloques» se repite después de la primera aparición en el segmento 6; el glosario pide «blockchain» en las siguientes.",
-   "fix": "volvió a leer la misma blockchain que el escaneo anterior"
-  },
-  {
-   "id": "F26",
    "severity": "major",
-   "segment": 58,
-   "problem": "«La proporción […] está por encima de la principal medida» compara una proporción con un criterio, en lugar de comparar las proporciones obtenidas.",
-   "fix": "la proporción neta de importes redondos en dólares supera la proporción obtenida con la medida principal de redondeo en bitcoin"
-  },
-  {
-   "id": "F27",
-   "severity": "minor",
-   "segment": 58,
-   "problem": "«El paso final […] vino de ambos lados» y «la caída resiste al quitar» son calcos que oscurecen qué cambió y qué comprobaciones se hicieron.",
-   "fix": "Al cambio final, de 2024 a 2025, contribuyeron ambas proporciones. El descenso se mantiene al excluir los meses de spam de 2015 o al iniciar la comparación en 2016."
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 59,
-   "problem": "«Hasta donde encontramos» y «el primer recuento, uno junto al otro» no expresan con naturalidad ni la cautela sobre la prioridad ni la comparación en las mismas salidas.",
-   "fix": "<b>Qué aporta este estudio:</b> hasta donde pudimos determinar, es el primer recuento que compara los importes redondos en dólares con los redondos en bitcoin en las mismas salidas en la cadena, por tamaño, a lo largo de toda la historia de Bitcoin."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 62,
-   "problem": "«Que se ajuste al importe» repite la imprecisión del segmento 42: no dice que el criterio varíe con la magnitud del importe.",
-   "fix": "¿Una prueba de redondeo en bitcoin cuyo criterio varíe con la magnitud del importe cuenta la misma historia?"
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 70,
-   "problem": "«Una salida que está dentro del 1 % de una cifra» no expresa bien la distancia respecto de la cifra; «el número esperado ahí» tampoco identifica lo que se resta.",
-   "fix": "Una salida cuenta como redonda en dólares si, al precio de cierre de ese día, su valor se aparta como máximo un 1 % de una cifra redonda en dólares (1, 2, 2.5 o 5 × 10ⁿ dólares). Del recuento se resta el número de salidas que cabría esperar en ese margen por azar."
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 83,
-   "problem": "«Se vuelve a ejecutar […] cada hallazgo» hace que el objeto de la reejecución sea la conclusión, no el análisis que la sustenta.",
-   "fix": "<a href=\"/methods/\">Nuestros métodos: cómo se pone a prueba cada hallazgo, se vuelve a ejecutar el análisis que lo sustenta y se revisa el hallazgo.</a>"
-  },
-  {
-   "id": "F32",
-   "severity": "minor",
-   "segment": 84,
-   "problem": "«Sugiera» cambia a usted en una navegación que trata al lector de tú.",
-   "fix": "Sugiere una pregunta de investigación"
-  },
-  {
-   "id": "F33",
-   "severity": "minor",
-   "segment": 85,
-   "problem": "«Sugiera» repite en el encabezado el cambio a usted del segmento 84.",
-   "fix": "Sugiere una pregunta de investigación"
-  },
-  {
-   "id": "F34",
-   "severity": "minor",
-   "segment": 86,
-   "problem": "«Su nombre ni su dirección. Puede» mantiene el cambio no motivado a usted de los dos encabezados anteriores.",
-   "fix": "Solo guardamos la pregunta, nunca tu nombre ni tu dirección. Puedes"
-  },
-  {
-   "id": "F35",
-   "severity": "minor",
-   "segment": 93,
-   "problem": "«Si le resulta útil, puede» vuelve a cambiar a usted tras el tuteo del bloque de suscripción.",
-   "fix": "Si te resulta útil, puedes ayudar a financiar el próximo estudio."
-  },
-  {
-   "id": "F36",
-   "severity": "minor",
-   "segment": 95,
-   "problem": "«Se entiende sin leer esta capa» dice que esta capa no es necesaria para entender el artículo; «stands on its own» dice además que el artículo es autónomo.",
-   "fix": "Para especialistas; el artículo de arriba puede leerse por sí solo."
-  },
-  {
-   "id": "F37",
-   "severity": "minor",
-   "segment": 101,
-   "problem": "«Los resultados del segundo escaneo» es correcto en contexto, pero conviene nombrar el mismo objeto de la divulgación metodológica de forma uniforme en los segmentos 13, 101 y 149.",
-   "fix": "antes de abrir los resultados generados por el segundo escaneo"
-  },
-  {
-   "id": "F38",
-   "severity": "critical",
-   "segment": 102,
-   "problem": "«La proporción de 1000 sats» y «la proporción de 10 000 sats» pueden referirse a salidas de esos importes exactos, no al conjunto de sus múltiplos.",
-   "fix": "Usar «la proporción de múltiplos exactos de 1000 sats» y «la proporción de múltiplos exactos de 10 000 sats»; para la medida en dólares, «la proporción neta de salidas redondas en dólares»."
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 104,
-   "problem": "«Pero la prueba de bitcoin más fina no» puede entenderse como un fallo de la prueba en sí. Lo que no se mantiene con el criterio más fino es la ventaja en dólares.",
-   "fix": "la tabla de resultados del protocolo asigna esa etiqueta cuando se mantienen el cruce principal y el descenso, pero no la ventaja en dólares con el criterio más fino de redondeo en bitcoin"
-  },
-  {
-   "id": "F40",
-   "severity": "minor",
-   "segment": 105,
-   "problem": "«Se explican más abajo» no conserva del todo el sentido de divulgación de «disclosed below»: más abajo se dan a conocer la población y la regla que efectivamente usó el código.",
-   "fix": "la población y la regla para fechar el cruce fijadas en nuestro código antes de la ejecución (ambas se dan a conocer más abajo)"
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 107,
-   "problem": "«Una clasificación ordena los resultados» puede sugerir que los pone en orden, no que los separa en clases. «Una interpretación lee lo que significa el patrón» es un calco.",
-   "fix": "una clasificación agrupa los resultados según reglas fijadas de antemano, una inferencia va más allá de los recuentos mediante una comprobación estadística, y una interpretación propone una lectura del patrón"
-  },
-  {
-   "id": "F42",
-   "severity": "critical",
-   "segment": 108,
-   "problem": "«Eran redondas a 10 000 sats» suena a importes redondeados hasta ese valor, no a importes que ya son múltiplos exactos.",
-   "fix": "y el 2.0 % eran múltiplos exactos de 10 000 sats"
-  },
-  {
-   "id": "F43",
-   "severity": "critical",
-   "segment": 109,
-   "problem": "«Contando hasta 1000 sats» presenta 1000 sats como un tope. Es el paso de la medida más fina, no un máximo.",
-   "fix": "Al contar los múltiplos exactos de 1000 sats, el 5.6 % de esas mismas salidas eran redondas en bitcoin, así que a ese nivel más fino el redondeo en bitcoin sigue por delante."
-  },
-  {
-   "id": "F44",
-   "severity": "critical",
-   "segment": 110,
-   "problem": "«Salidas simples pequeñas redondas a 1000 sats» atribuye la clase «simple» a las salidas y no identifica con claridad el criterio de múltiplos exactos.",
-   "fix": "Entre las salidas pequeñas de transacciones simples, la proporción de múltiplos exactos de 1000 sats fue, en promedio, del 21.5 % en 2015–19 y del 6.7 % en 2022–26."
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 112,
-   "problem": "«Eran redondas a 10 000 sats» no deja claro que el 10.9 % corresponde a múltiplos exactos de ese paso, no a salidas redondeadas hasta ese valor.",
-   "fix": "el 10.9 % eran múltiplos exactos de 10 000 sats, frente al 0.4 % de salidas redondas en dólares"
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 113,
-   "problem": "«Por primera vez en 2025» toma literalmente un «first» ambiguo en el inglés y contradice la ventaja de 2020–22 que se enuncia en la misma frase. Los segmentos 53 y 227 definen 2025 como el comienzo de la ventaja sostenida.",
-   "fix": "La ventaja sostenida de los dólares comienza en 2025, tanto al contar todos los días como al contar solo los días tranquilos; en los días tranquilos los dólares también iban por delante en 2020–22, y 2023–24 quedaron empatados."
-  },
-  {
-   "id": "F47",
-   "severity": "major",
-   "segment": 114,
-   "problem": "«Redondeo a 10 000 sats» y «redondeo a 1000 sats» pueden entenderse como operaciones que cambian el importe. Se comparan criterios para clasificar importes sin modificarlos.",
-   "fix": "La ventaja en dólares se mantiene frente al criterio de múltiplos exactos de 10 000 sats, pero no frente al de múltiplos exactos de 1000 sats."
-  },
-  {
-   "id": "F48",
-   "severity": "major",
-   "segment": 116,
-   "problem": "«No es evidencia de precios» desdibuja la limitación: «not evidence of pricing» se refiere a la fijación de precios.",
-   "fix": "no constituye evidencia sobre la fijación de precios"
-  },
-  {
-   "id": "F49",
-   "severity": "critical",
-   "segment": 127,
-   "problem": "«Las bandas […] son aproximadamente el doble de anchas» puede entenderse como el ancho de cada banda lateral. El factor se aplica al ancho conjunto de las bandas de azar frente a la banda cercana.",
-   "fix": "La proporción presentada es la proporción en la banda cercana menos la mitad de la proporción en las bandas situadas a un 3–5 % de distancia, cuyo ancho combinado es aproximadamente el doble del de la banda cercana."
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 134,
-   "problem": "«Dentro del 1 % de una cifra redonda, igual de estricta a cualquier tamaño» no expresa con claridad que la tolerancia es relativa al importe y se aplica por igual en todas las clases.",
-   "fix": "La prueba en dólares es relativa: admite una desviación de hasta el 1 % respecto de una cifra redonda y es igual de estricta para importes de cualquier magnitud."
-  },
-  {
-   "id": "F51",
-   "severity": "minor",
-   "segment": 136,
-   "problem": "«A favor del lado del dólar» es un calco y no mantiene el paralelismo terminológico con «En contra de la medida en dólares» del segmento 135.",
-   "fix": "<b>A favor de la medida en dólares:</b>"
-  },
-  {
-   "id": "F52",
-   "severity": "minor",
-   "segment": 137,
-   "problem": "«Puntos» deja implícita la unidad en dos restas absolutas y en la diferencia final. «Redondos a 1000 sats» también puede confundirse con una operación de redondeo.",
-   "fix": "El ajuste del protocolo bajo el supuesto de azar uniforme para los sats (restar 0.01 puntos porcentuales a la proporción de múltiplos de 10 000 sats y 0.1 puntos porcentuales a la de múltiplos de 1000 sats) no invierte ningún resultado, pero reduce a 0.03 puntos porcentuales la ventaja en 2026 de la proporción de múltiplos de 1000 sats frente a la de importes redondos en dólares."
-  },
-  {
-   "id": "F53",
-   "severity": "minor",
-   "segment": 140,
-   "problem": "«Unos 0.1 puntos» deja implícita la unidad de la diferencia entre dos proporciones porcentuales.",
-   "fix": "unos 0.1 puntos porcentuales"
-  },
-  {
-   "id": "F54",
-   "severity": "minor",
-   "segment": 141,
-   "problem": "«Los intervalos de los días tranquilos» puede referirse a intervalos de tiempo, no a los intervalos estadísticos para ese análisis.",
-   "fix": "Los intervalos del análisis de días tranquilos se calculan remuestreando días."
-  },
-  {
-   "id": "F55",
-   "severity": "major",
-   "segment": 142,
-   "problem": "«Bandas de azar del 3–5 %» no aclara que ese porcentaje es una distancia respecto de la cifra redonda. «La proporción cercana» tampoco identifica la banda de la que procede el primer término de la resta.",
-   "fix": "proporción en las bandas de azar situadas a un 3–5 % de la cifra redonda y proporción neta usada en esta página (la proporción en la banda cercana menos la mitad de la proporción en las bandas de azar)"
-  },
-  {
-   "id": "F56",
-   "severity": "critical",
-   "segment": 148,
-   "problem": "«Qué probamos, antes de mirar» permite entender que se ejecutaron las pruebas antes de mirar, cuando lo que se hizo antes fue decidir qué se pondría a prueba.",
-   "fix": "Qué decidimos poner a prueba antes de examinar los resultados"
-  },
-  {
-   "id": "F57",
-   "severity": "critical",
-   "segment": 149,
-   "problem": "«Antes de abrir los datos del segundo escaneo» confunde el objeto de la limitación temporal: se refiere a los resultados generados por el escaneo.",
-   "fix": "antes de abrir los resultados generados por el segundo escaneo"
-  },
-  {
-   "id": "F58",
-   "severity": "major",
-   "segment": 163,
-   "problem": "«Sin criterio de superación» afirma que no hay criterio. El inglés dice que la comparación se informa sin calificarla como superada o no superada.",
-   "fix": "Salidas pequeñas en transacciones con forma de lote frente a salidas pequeñas en transacciones simples (se informa el resultado, sin calificar la prueba como superada o no superada)"
-  },
-  {
-   "id": "F59",
-   "severity": "critical",
-   "segment": 175,
-   "problem": "«Rango diario dentro de un 3 % aproximadamente» no identifica con claridad el 3 % aproximado como límite superior del rango.",
-   "fix": "El año de cruce se mantiene en días tranquilos (rango diario de hasta aproximadamente un 3 %)"
-  },
-  {
-   "id": "F60",
-   "severity": "critical",
-   "segment": 177,
-   "problem": "«Múltiplos de 10 000 sats o mayores» puede leerse como un mínimo para los importes contados. «Or above» modifica el paso del criterio de redondeo.",
-   "fix": "La ventaja del dólar solo se mantiene al usar un criterio de múltiplos exactos con un paso de 10 000 sats o más"
-  },
-  {
-   "id": "F61",
-   "severity": "critical",
-   "segment": 179,
-   "problem": "«Estuvieron a un 3 % aproximadamente uno del otro» describe una diferencia cercana al 3 %, no una diferencia de hasta aproximadamente el 3 %. Eso cambia qué días califican.",
-   "fix": "Aquí, un día tranquilo es aquel en que el máximo y el mínimo diarios de bitcoin (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) difirieron como máximo en torno a un 3 %."
-  },
-  {
-   "id": "F62",
-   "severity": "major",
-   "segment": 179,
-   "problem": "«Así que no puede afectar al año de cruce» deja sin identificar qué no puede afectarlo. La salvedad se refiere a las fechas de 2014 que faltan del archivo.",
-   "fix": "En 2014 bitcoin va por delante por unos 28 puntos porcentuales, así que esas fechas faltantes no pueden afectar al año de cruce."
-  },
-  {
-   "id": "F63",
-   "severity": "critical",
-   "segment": 179,
-   "problem": "«El intervalo bootstrap por días al 95 % de la diferencia» puede leerse como un intervalo para el 95 % de la diferencia. El 95 % es el nivel del intervalo calculado para la diferencia.",
-   "fix": "«Empate» significa que el intervalo del 95 % para la diferencia, calculado mediante bootstrap por días, incluye el cero (10 000 extracciones, semilla fija); no significa que las proporciones sean iguales."
-  },
-  {
-   "id": "F64",
-   "severity": "critical",
-   "segment": 179,
-   "problem": "«Más de un tercio de los años quedara fuera de 0.8–1.25» deja implícito qué magnitud se compara con ese intervalo. Es el cociente de las proporciones, no el año ni cada proporción por separado.",
-   "fix": "El indicador de composición de la enmienda se activaría si, en más de un tercio de los años, el cociente quedara fuera del intervalo de 0.8 a 1.25. No queda fuera en ningún año."
-  },
-  {
-   "id": "F65",
-   "severity": "major",
-   "segment": 186,
-   "problem": "«Proporción de bitcoin, tranquilos / todos los días» puede interpretarse como una proporción del total de bitcoin; el encabezado corresponde al cociente de dos proporciones de salidas redondas en bitcoin.",
-   "fix": "Proporción de salidas redondas en bitcoin: días tranquilos / todos los días"
-  },
-  {
-   "id": "F66",
-   "severity": "major",
-   "segment": 228,
-   "problem": "«Pasan por primera vez a ir por delante en todos los años posteriores desde 2025» oscurece el alcance de «por primera vez» y puede sugerir que no hubo ventaja en años anteriores.",
-   "fix": "Con todas las formas salvo las consolidaciones, 2025 es el primer año a partir del cual los dólares van por delante todos los años, tanto contando todos los días (3.66 % frente a 2.34 %) como contando solo los días tranquilos (4.74 % frente a 2.30 %), y no se activa ningún indicador de composición."
-  },
-  {
-   "id": "F67",
-   "severity": "major",
-   "segment": 228,
-   "problem": "«Una regla de estimación puntual» suena a una regla para calcular estimaciones. Es una regla para fechar el cruce que se basa en esas estimaciones en vez de en la clasificación del bootstrap.",
-   "fix": "Una regla basada en estimaciones puntuales para fechar el cruce en días tranquilos también da 2025."
-  },
-  {
-   "id": "F68",
-   "severity": "minor",
-   "segment": 241,
-   "problem": "«Prorrateado sobre 343 días en 2026» no dice con claridad que se prorratea el tope anual para ese período parcial. «Se tratan como sin redondeo» es un calco.",
-   "fix": "El número de salidas pequeñas en transacciones simples en 2022–26 se limita al nivel de 2022 (60.0 millones al año, con el tope prorrateado para los 343 días de 2026 incluidos en el estudio), y se supone que ninguna de las salidas correspondientes al excedente es redonda en bitcoin."
-  },
-  {
-   "id": "F69",
-   "severity": "minor",
-   "segment": 242,
-   "problem": "«Todas las formas (exploratoria)» deja sin referente el adjetivo; lo exploratorio es la comprobación.",
-   "fix": "Todas las formas (comprobación exploratoria)"
-  },
-  {
-   "id": "F70",
-   "severity": "major",
-   "segment": 244,
-   "problem": "«Las salidas pequeñas añadidas desde 2022» sugiere un conjunto de salidas nuevas identificadas. El supuesto se refiere al crecimiento del recuento total.",
-   "fix": "La fila de tokens atribuye todo el aumento del recuento de salidas pequeñas desde 2022 a salidas que, por supuesto de análisis, no son redondas en bitcoin."
-  },
-  {
-   "id": "F71",
-   "severity": "critical",
-   "segment": 248,
-   "problem": "«Los importes de bitcoins enteros cayeron» puede sugerir que disminuyó el valor de esos importes. Lo que disminuyó fue la proporción de salidas con importes en bitcoins enteros.",
-   "fix": "y la proporción de salidas con importes en bitcoins enteros cayó de alrededor del 10 % en 2012 a alrededor del 0.6 % desde 2019"
-  },
-  {
-   "id": "F72",
-   "severity": "minor",
-   "segment": 249,
-   "problem": "«Kappos y coautores […], un estudio […]» pone «un estudio» en aposición a los autores, como si estos fueran el estudio.",
-   "fix": "En su estudio sobre métodos de agrupación de direcciones, <a href=\"https://arxiv.org/abs/2403.00523\">Kappos y coautores</a> (2024, arXiv 2403.00523) parten del supuesto de que"
-  },
-  {
-   "id": "F73",
-   "severity": "minor",
-   "segment": 249,
-   "problem": "«Satoshis» modifica la forma «satoshi», que el glosario pide conservar.",
-   "fix": "la salida cuyo importe es múltiplo de un paso medido en la unidad satoshi y ajustado para equivaler a aproximadamente 1 dólar al precio de ese día"
-  },
-  {
-   "id": "F74",
-   "severity": "minor",
-   "segment": 249,
-   "problem": "«Resultados de la versión revisada» introduce una versión específica que «revision results» no identifica.",
-   "fix": "código, datos generados y resultados correspondientes a la revisión del trabajo"
-  },
-  {
-   "id": "F75",
-   "severity": "major",
-   "segment": 250,
-   "problem": "«Con un ajuste por azar para los dólares» no especifica que se descuenta la parte esperada por azar.",
-   "fix": "Lo hacemos descontando lo esperado por azar en la medida en dólares y desglosando por forma de transacción y tamaño"
-  },
-  {
-   "id": "F76",
-   "severity": "major",
-   "segment": 250,
-   "problem": "En «se hicieron menos frecuentes, que BitMEX ya había visto», el relativo no tiene un antecedente claro. El trabajo anterior había observado el descenso del redondeo en bitcoin, no el cambio en la comparación con dólares.",
-   "fix": "La mayor parte del cambio a largo plazo se debe al descenso de los importes redondos en bitcoin, un descenso que <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> ya había observado al estudiar los importes en bitcoin."
-  },
-  {
-   "id": "F77",
-   "severity": "major",
-   "segment": 256,
-   "problem": "«Se han respondido un equipo rojo de IA y dos rondas» construye como objetos directos aquello a lo que se respondió y oscurece la divulgación.",
-   "fix": "Se ha respondido a un equipo rojo de IA y a dos rondas de revisión externa por IA (revisión por IA, no revisión por pares); en la carpeta de revisiones están todos los hallazgos, cada uno con nuestra respuesta."
-  },
-  {
-   "id": "F78",
-   "severity": "minor",
-   "segment": 265,
-   "problem": "«Reejecución […] de ambas ejecuciones» es un calco. «Código y datos fijados» no deja tan claro que se usaron versiones específicas de ambos.",
-   "fix": "Repetición independiente de las dos ejecuciones a partir de las versiones fijadas del código y de los datos"
-  },
-  {
-   "id": "F79",
-   "severity": "minor",
-   "segment": 280,
-   "problem": "«De 2010-08-16 a 2026-12-09» conserva el formato ISO del inglés en un intervalo narrativo; el glosario indica el orden y formato de fecha en español.",
-   "fix": "del 16 de agosto de 2010 al 9 de diciembre de 2026"
-  },
-  {
-   "id": "F80",
-   "severity": "minor",
-   "segment": 305,
-   "problem": "«Cada fuente citada» restringe «every named source» a las fuentes citadas, aunque el inglés abarca todas las mencionadas por su nombre.",
-   "fix": "todas las fuentes mencionadas por su nombre tienen un enlace"
-  },
-  {
-   "id": "F81",
-   "severity": "major",
-   "segment": 305,
-   "problem": "«Para mejorar la legibilidad y abrir los enlaces» convierte «open links» en la acción de abrirlos, no en una propiedad que se revisó.",
-   "fix": "<span class=\"muted\">Por qué: el fundador revisó la página publicada para comprobar su legibilidad y que los enlaces fueran accesibles.</span>"
+   "segment": 302,
+   "problem": "«Para mejorar la legibilidad y abrir los enlaces» presenta abrir los enlaces como una acción que motivó el cambio. El original describe una revisión de la legibilidad de la página publicada y de la accesibilidad de sus enlaces.",
+   "fix": "<span class=\"muted\">Por qué: revisión del fundador para comprobar la legibilidad de la página publicada y que sus enlaces fueran accesibles.</span>"
   }
  ],
  "could_not_verify": [
-  "El alcance formal de «× 10ⁿ» en los segmentos 13, 70 y 127: la notación inglesa no lleva paréntesis. Los ejemplos apuntan a que el factor se aplica a los cuatro coeficientes, pero no se proporcionó el código de la prueba para confirmarlo.",
-  "Si el texto enlazado del segmento 82 es el título oficial de la página propia o solo un rótulo de navegación. Solo en el primer caso corresponde conservar el título en inglés y añadir la traducción entre corchetes.",
-  "Si «committed» en el segmento 228 se refiere específicamente a un commit de código y si «reviews» en el segmento 256 es un nombre literal de carpeta. Los segmentos no incluyen el historial ni la estructura de archivos necesarios para distinguirlo."
+  "No se puede determinar si el texto del enlace del segmento 81 reproduce el título oficial de la página interna o es solo una descripción. Si es el título, el glosario exige conservarlo en inglés y añadir la traducción entre corchetes."
  ],
  "responses": {}
 }
