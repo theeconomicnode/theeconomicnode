@@ -1,0 +1,67 @@
+<!--{"title":"Asking an AI about a study without it making things up","description":"How to use each Bitcoin study's AI context file with any assistant, including local open models, and how to check that an answer stays true to the study.","path":"/methods/notes/asking-an-ai-about-a-study/","nav":"methods","kind":"methods-note","date":"2026-12-12","seo_title":"Asking an AI about a study, accurately | The Economic Node"}-->
+<h1>Asking an AI about a study without it making things up</h1>
+<p class="lede">Many readers now ask an AI assistant to explain what they read. Left to itself, an assistant may summarise a study from memory, blur a tested result with a guess, or produce a plausible number the study never reported. Every study we publish comes with a briefing file written for exactly this situation. This note shows how to use it with any assistant, and how to check what it tells you.</p>
+
+<h2>The AI context file</h2>
+<p>Each study has a plain-text file at <code>/research/&lt;study&gt;/ai-context.md</code>. For study #1 it is <a href="/research/does-anyone-price-in-bitcoin/ai-context.md">does-anyone-price-in-bitcoin/ai-context.md</a>. It is generated automatically from the published study only, adds nothing of its own, and contains:</p>
+<ul>
+<li><b>Rules for the assistant:</b> use only published numbers; give the finding's id when stating it; keep the evidence labels apart; mark its own reasoning as its own; say so if it cannot open the file; no financial advice.</li>
+<li><b>The study in brief:</b> the question, the one-sentence finding, the research outcome, the population, period and measure, and what it does not show.</li>
+<li><b>Every finding with its label,</b> for example "F1 [confirmatory; observation; supported; test T2]", and a link to it on the page.</li>
+<li><b>The limitations,</b> the questions the study leaves open, and a map of where each chart and table sits on the page.</li>
+</ul>
+<p>The labels are the most useful part. <b>Confirmatory</b> means tested against a prediction and decision rules specified before the confirming test was run. Whether the test was designed before the relevant data was examined is stated separately. <b>Exploratory</b> means noticed or investigated without that prior confirmation design. <b>Interpretive</b> means our reading of what the results mean. An assistant that keeps these apart gives you a far more accurate picture than one that treats every sentence as equally established.</p>
+
+<h2>Option 1: any assistant, including one on your own computer</h2>
+<p>The most portable way works with every assistant, including open-weight models run locally with free tools, which cannot browse the web:</p>
+<ol class="steps">
+<li>Download the study's <code>ai-context.md</code>.</li>
+<li>Attach it to the conversation, or paste its contents in.</li>
+<li>Ask your question, and add one line: "Answer only from this file; quote finding ids; tell me when the study doesn't say."</li>
+</ol>
+<p>Because the file travels with your question, the answer does not depend on what the model remembers, on whether it can browse, or on any service staying online. The file is about 1,800 words for study #1, small enough for any current model.</p>
+
+<h2>Option 2: the buttons on the study page</h2>
+<p>After the article, the collapsed section <b>Ask your AI about this study</b> has three buttons: <b>Copy prompt</b>, <b>ChatGPT</b> and <b>Claude</b>. All three use the same prompt, which points the assistant to the study page and its context file and sets out the ground rules:</p>
+<pre><code>I'm reading the study "Does anyone price in bitcoin?" by The Economic Node: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
+
+Before answering, please read its AI context file: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ai-context.md
+It lists the published findings with their evidence labels, the limitations and where each number appears on the page.
+
+Ground rules: quote numbers only from that file or the study page, naming the finding id or section; if you can't open them, tell me instead of guessing; and keep the study's conclusions separate from your own reasoning.
+
+Start with a short plain-language summary of what the study found and what it does not show, then ask me what I'd like to explore.</code></pre>
+<p><b>Copy prompt</b> works with any assistant that can open web links. The ChatGPT and Claude buttons open a new conversation with the prompt already filled in. Those prefill links are not official features of either service and may change or stop working; both buttons also copy the prompt, so if the box opens empty, paste it. Nothing is sent to us or through us: the buttons are ordinary links, and the conversation happens entirely in your assistant.</p>
+
+<h2>Questions that work well</h2>
+<ul>
+<li>"Which findings are confirmatory and which are interpretive?"</li>
+<li>"Why doesn't the dollar-rounding result show that prices are set in dollars?"</li>
+<li>"Explain finding F4 and the limitation that matters most for it."</li>
+<li>"What does the study leave open, and what data would answer it?"</li>
+</ul>
+<p>Questions that ask the assistant to go beyond the study, such as forecasts, advice or what people "really" intend, are where it is most likely to fill the gap with its own guesses. The file tells it to mark those as its own; check that it does.</p>
+
+<h2>Check the answer</h2>
+<p>Two quick checks catch most problems:</p>
+<ul>
+<li><b>Every finding cited by id.</b> Follow the id to the page (for example <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">#finding-F1</a>) and compare the wording.</li>
+<li><b>Every number published.</b> This short Python script, using the standard library only, lists any number in an answer that does not appear anywhere in the study's context file:</li>
+</ul>
+<pre><code>import re, sys, urllib.request
+context = urllib.request.urlopen(sys.argv[1]).read().decode("utf-8")
+answer = open(sys.argv[2], encoding="utf-8").read()
+published = set(re.findall(r"\d[\d,]*\.?\d*", context))
+for num in sorted(set(re.findall(r"\d[\d,]*\.?\d*", answer))):
+    if num.rstrip(".") not in published:
+        print("not in the study's file:", num.rstrip("."))</code></pre>
+<p>Save an answer as <code>answer.txt</code> and run <code>python3 check.py https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ai-context.md answer.txt</code>. Given this example answer:</p>
+<pre><code>In 2025, 3.9% of small simple outputs were round in dollars against 2.0% at 10,000 sats (F1). Roughly 4.5% of all outputs were dollar-round.</code></pre>
+<p>it prints <code>not in the study's file: 4.5</code>. The first sentence is the study's; the second is not.</p>
+<p>This is a deliberately crude check. It catches some numbers that do not appear in the study file, but it cannot verify that a number is attached to the correct finding, population, period or measure. It may also flag legitimate numbers written in a different format. Treat it as a warning system, not a verification tool. Always check the finding itself.</p>
+
+<h2>Across all our studies</h2>
+<p>For questions that span several studies, <a href="/llms-full.txt">llms-full.txt</a> lists every published finding with its evidence label, status, limitations and our measure definitions in one plain-text file, and each study's <code>/data/&lt;study&gt;/facts.json</code> holds the same in a structured form for software. Both work the same way as the context file: attach or link them, and ask the assistant to stay within them. These files provide a starting point for questions across studies; for a detailed question about a particular result, use that study's own context file and published page.</p>
+
+<h2>What this note does not cover</h2>
+<p>An assistant's answer is the assistant's, not ours: we have not reviewed it, and the study page is always the authority. If an assistant attributes something to us that the study does not say, the study is right. If you think the study itself is wrong, <a href="/challenge/">challenge it</a>.</p>
