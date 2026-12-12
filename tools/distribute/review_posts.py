@@ -127,12 +127,13 @@ MULTI = ('This request holds several posts that draw on the same published sourc
          '"findings": [...], "could_not_verify": [...]}, ...]}, one entry per post, each with the fields the brief asks for.')
 
 
-def write(p, out, brief_sha, source_sent, cost, shared):
+def write(p, out, brief_sha, source_sent, cost, shared, usage=None):
     findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
                  'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
                 for i, f in enumerate(out.get('findings') or [], 1)]
     rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR_MODEL[0], 'date': dt.date.today().isoformat(),
            'brief_sha256': brief_sha, 'source_sent': source_sent, 'reviewed_with': shared, 'cost_usd': round(cost, 4),
+           'usage': usage or {},   # raw usage of the shared call, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
     json.dump(rec, open(os.path.join(p.dir, 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     md = [f'# Outside review of {p.id}', '', f'Outside AI review against the published source and the ten editorial rules; '
@@ -195,6 +196,7 @@ def main(argv):
             msg = res['choices'][0]['message']['content']
             u = res.get('usage', {})
             cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
+            print(f'Review call for {len(batch)} post(s): about ${cost:.3f} billed; usage {json.dumps(u, sort_keys=True)}')   # read by the monthly API cost check
             try:
                 out = json.loads(msg)
                 per = {str(x.get('post')): x for x in out.get('posts') or [] if isinstance(x, dict)}
@@ -211,7 +213,7 @@ def main(argv):
                 if p.id not in per:
                     print(f'No review returned for {p.id}; the next run reviews it again.')
                     continue
-                write(p, per[p.id], brief_sha, bool(src), cost / len(batch), len(batch))
+                write(p, per[p.id], brief_sha, bool(src), cost / len(batch), len(batch), u)
     if len(work) > a.max:
         print(f'{len(work) - a.max} more waiting for the next run.')
     return 0
