@@ -91,7 +91,8 @@ def catalogue(root, site, reg, notes):
     items = [study_record(root, site, reg, s) for s in _published(reg)]
     items += [{'@type': 'TechArticle', '@id': b + m['path'] + '#article', 'url': b + m['path'], 'name': m['title'],
                'genre': 'Methods note', 'description': m['description'], 'datePublished': m['date'],
-               'dateModified': m.get('updated') or m['date'], 'note': 'A methodological explanation, not an empirical finding.'}
+               'dateModified': m.get('updated') or m['date'], 'note': ('A guide to reusing our research, not an empirical finding.' if m.get('series') == 'use'
+                        else 'A methodological explanation, not an empirical finding.')}
               for m in notes]
     return {'@context': 'https://schema.org', '@type': 'DataCatalog', '@id': b + '/research/catalogue.json',
             'name': f'{site["name"]}: research catalogue', 'description': site['tagline'] + '. Every published study, research '
