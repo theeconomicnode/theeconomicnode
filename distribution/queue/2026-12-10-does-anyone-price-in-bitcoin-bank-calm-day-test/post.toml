@@ -1,0 +1,34 @@
+# From the content bank distribution/bank/does-anyone-price-in-bitcoin.toml (unexpected, optional, reserve). PLAYBOOK.md section 7d.
+id = "2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test"
+kind = "study"
+scheduled = 2026-12-20T14:50:00Z
+platforms = ["bluesky", "nostr", "x"]
+source = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"
+
+[labels]
+format = "single"
+hook = "question"
+angle = "surprise"
+slot = "update"
+visual = "none"
+link_position = "last"
+
+[[claims]]
+claim = """Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check was written down before the data were opened"""
+support = """Page, counterargument: 'repeat the comparison on calm days ... We wrote this check down and timestamped it before opening the data.'"""
+
+[[claims]]
+claim = """In 2025 the dollar share was 5.5% on the calmest days and 1.2% on the most volatile; the crossover year doesn't move"""
+support = """Page: 'the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days ... in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile.'"""
+
+[[parts]]
+text = """Could price swings hide dollar-round amounts? A daily closing price misses some on volatile days. So we repeated the comparison on calm days, a check written down before we opened the data. The crossover year didn't move.
+
+https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+
+[[variants.x.parts]]
+text = """Could price swings hide dollar-round amounts?
+
+A daily closing price misses some on volatile days. So we reran it on calm days, a check written down in advance.
+
+In 2025 the dollar share was 5.5% on the calmest days and 1.2% on the most volatile. The crossover year didn't move."""
