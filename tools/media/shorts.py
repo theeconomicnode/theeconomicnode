@@ -13,7 +13,7 @@ The two angles (founder decision, December 10, 2026):
 Every spoken and written line is a published sentence: a study.json field that the page mirrors (question,
 short_answer, finding_type, limitations), or, for a study that sets "shorts" in study.json, sentences that appear word for
 word in the published page (narration.py's extract). Nothing is summarised or reworded, so a Short can't claim more than
-the study. The voice is the podcast's (Kokoro, tools/media/tts.py): AI-generated, disclosed on screen for the whole Short,
+the study. The voice is the podcast's (Phonon, tools/media/tts.py): AI-generated, disclosed on screen for the whole Short,
 in the spoken closing line, in the description, and to YouTube (containsSyntheticMedia).
 
 Optional study.json override, to pick the published sentences that carry a finding or a surprise best:
