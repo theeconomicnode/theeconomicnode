@@ -319,6 +319,11 @@ class WhatItAdds(unittest.TestCase):
         import release_check as rc
         pg = '<main><p>A first side-by-side count.</p><details class="layer" id="evidence"><section><h3>Definitions</h3></section></details></main>'
         self.assertTrue(rc.adds_errors(self.M, pg))
+    def test_older_study_in_layer1_warns(self):
+        import release_check as rc
+        pg = '<main><p>A first side-by-side count.</p><details class="layer" id="evidence"><section><h3>Definitions</h3></section></details></main>'
+        r = rc.adds_errors(dict(self.M, date='2026-12-10'), pg)
+        self.assertTrue(r and all(x.startswith('WARN ') for x in r))
     def test_no_link_fails(self):
         import release_check as rc
         self.assertTrue(rc.adds_errors(self.M, self.page('<h3>What this adds to earlier work</h3><p>A first side-by-side count.</p>')))

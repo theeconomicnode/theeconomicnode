@@ -172,12 +172,17 @@ def layer1_errors(page):
     return []
 
 ADDS_H3 = 'What this adds to earlier work'
+ADDS_SINCE = '2026-12-12'
 
 def adds_errors(meta, page):
     """Check 18 (originality standard, founder Dec 12, 2026): what_it_adds sits word for word in the methods layer
     (layer 2) under <h3>What this adds to earlier work</h3>, and that section links the closest earlier work."""
     wa = ' '.join((meta.get('what_it_adds') or '').split())
     if not wa: return []
+    if str(meta.get('date') or '') < ADDS_SINCE and wa in ' '.join(layer1_text(page).split()):
+        # published before the standard: the line moves with the page's next English edit, so its translations are
+        # re-reviewed once (translations/README.md, "Finish the English before translating")
+        return ['WARN published before Dec 12, 2026 with the line in layer 1: move it to layer 2 at the next English edit']
     m = re.search(r'(?s)<details class="layer"[^>]*\bid="evidence"[^>]*>(.*?)</details>', page or '')
     if not m: return ['no methods layer (layer 2) to hold it']
     h = re.search(rf'<h3[^>]*>\s*{re.escape(ADDS_H3)}\s*</h3>(.*?)(?=<h3\b|</section>|$)', m.group(1), re.S)
@@ -454,6 +459,8 @@ def main(d):
     ke = link_errors(page)
     out('FAIL' if ke else 'PASS', 'open links' + (': ' + '; '.join(ke) if ke else ': no private-repository or GitHub browse links'))
     ae = adds_errors(meta, page)
+    aw = [x[5:] for x in ae if x.startswith('WARN ')]; ae = [x for x in ae if not x.startswith('WARN ')]
+    if aw: out('WARN', 'what this adds to earlier work: ' + '; '.join(aw))
     if ae: out('FAIL', 'what this adds to earlier work: ' + '; '.join(ae))
     re_ = relation_errors(meta)
     rw = [x[5:] for x in re_ if x.startswith('WARN ')]; re_ = [x for x in re_ if not x.startswith('WARN ')]
