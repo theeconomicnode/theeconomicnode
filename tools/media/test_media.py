@@ -104,5 +104,33 @@ class Feed(unittest.TestCase):
         self.assertEqual(ch.find('itunes:owner/itunes:email', ns).text, build.S['contact_email'])
 
 
+class ZenodoHold(unittest.TestCase):
+    """Zenodo archives every non-draft release while its GitHub switch is On, so media drafts wait until it is Off."""
+    def _publish(self, switch):
+        ep = {'id': 'x', 'release': 'media-x-1', 'assets': {'audio.mp3': {'bytes': 3, 'sha256': 'a'}}}
+        rel = {'id': 7, 'draft': True, 'assets': [{'name': 'audio.mp3', 'size': 3}]}
+        with tempfile.TemporaryDirectory() as d:
+            sw = os.path.join(d, 'zenodo-github.json')
+            if switch: json.dump({'repository_switch': switch}, open(sw, 'w'))
+            with mock.patch.object(M, 'ZENODO_SWITCH', sw), mock.patch.object(M, 'MEDIA', d), \
+                    mock.patch.object(M, 'LIVE', os.path.join(d, 'live.json')), \
+                    mock.patch.object(M, 'episodes', return_value=[ep]), \
+                    mock.patch.object(M, 'find_release', return_value=rel), mock.patch.object(M, 'gh') as gh:
+                M.publish()
+                return gh.call_args_list, json.load(open(os.path.join(d, 'live.json')))
+
+    def test_drafts_wait_while_switch_on_or_unknown(self):
+        for switch in ('on', None):
+            calls, live = self._publish(switch)
+            self.assertEqual(calls, []); self.assertEqual(live, [])
+
+    def test_drafts_publish_once_switch_off(self):
+        calls, live = self._publish('off')
+        self.assertEqual(calls[0].args[0], 'PATCH'); self.assertEqual(live, ['x'])
+
+    def test_committed_switch_is_valid(self):
+        self.assertIn(json.load(open(M.ZENODO_SWITCH))['repository_switch'], ('on', 'off'))
+
+
 if __name__ == '__main__':
     unittest.main()

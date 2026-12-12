@@ -313,11 +313,28 @@ def upload_draft(ep, d):
     print(f'[{ep["id"]}] uploaded to draft release {t}: {r.get("html_url", "")}', file=sys.stderr)
 
 
+ZENODO_SWITCH = os.path.join(ROOT, 'distribution', 'zenodo-github.json')
+
+
+def zenodo_archives_releases():
+    """True while Zenodo's GitHub integration may still be switched On for this repository. Zenodo archives every
+    published (non-draft) release of a repository switched On, pre-releases included (invenio-github receivers.py), so
+    each media release would become a Zenodo record. Until distribution/zenodo-github.json says "off" (set by an agent
+    once the founder confirms the switch is Off in Zenodo), new media releases stay drafts. Study DOIs never use
+    this route: they are deposited through the Zenodo API (tools/distribute/zenodo_deposit.py)."""
+    try:
+        return json.load(open(ZENODO_SWITCH, encoding='utf-8')).get('repository_switch') != 'off'
+    except FileNotFoundError:
+        return True
+
+
 def publish():
     """Run by the site deploy on main. For each merged episode: publish its draft release, check every asset's size
     and sha256 against episode.json, and list the episodes that passed in media/live.json, the only ones the feed
-    and the pages use. An episode that fails is left out with a warning; it never blocks the site."""
+    and the pages use. An episode that fails is left out with a warning; it never blocks the site. While Zenodo may
+    still archive this repository's releases (zenodo_archives_releases), drafts stay drafts and their episodes wait."""
     live = []
+    hold = zenodo_archives_releases()
     for ep in episodes():
         r = find_release(ep['release'])
         if not r:
@@ -327,6 +344,9 @@ def publish():
                or (got[n].get('digest') and got[n]['digest'] != 'sha256:' + m['sha256'])]
         if bad:
             print(f'WARNING {ep["id"]}: release assets {bad} missing or not matching episode.json; left out'); continue
+        if r['draft'] and hold:
+            print(f'WARNING {ep["id"]}: release {ep["release"]} stays a draft until Zenodo\'s GitHub switch is Off '
+                  f'(distribution/zenodo-github.json); left out of the feed'); continue
         if r['draft']:
             gh('PATCH', f'/repos/{repo()}/releases/{r["id"]}', {'draft': False, 'tag_name': ep['release'],
                                                                 'target_commitish': os.environ.get('GITHUB_SHA', 'main'),
