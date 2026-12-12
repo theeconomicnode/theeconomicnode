@@ -104,6 +104,10 @@ class ReuseTests(unittest.TestCase):
             reg = study(root, doi='10.5281/zenodo.9'); e = reg['studies'][0]
             f = reuse.facts(root, SITE, e, {'url': 'https://theeconomicnode.com/research/s/', 'citation': 'cite me', 'version': '1.0'})
             self.assertEqual(f['doesNotShow'], 'Not y.'); self.assertEqual(f['version'], '1.0')
+            txt = reuse.llms_full(SITE, [dict(f, source='https://theeconomicnode.com/research/s/', findings=[
+                {'id': 'F1', 'text': 'Half.', 'kind': 'observation', 'evidence': 'confirmatory', 'test': 'T2', 'status': 'supported', 'url': 'u'}])], [])
+            self.assertIn('F1 (observation; confirmatory, test T2; supported): Half.', txt); self.assertIn('What it does not show: Not y.', txt)
+            self.assertIn('No study is published yet.', reuse.llms_full(SITE, [], []))
             self.assertIn('data: The Economic Node', reuse.badge_svg())
             self.assertIn('v1.0', reuse.version_badge_svg('1.0'))
             md = ' '.join(reuse.badge_markdown(SITE, e, '1.0'))
