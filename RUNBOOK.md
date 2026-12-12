@@ -13,7 +13,7 @@ How to run, publish, correct and hand over the site and its research. Written so
 | Full node and scans | Founder's PC; scans run in the non-admin `research` account with a read-only RPC login | Founder |
 | Review API key | Founder's PC only, `~/.config/openai/key` | Founder |
 | Translation review key | GitHub secret `OPENAI_TRANSLATION_KEY`: a separate OpenAI project key with a hard monthly budget, used only by `.github/workflows/translation-review.yml` | Founder |
-| DOIs | Zenodo, linked to the GitHub repository (pending) | Founder |
+| DOIs | Zenodo, deposited through its API with a token (SETUP.md section 17). Zenodo's GitHub integration stays switched Off for this repository: it would archive every release, podcast audio included (December 12, 2026; `distribution/zenodo-github.json`) | Founder |
 
 Institutional assets (brand, domain, code, methods, archive) belong to The Economic Node, not to any personal wallet, node or account. The node's location and machine details are never published.
 
@@ -55,7 +55,7 @@ Never edit a published finding in place. Publish a new version with a dated note
 2. GitHub Pages: deploy from the `dist/` output (a GitHub Action builds it on each merge).
 3. Namecheap DNS for theeconomicnode.com: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; CNAME `www` → `<github-username>.github.io`. Then tick "Enforce HTTPS" in the repository's Pages settings.
 4. ~~Email forwarding on the domain → set `contact_email` in `site.json`.~~ Done Dec 9, 2026: research@theeconomicnode.com, shown on /contact/ and the challenge page.
-5. Zenodo linked to the repository.
+5. ~~Zenodo linked to the repository.~~ Replaced December 12, 2026: DOIs come from the Zenodo API (SETUP.md section 17); the GitHub integration is switched Off (SETUP.md section 9).
 6. ~~Founder confirms the licence and the AI-assistance statement on About.~~ Done Dec 9, 2026: CC BY 4.0 text and charts, MIT code, CC0 datasets (`LICENSING.md`).
 7. Search Console and Bing Webmaster: verify the domain and submit `sitemap.xml` once (steps below).
 
