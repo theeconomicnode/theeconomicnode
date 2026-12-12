@@ -3,8 +3,8 @@ name: Translation review
 # - On a pull request that changes translations: mechanical check, then submit one batch of the translations that have
 #   no review of their exact current text (at most 3 rounds each), counting only the translations the pull request
 #   itself changes, so parallel translation pull requests never send the same text twice. The batch id is committed as translations/_batch.json.
-# - Hourly: for every open pull request from a claude/translations-* branch with a pending batch, collect the results,
-#   commit review-<lang>.json/.md to the branch, and submit the next round if needed.
+# - Hourly: for every open pull request with a pending batch (any branch), collect the results and commit
+#   review-<lang>.json/.md to the branch; on claude/translations-* branches also submit the next round if needed.
 # Commits made here with GITHUB_TOKEN do not start new runs, so it cannot loop. The key is a separate OpenAI project
 # key with a hard monthly budget (secret OPENAI_TRANSLATION_KEY).
 on:
@@ -69,13 +69,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Every open pull request from this repository is checked for a pending batch: a batch submitted from any
+          # branch (not only claude/translations-*) is already paid for, so its results must be collected, not lost
+          # (Dec 11, 2026: three batches from other branches were paid and never read). New batches are still
+          # submitted here only for claude/translations-* branches.
           for br in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
-                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref | select(startswith("claude/translations-"))'); do
-            echo "::group::$br"
+                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref'); do
             git fetch -q origin "$br" && git checkout -q -B "$br" FETCH_HEAD
+            case "$br" in claude/translations-*) tr=1 ;; *) tr=0 ;; esac
+            if [ ! -f translations/_batch.json ] && [ "$tr" = 0 ]; then continue; fi
+            echo "::group::$br"
             if [ -f translations/_batch.json ]; then
               python3 tools/translate/review.py collect
-              [ -f translations/_batch.json ] || python3 tools/translate/review.py submit --changed-since origin/main
+              [ -f translations/_batch.json ] || [ "$tr" = 0 ] || python3 tools/translate/review.py submit --changed-since origin/main
             else
               python3 tools/translate/review.py submit --changed-since origin/main
             fi
