@@ -447,8 +447,8 @@ NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>
 
 def note_type(meta):
     """The one-line type statement for a methods note, by series."""
-    return ('A guide to reusing our research, not an empirical finding' if meta.get('series') == 'use'
-            else 'A methodological explanation, not an empirical finding')
+    return ('Guide to reusing our research, not an empirical finding' if meta.get('series') == 'use'
+            else 'Methodological explanation, not an empirical finding')
 
 def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
