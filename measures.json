@@ -260,6 +260,54 @@
    "alternatives": [
     "Median age at spending (needs a per-output scan, not computed)."
    ]
+  },
+  {
+   "id": "power-law-residual",
+   "name": "Price relative to the 2019 power-law line",
+   "unit": "log10 (multiple = 10^value)",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-15",
+     "definition": "log10 of the daily USD close minus (-17.01593313 + 5.84509376 * log10(days since 2009-01-03)), the line published by Burger (2019), parameters never refitted.",
+     "sha256": "6b9f1953ecebfbaa2e0113c41a295d97f4a8da2e7ea40cf37487a240d5febb40",
+     "formula": "log10(close_usd) − (−17.01593313 + 5.84509376 × log10(days since 2009-01-03))",
+     "spec_sha256": "d8969cc34c2450925528c482af5eb87c76ef0a8a6c6469a32168fdb3c2907e3d"
+    }
+   ],
+   "introduced_by": "has-this-bear-market-broken-bitcoins-power-law",
+   "coverage": "Daily USD closes from 2010-08-16; scored from 2020-01-01.",
+   "limitations": "Tied to one published line (Burger, 2019) never refitted; a residual says where the price sits, not why.",
+   "sensitivities": [
+    "Results depend on the unit (days since genesis, log10 scale); a refitted line gives other residuals."
+   ],
+   "alternatives": [
+    "Refitted walk-forward power law (Baquero and Menezes, arXiv 2605.21316)."
+   ]
+  },
+  {
+   "id": "forecast-error-log10",
+   "name": "Absolute log10 forecast error",
+   "unit": "log10",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-15",
+     "definition": "For a forecast made at a month-end origin for a target date h months later, the absolute difference between the log10 forecast and the log10 USD close on the target date (or the last earlier day with a close).",
+     "sha256": "bc38a2762afba945eba66c761d6f14b5b5a48dd9c66db99ab65f24066b417dfd",
+     "formula": "|log10 forecast − log10 close on target date|",
+     "spec_sha256": "bf068bae7798307d674f41501d4cdcc9b9ea87eb82d14785e37debad41805fbf"
+    }
+   ],
+   "introduced_by": "has-this-bear-market-broken-bitcoins-power-law",
+   "coverage": "Month-end origins from 2020-01 to 2026-12; 12- and 24-month horizons.",
+   "limitations": "Overlapping horizons share data, so errors are not independent.",
+   "sensitivities": [
+    "Through end-2025 the 12-month edge over a naive forecast was significant; through 2026-12-08 it is not."
+   ],
+   "alternatives": [
+    "Squared log error (not used)."
+   ]
   }
  ]
 }

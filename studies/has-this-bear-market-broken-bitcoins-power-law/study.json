@@ -1,0 +1,472 @@
+{
+ "id": "160",
+ "slug": "has-this-bear-market-broken-bitcoins-power-law",
+ "kind": "study",
+ "series": "Claim check",
+ "title": "Has this bear market broken Bitcoin's power law?",
+ "version": "1",
+ "date": "2026-12-15",
+ "reader_question": "With bitcoin's price far below the \"power law\" line, has this bear market broken it?",
+ "question": "Scored as published in 2019 and only on 2020-01-01 to 2026-12-08, does the bitcoin power-law model forecast better than simple benchmarks fixed at end-2019, and does the price stay inside its pre-2020 band?",
+ "short_answer": "Unresolved. The 2019 formula's 2020–26 record is classed \"consistent\" (lowest 12- and 24-month errors, 92.3% of days in its band), but its edge over \"no change\" is not statistically clear, \"no change\" did better six months ahead, and a break cannot be decided.",
+ "finding_sentence": "Scored on prices from 2020 to December 8, 2026, the 2019 power-law formula forecast better on average than simple rules from a year ahead, though not by a margin we can tell from luck against \"the price stays where it is\", while six months ahead that simple rule did better; whether the relationship itself has changed is unresolved.",
+ "does_not_show": "None of this says where the price goes next.",
+ "why_it_matters": "The economic question is whether Bitcoin's value has kept growing at the steady pace this growth law assumes.",
+ "for_you": "If you see the power law quoted as a forecast or its line as a floor, the record since 2019 is a better rough guide than \"no change\" on average, with wide misses, and \"law\" names a type of formula, not a guarantee.",
+ "discovery": {
+  "number": "78%",
+  "sentence": "The price spent 92% of days from 2020 to December 8, 2026 inside the band, close to the 90% before, but every day outside it was below and 78% of days were under the line, so it did not sit around the line as before."
+ },
+ "surprise": {
+  "text": "The formula's best stretch and its worst came back to back. One-year forecasts made during 2023 and 2024 missed by a factor of only 1.27 and 1.22, against 2.25 and 1.53 for \"no change\". The 11 scorable forecasts made during 2025 missed by 2.38, against 1.42 for \"no change\".",
+  "chart": "errors.svg"
+ },
+ "counterargument": "a rising line can beat \"no change\" in a mostly rising market, and 2020 to 2024 had two large rallies, a possible explanation we did not test.",
+ "finding_type": "consistent (qualified)",
+ "outcome": "Consistent with the published model (frozen rule); edge over naive not statistically clear; below band at window end; separate structural-stability test: could not tell (insufficient power)",
+ "unit": "daily USD close relative to the 2019 power-law line (log10 residual); absolute log10 forecast error at 12 and 24 months",
+ "population": "bitcoin daily closing prices, 2010-08-16 to 2026-12-08 (benchmarks and band from data before 2020)",
+ "period": "scored 2020-01-01 to 2026-12-08",
+ "claim_type": "descriptive",
+ "territory": "Monetary structure",
+ "provenance": {
+  "price_file": "Bitview daily USD close",
+  "price_file_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "test_code_sha256": "3685e9584d47eba7549f7b2c0088d6f00987981873852f57e52aa65b10a6fd31",
+  "extraction_date": "2026-12-10"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "cc91e726819c171d96c2f6bc0ab882067f9772b4cabed55c87c8ca696c757edf",
+  "timestamped_utc": "2026-12-09T21:51Z",
+  "manifest": "protocol/MANIFEST-2026-12-10.txt",
+  "manifest_sha256": "a90ebe23588b4402bed483c3d5d45021542bf45edcbb18586ea1b7e3c7483d74",
+  "manifest_files": {
+   "protocols/scan2/COMMON.md": "9442044491475488cf73c921b1a9204f7bc1be65f08ae0c2accd73bad8541eda",
+   "protocols/scan2/P03-payday.md": "28dc27c37300aeab9e59a82ba6329e32c2cb0c93408d609b531aafe37cc2fc72",
+   "protocols/scan2/P05-clock.md": "9835a37861c3293638c0b6be33c08486e4af514795a269723110460441e036f5",
+   "protocols/scan2/P08-fees.md": "04c12a2a33a5a864c80e8b508fcb1e609b394a98dd8545d8334afb8f29397499",
+   "protocols/scan2/P09-coins.md": "fd9a09a748b817dff0f3cccc836391f902652bfe27c36b33501357c64edacb0d",
+   "protocols/scan2/scan2_studies.py": "d1fc3790dc84d891ac0b489279f8e06d1aabfeee1e27c96c798c72f684e920de",
+   "protocols/scan2/synthetic_test_data.py": "6e77abfd3afdc62c21ec4c8cc00092e9860621d38309d793b5edee621185f93b",
+   "protocols/p160/P160-power-law.md": "cc91e726819c171d96c2f6bc0ab882067f9772b4cabed55c87c8ca696c757edf",
+   "protocols/p160/study160.py": "3685e9584d47eba7549f7b2c0088d6f00987981873852f57e52aa65b10a6fd31"
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "technical-artefact review (Claude, research lead)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-11",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/artefact-review-2026-12-11.md"
+  },
+  {
+   "reviewer": "AI red team (Claude, adversarial pass)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-11",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/red-team-2026-12-11.md"
+  },
+  {
+   "reviewer": "outside AI review, methods, round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-11",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.09,
+   "file": "reviews/openai-methods-round1-2026-12-11.md"
+  },
+  {
+   "reviewer": "outside AI review, editorial (three readers), round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-11",
+   "brief_sha256": "03ddb479da9716ed276ac23f047bcdb0271b0948309d818cbaacf9640ce368a7",
+   "cost_usd": 0.06,
+   "file": "reviews/openai-editorial-round1-2026-12-11.md"
+  }
+ ],
+ "limitations": [
+  "Retrospective out-of-sample evaluation: the formula's numbers were fixed in 2019, but our protocol was frozen in December 2026, after the scored years had happened and their prices were public, before the scoring was run.",
+  "Seven years of overlapping month-end forecasts hold far less independent evidence than the 71 and 59 origins suggest (about six and two and a half non-overlapping windows); intervals are wide and are for each comparison separately; the one two-year edge whose interval excludes zero (over the four-year growth rule) rests on about two and a half independent periods.",
+  "In exploratory window checks, scored to the end of 2025 the one-year edge over \"no change\" was larger than chance would plausibly produce; scored to the end of 2024, or to December 2026, it was not.",
+  "The band reaches further above the line (5×) than below it (0.42×), so moves out of the band need less distance downward.",
+  "The test does not look for a structural break or judge the latest stretch on its own.",
+  "Only the 2019 parameters are tested, not later versions of the model.",
+  "Prices are daily USD closes from exchanges; early prices come from thin markets and the record starts on 2010-08-16. Another price source could move the band, scores and record low a little.",
+  "Nothing here says where the price goes next, and none of it is investment advice.",
+  "Five further checks (distance from the line, slope and record low, stationarity tests with simulated critical values, earlier discounts, volatility) were added after the main run and are exploratory; code and tables in exploratory/."
+ ],
+ "related": [],
+ "references": [
+  {
+   "citation": "Burger, H. C. (2019). Bitcoin's natural long-term power-law corridor of growth. Coinmonks / Medium.",
+   "url": "https://medium.com/coinmonks/bitcoins-natural-long-term-power-law-corridor-of-growth-649d0e9b3c94"
+  },
+  {
+   "citation": "Stolte, M. (2022). Bitcoin's power-law corridor debunked. Amdax / Medium.",
+   "url": "https://medium.com/amdax-asset-management/bitcoins-power-law-corridor-debunked-1b40783657bf"
+  },
+  {
+   "citation": "Burger, H. C. and Santostasi, G. (2024). Bitcoin's power law, really debunked? Quantodian / Medium.",
+   "url": "https://medium.com/quantodian-publications/bitcoins-power-law-really-debunked-2e5add103ba9"
+  },
+  {
+   "citation": "Baquero, M. and Menezes, R. (2026). Bitcoin power law: refit and walk-forward forecasts (arXiv 2605.21316).",
+   "arxiv": "2605.21316"
+  },
+  {
+   "citation": "Baquero, M. and Menezes, R. (2026). A pre-registered test of the bitcoin power law (arXiv 2611.13962).",
+   "arxiv": "2611.13962"
+  },
+  {
+   "citation": "Bitcoin Observatory (2026). Formal verification of the bitcoin power law (updated December 1, 2026).",
+   "url": "https://btcpowerlaw.nl/research/formal-verification/"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Kraken XBT/USD daily high and low (one-day cross-check)",
+   "url": "https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-"
+  }
+ ],
+ "keywords": [
+  "power law",
+  "bitcoin price model",
+  "forecast evaluation",
+  "claim check",
+  "log-log regression",
+  "support line"
+ ],
+ "prior_work": [
+  {
+   "citation": "Burger (2019), Bitcoin's natural long-term power-law corridor of growth",
+   "status": "read",
+   "how": "full text",
+   "note": "Source of the parameters scored here; support line has the same slope, shifted down by an unpublished amount."
+  },
+  {
+   "citation": "Stolte (2022), Bitcoin's power-law corridor debunked",
+   "status": "read",
+   "how": "full text",
+   "note": "Spurious-regression critique (ADF, Engle-Granger)."
+  },
+  {
+   "citation": "Burger and Santostasi (2024), reply",
+   "status": "read",
+   "how": "full text",
+   "note": "Argues residuals are stationary."
+  },
+  {
+   "citation": "Baquero and Menezes (2026), arXiv 2605.21316",
+   "status": "read",
+   "how": "full text",
+   "note": "Refit and walk-forward from 11 cutoffs; power law beats random walk at 12-24 months. We reproduce their slope (5.664 vs 5.644)."
+  },
+  {
+   "citation": "Baquero and Menezes (2026), arXiv 2611.13962",
+   "status": "read",
+   "how": "full text",
+   "note": "Pre-registered; Gompertz fits about as well; mean reversion undecidable."
+  },
+  {
+   "citation": "Perrenod (2024), When HyperBitcoin? 2051",
+   "status": "read",
+   "how": "full public post",
+   "note": "Power-law fit projects bitcoin's market cap matching global M2 (about $100 trillion, five largest currencies) in 2051; no saturation modelled."
+  },
+  {
+   "citation": "Perrenod (2026), Bitcoin's Not-so-Hidden Structure",
+   "status": "read",
+   "how": "full public post",
+   "note": "Power law plus log-periodic cycles, found in bitcoin priced in dollars and in gold; rejects saturating logistic models; cycles are an add-on to the two-parameter line, not a bend."
+  },
+  {
+   "citation": "Bitcoin Observatory (2026, updated December 1, 2026), formal verification of the power law",
+   "status": "read",
+   "how": "full public page",
+   "note": "Refits the line on 2010-2020 and evaluates it out of sample through 2026 (R2 0.546). Close overlap; we differ by scoring the published 2019 parameters without refitting against point-in-time benchmarks."
+  }
+ ],
+ "mentions": [
+  {
+   "name": "Burger and Santostasi (2024), on the origin of the power law",
+   "text": [
+    "Giovanni Santostasi"
+   ],
+   "url": "https://medium.com/quantodian-publications/bitcoins-power-law-really-debunked-2e5add103ba9"
+  },
+  {
+   "name": "Santostasi (2018), Reddit post on Bitcoin's power law",
+   "text": [
+    "Reddit post"
+   ],
+   "url": "https://www.reddit.com/r/Bitcoin/comments/9cqi0k/bitcoin_power_law_over_10_year_period_all_the_way/"
+  },
+  {
+   "name": "Burger (2019)",
+   "text": [
+    "Harold Christopher Burger",
+    "Burger (2019)",
+    "Burger"
+   ],
+   "url": "https://medium.com/coinmonks/bitcoins-natural-long-term-power-law-corridor-of-growth-649d0e9b3c94"
+  },
+  {
+   "name": "Stolte (2022)",
+   "text": [
+    "Stolte"
+   ],
+   "url": "https://medium.com/amdax-asset-management/bitcoins-power-law-corridor-debunked-1b40783657bf"
+  },
+  {
+   "name": "Burger and Santostasi (2024)",
+   "text": [
+    "Burger and Santostasi"
+   ],
+   "url": "https://medium.com/quantodian-publications/bitcoins-power-law-really-debunked-2e5add103ba9"
+  },
+  {
+   "name": "Baquero and Menezes (2026)",
+   "text": [
+    "as Baquero and Menezes did",
+    "the window of Baquero and Menezes",
+    "Baquero and Menezes (2026) refitted"
+   ],
+   "url": "https://arxiv.org/abs/2605.21316"
+  },
+  {
+   "name": "Perrenod (2024)",
+   "text": [
+    "Perrenod's count"
+   ],
+   "url": "https://stephenperrenod.substack.com/p/when-hyperbitcoin-2051"
+  },
+  {
+   "name": "Perrenod (2026)",
+   "text": [
+    "Perrenod reports",
+    "Perrenod, who builds"
+   ],
+   "url": "https://stephenperrenod.substack.com/p/bitcoins-not-so-hidden-structure"
+  },
+  {
+   "name": "Baquero and Menezes (2026b)",
+   "text": [
+    "Baquero and Menezes found"
+   ],
+   "url": "https://arxiv.org/abs/2611.13962"
+  },
+  {
+   "name": "Bitview",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  },
+  {
+   "name": "Kraken historical market data",
+   "text": [
+    "Kraken"
+   ],
+   "url": "https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-"
+  },
+  {
+   "name": "Bitcoin Observatory (2026)",
+   "text": [
+    "Bitcoin Observatory"
+   ],
+   "url": "https://btcpowerlaw.nl/research/formal-verification/"
+  }
+ ],
+ "charts": [
+  {
+   "file": "multiple.svg",
+   "figure": "chart-multiple",
+   "caption": "The price spent 92% of days from 2020 to December 8, 2026 inside the band, close to the 90% before, but every day outside it was below and 78% of days were under the line, so it did not sit around the line as before.",
+   "alt": "Line chart of bitcoin's month-end price divided by the 2019 power-law line, log scale, 2010 to December 2026, with the pre-2020 band from 0.42 to 5 times the line; the last point is 0.24 times the line on December 9, 2026, below the band."
+  },
+  {
+   "file": "errors.svg",
+   "figure": "chart-errors",
+   "caption": "Better forecasts on average, but not clearly: a year or two ahead, the formula typically missed by a factor of about 1.6 to 1.7, against 2.0 to 2.1 for \"no change\" and 1.8 to 2.5 for a four-year growth rule.",
+   "alt": "Horizontal bar chart of typical forecast miss 2020–2026: 12 months ahead, power law 1.7×, no change 2.0×, four-year growth 1.8×; 24 months ahead, 1.6×, 2.1×, 2.5×."
+  },
+  {
+   "file": "horizons.svg",
+   "figure": "chart-horizons",
+   "caption": "Six months ahead, the 2019 line did worse than \"the price stays where it is\": it typically missed by a factor of 1.7, against 1.5, and beat it from only 40% of forecast dates.",
+   "alt": "Line chart of typical forecast miss by horizon for forecasts made 2020 to 2026. The 2019 power law misses by 1.7, 1.7, 1.6, 1.6 and 1.5 at 6, 12, 24, 36 and 48 months; no change by 1.5, 2.0, 2.1, 2.4 and 3.2; a four-year growth rule by 1.4, 1.8, 2.5, 2.7 and 3.5."
+  },
+  {
+   "file": "before_after.svg",
+   "figure": "chart-before-after",
+   "caption": "The 2019 line did not become substantially less accurate after publication. The simpler no-change benchmark became more accurate.",
+   "alt": "Dumbbell chart of typical forecast miss for forecasts made 2014 to 2019 and 2020 to 2026, by horizon. The power law stays between 1.5 and 1.7 at every horizon; no change falls from 1.8 to 1.5 at 6 months, 2.6 to 2.0 at 12, 4.8 to 2.1 at 24, 12.3 to 2.4 at 36 and 18.9 to 3.2 at 48."
+  }
+ ],
+ "themes": {
+  "question": "How Bitcoin functions as money",
+  "mechanism": [
+   "long-run price trend",
+   "model claims and their testing"
+  ],
+  "measurement": [
+   "out-of-sample forecast error",
+   "price relative to a fitted line"
+  ]
+ },
+ "measures": [
+  "power-law-residual",
+  "forecast-error-log10"
+ ],
+ "open_questions": [
+  {
+   "id": "power-law-band-return",
+   "text": "Does the price return inside the band within a year?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "Price ended below the band, its deepest below the line since the record starts."
+   }
+  },
+  {
+   "id": "on-chain-power-law",
+   "text": "Do on-chain measures of use track the same power-law curve as price?",
+   "origin": {
+    "type": "literature",
+    "note": "Power-law claims are made about price; the model's proponents tie it to adoption."
+   }
+  },
+  {
+   "id": "slope-users-off-chain",
+   "text": "Did part of the slope's user base move off-chain? On-chain holders explain the price slope until 2017 but only about half of it since; the gap jumped when US spot ETFs launched in 2024.",
+   "origin": {
+    "type": "literature",
+    "note": "Exploratory section G after Santostasi's checks: what is the slope made of?"
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Scored 2020-01-01 to 2026-12-08, the 2019 power law had the lowest mean absolute log10 forecast error at 12 months (0.226; naive 0.296, drift 0.264) and 24 months (0.214; 0.331, 0.389).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P160 (frozen Dec 9, 2026)"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "92.3% of scored days were inside the pre-2020 5th–95th percentile band; all out-of-band days were below it.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P160 (frozen Dec 9, 2026)"
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "classification",
+   "status": "qualified",
+   "text": "Class \"consistent with the published model\" by the frozen rule; the edge over the naive forecast is not statistically clear at either horizon (95% intervals include zero).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P160 (frozen Dec 9, 2026)"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "On 2026-12-05 the price was 0.22 times the line (log10 residual −0.657), the lowest in the record from 2010-08-16; below the band on 40 of the 41 days from 2026-10-29 to 2026-12-08 (exploratory).",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "checks added after the main run"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "Whether late 2026 is a temporary dip or a lasting break from the line cannot be decided with this record.",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "none"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "classification",
+   "status": "unresolved",
+   "text": "Separate structural-stability test (weekly residuals vs three pre-2020 null models, data to 2026-12-06): could not tell. Observed departure p 0.67-0.76 under pre-2020 nulls, 0.11-0.31 under 2020-26 volatility; power 4.5% for a -0.30 log10 level shift; about 3 effective independent observations since 2020.",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "structural-stability test (run once Dec 6 data)"
+   }
+  },
+  {
+   "id": "F5",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Over forecasts made 2020 to 2026, the 2019 line's advantage over the no-change forecast rose with horizon: it was behind at 6 months (typical miss 1.7 vs 1.5) and ahead at 12, 24, 36 and 48 months (1.7, 1.6, 1.6, 1.5 vs 2.0, 2.1, 2.4, 3.2); the long horizons rest on one or two independent periods.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "P160h horizon follow-up (fixed after an exploration session on the same prices, run once Dec 12, 2026): a post-exploration follow-up, not independent confirmation"
+   }
+  },
+  {
+   "id": "F6",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The 2019 line's typical miss was about the same for forecasts made 2014 to 2019 and 2020 to 2026, while the no-change forecast's miss fell (two years ahead from 4.8 to 2.1, four years ahead from 18.9 to 3.2).",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "P160h descriptive comparison (2014-19 is in sample for the 2019 line)"
+   }
+  },
+  {
+   "id": "I2",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "Why the no-change forecast became more accurate after 2019 is not tested.",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "none"
+   }
+  }
+ ],
+ "what_it_adds": "This study evaluates the Bitcoin power-law price line using its published 2019 parameters, comparing its subsequent forecasts against simple benchmarks fixed at each forecast date. This differs from the Bitcoin Observatory's out-of-sample evaluation, which refits the line on historical data before testing it on later prices.",
+ "changelog": [
+  {
+   "date": "2026-12-17",
+   "version": "1",
+   "type": "revision",
+   "text": "First published.",
+   "why": "Release after the frozen test, artefact review, red team and outside AI reviews, approved by the founder.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "key_chart": {
+  "file": "multiple.svg",
+  "figure": "chart-multiple",
+  "caption": "Scored on prices from 2020 to December 8, 2026, the 2019 power-law formula forecast better on average than simple rules from a year ahead, though not by a margin we can tell from luck against \"the price stays where it is\", while six months ahead that simple rule did better; whether the relationship itself has changed is unresolved.",
+  "alt": "Line chart of bitcoin's month-end price divided by the 2019 power-law line, log scale, 2010 to December 2026, with the pre-2020 band from 0.42 to 5 times the line; the last point is 0.24 times the line on December 9, 2026, below the band."
+ },
+ "connections": [
+  {
+   "id": "coin-turnover-below-line",
+   "study": "9",
+   "question": "Does the movement of large and small coins change when the price sits far below the power-law line?",
+   "origin": {
+    "type": "several_studies"
+   }
+  }
+ ],
+ "depends_on": [],
+ "search_description": "Has Bitcoin's power law broken? Price history can't yet tell: fair forecasts, a fall not unusual for the line, and too little power to detect a break."
+}

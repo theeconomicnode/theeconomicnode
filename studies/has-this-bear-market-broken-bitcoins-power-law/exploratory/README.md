@@ -1,0 +1,9 @@
+# Exploratory checks added after the main run
+
+Five checks reported under "What we checked after the run" in the methods layer: distance from the line and later change, the record low against a refitted line, stationarity tests and their power, earlier deep discounts, and falling volatility. None is part of protocol P160 or the research outcome.
+
+- `additions.py` (MIT): one script for all five. Run: `python3 -I exploratory/additions.py data/price_close.json exploratory/results --end 2026-12-08 --sims 500`. Needs numpy, pandas, scipy, statsmodels and arch (run with numpy 2.5.5, pandas 3.1.2, statsmodels 0.15.0, arch 9.0.0). Bootstrap seed 160, simulation seed 0; library versions can move the last digits of the test p-values.
+- `stationarity_mc.py` and `adf_power_mc.py` (MIT): the residuals come from a fitted line, so `additions.py`'s standard-table p-values for ADF, Phillips–Perron and KPSS (in `results/3_unit_root_by_start.csv`) are not valid. These two scripts simulate the right reference distributions (same fit, same test, applied to random walks or white noise; seeds 20261211 and 0) and the ADF power with the simulated critical value. The page quotes `results/3b_unit_root_mc_pvalues.csv` and `results/3c_adf_power_mc.json`. Run: `python3 -I exploratory/stationarity_mc.py data/price_close.json exploratory/results/3b_unit_root_mc_pvalues.csv --sims-w 1000 --sims-d 300` and `python3 -I exploratory/adf_power_mc.py data/price_close.json -3.429 --sims 500`. KPSS calibrated on white noise over-rejects for residuals this persistent; it is reported, not interpreted.
+- `results/`: its tables and results.json from the deposited price file (Bitview, SHA-256 95c8d6aa…ca75), through 2026-12-08.
+
+The script reads only the price file. It is not part of the byte-for-byte rebuild of outputs/, which uses the standard library only.
