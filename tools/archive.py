@@ -73,6 +73,12 @@ def main(argv):
             report.append((f'Software Heritage save request ({json.loads(body).get("save_request_status", status)})', repo))
         except Exception as e:
             report.append((f'Software Heritage request failed ({str(e)[:60]})', repo))
+    try:   # is the origin browsable yet (the page's layer 3 links to it)?
+        _, body = get(f'https://archive.softwareheritage.org/api/1/origin/{repo}/visit/latest/', timeout=60)
+        v = json.loads(body)
+        report.append((f'Software Heritage latest visit {v.get("date", "?")[:10]} ({v.get("status", "?")})', repo))
+    except Exception as e:
+        report.append((f'Software Heritage has no visit yet ({str(e)[:60]})', repo))
     lines = [f'- {what}: {u}' for what, u in report]
     print('\n'.join(lines))
     if os.environ.get('GITHUB_STEP_SUMMARY'):

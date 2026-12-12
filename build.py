@@ -1038,8 +1038,9 @@ def archive_links(entry):
     b = S['base_url']; url = f'{b}/research/{entry["slug"]}/'
     zip_url = REUSE.download_url(S, entry, study_json(entry['slug']))
     repo = 'https://github.com/' + S.get('repo', 'theeconomicnode/theeconomicnode')
-    return [('This page, on the Internet Archive', f'https://web.archive.org/web/*/{url}'),
-            ('The data download, on the Internet Archive', f'https://web.archive.org/web/*/{zip_url}'),
+    # /web/<url> opens the newest capture directly (the /web/*/ form is a capture calendar, which reads like a search page)
+    return [('This page, on the Internet Archive', f'https://web.archive.org/web/{url}'),
+            ('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}'),
             ('The code and data repository, on Software Heritage', f'https://archive.softwareheritage.org/browse/origin/?origin_url={repo}')]
 
 def layer3_extra(entry):

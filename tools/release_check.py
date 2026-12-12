@@ -116,6 +116,8 @@ def structure_errors(page_text):
             errs.append(f'{name} is not a <details class="layer" id="{lid}"> disclosure')
         elif re.search(r'\bopen\b', m.group(0)):
             errs.append(f'{name} must be closed by default')
+    if re.search(r'<span class="label">[^<]*\boptional\b', t, re.I):
+        errs.append('layer labels read "Layer 2" and "Layer 3", without "optional" (founder, Dec 12, 2026)')
     fs = t.find('<h2>The finding in one sentence</h2>')
     if fs < 0:
         errs.append('no "The finding in one sentence" section')
@@ -170,6 +172,22 @@ def layer1_errors(page):
     if hits:
         return ['process/audit wording in layer 1 (move it to layer 2 or 3): ' + '; '.join(hits[:5])]
     return []
+
+RHYTHM_GAP = 500   # words
+
+def rhythm_warnings(page):
+    """Chart rhythm (founder, Dec 12, 2026; STUDY-PACKAGE "Chart rhythm"): about one chart per 450 words of layer 1, and
+    no run of more than about 500 words without one. Counted from the top to the "Questions" section. A warning only."""
+    t = layer1_html(page).split('<h2>Questions</h2>')[0]
+    parts = re.split(r'(?is)<figure\b.*?</figure>', t)
+    words = [len(re.sub(r'<[^>]+>', ' ', x).split()) for x in parts]
+    charts, total = len(parts) - 1, sum(words)
+    want = 2 if total < 900 else 3 if total < 1400 else 4
+    w = []
+    if charts < want: w.append(f'{charts} chart(s) for {total} words of layer 1: aim for {want}')
+    long = [n for n in words if n > RHYTHM_GAP]
+    if long: w.append(f'{len(long)} run(s) of text without a chart longer than {RHYTHM_GAP} words (longest {max(long)})')
+    return w, charts, total
 
 ADDS_H3 = 'What this adds to earlier work'
 ADDS_SINCE = '2026-12-12'
@@ -454,6 +472,8 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
+    rw_, nc, nw = rhythm_warnings(page)
+    out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     le = layer1_errors(page)
     out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
     ke = link_errors(page)
