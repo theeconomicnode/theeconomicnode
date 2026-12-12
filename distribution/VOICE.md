@@ -57,4 +57,5 @@ Founder decision, December 10, 2026. One page that every piece of automated or a
 - `tools/distribute/check.py` (through `postqueue.CAUTION`) warns on the mechanical patterns above; the digest uses the same rules.
 - The outside AI post reviewer (`tools/distribute/review_posts.py`) receives this guide with its brief. A voice problem is **minor** (advisory) unless it is already critical or major under the existing severity rules (PLAYBOOK section 7b), for example an overclaiming verb that misstates a finding.
 - The editorial reviewer of study pages (`tools/review/brief-editorial.md`) reads it with the Audience and Language Standard.
+- Reading level (founder, December 12, 2026): keep today's tone and level. A newcomer understands the question and finding, a professional finds the interpretation useful, a researcher can challenge the evidence; specialist terms are glossed where used; never a school-grade target, never a basic explainer (PLAYBOOK 7c).
 - No new marketing automation is built until 8 studies are published (founder rule, December 10, 2026); this guide changes how existing output reads, not how much there is.
