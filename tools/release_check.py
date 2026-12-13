@@ -211,6 +211,9 @@ PLAIN_TOP_TERMS = ['velocity', 'turnover', 'utxo', 'unspent transaction output',
 PLAIN_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS) + r')\b', re.I)
 
 
+FINDING_MAX_WORDS = 30  # founder, December 13, 2026: hard limit
+
+
 def plain_top(page_text):
     """Check 24: plain-language top. Returns (errors, warnings)."""
     t = page_text or ''
@@ -232,6 +235,14 @@ def plain_top(page_text):
         n = len(sent.split())
         if n > 45: errs.append(f'sentence of {n} words at the top: "{sent[:70]}…"')
         elif n > 35: warns.append(f'long sentence at the top ({n} words): "{sent[:60]}…"')
+    # Founder, Dec 13, 2026: "The finding in one sentence" holds exactly one plain, general sentence of at most
+    # FINDING_MAX_WORDS words, for curious general readers; "In 30 seconds" and the article carry the context.
+    m1 = re.search(r'The finding in one sentence</h2>(.*?)</section>', t, re.S)
+    if m1:
+        fs = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m1.group(1)))).strip()
+        ns = len(re.findall(r'[.!?](?=\s+[A-Z]|$)', fs))
+        if ns != 1: errs.append(f'"The finding in one sentence" holds {ns} sentences: write one plain sentence (context goes in "In 30 seconds")')
+        elif len(fs.split()) > FINDING_MAX_WORDS: errs.append(f'the one-sentence finding is {len(fs.split())} words: the limit is {FINDING_MAX_WORDS}; keep it general (context goes in "In 30 seconds")')
     k = t.find('<h2>In 30 seconds</h2>')
     if k >= 0:
         sec = t[k + len('<h2>In 30 seconds</h2>'):t.find('</section>', k) if t.find('</section>', k) > k else j]
