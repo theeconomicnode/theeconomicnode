@@ -28,13 +28,13 @@ The space on offer changes in a way few markets allow us to see. Bitcoin aims fo
 
 We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.
 
-The answer is clear. When blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history; every block is included. Dropping any one year from 2016 to 2024 still leaves a strong relationship.
+The answer is clear. When blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping any one year from 2016 to 2024 still leaves a strong relationship.
 
 A rise of about a third in price for a tenth less supply is a large response. It means that, over these years, fee rates responded strongly to changes in the supply of block space.
 
 ## The cheapest transactions moved most
 
-The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the lowest tenth of fee rates in each block), the middle, and the dear end (the highest tenth).
+The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth).
 
 The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in every way we ran the test.
 
@@ -52,7 +52,7 @@ None of this tells us what any miner intended. It cannot show that pools never h
 
 ## After 2024: a fee floor
 
-In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee no longer moved with the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). That is what a price floor does: when there is spare space, slower blocks do not push the price below the floor or above it. We report these years separately and do not count them as evidence either way.
+In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee no longer moved with the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.
 
 ## What the blockchain can't tell us
 
@@ -64,7 +64,7 @@ Why might the results look this way? When blocks are scarce, bidders compete for
 
 What else could produce the same results? Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.
 
-What evidence would tell them apart? Whether fees rise while blocks are left partly empty, and whether the effect grows with pool concentration once the passage of time is allowed for. Our tests of both were unresolved. Still unresolved: whether any miner restricted space, and why.
+What evidence would tell them apart? Whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved; allowing for the passage of time, a sensitivity check, pointed the other way from restriction. Still unresolved: whether any miner restricted space, and why.
 
 ## What it means
 
@@ -74,7 +74,7 @@ Block space behaves like a scarce good with a price that responds sharply to sup
 
 We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.
 
-What this study adds: Vitalik Buterin (2018) first used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and directly tests the capacity-restriction prediction with pool concentration under two bounds, which left that question unresolved.
+What this study adds: Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.
 
 Next questions (these feed our list of future studies):
 
@@ -112,6 +112,6 @@ No. We publish totals for each two-week period. No address, transaction or perso
 
 ## Will these numbers change?
 
-The test was fixed before it was run and will not be changed. A test on 2027's periods will be published as a new, dated version, with this one kept.
+The test was fixed before it was run and will not be changed. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.
 
 That was "When bitcoin blocks come slower, fees rise", a study published by The Economic Node on December 15, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
