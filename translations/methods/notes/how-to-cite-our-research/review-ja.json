@@ -1,0 +1,87 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "ja",
+ "translation_sha256": "98b377b12bbc6c7a751ccaddc76e4d3c1f3e7a50d5a93d38684b8e02957f7c4a",
+ "source_sha256": "0d87d7a1ea4aaae844571f341a2b7392de23ac49c05d964388ce71ec9d3a753c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 30834,
+ "tokens_in": 7844,
+ "tokens_out": 4755,
+ "cost_usd": 0.0316,
+ "usage": {
+  "prompt_tokens": 7844,
+  "completion_tokens": 4755,
+  "total_tokens": 12599,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3731,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to make clear what the rounding result compares, what changes a finding’s status, and what the project commits to correcting.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "「ビットコイン建ての切りのよさの低下」 reads as a decrease in how round the amounts are, rather than a decline in how often round bitcoin amounts occur.",
+   "fix": "研究#1では、ビットコイン建てで切りのよい金額が以前ほど見られなくなったことが知見 F2 で、<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">#finding-F2</a> にあります。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "「追試したり」 makes conducting a replication test sufficient, whereas the English says the later study replicates the finding. 「否定」 and 「否定したり」 can imply dismissal or definitive refutation rather than evidence that contradicts the finding.",
+   "fix": "知見の<b>状態</b>（支持、限定付き、相反する結果あり、など）は、研究のバージョンとは別のものです。［中略］状態は現在の評価であり、後続研究でその知見が再現されたり、知見が当てはまる条件が限定されたり、その知見に反する結果が得られたりすると変わります。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 24,
+   "problem": "「それを変えた後の研究」 can mean studies conducted after the status changed. The English says the page and file identify each later study that caused a change.",
+   "fix": "ページとファクトファイルには、現在の状態と、状態の変更につながった後続研究が一つずつ明記されています。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 30,
+   "problem": "「データのダウンロード」 reads as the act of downloading or a download feature, rather than the downloadable data being archived.",
+   "fix": "「データのダウンロード」を「ダウンロード用データ」に置き換えます。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "In 「10,000 sats刻みよりもドル建てで切りがよいことのほうが多い」, the first 「よりも」 can attach to 「切りがよい」, making this a comparison of how round the same outputs are. The English compares frequencies: round-dollar amounts are more frequent than multiples of 10,000 sats, but not more frequent than multiples of 1,000 sats.",
+   "fix": "研究#1では、少額の出力（アウトプット）のうち、ドル建てで切りのよい金額の割合は、10,000 satsの倍数に当たる金額の割合より高いものの、1,000 satsの倍数に当たる金額の割合を上回ってはいません。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 33,
+   "problem": "「対抗的なレビュー」 can sound like a competing review. Here, “adversarial” means the reviewers deliberately challenge the research to look for weaknesses.",
+   "fix": "私たちの研究は、事前に固定したプロトコルに照らして検定し、データとコードとともに公開し、研究の主張を疑い、弱点を探すレビューで点検しています。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "「ほかの訂正と同じように対応します」 promises only to handle the issue. The English says citation errors and omissions are fixed in the same way as other errors.",
+   "fix": "引用方法の誤りや不足も、ほかの不備と同じように修正します。"
+  }
+ ],
+ "could_not_verify": [
+  "The citation examples introduced in segments 15 and 19 and the Python snippet and its output introduced in segments 25–26 were not provided."
+ ],
+ "responses": {}
+}

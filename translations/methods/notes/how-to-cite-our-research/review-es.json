@@ -1,0 +1,87 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "es",
+ "translation_sha256": "c698ef2915a7f643592aafa96b23532fdd9ae33b9afb497ad086586b4c2f0e42",
+ "source_sha256": "0d87d7a1ea4aaae844571f341a2b7392de23ac49c05d964388ce71ec9d3a753c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 29056,
+ "tokens_in": 7181,
+ "tokens_out": 4747,
+ "cost_usd": 0.0309,
+ "usage": {
+  "prompt_tokens": 7181,
+  "completion_tokens": 4747,
+  "total_tokens": 11928,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3839,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Spanish needs to make clear what is disclosed about the timing of confirmatory tests, what the rounding comparison measures, and which reviews are not journal peer review.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Los mismos matices” can mean the same nuances of wording. Here “the same qualifications” means the caveats that qualify the findings.",
+   "fix": "la misma versión, las mismas cifras y las mismas salvedades"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Si la prueba se diseñó antes de examinar los datos pertinentes se indica por separado” can be read as saying the timing is disclosed only if the test was designed before the data were examined. The English says the note states separately whether or not that was the case.",
+   "fix": "Se indica por separado si la prueba se diseñó antes de que se examinaran los datos pertinentes."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Como una obra en curso” can imply that the published study is unfinished. The English distinguishes the study as a continuing work across versions from any one fixed version.",
+   "fix": "Use el DOI de todas las versiones solo cuando se refiera al estudio en su conjunto, a lo largo de sus sucesivas versiones."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Su descarga de datos” reads as the act of downloading the data, not the downloadable data that are saved to the archive.",
+   "fix": "Con independencia de los DOI, la página de cada estudio publicado, su página de materiales de investigación, los datos que ofrece para descargar y sus archivos de código se guardan en el <a href=\"https://web.archive.org/\">Internet Archive</a> tras la publicación, y el repositorio público se envía a <a href=\"https://www.softwareheritage.org/\">Software Heritage</a>."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Las salidas pequeñas son redondas” leaves the measured property implicit: it is the output amount that is round. “En escalones de 10 000 sats” and “en escalones de 1000 sats” can be read as amount bands rather than multiples of those increments.",
+   "fix": "El estudio #1 encuentra que, entre las salidas de importe pequeño, los importes redondos en dólares son más frecuentes que los múltiplos de 10 000 sats, pero no más frecuentes que los múltiplos de 1000 sats."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“No son una revisión por pares de una revista” can take “nuestros estudios” as its subject, making the sentence say that the studies are not themselves a review. The English “They” is also ambiguous, but the warning is that the adversarial reviews should not be represented as journal peer review.",
+   "fix": "Esas revisiones no son revisiones por pares de revistas académicas, y una cita no debe dar a entender que lo sean."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“El cambio” can be read as currency exchange. In this list of what transaction outputs include, “change” means funds returned to the sender.",
+   "fix": "Nuestras medidas cuentan salidas de transacción, incluidas las salidas de cambio (fondos que vuelven al remitente) y las de transferencias agrupadas."
+  }
+ ],
+ "could_not_verify": [
+  "The BibTeX example introduced in segment 15, the dataset entry introduced in segment 19, and the Python snippet and its output introduced in segments 25–26 were not included."
+ ],
+ "responses": {}
+}
