@@ -35,9 +35,9 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "supply.svg"
-text = """Bitcoin's block supply isn't fixed. Between difficulty adjustments the pace drifts as mining power changes, against a target of 144 blocks a day.
+text = """Bitcoin's block supply isn't fixed: between difficulty adjustments the pace drifts as mining power changes, against a 144-a-day target.
 
-That lets us watch the price of block space respond to supply.
+Useful variation in supply, though it may not be fully independent of demand.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
 x_text = """Bitcoin's block supply isn't fixed. Between difficulty adjustments the pace drifts as mining power joins or leaves, against a target of 144 blocks a day.
@@ -53,17 +53,17 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "ends.svg"
-text = """When bitcoin blocks came 10% slower, fees at the cheap end were about 79% higher; at the dear end about 16%.
+text = """2016–2024: when bitcoin blocks came 10% slower, the fee rate for the cheapest tenth of each block's space was about 79% higher; for the dearest tenth, 16%.
 
-Cheapest transactions lose out first when space is short. Miners holding back space would hit them first too.
+Competition fits; so would miners holding back space.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
-x_text = """When bitcoin blocks came 10% slower (2016–2024), fees at the cheap end were about 79% higher, in the middle about 36%, at the dear end about 16%.
+x_text = """From 2016 to 2024, when bitcoin blocks came 10% slower, the fee rate for the cheapest tenth of each block's space was about 79% higher; for the dearest tenth, about 16%.
 
-Cheapest transactions lose out first when space is short. Miners holding back space would hit them first too."""
+The cheapest lose out first when space is short. Miners holding back space would hit them first too."""
 [[post.claims]]
 claim = "Blocks 10% slower: cheap end about 79% higher, middle about 36%, dear end about 16%; pattern also fits restriction"
-support = "Page: 'For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%).' and 'When space is short, the transactions that pay least are the first to be pushed out' and 'a market in which miners hold back space would also hit the cheapest transactions first.'"
+support = "Page: 'the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth)' and 'For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%).' and 'Between 2016 and 2024' (scope) and 'When space is short, the transactions that pay least are the first to be pushed out' and 'a market in which miners hold back space would also hit the cheapest transactions first.'"
 
 [[post]]
 id = "not-settled"
@@ -88,17 +88,17 @@ id = "fee-floor"
 type = "secondary-finding"
 priority = "high"
 status = "initial"
-text = """After 2024, mid-market bitcoin fees mostly sat at the floor wallets commonly pay, and stopped moving with the pace of blocks.
+text = """In 2025 and 2026, mid-market bitcoin fees mostly sat at the floor wallets commonly pay, and showed no clear response to the pace of blocks.
 
-With spare space, slower blocks don't push the price off the floor.
+That estimate is uncertain, and it does not show that fees could not respond.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
-x_text = """In 2025 and 2026, fees in the middle of the bitcoin fee market mostly sat at the lowest level wallets commonly pay, and the median fee no longer moved with the pace of blocks.
+x_text = """In 2025 and 2026, fees in the middle of the bitcoin fee market mostly sat at the lowest level wallets commonly pay, and the median fee showed no clear response to the pace of blocks.
 
-That is what a price floor does: with spare space, slower blocks don't push the price off the floor."""
+The estimate is uncertain; it does not show fees could not respond, or that the floor caused it."""
 [[post.claims]]
-claim = "2025-26 mid-market fees at the floor; median fee no longer moved with pace of blocks"
-support = "Page: 'In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee no longer moved with the pace of blocks' and 'That is what a price floor does: when there is spare space, slower blocks do not push the price below the floor or above it.'"
+claim = "2025-26 mid-market fees at the floor; no clear median response to pace of blocks, uncertain, not causal"
+support = "Page: 'In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result.'"
 
 [[post]]
 id = "what-it-means"
