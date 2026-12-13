@@ -1,0 +1,47 @@
+name: "Monitor: live UI/UX check"
+# On-demand validation of the live site (site UI/UX audit, founder decision Dec 13, 2026): rendering in Chromium,
+# Firefox and WebKit at 390px and 1280px in light and dark, automated WCAG 2.2 A/AA rules (axe-core), keyboard Tab
+# order and visible focus, the signup forms and payment links (loaded, never submitted or paid), response headers,
+# and Lighthouse lab scores for the homepage and the newest study. Read-only, no secrets. The report is on the run's
+# summary page; screenshots are a run artifact. Dispatch it after a site change that affects layout.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-ux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright, axe-core and Lighthouse (pinned)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ux" && cd "$RUNNER_TEMP/ux"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1.49.1 @axe-core/playwright@4.10.1 lighthouse@12.3.0
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Rendering, accessibility, keyboard, forms, payment links, headers
+        run: |
+          cp tools/monitor/live_ux.mjs "$RUNNER_TEMP/ux/"
+          cd "$RUNNER_TEMP/ux"
+          node live_ux.mjs https://theeconomicnode.com "$RUNNER_TEMP/live-ux.md" "$RUNNER_TEMP/shots"
+      - name: Lighthouse (mobile, lab data)
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/ux"
+          echo "## Lighthouse (mobile emulation, lab data; one run each, so scores vary by a few points)" >> "$RUNNER_TEMP/live-ux.md"
+          for u in https://theeconomicnode.com/ https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/; do
+            npx lighthouse "$u" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh.json || continue
+            node -e 'const r=require("./lh.json"),c=r.categories,a=r.audits;console.log(`- ${r.finalDisplayedUrl}: performance ${Math.round(c.performance.score*100)}, accessibility ${Math.round(c.accessibility.score*100)}, best practices ${Math.round(c["best-practices"].score*100)}, SEO ${Math.round(c.seo.score*100)}; LCP ${a["largest-contentful-paint"].displayValue}, CLS ${a["cumulative-layout-shift"].displayValue}, TBT ${a["total-blocking-time"].displayValue}`)' >> "$RUNNER_TEMP/live-ux.md"
+          done
+      - name: Report
+        if: always()
+        run: cat "$RUNNER_TEMP/live-ux.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-ux-screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore

@@ -1256,6 +1256,24 @@ def add_article_toc(dest):
     doc = doc[:m.end()] + toc + body + doc[stop:]
     open(f, 'w', encoding='utf-8').write(doc)
 
+def add_chart_labels(entry, dest):
+    """Accessibility (live UI/UX check, Dec 13, 2026). Charts: an inline chart drawn as <svg role="img"> needs a text
+    alternative. Where a study page's chart has none, use that chart's published alt text from study.json (the same
+    text the PNG/SVG files carry), so screen readers announce what the chart shows."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    sj = study_json(entry['slug'])
+    alts = {c['figure']: c['alt'] for c in (sj.get('charts') or []) + [sj.get('key_chart') or {}] if c.get('figure') and c.get('alt')}
+    doc = open(f, encoding='utf-8').read()
+    def fig(m):
+        alt = alts.get(m.group(2))
+        if not alt: return m.group(0)
+        return re.sub(r'<svg\b(?![^>]*\baria-label)([^>]*\brole="img")', lambda x: f'<svg aria-label="{html.escape(alt)}"' + x.group(1), m.group(0))
+    new = re.sub(r'(<figure\b[^>]*\bid="([^"]+)"[^>]*>.*?</figure>)', fig, doc, flags=re.S)
+    # Wide tables and code blocks scroll sideways on phones; keyboard users reach the scroll region only if it can take focus.
+    new = re.sub(r'<(table|pre)\b(?![^>]*\btabindex)', r'<\1 tabindex="0"', new)
+    if new != doc: open(f, 'w', encoding='utf-8').write(new)
+
 def add_build_css(dest):
     """Study pages carry their own stylesheet; the parts build.py adds (related research, findings and revision tables,
     next questions) get their small style block here."""
@@ -1388,8 +1406,8 @@ def use_more(entry):
     e = html.escape
     url, rec, dl, reuse = _use_parts(entry)
     tc = REUSE.text_citations(S, entry, study_json(entry['slug']))
-    cite = (f'<details class="cite-here" id="cite"><summary>Cite</summary><pre>{e(rec["citation"])}</pre>'
-            + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre>{e(v)}</pre>' for k, v in tc.items())
+    cite = (f'<details class="cite-here" id="cite"><summary>Cite</summary><pre tabindex="0">{e(rec["citation"])}</pre>'
+            + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre tabindex="0">{e(v)}</pre>' for k, v in tc.items())
             + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
             f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>')
     parts = [cite] + ([dl] if dl else []) + [reuse, AICTX.menu(S, study_facts(entry), label='Ask your AI')]
@@ -1744,6 +1762,7 @@ def build():
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
             add_article_toc(os.path.join(DIST, 'research', s['slug']))
+            add_chart_labels(s, os.path.join(DIST, 'research', s['slug']))
             add_support(os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
             add_ai_context(s, os.path.join(DIST, 'research', s['slug']))
