@@ -1,16 +1,20 @@
 # Outside review of 2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.03 (one call shared by 3 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.07.
 
-No publication blocker when read as a complete post: the figures, comparison and quarter-start scope match the study. Put that scope beside the finding in part 1 so the lead does not read more broadly when seen on its own.
+No publication blocker: the figures, comparison periods and quarter-start scope match the published study. The main warning is that the post gives the estimate without saying how narrowly the result passed the study’s test.
 
 ## Findings
 
-- **F1** (major, rule 2, All platforms, part 1 text and part 2 caveat): Part 1 says “coins from 1,000 sats to under 0.01 BTC” without saying they already existed at the start of the quarter. Part 2 restores that scope, as does the Bluesky and Nostr card alt, but the lead text can be read as covering all coins in the size band, including newly created coins.  
-  Fix: Lead with the scope from the study's short answer: “of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16.” Retain the published estimate and range.
-- **F2** (minor, rule 0, All platforms, part 1 headline; Bluesky and Nostr, card alt): “1 in 5 or 6” is the approved discovery figure, but on its own it reads like the share of small coins spent. The following sentence correctly describes an extra rate relative to the same-age comparison.  
-  Fix: Use “about one extra spend a year for every five or six coins” as the headline.
-- **F3** (minor, rule 0, All platforms, part 2; Bluesky and Nostr, card alt): “What this does not show: Ours follows only” has no clear antecedent for “Ours” in a standalone post.  
-  Fix: Use “Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement.”
-- **F4** (minor, rule 0, All platforms, part 1 finding): “Coins were spent more often” can sound as if the same coin was spent repeatedly. The study counts separate pieces of bitcoin, each of which can be spent only once.  
-  Fix: Use the study's gloss: “A coin can be spent only once, so ‘spent more often’ means that more of the coins of that size and age were spent in a year.”
+- **F1** (major, rule 2, Bluesky, Nostr and X, finding and caveat; Bluesky and Nostr image alt text): “Small coins are spent more often” accurately describes the estimate, but the only caveat given is about which coins were counted. It leaves out the study’s qualification that the result passed narrowly and would be unresolved under a different way of calculating the range.  
+  Fix: Add: “This passed the test we set, but only narrowly.”
+- **F2** (major, rule 2, Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt text): “Range +0.10 to +0.28” gives the published bounds but does not say what varies. The range reflects which quarters enter the comparison, not variation from coin to coin.  
+  Fix: Add after the range: “the estimate changes depending on which quarters are included in the comparison.”
+- **F3** (major, rule 2, Bluesky, Nostr and X, caveat; Bluesky and Nostr image alt text): “Spent more often” refers to bitcoin outputs being used up, not to more payments. The quarter-start caveat limits the population but does not tell a newcomer that moving bitcoin between one owner’s wallets also counts.  
+  Fix: Add: “Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count.”
+- **F4** (major, rule 5, Bluesky and Nostr, image alt text source credit): The card credits the linked study as “v2”, but the linked page identifies itself as version 2.2. The reported finding is unchanged; the source credit is stale.  
+  Fix: Replace “v2” with “version 2.2” in the source credit.
+- **F5** (minor, rule 0, Bluesky, Nostr and X, opening line; Bluesky and Nostr image alt text): “1 in 5 or 6” on its own reads like a share of coins spent. The sentence below makes clear that it is an increase in the annual spending rate.  
+  Fix: Use “about one extra spend a year for every five or six coins” as the lead figure.
+- **F6** (minor, rule 0, Bluesky, Nostr and X, part 2; Bluesky and Nostr image alt text): “Ours follows” made sense in the source’s comparison with another measure, but there is no such comparison in the standalone post.  
+  Fix: Use: “Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement.”

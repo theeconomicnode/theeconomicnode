@@ -1,62 +1,78 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "db7bf26e3476c32d141f54f0ab534e13fe7d5a1d0df8a16512357f31ca750e8b",
+ "post_sha256": "801263357f7cef38f8a5b9e55582515897ebd357a86d7b1abf498002fc617fe5",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0307,
+ "reviewed_with": 1,
+ "cost_usd": 0.0704,
  "usage": {
-  "prompt_tokens": 16940,
-  "completion_tokens": 5818,
-  "total_tokens": 22758,
+  "prompt_tokens": 19581,
+  "completion_tokens": 3126,
+  "total_tokens": 22707,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 2037,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3228,
+   "reasoning_tokens": 2306,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker when read as a complete post: the figures, comparison and quarter-start scope match the study. Put that scope beside the finding in part 1 so the lead does not read more broadly when seen on its own.",
+ "verdict": "No publication blocker: the figures, comparison periods and quarter-start scope match the published study. The main warning is that the post gives the estimate without saying how narrowly the result passed the study’s test.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "All platforms, part 1 text and part 2 caveat",
-   "problem": "Part 1 says “coins from 1,000 sats to under 0.01 BTC” without saying they already existed at the start of the quarter. Part 2 restores that scope, as does the Bluesky and Nostr card alt, but the lead text can be read as covering all coins in the size band, including newly created coins.",
-   "fix": "Lead with the scope from the study's short answer: “of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16.” Retain the published estimate and range."
+   "where": "Bluesky, Nostr and X, finding and caveat; Bluesky and Nostr image alt text",
+   "problem": "“Small coins are spent more often” accurately describes the estimate, but the only caveat given is about which coins were counted. It leaves out the study’s qualification that the result passed narrowly and would be unresolved under a different way of calculating the range.",
+   "fix": "Add: “This passed the test we set, but only narrowly.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "All platforms, part 1 headline; Bluesky and Nostr, card alt",
-   "problem": "“1 in 5 or 6” is the approved discovery figure, but on its own it reads like the share of small coins spent. The following sentence correctly describes an extra rate relative to the same-age comparison.",
-   "fix": "Use “about one extra spend a year for every five or six coins” as the headline."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt text",
+   "problem": "“Range +0.10 to +0.28” gives the published bounds but does not say what varies. The range reflects which quarters enter the comparison, not variation from coin to coin.",
+   "fix": "Add after the range: “the estimate changes depending on which quarters are included in the comparison.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "All platforms, part 2; Bluesky and Nostr, card alt",
-   "problem": "“What this does not show: Ours follows only” has no clear antecedent for “Ours” in a standalone post.",
-   "fix": "Use “Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, caveat; Bluesky and Nostr image alt text",
+   "problem": "“Spent more often” refers to bitcoin outputs being used up, not to more payments. The quarter-start caveat limits the population but does not tell a newcomer that moving bitcoin between one owner’s wallets also counts.",
+   "fix": "Add: “Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count.”"
   },
   {
    "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, image alt text source credit",
+   "problem": "The card credits the linked study as “v2”, but the linked page identifies itself as version 2.2. The reported finding is unchanged; the source credit is stale.",
+   "fix": "Replace “v2” with “version 2.2” in the source credit."
+  },
+  {
+   "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "All platforms, part 1 finding",
-   "problem": "“Coins were spent more often” can sound as if the same coin was spent repeatedly. The study counts separate pieces of bitcoin, each of which can be spent only once.",
-   "fix": "Use the study's gloss: “A coin can be spent only once, so ‘spent more often’ means that more of the coins of that size and age were spent in a year.”"
+   "where": "Bluesky, Nostr and X, opening line; Bluesky and Nostr image alt text",
+   "problem": "“1 in 5 or 6” on its own reads like a share of coins spent. The sentence below makes clear that it is an increase in the annual spending rate.",
+   "fix": "Use “about one extra spend a year for every five or six coins” as the lead figure."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr image alt text",
+   "problem": "“Ours follows” made sense in the source’s comparison with another measure, but there is no such comparison in the standalone post.",
+   "fix": "Use: “Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement.”"
   }
  ],
  "could_not_verify": [],
