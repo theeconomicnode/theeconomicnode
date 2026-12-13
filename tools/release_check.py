@@ -67,12 +67,15 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  22. Search description: study.json "search_description" (70-160 characters) is what Google and social cards show:
      the question or the finding, its key qualification, its scope; never the method, never stronger than the
      evidence (SEARCH-METADATA.md). Missing, wrong length or process wording = FAIL.
+ 23. Signature (founder, Dec 13, 2026): SHA256SUMS lists every package file and SHA256SUMS.sig verifies against
+     static/allowed_signers (tools/sign.py). Not signed = WARN; a stale or bad signature = FAIL (sign again).
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
 import datetime as dt, glob, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rebuild_check import rebuild
 import zenodo_meta
+import sign
 
 REQ_FILES = ['index.html', 'study.json', 'data/README.md', 'code/rebuild.py', 'protocol/protocol.md',
              'protocol/protocol.md.ots', 'reviews/responses.md', 'LICENSE.md']
@@ -454,7 +457,7 @@ def main(d):
     for root, _, fs in os.walk(d):
         for f in fs:
             p = os.path.join(root, f)
-            if f.endswith('.ots'): continue
+            if f.endswith('.ots') or os.path.relpath(p, d) in ('SHA256SUMS', 'SHA256SUMS.sig'): continue  # file hashes and signature, check 22
             t = open(p, encoding='utf-8', errors='ignore').read()
             for pat, what in LEAK:
                 for m in re.finditer(pat, t):
@@ -537,6 +540,10 @@ def main(d):
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
+    sg = sign.status(d)
+    out('PASS' if sg == 'signed' else ('WARN' if sg == 'unsigned' else 'FAIL'), 'signature' + (
+        ': SHA256SUMS signed and matches every file' if sg == 'signed' else
+        ': not signed yet (python3 tools/sign.py sign <study> --key <key>; RUNBOOK "Publish a study")' if sg == 'unsigned' else f': {sg}'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
