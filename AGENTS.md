@@ -10,6 +10,8 @@ The Economic Node is an independent research project. This repository is its pub
 - Publish a study that has not passed every gate, or change a frozen protocol. Amendments are new, dated, timestamped files.
 - Present a finding as stronger than its evidence, or call AI review "peer review".
 - Post automatically to forums, give financial advice or make price predictions.
+- Save private material here (founder rule, December 13, 2026). This repository is public; these are always saved only in the private research repository `theeconomicnode/research`: prices and the pricing or services guide; client, commissioned-work or enquiry records; the idea intake, Research ROI rankings, challenge notes, dossiers, gate files and unpublished study plans or drafts (a study's package arrives here only in the pull request that publishes it); plain-language explainers and briefs for the founder; outreach, podcast and follow lists; anything that identifies the founder or the node's location, IP, holdings or machine. Never link into the private repository from here. `python3 tools/privacy_check.py` enforces this on every pull request.
+- Merge with the founder's personal email (privacy audit, December 13, 2026). GitHub's squash and merge-commit buttons author the merge commit with the account's own email, which is public in this repository's history. Merge with `merge_method=rebase`, so each commit keeps its own author (Claude's noreply address). If a branch cannot be rebased, squash it locally into one commit authored by Claude, force-push the pull request's own branch, then rebase-merge.
 - Build new marketing automation (new channels, formats, generators, schedules or outreach tools) before 8 studies are published (founder rule, December 10, 2026). Fixes to what exists, and measurement, are allowed.
 
 ## Always
@@ -29,6 +31,7 @@ The Economic Node is an independent research project. This repository is its pub
 
 ## Commands
 - Build and check the site: `python3 build.py --check`
+- Privacy check of the public repository (runs on every pull request): `python3 tools/privacy_check.py`; test: `python3 -m unittest tools/test_privacy_check.py`
 - Release-check a study: `python3 tools/release_check.py studies/<slug>`
 - Rebuild every study's outputs and compare byte for byte: `python3 tools/rebuild_check.py`
 - Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
