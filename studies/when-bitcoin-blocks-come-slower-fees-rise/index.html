@@ -178,8 +178,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>Slower blocks, higher fees:</b> Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower, the typical fee rate was about 36% higher (range 21% to 46%), allowing for bitcoin price moves.</li>
-<li><b>Cheapest transactions moved most:</b> about 79% higher at the cheap end of the market, 16% at the dear end.</li>
+<li><b>Slower blocks, higher fees:</b> Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower, the typical fee rate was about 36% higher (95% <dfn>interval</dfn>, the range the estimate is likely to fall in: 21% to 46%), allowing for bitcoin price moves.</li>
+<li><b>Cheapest transactions moved most:</b> about 79% higher at the cheap end of the market (46% to 104%), 16% at the dear end (8% to 24%).</li>
 <li><b>Two open questions:</b> whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.</li>
 <li><b>Behaviour, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.</li>
 </ul>
@@ -786,7 +786,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="src">Source: The Economic Node, from every block 2016–2024 on our own full node. Blocks and fee rates, not people.</p>
 </figure>
 
-<p>A rise of about a third in price for a tenth less supply is a large response. It means that, over these years, the people bidding for block space were not very willing to wait or give up: a little less space went with noticeably higher prices.</p>
+<p>A rise of about a third in price for a tenth less supply is a large response. It means that, over these years, fee rates responded strongly to changes in the supply of block space.</p>
 
 <h2>The cheapest transactions moved most</h2>
 <p>The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the lowest tenth of fee rates in each block), the middle, and the dear end (the highest tenth).</p>
@@ -942,7 +942,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fees, borne most by those paying least. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.</p>
 
 <h2>What changed in our understanding, and what comes next</h2>
-<p>We set out to measure how much people value getting a transaction confirmed, using the accidental swings in block supply as a natural experiment. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.</p>
+<p>We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.</p>
 <p><b>What this study adds:</b> <a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Vitalik Buterin (2018)</a> first used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and directly tests the capacity-restriction prediction with pool concentration under two bounds, which left that question unresolved.</p>
 <div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
 <!-- next-questions -->
