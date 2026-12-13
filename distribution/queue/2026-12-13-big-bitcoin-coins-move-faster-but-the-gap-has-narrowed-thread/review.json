@@ -1,66 +1,66 @@
 {
  "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread",
- "post_sha256": "99a33dbad4268c9e7893ba7571ae0d48aae0b5c8fd753b632a1db3e830550c65",
+ "post_sha256": "3a7e2dca128f239d14a9e9e11b8d19554a1f07746aca586c7c8cb4c5b234739b",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0182,
+ "reviewed_with": 5,
+ "cost_usd": 0.0228,
  "usage": {
-  "prompt_tokens": 24151,
-  "completion_tokens": 7919,
-  "total_tokens": 32070,
+  "prompt_tokens": 23055,
+  "completion_tokens": 6789,
+  "total_tokens": 29844,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4020,
+   "reasoning_tokens": 3495,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The thread preserves the holdings denominator, the dated comparison and the caveat about owners. The opening and the description of the fitted gap could be more precise.",
+ "verdict": "The narrowing and the caveat about owners and their wallets are supported. Date the opening claim and distinguish the fitted ratios from the observed end-band figures in the chart.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“On Bitcoin's chain, bitcoin held in big coins is spent far more often” opens as a general present-tense statement. The following sentence gives historical periods, but the opening would be more careful if it named the period and the tested size bands.",
-   "fix": "Start with “Over 2014–2025” and name “the eight coin sizes” from “1,000–9,999 sats” to “100 BTC or more”."
+   "where": "Bluesky, Nostr and X part 1 opening",
+   "problem": "“Bitcoin held in big coins is spent far more often” sounds like a standing rule in the present tense. The periods in the next paragraph anchor the result, but the opening does not say that the comparison was measured over 2014–2025.",
+   "fix": "Lead with “Over 2014–2025” and use “was spent” for the finding."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“The gap, measured across all eight sizes” signals that the result uses more than the two end bands, but it does not explicitly say the quoted values are fitted. This matters because the direct end-band comparison follows a different path before 2023.",
-   "fix": "Call it “the fitted top-to-bottom turnover ratio” across all eight sizes."
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "The text gives a “gap” of about 54, 38 and 6.5 times, while the “Dot plot” alt gives the observed turnover rates for the two end bands. Both are supported, but dividing the chart's end-band rates does not reproduce the fitted series.",
+   "fix": "Label the text series “the fitted top-to-bottom turnover ratio”. If giving the direct comparison too, use “Comparing only the smallest and largest bands gives about 66, 115 and 9 times.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
    "where": "Bluesky, Nostr and X part 1 image alt",
-   "problem": "“Dot plot of turnover per year by coin size” gives the unit, dates and a meaningful description, but no source credit appears in the supplied alt.",
-   "fix": "Retain “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.” in the chart or accompanying caption."
+   "problem": "The “Dot plot of turnover per year” description retains periods, units and a meaningful reading of the chart, but omits the source line.",
+   "fix": "Append “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 0,
-   "where": "X part 1 image alt",
-   "problem": "The “Dot plot” alt entry indicates an image for a text-only X version.",
-   "fix": "Keep the X version text only."
+   "rule": 9,
+   "where": "X part 1 image",
+   "problem": "The “Dot plot” image entry is inconsistent with the house rule that X versions are text only.",
+   "fix": "Remove the image from X and keep the fitted comparison and the caveat in the text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered dot plot retains the published source credit, units, date ranges and caption."
+  "Whether the rendered dot plot retains the published source line."
  ],
  "responses": {}
 }
