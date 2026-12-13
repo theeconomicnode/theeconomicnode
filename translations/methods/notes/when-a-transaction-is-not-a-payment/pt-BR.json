@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Por que as saídas na cadeia não são pagamentos: troco, lotes, consolidação e autotransferências, como distorcem as medidas e como as tratamos."
+   "tr": "Por que saídas na cadeia não são pagamentos: troco, lotes, consolidação e autotransferências; como distorcem medidas do Bitcoin e como nossos estudos os tratam."
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
-   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros diriam \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do estudo #1."
+   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do estudo #1."
   },
   {
    "kind": "attr",
@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
-   "tr": "<b>Troco.</b> As entradas são gastas por inteiro. Para pagar 30.000 sats a partir de uma moeda de 100.000 sats, uma carteira cria duas saídas: 30.000 para o destinatário e o restante, menos a taxa, de volta para si mesma. Pode haver a intenção de um único pagamento, mas a cadeia registra duas saídas e não consegue identificar qual delas, se alguma, representa um pagamento."
+   "tr": "<b>Troco.</b> As entradas são gastas por inteiro. Para pagar 30.000 sats a partir de uma saída não gasta de 100.000 sats, uma carteira cria duas saídas: 30.000 para o destinatário e o restante, menos a taxa, de volta para si mesma. Pode haver a intenção de um único pagamento, mas a cadeia registra duas saídas e não consegue identificar qual delas, se alguma, representa um pagamento."
   },
   {
    "kind": "text",
@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
-   "tr": "<b>Consolidação.</b> Uma carteira com muitas moedas pequenas pode juntá-las em uma única saída maior, normalmente quando as taxas estão baixas. Muitas entradas, uma saída, nenhum pagamento."
+   "tr": "<b>Consolidação.</b> Uma carteira com muitas saídas não gastas de baixo valor pode juntá-las em uma única saída de valor maior, normalmente quando as taxas estão baixas. Muitas entradas, uma saída, nenhum pagamento."
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "The mix of these patterns is not constant. Study #1's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "A mistura desses padrões não é constante. A tabela diária do estudo #1 classifica cada saída elegível (1.000 sats ou mais, que não seja uma saída de dados nem esteja em uma transação coinbase) pelo formato da sua transação: <b>simples</b> (uma ou duas saídas, sem ser consolidação), <b>lote</b> (dez ou mais saídas), <b>consolidação</b> (uma saída a partir de três ou mais entradas) e <b>outra</b>. Somando essa tabela publicada por ano:"
+   "tr": "A mistura desses padrões não é constante. A tabela diária do estudo #1 classifica cada saída elegível (1.000 sats ou mais, que não seja uma saída destinada a carregar dados nem esteja em uma transação coinbase) pelo formato da sua transação: <b>simples</b> (uma ou duas saídas, sem ser consolidação), <b>lote</b> (dez ou mais saídas), <b>consolidação</b> (uma saída a partir de três ou mais entradas) e <b>outra</b>. Somando essa tabela publicada por ano:"
   },
   {
    "kind": "text",
@@ -120,17 +120,17 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "A participação das saídas em transações com formato de lote subiu de 16% em 2013 para 42% em 2021 e depois caiu para 30% em 2025. Qualquer medida calculada como média de todas as saídas mistura esses grupos, de modo que pode mudar porque a mistura mudou, mesmo que nada tenha mudado dentro de nenhum grupo. Um aumento das \"saídas em dólares redondos\" pode significar que mais pessoas estão escolhendo valores em dólares, ou simplesmente mais saques em lote de valores em dólares."
+   "tr": "A participação das saídas em transações com formato de lote subiu de 16% em 2013 para 42% em 2021 e depois caiu para 30% em 2025. Qualquer medida cuja média seja calculada sobre todas as saídas mistura esses grupos, de modo que pode mudar porque a mistura mudou, mesmo que nada tenha mudado dentro de nenhum grupo. Um aumento das \"saídas com valor redondo em dólares\" pode significar que mais pessoas estão escolhendo valores em dólares, ou simplesmente mais saques em lote de valores em dólares."
   },
   {
    "kind": "text",
    "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "Os grupos de fato se comportam de forma diferente. Na mesma tabela, para 2025, considerando todos os tamanhos em dólares, 4,5% das saídas em transações simples eram múltiplos exatos de 10.000 sats, contra 3,8% nos lotes e 2,7% nas consolidações. É por isso que o estudo #1 apresenta seus números principais apenas para transações simples e relata lotes e outros formatos separadamente."
+   "tr": "Os grupos de fato se comportam de forma diferente. Na mesma tabela, para 2025, considerando todas as faixas de valor em dólares, 4,5% das saídas em transações simples eram múltiplos exatos de 10.000 sats, contra 3,8% nos lotes e 2,7% nas consolidações. É por isso que o estudo #1 apresenta seus números principais apenas para transações simples e relata lotes e outros formatos separadamente."
   },
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "O formato de uma transação é uma classe estrutural, não um rótulo do que ela foi. Uma transação simples pode conter um pagamento, um saque ou uma autotransferência. Um lote pode vir de qualquer corretora, processador de pagamentos ou serviço custodial. O formato estreita a mistura. Não identifica a finalidade."
+   "tr": "O formato de uma transação é uma classe estrutural, não um rótulo do que ela foi. Uma transação simples pode conter um pagamento, um saque ou uma autotransferência. Um lote pode vir de qualquer corretora, processador de pagamentos ou serviço custodial. O formato restringe a variedade de operações em cada grupo. Não identifica a finalidade."
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "Não usamos esses palpites em nossas medidas, por dois motivos. Primeiro, são palpites: as carteiras modernas trabalham para frustrá-los, e suas taxas de erro mudam com o tempo à medida que o software das carteiras muda, o que introduziria uma tendência própria. Segundo, alguns deles pressupõem a resposta. Um estudo que pergunta se os valores são redondos em bitcoin ou em dólares não pode usar uma regra que escolhe o pagamento pelo quão redondo ele é; a regra decidiria o resultado. Por isso o estudo #1 conta todas as saídas, inclusive o troco, e diz claramente que o troco pode deslocar tanto a participação em dólares quanto a participação em bitcoin e que os dados não conseguem separá-lo."
+   "tr": "Não usamos esses palpites em nossas medidas, por dois motivos. Primeiro, são palpites: as carteiras modernas trabalham para frustrá-los, e suas taxas de erro mudam com o tempo à medida que o software das carteiras muda, o que introduziria uma tendência própria. Segundo, alguns deles pressupõem a resposta. Um estudo que pergunta se os valores são redondos em bitcoin ou em dólares não pode usar uma regra que escolhe o pagamento pelo quão redondo ele é; a regra decidiria o resultado. Por isso o estudo #1 conta todas as saídas, inclusive o troco, e diz claramente que o troco pode deslocar a proporção de saídas com valores redondos em dólares ou a de saídas com valores redondos em bitcoin, e que os dados não conseguem separá-lo."
   },
   {
    "kind": "text",
@@ -185,7 +185,7 @@
   {
    "kind": "text",
    "en": "The table above comes from study #1's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "A tabela acima vem do arquivo de dados publicado do estudo #1, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), que conta as saídas por dia UTC, formato de transação e faixa de tamanho em dólares. Este script usa apenas a biblioteca padrão do Python e imprime a participação de cada formato nas saídas e a parcela das saídas de cada formato que são múltiplos exatos de 10.000 sats:"
+   "tr": "A tabela acima vem do arquivo de dados publicado do estudo #1, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), que conta as saídas por dia UTC, formato de transação e faixa de valor em dólares. Este script usa apenas a biblioteca padrão do Python e imprime a participação de cada formato nas saídas e a parcela das saídas de cada formato que são múltiplos exatos de 10.000 sats:"
   },
   {
    "kind": "text",

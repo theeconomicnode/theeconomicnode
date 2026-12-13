@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Por qué las salidas en cadena no son pagos: cambio, lotes, consolidación y autotransferencias, cómo sesgan las medidas y cómo las tratamos."
+   "tr": "Por qué las salidas en cadena no son pagos: cambio, agrupación, consolidación y autotransferencias; cómo sesgan las medidas de Bitcoin y cómo los tratamos."
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
-   "tr": "La cadena de Bitcoin registra transacciones y salidas, no pagos. Un pago puede crear dos salidas, una transacción puede pagar a cien personas y muchas transacciones no pagan a nadie. Toda medida construida a partir de datos en cadena hereda esta brecha, por eso nuestros estudios dicen \"salidas\" y \"transacciones\" donde otros dirían \"pagos\" o \"personas\". Esta nota explica por qué, con los datos publicados del estudio #1."
+   "tr": "La cadena de Bitcoin registra transacciones y salidas, no pagos. Un pago puede crear dos salidas, una transacción puede pagar a cien personas y muchas transacciones no pagan a nadie. Toda medida construida a partir de datos en cadena hereda esta brecha, por eso nuestros estudios dicen \"salidas\" y \"transacciones\" donde otros podrían decir \"pagos\" o \"personas\". Esta nota explica por qué, con los datos publicados del estudio #1."
   },
   {
    "kind": "attr",
@@ -120,12 +120,12 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "La proporción de salidas en transacciones con forma de lote subió del 16 % en 2013 al 42 % en 2021 y luego bajó al 30 % en 2025. Cualquier medida promediada sobre todas las salidas mezcla estos grupos, de modo que puede cambiar porque cambió la mezcla, aunque nada haya cambiado dentro de ningún grupo. Un aumento de las \"salidas en dólares redondos\" podría significar que más personas eligen importes en dólares, o simplemente más retiros agrupados de importes en dólares."
+   "tr": "La proporción de salidas en transacciones con forma de lote subió del 16 % en 2013 al 42 % en 2021 y luego bajó al 30 % en 2025. Cualquier medida promediada sobre todas las salidas mezcla estos grupos, de modo que puede cambiar porque cambió la mezcla, aunque nada haya cambiado dentro de ningún grupo. Un aumento de las \"salidas con importes redondos en dólares\" podría significar que más personas eligen importes en dólares, o simplemente más retiros agrupados de importes en dólares."
   },
   {
    "kind": "text",
    "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "Los grupos sí se comportan de forma distinta. En la misma tabla para 2025, en todos los tamaños en dólares, el 4.5 % de las salidas en transacciones simples eran múltiplos exactos de 10 000 sats, frente al 3.8 % en los lotes y el 2.7 % en las consolidaciones. Por eso el estudio #1 da sus cifras principales solo para transacciones simples e informa por separado de los lotes y las demás formas."
+   "tr": "Los grupos sí se comportan de forma distinta. En la misma tabla para 2025, considerando en conjunto todas las clases de tamaño en dólares, el 4.5 % de las salidas en transacciones simples eran múltiplos exactos de 10 000 sats, frente al 3.8 % en los lotes y el 2.7 % en las consolidaciones. Por eso el estudio #1 da sus cifras principales solo para transacciones simples e informa por separado de los lotes y las demás formas."
   },
   {
    "kind": "text",
@@ -140,12 +140,12 @@
   {
    "kind": "text",
    "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
-   "tr": "El análisis de cadena lleva mucho tiempo usando reglas prácticas para adivinar qué salida es el cambio. Uno de los primeros estudios sobre pagos en Bitcoin, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn y colaboradores (2013)</a>, usó una basada en direcciones que nunca se habían visto antes. Otra regla muy citada supone que el importe redondo es el pago y el importe irregular es el cambio (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
+   "tr": "El análisis de cadena lleva mucho tiempo usando reglas prácticas para adivinar qué salida es el cambio. Uno de los primeros estudios sobre pagos en Bitcoin, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn y colaboradores (2013)</a>, usó una basada en direcciones que nunca se habían visto antes. Otra regla descrita en muchas fuentes supone que el importe redondo es el pago y el importe irregular es el cambio (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
   },
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "No usamos esas conjeturas en nuestras medidas, por dos razones. Primero, son conjeturas: las billeteras modernas se esfuerzan por burlarlas y sus tasas de error cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia. Segundo, algunas dan por supuesta la respuesta. Un estudio que pregunta si los importes son redondos en bitcoin o en dólares no puede usar una regla que elige el pago por lo redondo que es; la regla decidiría el resultado. Así que el estudio #1 cuenta todas las salidas, incluido el cambio, y dice claramente que el cambio puede desplazar la proporción en dólares o la proporción en bitcoin y que los datos no pueden separarlo."
+   "tr": "No usamos esas conjeturas en nuestras medidas, por dos razones. Primero, son conjeturas: las billeteras modernas se esfuerzan por burlarlas, y las tasas de error de esas reglas cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia. Segundo, algunas dan por supuesta la respuesta. Un estudio que pregunta si los importes son redondos en bitcoin o en dólares no puede usar una regla que elige el pago por lo redondo que es; la regla decidiría el resultado. Así que el estudio #1 cuenta todas las salidas, incluido el cambio, y dice claramente que el cambio puede desplazar la proporción de salidas con importes redondos en dólares o la de salidas con importes redondos en bitcoin, y que los datos no pueden separarlo."
   },
   {
    "kind": "text",
