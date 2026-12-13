@@ -23,16 +23,6 @@
    "tr": "ビットコイン建てで価格を付ける人はいるのか？"
   },
   {
-   "kind": "text",
-   "en": "<b>The reader's question: Is Bitcoin actually being used as money?</b> This study looks at one telling part of that question. When people send small amounts, are the amounts round in bitcoin, or round in dollars?",
-   "tr": "<b>読者の問い：ビットコインは実際にお金として使われているのか？</b>この研究は、その問いのうち示唆に富む一部分を扱います。人々が小口の金額を送るとき、その金額はビットコインで切りがいいのか、それともドルで切りがいいのか。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>The blockchain offers little sign that small amounts are increasingly round in bitcoin.</b> Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.",
-   "tr": "<b>ブロックチェーン上では、小口の金額がビットコインで切りのいい額である割合が高まっている兆しは、ほとんどありません。</b>シンプルなトランザクションに含まれる 100 ドル未満の出力（アウトプット）のうち、2025 年と、2026 年のデータがある期間について、ドルで切りのいい額の推定割合（偶然による分を差し引いた値）は、10,000 sats の整数倍である割合を上回ります。ただし 1,000 sats の整数倍である割合は上回りません。長期的な変化の大部分は、ビットコインで切りのいい金額が以前ほど見られなくなったことによるものです。これらの数値は金額の書かれ方を示すもので、何が何建てで価格付けされているかを示すものではありません。"
-  },
-  {
    "kind": "attr",
    "en": "Summary",
    "tr": "要約"
@@ -48,36 +38,6 @@
    "tr": "<b>人々が小口のビットコインを送るとき、その金額は今では、ビットコインで切りがいいかを判定する主な刻みに当てはまる場合よりも、ドルで切りがいい場合のほうが多くなっています。主な理由は、ビットコインで切りのいい金額が十年前よりずっと珍しくなったことです。より細かいビットコインの基準では、今もビットコインが上回っています。</b>"
   },
   {
-   "kind": "text",
-   "en": "In plain language",
-   "tr": "やさしい言葉で"
-  },
-  {
-   "kind": "text",
-   "en": "When people choose how much to send, they tend to pick round numbers in the money they count in. We checked Bitcoin's transaction outputs since 2010 for amounts that are round in dollars (like $20) or round in bitcoin (like 0.001 BTC). For small amounts, round-bitcoin figures have become much rarer than ten years ago, while round-dollar figures have moved around a low level, between about 2% and 5% a year since 2014. So round dollars now beat the main round-bitcoin measure. With a finer definition of \"round in bitcoin\", bitcoin still comes out ahead. The chain shows little sign that round-bitcoin amounts are spreading, but it can't say what anything is priced in or which currency people had in mind, and the two measures don't behave exactly alike (see layer 2).",
-   "tr": "人はいくら送るかを決めるとき、金額を考えるときに基準とする通貨で切りのいい数字を選びがちです。私たちは 2010 年以降のビットコインのトランザクション出力を調べ、ドルで切りのいい金額（20 ドルなど）とビットコインで切りのいい金額（0.001 BTC など）を探しました。小口の金額では、ビットコインで切りのいい数字は十年前よりずっと珍しくなった一方、ドルで切りのいい金額の割合は低い水準で上下し、2014 年以降は年ごとにおよそ 2% から 5% の間でした。そのため現在は、ドルで切りのいい金額の割合が、ビットコインの主要な基準で切りのいい金額の割合を上回っています。「ビットコインで切りがいい」をより細かく定義すると、今もビットコインが上回ります。チェーンには、ビットコインで切りのいい金額が広がっている兆しはほとんど見られませんが、何が何建てで価格付けされているか、人々がどの通貨を念頭に置いていたかは分かりません。また、二つの指標の振る舞いは完全には同じではありません（第 2 層を参照）。"
-  },
-  {
-   "kind": "text",
-   "en": "Technical summary <span>methods and principal results</span>",
-   "tr": "技術的な要約 <span>方法と主な結果</span>"
-  },
-  {
-   "kind": "text",
-   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
-   "tr": "ブロック 0 から 979,414 までのすべてを使い、1,000 sats 以上の出力（OP_RETURN 出力とコインベース出力を除き、価格のある日に限る）について、ドルで切りがいいかどうかと、ビットコインで切りがいいかどうかを、それぞれ判定します。ドルで切りがいいとは、日次終値で換算した金額が、1、2、2.5、5 のいずれかに 10ⁿ を掛けた額（USD）の ±1% 以内にあることを指し、3–5% 離れた帯から求めた偶然のベースラインを差し引きます。ビットコインで切りがいいとは、10,000 sats または 1,000 sats の整数倍であることを指します。出力は、トランザクションの形状と、ドルに換算した金額の区分で分けます。予測は二回目のスキャンで生成されたデータを開く前に凍結してタイムスタンプを付け、一回の実行で検定しました。シンプルなトランザクションの小口出力では、ドルで切りのいい金額の割合は 2025 年と 2026 年に 10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。1,000 sats の整数倍の割合は、年ごとの値を平均すると、2015–19 年の 21.5% から 2022–26 年の 6.7% に低下しました。2015 年のスパムの月を除いた場合や期間を 2016 年から始めた場合（いずれも事前登録済み）、また、トークン出力の影響を見るために分母の取り方を変えた探索的な感度分析でも、低いままです。ドルの割合は 2022–26 年の平均が 3.50% で 2015–19 年の 2.75% を上回り、一方 10,000 sats の整数倍の割合は 16.24% から 2.99% に低下しました。プロトコルに基づく結果：確認、より限定的。"
-  },
-  {
-   "kind": "attr",
-   "en": "Layers of this study",
-   "tr": "この研究の層"
-  },
-  {
-   "kind": "text",
-   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
-   "tr": "<span>この研究は三つの層で構成されています：</span><a href=\"#article\">1 · 記事</a><a href=\"#evidence\">2 · 方法と全結果</a><a href=\"#materials\">3 · 研究資料、コード、データ</a>"
-  },
-  {
    "kind": "attr",
    "en": "Key findings",
    "tr": "主な知見"
@@ -89,18 +49,28 @@
   },
   {
    "kind": "text",
-   "en": "<b>Small outputs (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.",
-   "tr": "<b>シンプルなトランザクションの小口出力（100 ドル未満）、2025 年：</b>3.9% がドルで切りのいい額、2.0% が 10,000 sats の整数倍でした。1,000 sats の整数倍まで含めると、5.6% がビットコインで切りのいい額でした。"
+   "en": "<b>Small amounts sent (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.",
+   "tr": "<b>シンプルなトランザクションで送られた少額（100 ドル未満）、2025 年：</b>3.9% がドルで切りのいい額、2.0% が 10,000 sats の整数倍でした（sat はビットコインの一億分の一）。1,000 sats の整数倍まで含めると、5.6% がビットコインで切りのいい額でした。"
   },
   {
    "kind": "text",
-   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
-   "tr": "<b>以前より少ない：</b>1,000 sats の整数倍である出力の割合は、年ごとの値を平均すると、2015–19 年は 21.5%、2022–26 年は 6.7% でした。この減少は、事前に定めた二つのチェックと、追加の感度チェック一つのいずれでも成り立ちます（表は第 2 層）。ドルで切りのいい金額の割合は、年ごとに 1.7% から 5.1% の間で推移し、平均すると 2015–19 年よりわずかに高くなっています。"
+   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
+   "tr": "<b>以前より少ない：</b>1,000 sats の整数倍である出力の割合は、年ごとの値を平均すると、2015–19 年は 21.5%、2022–26 年は 6.7% でした。この減少は、事前に定めた二つのチェックと、追加のチェック一つのいずれでも成り立ちます（表は第 2 層）。ドルで切りのいい金額の割合は、年ごとに 1.7% から 5.1% の間で推移し、平均すると 2015–19 年よりわずかに高くなっています。"
   },
   {
    "kind": "text",
-   "en": "<b>Large outputs (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
-   "tr": "<b>シンプルなトランザクションの大口出力（10,000 ドル超）、2025 年：</b>ドルよりビットコインで切りのいい額であることがはるかに多く、10.9% 対 0.4% でした。大半はどちらでも切りがよくありません。データが示すのは切りのいい金額が現れる割合の違いであって、その理由ではありません。貯蓄、支払い、口座間の移動を見分けることはできません。"
+   "en": "<b>Large amounts sent (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>シンプルなトランザクションで送られた多額（10,000 ドル超）、2025 年：</b>ドルよりビットコインで切りのいい額であることがはるかに多く、10.9% 対 0.4% でした。大半はどちらでも切りがよくありません。データが示すのは切りのいい金額が現れる割合の違いであって、その理由ではありません。貯蓄、支払い、口座間の移動を見分けることはできません。"
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "この研究の層"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>この研究は三つの層で構成されています：</span><a href=\"#article\">1 · 記事</a><a href=\"#evidence\">2 · 方法と全結果</a><a href=\"#materials\">3 · 研究資料、コード、データ</a>"
   },
   {
    "kind": "text",
@@ -389,8 +359,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a sensitivity under one assumption, not a bound on the true token effect (layer 2).",
-   "tr": "<b>トークン出力。</b>小口出力の数は 2024 年と 2026 年に急増しています。増加の時期はトークンプロトコルの動きと整合しますが、このデータでは、どの出力がトークンプロトコルによるものか特定できません。小口出力の件数のうち 2022 年の件数水準を上回る分がすべてビットコインで切りがよくないと仮定しても、減少は成り立ちます。2015–19 年の 21.5% に対し、2022–26 年は 8.7% です。これは一つの仮定に基づく感度分析であり、トークンの真の影響の上限・下限ではありません（第 2 層）。"
+   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a check under one assumption, not a limit on the true token effect (layer 2).",
+   "tr": "<b>トークン出力。</b>小口出力の数は 2024 年と 2026 年に急増しています。増加の時期はトークンプロトコルの動きと整合しますが、このデータでは、どの出力がトークンプロトコルによるものか特定できません。小口出力の件数のうち 2022 年の件数水準を上回る分がすべてビットコインで切りがよくないと仮定しても、減少は成り立ちます。2015–19 年の 21.5% に対し、2022–26 年は 8.7% です。これは一つの仮定に基づくチェックであり、トークンの真の影響の上限・下限ではありません（第 2 層）。"
   },
   {
    "kind": "text",
@@ -534,21 +504,6 @@
   },
   {
    "kind": "attr",
-   "en": "Suggest a research question",
-   "tr": "研究課題を提案する"
-  },
-  {
-   "kind": "text",
-   "en": "Suggest a research question",
-   "tr": "研究課題を提案する"
-  },
-  {
-   "kind": "text",
-   "en": "What should we study next? Readers' questions go into the list our future studies are chosen from, and each one still has to pass our normal research checks. We keep only the question, never your name or address. You can <a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">suggest it on GitHub</a> or <a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">by email</a>.",
-   "tr": "次に何を研究すべきでしょうか。読者から寄せられた問いは、今後の研究を選ぶ候補リストに加わり、それぞれ通常の研究チェックを通過する必要があります。保存するのは問いの内容だけで、お名前やアドレスは保存しません。<a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">GitHub で提案する</a>か、<a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">メールで送る</a>ことができます。"
-  },
-  {
-   "kind": "attr",
    "en": "Get the next finding",
    "tr": "次の知見を受け取る"
   },
@@ -586,6 +541,16 @@
    "kind": "text",
    "en": "Methods and full results",
    "tr": "方法と全結果"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "技術的な要約 <span>方法と主な結果</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
+   "tr": "ブロック 0 から 979,414 までのすべてを使い、1,000 sats 以上の出力（OP_RETURN 出力とコインベース出力を除き、価格のある日に限る）について、ドルで切りがいいかどうかと、ビットコインで切りがいいかどうかを、それぞれ判定します。ドルで切りがいいとは、日次終値で換算した金額が、1、2、2.5、5 のいずれかに 10ⁿ を掛けた額（USD）の ±1% 以内にあることを指し、3–5% 離れた帯から求めた偶然のベースラインを差し引きます。ビットコインで切りがいいとは、10,000 sats または 1,000 sats の整数倍であることを指します。出力は、トランザクションの形状と、ドルに換算した金額の区分で分けます。予測は二回目のスキャンで生成されたデータを開く前に凍結してタイムスタンプを付け、一回の実行で検定しました。シンプルなトランザクションの小口出力では、ドルで切りのいい金額の割合は 2025 年と 2026 年に 10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。1,000 sats の整数倍の割合は、年ごとの値を平均すると、2015–19 年の 21.5% から 2022–26 年の 6.7% に低下しました。2015 年のスパムの月を除いた場合や期間を 2016 年から始めた場合（いずれも事前登録済み）、また、トークン出力の影響を見るために分母の取り方を変えた探索的な感度分析でも、低いままです。ドルの割合は 2022–26 年の平均が 3.50% で 2015–19 年の 2.75% を上回り、一方 10,000 sats の整数倍の割合は 16.24% から 2.99% に低下しました。プロトコルに基づく結果：確認、より限定的。"
   },
   {
    "kind": "text",
