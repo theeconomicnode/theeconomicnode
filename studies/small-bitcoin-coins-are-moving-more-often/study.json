@@ -10,17 +10,17 @@
  "short_answer": "Small coins, yes: coins under 0.01 BTC were spent more often in 2023–25 than coins of the same age in 2013–16, about one extra spend a year per five or six coins. Bitcoin as a whole is spent less; how much is just older coins is unresolved.",
  "finding_sentence": "Small bitcoin coins, under 0.01 BTC, are spent more often than coins of the same age were in 2013–16; bitcoin as a whole is spent less often than it used to be, but we cannot yet say how much of that is simply because the coins are older.",
  "does_not_show": "This is about coins, not people.",
- "why_it_matters": "Any claim about holding behaviour from velocity needs to account for the stock's ageing first.",
- "for_you": "When you read that bitcoin velocity hit a new low, ask whether the coins simply got older.",
+ "why_it_matters": "Any claim about holding habits from how often bitcoin moves needs to account for older coins first.",
+ "for_you": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older.",
  "discovery": {
-  "number": "+0.18",
-  "sentence": "In 2023–25, coins under 0.01 BTC were spent +0.18 times a year more often than coins of the same ages were in 2013–16 (+0.10 to +0.28 across particular quarters)."
+  "number": "1 in 5 or 6",
+  "sentence": "Small coins are spent more often: in 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16: about one extra spend a year for every five or six coins (+0.18 a year per coin, range +0.10 to +0.28)."
  },
  "surprise": {
-  "text": "Measurement precision is not a detail here: it moved the main value result from \"largely ageing\" to \"unresolved\".",
+  "text": "How carefully coins are dated changed the economic reading, which is why we report it here rather than in a footnote.",
   "chart": "spec.svg"
  },
- "counterargument": "The small-coin result could come from what kinds of small coins are created (for example by changes in wallet change handling or data-carrying activity) rather than from coins like them being spent faster.",
+ "counterargument": "The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster.",
  "finding_type": "supported (small-output count contrast); unresolved (ageing share and fixed-mix fall of value velocity)",
  "outcome": "P016c on exact quarter-start data (correction record, frozen code unchanged): H1 unresolved, H2 unresolved, H3 supported. First run on bin-start dating (kept): H1, H2, H3 supported.",
  "unit": "transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
@@ -201,7 +201,7 @@
   {
    "file": "count.svg",
    "figure": "chart-count",
-   "caption": "By number of coins, small ones are spent more often",
+   "caption": "Small coins are spent more often than coins of the same age used to be",
    "alt": "Line chart, 2014 to 2026: coins spent per year per coin held, actual minus what 2013–16 rates by age predict, for three coin sizes. Coins under 0.01 BTC sit above zero from 2018 and at about +0.18 in 2023–25 (2017 slightly below zero); 0.01–1 BTC and 1 BTC or more stay near or below zero."
   },
   {
@@ -213,7 +213,7 @@
   {
    "file": "lines.svg",
    "figure": "chart-lines",
-   "caption": "Ageing predicts part of the fall",
+   "caption": "Older coins explain part of the slowdown",
    "alt": "Three lines, 2012 to 2026: actual value velocity of existing coins falls from about 0.99 (2016–17) to 0.63 (2023–25); the ageing-only prediction falls from 0.79 to 0.60; the fixed-age-mix line falls less."
   },
   {
@@ -232,7 +232,7 @@
  "key_chart": {
   "file": "count.svg",
   "figure": "chart-count",
-  "caption": "By number of coins, small ones are spent more often",
+  "caption": "Small coins are spent more often than coins of the same age used to be",
   "alt": "Line chart of the count residual by coin size, 2014 to 2026: coins under 0.01 BTC above zero from 2018, about +0.18 in 2023–25; larger coins near or below zero."
  },
  "themes": {
@@ -271,7 +271,7 @@
   },
   {
    "id": "ageing-share-2027",
-   "text": "Run unchanged on the first half of 2027, does ageing account for at least half of the value slowdown?",
+   "text": "Tested on the first half of 2027, which nobody has seen yet, do older coins explain at least half of the slowdown?",
    "origin": {
     "type": "measurement_limit",
     "note": "Every quarter to 2026 was seen in exploration; only a later period is held out."
@@ -330,7 +330,7 @@
    }
   }
  ],
- "what_it_adds": "Glassnode estimated how spending falls with a coin's age and Unchained described the ageing stock; this study applies age standardisation to Bitcoin's existing coins at exact quarter starts, finds that the share of the value slowdown due to ageing cannot be pinned down (about half, wide range, sensitive to age grouping), shows that small coins are spent more often than before at the same age, and documents how much the dating of coins changes the answer.",
+ "what_it_adds": "Glassnode estimated how spending falls with a coin's age and Unchained described how Bitcoin's coins have aged; this study compares coins of the same age across Bitcoin's history, finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range), shows that small coins are spent more often than coins of the same age used to be, and documents how much the dating of coins changes the answer.",
  "changelog": [
   {
    "date": "2026-12-14",

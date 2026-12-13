@@ -190,15 +190,16 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <nav class="layers" aria-label="Layers of this study"><span>This study in three layers:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
 <h2>Less spending, or older coins?</h2>
-<p>Bitcoin is often described as circulating less and less. <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate's 2024 report of a 12-year low in bitcoin velocity</a>, for example, read it as holders accumulating. That report uses a different measure from ours (all value moved, divided by supply), so this study is not a direct test of it. It asks a narrower question about the coins that already exist.</p>
-<p>Every bitcoin balance is held as <b>coins</b>: amounts created by one transaction and used up whole by a later one (technically, unspent transaction outputs). New coins are spent quickly; old coins rarely move. If the stock of coins gets older, it moves less even if coins of each age are spent as often as before. We used a method from demography (<a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa, 1955</a>), used there to tell whether a death rate fell because people got healthier or because the population got younger, to compare the two.</p>
-<p>The measure is the <b>spending velocity of the existing stock</b>: every quarter, take the coins that exist at its start, divide the value spent from them during the quarter by their value, and express it per year. It covers every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since the first block. Anything spent from coins created after the quarter started is left out, so this is the circulation of the coins already there, not all bitcoin movement. Moves between one owner's own wallets, change and consolidation are included.</p>
+<p>You may have read that bitcoin is changing hands less and less. <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate's 2024 report</a>, for example, said bitcoin's "velocity", a measure of how often money moves, had hit a 12-year low, and read that as people holding on to their bitcoin. That report measures something different from us (all bitcoin moved in a year, divided by all bitcoin in existence), so this study does not test it directly. We ask a narrower question about the bitcoin that already exists.</p>
+<p>Bitcoin is not held as one balance but as separate pieces, which we call <b>coins</b>. Each coin is created by one transaction and used up whole by a later one. (Technically, a coin is an "unspent transaction output".) New coins tend to be spent quickly; old coins rarely move. So if most coins get older, less bitcoin moves, even if coins of each age are spent just as often as before. Population researchers face the same puzzle when a death rate falls: did people get healthier, or did the population get younger? We borrowed their method (<a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa, 1955</a>) to tell the two apart.</p>
+<p>What we measure is simple: <b>how often existing coins are spent</b>. At the start of each three-month period, we take every coin that exists, then count how much of it is spent during those three months, and turn that into a yearly rate. We cover every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since Bitcoin began. Coins created during the three months are left out, so this is about the bitcoin already there, not all bitcoin movement. Moves between one owner's own wallets count as spending.</p>
 
 <h2>Small coins are spent more often than before</h2>
-<p>Counted by number of coins rather than by value, the coins that already exist are spent less often than they used to be: about 0.60 times a year per coin in 2016–17 and 0.47 in 2023–25. But they are spent more often than their ages predict. In 2023–25, coins under 0.01 BTC were spent +0.18 times a year more often than coins of the same ages were in 2013–16 (+0.10 to +0.28 across particular quarters). For coins of 0.01 to under 1 BTC the figure was -0.04 (-0.13 to +0.04), and for 1 BTC or more -0.07 (-0.16 to +0.03): neither is distinguishable from zero.</p>
+<p>Counting coins one by one, whatever their size, existing coins are spent less often than they used to be: about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25. But that is partly because coins got older. Compared with coins of the same age in 2013–16, small coins are now spent more often, not less.</p>
+<p>In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16: about one extra spend a year for every five or six coins (+0.18 a year per coin, with a range of +0.10 to +0.28 depending on which three-month periods are compared). Coins of 0.01 to under 1 BTC (-0.04, range -0.13 to +0.04) and coins of 1 BTC or more (-0.07, range -0.16 to +0.03) show no change we can tell apart from zero.</p>
 <figure class="fig" id="chart-count">
-<p class="ctitle">By number of coins, small ones are spent more often</p>
-<p class="csub">Coins spent per year per coin held, actual minus what 2013–16 rates by age predict, by coin size, 2014 to 2026</p>
+<p class="ctitle">Small coins are spent more often than coins of the same age used to be</p>
+<p class="csub">Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
 <line x1="16" y1="17" x2="38" y2="17" stroke="var(--btc)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Under 0.01 BTC</text>
 <line x1="162.39999999999998" y1="17" x2="184.39999999999998" y2="17" stroke="var(--usd)" stroke-width="3"/><text x="190.39999999999998" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">0.01–1 BTC</text>
@@ -258,17 +259,17 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Above zero: spent more often than in 2013–16.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16; below zero, less often. The small-coin line is not above zero in every year (2017 is slightly below). Hollow dots: 2026 to December 9, partial and descriptive.</p>
+<p class="read"><b>How to read this:</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16; below zero, less often. The small-coin line is not above zero in every year (2017 is slightly below). Hollow dots: 2026 to December 9, a partial year.</p>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
-<p>The gap between small coins and the larger of the other two sizes was +0.22 (+0.14 to +0.33), clearing the bar we set in advance. This establishes a contrast, not its cause. It could reflect how wallets handle small coins (gathering them together, or returning change), fee conditions, or changes in what kinds of small coins are created. The data here do not tell these apart.</p>
+<p>The difference between small coins and the other sizes was clear enough to pass the test we set in advance (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often, fees might make them cheaper or dearer to move at different times, or different kinds of small coins might be created now. These data cannot tell these apart.</p>
 
-<h2>The stock's value slowed, and the coins got older</h2>
-<p>Measured by value, the existing coins were spent at about 0.99 times their value a year in 2016–17 and about 0.63 in 2023–25. Over the same years the stock got older: coins four or more years old held about 21% of its value in 2016 and 39% in 2025.</p>
+<h2>Less bitcoin moves, and the coins got older</h2>
+<p>Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times). Over the same years the coins got older: coins four or more years old held about 21% of all bitcoin in 2016 and 39% in 2025.</p>
 <figure class="fig" id="chart-mix">
 <p class="ctitle">The coins got older</p>
-<p class="csub">Share of the value of existing coins, by age, 2012 to 2026</p>
+<p class="csub">Share of bitcoin held in coins of each age, 2012 to 2026</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
 <polygon points="46.0,224.8 76.3,224.0 106.6,233.4 136.9,251.6 167.1,244.3 197.4,231.8 227.7,236.7 258.0,246.6 288.3,252.2 318.6,244.7 348.9,258.7 379.1,262.7 409.4,260.8 439.7,256.5 470.0,260.0 470.0,300.0 439.7,300.0 409.4,300.0 379.1,300.0 348.9,300.0 318.6,300.0 288.3,300.0 258.0,300.0 227.7,300.0 197.4,300.0 167.1,300.0 136.9,300.0 106.6,300.0 76.3,300.0 46.0,300.0" fill="var(--btc)" fill-opacity="0.35" stroke="var(--bg)" stroke-width="0.8"/>
 <polygon points="46.0,147.0 76.3,159.1 106.6,146.5 136.9,191.8 167.1,197.3 197.4,185.5 227.7,156.2 258.0,186.4 288.3,199.6 318.6,187.0 348.9,204.8 379.1,217.9 409.4,215.7 439.7,203.3 470.0,200.1 470.0,260.0 439.7,256.5 409.4,260.8 379.1,262.7 348.9,258.7 318.6,244.7 288.3,252.2 258.0,246.6 227.7,236.7 197.4,231.8 167.1,244.3 136.9,251.6 106.6,233.4 76.3,224.0 46.0,224.8" fill="var(--btc)" fill-opacity="0.75" stroke="var(--bg)" stroke-width="0.8"/>
@@ -326,14 +327,14 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">4+ years old: 21% (2016), 39% (2025).</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each coloured layer is one age group, from coins under three months old at the bottom to coins eight or more years old at the top. The dark top layers grow over time. 2026 is to December 9, partial and descriptive.</p>
+<p class="read"><b>How to read this:</b> each coloured layer is one age group, from coins under three months old at the bottom to coins eight or more years old at the top. The dark top layers grow over time. 2026 is to December 9, a partial year.</p>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
-<p>We then asked what would have happened if coins of each age had kept being spent at their 2013–16 rates, with only the age mix changing. That prediction, the dashed line, falls from 0.79 to 0.60: about 54% of the actual fall.</p>
+<p>Then we asked: what if coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed? That would have lowered the yearly rate from 0.79 to 0.60, the dashed line below. That is about 54% of the fall that actually happened.</p>
 <figure class="fig" id="chart-lines">
-<p class="ctitle">Ageing predicts part of the fall</p>
-<p class="csub">Value spent per year from existing coins ÷ their value, 2012 to 2026</p>
+<p class="ctitle">Older coins explain part of the slowdown</p>
+<p class="csub">Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
 <line x1="16" y1="17" x2="38" y2="17" stroke="var(--btc)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Actual</text>
 <line x1="101.6" y1="17" x2="123.6" y2="17" stroke="var(--usd)" stroke-width="3" stroke-dasharray="6 4"/><text x="129.6" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">Ageing alone</text>
@@ -407,18 +408,18 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="344" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Hollow: 2026 (descriptive). Shaded: test windows.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> the orange line is what happened. The dashed blue line is what ageing alone predicts if coins of each age were spent at 2013–16 rates. The black line holds the 2013–16 age mix fixed and lets spending at each age change. Shaded: the two windows the test compared. Hollow dots: 2026 to December 9, partial and descriptive.</p>
+<p class="read"><b>How to read this:</b> the orange line is what happened. The dashed blue line is what older coins alone would have produced if coins of each age had been spent as often as in 2013–16. The black line keeps the 2013–16 mix of coin ages and lets spending at each age change. Shaded: the two periods we compared. Hollow dots: 2026 to December 9, a partial year.</p>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
 
-<h2>The value result is unresolved</h2>
-<p>We set two tests in advance. Ageing had to account for at least half of the fall, judged at the low end of its range across particular quarters. It accounts for 54%, with a range of 39% to 96%: the point is just above half, but the range reaches well below it, so this is <b>unresolved</b>. It is also sensitive to how coins are grouped by age: at or above half in 12 of 27 ways of running it.</p>
-<p>The second test held the 2013–16 age mix fixed. Velocity at that fixed mix is 0.82 of its 2016–17 level, about 18% lower, with a range of 0.68 to 0.99. We had set a fall of 25% as the smallest that would matter: the range runs from a fall larger than that to almost none, so this too is <b>unresolved</b>. Against 2020–22 the fixed-mix figure is 0.97.</p>
-<p>So the evidence does not settle whether the value slowdown is mainly ageing or mainly coins of each age being spent less. Both play a part; their sizes are not pinned down.</p>
+<h2>How much is just older coins? Not settled</h2>
+<p>We set two tests before running them. First: do older coins explain at least half of the slowdown? Our best estimate is 54%, just over half. But depending on which three-month periods are compared, it could be anywhere from 39% to 96%. That range reaches well below half, so the answer is <b>unresolved</b>. It also depends on how coins are grouped by age: it came out at half or more in 12 of 27 ways of running the test.</p>
+<p>Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. We had decided in advance that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is <b>unresolved</b>.</p>
+<p>So we cannot say whether the slowdown is mainly older coins or mainly coins of each age being spent less. Both play a part; how big each part is, the evidence does not settle.</p>
 <figure class="fig" id="chart-spec">
 <p class="ctitle">How you group coins by age changes the answer</p>
-<p class="csub">Share of the 2016–17 to 2023–25 fall that ageing alone explains, 27 ways of running the test</p>
+<p class="csub">Share of the slowdown that older coins alone explain, 27 ways of running the test</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
 <line x1="200.0" y1="38" x2="200.0" y2="216" stroke="var(--line)" stroke-width="1"/>
 <text x="200.0" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">0%</text>
@@ -522,27 +523,21 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="262" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Dots: three base periods. Shaded: 95% interval, main definition.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each row is one way of grouping coins by age; each dot is one run (three starting periods, three minimum coin sizes, which barely differ). The shaded band is the range across particular quarters for the main grouping. The dashed line is the bar we set in advance: half.</p>
+<p class="read"><b>How to read this:</b> each row is one way of grouping coins by age; each dot is one run (three starting periods and three minimum coin sizes, which barely differ). The shaded band is the range for the main grouping depending on which three-month periods are compared. The dashed line is the bar we set in advance: half.</p>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
-<p>With coins under three months old as their own group, ageing explains 53% to 60% of the fall; with the alternative six groups (the first six months together, and later boundaries also shifted), 47% to 51%; with all coins under a year in one group, 37% to 43%. Grouping changes how much of the fall is credited to ageing; it does not by itself show where within a coin's first year spending moved.</p>
-<p>These ranges are not the uncertainty of the main estimate. They show how the point estimate moves when the test is set up differently (three starting periods for each grouping). The uncertainty of the main estimate, 54%, comes from which quarters happen to fall in each window, and it is much wider: 39% to 96%.</p>
+<p>Grouping matters most for young coins. With coins under three months old as their own group, older coins explain 53% to 60% of the slowdown; with the first six months together, 47% to 51%; with all coins under a year together, 37% to 43%.</p>
+<p>These ranges are not the same as the uncertainty of the main estimate. They show how the estimate moves when the test is set up differently. The uncertainty of the main estimate (54%) comes from which three-month periods are compared, and it is much wider: 39% to 96%.</p>
 
 <h2>Why the numbers changed before publication</h2>
-<p>The first run of the test dated every coin to the start of the block of 1,000 Bitcoin blocks (about a week) in which it was created. A check of the method found a problem: the block straddling each quarter start put coins created just after the quarter began, and their quick spending, into that quarter's starting stock. That inflated both the velocity and its fall. We rebuilt the data from the whole chain with every block split exactly at each quarter start, and ran the same test on it unchanged.</p>
-<div class="tbl on"><table><thead><tr><th></th><th>First run (week-start dating)</th><th>Exact quarter starts</th></tr></thead><tbody>
-<tr><td>Ageing's share of the value fall</td><td>0.74 (0.63–0.88): supported</td><td>0.54 (0.39–0.96): unresolved</td></tr>
-<tr><td>Fixed-mix velocity, late ÷ early</td><td>0.85 (0.79–0.92): supported</td><td>0.82 (0.68–0.99): unresolved</td></tr>
-<tr><td>Small-output gap (by number)</td><td>+0.29: supported</td><td>+0.22: supported</td></tr>
-</tbody></table></div>
-<p>A choice about where a coin sits inside a week-long block changed the economic reading. Measurement precision is not a detail here: it moved the main value result from "largely ageing" to "unresolved". The first run's output is kept unchanged in the materials.</p>
+<p>Our first run dated each coin only roughly, to within about a week. Some coins created just after a three-month period began were counted as if they already existed at its start, along with their quick spending. That made the slowdown look bigger and more clearly due to older coins: about three quarters. When we dated every coin exactly, the share fell to about half, and the result became unresolved. The small-coin finding held. We publish both runs; the details are in layer 2. How carefully coins are dated changed the economic reading, which is why we report it here rather than in a footnote.</p>
 
 <h2>Old coins are spent more than they were</h2>
-<p>Separately, and as description only, the spending rate of older coins rose. Coins four to eight years old had about 2% of their value spent per year over 2013–16 and about 22% over 2022–25 (these periods differ from the test windows).</p>
+<p>One more pattern, which is a description and not part of the tests: older coins are spent more than they used to be. Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25 (these periods differ slightly from the ones tested).</p>
 <figure class="fig" id="chart-hazard">
 <p class="ctitle">Old coins are spent more than they were</p>
-<p class="csub">Value spent per year ÷ value held, by the coin’s age, in three periods (log scale)</p>
+<p class="csub">Share of bitcoin spent each year, by the age of its coin, in three periods (each gridline is ten times the one below)</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
 <line x1="16" y1="17" x2="38" y2="17" stroke="var(--usd)" stroke-width="3"/><text x="44" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">2013–16</text>
 <line x1="109.19999999999999" y1="17" x2="131.2" y2="17" stroke="var(--ink)" stroke-width="3"/><text x="137.2" y="22" font-family="Inter, system-ui, sans-serif" font-size="14" fill="var(--ink)">2017–21</text>
@@ -620,39 +615,39 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="334" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">4–8 years old: 2% a year (2013–16), 22% (2022–25).</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each line is one period. Left to right, coins get older; lower means spent less. The scale is logarithmic: each gridline is ten times the one below. In 2013–16 almost no coin was yet eight years old. Descriptive; not part of the test.</p>
+<p class="read"><b>How to read this:</b> each line is one period. Left to right, coins get older; lower means spent less. The scale jumps by ten at each gridline so that rare and common spending fit on one chart. In 2013–16 almost no coin was yet eight years old. A description only; not part of the tests.</p>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
 
 <h2>What the blockchain can't tell us</h2>
-<p>This is about <b>coins, not people</b>. It measures the coins that already exist at each quarter start, not all bitcoin movement. Coin movement is not economic transfer: internal wallet movements, change and consolidation are included. A coin's age is not holding time: a coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held bitcoin. Lost coins stay in the stock and look like very old unspent coins; we cannot identify them. Coins under 1,000 sats are left out, and payments on second layers such as the Lightning Network do not appear.</p>
-<p>This was not a blind confirmation. The main yearly figures had been seen while exploring, and the thresholds were fixed after that; the alternative specifications and the intervals were new to the run, not new historical data. The 2026 figures, to December 9, are partial and descriptive.</p>
+<p>This is about <b>coins, not people</b>. It covers coins that already exist, not all bitcoin movement. Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count. A coin's age is not how long anyone held bitcoin: a coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held. Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out. Coins under 1,000 sats are left out, and payments on second layers such as the Lightning Network do not appear.</p>
+<p>We had looked at the main yearly figures while exploring, before we set the tests, so this was not a blind test. What was new in the final run were the other ways of running it and the ranges. Figures for 2026 run to December 9 and describe a partial year.</p>
 
 <h2>The strongest counterargument</h2>
-<p><b>What it suggests:</b> small coins of a given age are spent more often than they were; for value, ageing and changed spending at each age both contribute, in proportions the evidence does not settle. <b>What else could explain it?</b> The small-coin result could come from what kinds of small coins are created (for example by changes in wallet change handling or data-carrying activity) rather than from coins like them being spent faster. For value, lost coins age without anyone's choice, a large custodian reshuffling its own coins makes old coins look young, and the 2013–16 reference period builds in that period's habits. <b>What tells them apart:</b> splitting small-coin spending by transaction pattern and fee conditions; a held-out period after the data used here. <b>Unresolved:</b> who moved the coins, and why.</p>
+<p><b>What it suggests:</b> small coins are spent more often than coins of the same age used to be; for the amount of bitcoin moving, both older coins and less spending at each age play a part, in proportions the evidence does not settle. <b>What else could explain it?</b> The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it, a large custodian moving its own coins makes old coins look young, and comparing with 2013–16 builds in the habits of that period. <b>What would tell them apart:</b> looking at which kinds of transactions spend small coins, and at fee conditions; and a later period that was not used here. <b>Unresolved:</b> who moved the coins, and why.</p>
 
 <h2>What it means</h2>
-<p>A falling velocity is often read as a change in behaviour: more saving, more holding, less spending. For the coins that already exist, part of the fall in value velocity is what an ageing stock produces on its own, but how large that part is could not be settled: about half, with wide uncertainty. Any claim about holding behaviour from velocity needs to account for the stock's ageing first. Behaviour at a given age did change for one part of the system: small coins are spent more often, not less.</p>
+<p>When less bitcoin moves, it is often read as people saving or holding more. For the coins that already exist, part of the slowdown is simply what happens when coins get older, but how large that part is could not be settled: about half, with wide uncertainty. Any claim about holding habits from how often bitcoin moves needs to account for older coins first. And for one part of the system, spending at a given age did change: small coins are spent more often, not less.</p>
 
 <h2>What changed in our understanding, and what comes next</h2>
-<p>We started by asking whether falling circulation shows holders sitting on their coins. A first run said the fall was mostly ageing; dating coins exactly at each quarter start reduced that to an unresolved half. The count result, small coins spent more often at the same age, held through the correction.</p>
-<p><b>What this study adds:</b> <a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode</a> estimated how spending falls with a coin's age and <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained</a> described the ageing stock; this study applies age standardisation to Bitcoin's existing coins at exact quarter starts, finds that the share of the value slowdown due to ageing cannot be pinned down (about half, wide range, sensitive to age grouping), shows that small coins are spent more often than before at the same age, and documents how much the dating of coins changes the answer.</p>
+<p>We started by asking whether bitcoin moving less shows holders sitting on their coins. A first run said the slowdown was mostly older coins; dating coins exactly reduced that to an unresolved half. The small-coin result held through the correction.</p>
+<p><b>What this study adds:</b> <a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode</a> estimated how spending falls with a coin's age and <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained</a> described how Bitcoin's coins have aged; this study compares coins of the same age across Bitcoin's history, finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range), shows that small coins are spent more often than coins of the same age used to be, and documents how much the dating of coins changes the answer.</p>
 <div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
 <!-- next-questions -->
-<ul><li>What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?</li><li>Did spending shift within a coin's first year, from its first weeks to its later months?</li><li>Run unchanged on the first half of 2027, does ageing account for at least half of the value slowdown?</li></ul>
+<ul><li>What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?</li><li>Did spending shift within a coin's first year, from its first weeks to its later months?</li><li>Tested on the first half of 2027, which nobody has seen yet, do older coins explain at least half of the slowdown?</li></ul>
 <!-- /next-questions --></div>
 
 <h2>What this means for you</h2>
-<p>When you read that bitcoin velocity hit a new low, ask whether the coins simply got older. For the existing stock, measured by value, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.</p>
+<p>When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.</p>
 
 <h2>Questions</h2>
-<div class="qa"><h3>What is a coin here?</h3><p>An unspent transaction output: an amount locked by a transaction until a later one spends it whole. A wallet balance is usually several coins. A coin can be spent only once; "spent more often" means a larger share of the coins of that size and age were spent in a year.</p></div>
-<div class="qa"><h3>Is this the same as the velocity figures I see elsewhere?</h3><p>No. The <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate</a> figure divides all value moved by the supply. Ours follows only the coins that exist at the start of each quarter and leaves out anything spent from coins created after it.</p></div>
-<div class="qa"><h3>Does this mean people aren't holding bitcoin longer?</h3><p>It doesn't say anything about people. For the existing coins, measured by value, it could not settle how much of the slowdown is ageing and how much is coins of each age being spent less.</p></div>
-<div class="qa"><h3>Why did the result change before publication?</h3><p>The first run dated coins to the start of week-long blocks of the chain, which let some coins created just after a quarter began count in that quarter's starting stock. Dating them exactly lowered ageing's share from about three quarters to about half and made it unresolved. Both runs are published.</p></div>
-<div class="qa"><h3>Do you identify anyone?</h3><p>No. Only totals by creation block range, size and month are used and published. No address, transaction or holder is identified.</p></div>
-<div class="qa"><h3>Will these numbers change?</h3><p>The test code was fixed before it was first run and has not been changed. Any later revision would be published as a new, dated version, with this one kept.</p></div>
+<div class="qa"><h3>What is a coin here?</h3><p>A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one (technically, an unspent transaction output). A wallet balance is usually several coins. A coin can be spent only once, so "spent more often" means that more of the coins of that size and age were spent in a year.</p></div>
+<div class="qa"><h3>Is this the same as the "velocity" figures I see elsewhere?</h3><p>No. The <a href="https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/">CryptoSlate</a> figure divides all bitcoin moved by all bitcoin in existence. Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.</p></div>
+<div class="qa"><h3>Does this mean people aren't holding bitcoin longer?</h3><p>It doesn't say anything about people. For the coins that already exist, it could not settle how much of the slowdown comes from older coins and how much from coins of each age being spent less.</p></div>
+<div class="qa"><h3>Why did the result change before publication?</h3><p>The first run dated coins only to within about a week, which let some coins created just after a three-month period began count as if they existed at its start. Dating them exactly lowered the share explained by older coins from about three quarters to about half and made it unresolved. Both runs are published.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish only totals for each three-month period, coin age group and size group. No address, transaction or holder is identified.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The method was fixed before it was first run and has not been changed. Any later revision would be published as a new, dated version, with this one kept.</p></div>
 </div>
 
 <!-- where-next -->
@@ -704,7 +699,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </ul>
 <h3>What this adds to earlier work</h3>
 <p><a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode's 2024 analysis</a> estimated how the chance of a coin being spent falls with its age. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/">Liu, Zhang and Zhao (2022)</a> built cohort tables of Bitcoin outputs and a velocity definition, and <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained's "geology" of coin ages</a> tracked the stock's ageing. <a href="https://arxiv.org/abs/2607.03124">Open Bitcoin Metrics</a> publishes spent value by age band. Among the work we reviewed, none applies reference-based age standardisation to the long-run fall in velocity of eligible quarter-start outputs; the method is <a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa's (1955)</a>. What this study adds is that application, its sensitivity to age grouping and dating, and the separate count result.</p>
-<p><a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode</a> estimated how spending falls with a coin's age and <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained</a> described the ageing stock; this study applies age standardisation to Bitcoin's existing coins at exact quarter starts, finds that the share of the value slowdown due to ageing cannot be pinned down (about half, wide range, sensitive to age grouping), shows that small coins are spent more often than before at the same age, and documents how much the dating of coins changes the answer.</p>
+<p><a href="https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/">Glassnode</a> estimated how spending falls with a coin's age and <a href="https://www.unchained.com/blog/geology-of-lost-coins">Unchained</a> described how Bitcoin's coins have aged; this study compares coins of the same age across Bitcoin's history, finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range), shows that small coins are spent more often than coins of the same age used to be, and documents how much the dating of coins changes the answer.</p>
 </section>
 </details>
 
