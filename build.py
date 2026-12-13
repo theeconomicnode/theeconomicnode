@@ -1499,7 +1499,7 @@ def register_body():
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
     else:
         out.append('<p>No corrections to published findings yet. Revisions, including changes made before a study was first published, are listed on the <a href="/corrections/">corrections page</a>.</p>')
-    out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists only the fingerprints of protocols we froze on December 9, 2026; protocols frozen since then are not on it yet.</p>')
+    out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists the fingerprint of every protocol we have frozen, with its real dates and whether its Bitcoin timestamp came before or after the run.</p>')
     return '\n'.join(out)
 
 def study_head(entry, sj, files, head_doc=''):
