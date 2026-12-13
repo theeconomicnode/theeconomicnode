@@ -1,18 +1,17 @@
 # Translation review: /ja/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `d090551ce12fc670cedf526820300f73b6a95ddef59341651e0df2b5a14e1bec`; 8510 tokens in, 3329 out; about $0.03.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `d5a64435c10cb2c37c45a6fc3a53dd3ed404516edef80024e69f41f5d2dc2dfc`; 8524 tokens in, 3337 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation should preserve the role of the tests as criteria the result was meant to pass and identify the exact date to which the late timestamp attests.
+Only after the fix below. The Japanese title of the second study should distinguish on-chain spending from general use.
 
 ## Findings
 
-- **F1** (major, segment 36): 「その結果の合否を判定するために事前に定めた検定」 describes tests chosen to assess pass or fail, but does not convey that these were the tests the published result was meant to pass.  
-  Proposed fix: 公開された結果を、その結果が通過すべきものとして事前に定められた検定と照らし合わせたりすることがまだできません。
-- **F2** (critical, segment 39): 「その後の日付までに」 can mean an unspecified later date or a date after the timestamp was made. “By that later date” refers specifically to the date of the Bitcoin timestamp made after the run.  
-  Proposed fix: その証明が示すのは、実行後に付けられたビットコイン上のタイムスタンプの日付までに、プロトコルが存在していたことだけです。
+- **F1** (major, segment 39): 「頻繁に使われる」 can mean that the coins are used more often in general. In the English study title, “spent” refers to the specific on-chain event of a coin being used as a transaction input.  
+  Proposed fix: <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins are spent more often</a> [ビットコインでは、少額のコインのほうがトランザクションの入力として使われる頻度が高い]
 
 ## Could not verify
 
-- The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their text and order could not be checked.
+- Segment 9: The English does not specify whether “output size” means the output’s monetary value or its serialized size. The Japanese leaves that distinction open as well.
+- Segments 24–25: The two OpenTimestamps commands are referenced but are not included in the supplied segments.

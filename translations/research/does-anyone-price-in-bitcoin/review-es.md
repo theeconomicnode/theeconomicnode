@@ -1,26 +1,24 @@
 # Translation review: /es/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `9ed8f7cda4e3b1261e23f2375ad4afb0eb2961826126b1fa0d3ee1eca5874af7`; 35892 tokens in, 7543 out; about $0.07.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `a1809502f791ccb02666f9ada2a0a5a261d8a08670dfece6d5844b6794787645`; 35926 tokens in, 10180 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The description omits when the predictions were frozen relative to opening the data. The other fixes clarify the statistical tie classifications, what the measures page lists, and the nature of an internal AI audit.
+Only after the fixes below. The description should identify the amounts as bitcoin amounts and say explicitly that the predictions were tested. The remaining fixes clarify what the data cannot distinguish, what gets reviewed, and what the study claims about its audit trail and licensing.
 
 ## Findings
 
-- **F1** (critical, segment 2): «Predicciones congeladas de antemano» omits the specified cutoff: the predictions were frozen before the data was opened, not merely before the tests were run.  
-  Proposed fix: ¿Los importes pequeños en bitcoin son hoy redondos en dólares o en bitcoin? Analizamos todos los bloques desde 2010 y pusimos a prueba predicciones que habíamos congelado antes de abrir los datos.
-- **F2** (major, segment 119): «2023–24 quedaron empatados» makes the two years sound tied with each other. The tie classification applies to the comparison between the dollar and bitcoin measures within each year.  
-  Proposed fix: En los días tranquilos, los dólares también iban por delante en 2020–22 entre las transacciones simples, y en 2023–24 la comparación entre las dos medidas se clasificó como «empate».
-- **F3** (major, segment 127): «2023–24 quedaron empatados» makes the two years sound tied with each other rather than reporting the outcome of the comparison within each year.  
-  Proposed fix: En los días tranquilos, los dólares también iban por delante en 2020–22, y en 2023–24 la comparación entre las dos medidas se clasificó como «empate».
-- **F4** (major, segment 241): «Los dos años empatados» makes the years sound tied with each other. The English refers to two years in which the dollar–bitcoin comparison received the statistical tie classification.  
-  Proposed fix: Y los dos años en que la comparación se clasificó como «empate», 2023–24, son aquellos cuyos resultados sospechamos que están distorsionados.
-- **F5** (major, segment 302): In «cada estudio que las usa en nuestra página de medidas», the location can attach to where studies use the definitions. The English says the measures page lists the definitions alongside every study that uses them.  
-  Proposed fix: En nuestra <a href="/methods/measures/">página de medidas</a> se enumeran las definiciones compartidas junto con todos los estudios que las usan.
-- **F6** (major, segment 333): «Revisión al estilo de un árbitro» and «auditoría de árbitro» are unclear in Spanish about the academic format; the second can imply that a referee performed the audit. The English describes an internal AI review modeled on an academic referee report.  
-  Proposed fix: Replace «una revisión al estilo de un árbitro» with «una revisión con formato de informe de evaluación académica», and «auditoría de árbitro R1, R7» with «auditoría en ese formato R1, R7».
+- **F1** (major, segment 2): «Los importes pequeños» omits that these are amounts of bitcoin. «Usamos todos los bloques desde 2010 y predicciones congeladas» says the predictions were used but does not say they were put to the test.  
+  Proposed fix: ¿Los importes pequeños de bitcoin son hoy redondos en dólares o en bitcoin? Analizamos todos los bloques desde 2010 y pusimos a prueba predicciones congeladas antes de abrir los datos.
+- **F2** (major, segment 60): «Estos datos no permiten separarlo» has no clear antecedent for «lo». It can sound as though the data cannot isolate the effect on the proportions, whereas the English says the data cannot distinguish change outputs from other outputs.  
+  Proposed fix: Estos datos no permiten distinguir las salidas de cambio de las demás.
+- **F3** (major, segment 100): In «se vuelve a ejecutar el análisis que lo sustenta y se revisa», the final «se revisa» can attach to «el análisis». The English explicitly says that each finding is reviewed.  
+  Proposed fix: <b>Mira cómo se hace la investigación.</b> <a href="/methods/">Nuestros métodos: cómo se pone a prueba cada hallazgo, cómo se vuelve a ejecutar el análisis que lo sustenta y cómo se revisa el hallazgo.</a>
+- **F4** (major, segment 242): «Quedó fijada en un commit del código» specifies a repository commit as evidence of the choice. The English says the choice «was committed and logged» before the run but does not explicitly identify a code commit as the record.  
+  Proposed fix: Esa elección quedó fijada y se registró antes de la ejecución, pero no figura en el texto congelado.
+- **F5** (major, segment 296): «Las dos series de precios no son nuestras» adds a separate claim about ownership. «Not ours to relicense» states only that the project is not entitled to relicense the series.  
+  Proposed fix: No nos corresponde otorgar una nueva licencia para ninguna de las dos series de precios:
 
 ## Could not verify
 
-- The rendered tables and charts and the contents of linked pages and files were not provided; only the supplied segments could be checked.
+- Segment 127: «Dollars first lead in 2025» is ambiguous because the same segment reports earlier calm-day leads, and segment 64 reports earlier all-days leads. The Spanish reads it as the start of the lasting lead, consistent with the rule described in segments 64 and 241.

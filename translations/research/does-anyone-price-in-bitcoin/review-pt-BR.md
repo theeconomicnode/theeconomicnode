@@ -1,31 +1,27 @@
 # Translation review: /pt/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `be59f4266071b3000b98936e951901e0d8b80de57ec83e685ee5487f8a556cfc`; 35582 tokens in, 9876 out; about $0.08.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `f5bad81a668ffbf7adedf413c446b22a0e9582674ae075fb61dedf0ce893408d`; 35580 tokens in, 8090 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation can be published as a labelled translation once it preserves the stated limitation on identifying token protocols, resolves the wording of the 2025 finding with the authors, and fixes the passages that obscure what was counted or what is available for review.
+Only after the fixes below. The translation should keep the summary’s measured population clear, distinguish the proposed explanations, and state the technical comparisons without changing what they measure.
 
 ## Findings
 
-- **F1** (major, segment 11): “A parcela de saídas” introduces a new denominator without saying which outputs it covers. The English carries forward the small amounts sent in simple transactions from segment 10; the Portuguese can be read as referring to all outputs.  
-  Proposed fix: <b>Menos do que antes:</b> entre esses valores enviados, a parcela de múltiplos exatos de 1.000 sats teve média de 21,5% em 2015–19 e de 6,7% em 2022–26. A queda se mantém nas duas verificações que fixamos de antemão e em mais uma verificação (tabela em "Métodos e resultados completos"). A parcela de valores redondos em dólares variou entre 1,7% e 5,1% ao ano, um pouco mais alta em média do que em 2015–19.
-- **F2** (major, segment 16): In “saídas pequenas [...] em transações simples com valor redondo,” “com valor redondo” can modify the transactions. The chart measures whether each output amount is round, not whether the transaction total is round.  
-  Proposed fix: Parcela com valor redondo entre as saídas pequenas (menos de US$ 100) em transações simples, por ano, 2014–2026 (2026 até 9 de dezembro)
-- **F3** (critical, segment 72): “Não permitem identificar quais saídas estão associadas a tokens” changes the stated limitation. The immediate antecedent of “them” in “this data can't identify them” is “token protocols,” not individual outputs associated with tokens.  
-  Proposed fix: O momento é compatível com protocolos de tokens, mas estes dados não permitem identificar esses protocolos.
-- **F4** (critical, segment 127): “A vantagem duradoura dos dólares começa em 2025” adds “duradoura” to the formal finding. That reading fits the rule described elsewhere, but this segment says “Dollars first lead in 2025” and also reports an earlier lead on calm days. The translation should not resolve that ambiguity without author confirmation.  
-  Proposed fix: If the English is retained, translate the opening clause as: “Os dólares lideram pela primeira vez em 2025, tanto considerando todos os dias quanto considerando apenas os dias calmos”. If the authors mean the first year of a sustained lead, clarify that in the authoritative English before retaining “vantagem duradoura”.
-- **F5** (major, segment 193): “O primeiro ano completo da Kraken” can be read as Kraken's first full year of operation. The date refers to coverage in the Kraken price series used for the comparison.  
-  Proposed fix: para cada ano a partir do primeiro ano completo da série da Kraken
-- **F6** (major, segment 299): “A equipe vermelha (red team) de IA [...] sem edição” names the team rather than its review among the materials published unedited.  
-  Proposed fix: <b>Revisões:</b> <a href="/research/does-anyone-price-in-bitcoin/materials/#reviews">a revisão de artefatos, a revisão feita pela equipe vermelha (red team) de IA (25 achados) e as duas revisões externas por IA</a>, sem edição, com nossa resposta a cada achado.
-- **F7** (major, segment 302): “Cada estudo que as usa na nossa página de medidas” can make the page sound like the place where the studies use the definitions. The English directs readers there for the list of definitions and the studies that use them.  
-  Proposed fix: Definições compartilhadas, listadas na nossa <a href="/methods/measures/">página de medidas</a> junto com todos os estudos que as usam.
-- **F8** (major, segment 337): “Em movimentações de stablecoins” adds a specific object of analysis—stablecoin movements—to the description of the removed paper. The English describes it only as a stablecoin paper about round-dollar amounts.  
-  Proposed fix: o artigo sobre stablecoins e valores redondos em dólares (Applied Economics Letters, 2026)
+- **F1** (major, segment 11): “A parcela de saídas com valores redondos em dólares variou entre 1,7% e 5,1% ao ano” shifts from the small amounts just discussed to an unqualified reference to outputs. The English refers to the dollar-round share of the same small amounts; the range is across annual shares, not an annual rate of change.  
+  Proposed fix: Entre esses mesmos valores enviados, a parcela redonda em dólares ficou entre 1,7% e 5,1%, conforme o ano, e foi um pouco maior, em média, do que em 2015–19.
+- **F2** (major, segment 36): “Distinguir as duas explicações” can point to the two mechanical mechanisms just described, as though the proposed checks would distinguish one from the other. The checks address whether each mechanism could account for a pattern that might otherwise be attributed to behavior.  
+  Proposed fix: <b>O que permitiria distinguir efeitos mecânicos de efeitos comportamentais:</b> para verificar o efeito da detecção, repetir a comparação em dias calmos
+- **F3** (major, segment 57): “Só então para expressar preços” reduces setting prices in a currency to expressing prices in it. The distinction matters here: a price can be displayed in a currency other than the one in which it was set.  
+  Proposed fix: primeiro algo que as pessoas usam para poupar, depois para pagar e só então para definir preços nessa moeda.
+- **F4** (major, segment 72): “O momento é compatível com protocolos de tokens” makes the comparison sound like compatibility with the protocols themselves. The English points to a timing match between the jumps in output counts and activity associated with token protocols, while stopping short of identifying them.  
+  Proposed fix: As datas desses saltos são compatíveis com a atividade associada a protocolos de tokens, mas estes dados não permitem identificar esses protocolos.
+- **F5** (major, segment 76): “A principal parcela redonda em bitcoin” makes “principal” modify the share, rather than the criterion used to calculate it. This obscures that the dollar lead is against the main bitcoin measure, not the finer one.  
+  Proposed fix: a parcela de valores redondos em dólares, descontado o acaso, supera a parcela de valores classificados como redondos em bitcoin pelo critério principal.
+- **F6** (major, segment 263): “A parcela escrita até o último satoshi” does not clearly identify the statistic as the share of outputs whose amounts used the finest decimal place. It can instead suggest that the amounts were simply recorded in full.  
+  Proposed fix: A parcela de saídas cujos valores exigiam precisão até a casa de um satoshi subiu de cerca de 40% em 2012 para mais de 70% nos anos recentes (60,1% no conjunto de todos os anos)
 
 ## Could not verify
 
-- Whether “first lead” in segment 127 is intended to mean the first year of the sustained lead rather than the first lead of any kind.
-- Whether the link text in segment 99 is the official title of the linked methods note or descriptive text. If it is the title, the glossary requires the English title followed by the Portuguese translation in square brackets.
+- Segment 99: The linked page was not supplied, so it is unclear whether the link text is its formal English title, which the glossary requires retaining alongside the Portuguese translation, or just a descriptive label.
+- Segment 127: The English says “first lead in 2025” but also reports a lead on calm days in 2020–22. The translation follows the literal first-ever reading; segments 64, 69 and 241 suggest the intended claim is that the lasting lead begins in 2025.
