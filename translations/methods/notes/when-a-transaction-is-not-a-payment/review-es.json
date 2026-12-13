@@ -1,0 +1,88 @@
+{
+ "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "lang": "es",
+ "translation_sha256": "a4dc0ae4dd83c64c5d818c4d1e1320bdfda9b0964190fe3c45701bf6d0cd1ec9",
+ "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 26656,
+ "tokens_in": 6586,
+ "tokens_out": 4015,
+ "cost_usd": 0.0267,
+ "usage": {
+  "prompt_tokens": 6586,
+  "completion_tokens": 4015,
+  "total_tokens": 10601,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3167,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to restore the scope of the description, preserve the English hedge, and clarify what the reported proportions measure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Cómo sesgan las medidas y cómo las tratamos” omits that these are Bitcoin measures and that the studies handle the patterns. “Lotes” also names the batches rather than the practice of batching.",
+   "fix": "Por qué las salidas en cadena no son pagos: el cambio, la agrupación, la consolidación y las autotransferencias; cómo estos patrones distorsionan las métricas de Bitcoin y cómo los tienen en cuenta nuestros estudios."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Donde otros dirían” means others would use those terms; the English “where others might say” leaves that as a possibility.",
+   "fix": "donde otros podrían decir \"pagos\" o \"personas\""
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Salidas en dólares redondos” can suggest that the outputs themselves are denominated in dollars. The label refers to outputs whose value is a round amount when expressed in dollars.",
+   "fix": "salidas con importes redondos en dólares"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“En todos los tamaños en dólares” can be read as saying the stated percentages hold in every dollar-value class. The percentages pool outputs across all dollar values within each transaction shape.",
+   "fix": "En la misma tabla para 2025, al considerar en conjunto todos los importes en dólares, el 4.5 % de las salidas en transacciones simples eran múltiplos exactos de 10 000 sats, frente al 3.8 % en los lotes y el 2.7 % en las consolidaciones."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Otra regla muy citada” suggests frequent citation, whereas “another widely described rule” says that the rule is described in many sources.",
+   "fix": "Otra regla descrita en muchas fuentes"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 29,
+   "problem": "In “las billeteras modernas se esfuerzan por burlarlas y sus tasas de error cambian”, “sus tasas de error” can refer to the wallets. The error rates are those of the rules used to guess which output is change.",
+   "fix": "las billeteras modernas se esfuerzan por eludir esas reglas, y las tasas de error de esas reglas cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“La proporción en dólares o la proporción en bitcoin” can be read as a split between dollar-denominated and bitcoin-denominated outputs. The two measures are shares of outputs with round amounts when expressed in each currency.",
+   "fix": "el cambio puede alterar la proporción de salidas con importes redondos en dólares o la proporción de salidas con importes redondos en bitcoin, y los datos no permiten distinguir las salidas de cambio de las demás"
+  }
+ ],
+ "could_not_verify": [
+  "Only the table headers were supplied, so the table body could not be checked.",
+  "The script body was not supplied, so only the surrounding instructions and command could be checked."
+ ],
+ "responses": {}
+}
