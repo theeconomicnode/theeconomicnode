@@ -72,7 +72,7 @@ Founder rule, December 10, 2026: every chart reads on a 390px-wide phone screen,
 
 ## Narration (podcast and long video)
 
-The study page is read aloud as written (`tools/media/narration.py`): title, headings, paragraphs and list items, in order; tables, code and figures are skipped. Mark any passage that only works on screen with `data-audio="skip"`. The narration's files (transcript, subtitles, chapters, `episode.json`) go in `media/<slug>-v<version>/`, not in the study folder; the audio and video go in the release that `episode.json` names. Chart captions in `study.json` that appear word for word in the page decide when each chart is shown in the long video.
+The study page is read aloud as written (`tools/media/narration.py`): title, headings, paragraphs and list items, in order; tables, code and figures are skipped. Mark any passage that only works on screen with `data-audio="skip"`. The narration's files (transcript, subtitles, chapters, `episode.json`) go in `media/<slug>-v<version>/`, not in the study folder; the audio and video go in the release that `episode.json` names. The podcast reads the whole article; the narrated YouTube video reads only the page top: the title, "The finding in one sentence", "In 30 seconds" and "What it means" (founder, December 13, 2026), so keep those headings exactly. Chart captions in `study.json` that appear word for word in the page decide when each chart is shown in the video; if none appears in the top, the first chart is shown during "In 30 seconds".
 
 ## Ask your AI about this study (every study, automatic)
 
