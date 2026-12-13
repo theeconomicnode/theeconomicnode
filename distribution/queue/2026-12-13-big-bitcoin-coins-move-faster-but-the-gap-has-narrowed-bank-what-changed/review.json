@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
+ "post_sha256": "415b2beb8a1eb6174671069ea7c79740e33ff66795f261884a1a40538e4badc4",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0182,
+ "usage": {
+  "prompt_tokens": 24151,
+  "completion_tokens": 7919,
+  "total_tokens": 32070,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4020,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The rounded rates and the narrowing are supported. Name the gap and give readers a comparison that shows the narrowing, not just the decline in the largest band.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“The size gap narrowed” can sound like a gap in coin amounts. The text gives the largest band's rates, which show that the band slowed but do not by themselves show that rates across sizes converged.",
+   "fix": "Use “the turnover gap between the largest and smallest coins” and add that “the smallest coins sped up from under 1 to about 2 a year”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Coins, not people” distinguishes the unit but leaves “spent” open to a payment reading. The X version already explains that transfers within one owner's wallets count.",
+   "fix": "Use “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "“Across three eras” does not name the first two eras in the alt, and the listed values have no explicit per-year unit or source credit there. The body supplies the dates and unit for the largest band only.",
+   "fix": "Name “2014–19, 2020–22 and 2023–25”, label the values “times a year, for the amount held” and retain “Source: The Economic Node.” in the chart or accompanying caption."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The “Slope chart” alt entry indicates an image for a text-only X version.",
+   "fix": "Keep the X version text only."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered slope chart itself retains the source credit, units, full period labels and caption."
+ ],
+ "responses": {}
+}
