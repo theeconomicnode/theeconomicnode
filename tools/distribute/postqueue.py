@@ -48,7 +48,7 @@ FOUNDER_EXCEPTIONS = {
 }
 # One-off release days the founder ordered outside the fixed weekdays (by date, with his words). Never add one without him.
 FOUNDER_RELEASE_DAYS = {
-    dt.date(2026, 12, 13): 'founder, Dec 12 2026 22:15Z: "have #9 go out Sunday 9am, its a one time thing and then we will keep regular schedule"',
+    dt.date(2026, 12, 13): 'founder, Dec 13 2026 13:37Z and 13:46Z: "i want to publish it today if we have another one for monday" / "#16 you can probably still post for 9am" (#16; #9 moved to Monday)',
 }
 RELEASE_RULE_FROM = dt.date(2026, 12, 12)   # launches before this date were scheduled under the old rule
 RELEASES = os.path.join(ROOT, 'distribution', 'releases.toml')
