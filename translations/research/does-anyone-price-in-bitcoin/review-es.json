@@ -1,80 +1,80 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "es",
- "translation_sha256": "dd1bb22f9269ed72ec6050bb06506551af0e07706eb9a723603f873b2e2b309d",
+ "translation_sha256": "9ed8f7cda4e3b1261e23f2375ad4afb0eb2961826126b1fa0d3ee1eca5874af7",
  "source_sha256": "ecff8cf75e4cbbe0362770ba3b98d46283db1d53c7c37a6b5cb7033447638c7a",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 134811,
- "tokens_in": 35870,
- "tokens_out": 7734,
- "cost_usd": 0.0745,
+ "bytes_sent": 134904,
+ "tokens_in": 35892,
+ "tokens_out": 7543,
+ "cost_usd": 0.0736,
  "usage": {
-  "prompt_tokens": 35870,
-  "completion_tokens": 7734,
-  "total_tokens": 43604,
+  "prompt_tokens": 35892,
+  "completion_tokens": 7543,
+  "total_tokens": 43435,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6844,
+   "reasoning_tokens": 6703,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish as a labelled translation only after the fixes below. The description weakens the protocol’s freeze claim, and several passages risk misidentifying what was measured or what changed in the revision log.",
+ "verdict": "Only after the fixes below. The description omits when the predictions were frozen relative to opening the data. The other fixes clarify the statistical tie classifications, what the measures page lists, and the nature of an internal AI audit.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Predicciones fijadas” says the predictions were set in advance but does not preserve the explicit claim that they were frozen. “Cada bloque desde 2010, probado” also makes the blocks sound like what was tested, rather than the data used to test the predictions.",
-   "fix": "Se usaron todos los bloques desde 2010 para poner a prueba predicciones que se habían congelado antes de abrir los datos."
+   "problem": "«Predicciones congeladas de antemano» omits the specified cutoff: the predictions were frozen before the data was opened, not merely before the tests were run.",
+   "fix": "¿Los importes pequeños en bitcoin son hoy redondos en dólares o en bitcoin? Analizamos todos los bloques desde 2010 y pusimos a prueba predicciones que habíamos congelado antes de abrir los datos."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 11,
-   "problem": "“Se movió entre el 1.7 % y el 5.1 % al año” can be read as a rate of change per year. The figures are the range of the annual shares, not the amount by which the share moved each year.",
-   "fix": "La proporción anual de importes redondos en dólares osciló entre el 1.7 % y el 5.1 %, con un promedio un poco mayor que en 2015–19."
+   "segment": 119,
+   "problem": "«2023–24 quedaron empatados» makes the two years sound tied with each other. The tie classification applies to the comparison between the dollar and bitcoin measures within each year.",
+   "fix": "En los días tranquilos, los dólares también iban por delante en 2020–22 entre las transacciones simples, y en 2023–24 la comparación entre las dos medidas se clasificó como «empate»."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 16,
-   "problem": "In “transacciones simples con un importe redondo,” the round amount can be read as a property of the transaction. The chart measures whether each eligible output has a round amount.",
-   "fix": "Entre las salidas pequeñas (menos de 100 dólares) de transacciones simples, proporción de las que tienen un importe redondo, por año, 2014–2026 (2026 hasta el 9 de diciembre)"
+   "segment": 127,
+   "problem": "«2023–24 quedaron empatados» makes the two years sound tied with each other rather than reporting the outcome of the comparison within each year.",
+   "fix": "En los días tranquilos, los dólares también iban por delante en 2020–22, y en 2023–24 la comparación entre las dos medidas se clasificó como «empate»."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 22,
-   "problem": "“Quien cuenta en dólares envía 50 dólares” and “Quien cuenta en bitcoin envía exactamente 0.001 BTC” read as general rules about what people send. The English gives two illustrative cases.",
-   "fix": "Por ejemplo, alguien que hace sus cuentas en dólares envía 50 dólares, que aparecen en la cadena como un importe no redondo, como 0.00052381 BTC. Otra persona, que hace sus cuentas en bitcoin, envía una cifra redonda: 0.001 BTC."
+   "segment": 241,
+   "problem": "«Los dos años empatados» makes the years sound tied with each other. The English refers to two years in which the dollar–bitcoin comparison received the statistical tie classification.",
+   "fix": "Y los dos años en que la comparación se clasificó como «empate», 2023–24, son aquellos cuyos resultados sospechamos que están distorsionados."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 329,
-   "problem": "Leaving “small outputs” and “large outputs” in English makes the revision log look as though the change was from English to Spanish. It records a change from the technical term “outputs” to the plain-language phrase “amounts sent.”",
-   "fix": "Redacción en lenguaje sencillo en la parte superior de la página: &quot;salidas pequeñas&quot; y &quot;salidas grandes&quot; ahora dicen &quot;pequeñas cantidades enviadas&quot; y &quot;grandes cantidades enviadas&quot;"
+   "segment": 302,
+   "problem": "In «cada estudio que las usa en nuestra página de medidas», the location can attach to where studies use the definitions. The English says the measures page lists the definitions alongside every study that uses them.",
+   "fix": "En nuestra <a href=\"/methods/measures/\">página de medidas</a> se enumeran las definiciones compartidas junto con todos los estudios que las usan."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 337,
-   "problem": "“El artículo sobre stablecoins y dólares redondos” makes stablecoins and “round dollars” sound like separate topics. The removed paper is described as being about stablecoin amounts that are round in dollars.",
-   "fix": "el artículo sobre importes en stablecoins que son redondos en dólares (Applied Economics Letters, 2026)"
+   "segment": 333,
+   "problem": "«Revisión al estilo de un árbitro» and «auditoría de árbitro» are unclear in Spanish about the academic format; the second can imply that a referee performed the audit. The English describes an internal AI review modeled on an academic referee report.",
+   "fix": "Replace «una revisión al estilo de un árbitro» with «una revisión con formato de informe de evaluación académica», and «auditoría de árbitro R1, R7» with «auditoría en ese formato R1, R7»."
   }
  ],
  "could_not_verify": [
-  "Rendered charts, table cells not included in the supplied segments, and the contents of linked materials were not available for comparison."
+  "The rendered tables and charts and the contents of linked pages and files were not provided; only the supplied segments could be checked."
  ],
  "responses": {}
 }

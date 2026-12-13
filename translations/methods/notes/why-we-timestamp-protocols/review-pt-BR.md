@@ -1,18 +1,16 @@
 # Translation review: /pt/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `9e4dfc9057721df1589e2bc786e00b5e347a137c580836666651e0575fa8ce04`; 7555 tokens in, 2122 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `c96284b1b4edc42e7d108b17ec8d8bb8e629ccd242d179c23a5050841e3ab223`; 7564 tokens in, 3321 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The December 13 update should distinguish what the late timestamp proves from when the file actually existed, and make clear that the other protocols were timestamped after their respective runs.
+Yes. The translation is faithful enough to publish as a labelled translation; no critical or major fixes are required.
 
 ## Findings
 
-- **F1** (critical, segment 39): “O protocolo existia naquela data posterior” says the protocol existed on that later date. “Existed by that later date” gives only an upper bound: the protocol already existed no later than that date.  
-  Proposed fix: Essa prova mostra apenas que o protocolo já existia, no mais tardar, naquela data posterior.
-- **F2** (major, segment 39): In the sentence about the other protocols, “depois da execução” can refer back to the second study’s run. “After their run” refers to each protocol’s own run.  
-  Proposed fix: Vários outros protocolos congelados desde 10 de dezembro também só receberam o carimbo de tempo depois das respectivas execuções.
+None.
 
 ## Could not verify
 
-- The two OpenTimestamps commands referenced in segments 24–25 were not included, so their preservation could not be checked.
+- Segment 9: The English does not specify whether “output size” means the amount of bitcoin in an output or its size in bytes. The Portuguese preserves that ambiguity.
+- Segments 24–25: The two OpenTimestamps commands are mentioned but not included in the supplied segments, so their transcription could not be checked.

@@ -1,28 +1,30 @@
 # Translation review: /zh/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `2c26c94223ed97bc8f74f96c0a78f95ec952e65eea2cd44baf809b0cf3ceb34b`; 35644 tokens in, 8462 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `ca392bafce70bfb760eee698ee4b0a62940feebf1a049fb946c2690abd25e41a`; 35675 tokens in, 7990 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish transaction outputs from newly issued coins, make clear that the cited percentages refer to transfer value rather than transaction counts, and correct the wording of two revision-log entries.
+Only after the fixes below. The translation needs to make clear what was timestamped before the second scan results were opened, how many times the tests were run, and which measure leads at the 1,000-sat level. The remaining fixes clarify what was measured, what was released, and what wording changed in the revision log.
 
 ## Findings
 
-- **F1** (major, segment 60): “交易创建的币” can read as newly minted coins. The sentence is about transaction outputs, including change, not bitcoin issuance.  
-  Proposed fix: 我们统计的是交易生成的输出，其中包括找零输出。
-- **F2** (major, segment 262): “统计有多少金额” can be read as totaling monetary value. The English says the prior work did not count how many outputs met each rounding criterion.  
-  Proposed fix: 在我们读过的研究中，没有一项覆盖比特币的整个历史，并在同一批链上输出中按金额档并列统计按美元计为整额的输出数量和按比特币计为整额的输出数量。
-- **F3** (critical, segment 265): “比特币不能充当记账单位” can imply that bitcoin is incapable of serving as a unit of account. The English attributes to Yermack a judgment, based on observed prices, that it fails to serve that role.  
-  Proposed fix: 根据价格数据，认为比特币未能发挥记账单位的作用
-- **F4** (critical, segment 265): “约 90% 的链上交易量” and “约 75% 的真实交易量” can be read as percentages of transaction counts. The English refers to the value transferred, with the second percentage taken over economically meaningful volume.  
-  Proposed fix: 发现，约 90% 的链上转账金额与具有经济意义的交易无关；在具有经济意义的转账金额中，约 75% 与交易所或类似中介有关。
-- **F5** (major, segment 265): “从交易所提取的固定美元金额” reads as a withdrawal of US dollars. The example is a bitcoin withdrawal whose amount is specified in dollars.  
-  Proposed fix: 一笔按美元计为整额的链上小额金额，可能对应的是按指定美元金额从交易所提取的比特币，而不是一个价格。
-- **F6** (major, segment 337): “稳定币整美元金额” suggests whole-dollar amounts. The English describes the removed paper as being about round-dollar amounts, which is not the same as all whole-dollar amounts.  
-  Proposed fix: 关于稳定币金额中美元整额现象的论文
-- **F7** (major, segment 341): “该说明现改为将在以后的版本中加入” blurs the distinction between the note already on the page and the retrospective statement that is still pending.  
-  Proposed fix: 1.1 版只增加了文献，因此效应大小说明现已改为注明：事后说明将在以后的版本中补充。
+- **F1** (major, segment 72): “时间点与代币协议相符，但这些数据无法识别它们” leaves it unclear what matches in time and what the data cannot identify. In context, the timing of the jumps fits token-protocol activity, but the data cannot identify which outputs are token outputs.  
+  Proposed fix: 数量跃升的时间与代币协议相关活动的时间相吻合，但这些数据无法识别哪些输出是代币输出。
+- **F2** (critical, segment 112): In “预测在打开第二次扫描生成的结果之前已经确定，并在比特币上加盖了时间戳”, the timing clause can be read as applying only to when the predictions were fixed. The English explicitly puts both fixing and timestamping before the results were opened.  
+  Proposed fix: 在打开第二次扫描生成的结果之前，预测已经确定，并已在比特币上加盖时间戳；但第一次扫描已经探索过同一条区块链，因此这不是使用留出数据的确认。
+- **F3** (critical, segment 114): “在……之前写下预测，并在比特币上加盖时间戳” leaves the timing of the timestamp ambiguous. “只运行了一次检验” can also mean that only one test was run. The English says the predictions were both written down and timestamped before the scan results were opened, and the set of tests was then run once.  
+  Proposed fix: 在打开第二次扫描生成的结果之前，我们已经写下预测，并已在比特币上为这些预测加盖时间戳。随后，我们将各项检验运行了一遍，没有重跑。
+- **F4** (critical, segment 117): “比特币整额占比仍然较高” can mean that the share is still relatively high. The English says it still leads the dollar share; the preceding sentence rules out a dollar lead but does not rule out a tie.  
+  Proposed fix: 按这一判据，比特币整额占比仍高于美元整额占比。
+- **F5** (critical, segment 154): “偶然基线区间的宽度” can be read as the width of one band. The 1.933 ratio refers to the combined width of the chance bands relative to the near band.  
+  Proposed fix: 按对数计，偶然基线区间的总宽度是近整额区间宽度的 1.933 倍，而不是恰好 2 倍。
+- **F6** (critical, segment 242): “我们的代码以简单交易为主要总体” makes transactions themselves sound like the units counted. The code's primary population is still made up of outputs; it restricts the comparison to small outputs in simple transactions.  
+  Proposed fix: 我们的代码以简单交易中的小额输出为主要分析总体。
+- **F7** (major, segment 296): “平静日检验的冻结输出” can be mistaken for a set of blockchain outputs. Here “output” means the analytical result generated by the calm-day check.  
+  Proposed fix: 以及平静日检验生成并冻结的结果。
+- **F8** (major, segment 329): The old labels “small outputs” and “large outputs” are left in English while their replacements are translated. This obscures the distinction the revision log is documenting: technical output labels were replaced with plain-language descriptions of amounts sent.  
+  Proposed fix: 页面顶部改用浅白措辞：&quot;小额输出&quot;和&quot;大额输出&quot;现改为&quot;发送的小额金额&quot;和&quot;发送的大额金额&quot;
 
 ## Could not verify
 
-- The supplied segments do not establish whether internal link labels reproduce official page titles or are descriptive link text.
+- Segment 95: The English does not specify what triggers the weekly check to flag the study for reassessment, so the material does not establish whether flagging happens on every run or only under certain conditions.

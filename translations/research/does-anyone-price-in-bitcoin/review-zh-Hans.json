@@ -1,87 +1,94 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "zh-Hans",
- "translation_sha256": "2c26c94223ed97bc8f74f96c0a78f95ec952e65eea2cd44baf809b0cf3ceb34b",
+ "translation_sha256": "ca392bafce70bfb760eee698ee4b0a62940feebf1a049fb946c2690abd25e41a",
  "source_sha256": "ecff8cf75e4cbbe0362770ba3b98d46283db1d53c7c37a6b5cb7033447638c7a",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 125325,
- "tokens_in": 35644,
- "tokens_out": 8462,
- "cost_usd": 0.078,
+ "bytes_sent": 125439,
+ "tokens_in": 35675,
+ "tokens_out": 7990,
+ "cost_usd": 0.0756,
  "usage": {
-  "prompt_tokens": 35644,
-  "completion_tokens": 8462,
-  "total_tokens": 44106,
+  "prompt_tokens": 35675,
+  "completion_tokens": 7990,
+  "total_tokens": 43665,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7603,
+   "reasoning_tokens": 6878,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish transaction outputs from newly issued coins, make clear that the cited percentages refer to transfer value rather than transaction counts, and correct the wording of two revision-log entries.",
+ "verdict": "Only after the fixes below. The translation needs to make clear what was timestamped before the second scan results were opened, how many times the tests were run, and which measure leads at the 1,000-sat level. The remaining fixes clarify what was measured, what was released, and what wording changed in the revision log.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 60,
-   "problem": "“交易创建的币” can read as newly minted coins. The sentence is about transaction outputs, including change, not bitcoin issuance.",
-   "fix": "我们统计的是交易生成的输出，其中包括找零输出。"
+   "segment": 72,
+   "problem": "“时间点与代币协议相符，但这些数据无法识别它们” leaves it unclear what matches in time and what the data cannot identify. In context, the timing of the jumps fits token-protocol activity, but the data cannot identify which outputs are token outputs.",
+   "fix": "数量跃升的时间与代币协议相关活动的时间相吻合，但这些数据无法识别哪些输出是代币输出。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 262,
-   "problem": "“统计有多少金额” can be read as totaling monetary value. The English says the prior work did not count how many outputs met each rounding criterion.",
-   "fix": "在我们读过的研究中，没有一项覆盖比特币的整个历史，并在同一批链上输出中按金额档并列统计按美元计为整额的输出数量和按比特币计为整额的输出数量。"
+   "severity": "critical",
+   "segment": 112,
+   "problem": "In “预测在打开第二次扫描生成的结果之前已经确定，并在比特币上加盖了时间戳”, the timing clause can be read as applying only to when the predictions were fixed. The English explicitly puts both fixing and timestamping before the results were opened.",
+   "fix": "在打开第二次扫描生成的结果之前，预测已经确定，并已在比特币上加盖时间戳；但第一次扫描已经探索过同一条区块链，因此这不是使用留出数据的确认。"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 265,
-   "problem": "“比特币不能充当记账单位” can imply that bitcoin is incapable of serving as a unit of account. The English attributes to Yermack a judgment, based on observed prices, that it fails to serve that role.",
-   "fix": "根据价格数据，认为比特币未能发挥记账单位的作用"
+   "segment": 114,
+   "problem": "“在……之前写下预测，并在比特币上加盖时间戳” leaves the timing of the timestamp ambiguous. “只运行了一次检验” can also mean that only one test was run. The English says the predictions were both written down and timestamped before the scan results were opened, and the set of tests was then run once.",
+   "fix": "在打开第二次扫描生成的结果之前，我们已经写下预测，并已在比特币上为这些预测加盖时间戳。随后，我们将各项检验运行了一遍，没有重跑。"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 265,
-   "problem": "“约 90% 的链上交易量” and “约 75% 的真实交易量” can be read as percentages of transaction counts. The English refers to the value transferred, with the second percentage taken over economically meaningful volume.",
-   "fix": "发现，约 90% 的链上转账金额与具有经济意义的交易无关；在具有经济意义的转账金额中，约 75% 与交易所或类似中介有关。"
+   "segment": 117,
+   "problem": "“比特币整额占比仍然较高” can mean that the share is still relatively high. The English says it still leads the dollar share; the preceding sentence rules out a dollar lead but does not rule out a tie.",
+   "fix": "按这一判据，比特币整额占比仍高于美元整额占比。"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 265,
-   "problem": "“从交易所提取的固定美元金额” reads as a withdrawal of US dollars. The example is a bitcoin withdrawal whose amount is specified in dollars.",
-   "fix": "一笔按美元计为整额的链上小额金额，可能对应的是按指定美元金额从交易所提取的比特币，而不是一个价格。"
+   "severity": "critical",
+   "segment": 154,
+   "problem": "“偶然基线区间的宽度” can be read as the width of one band. The 1.933 ratio refers to the combined width of the chance bands relative to the near band.",
+   "fix": "按对数计，偶然基线区间的总宽度是近整额区间宽度的 1.933 倍，而不是恰好 2 倍。"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 337,
-   "problem": "“稳定币整美元金额” suggests whole-dollar amounts. The English describes the removed paper as being about round-dollar amounts, which is not the same as all whole-dollar amounts.",
-   "fix": "关于稳定币金额中美元整额现象的论文"
+   "severity": "critical",
+   "segment": 242,
+   "problem": "“我们的代码以简单交易为主要总体” makes transactions themselves sound like the units counted. The code's primary population is still made up of outputs; it restricts the comparison to small outputs in simple transactions.",
+   "fix": "我们的代码以简单交易中的小额输出为主要分析总体。"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 341,
-   "problem": "“该说明现改为将在以后的版本中加入” blurs the distinction between the note already on the page and the retrospective statement that is still pending.",
-   "fix": "1.1 版只增加了文献，因此效应大小说明现已改为注明：事后说明将在以后的版本中补充。"
+   "segment": 296,
+   "problem": "“平静日检验的冻结输出” can be mistaken for a set of blockchain outputs. Here “output” means the analytical result generated by the calm-day check.",
+   "fix": "以及平静日检验生成并冻结的结果。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 329,
+   "problem": "The old labels “small outputs” and “large outputs” are left in English while their replacements are translated. This obscures the distinction the revision log is documenting: technical output labels were replaced with plain-language descriptions of amounts sent.",
+   "fix": "页面顶部改用浅白措辞：&quot;小额输出&quot;和&quot;大额输出&quot;现改为&quot;发送的小额金额&quot;和&quot;发送的大额金额&quot;"
   }
  ],
  "could_not_verify": [
-  "The supplied segments do not establish whether internal link labels reproduce official page titles or are descriptive link text."
+  "Segment 95: The English does not specify what triggers the weekly check to flag the study for reassessment, so the material does not establish whether flagging happens on every run or only under certain conditions."
  ],
  "responses": {}
 }
