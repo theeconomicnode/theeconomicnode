@@ -1,106 +1,114 @@
 {
  "post": "2026-12-14-small-bitcoin-coins-are-spent-more-often-thread",
- "post_sha256": "9f6ef29980e97744f7aa4950582f61fc4ce4365cb6cd1f71b1e29a03d21e426e",
+ "post_sha256": "e708e6cd32e06dfb77d7ecc3810ce222971cf3d1604d01c7d2a9d527e030a724",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0248,
+ "reviewed_with": 2,
+ "cost_usd": 0.0435,
  "usage": {
-  "prompt_tokens": 18566,
-  "completion_tokens": 8682,
-  "total_tokens": 27248,
+  "prompt_tokens": 15796,
+  "completion_tokens": 5543,
+  "total_tokens": 21339,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4272,
+   "reasoning_tokens": 3254,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block until the aggregate findings are scoped to eligible quarter-start coins. The small-coin estimate and the ageing figures match the study, but the thread should keep the count result separate from the value result.",
+ "verdict": "Block until the small-coin class is stated as strictly under 0.01 BTC and part 2 unambiguously attributes the value slowdown to the full eligible stock. The reported spending figures and uncertainty range are supported.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1 and 2",
-   "problem": "“Existing bitcoin coins are spent less often” and “bitcoin spent yearly from existing coins” present the count slowdown and the value comparison without the study’s 1,000-sat floor. The only minimum in the thread is attached to the small-coin finding. The value comparison and the 54% estimate also concern eligible quarter-start stock.",
-   "fix": "Define the common population before either result: “transaction outputs of 1,000 sats or more existing at each calendar-quarter start”."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Those up to 0.01 BTC” can include outputs worth exactly 0.01 BTC. Although the page summary and discovery field use “up to”, the formal size classes put exactly 0.01 BTC in the next group. The finding does not cover that boundary value.",
+   "fix": "Use “coins under 0.01 BTC”, keeping the stated minimum of 1,000 sats."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, parts 1 and 2",
-   "problem": "“Spent less often” is a finding from counting coins, whereas “0.99 times their value … 0.63” measures the amount of bitcoin spent. Without an explicit marker in part 1, part 2 can read as supplying the figures for the count finding. The value figures are also annualised quarterly rates, not one stock followed through a year.",
-   "fix": "Start the first finding with “Counting coins one by one, whatever their size” and the second with “Measured by amount of bitcoin”. If describing how the window figures were calculated, use “averages of annualised quarterly rates”."
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Bitcoin spent yearly from those coins” can refer back to the size groups just discussed, especially the small coins in the X version. The 0.99 and 0.63 rates and the 54% ageing estimate are for the full eligible quarter-start stock, not for any one size group.",
+   "fix": "Replace “from those coins” with the full population: “from coins of 1,000 sats or more existing at each quarter’s start”."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr chart description",
-   "problem": "“1,000 sats to 0.01 BTC” can include the upper endpoint, and the chart shorthand “0.01–1 BTC and 1 BTC or more” does not make the 1 BTC boundary exclusive to the largest group.",
-   "fix": "Use “1,000 sats or more” and “under 0.01 BTC” for the small coins, and “0.01 to under 1 BTC” and “1 BTC or more” for the other sizes."
+   "rule": 4,
+   "where": "Bluesky, Nostr and X part 1 opening",
+   "problem": "“Are spent less often than before” leaves the overall count comparison undated. The next sentence introduces 2013–16, which is the age-specific reference for the small-coin result, not the early window for the overall count decline quoted on the page.",
+   "fix": "Use the published count comparison: “about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25”."
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "“Bigger coins saw no such rise” can be read as ruling out any increase. The study supports the contrast with small coins, but the estimates for both larger groups include zero and small increases.",
-   "fix": "Say that the bigger coins “show no change we can tell apart from zero”."
+   "where": "Bluesky and Nostr part 1; claim table, first row",
+   "problem": "“Bigger coins saw no such rise” and “bigger coins not” can be read as ruling out any increase. The study distinguishes the small-coin rise from the larger groups, but the larger groups’ ranges include zero and a small increase.",
+   "fix": "Use “Coins of 0.01 to under 1 BTC” and “coins of 1 BTC or more” “show no change we can tell apart from zero”."
   },
   {
    "id": "F5",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Older coins alone would explain about half” correctly gives the point estimate and range, but it leaves implicit the reference rates and what the range means for the half threshold.",
-   "fix": "Add “if coins of each age had been spent as often as in 2013–16” and “That range reaches well below half, so the answer is unresolved.”"
+   "where": "Bluesky, Nostr and X part 2; claim table, second row",
+   "problem": "The public copy says “would explain” and gives the correct 39% to 96% range, but does not say that the comparison holds spending rates by age at their 2013–16 values. The claim table’s “Older coins explain about 54%” also drops the conditional. The estimate does not settle whether ageing explains at least half.",
+   "fix": "Keep “would explain” in the post and claim table. Add “if coins of each age had been spent as often as in 2013–16” and “the answer is unresolved”."
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Coins, not people” is accurate but does not tell a newcomer what the distinction means for spending.",
-   "fix": "Add “moves between one owner's own wallets count as spending”."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 chart presentation",
+   "problem": "The supplied chart text gives the unit, comparison and a useful description, but no source credit. “2014 to 2026” does not identify the partial final year, and “0.01–1 BTC and 1 BTC or more” makes the 1 BTC boundary less clear than the formal classes.",
+   "fix": "Use “0.01 to under 1 BTC” and retain the published chart text “Hollow dots: 2026 to December 9, a partial year” and “Source: The Economic Node. Existing coins only; coins, not people.”"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 chart description",
-   "problem": "“Line chart, 2014 to 2026” omits that 2026 is partial, and the supplied text omits the chart source. “Per coin held” is also less clear than the published unit.",
-   "fix": "Use “Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026”, “Hollow dots: 2026 to December 9, a partial year” and “Source: The Economic Node. Existing coins only; coins, not people.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X parts 1–2",
+   "problem": "“Spent more often” may sound as if an individual coin can be spent repeatedly. “Coins, not people” is a useful caveat, but does not explain what a coin spend counts.",
+   "fix": "Use the page’s plain-language gloss: “a coin is spent only once” and “moves between one owner’s own wallets count as spending”."
   },
   {
    "id": "F8",
    "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 image alt",
-   "problem": "The X submission includes a “Line chart” attachment description despite the text-only house rule.",
-   "fix": "Keep the corrected text and remove the image attachment from the X version."
+   "where": "X part 1 image alt",
+   "problem": "The supplied “Line chart” alt text indicates an image for a text-only X version.",
+   "fix": "Remove the X image and its alt text; keep the finding in the post text."
   },
   {
    "id": "F9",
-   "severity": "major",
+   "severity": "note",
+   "rule": 1,
+   "where": "Claim table, first row source citation",
+   "problem": "The quotation beginning “in 2023–25, coins under 0.01 BTC” is attributed to “In 30 seconds”, but that section says “coins of 1,000 sats up to 0.01 BTC”. The strict cutoff is supported elsewhere on the page.",
+   "fix": "Cite “Small coins are spent more often than before” and “Definitions and rules” for “under 0.01 BTC”."
+  },
+  {
+   "id": "F10",
+   "severity": "note",
    "rule": 10,
-   "where": "All versions, publication status",
-   "problem": "The source behind the thread says “Pending publication approval”, while the changelog says “First published, as version 2”.",
-   "fix": "Confirm “Founder approval to publish” before distributing the post."
+   "where": "Publication approval",
+   "problem": "The thread is scheduled for December 14. The supplied page says “Founder approval to publish Pending”, while the dated study.json changelog says “approved by the founder”.",
+   "fix": "Confirm which approval status is current before release."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered count chart retains the published caption, credit and partial-year notation; only its alt text was supplied."
+  "Whether the chart artwork itself displays the source, caption and partial-year label; only its alt text was supplied."
  ],
  "responses": {}
 }

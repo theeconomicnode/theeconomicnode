@@ -1,0 +1,82 @@
+{
+ "post": "2026-12-14-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
+ "post_sha256": "d86c821f7fea7a8c7cf2d51b4aa963ed799ccf0b70afbd4a9cce7286cb547706",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0435,
+ "usage": {
+  "prompt_tokens": 15796,
+  "completion_tokens": 5543,
+  "total_tokens": 21339,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3254,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block until the claim table names the measured population. The platform copy gives the right denominator for the 21% and 39% figures, but should state the effect of ageing as a conditional comparison.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Claim table",
+   "problem": "“Coins 4+ years old held about 21% of bitcoin in 2016 and 39% in 2025” expands the denominator to all bitcoin. The article uses similar shorthand, but the definitions and study.json identify the denominator as the value of outputs of 1,000 sats or more existing at each quarter’s start. The platform copy already preserves that scope.",
+   "fix": "Use the study.json wording “outputs four or more years old held 21% of its value in 2016 and 39% in 2025”, with “its” referring to the “existing stock of outputs at each quarter start” of “1,000 sats or more”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“So less moves even at unchanged rates by age” and “so less moves even if each age is spent as often as before” point to the right mechanism, but the present tense blurs the observed slowdown with the ageing-only comparison. The study held spending rates at their 2013–16 values for that comparison; it did not find that rates actually stayed unchanged or settle how much ageing explains.",
+   "fix": "Use the conditional from the page: “suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 chart presentation",
+   "problem": "The supplied chart text gives the measure and a useful description, but has no source credit. “2012 to 2026” also leaves out that 2026 is partial.",
+   "fix": "Retain the description and add the published chart text “2026 is to December 9, a partial year” and “Source: The Economic Node. Existing coins only; coins, not people.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Coins” and “sats” are not glossed. A newcomer may not know that the chart ages separate pieces of bitcoin, not people’s balances or holding periods.",
+   "fix": "Use the page’s first-use glosses: “separate pieces, here called coins” and “a sat is a hundred-millionth of a bitcoin”."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The supplied “Stacked area chart” alt text indicates an image for a text-only X version.",
+   "fix": "Remove the X image and its alt text; keep the finding in the post text."
+  },
+  {
+   "id": "F6",
+   "severity": "note",
+   "rule": 10,
+   "where": "Publication approval",
+   "problem": "The post is scheduled for December 19. The supplied page says “Founder approval to publish Pending”, while the dated study.json changelog says “approved by the founder”.",
+   "fix": "Confirm which approval status is current before release."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart artwork itself displays the source, caption and partial-year label; only its alt text was supplied."
+ ],
+ "responses": {}
+}
