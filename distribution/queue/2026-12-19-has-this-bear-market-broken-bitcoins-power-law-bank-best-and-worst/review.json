@@ -1,54 +1,46 @@
 {
- "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-bank-best-and-worst",
- "post_sha256": "53a5cee640246d380a2a0ffb9ec2ebde43ebac9ffa17a49216cd842096aefa97",
+ "post": "2026-12-19-has-this-bear-market-broken-bitcoins-power-law-bank-best-and-worst",
+ "post_sha256": "34ae4663520b9c01a7a0e3635cca3f346625aca6ac656407661fd2dda1179f56",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0421,
+ "reviewed_with": 7,
+ "cost_usd": 0.0195,
  "usage": {
-  "prompt_tokens": 25199,
-  "completion_tokens": 3384,
-  "total_tokens": 28583,
+  "prompt_tokens": 29635,
+  "completion_tokens": 7753,
+  "total_tokens": 37388,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2366,
+   "reasoning_tokens": 3684,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The figures and the limit of 11 scorable forecasts from 2025 are correct, but the post should identify the forecast sample and mark the year-by-year comparison as exploratory.",
+ "verdict": "All six miss factors and the count of 11 scorable 2025 forecasts match the source. Keep the exploratory status visible and make the comparison easier to read.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "The comparison starting with “Scored to December 8, 2026” gives the cut-off but drops the source’s qualification that this pattern was noticed while exploring the results. The figures describe those years; they are not a separate test.",
-   "fix": "Add before the study link, or at the end on X: “This is a pattern we noticed while exploring the results, not a separate test that confirms it.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The comparison beginning “Scored to December 8, 2026” reports what happened but omits that the year-by-year contrast was noticed during exploration and was not an independent test.",
+   "fix": "Add: “This is a pattern we noticed while exploring the results, not a separate test that confirms it.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“One-year power-law forecasts” leaves the model and sample implicit. The scores are for forecasts at month-end using the published 2019 Bitcoin formula, not later versions or refits.",
-   "fix": "Identify “forecasts made at each month-end” and specify that the study used the formula’s “published 2019 parameters” without refitting."
-  },
-  {
-   "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Typically missed by 1.27 and 1.22 times” is less clear than a factor of error, and the later pairs of bare numbers make the reader carry both the unit and the benchmark forward.",
-   "fix": "Use “missed by a factor of” for the comparison and gloss the benchmark at first use: “No change: assume the price stays where it is.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Typically missed by 1.27 and 1.22 times” and the bare figures for 2025 make the unit and comparator harder to follow. The Bluesky and Nostr versions also leave “1.42” in unlabelled parentheses.",
+   "fix": "Use “missed by a factor of” for the results and “against 1.42 for ‘no change’” for the 2025 comparison. Define “no change” as “assume the price stays where it is” if space allows."
   }
  ],
  "could_not_verify": [],

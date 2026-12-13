@@ -1,54 +1,54 @@
 {
- "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-bank-below-not-broken",
- "post_sha256": "795da3309350c5f6c82da905c0fc569b04837be47b51fc389b3609affd8a5363",
+ "post": "2026-12-19-has-this-bear-market-broken-bitcoins-power-law-bank-below-not-broken",
+ "post_sha256": "3a8c7656333bcd33554d14b0e9a3dfb51dc8658a33b475129452c53a160161ee",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
  "reviewed_with": 7,
- "cost_usd": 0.0206,
+ "cost_usd": 0.0195,
  "usage": {
-  "prompt_tokens": 28532,
-  "completion_tokens": 8682,
-  "total_tokens": 37214,
+  "prompt_tokens": 29635,
+  "completion_tokens": 7753,
+  "total_tokens": 37388,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3937,
+   "reasoning_tokens": 3684,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publishable with edits. The distinction between breaching a proposed floor and showing that the formula has failed is supported.",
+ "verdict": "The distinction between breaching a floor and breaking a model is supported. Make clear which line is which, and give the reader a result from the study.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 3,
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Losing to simple rules would count against it” and “What would count against the formula is a record: forecasts that miss by more than simple rules” give only the forecast criterion. The source also considers whether the price leaves its usual range more often and treats a lasting break as a separate question.",
-   "fix": "Use “What would count against the formula is a record: forecasts that miss by more than simple rules, or a price that leaves its usual range far more often than before.”"
+   "problem": "“Below the line” leads straight into “the power law's ‘support’ line,” without saying that the support line is separate from the central price line the study scored. A reader could apply the floor claim to the wrong line.",
+   "fix": "Add: “The line is the formula's central price for each day.” Then identify the support line as “a separate lower line he proposed as a floor.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Below the line” and “the power law's ‘support’ line” do not orient a standalone reader to which line is meant. The proposed floor is not the formula's central line or the study's lower band edge.",
-   "fix": "Introduce it with “His support line is a separate lower line he proposed as a floor,” identifying him as Burger (2019)."
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky and Nostr, closing sentence; X, closing paragraph",
+   "problem": "“Losing to simple rules would count against it” leaves out the distinction between a single miss and a record of misses. X keeps “a record” but frames forecasts as the whole answer to “What would count,” when the study also checks how often the price leaves its usual range.",
+   "fix": "Use the source's full distinction: “What would count against the formula is a record: forecasts that miss by more than simple rules, or a price that leaves its usual range far more often than before.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A price below the power law's ‘support’ line” is a hypothetical example. The post explains the distinction but carries no measured finding.",
-   "fix": "After distinguishing the two lines, add the observation “On December 5, 2026, at 0.22 times, [the price was] the furthest below the line in our record since August 2010,” identifying the line as the 2019 formula's central line."
+   "problem": "“Below the line is not the same as broken” gives a useful interpretation, but the post never gives a measured observation from this study.",
+   "fix": "Once the central line is identified, lead with: “On December 5, 2026 the price was 0.22 times the line, the furthest below it in our record since August 2010.”"
   }
  ],
  "could_not_verify": [],

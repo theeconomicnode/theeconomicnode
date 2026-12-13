@@ -1,64 +1,58 @@
 {
- "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-bank-horizons",
- "post_sha256": "81a7aee4a6d677d0522cf76d67ae34ccbc92ce27ce77b4e42a59853f64296057",
+ "post": "2026-12-19-has-this-bear-market-broken-bitcoins-power-law-bank-horizons",
+ "post_sha256": "7c91a54c2dcc370badccfe97062907d4cc4bb1f67cc6481a2a959ddbae206514",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0765,
+ "reviewed_with": 7,
+ "cost_usd": 0.0195,
  "usage": {
-  "prompt_tokens": 23783,
-  "completion_tokens": 2889,
-  "total_tokens": 26672,
+  "prompt_tokens": 29635,
+  "completion_tokens": 7753,
+  "total_tokens": 37388,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2258,
+   "reasoning_tokens": 3684,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker: the historical comparison and chart figures match the study. The post should say that the one- and two-year leads could be chance and that the horizon pattern was not independently confirmed.",
+ "verdict": "The ranking, miss factors and thin evidence at the longest horizons match the study. Say explicitly that the growing lead describes this record and does not establish a forecasting advantage.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“One to four years ahead it did better on average” accurately describes the observed scores. But the caveat about the longest horizons leaves out a different limitation: at one and two years, the lead over “no change” could be chance.",
-   "fix": "Add: “At one and two years the lead could be chance.” Keep the caveat about the longest horizons."
+   "problem": "“It did better on average, more so further out” and “its lead grew with the horizon” accurately describe the observed scores. But the caveat singles out only the longest forecasts, leaving readers without the study's qualification that no tested horizon showed a clear advantage over no change.",
+   "fix": "Keep the one-or-two-stretches caveat and add: “These results describe the history we examined, not a proven forecasting advantage.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1; claim table",
-   "problem": "Flag for human approval: “more so further out” and “its lead grew with the horizon” describe a pattern seen while exploring the same prices, before the follow-up reporting was fixed. Neither the copy nor the claim table makes that distinction, which matters if readers take the pattern as evidence of a reliable forecasting edge.",
-   "fix": "Describe the horizon result as “a follow-up, not an independent confirmation” and cite study.json finding F5 in the claim table."
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The reported pattern that the lead grew with horizon is from a follow-up on the same prices, fixed after the pattern had been seen. The post gives the result but not that distinction.",
+   "fix": "Add: “We noticed this pattern while exploring the data and only then fixed how to report it.”"
   },
   {
    "id": "F3",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening names “the 2019 power law” and “no change” without saying what is being forecast or what the benchmark assumes. The text should be understandable without the chart or link.",
-   "fix": "Name “Bitcoin’s 2019 power-law price formula” and gloss “no change” as “the price stays where it is”."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X, part 1 and image alt",
-   "problem": "The supplied “Line chart of typical forecast miss” is planned as an image, but X is text only. The text gives the direction of the comparison without any forecast-miss figures.",
-   "fix": "Omit the chart on X and put one published comparison in the text: “Six months ahead, it typically missed by a factor of 1.7, against 1.5 for ‘no change’.”"
+   "rule": 9,
+   "where": "X, part 1 image",
+   "problem": "The horizon chart is attached to a version that the house requires to be text only.",
+   "fix": "Remove the chart from X. Retain a measured comparison in the text: “Six months ahead … it typically missed by a factor of 1.7, against 1.5.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered horizon chart retains its published caption and source; the supplied alt text gives the source, units, date range and values."
+ ],
  "responses": {}
 }

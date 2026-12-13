@@ -1,14 +1,14 @@
-# Outside review of 2026-12-15-has-this-bear-market-broken-bitcoins-power-law-bank-below-not-broken
+# Outside review of 2026-12-19-has-this-bear-market-broken-bitcoins-power-law-bank-below-not-broken
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.02 (one call shared by 7 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 7 posts on the same source).
 
-Publishable with edits. The distinction between breaching a proposed floor and showing that the formula has failed is supported.
+The distinction between breaching a floor and breaking a model is supported. Make clear which line is which, and give the reader a result from the study.
 
 ## Findings
 
-- **F1** (major, rule 3, Bluesky, Nostr and X, part 1): “Losing to simple rules would count against it” and “What would count against the formula is a record: forecasts that miss by more than simple rules” give only the forecast criterion. The source also considers whether the price leaves its usual range more often and treats a lasting break as a separate question.  
-  Fix: Use “What would count against the formula is a record: forecasts that miss by more than simple rules, or a price that leaves its usual range far more often than before.”
-- **F2** (minor, rule 0, Bluesky, Nostr and X, part 1): “Below the line” and “the power law's ‘support’ line” do not orient a standalone reader to which line is meant. The proposed floor is not the formula's central line or the study's lower band edge.  
-  Fix: Introduce it with “His support line is a separate lower line he proposed as a floor,” identifying him as Burger (2019).
-- **F3** (minor, rule 0, Bluesky, Nostr and X, part 1): “A price below the power law's ‘support’ line” is a hypothetical example. The post explains the distinction but carries no measured finding.  
-  Fix: After distinguishing the two lines, add the observation “On December 5, 2026, at 0.22 times, [the price was] the furthest below the line in our record since August 2010,” identifying the line as the 2019 formula's central line.
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “Below the line” leads straight into “the power law's ‘support’ line,” without saying that the support line is separate from the central price line the study scored. A reader could apply the floor claim to the wrong line.  
+  Fix: Add: “The line is the formula's central price for each day.” Then identify the support line as “a separate lower line he proposed as a floor.”
+- **F2** (major, rule 3, Bluesky and Nostr, closing sentence; X, closing paragraph): “Losing to simple rules would count against it” leaves out the distinction between a single miss and a record of misses. X keeps “a record” but frames forecasts as the whole answer to “What would count,” when the study also checks how often the price leaves its usual range.  
+  Fix: Use the source's full distinction: “What would count against the formula is a record: forecasts that miss by more than simple rules, or a price that leaves its usual range far more often than before.”
+- **F3** (minor, rule 0, Bluesky, Nostr and X, part 1): “Below the line is not the same as broken” gives a useful interpretation, but the post never gives a measured observation from this study.  
+  Fix: Once the central line is identified, lead with: “On December 5, 2026 the price was 0.22 times the line, the furthest below it in our record since August 2010.”
