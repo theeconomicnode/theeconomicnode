@@ -1462,8 +1462,8 @@ def corrections_body():
     """/corrections/: every correction and revision to published work, grouped by study (newest study first), each
     study's entries newest first; a study's first release is marked "First publication" (website audit, Dec 13, 2026).
     Each study is one collapsed section whose summary line gives the count, the latest date and how many changes
-    affected a conclusion; the top line totals that across studies (founder, Dec 13, 2026: less wall of text, still
-    obvious). A link to /corrections/#<slug> opens that study's section."""
+    affected a conclusion (founder, Dec 13, 2026: less wall of text, still obvious; no
+    page-level total). A link to /corrections/#<slug> opens that study's section."""
     e = html.escape; parts = []; n_all = n_studies = n_aff = 0
     for s in sorted((x for x in REG['studies'] if x.get('published')), key=lambda x: x.get('date') or '', reverse=True):
         log = study_json(s['slug']).get('changelog') or []
@@ -1496,11 +1496,9 @@ def corrections_body():
                      '<ul class="corrections">' + ''.join(
             f'<li><div class="cmeta"><b>{e(c.get("date", ""))}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
-    total = (f'<p class="ctotal"><b>{n_aff} of {n_all} change{"" if n_all == 1 else "s"} across {n_studies} '
-             f'stud{"y" if n_studies == 1 else "ies"} affected a conclusion.</b> Open a study to see each change, when it was made and why.</p>') if n_studies else ''
     body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
             'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
-            'stay online at their own addresses.</p>' + total +
+            'stay online at their own addresses.</p>' +
             '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
             '<b>Editorial</b> changes wording or presentation only; <b>Before first publication</b> marks changes made before release.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
