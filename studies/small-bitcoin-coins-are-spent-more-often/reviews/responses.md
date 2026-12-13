@@ -24,3 +24,22 @@ gates/study-16/p016c-correction-q/. The frozen output is untouched and shown nex
 | 15 | Dependence and grid weight | The page states that the grid is not replication and has effectively nine specs, and that the full chain does not remove time dependence. |
 | 16 | Differentiation | Glassnode, Liu/Zhang/Zhao, Unchained and Kitagawa are credited. The contribution is narrowed to applying standardisation to eligible quarter-start outputs, plus the count result. |
 | 17 | 2027 check | Described as future research (a next question), not a condition. A two-quarter late window's limits are stated. Stock reconciliation: matches the snapshot validation (record in p016c-correction-q). |
+
+# Responses to outside editorial reviews study-16-v2-e2 and study-16-v2-e3 (December 13, 2026; page version 4)
+
+AI reviews, not peer review. Both reviewed the plain-language preview before the founder's own review of version 3 and version 4. The founder's rule for this pass: targeted changes to the main article, no wholesale rewrite; the methods layer stays technical. Links: the reviewers saw a text extraction without links; the page links every named source and record (release check 16).
+
+| Review, # | Finding | Response |
+|---|---|---|
+| e2 1, e3 1 | Opening: population and mechanism before numbers | Done in part. The title now says "spending from existing bitcoin", the top bullet gives the size floor (1,000 sats up to 0.01 BTC), and the article explains the age-mix idea before the charts. The one-sentence finding is kept as approved. |
+| e2 2, e3 2 | What a coin is; yearly rates from three-month stocks | Done: "What we measure" gives the three-month starting stock, the yearly scale with a worked example, and that each coin is spent only once. The 21% and 39% shares are of coins of 1,000 sats or more existing at the quarter start (posts updated). |
+| e3 3 | "Bigger coins were not" | Done: now "Bigger coins showed no clear change"; their intervals are in the methods layer. The range is explained as depending on which quarters are compared. |
+| e2 4, e3 4 | 54% and 18% as a causal split | Done: the founder's sentence "The results are consistent with both explanations ... the evidence does not tell us how much each explains" replaces "both play a part"; 39%–96% sits with 54%. |
+| e2 5, e3 7 | Coins, not people; conclusion | Done: movement is not payment and coin age is not holding time, stated beside the finding and in the counterargument (three questions). |
+| e2 6, e3 5 | Correction: exact membership, not exact dating | Done: the page says the correction counted exactly which coins existed at the start of each period. The founder's wording on the rerun is used in the methods layer, correction history and audit table. The procedure detail is in the methods layer and REVIEW-CHECKS.md / CORRECTION.md. |
+| e2 4, e3 5 | Thresholds, 12 of 27, specification chart in the article | Partly. The unresolved result and the grouping sensitivity stay in the article in plain words; the 25% rule and the 12-of-27 tally stay in the methods layer. |
+| e2 3, e3 6 | First-use glosses | Done for sat, coin, wallet moves, change and consolidation where they first matter; other terms are kept to the methods layer. |
+| e2 7, e3 7 | Old-coin chart | Kept, with a note that it is descriptive and does not show who moved coins or why. |
+| e2 8 | Report language, "the founder" in records | The article avoids test terms; method names are in the methods layer. Records name decisions as the founder's, as in our other studies. |
+| e2 9, e3 8 | Data description and route for researchers | Done: the materials say what is published (quarter-level aggregates) and what is withheld (bin-level files with single-output cells); rebuild.py reproduces the frozen output exactly from the published data. |
+| e2 10–11, e3 9 | Inline links | Already on the page; checked by release check 16. |
