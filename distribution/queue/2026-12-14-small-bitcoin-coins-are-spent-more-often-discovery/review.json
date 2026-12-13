@@ -1,0 +1,48 @@
+{
+ "post": "2026-12-14-small-bitcoin-coins-are-spent-more-often-discovery",
+ "post_sha256": "1fcd80c8d4a95a986f05e7ded8ffc4133031010d5d8c37aa592ac44651def05e",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0169,
+ "usage": {
+  "prompt_tokens": 19069,
+  "completion_tokens": 8010,
+  "total_tokens": 27079,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3697,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold until the measured population travels with the finding. The headline number and comparison match the study, but the standalone text and card omit the quarter-start restriction and minimum coin size.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, discovery card and image alt",
+   "problem": "“Coins under 0.01 BTC” presents the +0.18 estimate as applying to that whole size class. The study measured only coins already present at each quarter start and excluded coins under 1,000 sats. “This is about coins, not people” does not supply either population restriction.",
+   "fix": "Put the scope beside the figure in both text and card: “At the start of each three-month period (each quarter), we take every coin that exists” and “Coins under 1,000 sats are left out”. Keep the published comparison, rate and range."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, discovery card and image alt",
+   "problem": "“This is about coins, not people” is accurate but does not tell a newcomer that an “extra spend” need not be a payment.",
+   "fix": "Keep “This is about coins, not people” and add “moves between one owner's own wallets count as spending”."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

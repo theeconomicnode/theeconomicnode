@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-14-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
+ "post_sha256": "bcd02dcbdf27fe7e862d8e39cf2251101189e16856e97f44ae9b1779ab500752",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0169,
+ "usage": {
+  "prompt_tokens": 19069,
+  "completion_tokens": 8010,
+  "total_tokens": 27079,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3697,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a denominator correction. The percentages are supported for the existing stock the study measured, and the explanation should be phrased as a comparison that holds spending at each age fixed.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“21% of all bitcoin in 2016 and 39% in 2025” repeats the article's shorthand but expands the denominator in a standalone post. The study's finding and the post's own chart description refer to the value of the existing stock measured.",
+   "fix": "Name “the existing stock” and use “outputs four or more years old held 21% of its value in 2016 and 39% in 2025”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“So less bitcoin moves even if coins of each age are spent just as often as before” introduces a hypothetical but phrases its result as an observation. The study held age-specific spending at 2013–16 rates for this comparison; it did not establish that those rates stayed unchanged.",
+   "fix": "Use “suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The “Stacked area chart” description gives the denominator, units and date span, but omits the source and leaves 2026 looking like a full year.",
+   "fix": "Retain “Source: The Economic Node. Existing coins only; coins, not people.” Add “2026 is to December 9, a partial year.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image attachment",
+   "problem": "The supplied “Stacked area chart” attachment is not text only.",
+   "fix": "Remove the chart attachment from X and keep the 2016 and 2025 shares in the text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the attached chart itself retains the published caption, source and partial-year marking."
+ ],
+ "responses": {}
+}

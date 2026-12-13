@@ -1,0 +1,48 @@
+{
+ "post": "2026-12-14-small-bitcoin-coins-are-spent-more-often-bank-coins-not-people",
+ "post_sha256": "121a84cc1d70d60029747877fe75b06e1a3924f9536e5982cffde57c15110cc1",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0169,
+ "usage": {
+  "prompt_tokens": 19069,
+  "completion_tokens": 8010,
+  "total_tokens": 27079,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3697,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The post accurately distinguishes coin age from holding time; it could make clearer what happens to lost coins in the study.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Lost coins look like very old coins that are never spent” leaves implicit both that the study includes them and that it cannot identify them.",
+   "fix": "Use: “Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A bitcoin coin's age” starts with a study-specific meaning of “coin” that the post does not explain. The post offers a useful limitation but does not tie it to a measured finding.",
+   "fix": "Gloss a coin as “an amount created by one transaction and used up whole by a later one”. To tie the caveat to a finding, use “about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25” for existing coins."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
