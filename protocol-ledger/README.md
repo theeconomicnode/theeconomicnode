@@ -12,7 +12,11 @@ A public, append-only list of research protocols we froze, each with a Bitcoin t
 
 ## Coverage (December 13, 2026)
 
-The ledger lists three proofs, all from December 9, 2026: study #1's protocol and amendment, and one batch of five protocols. At least nine protocols or protocol batches frozen since December 10, including the one behind our second published study, are not listed yet. Their freezes rest on our internal record; their stamps were made later or are still pending. Until they are added with their real dates, this is not a complete record of what we froze, and a missing hash proves nothing.
+On December 13, 2026 we added the nine proofs that had attested since December 9, with their real submission and block times. The ledger now lists 12 proofs. Two more freezes have proofs still waiting for a Bitcoin block; they are added here once attested.
+
+`freezes.csv` lists every protocol freeze we have made, including ones not yet run and ones whose proofs are still pending. For each it gives our internal freeze time (a git commit, our own claim), the first run time, the stamp's submission and Bitcoin block times, and whether the Bitcoin timestamp came before or after the run. Of 15 freezes, 5 were timestamped on Bitcoin before their run, 1 while its data were still being collected, 7 after their run, 1 has not run, and for 1 the start of data collection was not recorded. A freeze timestamped after its run rests only on our internal record. No date in either file has been changed to look earlier.
+
+From December 13, new protocols are stamped automatically when they are committed, and a run may start only once the protocol's proof is attested in a Bitcoin block mined before the run.
 
 ## Rules
 
