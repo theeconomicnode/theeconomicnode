@@ -1,0 +1,66 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "ja",
+ "translation_sha256": "e64c51303ec1123f2b5f24122d8818ad6154d988bd030ec47ba02b9599a0867f",
+ "source_sha256": "58510ae142ea92f20d4de78c565794f4d0335fa3b3d367d84e406faa482e5896",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 26408,
+ "tokens_in": 6605,
+ "tokens_out": 3047,
+ "cost_usd": 0.0218,
+ "usage": {
+  "prompt_tokens": 6605,
+  "completion_tokens": 3047,
+  "total_tokens": 9652,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2531,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to identify the study’s own published materials, preserve the distinction between reporting a result and carrying a result-type label, and make two references clear to Japanese readers.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「公開データとコード」 can be read as general public data plus code that is not necessarily published. The English specifies the data and code published for the study itself.",
+   "fix": "ビットコイン研究のすべての表とグラフを、その研究で公開されたデータとコードを使って再現し、公開版と比較する方法です。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 7,
+   "problem": "「結果の種類も持たず」 reads as saying the note has no kinds of results, rather than saying it carries no result-type label. The English makes that point separately from saying the note reports no result.",
+   "fix": "結果は報告しません。また、結果区分は付いておらず、研究としても数えられません。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「第3部」 means “Part 3,” not “layer 3,” and may send readers looking for the wrong heading on the study page.",
+   "fix": "各研究の資料は、その研究ページのレイヤー3で公開しています。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 24,
+   "problem": "「穏やかな日のチェック」 does not say what is calm and can read as a reference to weather or general conditions. The check concerns days with little price movement.",
+   "fix": "値動きの小さい日のチェックには、日次の高値・安値の価格系列が必要ですが、それは私たちが再配布してよいものではありません。"
+  }
+ ],
+ "could_not_verify": [
+  "The Japanese heading actually used for “layer 3” on the referenced study page was not supplied."
+ ],
+ "responses": {}
+}
