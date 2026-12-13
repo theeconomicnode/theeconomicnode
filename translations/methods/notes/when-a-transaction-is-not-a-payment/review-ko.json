@@ -1,108 +1,66 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "ko",
- "translation_sha256": "a2e0e04fd26e4d5c2c8fd098e57549648e14d94fdb28a6a25422069533c6c252",
+ "translation_sha256": "9c44b417d3a20c9c4a06bcf1aa9d6cb2165ec714528b60a5e912c8348e046b41",
  "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 27914,
- "tokens_in": 7081,
- "tokens_out": 5219,
- "cost_usd": 0.0332,
+ "bytes_sent": 28106,
+ "tokens_in": 7125,
+ "tokens_out": 3451,
+ "cost_usd": 0.0244,
  "usage": {
-  "prompt_tokens": 7081,
-  "completion_tokens": 5219,
-  "total_tokens": 12300,
+  "prompt_tokens": 7125,
+  "completion_tokens": 3451,
+  "total_tokens": 10576,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4076,
+   "reasoning_tokens": 2915,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the distinction between an output and a payment, state the eligibility and dollar-value groupings precisely, and avoid strengthening claims about terminology and wallet design.",
+ "verdict": "Only after the fixes below. The Korean needs to distinguish dollar-valued Bitcoin withdrawals from withdrawals of US dollars, describe differences between output categories without implying observed human behavior, and state clearly what the data cannot separate.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "\"다른 사람들이 ‘지불’이나 ‘사람’이라고 말할 곳에서\" drops the hedge in \"where others might say,\" presenting that wording as what others would use rather than what they might use.",
-   "fix": "그래서 다른 이들이 \"지불\"이나 \"사람\"이라고 표현할 수도 있는 경우에 우리 연구에서는 \"출력\"과 \"트랜잭션\"이라고 씁니다."
+   "severity": "major",
+   "segment": 24,
+   "problem": "“달러 금액의 일괄 출금” can be read as batch withdrawals of US dollars. The English refers to Bitcoin withdrawals in dollar-based amounts, not to dollars being withdrawn.",
+   "fix": "단지 달러 기준 금액으로 일괄 처리된 비트코인 출금 건이 늘었다는 뜻일 수도 있습니다."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 11,
-   "problem": "\"그중 어느 것이 지불인지\" asks which output is a payment. The English asks whether either output represents a payment and, if so, which one.",
-   "fix": "의도한 지불은 한 건일 수 있지만, 체인은 두 개의 출력을 기록하며 그중 지불을 나타내는 출력이 있는지, 있다면 어느 것인지 식별할 수 없습니다."
+   "segment": 25,
+   "problem": "“그룹마다 행동이 다릅니다” suggests that groups of people behave differently, especially after the preceding sentence about people choosing amounts. The groups are transaction-shape categories, and the comparison is between their output shares.",
+   "fix": "실제로 출력에서 나타나는 양상은 그룹마다 다릅니다."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 15,
-   "problem": "In \"그 자금을 넣거나 정산하는 트랜잭션,\" \"그 자금을\" reads as the object of both verbs. The English says that the transactions fund or settle the off-chain payments, not that they settle the funds.",
-   "fix": "Lightning을 통한 지불이나 수탁 계정 내부의 지불은 그러한 지불에 자금을 대거나 해당 지불을 정산하는 트랜잭션을 통해서만 드러납니다."
+   "segment": 29,
+   "problem": "“데이터로는 이를 분리할 수 없다” leaves “이를” unclear after naming two shares. The limitation is that the data cannot separate out change, not that the two shares cannot be distinguished.",
+   "fix": "데이터만으로는 잔돈에 해당하는 출력을 따로 구분할 수 없다고 분명히 밝힙니다."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "\"데이터 저장용 출력\" makes the exclusion sound specific to outputs used for data storage. The English excludes data-carrier outputs, without limiting the exclusion to a storage purpose.",
-   "fix": "데이터를 담기 위한 출력이 아니며"
-  },
-  {
-   "id": "F5",
    "severity": "major",
-   "segment": 25,
-   "problem": "\"모든 달러 규모를 통틀어\" does not clearly identify what is grouped by size. The reported percentages pool outputs across all dollar-value ranges.",
-   "fix": "같은 표의 2025년 데이터에서 달러 기준 금액 구간을 모두 합쳐 보면,"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 26,
-   "problem": "\"지불, 출금, 자기 이체가 모두 담길 수 있습니다\" can be read as saying that one simple transaction can carry all three together. The English lists alternative uses of the same structural class.",
-   "fix": "단순 트랜잭션에는 지불, 출금, 자기 이체 중 어느 것이든 담길 수 있습니다."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "\"초기 연구 중 하나\" weakens \"one of the earliest studies\" to \"one of the early studies.\"",
-   "fix": "비트코인 지불을 다룬 가장 이른 시기의 연구들 가운데 하나인"
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "\"최신 지갑은 이를 무력화하도록 설계되며\" narrows \"modern wallets\" to the latest wallets and makes a specific design claim. The English says that modern wallets work to defeat the heuristics.",
-   "fix": "요즘 지갑은 이런 경험칙이 통하지 않게 하려 하며, 지갑 소프트웨어가 바뀌면서 경험칙의 오류율도 시간에 따라 달라지므로, 그 변화 자체가 지표에 별도의 추세를 만들어 낼 수 있습니다."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 30,
-   "problem": "\"지표는 2013년에도 2025년에도 동일하며\" can read as saying that the numerical value was identical in the two years. In context, the English says that the same measure is used in both years, not that the measured share is unchanged.",
-   "fix": "그 대신 2013년과 2025년에 같은 방식으로 지표를 산출하며, 그 방식에는 누구의 가정도 숨어 있지 않습니다."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 37,
-   "problem": "\"달러 규모 구간별로\" obscures the meaning of the grouping variable: it is the range of an output's value in dollars.",
-   "fix": "이 파일은 UTC 날짜, 트랜잭션 형태, 달러 기준 금액 구간별로 출력을 셉니다."
+   "segment": 35,
+   "problem": "“달러로 정한 금액과 부합함” sounds as if the observations match particular dollar amounts. The English describes an interpretation about how the amounts were chosen: the observations are consistent with people using dollars as the basis for choosing them.",
+   "fix": "행동에 대한 해석(\"금액이 달러를 기준으로 정해졌다는 설명과 부합함\")은 해석이라고 표시하고, 실제로 센 것과 구분합니다."
   }
  ],
  "could_not_verify": [
-  "The table's data rows and the body of the Python script were not included in the supplied segments."
+  "The annual table rows and the Python script mentioned in the text were not included, so they could not be compared."
  ],
  "responses": {}
 }

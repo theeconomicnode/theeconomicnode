@@ -1,29 +1,22 @@
 # Translation review: /es/methods/notes/when-a-transaction-is-not-a-payment/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `a4dc0ae4dd83c64c5d818c4d1e1320bdfda9b0964190fe3c45701bf6d0cd1ec9`; 6586 tokens in, 4015 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `aaa629837e398e77810bb293b588da7f3b2122809b320f021365afb81a7d14ac`; 6618 tokens in, 3450 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to restore the scope of the description, preserve the English hedge, and clarify what the reported proportions measure.
+Only after the fixes below. The description needs to retain the scope of the studies, and the examples need to distinguish a measurement method from its results, dollar value from denomination, and an overall share from a within-group share.
 
 ## Findings
 
-- **F1** (major, segment 2): “Cómo sesgan las medidas y cómo las tratamos” omits that these are Bitcoin measures and that the studies handle the patterns. “Lotes” also names the batches rather than the practice of batching.  
-  Proposed fix: Por qué las salidas en cadena no son pagos: el cambio, la agrupación, la consolidación y las autotransferencias; cómo estos patrones distorsionan las métricas de Bitcoin y cómo los tienen en cuenta nuestros estudios.
-- **F2** (critical, segment 5): “Donde otros dirían” means others would use those terms; the English “where others might say” leaves that as a possibility.  
-  Proposed fix: donde otros podrían decir "pagos" o "personas"
-- **F3** (major, segment 24): “Salidas en dólares redondos” can suggest that the outputs themselves are denominated in dollars. The label refers to outputs whose value is a round amount when expressed in dollars.  
-  Proposed fix: salidas con importes redondos en dólares
-- **F4** (critical, segment 25): “En todos los tamaños en dólares” can be read as saying the stated percentages hold in every dollar-value class. The percentages pool outputs across all dollar values within each transaction shape.  
-  Proposed fix: En la misma tabla para 2025, al considerar en conjunto todos los importes en dólares, el 4.5 % de las salidas en transacciones simples eran múltiplos exactos de 10 000 sats, frente al 3.8 % en los lotes y el 2.7 % en las consolidaciones.
-- **F5** (major, segment 28): “Otra regla muy citada” suggests frequent citation, whereas “another widely described rule” says that the rule is described in many sources.  
-  Proposed fix: Otra regla descrita en muchas fuentes
-- **F6** (major, segment 29): In “las billeteras modernas se esfuerzan por burlarlas y sus tasas de error cambian”, “sus tasas de error” can refer to the wallets. The error rates are those of the rules used to guess which output is change.  
-  Proposed fix: las billeteras modernas se esfuerzan por eludir esas reglas, y las tasas de error de esas reglas cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia
-- **F7** (critical, segment 29): “La proporción en dólares o la proporción en bitcoin” can be read as a split between dollar-denominated and bitcoin-denominated outputs. The two measures are shares of outputs with round amounts when expressed in each currency.  
-  Proposed fix: el cambio puede alterar la proporción de salidas con importes redondos en dólares o la proporción de salidas con importes redondos en bitcoin, y los datos no permiten distinguir las salidas de cambio de las demás
+- **F1** (major, segment 2): “Cómo los tratamos” leaves out “our studies” and can be read as describing how the note discusses these patterns rather than how the studies handle them.  
+  Proposed fix: cómo los abordan nuestros estudios
+- **F2** (major, segment 30): “La medida es la misma en 2013 y en 2025” can be read as saying that the measured value was unchanged. The English says the same measure is used in both years, not that it yields the same value.  
+  Proposed fix: A cambio, la medida se calcula del mismo modo en 2013 y en 2025, y no esconde los supuestos de nadie.
+- **F3** (major, segment 33): “Salidas de menos de 100 dólares” drops the explicit “worth” distinction and can suggest that the outputs are denominated in dollars. The threshold is their value in dollars.  
+  Proposed fix: “salidas por valor de menos de 100 dólares en transacciones simples”
+- **F4** (major, segment 37): “La proporción de salidas de cada forma” does not clearly distinguish the share of all outputs in each transaction shape from the share within each shape that meets the exact-multiple condition. “Salidas de cada forma” also makes the shape sound like a property of the output rather than of its transaction.  
+  Proposed fix: Este script usa solo la biblioteca estándar de Python e imprime la proporción del total de salidas que corresponde a cada forma de transacción y, para cada forma, la proporción de sus salidas que son múltiplos exactos de 10 000 sats:
 
 ## Could not verify
 
-- Only the table headers were supplied, so the table body could not be checked.
-- The script body was not supplied, so only the surrounding instructions and command could be checked.
+- The table’s data rows and the body of the Python script were not included in the supplied segments.
