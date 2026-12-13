@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ux" && cd "$RUNNER_TEMP/ux"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund playwright@1.49.1 @axe-core/playwright@4.10.1 lighthouse@12.3.0
+          npm install --no-audit --no-fund playwright@1.66.0 @axe-core/playwright@4.14.1 lighthouse@13.8.0
           npx playwright install --with-deps chromium firefox webkit
       - name: Rendering, accessibility, keyboard, forms, payment links, headers
         run: |
@@ -38,7 +38,7 @@ jobs:
           done
       - name: Report
         if: always()
-        run: cat "$RUNNER_TEMP/live-ux.md" >> "$GITHUB_STEP_SUMMARY"
+        run: cat "$RUNNER_TEMP/live-ux.md" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
