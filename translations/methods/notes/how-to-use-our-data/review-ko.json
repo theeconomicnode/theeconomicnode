@@ -1,0 +1,64 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "ko",
+ "translation_sha256": "a2ff433348590c9f783e6952eb8607d742564cc5a2d498f1bf799e1bf3234005",
+ "source_sha256": "63267a806d6c41ffbfd4872e07adeeca8bed46bfe256f22adf5a1f396ebabd56",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 25035,
+ "tokens_in": 6513,
+ "tokens_out": 2687,
+ "cost_usd": 0.0199,
+ "usage": {
+  "prompt_tokens": 6513,
+  "completion_tokens": 2687,
+  "total_tokens": 9200,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2114,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish the data version from the date the code was written, describe the chance adjustment and treatment of change outputs precisely, and preserve the source’s non-directive wording on citation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“작성 당시의 숫자” ties the figures to when the code was written. The English ties them to the version the code was written to use, even if a newer version already existed when the code was written.",
+   "fix": "버전 1을 가리키는 코드는 처음부터 대상으로 삼은 버전 1의 수치를 계속 반환합니다."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“우연 제외” can imply that individual chance matches were identified and excluded. The reported 3.9% is a net share obtained by subtracting an estimate of the share expected by chance.",
+   "fix": "“2025년 단순 트랜잭션의 소액 출력(100달러 미만) 중 달러 기준으로 딱 떨어지는 출력의 비중은 우연히 일치할 것으로 예상되는 비중을 빼면 3.9%였고, 10,000 sats 단위로 딱 떨어지는 출력의 비중은 2.0%였다.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“잔돈을 포함한 출력을 세고” can be read as counting outputs that contain spare change. The limitation is that change outputs are included in the output counts, regardless of their amount.",
+   "fix": "이 표는 거스름돈 출력도 포함해 출력 건수를 집계하고, 각 출력의 가치를 일별 종가로 환산하며, Lightning 지불이나 수탁 지불은 포착할 수 없습니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“인용해 … 찾을 수 있게 해 주세요” turns an explanation of what citation enables into a request to cite. The English describes the benefit without asking the reader to do it.",
+   "fix": "데이터를 바탕으로 만든 것을 발표할 경우, 데이터 세트와 그 버전을 인용하면 독자가 어떤 데이터를 사용했는지 정확히 찾아볼 수 있습니다."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

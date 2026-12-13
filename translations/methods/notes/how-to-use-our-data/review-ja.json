@@ -1,0 +1,102 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "ja",
+ "translation_sha256": "db6b33edc3fbe0208b33ebbcd4070bae790976cf4c2fa8e111ec729be834551f",
+ "source_sha256": "63267a806d6c41ffbfd4872e07adeeca8bed46bfe256f22adf5a1f396ebabd56",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 25729,
+ "tokens_in": 6790,
+ "tokens_out": 4668,
+ "cost_usd": 0.0301,
+ "usage": {
+  "prompt_tokens": 6790,
+  "completion_tokens": 4668,
+  "total_tokens": 11458,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3534,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish dollar-converted amounts from dollar denomination, identify the columns and units used in the calculations, and state clearly which outputs are counted and which limitations apply to reuse.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "「その裏付けとなるデータ」 presents the data as corroborating the study. “The data behind it” identifies the data on which the study is based without making that additional claim.",
+   "fix": "私たちが公開するすべての研究には、その研究の基になったデータが付いており、どんな目的にも無料で使えます。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「書かれた当時の数字」 identifies the figures by when the code was written. The English identifies them by the dataset version the code was written to use, regardless of when it was written.",
+   "fix": "バージョン1を指すコードは、対象としていたバージョン1の数字を返し続けます。"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "「列が二種類あります」 says there are two types of columns that need care. The English says two columns.",
+   "fix": "注意が必要な列が2つあります。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "「10,000以上の列の合計」 does not specify that 10,000 is a threshold in sats for the unit each column represents. It can be read as referring to the number of columns or to their counts.",
+   "fix": "「10,000 satsの倍数」は、10,000 sats以上の単位に対応する列の件数を合計したもので、「1,000 satsの倍数」はそれに <code>btc_round_1000</code> の件数を加えたものです。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 19,
+   "problem": "「ドル建ての切りのよさ」 can be read as roundness in amounts denominated in dollars. The calculation instead uses the dollar-converted values of Bitcoin outputs.",
+   "fix": "ドル換算額が切りのよい値に近い割合は、偶然その値に近づく分を差し引いて補正します。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "In F1, 「3.9%がドル建てで切りがよく」 can be read as saying that 3.9% of the outputs were dollar-denominated and had round amounts. The finding concerns roundness after conversion to dollars, not the currency in which the amounts were originally set.",
+   "fix": "ドル換算で切りのよい金額に該当する割合は3.9%（偶然の分を差し引いた値）で、10,000 sats単位で切りのよい出力の割合は2.0%でした。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 29,
+   "problem": "「研究の完全な再現手順」 says the notebook contains instructions for reproducing the study. The English says the complete reproduction itself is published as a notebook.",
+   "fix": "ノートブックがよければ、研究全体を再現する <a href=\"https://jupyter.org/\">Jupyter</a> ノートブックも公開しており、データセットの README からリンクしています。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "「お釣りを含む出力を数え」 can be read as saying the table counts only outputs that contain change. The English says that change outputs are included among the outputs counted.",
+   "fix": "このテーブルでは、お釣り用の出力も含めて出力を数え"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 34,
+   "problem": "「それを基に作るもの」 leaves the referent unclear after mentioning the study and its section. The caveat applies to anything built from the data.",
+   "fix": "研究の「示していないこと」の節にある限界は、このデータを基に作るものすべてに当てはまります。"
+  }
+ ],
+ "could_not_verify": [
+  "The Python, DuckDB SQL, and R code blocks are not included, so their preservation in the translation could not be checked.",
+  "The cited study’s Japanese text is not supplied, so the exact heading corresponding to “What it doesn't show” could not be checked."
+ ],
+ "responses": {}
+}

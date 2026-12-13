@@ -1,0 +1,109 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "es",
+ "translation_sha256": "f3d33366861437f6caf7e345b7f60b2bfeb5694809a4eeff83d6e0576b4c37dc",
+ "source_sha256": "63267a806d6c41ffbfd4872e07adeeca8bed46bfe256f22adf5a1f396ebabd56",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 24435,
+ "tokens_in": 6301,
+ "tokens_out": 3802,
+ "cost_usd": 0.0253,
+ "usage": {
+  "prompt_tokens": 6301,
+  "completion_tokens": 3802,
+  "total_tokens": 10103,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2803,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve how the rounding figures are calculated, what the table excludes, and which limitations apply when readers reuse the data.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Reconstruya un hallazgo publicado” omits “in a few lines,” so the description no longer says that the finding can be reproduced with a short example.",
+   "fix": "reconstruya un hallazgo publicado en pocas líneas y explore sus propias preguntas."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“En su mayor unidad redonda” does not clearly identify which column gets the count: the one for the largest rounding unit of which the output amount is an exact multiple.",
+   "fix": "Las columnas <code>btc_round_*</code> son mutuamente excluyentes: cada salida se cuenta una sola vez, en la columna correspondiente a la mayor unidad de redondeo de la que su importe es múltiplo exacto."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Se corrige por azar” reads as though the correction happens by chance. The English says the calculation adjusts for amounts that happen to be near a round dollar figure.",
+   "fix": "El redondeo en dólares se ajusta para descontar las coincidencias debidas al azar:"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“El 2.0 % eran redondas a 10 000 sats” can be read as amounts rounded to a value of 10 000 sats. The finding counts amounts that are multiples of 10 000 sats.",
+   "fix": "y el 2.0 % tenía un importe que era múltiplo de 10 000 sats"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Importaciones de una línea” can suggest importing a single row of data rather than importing the data with a one-line instruction.",
+   "fix": "El README también incluye instrucciones de una sola línea para importar los datos en hojas de cálculo."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Transacciones agrupadas” suggests that separate transactions are grouped together. “Batched transactions” refers to individual transactions that group outputs.",
+   "fix": "Cambie <code>shape</code> a <code>batch</code> para ver en qué se diferencian las transacciones que agrupan salidas"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Un corte nuevo” can be read as a new snapshot of the data. The caution is about choosing a new way to break down data that have already been examined.",
+   "fix": "<b>Un nuevo desglose de los datos es exploratorio.</b>"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Incluido el cambio” does not clearly say that change outputs are included in the output count.",
+   "fix": "La tabla cuenta las salidas, incluidas las salidas de cambio,"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Los [pagos] custodiados” describes payments as being held in custody rather than identifying payments made through custodial services, which the table cannot observe.",
+   "fix": "y no puede observar los pagos por Lightning ni los realizados a través de servicios de custodia."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“A partir de él” points to the study rather than the data. The caution applies the study's limitations to anything built from the data, including independent reuse.",
+   "fix": "Cada limitación de la sección \"Lo que no muestra\" del estudio se aplica a todo lo que construya a partir de esos datos."
+  }
+ ],
+ "could_not_verify": [
+  "The Python, DuckDB SQL, and R code examples were not included, so their contents and outputs could not be checked.",
+  "The linked files and the cited study were not supplied, so their contents, including the referenced section heading and findings, could not be checked independently."
+ ],
+ "responses": {}
+}
