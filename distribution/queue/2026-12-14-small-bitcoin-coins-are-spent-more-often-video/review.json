@@ -1,91 +1,91 @@
 {
  "post": "2026-12-14-small-bitcoin-coins-are-spent-more-often-video",
- "post_sha256": "31b45c36081e72b830cb96dfaae4a059870b2b41715ad10d187c308c9333ec37",
+ "post_sha256": "0bc5920d2fbcd9dcfe35632251e4d781257a7052ec530cda5ae7f002269b8487",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0169,
+ "reviewed_with": 5,
+ "cost_usd": 0.0248,
  "usage": {
-  "prompt_tokens": 19069,
-  "completion_tokens": 8010,
-  "total_tokens": 27079,
+  "prompt_tokens": 18566,
+  "completion_tokens": 8682,
+  "total_tokens": 27248,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2037,
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3697,
+   "reasoning_tokens": 4272,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the platform copy for scope corrections. The title correctly says “existing bitcoin”, but the descriptions broaden the slowdown to Bitcoin as a whole and omit the population limits on the small-coin comparison.",
+ "verdict": "No blocking error in the research claim. Add the study link on Bluesky, carry the published units and qualifications into the video chart descriptions, and verify the licence before release.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“Bitcoin as a whole is spent less” repeats the metadata's shorthand but drops the title's restriction to existing bitcoin. The study did not measure all bitcoin movement.",
-   "fix": "Use “spending from existing bitcoin has slowed” and specify the observed comparison: “the bitcoin spent each year from coins that already existed” was 0.99 times their value in 2016–17 and 0.63 times in 2023–25."
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky, part 1",
+   "problem": "The description ends with “how much is ageing is open” without linking to the original study.",
+   "fix": "Append https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
+   "severity": "minor",
+   "rule": 0,
    "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“Coins under 0.01 BTC were spent more often” does not limit the numerical result to quarter-start coins of at least 1,000 sats.",
-   "fix": "Specify “coins that exist at the start of each three-month period” and add “Coins under 1,000 sats are left out.”"
+   "problem": "“Small coins, yes” answers a question the description does not ask, “per five or six” leaves the unit implicit, and “how much is ageing is open” is awkward as a standalone caveat. These phrases reproduce the short-answer field, but the article has clearer standalone wording.",
+   "fix": "Lead with “Small coins are spent more often”, keep the quarter-start and size limits, use “about one extra spend a year for every five or six coins”, and end with “we cannot yet say how much of that is simply because the coins are older”."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“One extra spend a year per five or six coins” is left without the study's distinction between spending an output and paying someone. The unresolved ageing result is a different caveat.",
-   "fix": "Add “This is about coins, not people” and “moves between one owner's own wallets count as spending”."
+   "rule": 5,
+   "where": "Video, chart captions and alt",
+   "problem": "The alt says “each with its published caption”, but the supplied chart descriptions do not include the source credit or say that 2026 ends on December 9. The third chart’s “actual value velocity” also leaves the units behind 0.99 and 0.63 unstated.",
+   "fix": "Retain each published caption, “Source: The Economic Node. Existing coins only; coins, not people”, and the partial-year note. For the third chart, use “Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026”."
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 9,
-   "where": "Bluesky, part 1",
-   "problem": "The description ending “how much is just older coins is unresolved” has no link to the study.",
-   "fix": "Add https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/."
+   "rule": 5,
+   "where": "Video, first and third chart descriptions",
+   "problem": "“0.01–1 BTC and 1 BTC or more” leaves the first chart’s 1 BTC boundary ambiguous. In the third description, “the fixed-age-mix line falls less” does not identify the comparator; it falls less than the actual line, not less than the ageing-only line at the displayed precision.",
+   "fix": "Use “0.01 to under 1 BTC” and “1 BTC or more”. For the third chart, label the comparisons “Actual”, “Ageing alone” and “Fixed 2013–16 age mix”; the fixed-mix figures are 1.06 and 0.87."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt, three chart descriptions",
-   "problem": "The alt says the charts have “each with its published caption” but does not convey their source or that 2026 is partial. “Actual value velocity” also leaves the third chart's units unexplained, and “0.01–1 BTC and 1 BTC or more” makes the first chart's size boundary ambiguous.",
-   "fix": "Retain “Source: The Economic Node. Existing coins only; coins, not people” and “2026 to December 9, a partial year”. Use “Bitcoin spent each year from existing coins, as a share of those coins” for the third chart and “0.01 to under 1 BTC” for the first chart's middle group."
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, study link line and sign-off",
+   "problem": "“With its frozen protocol, data, code and reviews” adds process detail to a finding description, and “The Economic Node: understanding Bitcoin's economy, one finding at a time” embeds rather than reproduces the standard promise line.",
+   "fix": "Keep the direct study link and use the promise as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”"
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“Small coins, yes:” answers a question the standalone descriptions do not ask.",
-   "fix": "Open with “Small coins are spent more often:” and keep the same-age comparison."
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube, licence line",
+   "problem": "“CC BY 4.0” is not established for the video by the supplied source. The study identifies its data as CC0 and its code as MIT; neither establishes the video licence.",
+   "fix": "Remove “CC BY 4.0” unless the video licence is separately confirmed."
   },
   {
    "id": "F7",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube, study link and sign-off",
-   "problem": "“With its frozen protocol, data, code and reviews” puts methods detail in the study link label, and “The Economic Node: understanding Bitcoin's economy, one finding at a time” does not reproduce the prescribed promise line verbatim.",
-   "fix": "Use “The full study:” as the link label. Set “Understanding Bitcoin's economy, one finding at a time.” as its own sentence and keep the tagline separate."
+   "severity": "major",
+   "rule": 10,
+   "where": "All versions, publication status",
+   "problem": "The description directs readers to the study, but the page says “Pending publication approval”, while the changelog says “First published, as version 2”.",
+   "fix": "Confirm “Founder approval to publish” before distributing the video."
   }
  ],
  "could_not_verify": [
-  "Whether CC BY 4.0 applies to the video. The source specifies CC0 for data and MIT for code, not a video licence.",
-  "Whether the video is silent and whether its on-screen charts retain the published captions, sources, units and partial-year markings."
+  "Whether the rendered video is captioned and silent and shows all three charts with their published captions, credits, units and partial-year notes.",
+  "Whether the video is licensed CC BY 4.0."
  ],
  "responses": {}
 }

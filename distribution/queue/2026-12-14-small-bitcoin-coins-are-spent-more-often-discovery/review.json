@@ -1,48 +1,74 @@
 {
  "post": "2026-12-14-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "1fcd80c8d4a95a986f05e7ded8ffc4133031010d5d8c37aa592ac44651def05e",
+ "post_sha256": "160a3c9157b2ffce07cea6175681d3cfcc0492502def9164149b04c15a1f6a58",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0169,
+ "reviewed_with": 5,
+ "cost_usd": 0.0248,
  "usage": {
-  "prompt_tokens": 19069,
-  "completion_tokens": 8010,
-  "total_tokens": 27079,
+  "prompt_tokens": 18566,
+  "completion_tokens": 8682,
+  "total_tokens": 27248,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2037,
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3697,
+   "reasoning_tokens": 4272,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold until the measured population travels with the finding. The headline number and comparison match the study, but the standalone text and card omit the quarter-start restriction and minimum coin size.",
+ "verdict": "No blocking claim error. The figures match the study and the thread preserves the quarter-start limitation; make the size boundary and the meaning of the headline number easier to read.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, discovery card and image alt",
-   "problem": "“Coins under 0.01 BTC” presents the +0.18 estimate as applying to that whole size class. The study measured only coins already present at each quarter start and excluded coins under 1,000 sats. “This is about coins, not people” does not supply either population restriction.",
-   "fix": "Put the scope beside the figure in both text and card: “At the start of each three-month period (each quarter), we take every coin that exists” and “Coins under 1,000 sats are left out”. Keep the published comparison, rate and range."
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr card alt",
+   "problem": "“1,000 sats up to 0.01 BTC” reproduces the approved discovery sentence, but “up to” can be read as inclusive. The methods put outputs of exactly 0.01 BTC in the next size class.",
+   "fix": "Use “1,000 sats or more” and “under 0.01 BTC” to state the two boundaries."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, discovery card and image alt",
-   "problem": "“This is about coins, not people” is accurate but does not tell a newcomer that an “extra spend” need not be a payment.",
-   "fix": "Keep “This is about coins, not people” and add “moves between one owner's own wallets count as spending”."
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr card alt",
+   "problem": "“Range +0.10 to +0.28” is correct, but the post does not say what varies. It is not a range of individual coin spending rates.",
+   "fix": "Add: “The estimate changes depending on which quarters are included in the comparison.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1 headline; Bluesky and Nostr card alt",
+   "problem": "“1 in 5 or 6” is the approved display figure, but on its own it reads like the share of coins spent. The sentence below correctly identifies it as a difference.",
+   "fix": "Lead with “about one extra spend a year for every five or six coins”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr card alt",
+   "problem": "“Ours follows only” has no clear antecedent here. On the page it answers a question comparing two measures.",
+   "fix": "Use: “Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "All versions, publication status",
+   "problem": "The card cites version 2, but the page says “Pending publication approval”, while the changelog says “First published, as version 2”.",
+   "fix": "Confirm “Founder approval to publish” before distributing the post."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered discovery card matches its supplied alt text, including the scope caveat and source credit."
+ ],
  "responses": {}
 }
