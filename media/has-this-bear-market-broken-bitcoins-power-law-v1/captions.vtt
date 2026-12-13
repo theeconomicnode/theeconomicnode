@@ -15,903 +15,897 @@ Has this bear market broken Bitcoin's power law?
 00:00:18.260 --> 00:00:20.340
 The finding in one sentence
 
-00:00:21.140 --> 00:00:25.364
-Since 2020, the 2019 "power law" price formula has done better on average
+00:00:21.140 --> 00:00:26.081
+Since 2020, the 2019 "power law" formula has not clearly beaten a simple no-change
 
-00:00:25.364 --> 00:00:29.472
-than simply assuming the price stays where it is, for guesses a year or
+00:00:26.081 --> 00:00:30.660
+guess at predicting bitcoin's price, so whether it has broken is unresolved.
 
-00:00:29.472 --> 00:00:33.580
-more ahead, but not by enough to rule out luck; six months ahead it did
-
-00:00:33.580 --> 00:00:36.820
-worse, and whether the formula has broken is unresolved.
-
-00:00:37.970 --> 00:00:39.810
+00:00:31.810 --> 00:00:33.650
 In 30 seconds
 
-00:00:40.610 --> 00:00:45.099
+00:00:34.450 --> 00:00:38.939
 What the formula is: a formula published in 2019 that calculates a "fair"
 
-00:00:45.099 --> 00:00:48.850
+00:00:38.939 --> 00:00:42.690
 bitcoin price for each day from how long Bitcoin has existed.
 
-00:00:49.170 --> 00:00:53.490
+00:00:43.010 --> 00:00:47.330
 We tested it exactly as published, on the prices that came after.
 
-00:00:54.140 --> 00:00:59.049
+00:00:47.980 --> 00:00:52.889
 Mostly in its usual range, but low: on 92% of days since 2020 the
 
-00:00:59.049 --> 00:01:03.580
+00:00:52.889 --> 00:00:57.420
 price stayed in the range that held 90% of days before 2020.
 
-00:01:03.900 --> 00:01:07.306
+00:00:57.740 --> 00:01:01.146
 But every day outside that range was below it, and the
 
-00:01:07.306 --> 00:01:10.460
+00:01:01.146 --> 00:01:04.300
 price was under the formula's line on 78% of days.
 
-00:01:11.110 --> 00:01:16.344
+00:01:04.950 --> 00:01:10.184
 Better guesses on average, but not clearly: guessing a year or two ahead,
 
-00:01:16.344 --> 00:01:20.790
+00:01:10.184 --> 00:01:14.630
 the formula was typically off by a factor of about 1.6 to 1.7.
 
-00:01:21.110 --> 00:01:25.430
+00:01:14.950 --> 00:01:19.270
 Assuming "no change" was off by about 2.0 to 2.1.
 
-00:01:25.750 --> 00:01:28.671
+00:01:19.590 --> 00:01:22.511
 That difference could be luck: seven years hold only
 
-00:01:28.671 --> 00:01:31.030
+00:01:22.511 --> 00:01:24.870
 a few truly separate stretches of history.
 
-00:01:31.680 --> 00:01:36.000
+00:01:25.520 --> 00:01:29.840
 How far ahead matters: six months ahead, "no change" did better.
 
-00:01:36.320 --> 00:01:39.817
+00:01:30.160 --> 00:01:33.657
 The further ahead the guess, the better the formula did, but the
 
-00:01:39.817 --> 00:01:43.040
+00:01:33.657 --> 00:01:36.880
 longest guesses rest on only one or two separate stretches.
 
-00:01:43.690 --> 00:01:45.450
+00:01:37.530 --> 00:01:39.290
 Broken or not?
 
-00:01:45.770 --> 00:01:51.050
+00:01:39.610 --> 00:01:44.890
 Unresolved: on December 5, 2026 the price was 0.22 times the line,
 
-00:01:51.050 --> 00:01:55.370
+00:01:44.890 --> 00:01:49.210
 the furthest below it in our record since August 2010.
 
-00:01:55.690 --> 00:01:59.619
+00:01:49.530 --> 00:01:53.459
 The deepest three-month dip since 2020 is within what the formula's
 
-00:01:59.619 --> 00:02:03.195
+00:01:53.459 --> 00:01:57.035
 pre-2020 history would produce, and our test for a real break
 
-00:02:03.195 --> 00:02:06.010
+00:01:57.035 --> 00:01:59.850
 had only about a 1-in-20 chance of catching one.
 
-00:02:06.660 --> 00:02:11.644
+00:02:00.500 --> 00:02:05.484
 Not a test set in advance: the formula dates from 2019, but we wrote our rules
 
-00:02:11.644 --> 00:02:16.500
+00:02:05.484 --> 00:02:10.340
 in December 2026, after those prices were known, though before scoring them.
 
-00:02:17.650 --> 00:02:20.610
+00:02:11.490 --> 00:02:14.450
 The claim, and what a "power law" is
 
-00:02:21.410 --> 00:02:25.718
+00:02:15.250 --> 00:02:19.558
 Giovanni Santostasi described the idea in a Reddit post in 2018, as he
 
-00:02:25.718 --> 00:02:30.025
+00:02:19.558 --> 00:02:23.865
 and Burger later wrote; in 2019 Harold Christopher Burger, citing that
 
-00:02:30.025 --> 00:02:34.210
+00:02:23.865 --> 00:02:28.050
 post, fitted and published the formula with the two numbers we test.
 
-00:02:34.530 --> 00:02:38.930
+00:02:28.370 --> 00:02:32.770
 It gives a dollar price for each day from the age of the Bitcoin network alone.
 
-00:02:39.250 --> 00:02:43.838
+00:02:33.090 --> 00:02:37.678
 Drawn on a chart scale where each step represents a multiplication rather than an
 
-00:02:43.838 --> 00:02:48.370
+00:02:37.678 --> 00:02:42.210
 equal increase, it is a straight line, and it spread widely as a price forecast.
 
-00:02:48.690 --> 00:02:51.983
+00:02:42.530 --> 00:02:45.823
 The economic question is whether Bitcoin's value has kept
 
-00:02:51.983 --> 00:02:54.930
+00:02:45.823 --> 00:02:48.770
 growing at the steady pace this growth law assumes.
 
-00:02:55.250 --> 00:02:59.247
+00:02:49.090 --> 00:02:53.087
 A formula built on time alone has no buyers, sellers or users
 
-00:02:59.247 --> 00:03:02.850
+00:02:53.087 --> 00:02:56.690
 in it, so it can describe that pace but not explain it.
 
-00:03:03.170 --> 00:03:07.044
+00:02:57.010 --> 00:03:00.884
 Looking back, we took the formula exactly as published, with
 
-00:03:07.044 --> 00:03:10.530
+00:03:00.884 --> 00:03:04.370
 no refitting, and scored it on every day from 2020 on.
 
-00:03:11.180 --> 00:03:13.500
+00:03:05.020 --> 00:03:07.340
 Three things are easy to confuse.
 
-00:03:13.820 --> 00:03:17.180
+00:03:07.660 --> 00:03:11.020
 The line is the formula's central price for each day.
 
-00:03:17.500 --> 00:03:23.420
+00:03:11.340 --> 00:03:17.260
 The band is our own range around it, from 0.42 to 5 times the line, which held 90%
 
-00:03:23.420 --> 00:03:29.340
+00:03:17.260 --> 00:03:23.180
 of daily prices from 2010 to 2019; it is not the same as the corridor Burger drew.
 
-00:03:29.660 --> 00:03:33.580
+00:03:23.500 --> 00:03:27.420
 His support line is a separate lower line he proposed as a floor.
 
-00:03:33.900 --> 00:03:39.073
+00:03:27.740 --> 00:03:32.913
 The price spent 92% of days from 2020 to December 8, 2026 inside the band,
 
-00:03:39.073 --> 00:03:44.316
+00:03:32.913 --> 00:03:38.156
 close to the 90% before, but every day outside it was below and 78% of days
 
-00:03:44.316 --> 00:03:48.860
+00:03:38.156 --> 00:03:42.700
 were under the line, so it did not sit around the line as before.
 
-00:03:49.180 --> 00:03:52.060
+00:03:43.020 --> 00:03:45.900
 None of this says where the price goes next.
 
-00:03:52.710 --> 00:03:56.484
+00:03:46.550 --> 00:03:50.324
 A formula can look convincing without there being enough evidence that
 
-00:03:56.484 --> 00:04:00.150
+00:03:50.324 --> 00:03:53.990
 it captures a lasting relationship, and that is the main limit here.
 
-00:04:00.470 --> 00:04:05.063
+00:03:54.310 --> 00:03:58.903
 "Law" in "power law" means only "this kind of formula": Bitcoin's version is a curve
 
-00:04:05.063 --> 00:04:09.110
+00:03:58.903 --> 00:04:02.950
 fitted to past prices, and nothing in it pulls the price back to the line.
 
-00:04:09.430 --> 00:04:12.197
+00:04:03.270 --> 00:04:06.037
 On the special chart scale above it is a straight
 
-00:04:12.197 --> 00:04:14.230
+00:04:06.037 --> 00:04:08.070
 line, which is why it looks so tidy.
 
-00:04:14.550 --> 00:04:18.301
+00:04:08.390 --> 00:04:12.141
 But scientists usually trust a power law only when the data cover
 
-00:04:18.301 --> 00:04:21.590
+00:04:12.141 --> 00:04:15.430
 a much wider range of values than Bitcoin's history does.
 
-00:04:21.910 --> 00:04:27.943
+00:04:15.750 --> 00:04:21.783
 Measured by the network's age, Bitcoin's record runs from about 590 to
 
-00:04:27.943 --> 00:04:33.890
+00:04:21.783 --> 00:04:27.730
 6,550 days, barely one tenfold step, even though the price rose about
 
-00:04:33.890 --> 00:04:39.750
+00:04:27.730 --> 00:04:33.590
 two-million-fold, from $0.06 in 2010 to $124,672 on October 8, 2025.
 
-00:04:40.070 --> 00:04:42.807
+00:04:33.910 --> 00:04:36.647
 A straight line over so short a stretch is easy to
 
-00:04:42.807 --> 00:04:45.270
+00:04:36.647 --> 00:04:39.110
 fit and hard to tell apart from other curves.
 
-00:04:45.590 --> 00:04:48.696
+00:04:39.430 --> 00:04:42.536
 (In mathematics, a power law is any rule where one
 
-00:04:48.696 --> 00:04:51.430
+00:04:42.536 --> 00:04:45.270
 quantity grows as a fixed power of another.)
 
-00:04:52.580 --> 00:04:55.300
+00:04:46.420 --> 00:04:49.140
 Below the line is not the same as broken
 
-00:04:56.100 --> 00:05:00.817
+00:04:49.940 --> 00:04:54.657
 A fitted line describes the middle of the data; before 2020, by
 
-00:05:00.817 --> 00:05:05.460
+00:04:54.657 --> 00:04:59.300
 construction of our band, 5% of days were below 0.42 times it.
 
-00:05:05.780 --> 00:05:09.140
+00:04:59.620 --> 00:05:02.980
 Burger also drew a lower "support" line and wrote that
 
-00:05:09.140 --> 00:05:11.940
+00:05:02.980 --> 00:05:05.780
 the price had breached it only once, in 2010.
 
-00:05:12.260 --> 00:05:15.487
+00:05:06.100 --> 00:05:09.327
 A price below such a line shows it was not a floor, not
 
-00:05:15.487 --> 00:05:18.420
+00:05:09.327 --> 00:05:12.260
 that the formula has stopped describing the price.
 
-00:05:19.070 --> 00:05:23.605
+00:05:12.910 --> 00:05:17.445
 What would count against the formula is a record: forecasts that miss by more than
 
-00:05:23.605 --> 00:05:28.030
+00:05:17.445 --> 00:05:21.870
 simple rules, or a price that leaves its usual range far more often than before.
 
-00:05:28.350 --> 00:05:30.590
+00:05:22.190 --> 00:05:24.430
 That is what we measured first.
 
-00:05:31.240 --> 00:05:35.689
+00:05:25.080 --> 00:05:29.529
 We then asked a harder question separately: would the fall below the line since
 
-00:05:35.689 --> 00:05:39.800
+00:05:29.529 --> 00:05:33.640
 2025 be surprising if the formula still described the underlying pattern?
 
-00:05:40.120 --> 00:05:43.805
+00:05:33.960 --> 00:05:37.645
 To answer it, we created thousands of possible price histories that
 
-00:05:43.805 --> 00:05:47.160
+00:05:37.645 --> 00:05:41.000
 follow the line and stray from it in the way real prices did.
 
-00:05:47.480 --> 00:05:51.092
+00:05:41.320 --> 00:05:44.932
 If the real dip is rare among them, that counts against the
 
-00:05:51.092 --> 00:05:54.520
+00:05:44.932 --> 00:05:48.360
 formula; if it is common, the dip alone tells us little.
 
-00:05:55.170 --> 00:05:58.930
+00:05:49.010 --> 00:05:52.770
 Prices can stray more or less widely, so we tried both.
 
-00:05:59.250 --> 00:06:03.955
+00:05:53.090 --> 00:05:57.795
 If they stray as much as before 2020, the real dip is common: the deepest
 
-00:06:03.955 --> 00:06:08.789
+00:05:57.795 --> 00:06:02.629
 three-month dip since 2020, at 0.38 times the line, was matched or exceeded
 
-00:06:08.789 --> 00:06:12.850
+00:06:02.629 --> 00:06:06.690
 in about two thirds to three quarters of the made-up histories.
 
-00:06:13.170 --> 00:06:17.996
+00:06:07.010 --> 00:06:11.836
 If they stray only as much as the calmer prices of 2020–26, the
 
-00:06:17.996 --> 00:06:22.210
+00:06:11.836 --> 00:06:16.050
 dip is more unusual, but not rare (11% to 31% of them).
 
-00:06:22.860 --> 00:06:24.860
+00:06:16.700 --> 00:06:18.700
 The test was also weak.
 
-00:06:25.180 --> 00:06:29.642
+00:06:19.020 --> 00:06:23.482
 When we built a real change into the made-up histories, halving the line's
 
-00:06:29.642 --> 00:06:33.260
+00:06:23.482 --> 00:06:27.100
 level from 2025, it caught it only about one time in twenty.
 
-00:06:33.580 --> 00:06:36.638
+00:06:27.420 --> 00:06:30.478
 These checks are about three-month averages and how long
 
-00:06:36.638 --> 00:06:39.260
+00:06:30.478 --> 00:06:33.100
 the price stayed low, not the single lowest day.
 
-00:06:39.580 --> 00:06:43.260
+00:06:33.420 --> 00:06:37.100
 And the price wanders around the line so slowly that seven years hold
 
-00:06:43.260 --> 00:06:46.887
+00:06:37.100 --> 00:06:40.727
 only about three separate periods of market history: too few to tell
 
-00:06:46.887 --> 00:06:49.820
+00:06:40.727 --> 00:06:43.660
 a lasting change in the relationship from a long swing.
 
-00:06:50.970 --> 00:06:52.570
+00:06:44.810 --> 00:06:46.410
 What we checked
 
-00:06:53.370 --> 00:06:56.810
+00:06:47.210 --> 00:06:50.650
 We used the formula's two published numbers unchanged.
 
-00:06:57.130 --> 00:07:01.481
+00:06:50.970 --> 00:06:55.321
 A formula refitted to the past answers how well it describes that past; we
 
-00:07:01.481 --> 00:07:05.890
+00:06:55.321 --> 00:06:59.730
 ask how it did on prices it had not seen, so we scored only 2020 onward and
 
-00:07:05.890 --> 00:07:09.770
+00:06:59.730 --> 00:07:03.610
 set every yardstick with information available at the end of 2019.
 
-00:07:10.090 --> 00:07:14.810
+00:07:03.930 --> 00:07:08.650
 So the formula is judged on prices it had not seen when its numbers were chosen.
 
-00:07:15.130 --> 00:07:18.894
+00:07:08.970 --> 00:07:12.734
 But this is a look back, not a test we set up in advance: we fixed
 
-00:07:18.894 --> 00:07:22.828
+00:07:12.734 --> 00:07:16.668
 our rules in December 2026, after the years we score had happened and
 
-00:07:22.828 --> 00:07:26.250
+00:07:16.668 --> 00:07:20.090
 their prices were public, though before running the scoring.
 
-00:07:26.570 --> 00:07:30.843
+00:07:20.410 --> 00:07:24.683
 That makes it a fair check of the 2019 numbers, but our own design choices
 
-00:07:30.843 --> 00:07:34.250
+00:07:24.683 --> 00:07:28.090
 carry less weight than rules fixed before the data existed.
 
-00:07:34.900 --> 00:07:37.540
+00:07:28.740 --> 00:07:31.380
 Two questions answer whether it held up.
 
-00:07:37.860 --> 00:07:40.500
+00:07:31.700 --> 00:07:34.340
 Did the price stay in the usual range?
 
-00:07:40.820 --> 00:07:46.290
+00:07:34.660 --> 00:07:40.130
 Before 2020, 90% of days fell in a band from 0.42 to 5 times the line;
 
-00:07:46.290 --> 00:07:50.900
+00:07:40.130 --> 00:07:44.740
 if nothing had changed, about 90% of later days should too.
 
-00:07:51.220 --> 00:07:54.100
+00:07:45.060 --> 00:07:47.940
 Did it forecast better than simple rules?
 
-00:07:54.420 --> 00:07:57.698
+00:07:48.260 --> 00:07:51.538
 At every month-end from 2020 we asked each method where
 
-00:07:57.698 --> 00:08:00.260
+00:07:51.538 --> 00:07:54.100
 the price would be one and two years later.
 
-00:08:00.580 --> 00:08:03.620
+00:07:54.420 --> 00:07:57.460
 We compared it with three simple ways of guessing.
 
-00:08:03.940 --> 00:08:07.300
+00:07:57.780 --> 00:08:01.140
 No change: assume the price stays where it is.
 
-00:08:07.620 --> 00:08:11.316
+00:08:01.460 --> 00:08:05.156
 Recent growth: assume the price keeps growing at its average rate
 
-00:08:11.316 --> 00:08:14.500
+00:08:05.156 --> 00:08:08.340
 over the previous four years (below, "the growth rule").
 
-00:08:14.820 --> 00:08:20.020
+00:08:08.660 --> 00:08:13.860
 Long-term trend: extend a steady growth trend fitted to prices before 2020.
 
-00:08:20.340 --> 00:08:23.460
+00:08:14.180 --> 00:08:17.300
 We wrote these rules in December 2026.
 
-00:08:23.780 --> 00:08:27.624
+00:08:17.620 --> 00:08:21.464
 Each forecast uses only prices known at its forecast date, and
 
-00:08:27.624 --> 00:08:31.220
+00:08:21.464 --> 00:08:25.060
 the band and the trend use only prices to the end of 2019.
 
-00:08:32.370 --> 00:08:34.450
+00:08:26.210 --> 00:08:28.290
 How far ahead matters
 
-00:08:35.250 --> 00:08:38.690
+00:08:29.090 --> 00:08:32.530
 The answer depends on how far ahead the forecast looks.
 
-00:08:39.010 --> 00:08:43.555
+00:08:32.850 --> 00:08:37.395
 Six months ahead, the 2019 line did worse than "the price stays
 
-00:08:43.555 --> 00:08:47.955
+00:08:37.395 --> 00:08:41.795
 where it is": it typically missed by a factor of 1.7, against
 
-00:08:47.955 --> 00:08:51.490
+00:08:41.795 --> 00:08:45.330
 1.5, and beat it from only 40% of forecast dates.
 
-00:08:51.810 --> 00:08:57.759
+00:08:45.650 --> 00:08:51.599
 From a year ahead it did better on average over these seven years, a description
 
-00:08:57.759 --> 00:09:03.337
+00:08:51.599 --> 00:08:57.177
 rather than an established forecasting edge, and that edge grew the further
 
-00:09:03.337 --> 00:09:08.989
+00:08:57.177 --> 00:09:02.829
 ahead it looked: misses of 1.7, 1.6, 1.6 and 1.5 at one, two, three and four
 
-00:09:08.989 --> 00:09:12.930
+00:09:02.829 --> 00:09:06.770
 years, against 2.0, 2.1, 2.4 and 3.2 for "no change".
 
-00:09:13.580 --> 00:09:17.180
+00:09:07.420 --> 00:09:11.020
 How much weight this deserves falls as the horizon grows.
 
-00:09:17.500 --> 00:09:20.344
+00:09:11.340 --> 00:09:14.184
 A forecast made in January and another made in
 
-00:09:20.344 --> 00:09:22.940
+00:09:14.184 --> 00:09:16.780
 February may look like two separate tests.
 
-00:09:23.260 --> 00:09:26.582
+00:09:17.100 --> 00:09:20.422
 But if both predict the price two years later, they are judging
 
-00:09:26.582 --> 00:09:29.798
+00:09:20.422 --> 00:09:23.638
 almost the same period of Bitcoin's history, so together they
 
-00:09:29.798 --> 00:09:32.540
+00:09:23.638 --> 00:09:26.380
 give much less than two separate pieces of evidence.
 
-00:09:32.860 --> 00:09:37.142
+00:09:26.700 --> 00:09:30.982
 The longer the horizon, the stronger this overlap: the 35 four-year
 
-00:09:37.142 --> 00:09:41.424
+00:09:30.982 --> 00:09:35.264
 forecasts from 2020 on rest on about one separate four-year period,
 
-00:09:41.424 --> 00:09:44.300
+00:09:35.264 --> 00:09:38.140
 and the 47 three-year forecasts on about two.
 
-00:09:44.620 --> 00:09:48.405
+00:09:38.460 --> 00:09:42.245
 The line beat "no change" from 79% of the three-year dates and
 
-00:09:48.405 --> 00:09:52.067
+00:09:42.245 --> 00:09:45.907
 89% of the four-year dates, but that is one or two stretches
 
-00:09:52.067 --> 00:09:55.180
+00:09:45.907 --> 00:09:49.020
 of history counted many times, not strong evidence.
 
-00:09:55.500 --> 00:10:00.005
+00:09:49.340 --> 00:09:53.845
 We noticed this pattern while exploring the data and only then fixed how to report
 
-00:10:00.005 --> 00:10:04.620
+00:09:53.845 --> 00:09:58.460
 it, so it describes these seven years rather than confirming anything independently.
 
-00:10:04.940 --> 00:10:09.260
+00:09:58.780 --> 00:10:03.100
 The formula's advantage over "no change" grows with the forecast horizon.
 
-00:10:09.580 --> 00:10:13.420
+00:10:03.420 --> 00:10:07.260
 But none of the horizons provides clear evidence of an advantage.
 
-00:10:13.740 --> 00:10:16.709
+00:10:07.580 --> 00:10:10.549
 At three years, the result is suggestive but rests
 
-00:10:16.709 --> 00:10:19.500
+00:10:10.549 --> 00:10:13.340
 on only two separate periods of market history.
 
-00:10:19.820 --> 00:10:23.980
+00:10:13.660 --> 00:10:17.820
 At four years, the corrected uncertainty interval is unavailable.
 
-00:10:24.300 --> 00:10:29.420
+00:10:18.140 --> 00:10:23.260
 These results describe the history we examined, not a proven forecasting advantage.
 
-00:10:29.740 --> 00:10:32.460
+00:10:23.580 --> 00:10:26.300
 At six months, "no change" was ahead.
 
-00:10:33.610 --> 00:10:36.970
+00:10:27.450 --> 00:10:30.810
 The line didn't get worse; the benchmark got better
 
-00:10:37.770 --> 00:10:42.890
+00:10:31.610 --> 00:10:36.730
 The 2019 line did not become substantially less accurate after publication.
 
-00:10:43.210 --> 00:10:46.570
+00:10:37.050 --> 00:10:40.410
 The simpler no-change benchmark became more accurate.
 
-00:10:46.890 --> 00:10:51.861
+00:10:40.730 --> 00:10:45.701
 Over forecasts made from 2014 to 2019, which the line was fitted
 
-00:10:51.861 --> 00:10:56.599
+00:10:45.701 --> 00:10:50.439
 to and so flatter it, it typically missed by 1.5 to 1.7; over
 
-00:10:56.599 --> 00:11:00.250
+00:10:50.439 --> 00:10:54.090
 forecasts made from 2020 on, by about the same.
 
-00:11:00.570 --> 00:11:05.219
+00:10:54.410 --> 00:10:59.059
 The no-change forecast's misses shrank: two years ahead
 
-00:11:05.219 --> 00:11:09.530
+00:10:59.059 --> 00:11:03.370
 from 4.8 to 2.1, four years ahead from 18.9 to 3.2.
 
-00:11:09.850 --> 00:11:13.050
+00:11:03.690 --> 00:11:06.890
 That narrowed the line's advantage at every horizon.
 
-00:11:13.370 --> 00:11:17.990
+00:11:07.210 --> 00:11:11.830
 This describes what changed; it does not show why: smaller overall price moves,
 
-00:11:17.990 --> 00:11:21.850
+00:11:11.830 --> 00:11:15.690
 different trends and the timing of rallies could each play a part.
 
-00:11:22.170 --> 00:11:25.530
+00:11:16.010 --> 00:11:19.370
 We noticed this pattern while exploring these prices.
 
-00:11:26.680 --> 00:11:28.520
+00:11:20.520 --> 00:11:22.360
 The surprising part
 
-00:11:29.320 --> 00:11:32.057
+00:11:23.160 --> 00:11:25.897
 This is a pattern we noticed while exploring the
 
-00:11:32.057 --> 00:11:34.680
+00:11:25.897 --> 00:11:28.520
 results, not a separate test that confirms it.
 
-00:11:35.000 --> 00:11:38.600
+00:11:28.840 --> 00:11:32.440
 The formula's best stretch and its worst came back to back.
 
-00:11:38.920 --> 00:11:44.976
+00:11:32.760 --> 00:11:38.816
 One-year forecasts made during 2023 and 2024 missed by a factor
 
-00:11:44.976 --> 00:11:50.840
+00:11:38.816 --> 00:11:44.680
 of only 1.27 and 1.22, against 2.25 and 1.53 for "no change".
 
-00:11:51.160 --> 00:11:55.576
+00:11:45.000 --> 00:11:49.416
 The 11 scorable forecasts made during 2025 missed
 
-00:11:55.576 --> 00:11:59.000
+00:11:49.416 --> 00:11:52.840
 by 2.38, against 1.42 for "no change".
 
-00:12:00.150 --> 00:12:02.390
+00:11:53.990 --> 00:11:56.230
 The strongest counterargument
 
-00:12:03.190 --> 00:12:05.590
+00:11:57.030 --> 00:11:59.430
 Why might the formula appear to work?
 
-00:12:05.910 --> 00:12:09.896
+00:11:59.750 --> 00:12:03.736
 It captured bitcoin's long-run path well enough that its one-year
 
-00:12:09.896 --> 00:12:13.575
+00:12:03.736 --> 00:12:07.415
 forecasts beat "no change" in four of the six years in which
 
-00:12:13.575 --> 00:12:16.150
+00:12:07.415 --> 00:12:09.990
 forecasts were made (not in 2022 or 2025).
 
-00:12:16.800 --> 00:12:20.080
+00:12:10.640 --> 00:12:13.920
 What other explanation could produce the same result?
 
-00:12:20.400 --> 00:12:25.155
+00:12:14.240 --> 00:12:18.995
 A rising line can beat "no change" in a mostly rising market, and 2020 to
 
-00:12:25.155 --> 00:12:29.520
+00:12:18.995 --> 00:12:23.360
 2024 had two large rallies, a possible explanation we did not test.
 
-00:12:29.840 --> 00:12:34.062
+00:12:23.680 --> 00:12:27.902
 Statisticians have also argued that a line fitted to two things that
 
-00:12:34.062 --> 00:12:38.470
+00:12:27.902 --> 00:12:32.310
 both rise over time can look convincing even when the link between them
 
-00:12:38.470 --> 00:12:42.320
+00:12:32.310 --> 00:12:36.160
 is weak (Stolte, 2022; the formula's authors replied in 2024).
 
-00:12:42.640 --> 00:12:46.593
+00:12:36.480 --> 00:12:40.433
 Tests of whether prices tend to return towards a stable long-term pattern give
 
-00:12:46.593 --> 00:12:50.394
+00:12:40.433 --> 00:12:44.234
 different answers depending on the start year, and with this much data they
 
-00:12:50.394 --> 00:12:53.840
+00:12:44.234 --> 00:12:47.680
 miss a real but slow pull back to the line about two times in three.
 
-00:12:54.490 --> 00:12:57.050
+00:12:48.330 --> 00:12:50.890
 What evidence would help tell them apart?
 
-00:12:57.370 --> 00:13:01.050
+00:12:51.210 --> 00:12:54.890
 More years, especially through a long stay below the line.
 
-00:13:01.370 --> 00:13:04.751
+00:12:55.210 --> 00:12:58.591
 Still unresolved: whether December 2026 is a deep dip or
 
-00:13:04.751 --> 00:13:07.770
+00:12:58.591 --> 00:13:01.610
 the start of a lasting change in the relationship.
 
-00:13:08.090 --> 00:13:11.757
+00:13:01.930 --> 00:13:05.597
 The forecast test does not test for that, and the separate test for
 
-00:13:11.757 --> 00:13:15.370
+00:13:05.597 --> 00:13:09.210
 a lasting change had little power against the change we simulated.
 
-00:13:16.520 --> 00:13:18.120
+00:13:10.360 --> 00:13:11.960
 What it means
 
-00:13:18.920 --> 00:13:23.747
+00:13:12.760 --> 00:13:17.587
 The closest earlier test is the Bitcoin Observatory's: it refitted the line on
 
-00:13:23.747 --> 00:13:28.450
+00:13:17.587 --> 00:13:22.290
 prices from 2010 to 2020 and scored it on the years after, reporting that it
 
-00:13:28.450 --> 00:13:33.400
+00:13:22.290 --> 00:13:27.240
 explained about 55% of the ups and downs in later prices, measured in multiples.
 
-00:13:33.720 --> 00:13:36.200
+00:13:27.560 --> 00:13:30.040
 Ours asks a narrower question.
 
-00:13:36.520 --> 00:13:40.223
+00:13:30.360 --> 00:13:34.063
 It takes the parameters exactly as published in 2019, without
 
-00:13:40.223 --> 00:13:43.926
+00:13:34.063 --> 00:13:37.766
 refitting, and compares their forecasts with simple forecasts
 
-00:13:43.926 --> 00:13:46.840
+00:13:37.766 --> 00:13:40.680
 that could have been made at each forecast date.
 
-00:13:47.160 --> 00:13:51.272
+00:13:41.000 --> 00:13:45.112
 Scored that way, the 2019 numbers explain about 41% of the
 
-00:13:51.272 --> 00:13:55.313
+00:13:45.112 --> 00:13:49.153
 ups and downs in daily prices from 2020 to December 2026,
 
-00:13:55.313 --> 00:13:59.000
+00:13:49.153 --> 00:13:52.840
 measured the same way; that is a side check of ours.
 
-00:13:59.650 --> 00:14:04.805
+00:13:53.490 --> 00:13:58.645
 Refitting a line on all prices to March 2026, as Baquero and Menezes did,
 
-00:14:04.805 --> 00:14:09.959
+00:13:58.645 --> 00:14:03.799
 gives a slope a little below the published 5.85 (we get 5.66, they 5.64),
 
-00:14:09.959 --> 00:14:14.690
+00:14:03.799 --> 00:14:08.530
 and they found refitted lines beat "no change" at one to two years.
 
-00:14:15.010 --> 00:14:19.970
+00:14:08.850 --> 00:14:13.810
 Our check is narrower: the 2019 numbers, scored only on what came after.
 
-00:14:20.290 --> 00:14:24.229
+00:14:14.130 --> 00:14:18.069
 On it the formula did better than simple rules on average, not by a
 
-00:14:24.229 --> 00:14:28.050
+00:14:18.069 --> 00:14:21.890
 margin we can tell from chance, and its recent misses were large.
 
-00:14:28.370 --> 00:14:33.315
+00:14:22.210 --> 00:14:27.155
 A line refitted on the prices known at each forecast date did slightly better
 
-00:14:33.315 --> 00:14:38.516
+00:14:27.155 --> 00:14:32.356
 than the 2019 numbers at every horizon, with a flatter slope at the last forecast
 
-00:14:38.516 --> 00:14:43.461
+00:14:32.356 --> 00:14:37.301
 date for each horizon (5.65 to 5.81, against 5.85); that is a side check, and
 
-00:14:43.461 --> 00:14:47.250
+00:14:37.301 --> 00:14:41.090
 it overlaps with earlier work on the line's slowing growth.
 
-00:14:47.570 --> 00:14:52.170
+00:14:41.410 --> 00:14:46.010
 Their later paper (2026) found other curves fit the history about as well,
 
-00:14:52.170 --> 00:14:56.210
+00:14:46.010 --> 00:14:50.050
 so a good fit does not show the formula is the right description.
 
-00:14:57.360 --> 00:14:59.360
+00:14:51.200 --> 00:14:53.200
 Will the line have to bend?
 
-00:15:00.160 --> 00:15:04.400
+00:14:54.000 --> 00:14:58.240
 It is often said that it must; the record does not settle it.
 
-00:15:04.720 --> 00:15:10.350
+00:14:58.560 --> 00:15:04.190
 On the 2019 line yearly growth falls from about 37% now to about 15% in 2050,
 
-00:15:10.350 --> 00:15:16.052
+00:15:04.190 --> 00:15:09.892
 yet if the fitted trend continued, which nobody can know and which this record
 
-00:15:16.052 --> 00:15:21.755
+00:15:09.892 --> 00:15:15.595
 cannot test, model arithmetic (not a forecast or target) puts about 21 million
 
-00:15:21.755 --> 00:15:26.800
+00:15:15.595 --> 00:15:20.640
 coins at roughly $120 trillion around 2040 and $590 trillion in 2050.
 
-00:15:27.120 --> 00:15:31.176
+00:15:20.960 --> 00:15:25.016
 The broad money of the five largest currencies is about $100 trillion
 
-00:15:31.176 --> 00:15:35.232
+00:15:25.016 --> 00:15:29.072
 (Perrenod's count), though market value and money stock are different
 
-00:15:35.232 --> 00:15:37.760
+00:15:29.072 --> 00:15:31.600
 things, so this shows scale, not a ceiling.
 
-00:15:38.080 --> 00:15:43.334
+00:15:31.920 --> 00:15:37.174
 Baquero and Menezes found that a curve levelling off near $490,000 fits about as
 
-00:15:43.334 --> 00:15:48.720
+00:15:37.174 --> 00:15:42.560
 well, and their simulations suggest the two may not separate before the mid-2030s.
 
-00:15:49.040 --> 00:15:53.372
+00:15:42.880 --> 00:15:47.212
 Perrenod, who builds forecasting models on the line, adds cycles rather
 
-00:15:53.372 --> 00:15:57.520
+00:15:47.212 --> 00:15:51.360
 than a bend, and reports the same pattern in bitcoin priced in gold.
 
-00:15:57.840 --> 00:16:02.008
+00:15:51.680 --> 00:15:55.848
 Adding a third number, a ceiling or a fading slope, is a modelling
 
-00:16:02.008 --> 00:16:05.040
+00:15:55.848 --> 00:15:58.880
 choice the record can't yet confirm or rule out.
 
-00:16:06.190 --> 00:16:08.030
+00:16:00.030 --> 00:16:01.870
 What we can't tell
 
-00:16:08.830 --> 00:16:12.971
+00:16:02.670 --> 00:16:06.811
 Whether the relationship has broken: the price record is too short and too
 
-00:16:12.971 --> 00:16:17.112
+00:16:06.811 --> 00:16:10.952
 persistent to decide it, and more independent history, rather than another
 
-00:16:17.112 --> 00:16:20.750
+00:16:10.952 --> 00:16:14.590
 test on the same observations, is needed to resolve the question.
 
-00:16:21.070 --> 00:16:25.690
+00:16:14.910 --> 00:16:19.530
 Forecasts made a month apart overlap, so they hold far less separate evidence
 
-00:16:25.690 --> 00:16:29.950
+00:16:19.530 --> 00:16:23.790
 than the 71 and 59 forecast dates suggest, and the uncertainty is wide.
 
-00:16:30.270 --> 00:16:34.246
+00:16:24.110 --> 00:16:28.086
 The verdict depends on the period, in checks added after the main
 
-00:16:34.246 --> 00:16:38.223
+00:16:28.086 --> 00:16:32.063
 run: scored only to the end of 2025, a cut-off we chose after the
 
-00:16:38.223 --> 00:16:42.566
+00:16:32.063 --> 00:16:36.406
 main run, the one-year lead over "no change" looked bigger than chance;
 
-00:16:42.566 --> 00:16:45.870
+00:16:36.406 --> 00:16:39.710
 to the end of 2024, or with 2026 included, it did not.
 
-00:16:46.190 --> 00:16:49.645
+00:16:40.030 --> 00:16:43.485
 Early prices come from thin markets, and another price source
 
-00:16:49.645 --> 00:16:52.590
+00:16:43.485 --> 00:16:46.430
 could move the band, scores and record low a little.
 
-00:16:52.910 --> 00:16:55.710
+00:16:46.750 --> 00:16:49.550
 We test only the 2019 numbers.
 
-00:16:56.030 --> 00:16:59.630
+00:16:49.870 --> 00:16:53.470
 Nothing here is a price forecast or investment advice.
 
-00:17:00.780 --> 00:17:04.300
+00:16:54.620 --> 00:16:58.140
 What changed in our understanding, and what comes next
 
-00:17:05.100 --> 00:17:07.668
+00:16:58.940 --> 00:17:01.508
 We expected this check either to confirm the
 
-00:17:07.668 --> 00:17:10.060
+00:17:01.508 --> 00:17:03.900
 formula or to show it had already failed.
 
-00:17:10.380 --> 00:17:14.220
+00:17:04.220 --> 00:17:08.060
 It did neither, and we will rescore it in dated updates.
 
-00:17:14.870 --> 00:17:19.098
+00:17:08.710 --> 00:17:12.938
 What this study adds: This study evaluates the Bitcoin power-law price
 
-00:17:19.098 --> 00:17:23.688
+00:17:12.938 --> 00:17:17.528
 line using its published 2019 parameters, comparing its subsequent forecasts
 
-00:17:23.688 --> 00:17:26.950
+00:17:17.528 --> 00:17:20.790
 against simple benchmarks fixed at each forecast date.
 
-00:17:27.270 --> 00:17:31.437
+00:17:21.110 --> 00:17:25.277
 This differs from the Bitcoin Observatory's out-of-sample evaluation, which
 
-00:17:31.437 --> 00:17:35.270
+00:17:25.277 --> 00:17:29.110
 refits the line on historical data before testing it on later prices.
 
-00:17:35.920 --> 00:17:39.520
+00:17:29.760 --> 00:17:33.360
 Next questions (these feed our list of future studies):
 
-00:17:40.170 --> 00:17:43.530
+00:17:34.010 --> 00:17:37.370
 Does the price return inside the band within a year?
 
-00:17:44.180 --> 00:17:47.411
+00:17:38.020 --> 00:17:41.251
 Has part of bitcoin's ownership moved off-chain, and would
 
-00:17:47.411 --> 00:17:50.420
+00:17:41.251 --> 00:17:44.260
 that change how on-chain measures relate to the price?
 
-00:17:50.740 --> 00:17:52.340
+00:17:44.580 --> 00:17:46.180
 (untested)
 
-00:17:52.990 --> 00:17:57.310
+00:17:46.830 --> 00:17:51.150
 Do on-chain measures of use track the same power-law curve as price?
 
-00:17:58.460 --> 00:18:00.300
+00:17:52.300 --> 00:17:54.140
 What this means for you
 
-00:18:01.100 --> 00:18:05.064
+00:17:54.940 --> 00:17:58.904
 If you see the power law quoted as a forecast or its line as a floor:
 
-00:18:05.064 --> 00:18:08.913
+00:17:58.904 --> 00:18:02.753
 since 2020, a year or more ahead, its forecasts missed by less than
 
-00:18:08.913 --> 00:18:12.993
+00:18:02.753 --> 00:18:06.833
 "no change" on average, with wide misses and no proof the edge is real,
 
-00:18:12.993 --> 00:18:15.980
+00:18:06.833 --> 00:18:09.820
 and the price can sit far below the line for months.
 
-00:18:16.300 --> 00:18:20.620
+00:18:10.140 --> 00:18:14.460
 It is not a trading signal, and the band is not a planning range.
 
-00:18:20.940 --> 00:18:25.237
+00:18:14.780 --> 00:18:19.077
 Every exit from the band since 2020 was downward; the band reaches further
 
-00:18:25.237 --> 00:18:28.780
+00:18:19.077 --> 00:18:22.620
 above the line than below, and its lower edge is not a floor.
 
-00:18:29.930 --> 00:18:31.370
+00:18:23.770 --> 00:18:25.210
 Questions
 
-00:18:32.670 --> 00:18:34.590
+00:18:26.510 --> 00:18:28.430
 What is a Claim check?
 
-00:18:35.390 --> 00:18:39.296
+00:18:29.230 --> 00:18:33.136
 A series in which we test a widely shared claim about Bitcoin's
 
-00:18:39.296 --> 00:18:42.830
+00:18:33.136 --> 00:18:36.670
 economics against our own data, as its authors stated it.
 
-00:18:43.980 --> 00:18:46.540
+00:18:37.820 --> 00:18:40.380
 Why not refit the line with new data?
 
-00:18:47.340 --> 00:18:51.100
+00:18:41.180 --> 00:18:44.940
 Refitting asks how well a curve describes the whole history.
 
-00:18:51.420 --> 00:18:56.620
+00:18:45.260 --> 00:18:50.460
 We ask how the numbers chosen in 2019 did on prices not yet seen.
 
-00:18:56.940 --> 00:18:59.980
+00:18:50.780 --> 00:18:53.820
 Both are useful; they are different tests.
 
-00:19:00.300 --> 00:19:04.092
+00:18:54.140 --> 00:18:57.932
 The Bitcoin Observatory did the refitted version, fitting
 
-00:19:04.092 --> 00:19:07.020
+00:18:57.932 --> 00:19:00.860
 on 2010 to 2020 and scoring the years after.
 
-00:19:08.170 --> 00:19:10.890
+00:19:02.010 --> 00:19:04.730
 So is the power law broken or not?
 
-00:19:11.690 --> 00:19:14.490
+00:19:05.530 --> 00:19:08.330
 Our forecast test does not answer that.
 
-00:19:14.810 --> 00:19:19.298
+00:19:08.650 --> 00:19:13.138
 By the rule we set, the 2020–26 record is "consistent" with the published
 
-00:19:19.298 --> 00:19:23.970
+00:19:13.138 --> 00:19:17.810
 model, a label about forecasts and range, not about whether the relationship
 
-00:19:23.970 --> 00:19:26.490
+00:19:17.810 --> 00:19:20.330
 has changed; that question is unresolved.
 
-00:19:26.810 --> 00:19:30.170
+00:19:20.650 --> 00:19:24.010
 The formula met our pre-set test for consistency.
 
-00:19:30.490 --> 00:19:34.067
+00:19:24.330 --> 00:19:27.907
 That does not mean we proved it works, or that its forecasts
 
-00:19:34.067 --> 00:19:36.810
+00:19:27.907 --> 00:19:30.650
 are reliably better than simpler alternatives.
 
-00:19:37.130 --> 00:19:40.010
+00:19:30.970 --> 00:19:33.850
 We could not establish either of those things.
 
-00:19:40.330 --> 00:19:45.208
+00:19:34.170 --> 00:19:39.048
 The edge over "no change" could be luck, and on December 5, 2026 the price was
 
-00:19:45.208 --> 00:19:50.273
+00:19:39.048 --> 00:19:44.113
 further below the 2019 line than on any day in our record, which starts in August
 
-00:19:50.273 --> 00:19:54.650
+00:19:44.113 --> 00:19:48.490
 2010 (against a line refitted on all prices, the furthest since 2010).
 
-00:19:54.970 --> 00:19:56.890
+00:19:48.810 --> 00:19:50.730
 Both are true at once.
 
-00:19:58.040 --> 00:20:00.200
+00:19:51.880 --> 00:19:54.040
 Will these numbers change?
 
-00:20:01.000 --> 00:20:04.840
+00:19:54.840 --> 00:19:58.680
 The scoring through December 8, 2026 is fixed.
 
-00:20:05.160 --> 00:20:08.100
+00:19:59.000 --> 00:20:01.940
 New days come in dated updates; a changed verdict
 
-00:20:08.100 --> 00:20:10.680
+00:20:01.940 --> 00:20:04.520
 would be a new version, with this one kept.
 
-00:20:11.330 --> 00:20:15.629
+00:20:05.170 --> 00:20:09.469
 That was "Has this bear market broken Bitcoin's power law?", a
 
-00:20:15.629 --> 00:20:19.650
-study published by The Economic Node on December 15, 2026.
+00:20:09.469 --> 00:20:13.490
+study published by The Economic Node on December 19, 2026.
 
-00:20:19.970 --> 00:20:23.114
+00:20:13.810 --> 00:20:16.954
 You heard an AI-generated voice reading the published
 
-00:20:23.114 --> 00:20:25.250
+00:20:16.954 --> 00:20:19.090
 text, which a human editor approved.
 
-00:20:25.570 --> 00:20:29.413
+00:20:19.410 --> 00:20:23.253
 The full study, with its frozen protocol, data,
 
-00:20:29.413 --> 00:20:33.010
+00:20:23.253 --> 00:20:26.850
 code and reviews, is at theeconomicnode.com.
 
-00:20:33.330 --> 00:20:36.290
+00:20:27.170 --> 00:20:30.130
 Research, not financial advice.
 
