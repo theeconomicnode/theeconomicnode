@@ -46,6 +46,10 @@ FOUNDER_EXCEPTIONS = {
     '2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit':
         'sent at 14:50Z on Dec 12, before the founder moved #9 to that day',
 }
+# One-off release days the founder ordered outside the fixed weekdays (by date, with his words). Never add one without him.
+FOUNDER_RELEASE_DAYS = {
+    dt.date(2026, 12, 13): 'founder, Dec 13 2026 13:37Z and 13:46Z: "i want to publish it today if we have another one for monday" / "#16 you can probably still post for 9am" (#16; #9 moved to Monday)',
+}
 RELEASE_RULE_FROM = dt.date(2026, 12, 12)   # launches before this date were scheduled under the old rule
 RELEASES = os.path.join(ROOT, 'distribution', 'releases.toml')
 SOCIAL = ('bluesky', 'mastodon', 'nostr', 'x')
@@ -556,7 +560,7 @@ def check_releases(releases=None, posts=None, today=None):
             E.append(f'releases.toml: {slug}: status must be scheduled or released')
         if r.get('status', 'scheduled') != 'scheduled':
             continue
-        if d.weekday() not in RELEASE_WEEKDAYS:
+        if d.weekday() not in RELEASE_WEEKDAYS and d not in FOUNDER_RELEASE_DAYS:
             E.append(f'releases.toml: {slug} on {d} ({d:%A}): releases go out on {RELEASE_DAY_NAMES} only')
         if d < today:
             E.append(f'releases.toml: {slug} was due {d} and is still "scheduled": publish it or move it '
@@ -582,7 +586,7 @@ def check_slots(posts, releases=None):
         if slot == 'launch':
             weeks.setdefault(week_of(d), set()).add(d)
             if d >= RELEASE_RULE_FROM:
-                if d.weekday() not in RELEASE_WEEKDAYS:
+                if d.weekday() not in RELEASE_WEEKDAYS and d not in FOUNDER_RELEASE_DAYS:
                     E.append(f'{p.id}: launch on {d} ({d:%A}); publications launch on {RELEASE_DAY_NAMES} only')
                 if not RELEASE_WINDOW_UTC[0] <= p.scheduled.hour < RELEASE_WINDOW_UTC[1] and p.id not in FOUNDER_EXCEPTIONS:
                     E.append(f'{p.id}: launch at {p.scheduled:%H:%M} UTC; the release window is '
