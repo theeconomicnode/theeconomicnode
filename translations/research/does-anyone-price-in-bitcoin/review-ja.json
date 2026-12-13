@@ -1,79 +1,73 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "70046a919a9362aaa017050254f00b0ad615fd076ce9c69bff9b0ca6bb0de7ac",
- "source_sha256": "574535b83f1766180e83dd3f7f10778f1a0889e23d58290b7090dc4ff0a0766f",
+ "translation_sha256": "ee3726588088a1c9d934b7899a32a4e634a8de12c61f98773d521fe8b1d595e5",
+ "source_sha256": "7eaaaf4d72116f3755a8d1056af4809da9f171cd2efe6ad7e895c9f7c61d2e9f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 146513,
- "tokens_in": 40990,
- "tokens_out": 8394,
- "cost_usd": 0.083,
+ "bytes_sent": 146214,
+ "tokens_in": 40911,
+ "tokens_out": 10167,
+ "cost_usd": 0.0917,
  "usage": {
-  "prompt_tokens": 40990,
-  "completion_tokens": 8394,
-  "total_tokens": 49384,
+  "prompt_tokens": 40911,
+  "completion_tokens": 10167,
+  "total_tokens": 51078,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7569,
+   "reasoning_tokens": 9209,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The lead finding needs to compare how often amounts are round under the two measures and make clear that bitcoin-round amounts became rarer, not smaller.",
+ "verdict": "Only after the fixes below. The Japanese summary should state the current gap between the two measures without implying that dollar rounding itself became more frequent. The methods text should also preserve the distinction between a limited set of dollar targets and a limited dollar range, and retain the original qualification about what can happen on calm days.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 7,
-   "problem": "「ビットコインの主な切りのいい単位よりも」 compares dollar rounding with bitcoin units themselves rather than with rounding under the main bitcoin measure. 「金額がずっと少なくなった」 can also mean that the amounts got smaller; the English says they occurred much less often.",
-   "fix": "<b>少額のビットコインの支払いでは今、ビットコインの主な刻みを基準に切りがいい金額よりも、ドルで切りがいい金額のほうが多く、その主な理由は、ビットコインで切りのいい金額が現れる割合が大きく下がったことです。</b>"
+   "problem": "「ドルで切りのいい金額のほうが多くなっています」 can imply that dollar-round amounts themselves became more frequent. The English reports that they are now more frequent than amounts meeting the main bitcoin measure, and attributes that lead mainly to the decline in bitcoin rounding.",
+   "fix": "<b>現在、ビットコインの少額の支払いでは、ドルで切りのいい金額の割合が、ビットコインの主な刻みで切りのいい金額の割合を上回っています。主な理由は、そうしたビットコインで切りのいい金額が以前よりずっとまれになったことです。</b>"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 13,
-   "problem": "As a standalone accessibility label, 「この研究の層」 reads as literal strata and does not identify the three parts of the study page.",
-   "fix": "この研究の構成"
+   "segment": 30,
+   "problem": "「本物だがもろい証拠」 makes the contrast sound like one between authentic and possibly inauthentic evidence. The English says that the chain provides genuine evidence, but that the evidence is not robust.",
+   "fix": "人々がどの通貨を基準に金額を考えているかについて、チェーンから確かに証拠は得られますが、その証拠は頑健ではありません。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 80,
-   "problem": "「ドルまたは sats で表したときに一定のままか」 reads as a single yes-or-no question about either denomination. The English contrasts staying fixed in dollars with staying fixed in sats.",
-   "fix": "定期的な支払いの金額は、ドル建てで一定なのでしょうか、それとも sats 建てで一定なのでしょうか？"
+   "segment": 149,
+   "problem": "「基準額の範囲は狭く」 suggests a narrow range of dollar values. The English says that the set of eligible round-dollar targets is restricted: values such as $30, $40 and $75 do not qualify.",
+   "fix": "ドル側では切りのいい額として採用する基準額が限られており（30 ドル、40 ドル、75 ドルは数えません）、一方、10,000 sats の整数倍はすべて数えます。"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 150,
-   "problem": "「平穏日で検定済み」 implies that the effect of volatility on detecting round-dollar amounts was itself formally tested. The English points to the calm-day check, which cannot separate detection from differences in activity.",
-   "fix": "ボラティリティが高いと、ドルで切りのいい金額を見逃しやすくなります（平穏日のチェックで調べました）。"
+   "severity": "critical",
+   "segment": 193,
+   "problem": "「外れるものがなくなるわけではありません」 states that misses do not disappear. In this segment, “though some still can” says that misses remain possible, without asserting that they were observed.",
+   "fix": "そうした日には、±1% の帯から外れるドルで切りのいい金額は少なくなりますが、それでも帯から外れることはあり得ます。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 338,
-   "problem": "「ドルの切りのいい額とステーブルコインに関する論文」 presents round-dollar amounts and stablecoins as separate topics. The English identifies the removed paper as a study of round-dollar amounts in stablecoins.",
-   "fix": "ステーブルコインにおけるドルで切りのいい金額を扱った論文（Applied Economics Letters、2026）は、本文を読めなかったため引用文献から外し、その論文との比較も取り下げました。"
+   "segment": 265,
+   "problem": "「オンチェーンの取引量」 can be read as exchange trading volume or the number of transactions. The cited percentages refer to the value transferred on-chain: about 90% of total transferred value and about 75% of the economically meaningful portion.",
+   "fix": "オンチェーンの総移転額の約 90% は経済的に意味のあるトランザクションに結びついておらず、そうしたトランザクションに結びつく移転額の約 75% が取引所や同様の仲介業者に関連していることを見いだしました。"
   }
  ],
  "could_not_verify": [
-  "In segment 128, “first lead in 2025” cannot mean the first lead ever, because the same sentence notes earlier leads. The Japanese reads it as the first year of the lasting lead, which is consistent with the rule stated elsewhere on the page.",
-  "The supplied segments do not include the rendered charts or the contents of the linked research materials, so those could not be checked against the page text."
+  "Segment 191: The supplied text explicitly defines the 10,000-sat and 1,000-sat measures, but does not establish whether “or above” refers to coarser rounding steps or to a minimum amount. The Japanese chooses the coarser-step reading."
  ],
- "responses": {
-  "F2": "rejected: unchanged segment, accepted in earlier review rounds; this round was triggered only by a new one-sentence finding at the top of the page. ",
-  "F3": "rejected: unchanged segment, accepted in earlier review rounds; this round was triggered only by a new one-sentence finding at the top of the page. ",
-  "F4": "rejected: unchanged segment, accepted in earlier review rounds; this round was triggered only by a new one-sentence finding at the top of the page. ",
-  "F5": "rejected: unchanged since the earlier round on this segment; the context names the paper's subject."
- }
+ "responses": {}
 }

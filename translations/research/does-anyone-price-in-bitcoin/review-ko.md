@@ -1,28 +1,26 @@
 # Translation review: /ko/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `29cba6397264c89cd5c65fd3f747377b23bf96749f26d7b2015a4f322d8d3192`; 38772 tokens in, 10219 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `fea2d2fa315d05a89b36394bde29247ff11a02d265ef4bb6dd81612b317c3cc5`; 38698 tokens in, 9617 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The summary needs to keep the explanation tied to the same bitcoin rounding units as the comparison. The proposed follow-up test, the distinction between thinking in a currency and thinking about it, and the email privacy assurance also need clearer wording.
+Only after the fixes below. The translation overstates the relationship between output size and the bitcoin test, and several passages blur distinctions that matter to the study: the currency people use as a mental unit, the frequency of rounding, and how outputs are weighted and grouped.
 
 ## Findings
 
-- **F1** (critical, segment 7): The English says that “those round-bitcoin amounts” became rarer, referring back to the main round units. “비트코인으로 딱 떨어지는 금액” drops that reference and can be read as extending the explanation to amounts that are round under any bitcoin criterion.  
-  Proposed fix: <b>이제 비트코인 소액 지불은 비트코인의 주요 기준 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 더 많으며, 주된 이유는 그 기준 단위의 배수인 금액이 훨씬 드물어졌기 때문입니다.</b>
-- **F2** (major, segment 36): “금액에 따라 크기가 조정되는 비트코인 검정” refers to adjusting the test's unspecified size. The English means that the criterion for what counts as round should scale with the amount.  
-  Proposed fix: sats 간격의 영향을 알아보려면 금액에 따라 판정 기준이 달라지는 비트코인 검정이 필요합니다.
-- **F3** (major, segment 57): “누군가 머릿속에 둔 통화” means a currency someone has in mind. The limitation concerns which currency people use as their mental reference when thinking about amounts.  
-  Proposed fix: 금액이 어느 통화로 딱 떨어지는지만으로는 가격도, 사람들이 어느 통화를 기준으로 금액을 생각하는지도, 화폐가 어느 발전 단계에 있는지도 알 수 없습니다.
-- **F4** (major, segment 103): “비트코인 경제를 발견 하나씩 이해합니다” is syntactically unclear: “비트코인 경제를 발견” can be read as “discovering the Bitcoin economy,” obscuring that the reader builds understanding one research finding at a time.  
-  Proposed fix: 발견을 하나씩 살펴보며 비트코인 경제를 이해합니다.
-- **F5** (critical, segment 106): “주소를 판매하지 않습니다” states a general practice but drops the explicit “never” from the privacy assurance.  
-  Proposed fix: 이메일 주소는 절대 판매하지 않습니다.
-- **F6** (major, segment 149): “금액에 따라 크기가 조정되는 검정” again makes it sound as if the test itself changes size, rather than saying that the rounding criterion scales with the amount.  
-  Proposed fix: 다음 스캔에서는 금액에 따라 판정 기준이 달라지는 검정을 두 통화 모두에 적용할 계획입니다.
-- **F7** (major, segment 265): “사용자들은 흔히 달러로 생각한다” obscures the cited assumption that users think about amounts in dollar terms, rather than simply thinking about dollars.  
-  Proposed fix: "users frequently think in terms of dollars"("사용자들은 흔히 달러를 기준으로 금액을 생각한다")라는 가정에서 출발합니다.
+- **F1** (critical, segment 26): “큰 금액일수록 통과하기 쉽기 때문입니다” says the test gets progressively easier as amounts increase. The English compares large amounts with small ones; it does not claim that the chance of passing rises with each increase in size.  
+  Proposed fix: 소액보다 대액에서 이 검정을 통과하기 쉽기 때문입니다.
+- **F2** (major, segment 57): “누군가 머릿속에 둔 통화” means a currency someone has in mind, not the currency they use as a unit when thinking about amounts. That distinction is part of the study’s limitation.  
+  Proposed fix: 금액이 어느 통화로 딱 떨어지는지만으로는 가격도, 사람들이 금액을 생각할 때 기준으로 삼는 통화도, 화폐의 발전 단계도 알 수 없습니다.
+- **F3** (major, segment 75): “달러로 딱 떨어지는 금액을 측정” and “금액을 비교” can be read as measuring or comparing the amounts themselves. The English is about measuring and comparing how often amounts are round in each currency.  
+  Proposed fix: 두 연구 모두 금액이 달러로 딱 떨어지는 빈도는 측정하지 않았습니다. 우리가 읽은 연구 가운데, 비트코인의 전체 역사에 걸쳐 동일한 출력을 규모별로 나누고 달러로 딱 떨어지는 빈도와 비트코인으로 딱 떨어지는 빈도를 비교한 연구는 없습니다.
+- **F4** (major, segment 79): “비트코인으로 딱 떨어지는 금액에 대해 같은 결론” narrows the question to a conclusion about round-bitcoin amounts alone. “Tell the same story” asks whether changing the bitcoin test would preserve the observed pattern, including the comparison with dollars.  
+  Proposed fix: 금액에 따라 달라지는 기준으로 비트코인 금액이 딱 떨어지는지를 검정해도 같은 패턴이 나타날까요?
+- **F5** (major, segment 155): “출력 수를 기준으로 집계한 시계열” can be read as a time series of output counts. The limitation is that each output contributes to the series, so activity that repeatedly generates outputs can dominate it.  
+  Proposed fix: 반복되는 자동화 활동이 출력마다 같은 가중치를 주어 집계한 시계열을 지배할 수 있고, 인접한 날들은 서로 연관되어 있습니다.
+- **F6** (major, segment 257): “단순 트랜잭션 집단의 출력이 크게 줄었을 가능성” frames the concern as a drop in the group’s total output count. The sensitivity check addresses whether exchange activity may have moved out of the simple group and into batches, changing what the simple group represents.  
+  Proposed fix: 거래소가 배치 트랜잭션으로 전환하면서 기존 거래소 출력이 단순 트랜잭션 집단에서 빠져나갔을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것
 
 ## Could not verify
 
-- The rendered charts and linked materials were not supplied. The review covers the chart text, links and references as given in the segments, not their external contents.
+- The rendered charts and the contents of linked pages and files were not supplied; the review covers only the provided text, markup, and link destinations.
