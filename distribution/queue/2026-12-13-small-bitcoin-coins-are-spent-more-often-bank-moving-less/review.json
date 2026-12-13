@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less",
+ "post_sha256": "70e8709eedf8b7a0816c4e02c60e22532e877e27452ac7fecffadd18a1c9b5dd",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0199,
+ "usage": {
+  "prompt_tokens": 18945,
+  "completion_tokens": 8122,
+  "total_tokens": 27067,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3872,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the text gives the measured population. The post correctly leaves ageing's share unresolved, but “bitcoin that already exists” does not identify the study's quarter-start stock or minimum coin size.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“For the bitcoin that already exists” and “value velocity of existing coins” do not say when a coin had to exist or that coins under 1,000 sats were excluded. After the opening about bitcoin “moving less than ever”, this lets the narrower result read as an explanation of bitcoin movement more generally.",
+   "fix": "Specify “coins of 1,000 sats or more” that “exist at the start of each three-month period” and say the measure “leaves out coins created during it”. Keep “that is part of the story, but not settled as most of it.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“Actual value velocity” does not give the unit behind 0.99 and 0.63. “2012 to 2026” does not identify the partial final year, and “the fixed-age-mix line falls less” leaves the comparison implicit. The supplied chart text does not carry the published source or caption.",
+   "fix": "Use “Older coins explain part of the slowdown”; “Bitcoin spent each year from existing coins, as a share of those coins”; “2026 to December 9, a partial year”; and “Source: The Economic Node.” Identify the fixed mix as “the 2013–16 mix of coin ages kept, with spending at each age allowed to change.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 and image alt",
+   "problem": "The chart is supplied for the text-only X version, whose body gives no figure for “part of the story”.",
+   "fix": "Keep X text only and use the published result in the body: “Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "All three versions repeat “ask whether the coins simply got older” without a distinct angle.",
+   "fix": "Lead one version with “New coins tend to be spent quickly; old coins rarely move.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered charts retain the source, units, date range and caption; only their alt text was supplied."
+ ],
+ "responses": {}
+}
