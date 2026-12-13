@@ -1,82 +1,74 @@
 {
  "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-year-after-year",
- "post_sha256": "3f15559792316c791d6b8518de5942d9d79bd0a5d1f8f2bf45d095d25d86e0d6",
+ "post_sha256": "9ef10f231213f1dd9144eaa8645383145fa21f49f5e87136a158e00723ddedbb",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0618,
+ "cost_usd": 0.0682,
  "usage": {
   "prompt_tokens": 18952,
-  "completion_tokens": 2390,
-  "total_tokens": 21342,
+  "completion_tokens": 3030,
+  "total_tokens": 21982,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1504,
+   "reasoning_tokens": 2263,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a scope clarification. The annual rankings are supported, but every version needs to say that the study counts coin movement, including transfers between one owner's wallets, not payments between people.",
+ "verdict": "No publication-blocking finding: the annual rankings and heatmap figures match the study. Clarify what counts as spending, check the chart credit, and keep the X version text only.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Measured by spending for the amount held” and “Measured by how often each coin size was spent” leave “spending” open to being read as payments. The rankings include change, consolidation and transfers between one owner's own wallets; they do not rank payment activity.",
-   "fix": "Add after the ranking: “Coins, not people; transfers between one owner's wallets count.”"
+   "where": "Bluesky, Nostr and X, part 1 text",
+   "problem": "“Measured by spending for the amount held” and “how often each coin size was spent” do not tell readers that the measure includes movements that aren't payments. The rankings are about coin-size bands, not about how often people spend.",
+   "fix": "Before the study link on Bluesky and Nostr, and at the end on X, add: “Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Spending for the amount held” and “how often each coin size was spent, for the amount held” do not clearly distinguish value turnover for a whole band from how frequently individual coins are spent. The rankings use the amount of bitcoin spent and the band's average holdings, not a count of spends.",
-   "fix": "Define the measure as “the bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“Spending for the amount held” is compressed, and “how often each coin size was spent” can sound like a count of spending events. The rankings use the amount of bitcoin spent relative to average holdings, not a count of coins or transactions.",
+   "fix": "Use the study's definition: “the bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X part 1 image alt and chart text",
-   "problem": "“Heatmap of turnover per year for eight coin sizes” gives the time unit, date range and a meaningful reading cue, but the supplied chart text does not explicitly credit the source or explain what the turnover figures are relative to.",
-   "fix": "Retain the date range and add the study's chart wording: “How many times a year each coin size was spent, for the amount held” and “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
+   "where": "Bluesky and Nostr, part 1 heatmap and alt text",
+   "problem": "“Heatmap of turnover per year” gives the date range and a meaningful description, but the supplied alt text has no source credit and does not explain what the turnover values measure. The study's caption supplies both.",
+   "fix": "Retain “Source: The Economic Node.” with the chart and use the study's unit wording: “How many times a year each coin size was spent, for the amount held.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 1 image alt",
-   "problem": "“From 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly” reproduces the approved alt text, but the page's heatmap explanation places those changes after 2022. In particular, the smallest band's rise to about twice a year is a 2023–25 result. Reconcile that timing before reuse.",
-   "fix": "Use the published chart caption: “Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1 text",
+   "problem": "“1,000–10,000 sats” uses the article's shorthand but leaves “sats” unexplained and can be read as including 10,000 sats, which starts the next band.",
+   "fix": "Use the exact band label “1,000–9,999 sats” and add “A sat is a hundred-millionth of a bitcoin.”"
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and Nostr part 1",
-   "problem": "“1,000–9,999 sats” gives the correct band but leaves “sats” unexplained on first use.",
-   "fix": "Add: “A sat is a hundred-millionth of a bitcoin.”"
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 1 image",
-   "problem": "The supplied “x part 1 image alt” indicates a heatmap attachment for a text-only X version.",
-   "fix": "Keep the supported ranking in the X text and omit the heatmap and its alt text from X."
+   "rule": 9,
+   "where": "X, part 1 image and alt text",
+   "problem": "“Heatmap of turnover per year” is supplied as alt text for an image, but the X version is text only under the house rule.",
+   "fix": "Remove the heatmap and its alt text from X; retain the ranking in the post text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered social heatmap itself retains the source credit, units, date range and caption; only the post copy and alt text were supplied."
+  "Whether the Bluesky and Nostr image files themselves retain the source credit, units, date range and caption; only their alt text was supplied."
  ],
  "responses": {}
 }
