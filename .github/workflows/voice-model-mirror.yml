@@ -74,6 +74,12 @@ jobs:
             exit 0
           fi
           name=$(cat name.txt); tag="voice-model-$name"
+          # Never replace a mirror that exists: the tarball is not byte-for-byte reproducible, so a new upload changes
+          # its sha256 and breaks every narration run until tts.py's MIRROR_SHA256 is re-pinned (December 12, 2026).
+          if gh release view "$tag" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "$name.tar.gz"; then
+            echo "Mirror $tag already exists; left unchanged." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --prerelease --title "Narration voice model mirror ($name)" \
             --notes "Unmodified mirror of the narration model and voice pinned in tools/media/tts.py (Phonon 31M English by Gradium, Apache License 2.0). Used by the narration tools where Hugging Face can't be reached. sha256 $(cut -d' ' -f1 sha.txt)" --target "${{ github.sha }}"
-          gh release upload "$tag" "$name.tar.gz" --clobber
+          gh release upload "$tag" "$name.tar.gz"
