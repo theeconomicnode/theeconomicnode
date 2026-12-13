@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-video",
+ "post_sha256": "73153f37261684e06c83ccd09d10e3c7941f09c77dfdc2fe9c2872775966e448",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0174,
+ "usage": {
+  "prompt_tokens": 18222,
+  "completion_tokens": 8545,
+  "total_tokens": 26767,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3769,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The title and headline figures match the study. Clarify the standalone opening and the cheap-end comparison, and verify the on-screen chart credits and the licence before release.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube, part 1 opening",
+   "problem": "“Yes, strongly” answers a question that neither the description nor the declarative title asks.",
+   "fix": "Drop “Yes, strongly:” and lead with the finding."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, X and YouTube, part 1 finding",
+   "problem": "“The median fee rate was about 36% higher (2016–2024), most at the cheap end” makes the cheap-end comparison sound like a qualification of the median itself. It is a separate comparison of fee-rate changes. “10% slower” also leaves the unit implicit.",
+   "fix": "Use “10% slower (10% fewer a day)” and put the comparison in a separate sentence: “The largest percentage rise was at the cheap end of the market.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube, part 1 finding",
+   "problem": "“About 36% higher” is the approved point estimate. The description gives no range or indication that the estimate allows for bitcoin price moves.",
+   "fix": "Add “(95% interval: 21% to 46%), allowing for bitcoin price moves”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video, three charts and video alt text",
+   "problem": "“Each with its published caption” confirms captions are intended, but the supplied description does not show the on-screen source credits or scatter-plot units, and gives no date range for the cheap-end chart.",
+   "fix": "Retain the published captions and source lines on all three charts, including “difficulty periods 2016–2024 (eligible pairs only)”. Show “consecutive-period log changes” on the scatter and “Change in fee rate for each 1% more blocks per day” on the cheap-end chart."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube, part 1 sign-off",
+   "problem": "“CC BY 4.0” is not established for the video, charts or study text by the supplied source. The page identifies the data as CC0 and the code as MIT; neither establishes the video's licence.",
+   "fix": "Remove “CC BY 4.0” unless the video licence is verified for publication."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, part 1 study link and sign-off",
+   "problem": "“With its frozen protocol, data, code and reviews” foregrounds methods packaging in a finding description, and “understanding Bitcoin's economy, one finding at a time” changes the capitalisation of the fixed promise line.",
+   "fix": "Use “The full study” with the existing study link. Keep the promise line exactly: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video's CC BY 4.0 licence.",
+  "The rendered video's audio, title card, chart sequence and on-screen captions, units, date ranges and source credits."
+ ],
+ "responses": {}
+}

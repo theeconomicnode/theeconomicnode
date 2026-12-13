@@ -1,0 +1,74 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-thread",
+ "post_sha256": "7dc3d9aca01bc51e206e48cfcd7af815ca5378e41504b55bcc2b84f09e800f0d",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0174,
+ "usage": {
+  "prompt_tokens": 18222,
+  "completion_tokens": 8545,
+  "total_tokens": 26767,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3769,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The thread preserves the test window, estimates, price control and unresolved results. Clarify that faster blocks went with a tendency for fee rates to fall, and that the cheap-end result is a percentage change in fee rates.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Faster blocks, cheaper fees” and “When they came faster, fees fell” compress an estimated tendency into a categorical-sounding statement. The preceding dates and estimate bound the finding, but the study does not say that fees fell every time blocks came faster.",
+   "fix": "Use “When they came faster, fees tended to fall.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, parts 1 and 2",
+   "problem": "“10% slower” leaves the supply unit implicit, and “The cheapest transactions moved most” leaves part 2's percentages to be inferred from the preceding part. They are changes in measured fee rates at the two ends of the market, not changes in what individual transactions paid or in absolute fees.",
+   "fix": "Add “(10% fewer a day)” in part 1. In part 2, use “the largest percentage rise was at the cheap end of the market” and say “fee rates” with the 79% and 16% figures."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Behaviour, not intentions” and “not what any miner intended” keep the intent caveat but do not state the separate limit that the aggregate result cannot rule out restriction by an individual pool.",
+   "fix": "Add “it does not rule out that individual pools hold back space”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 chart and alt text",
+   "problem": "“Change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9” omits that the axes show log changes, that the fitted line allows for bitcoin price moves, and the chart's source credit.",
+   "fix": "Retain “Faster blocks, cheaper fees” and the published source line. Identify the axes as “consecutive-period log changes” and say “The line is the fitted relationship after allowing for the bitcoin price.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image attachment",
+   "problem": "“Scatter of 241 pairs” is supplied as image alt text for a version that must be text only.",
+   "fix": "Remove the chart and its alt text from X; keep the finding in the thread."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the scatter image already carries the published caption, axis units and source credit."
+ ],
+ "responses": {}
+}

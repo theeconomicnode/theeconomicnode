@@ -1,0 +1,58 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
+ "post_sha256": "b1d7d968fca5e37c2aafe5e324099486fc20ebae11be6410fe42cd4e564769db",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0174,
+ "usage": {
+  "prompt_tokens": 18222,
+  "completion_tokens": 8545,
+  "total_tokens": 26767,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3769,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the 2016–2024 window travels with the +36% figure in the post and on the card. The number and range themselves match the study.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, card copy and alt text",
+   "problem": "“When blocks came 10% slower, the typical (median) fee rate was about 36% higher” reproduces the discovery sentence but drops the test window supplied by the surrounding page. On its own it reads as a general relationship, although the separately reported 2025–26 median estimate was near zero.",
+   "fix": "Add “From 2016 to 2024” to the result sentence in each post and on the card, and mirror it in the alt text."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr, card copy and alt text",
+   "problem": "“10% slower” does not specify that the estimate uses 10% fewer blocks per day, rather than a 10% longer time between blocks. The post also omits that the estimate allows for bitcoin price moves.",
+   "fix": "Use “10% slower (10% fewer a day)” and add “allowing for bitcoin price moves”."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, card copy and alt text",
+   "problem": "“It cannot show that pools never hold back space” introduces mining pools and “these totals” without explaining why they matter to the result.",
+   "fix": "Lead the caveat with “ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction”. Then keep the existing sentence if space allows."
+  }
+ ],
+ "could_not_verify": [
+  "The rendered card was not supplied, so its on-image wording and source credit can be checked only against the description in the alt text."
+ ],
+ "responses": {}
+}

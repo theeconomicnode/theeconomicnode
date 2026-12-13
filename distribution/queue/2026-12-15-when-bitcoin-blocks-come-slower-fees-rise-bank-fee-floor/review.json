@@ -1,0 +1,64 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
+ "post_sha256": "40f9eba2fecbab5601c9be41a280ae1d963e09371e881347b50f84b1c5352ba1",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0174,
+ "usage": {
+  "prompt_tokens": 18222,
+  "completion_tokens": 8545,
+  "total_tokens": 26767,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3769,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication: the post turns a near-zero descriptive estimate into a claim that the fee floor prevented a response to slower blocks.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1 opening",
+   "problem": "“After 2024” is open-ended. The descriptive result covers 26 pairs of periods in 2025 and 2026, not the fee market indefinitely after 2024.",
+   "fix": "Replace “After 2024” with “In 2025 and 2026”."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 first paragraph",
+   "problem": "“Stopped moving” and “no longer moved” report no response as an established result. The study found a near-zero median fee-rate estimate, with uncertainty, in 26 pairs, 24 of them from 2025. It explicitly says this does not show that fees could not respond.",
+   "fix": "Use “26 pairs of periods; a response of about 0% per 1% change” for the median fee rate. Add “The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1 second paragraph",
+   "problem": "“With spare space, slower blocks don't push the price off the floor” is presented as the explanation of the observed result. X makes that inference explicit with “That is what a price floor does”. The study did not establish that the floor caused the flat estimate.",
+   "fix": "Replace the explanation with “It does not show that fees could not respond, or that the floor caused the flat result.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Claim table, support for the fee-floor explanation",
+   "problem": "“That is what a price floor does: when there is spare space, slower blocks do not push the price below the floor or above it” is attributed to the page as a direct quote, but is absent from the supplied source. The closest wording in the Questions section does not override the explicit qualification in the results.",
+   "fix": "Cite “After 2024: a fee floor” and quote “It does not show that fees could not respond, or that the floor caused the flat result.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
