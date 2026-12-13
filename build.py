@@ -696,7 +696,9 @@ def register_item(s):
     thumb = (f'<a class="thumb" href="{href}" tabindex="-1"><img src="{href}outputs/{e(kc["file"])}" alt="{e(kc["alt"])}" '
              f'width="320" height="180" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
     caption = kc.get('caption') or s.get('summary') or ''
-    meta = ' · '.join(x for x in (e(s['territory']), e(s.get('finding_type') or ''), f'v{e(str(s["version"]))}, {long_date(s["date"])}') if x)
+    # Territory only (founder, Dec 13, 2026): the outcome class and version/date stay in study.json, the catalogue,
+    # facts and llms files and the study's own page, but are not shown in the register listing.
+    meta = e(s['territory'])
     sj = study_json(s['slug']); th = sj.get('themes') or {}
     theme = ' · '.join(x for x in [th.get('question', '')] + list(th.get('mechanism') or []) if x)
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
@@ -1318,8 +1320,8 @@ def register_body():
     """The authoritative index of everything we publish. Posts, videos, emails and methods notes link back here."""
     pub = [s for s in REG['studies'] if s.get('published')]
     out = ['<h1>Research register</h1>',
-           '<p class="lede">The authoritative index of everything we publish, including null and narrower results, with each item\'s '
-           'current version, corrections and any findings it replaced. Posts, videos and emails link back here or to the permanent page of a study.</p>',
+           '<p class="lede">The authoritative index of everything we publish, including null and narrower results. Each study\'s '
+           'own page carries its current version, and corrections are listed below. Posts, videos and emails link back here or to the permanent page of a study.</p>',
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
            '<h2 id="findings">Studies</h2>']
     if pub:
