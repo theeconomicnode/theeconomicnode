@@ -60,7 +60,7 @@
   {
    "kind": "text",
    "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
-   "tr": "<b>재연:</b> 다른 누군가가 자신의 코드로 블록체인에서 데이터를 다시 만들어 같은 답을 얻는 것. 이것이 가장 강력한 확인이며, 외부 연구자만 할 수 있는 확인입니다. 그 결과를 보내는 방법은 <a href=\"/challenge/\">이의 제기 페이지</a>에 있습니다."
+   "tr": "<b>독립 재현:</b> 다른 누군가가 자신의 코드로 블록체인에서 데이터를 다시 만들어 같은 답을 얻는 것. 이것이 가장 강력한 확인이며, 외부 연구자만 할 수 있는 확인입니다. 독립 재현 결과를 우리에게 보내는 방법은 <a href=\"/challenge/\">이의 제기 페이지</a>에 있습니다."
   },
   {
    "kind": "text",
@@ -75,7 +75,7 @@
   {
    "kind": "text",
    "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
-   "tr": "각 연구의 자료는 해당 연구 페이지의 제3부에 공개됩니다. 코드는 <code>code/</code>, 데이터는 <code>data/</code>, 공개된 출력 결과는 <code>outputs/</code>, 프로토콜과 그 타임스탬프 증명은 <code>protocol/</code>에 있습니다."
+   "tr": "각 연구의 자료는 해당 연구 페이지의 3부에 공개됩니다. 코드는 <code>code/</code>, 데이터는 <code>data/</code>, 공개된 출력 결과는 <code>outputs/</code>, 프로토콜과 그 타임스탬프 증명은 <code>protocol/</code>에 있습니다."
   },
   {
    "kind": "text",
@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
-   "tr": "비교는 양방향으로 이루어집니다. 재구성에서 만들어지지 않은 공개 출력 결과는 \"Only in published\", 재구성에서 생성되었지만 우리가 공개하지 않은 파일은 \"Only in rebuilt\", 그리고 변경된 것은 \"Files … differ\"로 보고됩니다. 열두 개 파일이 바이트 단위로 일치한다는 것은 검정 결과, 모든 표, 모든 차트가 각 SVG의 마지막 바이트까지 일치한다는 뜻입니다. (macOS에서는 <code>sha256sum</code> 대신 <code>shasum -a 256</code>을 사용하세요.)"
+   "tr": "비교는 양방향으로 이루어집니다. 재구성에서 만들어지지 않은 공개 출력 결과는 \"Only in published\", 재구성에서 생성되었지만 우리가 공개하지 않은 파일은 \"Only in rebuilt\", 그리고 변경된 것은 \"Files … differ\"로 보고됩니다. 열두 개 파일이 바이트 단위로 일치한다는 것은 검정 결과와 모든 표, 모든 차트가 일치하며 각 SVG 파일도 마지막 바이트까지 같다는 뜻입니다. (macOS에서는 <code>sha256sum</code> 대신 <code>shasum -a 256</code>을 사용하세요.)"
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "One check in study #1 cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
-   "tr": "연구 #1의 확인 중 하나는 공개된 파일만으로는 다시 실행할 수 없습니다. 평온한 날 확인에는 일별 고가·저가 가격 계열이 필요한데, 이는 우리가 재배포할 수 있는 것이 아닙니다. 그 동결된 출력 결과는 그대로 공개되어 있고(<code>data/calm_day_results.json</code>), 코드도 공개되어 있으며(<code>code/study01_a2.py</code>), 사용한 가격 파일의 지문도 기록되어 있으므로, 그 계열을 가진 사람이라면 누구나 다시 실행할 수 있습니다."
+   "tr": "연구 #1의 확인 중 하나는 공개된 파일만으로는 다시 실행할 수 없습니다. 가격 변동이 작은 날을 대상으로 한 평온한 날 점검에는 일별 고가와 저가의 가격 시계열이 필요한데, 우리에게는 이 자료를 재배포할 권한이 없습니다. 그 동결된 출력 결과는 그대로 공개되어 있고(<code>data/calm_day_results.json</code>), 코드도 공개되어 있으며(<code>code/study01_a2.py</code>), 사용한 가격 파일의 지문도 기록되어 있으므로, 해당 시계열을 가진 사람이라면 누구나 다시 실행할 수 있습니다."
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
-   "tr": "이것은 독자를 위한 선택 사항만이 아닙니다. 자동 확인이 재구성 스크립트가 있는 모든 연구를 다시 만들며, 모든 연구는 발표되기 전에 재구성 스크립트를 갖추어야 합니다. 이 확인은 네트워크가 없는 새 폴더에서 실행되며, 연구나 그것을 만드는 도구에 변경이 제안될 때마다, 사이트를 업데이트하기 전마다, 그리고 아무것도 바뀌지 않았더라도 매주 월요일에 실행됩니다. 출력 폴더 전체를 양방향으로 비교하여, 빠졌거나 남거나 바뀐 파일이 하나라도 있으면 실패합니다. 실패하면 사이트가 업데이트되지 않으며, 주간 실행이 실패하면 일일 감사에서 표시되므로, 더 이상 다시 만들어지지 않는 공개 차트는 일주일 안에 발견됩니다. 자동 확인은 데이터의 지문을 다시 계산하지 않습니다. 그것은 위의 단계가 하는 일입니다."
+   "tr": "이것은 독자를 위한 선택 사항만이 아닙니다. 자동 확인이 재구성 스크립트가 있는 모든 연구를 다시 만들며, 모든 연구는 발표되기 전에 재구성 스크립트를 갖추어야 합니다. 이 확인은 네트워크 연결 없이 새 폴더에서 실행되며, 연구나 그것을 만드는 도구에 변경이 제안될 때마다, 사이트를 업데이트하기 전마다, 그리고 아무것도 바뀌지 않았더라도 매주 월요일에 실행됩니다. 출력 폴더 전체를 양방향으로 비교하여, 누락되거나 추가되거나 내용이 달라진 파일이 하나라도 있으면 실패합니다. 실패하면 사이트가 업데이트되지 않으며, 주간 실행이 실패하면 일일 감사에서 표시되므로, 더 이상 다시 만들어지지 않는 공개 차트는 일주일 안에 발견됩니다. 자동 확인은 데이터의 지문을 다시 계산하지 않습니다. 그것은 위의 단계가 하는 일입니다."
   },
   {
    "kind": "text",
@@ -150,7 +150,7 @@
   {
    "kind": "text",
    "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
-   "tr": "연구를 재현하면 그 공개 결과가 공개된 데이터와 코드에서 나온다는 것이 확인됩니다. 블록체인에서 데이터를 추출한 과정이 올바랐다거나 연구의 해석이 옳다는 것까지 보여 주지는 않습니다. 그러려면 재연과 논증이 필요하며, 둘 다 환영합니다."
+   "tr": "연구를 재현하면 그 공개 결과가 공개된 데이터와 코드에서 나온다는 것이 확인됩니다. 블록체인에서 데이터를 추출한 과정이 올바랐다거나 연구의 해석이 옳다는 것까지 보여 주지는 않습니다. 그러려면 독립 재현과 논증이 필요하며, 둘 다 환영합니다."
   },
   {
    "kind": "text",

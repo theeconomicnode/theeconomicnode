@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
-   "tr": "你不必轻信我们的数字：如何根据已发布的数据和代码重建一项比特币研究的每张表格和图表，并进行比对。"
+   "tr": "你不必仅凭信任就接受我们的数字：如何根据已发布的数据和代码重建一项比特币研究的每张表格和图表，并进行比对。"
   },
   {
    "kind": "text",
@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "你不必轻信我们的数字。我们研究中的每张表格和图表，都是由已发布的代码根据已发布的数据生成的，因此你可以在自己的电脑上重建它们，并核对你的副本是否与我们的完全一致，逐字节相同。本说明以第1项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，逐步说明如何做到这一点。"
+   "tr": "你不必仅凭信任就接受我们的数字。我们研究中的每张表格和图表，都是由已发布的代码根据已发布的数据生成的，因此你可以在自己的电脑上重建它们，并核对你的副本是否与我们的完全一致，逐字节相同。本说明以第1项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，逐步说明如何做到这一点。"
   },
   {
    "kind": "attr",
@@ -35,7 +35,7 @@
   {
    "kind": "text",
    "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：重复使用我们研究成果的指南，而非实证发现。</b>它展示如何使用我们发布的内容。它不报告任何结果，不带结果类型，也不计为一项研究。"
+   "tr": "<b>方法说明：复用我们研究的指南，而非实证发现。</b>它展示如何使用我们发布的内容。它不报告任何结果，不带结果类型，也不计为一项研究。"
   },
   {
    "kind": "text",
@@ -60,7 +60,7 @@
   {
    "kind": "text",
    "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
-   "tr": "<b>复制：</b>其他人用自己的代码从区块链重新构建数据，并得到相同的答案。这是最有力的检查，也是只有外部研究者才能做的检查。我们的<a href=\"/challenge/\">质疑页面</a>说明了如何把复制结果发给我们。"
+   "tr": "<b>独立复验：</b>其他人用自己的代码从区块链重新构建数据，并得到相同的答案。这是最有力的检查，也是只有外部研究者才能做的检查。我们的<a href=\"/challenge/\">质疑页面</a>说明了如何向我们提交独立复验的结果。"
   },
   {
    "kind": "text",
@@ -75,7 +75,7 @@
   {
    "kind": "text",
    "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
-   "tr": "每项研究的材料都发布在其页面的第3部分：代码在 <code>code/</code>，数据在 <code>data/</code>，已发布的输出结果在 <code>outputs/</code>，方案及其时间戳证明在 <code>protocol/</code>。"
+   "tr": "每项研究的材料都发布在其页面的第3层：代码在 <code>code/</code>，数据在 <code>data/</code>，已发布的输出结果在 <code>outputs/</code>，方案及其时间戳证明在 <code>protocol/</code>。"
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "This script downloads study #1's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
-   "tr": "这个脚本会下载第1项研究的代码、数据以及其材料页面上列出的十二个已发布输出结果，打印数据的指纹，重建每个输出结果，并比较两个文件夹。它会在第一次下载失败时停止，因此缺失或无法访问的文件永远不会被当作一致而通过："
+   "tr": "这个脚本会下载第1项研究的代码、数据以及其材料页面上列出的十二个已发布输出结果，打印数据的指纹，重建每个输出结果，并比较两个文件夹。任何一次下载失败，它都会立即停止，因此缺失或无法访问的文件永远不会被当作一致而通过："
   },
   {
    "kind": "text",
@@ -105,7 +105,7 @@
   {
    "kind": "text",
    "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
-   "tr": "第一行的长数字是每日表格的 SHA-256 指纹。研究在其 <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> 的 <code>provenance.data_sha256</code> 下记录了同一个值，同时记录了检验代码和所用外部价格文件的指纹，以及扫描的区块范围（0到979,414）。如果你的指纹一致，那么在 SHA-256 所能提供的实际保证程度上，你拥有的就是检验所用的同一张表格。哪怕其中只有一个计数发生变化，指纹也会完全不同。"
+   "tr": "第一行的长数字是这张按日组织的数据表的 SHA-256 指纹。研究在其 <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> 的 <code>provenance.data_sha256</code> 下记录了同一个值，同时记录了检验代码和所用外部价格文件的指纹，以及扫描的区块范围（0到979,414）。如果你的指纹一致，那么在 SHA-256 所能提供的实际保证程度上，你拥有的就是检验所用的同一张表格。哪怕其中只有一个计数发生变化，指纹也会完全不同。"
   },
   {
    "kind": "text",
@@ -115,7 +115,7 @@
   {
    "kind": "text",
    "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming data was examined, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the proof that the protocol existed before the results, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
-   "tr": "重建脚本会在每日表格上运行研究的检验脚本（也就是方案在查看确认数据之前就已固定的同一份代码），然后根据结果绘制页面上的表格和图表。它在一个临时文件夹中运行，不需要联网。阅读它是了解页面上每个数字如何计算的最快方式。它所实现的方案，以及该方案在结果出来之前就已存在的证明，都在同一套材料中（<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [我们为什么为检验加盖时间戳]）。"
+   "tr": "重建脚本以这张按日组织的数据表为输入，运行研究的检验脚本（这份代码在查看确认数据之前就已由方案固定），然后根据结果绘制页面上的表格和图表。它在一个临时文件夹中运行，不需要联网。阅读它是了解页面上每个数字如何计算的最快方式。它所实现的方案，以及该方案在结果出来之前就已存在的证明，都在同一套材料中（<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [我们为什么为检验加盖时间戳]）。"
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
-   "tr": "这不只是读者的选项。一项自动检查会重建每一项有重建脚本的研究，而每项研究在发布之前都必须有重建脚本。它在一个全新的、不联网的文件夹中运行：每当有人提议修改某项研究或构建它的工具时运行，在每次更新网站之前运行，并且即使没有任何变化，每周一也会运行。它双向比较完整的输出文件夹：任何缺失、多出或被改动的文件都会导致检查失败。检查失败会阻止网站更新，而每周运行的失败会由我们的每日审核标记出来，因此一张已发布但无法再重建的图表会在一周内被发现。自动检查不会重新计算数据的指纹；那正是上面那一步的作用。"
+   "tr": "这不只是读者的选项。一项自动检查会重建每一项有重建脚本的研究，而每项研究在发布之前都必须有重建脚本。它在一个全新的文件夹中运行，运行时不联网。每项针对研究或其构建工具的拟议修改都要经过这项检查；它也在每次更新网站之前运行，并且即使没有任何变化，每周一也会运行。它双向比较完整的输出文件夹：任何缺失、多出或被改动的文件都会导致检查失败。检查失败会阻止网站更新，而每周运行的失败会由我们的每日审核标记出来，因此一张已发布但无法再重建的图表会在一周内被发现。自动检查不会重新计算数据的指纹；那正是上面那一步的作用。"
   },
   {
    "kind": "text",
@@ -150,7 +150,7 @@
   {
    "kind": "text",
    "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
-   "tr": "重现一项研究，表明其已发布的结果来自其已发布的数据和代码。它并不能表明从区块链提取数据的过程是正确的，也不能表明研究的解释是对的。这些需要复制和论证，两者我们都欢迎。"
+   "tr": "重现一项研究，表明其已发布的结果来自其已发布的数据和代码。它并不能表明从区块链提取数据的过程是正确的，也不能表明研究的解释是对的。这些需要独立复验和论证，两者我们都欢迎。"
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
-   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 重复使用我们研究成果的指南，而非实证发现"
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 复用我们研究的指南，而非实证发现"
   },
   {
    "kind": "text",
