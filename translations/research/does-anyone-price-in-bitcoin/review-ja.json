@@ -1,87 +1,74 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "5269a3153168c47fd551b578b82acea8b6fc018b8c26a32db3475dfaff11f140",
- "source_sha256": "ecff8cf75e4cbbe0362770ba3b98d46283db1d53c7c37a6b5cb7033447638c7a",
- "round": 3,
+ "translation_sha256": "f7ab2a536e8def99b5ca092fae8027ef2eb9c0788357b989d13105962d6b22f6",
+ "source_sha256": "4a86d152d4d16cda1e735e304022bfa7c5a1e8074c4eb2b9bae7c736af4c678a",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 145532,
- "tokens_in": 40693,
- "tokens_out": 8363,
- "cost_usd": 0.0825,
+ "bytes_sent": 145852,
+ "tokens_in": 40778,
+ "tokens_out": 12396,
+ "cost_usd": 0.1028,
  "usage": {
-  "prompt_tokens": 40693,
-  "completion_tokens": 8363,
-  "total_tokens": 49056,
+  "prompt_tokens": 40778,
+  "completion_tokens": 12396,
+  "total_tokens": 53174,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7414,
+   "reasoning_tokens": 11407,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The volatility summary should make clear that its percentages apply to groups of days, and references to the headline result should identify the primary comparison rather than point readers to a number in a heading.",
+ "verdict": "Only after the fixes below. The Japanese needs to state the dollar-rounding rule unambiguously and preserve what the period comparison, audit date, and pending effect-size disclosure refer to.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 30,
-   "problem": "「一つの見出しの数値」 reads as a number printed in a heading. The English point is that presenting a single result as the main figure can hide its dependence on the definition.",
-   "fix": "主要な結果を一つの数値だけで示すと、答えがどれほど定義に左右されるかが見えにくくなることがあります。"
+   "problem": "「2015–19 年から 2022–26 年にかけて」 can read as a change over one continuous span rather than a comparison of two periods. 「10,000 sats の割合」 also leaves unclear that the share counts all exact multiples, not just outputs of exactly 10,000 sats.",
+   "fix": "2015–19 年と 2022–26 年を比べると、10,000 sats の整数倍に当たる小口出力の割合は約 13 パーセントポイント低下した一方、ドルで切りのいい小口出力の割合の上昇は 1 パーセントポイント未満でした。"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 37,
-   "problem": "「最も穏やかな日で」「最も変動の大きい日で」 can read as referring to one day at each extreme. All four percentages describe groups of days, not individual days.",
-   "fix": "平穏日のほうがドルの割合は大幅に高く、2025 年には価格変動が最も小さい日のグループで 5.5%、最も大きい日のグループで 1.2% でした。ビットコインの割合も、価格変動が最も小さい日のグループの 1.9% に対し、最も大きい日のグループでは 2.8% とやや高く、平穏日と変動の大きい日では検出の違いだけでなく、活動そのものも異なります。"
+   "segment": 87,
+   "problem": "「切りのいいドル額…の 1% 以内に入る」 can mean that the amount is at most 1% of the reference figure. The test instead counts amounts whose deviation from the reference figure is no more than 1% of that figure.",
+   "fix": "その日の終値でドルに換算した金額と、切りのいいドル額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた額）との差が、その切りのいいドル額の 1% 以内に収まる出力を数えます。"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 89,
-   "problem": "「見出しの数値には 10,000 sats を使い」 makes the pre-specified choice sound like a decision about what to print in a heading. The decision was to use 10,000 sats as the primary criterion and report the 1,000-sat result alongside it.",
-   "fix": "主要な結果には 10,000 sats の基準を使い、1,000 sats の基準での結果も併記することを事前に決めていました。"
+   "severity": "critical",
+   "segment": 149,
+   "problem": "「切りのいい額の 1% 以内」 can be read as an upper limit of 1% of the reference amount rather than a tolerance around it. This changes the test being compared with the fixed sat step.",
+   "fix": "ドルの検定は相対的です。切りのいい額からのずれが、その額の 1% 以内かどうかを判定するため、金額の大小によらず同じ厳しさです。"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 143,
-   "problem": "「見出しの数値」 mislabels the 10,000-sat criterion as a number in a heading rather than the primary measure, and 「横に併記」 leaves the reference unclear.",
-   "fix": "10,000 sats の整数倍（主指標）、または 1,000 sats の整数倍（主指標による結果に併記）"
+   "segment": 164,
+   "problem": "「12月9日の意思決定ログと実行ログ」 attaches December 9 to the logs and can be read as dating both. The English dates the act of recording the hash in the decision log and separately says the hash is also in the run log.",
+   "fix": "この値は12月9日に私たちの意思決定ログに記録し、実行ログにも記録しました。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 152,
-   "problem": "「見出しの数値の横に置き」 describes placement next to a number in a heading. The disclosure is that the finer result is reported alongside the primary result.",
-   "fix": "だからこそ、1,000 sats の結果を主要な結果に併記し、"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 191,
-   "problem": "「見出しの数値の横に示され」 points to a number in a heading instead of saying that the 1,000-sat result is reported alongside the primary result.",
-   "fix": "1,000 sats の結果は主要な結果に併記され"
+   "segment": 334,
+   "problem": "「事後の効果の大きさの説明」 can make 「事後」 modify the effect size, as if the note concerned a post-event effect. In the English, it is the disclosure about effect sizes that is to be made after the fact.",
+   "fix": "方法ページで効果の大きさを事後に説明すると約束しており、その説明は今後追加する予定であること（バージョン 1.1）をページに記しました。"
   }
  ],
  "could_not_verify": [
-  "In segment 127, the English says dollars “first lead in 2025” but also says they were ahead on calm days in 2020–22. The Japanese reads “first” as the start of the lasting lead, consistent with the rule stated elsewhere on the page."
+  "Segment 128: Read in isolation, “first lead” could mean the earliest lead of any kind. The translation takes it to mean the start of the lasting lead, consistent with segments 64 and 242.",
+  "The linked pages were not supplied, so I could not verify whether any descriptive internal link text is also an official page title subject to the glossary’s citation rule."
  ],
- "responses": {
-  "F1": "rejected: round 3 of 3; unchanged segment accepted in earlier rounds; 見出しの数値 is the standard rendering of \"headline number\" (the main figure), not a printed heading.",
-  "F2": "rejected: round 3 of 3; unchanged segment accepted in earlier rounds; the surrounding table and text describe groups of days by daily price range.",
-  "F3": "rejected: round 3 of 3; same 見出しの数値 point as F1: it means the main figure.",
-  "F4": "rejected: round 3 of 3; same as F1 and F3.",
-  "F5": "rejected: round 3 of 3; same as F1 and F3.",
-  "F6": "rejected: round 3 of 3; same as F1 and F3."
- }
+ "responses": {}
 }

@@ -1,26 +1,31 @@
 # Translation review: /ko/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `259b8cfeeb07d71084863e7c6b69ff17ec1bedc6be96b47a481fdfc830fcd1fb`; 38483 tokens in, 10206 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `76990965df89b664573a91f5465b7dd4a8168bac4f3f3dcd4361e428d2d40376`; 38557 tokens in, 7628 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The Korean needs to preserve the distinction between a currency someone uses to think about amounts and a currency they merely have in mind, and to state several methodological details more precisely.
+Only after the fixes below. The Korean needs to distinguish the dollar test’s tolerance from an amount cutoff, specify what changes in the proposed amount-scaled test, and preserve the study’s limitations on what the data show.
 
 ## Findings
 
-- **F1** (major, segment 36): “가격 움직임이 작아 놓치는 달러로 딱 떨어지는 금액이 적은” can be read as saying that small price movements cause amounts to be missed. The English says fewer are missed on those days. “크기가 조정되는 비트코인 검정” also leaves it unclear what scales with the amount: it is the rounding criterion, not the size of the test.  
-  Proposed fix: <b>둘을 구별할 방법:</b> 탐지 문제를 살펴보려면 가격 움직임이 작은 평온한 날에 비교를 반복합니다. 그런 날에는 달러로 딱 떨어지는 금액을 놓치는 경우가 더 적지만, 아예 없는 것은 아닙니다. 우리는 데이터를 보기 전에 이 점검을 정했습니다. sats 간격 문제를 살펴보려면 금액 규모에 맞춰 딱 떨어지는지 판정하는 기준을 조정하는 비트코인 검정이 필요합니다. 이 데이터로는 그런 검정을 할 수 없지만, 다음 스캔에서는 수행합니다.
-- **F2** (critical, segment 57): “누군가 머릿속에 둔 통화” means a currency someone has in mind. The limitation is more specific: rounding cannot identify the currency someone uses as the unit in which they think about amounts.  
-  Proposed fix: 금액이 어느 통화로 딱 떨어지는지만으로는 가격도, 사람들이 어느 통화를 기준으로 금액을 생각하는지도, 화폐가 어느 발전 단계에 있는지도 알 수 없습니다.
-- **F3** (major, segment 75): “달러로 딱 떨어지는 금액을 측정하지는 않았습니다” can mean the prior studies did not measure those amounts. The English says they did not measure how often amounts were round in dollars.  
-  Proposed fix: 두 연구 모두 금액이 달러로 얼마나 자주 딱 떨어지는지는 측정하지 않았습니다.
-- **F4** (major, segment 148): “금액에 따라 크기가 조정되는 검정” suggests that the size of the statistical test changes. The English says the rounding criterion scales with the amount, in contrast to the fixed 10,000-sat step.  
-  Proposed fix: 다음 스캔에서는 금액 규모에 맞춰 딱 떨어지는지 판정하는 기준을 조정하는 검정을 두 통화 모두에 적용할 계획입니다.
-- **F5** (major, segment 155): “출력 수를 기준으로 집계한 시계열” can be read as a time series of output counts. The English specifies an output-weighted series: repeated automated activity can dominate because each output contributes separately.  
-  Proposed fix: 반복되는 자동화 활동이 출력 하나하나에 같은 가중치를 두는 시계열을 지배할 수 있고, 인접한 날들은 서로 연관되어 있습니다.
-- **F6** (major, segment 257): “출력이 크게 줄었을 가능성” weakens the scenario motivating the exploratory check. The English says exchanges moving to batch transactions may have emptied the simple group, not merely reduced its output count substantially.  
-  Proposed fix: 거래소들이 배치 트랜잭션으로 옮겨 가면서 단순 트랜잭션 집단이 사실상 비었을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것
+- **F1** (critical, segment 18): “딱 떨어지는 달러 금액의 1% 이내에 있는 출력” can read as outputs worth no more than 1% of the benchmark. The English counts outputs whose converted value differs from the benchmark by no more than 1%.  
+  Proposed fix: 파란 선은 그날 가격으로 환산한 출력 금액이 딱 떨어지는 달러 금액과 1% 이내로 차이 나는 출력을 센 뒤, 우연히 그 범위에 들어올 것으로 예상되는 수를 뺀 값을 나타냅니다.
+- **F2** (major, segment 36): “금액에 따라 크기가 조정되는 비트코인 검정” leaves it unclear what changes and can be read as changing the statistical size of the test. The proposed check changes the rounding criterion with the amount, rather than using a fixed sats step.  
+  Proposed fix: sats 간격의 영향을 알아보려면 금액에 따라 반올림 판정 기준을 조정하는 비트코인 검정이 필요합니다.
+- **F3** (critical, segment 87): “달러]의 1% 이내에 있는 출력” can be read as applying a cutoff at 1% of the benchmark amount rather than a tolerance around it. This is the FAQ’s operational definition of dollar rounding.  
+  Proposed fix: 그날 종가로 환산한 출력 금액이 딱 떨어지는 달러 금액[(1, 2, 2.5, 5 중 하나) × 10ⁿ 달러]과 1% 이내로 차이 나는 경우를 세고, 그 집계치에서 우연히 그 범위에 들어올 것으로 예상되는 출력 수를 빼서 달러로 딱 떨어지는 출력 수로 삼습니다.
+- **F4** (critical, segment 149): “딱 떨어지는 금액의 1% 이내” can mean at most 1% of the benchmark amount. The comparison with the fixed bitcoin step depends on the dollar test using a relative tolerance around the benchmark.  
+  Proposed fix: 달러 검정은 상대적입니다. 딱 떨어지는 기준 금액과의 차이가 그 기준 금액의 1% 이내여야 하므로, 금액 규모와 관계없이 똑같이 엄격합니다.
+- **F5** (major, segment 149): “금액에 따라 크기가 조정되는 검정” leaves the scaling rule unspecified in Korean: the rounding criterion, not the statistical test size, is to vary with the amount.  
+  Proposed fix: 다음 스캔에서는 금액에 따라 반올림 판정 기준을 조정하는 검정을 두 통화 모두에 적용할 계획입니다.
+- **F6** (major, segment 258): “단순 트랜잭션 집단의 출력이 크게 줄었을” describes a large drop in the group’s total output count. The English gives a compositional reason for pooling: exchanges switching to batch transactions may have drained exchange activity from the simple group.  
+  Proposed fix: 거래소가 배치 트랜잭션으로 옮겨 가면서 단순 트랜잭션 집단에서 거래소발 출력이 빠져나갔을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것
+- **F7** (major, segment 266): “우리는 가격을 관찰하지 않습니다” reads as a choice not to examine price data. “We see no prices” states a limitation of the on-chain observations: they contain amounts, not observed prices for goods or services.  
+  Proposed fix: 그는 우리가 측정하는 체인상의 금액을 살펴보지 않았습니다. 이 연구에서 관찰하는 것은 온체인 금액이지 상품이나 서비스의 가격이 아닙니다.
+- **F8** (major, segment 339): “가격은 관찰하지 않는다” turns the statement “no prices observed” into a general practice of not observing prices, rather than a limitation of the evidence.  
+  Proposed fix: 새 자료는 기존의 주의점(출력은 지불이 아니며, 상품이나 서비스의 가격은 관찰되지 않았음)과 일치합니다.
 
 ## Could not verify
 
-- The rendered charts and linked research materials were not supplied, so the chart descriptions and literal directory names could only be checked against the supplied text.
+- The rendered charts and linked research materials were not supplied, so chart styling and whether “reviews” in segment 273 is a literal directory name could not be verified.
+- Segment 334: The English parenthetical “(version 1.1)” could identify the version documenting the disclosure or the version originally planned for the statement. The translation takes the latter reading, which segment 342 supports.
