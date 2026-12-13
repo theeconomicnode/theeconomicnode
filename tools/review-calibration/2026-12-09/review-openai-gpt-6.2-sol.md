@@ -20,4 +20,3 @@
 - Whether the protocol was timestamped before the results were examined; the file is marked frozen but supplies no timestamp.
 - Whether the table was generated using the 2025 coverage, UTC day split, strict under-$100 cutoff, and all frozen exclusions.
 - Which BTC/USD price source and conversion timing were used, or whether the target amounts and rounding/background bands were implemented as specified.
-osuser@fedora:~/btc/review$ 
