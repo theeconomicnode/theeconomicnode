@@ -8,7 +8,7 @@ built English study page and the package files it serves (everything under dist/
 and latest-data files) to versions/<slug>/<version>/ with SNAPSHOT.json. build.py serves the copy at
 /research/<slug>/v<version>/ as a superseded version (versions/README.md). Refuses to overwrite an existing copy.
 """
-import datetime as dt, json, os, shutil, subprocess, sys
+import re, datetime as dt, json, os, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -23,7 +23,8 @@ def main(argv):
     subprocess.run([sys.executable, '-B', os.path.join(ROOT, 'build.py')], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     built = os.path.join(ROOT, 'dist', 'research', slug)
     if not os.path.isfile(os.path.join(built, 'index.html')): sys.exit(f'{built}/index.html not built: is the study published?')
-    shutil.copytree(built, out, ignore=lambda d, fs: [f for f in fs if f in ('cards', 'latest', '__pycache__') or f.endswith('.pyc')])
+    shutil.copytree(built, out, ignore=lambda d, fs: [f for f in fs if f in ('cards', 'latest', '__pycache__') or f.endswith('.pyc')
+                                                    or (d == built and re.fullmatch(r'v\d+(\.\d+)*', f))])  # earlier kept versions are served on their own
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     json.dump({'slug': slug, 'version': ver, 'snapshot_date': dt.date.today().isoformat(), 'built_from_commit': commit},
               open(os.path.join(out, 'SNAPSHOT.json'), 'w'), indent=1)

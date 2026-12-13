@@ -1979,6 +1979,13 @@ def serve_versions():
                 d = re.sub(r'<meta name="robots"[^>]*>', '', d)
                 d = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', d)
                 open(g, 'w', encoding='utf-8').write(d.replace('</head>', '<meta name="robots" content="noindex"></head>', 1))
+            # A kept copy can link a podcast episode that was live in the build it was taken from but is not in this one
+            # (episodes go live only from published releases): keep the words, drop the dead link.
+            for g in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
+                d = open(g, encoding='utf-8').read()
+                nd = re.sub(r'<a href="(/podcast/[^"#?]*)"[^>]*>(.*?)</a>',
+                            lambda m: m.group(0) if os.path.exists(os.path.join(DIST, m.group(1).strip('/'))) else m.group(2), d, flags=re.S)
+                if nd != d: open(g, 'w', encoding='utf-8').write(nd)
             f = os.path.join(dest, 'index.html'); doc = open(f, encoding='utf-8').read()
             later = sorted((c for c in (sj.get('changelog') or []) if str(c.get('version')) == cur and c.get('date')), key=lambda c: c['date'])
             when = f' on {long_date(later[0]["date"])}' if later else ''
