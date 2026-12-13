@@ -1,0 +1,51 @@
+<!--{"title":"Check whether a Bitcoin question can be answered from the blockchain","description":"A four-way map of what Bitcoin's public record can and can't answer, how we use it before designing a study, and how to apply it to any on-chain claim.","path":"/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/","nav":"methods","kind":"methods-note","date":"2026-12-13","seo_title":"Which questions can on-chain data answer? | The Economic Node"}-->
+<h1>Check whether a Bitcoin question can be answered from the blockchain</h1>
+<p class="lede">"On-chain data shows" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.</p>
+
+<h2>The four kinds of limit</h2>
+<p>The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that keeps a copy of it and checks it against Bitcoin's rules. When a question goes beyond that record, the reason falls into one of four groups:</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Kind of limit</th><th>What it means</th><th>Can it change?</th></tr></thead>
+<tbody>
+<tr><td><b>1. Not on the chain at all</b></td><td>The information was never written to the blockchain, so no amount of chain analysis can recover it.</td><td>No. Only outside sources can speak to it, and they cannot be matched to chain records.</td></tr>
+<tr><td><b>2. On the chain, but not in our data yet</b></td><td>The answer can be rebuilt from the full record, but the data we have extracted does not hold it.</td><td>Yes, with a new scan of the chain.</td></tr>
+<tr><td><b>3. Needs data from outside the chain</b></td><td>The chain holds half the answer; the other half, such as a price, lives elsewhere.</td><td>Yes, if a reliable outside source exists and its licence allows the use.</td></tr>
+<tr><td><b>4. Observable in principle, not measurable reliably now</b></td><td>The answer exists in the data, but the tools available cannot separate it from measurement error.</td><td>Yes, with better measurement.</td></tr>
+</tbody>
+</table></div>
+<p>The first kind is a wall. The other three are gaps that can close. Knowing which one a question faces decides whether we study it, redesign it or set it aside.</p>
+
+<h2>1. Not on the chain at all</h2>
+<p>A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.</p>
+<p>Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Study #16, <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.</p>
+<p>What we do: state the limit in the study's "What it doesn't show" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.</p>
+
+<h2>2. On the chain, but not in our data yet</h2>
+<p>Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.</p>
+<p>Study #16 explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.</p>
+<p>What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.</p>
+
+<h2>3. Needs data from outside the chain</h2>
+<p>The chain has no prices. Any question about dollars needs an outside price series. Study #1 asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labelled as outside data on the page, with their limits.</p>
+<p>Fee bidding is another example. A full node sees transactions waiting to be confirmed only while they wait, and keeps no history of them. Bids that were replaced by higher ones, or never confirmed, are not in the blockchain, so questions about how people bid for block space need an outside record of past waiting transactions.</p>
+<p>What we do: use outside data only where it materially advances a question about Bitcoin, document its source and licence, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behaviour).</p>
+
+<h2>4. Observable in principle, not measurable reliably now</h2>
+<p>Sometimes the answer is in the data, but the measuring tool is too blunt. Study #1 matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.</p>
+<p>What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.</p>
+
+<h2>Shown, or only suspected</h2>
+<p>A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.</p>
+
+<h2>Try it on a claim</h2>
+<p>The same four questions work on anything that says "on-chain data shows":</p>
+<ul>
+<li><b>"Long-term holders are selling."</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.</li>
+<li><b>"Bitcoin use is growing in a particular country."</b> The chain has no countries. This is the first kind; only outside sources, such as surveys or trading volumes, can speak to it, and they cannot be tied to chain records.</li>
+<li><b>"Users panicked and overpaid to get into the next block."</b> Fees paid are on the chain. The bidding that came before, and why, needs an outside record of waiting transactions (the third kind), and the panic is intent (the first).</li>
+<li><b>"Most small payments are now priced in dollars."</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).</li>
+</ul>
+<p>A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.</p>
+
+<h2>What this note does not cover</h2>
+<p>It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.</p>
