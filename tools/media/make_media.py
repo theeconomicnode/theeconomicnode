@@ -293,7 +293,27 @@ def make(src, upload=True, video=True):
           + (f'; video {clock(vinfo["duration_s"])}, {assets["video.mp4"]["bytes"] / 1e6:.1f} MB' if video else ''), file=sys.stderr)
     if upload:
         upload_draft(ep, d)
+    repoint_narrated_posts(ep)
     return ep
+
+
+def repoint_narrated_posts(ep):
+    """A remade narration gets a new release name. Queued narrated YouTube posts for the same study still name the old
+    release, which fails distribution/check.py on every branch (Dec 13, 2026, twice). Point them at the new one."""
+    v = ep.get('assets', {}).get('video.mp4')
+    m = re.match(r'(?:/research/|studies/)([^/]+)/', ep.get('source', '') or ep.get('source_file', ''))
+    if not v or not m:
+        return
+    for post in sorted(os.path.join(ROOT, 'distribution', 'queue', q, 'post.toml')
+                       for q in os.listdir(os.path.join(ROOT, 'distribution', 'queue')) if q.endswith(f'-{m.group(1)}-narrated')):
+        if not os.path.exists(post):
+            continue
+        t = open(post, encoding='utf-8').read()
+        u = re.sub(r'^release = "[^"]*"', f'release = "{ep["release"]}"', t, count=1, flags=re.M)
+        u = re.sub(r'^sha256 = "[0-9a-f]{64}"', f'sha256 = "{v["sha256"]}"', u, count=1, flags=re.M)
+        if u != t:
+            open(post, 'w', encoding='utf-8').write(u)
+            print(f'repointed {os.path.relpath(post, ROOT)} to {ep["release"]}', file=sys.stderr)
 
 
 # ---- GitHub releases ---------------------------------------------------------------------------------------------
