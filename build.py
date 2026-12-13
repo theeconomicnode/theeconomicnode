@@ -1142,6 +1142,11 @@ def layer3_extra(entry):
                 + ''.join(f'<li><b>{e(EXTERNAL_LABELS.get(o["kind"], o["kind"]))}:</b> <a href="{e(o["work"]["url"])}">{e(o["work"]["title"])}</a>'
                           + (f' ({e(str(o["work"]["year"]))})' if o['work'].get('year') else '') + (f'. {e(o["outcome"])}' if o.get('outcome') else '') + '</li>' for o in ext) + '</ul>')
     out += revision_log(entry)
+    # Beside the signed files (founder decision, Dec 13, 2026). English-only: no new segments for the translations.
+    if os.path.isfile(os.path.join(ROOT, 'studies', entry['slug'], 'SHA256SUMS.sig')):
+        out += ('<!--en-only--><h3 id="signed-files">Signed files</h3><p>Every file in this study\'s package is listed with its '
+                f'fingerprint in <a href="/research/{entry["slug"]}/SHA256SUMS">SHA256SUMS</a>, signed by The Economic Node. '
+                '<a href="/verify/">How to check a file came from us</a>.</p><!--/en-only-->')
     out += ('<h3 id="archives">Independent copies</h3><p>At publication, the page, its data and its code are saved to independent public archives, '
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
     return out
@@ -1208,7 +1213,7 @@ BUILD_CSS = ('<style id="build-parts">'
              '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
              'footer li.social a{padding:6px 2px}code,kbd,samp{overflow-wrap:anywhere}'
-             'details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
+             '.challenge-line{margin:10px 0 0;font-size:var(--t-small);color:var(--ink2)}details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
              'details.toc ol{margin:6px 0 0;padding-left:1.4em}details.toc li{margin:0;padding:4px 0;line-height:1.4}'
              '.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
              'code{overflow-wrap:anywhere}details.layer table:not(.tblwrap table){display:block;overflow-x:auto;max-width:100%}.related{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans)}'
@@ -1388,8 +1393,10 @@ def use_more(entry):
             + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
             f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>')
     parts = [cite] + ([dl] if dl else []) + [reuse, AICTX.menu(S, study_facts(entry), label='Ask your AI')]
+    # Where a reader who doubts a finding needs it (founder decision, Dec 13, 2026): the route to a published response.
+    challenge = '<p class="challenge-line">Think a finding is wrong? <a href="/challenge/">Challenge it</a>, and the response is published.</p>'
     return ('<!--tr--><div class="use-bar use-end" data-audio="skip"><span class="label">Use this study</span> '
-            + ' · '.join(parts) + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
+            + ' · '.join(parts) + challenge + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
 def most_read():
     """The "Most read" list (founder decision, December 10, 2026): published work ranked by GoatCounter's public page
