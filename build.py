@@ -1181,8 +1181,10 @@ def literature_block(entry):
     out = '<!--en-only--><div class="lit-std">'
     if rows:
         def cite(p):
-            c = e(p['citation']); return f'<a href="{e(p["url"])}">{c}</a>' if p.get('url') else c
-        out += ('<p><b>Each source compared.</b> Every source below was read in full and assessed; only these are relied on.</p>'
+            c = e(p['citation']); c = f'<a href="{e(p["url"])}">{c}</a>' if p.get('url') else c
+            return c + (f'<br><small>Read: {e(p["how"])}</small>' if p.get('how') else '')
+        out += ('<p><b>Each source compared.</b> Only the sources below are relied on. Each was read and assessed; under each name we say how '
+                'it was read.</p>'
                 '<div class="tblwrap"><table><thead><tr><th>Source</th><th>Data and period</th><th>What it found</th><th>How this study compares</th></tr></thead><tbody>'
                 + ''.join(f'<tr><td>{cite(p)}</td><td>{e(p.get("data", ""))}{(" · " + e(p["period"])) if p.get("period") else ""}</td>'
                           f'<td>{e(p.get("finding", ""))}</td><td>{e(p["comparison"])}</td></tr>' for p in rows) + '</tbody></table></div>')
@@ -1818,6 +1820,9 @@ def serve_versions():
         for v, folder in superseded_versions(s['slug']):
             dest = os.path.join(DIST, 'research', s['slug'], 'v' + v)
             shutil.copytree(folder, dest)
+            for card in glob.glob(os.path.join(folder, 'embed', 'finding-v*')):  # a published finding card never moves or changes
+                keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(card))
+                if not os.path.exists(keep): shutil.copy2(card, keep)
             for g in glob.glob(os.path.join(dest, '**', 'index.html'), recursive=True):  # every page in the copy: noindex, self-canonical
                 url = S['base_url'] + '/' + os.path.relpath(os.path.dirname(g), DIST).replace(os.sep, '/') + '/'
                 d = open(g, encoding='utf-8').read()
