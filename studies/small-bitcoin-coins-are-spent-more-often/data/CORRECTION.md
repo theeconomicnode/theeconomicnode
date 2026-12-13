@@ -24,4 +24,15 @@ Reading: the first run's dating overstated velocity levels (fast-cycling outputs
 size of the fall. With exact quarter starts, ageing still predicts about half of the fall (0.54) and fixed-mix velocity
 is about 18% lower (0.82), but both intervals cross their bars: H1 and H2 are unresolved and H1 is no longer robust
 across the grid. H3 stays supported. The variant (the frozen loader starts deducting spends in 2010; this one from 2009)
-changes nothing material; it needs the bin-level files, so it is reported here and not rebuilt from the published data.
+changes nothing material. (Version 2.1: it is now published as a loader-corrected companion; see below.)
+
+## Version 2.1 (December 13, 2026): the 2009 loader error
+
+The "variant" column above was computed before publication but its meaning was not stated: the frozen loader deducts
+spends only from 2010, so every published stock includes 352,633 BTC (2,887 outputs) spent in 2009, and the published
+stocks exceed scheduled issuance at every quarter start (by 352,553 to 352,633 BTC). A methods review and a red-team
+check of the corrected data found this independently. The frozen output is kept unchanged. The variant is now published
+as a loader-corrected companion that rebuild.py reproduces (quarter_age_size_loader_corrected.csv,
+results016c-q-loader-corrected.json), including H3: count residual +0.128 (0.052–0.213), gap +0.222 (0.136–0.327),
+supported. No verdict changes. "Loader-corrected" is not "validated": quarter boundaries, previous outputs and the full
+snapshot are still to be reconciled at node level, and any material change there would mean a new version.

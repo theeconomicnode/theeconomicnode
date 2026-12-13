@@ -5,7 +5,9 @@
 
 1. Runs the frozen test script study016c.py, unchanged, on the published quarter-level aggregates
    (data/quarter_age_size.csv, read through agg16.load_agg) and checks that its output equals
-   data/results016c-q.json. It does the same for the first run's data (data/v1-proxy/) against its frozen output.
+   data/results016c-q.json. It does the same for the loader-corrected companion (version 2.1: spends made in 2009
+   deducted; data/quarter_age_size_loader_corrected.csv -> results016c-q-loader-corrected.json) and for the first run's
+   data (data/v1-proxy/) against its frozen output.
    (The test output itself is written to a temporary folder and compared, since data/ already publishes it.)
 2. Writes the series, the yearly table and the charts (charts16.py) into the folder.
 Standard library only.
@@ -42,6 +44,7 @@ def main():
     out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True); ok = True
     tmp = tempfile.mkdtemp()  # the test's own output is compared, not published twice
     for agg, ref, name in ((os.path.join(DATA, 'quarter_age_size.csv'), os.path.join(DATA, 'results016c-q.json'), 'results016c-q.json'),
+                           (os.path.join(DATA, 'quarter_age_size_loader_corrected.csv'), os.path.join(DATA, 'results016c-q-loader-corrected.json'), 'results016c-q-loader-corrected.json'),
                            (os.path.join(DATA, 'v1-proxy', 'quarter_age_size.csv'), os.path.join(DATA, 'v1-proxy', 'results016c.json'), 'results016c-v1-proxy.json')):
         r = run(agg, os.path.join(tmp, name)); m = same(r, json.load(open(ref)))
         print(name, 'matches the published output' if m else 'DIFFERS from the published output'); ok &= m
