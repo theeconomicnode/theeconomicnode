@@ -1,54 +1,46 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ko",
- "translation_sha256": "6b2562f1d1f93e44ad42fd039b9a6019ebb58a7291221c40cb75e11f36bf3940",
+ "translation_sha256": "35c6c99cadf334fe7215db6117e4e9a8be0d93c38e590c0e866bc688799c81b8",
  "source_sha256": "58510ae142ea92f20d4de78c565794f4d0335fa3b3d367d84e406faa482e5896",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25859,
- "tokens_in": 6292,
- "tokens_out": 2634,
- "cost_usd": 0.0195,
+ "bytes_sent": 25813,
+ "tokens_in": 6285,
+ "tokens_out": 2000,
+ "cost_usd": 0.0163,
  "usage": {
-  "prompt_tokens": 6292,
-  "completion_tokens": 2634,
-  "total_tokens": 8926,
+  "prompt_tokens": 6285,
+  "completion_tokens": 2000,
+  "total_tokens": 8285,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2320,
+   "reasoning_tokens": 1805,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation mislabels the location of the study materials and adds a description of how the calm-day check selects days that the English does not state.",
+ "verdict": "Only after the fix below. The translation should preserve the English reference to layer 3 so readers know where to find the study materials.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 15,
-   "problem": "“3부” means “Part 3,” but the English directs readers to “layer 3.” This changes the label readers need to locate the materials.",
+   "problem": "“3부” means “Part 3,” but the English directs readers to “layer 3” on the study page.",
    "fix": "각 연구의 자료는 해당 연구 페이지의 레이어 3에 공개됩니다."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“가격 변동이 작은 날을 대상으로 한” adds a description of which days the check covers. The English names the “calm-day check” and specifies its required input, but does not state a day-selection criterion.",
-   "fix": "Replace “가격 변동이 작은 날을 대상으로 한 평온한 날 점검” with “ ‘평온한 날’ 점검” (without the leading space)."
   }
  ],
  "could_not_verify": [
-  "The script and sample output introduced in segments 17–18 were not included in the supplied segments, so their preservation could not be checked."
+  "The exact heading displayed for layer 3 on the linked study page was not provided.",
+  "The script and sample output referred to in segments 17–18 were not included in the supplied segments."
  ],
- "responses": {
-  "F1": "rejected: repeats round 1 F2. The study pages label this section '3부' themselves (layer menu and section label on study #1: '3부 연구 자료, 코드, 데이터'), so '3부' is the name readers will find; '레이어 3' appears nowhere on the page."
- }
+ "responses": {}
 }

@@ -1,52 +1,37 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ja",
- "translation_sha256": "49c3240ada7a1f28b7c5f6fe8b509ae880feb22edb26e310c738caa063858513",
+ "translation_sha256": "3cc057560d3eb0c8be5f7dcbb2812279287b83bc061d6fb8ff7c7565faf79c73",
  "source_sha256": "58510ae142ea92f20d4de78c565794f4d0335fa3b3d367d84e406faa482e5896",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26476,
- "tokens_in": 6624,
- "tokens_out": 2306,
- "cost_usd": 0.0182,
+ "bytes_sent": 26527,
+ "tokens_in": 6641,
+ "tokens_out": 2348,
+ "cost_usd": 0.0184,
  "usage": {
-  "prompt_tokens": 6624,
-  "completion_tokens": 2306,
-  "total_tokens": 8930,
+  "prompt_tokens": 6641,
+  "completion_tokens": 2348,
+  "total_tokens": 8989,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1952,
+   "reasoning_tokens": 2232,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make clear what readers are invited to send and what a change to a single count means in the fingerprint check.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 12,
-   "problem": "「その送り方」 leaves unclear what readers should send and omits the explicit recipient in “send us one.” The English directs readers to the challenge page for instructions on submitting a replication to the authors.",
-   "fix": "追試の報告を私たちに送る方法は、<a href=\"/challenge/\">異議申し立てページ</a>に記載しています。"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "segment": 21,
-   "problem": "「その中の件数が一つでも変わっていれば」 can read as a change of one in the number of records. In “a single count in it,” ‘single’ refers to one of the count values recorded in the daily table, not to the size of the change or the number of rows.",
-   "fix": "日次テーブルに記録されている件数の値が、どれか一つでも変わっていれば、指紋はまったく異なるものになります。"
-  }
- ],
+ "verdict": "Yes. The supplied Japanese text is faithful enough to publish as a labelled translation. No critical or major discrepancies were found.",
+ "findings": [],
  "could_not_verify": [
-  "The script introduced in segment 17 and the sample output introduced in segment 18 were not included in the supplied material."
+  "The script introduced in segment 17 and the console output introduced in segment 18 were not included, so their preservation in the translation could not be checked."
  ],
  "responses": {}
 }

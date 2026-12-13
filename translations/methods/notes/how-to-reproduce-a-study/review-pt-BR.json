@@ -1,45 +1,45 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "13eaa234c17e3be3b7c9782ca2f5144b636c5c4810d1a409e4ad384d8398d555",
+ "translation_sha256": "35db4e3efa0c20b97209d1bacf2c3e1c9a81a437c387eb0305cee1a072acb933",
  "source_sha256": "58510ae142ea92f20d4de78c565794f4d0335fa3b3d367d84e406faa482e5896",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24999,
- "tokens_in": 6045,
- "tokens_out": 2301,
- "cost_usd": 0.0176,
+ "bytes_sent": 25012,
+ "tokens_in": 6047,
+ "tokens_out": 2076,
+ "cost_usd": 0.0164,
  "usage": {
-  "prompt_tokens": 6045,
-  "completion_tokens": 2301,
-  "total_tokens": 8346,
+  "prompt_tokens": 6047,
+  "completion_tokens": 2076,
+  "total_tokens": 8123,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2093,
+   "reasoning_tokens": 1873,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation should make clear that the challenge page explains how to submit a replication.",
+ "verdict": "Only after the fix below. The Portuguese title in segment 23 does not make clear that the tests are timestamped.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 12,
-   "problem": "In “página de contestações … como nos enviar uma”, “uma” is likely to be read as “uma contestação”. In the English, “send us one” refers to the replication just described.",
-   "fix": "Nossa <a href=\"/challenge/\">página de contestações</a> explica como nos enviar uma replicação."
+   "segment": 23,
+   "problem": "“por que carimbamos nossos testes” can be read as stamping or certifying the tests. The English “why we timestamp our tests” specifically refers to applying a timestamp.",
+   "fix": "<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [por que aplicamos um carimbo de tempo aos nossos testes]"
   }
  ],
  "could_not_verify": [
-  "The script and its example console output are introduced in segments 17 and 18 but were not included in the supplied material."
+  "The script and sample output introduced in segments 17 and 18 were not supplied for comparison."
  ],
  "responses": {}
 }
