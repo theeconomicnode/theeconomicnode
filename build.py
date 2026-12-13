@@ -1244,31 +1244,36 @@ def add_embeds(entry, dest):
             doc = doc[:i] + more + doc[i:]; break
     open(page_f, 'w', encoding='utf-8').write(doc)
 
-def use_bar(entry, has_embeds):
-    """The "Use this study" bar near the top of a study page: short links only (founder, Dec 12, 2026: less density at
-    the top). The citation formats and "Ask your AI about this study" sit in the compact section at the end of the
-    article (use_more), which the "Cite" link opens. Every link is to a published file (tools/corpus.py)."""
+def _use_parts(entry):
     e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
-    parts = ['<a href="#cite">Cite</a>']
-    if data: parts.append(f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data (CSV + README, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
-    parts.append(f'<a href="{url}press.md">Reuse package</a>')
+    dl = (f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data</a>'
+          + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else '')) if data else None
+    return url, rec, dl, f'<a href="{url}press.md">Reuse package</a>'
+
+def use_bar(entry, has_embeds):
+    """The "Use this study" bar, shown twice (founder, Dec 12-13, 2026): before the article (here, short links) and
+    after it (use_more, the same bar, where Cite and Ask your AI open in place). The top bar's Cite and Ask your AI
+    links jump to the bottom bar and open them. Every link is to a published file (tools/corpus.py)."""
+    url, rec, dl, reuse = _use_parts(entry)
+    parts = ['<a href="#cite">Cite</a>'] + ([dl] if dl else []) + [reuse, '<a href="#ask-ai">Ask your AI</a>']
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + '<!--/tr-->\n')
 
 def use_more(entry):
-    """Compact, collapsed section at the end of the article, before "Where to go next": cite this study (formats) and
-    ask your AI about it (tools/ai_context.py)."""
-    e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
-    rec = CORPUS.study_record(ROOT, S, REG, entry)
+    """The same "Use this study" bar at the end of the article, before "Where to go next": Cite this study (formats)
+    and Ask your AI (tools/ai_context.py) open in place."""
+    e = html.escape
+    url, rec, dl, reuse = _use_parts(entry)
     tc = REUSE.text_citations(S, entry, study_json(entry['slug']))
-    cite = (f'<details class="cite-here" id="cite"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
+    cite = (f'<details class="cite-here" id="cite"><summary>Cite</summary><pre>{e(rec["citation"])}</pre>'
             + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre>{e(v)}</pre>' for k, v in tc.items())
             + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
             f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>')
-    return ('<!--tr--><section class="use-more" aria-label="Cite or ask about this study" data-audio="skip">' + cite
-            + AICTX.menu(S, study_facts(entry)) + '</section>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
+    parts = [cite] + ([dl] if dl else []) + [reuse, AICTX.menu(S, study_facts(entry), label='Ask your AI')]
+    return ('<!--tr--><div class="use-bar use-end" data-audio="skip"><span class="label">Use this study</span> '
+            + ' · '.join(parts) + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
 def most_read():
     """The "Most read" list (founder decision, December 10, 2026): published work ranked by GoatCounter's public page
