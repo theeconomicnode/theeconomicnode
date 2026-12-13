@@ -112,3 +112,25 @@ ul.register .muted{font-size:14px;margin-left:6px}
 .tr-label{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
 .tr-label p{margin:0}
 .listen{margin:-6px 0 24px;font-size:var(--t-small);color:var(--ink2)}.listen summary{cursor:pointer;width:fit-content}.listen summary:hover{color:var(--ink)}.listen audio,.episodes audio{display:block;width:100%;max-width:560px;margin:10px 0 6px}.listen p{margin:0;color:var(--ink3)}
+/* Site UI/UX audit (founder decision, Dec 13, 2026). Header Subscribe: same restraint as the other links, set apart
+   only by the accent colour. Five links fit one row at 390px. */
+.site nav a.nav-sub{color:var(--acc)}
+@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}
+/* Homepage: the featured study shows its key chart; a compact list of the next most recent studies follows. */
+.status.latest h2.head{font:600 19px/1.35 var(--serif);margin:4px 0 10px}.status.latest h2.head a{text-decoration:none}
+.status.latest h2.head a:hover{text-decoration:underline}
+.status.latest .kc img{display:block;width:100%;max-width:600px;height:auto;margin:4px 0 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.more-research{margin:14px 0 0;font-size:var(--t-small)}.more-research ul{list-style:none;padding:0;margin:4px 0 0}
+.more-research li{padding:8px 0;border-bottom:1px solid var(--line)}.more-research li:first-child{border-top:1px solid var(--line)}
+.more-research .muted{margin-left:6px;font-size:13px}
+.more-research .label{margin:0}
+.follow-box.home{margin:24px 0 8px}
+/* Territory cards: a card only when it leads somewhere; otherwise a plain description. */
+a.card.linked{display:block;color:inherit;text-decoration:none}a.card.linked:hover{border-color:var(--acc)}
+a.card.linked .go{margin-top:8px;color:var(--acc);font-weight:550}
+.card.quiet{border-style:dashed}.card .go.muted{margin-top:8px;font-size:13px;color:var(--ink3)}
+.topic-note{font-size:var(--t-small);background:var(--soft);padding:8px 12px;border-radius:8px}
+/* Phones: long identifiers wrap instead of widening the page; small controls get a usable tap height. */
+code,kbd,samp{overflow-wrap:anywhere}
+.fcols .social a{display:inline-block;padding:6px 2px}
+.fcols li a{display:inline-block;padding:3px 0}
