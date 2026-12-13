@@ -1,16 +1,18 @@
 # Outside review of 2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 7 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 5 posts on the same source).
 
-Block publication: the post turns a near-zero descriptive estimate into a claim that the fee floor prevented a response to slower blocks.
+Block the Bluesky and Nostr versions until the no-clear-response finding is explicitly limited to the median fee rate. The X version preserves that scope and the causal caveat.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky and Nostr, part 1 opening): “After 2024” is open-ended. The descriptive result covers 26 pairs of periods in 2025 and 2026, not the fee market indefinitely after 2024.  
-  Fix: Replace “After 2024” with “In 2025 and 2026”.
-- **F2** (critical, rule 2, Bluesky, Nostr and X, part 1 first paragraph): “Stopped moving” and “no longer moved” report no response as an established result. The study found a near-zero median fee-rate estimate, with uncertainty, in 26 pairs, 24 of them from 2025. It explicitly says this does not show that fees could not respond.  
-  Fix: Use “26 pairs of periods; a response of about 0% per 1% change” for the median fee rate. Add “The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025.”
-- **F3** (critical, rule 3, Bluesky, Nostr and X, part 1 second paragraph): “With spare space, slower blocks don't push the price off the floor” is presented as the explanation of the observed result. X makes that inference explicit with “That is what a price floor does”. The study did not establish that the floor caused the flat estimate.  
-  Fix: Replace the explanation with “It does not show that fees could not respond, or that the floor caused the flat result.”
-- **F4** (critical, rule 1, Claim table, support for the fee-floor explanation): “That is what a price floor does: when there is spare space, slower blocks do not push the price below the floor or above it” is attributed to the page as a direct quote, but is absent from the supplied source. The closest wording in the Questions section does not override the explicit qualification in the results.  
-  Fix: Cite “After 2024: a fee floor” and quote “It does not show that fees could not respond, or that the floor caused the flat result.”
+- **F1** (critical, rule 2, Bluesky and Nostr part 1, opening sentence): In “mid-market bitcoin fees mostly sat at the floor wallets commonly pay, and showed no clear response”, the subject of both findings is mid-market fees as a group. The source makes the no-clear-response finding specifically about the median, not about fee rates across the middle of the market.  
+  Fix: Split the statements: “Fees in the middle of the market mostly sat at the lowest level wallets commonly pay. The median fee rate showed no clear response to the pace of blocks.” Keep “In 2025 and 2026”.
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1, estimate caveat): “The estimate is uncertain” is accurate, but “In 2025 and 2026” does not convey that the descriptive estimate is based on just 26 pairs and that 24 are from 2025. The pooled result is not a separate finding for each year.  
+  Fix: Add “a response of about 0% per 1% change” and “24 of the 26 pairs are from 2025”.
+- **F3** (major, rule 3, Bluesky and Nostr part 1, caveat): “It does not show that fees could not respond” rules out one misreading but leaves another open: the juxtaposition of the floor and the flat estimate can suggest the floor explains the result. X explicitly guards against that inference.  
+  Fix: Use “It does not show that fees could not respond, or that the floor caused the flat result.”
+- **F4** (minor, rule 0, X part 1, finding): “The median fee” follows the article’s shorthand, but the measured price is a fee rate per unit of block space, not the total fee on a transaction.  
+  Fix: Use “the median fee rate”.
+- **F5** (minor, rule 7, Bluesky and Nostr part 1): The two versions repeat the “mid-market bitcoin fees” lead and caveat word for word.  
+  Fix: After correcting the median scope in both, give one version the descriptive emphasis: “We report these years as a separate description and do not count them as evidence either way.”

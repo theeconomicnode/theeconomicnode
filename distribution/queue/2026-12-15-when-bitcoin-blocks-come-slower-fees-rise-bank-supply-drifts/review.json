@@ -1,66 +1,66 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "203e806684e0d445721438e282538d5bb32102f8723834b0d490d6c819ba4893",
+ "post_sha256": "a6abc0ba28271edb1182bdbad634cb771ed6e859299ae44815eb672448c85adc",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0174,
+ "reviewed_with": 5,
+ "cost_usd": 0.0217,
  "usage": {
-  "prompt_tokens": 18222,
-  "completion_tokens": 8545,
-  "total_tokens": 26767,
+  "prompt_tokens": 16736,
+  "completion_tokens": 7502,
+  "total_tokens": 24238,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3769,
+   "reasoning_tokens": 4164,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block Bluesky and Nostr as written: they present the supply variation as letting readers observe a price effect without the study's demand qualification. X keeps that qualification.",
+ "verdict": "The mechanism, target and demand caveat are supported, and the range in the alt text is an approved figure. No blocking finding; put the measured range in the text and retain the chart provenance.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky and Nostr, part 1 second paragraph",
-   "problem": "“That lets us watch the price of block space respond to supply” presents the variation as isolating a supply effect. The study says the changes in mining power are not necessarily independent of changes in demand and reports an association.",
-   "fix": "Use “These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The only number in the body is the “144” target, not a measured result. The observation that gives this post standalone value as a study post—how far the pace actually drifted—is only in the image alt text.",
+   "fix": "Add the approved observation to the body: “Periods range from about 104 to 175 blocks a day”, with “2016 to 2024” and “each two-week difficulty period”."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Between difficulty adjustments” is unglossed, and the text gives the 144-block target but leaves the measured variation to the image description.",
-   "fix": "Say Bitcoin “adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace”. Give the measured range in the text: “2016 to 2024” and “about 104 to 175 blocks a day”."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1, chart copy",
+   "problem": "“Line chart of blocks per day in each two-week difficulty period, 2016 to 2024” gives the date range, units, target and observed range. The supplied chart copy does not include the data source or state that the plotted periods are from eligible pairs only.",
+   "fix": "Retain “Block supply drifts from period to period” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only)” with the chart."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 chart and alt text",
-   "problem": "“Line chart of blocks per day in each two-week difficulty period, 2016 to 2024” gives units and dates, but the supplied description omits the chart source and the eligible-pairs qualification.",
-   "fix": "Retain “Block supply drifts from period to period” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1, image",
+   "problem": "The alt text beginning “Line chart of blocks per day” indicates an attachment, but X versions are text only.",
+   "fix": "Remove the attachment and put “periods range from about 104 to 175 blocks a day” in the text."
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 0,
-   "where": "X, part 1 image attachment",
-   "problem": "“Line chart of blocks per day” is supplied as image alt text for a version that must be text only.",
-   "fix": "Remove the chart and its alt text from X; put “about 104 to 175 blocks a day” and “2016 to 2024” in the post text."
+   "rule": 7,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The two versions repeat “Bitcoin’s block supply isn’t fixed” and the same demand qualification verbatim.",
+   "fix": "Lead one version with “Block supply drifts from period to period” and the measured range; retain the demand qualification."
   }
  ],
  "could_not_verify": [
-  "Whether the actual line chart already carries the published caption and source credit."
+  "Whether the chart artwork itself retains the published caption and source line; only the post text and alt text were supplied."
  ],
  "responses": {}
 }

@@ -1,82 +1,82 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-cheap-end",
- "post_sha256": "5e45b2b69f255e7c451b04657d9d8ddac162f2d8ac994fbea211534f525e505b",
+ "post_sha256": "9f2447bf0c8898bef85bd70e89fb17120d36b9699aee6d802e02553e79f645c1",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0174,
+ "reviewed_with": 5,
+ "cost_usd": 0.0217,
  "usage": {
-  "prompt_tokens": 18222,
-  "completion_tokens": 8545,
-  "total_tokens": 26767,
+  "prompt_tokens": 16736,
+  "completion_tokens": 7502,
+  "total_tokens": 24238,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3769,
+   "reasoning_tokens": 4164,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication: Bluesky and Nostr omit the years to which the estimates apply, and all three versions say “fees” where the study measured fee rates.",
+ "verdict": "The cheap-end contrast is supported and correctly scoped to 2016–2024. No blocking finding; clarify the price adjustment and the distinction between the measured contrast and its possible explanations.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "“When bitcoin blocks came 10% slower” gives the 79% and 16% estimates without their 2016–2024 test window. The study reports 2025–26 separately, with a different result at the median.",
-   "fix": "Add “From 2016 to 2024” to the opening sentence."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“About 79% higher” and “16%” are estimates that allow for bitcoin price moves. The copy gives the dates and measured parts of the market but leaves the adjustment unstated.",
+   "fix": "Add “allowing for bitcoin price moves” after the comparison."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Fees at the cheap end were about 79% higher” can be read as a change in the total fees transactions paid. The estimates describe fee rates per unit of block space at three points of the market, not total fees or changes in what individual transactions paid.",
-   "fix": "Use “fee rates” rather than “fees”. Identify the cheap end as “the fee rate paid for the cheapest tenth of each block's space” and the dear end as “the fee rate for the dearest tenth”."
+   "severity": "major",
+   "rule": 3,
+   "where": "X part 1, interpretation",
+   "problem": "“The cheapest lose out first when space is short” reads as an observed explanation. The study measured fee rates inside blocks; the pattern fits both ordinary competition and deliberate restriction, and the tests did not separate them.",
+   "fix": "Replace the final two sentences with “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Cheapest transactions lose out first” followed by “Miners holding back space would hit them first too” gives two explanations without saying that the measured pattern cannot distinguish them. The study measured fee rates inside blocks, not which transactions were pushed out or why.",
-   "fix": "Add “this pattern does not tell us whether ordinary competition or something else is at work”."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“For the dearest tenth, 16%” drops the approximation before the second estimate.",
+   "fix": "Use “at the dear end about 16%” or add “about” before “16%”."
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“10% slower” does not specify that the change is in blocks per day, rather than in the time between blocks. The quoted estimates are for 10% fewer blocks per day.",
-   "fix": "Add “(10% fewer a day)” after “10% slower”."
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1, chart copy",
+   "problem": "The alt text beginning “Dot chart with 95% intervals” gives the units and estimates but not the chart’s date range or data source. The dates in the lead and the study link do not travel with the chart if it is shared separately.",
+   "fix": "Retain “The cheap end of the fee market moves most”, “2016–2024” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only)” with the chart."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 chart and alt text",
-   "problem": "“Dot chart with 95% intervals” gives the response units and estimates, but the supplied chart description does not carry the date range or chart source.",
-   "fix": "Retain “The cheap end of the fee market moves most”, “Change in fee rate for each 1% more blocks per day, at three points of the fee market, 2016–2024”, and the source credit to The Economic Node’s per-block statistics from its own full node."
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1, image",
+   "problem": "The image alt text beginning “Dot chart with 95% intervals” indicates an attachment, but X versions are text only.",
+   "fix": "Remove the image attachment and retain the fee-rate comparison in the text."
   },
   {
    "id": "F6",
    "severity": "minor",
-   "rule": 0,
-   "where": "X, part 1 image attachment",
-   "problem": "“Dot chart with 95% intervals” is supplied as image alt text for a version that must be text only.",
-   "fix": "Remove the chart and its alt text from X; keep the finding in the post text."
+   "rule": 7,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The two versions repeat the same finding and the same “Competition fits” line verbatim.",
+   "fix": "Give one version a distinct emphasis with “The gap between the cheap and the dear end held in every way we ran the test.” Keep the qualification about restriction."
   }
  ],
  "could_not_verify": [
-  "Whether the actual chart image already carries the published source, date range and caption."
+  "Whether the chart artwork itself retains the published caption, date range and source line; only the post text and alt text were supplied."
  ],
  "responses": {}
 }

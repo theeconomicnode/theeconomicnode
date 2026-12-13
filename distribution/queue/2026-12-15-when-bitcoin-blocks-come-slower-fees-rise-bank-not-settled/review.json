@@ -1,66 +1,74 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-not-settled",
- "post_sha256": "ebb47a4543745e443037de9b4358fd0d17fd93e0e2b637815938450b9cd32074",
+ "post_sha256": "ecfd363e3e28ee2d868252d4963a2bed0af896f8f61445c534fd1cae7b912fb5",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0174,
+ "reviewed_with": 5,
+ "cost_usd": 0.0217,
  "usage": {
-  "prompt_tokens": 18222,
-  "completion_tokens": 8545,
-  "total_tokens": 26767,
+  "prompt_tokens": 16736,
+  "completion_tokens": 7502,
+  "total_tokens": 24238,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3769,
+   "reasoning_tokens": 4164,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The overall conclusion is faithful: the test was unresolved and did not measure intent. The copy should say what fee response was tested and distinguish the overall decision from the directional result under one concentration measure.",
+ "verdict": "The unresolved verdict and the qualification about intent are supported. No blocking finding; identify what fees were responding to and report why the concentration test remained unresolved.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 and chart description",
-   "problem": "“Our test was unresolved” is correct overall, but “no interval settles its question” blurs an important distinction: both concentration estimates pointed towards a weaker response, and one interval was wholly in that direction. The other interval crossed zero, so the study's rule left the overall test unresolved.",
-   "fix": "Add “the response was, if anything, weaker when mining was more concentrated”. In the chart description, use “the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.”"
+   "where": "Bluesky, Nostr and X part 1, prediction and result",
+   "problem": "“A stronger fee response” and “fees should respond more” do not say what changes in this test. The prediction concerns the fee-rate response to the pace of blocks when mining is more concentrated, not simply higher fees when a few pools dominate.",
+   "fix": "Specify “the fee response to the pace of blocks” and date the test “2016–2024”."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A stronger fee response” and “fees should respond more” do not tell a standalone reader what the fee rates are responding to. The text also gives no study period or numerical result.",
-   "fix": "Name the “supply–fee response” as fee rates changing with the pace of blocks. Give “2016–2024” and, if giving the concentration estimates, use the two published shares of the median slope with the overall decision “unresolved”."
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1, result",
+   "problem": "“Our test was unresolved” is the correct overall classification, but this post is about that test and omits the directional evidence. Both estimates went against the restriction prediction; one measure’s interval crossed zero and the other’s did not.",
+   "fix": "Keep “unresolved” and add “In both, the estimates went the other way from the restriction prediction”, then note that “on the first measure the range is wide enough to include a stronger response”."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky and Nostr, part 1 chart and alt text",
-   "problem": "“Fuller blocks, concentration lower bound and upper bound” lacks the chart's date range and source credit. It also does not explain that the two concentration results use different ways of assigning unlabelled blocks, rather than being two ends of one effect.",
-   "fix": "Retain “Fullness and concentration: neither question is settled”, the 2016–2024 source line, and the units “as a share of the usual response”. Describe the concentration measures as “once counting each unlabelled block as a separate miner, and once counting them all as one”."
+   "where": "Bluesky and Nostr part 1, chart copy",
+   "problem": "The alt text beginning “Dot chart with 95% intervals” supplies the percentage scale, but neither it nor the post copy gives the chart’s date range or data source. “Concentration lower bound and upper bound” also needs care: these are separate assignment scenarios, not two ends of one effect.",
+   "fix": "Retain “Fullness and concentration: neither question is settled”, “2016–2024” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only)”. Describe the concentration measures as “conditional assignment scenarios”."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 image attachment",
-   "problem": "“Dot chart with 95% intervals” is supplied as image alt text for a version that must be text only.",
-   "fix": "Remove the chart and its alt text from X; keep the unresolved result in the post text."
+   "where": "X part 1, image",
+   "problem": "The alt text beginning “Dot chart with 95% intervals” indicates an attachment, but X versions are text only.",
+   "fix": "Remove the image attachment and retain the concentration result in the text."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "Both versions repeat the same question, prediction and “Our test was unresolved” line verbatim.",
+   "fix": "Use “Fullness and concentration: neither question is settled” as the lead for one version, with the study’s distinction between the two results."
   }
  ],
  "could_not_verify": [
-  "Whether the actual chart image retains the published caption, source and date range."
+  "Whether the chart artwork itself retains the published caption, date range and source line; only the post text and alt text were supplied."
  ],
  "responses": {}
 }
