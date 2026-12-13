@@ -753,16 +753,18 @@ def register_item(s):
     kc = study_json(s['slug']).get('key_chart') or {}
     thumb = (f'<a class="thumb" href="{href}" tabindex="-1"><img src="{href}outputs/{e(kc["file"])}" alt="{e(kc["alt"])}" '
              f'width="320" height="180" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
-    caption = kc.get('caption') or s.get('summary') or ''
+    # One form for every entry (website audit, founder decision Dec 13, 2026): the register's one-sentence summary,
+    # the same finding sentence the study page leads with; the key chart's caption stays with the chart.
+    caption = s.get('summary') or kc.get('caption') or ''
     # Territory only (founder, Dec 13, 2026): the outcome class and version/date stay in study.json, the catalogue,
     # facts and llms files and the study's own page, but are not shown in the register listing.
     meta = e(s['territory'])
     sj = study_json(s['slug']); th = sj.get('themes') or {}
     theme = ' · '.join(x for x in [th.get('question', '')] + list(th.get('mechanism') or []) if x)
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
-    extra = (f'<br><small class="muted">Theme: {e(theme)}</small>' if theme else '') + (f'<br><small class="muted">Related: {rels}</small>' if rels else '')
+    extra = (f'<p class="rmeta">Theme: {e(theme)}</p>' if theme else '') + (f'<p class="rmeta">Related: {rels}</p>' if rels else '')
     return (f'<li data-topic="{territory_id(s.get("territory") or "")}">{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
-            f'<br><small>{e(caption)}</small>{extra}</div></li>')
+            f'<p class="rsum">{e(caption)}</p>{extra}</div></li>')
 
 def data_through_box(dest):
     """A study's dated data line, from data/latest/status.json (written by tools/freshness/check.py --apply in a reviewed
@@ -1232,22 +1234,53 @@ def revision_log(entry):
 # never read as a correction to a published finding.
 CHANGE_TYPE_LABEL = {'pre-publication': 'Before first publication'}
 
+def change_label(c, first):
+    """Type label for one changelog entry; a study's first release reads "First publication", never "Revision"."""
+    if first: return 'First publication'
+    t = c.get('type') or 'revision'
+    return CHANGE_TYPE_LABEL.get(t, t.capitalize())
+
+def first_release(log):
+    """Index of the changelog entry that records the study's first publication (its text starts "First published"),
+    else None."""
+    for k, c in sorted(enumerate(log), key=lambda kc: kc[1].get('date', '')):
+        if (c.get('text') or '').lower().startswith('first published'): return k
+    return None
+
+def last_revised(sj, published):
+    """The latest dated change to a published study after its publication day, from its changelog (the record the
+    corrections page shows), or None. Shown on the study page instead of a hand-written date."""
+    log = sj.get('changelog') or []; fr = first_release(log)
+    dates = [c.get('date', '') for k, c in enumerate(log) if k != fr and (c.get('type') or '') != 'pre-publication']
+    d = max(dates, default='')
+    return d if d and published and d > published else None
+
 def corrections_body():
-    """/corrections/: every correction and revision to published work, newest first."""
-    e = html.escape; items = []
-    for s in REG['studies']:
-        if not s.get('published'): continue
-        for c in study_json(s['slug']).get('changelog') or []:
-            items.append((c['date'], f'<li><b>{long_date(c["date"])}</b> · {e(CHANGE_TYPE_LABEL.get(c.get("type") or "revision", (c.get("type") or "revision").capitalize()))} · <a href="/research/{s["slug"]}/#revisions">{e(s["title"])}</a>'
-                         f'{" (version " + e(str(c["version"])) + ")" if c.get("version") else ""}: {e(c["text"])}'
+    """/corrections/: every correction and revision to published work, grouped by study (newest study first), each
+    study's entries newest first; a study's first release is marked "First publication" (website audit, Dec 13, 2026)."""
+    e = html.escape; parts = []
+    for s in sorted((x for x in REG['studies'] if x.get('published')), key=lambda x: x.get('date') or '', reverse=True):
+        log = study_json(s['slug']).get('changelog') or []
+        if not log: continue
+        fr = first_release(log)
+        items = []
+        for k, c in sorted(enumerate(log), key=lambda kc: (kc[1].get('date', ''), kc[0]), reverse=True):
+            items.append(f'<li><b>{long_date(c["date"])}</b> · {e(change_label(c, k == fr))}'
+                         f'{" · version " + e(str(c["version"])) if c.get("version") else ""}: {e(c["text"])}'
                          + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '')
-                         + f' <b>Affects the conclusion: {"yes" if c.get("affects_conclusion") else "no"}.</b>' + (f' {e(c["affects"])}' if c.get('affects') else '') + '</li>'))
-    for c in REG.get('corrections') or []:
-        items.append((c.get('date', ''), f'<li><b>{e(c.get("date", ""))}</b> · Correction: {e(c["text"])}</li>'))
-    items.sort(key=lambda t: t[0], reverse=True)
-    body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research after publication: what changed, when, why, '
-            'and whether it affects a conclusion, plus changes made before a study was first published, marked as such. A correction never silently replaces a published number. Earlier versions are logged here; their pages are not yet kept at addresses of their own.</p>')
-    return body + ('<ul class="corrections">' + ''.join(h for _, h in items) + '</ul>' if items else '<p>None yet.</p>')
+                         + f' <b>Affects the conclusion: {"yes" if c.get("affects_conclusion") else "no"}.</b>' + (f' {e(c["affects"])}' if c.get('affects') else '') + '</li>')
+        parts.append(f'<h2 id="{e(s["slug"])}"><a href="/research/{e(s["slug"])}/#revisions">{e(s["title"])}</a></h2><ul class="corrections">' + ''.join(items) + '</ul>')
+    general = [c for c in (REG.get('corrections') or [])]
+    if general:
+        parts.append('<h2 id="other">Other corrections</h2><ul class="corrections">' + ''.join(
+            f'<li><b>{e(c.get("date", ""))}</b> · Correction: {e(c["text"])}</li>' for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul>')
+    body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
+            'and whether it affects a conclusion, grouped by study. Each study\'s first publication is marked as such, and changes made '
+            'before a study was first published are labelled "Before first publication". A correction never silently replaces a published number. '
+            'When a study gets a new version, the previous version stays at its own address, unchanged.</p>'
+            '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
+            '<b>Editorial</b> changes wording or presentation only.</p>')
+    return body + (''.join(parts) if parts else '<p>None yet.</p>')
 
 BUILD_CSS = ('<style id="build-parts">'
              # Site UI/UX audit (Dec 13, 2026): header Subscribe link, five header links on one row at 390px, usable tap
@@ -1526,7 +1559,7 @@ def register_body():
                '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type, which says whether the test used data already explored or held-out data.</li>'
-               '<li><b>Version and stable address.</b> Each version is dated and logged; DOIs and addresses for earlier versions are still to come.</li>'
+               '<li><b>Version and stable address.</b> Each version is dated and logged, and earlier versions stay online at their own addresses, unchanged; DOIs are still to come.</li>'
                '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with the evidence of when they were fixed: a Bitcoin timestamp made before the run where we have one, otherwise our internal record, and the study says which.</li>'
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
@@ -1725,6 +1758,65 @@ def add_study_markup(entry, dest):
     doc = doc.replace('</head>', study_head(entry, json.load(open(sj_f, encoding='utf-8')), files, head) + '</head>', 1)
     open(page_f, 'w', encoding='utf-8').write(doc)
 
+VERSIONS = os.path.join(ROOT, 'versions')
+
+def superseded_versions(slug):
+    """[(version, folder)] of the kept earlier versions of a study (versions/<slug>/<version>/), oldest first."""
+    d = os.path.join(VERSIONS, slug)
+    if not os.path.isdir(d): return []
+    vs = [v for v in os.listdir(d) if os.path.isfile(os.path.join(d, v, 'index.html'))]
+    return [(v, os.path.join(d, v)) for v in sorted(vs, key=lambda v: [int(x) if x.isdigit() else x for x in re.split(r'[.]', v)])]
+
+def serve_versions():
+    """Each kept earlier version at /research/<slug>/v<version>/, unchanged except for a superseded notice, noindex and a
+    self-canonical address (versions/README.md; website audit, founder decision Dec 13, 2026)."""
+    e = html.escape
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        sj = study_json(s['slug']); cur = str(sj.get('version') or '')
+        for v, folder in superseded_versions(s['slug']):
+            dest = os.path.join(DIST, 'research', s['slug'], 'v' + v)
+            shutil.copytree(folder, dest)
+            for g in glob.glob(os.path.join(dest, '**', 'index.html'), recursive=True):  # every page in the copy: noindex, self-canonical
+                url = S['base_url'] + '/' + os.path.relpath(os.path.dirname(g), DIST).replace(os.sep, '/') + '/'
+                d = open(g, encoding='utf-8').read()
+                d = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', d, count=1)
+                d = re.sub(r'<meta name="robots"[^>]*>', '', d)
+                d = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', d)
+                open(g, 'w', encoding='utf-8').write(d.replace('</head>', '<meta name="robots" content="noindex"></head>', 1))
+            f = os.path.join(dest, 'index.html'); doc = open(f, encoding='utf-8').read()
+            later = sorted((c for c in (sj.get('changelog') or []) if str(c.get('version')) == cur and c.get('date')), key=lambda c: c['date'])
+            when = f' on {long_date(later[0]["date"])}' if later else ''
+            note = (f'<aside class="note superseded" role="note"><p><b>This is version {e(v)} of this study, kept unchanged at this address.</b> '
+                    f'It was superseded by version {e(cur)}{when}. <a href="/research/{e(s["slug"])}/">Read the current version</a> · '
+                    f'<a href="/research/{e(s["slug"])}/#revisions">What changed</a></p></aside>')
+            doc = re.sub(r'(<main[^>]*>)', lambda m: m.group(1) + note, doc, count=1)
+            open(f, 'w', encoding='utf-8').write(doc)
+
+def finish_study_pages():
+    """Runs after the translations are built, so neither change creates or breaks a translation segment (website audit,
+    founder decision Dec 13, 2026). (1) The "Layer 2" / "Layer 3" kickers on the closed sections go, in every language:
+    the headings ("Methods and full results", "Research materials, code and data") already say what each holds.
+    (2) The English page's date line is generated from the record: any hand-written "Last reassessed <date>" is replaced
+    by "Last revised <date>", the latest change in the study's changelog after its publication day, or dropped when
+    there is none."""
+    label = re.compile(r'(<summary class="layer-h">)\s*<span class="label">[^<]*</span>')
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        sj = study_json(s['slug'])
+        for f in glob.glob(os.path.join(DIST, '**', 'research', s['slug'], 'index.html'), recursive=True):
+            doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
+            if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
+                lr = last_revised(sj, s.get('date'))
+                new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
+                if lr and ' · Last revised ' not in new:
+                    new = re.sub(r'(<p class="kicker">.*?)(</span></p>)', lambda m: m.group(1) + f' · Last revised {long_date(lr)}' + m.group(2), new, count=1, flags=re.S)
+                vs = superseded_versions(s['slug'])
+                if vs and 'class="earlier-versions"' not in new:
+                    links = ', '.join(f'<a href="/research/{s["slug"]}/v{html.escape(v)}/">version {html.escape(v)}</a>' for v, _ in vs)
+                    new = re.sub(r'(<p class="kicker">.*?</p>)', lambda m: m.group(1) + f'<!--en-only--><p class="earlier-versions muted">Earlier: {links}</p><!--/en-only-->', new, count=1, flags=re.S)
+            if new != doc: open(f, 'w', encoding='utf-8').write(new)
+
 def short_path(sj):
     """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
     return f'/s/{str(sj.get("id", "")).lstrip("0") or "0"}/'
@@ -1876,6 +1968,8 @@ def build():
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
     from translation import build_translations
     translated = build_translations(DIST, S['base_url'])
+    finish_study_pages()
+    serve_versions()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
     open(os.path.join(DIST, 'robots.txt'), 'w').write(''.join(f'User-agent: {a}\n' for a in AI_CRAWLERS) + 'Allow: /\n\n'
