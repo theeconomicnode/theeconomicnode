@@ -1,0 +1,271 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When a transaction is not a payment",
+   "tr": "当一笔交易不是一次支付"
+  },
+  {
+   "kind": "description",
+   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
+   "tr": "为什么链上输出不等于支付：找零、批量、合并与自我转账如何扭曲比特币指标，以及我们的研究如何处理它们。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> <span class=\"muted\">2026年12月12日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When a transaction is not a payment",
+   "tr": "当一笔交易不是一次支付"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
+   "tr": "比特币链记录的是交易和输出，而不是支付。一次支付可以产生两个输出，一笔交易可以向一百个人付款，还有许多交易根本没有付款给任何人。所有基于链上数据构建的指标都继承了这一差距，因此在别人可能说\"支付\"或\"人\"的地方，我们的研究说\"输出\"和\"交易\"。本说明借助第1项研究公布的数据解释其原因。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物类型"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它解释我们的工作方式。它不报告任何结果，不带结果类型，也不计为一项研究。"
+  },
+  {
+   "kind": "text",
+   "en": "What the chain actually records",
+   "tr": "链上实际记录了什么"
+  },
+  {
+   "kind": "text",
+   "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
+   "tr": "一笔比特币交易花费先前的输出（即它的输入），并创建新的输出。每个输出是一笔被锁定在某个花费条件（通常是一把密钥）之下的比特币。链所知道的仅此而已。它不记录谁发送了交易、谁收到了每个输出、为什么发送，也不记录是否有商品或服务易手。"
+  },
+  {
+   "kind": "text",
+   "en": "Four ordinary patterns break the link between an output and a payment:",
+   "tr": "四种常见模式切断了输出与支付之间的联系："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
+   "tr": "<b>找零。</b>输入必须整笔花费。要从一枚100,000 sats的币中支付30,000 sats，钱包会创建两个输出：30,000给收款人，剩余部分扣除手续费后返回给自己。本意可能只是一次支付，但链上记录的是两个输出，并且无法识别其中哪一个代表支付，甚至无法确定是否有任何一个代表支付。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
+   "tr": "<b>批量。</b>一项同时向许多客户付款的服务（例如处理提现时）可以把几十甚至几百个输出放进一笔交易里以节省手续费。一笔交易，多次支付，通常还附带一个找零输出。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
+   "tr": "<b>合并。</b>持有许多小额币的钱包可以把它们合并成一个较大的输出，通常在手续费较低时进行。许多输入，一个输出，没有支付。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
+   "tr": "<b>自我转账。</b>在自己的钱包之间、转入冷存储或在某项服务的账户之间移动币，在链上看起来与向陌生人付款完全一样。"
+  },
+  {
+   "kind": "text",
+   "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
+   "tr": "还有一些支付根本不在链上：通过 Lightning 或在托管账户内部完成的支付，只能通过为其注资或结算的交易看到。"
+  },
+  {
+   "kind": "text",
+   "en": "Why it matters: composition moves the averages",
+   "tr": "为什么重要：构成变化会推动平均值"
+  },
+  {
+   "kind": "text",
+   "en": "The mix of these patterns is not constant. Study #1's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "这些模式的组合并不是恒定的。第1项研究的每日表格按交易形态对每个合格输出（1,000 sats或以上，不是数据承载输出，也不在 coinbase 交易中）进行分类：<b>简单</b>（一个或两个输出，且不是合并）、<b>批量</b>（十个或以上输出）、<b>合并</b>（由三个或以上输入产生一个输出）和<b>其他</b>。按年份汇总这张已发布的表格："
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "年份"
+  },
+  {
+   "kind": "text",
+   "en": "Outputs (millions)",
+   "tr": "输出（百万）"
+  },
+  {
+   "kind": "text",
+   "en": "Simple",
+   "tr": "简单"
+  },
+  {
+   "kind": "text",
+   "en": "Batch",
+   "tr": "批量"
+  },
+  {
+   "kind": "text",
+   "en": "Consolidation",
+   "tr": "合并"
+  },
+  {
+   "kind": "text",
+   "en": "Other",
+   "tr": "其他"
+  },
+  {
+   "kind": "text",
+   "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
+   "tr": "批量形态交易中的输出所占份额从2013年的16%升至2021年的42%，随后在2025年降至30%。任何对全部输出取平均的指标都会混合这些组别，因此即使任何组别内部都没有变化，它也可能因为构成变化而变化。\"整美元输出\"的增加，可能意味着更多人选择以美元计的金额，也可能仅仅意味着以美元计金额的批量提现增多了。"
+  },
+  {
+   "kind": "text",
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": "这些组别的表现确实不同。在同一张表格的2025年数据中，在所有美元规模下，简单交易中有4.5%的输出恰好是10,000 sats的整数倍，而批量交易中为3.8%，合并交易中为2.7%。正因如此，第1项研究只针对简单交易给出其核心数字，并单独报告批量交易和其他形态。"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
+   "tr": "交易形态是一种结构类别，而不是对其用途的标注。一笔简单交易可能承载一次支付、一次提现或一次自我转账。一笔批量交易可能来自任何交易所、支付处理商或托管服务。形态能缩小构成的范围，但不能识别目的。"
+  },
+  {
+   "kind": "text",
+   "en": "Why we don't just remove the change",
+   "tr": "为什么我们不直接剔除找零"
+  },
+  {
+   "kind": "text",
+   "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
+   "tr": "链上分析工作长期以来使用经验法则来猜测哪个输出是找零。最早的比特币支付研究之一，<a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn 及其同事（2013）</a>，使用了一种基于从未出现过的地址的规则。另一条被广泛描述的规则假定整数金额是支付、零散金额是找零（<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>）。"
+  },
+  {
+   "kind": "text",
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": "我们的指标不使用这类猜测，原因有二。第一，它们只是猜测：现代钱包会刻意使其失效，而且随着钱包软件的变化，它们的错误率也会随时间改变，这本身就会引入一种趋势。第二，其中一些规则预设了答案。一项研究如果要问金额是在比特币上取整还是在美元上取整，就不能使用按金额是否为整数来挑选支付的规则；否则规则本身就会决定结果。因此，第1项研究计入所有输出（包括找零），并明确说明找零既可能推高美元份额，也可能推高比特币份额，而数据无法把它分离出来。"
+  },
+  {
+   "kind": "text",
+   "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
+   "tr": "这一选择牺牲了精确度。测得的份额描述的是输出，即支付、找零和转账的混合，而不是人们打算支付的金额。作为回报，这个指标在2013年和2025年是相同的，其中也没有隐藏任何人的假设。"
+  },
+  {
+   "kind": "text",
+   "en": "How it shows up in our wording",
+   "tr": "这如何体现在我们的措辞中"
+  },
+  {
+   "kind": "text",
+   "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
+   "tr": "我们写<b>输出</b>和<b>交易</b>，从不写\"支付\"或\"人\"，除非证据超出了链本身所能说明的范围。"
+  },
+  {
+   "kind": "text",
+   "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
+   "tr": "核心数字会写明其总体，例如\"简单交易中价值低于100美元的输出\"。"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's \"What it doesn't show\" section states what the chain cannot observe, including change and off-chain payments where they matter.",
+   "tr": "每项研究的\"它没有表明什么\"部分都会说明链上无法观察到的内容，在相关时包括找零和链下支付。"
+  },
+  {
+   "kind": "text",
+   "en": "Interpretations about behaviour (\"consistent with amounts chosen in dollars\") are labelled as interpretations and kept apart from what was counted.",
+   "tr": "关于行为的解释（\"与以美元选定的金额相一致\"）会被标注为解释，并与实际计数的内容分开。"
+  },
+  {
+   "kind": "text",
+   "en": "Try it yourself",
+   "tr": "自己动手试试"
+  },
+  {
+   "kind": "text",
+   "en": "The table above comes from study #1's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": "上表来自第1项研究公布的数据文件 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>（CC0），该文件按 UTC 日、交易形态和美元规模类别统计输出数量。下面的脚本只使用 Python 标准库，输出每种形态在全部输出中的份额，以及每种形态的输出中恰好为10,000 sats整数倍的份额："
+  },
+  {
+   "kind": "text",
+   "en": "Run it with <code>python3 shapes.py econ_shape.csv</code>. The column meanings are in the dataset's <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>.",
+   "tr": "用 <code>python3 shapes.py econ_shape.csv</code> 运行。各列的含义见该数据集的 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "本说明不涉及的内容"
+  },
+  {
+   "kind": "text",
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of study #1's published table, given to illustrate the point, not new findings.",
+   "tr": "本说明描述了交易结构如何限制链上指标所能表达的含义。它不估计有多少输出是找零，也不估计有多少交易是支付；链无法告诉我们这些，我们也没有尝试去猜测。上面的份额是第1项研究已发布表格的汇总，用于说明这一点，并不是新的发现。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "关于本说明"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 方法层面的解释，而非实证发现"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "2026年12月12日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "发布者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "许可"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "文字采用 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>；说明中的代码采用 MIT。<a href=\"/licence/\">详情</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "与所有出版物一起列入<a href=\"/research/#methods-notes\">研究登记册</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用格式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": "The Economic Node (2026). When a transaction is not a payment [当一笔交易不是一次支付]. 方法说明. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+  }
+ ]
+}
