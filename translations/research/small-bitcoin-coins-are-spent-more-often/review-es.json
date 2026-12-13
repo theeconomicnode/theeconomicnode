@@ -1,0 +1,354 @@
+{
+ "page": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "lang": "es",
+ "translation_sha256": "2613786f9d453a1f21aa50da205501e280a9bb40b1fd0c813f5465db604f25ac",
+ "source_sha256": "a4bcb142310c5e2965a51b63698038e2659a82a359e67b76cad4fd8a68234f88",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 125022,
+ "tokens_in": 33061,
+ "tokens_out": 10623,
+ "cost_usd": 0.0862,
+ "usage": {
+  "prompt_tokens": 33061,
+  "completion_tokens": 10623,
+  "total_tokens": 43684,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2347,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5984,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish spending frequency from the amount spent, make the denominators and comparison groups explicit, and preserve the strength of the claims and the scope of the validation disclosures.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Se gastan más» can mean a greater amount rather than more frequent spending. «El bitcoin» loses the explicit contrast with bitcoin as a whole, and «cuánto por envejecer, sin resolver» does not clearly state what remains unresolved.",
+   "fix": "Las monedas pequeñas de bitcoin (menos de 0.01 BTC) se gastan con más frecuencia que las monedas de la misma edad en 2013-16. El bitcoin en conjunto se gasta menos; sigue sin resolverse qué parte de esa disminución se debe simplemente a que las monedas son más antiguas."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 11,
+   "problem": "«Cada año, el bitcoin gastado [...] pasó de» makes «cada año» modify the decline, as if it happened each year. The English compares annual amounts across two periods.",
+   "fix": "La cantidad de bitcoin gastada al año a partir de las monedas existentes pasó de aproximadamente el valor total de esas monedas en 2016–17 a unos dos tercios de su valor en 2023–25."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "«Por valor de una décima parte de esas monedas» and «por valor del 40 % de ellas» can refer to a fraction of the coins by count. The example uses fractions of their combined bitcoin value.",
+   "fix": "Por ejemplo, si durante el trimestre se gasta el equivalente a una décima parte del valor total de esas monedas, la tasa anual es 0.4: a ese ritmo, en un año se gastaría el equivalente al 40 % de su valor total."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "«Residuo en número de monedas» makes the plotted quantity sound like a difference in the number of coins, not a residual in annual spending frequency calculated by counting coins.",
+   "fix": "Gráfico de líneas del residuo de la tasa anual de gasto calculada por recuento de monedas, según el tamaño de las monedas, de 2014 a 2026:"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 29,
+   "problem": "«Hueco: 2026» can be read as a gap in the data. «Hollow» describes the markers used for 2026.",
+   "fix": "Marcadores sin relleno: 2026."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "«Residuo en número de monedas» misidentifies the plotted quantity as a coin count rather than a residual in annual spending frequency calculated by counting coins.",
+   "fix": "Gráfico de líneas del residuo de la tasa anual de gasto calculada por recuento de monedas, según el tamaño de las monedas, de 2014 a 2026:"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«Por encima del mayor de los otros dos tamaños» compares the small-coin result with the largest coin-size class. The comparison is with whichever of the other two classes has the higher residual, as specified in segment 193.",
+   "fix": "(el residuo de las monedas pequeñas superó en +0.22 al año el mayor de los residuos de las otras dos clases de tamaño, con un intervalo de +0.14 a +0.33)"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "«Como proporción de esas monedas» leaves the denominator open to a reading by number of coins. The denominator is their combined bitcoin value.",
+   "fix": "Bitcoin gastado cada año a partir de las monedas existentes, como proporción del valor total de esas monedas, de 2012 a 2026"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 72,
+   "problem": "«Hueco: 2026» suggests missing data rather than markers without fill.",
+   "fix": "Marcadores sin relleno: 2026 (descriptivo). Sombreado: periodos de la prueba."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "«Como proporción de esas monedas» does not identify their total value as the denominator, so the slowdown can be mistaken for a decline in the fraction of coins spent by count.",
+   "fix": "donde la desaceleración es la caída de la proporción del valor total de las monedas existentes que se gasta cada año"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "«Como proporción de esas monedas» does not identify their total value as the denominator, so the slowdown can be mistaken for a decline in the fraction of coins spent by count.",
+   "fix": "donde la desaceleración es la caída de la proporción del valor total de las monedas existentes que se gasta cada año"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 93,
+   "problem": "«Tres tamaños mínimos de moneda, que apenas difieren» says that the minimum sizes themselves barely differ. It is the results that barely change when the minimum size changes, as segment 174 explains.",
+   "fix": "<b>Cómo leerlo:</b> cada fila corresponde a una forma de agrupar las monedas por edad. Cada punto corresponde a una ejecución con una de las combinaciones de tres periodos de partida y tres tamaños mínimos de moneda. Variar el tamaño mínimo apenas cambia el resultado."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 99,
+   "problem": "«352 633 bitcoin que ya no existían, más que todo el bitcoin creado jamás» reads as saying that the erroneous addition itself exceeded all issuance. Segments 167 and 217 clarify that it was the published totals that exceeded issuance.",
+   "fix": "Las monedas ya gastadas en 2009 nunca se habían restado de los totales iniciales, así que todos los totales desde 2010 incluían 352 633 bitcoin ya gastados y, por tanto, superaban la cantidad total de bitcoin emitida."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 123,
+   "problem": "«Los trabajos [...] indican que» strengthens «suggests» in a passage that distinguishes evidence about on-chain movement from conclusions about economic activity.",
+   "fix": "Los trabajos que rastrean las monedas hasta las plataformas de intercambio sugieren que la mayor parte del movimiento en la cadena es de este tipo:"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 123,
+   "problem": "«Transacciones con sentido económico» can mean transactions that make economic sense. The cited estimate concerns whether the volume is tied to transactions of economic relevance, not whether the transactions are rational.",
+   "fix": "transacciones con relevancia económica"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 123,
+   "problem": "«La cadena no muestra cuánto tiempo la conservó nadie» makes «la» refer to an individual coin. The limitation is that the chain does not show how long anyone held bitcoin, even when an individual coin's age is known.",
+   "fix": "y la cadena no muestra cuánto tiempo conservó bitcoin una persona."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 137,
+   "problem": "«Puesta a prueba con la primera mitad de 2027» has no clear antecedent and can attach to «la desaceleración». The question is about running the test on an unseen period.",
+   "fix": "Si se repite la prueba con los datos del primer semestre de 2027, que nadie ha visto todavía, ¿explican las monedas más antiguas al menos la mitad de la desaceleración?"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 167,
+   "problem": "«Bootstrap de bloques de trimestres al 95 %» attaches 95% to the bootstrap procedure rather than identifying 0.39–0.96 as the 95% interval.",
+   "fix": "(intervalo del 95 % obtenido mediante bootstrap por bloques de trimestres: 0.39–0.96; umbral: límite inferior ≥ 0.5)"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 167,
+   "problem": "«Residuo en número» does not identify +0.13 as a residual in the spending rate calculated by counting outputs, rather than a difference in the number of outputs.",
+   "fix": "H3: residuo de la tasa de gasto calculada por recuento de salidas en 2023–25: +0.13 (+0.05 a +0.21);"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 167,
+   "problem": "«Diferencia con el mayor de los otros tamaños» selects the largest size class instead of the higher residual of the two other size classes.",
+   "fix": "diferencia respecto al mayor de los residuos de las otras dos clases de tamaño: +0.22 (+0.14 a +0.33)"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 169,
+   "problem": "«Resultado en número» can be read as a result about how many outputs exist or were spent, rather than a result about spending frequency calculated by counting outputs instead of weighting by value.",
+   "fix": "Mixto: el resultado de la tasa de gasto calculada por recuento de salidas está respaldado por poco según la regla especificada de antemano"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 172,
+   "problem": "«Las horas de las cabeceras de bloque, que no siempre siguen el orden de altura» can mean clock times only, and the relative clause can refer to the headers rather than their timestamps. The limitation is that the timestamps used to find quarter boundaries do not always follow block-height order.",
+   "fix": "Los límites de los trimestres se determinaron a partir de los sellos de tiempo de las cabeceras de los bloques, que no siempre siguen el orden de las alturas de bloque,"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 172,
+   "problem": "«El error del cargador de 2009» can date the loader or the error to 2009. That year refers to the spending the loader failed to deduct.",
+   "fix": "esa comprobación, hecha después de la publicación, reveló que el cargador no había descontado las salidas gastadas en 2009."
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 178,
+   "problem": "«La mayor de las otras dos clases de tamaño» identifies the class by coin size. The +0.22 gap is to the class with the higher residual, not necessarily the class with the largest coins.",
+   "fix": "la diferencia respecto al mayor de los residuos de las otras dos clases de tamaño fue +0.22 (+0.14 a +0.33)."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "«No queda establecida ni “ninguna caída relevante”» puts the negation inside an already negated construction and obscures which two results remain unestablished.",
+   "fix": "no se ha establecido ni la ausencia de una caída relevante (cociente de al menos 0.75) ni la existencia de una caída relevante."
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "«Fechar las salidas [...] exactamente al inicio de cada trimestre» reads as assigning outputs a creation date at the quarter boundary. The correction determines which outputs already existed then. «Proporción del envejecimiento» also omits what the proportion is of.",
+   "fix": "Al pasar del fechado por inicio del intervalo de 1000 bloques al recuento de las salidas que existían al inicio de cada trimestre, la proporción de la caída atribuible al envejecimiento pasó de 0.74 (respaldada) a 0.54 (sin resolver): la lectura económica del resultado en valor depende de esta decisión de medición."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 193,
+   "problem": "«Residuo en número» leaves the unit of the 0.05 threshold unclear. The threshold is for the residual of the count-based spending rate, not a raw count.",
+   "fix": "H3: (a) residuo de la tasa de gasto calculada por recuento de salidas en 2023–25 ≥ 0.05;"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 204,
+   "problem": "«Salidas de rotación rápida» can suggest that an individual output circulates repeatedly. The bias came from including newly created outputs that were spent soon after creation.",
+   "fix": "la aproximación casi duplicaba el nivel al contar salidas creadas justo después de cada inicio de trimestre y gastadas poco después de su creación."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 210,
+   "problem": "In «toma la tasa de riesgo de la siguiente banda más joven (8+ años en la base principal)», the parenthesis reads as identifying the donor band. The 8+ years band is the one that borrows the rate in the primary base.",
+   "fix": "Una banda con menos del 0.5 % del stock de base toma la tasa de riesgo de la banda inmediatamente más joven. En la base principal, esto se aplica a la banda de 8+ años."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "«Lo escala por la hora» suggests scaling by a clock time. The last bin's time sets the endpoint of the exposure period used to scale the rate.",
+   "fix": "<b>Último trimestre:</b> la prueba congelada calcula la tasa anualizada tomando como fin del periodo de exposición la fecha y hora del último intervalo de 1000 bloques (6 de diciembre de 2026), aunque cuenta los gastos hasta el 11 de diciembre;"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 216,
+   "problem": "«Hallazgo 11: pertenencia al inicio de trimestre» does not say what was assigned to what. The review finding concerned which outputs were counted in the starting stock.",
+   "fix": "hallazgo 11: qué salidas se incluían en el stock inicial de cada trimestre"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 217,
+   "problem": "«Una comprobación independiente de equipo rojo» adds a claim of independence where the English says the check was separate.",
+   "fix": "una comprobación aparte a cargo del equipo rojo"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 217,
+   "problem": "«La exposición del último trimestre terminaba tres días antes que sus gastos» can mean that the spending took place three days after exposure ended. The discrepancy is between the two cutoff dates.",
+   "fix": "y que el periodo de exposición del último trimestre terminaba tres días antes de la fecha límite hasta la que se contabilizaron los gastos."
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 219,
+   "problem": "«Transacciones con sentido económico» can be read as a judgment that the transactions make economic sense, rather than a classification of which volume is associated with economically meaningful transfers.",
+   "fix": "transacciones con relevancia económica"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 219,
+   "problem": "«El resultado separado en número de monedas» suggests that the separate result is a number of coins. It concerns spending frequency calculated by counting coins rather than weighting by value.",
+   "fix": "y el resultado separado sobre la frecuencia de gasto calculada por recuento de monedas."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 235,
+   "problem": "«Nuevo análisis exacto de los inicios de trimestre» reads as a scan to determine when quarters start. The rescan split the creation bins at quarter starts to determine which outputs were in the starting stock.",
+   "fix": "Nuevo análisis con cortes exactos de los intervalos de creación al inicio de cada trimestre;"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 237,
+   "problem": "«Una comprobación independiente de equipo rojo» goes beyond «a separate red-team check». The source makes the narrower disclosure that the Claude agent did not participate in the study.",
+   "fix": "una comprobación aparte a cargo del equipo rojo (un agente de Claude que no participó en el estudio)"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 238,
+   "problem": "«El error del cargador de 2009» can date the loader or the error to 2009, rather than identifying 2009 as the year of the omitted spends.",
+   "fix": "ambas detectaron que el cargador no había descontado los gastos de 2009;"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 243,
+   "problem": "«Del análisis exacto de inicios de trimestre» suggests the source data came from an analysis of the dates or times when quarters started. They came from the scan with creation bins split at quarter starts.",
+   "fix": "del análisis con cortes exactos de los intervalos de creación al inicio de cada trimestre"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 244,
+   "problem": "«El script de la prueba congelada» identifies the test as frozen but drops the disclosure that the published script itself is frozen.",
+   "fix": "el script congelado de la prueba"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 251,
+   "problem": "«Velocidad de gasto en número del stock existente» does not say what is counted and can be read as a measure of stock size. It is a spending rate based on counting outputs in the existing stock.",
+   "fix": "<a href=\"/methods/measures/#count-velocity-existing-stock\">Velocidad de gasto del stock existente calculada por recuento de salidas</a> <span class=\"muted\">(versión 1)</span>"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 263,
+   "problem": "«Proporción del envejecimiento» leaves 0.74 and 0.54 without a clear referent. They are estimates of the share of the slowdown attributable to ageing, not shares of the stock that aged.",
+   "fix": "Proporción de la desaceleración atribuible al envejecimiento: 0.74 respaldada -&gt; 0.54 sin resolver;"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "«Aún no habían pasado una revisión de métodos» can be read as not having passed a review. The disclosure is that no methods review had yet taken place at that point in the log.",
+   "fix": "el registro de auditoría muestra que los datos corregidos y la nueva ejecución de la versión 2 aún no se habían sometido a una revisión de métodos;"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 278,
+   "problem": "«La afirmación de pertenencia exacta al inicio de trimestre» obscures the claim being withdrawn: that the study had determined exactly which outputs were in the starting stock.",
+   "fix": "sustituye la afirmación de que se había determinado con exactitud qué salidas existían al inicio de cada trimestre por una explicación de los límites de la validación,"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 282,
+   "problem": "«La mayor parte del volumen en cadena no tiene sentido económico» sounds like a judgment that the activity is irrational. The cited estimate concerns how much on-chain volume represents economically meaningful activity.",
+   "fix": "cita ahora su estimación de que la mayor parte del volumen en cadena no corresponde a transacciones con relevancia económica."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 182: the English sentence alone is ambiguous about the direction of the measurement change. The proposed wording follows the explicit ordering of the proxy and corrected results in segments 148, 188–189 and 263.",
+  "The rendered charts and linked materials were not supplied. The review covers the provided captions, alternative text, labels and link markup, not the rendered figures or the contents of the linked files."
+ ],
+ "responses": {}
+}
