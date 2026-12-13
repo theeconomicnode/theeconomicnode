@@ -33,744 +33,696 @@ much of that is simply because the coins are older.
 00:00:41.170 --> 00:00:43.010
 In 30 seconds
 
-00:00:43.810 --> 00:00:48.690
-What a coin is: bitcoin is held in separate pieces, here called coins.
+00:00:43.810 --> 00:00:48.842
+Small coins are spent more often: in 2023–25, coins of 1,000 sats to
 
-00:00:49.010 --> 00:00:53.570
-Each is created by one transaction and used up whole by a later one, so a coin is
+00:00:48.842 --> 00:00:54.392
+under 0.01 BTC were spent more often than coins of the same age in 2013–16:
 
-00:00:53.570 --> 00:00:58.130
-spent only once: “spent more often” means more of the coins were spent in a year.
+00:00:54.392 --> 00:00:58.610
+about one extra spend a year for every five or six coins.
 
-00:00:58.780 --> 00:01:04.353
-Small coins are spent more often: in 2023–25, coins from 1,000 sats
-
-00:01:04.353 --> 00:01:09.842
-to under 0.01 BTC were spent more often than coins of the same age
-
-00:01:09.842 --> 00:01:15.415
-were in 2013–16: about one extra spend a year for every five or six
-
-00:01:15.415 --> 00:01:19.740
-coins (+0.18 a year per coin, range +0.10 to +0.28).
-
-00:01:20.060 --> 00:01:22.700
+00:00:58.930 --> 00:01:01.570
 Bigger coins showed no clear change.
 
-00:01:23.350 --> 00:01:27.863
-Bitcoin as a whole is spent less: in 2016–17, the bitcoin spent
+00:01:02.220 --> 00:01:08.074
+Bitcoin as a whole is spent less: each year, the bitcoin spent from existing coins
 
-00:01:27.863 --> 00:01:32.160
-each year from coins that already existed was worth about as
+00:01:08.074 --> 00:01:13.500
+fell from about their whole value in 2016–17 to about two thirds in 2023–25.
 
-00:01:32.160 --> 00:01:35.670
-much as all of those coins together (0.99 times).
+00:01:14.150 --> 00:01:19.728
+Partly because the coins got older, but we cannot say how much: older coins alone
 
-00:01:35.990 --> 00:01:41.350
-In 2023–25 it was about two thirds (0.63 times).
+00:01:19.728 --> 00:01:25.030
+would explain about half of the slowdown, but the range runs from 39% to 96%.
 
-00:01:42.000 --> 00:01:46.575
-Partly because the coins got older, but we cannot say how much: old
+00:01:25.680 --> 00:01:29.403
+Coins, not people: bitcoin is held in separate pieces,
 
-00:01:46.575 --> 00:01:51.423
-coins are rarely spent, and the share of existing bitcoin held in coins
+00:01:29.403 --> 00:01:32.160
+here called coins, each spent only once.
 
-00:01:51.423 --> 00:01:55.520
-four or more years old rose from 21% in 2016 to 39% in 2025.
+00:01:32.480 --> 00:01:36.009
+A coin's age is not how long anyone held bitcoin; moves
 
-00:01:55.840 --> 00:02:00.611
-Older coins alone would explain about half of the slowdown
+00:01:36.009 --> 00:01:38.960
+between one owner's wallets count as spending.
 
-00:02:00.611 --> 00:02:04.560
-(54%), but the uncertainty runs from 39% to 96%.
-
-00:02:04.880 --> 00:02:09.787
-Comparing coins of the same age, spending is about 18% lower than in
-
-00:02:09.787 --> 00:02:14.767
-2016–17 (range 1% to 32% lower), so we cannot tell whether it reached
-
-00:02:14.767 --> 00:02:18.880
-the 25% fall we set in advance as large enough to matter.
-
-00:02:19.530 --> 00:02:22.877
-How we got here: our first run said older coins explained
-
-00:02:22.877 --> 00:02:25.050
-about three quarters of the slowdown.
-
-00:02:25.370 --> 00:02:28.256
-Counting exactly which coins existed at the start
-
-00:02:28.256 --> 00:02:30.730
-of each period lowered that to about half.
-
-00:02:31.050 --> 00:02:34.890
-The test and its code stayed the same; only the data changed.
-
-00:02:35.210 --> 00:02:36.890
-We show both.
-
-00:02:37.540 --> 00:02:41.748
-Coins, not people: a coin's age is not how long anyone held bitcoin,
-
-00:02:41.748 --> 00:02:45.460
-and moves between one owner's own wallets count as spending.
-
-00:02:46.610 --> 00:02:49.330
+00:01:40.110 --> 00:01:42.830
 Less spending, or older coins?
 
-00:02:50.130 --> 00:02:54.050
+00:01:43.630 --> 00:01:47.550
 You may have read that bitcoin is changing hands less and less.
 
-00:02:54.370 --> 00:02:58.420
+00:01:47.870 --> 00:01:51.920
 CryptoSlate's 2024 report, for example, said bitcoin's "velocity",
 
-00:02:58.420 --> 00:03:02.225
+00:01:51.920 --> 00:01:55.725
 a measure of how often money moves, had hit a 12-year low, and
 
-00:03:02.225 --> 00:03:05.170
+00:01:55.725 --> 00:01:58.670
 read that as people holding on to their bitcoin.
 
-00:03:05.490 --> 00:03:10.081
+00:01:58.990 --> 00:02:03.581
 That is not the measure we test here: it divides all bitcoin moved in a year
 
-00:03:10.081 --> 00:03:14.370
+00:02:03.581 --> 00:02:07.870
 by all bitcoin in existence, and this study does not check that figure.
 
-00:03:14.690 --> 00:03:19.010
+00:02:08.190 --> 00:02:12.510
 We ask a narrower question about the bitcoin that already exists.
 
-00:03:19.660 --> 00:03:24.700
+00:02:13.160 --> 00:02:18.200
 Bitcoin is not held as one balance but as separate pieces, which we call coins.
 
-00:03:25.020 --> 00:03:29.740
+00:02:18.520 --> 00:02:23.240
 Each coin is created by one transaction and used up whole by a later one.
 
-00:03:30.060 --> 00:03:33.900
+00:02:23.560 --> 00:02:27.400
 (Technically, a coin is an "unspent transaction output".
 
-00:03:34.220 --> 00:03:38.460
+00:02:27.720 --> 00:02:31.960
 New coins tend to be spent quickly; old coins rarely move.
 
-00:03:38.780 --> 00:03:42.540
+00:02:32.280 --> 00:02:36.040
 So when less bitcoin moves, there are two possible reasons.
 
-00:03:42.860 --> 00:03:46.300
+00:02:36.360 --> 00:02:39.800
 Coins of each age may be spent less often than before.
 
-00:03:46.620 --> 00:03:51.100
+00:02:40.120 --> 00:02:44.600
 Or the coins may simply have got older, and older coins are spent less.
 
-00:03:51.420 --> 00:03:56.294
+00:02:44.920 --> 00:02:49.794
 To tell the two apart, we compare coins of the same age across the years,
 
-00:03:56.294 --> 00:04:00.700
+00:02:49.794 --> 00:02:54.200
 using a standard method from population research (Kitagawa, 1955).
 
-00:04:01.350 --> 00:04:05.590
+00:02:54.850 --> 00:02:59.090
 What we measure is simple: how often existing coins are spent.
 
-00:04:05.910 --> 00:04:09.832
+00:02:59.410 --> 00:03:03.332
 At the start of each three-month period (each quarter), we take every
 
-00:04:09.832 --> 00:04:13.697
+00:03:03.332 --> 00:03:07.197
 coin that exists, then count how much of its bitcoin is spent during
 
-00:04:13.697 --> 00:04:16.710
+00:03:07.197 --> 00:03:10.210
 those three months, and turn that into a yearly rate.
 
-00:04:17.030 --> 00:04:21.015
+00:03:10.530 --> 00:03:14.515
 For example, if bitcoin worth a tenth of those coins is spent
 
-00:04:21.015 --> 00:04:24.738
+00:03:14.515 --> 00:03:18.238
 during the quarter, the yearly rate is 0.4: at that pace,
 
-00:04:24.738 --> 00:04:28.070
+00:03:18.238 --> 00:03:21.570
 bitcoin worth 40% of them would be spent in a year.
 
-00:04:28.390 --> 00:04:33.270
+00:03:21.890 --> 00:03:26.770
 The rate counts how much bitcoin is spent; each coin is still spent only once.
 
-00:04:33.590 --> 00:04:37.345
+00:03:27.090 --> 00:03:30.845
 We cover every coin of 1,000 sats or more (a sat is a
 
-00:04:37.345 --> 00:04:41.030
+00:03:30.845 --> 00:03:34.530
 hundred-millionth of a bitcoin) since Bitcoin began.
 
-00:04:41.350 --> 00:04:44.900
+00:03:34.850 --> 00:03:38.400
 Coins created during the quarter are left out, so this is about
 
-00:04:44.900 --> 00:04:47.830
+00:03:38.400 --> 00:03:41.330
 the bitcoin already there, not all bitcoin movement.
 
-00:04:48.150 --> 00:04:51.750
+00:03:41.650 --> 00:03:45.250
 Moves between one owner's own wallets count as spending.
 
-00:04:52.900 --> 00:04:55.860
+00:03:46.400 --> 00:03:49.360
 Small coins are spent more often than before
 
-00:04:56.660 --> 00:05:01.539
+00:03:50.160 --> 00:03:55.039
 Counting coins one by one, whatever their size, existing coins
 
-00:05:01.539 --> 00:05:06.653
+00:03:55.039 --> 00:04:00.153
 are spent less often than they used to be: about 60 spends a year
 
-00:05:06.653 --> 00:05:11.060
+00:04:00.153 --> 00:04:04.560
 for every 100 coins in 2016–17, and about 47 in 2023–25.
 
-00:05:11.380 --> 00:05:14.180
+00:04:04.880 --> 00:04:07.680
 But that is partly because coins got older.
 
-00:05:14.500 --> 00:05:18.334
+00:04:08.000 --> 00:04:11.834
 Compared with coins of the same age in 2013–16, small
 
-00:05:18.334 --> 00:05:21.300
+00:04:11.834 --> 00:04:14.800
 coins are now spent more often, not less.
 
-00:05:21.950 --> 00:05:27.898
+00:04:15.450 --> 00:04:21.398
 In 2023–25, coins under 0.01 BTC were spent more often than coins of the same
 
-00:05:27.898 --> 00:05:33.845
+00:04:21.398 --> 00:04:27.345
 age were in 2013–16: about one extra spend a year for every five or six coins
 
-00:05:33.845 --> 00:05:39.716
+00:04:27.345 --> 00:04:33.216
 (+0.18 a year per coin, with a range of +0.10 to +0.28; the estimate changes
 
-00:05:39.716 --> 00:05:44.350
+00:04:33.216 --> 00:04:37.850
 depending on which quarters are included in the comparison).
 
-00:05:44.670 --> 00:05:54.108
+00:04:38.170 --> 00:04:47.608
 Coins of 0.01 to under 1 BTC (-0.04, range -0.13 to +0.04) and coins of 1 BTC or
 
-00:05:54.108 --> 00:06:03.310
+00:04:47.608 --> 00:04:56.810
 more (-0.07, range -0.16 to +0.03) show no change we can tell apart from zero.
 
-00:06:03.960 --> 00:06:08.867
+00:04:57.460 --> 00:05:02.367
 The difference between small coins and the other sizes was clear enough
 
-00:06:08.867 --> 00:06:13.428
+00:05:02.367 --> 00:05:06.928
 to pass the test we set in advance (small coins +0.22 a year ahead
 
-00:06:13.428 --> 00:06:17.160
+00:05:06.928 --> 00:05:10.660
 of the larger of the other two, range +0.14 to +0.33).
 
-00:06:17.480 --> 00:06:20.440
+00:05:10.980 --> 00:05:13.940
 This shows that small coins behave differently.
 
-00:06:20.760 --> 00:06:22.680
+00:05:14.260 --> 00:05:16.180
 It does not show why.
 
-00:06:23.000 --> 00:06:26.584
+00:05:16.500 --> 00:05:20.084
 Wallets might be gathering small coins together more often, fees
 
-00:06:26.584 --> 00:06:30.000
+00:05:20.084 --> 00:05:23.500
 might make them cheaper or dearer to move at different times,
 
-00:06:30.000 --> 00:06:33.080
+00:05:23.500 --> 00:05:26.580
 or different kinds of small coins might be created now.
 
-00:06:33.400 --> 00:06:35.960
+00:05:26.900 --> 00:05:29.460
 These data cannot tell these apart.
 
-00:06:37.110 --> 00:06:40.390
+00:05:30.610 --> 00:05:33.890
 Less bitcoin moves, and the coins got older
 
-00:06:41.190 --> 00:06:45.222
+00:05:34.690 --> 00:05:38.722
 Measured by amount of bitcoin, the bitcoin spent each year
 
-00:06:45.222 --> 00:06:49.255
+00:05:38.722 --> 00:05:42.755
 from coins that already existed was worth about as much as
 
-00:06:49.255 --> 00:06:52.870
+00:05:42.755 --> 00:05:46.370
 all of those coins together in 2016–17 (0.99 times).
 
-00:06:53.190 --> 00:06:58.550
+00:05:46.690 --> 00:05:52.050
 In 2023–25 it was about two thirds (0.63 times).
 
-00:06:58.870 --> 00:07:04.202
+00:05:52.370 --> 00:05:57.702
 Over the same years the coins got older: coins four or more years old held
 
-00:07:04.202 --> 00:07:09.030
+00:05:57.702 --> 00:06:02.530
 about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.
 
-00:07:09.680 --> 00:07:14.080
+00:06:03.180 --> 00:06:07.580
 To see how much of this is just older coins, we made two comparisons.
 
-00:07:14.400 --> 00:07:19.269
+00:06:07.900 --> 00:06:12.769
 First, ageing alone: suppose coins of each age had kept being spent
 
-00:07:19.269 --> 00:07:23.920
+00:06:12.769 --> 00:06:17.420
 exactly as often as in 2013–16, and only their ages had changed.
 
-00:07:24.240 --> 00:07:28.532
+00:06:17.740 --> 00:06:22.032
 Then the yearly rate would have fallen from 0.79 to 0.60,
 
-00:07:28.532 --> 00:07:31.920
+00:06:22.032 --> 00:06:25.420
 about 54% of the fall that actually happened.
 
-00:07:32.240 --> 00:07:37.032
+00:06:25.740 --> 00:06:30.532
 Second, the same ages: suppose the mix of coin ages had stayed as it was in
 
-00:07:37.032 --> 00:07:41.440
+00:06:30.532 --> 00:06:34.940
 2013–16, and only how often coins of each age were spent had changed.
 
-00:07:41.760 --> 00:07:45.600
+00:06:35.260 --> 00:06:39.100
 That shows whether coins of the same age are spent less than before.
 
-00:07:45.920 --> 00:07:48.080
+00:06:39.420 --> 00:06:41.580
 The chart below shows both.
 
-00:07:49.230 --> 00:07:52.590
+00:06:42.730 --> 00:06:46.090
 How much is just older coins? Not settled
 
-00:07:53.390 --> 00:07:56.110
+00:06:46.890 --> 00:06:49.610
 We set two tests before running them.
 
-00:07:56.430 --> 00:08:00.430
+00:06:49.930 --> 00:06:53.930
 First: do older coins explain at least half of the slowdown?
 
-00:08:00.750 --> 00:08:04.670
+00:06:54.250 --> 00:06:58.170
 Our best estimate is 54%, just over half.
 
-00:08:04.990 --> 00:08:09.245
+00:06:58.490 --> 00:07:02.745
 But the estimate changes depending on which quarters are included
 
-00:08:09.245 --> 00:08:12.910
+00:07:02.745 --> 00:07:06.410
 in the comparison: it could be anywhere from 39% to 96%.
 
-00:08:13.230 --> 00:08:17.310
+00:07:06.730 --> 00:07:10.810
 That range reaches well below half, so the answer is unresolved.
 
-00:08:17.630 --> 00:08:21.495
+00:07:11.130 --> 00:07:14.995
 It also depends on how coins are grouped by age: it came out
 
-00:08:21.495 --> 00:08:24.910
+00:07:14.995 --> 00:07:18.410
 at half or more in 12 of 27 ways of running the test.
 
-00:08:25.560 --> 00:08:29.195
+00:07:19.060 --> 00:07:22.695
 Second: if the mix of coin ages had stayed as it was
 
-00:08:29.195 --> 00:08:32.760
+00:07:22.695 --> 00:07:26.260
 in 2013–16, would spending still have fallen a lot?
 
-00:08:33.080 --> 00:08:37.736
+00:07:26.580 --> 00:07:31.236
 It would have been about 18% lower than in 2016–17,
 
-00:08:37.736 --> 00:08:40.840
+00:07:31.236 --> 00:07:34.340
 with a range from 1% to 32% lower.
 
-00:08:41.160 --> 00:08:46.120
+00:07:34.660 --> 00:07:39.620
 We had decided in advance that a fall of 25% or more would matter.
 
-00:08:46.440 --> 00:08:51.400
+00:07:39.940 --> 00:07:44.900
 The range runs from more than that to almost nothing, so this too is unresolved.
 
-00:08:52.050 --> 00:08:55.678
+00:07:45.550 --> 00:07:49.178
 The results are consistent with both explanations: the coins have
 
-00:08:55.678 --> 00:08:59.250
+00:07:49.178 --> 00:07:52.750
 got older, and coins of the same age are being spent less often.
 
-00:08:59.570 --> 00:09:03.170
+00:07:53.070 --> 00:07:56.670
 But the evidence does not tell us how much each explains.
 
-00:09:03.820 --> 00:09:06.540
+00:07:57.320 --> 00:08:00.040
 Grouping matters most for young coins.
 
-00:09:06.860 --> 00:09:12.374
+00:08:00.360 --> 00:08:05.874
 With coins under three months old as their own group, older coins explain
 
-00:09:12.374 --> 00:09:17.435
+00:08:05.874 --> 00:08:10.935
 53% to 60% of the slowdown; with the first six months together, 47%
 
-00:09:17.435 --> 00:09:21.740
+00:08:10.935 --> 00:08:15.240
 to 51%; with all coins under a year together, 37% to 43%.
 
-00:09:22.390 --> 00:09:26.230
+00:08:15.890 --> 00:08:19.730
 These ranges are not the same as the uncertainty of the main estimate.
 
-00:09:26.550 --> 00:09:30.230
+00:08:20.050 --> 00:08:23.730
 They show how the estimate moves when the test is set up differently.
 
-00:09:30.550 --> 00:09:35.622
+00:08:24.050 --> 00:08:29.122
 The uncertainty of the main estimate (54%) comes from which quarters
 
-00:09:35.622 --> 00:09:40.470
+00:08:29.122 --> 00:08:33.970
 are included in the comparison, and it is much wider: 39% to 96%.
 
-00:09:41.620 --> 00:09:44.420
+00:08:35.120 --> 00:08:37.920
 Why the numbers changed before publication
 
-00:09:45.220 --> 00:09:49.940
+00:08:38.720 --> 00:08:43.440
 Our first run placed each coin's creation only roughly, to within about a week.
 
-00:09:50.260 --> 00:09:54.195
+00:08:43.760 --> 00:08:47.695
 Some coins created just after a three-month period began were counted as
 
-00:09:54.195 --> 00:09:58.020
+00:08:47.695 --> 00:08:51.520
 if they already existed at its start, along with their quick spending.
 
-00:09:58.340 --> 00:10:01.311
+00:08:51.840 --> 00:08:54.811
 That made the slowdown look bigger and more clearly
 
-00:10:01.311 --> 00:10:03.700
+00:08:54.811 --> 00:08:57.200
 due to older coins: about three quarters.
 
-00:10:04.020 --> 00:10:08.159
+00:08:57.520 --> 00:09:01.659
 When we counted exactly which coins existed at the start of each period,
 
-00:10:08.159 --> 00:10:11.780
+00:09:01.659 --> 00:09:05.280
 the share fell to about half, and the result became unresolved.
 
-00:10:12.100 --> 00:10:14.420
+00:09:05.600 --> 00:09:07.920
 The small-coin finding held.
 
-00:10:14.740 --> 00:10:20.020
+00:09:08.240 --> 00:09:13.520
 The test itself and the code that runs it did not change; only the input data did.
 
-00:10:20.340 --> 00:10:24.100
+00:09:13.840 --> 00:09:17.600
 We publish both runs; the details are in layer 2.
 
-00:10:24.420 --> 00:10:27.687
+00:09:17.920 --> 00:09:21.187
 How carefully coins are counted changed the economic reading,
 
-00:10:27.687 --> 00:10:30.740
+00:09:21.187 --> 00:09:24.240
 which is why we report it here rather than in a footnote.
 
-00:10:31.890 --> 00:10:34.370
+00:09:25.390 --> 00:09:27.870
 Old coins are spent more than they were
 
-00:10:35.170 --> 00:10:38.593
+00:09:28.670 --> 00:09:32.093
 One more pattern, which is a description and not part of the
 
-00:10:38.593 --> 00:10:41.730
+00:09:32.093 --> 00:09:35.230
 tests: older coins are spent more than they used to be.
 
-00:10:42.050 --> 00:10:47.913
+00:09:35.550 --> 00:09:41.413
 Coins four to eight years old had about 2% of their bitcoin spent per year over
 
-00:10:47.913 --> 00:10:53.776
+00:09:41.413 --> 00:09:47.276
 2013–16 and about 22% over 2022–25 (these periods differ slightly from the ones
 
-00:10:53.776 --> 00:10:54.370
+00:09:47.276 --> 00:09:47.870
 tested).
 
-00:10:55.520 --> 00:10:57.920
+00:09:49.020 --> 00:09:51.420
 What the blockchain can't tell us
 
-00:10:58.720 --> 00:11:01.360
+00:09:52.220 --> 00:09:54.860
 This is about coins, not people.
 
-00:11:01.680 --> 00:11:06.160
+00:09:55.180 --> 00:09:59.660
 It covers coins that already exist, not all bitcoin movement.
 
-00:11:06.480 --> 00:11:10.723
+00:09:59.980 --> 00:10:04.223
 Moving coins is not the same as paying someone: moves between one owner's
 
-00:11:10.723 --> 00:11:14.560
+00:10:04.223 --> 00:10:08.060
 own wallets, change and the gathering of coins together all count.
 
-00:11:14.880 --> 00:11:18.570
+00:10:08.380 --> 00:10:12.070
 A coin's age is not how long anyone held bitcoin: a coin moved
 
-00:11:18.570 --> 00:11:21.963
+00:10:12.070 --> 00:10:15.463
 between one owner's own wallets starts again at age zero,
 
-00:11:21.963 --> 00:11:24.880
+00:10:15.463 --> 00:10:18.380
 and the chain does not show how long anyone held.
 
-00:11:25.200 --> 00:11:28.255
+00:10:18.700 --> 00:10:21.755
 Lost coins stay in the count and look like very old coins
 
-00:11:28.255 --> 00:11:30.720
+00:10:21.755 --> 00:10:24.220
 that are never spent; we cannot pick them out.
 
-00:11:31.040 --> 00:11:34.559
+00:10:24.540 --> 00:10:28.059
 Coins under 1,000 sats are left out, and payments on second
 
-00:11:34.559 --> 00:11:37.600
+00:10:28.059 --> 00:10:31.100
 layers such as the Lightning Network do not appear.
 
-00:11:38.250 --> 00:11:41.701
+00:10:31.750 --> 00:10:35.201
 We had looked at the main yearly figures while exploring,
 
-00:11:41.701 --> 00:11:44.970
+00:10:35.201 --> 00:10:38.470
 before we set the tests, so this was not a blind test.
 
-00:11:45.290 --> 00:11:49.690
+00:10:38.790 --> 00:10:43.190
 What was new in the final run were the other ways of running it and the ranges.
 
-00:11:50.010 --> 00:11:54.570
+00:10:43.510 --> 00:10:48.070
 Figures for 2026 run to December 9 and describe a partial year.
 
-00:11:55.720 --> 00:11:57.960
+00:10:49.220 --> 00:10:51.460
 The strongest counterargument
 
-00:11:58.760 --> 00:12:01.080
+00:10:52.260 --> 00:10:54.580
 Why might the results look this way?
 
-00:12:01.400 --> 00:12:05.640
+00:10:54.900 --> 00:10:59.140
 Small coins are spent more often than coins of the same age used to be.
 
-00:12:05.960 --> 00:12:10.640
+00:10:59.460 --> 00:11:04.140
 For the amount of bitcoin moving, the results are consistent with both older coins
 
-00:12:10.640 --> 00:12:14.920
+00:11:04.140 --> 00:11:08.420
 and less spending at each age, in proportions the evidence does not settle.
 
-00:12:15.570 --> 00:12:18.130
+00:11:09.070 --> 00:11:11.630
 What else could produce the same results?
 
-00:12:18.450 --> 00:12:22.566
+00:11:11.950 --> 00:11:16.066
 The small-coin result could come from what kinds of small coins are being
 
-00:12:22.566 --> 00:12:26.682
+00:11:16.066 --> 00:11:20.182
 created (for example, changes in how wallets return change, or coins that
 
-00:12:26.682 --> 00:12:30.290
+00:11:20.182 --> 00:11:23.790
 carry data) rather than from coins like them being spent faster.
 
-00:12:30.610 --> 00:12:34.767
+00:11:24.110 --> 00:11:28.267
 For the slowdown, lost coins grow older without anyone choosing it;
 
-00:12:34.767 --> 00:12:38.861
+00:11:28.267 --> 00:11:32.361
 a large custodian moving its own coins makes old coins look young;
 
-00:12:38.861 --> 00:12:42.770
+00:11:32.361 --> 00:11:36.270
 and comparing with 2013–16 builds in the habits of that period.
 
-00:12:43.420 --> 00:12:45.740
+00:11:36.920 --> 00:11:39.240
 What evidence would tell them apart?
 
-00:12:46.060 --> 00:12:49.711
+00:11:39.560 --> 00:11:43.211
 Looking at which kinds of transactions spend small coins, and at
 
-00:12:49.711 --> 00:12:53.020
+00:11:43.211 --> 00:11:46.520
 fee conditions; and a later period that was not used here.
 
-00:12:53.340 --> 00:12:56.940
+00:11:46.840 --> 00:11:50.440
 Still unresolved: who moved the coins, and why.
 
-00:12:58.090 --> 00:12:59.690
+00:11:51.590 --> 00:11:53.190
 What it means
 
-00:13:00.490 --> 00:13:05.210
+00:11:53.990 --> 00:11:58.710
 When less bitcoin moves, it is often read as people saving or holding more.
 
-00:13:05.530 --> 00:13:09.405
+00:11:59.030 --> 00:12:02.905
 For the coins that already exist, part of the slowdown is simply
 
-00:13:09.405 --> 00:13:13.099
+00:12:02.905 --> 00:12:06.599
 what happens when coins get older, but how large that part is
 
-00:13:13.099 --> 00:13:16.490
+00:12:06.599 --> 00:12:09.990
 could not be settled: about half, with wide uncertainty.
 
-00:13:16.810 --> 00:13:19.882
+00:12:10.310 --> 00:12:13.382
 Any claim about holding habits from how often bitcoin
 
-00:13:19.882 --> 00:13:22.490
+00:12:13.382 --> 00:12:15.990
 moves needs to account for older coins first.
 
-00:13:22.810 --> 00:13:26.053
+00:12:16.310 --> 00:12:19.553
 And for one part of the system the pattern went the other way:
 
-00:13:26.053 --> 00:13:29.401
+00:12:19.553 --> 00:12:22.901
 small coins are spent more often than coins of the same age used
 
-00:13:29.401 --> 00:13:32.330
+00:12:22.901 --> 00:12:25.830
 to be, though moving a coin need not mean paying anyone.
 
-00:13:33.480 --> 00:13:37.000
+00:12:26.980 --> 00:12:30.500
 What changed in our understanding, and what comes next
 
-00:13:37.800 --> 00:13:40.309
+00:12:31.300 --> 00:12:33.809
 We started by asking whether bitcoin moving
 
-00:13:40.309 --> 00:13:42.760
+00:12:33.809 --> 00:12:36.260
 less shows holders sitting on their coins.
 
-00:13:43.080 --> 00:13:47.351
+00:12:36.580 --> 00:12:40.851
 A first run said the slowdown was mostly older coins; counting exactly
 
-00:13:47.351 --> 00:13:51.560
+00:12:40.851 --> 00:12:45.060
 which coins existed at each start reduced that to an unresolved half.
 
-00:13:51.880 --> 00:13:54.760
+00:12:45.380 --> 00:12:48.260
 The small-coin result held through the correction.
 
-00:13:55.410 --> 00:13:58.710
+00:12:48.910 --> 00:12:52.210
 What this study adds: Glassnode measured how the chance
 
-00:13:58.710 --> 00:14:01.410
+00:12:52.210 --> 00:12:54.910
 of a coin being spent falls as it gets older.
 
-00:14:01.730 --> 00:14:05.570
+00:12:55.230 --> 00:12:59.070
 Unchained described how Bitcoin's coins have aged over time.
 
-00:14:05.890 --> 00:14:09.741
+00:12:59.390 --> 00:13:03.241
 This study compares coins of the same age across Bitcoin's history: it
 
-00:14:09.741 --> 00:14:13.537
+00:13:03.241 --> 00:13:07.037
 finds that how much of the slowdown comes from older coins cannot yet
 
-00:14:13.537 --> 00:14:17.388
+00:13:07.037 --> 00:13:10.888
 be pinned down (about half, with a wide range), shows that small coins
 
-00:14:17.388 --> 00:14:21.404
+00:13:10.888 --> 00:13:14.904
 are spent more often than coins of the same age used to be, and documents
 
-00:14:21.404 --> 00:14:24.210
+00:13:14.904 --> 00:13:17.710
 how much counting coins exactly changes the answer.
 
-00:14:24.860 --> 00:14:28.460
+00:13:18.360 --> 00:13:21.960
 Next questions (these feed our list of future studies):
 
-00:14:29.110 --> 00:14:32.624
+00:13:22.610 --> 00:13:26.124
 What kinds of transactions spend small coins more often than
 
-00:14:32.624 --> 00:14:35.670
+00:13:26.124 --> 00:13:29.170
 before, and do fee conditions change when they move?
 
-00:14:36.320 --> 00:14:39.069
+00:13:29.820 --> 00:13:32.569
 Did spending shift within a coin's first year,
 
-00:14:39.069 --> 00:14:41.520
+00:13:32.569 --> 00:13:35.020
 from its first weeks to its later months?
 
-00:14:42.170 --> 00:14:46.120
+00:13:35.670 --> 00:13:39.620
 Tested on the first half of 2027, which nobody has seen yet,
 
-00:14:46.120 --> 00:14:49.610
+00:13:39.620 --> 00:13:43.110
 do older coins explain at least half of the slowdown?
 
-00:14:50.760 --> 00:14:52.600
+00:13:44.260 --> 00:13:46.100
 What this means for you
 
-00:14:53.400 --> 00:14:56.109
+00:13:46.900 --> 00:13:49.609
 When you read that bitcoin is moving less than
 
-00:14:56.109 --> 00:14:58.760
+00:13:49.609 --> 00:13:52.260
 ever, ask whether the coins simply got older.
 
-00:14:59.080 --> 00:15:02.073
+00:13:52.580 --> 00:13:55.573
 For the bitcoin that already exists, that is part
 
-00:15:02.073 --> 00:15:04.760
+00:13:55.573 --> 00:13:58.260
 of the story, but not settled as most of it.
 
-00:15:05.080 --> 00:15:08.299
+00:13:58.580 --> 00:14:01.799
 It says nothing about what any particular holder does,
 
-00:15:08.299 --> 00:15:11.160
+00:14:01.799 --> 00:14:04.660
 and it isn't a view on bitcoin as an investment.
 
-00:15:12.310 --> 00:15:13.750
+00:14:05.810 --> 00:14:07.250
 Questions
 
-00:15:15.050 --> 00:15:16.810
+00:14:08.550 --> 00:14:10.310
 What is a coin here?
 
-00:15:17.610 --> 00:15:22.412
+00:14:11.110 --> 00:14:15.912
 A separate piece of bitcoin: an amount created by one transaction and used
 
-00:15:22.412 --> 00:15:26.890
+00:14:15.912 --> 00:14:20.390
 up whole by a later one (technically, an unspent transaction output).
 
-00:15:27.210 --> 00:15:30.330
+00:14:20.710 --> 00:14:23.830
 A wallet balance is usually several coins.
 
-00:15:30.650 --> 00:15:34.379
+00:14:24.150 --> 00:14:27.879
 A coin can be spent only once, so "spent more often" means that
 
-00:15:34.379 --> 00:15:37.930
+00:14:27.879 --> 00:14:31.430
 more of the coins of that size and age were spent in a year.
 
-00:15:39.080 --> 00:15:42.760
+00:14:32.580 --> 00:14:36.260
 Is this the same as the "velocity" figures I see elsewhere?
 
-00:15:43.560 --> 00:15:49.400
+00:14:37.060 --> 00:14:42.900
 No. The CryptoSlate figure divides all bitcoin moved by all bitcoin in existence.
 
-00:15:49.720 --> 00:15:52.907
+00:14:43.220 --> 00:14:46.407
 Ours follows only the coins that exist at the start of each
 
-00:15:52.907 --> 00:15:56.040
+00:14:46.407 --> 00:14:49.540
 three-month period and leaves out coins created during it.
 
-00:15:57.190 --> 00:16:00.390
+00:14:50.690 --> 00:14:53.890
 Does this mean people aren't holding bitcoin longer?
 
-00:16:01.190 --> 00:16:03.510
+00:14:54.690 --> 00:14:57.010
 It doesn't say anything about people.
 
-00:16:03.830 --> 00:16:08.166
+00:14:57.330 --> 00:15:01.666
 For the coins that already exist, it could not settle how much of the slowdown
 
-00:16:08.166 --> 00:16:12.390
+00:15:01.666 --> 00:15:05.890
 comes from older coins and how much from coins of each age being spent less.
 
-00:16:13.540 --> 00:16:16.340
+00:15:07.040 --> 00:15:09.840
 Why did the result change before publication?
 
-00:16:17.140 --> 00:16:20.270
+00:15:10.640 --> 00:15:13.770
 The first run placed coins' creation only to within about
 
-00:16:20.270 --> 00:16:23.620
+00:15:13.770 --> 00:15:17.120
 a week, which let some coins created just after a three-month
 
-00:16:23.620 --> 00:16:26.420
+00:15:17.120 --> 00:15:19.920
 period began count as if they existed at its start.
 
-00:16:26.740 --> 00:16:31.185
+00:15:20.240 --> 00:15:24.685
 Counting exactly which coins existed at each start lowered the share explained by
 
-00:16:31.185 --> 00:16:35.300
+00:15:24.685 --> 00:15:28.800
 older coins from about three quarters to about half and made it unresolved.
 
-00:16:35.620 --> 00:16:37.700
+00:15:29.120 --> 00:15:31.200
 Both runs are published.
 
-00:16:38.850 --> 00:16:41.010
+00:15:32.350 --> 00:15:34.510
 Do you identify anyone?
 
-00:16:41.810 --> 00:16:45.172
+00:15:35.310 --> 00:15:38.672
 No. We publish only totals for each three-month
 
-00:16:45.172 --> 00:16:47.890
+00:15:38.672 --> 00:15:41.390
 period, coin age group and size group.
 
-00:16:48.210 --> 00:16:51.890
+00:15:41.710 --> 00:15:45.390
 No address, transaction or holder is identified.
 
-00:16:53.040 --> 00:16:55.200
+00:15:46.540 --> 00:15:48.700
 Will these numbers change?
 
-00:16:56.000 --> 00:17:00.240
+00:15:49.500 --> 00:15:53.740
 The method was fixed before it was first run and has not been changed.
 
-00:17:00.560 --> 00:17:05.680
+00:15:54.060 --> 00:15:59.180
 Any later revision would be published as a new, dated version, with this one kept.
 
-00:17:06.330 --> 00:17:11.498
+00:15:59.830 --> 00:16:04.998
 That was "Small bitcoin coins are spent more often, while spending from existing
 
-00:17:11.498 --> 00:17:16.730
+00:16:04.998 --> 00:16:10.230
 bitcoin has slowed", a study published by The Economic Node on December 13, 2026.
 
-00:17:17.050 --> 00:17:20.194
+00:16:10.550 --> 00:16:13.694
 You heard an AI-generated voice reading the published
 
-00:17:20.194 --> 00:17:22.330
+00:16:13.694 --> 00:16:15.830
 text, which a human editor approved.
 
-00:17:22.650 --> 00:17:26.493
+00:16:16.150 --> 00:16:19.993
 The full study, with its frozen protocol, data,
 
-00:17:26.493 --> 00:17:30.090
+00:16:19.993 --> 00:16:23.590
 code and reviews, is at theeconomicnode.com.
 
-00:17:30.410 --> 00:17:33.370
+00:16:23.910 --> 00:16:26.870
 Research, not financial advice.
 
