@@ -1,6 +1,6 @@
 # Protocol ledger
 
-A public, append-only list of the research protocols we froze before looking at the data that tests them. Each entry is a SHA-256 hash, an [OpenTimestamps](https://opentimestamps.org/) proof and two dates. Nothing else: no titles, study numbers or progress, so questions we are still working on stay private and an abandoned study leaves only a hash.
+A public, append-only list of research protocols we froze, each with a Bitcoin timestamp proof. Each entry is a SHA-256 hash, an [OpenTimestamps](https://opentimestamps.org/) proof and two dates. Nothing else: no titles, study numbers or progress, so questions we are still working on stay private and an abandoned study leaves only a hash.
 
 | Column | Meaning |
 |---|---|
@@ -9,6 +9,14 @@ A public, append-only list of the research protocols we froze before looking at 
 | `proof` | the proof file, `proofs/<sha256>.ots` |
 | `bitcoin_block` | the earliest Bitcoin block that attests the hash |
 | `block_time_utc` | that block's timestamp: the independent date. The file existed, unchanged, no later than this |
+
+## Coverage (December 13, 2026)
+
+On December 13, 2026 we added the nine proofs that had attested since December 9, with their real submission and block times. The ledger now lists 12 proofs. Two more freezes have proofs still waiting for a Bitcoin block; they are added here once attested.
+
+`freezes.csv` lists every protocol freeze we have made, including ones not yet run and ones whose proofs are still pending. For each it gives our internal freeze time (a git commit, our own claim), the first run time, the stamp's submission and Bitcoin block times, and whether the Bitcoin timestamp came before or after the run. Of 15 freezes, 5 were timestamped on Bitcoin before their run, 1 while its data were still being collected, 7 after their run, 1 has not run, and for 1 the start of data collection was not recorded. A freeze timestamped after its run rests only on our internal record. No date in either file has been changed to look earlier.
+
+From December 13, new protocols are stamped automatically when they are committed, and a run may start only once the protocol's proof is attested in a Bitcoin block mined before the run.
 
 ## Rules
 
