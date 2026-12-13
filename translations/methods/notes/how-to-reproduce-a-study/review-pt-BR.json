@@ -1,94 +1,45 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "8477478e2f461b073b9eadd55fe6c48a4c9b9ec977f5e7ae11f950311deda326",
+ "translation_sha256": "13eaa234c17e3be3b7c9782ca2f5144b636c5c4810d1a409e4ad384d8398d555",
  "source_sha256": "58510ae142ea92f20d4de78c565794f4d0335fa3b3d367d84e406faa482e5896",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24884,
- "tokens_in": 6019,
- "tokens_out": 3856,
- "cost_usd": 0.0253,
+ "bytes_sent": 24999,
+ "tokens_in": 6045,
+ "tokens_out": 2301,
+ "cost_usd": 0.0176,
  "usage": {
-  "prompt_tokens": 6019,
-  "completion_tokens": 3856,
-  "total_tokens": 9875,
+  "prompt_tokens": 6045,
+  "completion_tokens": 2301,
+  "total_tokens": 8346,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2844,
+   "reasoning_tokens": 2093,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits the comparison step, several passages blur the distinction between generated files and study results, and the redistribution limitation needs to be explicit.",
+ "verdict": "Only after the fix below. The translation should make clear that the challenge page explains how to submit a replication.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "The description ends at “dados e do código publicados,” omitting “and compare.” It describes rebuilding the tables and charts but leaves out checking them against the published versions.",
-   "fix": "Você não precisa confiar nos nossos números: como reconstruir cada tabela e cada gráfico de um estudo sobre Bitcoin a partir dos dados e do código publicados e comparar a sua versão com a publicada."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“Os resultados publicados” makes <code>outputs/</code> sound like a folder for study results rather than for all published output files, including tables and charts.",
-   "fix": "os arquivos de saída publicados em <code>outputs/</code>"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Os doze resultados publicados” and “reconstrói cada resultado” make the count and the rebuild apply to study results. The English refers to twelve published files and to rebuilding every output file.",
-   "fix": "Este script baixa o código e os dados do estudo #1 e os doze arquivos de saída publicados listados na página de materiais do estudo, imprime a impressão digital dos dados, reconstrói cada arquivo de saída e compara as duas pastas."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Um arquivo ausente ou inacessível nunca pode passar por uma correspondência” is unclear about what cannot happen: a failed download cannot be reported as a match.",
-   "fix": "Ele para no primeiro download que falhar, de modo que um arquivo ausente ou inacessível nunca é dado como correspondente:"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“Um resultado publicado” refers to a file, not a study result. “Doze arquivos idênticos byte a byte significam os resultados dos testes” also obscures that each file is matched against its counterpart in the other folder, and that those matches cover all the listed material.",
-   "fix": "Um arquivo de saída publicado que a reconstrução não gerou aparece como \"Only in published\", um arquivo que a reconstrução gerou e que não publicamos aparece como \"Only in rebuilt\", e qualquer alteração aparece como \"Files … differ\". A correspondência byte a byte entre os doze pares de arquivos abrange os resultados dos testes, todas as tabelas e todos os gráficos, até o último byte de cada SVG."
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“Que não nos cabe redistribuir” can mean that redistribution is not the authors’ role. “Not ours to redistribute” gives a limitation on what they have the right to redistribute, not a choice about who should do it.",
-   "fix": "A verificação dos dias calmos precisa de uma série diária de preços máximos e mínimos que não temos o direito de redistribuir."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“A pasta completa de resultados” can be read as a folder containing only study results. The automatic check covers the entire output folder, including files such as charts.",
-   "fix": "Ela compara, nos dois sentidos, todo o conteúdo da pasta de arquivos de saída: qualquer arquivo ausente, extra ou alterado faz a verificação falhar."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 28,
-   "problem": "In “a sua versão do Python e, se o estudo listar alguma,” “alguma” can point back to a Python version. The English makes only the check of package versions conditional on the study listing them.",
-   "fix": "Primeiro confira a sua versão do Python e, caso o estudo indique versões de pacotes em <code>requirements.txt</code>, confira essas versões: uma versão diferente de uma biblioteca pode mudar a forma como um arquivo de gráfico é gravado sem mudar um único número."
+   "segment": 12,
+   "problem": "In “página de contestações … como nos enviar uma”, “uma” is likely to be read as “uma contestação”. In the English, “send us one” refers to the replication just described.",
+   "fix": "Nossa <a href=\"/challenge/\">página de contestações</a> explica como nos enviar uma replicação."
   }
  ],
  "could_not_verify": [
-  "The script and its example output introduced in segments 17 and 18 were not supplied, so their preservation in the translation could not be checked."
+  "The script and its example console output are introduced in segments 17 and 18 but were not included in the supplied material."
  ],
  "responses": {}
 }

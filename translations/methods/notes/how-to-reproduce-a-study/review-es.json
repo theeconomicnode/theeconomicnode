@@ -1,129 +1,37 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "es",
- "translation_sha256": "75311ec3d03957e1bc71fe92f131741f03fa4a138e9423f6e58caccbcc58897a",
+ "translation_sha256": "1a403bd940bd7fea6a37a84724af6d6b2600d321ad91a002cd612e6b27067f0e",
  "source_sha256": "58510ae142ea92f20d4de78c565794f4d0335fa3b3d367d84e406faa482e5896",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24977,
- "tokens_in": 6041,
- "tokens_out": 3271,
- "cost_usd": 0.0224,
+ "bytes_sent": 25116,
+ "tokens_in": 6070,
+ "tokens_out": 1713,
+ "cost_usd": 0.0146,
  "usage": {
-  "prompt_tokens": 6041,
-  "completion_tokens": 3271,
-  "total_tokens": 9312,
+  "prompt_tokens": 6070,
+  "completion_tokens": 1713,
+  "total_tokens": 7783,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2019,
+   "reasoning_tokens": 1608,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish generated files from research results and preserve the English wording on certainty, redistribution rights, and the deadline for detecting a failed rebuild.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“No tiene que creernos” turns a statement about not having to take the authors’ numbers on trust into a broader statement about not having to believe the authors.",
-   "fix": "No tiene por qué fiarse de nuestras cifras:"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "segment": 10,
-   "problem": "“Demuestra que” makes the claim more conclusive than “It shows that.”",
-   "fix": "Muestra que nada de la página se editó a mano ni depende de un paso que no hayamos publicado."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Cómo enviarnos una” leaves the reader unsure whether to submit a replication or an impugnación. “One” refers to a replication.",
-   "fix": "Nuestra <a href=\"/challenge/\">página de impugnaciones</a> explica cómo enviarnos una replicación."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“Los resultados publicados” suggests that the directory contains research results specifically. “The published outputs” refers to generated files, including tables and charts.",
-   "fix": "los archivos de salida publicados en <code>outputs/</code>"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Los doce resultados publicados” and “cada resultado” make the twelve items sound like research results rather than files the script downloads and rebuilds.",
-   "fix": "Este script descarga el código y los datos del estudio #1 y los doce archivos de salida publicados que figuran en su página de materiales, imprime la huella digital de los datos, reconstruye cada archivo de salida y compara las dos carpetas."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“Un resultado publicado” describes a research result rather than a generated file; “significan los resultados de las pruebas” then fails to say clearly that the test results, tables, and charts all match.",
-   "fix": "Un archivo de salida publicado que la reconstrucción no produjo se indica como \"Only in published\", un archivo que la reconstrucción escribió y que no publicamos como \"Only in rebuilt\", y cualquier cambio como \"Files … differ\". Que los doce archivos coincidan byte a byte significa que coinciden los resultados de las pruebas, todas las tablas y todos los gráficos, hasta el último byte de cada SVG."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 21,
-   "problem": "“Con la garantía práctica” can be read as a guarantee, whereas the English limits the claim to the practical level of assurance SHA-256 provides.",
-   "fix": "Si la huella digital que obtiene coincide, tiene la misma tabla que se usó en las pruebas, con el grado de certeza práctica que ofrece SHA-256."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 23,
-   "problem": "“Dibuja las tablas” suggests that the script renders the tables as drawings, rather than generating the page’s tables and charts from the results.",
-   "fix": "y luego genera las tablas y los gráficos de la página a partir de los resultados."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“No nos corresponde redistribuir” can mean redistribution is not the authors’ responsibility. The English identifies a limit on their right to redistribute the price series.",
-   "fix": "La comprobación de los días tranquilos necesita una serie diaria de precios máximos y mínimos que no tenemos derecho a redistribuir."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Su resultado congelado” blurs the distinction between the check’s empirical result and the frozen output file that is published unchanged.",
-   "fix": "Su archivo de salida congelado se publica sin cambios (<code>data/calm_day_results.json</code>)"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“La carpeta de resultados completa” can be read as a folder of research results. The automatic comparison covers the entire folder of generated files.",
-   "fix": "Compara en ambos sentidos todo el contenido de la carpeta de archivos de salida:"
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“Se detectaría en una semana” can mean detection after a week. “Within a week” sets an upper bound.",
-   "fix": "se detectaría en un plazo máximo de una semana."
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“Demuestra” strengthens what reproduction establishes, while “No demuestra” weakens the limitation by saying only that reproduction does not prove what the English says it does not show.",
-   "fix": "Reproducir un estudio muestra que sus resultados publicados se derivan de sus datos y su código publicados. No muestra que la extracción de los datos de la cadena de bloques fuera correcta, ni que la interpretación del estudio sea acertada."
-  }
- ],
+ "verdict": "Yes. The supplied Spanish segments are faithful enough to publish as a labelled translation. No critical or major discrepancies were found.",
+ "findings": [],
  "could_not_verify": [
-  "The script and sample terminal output referred to in segments 17–19 were not included, so they could not be checked against the surrounding text."
+  "Whether the script and sample output referenced in segments 17–19 were preserved exactly, because neither was included in the supplied material."
  ],
  "responses": {}
 }

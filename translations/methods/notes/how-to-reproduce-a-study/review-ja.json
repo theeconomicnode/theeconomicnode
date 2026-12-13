@@ -1,66 +1,52 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ja",
- "translation_sha256": "e64c51303ec1123f2b5f24122d8818ad6154d988bd030ec47ba02b9599a0867f",
+ "translation_sha256": "49c3240ada7a1f28b7c5f6fe8b509ae880feb22edb26e310c738caa063858513",
  "source_sha256": "58510ae142ea92f20d4de78c565794f4d0335fa3b3d367d84e406faa482e5896",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26408,
- "tokens_in": 6605,
- "tokens_out": 3047,
- "cost_usd": 0.0218,
+ "bytes_sent": 26476,
+ "tokens_in": 6624,
+ "tokens_out": 2306,
+ "cost_usd": 0.0182,
  "usage": {
-  "prompt_tokens": 6605,
-  "completion_tokens": 3047,
-  "total_tokens": 9652,
+  "prompt_tokens": 6624,
+  "completion_tokens": 2306,
+  "total_tokens": 8930,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2531,
+   "reasoning_tokens": 1952,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to identify the study’s own published materials, preserve the distinction between reporting a result and carrying a result-type label, and make two references clear to Japanese readers.",
+ "verdict": "Only after the fixes below. The translation should make clear what readers are invited to send and what a change to a single count means in the fingerprint check.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "「公開データとコード」 can be read as general public data plus code that is not necessarily published. The English specifies the data and code published for the study itself.",
-   "fix": "ビットコイン研究のすべての表とグラフを、その研究で公開されたデータとコードを使って再現し、公開版と比較する方法です。"
+   "segment": 12,
+   "problem": "「その送り方」 leaves unclear what readers should send and omits the explicit recipient in “send us one.” The English directs readers to the challenge page for instructions on submitting a replication to the authors.",
+   "fix": "追試の報告を私たちに送る方法は、<a href=\"/challenge/\">異議申し立てページ</a>に記載しています。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 7,
-   "problem": "「結果の種類も持たず」 reads as saying the note has no kinds of results, rather than saying it carries no result-type label. The English makes that point separately from saying the note reports no result.",
-   "fix": "結果は報告しません。また、結果区分は付いておらず、研究としても数えられません。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 15,
-   "problem": "「第3部」 means “Part 3,” not “layer 3,” and may send readers looking for the wrong heading on the study page.",
-   "fix": "各研究の資料は、その研究ページのレイヤー3で公開しています。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 24,
-   "problem": "「穏やかな日のチェック」 does not say what is calm and can read as a reference to weather or general conditions. The check concerns days with little price movement.",
-   "fix": "値動きの小さい日のチェックには、日次の高値・安値の価格系列が必要ですが、それは私たちが再配布してよいものではありません。"
+   "severity": "critical",
+   "segment": 21,
+   "problem": "「その中の件数が一つでも変わっていれば」 can read as a change of one in the number of records. In “a single count in it,” ‘single’ refers to one of the count values recorded in the daily table, not to the size of the change or the number of rows.",
+   "fix": "日次テーブルに記録されている件数の値が、どれか一つでも変わっていれば、指紋はまったく異なるものになります。"
   }
  ],
  "could_not_verify": [
-  "The Japanese heading actually used for “layer 3” on the referenced study page was not supplied."
+  "The script introduced in segment 17 and the sample output introduced in segment 18 were not included in the supplied material."
  ],
  "responses": {}
 }
