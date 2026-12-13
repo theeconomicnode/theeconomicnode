@@ -1,0 +1,98 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-thread",
+ "post_sha256": "46457a0f2834a3494ee95b51d0d1aa2f00c88491dd48883513a305810c9586fd",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0692,
+ "usage": {
+  "prompt_tokens": 15193,
+  "completion_tokens": 3881,
+  "total_tokens": 19074,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2548,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication-blocking errors. The figures and populations match the study, but the thread should distinguish the count and value measures more clearly, state that ageing’s share remains unresolved, and correct the chart presentation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“Are spent less often than before” leaves the comparison period unstated and does not say that this first result counts coins rather than measuring the amount of bitcoin spent, as part 2 does.",
+   "fix": "Keep the quarter-start and 1,000-sat scope. Specify “Counting coins one by one, whatever their size” and give the comparison: “about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin coins” and “sats” go unexplained. In particular, “small ones are spent more often” can sound as though the same coin can be spent repeatedly.",
+   "fix": "Gloss a sat as “a hundred-millionth of a bitcoin” and clarify: “a coin is spent only once: ‘spent more often’ means more of the coins were spent in a year.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; claim table, first claim",
+   "problem": "“One extra spend a year per five or six coins” is supported, but the text gives no range for that estimate. The claim-table shorthand “bigger coins not” also drops the distinction between no clear change and no change; Bluesky and Nostr preserve that distinction, while X omits the larger-coin comparison.",
+   "fix": "If space permits, add “+0.18 a year per coin, range +0.10 to +0.28.” Replace “bigger coins not” in the claim table with “Bigger coins showed no clear change,” and use that wording on X if space permits."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 2; claim table, second claim",
+   "problem": "“Older coins alone would explain about half” is a conditional estimate, and the platform texts give its wide range. But they leave the condition and the unresolved outcome implicit, while the claim table shortens the estimate to “Older coins explain about 54% of the slowdown.”",
+   "fix": "Keep “would explain” in the claim table as well. State the condition, “suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed,” and the conclusion, “the answer is unresolved.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“0.99 times their value in 2016–17, 0.63 in 2023–25” is accurate, but the wording leaves readers to infer whether these are annualised quarterly rates or measurements of one set of coins followed for a year.",
+   "fix": "Clarify: “Window figures are averages of annualised quarterly rates, not one stock followed through a year.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2 caveat; claim table, second claim",
+   "problem": "“Coins, not people” is accurate but does not make the distinction the claim table credits it with: a coin’s age is not a person’s holding time. It also does not explain that a spend need not be a payment.",
+   "fix": "Expand the caveat to “Coins, not people: a coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 chart and alt text",
+   "problem": "The supplied alt text gives the units and “2014 to 2026,” but the supplied post has no visible source credit or caption, and the alt text does not say that 2026 is partial. The approved alt’s “0.01–1 BTC” also leaves the boundary less clear than the study’s definition.",
+   "fix": "Retain the published caption, “Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026,” and the credit, “Source: The Economic Node. Existing coins only; coins, not people.” Add “2026 to December 9, a partial year,” and use “0.01 to under 1 BTC” in the alt text."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image and alt text",
+   "problem": "The supplied “Line chart, 2014 to 2026” alt text indicates a planned image, but X versions are text only under the house rule.",
+   "fix": "Remove the chart and its alt text from the X version; keep the finding in the post text."
+  }
+ ],
+ "could_not_verify": [
+  "The chart artwork was not supplied, so its visible source credit, caption, axis labels and partial-year markings could not be checked."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,84 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-video",
+ "post_sha256": "00afec93919ea55a271368ffa457e4df31eb0807a4d342a27a9688826677797e",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0199,
+ "usage": {
+  "prompt_tokens": 18945,
+  "completion_tokens": 8122,
+  "total_tokens": 27067,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3872,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No factual blocker in the supplied title or short answer. Add the original study link on Bluesky, clarify what counts as spending, and check that the video retains the published chart information.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky part 1",
+   "problem": "The description ends with “how much is ageing is open” without linking to the original study. The YouTube version already carries the correct link.",
+   "fix": "Append https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“Were spent more often” and “spending from existing bitcoin slowed” leave a newcomer to infer what counts as spending. The study measures output movement, including own-wallet moves, not payments between people.",
+   "fix": "Add “moving a coin need not mean paying anyone” or “moves between one owner's own wallets count as spending.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, three chart descriptions",
+   "problem": "The alt says “each with its published caption”, but its descriptions do not give the chart source or the December 9 cutoff. “Actual value velocity” leaves the unit implicit, and “0.01–1 BTC” leaves the boundary with “1 BTC or more” ambiguous.",
+   "fix": "Retain each published caption and “Source: The Economic Node. Existing coins only; coins, not people.” Give the cutoff as “2026 to December 9, a partial year”, the value unit as “Bitcoin spent each year from existing coins, as a share of those coins”, and the middle size class as “0.01 to under 1 BTC”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“Small coins, yes” answers a question the description does not ask, and “per five or six” leaves the denominator to the reader.",
+   "fix": "Open with “Small coins are spent more often” and use “about one extra spend a year for every five or six coins.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise line into the byline instead of giving it in the standard form.",
+   "fix": "Use the approved promise line as written: “Understanding Bitcoin's economy, one finding at a time.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "The same finding paragraph is reproduced verbatim on all three platforms; only YouTube adds material after it.",
+   "fix": "Keep the published short answer on YouTube and give one social version a distinct opening from the study, such as “Less bitcoin moves, and the coins got older.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the video is silent and captioned and shows all three charts with their full published captions, sources, units and date ranges; no rendered video was supplied.",
+  "Whether a video is attached to the text-only X version.",
+  "Whether CC BY 4.0 applies to the video; the supplied study identifies CC0 for its data and MIT for its code, but does not state the video's licence."
+ ],
+ "responses": {}
+}
