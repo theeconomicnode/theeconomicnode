@@ -1323,6 +1323,31 @@ def literature_block(entry):
                     'or relied on here: ' + '; '.join(e(x['citation']) for x in ni) + '.</p>')
     return out + '</div><!--/en-only-->'
 
+def robustness_block(entry):
+    """Release check 25 (founder decision, Dec 13, 2026): "What survives the alternatives", a table of every finding against
+    the reasonable alternatives tried (study.json robustness), shown in "Methods and full results" just before "What this
+    adds to earlier work". English-only, so it adds no translation segments."""
+    e = html.escape; sj = study_json(entry['slug']); rb = sj.get('robustness') or []
+    if not rb: return ''
+    text = {f.get('id'): f.get('text', '') for f in sj.get('findings') or [] if isinstance(f, dict)}
+    mark = {'holds': 'Holds', 'weakens': 'Weakens', 'fails': 'Does not hold', 'not tested': 'Not tested'}
+    rows = ''.join(f'<tr><td><b>{e(r.get("finding", ""))}</b> <span class="muted">{e(text.get(r.get("finding"), ""))}</span></td>'
+                   f'<td>{e(r.get("alternative", ""))}</td><td>{e(mark.get(r.get("result"), r.get("result", "")))}</td><td>{e(r.get("note", ""))}</td></tr>' for r in rb)
+    return ('<!--en-only--><h3 id="what-survives">What survives the alternatives</h3><p>Each finding against the other reasonable '
+            'choices we could have made, and whether it still holds under them. A finding that weakens or does not hold under '
+            'a reasonable alternative is reported here even when that weakens the headline.</p><div class="tblwrap" tabindex="0"><table>'
+            '<thead><tr><th>Finding</th><th>Alternative</th><th>Result</th><th>What it showed</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><!--/en-only-->')
+
+def add_robustness_block(entry, dest):
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    block = robustness_block(entry)
+    if not block: return
+    doc = open(f, encoding='utf-8').read(); h = doc.find('<h3>What this adds to earlier work</h3>')
+    if h < 0: return
+    open(f, 'w', encoding='utf-8').write(doc[:h] + block + doc[h:])
+
 def add_literature_block(entry, dest):
     f = os.path.join(dest, 'index.html')
     if not os.path.isfile(f): return
@@ -2078,6 +2103,7 @@ def build():
                     if os.path.exists(os.path.join(DIST, 'research', s['slug'], f)): os.remove(os.path.join(DIST, 'research', s['slug'], f))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
             add_literature_block(s, os.path.join(DIST, 'research', s['slug']))
+            add_robustness_block(s, os.path.join(DIST, 'research', s['slug']))
             search_meta(os.path.join(DIST, 'research', s['slug']), json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])
             add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])

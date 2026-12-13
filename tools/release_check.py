@@ -20,7 +20,7 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  12. Freshness: with a "freshness" block, data/latest/status.json (tools/freshness/check.py --apply) is within tolerance
      and its data end no more than 13 days ago (pipeline-plan: data current within a week); WARN if no freshness block.
  13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
-     "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
+     "read" (the full text read and assessed; an abstract or a replication package alone does not count, founder Dec 13, 2026) and how it was read. Any source not read,
      or a page that still says something is unread or still to read, blocks publication. Literature standard (founder,
      Dec 13, 2026): work whose full text we could not obtain goes in literature_search.not_included, is never cited or
      linked, and never also in prior_work; no page claims a complete review. WARN without per-source comparison fields
@@ -79,6 +79,11 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  23. Signature (founder, Dec 13, 2026): SHA256SUMS lists every package file and SHA256SUMS.sig verifies against
      static/allowed_signers (tools/sign.py). Not signed = WARN; a stale or bad signature = FAIL (sign again).
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
+ 25. What survives (founder decision, Dec 13, 2026): study.json "robustness" lists, for every finding in findings[], the
+     reasonable alternatives tried (time window, sample definition, measurement, aggregation, missing data or measurement
+     error) as [{finding, alternative, result, note}], result one of holds / weakens / fails / not tested, each with a note.
+     build.py shows it as a table in "Methods and full results". FAIL when missing or incomplete, from study #20 onward;
+     studies published before the rule (#1 to v1.1, #9 v1, #16 to v2.2) WARN until their next version.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -124,7 +129,7 @@ def prior_work_errors(meta, page_text):
             if e.get('status') != 'read':
                 errs.append(f'{name}: status {e.get("status")!r}, must be "read"')
             if not e.get('how'):
-                errs.append(f'{name}: no "how" (full text, or full data and code)')
+                errs.append(f'{name}: no "how" (how the full text was read)')
     # Literature standard (founder, Dec 13, 2026): work not obtained in full is listed under literature_search.not_included
     # and never cited or relied on; the page never claims the review is complete.
     for x in ((meta.get('literature_search') or {}).get('not_included') or []):
@@ -506,6 +511,33 @@ def relation_errors(meta, site=None, reg=None):
             errs.append(f'addresses {a!r}: {t["slug"]} has no open question with that id')
     return errs
 
+ROBUSTNESS_RESULTS = ('holds', 'weakens', 'fails', 'not tested')
+ROBUSTNESS_BEFORE_RULE = {'1': '1.1', '9': '1.0', '16': '2.2'}  # last version published before check 25
+
+def _vt(v):
+    try: return tuple(int(x) for x in str(v).split('.')) + (0,) * (3 - len(str(v).split('.')))
+    except ValueError: return (999,)
+
+def robustness_errors(meta):
+    """Check 25: the "what survives" table. Returns (errors, grandfathered)."""
+    errs = []; rb = meta.get('robustness')
+    fids = [f.get('id') for f in meta.get('findings') or [] if isinstance(f, dict)]
+    if not rb:
+        errs.append('no "robustness" table (every finding against its reasonable alternatives)')
+    else:
+        seen = set()
+        for i, r in enumerate(rb):
+            if not isinstance(r, dict): errs.append(f'entry {i + 1} is not an object'); continue
+            if r.get('finding') not in fids: errs.append(f'entry {i + 1}: finding {r.get("finding")!r} is not in findings[]')
+            if not r.get('alternative'): errs.append(f'entry {i + 1}: no alternative')
+            if r.get('result') not in ROBUSTNESS_RESULTS: errs.append(f'entry {i + 1}: result must be one of {", ".join(ROBUSTNESS_RESULTS)}')
+            if not r.get('note'): errs.append(f'entry {i + 1}: no note on what the alternative showed')
+            seen.add(r.get('finding'))
+        miss = [f for f in fids if f not in seen]
+        if miss: errs.append('findings with no alternative tried: ' + ', '.join(miss))
+    old = ROBUSTNESS_BEFORE_RULE.get(str(meta.get('id')))
+    return errs, bool(old) and _vt(meta.get('version')) <= _vt(old)
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -588,6 +620,8 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     pw_w = prior_work_warnings(meta)
     if pw_w and not pe: out('WARN', 'literature standard: ' + '; '.join(pw_w[:4]) + (f' (+{len(pw_w) - 4} more)' if len(pw_w) > 4 else ''))
+    rb_e, rb_old = robustness_errors(meta)
+    out(('WARN' if rb_old else 'FAIL') if rb_e else 'PASS', 'what survives' + (': ' + '; '.join(rb_e[:4]) + (' (published before check 25: required at the next version)' if rb_old else '') if rb_e else f': {len(meta.get("robustness") or [])} alternative(s) across every finding'))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     pt_e, pt_w = plain_top(page)
