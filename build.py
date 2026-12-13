@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 S = json.load(open(os.path.join(ROOT, 'site.json')))
 REG = json.load(open(os.path.join(ROOT, 'studies.json')))
-NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact')]
+NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
+       ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
@@ -70,6 +71,9 @@ def subs(text):
                 .replace('{{contact_email}}', contact)
                 .replace('{{methods_notes}}', notes_list())
                 .replace('{{latest_publication}}', latest_publication())
+                .replace('{{home_signup}}', home_signup())
+                .replace('{{studies_published}}', studies_published())
+                .replace('{{territories}}', territories_html())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{promise}}', html.escape(S.get('promise', '')))
                 .replace('{{follow_list}}', follow_list())
@@ -133,7 +137,7 @@ def page_ld(meta, url, title):
 
 def page(meta, body):
     url = S['base_url'] + meta['path'].replace('index.html', '')
-    nav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if meta.get("nav") == k else ""}>{t}</a>' for t, h, k in NAV)
+    nav = ''.join(f'<a href="{h}"{" class=\"nav-sub\"" if k == "subscribe" else ""}{" aria-current=\"page\"" if meta.get("nav") == k else ""}>{t}</a>' for t, h, k in NAV)
     # Titles: a page's "seo_title" when it has one (written for what searchers look for: SEARCH-METADATA.md), else
     # "Page | The Economic Node", unless that runs past about 60 characters, then the page title alone.
     full = f'{meta["title"]} | {S["name"]}'
@@ -251,6 +255,47 @@ def follow_box(slug):
             f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
             f'<a href="/subscribe/">our other channels</a>.</p>'
             + subscribe_form(f'/research/{slug}/', 'sub-email-study') + '</aside>')
+
+def studies_published():
+    """About, "Where things stand": the number of published studies, from the register, so the page cannot go stale
+    (site UI/UX audit, Dec 13, 2026)."""
+    n = sum(1 for x in REG['studies'] if x.get('published') and kind_of(x) == 'study')
+    words = {1: 'One study has', 2: 'Two studies have', 3: 'Three studies have', 4: 'Four studies have', 5: 'Five studies have',
+             6: 'Six studies have', 7: 'Seven studies have', 8: 'Eight studies have', 9: 'Nine studies have', 10: 'Ten studies have'}
+    return words.get(n, f'{n} studies have')
+
+def home_signup():
+    """The study pages' "Get the next finding" box, on the homepage beneath the featured research (site UI/UX audit,
+    founder decision Dec 13, 2026: a visible route to subscribe; no pop-ups, sticky prompts or new email automation)."""
+    if not (S.get('newsletter') or {}).get('buttondown_username'):
+        return ''
+    lead = S.get('promise') or 'Get new research when it is published.'
+    return (f'<aside class="follow-box home" aria-label="Get the next finding"><h2>Get the next finding</h2>'
+            f'<p>{html.escape(lead)} New studies by email, or by <a href="/feed.xml">RSS</a> and '
+            f'<a href="/subscribe/">our other channels</a>.</p>' + subscribe_form('/', 'sub-email-home') + '</aside>')
+
+# The five research territories (Charter). Each homepage card links to the register showing that territory's studies,
+# once at least one is published; until then it is a plain description, not a card that looks clickable but is not.
+TERRITORIES = [('Monetary structure', 'What Bitcoin money is actually made of, and what it can do.'),
+               ('Human economic behaviour', 'How people save, spend, price and plan, as recorded on the ledger.'),
+               ('Economic constraints', 'Costs, limits and trade-offs built into the system.'),
+               ('Emergence and coordination', 'Order that arises without a central authority.'),
+               ('Monetary evolution', 'Transitions, shocks, layers and regimes over time.')]
+
+def territory_id(name):
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+
+def territories_html():
+    e = html.escape
+    have = {s.get('territory') for s in REG['studies'] if s.get('published')}
+    out = []
+    for name, text in TERRITORIES:
+        if name in have:
+            out.append(f'<a class="card linked" href="/research/?topic={territory_id(name)}#findings"><h3>{e(name)}</h3><p>{e(text)}</p>'
+                       f'<p class="go">See the research <span aria-hidden="true">→</span></p></a>')
+        else:
+            out.append(f'<div class="card quiet"><h3>{e(name)}</h3><p>{e(text)}</p><p class="go muted">Research in preparation</p></div>')
+    return '<div class="grid territories">' + ''.join(out) + '</div>'
 
 def suggest_box(slug, title):
     """Not shown on study pages since December 12, 2026 (founder: the page is busy enough); kept for reference.
@@ -680,12 +725,25 @@ def latest_publication():
                 '<p class="head">Research programme underway</p><p>Our first studies are in confirmation testing. Each will be '
                 'published with its methods, limitations and supporting materials, once it has passed technical review and '
                 'independent challenge. Nothing is published to fill a calendar.</p></aside>')
-    date, kind, href, title, text = max(items, key=lambda x: x[0])
+    items.sort(key=lambda x: x[0], reverse=True)
+    date, kind, href, title, text = items[0]
     more = 'Read the study' if kind == 'study' else f'Read the {CATS[kind][0].lower()}'
-    return (f'<aside class="status latest" aria-label="Latest publication"><p class="label">Latest publication · '
+    # The research is the visual identity (brand rule): the featured study shows its key chart, the frozen published
+    # chart that best carries its conclusion (site UI/UX audit, founder decision Dec 13, 2026).
+    kc = study_json(href.strip('/').split('/')[-1]).get('key_chart') or {}
+    fig = (f'<a class="kc" href="{href}" tabindex="-1"><img src="{href}outputs/{e(kc["file"])}" alt="{e(kc["alt"])}" '
+           f'width="600" height="338" loading="lazy"></a>') if kc.get('file') and kc.get('alt') else ''
+    card = (f'<aside class="status latest" aria-label="Latest publication"><p class="label">Latest publication · '
             f'{badge(kind)} <span class="muted">{long_date(date)}</span></p>'
-            f'<p class="head"><a href="{href}">{e(title)}</a></p><p>{e(text)}</p>'
+            f'<h2 class="head"><a href="{href}">{e(title)}</a></h2>{fig}<p>{e(text)}</p>'
             f'<p><a href="{href}">{more}</a> · <a href="/research/">All publications in the register</a></p></aside>')
+    # A compact list of the next most recent studies, only when there are any (no padding to a fixed number).
+    rest = items[1:3]
+    if rest:
+        card += ('<div class="more-research"><p class="label">More research</p><ul>'
+                 + ''.join(f'<li><a href="{h}">{e(t)}</a> <span class="muted">{long_date(d)}</span></li>' for d, _, h, t, _ in rest)
+                 + '</ul></div>')
+    return card
 
 def register_item(s):
     """One published study in the register: its key chart as a thumbnail (the frozen, published chart
@@ -703,7 +761,7 @@ def register_item(s):
     theme = ' · '.join(x for x in [th.get('question', '')] + list(th.get('mechanism') or []) if x)
     rels = '; '.join(f'{e(lab.lower())} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>' for t, _, lab, _ in relations(sj) + inverse_relations(s['slug']))
     extra = (f'<br><small class="muted">Theme: {e(theme)}</small>' if theme else '') + (f'<br><small class="muted">Related: {rels}</small>' if rels else '')
-    return (f'<li>{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
+    return (f'<li data-topic="{territory_id(s.get("territory") or "")}">{thumb}<div>{badge(kind_of(s))} <span class="muted">{meta}</span><br><a class="pt" href="{href}">{e(s["title"])}</a>'
             f'<br><small>{e(caption)}</small>{extra}</div></li>')
 
 def data_through_box(dest):
@@ -1143,10 +1201,55 @@ def corrections_body():
             'and whether it affects a conclusion. Earlier versions stay available, and a correction never silently replaces a published number.</p>')
     return body + ('<ul class="corrections">' + ''.join(h for _, h in items) + '</ul>' if items else '<p>None yet.</p>')
 
-BUILD_CSS = ('<style id="build-parts">.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
+BUILD_CSS = ('<style id="build-parts">'
+             # Site UI/UX audit (Dec 13, 2026): header Subscribe link, five header links on one row at 390px, usable tap
+             # heights for the use bar, per-chart controls and footer links, and long identifiers that wrap.
+             '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
+             '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
+             'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
+             'footer li.social a{padding:6px 2px}code,kbd,samp{overflow-wrap:anywhere}'
+             'details.toc{margin:-8px 0 18px;font-size:var(--t-small)}details.toc summary{cursor:pointer;color:var(--acc);padding:3px 0}'
+             'details.toc ol{margin:6px 0 0;padding-left:1.4em}details.toc li{margin:0;padding:4px 0;line-height:1.4}'
+             '.tblwrap{overflow-x:auto;margin:1em 0}.tblwrap table{margin:0}'
              'code{overflow-wrap:anywhere}details.layer table:not(.tblwrap table){display:block;overflow-x:auto;max-width:100%}.related{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans)}'
              '.related h2{font-size:1.1rem;margin:0 0 8px}.related ul{margin:0;padding-left:1.1em}.related li{margin:6px 0;font-size:var(--t-small)}'
              '.related+.where-next,.connections+.where-next,.related+.connections{margin-top:24px}.next-q ul{margin-top:0}.further{color:var(--ink2)}.findings{list-style:none;padding:0}.findings li{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}.fmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}#technical-summary span{font-weight:400;color:var(--ink3);margin-left:6px;font-size:var(--t-small)}</style>')
+
+def add_article_toc(dest):
+    """Long studies: the article's section headings, collapsed inside the layers menu line (site UI/UX audit, founder
+    decision Dec 13, 2026), so a reader can jump back to "What the blockchain can't tell us" or "Questions" without
+    scrolling twenty screens. Gives each layer-1 <h2> an id where it has none. English-only (tools/translate MARK):
+    translated pages keep the plain layers menu, so no new segments are created for translation."""
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    doc = open(f, encoding='utf-8').read()
+    m = re.search(r'<nav class="layers"[^>]*>.*?</nav>\n?', doc, re.S)
+    end = doc.find('<details class="layer"')
+    if not m or end < 0 or 'class="toc"' in doc: return
+    # Only the article's own sections: stop before the parts build.py adds after it (related research, connections,
+    # where next, the subscribe and support boxes).
+    stops = [i for i in (doc.find(k, m.end()) for k in ('<nav class="related"', '<nav class="connections"', '<nav class="where-next"',
+             '<aside', '<!--en-only-->')) if 0 <= i < end]
+    stop = min(stops) if stops else end
+    body = doc[m.end():stop]
+    seen, items = set(), []
+    def tag(h):
+        attrs, text = h.group(1), h.group(2)
+        plain = html.unescape(re.sub(r'<[^>]+>', '', text)).strip()
+        hid = re.search(r'\bid="([^"]+)"', attrs)
+        if hid: hid = hid.group(1)
+        else:
+            base = 's-' + (re.sub(r'[^a-z0-9]+', '-', plain.lower()).strip('-')[:48] or 'section'); hid = base; k = 2
+            while hid in seen or f'id="{hid}"' in doc: hid = f'{base}-{k}'; k += 1
+            attrs += f' id="{hid}"'
+        seen.add(hid); items.append((hid, plain))
+        return f'<h2{attrs}>{text}</h2>'
+    body = re.sub(r'<h2([^>]*)>(.*?)</h2>', tag, body, flags=re.S)
+    if len(items) < 6: return
+    toc = ('<!--en-only--><details class="toc"><summary>Sections of the article</summary><ol>'
+           + ''.join(f'<li><a href="#{html.escape(i)}">{html.escape(t)}</a></li>' for i, t in items) + '</ol></details><!--/en-only-->\n')
+    doc = doc[:m.end()] + toc + body + doc[stop:]
+    open(f, 'w', encoding='utf-8').write(doc)
 
 def add_build_css(dest):
     """Study pages carry their own stylesheet; the parts build.py adds (related research, findings and revision tables,
@@ -1154,8 +1257,15 @@ def add_build_css(dest):
     f = os.path.join(dest, 'index.html')
     if not os.path.isfile(f): return
     doc = open(f, encoding='utf-8').read()
+    # Study pages carry their own header: give it the same Subscribe link as every other page (site UI/UX audit,
+    # founder decision Dec 13, 2026). The header is outside <main>, so translations are unaffected.
+    if 'class="nav-sub"' not in doc:
+        doc = re.sub(r'(<nav aria-label="Main">.*?)(</nav>)',
+                     lambda m: m.group(1) + f'<a class="nav-sub" href="{S["base_url"]}/subscribe/">Subscribe</a>' + m.group(2),
+                     doc, count=1, flags=re.S)
     if 'id="build-parts"' not in doc and '</head>' in doc:
-        open(f, 'w', encoding='utf-8').write(doc.replace('</head>', BUILD_CSS + '</head>', 1))
+        doc = doc.replace('</head>', BUILD_CSS + '</head>', 1)
+    open(f, 'w', encoding='utf-8').write(doc)
 
 def add_layer3_extra(entry, dest):
     """Appends measures used and independent copies at the end of layer 3 (<details class="layer" id="materials">)."""
@@ -1316,21 +1426,36 @@ def open_questions_register(pub):
     return (f'<details class="openq"><summary>Questions our studies leave open ({len(lis)})</summary><p class="muted">Each published study ends '
             f'with the questions it could not answer. They feed our list of future studies; when a later study takes one up, it is linked here and under the question.</p><ul>{"".join(lis)}</ul></details>')
 
+# Topic links from the homepage (/research/?topic=<territory>): a small script shows that territory's studies and a
+# line to show them all. Without the script, or with an unknown topic, every study is listed.
+TOPIC_FILTER_NOTE = '<p class="topic-note" hidden></p>'
+TOPIC_FILTER_JS = ('<script>(function(){var t=new URLSearchParams(location.search).get("topic");if(!t)return;'
+                   'var li=document.querySelectorAll("ul.register>li"),n=0,name="";li.forEach(function(x){if(x.dataset.topic===t){n++;'
+                   'name=x.querySelector(".muted").textContent}else x.hidden=true});var p=document.querySelector(".topic-note");'
+                   'if(!n){li.forEach(function(x){x.hidden=false});return}p.innerHTML="";p.append("Showing research on "+name+". ");'
+                   'var a=document.createElement("a");a.href="/research/#findings";a.textContent="Show all studies";'
+                   'a.onclick=function(ev){ev.preventDefault();li.forEach(function(x){x.hidden=false});p.hidden=true;'
+                   'history.replaceState(null,"","/research/#findings")};p.append(a);p.hidden=false})()</script>')
+
 def register_body():
     """The authoritative index of everything we publish. Posts, videos, emails and methods notes link back here."""
-    pub = [s for s in REG['studies'] if s.get('published')]
+    # Newest publication first (site UI/UX audit, founder decision Dec 13, 2026); ordered by publication date, never by
+    # study number.
+    pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
     out = ['<h1>Research register</h1>',
            '<p class="lede">The authoritative index of everything we publish, including null and narrower results. Each study\'s '
-           'own page carries its current version, and corrections are listed below. Posts, videos and emails link back here or to the permanent page of a study.</p>',
+           'own page carries its current version, and corrections are listed below.</p>',
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
            '<h2 id="findings">Studies</h2>']
     if pub:
-        out.append('<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>')
+        out.append(TOPIC_FILTER_NOTE + '<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>' + TOPIC_FILTER_JS)
         out.append(open_questions_register(pub))
         out.append(most_read())
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
+    out.append('<h2 id="methods-notes">Methods notes</h2>'
+               '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type: confirmed, narrower, null or inconclusive.</li>'
                '<li><b>Version and permanent identifier.</b> Each version is dated and keeps its own address; earlier versions stay available.</li>'
@@ -1340,8 +1465,6 @@ def register_body():
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
-    out.append('<h2 id="methods-notes">Methods notes</h2>'
-               '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="corrections">Corrections and revisions</h2><p>All of them, with reasons, are on the <a href="/corrections/">corrections page</a>.</p>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
@@ -1613,6 +1736,7 @@ def build():
             add_build_css(os.path.join(DIST, 'research', s['slug']))
             add_data_through(os.path.join(DIST, 'research', s['slug']))
             add_embeds(s, os.path.join(DIST, 'research', s['slug']))
+            add_article_toc(os.path.join(DIST, 'research', s['slug']))
             add_support(os.path.join(DIST, 'research', s['slug']))
             add_press(s, os.path.join(DIST, 'research', s['slug']))
             add_ai_context(s, os.path.join(DIST, 'research', s['slug']))
