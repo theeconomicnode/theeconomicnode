@@ -2037,8 +2037,8 @@ def serve_versions():
             open(f, 'w', encoding='utf-8').write(doc)
 
 def finish_study_pages():
-    """Runs after the translations are built, so neither change creates or breaks a translation segment (website audit,
-    founder decision Dec 13, 2026). (1) The "Layer 2" / "Layer 3" kickers on the closed sections go, in every language:
+    """Runs before the translations are built, on the English page, so translations are made from the finished page that
+    translate.py prepare/check read (website audit, founder decision Dec 13, 2026). (1) The "Layer 2" / "Layer 3" kickers on the closed sections go, in every language:
     the headings ("Methods and full results", "Research materials, code and data") already say what each holds.
     (2) The English page's date line is generated from the record: any hand-written "Last reassessed <date>" is replaced
     by "Last revised <date>", the latest change in the study's changelog after its publication day, or dropped when
@@ -2222,8 +2222,10 @@ def build():
     # for the current English text are built; the English page then gets hreflang links (no visible language switch).
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
     from translation import build_translations
-    translated = build_translations(DIST, S['base_url'])
+    # finish_study_pages runs first: build_translations must read the same English page that translate.py reads
+    # (the finished one), or every segment it changes (date line, layer kickers) blocks the study's translations.
     finish_study_pages()
+    translated = build_translations(DIST, S['base_url'])
     serve_versions()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
