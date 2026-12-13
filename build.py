@@ -1168,6 +1168,47 @@ def archive_links(entry):
             ('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}'),
             ('The code and data repository, on Software Heritage', f'https://archive.softwareheritage.org/browse/origin/?origin_url={repo}')]
 
+def literature_block(entry):
+    """The literature standard (founder, Dec 13, 2026), drawn from study.json and placed at the end of "What this adds to
+    earlier work" in the methods section: each source read and assessed, compared on data, period, method and findings
+    (prior_work[].data/.period/.method/.finding/.comparison), how the search was done (literature_search: date, where,
+    terms) and relevant work not included because its full text was unavailable (literature_search.not_included: never
+    cited or relied on). Shown only once a study records them. English-only, so it adds no translation segments."""
+    e = html.escape; sj = study_json(entry['slug'])
+    rows = [p for p in sj.get('prior_work') or [] if p.get('comparison')]
+    ls = sj.get('literature_search') or {}
+    if not rows and not ls: return ''
+    out = '<!--en-only--><div class="lit-std">'
+    if rows:
+        def cite(p):
+            c = e(p['citation']); return f'<a href="{e(p["url"])}">{c}</a>' if p.get('url') else c
+        out += ('<p><b>Each source compared.</b> Every source below was read in full and assessed; only these are relied on.</p>'
+                '<div class="tblwrap"><table><thead><tr><th>Source</th><th>Data and period</th><th>What it found</th><th>How this study compares</th></tr></thead><tbody>'
+                + ''.join(f'<tr><td>{cite(p)}</td><td>{e(p.get("data", ""))}{(" · " + e(p["period"])) if p.get("period") else ""}</td>'
+                          f'<td>{e(p.get("finding", ""))}</td><td>{e(p["comparison"])}</td></tr>' for p in rows) + '</tbody></table></div>')
+    if ls:
+        where = ', '.join(ls.get('where') or []); terms = '; '.join(f'"{t}"' for t in ls.get('terms') or [])
+        out += (f'<p><b>How we searched.</b> {e(where)}' + (f', with the terms {e(terms)}' if terms else '')
+                + (f', last on {long_date(ls["date"])}' if ls.get('date') else '') + '. A search record shows what we looked for; it is not '
+                'proof that nothing comparable exists, and this list is not a complete review of the literature.</p>')
+        ni = ls.get('not_included') or []
+        if ni:
+            out += ('<p><b>Relevant work not included.</b> We found these but could not obtain their full text, so they are not cited '
+                    'or relied on here: ' + '; '.join(e(x['citation']) for x in ni) + '.</p>')
+    return out + '</div><!--/en-only-->'
+
+def add_literature_block(entry, dest):
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    block = literature_block(entry)
+    if not block: return
+    doc = open(f, encoding='utf-8').read(); h = doc.find('<h3>What this adds to earlier work</h3>')
+    if h < 0: h = doc.find('What this adds to earlier work</h3>')
+    if h < 0: return
+    nxt = [i for i in (doc.find('<h3', h + 10), doc.find('</details>', h)) if i > 0]
+    if not nxt: return
+    i = min(nxt); open(f, 'w', encoding='utf-8').write(doc[:i] + block + doc[i:])
+
 def layer3_extra(entry):
     e = html.escape; sj = study_json(entry['slug'])
     ms = [m for mid in sj.get('measures') or [] for m in MEASURES['measures'] if m['id'] == mid]
@@ -1897,6 +1938,7 @@ def build():
                 for f in (SIGN.SUMS, SIGN.SIG):
                     if os.path.exists(os.path.join(DIST, 'research', s['slug'], f)): os.remove(os.path.join(DIST, 'research', s['slug'], f))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
+            add_literature_block(s, os.path.join(DIST, 'research', s['slug']))
             search_meta(os.path.join(DIST, 'research', s['slug']), json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])
             add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])
