@@ -1,80 +1,74 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "f7ab2a536e8def99b5ca092fae8027ef2eb9c0788357b989d13105962d6b22f6",
- "source_sha256": "4a86d152d4d16cda1e735e304022bfa7c5a1e8074c4eb2b9bae7c736af4c678a",
+ "translation_sha256": "70046a919a9362aaa017050254f00b0ad615fd076ce9c69bff9b0ca6bb0de7ac",
+ "source_sha256": "574535b83f1766180e83dd3f7f10778f1a0889e23d58290b7090dc4ff0a0766f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 145852,
- "tokens_in": 40778,
- "tokens_out": 12396,
- "cost_usd": 0.1028,
+ "bytes_sent": 146513,
+ "tokens_in": 40990,
+ "tokens_out": 8394,
+ "cost_usd": 0.083,
  "usage": {
-  "prompt_tokens": 40778,
-  "completion_tokens": 12396,
-  "total_tokens": 53174,
+  "prompt_tokens": 40990,
+  "completion_tokens": 8394,
+  "total_tokens": 49384,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 11407,
+   "reasoning_tokens": 7569,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Japanese needs to state the dollar-rounding rule unambiguously and preserve what the period comparison, audit date, and pending effect-size disclosure refer to.",
+ "verdict": "Only after the fixes below. The lead finding needs to compare how often amounts are round under the two measures and make clear that bitcoin-round amounts became rarer, not smaller.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 30,
-   "problem": "「2015–19 年から 2022–26 年にかけて」 can read as a change over one continuous span rather than a comparison of two periods. 「10,000 sats の割合」 also leaves unclear that the share counts all exact multiples, not just outputs of exactly 10,000 sats.",
-   "fix": "2015–19 年と 2022–26 年を比べると、10,000 sats の整数倍に当たる小口出力の割合は約 13 パーセントポイント低下した一方、ドルで切りのいい小口出力の割合の上昇は 1 パーセントポイント未満でした。"
+   "severity": "critical",
+   "segment": 7,
+   "problem": "「ビットコインの主な切りのいい単位よりも」 compares dollar rounding with bitcoin units themselves rather than with rounding under the main bitcoin measure. 「金額がずっと少なくなった」 can also mean that the amounts got smaller; the English says they occurred much less often.",
+   "fix": "<b>少額のビットコインの支払いでは今、ビットコインの主な刻みを基準に切りがいい金額よりも、ドルで切りがいい金額のほうが多く、その主な理由は、ビットコインで切りのいい金額が現れる割合が大きく下がったことです。</b>"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "「切りのいいドル額…の 1% 以内に入る」 can mean that the amount is at most 1% of the reference figure. The test instead counts amounts whose deviation from the reference figure is no more than 1% of that figure.",
-   "fix": "その日の終値でドルに換算した金額と、切りのいいドル額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた額）との差が、その切りのいいドル額の 1% 以内に収まる出力を数えます。"
+   "severity": "major",
+   "segment": 13,
+   "problem": "As a standalone accessibility label, 「この研究の層」 reads as literal strata and does not identify the three parts of the study page.",
+   "fix": "この研究の構成"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 149,
-   "problem": "「切りのいい額の 1% 以内」 can be read as an upper limit of 1% of the reference amount rather than a tolerance around it. This changes the test being compared with the fixed sat step.",
-   "fix": "ドルの検定は相対的です。切りのいい額からのずれが、その額の 1% 以内かどうかを判定するため、金額の大小によらず同じ厳しさです。"
+   "severity": "major",
+   "segment": 80,
+   "problem": "「ドルまたは sats で表したときに一定のままか」 reads as a single yes-or-no question about either denomination. The English contrasts staying fixed in dollars with staying fixed in sats.",
+   "fix": "定期的な支払いの金額は、ドル建てで一定なのでしょうか、それとも sats 建てで一定なのでしょうか？"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 164,
-   "problem": "「12月9日の意思決定ログと実行ログ」 attaches December 9 to the logs and can be read as dating both. The English dates the act of recording the hash in the decision log and separately says the hash is also in the run log.",
-   "fix": "この値は12月9日に私たちの意思決定ログに記録し、実行ログにも記録しました。"
+   "segment": 150,
+   "problem": "「平穏日で検定済み」 implies that the effect of volatility on detecting round-dollar amounts was itself formally tested. The English points to the calm-day check, which cannot separate detection from differences in activity.",
+   "fix": "ボラティリティが高いと、ドルで切りのいい金額を見逃しやすくなります（平穏日のチェックで調べました）。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 334,
-   "problem": "「事後の効果の大きさの説明」 can make 「事後」 modify the effect size, as if the note concerned a post-event effect. In the English, it is the disclosure about effect sizes that is to be made after the fact.",
-   "fix": "方法ページで効果の大きさを事後に説明すると約束しており、その説明は今後追加する予定であること（バージョン 1.1）をページに記しました。"
+   "segment": 338,
+   "problem": "「ドルの切りのいい額とステーブルコインに関する論文」 presents round-dollar amounts and stablecoins as separate topics. The English identifies the removed paper as a study of round-dollar amounts in stablecoins.",
+   "fix": "ステーブルコインにおけるドルで切りのいい金額を扱った論文（Applied Economics Letters、2026）は、本文を読めなかったため引用文献から外し、その論文との比較も取り下げました。"
   }
  ],
  "could_not_verify": [
-  "Segment 128: Read in isolation, “first lead” could mean the earliest lead of any kind. The translation takes it to mean the start of the lasting lead, consistent with segments 64 and 242.",
-  "The linked pages were not supplied, so I could not verify whether any descriptive internal link text is also an official page title subject to the glossary’s citation rule."
+  "In segment 128, “first lead in 2025” cannot mean the first lead ever, because the same sentence notes earlier leads. The Japanese reads it as the first year of the lasting lead, which is consistent with the rule stated elsewhere on the page.",
+  "The supplied segments do not include the rendered charts or the contents of the linked research materials, so those could not be checked against the page text."
  ],
- "responses": {
-  "F1": "rejected: unchanged segment, accepted in three earlier review rounds; this new round was triggered only by one added site-wide subscribe line. ",
-  "F2": "rejected: unchanged segment, accepted in three earlier review rounds; this new round was triggered only by one added site-wide subscribe line. 「…の 1% 以内」 is the standard way to express a ±1% tolerance band around the reference amount, and the ±1% definition is given at first use.",
-  "F3": "rejected: same as F2.",
-  "F4": "rejected: wording adopted for the previous round's finding on this sentence; the date attaches to the recording, as in the English.",
-  "F5": "rejected: unchanged segment, accepted in three earlier review rounds; this new round was triggered only by one added site-wide subscribe line. "
- }
+ "responses": {}
 }

@@ -1,71 +1,81 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "pt-BR",
- "translation_sha256": "f3389a6098a6af8abb831922ec9be216d4ffd202a293ec828159d37f2968dd61",
- "source_sha256": "4a86d152d4d16cda1e735e304022bfa7c5a1e8074c4eb2b9bae7c736af4c678a",
+ "translation_sha256": "18899a2d1e4bf086b9620fec1849f97fce3da588d0e03822fc98f11aa6d2db4f",
+ "source_sha256": "574535b83f1766180e83dd3f7f10778f1a0889e23d58290b7090dc4ff0a0766f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 132704,
- "tokens_in": 35649,
- "tokens_out": 7602,
- "cost_usd": 0.0737,
+ "bytes_sent": 133366,
+ "tokens_in": 35855,
+ "tokens_out": 6989,
+ "cost_usd": 0.0708,
  "usage": {
-  "prompt_tokens": 35649,
-  "completion_tokens": 7602,
-  "total_tokens": 43251,
+  "prompt_tokens": 35855,
+  "completion_tokens": 6989,
+  "total_tokens": 42844,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6947,
+   "reasoning_tokens": 6124,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation blurs the distinction between expressing and setting prices, narrows a limitation about token identification, and makes 2025 sound like the first dollar lead ever rather than the start of the lasting lead under the study’s rule. The archival disclosure should also identify the independent archives as services, not files.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish annual shares from an annualized rate, declining frequency from shrinking amounts, and the start of a lasting lead from the first year dollars ever led. It also needs to preserve the distinction between setting and displaying prices and clarify the scope of the token-output limitation.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 57,
-   "problem": "“Só então para expressar preços” can mean displaying prices in a currency after conversion. “Only then price things in” describes setting prices in that currency, which is the stage the study says it cannot test.",
-   "fix": "primeiro algo que as pessoas usam para poupar, depois para pagar e só então para definir preços nessa moeda."
+   "severity": "critical",
+   "segment": 11,
+   "problem": "“Variou entre 1,7% e 5,1% ao ano” reads as an annualized rate. The figures are the low and high shares observed across individual years, not a rate per year.",
+   "fix": "A parcela de valores redondos em dólares variou, conforme o ano, entre 1,7% e 5,1% e foi, em média, um pouco mais alta do que em 2015–19."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 72,
-   "problem": "“Não permitem identificar esses protocolos” resolves the ambiguous “can't identify them” as referring only to protocols. That leaves open the possibility that the data can identify individual token outputs, narrowing the limitation discussed in this paragraph.",
-   "fix": "O momento é compatível com protocolos de tokens, mas estes dados não permitem fazer essa identificação."
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Os valores redondos em bitcoin minguaram” can mean that the amounts themselves got smaller. The heading describes a decline in how often small outputs have round bitcoin amounts.",
+   "fix": "Os valores redondos em bitcoin ficaram menos frequentes entre as saídas pequenas"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 128,
-   "problem": "“Lideram pela primeira vez em 2025” reads as the first dollar lead ever, contradicting the earlier leads reported in the same sentence. The study’s dating rule identifies 2025 as the first year of the lasting lead in both groups, not the first year dollars were ahead.",
-   "fix": "Os dólares passam a liderar de forma duradoura em 2025, tanto no conjunto de todos os dias quanto no recorte dos dias calmos; nos dias calmos, os dólares também estavam à frente em 2020–22, e o resultado foi classificado como “empate” em 2023–24."
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Porque os valores redondos em bitcoin minguaram” can attribute the dollar lead to smaller bitcoin amounts rather than to round bitcoin amounts becoming less frequent.",
+   "fix": "Uma segunda surpresa: no longo prazo, os dólares assumiram a liderança sobretudo porque os valores redondos em bitcoin ficaram menos frequentes."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 345,
-   "problem": "“Salvos em arquivos públicos independentes” can be read as saved in separate public files. The English says the copies are deposited with independent public archives so they remain available if the site goes offline.",
-   "fix": "No momento da publicação, a página, seus dados e seu código são preservados em serviços independentes de arquivamento público, para que continuem disponíveis mesmo que este site saia do ar."
+   "segment": 57,
+   "problem": "“Expressar preços” can mean displaying or converting prices already set in another currency. “Price things in” refers to using the currency to set prices.",
+   "fix": "primeiro algo que as pessoas usam para poupar, depois para pagar e só então para definir preços nessa moeda"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“Não permitem identificar esses protocolos” resolves the ambiguous “can't identify them” as an inability to identify the protocols themselves. The sensitivity check concerns whether the data can identify which outputs are associated with token protocols.",
+   "fix": "O momento é compatível com protocolos de tokens, mas estes dados não permitem identificar quais saídas estão associadas a eles."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 128,
+   "problem": "“Lideram pela primeira vez em 2025” reads as the first lead ever, even though the same sentence reports a lead on calm days in 2020–22. The rule explained in segments 64 and 242 dates the start of the lasting lead to 2025.",
+   "fix": "A liderança duradoura dos dólares começa em 2025, tanto considerando todos os dias quanto considerando apenas os dias calmos; nos dias calmos, os dólares também estavam à frente em 2020–22, e o resultado foi classificado como “empate” em 2023–24."
   }
  ],
  "could_not_verify": [
-  "Segment 72: The English does not unambiguously establish whether “them” refers to token protocols or token outputs."
+  "Segment 72: the English does not explicitly identify the referent of “them”; the proposed wording follows the scope of the sensitivity check described in segments 256 and 259.",
+  "Segment 99: the supplied material does not establish whether the link text is a formal page title or a descriptive label, so the glossary rule for citing the project's own page titles could not be checked."
  ],
- "responses": {
-  "F1": "rejected: repeats a finding raised with reasons in the previous round (see that round's responses). Unchanged segment; \"expressar preços\" matches the plain-language English.",
-  "F2": "rejected: reverses the fix made for the previous round's finding on this sentence. The English \"can't identify them\" follows \"token protocols\"; the paragraph already says these data cannot tell which outputs are tokens.",
-  "F3": "rejected: reverses the fix made for the previous round's finding on this sentence. The previous round asked us not to add \"duradoura\"; the sentence now follows the English \"Dollars first lead in 2025\", and the crossover rule is defined in the methods section.",
-  "F4": "rejected: unchanged segment, accepted in three earlier review rounds; this new round was triggered only by one added site-wide subscribe line. "
- }
+ "responses": {}
 }

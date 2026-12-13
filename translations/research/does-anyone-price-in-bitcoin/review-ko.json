@@ -1,104 +1,87 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ko",
- "translation_sha256": "76990965df89b664573a91f5465b7dd4a8168bac4f3f3dcd4361e428d2d40376",
- "source_sha256": "4a86d152d4d16cda1e735e304022bfa7c5a1e8074c4eb2b9bae7c736af4c678a",
+ "translation_sha256": "29cba6397264c89cd5c65fd3f747377b23bf96749f26d7b2015a4f322d8d3192",
+ "source_sha256": "574535b83f1766180e83dd3f7f10778f1a0889e23d58290b7090dc4ff0a0766f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 139125,
- "tokens_in": 38557,
- "tokens_out": 7628,
- "cost_usd": 0.0767,
+ "bytes_sent": 139807,
+ "tokens_in": 38772,
+ "tokens_out": 10219,
+ "cost_usd": 0.0899,
  "usage": {
-  "prompt_tokens": 38557,
-  "completion_tokens": 7628,
-  "total_tokens": 46185,
+  "prompt_tokens": 38772,
+  "completion_tokens": 10219,
+  "total_tokens": 48991,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6394,
+   "reasoning_tokens": 9278,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean needs to distinguish the dollar test’s tolerance from an amount cutoff, specify what changes in the proposed amount-scaled test, and preserve the study’s limitations on what the data show.",
+ "verdict": "Only after the fixes below. The summary needs to keep the explanation tied to the same bitcoin rounding units as the comparison. The proposed follow-up test, the distinction between thinking in a currency and thinking about it, and the email privacy assurance also need clearer wording.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 18,
-   "problem": "“딱 떨어지는 달러 금액의 1% 이내에 있는 출력” can read as outputs worth no more than 1% of the benchmark. The English counts outputs whose converted value differs from the benchmark by no more than 1%.",
-   "fix": "파란 선은 그날 가격으로 환산한 출력 금액이 딱 떨어지는 달러 금액과 1% 이내로 차이 나는 출력을 센 뒤, 우연히 그 범위에 들어올 것으로 예상되는 수를 뺀 값을 나타냅니다."
+   "segment": 7,
+   "problem": "The English says that “those round-bitcoin amounts” became rarer, referring back to the main round units. “비트코인으로 딱 떨어지는 금액” drops that reference and can be read as extending the explanation to amounts that are round under any bitcoin criterion.",
+   "fix": "<b>이제 비트코인 소액 지불은 비트코인의 주요 기준 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 더 많으며, 주된 이유는 그 기준 단위의 배수인 금액이 훨씬 드물어졌기 때문입니다.</b>"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 36,
-   "problem": "“금액에 따라 크기가 조정되는 비트코인 검정” leaves it unclear what changes and can be read as changing the statistical size of the test. The proposed check changes the rounding criterion with the amount, rather than using a fixed sats step.",
-   "fix": "sats 간격의 영향을 알아보려면 금액에 따라 반올림 판정 기준을 조정하는 비트코인 검정이 필요합니다."
+   "problem": "“금액에 따라 크기가 조정되는 비트코인 검정” refers to adjusting the test's unspecified size. The English means that the criterion for what counts as round should scale with the amount.",
+   "fix": "sats 간격의 영향을 알아보려면 금액에 따라 판정 기준이 달라지는 비트코인 검정이 필요합니다."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“달러]의 1% 이내에 있는 출력” can be read as applying a cutoff at 1% of the benchmark amount rather than a tolerance around it. This is the FAQ’s operational definition of dollar rounding.",
-   "fix": "그날 종가로 환산한 출력 금액이 딱 떨어지는 달러 금액[(1, 2, 2.5, 5 중 하나) × 10ⁿ 달러]과 1% 이내로 차이 나는 경우를 세고, 그 집계치에서 우연히 그 범위에 들어올 것으로 예상되는 출력 수를 빼서 달러로 딱 떨어지는 출력 수로 삼습니다."
+   "severity": "major",
+   "segment": 57,
+   "problem": "“누군가 머릿속에 둔 통화” means a currency someone has in mind. The limitation concerns which currency people use as their mental reference when thinking about amounts.",
+   "fix": "금액이 어느 통화로 딱 떨어지는지만으로는 가격도, 사람들이 어느 통화를 기준으로 금액을 생각하는지도, 화폐가 어느 발전 단계에 있는지도 알 수 없습니다."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 149,
-   "problem": "“딱 떨어지는 금액의 1% 이내” can mean at most 1% of the benchmark amount. The comparison with the fixed bitcoin step depends on the dollar test using a relative tolerance around the benchmark.",
-   "fix": "달러 검정은 상대적입니다. 딱 떨어지는 기준 금액과의 차이가 그 기준 금액의 1% 이내여야 하므로, 금액 규모와 관계없이 똑같이 엄격합니다."
+   "severity": "major",
+   "segment": 103,
+   "problem": "“비트코인 경제를 발견 하나씩 이해합니다” is syntactically unclear: “비트코인 경제를 발견” can be read as “discovering the Bitcoin economy,” obscuring that the reader builds understanding one research finding at a time.",
+   "fix": "발견을 하나씩 살펴보며 비트코인 경제를 이해합니다."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 149,
-   "problem": "“금액에 따라 크기가 조정되는 검정” leaves the scaling rule unspecified in Korean: the rounding criterion, not the statistical test size, is to vary with the amount.",
-   "fix": "다음 스캔에서는 금액에 따라 반올림 판정 기준을 조정하는 검정을 두 통화 모두에 적용할 계획입니다."
+   "severity": "critical",
+   "segment": 106,
+   "problem": "“주소를 판매하지 않습니다” states a general practice but drops the explicit “never” from the privacy assurance.",
+   "fix": "이메일 주소는 절대 판매하지 않습니다."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 258,
-   "problem": "“단순 트랜잭션 집단의 출력이 크게 줄었을” describes a large drop in the group’s total output count. The English gives a compositional reason for pooling: exchanges switching to batch transactions may have drained exchange activity from the simple group.",
-   "fix": "거래소가 배치 트랜잭션으로 옮겨 가면서 단순 트랜잭션 집단에서 거래소발 출력이 빠져나갔을 가능성을 고려해, 통합을 제외한 모든 형태를 합친 것"
+   "segment": 149,
+   "problem": "“금액에 따라 크기가 조정되는 검정” again makes it sound as if the test itself changes size, rather than saying that the rounding criterion scales with the amount.",
+   "fix": "다음 스캔에서는 금액에 따라 판정 기준이 달라지는 검정을 두 통화 모두에 적용할 계획입니다."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 266,
-   "problem": "“우리는 가격을 관찰하지 않습니다” reads as a choice not to examine price data. “We see no prices” states a limitation of the on-chain observations: they contain amounts, not observed prices for goods or services.",
-   "fix": "그는 우리가 측정하는 체인상의 금액을 살펴보지 않았습니다. 이 연구에서 관찰하는 것은 온체인 금액이지 상품이나 서비스의 가격이 아닙니다."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 339,
-   "problem": "“가격은 관찰하지 않는다” turns the statement “no prices observed” into a general practice of not observing prices, rather than a limitation of the evidence.",
-   "fix": "새 자료는 기존의 주의점(출력은 지불이 아니며, 상품이나 서비스의 가격은 관찰되지 않았음)과 일치합니다."
+   "segment": 265,
+   "problem": "“사용자들은 흔히 달러로 생각한다” obscures the cited assumption that users think about amounts in dollar terms, rather than simply thinking about dollars.",
+   "fix": "\"users frequently think in terms of dollars\"(\"사용자들은 흔히 달러를 기준으로 금액을 생각한다\")라는 가정에서 출발합니다."
   }
  ],
  "could_not_verify": [
-  "The rendered charts and linked research materials were not supplied, so chart styling and whether “reviews” in segment 273 is a literal directory name could not be verified.",
-  "Segment 334: The English parenthetical “(version 1.1)” could identify the version documenting the disclosure or the version originally planned for the statement. The translation takes the latter reading, which segment 342 supports."
+  "The rendered charts and linked materials were not supplied. The review covers the chart text, links and references as given in the segments, not their external contents."
  ],
- "responses": {
-  "F1": "rejected: unchanged segment, accepted in three earlier review rounds; this new round was triggered only by one added site-wide subscribe line. \"…의 1% 이내\" expresses the ±1% tolerance band, defined at first use as ±1%.",
-  "F2": "rejected: unchanged segment, accepted in three earlier review rounds; this new round was triggered only by one added site-wide subscribe line. ",
-  "F3": "rejected: same as F1.",
-  "F4": "rejected: same as F1.",
-  "F5": "rejected: unchanged segment, accepted in three earlier review rounds; this new round was triggered only by one added site-wide subscribe line. ",
-  "F6": "rejected: repeats a finding declined with reasons in the previous round (see that round's responses). ",
-  "F7": "rejected: the sentence states the limitation in the English (\"we see no prices\") plainly; the page explains elsewhere that it measures on-chain amounts only.",
-  "F8": "rejected: same as F7."
- }
+ "responses": {}
 }
