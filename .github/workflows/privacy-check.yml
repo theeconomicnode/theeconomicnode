@@ -1,0 +1,22 @@
+name: Privacy check
+# This repository is public. Fails any pull request (and any push to main) that adds private material: files that
+# belong in the private research repo, machine details, personal contact details, secrets or links into the private
+# repo. Founder rule, December 13, 2026: private material is always saved in theeconomicnode/research.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the privacy check (no network)
+        run: python3 -m unittest tools/test_privacy_check.py -v
+      - name: Check every tracked file
+        run: python3 tools/privacy_check.py

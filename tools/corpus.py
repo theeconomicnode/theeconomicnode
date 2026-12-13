@@ -91,7 +91,8 @@ def catalogue(root, site, reg, notes):
     items = [study_record(root, site, reg, s) for s in _published(reg)]
     items += [{'@type': 'TechArticle', '@id': b + m['path'] + '#article', 'url': b + m['path'], 'name': m['title'],
                'genre': 'Methods note', 'description': m['description'], 'datePublished': m['date'],
-               'dateModified': m.get('updated') or m['date'], 'note': 'A methodological explanation, not an empirical finding.'}
+               'dateModified': m.get('updated') or m['date'], 'note': ('A guide to reusing our research, not an empirical finding.' if m.get('series') == 'use'
+                        else 'A methodological explanation, not an empirical finding.')}
               for m in notes]
     return {'@context': 'https://schema.org', '@type': 'DataCatalog', '@id': b + '/research/catalogue.json',
             'name': f'{site["name"]}: research catalogue', 'description': site['tagline'] + '. Every published study, research '
@@ -256,7 +257,7 @@ def press(root, site, reg, entry, card=None):
 
 EMBED_CSS = ('<style>.use-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:14px;margin:12px 0 22px;'
              'padding:10px 14px;border:1px solid var(--line);border-radius:10px}.use-bar .label{font-weight:600;margin-right:4px}'
-             '.use-more{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;margin:28px 0 8px}.use-more details[open]{flex-basis:100%}.use-more summary,.embed-here summary{cursor:pointer;color:var(--acc)}'
+             '.use-end{margin:28px 0 8px}.use-bar details{display:inline;scroll-margin-top:120px}.use-bar details[open]{display:block;flex-basis:100%;order:9}.use-bar summary,.embed-here summary{cursor:pointer;color:var(--acc)}'
              '.embed-here{margin:8px 0 0;font-size:14px}.embed-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}'
              'a.cbtn{display:inline-flex;align-items:center;text-decoration:none}.embeds details{margin:10px 0}</style>')
 COPY_SCRIPT = ('<script>document.querySelectorAll("[data-copytext]").forEach(b=>b.addEventListener("click",async()=>{const o=b.textContent;'
