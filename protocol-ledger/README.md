@@ -1,6 +1,6 @@
 # Protocol ledger
 
-A public, append-only list of the research protocols we froze before looking at the data that tests them. Each entry is a SHA-256 hash, an [OpenTimestamps](https://opentimestamps.org/) proof and two dates. Nothing else: no titles, study numbers or progress, so questions we are still working on stay private and an abandoned study leaves only a hash.
+A public, append-only list of research protocols we froze, each with a Bitcoin timestamp proof. Each entry is a SHA-256 hash, an [OpenTimestamps](https://opentimestamps.org/) proof and two dates. Nothing else: no titles, study numbers or progress, so questions we are still working on stay private and an abandoned study leaves only a hash.
 
 | Column | Meaning |
 |---|---|
@@ -9,6 +9,10 @@ A public, append-only list of the research protocols we froze before looking at 
 | `proof` | the proof file, `proofs/<sha256>.ots` |
 | `bitcoin_block` | the earliest Bitcoin block that attests the hash |
 | `block_time_utc` | that block's timestamp: the independent date. The file existed, unchanged, no later than this |
+
+## Coverage (December 13, 2026)
+
+The ledger lists three proofs, all from December 9, 2026: study #1's protocol and amendment, and one batch of five protocols. At least nine protocols or protocol batches frozen since December 10, including the one behind our second published study, are not listed yet. Their freezes rest on our internal record; their stamps were made later or are still pending. Until they are added with their real dates, this is not a complete record of what we froze, and a missing hash proves nothing.
 
 ## Rules
 
