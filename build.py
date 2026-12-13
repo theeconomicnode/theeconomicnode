@@ -238,13 +238,19 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
     if not user:
         return ('<div class="note">Email updates open soon. Until then, follow new research with the '
                 '<a href="/feed.xml">RSS feed</a>.</div>')
-    return (f'<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(user)}" method="post">'
+    # Buttondown's own embed pattern: the confirmation opens in a small window (a new tab without script), so the reader
+    # stays on our page, which then says what happens next (founder, Dec 13, 2026: "remain on website").
+    return (f'<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(user)}" method="post" '
+            'target="popupwindow" onsubmit="window.open(\'about:blank\',\'popupwindow\',\'width=520,height=640\');'
+            'var m=this.parentNode.querySelector(\'.sub-done\');if(m){m.hidden=false}">'
             f'<label for="{fid}">Email address</label> '
             f'<input type="email" name="email" id="{fid}" required autocomplete="email"> '
             '<input type="hidden" name="utm_medium" value="site">'
             f'<input type="hidden" name="utm_campaign" value="{html.escape(page)}">'
             '<input type="hidden" name="utm_source" value="">'
             '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
+            '<p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation email from us. '
+            'You can close the small Buttondown window.</p>' +
             '<p class="muted">One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, '
             'unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.</p>')
 
