@@ -1,90 +1,82 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-thread",
- "post_sha256": "cbc846bf3a79539735df8bf8bdeeb8ca8b8a2eb972220e4155e5f7521ce62b16",
+ "post_sha256": "f169681b43e94c3957119874e8063c3c75ec13cd8799ac6ef37023446b9d1c20",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0199,
+ "reviewed_with": 3,
+ "cost_usd": 0.0307,
  "usage": {
-  "prompt_tokens": 18945,
-  "completion_tokens": 8122,
-  "total_tokens": 27067,
+  "prompt_tokens": 16940,
+  "completion_tokens": 5818,
+  "total_tokens": 22758,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3872,
+   "reasoning_tokens": 3228,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Correct the small-coin cutoff before publication. The thread otherwise reports the supported small-coin contrast and the unresolved ageing estimate, but should distinguish the count and value measures more clearly.",
+ "verdict": "Hold for a scope correction in part 2: “those coins” can attach the 0.99, 0.63 and 54% figures to a size class from part 1. The figures describe the full eligible quarter-start stock by value, not the small-coin result by count.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Those up to 0.01 BTC” can include coins of exactly 0.01 BTC. The figure of one extra spend per five or six coins is for outputs strictly below that boundary.",
-   "fix": "Use “those under 0.01 BTC”, retaining the preceding 1,000-sat floor and quarter-start restriction."
+   "where": "All platforms, part 2 opening",
+   "problem": "“Bitcoin spent yearly from those coins” follows the findings for “those under 0.01 BTC” and, on Bluesky and Nostr, “Bigger coins.” This can assign the value rates and ageing share to one size class. They apply to all coins of 1,000 sats or more that existed at the start of each quarter.",
+   "fix": "Reset the population explicitly to coins of 1,000 sats or more that exist at the start of each quarter. Then use “Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times).”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky and Nostr part 1; first claim-table entry",
-   "problem": "“Bigger coins saw no such rise” can be read as ruling out an increase. The study finds no clear change for either larger class; it does establish a contrast between small coins and the larger classes.",
-   "fix": "Use “Bigger coins showed no clear change.”"
+   "rule": 3,
+   "where": "All platforms, part 1 opening",
+   "problem": "“Are spent less often than before” is supported by count, but does not name the count measure or its comparison periods. Part 2 switches to value, making it easy to read the two as the same result.",
+   "fix": "Use “Counting coins one by one, whatever their size, existing coins are spent less often than they used to be: about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25.” Keep the quarter-start scope and 1,000-sat minimum."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X parts 1–2; second claim-table entry",
-   "problem": "“Are spent less often than before” opens with a count result but does not state the count comparison. Part 2 then gives the different, value-weighted rates, which could be read as the evidence for the count claim. The claim table's “Older coins explain about 54%” also drops the counterfactual wording preserved in part 2.",
-   "fix": "For the opening, use “Counting coins one by one” and “about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25.” Introduce part 2 with “Measured by amount of bitcoin” and retain “Older coins alone would explain” in the claim table."
+   "rule": 2,
+   "where": "All platforms, part 2 closing caveat",
+   "problem": "“Coins, not people” is accurate but leaves the distinction implicit: measured spending includes transfers to one's own wallet, and coin age is not holding time.",
+   "fix": "Use “A coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“Coins, not people” is accurate, but does not explain why a recorded spend need not be a payment. The claim table mentions holding time, which the posted text does not spell out.",
-   "fix": "Use “Coins, not people: a coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”"
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 chart alt",
+   "problem": "The alt gives the dates and comparison, but “coins spent per year per coin held” is less clear than the study's unit. It omits the source and partial-year note, and “0.01–1 BTC and 1 BTC or more” leaves the 1 BTC boundary ambiguous.",
+   "fix": "Use “Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026.” Use “0.01 to under 1 BTC” and add “Hollow dots: 2026 to December 9, a partial year” and “Source: The Economic Node. Existing coins only; coins, not people.”"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X image alt",
-   "problem": "“Coins spent per year per coin held” is less clear than the published unit for a difference from the reference rates. The label “0.01–1 BTC and 1 BTC or more” also leaves the 1 BTC boundary ambiguous. The supplied chart text does not carry the published caption, source or partial-year cutoff.",
-   "fix": "Use “Small coins are spent more often than coins of the same age used to be”; “Extra spends per coin each year, compared with coins of the same age in 2013–16”; “0.01 to under 1 BTC” and “1 BTC or more”; “2026 to December 9, a partial year”; and “Source: The Economic Node. Existing coins only; coins, not people.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image alt",
+   "problem": "“Line chart, 2014 to 2026” is supplied as image alt for a text-only X version.",
+   "fix": "Keep the X version text only; retain “about one extra spend a year for every five or six coins” in the post text."
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1; X image alt",
-   "problem": "“Sats” is unglossed, and a chart is supplied for the text-only X version.",
-   "fix": "Gloss “sats” with “a sat is a hundred-millionth of a bitcoin”. On X, keep the published small-coin result in the text without the chart."
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X parts 1–2",
-   "problem": "Bluesky and Nostr are identical, and X is largely a shortened copy of the same sequence.",
-   "fix": "Lead one version with “Less bitcoin moves, and the coins got older”, then give the value comparison and its uncertainty."
+   "severity": "major",
+   "rule": 3,
+   "where": "Claim table, both claims",
+   "problem": "“Bigger coins not” is less careful than “no clear change,” and “Older coins explain about 54%” drops the conditional wording from the post. The study did not establish no change for larger coins or settle that ageing explains at least half of the value slowdown.",
+   "fix": "Use “Bigger coins showed no clear change” and “Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.” Identify the latter as the fall in value velocity."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered charts retain the published attribution, units, date range and caption; only their alt text was supplied."
+  "Whether the rendered chart itself retains the source, units and caption; only its alt text was supplied."
  ],
  "responses": {}
 }

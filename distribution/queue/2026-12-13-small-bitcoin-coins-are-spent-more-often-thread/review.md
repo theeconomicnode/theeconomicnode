@@ -1,22 +1,20 @@
 # Outside review of 2026-12-13-small-bitcoin-coins-are-spent-more-often-thread
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.03 (one call shared by 3 posts on the same source).
 
-Correct the small-coin cutoff before publication. The thread otherwise reports the supported small-coin contrast and the unresolved ageing estimate, but should distinguish the count and value measures more clearly.
+Hold for a scope correction in part 2: “those coins” can attach the 0.99, 0.63 and 54% figures to a size class from part 1. The figures describe the full eligible quarter-start stock by value, not the small-coin result by count.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1): “Those up to 0.01 BTC” can include coins of exactly 0.01 BTC. The figure of one extra spend per five or six coins is for outputs strictly below that boundary.  
-  Fix: Use “those under 0.01 BTC”, retaining the preceding 1,000-sat floor and quarter-start restriction.
-- **F2** (major, rule 2, Bluesky and Nostr part 1; first claim-table entry): “Bigger coins saw no such rise” can be read as ruling out an increase. The study finds no clear change for either larger class; it does establish a contrast between small coins and the larger classes.  
-  Fix: Use “Bigger coins showed no clear change.”
-- **F3** (major, rule 3, Bluesky, Nostr and X parts 1–2; second claim-table entry): “Are spent less often than before” opens with a count result but does not state the count comparison. Part 2 then gives the different, value-weighted rates, which could be read as the evidence for the count claim. The claim table's “Older coins explain about 54%” also drops the counterfactual wording preserved in part 2.  
-  Fix: For the opening, use “Counting coins one by one” and “about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25.” Introduce part 2 with “Measured by amount of bitcoin” and retain “Older coins alone would explain” in the claim table.
-- **F4** (major, rule 2, Bluesky, Nostr and X part 2): “Coins, not people” is accurate, but does not explain why a recorded spend need not be a payment. The claim table mentions holding time, which the posted text does not spell out.  
-  Fix: Use “Coins, not people: a coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”
-- **F5** (major, rule 5, Bluesky, Nostr and X image alt): “Coins spent per year per coin held” is less clear than the published unit for a difference from the reference rates. The label “0.01–1 BTC and 1 BTC or more” also leaves the 1 BTC boundary ambiguous. The supplied chart text does not carry the published caption, source or partial-year cutoff.  
-  Fix: Use “Small coins are spent more often than coins of the same age used to be”; “Extra spends per coin each year, compared with coins of the same age in 2013–16”; “0.01 to under 1 BTC” and “1 BTC or more”; “2026 to December 9, a partial year”; and “Source: The Economic Node. Existing coins only; coins, not people.”
-- **F6** (minor, rule 0, Bluesky, Nostr and X part 1; X image alt): “Sats” is unglossed, and a chart is supplied for the text-only X version.  
-  Fix: Gloss “sats” with “a sat is a hundred-millionth of a bitcoin”. On X, keep the published small-coin result in the text without the chart.
-- **F7** (minor, rule 7, Bluesky, Nostr and X parts 1–2): Bluesky and Nostr are identical, and X is largely a shortened copy of the same sequence.  
-  Fix: Lead one version with “Less bitcoin moves, and the coins got older”, then give the value comparison and its uncertainty.
+- **F1** (critical, rule 2, All platforms, part 2 opening): “Bitcoin spent yearly from those coins” follows the findings for “those under 0.01 BTC” and, on Bluesky and Nostr, “Bigger coins.” This can assign the value rates and ageing share to one size class. They apply to all coins of 1,000 sats or more that existed at the start of each quarter.  
+  Fix: Reset the population explicitly to coins of 1,000 sats or more that exist at the start of each quarter. Then use “Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times).”
+- **F2** (major, rule 3, All platforms, part 1 opening): “Are spent less often than before” is supported by count, but does not name the count measure or its comparison periods. Part 2 switches to value, making it easy to read the two as the same result.  
+  Fix: Use “Counting coins one by one, whatever their size, existing coins are spent less often than they used to be: about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25.” Keep the quarter-start scope and 1,000-sat minimum.
+- **F3** (major, rule 2, All platforms, part 2 closing caveat): “Coins, not people” is accurate but leaves the distinction implicit: measured spending includes transfers to one's own wallet, and coin age is not holding time.  
+  Fix: Use “A coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”
+- **F4** (minor, rule 5, Bluesky and Nostr, part 1 chart alt): The alt gives the dates and comparison, but “coins spent per year per coin held” is less clear than the study's unit. It omits the source and partial-year note, and “0.01–1 BTC and 1 BTC or more” leaves the 1 BTC boundary ambiguous.  
+  Fix: Use “Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026.” Use “0.01 to under 1 BTC” and add “Hollow dots: 2026 to December 9, a partial year” and “Source: The Economic Node. Existing coins only; coins, not people.”
+- **F5** (minor, rule 0, X, part 1 image alt): “Line chart, 2014 to 2026” is supplied as image alt for a text-only X version.  
+  Fix: Keep the X version text only; retain “about one extra spend a year for every five or six coins” in the post text.
+- **F6** (major, rule 3, Claim table, both claims): “Bigger coins not” is less careful than “no clear change,” and “Older coins explain about 54%” drops the conditional wording from the post. The study did not establish no change for larger coins or settle that ageing explains at least half of the value slowdown.  
+  Fix: Use “Bigger coins showed no clear change” and “Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.” Identify the latter as the fall in value velocity.
