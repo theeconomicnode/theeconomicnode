@@ -1,67 +1,66 @@
 {
  "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread",
- "post_sha256": "3f6eb1c9a672750083354d283ef635e92b6827c6c11fe6ccd21f22a2f8353ad6",
+ "post_sha256": "99a33dbad4268c9e7893ba7571ae0d48aae0b5c8fd753b632a1db3e830550c65",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0282,
+ "reviewed_with": 7,
+ "cost_usd": 0.0182,
  "usage": {
-  "prompt_tokens": 22251,
-  "completion_tokens": 6828,
-  "total_tokens": 29079,
+  "prompt_tokens": 24151,
+  "completion_tokens": 7919,
+  "total_tokens": 32070,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2037,
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3999,
+   "reasoning_tokens": 4020,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No blocking finding. The fitted turnover comparison and its caveat match the study. The cash analogy is more specific than the source, and the chart alt lacks attribution.",
+ "verdict": "The thread preserves the holdings denominator, the dated comparison and the caveat about owners. The opening and the description of the fitted gap could be more precise.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X part 1; claim table",
-   "problem": "'In cash, big notes tend to sit in safes' turns a savings analogy into a claim about where banknotes are kept. The sentence quoted in the claim table is not in the supplied reader's question or page text. The page says large notes are widely held as savings.",
-   "fix": "Use 'large notes widely held as savings' and cite 'What it means' in the claim table."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“On Bitcoin's chain, bitcoin held in big coins is spent far more often” opens as a general present-tense statement. The following sentence gives historical periods, but the opening would be more careful if it named the period and the tested size bands.",
+   "fix": "Start with “Over 2014–2025” and name “the eight coin sizes” from “1,000–9,999 sats” to “100 BTC or more”."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "major",
+   "rule": 3,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "'Turns over far faster' leaves the measure unexplained on first use. Part 2 says what coin movement includes, but it does not explain what the fitted comparison divides by.",
-   "fix": "Gloss turnover as 'the bitcoin spent from a band in a year, divided by the bitcoin the band held on an average day'."
+   "problem": "“The gap, measured across all eight sizes” signals that the result uses more than the two end bands, but it does not explicitly say the quoted values are fitted. This matters because the direct end-band comparison follows a different path before 2023.",
+   "fix": "Call it “the fitted top-to-bottom turnover ratio” across all eight sizes."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
    "where": "Bluesky, Nostr and X part 1 image alt",
-   "problem": "The 'Dot plot of turnover per year' retains the units, dates and a meaningful description, but the alt gives no source credit.",
-   "fix": "Add 'Source: The Economic Node.'"
+   "problem": "“Dot plot of turnover per year by coin size” gives the unit, dates and a meaningful description, but no source credit appears in the supplied alt.",
+   "fix": "Retain “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.” in the chart or accompanying caption."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "X part 1 image alt",
-   "problem": "A 'Dot plot' image alt is supplied for a text-only X version.",
+   "problem": "The “Dot plot” alt entry indicates an image for a text-only X version.",
    "fix": "Keep the X version text only."
   }
  ],
  "could_not_verify": [
-  "Whether large banknotes tend to be physically kept in safes; the source discusses savings, not storage locations.",
-  "Whether the rendered dot plot retains the published source credit and caption."
+  "Whether the rendered dot plot retains the published source credit, units, date ranges and caption."
  ],
  "responses": {}
 }

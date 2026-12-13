@@ -1,16 +1,16 @@
 # Outside review of 2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.03 (one call shared by 4 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 7 posts on the same source).
 
-No blocking finding. The fitted turnover comparison and its caveat match the study. The cash analogy is more specific than the source, and the chart alt lacks attribution.
+The thread preserves the holdings denominator, the dated comparison and the caveat about owners. The opening and the description of the fitted gap could be more precise.
 
 ## Findings
 
-- **F1** (major, rule 1, Bluesky, Nostr and X part 1; claim table): 'In cash, big notes tend to sit in safes' turns a savings analogy into a claim about where banknotes are kept. The sentence quoted in the claim table is not in the supplied reader's question or page text. The page says large notes are widely held as savings.  
-  Fix: Use 'large notes widely held as savings' and cite 'What it means' in the claim table.
-- **F2** (minor, rule 0, Bluesky, Nostr and X part 1): 'Turns over far faster' leaves the measure unexplained on first use. Part 2 says what coin movement includes, but it does not explain what the fitted comparison divides by.  
-  Fix: Gloss turnover as 'the bitcoin spent from a band in a year, divided by the bitcoin the band held on an average day'.
-- **F3** (major, rule 5, Bluesky, Nostr and X part 1 image alt): The 'Dot plot of turnover per year' retains the units, dates and a meaningful description, but the alt gives no source credit.  
-  Fix: Add 'Source: The Economic Node.'
-- **F4** (minor, rule 0, X part 1 image alt): A 'Dot plot' image alt is supplied for a text-only X version.  
+- **F1** (major, rule 2, Bluesky, Nostr and X part 1): “On Bitcoin's chain, bitcoin held in big coins is spent far more often” opens as a general present-tense statement. The following sentence gives historical periods, but the opening would be more careful if it named the period and the tested size bands.  
+  Fix: Start with “Over 2014–2025” and name “the eight coin sizes” from “1,000–9,999 sats” to “100 BTC or more”.
+- **F2** (major, rule 3, Bluesky, Nostr and X part 1): “The gap, measured across all eight sizes” signals that the result uses more than the two end bands, but it does not explicitly say the quoted values are fitted. This matters because the direct end-band comparison follows a different path before 2023.  
+  Fix: Call it “the fitted top-to-bottom turnover ratio” across all eight sizes.
+- **F3** (major, rule 5, Bluesky, Nostr and X part 1 image alt): “Dot plot of turnover per year by coin size” gives the unit, dates and a meaningful description, but no source credit appears in the supplied alt.  
+  Fix: Retain “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.” in the chart or accompanying caption.
+- **F4** (minor, rule 0, X part 1 image alt): The “Dot plot” alt entry indicates an image for a text-only X version.  
   Fix: Keep the X version text only.

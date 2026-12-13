@@ -1,0 +1,82 @@
+{
+ "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-check-2026",
+ "post_sha256": "b1ba82108314b7e0fce240fbf1e9c3b282f8dfa44ef8e32f10625b2ae4922ae9",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0182,
+ "usage": {
+  "prompt_tokens": 24151,
+  "completion_tokens": 7919,
+  "total_tokens": 32070,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4020,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold Bluesky and Nostr until the comparison says that the rates are relative to the amount held. X retains that qualification; all versions use the published figures.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Was spent about 18 times a year, vs 74 in 2020–22 and 17 in 2023–25” omits the denominator. These figures compare bitcoin spent with average holdings; they do not say how often any coin moved.",
+   "fix": "Add “for the amount held” immediately after “about 18 times a year”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“One incomplete year can't establish persistence” preserves the time caveat but leaves the scope of the check implicit. The comparison is consistent with the later pattern; it does not test the whole size gap.",
+   "fix": "Add “This checks one band's level, not the whole pattern across sizes.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“2026 check, set in advance” and “set one check in advance” lead with the procedure without saying what counted as passing. The numerical comparison is more informative than the fact of preregistration alone.",
+   "fix": "Lead with the comparison and describe the check as “at most half its 2020–22 level”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Was spent” is not identified as coin movement, which includes transfers that do not change ownership.",
+   "fix": "Add “Coin movement includes transfers between one owner's own wallets.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "“18.0 in 2026 to December 8” gives the cutoff and the opening gives the per-year unit, but the supplied alt neither labels the partial-year rate as annualised nor credits the source.",
+   "fix": "Use “2026 to December 8, annualised” and retain “Source: The Economic Node. Coins, not people.” in the chart or accompanying caption."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The “Lollipop chart” alt entry indicates an image for a text-only X version.",
+   "fix": "Keep the X version text only."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered lollipop chart retains its source credit, units, date ranges and caption."
+ ],
+ "responses": {}
+}

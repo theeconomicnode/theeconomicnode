@@ -1,50 +1,48 @@
 {
  "post": "2026-12-13-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-discovery",
- "post_sha256": "a9ed5db391d9b679384ecb8e727dea35ca0d823f2db48ddf571320cb52e1528f",
+ "post_sha256": "487c607590bad4713966ca43218f53ca79664f5776646a8faef6f1c0d72623ff",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0282,
+ "reviewed_with": 7,
+ "cost_usd": 0.0182,
  "usage": {
-  "prompt_tokens": 22251,
-  "completion_tokens": 6828,
-  "total_tokens": 29079,
+  "prompt_tokens": 24151,
+  "completion_tokens": 7919,
+  "total_tokens": 32070,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2037,
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3999,
+   "reasoning_tokens": 4020,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No blocking finding. The figures and caveat match the study, but the post and card never name the measure behind the gap.",
+ "verdict": "Hold until the text and card say what 54× and 6.5× measure. The figures are approved, but the standalone wording does not identify the fitted turnover ratio.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt",
-   "problem": "'54× → 6.5×' and 'the top-to-bottom gap' do not say what was measured. Even with the caveat in part 2, a standalone reader cannot tell that this is turnover rather than, for example, age at spending.",
-   "fix": "Label the figure 'Turnover by coin size'. Name the measure in the sentence: 'on a line fitted across all eight sizes, the top-to-bottom turnover gap was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.'"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr discovery card text and alt",
+   "problem": "“54× → 6.5×” and “the gap between the largest and smallest coins” do not say that the gap is in bitcoin spent relative to holdings. “Measured across all eight sizes” gives the scope of the calculation but does not clearly distinguish a fitted ratio from a direct comparison of the two end bands, which gives different figures.",
+   "fix": "Label the figures “the fitted top-to-bottom turnover ratio” across all eight sizes and explain turnover as “how many times a year each coin size was spent, for the amount held”. Keep the published figures, dates and caveat."
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X parts 1–2; Bluesky and Nostr card alt",
-   "problem": "The freestanding sentence starts with lowercase 'on', and 'What this does not show: This is about coins, not people' makes a direct caveat harder to read.",
-   "fix": "Start with 'On a line fitted across all eight sizes' and give the caveat directly: 'This is about coins, not people, and coin movement includes transfers between one owner's own wallets.'"
+   "where": "Bluesky, Nostr and X part 2; Bluesky and Nostr discovery card text and alt",
+   "problem": "“What this does not show: This is about coins” is an awkward lead-in to a sentence that already states the limitation directly.",
+   "fix": "Begin “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
   }
  ],
- "could_not_verify": [
-  "Whether the rendered discovery card matches its alt text, including the source credit and caveat."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
