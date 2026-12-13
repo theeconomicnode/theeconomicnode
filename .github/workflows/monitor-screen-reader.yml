@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: '24'
       - name: Set up the screen reader (Guidepup)
-        run: npx --yes @guidepup/setup@0.30.0 --ci
+        run: npx --yes @guidepup/setup@0.30.0 setup --ci
       - name: Install Playwright and Guidepup (pinned)
         shell: bash
         run: |
@@ -35,6 +35,7 @@ jobs:
           npm init -y >/dev/null
           npm install --no-audit --no-fund @playwright/test@1.66.0 @guidepup/playwright@0.21.0 @guidepup/guidepup@0.41.0
           npx playwright install ${{ matrix.browser }}
+          npx --yes @guidepup/setup@0.30.0 install ${{ matrix.sr }}
       - name: Step through the pages
         shell: bash
         env:
