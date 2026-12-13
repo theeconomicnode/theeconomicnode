@@ -1,75 +1,83 @@
 {
  "post": "2026-12-15-has-this-bear-market-broken-bitcoins-power-law-thread",
- "post_sha256": "8bd8f59704d8ed15d724345752925f5acfa20e968ba13cdf38748c0d92ba6d5d",
+ "post_sha256": "14cabe61df2cd806b8094264e65553571581363310a2a5d3c05b380fd8829ebe",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0376,
+ "cost_usd": 0.0409,
  "usage": {
-  "prompt_tokens": 25686,
-  "completion_tokens": 6154,
-  "total_tokens": 31840,
+  "prompt_tokens": 25921,
+  "completion_tokens": 7073,
+  "total_tokens": 32994,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3716,
+   "reasoning_tokens": 4361,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The thread accurately reports the forecast comparison and the December 5 low without treating either as proof of a break. Clarify the forecast horizons and retain the chart credit.",
+ "verdict": "No blocking research claim: the thread preserves the uncertainty about the forecast advantage and distinguishes the record low from a lasting break. Restore the chart credit and confirm that the study will be live when the linked posts go out.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "\"From a year ahead ... not by a margin we can tell from luck against 'no change'\" blends the one- and two-year comparisons with the longer follow-up. At three and four years the frozen intervals exclude zero, but those estimates rest on only one or two independent periods. \"Six months ahead, 'no change' did better\" would also be more precise as a comparison of average misses.",
-   "fix": "Use \"a year or two ahead\" for the comparison whose edge \"could be chance\". For six months, use \"it typically missed by a factor of 1.7, against 1.5\" to state the observed comparison."
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 chart and alt text",
+   "problem": "\"Line chart of bitcoin's month-end price divided by the 2019 power-law line\" gives the unit, period and final observation, but the supplied chart text does not retain the figure's source credit.",
+   "fix": "On the versions carrying the chart, retain \"Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.\""
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "After \"the furthest below it in our record since August 2010\", the thread moves straight to whether the relationship changed. It correctly leaves that question unresolved, but does not distinguish the single-day observation from the separate test of a lasting break. Bluesky and Nostr also leave out that the record is persistent, not just short.",
-   "fix": "Add \"The forecast test does not test for a break\" and use \"the price record is too short and too persistent to decide it\"."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "\"We tested the 2019 formula, as published, on prices from 2020 to December 8, 2026\" correctly identifies the model and the scored window. It does not distinguish the 2019 formula from the evaluation rules written after the scored prices were public.",
+   "fix": "Add \"This is a look back, not a test we set up in advance.\""
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Part 1 chart, all versions where attached",
-   "problem": "The supplied alt text beginning \"Line chart of bitcoin's month-end price\" preserves the units, dates and last-point exception, but the supplied post text does not credit the formula, price series or chart. The credit may already be in the image.",
-   "fix": "Retain the published chart credit: \"Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.\""
+   "rule": 2,
+   "where": "Bluesky and Nostr part 2",
+   "problem": "\"The record is too short to decide\" leaves out why seven years still give so little evidence about a break: prices can stay away from the line for long stretches. The X version already retains this qualification.",
+   "fix": "Use \"the price record is too short and too persistent to decide it\"."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "\"Bitcoin's power law\" and \"no change\" are introduced without saying what either forecast does. The title is a genuine research question, but the terms make the answer less accessible on its own.",
-   "fix": "Explain that the formula \"gives a dollar price for each day from the age of the Bitcoin network alone\" and gloss \"no change\" as \"the price stays where it is\"."
+   "problem": "\"Bitcoin's power law\" and \"the 2019 formula\" are not glossed for a reader who has not encountered this price model.",
+   "fix": "Describe it as a formula that \"gives a dollar price for each day from the age of the Bitcoin network alone\"."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1 image",
-   "problem": "The entry labelled \"[x part 1 image alt]\" indicates a chart attachment for a version that is meant to be text only.",
-   "fix": "Remove the X chart attachment and its alt text; keep the published December 5 comparison in part 2."
+   "where": "X part 1 image alt",
+   "problem": "\"Line chart of bitcoin's month-end price divided by the 2019 power-law line\" is supplied as an X image, but the house X version is text only. Part 2 already gives the record-low observation in text.",
+   "fix": "Omit the X image and alt text; retain \"0.22 times the line\" and the record dates in part 2."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky and Nostr part 2 study link and scheduled release",
+   "problem": "The thread links to the study on December 15. The page says \"Published December 15, 2026\", but the study changelog dates \"First published\" to December 17.",
+   "fix": "Confirm the study is live before sending the unchanged study link."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart retains its source credit and a visible caption; only the alt text was supplied.",
-  "Whether the study link will be live at the scheduled December 15 posting time: the page and study date say December 15, but the changelog says \"First published\" on December 17."
+  "Whether the queued chart artwork displays the source credit.",
+  "Whether the study URL will be live at the scheduled December 15 release time."
  ],
  "responses": {}
 }
