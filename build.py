@@ -1769,11 +1769,13 @@ def register_body():
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
-    out.append('<h2 id="corrections">Corrections and revisions</h2><p>All of them, with reasons, are on the <a href="/corrections/">corrections page</a>.</p>')
+    out.append('<h2 id="corrections">Corrections and revisions</h2>')
     if REG['corrections']:
-        out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
+        out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>'
+                   '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
-        out.append('<p>No corrections to published findings yet. Revisions, including changes made before a study was first published, are listed on the <a href="/corrections/">corrections page</a>.</p>')
+        out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
+                   'first published, is on the <a href="/corrections/">corrections page</a>.</p>')
     out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists the fingerprint of every protocol we have frozen, with its real dates and whether its Bitcoin timestamp came before or after the run.</p>')
     return '\n'.join(out)
 
