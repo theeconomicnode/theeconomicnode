@@ -261,7 +261,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
-<p>The difference between small coins and the other sizes was clear enough to pass the test we set in advance (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often, fees might make them cheaper or dearer to move at different times, or different kinds of small coins might be created now. These data cannot tell these apart.</p>
+<p>The difference between small coins and the other sizes passed the bar we set before the final run (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). We chose that bar after we had seen rough estimates, so this was not a blind prediction. This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often, fees might make them cheaper or dearer to move at different times, or different kinds of small coins might be created now. These data cannot tell these apart.</p>
 
 <h2>Less bitcoin moves, and the coins got older</h2>
 <p>Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times). Over the same years the coins got older: coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.</p>
@@ -413,7 +413,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>How much is just older coins? Not settled</h2>
 <p>We set two tests before running them. First: do older coins explain at least half of the slowdown? Our best estimate is 54%, just over half. But the estimate changes depending on which quarters are included in the comparison: it could be anywhere from 39% to 96%. That range reaches well below half, so the answer is <b>unresolved</b>. It also depends on how coins are grouped by age: it came out at half or more in 12 of 27 ways of running the test.</p>
-<p>Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. We had decided in advance that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is <b>unresolved</b>.</p>
+<p>Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. Before the final run, but after seeing rough estimates, we had decided that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is <b>unresolved</b>.</p>
 <p>The results are consistent with both explanations: the coins have got older, and coins of the same age are being spent less often. But the evidence does not tell us how much each explains.</p>
 <figure class="fig" id="chart-spec">
 <p class="ctitle">How you group coins by age changes the answer</p>
@@ -429,7 +429,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="477.5" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">75%</text>
 <line x1="570.0" y1="38" x2="570.0" y2="216" stroke="var(--line)" stroke-width="1"/>
 <text x="570.0" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">100%</text>
-<text x="391.0" y="32" font-family="Inter, system-ui, sans-serif" font-size="12" fill="var(--ink3)">bar set in advance: half</text>
+<text x="391.0" y="32" font-family="Inter, system-ui, sans-serif" font-size="12" fill="var(--ink3)">bar set before the run: half</text>
 <text x="16" y="55" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">First 3 months separate</text>
 <line x1="343.0" y1="50" x2="553.9" y2="50" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <line x1="397.4" y1="50" x2="420.6" y2="50" stroke="var(--btc)" stroke-width="3"/>
@@ -480,7 +480,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="296.5" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">75%</text>
 <line x1="390.0" y1="38" x2="390.0" y2="216" stroke="var(--line)" stroke-width="1"/>
 <text x="390.0" y="236" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">100%</text>
-<text x="209.0" y="32" font-family="Inter, system-ui, sans-serif" font-size="12" fill="var(--ink3)">bar set in advance: half</text>
+<text x="209.0" y="32" font-family="Inter, system-ui, sans-serif" font-size="12" fill="var(--ink3)">bar set before the run: half</text>
 <text x="16" y="54" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">First 3 months separate</text>
 <line x1="160.5" y1="68" x2="373.8" y2="68" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <line x1="215.5" y1="68" x2="239.0" y2="68" stroke="var(--btc)" stroke-width="3"/>
@@ -521,7 +521,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="262" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Dots: three base periods. Shaded: 95% interval, main definition.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each row is one way of grouping coins by age; each dot is one run (three different starting periods and three minimum coin sizes, which barely differ). The shaded band is the range for our main way of grouping coins by age, depending on which quarters are included in the comparison. The dashed line is the bar we set in advance: half.</p>
+<p class="read"><b>How to read this:</b> each row is one way of grouping coins by age; each dot is one run (three different starting periods and three minimum coin sizes, which barely differ). The shaded band is the range for our main way of grouping coins by age, depending on which quarters are included in the comparison. The dashed line is the bar we set before the final run, after seeing rough estimates: half.</p>
 <p class="src">Source: The Economic Node. Existing coins only; coins, not people.</p>
 </figure>
 
@@ -653,13 +653,13 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <!-- where-next -->
 
 <details class="layer" id="evidence">
-<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the test set in advance, the correction, every specification, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the test set before the run, the correction, every specification, and what we checked. For specialists; the article above stands on its own.</span></summary>
 <section aria-label="Methods and full results">
 <h2 class="vh">Methods and full results</h2>
 <h3 id="technical-summary">Technical summary <span>methods and principal results</span></h3>
 <p>From a full-chain cohort scan (blocks 0 to 979,718) with every 1,000-block creation bin split at each calendar-quarter start (so quarter-start membership is exact), quarterly spending velocity of the existing stock is computed by age band: 4 × value spent during the quarter from outputs existing at its start ÷ that value. Spending from outputs created after the quarter start is outside the measure. With base-period (2013–16) hazards H and age mix, each quarter's velocity A is compared with an ageing-only prediction M (this quarter's age mix × H) and a fixed-mix velocity F (base mix × this quarter's hazards); R = A − M is a residual relative to the reference hazards, not a measure of behaviour (reference-based direct standardisation, after <a href="https://doi.org/10.1080/01621459.1955.10501299">Kitagawa</a>). Protocol P016c (frozen December 12, 2026) compared 2016–17 with 2023–25 for outputs of 1,000 sats or more. Its first run used the bin-start proxy; an outside review (finding 11) showed the proxy put post-quarter-start outputs into the starting stock, and the exact files replaced it. The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Corrected: H1 share 0.54 (95% quarter-block bootstrap 0.39–0.96; bar lower bound ≥ 0.5), unresolved, ≥ 0.5 in 12/27 specifications (v1: 0.74, 0.63–0.88, supported). H2: F late ÷ early 0.82 (0.68–0.99; bar 0.75), unresolved (v1 0.85, supported); against 2020–22 0.97. H3: count residual 2023–25 +0.13 (+0.05 to +0.21); outputs under 0.01 BTC +0.18, gap to the larger of the other sizes +0.22 (+0.14 to +0.33), supported (both conditions pass). Intervals describe dependence on particular quarters, not population sampling.</p>
 <h3 id="outcome">What the research outcome means</h3>
-<p class="outcome"><span class="label">Research outcome</span> <b>Mixed: the count result is supported (outputs under 0.01 BTC are spent more often than 2013–16 rates by age predict, unlike larger outputs); both value results are unresolved (ageing accounts for about half of the fall in value velocity, with an interval from well below to well above half; fixed-mix velocity about 18% lower, interval spanning the 25% threshold).</b> One frozen test (P016c), not blind; its first run on a bin-start proxy is superseded by a correction record on exact quarter-start data, both published.</p>
+<p class="outcome"><span class="label">Research outcome</span> <b>Mixed: the count result is supported (outputs under 0.01 BTC are spent more often than 2013–16 rates by age predict, unlike larger outputs); both value results are unresolved (ageing accounts for about half of the fall in value velocity, with an interval from well below to well above half; fixed-mix velocity about 18% lower, interval spanning the 25% threshold).</b> One frozen test (P016c), not blind; its first run on a bin-start proxy is superseded by a correction record on exact quarter-start data, both published. Class: pre-specified check on previously explored data, not a held-out confirmation. The thresholds were set after exploratory estimates of about 0.7, 0.85 and +0.18 had been seen (the protocol's own disclosure), against bars of 0.5, 0.75 and +0.05. So H3 passing shows the estimate stayed above a bar chosen with those estimates in view; the bar was not independent of them. The protocol was frozen by a commit in our internal record before the run; its Bitcoin timestamp was made on December 13, 2026, after the run.</p>
 <p class="muted" style="font-size:var(--t-small)">Territory: Monetary structure · Study · Every output of 1,000 sats or more, blocks 0 to 979,718 (December 9, 2026); quarterly 2012–2026; test windows 2013–16 (base), 2016–17, 2023–25 · Data from our own full node</p>
 <ul class="notes">
 <li><b>How to read the intervals:</b> circular moving-block bootstrap of quarters (blocks of 2), 2,000 resamples, percentile intervals. The primary code also draws the 2020–22 window inside the same seeded loop (outside review finding 3); a check drawing only the three specified windows changed the v1 intervals by less than 0.01. The early window yields only four two-quarter blocks per draw, and the base and early windows share 2016. These intervals show dependence on particular quarters; the data are every output.</li>
@@ -668,7 +668,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Output movement, not economic transfers;</b> UTXO age, not holding time; existing stock only.</li>
 </ul>
 <h3>The test (P016c), fixed before it was run</h3>
-<div class="tbl on"><table><thead><tr><th>Hypothesis (fixed in advance)</th><th>Exact quarter starts (this version)</th><th>First run (bin-start proxy)</th></tr></thead><tbody>
+<div class="tbl on"><table><thead><tr><th>Hypothesis (fixed before the run)</th><th>Exact quarter starts (this version)</th><th>First run (bin-start proxy)</th></tr></thead><tbody>
 <tr><td>H1: share of the 2016–17 → 2023–25 fall in value velocity predicted by ageing alone. Supported if lower 95% bound ≥ 0.5; not supported if upper bound &lt; 0.5; otherwise unresolved. Robust if point ≥ 0.5 in at least 18 of 27 specifications</td><td>0.54 (0.39–0.96); 12/27; <b>unresolved</b>, not robust</td><td>0.74 (0.63–0.88); 24/27; supported</td></tr>
 <tr><td>H2: fixed-mix value velocity, 2023–25 ÷ 2016–17. "No material fall" if lower bound ≥ 0.75; "material fall" if upper bound &lt; 0.75; otherwise unresolved</td><td>0.82 (0.68–0.99); 27/27 (points only); <b>unresolved</b></td><td>0.85 (0.79–0.92); supported</td></tr>
 <tr><td>H3: (a) count residual 2023–25 ≥ 0.05; (b) residual of outputs &lt; 0.01 BTC exceeds the larger of the 0.01–1 BTC and 1+ BTC residuals by ≥ 0.05. Supported if both lower bounds ≥ 0.05; not supported if either upper bound &lt; 0.05; otherwise unresolved</td><td>(a) +0.13 (+0.05 to +0.21) pass; (b) +0.22 (+0.14 to +0.33) pass; <b>supported</b></td><td>(a) +0.14; (b) +0.29; supported</td></tr>
@@ -712,9 +712,10 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <tr><td>Full-chain cohort scan (blocks 0–979,718) validated against issuance and a UTXO snapshot</td><td>Done (December 12, 2026)</td></tr>
 <tr><td>Exploration sessions with the founder (1% sample, then the full chain; count vs value; retention)</td><td>Done (December 11–12, 2026)</td></tr>
 <tr><td>Prior research checks: stage A at opening, stage B on the result, final contribution check</td><td>Done (December 12, 2026)</td></tr>
-<tr><td>Protocol P016c approved by the founder with two clarifications, frozen by commit before running; run once on the bin-start proxy, output kept unchanged</td><td>Done (December 12, 2026): H1, H2, H3 supported</td></tr>
+<tr><td>Protocol P016c approved by the founder with two clarifications, frozen by commit before running (internal record; outsiders cannot check its date); Bitcoin timestamp made December 13, after the run; run once on the bin-start proxy, output kept unchanged</td><td>Done (December 12, 2026): H1, H2, H3 supported</td></tr>
 <tr><td>Outside AI review of this study (round 1)</td><td>Done (December 13, 2026): "only in narrower form", 17 findings; responses published</td></tr>
 <tr><td>Exact quarter-start rescan; the same frozen code rerun on the corrected data (a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows)</td><td>Done (December 13, 2026): H1, H2 unresolved; H3 supported</td></tr>
+<tr><td>Methods review of version 2's corrected data and rerun</td><td>Not done. Version 2 had two editorial reviews of its wording, both from one model family (OpenAI). No review has yet checked the corrected data or the rerun.</td></tr>
 <tr><td>Founder approval to publish</td><td>Done (December 13, 2026)</td></tr>
 </tbody></table>
 <ul class="notes">

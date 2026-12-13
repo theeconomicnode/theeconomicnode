@@ -1,9 +1,9 @@
 # Responses to outside review study-16-v1-r1 (Dec 13, 2026; page v2)
 
-AI review, not peer review. The review result is in research repo reviews/results/study-16-v1-r1/review.md.
+AI review, not peer review. The review result is in research repo reviews/results/study-16-v1-r1/review.md (internal record, not public; the review text is published here as openai-methods-v1-round1-2026-12-13.md).
 The big change: finding 11 led to an exact quarter-start rescan, and the founder chose (Dec 13, 12:10Z) to publish the
 narrowed result. H1 and H2 are now **unresolved**, H3 is still **supported**, and H3 leads the page. The correction record is at
-gates/study-16/p016c-correction-q/. The frozen output is untouched and shown next to the corrected one.
+gates/study-16/p016c-correction-q/ (internal record, not public; the public account is data/CORRECTION.md). The frozen output is untouched and shown next to the corrected one.
 
 | # | Finding | Response in v2 |
 |---|---|---|
