@@ -1,0 +1,48 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-coins-not-people",
+ "post_sha256": "6ab4e9b948dcabd5eb237d53095eead5a1543af58e6335a770b840a36eda8de6",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0175,
+ "usage": {
+  "prompt_tokens": 24300,
+  "completion_tokens": 7378,
+  "total_tokens": 31678,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3591,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block as written: the standalone wording gives the measure broader coverage than it has. The examples of own-wallet transfers, change and merging coins are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The measure counts every movement” and “every movement of a coin” are unbounded in this standalone post. The source uses that wording after defining the coins measured; it excludes coins under 1,000 sats and does not see second-layer payments.",
+   "fix": "Replace “counts every movement” with “The measure counts coin movement, including transfers between one owner's own wallets, change and merging coins together.” Add “Coins under 1,000 sats were left out” and “Payments on second layers such as the Lightning Network don't appear at all.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“What this can't tell” and “What this measure can't tell” refer to a measure the post has not introduced. The limitation is useful, but the post does not connect it to a study finding with a figure and period.",
+   "fix": "Lead with “Over 2014 to 2025, bitcoin in coins of 100 BTC or more was spent about 45 times a year, for the amount held, and bitcoin in the smallest coins about once a year.” Then give the limitation."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
