@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-check-2026",
+ "post_sha256": "a493b90b7eef9a1b51d5df36e391e3fc1bbebf4bf486e1beca9337fe80d9107a",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0167,
+ "usage": {
+  "prompt_tokens": 24300,
+  "completion_tokens": 6828,
+  "total_tokens": 31128,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3117,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for the coin-movement caveat. The figures and dates are supported, but the post should also make clear that the held-out check tested one size band, not the whole size pattern.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Was spent 18 times a year” and “was spent about 18 times a year” give the band-level turnover rate without saying that spending includes movement that does not change ownership. The incomplete-year caveat does not address that distinction.",
+   "fix": "Add: “Coin movement includes transfers between one owner's own wallets.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Set one check in advance” does not say what the check was, and “persistence” or “the pattern” could refer to the full size gradient. The post reports the right band's result but leaves the test's interpretation implicit.",
+   "fix": "State that the check was whether the spending rate was “at most half its 2020–22 level” and that it “checks one band's level, not the whole pattern across sizes.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X chart text",
+   "problem": "The “Lollipop chart” description gives the dates and per-year units but does not explicitly identify the 2026 result as annualised or credit the chart's source.",
+   "fix": "Add: “2026 to December 8, annualised. Source: The Economic Node.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image",
+   "problem": "The “Lollipop chart” is listed as an X image, but the house format for X is text only.",
+   "fix": "Keep the text and remove the X image."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart image itself carries its source credit and annualisation label; only its alt text was supplied."
+ ],
+ "responses": {}
+}

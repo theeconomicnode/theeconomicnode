@@ -2,19 +2,23 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.07.
 
-No publication-blocking error: the figures and transaction scope match the study. Put the 1,000-sat reversal and the fixed-step caveat in the post text so the size comparison stands on its own.
+No publication blocker: the figures match the study, and the copy keeps the comparison to outputs in simple transactions and the 10,000-sat measure. State the finer-measure result in the text, explain why the size contrast may partly reflect the test, and keep X text only.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1, opening comparison): “Under $100, dollar-round amounts now edge out 10,000-sat ones” names the narrower comparison, so it does not claim that dollars beat both bitcoin measures. But the reverse result at 1,000 sats is left to the chart alt text. “Now” also leaves the small-output period implicit while the large-output figure is explicitly dated to 2025.  
-  Fix: Date both size comparisons to 2025. For outputs under $100, give the published figures together: 3.9% round in dollars, net of chance; 2.0% exact multiples of 10,000 sats; 5.6% exact multiples of 1,000 sats.
-- **F2** (major, rule 10, Bluesky, Nostr and X part 1, size comparison): The contrast between “under $100” and “over $10,000” is measured, but part of it may come from the test itself. Bluesky and Nostr omit that caveat; X’s “The chain shows the difference, not its reason” is accurate but does not identify the measurement issue. Flag the caveat for human approval because it changes how the size contrast should be read.  
-  Fix: Add the study’s caveat before the link on Bluesky and Nostr, and use it in place of the general caveat on X: “Part of this pattern may come from how the bitcoin test works.” Outputs below 10,000 sats cannot pass it at all.
-- **F3** (major, rule 5, Bluesky and Nostr part 1, chart and accompanying text): “Bar chart for 2025, simple transactions, by output size” gives the period and population, and the post links to the study, but the supplied chart text does not identify the chart’s source or say that the size bands use the daily close.  
-  Fix: Retain the published source line on the chart or in its caption: “Source: The Economic Node, main run.” Describe the size bands as “by size at the daily close.”
-- **F4** (minor, rule 5, Bluesky and Nostr part 1, image alt text): “5.6% of 1,000 sats” is an unclear shorthand for a share of outputs, and the next two size bands give unlabelled percentages. The figures match the approved alt text, but the series are harder to follow without the visual.  
-  Fix: Name the three series in order before listing the percentages: share of outputs round in dollars (net of chance), exact multiples of 10,000 sats, and exact multiples of 1,000 sats.
-- **F5** (minor, rule 0, Bluesky, Nostr and X part 1, opening): “Outputs in simple transactions” assumes a newcomer knows what an output is, and “10,000-sat ones” can be read as outputs of exactly 10,000 sats rather than multiples.  
-  Fix: Gloss an output as “a coin that a transaction creates” where space permits, and use “exact multiples of 10,000 sats.”
-- **F6** (minor, rule 0, X part 1, image attachment metadata): The X version has an image-alt field beginning “Bar chart for 2025” even though the X version is meant to be text only.  
-  Fix: Remove the X chart and its alt field. Keep the 1,000-sat result in the text.
+- **F1** (major, rule 2, Bluesky, Nostr and X part 1, opening sentence): “Now edge out” leaves the small-output comparison undated. The explicit “in 2025” applies to the large-output sentence, while the small-output result is supported for 2025 and partial 2026.  
+  Fix: Replace “now” with “in 2025 and 2026 so far”, or use “in 2025” if keeping both comparisons to the chart year.
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1, opening sentence): “Dollar-round amounts now edge out 10,000-sat ones” correctly names the threshold but leaves the reversal at 1,000 sats implicit in the chart alt text. The text-only X version would not carry that result at all.  
+  Fix: Add beside the small-output comparison: “At multiples of 1,000 sats, bitcoin does.”
+- **F3** (major, rule 10, Bluesky, Nostr and X part 1, comparison by size): The contrast between “under $100” and “over $10,000” omits a qualification specific to this finding: outputs below 10,000 sats cannot pass the fixed-step test. The post reports the measured shares accurately, but human review should check that the contrast is not read as a difference in behaviour.  
+  Fix: Add: “Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.”
+- **F4** (major, rule 2, Bluesky and Nostr part 1, before the study link): “Dollar shares are net of chance” explains the adjustment but not what the rounding pattern can establish. Unlike X, these versions go straight from the figures to the link without saying that rounding does not identify prices.  
+  Fix: Add before the link: “These numbers describe how amounts are written, not what anything is priced in.”
+- **F5** (major, rule 5, Bluesky and Nostr part 1, chart and accompanying text): The supplied chart description starts “Bar chart for 2025” but does not credit the source. The study link is present; the chart artwork is not supplied, so its source line cannot be checked.  
+  Fix: Ensure the chart or its caption retains “Source: The Economic Node, main run.”
+- **F6** (minor, rule 5, Bluesky and Nostr part 1 image alt): “5.6% of 1,000 sats” reads as a percentage of a sat amount rather than a share of outputs. The middle and upper rows then list three percentages without naming the series, and the dollar series is not labelled net of chance in the alt text.  
+  Fix: Introduce the three series in order as shares of outputs: “round in dollars (net of chance)”, “exact multiples of 10,000 sats” and “multiples of 1,000 sats”. Keep the published percentages.
+- **F7** (minor, rule 0, X part 1 image alt): The supplied “Bar chart for 2025” alt text is for an image, but the house X version is text only.  
+  Fix: Remove the chart and alt text from the X version. Keep the 1,000-sat comparison in the post text.
+- **F8** (minor, rule 0, Bluesky, Nostr and X part 1, first use of technical terms): “Outputs in simple transactions” and “10,000-sat ones” lead with terms a newcomer may not know.  
+  Fix: Use the study's short glosses at first use where space permits: an output is “a coin that a transaction creates”; simple transactions have “one or two outputs, not a consolidation”; “a sat is a hundred-millionth of a bitcoin”.

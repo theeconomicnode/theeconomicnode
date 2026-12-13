@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video",
+ "post_sha256": "b1e31f027ca89de645e529601cedc1afe53b58f27fe48fb3c31e4fb29ee91d8a",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0167,
+ "usage": {
+  "prompt_tokens": 24300,
+  "completion_tokens": 6828,
+  "total_tokens": 31128,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3117,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The headline figures and title are supported. Add the study link on Bluesky, complete the video description for accessibility, and verify the licence before retaining it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky part 1",
+   "problem": "The text ends at “6.5 in 2023–25” without a link to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text",
+   "problem": "The supplied description says the charts have their published captions, but the alt text gives no source credit and cuts off at “The lines converg”. The slope chart's own description leaves its periods and per-year units implicit.",
+   "fix": "Add “Source: The Economic Node” to the chart descriptions. Name “2014–19, 2020–22 and 2023–25” for the slope chart and restore its published caption: “Across the three periods the lines for big and small coins converge: 100 BTC or more went 43.7, 74.4, 16.8 a year; 1,000–10,000 sats 0.66, 0.65, 1.95.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Video heatmap alt text and claim table",
+   "problem": "The alt text says “from 2020” the middle sizes fade and the smallest darken, while the caption in the claim table places that contrast after 2022. Use one description so readers don't come away with different timing.",
+   "fix": "Use the article's wording after identifying 2022: “After that, the middle columns fade and the left-hand columns darken slightly.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“1,000–10,000-sat coins (incl. own-wallet transfers)” uses an unexplained unit and a compressed caveat.",
+   "fix": "Use “A sat is a hundred-millionth of a bitcoin” and “coin movement includes transfers between one owner's own wallets.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” embeds the promise line after a colon and changes its opening capital.",
+   "fix": "Use the promise as written: “Understanding Bitcoin's economy, one finding at a time.”"
+  },
+  {
+   "id": "F6",
+   "severity": "note",
+   "rule": 10,
+   "where": "YouTube part 1 sign-off",
+   "problem": "“CC BY 4.0” is not established for the video by the supplied source. The page specifies CC0 for data and MIT for code; neither establishes the video's licence.",
+   "fix": "Remove “CC BY 4.0” unless the video's licence is verified separately."
+  }
+ ],
+ "could_not_verify": [
+  "The video's CC BY 4.0 licence.",
+  "Whether the actual video is silent, uses the stated title card and chart sequence, and retains each chart's full published caption, source, units and date range; only the truncated alt text and claim table were supplied."
+ ],
+ "responses": {}
+}

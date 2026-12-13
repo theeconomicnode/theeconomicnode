@@ -1,0 +1,48 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-coins-not-people",
+ "post_sha256": "6ab4e9b948dcabd5eb237d53095eead5a1543af58e6335a770b840a36eda8de6",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0167,
+ "usage": {
+  "prompt_tokens": 24300,
+  "completion_tokens": 6828,
+  "total_tokens": 31128,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3117,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The limitation is supported, but the standalone post should name the measure and bound what it counts. It can do that without adding another study result.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“The measure counts every movement” or “every movement of a coin” is taken from a section where the study has already defined a coin and its coverage. Here the measure is unnamed and its on-chain scope is missing, so “every movement” can be read as coverage of all Bitcoin activity.",
+   "fix": "Introduce “turnover” as “the bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day.” Add: “Coins under 1,000 sats were left out” and “Payments on second layers such as the Lightning Network don't appear at all.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 opening",
+   "problem": "“What this can't tell” assumes prior context, and “who holds a coin size, or why it moves” makes it sound as though the size itself is held or moves.",
+   "fix": "Use the source's direct formulation: “The data count coins, not people.” Follow with: “The chain cannot say who holds these coins or why they move.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
