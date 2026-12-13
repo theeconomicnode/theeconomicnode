@@ -2,15 +2,15 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 7 posts on the same source).
 
-Hold for the distinction between coin movement and payments. The annual rankings are supported for the eight measured bands in 2014–2025.
+No publication blocker. The yearly rankings match the full results; the main improvements are to explain what counts as spending and retain the chart credit.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1): “Measured by spending for the amount held” and “how often each coin size was spent” leave out what qualifies as spending. Without that qualification, “quietest” and “busiest” can read as rankings of payment activity rather than of measured on-chain coin movement.  
-  Fix: Add: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
-- **F2** (major, rule 5, Bluesky, Nostr and X heatmap alt text): The “Heatmap of turnover per year” description gives dates, units and a reading key, but no source credit. “From 2020” also makes the smallest bands' change sound earlier than the post-2022 contrast highlighted in the article.  
-  Fix: Use the published contrast: “After that, the middle columns fade and the left-hand columns darken slightly,” after identifying 2022. Add: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
-- **F3** (minor, rule 0, Bluesky and Nostr part 1; X part 1): Bluesky and Nostr use “sats” without a gloss. X says “the smallest bitcoin coins we tested” without naming the band.  
-  Fix: Name the band as “1,000–9,999 sats” and add, where needed: “A sat is a hundred-millionth of a bitcoin.”
-- **F4** (minor, rule 0, X part 1 image): The “Heatmap” is listed as an X image, but the house format for X is text only.  
-  Fix: Keep the annual rankings in the text and remove the X image.
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “Quietest” and “busiest” are rankings by bitcoin spent relative to holdings, not by payments or how often individual coins move. The denominator is present, but none of the versions tells readers that spending includes own-wallet transfers.  
+  Fix: Add “Coins, not people; transfers between one owner's wallets count.”
+- **F2** (major, rule 5, Bluesky, Nostr and X, heatmap alt): “Heatmap of turnover per year for eight coin sizes” retains the period, unit and reading cue, but the supplied chart text omits the published source credit.  
+  Fix: Retain “Source: The Economic Node” with the heatmap.
+- **F3** (minor, rule 0, Bluesky and Nostr, part 1): “Measured by spending for the amount held, the smallest band measured” repeats “measured” and introduces “sats” without explaining the unit.  
+  Fix: Use “In every year from 2014 to 2025 the smallest coins were the quietest,” then identify the band and add “A sat is a hundred-millionth of a bitcoin.”
+- **F4** (minor, rule 0, X, part 1 and image attachment): “The smallest bitcoin coins we tested” does not name the band, and the supplied “Heatmap” alt indicates an image in the text-only X version.  
+  Fix: Name “1,000–10,000 sats” in the text and drop the image and its alt from the X version.

@@ -1,9 +1,9 @@
 # Responses to outside review study-16-v1-r1 (Dec 13, 2026; page v2)
 
-AI review, not peer review. The review result is in research repo reviews/results/study-16-v1-r1/review.md.
+AI review, not peer review. The review result is in research repo reviews/results/study-16-v1-r1/review.md (internal record, not public; the review text is published here as openai-methods-v1-round1-2026-12-13.md).
 The big change: finding 11 led to an exact quarter-start rescan, and the founder chose (Dec 13, 12:10Z) to publish the
 narrowed result. H1 and H2 are now **unresolved**, H3 is still **supported**, and H3 leads the page. The correction record is at
-gates/study-16/p016c-correction-q/. The frozen output is untouched and shown next to the corrected one.
+gates/study-16/p016c-correction-q/ (internal record, not public; the public account is data/CORRECTION.md). The frozen output is untouched and shown next to the corrected one.
 
 | # | Finding | Response in v2 |
 |---|---|---|
@@ -43,3 +43,35 @@ AI reviews, not peer review. Both reviewed the plain-language preview before the
 | e2 8 | Report language, "the founder" in records | The article avoids test terms; method names are in the methods layer. Records name decisions as the founder's, as in our other studies. |
 | e2 9, e3 8 | Data description and route for researchers | Done: the materials say what is published (quarter-level aggregates) and what is withheld (bin-level files with single-output cells); rebuild.py reproduces the frozen output exactly from the published data. |
 | e2 10–11, e3 9 | Inline links | Already on the page; checked by release check 16. |
+
+# Responses to the version 2 methods review (study-16-v2-m1) and red-team check (Dec 13, 2026; page v2.1)
+
+AI reviews, not peer review. Both checked the corrected extraction data, the scan code and the rerun, not only the page (openai-methods-v2-m1-2026-12-13.md; redteam-v2-2026-12-13.md). The founder chose on Dec 13 (17:18Z) to correct and disclose while keeping the frozen verdicts: the frozen output stays as published, a loader-corrected companion sits beside it, and H3 is described as narrowly supported under the pre-specified rule, not as a robust finding. The companion is "loader-corrected" only: the node-level reconciliation of quarter boundaries, previous outputs and the full snapshot is still outstanding.
+
+## Methods review study-16-v2-m1
+
+| # | Finding | Response in v2.1 |
+|---|---|---|
+| 1 | Quarter assignment uses two clocks (header-time search not monotone; spends dated by block month) | Accepted as an open risk. Disclosed under "Validation limits". Not checked yet: it needs ordered headers from the node. Part of the node reconciliation; a material change would mean a new version. |
+| 2 | Untested exclusions and silent fallbacks (nulldata vs Core unspendability, BIP30 overwrites, missing prevouts skipped, creation height fallback, cached parts) | Accepted as open. Disclosed under "Validation limits" (missing previous outputs skipped). The node reconciliation will require complete prevouts, Core-equivalent exclusions and scan parts bound to their height range and chain hashes. Age measured from the sub-bin start was already disclosed. |
+| 3 | The snapshot validation does not establish quarter membership; blank cells skipped; validation_ok is a count of differences | Accepted. "Quarter-start membership is exact" removed; the page now says what the snapshot compared, what it skipped (about 3.6 million BTC in blank cells) and that 2,776 keys differ. data/README.md says the same. |
+| 4 | Critical: published stocks exceed issuance (2009 spends never deducted) | Accepted and corrected by disclosure. The frozen loader loops from 2010 and never deducts the 2,887 outputs (352,633 BTC) spent in 2009. Frozen output kept; loader-corrected companion published (data/quarter_age_size_loader_corrected.csv, results016c-q-loader-corrected.json, reproduced by rebuild.py): H1 0.542, H2 0.815, H3(a) +0.128 (lower bound 0.0522), no verdict changed. A full stock-flow reconciliation table is part of the node reconciliation. |
+| 5 | Last quarter's numerator and exposure end on different dates | Accepted. The 2026 descriptive row and charts now end exposure on December 11. The materials' "December 9" end date was also wrong: block 979,718 was mined on December 11 (before the 20:05Z snapshot). We use 01:44:32Z, the latest earlier block time verified on two explorers; this may overstate the last quarter by up to about 1%. Test windows unaffected. |
+| 6 | Before/after comparison does not isolate the correction; C2 does not bracket H2 | Accepted. Disclosure note: the version 1 and C2 figures are not a bound on the corrected H2. A full bin-level equality check of collapsed sub-bins against version 1 is part of the node reconciliation. |
+| 7 | Outputs match the frozen rules; historical execution not authenticated | Agreed. Run manifests with script, input and output hashes are part of the remediation work on stamping and run records (the run gate now logs every run). |
+| 8 | Thin interval evidence; H3(a) clears its bar by 0.0023 | Accepted. Layer 1 now says H3 passed only narrowly; layer 2 gives the block-length table (1, 2, 4 quarters: 0.063, 0.052, 0.042). Leave-one-block-out and shared-2016 checks are not run: they would be descriptive and would not change the frozen verdict rule. |
+| 9 | Disclosure overstates extraction accuracy | Accepted: see 3. The review record now includes this review and these responses. |
+
+## Red-team check
+
+| # | Finding | Response in v2.1 |
+|---|---|---|
+| 1 | Major: published stocks include 352,633 BTC spent in 2009 | Same as m1 finding 4. Its fix suggestion (keep the frozen output, state the defect, publish a labelled companion) is what v2.1 does. |
+| 2 | Major (disclosure): H3 depends on bootstrap block length | Same as m1 finding 8. |
+| 3 | Pass: recomputation matches exactly | Noted. The red-team rebuild of the published aggregate from the bin-level files matches byte for byte. |
+| 4 | Pass: accounting identities | Noted. These identities could not see the 2009 carry-over, which only the issuance check found. |
+| 5 | Pass, documentation fix: validation gap is blank-cell suppression | Done: data/README.md and layer 2 explain the gap and the meaning of validation_ok. |
+| 6 | Pass: v1 and v2 differ only where expected | Noted. |
+| 7 | No error found in cohort_scan_q.py; minor residual risks | Kept open under the node reconciliation (see m1 findings 1 and 2). |
+| 8 | Minor: 2026 Q4 scaling | Same as m1 finding 5, with the corrected end date (December 11, not December 9). |
+| 9 | Minor: age in 365.25-day years vs calendar quarters | Disclosed in the definitions already (age in years of 365.25 days); its effect on age-band membership is part of the node reconciliation. |

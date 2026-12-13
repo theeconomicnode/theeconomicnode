@@ -7,60 +7,60 @@
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
  "reviewed_with": 7,
- "cost_usd": 0.0167,
+ "cost_usd": 0.0175,
  "usage": {
   "prompt_tokens": 24300,
-  "completion_tokens": 6828,
-  "total_tokens": 31128,
+  "completion_tokens": 7378,
+  "total_tokens": 31678,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3117,
+   "reasoning_tokens": 3591,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the distinction between coin movement and payments. The annual rankings are supported for the eight measured bands in 2014–2025.",
+ "verdict": "No publication blocker. The yearly rankings match the full results; the main improvements are to explain what counts as spending and retain the chart credit.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Measured by spending for the amount held” and “how often each coin size was spent” leave out what qualifies as spending. Without that qualification, “quietest” and “busiest” can read as rankings of payment activity rather than of measured on-chain coin movement.",
-   "fix": "Add: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Quietest” and “busiest” are rankings by bitcoin spent relative to holdings, not by payments or how often individual coins move. The denominator is present, but none of the versions tells readers that spending includes own-wallet transfers.",
+   "fix": "Add “Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X heatmap alt text",
-   "problem": "The “Heatmap of turnover per year” description gives dates, units and a reading key, but no source credit. “From 2020” also makes the smallest bands' change sound earlier than the post-2022 contrast highlighted in the article.",
-   "fix": "Use the published contrast: “After that, the middle columns fade and the left-hand columns darken slightly,” after identifying 2022. Add: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
+   "where": "Bluesky, Nostr and X, heatmap alt",
+   "problem": "“Heatmap of turnover per year for eight coin sizes” retains the period, unit and reading cue, but the supplied chart text omits the published source credit.",
+   "fix": "Retain “Source: The Economic Node” with the heatmap."
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky and Nostr part 1; X part 1",
-   "problem": "Bluesky and Nostr use “sats” without a gloss. X says “the smallest bitcoin coins we tested” without naming the band.",
-   "fix": "Name the band as “1,000–9,999 sats” and add, where needed: “A sat is a hundred-millionth of a bitcoin.”"
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Measured by spending for the amount held, the smallest band measured” repeats “measured” and introduces “sats” without explaining the unit.",
+   "fix": "Use “In every year from 2014 to 2025 the smallest coins were the quietest,” then identify the band and add “A sat is a hundred-millionth of a bitcoin.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1 image",
-   "problem": "The “Heatmap” is listed as an X image, but the house format for X is text only.",
-   "fix": "Keep the annual rankings in the text and remove the X image."
+   "where": "X, part 1 and image attachment",
+   "problem": "“The smallest bitcoin coins we tested” does not name the band, and the supplied “Heatmap” alt indicates an image in the text-only X version.",
+   "fix": "Name “1,000–10,000 sats” in the text and drop the image and its alt from the X version."
   }
  ],
  "could_not_verify": [
-  "Whether the heatmap image itself carries its source credit; only its alt text was supplied."
+  "Whether the rendered heatmap retains its source credit."
  ],
  "responses": {}
 }

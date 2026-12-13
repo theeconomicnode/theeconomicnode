@@ -6,3 +6,5 @@
 - The correction of December 13, 2026 (exact quarter starts, ../data/CORRECTION.md) changed the data, not the protocol: the same script ran unchanged.
 
 These files are never edited. Any change would be a new, dated amendment.
+
+Paths in the protocol that begin `explore/`, `gates/` or `data/p016/`, and the "research repo" paths in the review files, refer to our internal research record, which is not public. The protocol is frozen and the reviews are published unedited, so they stay as written.

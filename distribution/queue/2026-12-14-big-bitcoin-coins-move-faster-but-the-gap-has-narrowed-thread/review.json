@@ -7,52 +7,52 @@
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
  "reviewed_with": 7,
- "cost_usd": 0.0167,
+ "cost_usd": 0.0175,
  "usage": {
   "prompt_tokens": 24300,
-  "completion_tokens": 6828,
-  "total_tokens": 31128,
+  "completion_tokens": 7378,
+  "total_tokens": 31678,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3117,
+   "reasoning_tokens": 3591,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The fitted figures and caveat are supported; clarify which bands the multiplier compares and retain the chart credit.",
+ "verdict": "No publication blocker. The thread distinguishes the fitted comparison from coin movement and preserves the caveat about people and wallets. Put the study period in the opening and retain the chart credit.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“It was about 54 times” and “the gap ... fell from about 54 times” leave the endpoints implicit after a general comparison of “big coins” with “small coins.” The multiplier is the fitted largest-to-smallest ratio across the eight measured bands, not a general ratio for any big and small coins.",
-   "fix": "Use the published phrasing: “drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“On Bitcoin's chain, bitcoin held in big coins is spent far more often” reads as a general present-tense rule before the next paragraph gives the measured periods. The periods and the narrowing are present in the thread, so this is a precision issue rather than a claim about an unmeasured period.",
+   "fix": "Open with “Over 2014–2025 larger coins were spent more often, but how much more often changed a great deal.” Keep “for the amount held” in the comparison."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X dot-plot alt text",
-   "problem": "The “Dot plot of turnover per year” description retains the units, periods and main visual takeaway but does not credit the source.",
-   "fix": "Add: “Source: The Economic Node.”"
+   "where": "Bluesky, Nostr and X, dot plot alt",
+   "problem": "“Dot plot of turnover per year by coin size” gives the unit and eras, but the supplied chart text does not carry the source credit and calls the bottom band only “the smallest coins.”",
+   "fix": "Identify the smallest band as “1,000–10,000 sats” and retain “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1 image",
-   "problem": "The “Dot plot” is listed as an X image, but the house format for X is text only.",
-   "fix": "Keep the fitted comparison in the text and remove the X image."
+   "where": "X, part 1 image attachment",
+   "problem": "The supplied “Dot plot” alt indicates an image in the text-only X version.",
+   "fix": "Keep the eight-size comparison in the X text and drop the image and its alt from that version."
   }
  ],
  "could_not_verify": [
-  "Whether the dot-plot image itself carries its source credit; only its alt text was supplied."
+  "Whether the rendered dot plot retains its source credit and size-band labels."
  ],
  "responses": {}
 }

@@ -342,7 +342,7 @@ def embeds(root, site, entry, dest):
                 f'<a class="cbtn" href="{img}" download="{stem}.svg">Download SVG</a> '
                 + (f'<a class="cbtn" href="{png}" download>Download PNG</a> ' if png else '')
                 + f'<a class="cbtn" href="{dlink}">Data</a> <a class="cbtn" href="{url}embed/{stem}-embed.txt">HTML snippet file</a></p>'
-                f'<p class="muted">Free to reuse under CC BY 4.0. The credit and a link to this study are drawn into the image. '
+                f'<p class="muted">Free to reuse under <a href="/licence/">CC BY 4.0</a>. The credit and a link to this study are drawn into the image. '
                 f'The <a href="{url}press.md">reuse package</a> has the finding, what it does not show, data and credit.</p></details><!--/tr-->\n')
     # No central section at the end of the page (founder decision, December 10, 2026): each chart's own control has it all.
     return '', inline

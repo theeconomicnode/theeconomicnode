@@ -2,13 +2,13 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 7 posts on the same source).
 
-No publication blocker. The fitted figures and caveat are supported; clarify which bands the multiplier compares and retain the chart credit.
+No publication blocker. The thread distinguishes the fitted comparison from coin movement and preserves the caveat about people and wallets. Put the study period in the opening and retain the chart credit.
 
 ## Findings
 
-- **F1** (major, rule 3, Bluesky, Nostr and X part 1): “It was about 54 times” and “the gap ... fell from about 54 times” leave the endpoints implicit after a general comparison of “big coins” with “small coins.” The multiplier is the fitted largest-to-smallest ratio across the eight measured bands, not a general ratio for any big and small coins.  
-  Fix: Use the published phrasing: “drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”
-- **F2** (major, rule 5, Bluesky, Nostr and X dot-plot alt text): The “Dot plot of turnover per year” description retains the units, periods and main visual takeaway but does not credit the source.  
-  Fix: Add: “Source: The Economic Node.”
-- **F3** (minor, rule 0, X part 1 image): The “Dot plot” is listed as an X image, but the house format for X is text only.  
-  Fix: Keep the fitted comparison in the text and remove the X image.
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1 opening): “On Bitcoin's chain, bitcoin held in big coins is spent far more often” reads as a general present-tense rule before the next paragraph gives the measured periods. The periods and the narrowing are present in the thread, so this is a precision issue rather than a claim about an unmeasured period.  
+  Fix: Open with “Over 2014–2025 larger coins were spent more often, but how much more often changed a great deal.” Keep “for the amount held” in the comparison.
+- **F2** (major, rule 5, Bluesky, Nostr and X, dot plot alt): “Dot plot of turnover per year by coin size” gives the unit and eras, but the supplied chart text does not carry the source credit and calls the bottom band only “the smallest coins.”  
+  Fix: Identify the smallest band as “1,000–10,000 sats” and retain “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
+- **F3** (minor, rule 0, X, part 1 image attachment): The supplied “Dot plot” alt indicates an image in the text-only X version.  
+  Fix: Keep the eight-size comparison in the X text and drop the image and its alt from that version.

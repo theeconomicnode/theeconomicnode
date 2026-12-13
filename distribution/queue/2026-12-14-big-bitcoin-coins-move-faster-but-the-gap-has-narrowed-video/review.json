@@ -7,77 +7,70 @@
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
  "reviewed_with": 7,
- "cost_usd": 0.0167,
+ "cost_usd": 0.0175,
  "usage": {
   "prompt_tokens": 24300,
-  "completion_tokens": 6828,
-  "total_tokens": 31128,
+  "completion_tokens": 7378,
+  "total_tokens": 31678,
   "prompt_tokens_details": {
    "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3117,
+   "reasoning_tokens": 3591,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The headline figures and title are supported. Add the study link on Bluesky, complete the video description for accessibility, and verify the licence before retaining it.",
+ "verdict": "The title and numerical claims match the study. Add the study link on Bluesky, repair the truncated video description for accessibility, and verify the video licence before stating it.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 9,
-   "where": "Bluesky part 1",
-   "problem": "The text ends at “6.5 in 2023–25” without a link to the original study.",
-   "fix": "Add https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"
+   "where": "Bluesky, part 1",
+   "problem": "The Bluesky copy ends at “6.5 in 2023–25” without linking to the original study. The YouTube link already satisfies the rule.",
+   "fix": "Append https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt text",
-   "problem": "The supplied description says the charts have their published captions, but the alt text gives no source credit and cuts off at “The lines converg”. The slope chart's own description leaves its periods and per-year units implicit.",
-   "fix": "Add “Source: The Economic Node” to the chart descriptions. Name “2014–19, 2020–22 and 2023–25” for the slope chart and restore its published caption: “Across the three periods the lines for big and small coins converge: 100 BTC or more went 43.7, 74.4, 16.8 a year; 1,000–10,000 sats 0.66, 0.65, 1.95.”"
+   "where": "Video alt and chart captions",
+   "problem": "“Each with its published caption” is followed by chart descriptions drawn from the published alt fields, not the caption fields. The supplied description cuts off at “The lines converg,” leaving the slope chart without its conclusion, explicit date ranges or annual unit. None of the supplied chart descriptions gives the source credit.",
+   "fix": "Restore the full descriptions and retain “Source: The Economic Node” with each chart. Label the slope chart “How many times a year each coin size was spent, for the amount held,” name the periods “2014–19, 2020–22 and 2023–25,” and use the published captions where captions are intended."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 3,
-   "where": "Video heatmap alt text and claim table",
-   "problem": "The alt text says “from 2020” the middle sizes fade and the smallest darken, while the caption in the claim table places that contrast after 2022. Use one description so readers don't come away with different timing.",
-   "fix": "Use the article's wording after identifying 2022: “After that, the middle columns fade and the left-hand columns darken slightly.”"
+   "rule": 10,
+   "where": "YouTube, part 1 sign-off",
+   "problem": "“CC BY 4.0” asserts a reuse licence for the video that the supplied study does not establish. The page identifies the data as CC0 and the code as MIT; neither establishes the video's licence.",
+   "fix": "Remove “CC BY 4.0” unless a human verifies that it applies to the video."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, X and YouTube part 1",
-   "problem": "“1,000–10,000-sat coins (incl. own-wallet transfers)” uses an unexplained unit and a compressed caveat.",
-   "fix": "Use “A sat is a hundred-millionth of a bitcoin” and “coin movement includes transfers between one owner's own wallets.”"
+   "where": "Bluesky, X and YouTube, part 1",
+   "problem": "“1,000–10,000-sat coins (incl. own-wallet transfers)” uses an unexplained unit and compressed shorthand where the study supplies plain wording.",
+   "fix": "Use “including transfers between one owner's own wallets” and add “A sat is a hundred-millionth of a bitcoin.”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1 sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” embeds the promise line after a colon and changes its opening capital.",
-   "fix": "Use the promise as written: “Understanding Bitcoin's economy, one finding at a time.”"
-  },
-  {
-   "id": "F6",
-   "severity": "note",
-   "rule": 10,
-   "where": "YouTube part 1 sign-off",
-   "problem": "“CC BY 4.0” is not established for the video by the supplied source. The page specifies CC0 for data and MIT for code; neither establishes the video's licence.",
-   "fix": "Remove “CC BY 4.0” unless the video's licence is verified separately."
+   "where": "YouTube, part 1 study link and sign-off",
+   "problem": "“The full study, with its frozen protocol, data, code and reviews” adds methods-process detail to the link line. The sign-off also folds the promise into “The Economic Node: understanding…” instead of giving the standard promise line as written.",
+   "fix": "Use “The full study” for the link and set “Understanding Bitcoin's economy, one finding at a time.” as the standard promise line."
   }
  ],
  "could_not_verify": [
-  "The video's CC BY 4.0 licence.",
-  "Whether the actual video is silent, uses the stated title card and chart sequence, and retains each chart's full published caption, source, units and date range; only the truncated alt text and claim table were supplied."
+  "Whether the rendered video is captioned and silent, and whether all three displayed charts retain their source credits, units, periods and published captions.",
+  "Whether CC BY 4.0 applies to the video.",
+  "Whether the subscription link delivers new findings by email."
  ],
  "responses": {}
 }
