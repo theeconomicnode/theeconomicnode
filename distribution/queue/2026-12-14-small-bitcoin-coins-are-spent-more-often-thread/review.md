@@ -1,28 +1,30 @@
 # Outside review of 2026-12-14-small-bitcoin-coins-are-spent-more-often-thread
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.04 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.08.
 
-Block until the small-coin class is stated as strictly under 0.01 BTC and part 2 unambiguously attributes the value slowdown to the full eligible stock. The reported spending figures and uncertainty range are supported.
+Fix the small-coin cutoff before publication: outputs of exactly 0.01 BTC belong to the next size group. The headline figures are supported, but confirm that version 2 is approved and live before posting.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1): “Those up to 0.01 BTC” can include outputs worth exactly 0.01 BTC. Although the page summary and discovery field use “up to”, the formal size classes put exactly 0.01 BTC in the next group. The finding does not cover that boundary value.  
-  Fix: Use “coins under 0.01 BTC”, keeping the stated minimum of 1,000 sats.
-- **F2** (critical, rule 2, Bluesky, Nostr and X part 2): “Bitcoin spent yearly from those coins” can refer back to the size groups just discussed, especially the small coins in the X version. The 0.99 and 0.63 rates and the 54% ageing estimate are for the full eligible quarter-start stock, not for any one size group.  
-  Fix: Replace “from those coins” with the full population: “from coins of 1,000 sats or more existing at each quarter’s start”.
-- **F3** (major, rule 4, Bluesky, Nostr and X part 1 opening): “Are spent less often than before” leaves the overall count comparison undated. The next sentence introduces 2013–16, which is the age-specific reference for the small-coin result, not the early window for the overall count decline quoted on the page.  
-  Fix: Use the published count comparison: “about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25”.
-- **F4** (major, rule 2, Bluesky and Nostr part 1; claim table, first row): “Bigger coins saw no such rise” and “bigger coins not” can be read as ruling out any increase. The study distinguishes the small-coin rise from the larger groups, but the larger groups’ ranges include zero and a small increase.  
-  Fix: Use “Coins of 0.01 to under 1 BTC” and “coins of 1 BTC or more” “show no change we can tell apart from zero”.
-- **F5** (major, rule 3, Bluesky, Nostr and X part 2; claim table, second row): The public copy says “would explain” and gives the correct 39% to 96% range, but does not say that the comparison holds spending rates by age at their 2013–16 values. The claim table’s “Older coins explain about 54%” also drops the conditional. The estimate does not settle whether ageing explains at least half.  
-  Fix: Keep “would explain” in the post and claim table. Add “if coins of each age had been spent as often as in 2013–16” and “the answer is unresolved”.
-- **F6** (major, rule 5, Bluesky, Nostr and X part 1 chart presentation): The supplied chart text gives the unit, comparison and a useful description, but no source credit. “2014 to 2026” does not identify the partial final year, and “0.01–1 BTC and 1 BTC or more” makes the 1 BTC boundary less clear than the formal classes.  
-  Fix: Use “0.01 to under 1 BTC” and retain the published chart text “Hollow dots: 2026 to December 9, a partial year” and “Source: The Economic Node. Existing coins only; coins, not people.”
-- **F7** (minor, rule 0, Bluesky, Nostr and X parts 1–2): “Spent more often” may sound as if an individual coin can be spent repeatedly. “Coins, not people” is a useful caveat, but does not explain what a coin spend counts.  
-  Fix: Use the page’s plain-language gloss: “a coin is spent only once” and “moves between one owner’s own wallets count as spending”.
-- **F8** (minor, rule 0, X part 1 image alt): The supplied “Line chart” alt text indicates an image for a text-only X version.  
-  Fix: Remove the X image and its alt text; keep the finding in the post text.
-- **F9** (note, rule 1, Claim table, first row source citation): The quotation beginning “in 2023–25, coins under 0.01 BTC” is attributed to “In 30 seconds”, but that section says “coins of 1,000 sats up to 0.01 BTC”. The strict cutoff is supported elsewhere on the page.  
-  Fix: Cite “Small coins are spent more often than before” and “Definitions and rules” for “under 0.01 BTC”.
-- **F10** (note, rule 10, Publication approval): The thread is scheduled for December 14. The supplied page says “Founder approval to publish Pending”, while the dated study.json changelog says “approved by the founder”.  
-  Fix: Confirm which approval status is current before release.
+- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): “Those up to 0.01 BTC” can include coins worth exactly 0.01 BTC. The study summary uses the same shorthand, but the methods and study.json define the tested group as strictly under 0.01 BTC.  
+  Fix: Replace “those up to 0.01 BTC” with “those under 0.01 BTC”.
+- **F2** (major, rule 2, Bluesky and Nostr, part 1; claim table, first claim): “Bigger coins saw no such rise” and “bigger coins not” can sound as though the study ruled out any rise. It supports a contrast with small coins, but the estimates for both larger groups are indistinguishable from zero.  
+  Fix: Use “Bigger coins showed no clear change.”
+- **F3** (major, rule 3, Bluesky, Nostr and X, part 1 opening): “Are spent less often than before” leaves the count comparison undated. The nearby “vs 2013–16” is the reference for the same-age small-coin result, not the early window for the overall count decline.  
+  Fix: Specify the count comparison: “about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25.”
+- **F4** (major, rule 5, Bluesky, Nostr and X, part 1 image alt): The supplied chart text gives the units and comparison, but omits the source credit and describes the range as “2014 to 2026” without saying that 2026 is partial. “0.01–1 BTC” also leaves the boundary with “1 BTC or more” ambiguous.  
+  Fix: Retain the chart explanation and add “Source: The Economic Node. Existing coins only; coins, not people.” and “Hollow dots: 2026 to December 9, a partial year.” Label the middle group “0.01 to under 1 BTC”.
+- **F5** (major, rule 3, Bluesky, Nostr and X, part 2; claim table, second claim): The posts preserve the conditional in “older coins alone would explain” and report the 39% to 96% range, but they do not state what is held fixed or say plainly that the half-or-more result is unresolved. The claim table's “Older coins explain about 54%” is more categorical than the posts.  
+  Fix: Use “Ageing alone predicts” in the claim table. In part 2, state the assumption that “coins of each age had kept being spent exactly as often as in 2013–16” and, after the range, add “the answer is unresolved.”
+- **F6** (major, rule 2, Bluesky, Nostr and X, part 2): “Bitcoin spent yearly from those coins” can sound like a stock followed through a full year. The figures are averages of annualised quarterly rates, with the stock rebuilt at each quarter start.  
+  Fix: Clarify that the figures are “averages of annualised quarterly rates, not one stock followed through a year.”
+- **F7** (major, rule 2, Bluesky, Nostr and X, part 2 caveat): “Coins, not people” is accurate but leaves the practical distinction implicit: spending need not be a payment, and a coin's age does not measure how long someone held bitcoin. The claim table records the latter caveat, but the reader-facing text does not.  
+  Fix: Extend the caveat with the study's wording: “A coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”
+- **F8** (minor, rule 0, Bluesky, Nostr and X, part 1): “Bitcoin coins of 1,000 sats or more” uses both study terms without a first-use gloss. A newcomer may also read “spent more often” as the same coin being spent repeatedly.  
+  Fix: Introduce coins as “separate pieces” of bitcoin and gloss “a sat is a hundred-millionth of a bitcoin”. Where space permits, use the page's explanation: “‘spent more often’ means more of the coins were spent in a year.”
+- **F9** (minor, rule 7, Bluesky and Nostr, both parts; X, both parts): Bluesky and Nostr repeat both parts verbatim, and X is nearly the same. The versions offer real information, but the copy is repetitive across platforms.  
+  Fix: Give one version a distinct lead using “Small coins are spent more often than coins of the same age used to be”; keep the same figures and qualifications.
+- **F10** (minor, rule 9, X, part 1 image alt): The supplied image alt indicates a chart attachment for a version that is text-only under the X house rule.  
+  Fix: Remove the chart attachment and its alt text from X; retain the finding in the thread text.
+- **F11** (major, rule 10, All platforms, scheduled publication): The Bluesky and Nostr versions link to the correct study URL, but the supplied page says “Pending publication approval” while the December 14 study.json changelog says “First published, as version 2” and “approved by the founder.” The supplied records do not establish the status at posting time.  
+  Fix: Confirm founder approval and that version 2 is live at the cited study URL before the thread goes out.
