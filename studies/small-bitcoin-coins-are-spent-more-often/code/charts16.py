@@ -4,8 +4,8 @@
     python3 code/charts16.py <output folder>
 
 Reads data/quarter_age_size.csv (quarter x age class x size group aggregates of the EXACT quarter-start full-chain cohort files, blocks 0-979,718; agg16.py) and data/results016c-q.json
-(frozen P016c code run unchanged on them: correction record of Dec 13, 2026; v1 output kept in data/v1-proxy/). Yearly series = mean of the year's quarters, exactly as P016c defines its windows (2026: Q1-Q4 to Dec 9,
-last quarter scaled; descriptive). Writes series.json, yearly.csv and five charts (file theme). The page uses
+(frozen P016c code run unchanged on them: correction record of Dec 13, 2026; v1 output kept in data/v1-proxy/). Yearly series = mean of the year's quarters, exactly as P016c defines its windows (2026: Q1-Q4 to Dec 11,
+last quarter scaled to the same end as its spends: see LAST_TS; descriptive). Writes series.json, yearly.csv and five charts (file theme). The page uses
 page_svg() for the same charts with the site's colour variables. Standard library only; reproducible.
 """
 import csv, importlib.util, json, math, os, statistics, sys
@@ -13,6 +13,13 @@ import csv, importlib.util, json, math, os, statistics, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, '..', 'data')
 spec = importlib.util.spec_from_file_location('s16', os.path.join(HERE, 'study016c.py')); S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 sys.path.insert(0, HERE); import agg16  # noqa: E402  quarter-level aggregate loader (the published data)
+# Version 2.1 (Dec 13, 2026): the frozen END_TS (Dec 6, start of the last 1,000-block bin) scaled the last quarter's spends,
+# which run to block 979,718, by too short an exposure. The descriptive series here use the time of block 979,624
+# (2026-12-11T01:44:32Z, the latest block at or before 979,718 whose time we verified on two explorers); block 979,718 itself
+# was mined between then and 20:05Z the same day, so this overstates the last quarter's rate by at most about 1%.
+# The frozen test output (data/results016c-q.json) is not affected: its test windows end in 2025.
+LAST_TS = 1796953472
+S.END_TS = LAST_TS
 THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', line='#d0d7de', a='#c2571a', b='#2f6fb3', c='#1f2328'),
           'page': dict(bg=None, ink='var(--ink)', muted='var(--ink3)', line='var(--line)', a='var(--btc)', b='var(--usd)', c='var(--ink)')}
 F = 'font-family="Inter, system-ui, sans-serif"'
@@ -93,7 +100,7 @@ def lines_svg(d, th, W=600, bare=False, desc=''):
         s.append(f'<polyline points="{pts}" fill="none" stroke="{th[col]}" stroke-width="{sw}"{dash}/>')
         s.append(f'<circle cx="{x(2026.5):.1f}" cy="{yv(v[2026][k]):.1f}" r="4.5" fill="{th["bg"] or "var(--bg)"}" stroke="{th[col]}" stroke-width="2"/>')
     xaxis(s, th, lambda y: x(y + .5), bot, W)
-    s.append(f'<text x="16" y="{bot + 44}" {F} font-size="13" fill="{th["muted"]}">{'Hollow dots: 2026 to December 9, descriptive only. Shaded: the windows the test compared.' if W >= 560 else 'Hollow: 2026 (descriptive). Shaded: test windows.'}</text>')
+    s.append(f'<text x="16" y="{bot + 44}" {F} font-size="13" fill="{th["muted"]}">{'Hollow dots: 2026 to December 11, descriptive only. Shaded: the windows the test compared.' if W >= 560 else 'Hollow: 2026 (descriptive). Shaded: test windows.'}</text>')
     return close(s, W, H, th, bare, desc)
 
 
@@ -202,7 +209,7 @@ def hazard_svg(d, th, W=600, bare=False, desc=''):
 def descs(d, r):
     v = d['value_all']; c = d
     return {
-        'lines': f'Line chart, 2012 to 2026. Actual value velocity of existing coins fell from {statistics.fmean(v[y]["A"] for y in (2016, 2017)):.2f} a year in 2016-17 to {statistics.fmean(v[y]["A"] for y in (2023, 2024, 2025)):.2f} in 2023-25. The dashed line, what ageing alone predicts from 2013-16 spending rates by age, falls to {statistics.fmean(v[y]["M"] for y in (2023, 2024, 2025)):.2f}. Velocity at a fixed 2013-16 age mix ranges from {min(v[y]["F"] for y in range(2014, 2026)):.2f} to {max(v[y]["F"] for y in range(2014, 2026)):.2f} over 2014-25. Window figures are averages of annualised quarterly rates; 2026 to December 9 is partial and descriptive.',
+        'lines': f'Line chart, 2012 to 2026. Actual value velocity of existing coins fell from {statistics.fmean(v[y]["A"] for y in (2016, 2017)):.2f} a year in 2016-17 to {statistics.fmean(v[y]["A"] for y in (2023, 2024, 2025)):.2f} in 2023-25. The dashed line, what ageing alone predicts from 2013-16 spending rates by age, falls to {statistics.fmean(v[y]["M"] for y in (2023, 2024, 2025)):.2f}. Velocity at a fixed 2013-16 age mix ranges from {min(v[y]["F"] for y in range(2014, 2026)):.2f} to {max(v[y]["F"] for y in range(2014, 2026)):.2f} over 2014-25. Window figures are averages of annualised quarterly rates; 2026 to December 11 is partial and descriptive.',
         'mix': f'Stacked area chart of the value of existing coins by age, 2012 to 2026. Coins 4 or more years old held {(d["value_mix"][2016]["4-8y"] + d["value_mix"][2016]["8y+"]) * 100:.0f}% of the value in 2016 and {(d["value_mix"][2025]["4-8y"] + d["value_mix"][2025]["8y+"]) * 100:.0f}% in 2025.',
         'spec': 'Dot chart of the share of the fall in value velocity that ageing alone explains, under three age-band definitions and three base periods: ' + '; '.join(f"{min(g['share_accounted'] for g in r['sensitivity']['specs'] if g['bands'] == k) * 100:.0f} to {max(g['share_accounted'] for g in r['sensitivity']['specs'] if g['bands'] == k) * 100:.0f}% {lab}" for k, lab in (('primary6', 'with the first three months separate'), ('alt6', 'with the alternative six bands (first six months separate, other boundaries also shifted)'), ('coarse5', 'with one band for all coins under a year'))) + '. The pre-set bar is half.',
         'count': f'Line chart of the count residual by coin size, 2012 to 2026: coins under 0.01 BTC sit above zero since about 2016 (2023-25 test value +{r["H3"]["by_size"]["small"]["late_R"]:.2f}); coins of 0.01 to 1 BTC and of 1 BTC or more sit near or below zero.',

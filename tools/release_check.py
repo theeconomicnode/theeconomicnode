@@ -21,7 +21,10 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      and its data end no more than 13 days ago (pipeline-plan: data current within a week); WARN if no freshness block.
  13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
      "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
-     or a page that still says something is unread or still to read, blocks publication.
+     or a page that still says something is unread or still to read, blocks publication. Literature standard (founder,
+     Dec 13, 2026): work whose full text we could not obtain goes in literature_search.not_included, is never cited or
+     linked, and never also in prior_work; no page claims a complete review. WARN without per-source comparison fields
+     or a literature_search record.
  14. Reading structure: layers 2 and 3 sit in disclosures closed by default, and the page has the <!-- where-next -->
      marker after layer 1; the page leads with the title, at most one short lede (no label, no "study", not repeating the title), "The finding in one sentence", then
      "In 30 seconds" as the single results summary, then the layers menu; no "In plain language" block; the technical
@@ -96,6 +99,18 @@ def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 UNREAD_ON_PAGE = re.compile(r"still to read|not yet (?:been )?read|haven[\u2019']t (?:yet )?(?:been )?read|have not (?:yet )?(?:been )?read|unread|"
                             r"could not be (?:read|retrieved)|read only (?:through|via|in) (?:summar|abstract)", re.I)
 
+COMPLETE_CLAIM = re.compile(r"(?:comprehensive|complete|exhaustive|systematic) (?:literature )?review|all (?:the )?(?:relevant )?(?:prior|earlier|previous) (?:work|research|studies)", re.I)
+
+def prior_work_warnings(meta):
+    """Check 13 (warnings): the literature standard's comparison fields and search record (founder, Dec 13, 2026)."""
+    w = []
+    for p in meta.get('prior_work') or []:
+        if isinstance(p, dict) and not p.get('comparison'):
+            w.append(f'{str(p.get("citation"))[:50]}: no comparison (data, period, method, finding, how this study compares)')
+    if not meta.get('literature_search'):
+        w.append('no literature_search record (date, where, terms, not_included)')
+    return w
+
 def prior_work_errors(meta, page_text):
     """Check 13: the literature comparison must be finished before publication."""
     errs = []
@@ -110,6 +125,16 @@ def prior_work_errors(meta, page_text):
                 errs.append(f'{name}: status {e.get("status")!r}, must be "read"')
             if not e.get('how'):
                 errs.append(f'{name}: no "how" (full text, or full data and code)')
+    # Literature standard (founder, Dec 13, 2026): work not obtained in full is listed under literature_search.not_included
+    # and never cited or relied on; the page never claims the review is complete.
+    for x in ((meta.get('literature_search') or {}).get('not_included') or []):
+        if x.get('url') and x['url'] in (page_text or ''):
+            errs.append(f'{str(x.get("citation"))[:60]}: listed as not included (full text unavailable) but linked on the page')
+        if any(x.get('citation') == p.get('citation') for p in (pw if isinstance(pw, list) else [])):
+            errs.append(f'{str(x.get("citation"))[:60]}: in both prior_work and not_included')
+    c = COMPLETE_CLAIM.search(page_text or '')
+    if c:
+        errs.append(f'index.html claims a complete literature review: "{c.group(0)}"')
     m = UNREAD_ON_PAGE.search(page_text or '')
     if m:
         errs.append(f'index.html still says "{m.group(0)}"')
@@ -561,6 +586,8 @@ def main(d):
     page = open(ip, encoding='utf-8', errors='ignore').read() if os.path.exists(ip) else ''
     pe = prior_work_errors(meta, page)
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
+    pw_w = prior_work_warnings(meta)
+    if pw_w and not pe: out('WARN', 'literature standard: ' + '; '.join(pw_w[:4]) + (f' (+{len(pw_w) - 4} more)' if len(pw_w) > 4 else ''))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     pt_e, pt_w = plain_top(page)

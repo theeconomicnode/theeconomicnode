@@ -73,6 +73,9 @@ def subs(text):
                 .replace('{{latest_publication}}', latest_publication())
                 .replace('{{home_signup}}', home_signup())
                 .replace('{{studies_published}}', studies_published())
+                .replace('{{trust_summary}}', trust_summary())
+                .replace('{{trust_record}}', trust_record())
+                .replace('{{not_yet_in_place}}', not_yet_in_place())
                 .replace('{{territories}}', territories_html())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{promise}}', html.escape(S.get('promise', '')))
@@ -263,6 +266,91 @@ def studies_published():
     words = {1: 'One study has', 2: 'Two studies have', 3: 'Three studies have', 4: 'Four studies have', 5: 'Five studies have',
              6: 'Six studies have', 7: 'Seven studies have', 8: 'Eight studies have', 9: 'Nine studies have', 10: 'Ten studies have'}
     return words.get(n, f'{n} studies have')
+
+NUMWORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}
+
+def _n(k): return NUMWORDS.get(k, str(k))
+
+def published_studies():
+    return sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '')
+
+def freeze_rows():
+    import csv
+    f = os.path.join(ROOT, 'protocol-ledger', 'freezes.csv')
+    return {r['sha256']: r for r in csv.DictReader(open(f, encoding='utf-8'))} if os.path.isfile(f) else {}
+
+def study_trust(x):
+    """One study's trust record, read from the files that hold it (generated trust statements, founder decision Dec 13,
+    2026): its protocol's row in protocol-ledger/freezes.csv (stamp_vs_run, block), held_out from studies.json, and the
+    reviews listed in its study.json. Nothing here is typed by hand, so the public statements cannot drift from the record."""
+    sj = study_json(x['slug']); p = sj.get('protocol') or {}; rows = freeze_rows()
+    shas = [p.get('sha256'), (p.get('amendment') or {}).get('sha256'), p.get('manifest_sha256')]
+    hits = [rows[h] for h in shas if h and h in rows]
+    status = 'unrecorded'
+    if hits:
+        kinds = {r['stamp_vs_run'] for r in hits}
+        status = 'before' if kinds == {'before'} else next(k for k in ('after', 'during', 'unknown', 'before') if k in kinds)
+    revs = sj.get('reviews') or []
+    fams = sorted({('Claude' if 'claude' in (r.get('model') or '').lower() else 'GPT' if 'gpt' in (r.get('model') or '').lower()
+                    else (r.get('model') or 'unknown')) for r in revs if not r.get('human')})
+    return {'title': x['title'], 'slug': x['slug'], 'stamp': status, 'pending': any(not r.get('bitcoin_block') for r in hits),
+            'held_out': x.get('held_out'), 'ai_reviews': sum(1 for r in revs if not r.get('human')),
+            'human_reviews': sum(1 for r in revs if r.get('human')), 'families': fams, 'doi': x.get('doi')}
+
+def trust_summary():
+    """Homepage, "How we work": how many studies were timestamped on Bitcoin before their run, and whether any test used
+    held-out data, counted from the records."""
+    t = [study_trust(x) for x in published_studies()]
+    if not t: return ''
+    n, k = len(t), sum(1 for r in t if r['stamp'] == 'before')
+    if k == n: a = 'Every study\'s rules were also timestamped on Bitcoin before its run'
+    elif k == 0: a = 'No study\'s rules have yet been timestamped on Bitcoin before its run'
+    elif n == 2 and k == 1: a = 'Only one of our two studies had its rules timestamped on Bitcoin before its run'
+    else: a = f'Only {_n(k)} of our {_n(n)} studies had their rules timestamped on Bitcoin before the run'
+    h = [r for r in t if r['held_out']]
+    if any(r['held_out'] is None for r in t): b = ''
+    elif not h: b = ', and so far every study has tested its rules on data we had already explored'
+    else: b = f', and {_n(len(h))} of our {_n(n)} studies tested {"its" if len(h) == 1 else "their"} rules on held-out data'
+    return a + b + ' (<a href="/about/#check">the record for each study</a>).'
+
+def trust_record():
+    """About, "How to check us": for each published study, how its tests were fixed, whether the test used held-out data
+    and which reviews it received, generated from the records (see study_trust)."""
+    e = html.escape; out = []
+    for r in (study_trust(x) for x in published_studies()):
+        link = f'<a href="/research/{e(r["slug"])}/materials/#protocol">{e(r["title"])}</a>'
+        stamp = {'before': 'protocol timestamped on Bitcoin before the run',
+                 'after': ('protocol frozen by a dated commit in our internal record, which outsiders cannot check; its Bitcoin '
+                           'timestamp was made after the run, so it proves only that the protocol existed by then'
+                           + (' (proof still being confirmed)' if r['pending'] else '')),
+                 'during': 'protocol timestamped on Bitcoin while the run was still collecting data',
+                 'unknown': 'protocol frozen by a dated internal commit; whether its Bitcoin timestamp came before the run is not established',
+                 'unrecorded': 'no entry in our public timestamp record'}[r['stamp']]
+        held = {True: 'its test used held-out data', False: 'its test used data we had already explored',
+                None: 'whether its test used held-out data is not recorded'}[r['held_out'] if isinstance(r['held_out'], bool) or r['held_out'] is None else True]
+        if isinstance(r['held_out'], str): held = 'held-out data: ' + e(r['held_out'])
+        rv = (f'{_n(r["ai_reviews"])} AI review{"s" if r["ai_reviews"] != 1 else ""} ({", ".join(r["families"])})' if r['ai_reviews'] else 'no AI review')
+        rv += (f' and {_n(r["human_reviews"])} by an outside human expert' if r['human_reviews'] else ', none yet by an outside human expert')
+        out.append(f'<li>{link}: {stamp}; {held}; {rv}.</li>')
+    return ('<ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
+            'timestamp record</a> and each study\'s list of reviews each time the site is built.</p>') if out else ''
+
+def not_yet_in_place():
+    """About, "Where things stand": what is not yet in place, derived from the records where it can be (timestamps,
+    held-out data, outside human review, DOIs), plus any items listed by hand in site.json not_yet_in_place."""
+    t = [study_trust(x) for x in published_studies()]; n = len(t); items = []
+    k = sum(1 for r in t if r['stamp'] == 'before')
+    if t and k < n:
+        items.append('a Bitcoin timestamp made before the run for every published study (' +
+                     (f'only {_n(k)} of our {_n(n)} studies {"has" if k == 1 else "have"} one' if k else 'none has one yet') +
+                     '; from December 13, 2026 a run cannot start without one)')
+    if t and not any(r['held_out'] for r in t) and all(r['held_out'] is not None for r in t):
+        items.append('a test on held-out data')
+    items += S.get('not_yet_in_place') or []
+    if t and not any(r['human_reviews'] for r in t): items.append('review of any study by an outside human expert')
+    if t and any(not r['doi'] for r in t): items.append('DOIs' if not any(r['doi'] for r in t) else 'DOIs for every study')
+    if not items: return ''
+    return 'Not yet in place: ' + (', '.join(items[:-1]) + ' and ' + items[-1] if len(items) > 1 else items[0]) + '.'
 
 def home_signup():
     """The study pages' "Get the next finding" box, on the homepage beneath the featured research (site UI/UX audit,
@@ -862,6 +950,42 @@ def extraction_body():
     return ('<p class="kicker"><a href="/research/">Research register</a></p><h1>Extraction code</h1>'
             f'<h2>The programs</h2><ul>{rows}</ul>' + md_html(readme))
 
+LEDGER = os.path.join(ROOT, 'protocol-ledger')
+
+def timestamps_body():
+    """/methods/timestamps/: the public protocol timestamp record (protocol-ledger/), every freeze with its internal freeze
+    time, first run and Bitcoin block, and whether the Bitcoin timestamp came before or after the run. The files and
+    proofs are served beside the page so anyone can check them without a GitHub account."""
+    import csv
+    e = html.escape
+    rows = list(csv.DictReader(open(os.path.join(LEDGER, 'freezes.csv'), encoding='utf-8')))
+    label = {'before': 'Before the run', 'after': 'After the run', 'during': 'During data collection', 'not run yet': 'Not run yet',
+             'unknown': 'Not established'}
+    proofs = set(os.listdir(os.path.join(LEDGER, 'proofs'))) if os.path.isdir(os.path.join(LEDGER, 'proofs')) else set()
+    def proof(h):
+        return f'<a href="/methods/timestamps/proofs/{h}.ots" download>proof</a>' if f'{h}.ots' in proofs else 'pending'
+    def t(v): return e(v.replace('T', ' ').rstrip('Z')) if v else '–'
+    body = ''.join(f'<tr><td><code title="{e(r["sha256"])}" style="white-space:nowrap">{e(r["sha256"][:8])}…</code></td><td>{t(r["frozen_utc"])}</td>'
+                   f'<td>{t(r["first_run_utc"])}</td><td>{e(r["bitcoin_block"]) or "–"}</td><td>{t(r["block_time_utc"])}</td>'
+                   f'<td>{e(label.get(r["stamp_vs_run"], r["stamp_vs_run"]))}</td><td>{proof(r["sha256"])}</td><td>{e(r["note"])}</td></tr>' for r in rows)
+    counts = {}
+    for r in rows: counts[r['stamp_vs_run']] = counts.get(r['stamp_vs_run'], 0) + 1
+    tally = ', '.join(f'{label.get(k, k).lower()}: {v}' for k, v in counts.items())
+    readme = open(os.path.join(LEDGER, 'README.md'), encoding='utf-8').read()
+    rules = readme[readme.find('## Rules'):] if '## Rules' in readme else ''
+    return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
+            '<p class="lede">Every protocol we have frozen, from our own record: when it was frozen by an internal commit (our own claim), '
+            'when its first run started, and the Bitcoin block that timestamps it (the independent date). The "Bitcoin timestamp" column says whether '
+            'that timestamp came before or after the run. The full fingerprints are in the downloadable file below. No date here has been changed to look earlier.</p>'
+            f'<p>{len(rows)} freezes. {e(tally[0].upper() + tally[1:]) if tally else ""}.</p>'
+            '<div class="tblwrap" tabindex="0"><table><thead><tr><th>SHA-256</th><th>Frozen (internal, UTC)</th><th>First run (UTC)</th>'
+            '<th>Bitcoin block</th><th>Block time (UTC)</th><th>Bitcoin timestamp</th><th>Proof</th><th>Note</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>'
+            '<p>Download: <a href="/methods/timestamps/freezes.csv" download>freezes.csv</a> (every freeze) · '
+            '<a href="/methods/timestamps/ledger.csv" download>ledger.csv</a> (attested proofs only). '
+            'A study\'s materials page gives its protocol\'s SHA-256, so each row can be matched to the study it belongs to once that study is published. '
+            '<a href="/methods/notes/why-we-timestamp-protocols/">Why we timestamp our tests</a>.</p>' + md_html(rules))
+
 def materials_pages(entry):
     """Research materials hosted on the site itself, so no link on a study page needs a GitHub account or a sign-in:
     /research/<slug>/materials/ lists every file in the package, and each Markdown file (reviews, protocol, data notes)
@@ -1167,6 +1291,49 @@ def archive_links(entry):
     return [('This page, on the Internet Archive', f'https://web.archive.org/web/{url}'),
             ('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}'),
             ('The code and data repository, on Software Heritage', f'https://archive.softwareheritage.org/browse/origin/?origin_url={repo}')]
+
+def literature_block(entry):
+    """The literature standard (founder, Dec 13, 2026), drawn from study.json and placed at the end of "What this adds to
+    earlier work" in the methods section: each source read and assessed, compared on data, period, method and findings
+    (prior_work[].data/.period/.method/.finding/.comparison), how the search was done (literature_search: date, where,
+    terms) and relevant work not included because its full text was unavailable (literature_search.not_included: never
+    cited or relied on). Shown only once a study records them. English-only, so it adds no translation segments."""
+    e = html.escape; sj = study_json(entry['slug'])
+    rows = [p for p in sj.get('prior_work') or [] if p.get('comparison')]
+    ls = sj.get('literature_search') or {}
+    if not rows and not ls: return ''
+    out = '<!--en-only--><div class="lit-std">'
+    if rows:
+        def cite(p):
+            c = e(p['citation']); c = f'<a href="{e(p["url"])}">{c}</a>' if p.get('url') else c
+            return c + (f'<br><small>Read: {e(p["how"])}</small>' if p.get('how') else '')
+        out += ('<p><b>Each source compared.</b> Only the sources below are relied on. Each was read and assessed; under each name we say how '
+                'it was read.</p>'
+                '<div class="tblwrap"><table><thead><tr><th>Source</th><th>Data and period</th><th>What it found</th><th>How this study compares</th></tr></thead><tbody>'
+                + ''.join(f'<tr><td>{cite(p)}</td><td>{e(p.get("data", ""))}{(" · " + e(p["period"])) if p.get("period") else ""}</td>'
+                          f'<td>{e(p.get("finding", ""))}</td><td>{e(p["comparison"])}</td></tr>' for p in rows) + '</tbody></table></div>')
+    if ls:
+        where = ', '.join(ls.get('where') or []); terms = '; '.join(f'"{t}"' for t in ls.get('terms') or [])
+        out += (f'<p><b>How we searched.</b> {e(where)}' + (f', with the terms {e(terms)}' if terms else '')
+                + (f', last on {long_date(ls["date"])}' if ls.get('date') else '') + '. A search record shows what we looked for; it is not '
+                'proof that nothing comparable exists, and this list is not a complete review of the literature.</p>')
+        ni = ls.get('not_included') or []
+        if ni:
+            out += ('<p><b>Relevant work not included.</b> We found these but could not obtain their full text, so they are not cited '
+                    'or relied on here: ' + '; '.join(e(x['citation']) for x in ni) + '.</p>')
+    return out + '</div><!--/en-only-->'
+
+def add_literature_block(entry, dest):
+    f = os.path.join(dest, 'index.html')
+    if not os.path.isfile(f): return
+    block = literature_block(entry)
+    if not block: return
+    doc = open(f, encoding='utf-8').read(); h = doc.find('<h3>What this adds to earlier work</h3>')
+    if h < 0: h = doc.find('What this adds to earlier work</h3>')
+    if h < 0: return
+    nxt = [i for i in (doc.find('<h3', h + 10), doc.find('</details>', h)) if i > 0]
+    if not nxt: return
+    i = min(nxt); open(f, 'w', encoding='utf-8').write(doc[:i] + block + doc[i:])
 
 def layer3_extra(entry):
     e = html.escape; sj = study_json(entry['slug'])
@@ -1777,6 +1944,9 @@ def serve_versions():
         for v, folder in superseded_versions(s['slug']):
             dest = os.path.join(DIST, 'research', s['slug'], 'v' + v)
             shutil.copytree(folder, dest)
+            for card in glob.glob(os.path.join(folder, 'embed', 'finding-v*')):  # a published finding card never moves or changes
+                keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(card))
+                if not os.path.exists(keep): shutil.copy2(card, keep)
             for g in glob.glob(os.path.join(dest, '**', 'index.html'), recursive=True):  # every page in the copy: noindex, self-canonical
                 url = S['base_url'] + '/' + os.path.relpath(os.path.dirname(g), DIST).replace(os.sep, '/') + '/'
                 d = open(g, encoding='utf-8').read()
@@ -1869,6 +2039,11 @@ def build():
                        'seo_title': f'Bitcoin blockchain extraction code | {S["name"]}',
                        'description': 'The programs that read the Bitcoin blockchain from our full node into the aggregate data behind our studies, with fingerprints and how to run them.'},
                       extraction_body()))
+    if os.path.isfile(os.path.join(LEDGER, 'freezes.csv')):
+        pages.append(({'title': 'Protocol timestamp record', 'nav': 'methods', 'path': '/methods/timestamps/',
+                       'seo_title': f'Protocol timestamp record | {S["name"]}',
+                       'description': 'Every research protocol we froze, with its Bitcoin timestamp and whether that timestamp came before or after the run.'},
+                      timestamps_body()))
     pages.append(({'title': 'Corrections and revisions', 'path': '/corrections/', 'nav': 'research',
                    'seo_title': f'Corrections to our Bitcoin research | {S["name"]}',
                    'description': 'Every correction and revision to The Economic Node\'s published research: what changed, when, why and whether it affects a conclusion.'}, corrections_body()))
@@ -1883,6 +2058,11 @@ def build():
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
                        'description': 'The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.'}, measures_body()))
+    if os.path.isfile(os.path.join(LEDGER, 'freezes.csv')):
+        dst = os.path.join(DIST, 'methods', 'timestamps'); os.makedirs(dst, exist_ok=True)
+        for f in ('freezes.csv', 'ledger.csv'):
+            if os.path.isfile(os.path.join(LEDGER, f)): shutil.copy(os.path.join(LEDGER, f), dst)
+        if os.path.isdir(os.path.join(LEDGER, 'proofs')): shutil.copytree(os.path.join(LEDGER, 'proofs'), os.path.join(dst, 'proofs'), dirs_exist_ok=True)
     if extraction_files():
         os.makedirs(os.path.join(DIST, 'research', 'extraction'), exist_ok=True)
         for f in list(extraction_files().values()) + ['README.md']:
@@ -1897,6 +2077,7 @@ def build():
                 for f in (SIGN.SUMS, SIGN.SIG):
                     if os.path.exists(os.path.join(DIST, 'research', s['slug'], f)): os.remove(os.path.join(DIST, 'research', s['slug'], f))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
+            add_literature_block(s, os.path.join(DIST, 'research', s['slug']))
             search_meta(os.path.join(DIST, 'research', s['slug']), json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])
             add_next_questions(os.path.join(DIST, 'research', s['slug']), s['slug'])
