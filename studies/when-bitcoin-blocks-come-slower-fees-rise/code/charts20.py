@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""charts20.py: chart series and charts of study #20 from the published period table and the frozen P020 output.
+
+    python3 code/charts20.py <output folder>
+
+Pairs of consecutive difficulty periods come from the frozen study020.pairs() function, unchanged. Writes series.json,
+pairs.csv and four charts (file theme). The page uses page_svg() for the same charts with the site's colour variables."""
+import csv, json, math, os, statistics, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, '..', 'data')
+sys.path.insert(0, HERE)
+import study020 as S
+from rebuild import load_periods
+
+THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', line='#d0d7de', a='#c2571a', b='#2f6fb3', c='#1f2328'),
+          'page': dict(bg=None, ink='var(--ink)', muted='var(--ink3)', line='var(--line)', a='var(--btc)', b='var(--usd)', c='var(--ink)')}
+F = 'font-family="Inter, system-ui, sans-serif"'
+FOOT = 'Blocks and fee rates, not people. Source: The Economic Node.'
+
+
+def series():
+    rows = load_periods(); P = S.pairs(rows, 2016, 2024)
+    R = json.load(open(os.path.join(DATA, 'results020.json')))
+    per = [dict(e=r['e'], y=r['y'], bpd=r['bpd'], fr50=r['fr50']) for r in rows if 2016 <= r['y'] <= 2024]
+    return {'periods': per, 'pairs': [dict(y=p['y'], dx=p['dx'], dfr50=p['dfr50'], dfr10=p['dfr10'], dfr90=p['dfr90']) for p in P],
+            'n_pairs': len(P), 'point': R['primary']['point'], 'ci95': R['primary']['ci95'], 'decisions': R['primary']['decisions']}
+
+
+def frame(W, H, th, title, sub, bare):
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"' + ('' if bare else ' aria-labelledby="t d"') + '>']
+    if not bare: s.append(f'<title id="t">{title}</title><desc id="d">%%DESC%%</desc>')
+    if th['bg']: s.append(f'<rect width="{W}" height="{H}" fill="{th["bg"]}"/>')
+    if not bare:
+        s.append(f'<text x="16" y="34" {F} font-size="22" font-weight="650" fill="{th["ink"]}">{title}</text>')
+        s.append(f'<text x="16" y="60" {F} font-size="16" fill="{th["muted"]}">{sub}</text>')
+    return s
+
+
+def close(s, W, H, th, bare, desc):
+    if not bare: s.append(f'<text x="16" y="{H - 10}" {F} font-size="12" fill="{th["muted"]}">{FOOT}</text>')
+    s.append('</svg>'); return '\n'.join(s).replace('%%DESC%%', desc) + '\n'
+
+
+def pct(v): return 100 * (math.exp(v) - 1)
+
+
+def supply_svg(d, th, W=600, bare=False, desc=''):
+    """C1: blocks per day in each difficulty period, 2016-2024, against the 144 a day the rules aim for."""
+    T = 0 if bare else 76; H = T + 330 + (0 if bare else 26)
+    s = frame(W, H, th, 'Block supply drifts from period to period', 'Blocks per day in each two-week difficulty period, 2016–2024', bare)
+    top, bot, L, R = T + 30, T + 270, 46, W - 16
+    per = d['periods']; e0, e1 = per[0]['e'], per[-1]['e']
+    x = lambda e: L + (R - L) * (e - e0) / (e1 - e0); yv = lambda b: bot - (bot - top) * (b - 100) / (180 - 100)
+    for g in (110, 130, 144, 160, 175):
+        s.append(f'<line x1="{L}" y1="{yv(g):.1f}" x2="{R}" y2="{yv(g):.1f}" stroke="{th["line"]}" stroke-width="{2 if g == 144 else 1}"' + (' stroke-dasharray="6 4"' if g == 144 else '') + '/>')
+        s.append(f'<text x="{L - 6}" y="{yv(g) + 4:.1f}" {F} font-size="13" text-anchor="end" fill="{th["muted"]}">{g}</text>')
+    pts = ' '.join(f'{x(p["e"]):.1f},{yv(p["bpd"]):.1f}' for p in per)
+    s.append(f'<polyline points="{pts}" fill="none" stroke="{th["a"]}" stroke-width="2"/>')
+    for yr in range(2016, 2025, 2 if W < 500 else 1):
+        ee = [p['e'] for p in per if p['y'] == yr]
+        if ee: s.append(f'<text x="{x(ee[0]):.1f}" y="{bot + 20}" {F} font-size="13" text-anchor="middle" fill="{th["muted"]}">{yr}</text>')
+    s.append(f'<text x="16" y="{bot + 42}" {F} font-size="13" fill="{th["muted"]}">Dashed line: the 144 blocks a day the rules aim for.</text>')
+    return close(s, W, H, th, bare, desc)
+
+
+def scatter_svg(d, th, W=600, bare=False, desc=''):
+    """C2: change in blocks per day against change in the median fee rate (both log scales), with the fitted slope."""
+    T = 0 if bare else 76; H = T + 400 + (0 if bare else 36)
+    s = frame(W, H, th, 'Faster blocks, cheaper fees', 'Change from one period to the next, 241 pairs of periods, 2016–2024', bare)
+    top, bot, L, R = T + 24, T + 340, 54, W - 16
+    X0, X1, YM = math.log(0.7), math.log(1.4), math.log(5)
+    xv = lambda v: L + (R - L) * (min(X1, max(X0, v)) - X0) / (X1 - X0)
+    yv = lambda v: bot - (bot - top) * (min(YM, max(-YM, v)) + YM) / (2 * YM)
+    for g in (0.8, 0.9, 1.0, 1.1, 1.2, 1.3):
+        if W < 500 and g in (0.9, 1.1, 1.3): continue
+        s.append(f'<line x1="{xv(math.log(g)):.1f}" y1="{top}" x2="{xv(math.log(g)):.1f}" y2="{bot}" stroke="{th["line"]}" stroke-width="{2 if g == 1 else 1}"/>')
+        s.append(f'<text x="{xv(math.log(g)):.1f}" y="{bot + 20}" {F} font-size="13" text-anchor="middle" fill="{th["muted"]}">' + ('0' if g == 1 else f'{(g - 1) * 100:+.0f}%') + '</text>')
+    for g, lab in ((0.25, '÷4'), (0.5, '÷2'), (1, 'same'), (2, '×2'), (4, '×4')):
+        s.append(f'<line x1="{L}" y1="{yv(math.log(g)):.1f}" x2="{R}" y2="{yv(math.log(g)):.1f}" stroke="{th["line"]}" stroke-width="{2 if g == 1 else 1}"/>')
+        s.append(f'<text x="{L - 6}" y="{yv(math.log(g)) + 4:.1f}" {F} font-size="13" text-anchor="end" fill="{th["muted"]}">{lab}</text>')
+    for p in d['pairs']:
+        s.append(f'<circle cx="{xv(p["dx"]):.1f}" cy="{yv(p["dfr50"]):.1f}" r="3.2" fill="{th["b"]}" fill-opacity="0.55"/>')
+    k = d['point']['slope_fr50']; mx = statistics.fmean(p['dx'] for p in d['pairs']); my = statistics.fmean(p['dfr50'] for p in d['pairs'])
+    a, b = math.log(0.8), math.log(1.3)
+    s.append(f'<line x1="{xv(a):.1f}" y1="{yv(my + k * (a - mx)):.1f}" x2="{xv(b):.1f}" y2="{yv(my + k * (b - mx)):.1f}" stroke="{th["a"]}" stroke-width="3"/>')
+    s.append(f'<text x="{xv(X0) + 4:.1f}" y="{top + 14}" {F} font-size="13" fill="{th["ink"]}">Slower blocks</text>')
+    s.append(f'<text x="{xv(X1) - 4:.1f}" y="{top + 14}" {F} font-size="13" text-anchor="end" fill="{th["ink"]}">Faster blocks</text>')
+    n_out = sum(1 for p in d['pairs'] if not (X0 <= p['dx'] <= X1 and abs(p['dfr50']) <= YM))
+    s.append(f'<text x="16" y="{bot + 42}" {F} font-size="13" fill="{th["muted"]}">' + ('Across: change in blocks per day. Up: change in the median fee rate.' if W >= 500 else 'Across: blocks per day. Up: median fee rate.') + '</text>')
+    s.append(f'<text x="16" y="{bot + 60}" {F} font-size="13" fill="{th["muted"]}">Orange line: the fitted relationship. {n_out} pairs beyond the edges are drawn at the edge.</text>')
+    return close(s, W, H, th, bare, desc)
+
+
+def ends_svg(d, th, W=600, bare=False, desc=''):
+    """C3: fee response to supply at the cheap end (p10), the middle (p50) and the dear end (p90), with 95% intervals."""
+    T = 0 if bare else 76; H = T + 250 + (0 if bare else 26)
+    s = frame(W, H, th, 'The cheapest fees move most', '% change in fee rate for 1% more blocks per day, with 95% interval', bare)
+    L, R = (190 if W >= 500 else 16), W - 50
+    x = lambda v: L + (R - L) * (v + 7) / 7
+    y0 = T + 40
+    for g in (-7, -6, -5, -4, -3, -2, -1, 0):
+        s.append(f'<line x1="{x(g):.1f}" y1="{y0 - 14}" x2="{x(g):.1f}" y2="{y0 + 3 * 56 - 24}" stroke="{th["line"]}" stroke-width="{2 if g == 0 else 1}"/>')
+        if g % 2 == 0 or W >= 500: s.append(f'<text x="{x(g):.1f}" y="{y0 + 3 * 56 - 6}" {F} font-size="13" text-anchor="middle" fill="{th["muted"]}">{g}%</text>'.replace('>0%<', '>0<'))
+    for i, (q, lab) in enumerate((('fr10', 'Cheapest tenth'), ('fr50', 'Middle (median)'), ('fr90', 'Dearest tenth'))):
+        yy = y0 + i * 56 + (0 if W >= 500 else 16)
+        v = d['point']['slope_' + q]; lo, hi = d['ci95']['slope_' + q]; col = th['a'] if q == 'fr10' else th['b'] if q == 'fr50' else th['c']
+        if W >= 500: s.append(f'<text x="16" y="{yy + 5}" {F} font-size="14" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+        else: s.append(f'<text x="16" y="{yy - 12}" {F} font-size="13" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+        s.append(f'<line x1="{x(lo):.1f}" y1="{yy}" x2="{x(hi):.1f}" y2="{yy}" stroke="{col}" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{x(v):.1f}" cy="{yy}" r="6" fill="{col}"/>')
+        s.append(f'<text x="{x(hi) + 10:.1f}" y="{yy + 5}" {F} font-size="13" fill="{th["ink"]}">{v:.1f}</text>')
+    return close(s, W, H, th, bare, desc)
+
+
+def open_svg(d, th, W=600, bare=False, desc=''):
+    """C4: the two explanations the test could not settle: fullness and concentration, as shares of the base response."""
+    T = 0 if bare else 76; H = T + 290 + (0 if bare else 26)
+    s = frame(W, H, th, 'What the test could not settle', 'Change in the fee response, as a share of the usual response, 95% interval', bare)
+    L, R = (200 if W >= 500 else 16), W - 20
+    x = lambda v: L + (R - L) * (v + 1.5) / 3.5
+    y0 = T + 56
+    s.append(f'<rect x="{x(-.25):.1f}" y="{y0 - 26}" width="{x(.25) - x(-.25):.1f}" height="{3 * 60 - 10}" fill="{th["line"]}" fill-opacity="0.45"/>')
+    s.append(f'<text x="{x(0):.1f}" y="{y0 - 32}" {F} font-size="12" text-anchor="middle" fill="{th["muted"]}">too small to matter (±25%)</text>')
+    for g in (-1.5, -1, -.5, 0, .5, 1, 1.5, 2):
+        s.append(f'<line x1="{x(g):.1f}" y1="{y0 - 26}" x2="{x(g):.1f}" y2="{y0 + 3 * 60 - 36}" stroke="{th["line"]}" stroke-width="{2 if g == 0 else 1}"/>')
+        if g in (-1, 0, 1, 2) or W >= 500: s.append(f'<text x="{x(g):.1f}" y="{y0 + 3 * 60 - 18}" {F} font-size="13" text-anchor="middle" fill="{th["muted"]}">{g * 100:+.0f}%</text>'.replace('+0%', '0%'))
+    rows = (('full_diff_rel', 'Fuller blocks', th['a']), ('hhi_rel_hl', 'Concentration (low)', th['b']), ('hhi_rel_hu', 'Concentration (high)', th['b']))
+    for i, (k, lab, col) in enumerate(rows):
+        yy = y0 + i * 60 + (0 if W >= 500 else 16)
+        v = d['point'][k]; lo, hi = d['ci95'][k]
+        if W >= 500: s.append(f'<text x="16" y="{yy + 5}" {F} font-size="14" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+        else: s.append(f'<text x="16" y="{yy - 12}" {F} font-size="13" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+        s.append(f'<line x1="{x(max(-1.5, lo)):.1f}" y1="{yy}" x2="{x(min(2, hi)):.1f}" y2="{yy}" stroke="{col}" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{x(v):.1f}" cy="{yy}" r="6" fill="{col}"/>')
+    s.append(f'<text x="16" y="{y0 + 3 * 60 + 6}" {F} font-size="13" fill="{th["muted"]}">Left of zero: a stronger fee response. Right: a weaker one.</text>')
+    return close(s, W, H, th, bare, desc)
+
+
+def descs(d):
+    p, c = d['point'], d['ci95']; per = d['periods']
+    return {
+        'supply': f'Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144. Periods range from {min(q["bpd"] for q in per):.0f} to {max(q["bpd"] for q in per):.0f} blocks a day.',
+        'scatter': f'Scatter of {d["n_pairs"]} pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up. Points slope down; the fitted line, controlling for the bitcoin price change, has a slope of {p["slope_fr50"]:.1f} (95% interval {c["slope_fr50"][0]:.1f} to {c["slope_fr50"][1]:.1f}).',
+        'ends': f'Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day: cheapest tenth {p["slope_fr10"]:.1f}% ({c["slope_fr10"][0]:.1f} to {c["slope_fr10"][1]:.1f}), median {p["slope_fr50"]:.1f}% ({c["slope_fr50"][0]:.1f} to {c["slope_fr50"][1]:.1f}), dearest tenth {p["slope_fr90"]:.1f}% ({c["slope_fr90"][0]:.1f} to {c["slope_fr90"][1]:.1f}).',
+        'open': f'Dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks {p["full_diff_rel"] * 100:.0f}% ({c["full_diff_rel"][0] * 100:.0f}% to {c["full_diff_rel"][1] * 100:+.0f}%); concentration, low bound {p["hhi_rel_hl"] * 100:+.0f}% ({c["hhi_rel_hl"][0] * 100:.0f}% to {c["hhi_rel_hl"][1] * 100:+.0f}%); concentration, high bound {p["hhi_rel_hu"] * 100:+.0f}% ({c["hhi_rel_hu"][0] * 100:+.0f}% to {c["hhi_rel_hu"][1] * 100:+.0f}%). None settles its question.'}
+
+
+CHARTS = {'supply': supply_svg, 'scatter': scatter_svg, 'ends': ends_svg, 'open': open_svg}
+_cache = {}
+
+
+def get():
+    if not _cache: _cache['d'] = series()
+    return _cache['d']
+
+
+def draw(name, th, W, bare):
+    d = get(); return CHARTS[name](d, th, W=W, bare=bare, desc=descs(d)[name])
+
+
+def page_svg(name, W, cls):
+    return draw(name, THEMES['page'], W, True).replace('<svg ', f'<svg class="{cls}" ', 1)
+
+
+def main(out):
+    os.makedirs(out, exist_ok=True); d = get()
+    json.dump(d, open(os.path.join(out, 'series.json'), 'w'), indent=1, sort_keys=True)
+    with open(os.path.join(out, 'pairs.csv'), 'w', newline='') as f:
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['year', 'dlog_blocks_per_day', 'dlog_fee_p10', 'dlog_fee_p50', 'dlog_fee_p90'])
+        for p in d['pairs']: w.writerow([p['y'], f'{p["dx"]:.6f}', f'{p["dfr10"]:.6f}', f'{p["dfr50"]:.6f}', f'{p["dfr90"]:.6f}'])
+    for name in CHARTS: open(os.path.join(out, name + '.svg'), 'w').write(draw(name, THEMES['file'], 600, False))
+
+
+if __name__ == '__main__':
+    main(os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HERE, '..', 'outputs'))

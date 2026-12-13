@@ -129,8 +129,8 @@ def context(site, facts, sj, doc, files):
         L += [f'- {m.get("name")}: {m.get("definition")} ({m.get("url")})' for m in facts['measures']]
     items = page_map(doc)
     if items:
-        names = {1: 'Layer 1, the article', 2: 'Layer 2, methods and full results (collapsed on the page)',
-                 3: 'Layer 3, research materials (collapsed on the page)'}
+        names = {1: 'Layer 1: the article', 2: 'Layer 2: methods and full results (collapsed on the page)',
+                 3: 'Layer 3: research materials (collapsed on the page)'}
         L += ['', '## Where things are on the page', '',
               'Use these to point the reader to the right place. Layers 2 and 3 open when the reader clicks them.']
         cur = None

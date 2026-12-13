@@ -1,0 +1,61 @@
+{
+  "title": "When bitcoin blocks come slower, fees rise (v1)",
+  "creators": [
+    {
+      "name": "The Economic Node"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-15",
+  "version": "1",
+  "description": "<p><b>Study 20, version 1.</b> Between consecutive Bitcoin difficulty periods in 2016–2024, how does the change in block-space fee rates (10th, 50th and 90th percentiles) relate to the change in blocks per day, controlling for the bitcoin price return, and does the response strengthen with block fullness or with mining-pool concentration as a capacity-restriction explanation predicts?</p><p>Yes, strongly: when blocks came 10% slower, the median fee rate was about 36% higher (2016–2024), most at the cheap end. Whether fullness or pool concentration changes that response was not settled.</p><p>What this evidence cannot tell us:</p><ul><li>Fee rates, not people: block percentile fee rates over all transactions, not what any user paid or why.</li><li>Associational: block supply is set by mining, which also responds to the bitcoin price; the price return is controlled, other common influences are not ruled out.</li><li>Not blind and not held out: the point estimates were seen in exploration on the same blocks before the test was frozen; the materiality bars were also set after exploration. Only a 2027 test is out of sample.</li><li>No multiplicity adjustment: each hypothesis is judged on its own 95% interval.</li><li>Fullness also tracks demand, and the fullness result reverses sign under a 3,990,000-WU definition; the fullness direction is not a finding.</li><li>Pool concentration comes from self-written coinbase tags, bounded for untagged blocks, and rises over time, so it is confounded with era and the 2023–24 fee floor.</li><li>Nothing here measures intentions; it does not rule out capacity restriction by any individual pool.</li><li>2025–26: fees at the floor, no median response; reported separately.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Bitcoin",
+    "empirical economics",
+    "Fee market",
+    "associational claim",
+    "transaction fees",
+    "block space",
+    "supply shock",
+    "demand elasticity",
+    "capacity restriction",
+    "mining pool concentration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/",
+      "relation": "isVariantFormOf",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/when-bitcoin-blocks-come-slower-fees-rise/code",
+      "relation": "isCompiledBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/datapackage.json",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. Reviews by AI models are published with the study; they are not peer review.",
+  "references": [
+    "Buterin, V. (2018). Estimating cryptocurrency transaction demand elasticity from natural experiments. ethresear.ch. https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330",
+    "Lehar, A. and Parlour, C. A. (2025). Market Power and the Bitcoin Protocol. Working paper, version of July 18, 2025. https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf",
+    "Brown, C., Chiu, J. and Koeppl, T. V. (2022). What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability. Bank of Canada Staff Working Paper 2022-2. https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/"
+  ]
+}

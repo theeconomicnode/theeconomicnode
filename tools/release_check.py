@@ -232,6 +232,13 @@ def plain_top(page_text):
         n = len(sent.split())
         if n > 45: errs.append(f'sentence of {n} words at the top: "{sent[:70]}…"')
         elif n > 35: warns.append(f'long sentence at the top ({n} words): "{sent[:60]}…"')
+    # Founder, Dec 13, 2026: "The finding in one sentence" holds exactly one plain sentence, for curious general readers.
+    m1 = re.search(r'The finding in one sentence</h2>(.*?)</section>', t, re.S)
+    if m1:
+        fs = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m1.group(1)))).strip()
+        ns = len(re.findall(r'[.!?](?=\s+[A-Z]|$)', fs))
+        if ns != 1: errs.append(f'"The finding in one sentence" holds {ns} sentences: write one plain sentence (qualifications go in "In 30 seconds")')
+        elif len(fs.split()) > 35: warns.append(f'the one-sentence finding is {len(fs.split())} words: aim for 35 or fewer, in plain language')
     k = t.find('<h2>In 30 seconds</h2>')
     if k >= 0:
         sec = t[k + len('<h2>In 30 seconds</h2>'):t.find('</section>', k) if t.find('</section>', k) > k else j]
