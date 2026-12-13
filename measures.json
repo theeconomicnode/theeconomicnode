@@ -189,6 +189,79 @@
    "alternatives": [
     "fee-burden (value-weighted rate)"
    ]
+  },
+  {
+   "id": "value-velocity-existing-stock",
+   "name": "Value spending velocity of the existing stock",
+   "unit": "times per year",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-13",
+     "definition": "For each calendar quarter, 4 × (sats spent during the quarter from outputs that existed at its start) ÷ (sats in those outputs); outputs of 1,000 sats or more; a window figure is the mean of its quarters.",
+     "sha256": "8da204737c1ed52b771bac21f922ebe91628512e6313416d03ae3a04d25e0bde",
+     "formula": "4 × Σ sats spent in Q from the Q-start stock ÷ Σ sats in the Q-start stock",
+     "denominator": "Sats in unspent outputs at the quarter start",
+     "spec_sha256": "0924cafa15832aeadb962eea71d14bf0d90859293d97564f3a8a8c414a0d9eb7"
+    }
+   ],
+   "introduced_by": "small-bitcoin-coins-are-moving-more-often",
+   "coverage": "Every output of 1,000 sats or more from block 0 to 979,718, quarters 2012 to 2026, creation bins split at quarter starts.",
+   "limitations": "Leaves out everything created and spent within a quarter; includes own-wallet moves, change and consolidation; outputs, not people.",
+   "sensitivities": [
+    "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts roughly doubles the level (version 1 of study 16)."
+   ],
+   "alternatives": [
+    "count-velocity-existing-stock"
+   ]
+  },
+  {
+   "id": "count-velocity-existing-stock",
+   "name": "Count spending velocity of the existing stock",
+   "unit": "times per year per output",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-13",
+     "definition": "As value spending velocity of the existing stock, with numbers of outputs instead of sats: 4 × (outputs spent during the quarter from the quarter-start stock) ÷ (number of outputs in that stock).",
+     "sha256": "c23cfb9648c829a657444953cbe692b70bf155cf3581a6599a81cd238bb598b1",
+     "formula": "4 × outputs spent in Q from the Q-start stock ÷ outputs in the Q-start stock",
+     "denominator": "Number of unspent outputs at the quarter start",
+     "spec_sha256": "ddcf6cdfe47438a40450e1ac880dbe03f7fd1636bf086fa48363246e70db584e"
+    }
+   ],
+   "introduced_by": "small-bitcoin-coins-are-moving-more-often",
+   "coverage": "As value-velocity-existing-stock.",
+   "limitations": "Each output counts once whatever its value; an output can be spent only once, so this is a rate per starting output, not repeated spends.",
+   "sensitivities": [],
+   "alternatives": [
+    "value-velocity-existing-stock"
+   ]
+  },
+  {
+   "id": "age-standardised-velocity",
+   "name": "Age-standardised spending velocity (ageing-only and fixed-mix)",
+   "unit": "times per year",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-13",
+     "definition": "With base-period (2013–16) hazards H_b and age mix MIX_b by age band b, for each quarter: actual A = Σ mix_b h_b; ageing-only M = Σ mix_b H_b; fixed-mix F = Σ MIX_b h_b; residual R = A − M. Base parameters pool base-quarter stock and spends; a band under 0.5% of base stock borrows the next younger band's hazard.",
+     "sha256": "3f514bf27112cebbc29ba386b1288ac2c432a1d5f6b2b6a6fcd89582f96105c4",
+     "formula": "A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M",
+     "denominator": "Stock in each age band at the quarter start (value or count)",
+     "spec_sha256": "f22616623b19559506585db009b5bc98255776c6512daf1d3f55c336f6d5473c"
+    }
+   ],
+   "introduced_by": "small-bitcoin-coins-are-moving-more-often",
+   "coverage": "As value-velocity-existing-stock; age bands under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years (primary).",
+   "limitations": "Reference-based standardisation, not an exact two-term decomposition; results depend on the base period and the age grouping; residuals are not measures of behaviour.",
+   "sensitivities": [
+    "Age grouping changes the ageing share of the 2016–17 to 2023–25 value fall from 53–60% to 37–43%."
+   ],
+   "alternatives": [
+    "value-velocity-existing-stock"
+   ]
   }
  ]
 }
