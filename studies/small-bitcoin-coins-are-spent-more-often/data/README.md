@@ -31,7 +31,7 @@ Size classes used in the page: under 0.01 BTC = groups 3, 4, 5 (with the 1,000-s
 
 The frozen P016c code run unchanged on the exact quarter-start data (December 13, 2026): a correction record, not a
 rerun with changed rules. H1 0.539 (0.386–0.957) unresolved; H2 0.818 (0.675–0.992) unresolved; H3 supported.
-See CORRECTION.md.
+See CORRECTION.md. The checks run after the first outside review, before the rescan, are in REVIEW-CHECKS.md.
 
 ## run_info.json
 

@@ -1,11 +1,11 @@
 # Correction record: P016c on exact quarter-start data (December 13, 2026)
 
-Not a rerun with changed rules, and not a new test. An outside AI review of the first version (finding 11) noted that
+The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. An outside AI review of the first version (finding 11) noted that
 the frozen data dated every output at the START of its 1,000-block creation bin. The bin straddling each quarter start
 therefore put outputs created after the quarter start, and their same-quarter spends, into that quarter's starting
 stock. The founder chose an exact rescan: every bin was split at each quarter start, from the whole chain (blocks 0 to
 979,718), with the same validation result as the first scan. The frozen test script (`code/study016c.py`, unchanged)
-ran on the corrected files. The first run's output is kept unchanged in `v1-proxy/`. Thresholds, windows and the
+was rerun on the corrected files. The first run's output is kept unchanged in `v1-proxy/`. Thresholds, windows and the
 specification grid are unchanged.
 
 | | First run (bin-start dating) | Exact quarter starts | Variant: spends deducted from 2009 |
