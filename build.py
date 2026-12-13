@@ -829,6 +829,37 @@ MATERIAL_GROUPS = [('data', 'Data', 'Aggregate data (CC0 1.0). Column notes are 
                    ('reviews', 'Reviews', 'Every review, unedited, and our response to every finding.'),
                    ('', 'Citation and licence', 'Citation files, deposit metadata and the licence.')]
 
+EXTRACTION = os.path.join(ROOT, 'extraction')
+
+def extraction_files():
+    """The blockchain extraction programs in extraction/ (published byte-identical to the runs), as {sha256: file name}."""
+    if not os.path.isdir(EXTRACTION): return {}
+    return {hashlib.sha256(open(os.path.join(EXTRACTION, f), 'rb').read()).hexdigest(): f
+            for f in sorted(os.listdir(EXTRACTION)) if f.endswith('.py')}
+
+def study_scan_sha(slug):
+    try:
+        return ((json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8')).get('provenance') or {})
+                .get('scan_script_sha256'))
+    except (OSError, ValueError):
+        return None
+
+def extraction_body():
+    """/research/extraction/: every extraction program, its fingerprint and the published studies that used it."""
+    files = extraction_files()
+    used = {}
+    for s in REG['studies']:
+        h = study_scan_sha(s['slug']) if s.get('published') else None
+        if h in files: used.setdefault(h, []).append(s)
+    rows = ''.join(f'<li><code>{html.escape(f)}</code> · <a href="/research/extraction/{html.escape(f)}" download>Download</a><br>'
+                   f'<span class="muted">SHA-256 <code>{h}</code></span><br>Used by: '
+                   + (', '.join(f'<a href="/research/{x["slug"]}/materials/">{html.escape(x["title"])}</a>' for x in used.get(h, [])) or 'no published study yet')
+                   + '</li>' for h, f in files.items())
+    readme = open(os.path.join(EXTRACTION, 'README.md'), encoding='utf-8').read()
+    readme = readme.split('\n', 1)[1] if readme.startswith('# ') else readme
+    return ('<p class="kicker"><a href="/research/">Research register</a></p><h1>Extraction code</h1>'
+            f'<h2>The programs</h2><ul>{rows}</ul>' + md_html(readme))
+
 def materials_pages(entry):
     """Research materials hosted on the site itself, so no link on a study page needs a GitHub account or a sign-in:
     /research/<slug>/materials/ lists every file in the package, and each Markdown file (reviews, protocol, data notes)
@@ -863,6 +894,14 @@ def materials_pages(entry):
                 extra = f' <a href="{rp}">Read</a> ·'
             lis.append(f'<li><code>{html.escape(f)}</code> ·{extra} <a href="{base}{f}" download>Download</a> <span class="muted">({human})</span></li>')
         groups.append(f'<h2 id="{key or "citation"}">{title}</h2><p>{note}</p><ul>' + ''.join(lis) + '</ul>')
+    xh = study_scan_sha(slug); xf = extraction_files().get(xh) if xh else None
+    if xf:
+        groups.insert(2 if len(groups) >= 2 else len(groups),
+                      f'<h2 id="extraction">Extraction code</h2><p>The program that read the blockchain from our full node and wrote '
+                      f'the aggregates this study starts from, published unchanged (MIT). Its fingerprint matches the one this study '
+                      f'recorded in study.json before publication.</p><ul><li><code>{html.escape(xf)}</code> · '
+                      f'<a href="/research/extraction/">How to run it</a> · <a href="/research/extraction/{html.escape(xf)}" download>Download</a>'
+                      f' <span class="muted">(SHA-256 <code>{xh[:12]}…</code>)</span></li></ul>')
     body = (f'<h1>Research materials</h1><p class="lede">Everything behind <a href="{base}">{html.escape(entry["title"])}</a>: data, code, '
             f'outputs, protocol and reviews, hosted here so they open without any account.</p>'
             + (f'<p>Every file below is listed with its fingerprint in <a href="{base}SHA256SUMS">SHA256SUMS</a>, which is '
@@ -1733,6 +1772,11 @@ def build():
     for s in REG['studies']:
         if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
             pages += materials_pages(s)
+    if extraction_files():
+        pages.append(({'title': 'Extraction code', 'nav': 'research', 'path': '/research/extraction/',
+                       'seo_title': f'Bitcoin blockchain extraction code | {S["name"]}',
+                       'description': 'The programs that read the Bitcoin blockchain from our full node into the aggregate data behind our studies, with fingerprints and how to run them.'},
+                      extraction_body()))
     pages.append(({'title': 'Corrections and revisions', 'path': '/corrections/', 'nav': 'research',
                    'seo_title': f'Corrections to our Bitcoin research | {S["name"]}',
                    'description': 'Every correction and revision to The Economic Node\'s published research: what changed, when, why and whether it affects a conclusion.'}, corrections_body()))
@@ -1747,6 +1791,10 @@ def build():
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
                        'description': 'The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.'}, measures_body()))
+    if extraction_files():
+        os.makedirs(os.path.join(DIST, 'research', 'extraction'), exist_ok=True)
+        for f in list(extraction_files().values()) + ['README.md']:
+            shutil.copy(os.path.join(EXTRACTION, f), os.path.join(DIST, 'research', 'extraction', f))
     for s in REG['studies']:
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
@@ -1918,7 +1966,7 @@ def seo_check(files):
             except ValueError as e:
                 bad.append(f'{rel}: invalid JSON-LD ({e})')
         if 'Organization' not in types: bad.append(f'{rel}: JSON-LD has no Organization')
-        if rel.startswith('research/') and rel.count('/') == 2 and not {'ScholarlyArticle', 'Dataset'} <= set(types):
+        if rel.startswith('research/') and rel.count('/') == 2 and rel != 'research/extraction/index.html' and not {'ScholarlyArticle', 'Dataset'} <= set(types):
             bad.append(f'{rel}: study page lacks ScholarlyArticle and Dataset markup')
         if '/methods/notes/' in '/' + rel and 'TechArticle' not in types: bad.append(f'{rel}: methods note lacks TechArticle markup')
         if noindex: continue
@@ -2046,7 +2094,13 @@ def check():
         if not f.endswith('.html'): continue
         for src in re.findall(r'<meta (?:property="og:image"|name="twitter:image") content="' + re.escape(S['base_url']) + r'(/[^"]+)"', open(f, encoding='utf-8').read()):
             if not os.path.isfile(os.path.join(DIST, src.strip('/'))): bad.append(f'{os.path.relpath(f, DIST)} -> preview image {src} missing')
-    leaks = [f for f in files if re.search(r'/home/|osuser|research@(?!(mail\.)?' + re.escape(S['domain']) + r')|\.scanner_rpc|127\.0\.0\.1', open(f, encoding='utf-8', errors='ignore').read())]
+    # The extraction programs are published byte-identical to the runs (so their fingerprints match study.json); their
+    # docstrings and defaults name the example RPC login file and localhost, which reveal nothing about the node. Only
+    # those two strings are allowed, and only in a file whose fingerprint a published study recorded.
+    xok = {os.path.join(DIST, 'research', 'extraction', f) for h, f in extraction_files().items()
+           if any(study_scan_sha(x['slug']) == h for x in REG['studies'] if x.get('published'))}
+    leaks = [f for f in files if re.search(r'/home/|osuser|research@(?!(mail\.)?' + re.escape(S['domain']) + r')'
+                                           + ('' if f in xok else r'|\.scanner_rpc|127\.0\.0\.1'), open(f, encoding='utf-8', errors='ignore').read())]
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
     bad += search_title_check()
