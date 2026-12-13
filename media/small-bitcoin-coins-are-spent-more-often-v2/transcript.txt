@@ -8,17 +8,13 @@ Small bitcoin coins from 1,000 sats to under 0.01 BTC are spent more often than 
 
 ## In 30 seconds
 
-What a coin is: bitcoin is held in separate pieces, here called coins. Each is created by one transaction and used up whole by a later one, so a coin is spent only once: “spent more often” means more of the coins were spent in a year.
+Small coins are spent more often: in 2023–25, coins of 1,000 sats to under 0.01 BTC were spent more often than coins of the same age in 2013–16: about one extra spend a year for every five or six coins. Bigger coins showed no clear change.
 
-Small coins are spent more often: in 2023–25, coins from 1,000 sats to under 0.01 BTC were spent more often than coins of the same age were in 2013–16: about one extra spend a year for every five or six coins (+0.18 a year per coin, range +0.10 to +0.28). Bigger coins showed no clear change.
+Bitcoin as a whole is spent less: each year, the bitcoin spent from existing coins fell from about their whole value in 2016–17 to about two thirds in 2023–25.
 
-Bitcoin as a whole is spent less: in 2016–17, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together (0.99 times). In 2023–25 it was about two thirds (0.63 times).
+Partly because the coins got older, but we cannot say how much: older coins alone would explain about half of the slowdown, but the range runs from 39% to 96%.
 
-Partly because the coins got older, but we cannot say how much: old coins are rarely spent, and the share of existing bitcoin held in coins four or more years old rose from 21% in 2016 to 39% in 2025. Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%. Comparing coins of the same age, spending is about 18% lower than in 2016–17 (range 1% to 32% lower), so we cannot tell whether it reached the 25% fall we set in advance as large enough to matter.
-
-How we got here: our first run said older coins explained about three quarters of the slowdown. Counting exactly which coins existed at the start of each period lowered that to about half. The test and its code stayed the same; only the data changed. We show both.
-
-Coins, not people: a coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.
+Coins, not people: bitcoin is held in separate pieces, here called coins, each spent only once. A coin's age is not how long anyone held bitcoin; moves between one owner's wallets count as spending.
 
 ## Less spending, or older coins?
 
@@ -34,7 +30,7 @@ Counting coins one by one, whatever their size, existing coins are spent less of
 
 In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16: about one extra spend a year for every five or six coins (+0.18 a year per coin, with a range of +0.10 to +0.28; the estimate changes depending on which quarters are included in the comparison). Coins of 0.01 to under 1 BTC (-0.04, range -0.13 to +0.04) and coins of 1 BTC or more (-0.07, range -0.16 to +0.03) show no change we can tell apart from zero.
 
-The difference between small coins and the other sizes was clear enough to pass the test we set in advance (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often, fees might make them cheaper or dearer to move at different times, or different kinds of small coins might be created now. These data cannot tell these apart.
+The difference between small coins and the other sizes passed the bar we set before the final run (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). We chose that bar after we had seen rough estimates, so this was not a blind prediction. This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often, fees might make them cheaper or dearer to move at different times, or different kinds of small coins might be created now. These data cannot tell these apart.
 
 ## Less bitcoin moves, and the coins got older
 
@@ -46,7 +42,7 @@ To see how much of this is just older coins, we made two comparisons. First, age
 
 We set two tests before running them. First: do older coins explain at least half of the slowdown? Our best estimate is 54%, just over half. But the estimate changes depending on which quarters are included in the comparison: it could be anywhere from 39% to 96%. That range reaches well below half, so the answer is unresolved. It also depends on how coins are grouped by age: it came out at half or more in 12 of 27 ways of running the test.
 
-Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. We had decided in advance that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is unresolved.
+Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. Before the final run, but after seeing rough estimates, we had decided that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is unresolved.
 
 The results are consistent with both explanations: the coins have got older, and coins of the same age are being spent less often. But the evidence does not tell us how much each explains.
 
@@ -56,7 +52,7 @@ These ranges are not the same as the uncertainty of the main estimate. They show
 
 ## Why the numbers changed before publication
 
-Our first run placed each coin's creation only roughly, to within about a week. Some coins created just after a three-month period began were counted as if they already existed at its start, along with their quick spending. That made the slowdown look bigger and more clearly due to older coins: about three quarters. When we counted exactly which coins existed at the start of each period, the share fell to about half, and the result became unresolved. The small-coin finding held. The test itself and the code that runs it did not change; only the input data did. We publish both runs; the details are in layer 2. How carefully coins are counted changed the economic reading, which is why we report it here rather than in a footnote.
+Our first run placed each coin's creation only roughly, to within about a week. Some coins created just after a three-month period began were counted as if they already existed at its start, along with their quick spending. That made the slowdown look bigger and more clearly due to older coins: about three quarters. When we counted exactly which coins existed at the start of each period, the share fell to about half, and the result became unresolved. The small-coin finding held. The test itself and the code that runs it did not change; only the input data did. We publish both runs; the details are in "Methods and full results" below. How carefully coins are counted changed the economic reading, which is why we report it here rather than in a footnote.
 
 ## Old coins are spent more than they were
 

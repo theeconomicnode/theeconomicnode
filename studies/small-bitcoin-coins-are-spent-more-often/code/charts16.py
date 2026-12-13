@@ -141,7 +141,7 @@ def spec_svg(d, r, th, W=600, bare=False, desc=''):
     for g in (0, .25, .5, .75, 1):
         s.append(f'<line x1="{x(g):.1f}" y1="{y0 - 12}" x2="{x(g):.1f}" y2="{y0 + 3 * 62 - 20}" stroke="{th["line"]}" stroke-width="{2 if g == .5 else 1}"' + (' stroke-dasharray="5 4"' if g == .5 else '') + '/>')
         s.append(f'<text x="{x(g):.1f}" y="{y0 + 3 * 62}" {F} font-size="13" text-anchor="middle" fill="{th["muted"]}">{g * 100:.0f}%</text>')
-    s.append(f'<text x="{x(.5) + 6:.1f}" y="{y0 - 18}" {F} font-size="12" fill="{th["muted"]}">bar set in advance: half</text>')
+    s.append(f'<text x="{x(.5) + 6:.1f}" y="{y0 - 18}" {F} font-size="12" fill="{th["muted"]}">bar set before the run: half</text>')
     for i, (k, lab) in enumerate(rows):
         yy = y0 + i * 62 + (0 if W >= 500 else 18)
         vals = [g['share_accounted'] for g in sp if g['bands'] == k]
