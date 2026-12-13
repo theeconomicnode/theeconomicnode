@@ -60,7 +60,7 @@ def rebuild(d, install=False):
         env = {k: v for k, v in os.environ.items() if k in ('PATH', 'LANG', 'LC_ALL', 'HOME')}
         env.update(PYTHONHASHSEED='0', TZ='UTC', SOURCE_DATE_EPOCH='0', MPLBACKEND='Agg')
         try:
-            r = subprocess.run([py, '-I', script, built], cwd=d, env=env, capture_output=True, text=True, timeout=1800)
+            r = subprocess.run([py, '-I', '-B', script, built], cwd=d, env=env, capture_output=True, text=True, timeout=1800)
         except subprocess.TimeoutExpired:
             return False, 'rebuild.py ran longer than 30 minutes'
         if r.returncode:
