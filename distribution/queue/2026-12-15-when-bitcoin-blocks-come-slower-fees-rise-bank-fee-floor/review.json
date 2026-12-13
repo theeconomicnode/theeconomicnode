@@ -1,70 +1,70 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
- "post_sha256": "b7d5b984c0f62f68df29e0cb79fd7b28213a542580130e62da1428c45ea0a9fa",
+ "post_sha256": "f75051caead4aa21317de43b6340840fa1dba867ac2effda3e913234b4f5c8de",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0217,
+ "reviewed_with": 1,
+ "cost_usd": 0.0521,
  "usage": {
-  "prompt_tokens": 16736,
-  "completion_tokens": 7502,
-  "total_tokens": 24238,
+  "prompt_tokens": 14163,
+  "completion_tokens": 2381,
+  "total_tokens": 16544,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4164,
+   "reasoning_tokens": 1666,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block the Bluesky and Nostr versions until the no-clear-response finding is explicitly limited to the median fee rate. The X version preserves that scope and the causal caveat.",
+ "verdict": "Hold the Bluesky and Nostr versions until they distinguish fee rates from total transaction fees. The X version makes that distinction in its finding and has no blocking issue; all three should identify the 2025–26 result as descriptive.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and Nostr part 1, opening sentence",
-   "problem": "In “mid-market bitcoin fees mostly sat at the floor wallets commonly pay, and showed no clear response”, the subject of both findings is mid-market fees as a group. The source makes the no-clear-response finding specifically about the median, not about fee rates across the middle of the market.",
-   "fix": "Split the statements: “Fees in the middle of the market mostly sat at the lowest level wallets commonly pay. The median fee rate showed no clear response to the pace of blocks.” Keep “In 2025 and 2026”."
+   "where": "Bluesky and Nostr, part 1, first paragraph",
+   "problem": "“Mid-market fees” and “the median fee” never identify the measured quantity as a rate. Read on their own, these versions can be understood as claims about total transaction fees, which the study did not measure.",
+   "fix": "Use “fee rates in the middle of the market” and “the median fee rate”. Replace “wallets' usual minimum” with “the lowest level wallets commonly pay”."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1, estimate caveat",
-   "problem": "“The estimate is uncertain” is accurate, but “In 2025 and 2026” does not convey that the descriptive estimate is based on just 26 pairs and that 24 are from 2025. The pooled result is not a separate finding for each year.",
-   "fix": "Add “a response of about 0% per 1% change” and “24 of the 26 pairs are from 2025”."
+   "where": "Bluesky, Nostr and X, part 1, 2025–26 finding",
+   "problem": "“No clear response” and the uncertainty caveat are supported, but the post does not say that the study reports 2025–26 separately rather than counting those years as evidence for or against the tested relationship.",
+   "fix": "Add “We report these years as a separate description and do not count them as evidence either way.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky and Nostr part 1, caveat",
-   "problem": "“It does not show that fees could not respond” rules out one misreading but leaves another open: the juxtaposition of the floor and the flat estimate can suggest the floor explains the result. X explicitly guards against that inference.",
-   "fix": "Use “It does not show that fees could not respond, or that the floor caused the flat result.”"
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1, final caveat",
+   "problem": "Flag for human approval: the caveat that the result does not show fees could not respond follows the source's 2025–26 results section, but the source FAQ says “they could not respond to supply”. Those statements invite different interpretations.",
+   "fix": "Keep the results section's wording: “It does not show that fees could not respond, or that the floor caused the flat result.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1, finding",
-   "problem": "“The median fee” follows the article’s shorthand, but the measured price is a fee rate per unit of block space, not the total fee on a transaction.",
-   "fix": "Use “the median fee rate”."
+   "where": "X, part 1, opening sentence",
+   "problem": "“Mid-market bitcoin fees” is imprecise on first mention, although the next sentence correctly says “the median fee rate”.",
+   "fix": "Use “mid-market bitcoin fee rates”."
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and Nostr part 1",
-   "problem": "The two versions repeat the “mid-market bitcoin fees” lead and caveat word for word.",
-   "fix": "After correcting the median scope in both, give one version the descriptive emphasis: “We report these years as a separate description and do not count them as evidence either way.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1, evidence",
+   "problem": "“26 pairs, 24 from 2025” gives the sample size without saying what was paired. “No clear response” gives the direction of the reading but not the published numerical estimate.",
+   "fix": "Say “26 pairs of consecutive two-week periods, 24 from 2025” and give the published estimate: “about 0% per 1% change” in blocks per day."
   }
  ],
  "could_not_verify": [],
