@@ -23,16 +23,6 @@
    "tr": "¿Alguien fija precios en bitcoin?"
   },
   {
-   "kind": "text",
-   "en": "<b>The reader's question: Is Bitcoin actually being used as money?</b> This study looks at one telling part of that question. When people send small amounts, are the amounts round in bitcoin, or round in dollars?",
-   "tr": "<b>La pregunta del lector: ¿se usa realmente Bitcoin como dinero?</b> Este estudio examina una parte reveladora de esa pregunta. Cuando la gente envía importes pequeños, ¿son redondos en bitcoin o redondos en dólares?"
-  },
-  {
-   "kind": "text",
-   "en": "<b>The blockchain offers little sign that small amounts are increasingly round in bitcoin.</b> Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.",
-   "tr": "<b>La cadena de bloques ofrece pocas señales de que los importes pequeños sean redondos en bitcoin cada vez con mayor frecuencia.</b> Entre las salidas de menos de 100 dólares en transacciones simples, en 2025 y en lo que va de 2026, la proporción estimada de salidas redondas en dólares (descontado el azar) supera a la de las que son múltiplos exactos de 10 000 sats. No supera a la de los múltiplos de 1000 sats. La mayor parte del cambio a largo plazo se debe a que los importes redondos en bitcoin se han vuelto menos frecuentes. Estas cifras describen cómo se escriben los importes, no en qué moneda se fijan los precios."
-  },
-  {
    "kind": "attr",
    "en": "Summary",
    "tr": "Resumen"
@@ -48,36 +38,6 @@
    "tr": "<b>Cuando la gente envía importes pequeños de bitcoin, hoy esos importes son redondos en dólares más a menudo que en las principales unidades redondas de bitcoin, sobre todo porque los importes redondos en bitcoin se han vuelto mucho más raros que hace diez años; con una medida de bitcoin más fina, bitcoin sigue por delante.</b>"
   },
   {
-   "kind": "text",
-   "en": "In plain language",
-   "tr": "En lenguaje sencillo"
-  },
-  {
-   "kind": "text",
-   "en": "When people choose how much to send, they tend to pick round numbers in the money they count in. We checked Bitcoin's transaction outputs since 2010 for amounts that are round in dollars (like $20) or round in bitcoin (like 0.001 BTC). For small amounts, round-bitcoin figures have become much rarer than ten years ago, while round-dollar figures have moved around a low level, between about 2% and 5% a year since 2014. So round dollars now beat the main round-bitcoin measure. With a finer definition of \"round in bitcoin\", bitcoin still comes out ahead. The chain shows little sign that round-bitcoin amounts are spreading, but it can't say what anything is priced in or which currency people had in mind, and the two measures don't behave exactly alike (see layer 2).",
-   "tr": "Cuando la gente decide cuánto enviar, tiende a elegir números redondos en la moneda en la que hace sus cuentas. Revisamos las salidas de las transacciones de Bitcoin desde 2010 en busca de importes redondos en dólares (como 20 dólares) o redondos en bitcoin (como 0.001 BTC). En los importes pequeños, las cifras redondas en bitcoin se han vuelto mucho más raras que hace diez años, mientras que la proporción de cifras redondas en dólares ha oscilado en un nivel bajo, entre aproximadamente el 2 % y el 5 % al año desde 2014. Así que hoy la proporción de importes redondos en dólares supera la que da la medida principal de redondeo en bitcoin. Con una definición más fina de «redondo en bitcoin», bitcoin sigue saliendo por delante. La cadena muestra pocas señales de que los importes redondos en bitcoin se estén extendiendo, pero no puede decir en qué moneda se fijan los precios ni qué moneda tenía la gente en mente, y las dos medidas no se comportan exactamente igual (véase la capa 2)."
-  },
-  {
-   "kind": "text",
-   "en": "Technical summary <span>methods and principal results</span>",
-   "tr": "Resumen técnico <span>métodos y resultados principales</span>"
-  },
-  {
-   "kind": "text",
-   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
-   "tr": "Con todos los bloques del 0 al 979 414, clasificamos como redondas en dólares o redondas en bitcoin las salidas de 1000 sats o más en días con precio, excluidas las salidas OP_RETURN y coinbase. Redondo en dólares significa dentro de ±1 % de 1, 2, 2.5 o 5 × 10ⁿ USD al cierre diario, descontada una línea base de azar tomada de bandas situadas a un 3–5 % de distancia. Redondo en bitcoin significa un múltiplo exacto de 10 000 o de 1000 sats. Dividimos las salidas por forma de transacción y tamaño en dólares. Las predicciones se congelaron y se sellaron en el tiempo antes de abrir los resultados generados por el segundo escaneo, y se pusieron a prueba en una sola ejecución. Entre las salidas pequeñas en transacciones simples, la proporción de salidas redondas en dólares supera la proporción de múltiplos exactos de 10 000 sats en 2025 y 2026, pero no la de múltiplos exactos de 1000 sats. La proporción de múltiplos exactos de 1000 sats cayó de una media del 21.5 % en 2015–19 al 6.7 % en 2022–26. El descenso se mantiene cuando se eliminan los meses de spam de 2015 o el período empieza en 2016 (ambas comprobaciones prerregistradas), y también en un análisis exploratorio de sensibilidad que ajusta el denominador para examinar el posible efecto de las salidas de tokens. La proporción en dólares promedió el 3.50 % en 2022–26 frente al 2.75 % en 2015–19, mientras que la de múltiplos exactos de 10 000 sats cayó del 16.24 % al 2.99 %. Resultado según el protocolo: confirmado, más acotado."
-  },
-  {
-   "kind": "attr",
-   "en": "Layers of this study",
-   "tr": "Capas de este estudio"
-  },
-  {
-   "kind": "text",
-   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
-   "tr": "<span>Este estudio en tres capas:</span><a href=\"#article\">1 · El artículo</a><a href=\"#evidence\">2 · Métodos y resultados completos</a><a href=\"#materials\">3 · Materiales de investigación, código y datos</a>"
-  },
-  {
    "kind": "attr",
    "en": "Key findings",
    "tr": "Hallazgos clave"
@@ -89,18 +49,28 @@
   },
   {
    "kind": "text",
-   "en": "<b>Small outputs (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.",
-   "tr": "<b>Salidas pequeñas (menos de 100 dólares) en transacciones simples, 2025:</b> el 3.9 % eran redondas en dólares y el 2.0 % eran múltiplos exactos de 10 000 sats. Con el criterio más fino, que cuenta los múltiplos exactos de 1000 sats, el 5.6 % eran redondas en bitcoin."
+   "en": "<b>Small amounts sent (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.",
+   "tr": "<b>Cantidades pequeñas enviadas (menos de 100 dólares) en transacciones simples, 2025:</b> el 3.9 % eran redondas en dólares y el 2.0 % eran múltiplos exactos de 10 000 sats (un sat es una cienmillonésima de bitcoin). Contando también los múltiplos de 1000 sats, el 5.6 % eran redondas en bitcoin."
   },
   {
    "kind": "text",
-   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
-   "tr": "<b>Menos que antes:</b> la proporción de múltiplos exactos de 1000 sats promedió el 21.5 % en 2015–19 y el 6.7 % en 2022–26. El descenso se mantiene en las dos comprobaciones que fijamos de antemano y en un análisis de sensibilidad adicional (tabla en la capa 2). La proporción en dólares se movió entre el 1.7 % y el 5.1 % al año, un poco más alta en promedio que en 2015–19."
+   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
+   "tr": "<b>Menos que antes:</b> la proporción de múltiplos exactos de 1000 sats promedió el 21.5 % en 2015–19 y el 6.7 % en 2022–26. El descenso se mantiene en las dos comprobaciones que fijamos de antemano y en otra comprobación adicional (tabla en la capa 2). La proporción en dólares se movió entre el 1.7 % y el 5.1 % al año, un poco más alta en promedio que en 2015–19."
   },
   {
    "kind": "text",
-   "en": "<b>Large outputs (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
-   "tr": "<b>Salidas grandes (más de 10 000 dólares) en transacciones simples, 2025:</b> mucho más a menudo redondas en bitcoin que en dólares, un 10.9 % frente a un 0.4 %. La mayoría no son redondas en ninguna de las dos. Los datos muestran la diferencia en el redondeo, no su causa: no permiten distinguir ahorros, pagos o movimientos entre cuentas."
+   "en": "<b>Large amounts sent (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>Cantidades grandes enviadas (más de 10 000 dólares) en transacciones simples, 2025:</b> mucho más a menudo redondas en bitcoin que en dólares, un 10.9 % frente a un 0.4 %. La mayoría no son redondas en ninguna de las dos. Los datos muestran la diferencia en el redondeo, no su causa: no permiten distinguir ahorros, pagos o movimientos entre cuentas."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Capas de este estudio"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Este estudio en tres capas:</span><a href=\"#article\">1 · El artículo</a><a href=\"#evidence\">2 · Métodos y resultados completos</a><a href=\"#materials\">3 · Materiales de investigación, código y datos</a>"
   },
   {
    "kind": "text",
@@ -389,8 +359,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a sensitivity under one assumption, not a bound on the true token effect (layer 2).",
-   "tr": "<b>Salidas de tokens.</b> El número de salidas pequeñas da un salto en 2024 y 2026. El momento encaja con los protocolos de tokens, pero estos datos no permiten identificarlos. Si se supone que ninguna de las salidas que forman el excedente sobre el recuento de 2022 es redonda en bitcoin, el descenso se mantiene: 21.5 % en 2015–19 frente a 8.7 % en 2022–26. Es un análisis de sensibilidad basado en un solo supuesto, no una cota del efecto real de los tokens (capa 2)."
+   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a check under one assumption, not a limit on the true token effect (layer 2).",
+   "tr": "<b>Salidas de tokens.</b> El número de salidas pequeñas da un salto en 2024 y 2026. El momento encaja con los protocolos de tokens, pero estos datos no permiten identificarlos. Si se supone que ninguna de las salidas que forman el excedente sobre el recuento de 2022 es redonda en bitcoin, el descenso se mantiene: 21.5 % en 2015–19 frente a 8.7 % en 2022–26. Es una comprobación basada en un solo supuesto, no un límite del efecto real de los tokens (capa 2)."
   },
   {
    "kind": "text",
@@ -534,21 +504,6 @@
   },
   {
    "kind": "attr",
-   "en": "Suggest a research question",
-   "tr": "Sugiera una pregunta de investigación"
-  },
-  {
-   "kind": "text",
-   "en": "Suggest a research question",
-   "tr": "Sugiera una pregunta de investigación"
-  },
-  {
-   "kind": "text",
-   "en": "What should we study next? Readers' questions go into the list our future studies are chosen from, and each one still has to pass our normal research checks. We keep only the question, never your name or address. You can <a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">suggest it on GitHub</a> or <a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">by email</a>.",
-   "tr": "¿Qué deberíamos estudiar a continuación? Las preguntas de los lectores entran en la lista de la que elegimos nuestros próximos estudios, y cada una tiene que superar nuestras comprobaciones de investigación habituales. Solo guardamos la pregunta, nunca su nombre ni su dirección. Puede <a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">sugerirla en GitHub</a> o <a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">por correo electrónico</a>."
-  },
-  {
-   "kind": "attr",
    "en": "Get the next finding",
    "tr": "Recibe el próximo hallazgo"
   },
@@ -586,6 +541,16 @@
    "kind": "text",
    "en": "Methods and full results",
    "tr": "Métodos y resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "Resumen técnico <span>métodos y resultados principales</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
+   "tr": "Con todos los bloques del 0 al 979 414, clasificamos como redondas en dólares o redondas en bitcoin las salidas de 1000 sats o más en días con precio, excluidas las salidas OP_RETURN y coinbase. Redondo en dólares significa dentro de ±1 % de 1, 2, 2.5 o 5 × 10ⁿ USD al cierre diario, descontada una línea base de azar tomada de bandas situadas a un 3–5 % de distancia. Redondo en bitcoin significa un múltiplo exacto de 10 000 o de 1000 sats. Dividimos las salidas por forma de transacción y tamaño en dólares. Las predicciones se congelaron y se sellaron en el tiempo antes de abrir los resultados generados por el segundo escaneo, y se pusieron a prueba en una sola ejecución. Entre las salidas pequeñas en transacciones simples, la proporción de salidas redondas en dólares supera la proporción de múltiplos exactos de 10 000 sats en 2025 y 2026, pero no la de múltiplos exactos de 1000 sats. La proporción de múltiplos exactos de 1000 sats cayó de una media del 21.5 % en 2015–19 al 6.7 % en 2022–26. El descenso se mantiene cuando se eliminan los meses de spam de 2015 o el período empieza en 2016 (ambas comprobaciones prerregistradas), y también en un análisis exploratorio de sensibilidad que ajusta el denominador para examinar el posible efecto de las salidas de tokens. La proporción en dólares promedió el 3.50 % en 2022–26 frente al 2.75 % en 2015–19, mientras que la de múltiplos exactos de 10 000 sats cayó del 16.24 % al 2.99 %. Resultado según el protocolo: confirmado, más acotado."
   },
   {
    "kind": "text",
@@ -1656,6 +1621,26 @@
    "kind": "text",
    "en": "No. Presentation only; no number, finding or conclusion changed.",
    "tr": "No. Solo presentación; no cambió ninguna cifra, hallazgo ni conclusión."
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "13 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revisión"
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language wording at the top of the page: &quot;small outputs&quot; and &quot;large outputs&quot; now read &quot;small amounts sent&quot; and &quot;large amounts sent&quot;, a sat is explained where it first appears, and &quot;sensitivity check&quot; now reads &quot;check&quot;. <span class=\"muted\">Why: Founder reading-level rule (December 13, 2026): the top and the main article must work for newcomers, with specialist terms in layer 2.</span>",
+   "tr": "Redacción en lenguaje sencillo en la parte superior de la página: &quot;small outputs&quot; y &quot;large outputs&quot; ahora dicen &quot;pequeñas cantidades enviadas&quot; y &quot;grandes cantidades enviadas&quot;, se explica qué es un sat donde aparece por primera vez, y &quot;comprobación de sensibilidad&quot; ahora dice &quot;comprobación&quot;. <span class=\"muted\">Por qué: regla de nivel de lectura del fundador (13 de diciembre de 2026): la parte superior y el artículo principal deben servir a quien llega por primera vez, con los términos especializados en la capa 2.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only; no number, finding or qualification changed.",
+   "tr": "No. Solo la redacción; no cambió ningún número, hallazgo ni matiz."
   },
   {
    "kind": "text",

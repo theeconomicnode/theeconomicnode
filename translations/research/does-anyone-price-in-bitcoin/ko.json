@@ -23,16 +23,6 @@
    "tr": "비트코인으로 가격을 매기는 사람이 있는가?"
   },
   {
-   "kind": "text",
-   "en": "<b>The reader's question: Is Bitcoin actually being used as money?</b> This study looks at one telling part of that question. When people send small amounts, are the amounts round in bitcoin, or round in dollars?",
-   "tr": "<b>독자의 질문: 비트코인은 실제로 돈으로 쓰이고 있는가?</b> 이 연구는 그 질문에 답할 실마리가 되는 한 가지 측면을 살펴봅니다. 사람들이 소액을 보낼 때, 그 금액은 비트코인으로 딱 떨어질까요, 아니면 달러로 딱 떨어질까요?"
-  },
-  {
-   "kind": "text",
-   "en": "<b>The blockchain offers little sign that small amounts are increasingly round in bitcoin.</b> Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.",
-   "tr": "<b>블록체인에서는 소액이 비트코인으로 딱 떨어지는 경우가 늘고 있다는 징후가 거의 보이지 않습니다.</b> 단순 트랜잭션에 속한 100달러 미만 출력을 2025년 전체와 2026년 현재까지의 기간으로 각각 집계하면, 두 기간 모두 달러로 딱 떨어지는 출력의 추정 비율(우연에 의한 몫을 뺀 값)이 정확히 10,000 sats의 배수인 출력의 비율보다 높습니다. 그러나 1,000 sats의 배수인 출력의 비율보다 높지는 않습니다. 장기적인 변화의 대부분은 비트코인으로 딱 떨어지는 금액이 드물어진 데서 비롯됩니다. 이 수치는 금액이 어떻게 적히는지를 보여 줄 뿐, 무엇이 어떤 통화로 가격이 매겨지는지를 보여 주지는 않습니다."
-  },
-  {
    "kind": "attr",
    "en": "Summary",
    "tr": "요약"
@@ -48,36 +38,6 @@
    "tr": "<b>사람들이 소액의 비트코인을 보낼 때, 그 금액은 이제 비트코인 쪽의 주요 판정 단위로 딱 떨어지기보다 달러로 딱 떨어지는 경우가 더 많습니다. 주된 이유는 비트코인으로 딱 떨어지는 금액이 십 년 전보다 훨씬 드물어졌기 때문입니다. 더 세밀한 비트코인 기준으로는 여전히 비트코인이 앞섭니다.</b>"
   },
   {
-   "kind": "text",
-   "en": "In plain language",
-   "tr": "쉬운 말로"
-  },
-  {
-   "kind": "text",
-   "en": "When people choose how much to send, they tend to pick round numbers in the money they count in. We checked Bitcoin's transaction outputs since 2010 for amounts that are round in dollars (like $20) or round in bitcoin (like 0.001 BTC). For small amounts, round-bitcoin figures have become much rarer than ten years ago, while round-dollar figures have moved around a low level, between about 2% and 5% a year since 2014. So round dollars now beat the main round-bitcoin measure. With a finer definition of \"round in bitcoin\", bitcoin still comes out ahead. The chain shows little sign that round-bitcoin amounts are spreading, but it can't say what anything is priced in or which currency people had in mind, and the two measures don't behave exactly alike (see layer 2).",
-   "tr": "사람들은 얼마를 보낼지 정할 때 자신이 계산에 쓰는 돈으로 딱 떨어지는 숫자를 고르는 경향이 있습니다. 우리는 2010년부터의 비트코인 트랜잭션 출력을 대상으로, 금액이 달러로 딱 떨어지는지(예: 20달러) 또는 비트코인으로 딱 떨어지는지(예: 0.001 BTC) 살펴봤습니다. 소액에서는 비트코인으로 딱 떨어지는 숫자가 십 년 전보다 훨씬 드물어진 반면, 달러로 딱 떨어지는 금액의 비율은 낮은 수준에서 오르내리며 2014년 이후 해마다 약 2%에서 5% 사이였습니다. 그래서 지금은 달러로 딱 떨어지는 금액의 비율이 비트코인 쪽의 주요 기준으로 집계한 비율보다 높습니다. \"비트코인으로 딱 떨어진다\"를 더 세밀하게 정의하면 여전히 비트코인이 앞섭니다. 체인에는 비트코인으로 딱 떨어지는 금액이 퍼지고 있다는 징후가 거의 없지만, 체인만으로는 무엇이 어떤 통화로 가격이 매겨지는지, 사람들이 어떤 통화를 염두에 두었는지 알 수 없으며, 두 지표가 완전히 똑같이 움직이지도 않습니다(2부 참고)."
-  },
-  {
-   "kind": "text",
-   "en": "Technical summary <span>methods and principal results</span>",
-   "tr": "기술 요약 <span>방법과 주요 결과</span>"
-  },
-  {
-   "kind": "text",
-   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
-   "tr": "블록 0부터 979,414까지 모든 블록을 사용해, 1,000 sats 이상인 출력(OP_RETURN 출력과 코인베이스 출력 제외, 가격이 있는 날에 한함)이 달러로 딱 떨어지는지, 비트코인으로 딱 떨어지는지를 각각 판정합니다. 달러로 딱 떨어진다는 것은 일일 종가 기준으로 (1, 2, 2.5, 5 중 하나) × 10ⁿ USD의 ±1% 이내에 있다는 뜻이며, 비율을 낼 때는 3–5% 떨어진 구간에서 구한 우연 기준선을 뺍니다. 비트코인으로 딱 떨어진다는 것은 정확히 10,000 sats 또는 1,000 sats의 배수라는 뜻입니다. 출력은 트랜잭션 형태와 달러 규모로 나눕니다. 예측은 두 번째 스캔의 산출물을 열기 전에 동결하고 타임스탬프를 찍었으며, 한 번의 실행으로 검정했습니다. 단순 트랜잭션의 소액 출력에서 달러 비율은 2025년과 2026년에 10,000 sats의 배수인 출력의 비율보다 높지만 1,000 sats의 배수인 출력의 비율보다 높지는 않습니다. 1,000 sats 비율은 2015–19년 평균 21.5%에서 2022–26년 6.7%로 떨어졌습니다. 2015년의 스팸 달들을 제외하거나 기간을 2016년부터 시작해도(둘 다 사전 등록됨), 그리고 토큰 출력을 고려해 분모를 조정한 탐색적 민감도 분석에서도 감소는 유지됩니다. 달러 비율은 2022–26년 평균 3.50%로 2015–19년의 2.75%보다 높았고, 10,000 sats 비율은 16.24%에서 2.99%로 떨어졌습니다. 프로토콜에 따른 결과: 확인됨, 더 좁은 범위."
-  },
-  {
-   "kind": "attr",
-   "en": "Layers of this study",
-   "tr": "이 연구의 구성"
-  },
-  {
-   "kind": "text",
-   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
-   "tr": "<span>이 연구는 세 부분으로 되어 있습니다:</span><a href=\"#article\">1 · 본문</a><a href=\"#evidence\">2 · 방법과 전체 결과</a><a href=\"#materials\">3 · 연구 자료, 코드, 데이터</a>"
-  },
-  {
    "kind": "attr",
    "en": "Key findings",
    "tr": "주요 발견"
@@ -89,18 +49,28 @@
   },
   {
    "kind": "text",
-   "en": "<b>Small outputs (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.",
-   "tr": "<b>단순 트랜잭션의 소액 출력(100달러 미만), 2025년:</b> 3.9%는 달러로 딱 떨어졌고 2.0%는 정확히 10,000 sats의 배수였습니다. 1,000 sats의 배수까지 세면 5.6%가 비트코인으로 딱 떨어졌습니다."
+   "en": "<b>Small amounts sent (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.",
+   "tr": "<b>단순 트랜잭션으로 보낸 소액(100달러 미만), 2025년:</b> 3.9%는 달러로 딱 떨어졌고 2.0%는 정확히 10,000 sats의 배수였습니다(sat은 비트코인의 일억분의 일). 1,000 sats의 배수까지 세면 5.6%가 비트코인으로 딱 떨어졌습니다."
   },
   {
    "kind": "text",
-   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
-   "tr": "<b>예전보다 비율이 낮습니다:</b> 금액이 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다. 이 감소는 미리 정한 두 가지 점검과 추가 민감도 점검 한 가지에서 모두 유지됩니다(표는 2부). 달러 비율은 연간 1.7%에서 5.1% 사이에서 움직였고, 평균적으로 2015–19년보다 조금 높았습니다."
+   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
+   "tr": "<b>예전보다 비율이 낮습니다:</b> 금액이 정확히 1,000 sats의 배수인 출력의 비율은 2015–19년 평균 21.5%, 2022–26년 평균 6.7%였습니다. 이 감소는 미리 정한 두 가지 점검과 추가 점검 한 가지에서 모두 유지됩니다(표는 2부). 달러 비율은 연간 1.7%에서 5.1% 사이에서 움직였고, 평균적으로 2015–19년보다 조금 높았습니다."
   },
   {
    "kind": "text",
-   "en": "<b>Large outputs (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
-   "tr": "<b>단순 트랜잭션의 대액 출력(10,000달러 초과), 2025년:</b> 달러보다 비트코인으로 딱 떨어지는 경우가 훨씬 많아 10.9% 대 0.4%였습니다. 대부분은 어느 쪽으로도 딱 떨어지지 않습니다. 데이터는 어느 쪽에서 금액이 더 자주 딱 떨어지는지를 보여 줄 뿐 그 이유를 보여 주지는 않습니다. 저축, 지불, 계좌 간 이동을 구별할 수 없습니다."
+   "en": "<b>Large amounts sent (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>단순 트랜잭션으로 보낸 고액(10,000달러 초과), 2025년:</b> 달러보다 비트코인으로 딱 떨어지는 경우가 훨씬 많아 10.9% 대 0.4%였습니다. 대부분은 어느 쪽으로도 딱 떨어지지 않습니다. 데이터는 어느 쪽에서 금액이 더 자주 딱 떨어지는지를 보여 줄 뿐 그 이유를 보여 주지는 않습니다. 저축, 지불, 계좌 간 이동을 구별할 수 없습니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "이 연구의 구성"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>이 연구는 세 부분으로 되어 있습니다:</span><a href=\"#article\">1 · 본문</a><a href=\"#evidence\">2 · 방법과 전체 결과</a><a href=\"#materials\">3 · 연구 자료, 코드, 데이터</a>"
   },
   {
    "kind": "text",
@@ -389,8 +359,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a sensitivity under one assumption, not a bound on the true token effect (layer 2).",
-   "tr": "<b>토큰 출력.</b> 소액 출력의 수는 2024년과 2026년에 급증합니다. 증가 시점은 토큰 프로토콜이 영향을 미쳤을 가능성과 부합하지만, 이 데이터로는 어느 출력이 토큰 프로토콜과 관련됐는지 식별할 수 없습니다. 출력 개수가 2022년 수준을 넘어선 만큼의 출력을 모두 비트코인으로 딱 떨어지지 않는 금액으로 간주해도 감소는 유지됩니다. 2015–19년 21.5% 대 2022–26년 8.7%입니다. 이는 하나의 가정에 따른 민감도 분석이며, 토큰의 실제 영향에 대한 상한이나 하한이 아닙니다(2부)."
+   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a check under one assumption, not a limit on the true token effect (layer 2).",
+   "tr": "<b>토큰 출력.</b> 소액 출력의 수는 2024년과 2026년에 급증합니다. 증가 시점은 토큰 프로토콜이 영향을 미쳤을 가능성과 부합하지만, 이 데이터로는 어느 출력이 토큰 프로토콜과 관련됐는지 식별할 수 없습니다. 출력 개수가 2022년 수준을 넘어선 만큼의 출력을 모두 비트코인으로 딱 떨어지지 않는 금액으로 간주해도 감소는 유지됩니다. 2015–19년 21.5% 대 2022–26년 8.7%입니다. 이는 하나의 가정에 따른 점검이며, 토큰의 실제 영향에 대한 상한이나 하한이 아닙니다(2부)."
   },
   {
    "kind": "text",
@@ -534,21 +504,6 @@
   },
   {
    "kind": "attr",
-   "en": "Suggest a research question",
-   "tr": "연구 질문 제안하기"
-  },
-  {
-   "kind": "text",
-   "en": "Suggest a research question",
-   "tr": "연구 질문 제안하기"
-  },
-  {
-   "kind": "text",
-   "en": "What should we study next? Readers' questions go into the list our future studies are chosen from, and each one still has to pass our normal research checks. We keep only the question, never your name or address. You can <a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">suggest it on GitHub</a> or <a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">by email</a>.",
-   "tr": "다음에 무엇을 연구해야 할까요? 독자의 질문은 향후 연구를 고르는 목록에 들어가며, 각 질문은 여전히 통상적인 연구 점검을 통과해야 합니다. 저희는 질문만 보관하며, 이름이나 주소는 절대 보관하지 않습니다. <a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">GitHub에서 제안</a>하거나 <a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">이메일로</a> 보낼 수 있습니다."
-  },
-  {
-   "kind": "attr",
    "en": "Get the next finding",
    "tr": "다음 발견 받아 보기"
   },
@@ -586,6 +541,16 @@
    "kind": "text",
    "en": "Methods and full results",
    "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "기술 요약 <span>방법과 주요 결과</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
+   "tr": "블록 0부터 979,414까지 모든 블록을 사용해, 1,000 sats 이상인 출력(OP_RETURN 출력과 코인베이스 출력 제외, 가격이 있는 날에 한함)이 달러로 딱 떨어지는지, 비트코인으로 딱 떨어지는지를 각각 판정합니다. 달러로 딱 떨어진다는 것은 일일 종가 기준으로 (1, 2, 2.5, 5 중 하나) × 10ⁿ USD의 ±1% 이내에 있다는 뜻이며, 비율을 낼 때는 3–5% 떨어진 구간에서 구한 우연 기준선을 뺍니다. 비트코인으로 딱 떨어진다는 것은 정확히 10,000 sats 또는 1,000 sats의 배수라는 뜻입니다. 출력은 트랜잭션 형태와 달러 규모로 나눕니다. 예측은 두 번째 스캔의 산출물을 열기 전에 동결하고 타임스탬프를 찍었으며, 한 번의 실행으로 검정했습니다. 단순 트랜잭션의 소액 출력에서 달러 비율은 2025년과 2026년에 10,000 sats의 배수인 출력의 비율보다 높지만 1,000 sats의 배수인 출력의 비율보다 높지는 않습니다. 1,000 sats 비율은 2015–19년 평균 21.5%에서 2022–26년 6.7%로 떨어졌습니다. 2015년의 스팸 달들을 제외하거나 기간을 2016년부터 시작해도(둘 다 사전 등록됨), 그리고 토큰 출력을 고려해 분모를 조정한 탐색적 민감도 분석에서도 감소는 유지됩니다. 달러 비율은 2022–26년 평균 3.50%로 2015–19년의 2.75%보다 높았고, 10,000 sats 비율은 16.24%에서 2.99%로 떨어졌습니다. 프로토콜에 따른 결과: 확인됨, 더 좁은 범위."
   },
   {
    "kind": "text",
@@ -1656,6 +1621,26 @@
    "kind": "text",
    "en": "No. Presentation only; no number, finding or conclusion changed.",
    "tr": "아니요. 표현 방식만 바뀌었고 수치, 발견, 결론은 바뀌지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "2026년 12월 13일"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "수정"
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language wording at the top of the page: &quot;small outputs&quot; and &quot;large outputs&quot; now read &quot;small amounts sent&quot; and &quot;large amounts sent&quot;, a sat is explained where it first appears, and &quot;sensitivity check&quot; now reads &quot;check&quot;. <span class=\"muted\">Why: Founder reading-level rule (December 13, 2026): the top and the main article must work for newcomers, with specialist terms in layer 2.</span>",
+   "tr": "페이지 상단을 쉬운 표현으로 바꿨습니다. &quot;small outputs&quot;와 &quot;large outputs&quot;는 이제 &quot;보낸 작은 금액&quot;과 &quot;보낸 큰 금액&quot;으로 쓰고, sat은 처음 나오는 곳에서 설명하며, &quot;민감도 점검&quot;은 &quot;점검&quot;으로 바꿨습니다. <span class=\"muted\">이유: 창립자의 읽기 수준 규칙(2026년 12월 13일): 상단과 본문은 처음 읽는 사람도 이해할 수 있어야 하며, 전문 용어는 2부에 둔다.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only; no number, finding or qualification changed.",
+   "tr": "아니요. 표현만 바뀌었고 숫자, 발견, 단서는 바뀌지 않았습니다."
   },
   {
    "kind": "text",

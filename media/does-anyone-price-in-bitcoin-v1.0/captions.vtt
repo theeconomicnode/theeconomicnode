@@ -30,612 +30,615 @@ ago; by a finer bitcoin measure, bitcoin still leads.
 00:00:35.810 --> 00:00:37.650
 In 30 seconds
 
-00:00:38.450 --> 00:00:44.736
-Small outputs (under $100) in simple transactions, 2025: 3.9%
+00:00:38.450 --> 00:00:45.621
+Small amounts sent (under $100) in simple transactions, 2025: 3.9% were round in
 
-00:00:44.736 --> 00:00:50.610
-were round in dollars and 2.0% were round to 10,000 sats.
+00:00:45.621 --> 00:00:52.523
+dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a
 
-00:00:50.930 --> 00:00:56.130
+00:00:52.523 --> 00:00:53.330
+bitcoin).
+
+00:00:53.650 --> 00:00:58.850
 Counted down to 1,000 sats, 5.6% were round in bitcoin.
 
-00:00:56.780 --> 00:01:02.521
+00:00:59.500 --> 00:01:05.241
 Less than before: the share round to 1,000 sats
 
-00:01:02.521 --> 00:01:08.140
+00:01:05.241 --> 00:01:10.860
 averaged 21.5% in 2015–19 and 6.7% in 2022–26.
 
-00:01:08.460 --> 00:01:11.720
-The decline holds in both checks we set in advance and
+00:01:11.180 --> 00:01:14.201
+The decline holds in both checks we set in advance
 
-00:01:11.720 --> 00:01:14.860
-in one further sensitivity check (table in layer 2).
+00:01:14.201 --> 00:01:16.860
+and in one further check (table in layer 2).
 
-00:01:15.180 --> 00:01:20.303
+00:01:17.180 --> 00:01:22.303
 The dollar share moved between 1.7% and 5.1% a year,
 
-00:01:20.303 --> 00:01:24.540
+00:01:22.303 --> 00:01:26.540
 a little higher on average than in 2015–19.
 
-00:01:25.190 --> 00:01:32.129
-Large outputs (over $10,000) in simple transactions, 2025: far more
+00:01:27.190 --> 00:01:35.357
+Large amounts sent (over $10,000) in simple transactions, 2025: far more
 
-00:01:32.129 --> 00:01:38.550
+00:01:35.357 --> 00:01:42.390
 often round in bitcoin than in dollars, at 10.9% against 0.4%.
 
-00:01:38.870 --> 00:01:40.870
+00:01:42.710 --> 00:01:44.710
 Most are round in neither.
 
-00:01:41.190 --> 00:01:44.819
+00:01:45.030 --> 00:01:48.659
 The data show the difference in rounding, not its reason: they
 
-00:01:44.819 --> 00:01:48.390
+00:01:48.659 --> 00:01:52.230
 can't tell savings, payments or moves between accounts apart.
 
-00:01:49.540 --> 00:01:51.220
+00:01:53.380 --> 00:01:55.060
 What we measured
 
-00:01:52.020 --> 00:01:55.460
+00:01:55.860 --> 00:01:59.300
 People tend to pick round numbers in the money they count in.
 
-00:01:55.780 --> 00:02:00.143
+00:01:59.620 --> 00:02:03.983
 Someone counting in dollars sends $50, which shows up
 
-00:02:00.143 --> 00:02:04.260
+00:02:03.983 --> 00:02:08.100
 on the chain as an odd amount like 0.00052381 BTC.
 
-00:02:04.580 --> 00:02:09.060
+00:02:08.420 --> 00:02:12.900
 Someone counting in bitcoin sends a clean 0.001 BTC.
 
-00:02:09.380 --> 00:02:13.825
+00:02:13.220 --> 00:02:17.665
 So we went through every block in Bitcoin's history and asked, for each output
 
-00:02:13.825 --> 00:02:18.100
+00:02:17.665 --> 00:02:21.940
 (a coin that a transaction creates), which currency its amount is round in.
 
-00:02:18.420 --> 00:02:23.700
+00:02:22.260 --> 00:02:27.540
 Bitcoin amounts are counted in sats: one sat is a hundred-millionth of a bitcoin.
 
-00:02:24.350 --> 00:02:27.256
+00:02:28.190 --> 00:02:31.096
 The headline numbers use simple transactions
 
-00:02:27.256 --> 00:02:30.030
+00:02:31.096 --> 00:02:33.870
 (one or two outputs, not a consolidation).
 
-00:02:30.350 --> 00:02:33.829
+00:02:34.190 --> 00:02:37.669
 Shape is a structural class, not a label for payments or for
 
-00:02:33.829 --> 00:02:37.829
+00:02:37.669 --> 00:02:41.669
 who sent them: a simple transaction can carry a payment, a withdrawal
 
-00:02:37.829 --> 00:02:40.670
+00:02:41.669 --> 00:02:44.510
 or a self-transfer, usually with a change output.
 
-00:02:40.990 --> 00:02:44.573
+00:02:44.830 --> 00:02:48.413
 Outputs in batch-shaped transactions (ten or more
 
-00:02:44.573 --> 00:02:47.790
+00:02:48.413 --> 00:02:51.630
 outputs) are reported separately in layer 2.
 
-00:02:48.110 --> 00:02:53.150
+00:02:51.950 --> 00:02:56.990
 Batches can come from any exchange, payment processor or custodial service.
 
-00:02:54.300 --> 00:02:56.140
+00:02:58.140 --> 00:02:59.980
 The surprising part
 
-00:02:56.940 --> 00:03:01.007
+00:03:00.780 --> 00:03:04.847
 Whether dollars or bitcoin "win" depends on a choice that looks technical:
 
-00:03:01.007 --> 00:03:04.140
+00:03:04.847 --> 00:03:07.980
 how round an amount must be to count as round in bitcoin.
 
-00:03:04.460 --> 00:03:11.420
+00:03:08.300 --> 00:03:15.260
 At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs.
 
-00:03:11.740 --> 00:03:15.500
+00:03:15.580 --> 00:03:19.340
 At multiples of 1,000 sats, bitcoin does.
 
-00:03:15.820 --> 00:03:20.060
+00:03:19.660 --> 00:03:23.900
 We fixed both levels before running the test, and we report both.
 
-00:03:20.380 --> 00:03:23.895
+00:03:24.220 --> 00:03:27.735
 A second surprise: over the long run, dollars took the
 
-00:03:23.895 --> 00:03:27.020
+00:03:27.735 --> 00:03:30.860
 lead mostly because round-bitcoin amounts faded.
 
-00:03:27.340 --> 00:03:32.901
+00:03:31.180 --> 00:03:36.741
 Between 2015–19 and 2022–26, the 10,000-sat share fell by about
 
-00:03:32.901 --> 00:03:37.580
+00:03:36.741 --> 00:03:41.420
 13 points while the dollar share rose by less than 1.
 
-00:03:37.900 --> 00:03:42.589
+00:03:41.740 --> 00:03:46.429
 The last step, from 2024 to 2025, came from both
 
-00:03:42.589 --> 00:03:47.180
+00:03:46.429 --> 00:03:51.020
 sides: dollars up 2.3 points, bitcoin down 0.7.
 
-00:03:47.500 --> 00:03:49.980
+00:03:51.340 --> 00:03:53.820
 The lesson goes beyond this study.
 
-00:03:50.300 --> 00:03:54.514
+00:03:54.140 --> 00:03:58.354
 The chain carries real but fragile evidence about which money people count in,
 
-00:03:54.514 --> 00:03:58.620
+00:03:58.354 --> 00:04:02.460
 and one headline number can hide how much the answer depends on definitions.
 
-00:03:59.770 --> 00:04:02.010
+00:04:03.610 --> 00:04:05.850
 The strongest counterargument
 
-00:04:02.810 --> 00:04:06.422
+00:04:06.650 --> 00:04:10.262
 What the evidence suggests: among small on-chain outputs, round
 
-00:04:06.422 --> 00:04:10.150
+00:04:10.262 --> 00:04:13.990
 amounts in bitcoin have become rare, and round amounts in dollars
 
-00:04:10.150 --> 00:04:12.730
+00:04:13.990 --> 00:04:16.570
 now outnumber the main round-bitcoin measure.
 
-00:04:13.380 --> 00:04:16.996
+00:04:17.220 --> 00:04:20.836
 What else could explain it: the two measures could be drifting
 
-00:04:16.996 --> 00:04:19.620
+00:04:20.836 --> 00:04:23.460
 for mechanical reasons, not behavioural ones.
 
-00:04:19.940 --> 00:04:22.420
+00:04:23.780 --> 00:04:26.260
 Two mechanisms matter most.
 
-00:04:23.070 --> 00:04:24.830
+00:04:26.910 --> 00:04:28.670
 Dollar detection.
 
-00:04:25.150 --> 00:04:28.430
+00:04:28.990 --> 00:04:32.270
 We value each output at the day's closing price.
 
-00:04:28.750 --> 00:04:33.377
+00:04:32.590 --> 00:04:37.217
 When bitcoin swings within a day, a payment typed as exactly
 
-00:04:33.377 --> 00:04:37.310
+00:04:37.217 --> 00:04:41.150
 $50 can land outside our ±1% band and go uncounted.
 
-00:04:37.630 --> 00:04:42.590
+00:04:41.470 --> 00:04:46.430
 Volatility therefore hides dollar rounding, and it changes from year to year.
 
-00:04:43.240 --> 00:04:45.240
+00:04:47.080 --> 00:04:49.080
 The fixed sat step.
 
-00:04:45.560 --> 00:04:49.240
+00:04:49.400 --> 00:04:53.080
 The bitcoin test is a fixed step of 10,000 sats.
 
-00:04:49.560 --> 00:04:53.960
+00:04:53.400 --> 00:04:57.800
 As the price rose, that step became a bigger share of a small payment.
 
-00:04:54.280 --> 00:04:59.320
+00:04:58.120 --> 00:05:03.160
 At 2025 prices, outputs under about $10 can't pass it at all.
 
-00:04:59.640 --> 00:05:03.160
+00:05:03.480 --> 00:05:07.000
 The test grew mechanically stricter for small outputs.
 
-00:05:03.810 --> 00:05:08.709
+00:05:07.650 --> 00:05:12.549
 What would tell them apart: for detection, repeat the comparison on calm days, when
 
-00:05:08.709 --> 00:05:13.490
+00:05:12.549 --> 00:05:17.330
 the price moves less and fewer dollar-round amounts are missed (fewer, not none).
 
-00:05:13.810 --> 00:05:16.610
+00:05:17.650 --> 00:05:20.450
 We set this check before looking at the data.
 
-00:05:16.930 --> 00:05:21.410
+00:05:20.770 --> 00:05:25.250
 For the sat step, a bitcoin test that scales with the amount is needed.
 
-00:05:21.730 --> 00:05:25.170
+00:05:25.570 --> 00:05:29.010
 This data can't provide that; our next scan will.
 
-00:05:25.820 --> 00:05:29.606
+00:05:29.660 --> 00:05:33.446
 What the checks found: the dollar share is strongly associated with
 
-00:05:29.606 --> 00:05:32.940
+00:05:33.446 --> 00:05:36.780
 the day's price range, but the crossover year doesn't move.
 
-00:05:33.260 --> 00:05:38.018
+00:05:37.100 --> 00:05:41.858
 On calm days the dollar share is much higher: in 2025 it was
 
-00:05:38.018 --> 00:05:42.380
+00:05:41.858 --> 00:05:46.220
 5.5% on the calmest days and 1.2% on the most volatile.
 
-00:05:42.700 --> 00:05:48.970
+00:05:46.540 --> 00:05:52.810
 The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm
 
-00:05:48.970 --> 00:05:54.620
+00:05:52.810 --> 00:05:58.460
 and volatile days carry different activity, not only different detection.
 
-00:05:54.940 --> 00:06:00.620
+00:05:58.780 --> 00:06:04.460
 Under the rule we set in advance, dollars still lead from 2025 on calm days.
 
-00:06:00.940 --> 00:06:03.820
+00:06:04.780 --> 00:06:07.660
 The fixed-step effect remains untested.
 
-00:06:04.470 --> 00:06:09.646
+00:06:08.310 --> 00:06:13.486
 What remains unresolved: how much of the decline and the size pattern the fixed step
 
-00:06:09.646 --> 00:06:14.390
+00:06:13.486 --> 00:06:18.230
 explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.
 
-00:06:15.540 --> 00:06:17.140
+00:06:19.380 --> 00:06:20.980
 What it means
 
-00:06:17.940 --> 00:06:23.222
+00:06:21.780 --> 00:06:27.062
 An influential advocacy essay by Vijay Boyapati (2018), drawing on Menger
 
-00:06:23.222 --> 00:06:28.288
+00:06:27.062 --> 00:06:32.128
 and Mises, argues that money matures in stages: first something people
 
-00:06:28.288 --> 00:06:32.340
+00:06:32.128 --> 00:06:36.180
 save in, then spend with, and only then price things in.
 
-00:06:32.660 --> 00:06:37.733
+00:06:36.500 --> 00:06:41.573
 That account is a hypothesis this study can't test: rounding doesn't identify
 
-00:06:37.733 --> 00:06:41.620
+00:06:41.573 --> 00:06:45.460
 prices, the currency anyone thinks in, or a monetary stage.
 
-00:06:41.940 --> 00:06:46.071
+00:06:45.780 --> 00:06:49.911
 The most we can say is that this one measure shows no sign of round-bitcoin
 
-00:06:46.071 --> 00:06:48.660
+00:06:49.911 --> 00:06:52.500
 amounts spreading among small on-chain outputs.
 
-00:06:49.310 --> 00:06:52.190
+00:06:53.150 --> 00:06:56.030
 What this establishes, and what it doesn't.
 
-00:06:52.510 --> 00:06:56.270
+00:06:56.350 --> 00:07:00.110
 The ledger shows which currency output amounts are round in.
 
-00:06:56.590 --> 00:06:59.210
+00:07:00.430 --> 00:07:03.050
 That is consistent with amounts being chosen
 
-00:06:59.210 --> 00:07:01.710
+00:07:03.050 --> 00:07:05.550
 in that currency, but it doesn't prove it.
 
-00:07:02.030 --> 00:07:07.310
+00:07:05.870 --> 00:07:11.150
 No result here shows that goods or services are priced in dollars, or in bitcoin.
 
-00:07:07.630 --> 00:07:10.554
+00:07:11.470 --> 00:07:14.394
 Showing that would need evidence from off the chain,
 
-00:07:10.554 --> 00:07:13.310
+00:07:14.394 --> 00:07:17.150
 such as merchant price lists and wallet defaults.
 
-00:07:14.460 --> 00:07:16.300
+00:07:18.300 --> 00:07:20.140
 What we can't tell
 
-00:07:17.100 --> 00:07:19.420
+00:07:20.940 --> 00:07:23.260
 Outputs, not payments.
 
-00:07:19.740 --> 00:07:24.540
+00:07:23.580 --> 00:07:28.380
 We count coins created by transactions, and change outputs are included.
 
-00:07:24.860 --> 00:07:28.538
+00:07:28.700 --> 00:07:32.378
 Change can land in the bitcoin count, near a round dollar figure,
 
-00:07:28.538 --> 00:07:31.820
+00:07:32.378 --> 00:07:35.660
 or in the background band, so it could shift either share.
 
-00:07:32.140 --> 00:07:34.300
+00:07:35.980 --> 00:07:38.140
 This data can't separate it.
 
-00:07:34.950 --> 00:07:37.510
+00:07:38.790 --> 00:07:41.350
 Lightning and exchanges are invisible.
 
-00:07:37.830 --> 00:07:42.094
+00:07:41.670 --> 00:07:45.934
 Payments over Lightning or inside custodial accounts aren't visible one by
 
-00:07:42.094 --> 00:07:46.070
+00:07:45.934 --> 00:07:49.910
 one on the chain; only the transactions that fund or settle them are.
 
-00:07:46.390 --> 00:07:49.924
+00:07:50.230 --> 00:07:53.764
 People who count in sats may have moved their small payments there
 
-00:07:49.924 --> 00:07:53.030
+00:07:53.764 --> 00:07:56.870
 as fees rose, which would lower on-chain bitcoin rounding.
 
-00:07:53.350 --> 00:07:56.070
+00:07:57.190 --> 00:07:59.910
 These are small on-chain outputs only.
 
-00:07:56.720 --> 00:07:59.280
+00:08:00.560 --> 00:08:03.120
 Buying bitcoin or paying a price?
 
-00:07:59.600 --> 00:08:03.555
+00:08:03.440 --> 00:08:07.395
 A round $50 could be someone buying $50 of bitcoin,
 
-00:08:03.555 --> 00:08:07.200
+00:08:07.395 --> 00:08:11.040
 or a wallet with dollar entry, not a $50 price.
 
-00:08:07.520 --> 00:08:12.380
+00:08:11.360 --> 00:08:16.220
 Service conventions can move either share without any change in pricing: exchange
 
-00:08:12.380 --> 00:08:16.880
+00:08:16.220 --> 00:08:20.720
 withdrawals and payouts, wallet defaults, fee deduction and coin selection.
 
-00:08:17.530 --> 00:08:20.090
+00:08:21.370 --> 00:08:23.930
 An output can count in both units.
 
-00:08:20.410 --> 00:08:25.420
+00:08:24.250 --> 00:08:29.260
 When the price sits near a round dollar figure, round-bitcoin amounts
 
-00:08:25.420 --> 00:08:29.850
+00:08:29.260 --> 00:08:33.690
 also look round in dollars (at $100,000, 10,000 sats is $10).
 
-00:08:30.170 --> 00:08:33.850
+00:08:34.010 --> 00:08:37.690
 We have no evidence on whether the chance correction offsets this.
 
-00:08:34.500 --> 00:08:36.580
+00:08:38.340 --> 00:08:40.420
 When did dollars pull ahead?
 
-00:08:36.900 --> 00:08:41.358
+00:08:40.740 --> 00:08:45.198
 On all days, dollars lead in every year since 2025
 
-00:08:41.358 --> 00:08:45.460
+00:08:45.198 --> 00:08:49.300
 (2026 partial), and also led in 2021 and 2022.
 
-00:08:45.780 --> 00:08:49.715
+00:08:49.620 --> 00:08:53.555
 On calm days dollars were ahead in 2020–22 as
 
-00:08:49.715 --> 00:08:53.300
+00:08:53.555 --> 00:08:57.140
 well, and 2023–24 were too close to call.
 
-00:08:53.620 --> 00:08:58.420
+00:08:57.460 --> 00:09:02.260
 The rule we set in advance therefore dates the lasting lead to 2025.
 
-00:08:58.740 --> 00:09:02.500
+00:09:02.580 --> 00:09:06.340
 Inscription and token outputs may have affected
 
-00:09:02.500 --> 00:09:05.620
+00:09:06.340 --> 00:09:09.460
 2023–24, but this data can't test that.
 
-00:09:06.270 --> 00:09:08.030
+00:09:10.110 --> 00:09:11.870
 Token outputs.
 
-00:09:08.350 --> 00:09:12.750
+00:09:12.190 --> 00:09:16.590
 The count of small outputs jumps in 2024 and 2026.
 
-00:09:13.070 --> 00:09:17.550
+00:09:16.910 --> 00:09:21.390
 The timing fits token protocols, but this data can't identify them.
 
-00:09:17.870 --> 00:09:25.495
+00:09:21.710 --> 00:09:29.335
 If every output above the 2022 level is assumed to carry no bitcoin rounding,
 
-00:09:25.495 --> 00:09:32.030
+00:09:29.335 --> 00:09:35.870
 the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26.
 
-00:09:32.350 --> 00:09:35.400
-That is a sensitivity under one assumption, not
+00:09:36.190 --> 00:09:38.975
+That is a check under one assumption, not a
 
-00:09:35.400 --> 00:09:38.190
-a bound on the true token effect (layer 2).
+00:09:38.975 --> 00:09:41.630
+limit on the true token effect (layer 2).
 
-00:09:38.840 --> 00:09:41.240
+00:09:42.280 --> 00:09:44.680
 Same chain, second reading.
 
-00:09:41.560 --> 00:09:45.401
+00:09:45.000 --> 00:09:48.841
 The scan that tested our predictions re-read the same blockchain as the
 
-00:09:45.401 --> 00:09:49.080
+00:09:48.841 --> 00:09:52.520
 earlier scan that suggested them, so it isn't an independent sample.
 
-00:09:49.400 --> 00:09:54.440
+00:09:52.840 --> 00:09:57.880
 It tests predictions fixed in advance, using splits the earlier scan didn't have.
 
-00:09:55.590 --> 00:09:59.110
+00:09:59.030 --> 00:10:02.550
 What changed in our understanding, and what comes next
 
-00:09:59.910 --> 00:10:04.789
+00:10:03.350 --> 00:10:08.229
 Before: BitMEX Research (2020) showed that bitcoin amounts were being written to
 
-00:10:04.789 --> 00:10:09.850
+00:10:08.229 --> 00:10:13.290
 ever finer precision, which pointed against bitcoin becoming a unit of account, and
 
-00:10:09.850 --> 00:10:14.790
+00:10:13.290 --> 00:10:18.230
 a 2024 study of address clustering assumed that people choose amounts in dollars.
 
-00:10:15.110 --> 00:10:17.590
+00:10:18.550 --> 00:10:21.030
 Neither measured rounding in dollars.
 
-00:10:17.910 --> 00:10:21.952
+00:10:21.350 --> 00:10:25.392
 We found no direct comparison of rounding in dollars and in bitcoin
 
-00:10:21.952 --> 00:10:25.270
+00:10:25.392 --> 00:10:28.710
 on the same outputs, by size, across the whole history.
 
-00:10:25.920 --> 00:10:29.309
+00:10:29.360 --> 00:10:32.749
 Now: we can say that among small on-chain outputs, the net
 
-00:10:29.309 --> 00:10:32.640
+00:10:32.749 --> 00:10:36.080
 round-dollar share is above the main round-bitcoin share.
 
-00:10:32.960 --> 00:10:37.106
+00:10:36.400 --> 00:10:40.546
 Over ten years, most of the change in the gap came from bitcoin
 
-00:10:37.106 --> 00:10:41.120
+00:10:40.546 --> 00:10:44.560
 rounding fading; the final 2024–25 step came from both sides.
 
-00:10:41.440 --> 00:10:47.440
+00:10:44.880 --> 00:10:50.880
 The fall survives dropping the 2015 spam months or starting the comparison in 2016.
 
-00:10:47.760 --> 00:10:51.477
+00:10:51.200 --> 00:10:54.917
 Large outputs are round in bitcoin far more often than in dollars,
 
-00:10:51.477 --> 00:10:54.800
+00:10:54.917 --> 00:10:58.240
 but how much of that comes from the measure itself is open.
 
-00:10:55.450 --> 00:11:00.103
+00:10:58.890 --> 00:11:03.543
 Still unknown: how much the fixed sat step drives the pattern, whether round-dollar
 
-00:11:00.103 --> 00:11:03.690
+00:11:03.543 --> 00:11:07.130
 amounts are prices or purchases, and what happens off the chain.
 
-00:11:04.340 --> 00:11:07.940
+00:11:07.780 --> 00:11:11.380
 Next questions (these feed our list of future studies):
 
-00:11:08.590 --> 00:11:12.990
+00:11:12.030 --> 00:11:16.430
 Does a bitcoin rounding test that scales with the amount tell the same story?
 
-00:11:13.640 --> 00:11:17.240
+00:11:17.080 --> 00:11:20.680
 Do recurring payments stay fixed in dollars or in sats?
 
-00:11:18.390 --> 00:11:20.230
+00:11:21.830 --> 00:11:23.670
 What this means for you
 
-00:11:21.030 --> 00:11:24.394
+00:11:24.470 --> 00:11:27.834
 If you hear that bitcoin has become everyday money that people
 
-00:11:24.394 --> 00:11:27.270
+00:11:27.834 --> 00:11:30.710
 price things in, its own ledger doesn't back that up.
 
-00:11:27.590 --> 00:11:30.854
+00:11:31.030 --> 00:11:34.294
 Small on-chain amounts are rarely round in bitcoin,
 
-00:11:30.854 --> 00:11:33.030
+00:11:34.294 --> 00:11:36.470
 and less often than ten years ago.
 
-00:11:33.350 --> 00:11:38.330
+00:11:36.790 --> 00:11:41.770
 If you hear that nobody counts in bitcoin at all, that goes too far as well: by the
 
-00:11:38.330 --> 00:11:43.190
+00:11:41.770 --> 00:11:46.630
 finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones.
 
-00:11:43.510 --> 00:11:47.020
+00:11:46.950 --> 00:11:50.460
 If you use bitcoin yourself, the amounts you type into your
 
-00:11:47.020 --> 00:11:50.470
+00:11:50.460 --> 00:11:53.910
 wallet, in dollars or in sats, are what this study counts.
 
-00:11:50.790 --> 00:11:53.990
+00:11:54.230 --> 00:11:57.430
 What we can show is how amounts are written on the chain.
 
-00:11:54.310 --> 00:11:59.190
+00:11:57.750 --> 00:12:02.630
 It isn't what any shop charges, and it says nothing about bitcoin as an investment.
 
-00:12:00.340 --> 00:12:01.780
+00:12:03.780 --> 00:12:05.220
 Questions
 
-00:12:03.080 --> 00:12:05.800
+00:12:06.520 --> 00:12:09.240
 Is bitcoin used as a unit of account?
 
-00:12:06.600 --> 00:12:09.366
+00:12:10.040 --> 00:12:12.806
 On this one measure, the ledger shows little
 
-00:12:09.366 --> 00:12:11.880
+00:12:12.806 --> 00:12:15.320
 sign of it among small on-chain outputs.
 
-00:12:12.200 --> 00:12:16.734
+00:12:15.640 --> 00:12:20.174
 In 2025, 2.0% of small simple outputs were round
 
-00:12:16.734 --> 00:12:21.080
+00:12:20.174 --> 00:12:24.520
 to 10,000 sats, against 3.9% round in dollars.
 
-00:12:21.400 --> 00:12:26.148
+00:12:24.840 --> 00:12:29.588
 Counting 1,000-sat amounts too, bitcoin rounding
 
-00:12:26.148 --> 00:12:30.600
+00:12:29.588 --> 00:12:34.040
 reaches 5.6%, down from about 21% in 2015–19.
 
-00:12:30.920 --> 00:12:34.840
+00:12:34.360 --> 00:12:38.280
 Rounding shows how amounts were written, not what people intended.
 
-00:12:35.990 --> 00:12:39.110
+00:12:39.430 --> 00:12:42.550
 How do you know which currency an amount is round in?
 
-00:12:39.910 --> 00:12:44.520
+00:12:43.350 --> 00:12:47.960
 An output within 1% of a round dollar figure (1, 2, 2.5 or 5 ×
 
-00:12:44.520 --> 00:12:49.575
+00:12:47.960 --> 00:12:53.015
 10ⁿ dollars) at that day's closing price counts as round in dollars,
 
-00:12:49.575 --> 00:12:53.590
+00:12:53.015 --> 00:12:57.030
 after subtracting the number expected there by chance.
 
-00:12:53.910 --> 00:12:58.310
+00:12:57.350 --> 00:13:01.750
 An exact multiple of 10,000 sats counts as round in bitcoin.
 
-00:12:58.630 --> 00:13:01.750
+00:13:02.070 --> 00:13:05.190
 We also report the 1,000-sat level.
 
-00:13:02.900 --> 00:13:05.380
+00:13:06.340 --> 00:13:08.820
 Why report two bitcoin levels?
 
-00:13:06.180 --> 00:13:09.745
+00:13:09.620 --> 00:13:13.185
 We fixed in advance that the headline uses 10,000 sats
 
-00:13:09.745 --> 00:13:12.980
+00:13:13.185 --> 00:13:16.420
 and that the 1,000-sat result is shown beside it.
 
-00:13:13.300 --> 00:13:16.660
+00:13:16.740 --> 00:13:20.100
 At 1,000 sats bitcoin rounding still leads.
 
-00:13:16.980 --> 00:13:20.660
+00:13:20.420 --> 00:13:24.100
 We say so rather than pick the level that flatters one answer.
 
-00:13:21.810 --> 00:13:24.290
+00:13:25.250 --> 00:13:27.730
 Do you identify who sends the money?
 
-00:13:25.090 --> 00:13:30.370
+00:13:28.530 --> 00:13:33.810
 No. We count amounts and dates across eligible outputs and publish totals only.
 
-00:13:30.690 --> 00:13:34.050
+00:13:34.130 --> 00:13:37.490
 No addresses, people or companies are identified.
 
-00:13:35.200 --> 00:13:37.680
+00:13:38.640 --> 00:13:41.120
 Why do large outputs look different?
 
-00:13:38.480 --> 00:13:44.739
+00:13:41.920 --> 00:13:48.179
 About 11% of large simple outputs are exact multiples of 10,000
 
-00:13:44.739 --> 00:13:50.800
+00:13:48.179 --> 00:13:54.240
 sats, such as 0.25 or 1.5 BTC, against 0.4% round in dollars.
 
-00:13:51.120 --> 00:13:55.674
+00:13:54.560 --> 00:13:59.114
 Small outputs can fall below the 10,000-sat grid, large ones never do, and
 
-00:13:55.674 --> 00:13:59.920
+00:13:59.114 --> 00:14:03.360
 the chain can't tell savings from payments or moves between accounts.
 
-00:14:00.240 --> 00:14:03.520
+00:14:03.680 --> 00:14:06.960
 So we don't read this as evidence of pricing either way.
 
-00:14:04.670 --> 00:14:06.830
+00:14:08.110 --> 00:14:10.270
 Will these numbers change?
 
-00:14:07.630 --> 00:14:11.532
+00:14:11.070 --> 00:14:14.972
 No. The published numbers come from one run of code fixed
 
-00:14:11.532 --> 00:14:14.750
+00:14:14.972 --> 00:14:18.190
 in advance, with data through December 9, 2026.
 
-00:14:15.070 --> 00:14:19.870
+00:14:18.510 --> 00:14:23.310
 A weekly check compares them with newer blocks and flags the study for reassessment.
 
-00:14:20.190 --> 00:14:25.070
+00:14:23.630 --> 00:14:28.510
 Any change would be published as a new, dated version, with the original kept.
 
-00:14:25.720 --> 00:14:29.926
+00:14:29.160 --> 00:14:33.366
 That was "Does anyone price in bitcoin?", a study published
 
-00:14:29.926 --> 00:14:32.920
+00:14:33.366 --> 00:14:36.360
 by The Economic Node on December 10, 2026.
 
-00:14:33.240 --> 00:14:36.384
+00:14:36.680 --> 00:14:39.824
 You heard an AI-generated voice reading the published
 
-00:14:36.384 --> 00:14:38.520
+00:14:39.824 --> 00:14:41.960
 text, which a human editor approved.
 
-00:14:38.840 --> 00:14:42.683
+00:14:42.280 --> 00:14:46.123
 The full study, with its frozen protocol, data,
 
-00:14:42.683 --> 00:14:46.280
+00:14:46.123 --> 00:14:49.720
 code and reviews, is at theeconomicnode.com.
 
-00:14:46.600 --> 00:14:49.560
+00:14:50.040 --> 00:14:53.000
 Research, not financial advice.
 
