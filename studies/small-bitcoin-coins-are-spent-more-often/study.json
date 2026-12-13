@@ -3,7 +3,7 @@
  "slug": "small-bitcoin-coins-are-spent-more-often",
  "kind": "study",
  "title": "Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed",
- "version": "2.1",
+ "version": "2.2",
  "date": "2026-12-13",
  "reader_question": "Is bitcoin spent less because people hold it longer, or because the coins got older?",
  "question": "For Bitcoin's existing stock of outputs at each quarter start, how much of the fall in value-weighted spending velocity between 2016–17 and 2023–25 does the changing age mix predict at 2013–16 age-specific rates, does velocity at a fixed age mix fall materially, and are outputs of a given age spent more often by count, concentrated in outputs under 0.01 BTC?",
@@ -139,6 +139,10 @@
   {
    "citation": "CryptoSlate (2024). Bitcoin velocity hits 12-year low as institutional demand drives up price.",
    "url": "https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/"
+  },
+  {
+   "citation": "Makarov, I. and Schoar, A. (2021). Blockchain analysis of the Bitcoin market. NBER Working Paper 29396.",
+   "url": "https://www.nber.org/papers/w29396"
   }
  ],
  "sources": [],
@@ -155,37 +159,78 @@
    "citation": "Kitagawa (1955), Components of a difference between two rates",
    "status": "read",
    "how": "paywalled: abstract and the published decomposition formula, which our code implements (code/study016c.py); method credit only, no finding of the paper is relied on",
-   "note": "Origin of the composition-versus-rate decomposition."
+   "note": "Origin of the composition-versus-rate decomposition.",
+   "url": "https://doi.org/10.1080/01621459.1955.10501299",
+   "data": "Method paper: demographic rates",
+   "period": "n/a",
+   "finding": "Splits a difference between two crude rates into a composition effect and a rate effect.",
+   "comparison": "We apply the same decomposition (ageing alone, fixed age mix, residual) to spending velocity by coin age; method credit only."
   },
   {
    "citation": "Glassnode (Schröck 2024), Time is Money",
    "status": "read",
    "how": "full text",
-   "note": "Daily spending probability by output age, 2015–2024; no decomposition of velocity, no count versus value or era comparison."
+   "note": "Daily spending probability by output age, 2015–2024; no decomposition of velocity, no count versus value or era comparison.",
+   "url": "https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/",
+   "data": "Bitcoin outputs, daily spending probability by age",
+   "period": "2015–November 2024",
+   "finding": "The chance of a coin being spent falls steeply with its age, roughly as a power law; coins three to four years old are spent slightly more than the law predicts.",
+   "comparison": "Closest: age-specific spending rates. It does not decompose the long-run fall in velocity or separate count from value; we use rates like these as the 2013–16 reference."
   },
   {
    "citation": "Liu, Zhang and Zhao (2022), Scientific Data 9:136",
    "status": "read",
    "how": "full text",
-   "note": "Output cohort tables and a velocity definition to 2021; no rate decomposition."
+   "note": "Output cohort tables and a velocity definition to 2021; no rate decomposition.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/",
+   "data": "Bitcoin output cohort tables (creation and spending)",
+   "period": "2009–February 2021",
+   "finding": "Publishes cohort tables, the age distribution of unspent outputs and a 30-day velocity definition.",
+   "comparison": "Same cohort idea on the same kind of data; it publishes series but no rate decomposition or long-run comparison."
   },
   {
    "citation": "Unchained (Bansal), The Geology of Lost Coins",
    "status": "read",
    "how": "full text",
-   "note": "The ageing stock by age band; descriptive."
+   "note": "The ageing stock by age band; descriptive.",
+   "url": "https://www.unchained.com/blog/geology-of-lost-coins",
+   "data": "Unspent outputs by age band, normalised by supply",
+   "period": "2009–2026",
+   "finding": "Describes the ageing stock of coins as strata and estimates lost coins.",
+   "comparison": "Descriptive view of the ageing we measure; we add the comparison of coins of the same age across eras."
   },
   {
    "citation": "Llanos (2026), Open Bitcoin Metrics, arXiv 2607.03124",
    "status": "read",
    "how": "full text",
-   "note": "Open full-node series including spent value by age band; no velocity decomposition."
+   "note": "Open full-node series including spent value by age band; no velocity decomposition.",
+   "url": "https://arxiv.org/abs/2607.03124",
+   "data": "Open full-node metrics, including spent value by age band",
+   "period": "2009–2026",
+   "finding": "Open series of coin-days destroyed, dormancy, liveliness and spent value by age band.",
+   "comparison": "Data infrastructure with no velocity decomposition; a possible outside route to rebuild our series."
   },
   {
    "citation": "CryptoSlate (2024), Bitcoin velocity hits 12-year low",
    "status": "read",
    "how": "full text",
-   "note": "Popular reading of falling velocity as accumulation; different measure (all value moved ÷ supply)."
+   "note": "Popular reading of falling velocity as accumulation; different measure (all value moved ÷ supply).",
+   "url": "https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/",
+   "data": "All value moved ÷ supply",
+   "period": "to December 2024",
+   "finding": "Velocity at a 12-year low, read as accumulation and holding.",
+   "comparison": "Different measure (all movement, not the existing stock by age); the popular reading our result qualifies."
+  },
+  {
+   "citation": "Makarov and Schoar (2021), Blockchain analysis of the Bitcoin market, NBER Working Paper 29396",
+   "status": "read",
+   "how": "full text",
+   "url": "https://www.nber.org/papers/w29396",
+   "note": "Most on-chain volume is intermediaries and non-economic movement; holdings split between intermediaries and individuals.",
+   "data": "Full Bitcoin blockchain, with addresses clustered and linked to exchanges and other intermediaries",
+   "period": "through 2020",
+   "finding": "About 90% of on-chain volume is not tied to economically meaningful transactions; about 75% of the real volume is linked to exchanges or similar intermediaries; at end-2020 intermediaries held about 5.5 million BTC and individuals about 8.5 million.",
+   "comparison": "No decomposition by coin age. Supports our cautions that velocity here is coin movement, not economic transfer, and that coin age is not holding time, since much of the stock sits with intermediaries."
   }
  ],
  "mentions": [
@@ -230,6 +275,13 @@
     "CryptoSlate"
    ],
    "url": "https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/"
+  },
+  {
+   "name": "Makarov and Schoar (2021)",
+   "text": [
+    "Makarov and Schoar"
+   ],
+   "url": "https://www.nber.org/papers/w29396"
   }
  ],
  "charts": [
@@ -410,6 +462,15 @@
    "why": "Two reviews of the corrected extraction data (December 13, 2026); founder decision A, December 13, 2026: correct and disclose, keep the frozen verdicts.",
    "affects_conclusion": false,
    "affects": "No verdict changed. H1 0.539 -> 0.542 and H2 0.818 -> 0.815 in the loader-corrected companion; H3 now described as narrowly supported; 2026 descriptive value velocity 0.66 -> 0.65, fixed-mix 0.92 -> 0.90, residual +0.04 -> +0.02."
+  },
+  {
+   "date": "2026-12-13",
+   "version": "2.2",
+   "type": "revision",
+   "text": "Literature: Makarov and Schoar (2021), read in full, added and compared; every source now has a comparison of data, period and findings; the search record and the relevant work we could not read in full are listed. One sentence in \"What the blockchain can't tell us\" now cites their estimate that most on-chain volume is not economically meaningful. Novelty wording speaks only of the work we read.",
+   "why": "Literature standard (founder, December 13, 2026): cite only what was read in full and assessed, compare it explicitly, disclose unavailable work, never claim a complete review.",
+   "affects_conclusion": false,
+   "affects": "No number, test or verdict changed. The new source supports existing cautions (coin movement is not economic transfer; coin age is not holding time)."
   }
  ],
  "connections": [
@@ -423,5 +484,35 @@
   }
  ],
  "depends_on": [],
- "search_description": "Is bitcoin spent less because coins got older? Small coins are spent more often than same-age coins were; how much of the slowdown is ageing is unresolved."
+ "search_description": "Is bitcoin spent less because coins got older? Small coins are spent more often than same-age coins were; how much of the slowdown is ageing is unresolved.",
+ "literature_search": {
+  "date": "2026-12-13",
+  "where": [
+   "web search across academic indexes and on-chain research firms (December 12, 2026, prior research check)",
+   "NBER, SSRN, RePEc and arXiv working papers (December 13, 2026, literature review)",
+   "journal publishers"
+  ],
+  "terms": [
+   "bitcoin velocity decline coin age composition decomposition",
+   "liveliness, HODL waves, coin days destroyed, age-adjusted spending",
+   "UTXO spending probability by age, survival",
+   "age-standardised or shift-share decomposition of on-chain velocity",
+   "bitcoin on-chain velocity, long-term holders",
+   "bitcoin dormancy and usage, economics literature"
+  ],
+  "not_included": [
+   {
+    "citation": "Athey, Parashkevov, Sarukkai and Xia, \"Bitcoin pricing, adoption, and usage: theory and evidence\" (2016)",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Ron and Shamir, \"Quantitative analysis of the full Bitcoin transaction graph\" (2013)",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Baur, Hong and Lee, \"Bitcoin: medium of exchange or speculative assets?\" (2018)",
+    "reason": "full text unavailable"
+   }
+  ]
+ }
 }
