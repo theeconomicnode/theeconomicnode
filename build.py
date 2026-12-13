@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact')]
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
-          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
+          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
@@ -44,6 +44,7 @@ import corpus as CORPUS  # noqa: E402
 import repec as REPEC  # noqa: E402
 import reuse as REUSE  # noqa: E402
 import ai_context as AICTX  # noqa: E402
+import sign as SIGN  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -803,7 +804,10 @@ def materials_pages(entry):
             lis.append(f'<li><code>{html.escape(f)}</code> ·{extra} <a href="{base}{f}" download>Download</a> <span class="muted">({human})</span></li>')
         groups.append(f'<h2 id="{key or "citation"}">{title}</h2><p>{note}</p><ul>' + ''.join(lis) + '</ul>')
     body = (f'<h1>Research materials</h1><p class="lede">Everything behind <a href="{base}">{html.escape(entry["title"])}</a>: data, code, '
-            f'outputs, protocol and reviews, hosted here so they open without any account.</p>' + ''.join(groups))
+            f'outputs, protocol and reviews, hosted here so they open without any account.</p>'
+            + (f'<p>Every file below is listed with its fingerprint in <a href="{base}SHA256SUMS">SHA256SUMS</a>, which is '
+               f'<a href="{base}SHA256SUMS.sig">signed</a> by The Economic Node. <a href="/verify/">How to check a file came from us</a>.</p>'
+               if SIGN.status(src) == 'signed' else '') + ''.join(groups))
     mt = f'Research materials: {entry["title"]}'
     pages.insert(0, ({'title': mt if len(mt) <= 62 else f'Materials: {entry["title"]}'[:62].rstrip(), 'nav': 'research', 'path': base + 'materials/',
                       'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
@@ -1593,6 +1597,11 @@ def build():
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
+            sg = SIGN.status(src)
+            if sg not in ('signed', 'unsigned'):  # never serve a signature that no longer holds (tools/sign.py)
+                print(f'WARNING: {s["slug"]}: {sg}; SHA256SUMS and its signature are left off the site until it is signed again')
+                for f in (SIGN.SUMS, SIGN.SIG):
+                    if os.path.exists(os.path.join(DIST, 'research', s['slug'], f)): os.remove(os.path.join(DIST, 'research', s['slug'], f))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
             search_meta(os.path.join(DIST, 'research', s['slug']), json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])

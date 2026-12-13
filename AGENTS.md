@@ -19,6 +19,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Use external data only under the external-data rule (founder, Dec 11, 2026): it must materially advance a Bitcoin-centred economic investigation and never displace Bitcoin as the subject; document its source, licence, transformations and evidential role; its terms must permit the intended use (if redistribution is not allowed, publish derived results only where the licence allows); label every material empirical claim as node data, proxy or external dataset. Entity-level presentation only where legally permitted and methodologically appropriate.
 - Run `python3 build.py --check` before any commit that touches the site; it must pass.
 - Run `python3 tools/release_check.py studies/<slug>` before marking a study published; it must pass.
+- Sign every study package last, and again after any change to its files (founder decision, December 13, 2026): `python3 tools/sign.py sign studies/<slug> --key <signing key>`. The private key never goes into either repository (RUNBOOK.md, "Signed releases").
 - Package studies exactly as `tools/STUDY-PACKAGE.md` describes.
 - Correct published studies by publishing a new version; never edit a finding in place. Record it in `studies.json` corrections. A published chart or number never changes because newer data arrived: the freshness check only flags a study for reassessment.
 - Work on a branch and open a pull request. The founder's approval of the pull request is the publication decision.
@@ -33,6 +34,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Build and check the site: `python3 build.py --check`
 - Privacy check of the public repository (runs on every pull request): `python3 tools/privacy_check.py`; test: `python3 -m unittest tools/test_privacy_check.py`
 - Release-check a study: `python3 tools/release_check.py studies/<slug>`
+- Sign or verify a study package: `python3 tools/sign.py sign studies/<slug> --key <signing key>`, `python3 tools/sign.py verify studies/<slug>`; test: `python3 -m unittest tools/test_sign.py`
 - Rebuild every study's outputs and compare byte for byte: `python3 tools/rebuild_check.py`
 - Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only

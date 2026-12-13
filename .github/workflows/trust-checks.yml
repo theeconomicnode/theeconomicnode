@@ -4,7 +4,7 @@ name: Trust checks
 # (a figure that stops rebuilding, or a proof that stops verifying, is caught even when nothing changed) and on demand.
 on:
   pull_request:
-    paths: ['studies/**', 'protocol-ledger/**', 'tools/rebuild_check.py', 'tools/ledger_check.py', 'tools/zenodo_meta.py', 'tools/release_check.py', 'tools/test_trust.py', 'tools/repec.py', 'tools/test_repec.py', 'tools/reuse.py', 'tools/test_reuse.py', 'tools/study_pdf.py', 'tools/test_study_pdf.py', 'tools/ai_context.py', 'tools/test_ai_context.py', 'tools/distribute/repro_notebook.py', 'notebooks/**', 'tools/zenodo_meta.py', 'tools/freshness/**', 'studies.json', 'site.json', '.github/workflows/trust-checks.yml']
+    paths: ['studies/**', 'protocol-ledger/**', 'tools/rebuild_check.py', 'tools/ledger_check.py', 'tools/zenodo_meta.py', 'tools/release_check.py', 'tools/test_trust.py', 'tools/repec.py', 'tools/test_repec.py', 'tools/reuse.py', 'tools/test_reuse.py', 'tools/study_pdf.py', 'tools/test_study_pdf.py', 'tools/ai_context.py', 'tools/test_ai_context.py', 'tools/sign.py', 'tools/test_sign.py', 'static/allowed_signers', 'tools/distribute/repro_notebook.py', 'notebooks/**', 'tools/zenodo_meta.py', 'tools/freshness/**', 'studies.json', 'site.json', '.github/workflows/trust-checks.yml']
   push:
     branches: [main]
   schedule:
@@ -35,6 +35,10 @@ jobs:
         run: python3 -m unittest tools/test_study_pdf.py -v
       - name: Test "Ask your AI about this study" (no network)
         run: python3 -m unittest tools/test_ai_context.py -v
+      - name: Test signed releases (no network; cryptography only to make test keys)
+        run: pip install --quiet cryptography && python3 -m unittest tools/test_sign.py -v
+      - name: Every signed study's SHA256SUMS matches its files and its signature verifies
+        run: for s in studies/*/; do [ -f "$s/SHA256SUMS" ] && { python3 tools/sign.py verify "$s" || exit 1; }; done; true
       - name: Rebuild every study's outputs from its data and code, and compare byte for byte
         run: python3 tools/rebuild_check.py --install
       - name: Check each study's Zenodo metadata matches its study.json
