@@ -36,6 +36,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Release-check a study: `python3 tools/release_check.py studies/<slug>`
 - Sign or verify a study package: `python3 tools/sign.py sign studies/<slug> --key <signing key>`, `python3 tools/sign.py verify studies/<slug>`; test: `python3 -m unittest tools/test_sign.py`
 - Rebuild every study's outputs and compare byte for byte: `python3 tools/rebuild_check.py`
+- Cross-study consistency (a figure reused from a study on another study, a site page, a related/connections note, a post or an explainer must match its source; release check 26, blocks deploy): `python3 tools/consistency_check.py [--research <research checkout>]`; mark this page's own figure inside a sentence that links another study `data-ten-own`, and a reused figure outside such a sentence `data-ten-from="<slug>"`; test: `python3 -m unittest tools/test_consistency_check.py`
 - Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
 - Test these trust tools: `python3 -m unittest tools/test_trust.py`
