@@ -1,0 +1,48 @@
+{
+ "post": "2026-12-14-small-bitcoin-coins-are-moving-more-often-bank-coins-not-people",
+ "post_sha256": "1c978e04148b5a7f65de3f1b4a41bebf14ee931234fa42a16910e3e65fe9e710",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0168,
+ "usage": {
+  "prompt_tokens": 18762,
+  "completion_tokens": 7975,
+  "total_tokens": 26737,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3614,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The distinction between coin age and holding time is accurate; the post could make clearer what lost coins do to the study's count.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Lost coins look like very old coins that are never spent” leaves out why that matters for the study: lost coins remain in the count and cannot be separated from other unspent coins.",
+   "fix": "Use the full sentence: “Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“A bitcoin coin's age” assumes the reader knows what the study calls a coin. On X, “the chain does not show how long anyone held” also repeats the opening rather than adding to it.",
+   "fix": "Gloss the unit once: “Each coin is created by one transaction and used up whole by a later one.” On X, drop the repeated holding-time clause."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
