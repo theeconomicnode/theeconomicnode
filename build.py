@@ -29,7 +29,7 @@ FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wg
 # The two publication types (research notes were merged into studies, founder decision December 12, 2026). Every page, feed entry, card and post uses these names and badges, so a methods
 # explanation is never mistaken for an empirical finding. The research register lists both.
 CATS = {
-    'study': ('Study', 'Original empirical findings, tested against a frozen, timestamped protocol.'),
+    'study': ('Study', 'Original empirical findings, tested against a protocol fixed before the run.'),
     'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. Not findings.'),
 }
 
@@ -1181,7 +1181,7 @@ def add_findings(entry, dest):
 def revision_log(entry):
     e = html.escape; log = study_json(entry['slug']).get('changelog') or []
     if not log: return ''
-    rows = ''.join(f'<tr><td>{long_date(c["date"])}</td><td>{e(str(c.get("version", "")))}</td><td>{e((c.get("type") or "revision").capitalize())}</td>'
+    rows = ''.join(f'<tr><td>{long_date(c["date"])}</td><td>{e(str(c.get("version", "")))}</td><td>{e(CHANGE_TYPE_LABEL.get(c.get("type") or "revision", (c.get("type") or "revision").capitalize()))}</td>'
                    f'<td>{e(c["text"])}' + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '') + '</td>'
                    f'<td>{"Yes" if c.get("affects_conclusion") else "No"}' + (f'. {e(c["affects"])}' if c.get('affects') else '') + '</td></tr>' for c in log)
     return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
@@ -1189,13 +1189,17 @@ def revision_log(entry):
             '<div class="tblwrap"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
+# Accuracy PR (credibility audit M5, Dec 13, 2026): a change made before a study was first published is shown as such,
+# never read as a correction to a published finding.
+CHANGE_TYPE_LABEL = {'pre-publication': 'Before first publication'}
+
 def corrections_body():
     """/corrections/: every correction and revision to published work, newest first."""
     e = html.escape; items = []
     for s in REG['studies']:
         if not s.get('published'): continue
         for c in study_json(s['slug']).get('changelog') or []:
-            items.append((c['date'], f'<li><b>{long_date(c["date"])}</b> · {e((c.get("type") or "revision").capitalize())} · <a href="/research/{s["slug"]}/#revisions">{e(s["title"])}</a>'
+            items.append((c['date'], f'<li><b>{long_date(c["date"])}</b> · {e(CHANGE_TYPE_LABEL.get(c.get("type") or "revision", (c.get("type") or "revision").capitalize()))} · <a href="/research/{s["slug"]}/#revisions">{e(s["title"])}</a>'
                          f'{" (version " + e(str(c["version"])) + ")" if c.get("version") else ""}: {e(c["text"])}'
                          + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '')
                          + f' <b>Affects the conclusion: {"yes" if c.get("affects_conclusion") else "no"}.</b>' + (f' {e(c["affects"])}' if c.get('affects') else '') + '</li>'))
@@ -1203,7 +1207,7 @@ def corrections_body():
         items.append((c.get('date', ''), f'<li><b>{e(c.get("date", ""))}</b> · Correction: {e(c["text"])}</li>'))
     items.sort(key=lambda t: t[0], reverse=True)
     body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research after publication: what changed, when, why, '
-            'and whether it affects a conclusion. Earlier versions stay available, and a correction never silently replaces a published number.</p>')
+            'and whether it affects a conclusion, plus changes made before a study was first published, marked as such. A correction never silently replaces a published number. Earlier versions are logged here; their pages are not yet kept at addresses of their own.</p>')
     return body + ('<ul class="corrections">' + ''.join(h for _, h in items) + '</ul>' if items else '<p>None yet.</p>')
 
 BUILD_CSS = ('<style id="build-parts">'
@@ -1482,9 +1486,9 @@ def register_body():
     out.append('<h2 id="methods-notes">Methods notes</h2>'
                '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
-               '<li><b>The question and a short answer,</b> with the result type: confirmed, narrower, null or inconclusive.</li>'
-               '<li><b>Version and permanent identifier.</b> Each version is dated and keeps its own address; earlier versions stay available.</li>'
-               '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with a Bitcoin timestamp showing they were fixed before the confirming data was examined.</li>'
+               '<li><b>The question and a short answer,</b> with the result type, which says whether the test used data already explored or held-out data.</li>'
+               '<li><b>Version and stable address.</b> Each version is dated and logged; DOIs and addresses for earlier versions are still to come.</li>'
+               '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with the evidence of when they were fixed: a Bitcoin timestamp made before the run where we have one, otherwise our internal record, and the study says which.</li>'
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
@@ -1494,8 +1498,8 @@ def register_body():
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
     else:
-        out.append('<p>None yet. Every correction to a published finding will be listed here, dated, with what changed and why.</p>')
-    out.append('<p>Research questions under investigation are not listed until their study is published. Their protocols are timestamped in advance, so the order of events can still be verified.</p>')
+        out.append('<p>No corrections to published findings yet. Revisions, including changes made before a study was first published, are listed on the <a href="/corrections/">corrections page</a>.</p>')
+    out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists only the fingerprints of protocols we froze on December 9, 2026; protocols frozen since then are not on it yet.</p>')
     return '\n'.join(out)
 
 def study_head(entry, sj, files, head_doc=''):
@@ -1568,7 +1572,7 @@ def material_label(f, policy=None):
     return label, indexed
 
 def material_description(label, f, title):
-    d = {'Pre-registered protocol': f'The tests for "{title}", written down and timestamped before the confirming data was examined.',
+    d = {'Pre-registered protocol': f'The tests for "{title}", written down before the confirming run; the study\'s audit trail says when they were timestamped.',
          'Data guide': f'What each data file behind "{title}" contains: columns, units, coverage and how to reuse it.',
          'Red-team review': f'The adversarial review of "{title}": the strongest objections raised before publication.',
          'Our responses to reviews': f'How we answered every review of "{title}": what changed, what did not, and why.'}.get(label)
@@ -1840,7 +1844,7 @@ def build():
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
             'Two publication types: studies (original empirical findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
-            f'- [How our methods work]({S["base_url"]}/methods/): pre-registered, timestamped protocols; reproducibility; reviews',
+            f'- [How our methods work]({S["base_url"]}/methods/): protocols fixed before each run (Bitcoin-timestamped where stated); recalculation from published aggregates; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries',

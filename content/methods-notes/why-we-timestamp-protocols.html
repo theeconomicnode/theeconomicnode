@@ -1,6 +1,6 @@
-<!--{"title":"Why we timestamp our tests before looking at the results","description":"Why each study's tests are written down and timestamped on Bitcoin before the confirming data is examined, and what that does and doesn't prove.","path":"/methods/notes/why-we-timestamp-protocols/","nav":"methods","kind":"methods-note","date":"2026-12-09","seo_title":"Why we timestamp Bitcoin research tests | The Economic Node"}-->
+<!--{"title":"Why we timestamp our tests before looking at the results","description":"Why we write down each study's tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.","path":"/methods/notes/why-we-timestamp-protocols/","nav":"methods","kind":"methods-note","date":"2026-12-09","seo_title":"Why we timestamp Bitcoin research tests | The Economic Node"}-->
 <h1>Why we timestamp our tests before looking at the results</h1>
-<p class="lede">A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.</p>
+<p class="lede">A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.</p>
 
 <h2>The problem: deciding after you've seen the answer</h2>
 <p>The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a "finding".</p>
@@ -14,7 +14,7 @@
 <li>the tests, thresholds and the correction for running several tests at once;</li>
 <li>what result would count as confirmed, narrower, null or inconclusive.</li>
 </ul>
-<p>Early exploration happens on separate data, and anything seen there is treated as a candidate observation, not a finding. The confirming data is used once, under the written protocol.</p>
+<p>Anything seen while exploring is treated as a candidate observation, not a finding. The confirming run happens once, under the written protocol. Ideally it uses data nobody has examined. In our studies so far it used data we had already explored, which makes it a pre-specified check rather than a held-out confirmation, and each study says so.</p>
 
 <h2>How the timestamp works</h2>
 <p>We use <a href="https://opentimestamps.org/">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.</p>
@@ -46,6 +46,7 @@ ots verify protocol.md.ots</code></pre>
 <p><b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.</p>
 <p>Until then, this note describes a procedure we follow, not one that others have verified. See <a href="/methods/">how our methods work</a> for the full path every study takes.</p>
 <p><b>Update, December 10, 2026:</b> our first study, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, is now published with its confirmation protocol, its amendment and both proof files, so anyone can check them against Bitcoin.</p>
+<p><b>Update, December 13, 2026:</b> our second study, <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. At least nine protocols frozen since December 10 are in the same position and are not yet on our public protocol ledger. Each study states which kind of evidence it has.</p>
 
 <h2>References</h2>
 <ol class="refs">
