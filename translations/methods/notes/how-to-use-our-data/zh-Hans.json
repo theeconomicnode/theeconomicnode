@@ -1,0 +1,251 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/notes/how-to-use-our-data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "用免费工具亲自探索我们的数据"
+  },
+  {
+   "kind": "description",
+   "en": "Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.",
+   "tr": "亲自查看一项比特币研究背后的数字：下载其数据，用几行代码重现已发布的发现，并尝试你自己的问题。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> <span class=\"muted\">2026年12月12日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "用免费工具亲自探索我们的数据"
+  },
+  {
+   "kind": "text",
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "想亲自查看一项研究背后的数字，或者尝试一个你自己的问题吗？我们发布的每项研究都附带其背后的数据，可免费用于任何目的。本说明以第1项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，展示如何加载数据、如何用几行代码重现已发布的发现，以及如何进一步深入。文中展示的所有工具都是免费、开源的（Python、DuckDB 和 R），每个示例都已在发布的文件上运行过。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物类型"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法说明：重复使用我们研究成果的指南，而非实证发现。</b>它展示如何使用我们发布的内容。它不报告任何结果，不带结果类型，也不计为一项研究。"
+  },
+  {
+   "kind": "text",
+   "en": "Where the data lives",
+   "tr": "数据存放在哪里"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For study #1 that folder holds:",
+   "tr": "每项研究的数据都位于一个固定的、带版本号的地址：<code>/data/&lt;study&gt;/v1/</code>。对第1项研究而言，该文件夹包含："
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>, the daily table, also as <code>.parquet</code> (smaller and faster) and <code>.json</code>;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>，即每日表格，另有 <code>.parquet</code>（更小、更快）和 <code>.json</code> 格式；"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>, which explains every column in words;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>，用文字解释每一列；"
+  },
+  {
+   "kind": "text",
+   "en": "<code>datapackage.json</code>, the same description in the open <a href=\"https://frictionlessdata.io/\">Frictionless Data</a> format, so software can read the column types and meanings;",
+   "tr": "<code>datapackage.json</code>，以开放的 <a href=\"https://frictionlessdata.io/\">Frictionless Data</a> 格式给出同样的说明，便于软件读取各列的类型和含义；"
+  },
+  {
+   "kind": "text",
+   "en": "a zip of everything, and <code>index.json</code>, which lists the files.",
+   "tr": "一个包含全部内容的 zip 文件，以及列出各文件的 <code>index.json</code>。"
+  },
+  {
+   "kind": "text",
+   "en": "The data is released under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, with no API key or sign-up: they are plain files. A list of every published dataset is at <a href=\"/data/index.json\">/data/index.json</a>.",
+   "tr": "数据以 <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a> 发布，无需 API 密钥，也无需注册：它们只是普通文件。所有已发布数据集的列表见 <a href=\"/data/index.json\">/data/index.json</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The address never changes its contents.</b> Data at <code>/v1/</code> is fixed at publication. If a study is corrected or extended, the new data gets a new path (<code>/v2/</code>), so code pointing at version 1 keeps returning the numbers it was written for. Changes are announced in the data change feed (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>).",
+   "tr": "<b>该地址的内容永不改变。</b><code>/v1/</code> 中的数据在发布时即已固定。如果某项研究被更正或扩展，新数据会获得一个新路径（<code>/v2/</code>），因此指向版本1的代码会继续返回它当初所针对的数字。变更会在数据变更订阅源（<a href=\"/data/feed.xml\">Atom</a>、<a href=\"/data/feed.json\">JSON</a>）中公布。"
+  },
+  {
+   "kind": "text",
+   "en": "Read the README first",
+   "tr": "先读 README"
+  },
+  {
+   "kind": "text",
+   "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
+   "tr": "该表格按 UTC 日、交易形态（<code>simple</code>、<code>batch</code>、<code>consolidation</code>、<code>other</code>）和美元规模类别（<code>small</code> 低于100美元，<code>mid</code>，<code>large</code> 高于10,000美元）统计交易输出。每一行记录的是计数而不是份额，因此份额要先对计数求和再相除得到。有两类列需要注意："
+  },
+  {
+   "kind": "text",
+   "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
+   "tr": "<code>btc_round_*</code> 各列是互斥的：一个输出只按其最大的整数单位计一次。\"10,000 sats的倍数\"是从10,000开始往上各列之和；\"1,000 sats的倍数\"还要再加上 <code>btc_round_1000</code>。"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
+   "tr": "美元取整经过了偶然因素校正：净份额为 <code>(usd_near − usd_bg / 2) / n</code>，因为有些金额会偶然落在整美元数字附近。"
+  },
+  {
+   "kind": "text",
+   "en": "Skipping these two rules is the quickest way to get numbers that don't match the study.",
+   "tr": "跳过这两条规则，是得到与研究不符的数字的最快途径。"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild a published finding",
+   "tr": "重现一项已发布的发现"
+  },
+  {
+   "kind": "text",
+   "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "第1项研究的发现 F1 写道：\"在2025年简单交易中的小额输出（低于100美元）里，有3.9%是整美元金额（扣除偶然因素后），有2.0%是10,000 sats的整数倍。\"发现 N1 补充说，有5.6%是1,000 sats的倍数。下面每个示例都会重现这三个数字。"
+  },
+  {
+   "kind": "text",
+   "en": "Python, standard library only",
+   "tr": "Python，仅用标准库"
+  },
+  {
+   "kind": "text",
+   "en": "Nothing to install. This reads the file straight from the site:",
+   "tr": "无需安装任何东西。下面的代码直接从网站读取文件："
+  },
+  {
+   "kind": "text",
+   "en": "DuckDB SQL",
+   "tr": "DuckDB SQL"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://duckdb.org/\">DuckDB</a> is a free, open-source database that runs on a laptop with no server. It can query the Parquet file over the web without downloading it first:",
+   "tr": "<a href=\"https://duckdb.org/\">DuckDB</a> 是一个免费、开源的数据库，无需服务器即可在笔记本电脑上运行。它可以通过网络直接查询 Parquet 文件，而不必先下载："
+  },
+  {
+   "kind": "text",
+   "en": "R",
+   "tr": "R"
+  },
+  {
+   "kind": "text",
+   "en": "It prints the same 3.9%, 2.0% and 5.6%.",
+   "tr": "它会输出同样的3.9%、2.0%和5.6%。"
+  },
+  {
+   "kind": "text",
+   "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
+   "tr": "如果你更喜欢笔记本，该研究的完整重现过程也以 <a href=\"https://jupyter.org/\">Jupyter</a> 笔记本的形式发布，链接见数据集的 README。README 中还有用于电子表格的一行导入代码。"
+  },
+  {
+   "kind": "text",
+   "en": "Take it further",
+   "tr": "进一步深入"
+  },
+  {
+   "kind": "text",
+   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
+   "tr": "一旦与已发布的数字吻合，就每次只改变一处。把 <code>year(day) = 2025</code> 换成 <code>GROUP BY year(day)</code>，即可得到逐年序列。把 <code>size</code> 改为 <code>large</code>，可以看到大额输出中相反的模式（发现 F4）。把 <code>shape</code> 改为 <code>batch</code>，可以看到批量交易有何不同（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [当一笔交易不是一次支付]解释了这为什么重要）。"
+  },
+  {
+   "kind": "text",
+   "en": "Two cautions when you do:",
+   "tr": "这样做时有两点需要注意："
+  },
+  {
+   "kind": "text",
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming data was examined. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>新的切分方式属于探索性的。</b>该研究的检验在查看确认数据之前就已固定。你在看到数据之后选择的比较是一项新的观察，而不是已确认的发现，并应如实这样描述。研究自身的判定规则，例如美元首次领先之年份的判定规则，写在其方案中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
+   "tr": "<b>局限随数据一起存在。</b>该表格统计的是输出（包括找零），按每日收盘价计价，并且看不到 Lightning 或托管支付。研究\"它没有表明什么\"部分中的每一项局限，都适用于你基于它构建的任何内容。"
+  },
+  {
+   "kind": "text",
+   "en": "Citing what you build",
+   "tr": "引用你构建的成果"
+  },
+  {
+   "kind": "text",
+   "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
+   "tr": "CC0 意味着不要求引用。如果你发布基于这些数据构建的内容，引用数据集及其版本可以让读者准确找到你所用的内容；每个研究页面上的引用文件都包含单独的数据集条目。如果你发现数据中有问题，或者重现某个结果却得到不同的答案，请<a href=\"/challenge/\">告诉我们</a>：经确认的错误会在一个新的、注明日期的版本中更正。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "关于本说明"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 重复使用我们研究成果的指南，而非实证发现"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "2026年12月12日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "发布者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "许可"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "文字采用 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>；说明中的代码采用 MIT。<a href=\"/licence/\">详情</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "与所有出版物一起列入<a href=\"/research/#methods-notes\">研究登记册</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用格式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [用免费工具亲自探索我们的数据]. 方法说明. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+  }
+ ]
+}

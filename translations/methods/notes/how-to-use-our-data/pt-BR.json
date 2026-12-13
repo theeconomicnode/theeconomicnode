@@ -1,0 +1,251 @@
+{
+ "lang": "pt-BR",
+ "source": "/methods/notes/how-to-use-our-data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "Explore você mesmo os nossos dados, com ferramentas gratuitas"
+  },
+  {
+   "kind": "description",
+   "en": "Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.",
+   "tr": "Veja você mesmo os números por trás de um estudo sobre Bitcoin: baixe os dados, reconstrua um achado publicado em poucas linhas e teste suas próprias perguntas."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> <span class=\"muted\">12 de dezembro de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Explore our data yourself, with free tools",
+   "tr": "Explore você mesmo os nossos dados, com ferramentas gratuitas"
+  },
+  {
+   "kind": "text",
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "Quer ver você mesmo os números por trás de um estudo, ou testar uma pergunta sua? Todo estudo que publicamos vem com os dados que o sustentam, livres para qualquer finalidade. Esta nota mostra como carregá-los, como reconstruir um achado publicado em poucas linhas e como ir além, usando como exemplo o estudo #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]. Todas as ferramentas mostradas são gratuitas e de código aberto (Python, DuckDB e R), e cada exemplo foi executado sobre o arquivo publicado."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Tipo de publicação"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Nota metodológica: um guia para reutilizar nossa pesquisa, não um achado empírico.</b> Mostra como usar o que publicamos. Não relata nenhum resultado, não tem tipo de resultado e não conta como estudo."
+  },
+  {
+   "kind": "text",
+   "en": "Where the data lives",
+   "tr": "Onde ficam os dados"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For study #1 that folder holds:",
+   "tr": "Os dados de cada estudo ficam em um endereço fixo e versionado: <code>/data/&lt;study&gt;/v1/</code>. Para o estudo #1, essa pasta contém:"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>, the daily table, also as <code>.parquet</code> (smaller and faster) and <code>.json</code>;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>, a tabela diária, também em <code>.parquet</code> (menor e mais rápido) e <code>.json</code>;"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>, which explains every column in words;",
+   "tr": "<a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README.md</a>, que explica cada coluna em palavras;"
+  },
+  {
+   "kind": "text",
+   "en": "<code>datapackage.json</code>, the same description in the open <a href=\"https://frictionlessdata.io/\">Frictionless Data</a> format, so software can read the column types and meanings;",
+   "tr": "<code>datapackage.json</code>, a mesma descrição no formato aberto <a href=\"https://frictionlessdata.io/\">Frictionless Data</a>, para que softwares possam ler os tipos e os significados das colunas;"
+  },
+  {
+   "kind": "text",
+   "en": "a zip of everything, and <code>index.json</code>, which lists the files.",
+   "tr": "um zip com tudo, e <code>index.json</code>, que lista os arquivos."
+  },
+  {
+   "kind": "text",
+   "en": "The data is released under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, with no API key or sign-up: they are plain files. A list of every published dataset is at <a href=\"/data/index.json\">/data/index.json</a>.",
+   "tr": "Os dados são publicados sob <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, sem chave de API nem cadastro: são arquivos comuns. Uma lista de todos os conjuntos de dados publicados está em <a href=\"/data/index.json\">/data/index.json</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The address never changes its contents.</b> Data at <code>/v1/</code> is fixed at publication. If a study is corrected or extended, the new data gets a new path (<code>/v2/</code>), so code pointing at version 1 keeps returning the numbers it was written for. Changes are announced in the data change feed (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>).",
+   "tr": "<b>O conteúdo do endereço nunca muda.</b> Os dados em <code>/v1/</code> ficam fixos na publicação. Se um estudo for corrigido ou ampliado, os novos dados recebem um novo caminho (<code>/v2/</code>), de modo que o código que aponta para a versão 1 continua retornando os números para os quais foi escrito. As mudanças são anunciadas no feed de alterações de dados (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Read the README first",
+   "tr": "Leia primeiro o README"
+  },
+  {
+   "kind": "text",
+   "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
+   "tr": "A tabela conta as saídas de transação por dia UTC, formato de transação (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) e faixa de tamanho em dólares (<code>small</code>, abaixo de 100 dólares; <code>mid</code>; <code>large</code>, acima de 10.000 dólares). Cada linha traz contagens, não participações, então as participações são calculadas somando as contagens e depois dividindo. Duas colunas exigem cuidado:"
+  },
+  {
+   "kind": "text",
+   "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
+   "tr": "As colunas <code>btc_round_*</code> são exclusivas: uma saída é contada uma única vez, na sua maior unidade redonda. \"Múltiplo de 10.000 sats\" é a soma das colunas de 10.000 para cima; \"múltiplo de 1.000 sats\" acrescenta <code>btc_round_1000</code>."
+  },
+  {
+   "kind": "text",
+   "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
+   "tr": "O arredondamento em dólares é corrigido pelo acaso: a participação líquida é <code>(usd_near − usd_bg / 2) / n</code>, porque alguns valores caem perto de um valor redondo em dólares por acaso."
+  },
+  {
+   "kind": "text",
+   "en": "Skipping these two rules is the quickest way to get numbers that don't match the study.",
+   "tr": "Ignorar essas duas regras é o caminho mais rápido para obter números que não batem com o estudo."
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild a published finding",
+   "tr": "Reconstrua um achado publicado"
+  },
+  {
+   "kind": "text",
+   "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "O achado F1 do estudo #1 diz: \"Entre as saídas pequenas (abaixo de 100 dólares) em transações simples em 2025, 3,9% eram redondas em dólares (descontado o acaso) e 2,0% eram redondas em 10.000 sats.\" O achado N1 acrescenta que 5,6% eram múltiplos de 1.000 sats. Cada um dos exemplos abaixo reproduz os três números."
+  },
+  {
+   "kind": "text",
+   "en": "Python, standard library only",
+   "tr": "Python, só com a biblioteca padrão"
+  },
+  {
+   "kind": "text",
+   "en": "Nothing to install. This reads the file straight from the site:",
+   "tr": "Nada para instalar. Isto lê o arquivo direto do site:"
+  },
+  {
+   "kind": "text",
+   "en": "DuckDB SQL",
+   "tr": "DuckDB SQL"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://duckdb.org/\">DuckDB</a> is a free, open-source database that runs on a laptop with no server. It can query the Parquet file over the web without downloading it first:",
+   "tr": "O <a href=\"https://duckdb.org/\">DuckDB</a> é um banco de dados gratuito e de código aberto que roda em um notebook sem servidor. Ele consegue consultar o arquivo Parquet pela web sem baixá-lo antes:"
+  },
+  {
+   "kind": "text",
+   "en": "R",
+   "tr": "R"
+  },
+  {
+   "kind": "text",
+   "en": "It prints the same 3.9%, 2.0% and 5.6%.",
+   "tr": "Imprime os mesmos 3,9%, 2,0% e 5,6%."
+  },
+  {
+   "kind": "text",
+   "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
+   "tr": "Se você prefere um caderno, a reprodução completa do estudo também está publicada como caderno <a href=\"https://jupyter.org/\">Jupyter</a>, com link no README do conjunto de dados. O README também traz importações de uma linha para planilhas."
+  },
+  {
+   "kind": "text",
+   "en": "Take it further",
+   "tr": "Vá além"
+  },
+  {
+   "kind": "text",
+   "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
+   "tr": "Quando o número publicado bater, mude uma coisa de cada vez. Troque <code>year(day) = 2025</code> por <code>GROUP BY year(day)</code> para obter uma série anual. Mude <code>size</code> para <code>large</code> para ver o padrão oposto nas saídas grandes (achado F4). Mude <code>shape</code> para <code>batch</code> para ver como as transações em lote diferem (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [quando uma transação não é um pagamento] explica por que isso importa)."
+  },
+  {
+   "kind": "text",
+   "en": "Two cautions when you do:",
+   "tr": "Dois cuidados ao fazer isso:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming data was examined. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>Um novo recorte é exploratório.</b> Os testes do estudo foram fixados antes de os dados de confirmação serem examinados. Uma comparação que você escolhe depois de ver os dados é uma observação nova, não um achado confirmado, e deve ser descrita como tal. As regras de decisão do próprio estudo, como a regra para o ano em que os dólares passam à frente pela primeira vez, estão no seu protocolo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
+   "tr": "<b>Os limites acompanham os dados.</b> A tabela conta saídas, inclusive o troco, avalia-as a um preço de fechamento diário e não consegue ver pagamentos pela Lightning nem custodiais. Cada limitação da seção \"O que não mostra\" do estudo se aplica a tudo o que você construir a partir dele."
+  },
+  {
+   "kind": "text",
+   "en": "Citing what you build",
+   "tr": "Como citar o que você construir"
+  },
+  {
+   "kind": "text",
+   "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
+   "tr": "CC0 significa que a citação não é obrigatória. Se você publicar algo construído com os dados, citar o conjunto de dados e sua versão permite que seus leitores encontrem exatamente o que você usou; os arquivos de citação de cada página de estudo incluem uma entrada separada para o conjunto de dados. Se encontrar um problema nos dados, ou reconstruir um resultado e obtiver uma resposta diferente, <a href=\"/challenge/\">avise-nos</a>: um erro confirmado é corrigido em uma nova versão datada."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Sobre esta nota"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tipo"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> Guia para reutilizar nossa pesquisa, não um achado empírico"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Publicada em"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "12 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Publicado por"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "Licença"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Texto <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; código incluído na nota, MIT. <a href=\"/licence/\">Detalhes</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Índice"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Listada no <a href=\"/research/#methods-notes\">registro de pesquisas</a> com todas as publicações"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Como citar"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Methods note. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Explore você mesmo os nossos dados, com ferramentas gratuitas]. Nota metodológica. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+  }
+ ]
+}
