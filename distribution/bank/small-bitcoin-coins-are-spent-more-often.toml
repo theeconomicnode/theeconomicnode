@@ -1,0 +1,122 @@
+# Content bank for study #16, version 2 (PLAYBOOK.md section 7d). Launch thread carries the surviving finding (small
+# coins spent more often than coins of the same age used to be) with the count chart; four posts first, three in
+# reserve. Founder, Dec 13 2026: small-coin result leads; how much of the slowdown is older coins is unresolved and
+# never stated as settled; the small-coin result is a comparison with 2013-16 coins of the same age, never evidence
+# that people or wallets spend more often. Coins, not people. Plain language (PLAYBOOK 7c).
+slug = "small-bitcoin-coins-are-spent-more-often"
+
+[announcement]
+[[announcement.part]]
+chart = "count.svg"
+text = """Bitcoin coins of 1,000 sats or more that exist at each quarter's start are spent less often than before. But small ones are spent more often than same-age coins were.
+
+In 2023–25, those under 0.01 BTC saw about one extra spend a year per five or six coins, vs 2013–16. Bigger coins: no clear change."""
+x_text = """Bitcoin coins of 1,000 sats or more that exist at each quarter's start are spent less often than before. But small ones are spent more often than same-age coins were.
+
+In 2023–25, those under 0.01 BTC saw about one extra spend a year per five or six coins, vs 2013–16."""
+[[announcement.part]]
+text = """In bitcoin spent yearly from all those coins, small and large (0.99 times their value in 2016–17, 0.63 in 2023–25), older coins alone would explain about half the slowdown (54%; range 39% to 96%). Coins, not people.
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+x_text = """Measured by bitcoin spent yearly from all those coins, small and large (0.99 times their value in 2016–17, 0.63 in 2023–25), older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.
+
+Coins, not people."""
+[[announcement.claims]]
+claim = "Existing coins spent less often than before; coins under 0.01 BTC about one extra spend a year per five or six coins in 2023-25 vs same-age coins in 2013-16; bigger coins not"
+support = "Page, 'In 30 seconds': 'Small coins are spent more often: in 2023–25, coins from 1,000 sats to under 0.01 BTC were spent more often than coins of the same age were in 2013–16: about one extra spend a year for every five or six coins (+0.18 a year per coin, range +0.10 to +0.28). Bigger coins showed no clear change.' Page: 'existing coins are spent less often than they used to be'"
+[[announcement.claims]]
+claim = "Older coins explain about 54% of the slowdown; range 39-96% too wide to settle; coins not people; age is not holding time"
+support = "Page, 'In 30 seconds': 'Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.' and 'Coins, not people: a coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.'"
+
+[[post]]
+id = "older-coins"
+type = "secondary-finding"
+priority = "essential"
+status = "initial"
+chart = "mix.svg"
+text = """Coins got older. Of coins of 1,000 sats+ existing at each quarter's start, those 4+ years old held about 21% of the value in 2016 and 39% in 2025. Old coins rarely move, so less moves even at unchanged rates by age.
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+x_text = """Bitcoin's coins got older.
+
+Of coins of 1,000 sats or more existing at each quarter's start, those 4+ years old held about 21% of the value in 2016 and 39% in 2025. Old coins rarely move, so less moves even if each age is spent as often as before."""
+[[post.claims]]
+claim = "Of coins of 1,000 sats or more existing at each quarter start, those 4+ years old held about 21% of the value in 2016 and 39% in 2025; older coins means less movement even at unchanged spending by age"
+support = "Page: 'Over the same years the coins got older: coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.' and 'New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, there are two possible reasons. Coins of each age may be spent less often than before. Or the coins may simply have got older, and older coins are spent less.'"
+
+[[post]]
+id = "moving-less"
+type = "myth-vs-data"
+priority = "high"
+status = "initial"
+chart = "lines.svg"
+text = """Bitcoin moves less than ever? Ask if the coins just got older. For coins of 1,000 sats+ existing at the start of each three-month period, that is part of the story, but not settled as most of it.
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+x_text = """When you read that bitcoin is moving less than ever, ask whether the coins simply got older.
+
+For coins of 1,000 sats or more that exist at the start of each three-month period (coins created during it are left out), that is part of the story, but not settled as most of it."""
+[[post.claims]]
+claim = "Older coins are part of the slowdown for existing bitcoin, not settled as most of it"
+support = "Page, 'What this means for you': 'When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it.'"
+
+[[post]]
+id = "coins-not-people"
+type = "limitation"
+priority = "high"
+status = "initial"
+text = """A bitcoin coin's age is not how long anyone held it: a coin moved between one owner's own wallets starts again at age zero. Lost coins look like very old coins that are never spent.
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+x_text = """A bitcoin coin's age is not how long anyone held bitcoin.
+
+A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held. Lost coins look like very old coins that are never spent."""
+[[post.claims]]
+claim = "Coin age is not holding time; own-wallet moves reset age; chain doesn't show holding; lost coins look like old unspent coins"
+support = "Page, 'What the blockchain can't tell us': 'A coin's age is not how long anyone held bitcoin: a coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held. Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out.'"
+
+[[post]]
+id = "old-coins-spent-more"
+type = "secondary-finding"
+priority = "optional"
+status = "reserve"
+chart = "hazard.svg"
+text = """Old bitcoin coins are spent more than they used to be. Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25. A description, not one of our tests.
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+x_text = """Old bitcoin coins are spent more than they used to be.
+
+Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25. A description, not one of our tests."""
+[[post.claims]]
+claim = "4-8 year old coins: about 2% of bitcoin spent per year 2013-16, about 22% 2022-25; description only"
+support = "Page, 'Old coins are spent more than they were': 'Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25' and 'which is a description and not part of the tests'"
+
+[[post]]
+id = "same-age-spending"
+type = "secondary-finding"
+priority = "optional"
+status = "reserve"
+text = """Comparing bitcoin coins of the same age, spending is about 18% lower than in 2016–17 (range 1% to 32% lower), so we cannot tell whether it reached the 25% fall we set in advance as large enough to matter.
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+x_text = """Comparing bitcoin coins of the same age, spending is about 18% lower than in 2016–17 (range 1% to 32% lower).
+
+We cannot tell whether it reached the 25% fall we set in advance as large enough to matter."""
+[[post.claims]]
+claim = "Same-age spending about 18% lower than 2016-17 (1-32% lower); cannot tell if it reached the 25% bar"
+support = "Page, 'In 30 seconds': 'Comparing coins of the same age, spending is about 18% lower than in 2016–17 (range 1% to 32% lower), so we cannot tell whether it reached the 25% fall we set in advance as large enough to matter.'"
+
+[[post]]
+id = "next-question"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """Open question: what kinds of transactions spend small bitcoin coins more often than before, and do fee conditions change when they move? Our data show that small coins behave differently, not why.
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+x_text = """Open question: what kinds of transactions spend small bitcoin coins more often than before, and do fee conditions change when they move?
+
+Our data show that small coins behave differently, not why."""
+[[post.claims]]
+claim = "Next question on small-coin spending; data show the difference, not its cause"
+support = "Page, next questions: 'What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?' Page: 'This shows that small coins behave differently. It does not show why.'"
