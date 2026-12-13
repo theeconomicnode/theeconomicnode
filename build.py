@@ -1248,7 +1248,7 @@ def _use_parts(entry):
     e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
-    dl = (f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data (CSV, CC0)</a>'
+    dl = (f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data</a>'
           + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else '')) if data else None
     return url, rec, dl, f'<a href="{url}press.md">Reuse package</a>'
 
