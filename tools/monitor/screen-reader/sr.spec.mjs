@@ -5,10 +5,10 @@
 // use screen readers every day; it gives them, and us, a record to start from.
 import { voiceOverTest, nvdaTest } from '@guidepup/playwright';
 import fs from 'node:fs';
+import { expect } from '@playwright/test';
 
 const READER = process.env.SR || 'voiceover';
 const test = READER === 'nvda' ? nvdaTest : voiceOverTest;
-const sr = READER === 'nvda' ? 'nvda' : 'voiceOver';
 const BASE = process.env.BASE_URL || 'https://theeconomicnode.com';
 const OUT = process.env.SR_OUT || 'sr-report.md';
 const STEPS = Number(process.env.SR_STEPS || 70);
@@ -25,8 +25,7 @@ test.describe.configure({ mode: 'serial' });
 fs.writeFileSync(OUT, `## Screen reader pass: ${READER === 'nvda' ? 'NVDA + Chromium (Windows)' : 'VoiceOver + WebKit (macOS)'}\n\n`);
 
 for (const p of PAGES) {
-  test(`${READER} ${p.path}`, async ({ page, ...fx }) => {
-    const reader = fx[sr];
+  const body = async (page, reader) => {
     await page.goto(BASE + p.path, { waitUntil: 'load' });
     await reader.navigateToWebContent();
     for (let i = 0; i < STEPS; i++) await reader.next();
@@ -45,5 +44,9 @@ for (const p of PAGES) {
     fs.appendFileSync(OUT, `### ${p.path}\n\n${missing.length ? '**Not heard:** ' + missing.join(', ') : 'All expected phrases heard.'}\n\n`
       + `<details><summary>Headings as announced (${heads.length})</summary>\n\n` + heads.map(h => `- ${h.replace(/\n/g, ' ')}`).join('\n')
       + `\n\n</details>\n\n<details><summary>First ${STEPS} steps as spoken</summary>\n\n` + log.map(h => `- ${h.replace(/\n/g, ' ')}`).join('\n') + '\n\n</details>\n\n');
-  });
+    expect(missing, `not heard on ${p.path}`).toEqual([]);
+  };
+  // Playwright needs the fixtures named in the signature, so one test form per reader.
+  if (READER === 'nvda') test(`nvda ${p.path}`, async ({ page, nvda }) => body(page, nvda));
+  else test(`voiceover ${p.path}`, async ({ page, voiceOver }) => body(page, voiceOver));
 }
