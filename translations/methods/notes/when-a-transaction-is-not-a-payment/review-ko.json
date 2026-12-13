@@ -1,66 +1,45 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "ko",
- "translation_sha256": "9c44b417d3a20c9c4a06bcf1aa9d6cb2165ec714528b60a5e912c8348e046b41",
+ "translation_sha256": "e3059832ee68afa1173cd87581200dc2b4ddb58e0599b2628b60d5d6bd4255d8",
  "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 28106,
- "tokens_in": 7125,
- "tokens_out": 3451,
- "cost_usd": 0.0244,
+ "bytes_sent": 28236,
+ "tokens_in": 7153,
+ "tokens_out": 2598,
+ "cost_usd": 0.0201,
  "usage": {
-  "prompt_tokens": 7125,
-  "completion_tokens": 3451,
-  "total_tokens": 10576,
+  "prompt_tokens": 7153,
+  "completion_tokens": 2598,
+  "total_tokens": 9751,
   "prompt_tokens_details": {
    "cached_tokens": 2347,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2915,
+   "reasoning_tokens": 2368,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean needs to distinguish dollar-valued Bitcoin withdrawals from withdrawals of US dollars, describe differences between output categories without implying observed human behavior, and state clearly what the data cannot separate.",
+ "verdict": "Only after the fix below. The translation should keep the proposed explanation in segment 24 as broad as it is in the English.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 24,
-   "problem": "“달러 금액의 일괄 출금” can be read as batch withdrawals of US dollars. The English refers to Bitcoin withdrawals in dollar-based amounts, not to dollars being withdrawn.",
-   "fix": "단지 달러 기준 금액으로 일괄 처리된 비트코인 출금 건이 늘었다는 뜻일 수도 있습니다."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“그룹마다 행동이 다릅니다” suggests that groups of people behave differently, especially after the preceding sentence about people choosing amounts. The groups are transaction-shape categories, and the comparison is between their output shares.",
-   "fix": "실제로 출력에서 나타나는 양상은 그룹마다 다릅니다."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“데이터로는 이를 분리할 수 없다” leaves “이를” unclear after naming two shares. The limitation is that the data cannot separate out change, not that the two shares cannot be distinguished.",
-   "fix": "데이터만으로는 잔돈에 해당하는 출력을 따로 구분할 수 없다고 분명히 밝힙니다."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“달러로 정한 금액과 부합함” sounds as if the observations match particular dollar amounts. The English describes an interpretation about how the amounts were chosen: the observations are consistent with people using dollars as the basis for choosing them.",
-   "fix": "행동에 대한 해석(\"금액이 달러를 기준으로 정해졌다는 설명과 부합함\")은 해석이라고 표시하고, 실제로 센 것과 구분합니다."
+   "problem": "\"달러 기준 금액으로 일괄 처리된 비트코인 출금\" adds \"Bitcoin\" as an explicit qualifier and can read as if the dollar amount determines how the withdrawals are batched. In the English, the withdrawals are batched, and \"dollar amounts\" describes the amounts withdrawn.",
+   "fix": "또는 단지 달러 기준 금액을 출금하는 건이 일괄 처리에 더 많이 포함됐다는 뜻일 수도 있습니다."
   }
  ],
  "could_not_verify": [
-  "The annual table rows and the Python script mentioned in the text were not included, so they could not be compared."
+  "The annual table rows and Python script referred to in the text were not included in the supplied segments."
  ],
  "responses": {}
 }

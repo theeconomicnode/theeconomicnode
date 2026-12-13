@@ -1,59 +1,74 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "ja",
- "translation_sha256": "47756b5a9941eab64cf953b2f84d633dd941cdaaa0ad683fdc15af5c18f00cbc",
+ "translation_sha256": "7b41549ced2a2c46e72c31964fd273a84f54fc5830b07e719c9f3ee619500a59",
  "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-13",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 29433,
- "tokens_in": 7501,
- "tokens_out": 3756,
- "cost_usd": 0.0263,
+ "bytes_sent": 29556,
+ "tokens_in": 7536,
+ "tokens_out": 4438,
+ "cost_usd": 0.0297,
  "usage": {
-  "prompt_tokens": 7501,
-  "completion_tokens": 3756,
-  "total_tokens": 11257,
+  "prompt_tokens": 7536,
+  "completion_tokens": 4438,
+  "total_tokens": 11974,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2347,
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3268,
+   "reasoning_tokens": 3711,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify what transaction shape can establish, distinguish an unchanged measure from unchanged measured values, and preserve the disclosure that the authors did not try to guess.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish a result-type label from a result, preserve the explanation of how transactions spend outputs, and state more precisely what the data and the structural classification cannot identify.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 26,
-   "problem": "「形は構成の幅を狭めます」 leaves it unclear what is narrowed. The English says that grouping transactions by shape narrows the possible mix of uses, not that shape changes the composition or identifies the purpose of an individual transaction.",
-   "fix": "形で分類すると、各グループにどのような用途のトランザクションが混在し得るかは絞れますが、個々のトランザクションの目的までは特定できません。"
+   "segment": 7,
+   "problem": "「結果の種類も持たず」 reads as another way of saying the note has no results. The English makes a separate point: the note is not assigned a result-type label.",
+   "fix": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの仕事の進め方を説明するものです。結果は報告せず、結果の種類を示すラベルも付かず、研究としても数えません。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 30,
-   "problem": "「指標は2013年でも2025年でも同じ」 can be read as saying that the measured values were the same in both years. The English says that the same measure was used, not that it gave the same value.",
-   "fix": "その代わり、2013年にも2025年にも同じ定義の指標を用いており、誰の仮定もその中に隠れていません。"
+   "segment": 9,
+   "problem": "「以前の出力（その入力）を使い」 says the transaction uses earlier outputs, without making clear that it spends them. This distinction matters in an explanation of transaction mechanics.",
+   "fix": "ビットコインのトランザクションは、過去の出力を入力として消費し、新しい出力を作ります。"
   },
   {
    "id": "F3",
+   "severity": "major",
+   "segment": 17,
+   "problem": "「パターンの組み合わせは一定ではありません」 suggests that which patterns occur together changes. Here, “the mix” refers to how common the different patterns are relative to one another.",
+   "fix": "これらのパターンの構成比は一定ではありません。"
+  },
+  {
+   "id": "F4",
    "severity": "critical",
-   "segment": 40,
-   "problem": "「私たちも推測しようとはしていません」 reads as a statement of current intent or effort. The English disclosure, “we have not tried to guess,” states that no attempt was made for this work.",
-   "fix": "チェーンの記録からは判別できず、私たちも推測は試みていません。"
+   "segment": 26,
+   "problem": "「どのような用途のトランザクションが混在し得るかは絞れます」 says that shape can rule out some possible uses, and 「個々のトランザクションの目的までは」 limits the caveat to individual transactions. The English says only that shape narrows the mix and does not identify purpose.",
+   "fix": "形による分類で混在の幅は狭まりますが、形から目的を特定することはできません。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "「データではそれを切り分けられない」 leaves it unclear whether 「それ」 refers to change outputs or to the shifts in the two shares. The English states that the data cannot separate change from the other outputs.",
+   "fix": "そしてデータからはお釣りの出力を他の出力と区別できないことを明記しています。"
   }
  ],
  "could_not_verify": [
-  "The annual table rows and the Python script body were not supplied, so their translation and preservation could not be checked."
+  "Whether the description in segment 2 is displayed on the page before segment 5, which determines where the glossary’s first-use form 出力（アウトプット） belongs.",
+  "The table’s data rows and the script body, neither of which was supplied."
  ],
  "responses": {}
 }

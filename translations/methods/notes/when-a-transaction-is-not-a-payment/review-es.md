@@ -1,22 +1,23 @@
 # Translation review: /es/methods/notes/when-a-transaction-is-not-a-payment/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `aaa629837e398e77810bb293b588da7f3b2122809b320f021365afb81a7d14ac`; 6618 tokens in, 3450 out; about $0.02.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `e4e5531a173c82d290b0adb7c9ad0f523e221a3b898c779b6fb8b7e3f4ddbbfa`; 6631 tokens in, 3952 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The description needs to retain the scope of the studies, and the examples need to distinguish a measurement method from its results, dollar value from denomination, and an overall share from a within-group share.
+Only after the fixes below. The description should attribute the handling of these patterns to the studies, the examples should identify the spendable outputs without suggesting coin denominations, and the explanation of transaction shape should make clear what the classification can and cannot tell us.
 
 ## Findings
 
-- **F1** (major, segment 2): “Cómo los tratamos” leaves out “our studies” and can be read as describing how the note discusses these patterns rather than how the studies handle them.  
-  Proposed fix: cómo los abordan nuestros estudios
-- **F2** (major, segment 30): “La medida es la misma en 2013 y en 2025” can be read as saying that the measured value was unchanged. The English says the same measure is used in both years, not that it yields the same value.  
-  Proposed fix: A cambio, la medida se calcula del mismo modo en 2013 y en 2025, y no esconde los supuestos de nadie.
-- **F3** (major, segment 33): “Salidas de menos de 100 dólares” drops the explicit “worth” distinction and can suggest that the outputs are denominated in dollars. The threshold is their value in dollars.  
-  Proposed fix: “salidas por valor de menos de 100 dólares en transacciones simples”
-- **F4** (major, segment 37): “La proporción de salidas de cada forma” does not clearly distinguish the share of all outputs in each transaction shape from the share within each shape that meets the exact-multiple condition. “Salidas de cada forma” also makes the shape sound like a property of the output rather than of its transaction.  
-  Proposed fix: Este script usa solo la biblioteca estándar de Python e imprime la proporción del total de salidas que corresponde a cada forma de transacción y, para cada forma, la proporción de sus salidas que son múltiplos exactos de 10 000 sats:
+- **F1** (major, segment 2): "Cómo los tratamos" drops the explicit reference to "our studies" and leaves "los" open to being read as referring to payments rather than the four patterns.  
+  Proposed fix: Por qué las salidas en cadena no son pagos: cambio, agrupación, consolidación y autotransferencias; cómo estos patrones distorsionan las mediciones de Bitcoin y cómo los tienen en cuenta nuestros estudios.
+- **F2** (major, segment 11): "Una moneda de 100 000 sats" can be read as a coin with a fixed denomination. Here the 100 000 sats are the amount of an existing output that is spent whole.  
+  Proposed fix: Para pagar 30 000 sats gastando una salida de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma.
+- **F3** (major, segment 13): "Muchas monedas pequeñas" and "fusionarlas" can suggest that the wallet combines coins of small denominations, rather than spending several low-value outputs to create a single higher-value output.  
+  Proposed fix: Una billetera que tiene muchas salidas de bajo importe puede reunirlas en una sola salida de mayor importe, normalmente cuando las comisiones son bajas.
+- **F4** (major, segment 26): "No una etiqueta de lo que fue" can sound as though it refers to a previous state of the transaction, and "La forma acota la mezcla" leaves unclear what is narrowed. The distinction is between classifying structure and identifying the underlying activity.  
+  Proposed fix: La forma de una transacción es una clase estructural, no una etiqueta que identifique qué operación se realizó. Una transacción simple puede corresponder a un pago, un retiro o una autotransferencia. Un lote puede proceder de cualquier plataforma de intercambio, procesador de pagos o servicio de custodia. La forma acota la combinación de actividades posibles, pero no identifica el propósito.
 
 ## Could not verify
 
-- The table’s data rows and the body of the Python script were not included in the supplied segments.
+- The annual table's headings are supplied, but its data rows are not, so the row labels and the assignment of values to columns could not be checked.
+- The command for running the Python script is supplied, but the script itself is not, so its contents could not be compared.
