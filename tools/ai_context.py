@@ -163,12 +163,12 @@ def prompt(site, facts):
             'Start with a short plain-language summary of what the study found and what it does not show, then ask me what I\'d like to explore.')
 
 
-def menu(site, facts):
+def menu(site, facts, label='Ask your AI about this study'):
     """The collapsed "Ask your AI" item, in the compact section at the end of the article (build.py use_more)."""
     p = prompt(site, facts); e = html.escape
     links = (('ChatGPT', 'https://chatgpt.com/?q=' + quote(p, safe='')),
              ('Claude', 'https://claude.ai/new?q=' + quote(p, safe='')))
-    return ('<details class="ask-ai" id="ask-ai"><summary>Ask your AI about this study</summary><div class="embed-acts">'
+    return ('<details class="ask-ai" id="ask-ai"><summary>' + html.escape(label) + '</summary><div class="embed-acts">'
             + ''.join(f'<a class="cbtn" href="{e(u)}" target="_blank" rel="noopener" data-copyfirst="{e(p)}">{n}</a>' for n, u in links)
             + f'<button type="button" class="cbtn" data-copytext="{e(p)}">Copy prompt</button></div>'
             f'<p class="muted" style="margin:4px 0 0;font-size:13px">{e(NOTE)} '

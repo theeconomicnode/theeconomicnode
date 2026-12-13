@@ -56,6 +56,44 @@ class Script(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 N.script(self.src(root, bad))
 
+    TOP = '''<html><body><main><h1>A study title</h1>
+<section><h2>The finding in one sentence</h2><p>The finding.</p></section>
+<section><h2>In 30 seconds</h2><ul><li>Point one.</li><li>Point two.</li></ul></section>
+<h2>What we measured</h2><p>Long method text.</p><h3>A sub-question</h3><p>More.</p>
+<h2>What it means</h2><p>The meaning.</p><h2>What we can't tell</h2><p>Caveats.</p>
+<h2>Questions</h2><h3>Why?</h3><p>Because.</p></main></body></html>'''
+
+    def test_video_reads_only_the_page_top_and_podcast_the_whole_article(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            src = self.src(root, self.TOP)
+            full, top = N.script(src), N.script(src, 'top')
+        self.assertEqual([b['text'] for b in top[1:-1]],
+                         ['A study title', 'The finding in one sentence', 'The finding.', 'In 30 seconds', 'Point one.',
+                          'Point two.', 'What it means', 'The meaning.'])
+        self.assertIn('AI-generated voice', top[0]['text']); self.assertIn('AI-generated voice', top[-1]['text'])
+        self.assertIn('Caveats.', [b['text'] for b in full])
+        self.assertIn({'kind': 'heading', 'text': 'A sub-question'}, full)   # h3 still read as a heading in the podcast
+
+    def test_video_falls_back_to_the_full_text_without_a_page_top(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            src = self.src(root, PAGE)
+            self.assertEqual(N.script(src, 'top'), N.script(src))
+
+    def test_old_full_length_video_is_stale(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root), \
+                mock.patch.object(N, 'MEDIA', os.path.join(root, 'media')):
+            src = self.src(root, self.TOP)
+            import tts
+            ep = {'script_sha256': N.script_sha(N.script(src)), 'voice': {'voice': tts.VOICE},
+                  'assets': {'audio.mp3': {}, 'video.mp4': {}}}
+            os.makedirs(os.path.join(root, 'media', src['id']))
+            f = os.path.join(root, 'media', src['id'], 'episode.json')
+            json.dump(ep, open(f, 'w'))
+            self.assertEqual(N.state(src), 'stale')
+            ep['video'] = {'script_sha256': N.script_sha(N.script(src, 'top'))}
+            json.dump(ep, open(f, 'w'))
+            self.assertEqual(N.state(src), 'current')
+
     def test_methods_notes_are_not_narrated(self):
         ids = [s['id'] for s in N.sources()]
         self.assertNotIn('why-we-timestamp-protocols', ids)

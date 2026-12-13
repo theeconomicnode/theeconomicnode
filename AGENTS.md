@@ -10,6 +10,8 @@ The Economic Node is an independent research project. This repository is its pub
 - Publish a study that has not passed every gate, or change a frozen protocol. Amendments are new, dated, timestamped files.
 - Present a finding as stronger than its evidence, or call AI review "peer review".
 - Post automatically to forums, give financial advice or make price predictions.
+- Save private material here (founder rule, December 13, 2026). This repository is public; these are always saved only in the private research repository `theeconomicnode/research`: prices and the pricing or services guide; client, commissioned-work or enquiry records; the idea intake, Research ROI rankings, challenge notes, dossiers, gate files and unpublished study plans or drafts (a study's package arrives here only in the pull request that publishes it); plain-language explainers and briefs for the founder; outreach, podcast and follow lists; anything that identifies the founder or the node's location, IP, holdings or machine. Never link into the private repository from here. `python3 tools/privacy_check.py` enforces this on every pull request.
+- Assume a GitHub merge is anonymous (privacy audit, December 13, 2026). Every merge done on GitHub (squash, merge commit or rebase) records the merging account's own email in this public history until that account turns on "Keep my email addresses private" (to do after the GitHub reinstatement). Commits made in a session stay authored by Claude's noreply address; never set a personal email in git config.
 - Build new marketing automation (new channels, formats, generators, schedules or outreach tools) before 8 studies are published (founder rule, December 10, 2026). Fixes to what exists, and measurement, are allowed.
 
 ## Always
@@ -17,6 +19,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Use external data only under the external-data rule (founder, Dec 11, 2026): it must materially advance a Bitcoin-centred economic investigation and never displace Bitcoin as the subject; document its source, licence, transformations and evidential role; its terms must permit the intended use (if redistribution is not allowed, publish derived results only where the licence allows); label every material empirical claim as node data, proxy or external dataset. Entity-level presentation only where legally permitted and methodologically appropriate.
 - Run `python3 build.py --check` before any commit that touches the site; it must pass.
 - Run `python3 tools/release_check.py studies/<slug>` before marking a study published; it must pass.
+- Sign every study package last, and again after any change to its files (founder decision, December 13, 2026): `python3 tools/sign.py sign studies/<slug> --key <signing key>`. The private key never goes into either repository (RUNBOOK.md, "Signed releases").
 - Package studies exactly as `tools/STUDY-PACKAGE.md` describes.
 - Correct published studies by publishing a new version; never edit a finding in place. Record it in `studies.json` corrections. A published chart or number never changes because newer data arrived: the freshness check only flags a study for reassessment.
 - Work on a branch and open a pull request. The founder's approval of the pull request is the publication decision.
@@ -29,7 +32,9 @@ The Economic Node is an independent research project. This repository is its pub
 
 ## Commands
 - Build and check the site: `python3 build.py --check`
+- Privacy check of the public repository (runs on every pull request): `python3 tools/privacy_check.py`; test: `python3 -m unittest tools/test_privacy_check.py`
 - Release-check a study: `python3 tools/release_check.py studies/<slug>`
+- Sign or verify a study package: `python3 tools/sign.py sign studies/<slug> --key <signing key>`, `python3 tools/sign.py verify studies/<slug>`; test: `python3 -m unittest tools/test_sign.py`
 - Rebuild every study's outputs and compare byte for byte: `python3 tools/rebuild_check.py`
 - Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
@@ -37,7 +42,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Weekly freshness check of published studies against newer data (never edits the site): `python3 tools/freshness/check.py --research <research checkout>`; tests: `python3 -m unittest tools/freshness/test_freshness.py`
 - Check translations: `python3 tools/translate/translate.py check` (`--strict` also requires every translation reviewed)
 - Check queued posts: `python3 tools/distribute/check.py --preview`
-- Narrate published pages (podcast episode, long video, subtitles, transcript): `python3 tools/media/make_media.py make --missing`; check: `python3 tools/media/make_media.py check`; test: `python3 -m unittest discover -s tools/media -p 'test_*.py'`
+- Narrate published pages (podcast episode of the whole article, narrated video of the page top, subtitles, transcript): `python3 tools/media/make_media.py make --missing`; check: `python3 tools/media/make_media.py check`; test: `python3 -m unittest discover -s tools/media -p 'test_*.py'`
 - Plan or render a study's two narrated YouTube Shorts: `python3 tools/media/shorts.py plan studies/<slug>` (package.py renders them)
 - Preview next Monday's digest email: `python3 tools/distribute/digest.py --preview`
 - Outside review of queued posts (runs in CI once a night, 11:07 PM New York; for a pull request that must merge sooner, dispatch `distribution-review.yml` with `inputs[branch]` once after the last edit, PLAYBOOK §7b): `python3 tools/distribute/review_posts.py --dry-run`

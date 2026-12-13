@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact')]
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
-          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
+          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
@@ -44,6 +44,7 @@ import corpus as CORPUS  # noqa: E402
 import repec as REPEC  # noqa: E402
 import reuse as REUSE  # noqa: E402
 import ai_context as AICTX  # noqa: E402
+import sign as SIGN  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -419,11 +420,21 @@ def follow_list():
     items = [f'<li><a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a></li>' for k, t, u in SOCIAL if soc.get(k)]
     return f'<ul>{"".join(items)}</ul>' if items else '<p>Our accounts will be listed here once they are live.</p>'
 
+NOTE_SERIES = [('process', 'How we work'), ('use', 'Using our research')]
+
 def notes_list():
-    """Methods notes explain how we work. A separate category: not research, not counted with studies."""
+    """Methods notes explain how we work. A separate category: not research, not counted with studies.
+    One publication type in two series (founder, Dec 12, 2026): how we work, and guides to using our research.
+    A note's header sets "series": "use" for the guides; anything else is a process note."""
     if not NOTES:
         return '<p>None yet.</p>'
-    return '<ul class="pubs">' + ''.join(pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in NOTES) + '</ul>'
+    out = []
+    for key, label in NOTE_SERIES:
+        group = [m for m in NOTES if (m.get('series') == 'use') == (key == 'use')]
+        if group:
+            out.append(f'<h3 id="notes-{key}">{label}</h3><ul class="pubs">' + ''.join(
+                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul>')
+    return ''.join(out)
 
 def pub_item(kind, href, title, date, summary):
     return (f'<li>{badge(kind)} <span class="muted">{long_date(date)}</span><br><a class="pt" href="{href}">{html.escape(title)}</a>'
@@ -431,6 +442,14 @@ def pub_item(kind, href, title, date, summary):
 
 NOTE_LABEL = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a methodological explanation, not an empirical finding.</b> '
               'It explains how we work. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+# Guides in the "Using our research" series carry a plainer label (founder, Dec 12, 2026); same publication type.
+NOTE_LABEL_USE = ('<aside class="kind-note" aria-label="Publication type"><p><b>Methods note: a guide to reusing our research, not an empirical finding.</b> '
+                  'It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.</p></aside>\n')
+
+def note_type(meta):
+    """The one-line type statement for a methods note, by series."""
+    return ('Guide to reusing our research, not an empirical finding' if meta.get('series') == 'use'
+            else 'Methodological explanation, not an empirical finding')
 
 def note_page(meta, body):
     """The methods-note template: type badge and date above the title, the type label under the lede, and an
@@ -438,12 +457,13 @@ def note_page(meta, body):
     kicker = (f'<p class="kicker">{badge("methods-note")} <span class="muted">{long_date(meta["date"])}</span></p>\n'
               f'<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->\n')
     m = re.search(r'<p class="lede">.*?</p>\n', body, re.S)
-    body = body[:m.end()] + NOTE_LABEL + listen(meta['path']) + body[m.end():] if m else NOTE_LABEL + listen(meta['path']) + body
+    label = NOTE_LABEL_USE if meta.get('series') == 'use' else NOTE_LABEL
+    body = body[:m.end()] + label + listen(meta['path']) + body[m.end():] if m else label + listen(meta['path']) + body
     url = S['base_url'] + meta['path']
     year = meta['date'][:4]
     upd = f'<dt>Updated</dt><dd>{long_date(meta["updated"])}</dd>' if meta.get('updated') else ''
     about = (f'<section class="pubmeta" aria-labelledby="about-note"><h2 id="about-note">About this note</h2><dl>'
-             f'<dt>Type</dt><dd>{badge("methods-note")} Methodological explanation, not an empirical finding</dd>'
+             f'<dt>Type</dt><dd>{badge("methods-note")} {note_type(meta)}</dd>'
              f'<dt>Published</dt><dd>{long_date(meta["date"])}</dd>{upd}'
              f'<dt>Publisher</dt><dd>{html.escape(S["name"])}</dd>'
              f'<dt>Licence</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
@@ -784,7 +804,10 @@ def materials_pages(entry):
             lis.append(f'<li><code>{html.escape(f)}</code> ·{extra} <a href="{base}{f}" download>Download</a> <span class="muted">({human})</span></li>')
         groups.append(f'<h2 id="{key or "citation"}">{title}</h2><p>{note}</p><ul>' + ''.join(lis) + '</ul>')
     body = (f'<h1>Research materials</h1><p class="lede">Everything behind <a href="{base}">{html.escape(entry["title"])}</a>: data, code, '
-            f'outputs, protocol and reviews, hosted here so they open without any account.</p>' + ''.join(groups))
+            f'outputs, protocol and reviews, hosted here so they open without any account.</p>'
+            + (f'<p>Every file below is listed with its fingerprint in <a href="{base}SHA256SUMS">SHA256SUMS</a>, which is '
+               f'<a href="{base}SHA256SUMS.sig">signed</a> by The Economic Node. <a href="/verify/">How to check a file came from us</a>.</p>'
+               if SIGN.status(src) == 'signed' else '') + ''.join(groups))
     mt = f'Research materials: {entry["title"]}'
     pages.insert(0, ({'title': mt if len(mt) <= 62 else f'Materials: {entry["title"]}'[:62].rstrip(), 'nav': 'research', 'path': base + 'materials/',
                       'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
@@ -1225,31 +1248,36 @@ def add_embeds(entry, dest):
             doc = doc[:i] + more + doc[i:]; break
     open(page_f, 'w', encoding='utf-8').write(doc)
 
-def use_bar(entry, has_embeds):
-    """The "Use this study" bar near the top of a study page: short links only (founder, Dec 12, 2026: less density at
-    the top). The citation formats and "Ask your AI about this study" sit in the compact section at the end of the
-    article (use_more), which the "Cite" link opens. Every link is to a published file (tools/corpus.py)."""
+def _use_parts(entry):
     e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
-    parts = ['<a href="#cite">Cite</a>']
-    if data: parts.append(f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data (CSV + README, CC0)</a>' + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else ''))
-    parts.append(f'<a href="{url}press.md">Reuse package</a>')
+    dl = (f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data</a>'
+          + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else '')) if data else None
+    return url, rec, dl, f'<a href="{url}press.md">Reuse package</a>'
+
+def use_bar(entry, has_embeds):
+    """The "Use this study" bar, shown twice (founder, Dec 12-13, 2026): before the article (here, short links) and
+    after it (use_more, the same bar, where Cite and Ask your AI open in place). The top bar's Cite and Ask your AI
+    links jump to the bottom bar and open them. Every link is to a published file (tools/corpus.py)."""
+    url, rec, dl, reuse = _use_parts(entry)
+    parts = ['<a href="#cite">Cite</a>'] + ([dl] if dl else []) + [reuse, '<a href="#ask-ai">Ask your AI</a>']
     return ('<!--tr--><div class="use-bar" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + '</div>' + CORPUS.EMBED_CSS + '<!--/tr-->\n')
 
 def use_more(entry):
-    """Compact, collapsed section at the end of the article, before "Where to go next": cite this study (formats) and
-    ask your AI about it (tools/ai_context.py)."""
-    e = html.escape; url = f'{S["base_url"]}/research/{entry["slug"]}/'
-    rec = CORPUS.study_record(ROOT, S, REG, entry)
+    """The same "Use this study" bar at the end of the article, before "Where to go next": Cite this study (formats)
+    and Ask your AI (tools/ai_context.py) open in place."""
+    e = html.escape
+    url, rec, dl, reuse = _use_parts(entry)
     tc = REUSE.text_citations(S, entry, study_json(entry['slug']))
-    cite = (f'<details class="cite-here" id="cite"><summary>Cite this study</summary><pre>{e(rec["citation"])}</pre>'
+    cite = (f'<details class="cite-here" id="cite"><summary>Cite</summary><pre>{e(rec["citation"])}</pre>'
             + ''.join(f'<p class="muted" style="margin:6px 0 2px">{k}</p><pre>{e(v)}</pre>' for k, v in tc.items())
             + f'<button type="button" class="cbtn" data-copytext="{e(rec["citation"])}">Copy citation</button> '
             f'<a class="cbtn" href="{url}cite.bib" download>BibTeX</a> <a class="cbtn" href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></details>')
-    return ('<!--tr--><section class="use-more" aria-label="Cite or ask about this study" data-audio="skip">' + cite
-            + AICTX.menu(S, study_facts(entry)) + '</section>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
+    parts = [cite] + ([dl] if dl else []) + [reuse, AICTX.menu(S, study_facts(entry), label='Ask your AI')]
+    return ('<!--tr--><div class="use-bar use-end" data-audio="skip"><span class="label">Use this study</span> '
+            + ' · '.join(parts) + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
 def most_read():
     """The "Most read" list (founder decision, December 10, 2026): published work ranked by GoatCounter's public page
@@ -1311,7 +1339,7 @@ def register_body():
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="methods-notes">Methods notes</h2>'
-               '<p>How we work. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
+               '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="corrections">Corrections and revisions</h2><p>All of them, with reasons, are on the <a href="/corrections/">corrections page</a>.</p>')
     if REG['corrections']:
         out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
@@ -1569,6 +1597,11 @@ def build():
         src = os.path.join(ROOT, 'studies', s['slug'])
         if s.get('published') and os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, 'research', s['slug']))
+            sg = SIGN.status(src)
+            if sg not in ('signed', 'unsigned'):  # never serve a signature that no longer holds (tools/sign.py)
+                print(f'WARNING: {s["slug"]}: {sg}; SHA256SUMS and its signature are left off the site until it is signed again')
+                for f in (SIGN.SUMS, SIGN.SIG):
+                    if os.path.exists(os.path.join(DIST, 'research', s['slug'], f)): os.remove(os.path.join(DIST, 'research', s['slug'], f))
             add_study_markup(s, os.path.join(DIST, 'research', s['slug']))
             search_meta(os.path.join(DIST, 'research', s['slug']), json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')))
             add_where_next(os.path.join(DIST, 'research', s['slug']), [m['path'] for m, _ in pages], s['slug'])

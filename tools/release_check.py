@@ -67,12 +67,19 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  22. Search description: study.json "search_description" (70-160 characters) is what Google and social cards show:
      the question or the finding, its key qualification, its scope; never the method, never stronger than the
      evidence (SEARCH-METADATA.md). Missing, wrong length or process wording = FAIL.
+ 24. Plain top (founder, Dec 13, 2026: "we must remain accessible and true to charter"): the title, "The finding in one
+     sentence" and "In 30 seconds" must work for a newcomer (PLAYBOOK 7c three-reader test). No technical term from
+     PLAIN_TOP_TERMS there unless it is explained where it appears, marked <dfn>term</dfn>; no sentence over 45 words
+     (WARN over 35); every number in a sentence that a newcomer can read without a key. Technical wording goes in layer 2.
+ 23. Signature (founder, Dec 13, 2026): SHA256SUMS lists every package file and SHA256SUMS.sig verifies against
+     static/allowed_signers (tools/sign.py). Not signed = WARN; a stale or bad signature = FAIL (sign again).
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
 """
-import datetime as dt, glob, hashlib, json, os, re, sys
+import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rebuild_check import rebuild
 import zenodo_meta
+import sign
 
 REQ_FILES = ['index.html', 'study.json', 'data/README.md', 'code/rebuild.py', 'protocol/protocol.md',
              'protocol/protocol.md.ots', 'reviews/responses.md', 'LICENSE.md']
@@ -162,6 +169,40 @@ AUDIT_WORDING = re.compile(r"\b(?:the|our|frozen|confirmation) protocol\b|\bprot
                            r"\bAI reviews?\b|outside review|artefact review|peer review|confirmatory (?:run|scan|test)s?|"
                            r"exploratory (?:scan|result)s?|pre-?registered|OpenTimestamps|frozen (?:run|rule|code|test|protocol)s?|"
                            r"review responses|audit trail", re.I)
+
+PLAIN_TOP_TERMS = ['velocity', 'turnover', 'utxo', 'unspent transaction output', 'outputs?', 'elasticity', 'hazards?',
+                   'residuals?', 'bootstrap', 'regressions?', 'coefficients?', 'specifications?', 'decomposition',
+                   'percentiles?', 'quartiles?', 'cohorts?', 'confidence interval', 'intervals?', 'p-value',
+                   'statistically significant', 'standard errors?', 'log(?:arithm)?', 'hhi', 'null', 'hypothes[ie]s',
+                   r'h\d', 'sensitivity', 'fitted', 'age mix', 'stock', 'window averages?', 'thresholds?',
+                   'deviation', 'median', 'variance', 'distribution', 'covariates?', 'proxy', 'denominator']
+PLAIN_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS) + r')\b', re.I)
+
+
+def plain_top(page_text):
+    """Check 24: plain-language top. Returns (errors, warnings)."""
+    t = page_text or ''
+    errs, warns = [], []
+    i = t.find('The finding in one sentence')
+    j = t.find('<nav class="layers"')
+    if i < 0 or j < i:
+        return ['cannot find "The finding in one sentence" ... layers menu'], []
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+    top = (h1.group(1) if h1 else '') + ' . ' + t[i:j]
+    top = re.sub(r'<dfn>.*?</dfn>', ' ', top, flags=re.S)
+    top = re.sub(r'</(?:h[1-6]|li|p|b)>', lambda m: '. ' if m.group(0) != '</b>' else ' ', top)
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', top))
+    text = re.sub(r'(?:\s*\.\s*){2,}', '. ', text)
+    hits = sorted({m.group(0).lower() for m in PLAIN_TOP_RE.finditer(text)})
+    if hits:
+        errs.append('technical term(s) at the top without a plain explanation (<dfn>): ' + ', '.join(hits))
+    for sent in re.split(r'(?<=[.!?])\s+(?=[A-Z])|(?<=[;:])\s+', re.sub(r'\s+', ' ', text).replace('The finding in one sentence. ', '').replace('In 30 seconds. ', '')):
+        n = len(sent.split())
+        if n > 45: errs.append(f'sentence of {n} words at the top: "{sent[:70]}…"')
+        elif n > 35: warns.append(f'long sentence at the top ({n} words): "{sent[:60]}…"')
+    return errs, warns
+
+
 
 def layer1_html(page):
     """Layer 1 markup: <main> without <details> disclosures, scripts and styles."""
@@ -454,7 +495,7 @@ def main(d):
     for root, _, fs in os.walk(d):
         for f in fs:
             p = os.path.join(root, f)
-            if f.endswith('.ots'): continue
+            if f.endswith('.ots') or os.path.relpath(p, d) in ('SHA256SUMS', 'SHA256SUMS.sig'): continue  # file hashes and signature, check 22
             t = open(p, encoding='utf-8', errors='ignore').read()
             for pat, what in LEAK:
                 for m in re.finditer(pat, t):
@@ -508,6 +549,8 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
+    pt_e, pt_w = plain_top(page)
+    out('FAIL' if pt_e else ('WARN' if pt_w else 'PASS'), 'plain top' + (': ' + '; '.join(pt_e + pt_w) if pt_e or pt_w else ': title, one-sentence finding and summary in plain language'))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     le = layer1_errors(page)
@@ -537,6 +580,10 @@ def main(d):
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
+    sg = sign.status(d)
+    out('PASS' if sg == 'signed' else ('WARN' if sg == 'unsigned' else 'FAIL'), 'signature' + (
+        ': SHA256SUMS signed and matches every file' if sg == 'signed' else
+        ': not signed yet (python3 tools/sign.py sign <study> --key <key>; RUNBOOK "Publish a study")' if sg == 'unsigned' else f': {sg}'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
