@@ -329,7 +329,9 @@ def trust_record():
         held = {True: 'its test used held-out data', False: 'its test used data we had already explored',
                 None: 'whether its test used held-out data is not recorded'}[r['held_out'] if isinstance(r['held_out'], bool) or r['held_out'] is None else True]
         if isinstance(r['held_out'], str): held = 'held-out data: ' + e(r['held_out'])
-        rv = (f'{_n(r["ai_reviews"])} AI review{"s" if r["ai_reviews"] != 1 else ""} ({", ".join(r["families"])})' if r['ai_reviews'] else 'no AI review')
+        dev = len(r['families'])  # model families counted from the record; the names stay in each study's materials (founder, Dec 13, 2026)
+        rv = (f'{_n(r["ai_reviews"])} AI review{"s" if r["ai_reviews"] != 1 else ""} '
+              f'({"from one AI developer" if dev == 1 else f"from {_n(dev)} AI developers"})' if r['ai_reviews'] else 'no AI review')
         rv += (f' and {_n(r["human_reviews"])} by an outside human expert' if r['human_reviews'] else ', none yet by an outside human expert')
         out.append(f'<li>{link}: {stamp}; {held}; {rv}.</li>')
     return ('<ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
