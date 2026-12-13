@@ -238,13 +238,19 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
     if not user:
         return ('<div class="note">Email updates open soon. Until then, follow new research with the '
                 '<a href="/feed.xml">RSS feed</a>.</div>')
-    return (f'<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(user)}" method="post">'
+    # Buttondown's own embed pattern: the confirmation opens in a small window (a new tab without script), so the reader
+    # stays on our page, which then says what happens next (founder, Dec 13, 2026: "remain on website").
+    return (f'<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(user)}" method="post" '
+            'target="popupwindow" onsubmit="window.open(\'about:blank\',\'popupwindow\',\'width=520,height=640\');'
+            'var m=this.parentNode.querySelector(\'.sub-done\');if(m){m.hidden=false}">'
             f'<label for="{fid}">Email address</label> '
             f'<input type="email" name="email" id="{fid}" required autocomplete="email"> '
             '<input type="hidden" name="utm_medium" value="site">'
             f'<input type="hidden" name="utm_campaign" value="{html.escape(page)}">'
             '<input type="hidden" name="utm_source" value="">'
             '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
+            '<p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation email from us. '
+            'You can close the small Buttondown window.</p>' +
             '<p class="muted">One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, '
             'unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.</p>')
 
@@ -329,7 +335,9 @@ def trust_record():
         held = {True: 'its test used held-out data', False: 'its test used data we had already explored',
                 None: 'whether its test used held-out data is not recorded'}[r['held_out'] if isinstance(r['held_out'], bool) or r['held_out'] is None else True]
         if isinstance(r['held_out'], str): held = 'held-out data: ' + e(r['held_out'])
-        rv = (f'{_n(r["ai_reviews"])} AI review{"s" if r["ai_reviews"] != 1 else ""} ({", ".join(r["families"])})' if r['ai_reviews'] else 'no AI review')
+        dev = len(r['families'])  # model families counted from the record; the names stay in each study's materials (founder, Dec 13, 2026)
+        rv = (f'{_n(r["ai_reviews"])} AI review{"s" if r["ai_reviews"] != 1 else ""} '
+              f'({"from one AI developer" if dev == 1 else f"from {_n(dev)} AI developers"})' if r['ai_reviews'] else 'no AI review')
         rv += (f' and {_n(r["human_reviews"])} by an outside human expert' if r['human_reviews'] else ', none yet by an outside human expert')
         out.append(f'<li>{link}: {stamp}; {held}; {rv}.</li>')
     return ('<ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
@@ -1979,6 +1987,13 @@ def serve_versions():
                 d = re.sub(r'<meta name="robots"[^>]*>', '', d)
                 d = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', d)
                 open(g, 'w', encoding='utf-8').write(d.replace('</head>', '<meta name="robots" content="noindex"></head>', 1))
+            # A kept copy can link a podcast episode that was live in the build it was taken from but is not in this one
+            # (episodes go live only from published releases): keep the words, drop the dead link.
+            for g in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
+                d = open(g, encoding='utf-8').read()
+                nd = re.sub(r'<a href="(/podcast/[^"#?]*)"[^>]*>(.*?)</a>',
+                            lambda m: m.group(0) if os.path.exists(os.path.join(DIST, m.group(1).strip('/'))) else m.group(2), d, flags=re.S)
+                if nd != d: open(g, 'w', encoding='utf-8').write(nd)
             f = os.path.join(dest, 'index.html'); doc = open(f, encoding='utf-8').read()
             later = sorted((c for c in (sj.get('changelog') or []) if str(c.get('version')) == cur and c.get('date')), key=lambda c: c['date'])
             when = f' on {long_date(later[0]["date"])}' if later else ''
