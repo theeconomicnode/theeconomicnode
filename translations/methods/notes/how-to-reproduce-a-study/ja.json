@@ -1,0 +1,221 @@
+{
+ "lang": "ja",
+ "source": "/methods/notes/how-to-reproduce-a-study/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check our results yourself, on your own computer",
+   "tr": "私たちの結果を自分のコンピューターで確かめる"
+  },
+  {
+   "kind": "description",
+   "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
+   "tr": "私たちの数字を鵜呑みにする必要はありません。ビットコイン研究のすべての表とグラフを、公開データとコードから再構築して比較する方法です。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> <span class=\"muted\">2026年12月12日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Check our results yourself, on your own computer",
+   "tr": "私たちの結果を自分のコンピューターで確かめる"
+  },
+  {
+   "kind": "text",
+   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "私たちの数字を鵜呑みにする必要はありません。私たちの研究にあるすべての表とグラフは、公開されたデータから公開されたコードによって作られているので、自分のコンピューターで再構築し、あなたの手元のものが私たちのものとバイト単位で完全に一致するか確かめられます。このノートでは、研究#1 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]を使って、その方法を一歩ずつ説明します。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物の種類"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法ノート：私たちの研究を再利用するためのガイドであり、実証的な知見ではありません。</b>公開しているものの使い方を示すものです。結果を報告せず、結果の種類も持たず、研究としては数えません。"
+  },
+  {
+   "kind": "text",
+   "en": "What reproduction means here",
+   "tr": "ここでいう再現とは"
+  },
+  {
+   "kind": "text",
+   "en": "There are three different checks, and they establish different things:",
+   "tr": "確認には三種類あり、それぞれ確かめられることが違います。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
+   "tr": "<b>再現：</b>公開されたコードを公開されたデータで実行すると、公開された表とグラフが得られること。このノートが扱うのはこれです。ページ上のものが何一つ手作業で編集されておらず、私たちが公開していない手順にも依存していないことを示します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data verification:</b> the data you downloaded is the data the tests were run on. Its fingerprint is recorded in the study.",
+   "tr": "<b>データの検証：</b>あなたがダウンロードしたデータが、検定を実行したデータと同じであること。その指紋（ハッシュ値）は研究に記録されています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
+   "tr": "<b>追試：</b>別の誰かが自分のコードでブロックチェーンからデータを作り直し、同じ答えを得ること。これは最も強力な確認であり、外部の研究者にしかできないものです。その送り方は<a href=\"/challenge/\">異議申し立てページ</a>に書いてあります。"
+  },
+  {
+   "kind": "text",
+   "en": "What you need",
+   "tr": "必要なもの"
+  },
+  {
+   "kind": "text",
+   "en": "Python 3 and a command line. Study #1's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+   "tr": "Python 3 とコマンドライン。研究#1のコードは Python の標準ライブラリしか使わないので、インストールするものはありません。追加のパッケージが必要な研究では、その <code>code/requirements.txt</code> に正確なバージョンとともに記載しています。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+   "tr": "各研究の資料は、その研究ページの第3部で公開しています。コードは <code>code/</code>、データは <code>data/</code>、公開された出力結果は <code>outputs/</code>、プロトコルとそのタイムスタンプの証明は <code>protocol/</code> にあります。"
+  },
+  {
+   "kind": "text",
+   "en": "Step by step",
+   "tr": "手順"
+  },
+  {
+   "kind": "text",
+   "en": "This script downloads study #1's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+   "tr": "このスクリプトは、研究#1のコード、データ、資料ページに記載された十二個の公開出力結果をダウンロードし、データの指紋を表示し、すべての出力結果を再構築して、二つのフォルダーを比較します。ダウンロードが一つでも失敗した時点で止まるので、欠けているファイルや取得できないファイルが一致として通ってしまうことはありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Run against the published files, it prints:",
+   "tr": "公開ファイルに対して実行すると、次のように表示されます。"
+  },
+  {
+   "kind": "text",
+   "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
+   "tr": "比較は双方向で行います。再構築で作られなかった公開出力結果は「Only in published」、再構築で書き出されたが私たちが公開していないファイルは「Only in rebuilt」、変更があれば「Files … differ」と表示されます。十二個のファイルがバイト単位で一致するということは、検定結果、すべての表、すべてのグラフが、各 SVG の最後の一バイトまで一致するということです。（macOS では <code>sha256sum</code> の代わりに <code>shasum -a 256</code> を使ってください。）"
+  },
+  {
+   "kind": "text",
+   "en": "Check the fingerprint",
+   "tr": "指紋を確かめる"
+  },
+  {
+   "kind": "text",
+   "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
+   "tr": "一行目の長い数字は、日次テーブルの SHA-256 の指紋です。研究は同じ値を <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> の <code>provenance.data_sha256</code> に記録しており、検定コードと使用した外部の価格ファイルの指紋、そして走査したブロックの範囲（0から979,414まで）も併せて記録しています。指紋が一致すれば、SHA-256 が実用上保証する範囲で、検定に使ったものと同じテーブルを持っていることになります。その中の件数が一つでも変わっていれば、指紋はまったく違うものになります。"
+  },
+  {
+   "kind": "text",
+   "en": "What rebuild.py does",
+   "tr": "rebuild.py が行うこと"
+  },
+  {
+   "kind": "text",
+   "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming data was examined, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the proof that the protocol existed before the results, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
+   "tr": "再構築スクリプトは、研究の検定スクリプト（確認データを調べる前にプロトコルで固定したものと同じコード）を日次テーブルに対して実行し、その結果からページの表とグラフを描きます。一時フォルダーで実行され、ネットワークは不要です。これを読むのが、ページ上の各数字がどう計算されているかを正確に知る一番の近道です。このスクリプトが実装しているプロトコルと、そのプロトコルが結果より前に存在していたことの証明は、同じ資料の中にあります（<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [検定にタイムスタンプを付ける理由]）。"
+  },
+  {
+   "kind": "text",
+   "en": "One check in study #1 cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+   "tr": "研究#1の確認のうち一つは、公開ファイルだけでは再実行できません。穏やかな日のチェックには日次の高値・安値の価格系列が必要ですが、それは私たちが再配布してよいものではありません。その凍結された出力結果はそのまま公開し（<code>data/calm_day_results.json</code>）、コードも公開し（<code>code/study01_a2.py</code>）、使用した価格ファイルの指紋も記録しているので、その系列を持っている人なら誰でも再実行できます。"
+  },
+  {
+   "kind": "text",
+   "en": "We run the same check",
+   "tr": "私たちも同じ確認をしています"
+  },
+  {
+   "kind": "text",
+   "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
+   "tr": "これは読者のための選択肢というだけではありません。自動チェックが、再構築スクリプトを持つすべての研究を再構築します。どの研究も、公開する前に再構築スクリプトを備えていなければなりません。このチェックはネットワークなしの新しいフォルダーで実行され、研究やそれを作るツールへの変更が提案されるたびに、サイトを更新する前に毎回、そして何も変わっていなくても毎週月曜日に実行されます。出力フォルダー全体を双方向で比較し、ファイルの欠落、余分なファイル、変更が一つでもあれば失敗します。失敗するとサイトは更新されず、週次の実行が失敗すれば日次の監査で指摘されるので、再構築できなくなった公開グラフは一週間以内に見つかります。自動チェックはデータの指紋を再計算しません。それは上の手順の役割です。"
+  },
+  {
+   "kind": "text",
+   "en": "If your result differs",
+   "tr": "結果が異なる場合"
+  },
+  {
+   "kind": "text",
+   "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
+   "tr": "まず Python のバージョンを確認し、研究にパッケージの記載があれば <code>requirements.txt</code> のパッケージのバージョンも確認してください。ライブラリのバージョンが違うと、数字は一つも変わらないまま、グラフファイルの書き出し方が変わることがあります。数字が違う場合は、何を実行して何が得られたかを<a href=\"/challenge/\">お知らせください</a>。確認された誤りは日付入りの新しいバージョンで訂正し、古いバージョンも引き続き入手できます。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "このノートで扱わないこと"
+  },
+  {
+   "kind": "text",
+   "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
+   "tr": "研究を再現できれば、公開された結果が公開されたデータとコードから導かれることが示されます。ブロックチェーンからのデータ抽出が正しかったことや、研究の解釈が正しいことまでは示しません。それには追試と議論が必要であり、どちらも歓迎します。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "このノートについて"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "種類"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> 私たちの研究を再利用するためのガイドであり、実証的な知見ではありません"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "公開日"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "2026年12月12日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "発行者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "ライセンス"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "本文は <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>、ノート内のコードは MIT です。<a href=\"/licence/\">詳細</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "すべての出版物とともに<a href=\"/research/#methods-notes\">研究登録簿</a>に掲載"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用形式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+   "tr": "The Economic Node (2026). Check our results yourself, on your own computer [私たちの結果を自分のコンピューターで確かめる]. 方法ノート. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+  }
+ ]
+}

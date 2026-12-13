@@ -1,0 +1,221 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/notes/how-to-reproduce-a-study/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check our results yourself, on your own computer",
+   "tr": "在你自己的电脑上亲自核查我们的结果"
+  },
+  {
+   "kind": "description",
+   "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
+   "tr": "你不必轻信我们的数字：如何根据已发布的数据和代码重建一项比特币研究的每张表格和图表，并进行比对。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> <span class=\"muted\">2026年12月12日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Check our results yourself, on your own computer",
+   "tr": "在你自己的电脑上亲自核查我们的结果"
+  },
+  {
+   "kind": "text",
+   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "你不必轻信我们的数字。我们研究中的每张表格和图表，都是由已发布的代码根据已发布的数据生成的，因此你可以在自己的电脑上重建它们，并核对你的副本是否与我们的完全一致，逐字节相同。本说明以第1项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，逐步说明如何做到这一点。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物类型"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法说明：重复使用我们研究成果的指南，而非实证发现。</b>它展示如何使用我们发布的内容。它不报告任何结果，不带结果类型，也不计为一项研究。"
+  },
+  {
+   "kind": "text",
+   "en": "What reproduction means here",
+   "tr": "这里的\"重现\"是什么意思"
+  },
+  {
+   "kind": "text",
+   "en": "There are three different checks, and they establish different things:",
+   "tr": "有三种不同的检查，它们各自确立不同的事情："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
+   "tr": "<b>重现：</b>在已发布的数据上运行已发布的代码，得到已发布的表格和图表。本说明讲的就是这一点。它表明页面上没有任何内容是手工编辑的，也不依赖任何我们未发布的步骤。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data verification:</b> the data you downloaded is the data the tests were run on. Its fingerprint is recorded in the study.",
+   "tr": "<b>数据验证：</b>你下载的数据就是检验所用的数据。它的指纹记录在研究中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
+   "tr": "<b>复制：</b>其他人用自己的代码从区块链重新构建数据，并得到相同的答案。这是最有力的检查，也是只有外部研究者才能做的检查。我们的<a href=\"/challenge/\">质疑页面</a>说明了如何把复制结果发给我们。"
+  },
+  {
+   "kind": "text",
+   "en": "What you need",
+   "tr": "你需要什么"
+  },
+  {
+   "kind": "text",
+   "en": "Python 3 and a command line. Study #1's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+   "tr": "Python 3 和命令行。第1项研究的代码只使用 Python 标准库，因此无需安装任何东西。需要额外软件包的研究会在其 <code>code/requirements.txt</code> 中列出这些软件包及其确切版本。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+   "tr": "每项研究的材料都发布在其页面的第3部分：代码在 <code>code/</code>，数据在 <code>data/</code>，已发布的输出结果在 <code>outputs/</code>，方案及其时间戳证明在 <code>protocol/</code>。"
+  },
+  {
+   "kind": "text",
+   "en": "Step by step",
+   "tr": "逐步操作"
+  },
+  {
+   "kind": "text",
+   "en": "This script downloads study #1's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+   "tr": "这个脚本会下载第1项研究的代码、数据以及其材料页面上列出的十二个已发布输出结果，打印数据的指纹，重建每个输出结果，并比较两个文件夹。它会在第一次下载失败时停止，因此缺失或无法访问的文件永远不会被当作一致而通过："
+  },
+  {
+   "kind": "text",
+   "en": "Run against the published files, it prints:",
+   "tr": "在已发布的文件上运行时，它会输出："
+  },
+  {
+   "kind": "text",
+   "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
+   "tr": "比较是双向进行的。重建没有产生的已发布输出结果会报告为\"Only in published\"，重建写出但我们没有发布的文件会报告为\"Only in rebuilt\"，任何改动则报告为\"Files … differ\"。十二个文件逐字节一致，意味着检验结果、每张表格和每张图表都一致，直到每个 SVG 的最后一个字节。（在 macOS 上，请用 <code>shasum -a 256</code> 代替 <code>sha256sum</code>。）"
+  },
+  {
+   "kind": "text",
+   "en": "Check the fingerprint",
+   "tr": "核对指纹"
+  },
+  {
+   "kind": "text",
+   "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
+   "tr": "第一行的长数字是每日表格的 SHA-256 指纹。研究在其 <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> 的 <code>provenance.data_sha256</code> 下记录了同一个值，同时记录了检验代码和所用外部价格文件的指纹，以及扫描的区块范围（0到979,414）。如果你的指纹一致，那么在 SHA-256 所能提供的实际保证程度上，你拥有的就是检验所用的同一张表格。哪怕其中只有一个计数发生变化，指纹也会完全不同。"
+  },
+  {
+   "kind": "text",
+   "en": "What rebuild.py does",
+   "tr": "rebuild.py 做了什么"
+  },
+  {
+   "kind": "text",
+   "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming data was examined, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the proof that the protocol existed before the results, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
+   "tr": "重建脚本会在每日表格上运行研究的检验脚本（也就是方案在查看确认数据之前就已固定的同一份代码），然后根据结果绘制页面上的表格和图表。它在一个临时文件夹中运行，不需要联网。阅读它是了解页面上每个数字如何计算的最快方式。它所实现的方案，以及该方案在结果出来之前就已存在的证明，都在同一套材料中（<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [我们为什么为检验加盖时间戳]）。"
+  },
+  {
+   "kind": "text",
+   "en": "One check in study #1 cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+   "tr": "第1项研究中有一项检查无法仅凭已发布的文件重新运行。平静日检查需要一组每日最高价和最低价序列，而我们无权再分发这些数据。它的冻结输出结果原样发布（<code>data/calm_day_results.json</code>），代码也已发布（<code>code/study01_a2.py</code>），所用价格文件的指纹也有记录，因此任何拥有该序列的人都可以重新运行它。"
+  },
+  {
+   "kind": "text",
+   "en": "We run the same check",
+   "tr": "我们也做同样的检查"
+  },
+  {
+   "kind": "text",
+   "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
+   "tr": "这不只是读者的选项。一项自动检查会重建每一项有重建脚本的研究，而每项研究在发布之前都必须有重建脚本。它在一个全新的、不联网的文件夹中运行：每当有人提议修改某项研究或构建它的工具时运行，在每次更新网站之前运行，并且即使没有任何变化，每周一也会运行。它双向比较完整的输出文件夹：任何缺失、多出或被改动的文件都会导致检查失败。检查失败会阻止网站更新，而每周运行的失败会由我们的每日审核标记出来，因此一张已发布但无法再重建的图表会在一周内被发现。自动检查不会重新计算数据的指纹；那正是上面那一步的作用。"
+  },
+  {
+   "kind": "text",
+   "en": "If your result differs",
+   "tr": "如果你的结果不同"
+  },
+  {
+   "kind": "text",
+   "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
+   "tr": "首先检查你的 Python 版本，如果研究列出了软件包，也检查 <code>requirements.txt</code> 中的软件包版本：库的版本不同，可能会改变图表文件的写出方式，却不改变任何一个数字。如果某个数字不同，请<a href=\"/challenge/\">告诉我们</a>你运行了什么、得到了什么。经确认的错误会在一个新的、注明日期的版本中更正，旧版本仍然可以获取。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "本说明不涉及的内容"
+  },
+  {
+   "kind": "text",
+   "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
+   "tr": "重现一项研究，表明其已发布的结果来自其已发布的数据和代码。它并不能表明从区块链提取数据的过程是正确的，也不能表明研究的解释是对的。这些需要复制和论证，两者我们都欢迎。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "关于本说明"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 重复使用我们研究成果的指南，而非实证发现"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "2026年12月12日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "发布者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "许可"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "文字采用 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>；说明中的代码采用 MIT。<a href=\"/licence/\">详情</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "与所有出版物一起列入<a href=\"/research/#methods-notes\">研究登记册</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用格式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+   "tr": "The Economic Node (2026). Check our results yourself, on your own computer [在你自己的电脑上亲自核查我们的结果]. 方法说明. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+  }
+ ]
+}
