@@ -74,7 +74,7 @@ jobs:
           python3 tools/media/make_media.py check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add media/
+          git add media/ distribution/queue/
           git diff --cached --quiet && exit 0
           git commit -m "Narration: transcript, subtitles and episode data (audio and video in draft releases)"
           # Other workflows (Translation review) also commit to this branch; rebase onto theirs and retry.
@@ -128,7 +128,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 tools/media/make_media.py check
-          git add media/
+          git add media/ distribution/queue/
           if git diff --cached --quiet; then echo "No narration change."; exit 0; fi
           branch="narration/catch-up-${{ github.run_id }}"
           git config user.name "github-actions[bot]"
@@ -136,7 +136,7 @@ jobs:
           git checkout --quiet -b "$branch"
           git commit --quiet -m "Narration: remake missing or stale episodes ($(tr -s ' ' < pending.txt | cut -d' ' -f2 | paste -sd, -))"
           git push --quiet origin "$branch"
-          body="The main-branch narration catch-up (media.yml, run ${{ github.run_id }}) remade: $(paste -sd';' pending.txt). Audio and long video are in draft releases; merging publishes them on the next deploy. Text files only (transcript, captions, chapters, episode.json). An agent merges this once \`python3 tools/media/make_media.py check\` passes on the branch. Narrated posts in distribution/queue that name an older release must be updated to the new one."
+          body="The main-branch narration catch-up (media.yml, run ${{ github.run_id }}) remade: $(paste -sd';' pending.txt). Audio and long video are in draft releases; merging publishes them on the next deploy. Text files only (transcript, captions, chapters, episode.json). An agent merges this once \`python3 tools/media/make_media.py check\` passes on the branch. Narrated posts in distribution/queue are repointed to the new release automatically."
           if ! gh api "repos/${{ github.repository }}/pulls" -f title="Narration: remake missing or stale episodes" \
                 -f head="$branch" -f base=main -f body="$body" --jq .html_url; then
             gh api "repos/${{ github.repository }}/issues" -f title="Merge narration from branch $branch" \

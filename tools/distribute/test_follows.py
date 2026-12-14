@@ -141,6 +141,10 @@ class Eligibility(unittest.TestCase):
         self.assertFalse(self.ok(cand(1, bio='Crypto realtor, writer and developer'))[0])
         self.assertTrue(self.ok(cand(1, excerpt='Bitcoin is not a store of value, the data shows'))[0])
 
+    def test_general_bitcoiner_needs_clearly_economic_post(self):
+        self.assertTrue(self.ok(cand(1, bio='Bitcoiner, dad, hiker', excerpt='Bitcoin fees are a tax on small payments'))[0])
+        self.assertFalse(self.ok(cand(1, bio='Bitcoiner, dad, hiker', excerpt='Bitcoin fees are high today'))[0])
+
     def test_never_refollow_veto_self_already(self):
         c = cand(1)
         self.assertFalse(self.ok(c, ever={c['id']})[0])
