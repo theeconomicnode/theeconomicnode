@@ -13,7 +13,8 @@ Nothing is sent unless every one of these holds:
      pull request, is not sent. After a history rewrite (which gives every commit a new id), the rewritten commits
      are matched to their pull requests through distribution/history-rewrite-map.tsv; see rewrite_pr().
   4. Its scheduled time has passed and it has not expired (default 72 hours after the scheduled time), so switching
-     on a platform later does not flood it with old posts.
+     on a platform later does not flood it with old posts. Mirrors (TikTok, Instagram, Threads, Facebook) are the
+     exception: they catch up on older posts, oldest first, one at a time, MIRROR_GAP_HOURS apart.
   5. The platform's credentials are present (and for X, X_ENABLED is "true", since X charges per post).
   6. The state record (one file per post and platform, kept on the distribution-log branch) shows it was not sent.
 
@@ -28,6 +29,12 @@ import postqueue as q
 import platforms as P
 
 MAX_ATTEMPTS = 3
+# Mirrors (TikTok, Instagram, Threads, Facebook via Buffer; founder, Dec 14, 2026: everything already published gets
+# posted there too). They don't expire: an older post that was never mirrored is sent later, oldest first. To keep a
+# new account from posting a backlog in one burst, each mirror gets at most one send per run and MIRROR_GAP_HOURS
+# between sends.
+MIRROR_GAP_HOURS = 3
+BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
 
@@ -177,6 +184,7 @@ def main(argv):
     log('Platforms switched on: ' + (', '.join(p for p, c in configured.items() if c) or 'none'))
     ok &= publish_profile(state, dry, enabled)
 
+    last_mirror = mirror_last_sent(state)
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
         E, _ = q.check_post(post, published)
         if E:
@@ -190,17 +198,18 @@ def main(argv):
             log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
             continue
         targets = post.platforms + q.mirror_platforms(post)
-        pending = [p for p in targets if not state.get(post.id, p)
-                   or (state.get(post.id, p)['status'] == 'failed' and state.get(post.id, p).get('attempts', 0) < MAX_ATTEMPTS)]
+        pending = [p for p in targets if needs_send(state.get(post.id, p), p)]
         if not pending:
             continue
         if post.expired(now):
-            for p in pending:
+            for p in [p for p in pending if p not in q.MIRRORS]:
                 if not state.get(post.id, p):
                     log(f'[{post.id}] {p}: expired before it could be sent; recorded as skipped')
                     if not dry:
-                        state.put(post.id, p, {'status': 'skipped', 'reason': 'expired before the platform was switched on'})
-            continue
+                        state.put(post.id, p, {'status': 'skipped', 'reason': BACKFILL_REASON})
+            pending = [p for p in pending if p in q.MIRRORS]
+            if not pending:
+                continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
@@ -211,12 +220,19 @@ def main(argv):
             if not configured[p]:
                 log(f'[{post.id}] {p}: platform not switched on; waiting')
                 continue
+            if p in q.MIRRORS:
+                wait = mirror_wait(last_mirror.get(p), now)
+                if wait:
+                    log(f'[{post.id}] {p}: spacing mirror posts; next one after {wait:%Y-%m-%d %H:%M} UTC')
+                    continue
             parts = q.mirror_parts(post, p) if p in q.MIRRORS else post.parts(p)
             if p in q.MIRRORS and not q.mirror_fits(post, p):
                 log(f'[{post.id}] {p}: too long to mirror; recorded as skipped')
                 if not dry:
                     state.put(post.id, p, {'status': 'skipped', 'reason': 'text over the platform limit; not mirrored'})
                 continue
+            if p in q.MIRRORS:
+                last_mirror[p] = now
             if dry:
                 log(f'[{post.id}] {p}: would send {len(parts)} part(s)')
                 continue
@@ -240,6 +256,38 @@ def main(argv):
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
     return 0 if ok else 1
+
+
+def needs_send(rec, platform):
+    """True when this post still has to go to this platform: never tried, failed with attempts left, or (mirrors only)
+    skipped earlier because it expired before the mirror was switched on."""
+    if not rec:
+        return True
+    if rec.get('status') == 'failed' and rec.get('attempts', 0) < MAX_ATTEMPTS:
+        return True
+    return platform in q.MIRRORS and rec.get('status') == 'skipped' and rec.get('reason') == BACKFILL_REASON
+
+
+def mirror_last_sent(state):
+    """{mirror platform: time of its latest send attempt} from the state records."""
+    last = {}
+    root = os.path.join(state.root, 'posts')
+    for pid in (os.listdir(root) if os.path.isdir(root) else []):
+        for p in q.MIRRORS:
+            rec = state.get(pid, p)
+            if rec and rec.get('status') in ('posted', 'partial', 'failed') and rec.get('recorded_at'):
+                t = dt.datetime.fromisoformat(rec['recorded_at'])
+                if p not in last or t > last[p]:
+                    last[p] = t
+    return last
+
+
+def mirror_wait(last, now):
+    """None when a mirror may send now, else the time it may send next."""
+    if last is None:
+        return None
+    nxt = last + dt.timedelta(hours=MIRROR_GAP_HOURS)
+    return nxt if nxt > now else None
 
 
 def fetch_release_video(post):

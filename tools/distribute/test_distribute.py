@@ -318,10 +318,24 @@ text = "t"
         self.run_publish({**env, 'BUFFER_API_KEY': 'k'})                  # key alone: no mirror goes out
         self.assertEqual([s for s in self.sent if s[1] in q.MIRRORS], [])
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
+        # Mirrors catch up on older posts, oldest first, one send per mirror per run (founder, Dec 14, 2026).
+        self.assertIn(('old', 'threads'), self.sent)
+        self.assertIn(('old', 'facebook'), self.sent)
+        self.assertNotIn(('due', 'threads'), self.sent)                   # spaced: MIRROR_GAP_HOURS after the last one
+        self.assertNotIn(('old', 'instagram'), self.sent)                 # no image: Instagram is not a target
+        self.assertNotIn(('old', 'tiktok'), self.sent)                    # not a video
+        self.sent.clear()
+        self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
+        self.assertEqual([s for s in self.sent if s[1] in q.MIRRORS], [])  # still inside the gap
+        for pid in ('old',):
+            for m in ('threads', 'facebook'):
+                f = os.path.join(self.state, 'posts', pid, f'{m}.json')
+                rec = json.load(open(f))
+                rec['recorded_at'] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=__import__("publish").MIRROR_GAP_HOURS + 1)).isoformat()
+                json.dump(rec, open(f, 'w'))
+        self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         self.assertIn(('due', 'threads'), self.sent)
         self.assertIn(('due', 'facebook'), self.sent)
-        self.assertNotIn(('due', 'instagram'), self.sent)                 # no image: Instagram is not a target
-        self.assertNotIn(('due', 'tiktok'), self.sent)                    # not a video
 
     def test_mirror_targets_and_parts(self):
         now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
