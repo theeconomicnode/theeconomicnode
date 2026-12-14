@@ -322,6 +322,13 @@ if __name__ == '__main__':
 
 
 class Discovery(unittest.TestCase):
+    def test_hand_handles_from_profile(self):
+        self.assertEqual(F.hand_handles('Economist. instagram.com/Some.One and threads.net/@some.one',
+                                        'https://www.tiktok.com/@money_talk'),
+                         {'instagram': 'some.one', 'threads': 'some.one', 'tiktok': 'money_talk'})
+        self.assertEqual(F.hand_handles('see instagram.com/p/abc123 and instagram.com/reel/xyz'), {})
+        self.assertEqual(F.hand_handles('nothing here'), {})
+
     def test_x_handle_from_profile(self):
         self.assertEqual(F.x_handle('Economist. x.com/Some_One and more'), 'some_one')
         self.assertEqual(F.x_handle('Writes on money | X: @MoneyNerd'), 'moneynerd')
