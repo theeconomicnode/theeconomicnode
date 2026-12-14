@@ -406,6 +406,15 @@ class ReadingStructure(unittest.TestCase):
         self.assertTrue(self.f(self.GOOD.replace('<nav class="layers"></nav>', '').replace('<h2>The finding', '<nav class="layers"></nav><h2>The finding')))
 
 
+class SearchTitleTests(unittest.TestCase):
+    def test_rules(self):
+        import release_check as rc
+        self.assertEqual(rc.search_title_errors({'title': 'Does anyone price in bitcoin?', 'search_title': 'Do people price in bitcoin or dollars? Payment evidence'}), [])
+        self.assertTrue(rc.search_title_errors({'title': 'Does anyone price in bitcoin?'}))
+        self.assertTrue(rc.search_title_errors({'title': 'x', 'search_title': 'y' * 61}))
+        self.assertTrue(rc.search_title_errors({'title': 'Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed', 'search_title': 'ok'}))
+
+
 class SearchDescriptionTests(unittest.TestCase):
     def test_rules(self):
         import release_check as rc
