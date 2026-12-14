@@ -2063,7 +2063,12 @@ def finish_study_pages():
                 vs = superseded_versions(s['slug'])
                 if vs and 'class="earlier-versions"' not in new:
                     links = ', '.join(f'<a href="/research/{s["slug"]}/v{html.escape(v)}/">version {html.escape(v)}</a>' for v, _ in vs)
-                    new = re.sub(r'(<p class="kicker">.*?</p>)', lambda m: m.group(1) + f'<!--en-only--><details class="earlier-versions muted"><summary>Earlier versions</summary> {links}</details><!--/en-only-->', new, count=1, flags=re.S)
+                    # Founder, Dec 14, 2026: not at the top of the page; listed in layer 3 with the revision log
+                    block = f'<!--en-only--><p class="earlier-versions">Earlier versions of this study: {links}.</p><!--/en-only-->'
+                    if '<h3 id="revisions">' in new:
+                        new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
+                    else:
+                        new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 def short_path(sj):
