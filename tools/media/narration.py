@@ -3,7 +3,7 @@
 narration.py: the one narration script behind every audio and video asset of a publication (standard library only).
 
   python3 tools/media/narration.py list                     published sources and the state of their media
-  python3 tools/media/narration.py script <source>          print the narration a source would get
+  python3 tools/media/narration.py script <source> [--top]  print the narration a source would get (--top: the video's)
 
 A source is a published page: a study (/research/<slug>/, from studies/<slug>/index.html, listed as
 published in studies.json) or a methods note (/methods/notes/<slug>/, from content/methods-notes/<slug>.html).
@@ -16,6 +16,14 @@ navigation, and anything inside an element marked data-audio="skip" (use it on a
 longer than about ten minutes, or on a passage that only works on screen). A fixed spoken disclosure opens and closes
 every narration: the voice is AI-generated, and the text is the published text (Apple Podcasts content rule 1.11;
 founder rule: AI voice only if disclosed).
+
+Two cuts of the same text (founder, Dec 13, 2026):
+  full  the podcast episode, the page's Listen line, the transcript and captions: the whole article (layer 1), about 15
+        minutes for a study.
+  top   the narrated YouTube video of a study: only the top of the page, about 3 minutes: the title, "The finding in one
+        sentence", "In 30 seconds" and "What it means" (VIDEO_SECTIONS), each read whole and in page order. Video viewers
+        drop off fast, so the short cut gets watched to the end; the podcast keeps the full story with its caveats.
+  python3 tools/media/narration.py script <source> --top    prints the video's narration
 
 Spoken-form rewrites (SPEAK) change only how a term is pronounced, never what the text says; the transcript and
 subtitles keep the written form.
@@ -35,7 +43,7 @@ KIND_OFFERS = {'study': 'with its frozen protocol, data, code and reviews',
                'methods-note': 'with its sources and links'}
 SKIP_TAGS = {'pre', 'table', 'figure', 'script', 'style', 'nav', 'header', 'footer', 'svg', 'details', 'form', 'button',
              'audio', 'video', 'noscript', 'math'}
-BLOCK_TAGS = {'h1': 'title', 'h2': 'heading', 'h3': 'heading', 'p': 'para', 'li': 'para', 'dt': 'para', 'dd': 'para'}
+BLOCK_TAGS = {'h1': 'title', 'h2': 'heading', 'h3': 'subheading', 'p': 'para', 'li': 'para', 'dt': 'para', 'dd': 'para'}
 # Sections the site template adds around a page (type label, "About this note"): not part of the article text.
 SKIP_CLASSES = {'pubmeta', 'kind-note', 'kicker', 'listen', 'no-audio'}
 
@@ -176,9 +184,28 @@ def long_date(iso):
     d = dt.date.fromisoformat(iso); return f'{d:%B} {d.day}, {d.year}'
 
 
-def script(src):
+# The sections the narrated video reads (cut "top"), matched on the h2 text; a page's other sections are left out.
+VIDEO_SECTIONS = ('The finding in one sentence', 'In 30 seconds', 'What it means')
+
+
+def top_blocks(blocks):
+    """The VIDEO_SECTIONS of a page, whole (their paragraphs, list items and any h3 inside), in page order. None when
+    the page lacks "The finding in one sentence" or "In 30 seconds"; the video then reads the full text."""
+    want = {x.lower() for x in VIDEO_SECTIONS}
+    out, keep, found = [], False, set()
+    for k, t in blocks:
+        if k == 'heading':
+            keep = t.strip().lower() in want
+            if keep: found.add(t.strip().lower())
+        if keep:
+            out.append((k, t))
+    return out if {x.lower() for x in VIDEO_SECTIONS[:2]} <= found else None
+
+
+def script(src, cut='full'):
     """The narration: a list of {kind, text} blocks (kind: intro, title, heading, para, outro). The intro and outro are
-    the fixed disclosure; everything between is the page's own text."""
+    the fixed disclosure; everything between is the page's own text. cut="top" gives the narrated video's script: the
+    page top only (VIDEO_SECTIONS), for studies; any other page, or one without that top, gets the full text."""
     doc = open(os.path.join(ROOT, src['file']), encoding='utf-8').read()
     if src['kind'] == 'methods-note':
         doc = doc.split('-->', 1)[1]
@@ -187,16 +214,28 @@ def script(src):
     label = KIND_LABEL[src['kind']]
     if blocks and blocks[0][0] == 'title':
         title = blocks[0][1]; blocks = blocks[1:]
-    blocks = [(k if k != 'title' else 'heading', t) for k, t in blocks]
+    top = top_blocks(blocks) if cut == 'top' and src['kind'] == 'study' else None
+    if top is not None:
+        blocks = top
+    blocks = [(k if k not in ('title', 'subheading') else 'heading', t) for k, t in blocks]
     errs = forbidden(' '.join(t for _, t in blocks))
     if errs:
         sys.exit(f'{src["file"]}: refused: ' + '; '.join(errs))
     ver = f', version {src["version"]}' if src.get('version') else ''
-    intro = (f'From The Economic Node: a {label}, read by an AI-generated voice. '
-             f'Apart from this introduction and a closing note, what follows is the published text{ver}, without additions.')
-    outro = (f'That was "{title}", a {label} published by The Economic Node on {long_date(src["date"])}. '
-             f'You heard an AI-generated voice reading the published text, which a human editor approved. '
-             f'The full {label}, {KIND_OFFERS[src["kind"]]}, is at theeconomicnode.com. Research, not financial advice.')
+    if top is not None:
+        intro = (f'From The Economic Node: the summary of a {label}, read by an AI-generated voice. '
+                 f'Apart from this introduction and a closing note, what follows is the top of the published page{ver}, '
+                 f'word for word: the finding, the short summary and what it means.')
+        outro = (f'That was the summary of "{title}", a {label} published by The Economic Node on {long_date(src["date"])}. '
+                 f'You heard an AI-generated voice reading the published text, which a human editor approved. '
+                 f'The full {label}, with its limits, evidence, data and code, is at theeconomicnode.com, and on our podcast. '
+                 f'Research, not financial advice.')
+    else:
+        intro = (f'From The Economic Node: a {label}, read by an AI-generated voice. '
+                 f'Apart from this introduction and a closing note, what follows is the published text{ver}, without additions.')
+        outro = (f'That was "{title}", a {label} published by The Economic Node on {long_date(src["date"])}. '
+                 f'You heard an AI-generated voice reading the published text, which a human editor approved. '
+                 f'The full {label}, {KIND_OFFERS[src["kind"]]}, is at theeconomicnode.com. Research, not financial advice.')
     return ([{'kind': 'intro', 'text': intro}, {'kind': 'title', 'text': title}]
             + [{'kind': k, 'text': t} for k, t in blocks] + [{'kind': 'outro', 'text': outro}])
 
@@ -233,6 +272,9 @@ def state(src):
     if not ep: return 'missing'
     if ep.get('script_sha256') != script_sha(script(src)):
         return 'stale'
+    # The narrated video reads only the page top (Dec 13, 2026): a video made from another script is remade.
+    if 'video.mp4' in ep.get('assets', {}) and (ep.get('video') or {}).get('script_sha256') != script_sha(script(src, 'top')):
+        return 'stale'
     import tts   # a new narrator remakes every episode
     return 'current' if ep.get('voice', {}).get('voice') == tts.VOICE else 'stale'
 
@@ -241,9 +283,11 @@ def main(a):
     if a[:1] == ['list']:
         for s in sources():
             b = script(s)
-            print(f'{state(s):8} {s["id"]:50} {s["kind"]:13} {words(b):5} words, about {words(b) / 155:.1f} min')
-    elif len(a) == 2 and a[0] == 'script':
-        b = script(find(a[1]))
+            v = script(s, 'top')
+            print(f'{state(s):8} {s["id"]:50} {s["kind"]:13} {words(b):5} words, about {words(b) / 155:.1f} min'
+                  f' (video {words(v) / 155:.1f} min)')
+    elif len(a) in (2, 3) and a[0] == 'script' and a[2:] in ([], ['--top']):
+        b = script(find(a[1]), 'top' if a[2:] else 'full')
         sys.stdout.write(script_text(b))
         print(f'\n[{words(b)} words, about {words(b) / 155:.1f} minutes]', file=sys.stderr)
     else:

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-media.py: one narration, every audio and video asset. Turns a published page into a podcast episode, a 16:9 long-form
-video for YouTube, subtitles and a transcript, all from the same narration (tools/media/narration.py), so no asset
-can say anything the approved page does not.
+media.py: one narration script, every audio and video asset. Turns a published page into a podcast episode, a 16:9
+narrated video for YouTube, subtitles and a transcript, all from the page's own text (tools/media/narration.py), so no
+asset can say anything the approved page does not. The podcast reads the whole article; the video reads only the page
+top (title, "The finding in one sentence", "In 30 seconds", "What it means"; about 3 minutes; founder, Dec 13, 2026).
 
   python3 tools/media/make_media.py list                       sources and the state of their media
   python3 tools/media/make_media.py make <source> [...]        make (or remake) the media for these sources
@@ -19,9 +20,10 @@ can say anything the approved page does not.
 
 What it writes, per source, in media/<id>/ (committed with the publication's pull request; small text files only):
   episode.json   what was made, from which text (script sha256), with which model and voice; sizes, durations and
-                 sha256 of the audio and video; chapter times
-  transcript.txt the narration in written form (the page's text plus the spoken disclosure)
-  captions.vtt / captions.srt   subtitles timed to the narration
+                 sha256 of the audio and video; chapter times; under "video", the video's own script sha256, duration
+                 and chapters (it reads the page top only)
+  transcript.txt the podcast narration in written form (the page's text plus the spoken disclosure)
+  captions.vtt / captions.srt   subtitles timed to the podcast narration (the video's are burned in)
   chapters.json  Podcasting 2.0 chapters (one per section heading)
 The audio (audio.mp3) and video (video.mp4) go to a DRAFT GitHub release, media-<id>, which nobody outside the
 organisation can see. When the pull request is merged (the founder's publication decision), the site deploy runs
@@ -142,9 +144,11 @@ def clock(sec):
 
 # ---- video frames ------------------------------------------------------------------------------------------------
 
-def frames(src, marks, blocks, total):
+def frames(src, marks, blocks, total, key_chart=False):
     """(start, html) slides: title card, one card per section, chart cards where the narration reaches a chart's
-    published caption (studies), and an end card. Bottom 300 px stay clear for the burned-in subtitles."""
+    published caption (studies), and an end card. Bottom 300 px stay clear for the burned-in subtitles. key_chart (the
+    page-top video): when the narration reaches no caption, the study's first chart is shown from the first sentence
+    after "In 30 seconds"."""
     from card import INK, INK2, INK3, LINE, SOFT, BTC_BRAND, SERIF, SANS, wordmark, shell
     label = N.KIND_LABEL[src['kind']]
     rule = f'<div style="position:absolute;left:0;top:0;right:0;height:8px;background:{BTC_BRAND}"></div>'
@@ -169,13 +173,22 @@ def frames(src, marks, blocks, total):
  <div style="font:500 28px/1 {SANS};color:{INK3}">Section {i} of {len(heads)}</div>
  <div style="margin-top:26px;font:600 76px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(text)}</div>
 </div>''')))
+    def chart_card(img):
+        return shell(W, H, f'''{rule}{top}{foot}
+<img src="file://{img}" style="position:absolute;left:50%;top:150px;transform:translateX(-50%);max-width:1500px;max-height:620px;border:1px solid {LINE};border-radius:12px">''')
+    shown = 0
     for c in charts:
         hit = next((t for t, k, text in marks if k == 'para' and c['caption'] in text), None)
         img = os.path.join(ROOT, src['study_dir'], 'outputs', c['file'])
         if hit is None or not os.path.isfile(img):
             continue
-        out.append((hit, shell(W, H, f'''{rule}{top}{foot}
-<img src="file://{img}" style="position:absolute;left:50%;top:150px;transform:translateX(-50%);max-width:1500px;max-height:620px;border:1px solid {LINE};border-radius:12px">''')))
+        out.append((hit, chart_card(img))); shown += 1
+    if key_chart and not shown and charts:
+        img = os.path.join(ROOT, src['study_dir'], 'outputs', charts[0]['file'])
+        h30 = next((i for i, m in enumerate(marks) if m[1] == 'heading' and m[2].lower() == 'in 30 seconds'), None)
+        hit = next((m[0] for m in marks[h30 + 1:] if m[1] == 'para'), None) if h30 is not None else None
+        if hit is not None and os.path.isfile(img):
+            out.append((hit, chart_card(img)))
     t_out = next(t for t, k, _ in marks if k == 'outro')
     url = (S['base_url'] + src['path']).replace('https://', '')
     out.append((t_out, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
@@ -188,12 +201,12 @@ def frames(src, marks, blocks, total):
     return out
 
 
-def make_video(src, marks, blocks, cues, mp3, total, out):
+def make_video(src, marks, blocks, cues, mp3, total, out, key_chart=False):
     """Still slides with burned-in subtitles over the narration. One streamed input (ffmpeg's concat demuxer) at a low
     frame rate and a fast preset: an 18-minute study used to need one looped input per slide at 24 frames a second and
     outlived GitHub's runners (killed twice on study #1, Dec 10 and Dec 12, 2026)."""
     from card import render
-    slides = frames(src, marks, blocks, total)
+    slides = frames(src, marks, blocks, total, key_chart=key_chart)
     with tempfile.TemporaryDirectory() as d:
         lst = []
         for i, (start, doc) in enumerate(slides):
@@ -215,16 +228,9 @@ def make_video(src, marks, blocks, cues, mp3, total, out):
 
 # ---- making an episode -------------------------------------------------------------------------------------------
 
-def make(src, upload=True, video=True):
+def encode_mp3(samples, title, mp3):
     import numpy as np
     import tts
-    blocks = N.script(src)
-    print(f'[{src["id"]}] narrating {N.words(blocks)} words with {tts.MODEL}, voice {tts.VOICE} ...', file=sys.stderr)
-    samples, cues, marks = tts.synthesize(blocks)
-    total = len(samples) / tts.RATE
-    d = os.path.join(MEDIA, src['id']); os.makedirs(d, exist_ok=True)
-    mp3 = os.path.join(d, 'audio.mp3')
-    title = N.script(src)[1]['text']
     pcm = np.clip(samples, -1, 1).astype('<f4').tobytes()
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(tts.RATE), '-ac', '1', '-i', '-',
                     '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', f'{MP3_KBPS}k',
@@ -232,6 +238,18 @@ def make(src, upload=True, video=True):
                     '-metadata', f'title={title}', '-metadata', f'artist={S["name"]}', '-metadata', f'album={S["name"]}',
                     '-metadata', f'comment=Read by an AI-generated voice ({tts.NAME}) from the published text.',
                     '-metadata', f'copyright=CC BY 4.0, {S["name"]}', mp3], input=pcm, check=True)
+
+
+def make(src, upload=True, video=True):
+    import tts
+    blocks = N.script(src)
+    print(f'[{src["id"]}] narrating {N.words(blocks)} words with {tts.MODEL}, voice {tts.VOICE} ...', file=sys.stderr)
+    samples, cues, marks = tts.synthesize(blocks)
+    total = len(samples) / tts.RATE
+    d = os.path.join(MEDIA, src['id']); os.makedirs(d, exist_ok=True)
+    mp3 = os.path.join(d, 'audio.mp3')
+    title = blocks[1]['text']
+    encode_mp3(samples, title, mp3)
     shown = chunk_cues(cues)
     open(os.path.join(d, 'transcript.txt'), 'w', encoding='utf-8').write(N.script_text(blocks))
     open(os.path.join(d, 'captions.vtt'), 'w', encoding='utf-8').write(vtt(shown))
@@ -239,26 +257,63 @@ def make(src, upload=True, video=True):
     ch = chapters(marks, total)
     json.dump({'version': '1.2.0', 'chapters': ch}, open(os.path.join(d, 'chapters.json'), 'w', encoding='utf-8'), indent=1)
     assets = {'audio.mp3': {'bytes': os.path.getsize(mp3), 'sha256': sha256(mp3), 'type': BINARIES['audio.mp3']}}
+    vinfo, vsha = None, ''
     if video:
+        # The video reads only the page top (founder, Dec 13, 2026): its own, shorter narration of the same voice.
+        vblocks = N.script(src, 'top')
+        vsha = N.script_sha(vblocks)
+        if vsha == N.script_sha(blocks):
+            vsamples, vcues, vmarks, vtotal = samples, cues, marks, total
+        else:
+            print(f'[{src["id"]}] narrating the video\'s {N.words(vblocks)} words (page top) ...', file=sys.stderr)
+            vsamples, vcues, vmarks = tts.synthesize(vblocks)
+            vtotal = len(vsamples) / tts.RATE
         mp4 = os.path.join(d, 'video.mp4')
-        print(f'[{src["id"]}] rendering the {total / 60:.1f}-minute video ...', file=sys.stderr)
-        make_video(src, marks, blocks, shown, mp3, total, mp4)
+        print(f'[{src["id"]}] rendering the {vtotal / 60:.1f}-minute video ...', file=sys.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
+            vmp3 = mp3 if vsamples is samples else os.path.join(tmp, 'video-audio.mp3')
+            if vmp3 != mp3: encode_mp3(vsamples, title, vmp3)
+            make_video(src, vmarks, vblocks, chunk_cues(vcues), vmp3, vtotal, mp4, key_chart=vmp3 != mp3)
+        vch = chapters(vmarks, vtotal)
         assets['video.mp4'] = {'bytes': os.path.getsize(mp4), 'sha256': sha256(mp4), 'type': BINARIES['video.mp4'],
                                'width': W, 'height': H}
+        vinfo = {'cut': 'top' if vsamples is not samples else 'full', 'script_sha256': vsha,
+                 'duration_s': round(vtotal, 2), 'words': N.words(vblocks),
+                 'chapters': [[c['startTime'], c['title']] for c in vch]}
     ep = {'id': src['id'], 'kind': src['kind'], 'title': title, 'description': src['description'], 'source': src['path'],
           'source_file': src['file'], 'version': src.get('version'), 'date': src['date'],
           'duration_s': round(total, 2), 'words': N.words(blocks), 'script_sha256': N.script_sha(blocks),
           'voice': {'engine': tts.ENGINE, 'model': tts.MODEL, 'voice': tts.VOICE, 'lang': tts.LANG, 'speed': tts.SPEED,
                     'ai_generated': True, 'model_revision': tts.REVISION},
-          'release': tag(src['id'], N.script_sha(blocks), tts.VOICE), 'assets': assets,
-          'chapters': [[c['startTime'], c['title']] for c in ch]}
+          'release': tag(src['id'], N.script_sha(blocks) + vsha, tts.VOICE), 'assets': assets,
+          'chapters': [[c['startTime'], c['title']] for c in ch], **({'video': vinfo} if vinfo else {})}
     json.dump(ep, open(os.path.join(d, 'episode.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     open(os.path.join(d, 'episode.json'), 'a').write('\n')
-    print(f'[{src["id"]}] {clock(total)}, audio {assets["audio.mp3"]["bytes"] / 1e6:.1f} MB'
-          + (f', video {assets["video.mp4"]["bytes"] / 1e6:.1f} MB' if video else ''), file=sys.stderr)
+    print(f'[{src["id"]}] podcast {clock(total)}, audio {assets["audio.mp3"]["bytes"] / 1e6:.1f} MB'
+          + (f'; video {clock(vinfo["duration_s"])}, {assets["video.mp4"]["bytes"] / 1e6:.1f} MB' if video else ''), file=sys.stderr)
     if upload:
         upload_draft(ep, d)
+    repoint_narrated_posts(ep)
     return ep
+
+
+def repoint_narrated_posts(ep):
+    """A remade narration gets a new release name. Queued narrated YouTube posts for the same study still name the old
+    release, which fails distribution/check.py on every branch (Dec 13, 2026, twice). Point them at the new one."""
+    v = ep.get('assets', {}).get('video.mp4')
+    m = re.match(r'(?:/research/|studies/)([^/]+)/', ep.get('source', '') or ep.get('source_file', ''))
+    if not v or not m:
+        return
+    for post in sorted(os.path.join(ROOT, 'distribution', 'queue', q, 'post.toml')
+                       for q in os.listdir(os.path.join(ROOT, 'distribution', 'queue')) if q.endswith(f'-{m.group(1)}-narrated')):
+        if not os.path.exists(post):
+            continue
+        t = open(post, encoding='utf-8').read()
+        u = re.sub(r'^release = "[^"]*"', f'release = "{ep["release"]}"', t, count=1, flags=re.M)
+        u = re.sub(r'^sha256 = "[0-9a-f]{64}"', f'sha256 = "{v["sha256"]}"', u, count=1, flags=re.M)
+        if u != t:
+            open(post, 'w', encoding='utf-8').write(u)
+            print(f'repointed {os.path.relpath(post, ROOT)} to {ep["release"]}', file=sys.stderr)
 
 
 # ---- GitHub releases ---------------------------------------------------------------------------------------------
@@ -388,12 +443,14 @@ def check():
         for f in TEXT_FILES:
             if not os.path.isfile(os.path.join(d, f)): bad.append(f'{ep["id"]}: missing {f}')
         if 'audio.mp3' not in ep.get('assets', {}): bad.append(f'{ep["id"]}: no audio.mp3 in episode.json')
+        if 'video.mp4' in ep.get('assets', {}) and not (ep.get('video') or {}).get('script_sha256'):
+            warn.append(f'{ep["id"]}: video made before the page-top cut (Dec 13, 2026); run make_media.py make --missing')
         if not ep.get('voice', {}).get('ai_generated'): bad.append(f'{ep["id"]}: voice must be marked ai_generated')
         src = srcs.get(ep['id'])
         if not src:
             bad.append(f'{ep["id"]}: its page is not a published study or methods note'); continue
         if N.state(src) == 'stale':
-            warn.append(f'{ep["id"]}: the page text changed since this narration was made; run make_media.py make --missing')
+            warn.append(f'{ep["id"]}: the page text (or the video page-top cut) changed since this narration was made; run make_media.py make --missing')
         tr = open(os.path.join(d, 'transcript.txt'), encoding='utf-8').read()
         if 'AI-generated voice' not in tr: bad.append(f'{ep["id"]}: transcript lacks the spoken AI-voice disclosure')
     for s in srcs.values():

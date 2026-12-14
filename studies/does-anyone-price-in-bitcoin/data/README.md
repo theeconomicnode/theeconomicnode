@@ -26,3 +26,7 @@ The frozen output of the calm-day check (amendment A2, code/study01_a2.py), uned
 - Daily high and low: built from Kraken's public XBT/USD trade history (2013-10-06 to 2026-12-08); SHA-256 in study.json `provenance.calm_day_file_sha256`. Used only by the calm-day check.
 
 Neither file is ours to relicense, so neither is redistributed. code/rebuild.py does not need them: it reruns the frozen tests on econ_shape.csv. Rerunning the calm-day check needs the Kraken daily file in the format code/study01_a2.py reads.
+
+## Internal paths
+
+Paths in the code, protocol and reviews that begin `gates/`, `protocols/` or `data/scan2` refer to our internal research record, which is not public. Those files are frozen or published unedited, so they stay as written; everything a reader needs to rerun the tests is in this package.

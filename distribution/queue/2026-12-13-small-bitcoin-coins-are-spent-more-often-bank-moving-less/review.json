@@ -1,0 +1,82 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less",
+ "post_sha256": "9bb052b31cd16cbc2de89be9eb312384d6d1af82044a63b12133e1f4f534c8b7",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0307,
+ "usage": {
+  "prompt_tokens": 16940,
+  "completion_tokens": 5818,
+  "total_tokens": 22758,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3228,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The post preserves the unresolved ageing result, but Bluesky and Nostr should distinguish the all-time-low hook from what the study measured, and all versions should put the evidence in the post text.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky and Nostr, part 1 opening",
+   "problem": "“Bitcoin moves less than ever?” can sound like the study tested an all-time low for all bitcoin movement. It tested a narrower measure and compared 2016–17 with 2023–25. X already frames the broader statement as something the reader might encounter elsewhere.",
+   "fix": "Open with “Less spending, or older coins?” and “We ask a narrower question about the bitcoin that already exists.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1 opening",
+   "problem": "“Bitcoin moves less than ever? Ask if the coins just got older” uses a dramatic rhetorical hook where the study's economic question would be clearer.",
+   "fix": "Use “Is bitcoin spent less because coins got older?”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "All platforms, part 1 text",
+   "problem": "“That is part of the story, but not settled as most of it” preserves uncertainty, but gives the interpretation before the measured comparison and leaves the ageing estimate and its range out of the text. It also leaves unstated that ageing alone is a comparison at fixed spending rates by age.",
+   "fix": "Give the measured decline first: “In 2016–17, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together (0.99 times). In 2023–25 it was about two thirds (0.63 times).” Then use “Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "All platforms, part 1 text",
+   "problem": "“The coins just got older” can be read as people holding bitcoin for longer. The post limits the population to existing coins but does not distinguish coin age from anyone's holding time.",
+   "fix": "Add “A coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 chart alt",
+   "problem": "“Actual value velocity” gives the figures without explaining their units. The alt has the date range and describes the lines, but does not name the source or say that 2026 is a partial year. “Fixed-age-mix” also does not say which age mix was fixed.",
+   "fix": "Use “Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026.” Add “Source: The Economic Node. Existing coins only; coins, not people” and “2026 to December 9, a partial year.” Describe the fixed mix as “the 2013–16 mix of coin ages kept, with spending at each age allowed to change.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image alt",
+   "problem": "“Three lines, 2012 to 2026” is supplied as image alt for a text-only X version.",
+   "fix": "Keep the X version text only and put “0.99 times” in 2016–17 and “0.63 times” in 2023–25 in the post text, with the measure identified."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered chart itself retains the source, units and caption; only its alt text was supplied."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,56 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-coins-not-people",
+ "post_sha256": "8b0d4c8468456b0adeac5b2c3585d3081979ab426496d6910b839bab7f4d4a07",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0199,
+ "usage": {
+  "prompt_tokens": 18945,
+  "completion_tokens": 8122,
+  "total_tokens": 27067,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3872,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The post accurately distinguishes coin age from holding time; it could explain more plainly what a coin is and why lost coins matter to the count.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Lost coins look like very old coins that are never spent” is supported, but leaves out the consequence for the study: lost coins remain in the count and cannot be identified.",
+   "fix": "Use the full source sentence: “Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“A bitcoin coin's age” uses the study's special meaning of “coin” without explaining it. The X version also repeats its opening point in “the chain does not show how long anyone held.”",
+   "fix": "Use “a separate piece of bitcoin: an amount created by one transaction and used up whole by a later one” to explain “coin”. On X, omit the repeated holding-time clause."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "Bluesky and Nostr use identical copy, and X repeats the same two observations with only a change in layout and wording.",
+   "fix": "Give one version a distinct opening: “Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
