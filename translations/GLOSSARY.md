@@ -22,6 +22,9 @@ Fixed terms for every translation: Spanish (es), Brazilian Portuguese (pt-BR), S
 | finding | hallazgo | achado | 发现 | 知見 (a point raised by a review: 指摘事項) | 발견 |
 | candidate observation | observación candidata | observação candidata | 候选观察 | 候補観察 | 후보 관찰 |
 | confirmed / narrower / null / inconclusive | confirmado / más acotado / nulo / no concluyente | confirmado / mais restrito / nulo / inconclusivo | 已确认 / 范围更窄 / 无效结果 / 无定论 | 確認 / より限定的 / ヌル（効果なし） / 結論なし | 확인됨 / 더 좁은 범위 / 영(null) 결과 / 결론 불가 |
+| pre-specified check (on previously explored data) | comprobación preespecificada (sobre datos ya explorados) | verificação pré-especificada (em dados já explorados) | 预先设定检验（对已探索过的数据） | 事前に定めたチェック（すでに探索したデータに対する） | 사전 지정 점검(이미 탐색한 데이터에 대한) |
+| held-out confirmation | confirmación con datos reservados | confirmação com dados reservados | 使用留出数据的确认 | まだ使っていないデータを取っておいて行う確認 | 따로 남겨 둔 데이터로 하는 확인 |
+| held / did not hold (a prediction) | se cumplió / no se cumplió | sustentou-se / não se sustentou | 成立 / 不成立 | 成り立った / 成り立たなかった | 유지됨 / 유지되지 않음 |
 | confirmation protocol | protocolo de confirmación | protocolo de confirmação | 确认方案 | 確認プロトコル | 확인 프로토콜 |
 | frozen (protocol) | congelado | congelado | 冻结 | 凍結 | 동결 |
 | amendment | enmienda | emenda | 修订 | 修正 | 수정안 |

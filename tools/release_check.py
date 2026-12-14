@@ -20,8 +20,11 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  12. Freshness: with a "freshness" block, data/latest/status.json (tools/freshness/check.py --apply) is within tolerance
      and its data end no more than 13 days ago (pipeline-plan: data current within a week); WARN if no freshness block.
  13. Prior work: study.json prior_work lists every source the novelty and comparison claims rely on, each with status
-     "read" (read in full, or its full data and code where the text is closed) and how it was read. Any source not read,
-     or a page that still says something is unread or still to read, blocks publication.
+     "read" (the full text read and assessed; an abstract or a replication package alone does not count, founder Dec 13, 2026) and how it was read. Any source not read,
+     or a page that still says something is unread or still to read, blocks publication. Literature standard (founder,
+     Dec 13, 2026): work whose full text we could not obtain goes in literature_search.not_included, is never cited or
+     linked, and never also in prior_work; no page claims a complete review. WARN without per-source comparison fields
+     or a literature_search record.
  14. Reading structure: layers 2 and 3 sit in disclosures closed by default, and the page has the <!-- where-next -->
      marker after layer 1; the page leads with the title, at most one short lede (no label, no "study", not repeating the title), "The finding in one sentence", then
      "In 30 seconds" as the single results summary, then the layers menu; no "In plain language" block; the technical
@@ -67,12 +70,29 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
  22. Search description: study.json "search_description" (70-160 characters) is what Google and social cards show:
      the question or the finding, its key qualification, its scope; never the method, never stronger than the
      evidence (SEARCH-METADATA.md). Missing, wrong length or process wording = FAIL.
+ 24. Plain top (founder, Dec 13, 2026: "we must remain accessible and true to charter"): the title, "The finding in one
+     sentence" and "In 30 seconds" must work for a newcomer (PLAYBOOK 7c three-reader test). No technical term from
+     PLAIN_TOP_TERMS there unless it is explained where it appears, marked <dfn>term</dfn>; no sentence over 45 words
+     (WARN over 35); every number in a sentence that a newcomer can read without a key. Technical wording goes in layer 2.
+     "In 30 seconds" aims for about 120 words in three or four points (WARN over 150; founder, Dec 13, 2026: a target,
+     not a ceiling); no process history there.
+ 23. Signature (founder, Dec 13, 2026): SHA256SUMS lists every package file and SHA256SUMS.sig verifies against
+     static/allowed_signers (tools/sign.py). Not signed = WARN; a stale or bad signature = FAIL (sign again).
 Local full-node verification (scan rerun) is separate and recorded in study.json provenance; this check never needs a node.
+ 25. What survives (founder decision, Dec 13, 2026): study.json "robustness" lists, for every finding in findings[], the
+     reasonable alternatives tried (time window, sample definition, measurement, aggregation, missing data or measurement
+     error) as [{finding, alternative, result, note}], result one of holds / weakens / fails / not tested, each with a note.
+     build.py shows it as a table in "Methods and full results". FAIL when missing or incomplete, from study #20 onward;
+     studies published before the rule (#1 to v1.1, #9 v1, #16 to v2.2) WARN until their next version.
+ 26. Cross-study consistency (founder decision, Dec 13, 2026): every figure this study reuses from another study, and
+     every figure reused from this study in other studies, site pages, study.json related/connections notes and posts,
+     matches its source study (tools/consistency_check.py; rounding to fewer decimals allowed). FAIL on any mismatch.
 """
-import datetime as dt, glob, hashlib, json, os, re, sys
+import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rebuild_check import rebuild
 import zenodo_meta
+import sign
 
 REQ_FILES = ['index.html', 'study.json', 'data/README.md', 'code/rebuild.py', 'protocol/protocol.md',
              'protocol/protocol.md.ots', 'reviews/responses.md', 'LICENSE.md']
@@ -87,6 +107,18 @@ def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 UNREAD_ON_PAGE = re.compile(r"still to read|not yet (?:been )?read|haven[\u2019']t (?:yet )?(?:been )?read|have not (?:yet )?(?:been )?read|unread|"
                             r"could not be (?:read|retrieved)|read only (?:through|via|in) (?:summar|abstract)", re.I)
 
+COMPLETE_CLAIM = re.compile(r"(?:comprehensive|complete|exhaustive|systematic) (?:literature )?review|all (?:the )?(?:relevant )?(?:prior|earlier|previous) (?:work|research|studies)", re.I)
+
+def prior_work_warnings(meta):
+    """Check 13 (warnings): the literature standard's comparison fields and search record (founder, Dec 13, 2026)."""
+    w = []
+    for p in meta.get('prior_work') or []:
+        if isinstance(p, dict) and not p.get('comparison'):
+            w.append(f'{str(p.get("citation"))[:50]}: no comparison (data, period, method, finding, how this study compares)')
+    if not meta.get('literature_search'):
+        w.append('no literature_search record (date, where, terms, not_included)')
+    return w
+
 def prior_work_errors(meta, page_text):
     """Check 13: the literature comparison must be finished before publication."""
     errs = []
@@ -100,7 +132,17 @@ def prior_work_errors(meta, page_text):
             if e.get('status') != 'read':
                 errs.append(f'{name}: status {e.get("status")!r}, must be "read"')
             if not e.get('how'):
-                errs.append(f'{name}: no "how" (full text, or full data and code)')
+                errs.append(f'{name}: no "how" (how the full text was read)')
+    # Literature standard (founder, Dec 13, 2026): work not obtained in full is listed under literature_search.not_included
+    # and never cited or relied on; the page never claims the review is complete.
+    for x in ((meta.get('literature_search') or {}).get('not_included') or []):
+        if x.get('url') and x['url'] in (page_text or ''):
+            errs.append(f'{str(x.get("citation"))[:60]}: listed as not included (full text unavailable) but linked on the page')
+        if any(x.get('citation') == p.get('citation') for p in (pw if isinstance(pw, list) else [])):
+            errs.append(f'{str(x.get("citation"))[:60]}: in both prior_work and not_included')
+    c = COMPLETE_CLAIM.search(page_text or '')
+    if c:
+        errs.append(f'index.html claims a complete literature review: "{c.group(0)}"')
     m = UNREAD_ON_PAGE.search(page_text or '')
     if m:
         errs.append(f'index.html still says "{m.group(0)}"')
@@ -162,6 +204,62 @@ AUDIT_WORDING = re.compile(r"\b(?:the|our|frozen|confirmation) protocol\b|\bprot
                            r"\bAI reviews?\b|outside review|artefact review|peer review|confirmatory (?:run|scan|test)s?|"
                            r"exploratory (?:scan|result)s?|pre-?registered|OpenTimestamps|frozen (?:run|rule|code|test|protocol)s?|"
                            r"review responses|audit trail", re.I)
+
+PLAIN_TOP_TERMS = ['velocity', 'turnover', 'utxo', 'unspent transaction output', 'outputs?', 'elasticity', 'hazards?',
+                   'residuals?', 'bootstrap', 'regressions?', 'coefficients?', 'specifications?', 'decomposition',
+                   'percentiles?', 'quartiles?', 'cohorts?', 'confidence interval', 'intervals?', 'p-value',
+                   'statistically significant', 'standard errors?', 'log(?:arithm)?', 'hhi', 'null', 'hypothes[ie]s',
+                   r'h\d', 'sensitivity', 'fitted', 'age mix', 'stock', 'window averages?', 'thresholds?',
+                   'deviation', 'median', 'variance', 'distribution', 'covariates?', 'proxy', 'denominator']
+PLAIN_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS) + r')\b', re.I)
+
+
+FINDING_MAX_WORDS = 30  # founder, December 13, 2026: hard limit
+
+
+def plain_top(page_text):
+    """Check 24: plain-language top. Returns (errors, warnings)."""
+    t = page_text or ''
+    errs, warns = [], []
+    i = t.find('The finding in one sentence')
+    j = t.find('<nav class="layers"')
+    if i < 0 or j < i:
+        return ['cannot find "The finding in one sentence" ... layers menu'], []
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+    top = (h1.group(1) if h1 else '') + ' . ' + t[i:j]
+    top = re.sub(r'<dfn>.*?</dfn>', ' ', top, flags=re.S)
+    top = re.sub(r'</(?:h[1-6]|li|p|b)>', lambda m: '. ' if m.group(0) != '</b>' else ' ', top)
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', top))
+    text = re.sub(r'(?:\s*\.\s*){2,}', '. ', text)
+    hits = sorted({m.group(0).lower() for m in PLAIN_TOP_RE.finditer(text)})
+    if hits:
+        errs.append('technical term(s) at the top without a plain explanation (<dfn>): ' + ', '.join(hits))
+    for sent in re.split(r'(?<=[.!?])\s+(?=[A-Z])|(?<=[;:])\s+', re.sub(r'\s+', ' ', text).replace('The finding in one sentence. ', '').replace('In 30 seconds. ', '')):
+        n = len(sent.split())
+        if n > 45: errs.append(f'sentence of {n} words at the top: "{sent[:70]}…"')
+        elif n > 35: warns.append(f'long sentence at the top ({n} words): "{sent[:60]}…"')
+    # Founder, Dec 13, 2026: "The finding in one sentence" holds exactly one plain, general sentence of at most
+    # FINDING_MAX_WORDS words, for curious general readers; "In 30 seconds" and the article carry the context.
+    m1 = re.search(r'The finding in one sentence</h2>(.*?)</section>', t, re.S)
+    if m1:
+        fs = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m1.group(1)))).strip()
+        ns = len(re.findall(r'[.!?](?=\s+[A-Z]|$)', fs))
+        if ns != 1: errs.append(f'"The finding in one sentence" holds {ns} sentences: write one plain sentence (context goes in "In 30 seconds")')
+        elif len(fs.split()) > FINDING_MAX_WORDS: errs.append(f'the one-sentence finding is {len(fs.split())} words: the limit is {FINDING_MAX_WORDS}; keep it general (context goes in "In 30 seconds")')
+    k = t.find('<h2>In 30 seconds</h2>')
+    if k >= 0:
+        sec = t[k + len('<h2>In 30 seconds</h2>'):t.find('</section>', k) if t.find('</section>', k) > k else j]
+        n = len(html.unescape(re.sub(r'<[^>]+>', ' ', sec)).split())
+        if n > SUMMARY_WARN_WORDS:
+            warns.append(f'"In 30 seconds" is {n} words: aim for about {SUMMARY_TARGET_WORDS} in three or four points '
+                         '(the finding, the qualification that changes its reading, what it means); longer only where '
+                         'the finding genuinely needs it. Process history belongs in the article or layer 2.')
+    return errs, warns
+
+# "In 30 seconds" length (founder, Dec 13, 2026, after the site UI/UX audit): a target, not a ceiling, so a WARN only.
+SUMMARY_TARGET_WORDS = 120
+SUMMARY_WARN_WORDS = 150
+
 
 def layer1_html(page):
     """Layer 1 markup: <main> without <details> disclosures, scripts and styles."""
@@ -427,6 +525,33 @@ def relation_errors(meta, site=None, reg=None):
             errs.append(f'addresses {a!r}: {t["slug"]} has no open question with that id')
     return errs
 
+ROBUSTNESS_RESULTS = ('holds', 'weakens', 'fails', 'not tested')
+ROBUSTNESS_BEFORE_RULE = {'1': '1.1', '9': '1.0', '16': '2.2'}  # last version published before check 25
+
+def _vt(v):
+    try: return tuple(int(x) for x in str(v).split('.')) + (0,) * (3 - len(str(v).split('.')))
+    except ValueError: return (999,)
+
+def robustness_errors(meta):
+    """Check 25: the "what survives" table. Returns (errors, grandfathered)."""
+    errs = []; rb = meta.get('robustness')
+    fids = [f.get('id') for f in meta.get('findings') or [] if isinstance(f, dict)]
+    if not rb:
+        errs.append('no "robustness" table (every finding against its reasonable alternatives)')
+    else:
+        seen = set()
+        for i, r in enumerate(rb):
+            if not isinstance(r, dict): errs.append(f'entry {i + 1} is not an object'); continue
+            if r.get('finding') not in fids: errs.append(f'entry {i + 1}: finding {r.get("finding")!r} is not in findings[]')
+            if not r.get('alternative'): errs.append(f'entry {i + 1}: no alternative')
+            if r.get('result') not in ROBUSTNESS_RESULTS: errs.append(f'entry {i + 1}: result must be one of {", ".join(ROBUSTNESS_RESULTS)}')
+            if not r.get('note'): errs.append(f'entry {i + 1}: no note on what the alternative showed')
+            seen.add(r.get('finding'))
+        miss = [f for f in fids if f not in seen]
+        if miss: errs.append('findings with no alternative tried: ' + ', '.join(miss))
+    old = ROBUSTNESS_BEFORE_RULE.get(str(meta.get('id')))
+    return errs, bool(old) and _vt(meta.get('version')) <= _vt(old)
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -451,10 +576,11 @@ def main(d):
         und = [f for f in os.listdir(dd) if f.endswith('.csv') and f not in readme]
         out('FAIL' if und else 'PASS', 'data documentation' + (': undocumented ' + ', '.join(und) if und else ''))
     hits = []
-    for root, _, fs in os.walk(d):
+    for root, dirs, fs in os.walk(d):
+        dirs[:] = [x for x in dirs if x != '__pycache__']  # generated bytecode, never published
         for f in fs:
             p = os.path.join(root, f)
-            if f.endswith('.ots'): continue
+            if f.endswith('.ots') or os.path.relpath(p, d) in ('SHA256SUMS', 'SHA256SUMS.sig'): continue  # file hashes and signature, check 22
             t = open(p, encoding='utf-8', errors='ignore').read()
             for pat, what in LEAK:
                 for m in re.finditer(pat, t):
@@ -506,8 +632,14 @@ def main(d):
     page = open(ip, encoding='utf-8', errors='ignore').read() if os.path.exists(ip) else ''
     pe = prior_work_errors(meta, page)
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
+    pw_w = prior_work_warnings(meta)
+    if pw_w and not pe: out('WARN', 'literature standard: ' + '; '.join(pw_w[:4]) + (f' (+{len(pw_w) - 4} more)' if len(pw_w) > 4 else ''))
+    rb_e, rb_old = robustness_errors(meta)
+    out(('WARN' if rb_old else 'FAIL') if rb_e else 'PASS', 'what survives' + (': ' + '; '.join(rb_e[:4]) + (' (published before check 25: required at the next version)' if rb_old else '') if rb_e else f': {len(meta.get("robustness") or [])} alternative(s) across every finding'))
     se = structure_errors(page)
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
+    pt_e, pt_w = plain_top(page)
+    out('FAIL' if pt_e else ('WARN' if pt_w else 'PASS'), 'plain top' + (': ' + '; '.join(pt_e + pt_w) if pt_e or pt_w else ': title, one-sentence finding and summary in plain language'))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     le = layer1_errors(page)
@@ -537,6 +669,15 @@ def main(d):
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
     me = mention_errors(meta, page)
     out('FAIL' if me else 'PASS', 'links' + (': ' + '; '.join(me[:6]) if me else f': {len(meta.get("mentions") or [])} named source(s) linked wherever mentioned'))
+    sg = sign.status(d)
+    out('PASS' if sg == 'signed' else ('WARN' if sg == 'unsigned' else 'FAIL'), 'signature' + (
+        ': SHA256SUMS signed and matches every file' if sg == 'signed' else
+        ': not signed yet (python3 tools/sign.py sign <study> --key <key>; RUNBOOK "Publish a study")' if sg == 'unsigned' else f': {sg}'))
+    import consistency_check
+    slug = os.path.basename(os.path.abspath(d))
+    cx = [p for p in consistency_check.check() if slug in p]
+    out('FAIL' if cx else 'PASS', 'cross-study consistency' + (': ' + '; '.join(cx[:5]) if cx else
+        ': every reused figure matches its source study'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')
