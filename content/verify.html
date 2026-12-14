@@ -1,0 +1,20 @@
+<!--{"title":"Check a file came from us","description":"How to verify that a study's data, code or protocol file really came from The Economic Node and has not been changed, using our public signing key.","path":"/verify/","nav":"about","seo_title":"Verify our research files | The Economic Node"}-->
+<h1>Check a file came from us</h1>
+<p class="lede">Every study's data, code, protocol and reviews are signed with our public key. If a copy you were sent, or found on another site, matches our signature, it is exactly what we published.</p>
+
+<h2>How it works</h2>
+<p>Each study's research materials include <code>SHA256SUMS</code>, a list of every file with its SHA-256 fingerprint, and <code>SHA256SUMS.sig</code>, our signature of that list. A file whose fingerprint is on a list that verifies came from us unchanged. The signature covers the files, not the web page around them.</p>
+
+<h2>Our public key</h2>
+<p>Download <a href="/allowed_signers" download>allowed_signers</a> (the key in the form the check below reads) or the bare key, <a href="/signing-key.pub" download>signing-key.pub</a>. Its fingerprint is:</p>
+<p><code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code></p>
+
+<h2>Check a study</h2>
+<p>You need only the <code>ssh-keygen</code> that comes with macOS, Linux and Windows 10 or later. From a study's research materials page, download <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> and the files you want to check into one folder with <code>allowed_signers</code>, then run:</p>
+<pre><code>ssh-keygen -Y verify -f allowed_signers -I theeconomicnode.com -n file -s SHA256SUMS.sig &lt; SHA256SUMS</code></pre>
+<p>It should say <code>Good "file" signature for theeconomicnode.com</code>. Then compare each file with the list:</p>
+<pre><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+<p>On macOS use <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; on Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> prints a file's fingerprint to compare with its line in the list. Every file you downloaded should show <code>OK</code>.</p>
+
+<h2>If a check fails</h2>
+<p>Don't rely on the file. Download it again from the study's materials page on this site, and if it still fails, please <a href="/contact/">tell us</a>. If we ever replace this key, we will announce it here and on the <a href="/corrections/">corrections page</a>.</p>

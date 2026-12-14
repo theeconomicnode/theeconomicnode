@@ -31,7 +31,7 @@ SEED = 0   # same text, same audio
 MIRROR_NAME = f'phonon-{REVISION[:12]}-{VOICE.lower()}'
 MIRROR = (f'https://github.com/theeconomicnode/theeconomicnode/releases/download/voice-model-{MIRROR_NAME}/'
           f'{MIRROR_NAME}.tar.gz')
-MIRROR_SHA256 = 'ba0490d1489d25878c9aa44347a65d2c796f14eb976f5b4878c794d31cd4c8d7'
+MIRROR_SHA256 = 'ba05336159b9f0fe1e4678999cd41e6c6fcd7a3ac93315776228f52d6069ec63'
 
 # Silence, in seconds, after each kind of block, and between sentences inside a block.
 PAUSE = {'intro': 0.9, 'title': 1.1, 'heading': 0.8, 'para': 0.65, 'outro': 0.5}

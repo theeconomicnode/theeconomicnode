@@ -2,13 +2,13 @@
  "id": "1",
  "slug": "does-anyone-price-in-bitcoin",
  "title": "Does anyone price in bitcoin?",
- "version": "1.0",
+ "version": "1.1",
  "date": "2026-12-10",
  "reader_question": "Is Bitcoin actually being used as money?",
  "question": "Among small on-chain outputs, are amounts now more often round in dollars than round in bitcoin, and has bitcoin rounding declined?",
  "short_answer": "Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.",
  "search_description": "In 2025–26, small bitcoin amounts were round in dollars more often than in 10,000-sat units, but not 1,000-sat units. Rounding isn't proof of pricing.",
- "finding_sentence": "When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.",
+ "finding_sentence": "Small bitcoin payments are now more often round in dollars than in bitcoin's main round units, mainly because those round-bitcoin amounts have become much rarer.",
  "does_not_show": "No result here shows that goods or services are priced in dollars, or in bitcoin.",
  "for_you": "If you hear that bitcoin has become everyday money that people price things in, its own ledger doesn't back that up. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges, and it says nothing about bitcoin as an investment.",
  "discovery": {
@@ -16,7 +16,7 @@
   "sentence": "Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
  },
  "finding_type": "confirmed-narrower",
- "outcome": "Confirmed, narrower",
+ "outcome": "Predictions held, narrower: pre-specified check on previously explored data (protocol class: confirmed, narrower)",
  "unit": "transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase), share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats",
  "population": "outputs in simple transactions (one or two outputs, not a consolidation), by dollar size at the daily close; batch and other shapes reported",
  "period": "2010-08-16 to 2026-12-09 (blocks 0 to 979,414; 2026 partial)",
@@ -108,12 +108,16 @@
    "arxiv": "2403.00523"
   },
   {
-   "citation": "The round-dollar signature: round-number clustering in stablecoin transfer amounts. Applied Economics Letters (2026).",
-   "doi": "10.1080/13504851.2026.2770819"
-  },
-  {
    "citation": "Boyapati, V. (2018). The Bullish Case for Bitcoin.",
    "url": "https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/"
+  },
+  {
+   "citation": "Yermack, D. (2013). Is Bitcoin a real currency? An economic appraisal. NBER Working Paper 19747 (version revised in 2014).",
+   "url": "https://www.nber.org/papers/w19747"
+  },
+  {
+   "citation": "Makarov, I. and Schoar, A. (2021). Blockchain analysis of the Bitcoin market. NBER Working Paper 29396.",
+   "url": "https://www.nber.org/papers/w29396"
   }
  ],
  "sources": [
@@ -137,19 +141,44 @@
    "citation": "BitMEX Research (2020), Growth in the level of precision of Bitcoin spending",
    "status": "read",
    "how": "full text (the post as republished at farside.co.uk)",
-   "note": "Bitcoin side only: output precision 2009-2020; no fiat rounding measured. Agrees with our fall in round-bitcoin amounts."
+   "note": "Bitcoin side only: output precision 2009-2020; no fiat rounding measured. Agrees with our fall in round-bitcoin amounts.",
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/",
+   "data": "About 1.28 billion non-zero Bitcoin outputs, up to block 613,999",
+   "period": "2009–January 2020",
+   "finding": "Amounts written to the full satoshi rose from about 40% (2012) to over 70%; whole-bitcoin amounts fell from about 10% to about 0.6% of outputs. Unit-of-account status \"still somewhat of a fantasy\".",
+   "comparison": "Same data source and the same fall in round-bitcoin amounts. It measured precision on the bitcoin side only; we add rounding in dollars, net of chance, by transaction shape and size, through 2026."
   },
   {
    "citation": "Kappos et al. (2024), arXiv 2403.00523",
    "status": "read",
    "how": "full text",
-   "note": "Uses a dollar-scaled round-sat rule as a clustering heuristic; does not measure dollar rounding."
+   "note": "Uses a dollar-scaled round-sat rule as a clustering heuristic; does not measure dollar rounding.",
+   "url": "https://arxiv.org/abs/2403.00523",
+   "data": "Bitcoin transaction data, used to test address-clustering rules",
+   "finding": "Rates the accuracy of clustering heuristics; one rule treats the output that is round on a dollar-scaled satoshi grid as the payment.",
+   "comparison": "Assumes people think in dollars and uses that as a tool; it does not measure how often amounts are round in dollars, which is what we count."
   },
   {
-   "citation": "The round-dollar signature, Applied Economics Letters (2026)",
+   "citation": "Yermack, D. (2013), \"Is Bitcoin a real currency? An economic appraisal\", NBER Working Paper 19747 (version revised in 2014)",
    "status": "read",
-   "how": "abstract plus its full public replication package (code, data outputs, revision results); the article text is paywalled",
-   "note": "Stablecoins on Ethereum, 2025; no bitcoin, no exchange rate; single vs multi-transfer contrast parallels our simple vs batch split."
+   "how": "full text of the NBER working paper (version revised in 2014); we cite the working paper, not the 2015 book chapter",
+   "url": "https://www.nber.org/papers/w19747",
+   "note": "Argues from posted prices that bitcoin fails as a unit of account.",
+   "data": "Exchange prices (Mt. Gox, Bitstamp), currency and gold prices, retail price examples",
+   "period": "July 2010–March 2014",
+   "finding": "Retail prices in bitcoin need four or more decimal places; quotes on five exchanges a few minutes apart differed by almost 7%; 2013 volatility 142% a year against 7–12% for major currencies. Concludes bitcoin behaves more like a speculative investment than a currency.",
+   "comparison": "Argues from prices and volatility, before most of our period, and does not look at amounts on the chain. We measure the footprint of the unit people count in: among small amounts sent, dollar rounding became visible from 2022, but the finer 1,000-sat measure still runs higher. We observe no prices."
+  },
+  {
+   "citation": "Makarov, I. and Schoar, A. (2021), \"Blockchain analysis of the Bitcoin market\", NBER Working Paper 29396",
+   "status": "read",
+   "how": "full text of the NBER working paper (2021); we cite this working paper version",
+   "url": "https://www.nber.org/papers/w29396",
+   "note": "Most on-chain volume is not economically meaningful; most real volume runs through exchanges.",
+   "data": "The full Bitcoin blockchain with entity labels for 1,043 entities",
+   "period": "2015–May 2021 (volume); ownership at end-2020",
+   "finding": "About 90% of on-chain volume is not tied to economically meaningful transactions; about 75% of real volume is linked to exchanges or exchange-like entities; illegal use, scams and gambling are under 3% of volume.",
+   "comparison": "Measures who moves value, by volume and entity; we count outputs by amount and do not identify senders. It supports our caution that an output is not a payment: a dollar-round small amount may be an exchange withdrawal of a set dollar sum rather than a price."
   }
  ],
  "key_chart": {
@@ -201,13 +230,6 @@
    "url": "https://arxiv.org/abs/2403.00523"
   },
   {
-   "name": "The round-dollar signature, Applied Economics Letters (2026)",
-   "text": [
-    "The round-dollar signature"
-   ],
-   "url": "https://doi.org/10.1080/13504851.2026.2770819"
-  },
-  {
    "name": "Boyapati (2018), The Bullish Case for Bitcoin",
    "text": [
     "Vijay Boyapati",
@@ -249,6 +271,20 @@
     "OpenTimestamps"
    ],
    "url": "https://opentimestamps.org"
+  },
+  {
+   "name": "Yermack (2013)",
+   "text": [
+    "Yermack"
+   ],
+   "url": "https://www.nber.org/papers/w19747"
+  },
+  {
+   "name": "Makarov and Schoar (2021)",
+   "text": [
+    "Makarov and Schoar"
+   ],
+   "url": "https://www.nber.org/papers/w29396"
   }
  ],
  "themes": {
@@ -353,7 +389,7 @@
    "id": "F6",
    "kind": "classification",
    "status": "supported",
-   "text": "Research outcome: confirmed, narrower. The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding.",
+   "text": "Research outcome: predictions held, narrower (the protocol's class \"confirmed, narrower\"; a pre-specified check on previously explored data). The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding.",
    "basis": {
     "evidence": "confirmatory",
     "test": "outcome table"
@@ -378,7 +414,7 @@
    }
   }
  ],
- "what_it_adds": "As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.",
+ "what_it_adds": "Among the work we read, none counts amounts that are round in dollars and round in bitcoin side by side on the same on-chain outputs, by size, across Bitcoin's whole history.",
  "changelog": [
   {
    "date": "2026-12-10",
@@ -406,6 +442,51 @@
    "why": "Founder request: layer 1 needed three to four charts for its length, and the layer labels should not call layers 2 and 3 optional.",
    "affects_conclusion": false,
    "affects": "Presentation only; no number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-13",
+   "version": "1.0",
+   "type": "revision",
+   "text": "Plain-language wording at the top of the page: \"small outputs\" and \"large outputs\" now read \"small amounts sent\" and \"large amounts sent\", a sat is explained where it first appears, and \"sensitivity check\" now reads \"check\".",
+   "why": "Founder reading-level rule (December 13, 2026): the top and the main article must work for newcomers, with specialist terms in layer 2.",
+   "affects_conclusion": false,
+   "affects": "Wording only; no number, finding or qualification changed."
+  },
+  {
+   "date": "2026-12-13",
+   "version": "1.0",
+   "type": "editorial",
+   "text": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now named a pre-specified check on previously explored data, with the protocol's own class \"confirmed, narrower\" kept beside it; \"Confirmed\" and \"Not confirmed\" in the results list became \"Held\" and \"Did not hold\"; our own rerun is no longer called independent; the page says the after-the-fact effect-size statement promised on our methods page is still to come (version 1.1); internal file paths are marked as not public.",
+   "why": "Accuracy and disclosure: credibility audit H3, M2, M4 and referee audit R1, R7 (December 13, 2026), approved by the founder.",
+   "affects_conclusion": false,
+   "affects": "No number, test or conclusion changed."
+  },
+  {
+   "date": "2026-12-13",
+   "version": "1.1",
+   "type": "revision",
+   "text": "Literature: two sources read in full were added and compared, Yermack (2013) and Makarov and Schoar (2021); the round-dollar stablecoin paper (Applied Economics Letters, 2026), whose article text we could not read, was removed from the sources and the comparison drawn with it was dropped; every source now has a comparison of data, period and findings; the search record and the relevant work we could not read in full are listed. The novelty wording no longer says \"first\" or \"as far as we found\"; it now speaks only of the work we read. Page wording: the parts of the study are named by title rather than as layers.",
+   "why": "Literature standard (founder, December 13, 2026): cite only what was read in full and assessed, compare it explicitly, disclose unavailable work, never claim a complete review.",
+   "affects_conclusion": false,
+   "affects": "No number, test, finding or interpretation changed. The new sources agree with the existing cautions (an output is not a payment; no prices observed). The parallel between our simple-versus-batch split and the stablecoin paper is no longer drawn."
+  },
+  {
+   "date": "2026-12-13",
+   "version": "1.1",
+   "type": "editorial",
+   "text": "The effect-size note said the after-the-fact statement was planned for version 1.1. Version 1.1 added literature only, so the note now says the statement will be added in a later version.",
+   "why": "Accuracy: a stale promise on the page.",
+   "affects_conclusion": false,
+   "affects": "Wording only."
+  },
+  {
+   "date": "2026-12-13",
+   "version": "1.1",
+   "type": "editorial",
+   "text": "\"The finding in one sentence\" shortened to one plain sentence of 30 words or fewer (house rule for all studies); the qualifications it carried stay in \"In 30 seconds\" and the article. No finding, number or chart changed.",
+   "why": "Founder rule, December 13, 2026: one short, general sentence at the top.",
+   "affects_conclusion": false,
+   "affects": ""
   }
  ],
  "connections": [],
@@ -445,5 +526,45 @@
     "These are small on-chain outputs only."
    ]
   }
- ]
+ ],
+ "literature_search": {
+  "date": "2026-12-13",
+  "where": [
+   "web search across academic indexes",
+   "NBER, SSRN, RePEc and arXiv working papers",
+   "central-bank and BIS papers",
+   "journal publishers",
+   "on-chain research firms (BitMEX Research, Coin Metrics)"
+  ],
+  "terms": [
+   "round-number amounts on Bitcoin, in bitcoin and in dollars",
+   "bitcoin unit of account evidence",
+   "change detection using round values",
+   "merchant pricing in bitcoin",
+   "price-setting currency",
+   "stablecoin transfer amounts"
+  ],
+  "not_included": [
+   {
+    "citation": "\"The round-dollar signature: round-number clustering in stablecoin transfer amounts\", Applied Economics Letters (2026)",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Athey, Parashkevov, Sarukkai and Xia, \"Bitcoin pricing, adoption, and usage: theory and evidence\" (2016)",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Ron and Shamir, \"Quantitative analysis of the full Bitcoin transaction graph\" (2013)",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Baur, Hong and Lee, \"Bitcoin: medium of exchange or speculative assets?\" (2018)",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Aguila, \"Could cryptocurrencies become monetary units of account?\" (2025)",
+    "reason": "full text unavailable"
+   }
+  ]
+ }
 }

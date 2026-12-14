@@ -2,31 +2,23 @@ From The Economic Node: a study, read by an AI-generated voice. Apart from this 
 
 # Does anyone price in bitcoin?
 
-The reader's question: Is Bitcoin actually being used as money? This study looks at one telling part of that question. When people send small amounts, are the amounts round in bitcoin, or round in dollars?
-
-The blockchain offers little sign that small amounts are increasingly round in bitcoin. Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.
-
 ## The finding in one sentence
 
-When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.
-
-## In plain language
-
-When people choose how much to send, they tend to pick round numbers in the money they count in. We checked Bitcoin's transaction outputs since 2010 for amounts that are round in dollars (like $20) or round in bitcoin (like 0.001 BTC). For small amounts, round-bitcoin figures have become much rarer than ten years ago, while round-dollar figures have moved around a low level, between about 2% and 5% a year since 2014. So round dollars now beat the main round-bitcoin measure. With a finer definition of "round in bitcoin", bitcoin still comes out ahead. The chain shows little sign that round-bitcoin amounts are spreading, but it can't say what anything is priced in or which currency people had in mind, and the two measures don't behave exactly alike (see layer 2).
+Small bitcoin payments are now more often round in dollars than in bitcoin's main round units, mainly because those round-bitcoin amounts have become much rarer.
 
 ## In 30 seconds
 
-Small outputs (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.
+Small amounts sent (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.
 
-Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.
+Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further check (table in "Methods and full results"). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.
 
-Large outputs (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.
+Large amounts sent (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.
 
 ## What we measured
 
 People tend to pick round numbers in the money they count in. Someone counting in dollars sends $50, which shows up on the chain as an odd amount like 0.00052381 BTC. Someone counting in bitcoin sends a clean 0.001 BTC. So we went through every block in Bitcoin's history and asked, for each output (a coin that a transaction creates), which currency its amount is round in. Bitcoin amounts are counted in sats: one sat is a hundred-millionth of a bitcoin.
 
-The headline numbers use simple transactions (one or two outputs, not a consolidation). Shape is a structural class, not a label for payments or for who sent them: a simple transaction can carry a payment, a withdrawal or a self-transfer, usually with a change output. Outputs in batch-shaped transactions (ten or more outputs) are reported separately in layer 2. Batches can come from any exchange, payment processor or custodial service.
+The headline numbers use simple transactions (one or two outputs, not a consolidation). Shape is a structural class, not a label for payments or for who sent them: a simple transaction can carry a payment, a withdrawal or a self-transfer, usually with a change output. Outputs in batch-shaped transactions (ten or more outputs) are reported separately in "Methods and full results". Batches can come from any exchange, payment processor or custodial service.
 
 ## The surprising part
 
@@ -66,13 +58,13 @@ An output can count in both units. When the price sits near a round dollar figur
 
 When did dollars pull ahead? On all days, dollars lead in every year since 2025 (2026 partial), and also led in 2021 and 2022. On calm days dollars were ahead in 2020–22 as well, and 2023–24 were too close to call. The rule we set in advance therefore dates the lasting lead to 2025. Inscription and token outputs may have affected 2023–24, but this data can't test that.
 
-Token outputs. The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a sensitivity under one assumption, not a bound on the true token effect (layer 2).
+Token outputs. The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a check under one assumption, not a limit on the true token effect (see "Methods and full results").
 
 Same chain, second reading. The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample. It tests predictions fixed in advance, using splits the earlier scan didn't have.
 
 ## What changed in our understanding, and what comes next
 
-Before: BitMEX Research (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. We found no direct comparison of rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.
+Before: BitMEX Research (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. Among the studies we read, none compares rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.
 
 Now: we can say that among small on-chain outputs, the net round-dollar share is above the main round-bitcoin share. Over ten years, most of the change in the gap came from bitcoin rounding fading; the final 2024–25 step came from both sides. The fall survives dropping the 2015 spam months or starting the comparison in 2016. Large outputs are round in bitcoin far more often than in dollars, but how much of that comes from the measure itself is open.
 

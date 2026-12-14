@@ -1,0 +1,56 @@
+name: "Monitor: screen reader check"
+# Real assistive technology on the live site (founder decision, Dec 13, 2026): VoiceOver on macOS and NVDA on Windows,
+# driven by Guidepup, step through the homepage, study #1, the register and Contact. The run summary shows what each
+# reader said, the headings it announced, and any expected phrase it never said. Read-only, no secrets, never submits a
+# form or follows a payment link. Dispatch it after a change to page structure. It complements, and does not replace,
+# testing by people who use screen readers every day.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen-reader:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            sr: voiceover
+            browser: webkit
+          - os: windows-latest
+            sr: nvda
+            browser: chromium
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Set up the screen reader (Guidepup)
+        run: npx --yes @guidepup/setup@0.30.0 setup --ci
+      - name: Install Playwright and Guidepup (pinned)
+        shell: bash
+        run: |
+          cd tools/monitor/screen-reader
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund @playwright/test@1.66.0 @guidepup/playwright@0.21.0 @guidepup/guidepup@0.41.0
+          npx playwright install ${{ matrix.browser }}
+          npx --yes @guidepup/setup@0.30.0 install ${{ matrix.sr }}
+      - name: Step through the pages
+        shell: bash
+        env:
+          SR: ${{ matrix.sr }}
+          SR_OUT: ${{ runner.temp }}/sr-${{ matrix.sr }}.md
+        run: |
+          cd tools/monitor/screen-reader
+          npx playwright test --config playwright.config.mjs --trace off
+      - name: Report
+        if: always()
+        shell: bash
+        run: cat "${{ runner.temp }}/sr-${{ matrix.sr }}.md" | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen-reader-${{ matrix.sr }}
+          path: ${{ runner.temp }}/sr-${{ matrix.sr }}.md
+          if-no-files-found: ignore

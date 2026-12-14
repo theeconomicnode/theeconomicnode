@@ -1,24 +1,34 @@
 # Translation review: /zh/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-12; brief sha256 `40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8`; translation sha256 `5d6b439373f889106d2704755376d4705d1f6de285c1b1b7119401eb1e61f877`; 34409 tokens in, 10004 out; about $0.08.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `2774f952c927ba189a40546ef7f6bf2d2b5b176ef605cdff7233af4788588922`; 35933 tokens in, 9177 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation should distinguish output value from the daily bitcoin price, avoid suggesting that ordinary transactions issue new bitcoin, and preserve the source’s distinctions between a descriptive result, a test, and a hypothetical explanation.
+仅在完成下列修正后，才适合标注为译文发布。需要纠正对波动分组结果、代币协议解释和复跑记录的表述，并明确几处数字的单位或统计口径。
 
 ## Findings
 
-- **F1** (major, segment 24): In “按当天价格与某个美元整额相差不超过 1% 的输出,” it is unclear what is compared with the round dollar figure. The English compares each output’s dollar value at that day’s price, not the daily bitcoin price itself.  
-  Proposed fix: 蓝线统计按当天价格折算后与某个美元整额相差不超过 1% 的输出金额所对应的输出，并扣除预计会偶然落入该范围的输出数量。
-- **F2** (major, segment 58): “以美元输入的付款” does not make clear that it is the amount that was entered in dollars, not that the payment was made in dollars. It also uses “付款” instead of the glossary term “支付.”  
-  Proposed fix: 价格波动越大，蓝色柱子越短，部分原因是价格在日内波动时，以美元输入金额的支付更容易漏计。
-- **F3** (major, segment 66): “交易创建的币” can be read as newly issued bitcoin. Here “coins created by transactions” means transaction outputs, including change, not newly minted bitcoin.  
-  Proposed fix: 我们统计的是交易生成的输出，其中包括找零输出。
-- **F4** (critical, segment 122): “未进行检验” says that no test was performed on the decline. “Descriptive, not a test” instead classifies the reported result: the decline stated here is descriptive and is not presented as a test result.  
-  Proposed fix: 恰为 10,000 sats 整数倍的占比也下降了（仅为描述性结果，不是检验结果）。
-- **F5** (critical, segment 263): “交易所改用批量交易后……可能被掏空” can make the exchange switch sound established and leave only the depletion of the simple group hypothetical. The English gives the whole mechanism as a possibility that motivates pooling the groups.  
-  Proposed fix: 将除合并交易外的所有交易形态合并统计，以考虑这样一种可能性：交易所转用批量交易，导致简单交易组被掏空
+- **F1** (major, segment 28): “154.5 百万个”把小数和中文数量单位生硬地拼接在一起，容易误读简单交易中的输出总数。  
+  Proposed fix: 来源：The Economic Node，主分析运行。2025 年全年；简单交易中的输出共 154,500,000 个。
+- **F2** (critical, segment 37): “也随波动幅度略有上升”把原文对最平静组和波动最大组的比较写成了随波动幅度递增的趋势。原句只给出两端的比较。  
+  Proposed fix: 按比特币计为整额的占比在波动最大的日子也略高：最平静的一组为 1.9%，波动最大的一组为 2.8%。
+- **F3** (critical, segment 72): “数量跃升的时间与代币协议相关活动的时间相吻合”读起来像是研究核实了两套活动时间并确认它们吻合。原文只说跃升的时点与代币协议这一解释相符，且这些数据无法识别相关输出。  
+  Proposed fix: 这些跃升的时点与代币协议这一解释相符，但这些数据无法识别哪些输出与代币协议有关。
+- **F4** (critical, segment 114): “没有重跑”额外作出了未曾复跑的断言。原文只说在所述步骤中运行了一次检验；第 281–282 段另有复跑记录。  
+  Proposed fix: 随后，我们运行了一次检验。
+- **F5** (major, segment 155): “平静日的区间”没有明确指向平静日检验得出的统计区间，在本文中容易被读成界定平静日的价格波幅区间。原文随后排除的几类误差，指的是统计区间未涵盖的误差。  
+  Proposed fix: 平静日检验的统计区间是通过按日重抽样得出的。这些区间不涵盖价格来源、时点或设定方面的误差。
+- **F6** (major, segment 255): “60.0 百万个”生硬且易误读。这个数字是每年的输出数量上限，并非整个期间的上限。  
+  Proposed fix: （每年 60,000,000 个，2026 年按 343 天折算）
+- **F7** (major, segment 263): “约 1.28 十亿个”把小数和中文数量单位生硬地拼接在一起，容易误读前人研究所覆盖的非零输出数量。  
+  Proposed fix: 它统计了截至区块 613,999 的约 1,280,000,000 个非零输出的小数精度。
+- **F8** (critical, segment 265): “约 90% 的链上转账金额”和“在具有经济意义的转账金额中，约 75%”都可能被理解为按单笔金额的条目计数。原文的两个百分比均以转账金额的总量为分母：前者是全部链上转账总额，后者是有经济意义的转账总额。  
+  Proposed fix: 链上转账总额中，约 90% 与具有经济意义的交易无关；具有经济意义的转账总额中，约 75% 与交易所或类似中介有关。
+- **F9** (major, segment 266): “大额输出按比特币计为整额的情况多得多”容易被读成输出的绝对数量更多，而“far more often”说的是比例更高。  
+  Proposed fix: 不同金额档之间的对比也是一项新的测量：大额输出按比特币计为整额的比例要高得多，尽管其中一部分可能来自固定的 sats 步长。
+- **F10** (critical, segment 338): “观察不到价格”把“no prices observed”所说的未观察到价格，改成了无法观察到价格。这是比原文更强的表述。  
+  Proposed fix: 新来源与已有的提醒一致（输出不等于支付；本研究未观察到价格）。
 
 ## Could not verify
 
-- Segment 133: The English says “first lead in 2025” but also reports earlier calm-day leads in 2020–22. The translation reads “first” as the start of the lasting lead, consistent with segments 70 and 247. The English sentence alone does not establish that reading.
+- 第 99 段未提供链接目标页面的正式标题，无法核实该链接文字是否属于须保留英文标题并在方括号内附译名的站内引用。

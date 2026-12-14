@@ -42,7 +42,7 @@ Founder decision, December 10, 2026. One page that every piece of automated or a
 | Posts and threads | Lead with the finding or the question, keep the caveat that changes it, link to the study (not on X, by house rule). |
 | Video and Short descriptions | The short answer, the study link, the standard sign-off with the promise line (`postqueue.SIGNOFF`). |
 | Podcast | Show text opens with the promise line; episodes are the published text, nothing added. |
-| Weekly digest | Opens with the promise line; fixed layout of published fields only. |
+| Weekly digest | Opens with the promise line; fixed layout of published fields only, taken from the plain top of each page: the reader's question, the one-sentence finding, the key chart, why it matters and what it does not show. No protocol question, result label or version history (founder, December 14, 2026; release check 27 and `digest.py` enforce it). |
 | Dataset cards (Kaggle, Hugging Face) | Plain description of what was measured, the caveat, the study link, then related research and subscribe links. |
 | Translations | The English's meaning and register exactly; no added flourish, hype or softening (translations/README.md). |
 | Profiles and feeds | The bio in `distribution/profile.toml`: promise line, tagline, "Methods and data open. Not financial advice." |

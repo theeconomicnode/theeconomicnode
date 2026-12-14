@@ -18,7 +18,7 @@ def cand(i, signal='topic', **kw):
     c = {'platform': 'bluesky', 'id': f'did:plc:person{i}', 'handle': f'person{i}.bsky.social', 'name': f'Person {i}',
          'url': f'https://bsky.app/profile/person{i}.bsky.social', 'signal': signal, 'query': 'bitcoin fees',
          'study': '*', 'post_url': f'https://bsky.app/profile/person{i}.bsky.social/post/abc{i}',
-         'excerpt': 'New data on bitcoin fees and who pays them', 'post_time': NOW - dt.timedelta(days=1),
+         'excerpt': f'New data on bitcoin fees and who pays them, part {i}', 'post_time': NOW - dt.timedelta(days=1),
          'bio': 'Economist working on payments data', 'followers': 900, 'follows': 300, 'labels': [], 'following': False}
     c.update(kw)
     return c
@@ -140,6 +140,24 @@ class Eligibility(unittest.TestCase):
         self.assertFalse(self.ok(cand(1, excerpt='Live SOL airdrop! Claim your bitcoin allocation'))[0])
         self.assertFalse(self.ok(cand(1, bio='Crypto realtor, writer and developer'))[0])
         self.assertTrue(self.ok(cand(1, excerpt='Bitcoin is not a store of value, the data shows'))[0])
+
+    def test_general_bitcoiner_needs_clearly_economic_post(self):
+        self.assertTrue(self.ok(cand(1, bio='Bitcoiner, dad, hiker', excerpt='Bitcoin fees are a tax on small payments'))[0])
+        self.assertFalse(self.ok(cand(1, bio='Bitcoiner, dad, hiker', excerpt='Bitcoin fees are high today'))[0])
+
+    def test_news_feeds_bots_and_launches_screened(self):
+        self.assertFalse(self.ok(cand(1, handle='worldnewsbriefly.bsky.social'))[0])
+        self.assertFalse(self.ok(cand(1, name='Satoshi Quotes'))[0])
+        self.assertFalse(self.ok(cand(1, excerpt='Bitcoin Market Update. Price: $47,659 24h Change: -0.06%, fees 2 sat/vB'))[0])
+        self.assertFalse(self.ok(cand(1, excerpt='Our wallet is now live! Spending bitcoin made easy, low fees'))[0])
+        self.assertTrue(self.ok(cand(1, bio='Economics reporter, news desk'))[0])
+
+    def test_same_post_from_two_accounts_skipped(self):
+        same = 'Merchants in Amsterdam accept bitcoin payments over Lightning'
+        picked, reasons, _ = F.choose([cand(1, excerpt=same), cand(2, excerpt=same), cand(3)], cfg(), set(), set(),
+                                      set(), set(), NOW, 5)
+        self.assertEqual([c['id'] for c in picked], ['did:plc:person3'])
+        self.assertEqual(reasons.get('same post as another account'), 2)
 
     def test_never_refollow_veto_self_already(self):
         c = cand(1)

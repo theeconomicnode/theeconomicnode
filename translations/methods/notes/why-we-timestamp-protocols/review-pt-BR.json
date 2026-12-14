@@ -1,58 +1,38 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "pt-BR",
- "translation_sha256": "502817384014b47fa200b9e73be03e16880c86a6270ad001ca185fc39a469a93",
- "source_sha256": "7b6f2662fb42528362e18e6f71f2c252c2b2400882d062e58eea2496661725bf",
+ "translation_sha256": "c96284b1b4edc42e7d108b17ec8d8bb8e629ccd242d179c23a5050841e3ab223",
+ "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
  "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
- "brief_sha256": "5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea",
- "bytes_sent": 27463,
- "tokens_in": 6764,
- "tokens_out": 4603,
- "cost_usd": 0.0298,
- "verdict": "Only after the fixes below. The translation preserves the findings and their qualifiers, but several phrases should be tightened to match the English, and the statutory name should be left in English.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "minor",
-   "segment": 2,
-   "problem": "“São escritos” can mean that the tests are drafted. “Written down” specifically says that the tests are put on record.",
-   "fix": "“São registrados por escrito e carimbados no Bitcoin”"
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 31081,
+ "tokens_in": 7564,
+ "tokens_out": 3321,
+ "cost_usd": 0.0242,
+ "usage": {
+  "prompt_tokens": 7564,
+  "completion_tokens": 3321,
+  "total_tokens": 10885,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2546,
+   "audio_tokens": 0
   },
-  {
-   "id": "F2",
-   "severity": "minor",
-   "segment": 9,
-   "problem": "“Em que o padrão parece mais forte” describes where the pattern looks strongest. The English explicitly says that the choice of window, threshold or comparison group makes it look strongest.",
-   "fix": "“Escolher a janela, o limiar ou o grupo de comparação que faz um padrão parecer mais forte do que pareceria com as outras opções.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "segment": 15,
-   "problem": "“A correção por executar vários testes em conjunto” is awkward and can be read as saying that running the tests together is how the correction is made. The correction is for running multiple tests at once.",
-   "fix": "“Os testes, os limiares e a correção para a aplicação de vários testes de uma só vez;”"
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "segment": 29,
-   "problem": "“Esse registro é nosso” can indicate ownership alone. “Our own record” emphasizes that the project itself keeps the log, which is the point of the caveat.",
-   "fix": "“Mas somos nós mesmos que mantemos esse registro.”"
-  },
-  {
-   "id": "F5",
-   "severity": "minor",
-   "segment": 40,
-   "problem": "“Lei de Modernização da Food and Drug Administration dos EUA, de 1997” partially translates the statute’s proper name instead of retaining it in English.",
-   "fix": "“O registro foi criado nos termos da lei dos EUA Food and Drug Administration Modernization Act of 1997.”"
+  "completion_tokens_details": {
+   "reasoning_tokens": 3159,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
   }
- ],
+ },
+ "verdict": "Yes. The translation is faithful enough to publish as a labelled translation; no critical or major fixes are required.",
+ "findings": [],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked.",
-  "In segment 9, the English does not specify whether “output size” means the value of an output or its size in bytes. “Tamanho de saída” leaves that distinction open."
+  "Segment 9: The English does not specify whether “output size” means the amount of bitcoin in an output or its size in bytes. The Portuguese preserves that ambiguity.",
+  "Segments 24–25: The two OpenTimestamps commands are mentioned but not included in the supplied segments, so their transcription could not be checked."
  ],
  "responses": {}
 }

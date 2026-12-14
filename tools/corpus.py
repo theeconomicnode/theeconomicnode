@@ -257,7 +257,7 @@ def press(root, site, reg, entry, card=None):
 
 EMBED_CSS = ('<style>.use-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:14px;margin:12px 0 22px;'
              'padding:10px 14px;border:1px solid var(--line);border-radius:10px}.use-bar .label{font-weight:600;margin-right:4px}'
-             '.use-more{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;margin:28px 0 8px}.use-more details[open]{flex-basis:100%}.use-more summary,.embed-here summary{cursor:pointer;color:var(--acc)}'
+             '.use-end{margin:28px 0 8px}.use-bar details{display:inline;scroll-margin-top:120px}.use-bar details[open]{display:block;flex-basis:100%;order:9}.use-bar summary,.embed-here summary{cursor:pointer;color:var(--acc)}'
              '.embed-here{margin:8px 0 0;font-size:14px}.embed-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}'
              'a.cbtn{display:inline-flex;align-items:center;text-decoration:none}.embeds details{margin:10px 0}</style>')
 COPY_SCRIPT = ('<script>document.querySelectorAll("[data-copytext]").forEach(b=>b.addEventListener("click",async()=>{const o=b.textContent;'
@@ -342,7 +342,7 @@ def embeds(root, site, entry, dest):
                 f'<a class="cbtn" href="{img}" download="{stem}.svg">Download SVG</a> '
                 + (f'<a class="cbtn" href="{png}" download>Download PNG</a> ' if png else '')
                 + f'<a class="cbtn" href="{dlink}">Data</a> <a class="cbtn" href="{url}embed/{stem}-embed.txt">HTML snippet file</a></p>'
-                f'<p class="muted">Free to reuse under CC BY 4.0. The credit and a link to this study are drawn into the image. '
+                f'<p class="muted">Free to reuse under <a href="/licence/">CC BY 4.0</a>. The credit and a link to this study are drawn into the image. '
                 f'The <a href="{url}press.md">reuse package</a> has the finding, what it does not show, data and credit.</p></details><!--/tr-->\n')
     # No central section at the end of the page (founder decision, December 10, 2026): each chart's own control has it all.
     return '', inline
