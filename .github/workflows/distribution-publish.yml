@@ -119,7 +119,7 @@ jobs:
               sleep $((i * 5)); git pull --quiet --rebase origin distribution-log || git rebase --abort
             done
             if [ "$saved" != yes ]; then echo "::error::could not save the records to distribution-log"; exit 1; fi
-            # A launch thread or narrated video went out: redeploy so the study page links to it ("Watch and discuss").
+            # A launch thread or narrated video went out: redeploy so the study page links to it ("Watch" line).
             if git show --name-only --format= HEAD | grep -qE -- '-(thread|narrated)/[a-z]+\.json$'; then
               gh workflow run pages.yml --ref main || true
             fi
