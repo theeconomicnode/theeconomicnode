@@ -1,0 +1,56 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american",
+ "post_sha256": "ffbf643e93dda91a262028146c1a9fdd07e04f91f685bf082365fd216d191823",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.016,
+ "usage": {
+  "prompt_tokens": 23267,
+  "completion_tokens": 6558,
+  "total_tokens": 29825,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3218,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication. The demographic correction is supported, but the post treats evidence about the unit as proof, contrary to the study's explicit limitation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“They show the unit an amount was set in” repeats the FAQ's shorthand but drops the qualification in “What we can't tell”. A round amount is indirect evidence of the unit, not proof of what set it.",
+   "fix": "Replace that sentence with “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Dollar apps and exchanges” is less precise than the source and could sound as though the apps are American rather than denominated in dollars.",
+   "fix": "Use “dollar-denominated apps and exchanges”."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Don't mean most users are American” gives the caveat without the observed result that prompted it.",
+   "fix": "Include “Under $10,000, 2020 to November 2026, the round-dollar excess was 2.72 percentage points of outputs.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

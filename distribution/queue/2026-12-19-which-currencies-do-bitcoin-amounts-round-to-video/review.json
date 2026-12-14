@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-video",
+ "post_sha256": "c03b882887c198068793bd6aa1161e1cefc517f922bd1c5b277a61b00c2e17d9",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.016,
+ "usage": {
+  "prompt_tokens": 23267,
+  "completion_tokens": 6558,
+  "total_tokens": 29825,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3218,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication until the euro sentence is explicitly limited to amounts under $10,000. Also add the original study link on Bluesky and distinguish the pooled dollar result from the shorter comparison period.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and X, part 1; YouTube description",
+   "problem": "“The euro shows a faint pattern in 2023 to 2026” repeats the approved short answer but gives the euro result a date range without its size limit. Only the euro result under $10,000 met the study's rule; the $10,000-and-up result did not.",
+   "fix": "Add “under $10,000” to the euro sentence and use “2023 to November 2026”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X, part 1; YouTube description",
+   "problem": "“About 2.7 in every 100 amounts” has no period in the description, although the first comparison chart uses 2023 to November 2026 and reports 2.57% for the dollar.",
+   "fix": "Add “from 2020 to November 2026” to the 2.7-in-100 finding."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky and X, part 1; YouTube description",
+   "problem": "“And almost all were under $3,000” leaves it unclear what was counted. The 97% is a share of the extra round-dollar outputs across the size ranges, not a share of all outputs or all outputs that landed near round dollar figures.",
+   "fix": "Use the separate sentence “97% of the extra round-dollar amounts were under $3,000.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X, part 1; YouTube description",
+   "problem": "“Mostly the US dollar” gives the short answer without the study's distinction between amounts and people. “No yen, pound or yuan pattern was found” correctly reports non-detection, but does not explain that small patterns can be missed.",
+   "fix": "Add “Round dollar amounts are a clue to the unit an amount was set in, not proof” and qualify non-detection with “though small ones can be missed”."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky, part 1",
+   "problem": "The post ends at “no yen, pound or yuan pattern was found” without a link to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video, chart copy and alt",
+   "problem": "“3 charts from the study, each with its published caption” identifies their provenance generally, but the supplied chart descriptions do not show the source credit. The annual chart description says “2020 to 2026” without the partial-year endpoint that the published caption supplies.",
+   "fix": "Retain the published captions and “Source: The Economic Node” on the charts. In the annual chart description, use “2020 to November 2026”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered video is silent and captioned as described, and whether each chart visibly retains its published caption and source credit.",
+  "The video's “CC BY 4.0” licence. The supplied study identifies the data as CC0 and the code as MIT but does not state the video's licence."
+ ],
+ "responses": {}
+}

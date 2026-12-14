@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-thread",
+ "post_sha256": "9c9252bb2c3e8312550b9fe8972f362eab3cc6cedfa92d96cc1b741209f46cdc",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.016,
+ "usage": {
+  "prompt_tokens": 23267,
+  "completion_tokens": 6558,
+  "total_tokens": 29825,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3218,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publishable with warnings. The reported numbers are supported, but the pooled 2.7% needs its own date range, and the chart copy should retain the study credits and interpretive captions.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“About 2.7 in every 100” is the pooled result for 2020 to November 2026. The adjacent chart instead reports 2.57% for 2023 to November 2026; without the pooled dates in the prose, the two figures can look like different versions of the same estimate.",
+   "fix": "Add “2020 to November 2026” to the 2.7-in-100 sentence and retain the chart's “2023 to November 2026” label."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Mostly the US dollar” is followed by the four named comparators, but the opening question is broader than that comparison. The study did not test all currencies or compare the dollar with Bitcoin's own round units here.",
+   "fix": "Qualify “mostly” with “among the five currencies tested”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, parts 1 and 2 image alt",
+   "problem": "The supplied “Horizontal bar chart” descriptions give figures, units and dates but no source credit. The part 1 chart copy also lists “yuan 0.15%” without the published qualification that it is not distinguishable from placebos.",
+   "fix": "Retain both published captions and add “Source: The Economic Node.” In the first caption, retain “the yuan's is not distinguishable from placebos” and “Ordering descriptive.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, parts 1 and 2 images",
+   "problem": "Both “Horizontal bar chart” image alts indicate images for a text-only X version.",
+   "fix": "Keep the 2.7-in-100 and 97% findings in the X text and omit the charts."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the two rendered charts retain their study source credits and published captions."
+ ],
+ "responses": {}
+}
