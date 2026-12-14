@@ -1,0 +1,120 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "pt-BR",
+ "translation_sha256": "3e0028ad112dec2b38b5a2bdbc118fac507690640cfcd1f23afc16d2f1a1676b",
+ "source_sha256": "e339bc4856f9f8643ffbe2d5d6debcef2473a74aa8bbe67452ba18ee2d49836d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 33875,
+ "tokens_in": 8104,
+ "tokens_out": 4533,
+ "cost_usd": 0.0308,
+ "usage": {
+  "prompt_tokens": 8104,
+  "completion_tokens": 4533,
+  "total_tokens": 12637,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3098,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to restore the scope of the method, the exclusion for privately held companies, and several distinctions about what the data can establish.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“A blockchain consegue responder à sua pergunta sobre Bitcoin?” replaces an instruction to check whether a question is answerable with a personalized rhetorical question. It also makes the blockchain the respondent rather than the source of evidence.",
+   "fix": "Verifique se uma pergunta sobre Bitcoin pode ser respondida pela blockchain"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Como o usamos” omits that the framework is used before designing a study, and “qualquer afirmação” drops the restriction to on-chain claims.",
+   "fix": "Um mapa de quatro tipos de limite: o que o registro público do Bitcoin pode ou não responder, como usamos esse mapa antes de planejar um estudo e como aplicá-lo a qualquer afirmação baseada em dados da blockchain."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Classificamos a sua pergunta” can read as “we classify your question.” The English refers to the question the study is designed to answer.",
+   "fix": "Antes de planejar um estudo, classificamos a pergunta do estudo em um de quatro tipos de limite, que chamamos de fronteira de observabilidade."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 28,
+   "problem": "In “uma medida da cadeia parece respondê-los,” the masculine “-los” points to “limites,” making the measure seem to answer the limits themselves. The English pronoun is ambiguous, but the examples make clear that the measure seems to answer a question subject to a limit.",
+   "fix": "Alguns desses limites passam despercebidos porque uma medida obtida da blockchain parece responder às perguntas sujeitas a esses limites."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Empresas privadas” can mean all nongovernmental companies in Brazilian Portuguese, including publicly traded ones. In contrast with “empresa de capital aberto,” the English exclusion applies to privately held companies.",
+   "fix": "Mas vincular essas evidências a atividades específicas na blockchain exige respaldo independente e pode não ser possível. Nunca fazemos essa vinculação no caso de pessoas físicas ou empresas de capital fechado."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Um teste de valores redondos em bitcoin que acompanhe o tamanho do valor” does not clearly say that the test adjusts to the magnitude of the amount. That adjustment is what requires data missing from the extract.",
+   "fix": "um teste de valores redondos em bitcoin que se ajuste à magnitude de cada valor"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Avalia cada saída por um preço” obscures that the study calculates the output's dollar value using the closing price. “Verificação dos dias calmos” can imply that the check verifies whether the days were calm, rather than that it is a check on calm days.",
+   "fix": "O estudo #1 pergunta se os valores são redondos em dólares. Para isso, calcula o valor em dólares de cada saída usando o preço diário de fechamento de uma fonte externa. Para a verificação em dias de baixa volatilidade, usa os preços máximo e mínimo de cada dia, obtidos de uma corretora. Os dois conjuntos são identificados na página como dados externos, com suas limitações."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 40,
+   "problem": "“Detecção perdida” obscures that the measurement missed cases. “A parcela de valores redondos em bitcoin” also leaves unclear what the share is taken over: the English refers to the proportion of outputs whose amounts are round in bitcoin.",
+   "fix": "Parte dessa diferença se deve a casos que a medição deixou de detectar, e parte se deve a diferenças na atividade, já que a proporção de saídas com valores redondos em bitcoin também aumentou nos dias voláteis."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Dizer que medição melhor resolveria a questão” can read as saying that better measurement would resolve the question. The English requires specifying what better measurement would resolve it.",
+   "fix": "especificar que tipo de melhoria na medição permitiria resolver a questão"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Apenas suspeito” can describe something dubious or suspicious. The distinction here is whether a limit has been demonstrated or its existence is only suspected.",
+   "fix": "Limites demonstrados ou apenas suspeitados"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Um limite pode ser argumentado” obscures the contrast between supporting the existence of a limit with arguments and demonstrating it. “Outros são apenas suspeitos” and “um limite suspeito” can imply that the limits themselves are dubious, rather than that their existence is suspected.",
+   "fix": "A existência de um limite pode ser sustentada por argumentos ou demonstrada. Mantemos essa distinção. Alguns limites são demonstrados com dados, por exemplo, aplicando a medida a dados sintéticos cuja resposta verdadeira é conhecida ou comparando uma amostra com a blockchain completa. De outros limites, apenas suspeitamos, com base em como os dados são produzidos. Suspeitar de um limite é motivo para testar a medida antes de confiar nela, não para abandonar a pergunta. Mantemos um registro interno atualizado de cada limite que encontramos, de seu tipo e de se ele foi demonstrado ou se apenas suspeitamos de sua existência. Consultamos esse registro antes de planejar qualquer novo estudo."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Quão bem o preço é conhecido naquele momento” can refer to what was known at the time. The measurement limitation concerns how precisely the price for that moment can be determined.",
+   "fix": "e a detecção depende da precisão com que se conhece o preço correspondente àquele momento (o quarto)."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
