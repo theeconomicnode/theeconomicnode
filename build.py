@@ -1819,14 +1819,14 @@ def study_head(entry, sj, files, head_doc=''):
             ('citation_public_url', url), ('citation_abstract_html_url', url), ('citation_language', 'en'), ('DC.rights', LICENCE_URL)]
     if doi: tags.append(('citation_doi', doi))
     if sj.get('version'): tags.append(('citation_technical_report_number', f'{kind} {sj.get("id", "")} v{sj["version"]}'.strip()))
-    csvs = sorted(f for f in files if f.startswith('data/') and f.endswith('.csv'))
+    csvs = sorted(f for f in files if f.startswith('data/') and f.endswith(('.csv', '.csv.gz')))  # gzipped CSVs for large daily tables (#6)
     dataset = {'@type': 'Dataset', '@id': url + '#dataset', 'name': f'Data for "{sj["title"]}"',
                'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
                'url': url + '#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
                'creator': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'datePublished': sj['date'], 'version': str(sj.get('version', '')),
                'keywords': [k for k in dict.fromkeys(['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')] + list(sj.get('keywords') or [])) if k],
                'subjectOf': {'@id': url + '#article'},
-               'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
+               'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/gzip' if f.endswith('.gz') else 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
     if sj.get('period'): dataset['temporalCoverage'] = sj['period']
     if sj.get('unit'): dataset['variableMeasured'] = sj['unit']
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
