@@ -2381,6 +2381,19 @@ def latest_check():
         bad.append(f'index.html: "Latest publication" is not the newest study (published {newest})')
     return bad
 
+INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#\d+|研究\s?#\d|연구\s?#\d|第\d+项研究')
+
+def internal_number_check():
+    """Study numbers such as "#9" are internal only (founder, Dec 14, 2026): no reader-facing page may say "study #9".
+    Frozen records shown as materials (protocols, reviews, published outputs) and archived versions keep their text."""
+    bad = []
+    for f in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True):
+        rel = os.path.relpath(f, DIST)
+        if re.search(r'/(protocol|reviews|outputs|materials)/|/v\d[\d.]*/', '/' + rel): continue
+        m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', open(f, encoding='utf-8').read()))
+        if m: bad.append(f'{rel}: internal study number "{m.group(0)}" on a reader-facing page (use the study title)')
+    return bad
+
 def embed_check():
     """Every reusable chart of a published study has its "Embed this chart" control directly under the chart."""
     bad = []
@@ -2495,6 +2508,7 @@ def check():
     bad += search_title_check()
     bad += podcast_check()
     bad += embed_check()
+    bad += internal_number_check()
     bad += latest_check()
     bad += dataset_check()
     bad += measures_errors()
