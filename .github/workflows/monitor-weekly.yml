@@ -51,5 +51,11 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit --quiet -m "Monitor: run ${{ github.run_id }}"
-            for i in 1 2 3 4; do git push --quiet origin HEAD:distribution-log && break; sleep $((i * 5)); done
+            saved=no
+            for i in 1 2 3 4 5; do
+              if git push --quiet origin HEAD:distribution-log; then saved=yes; break; fi
+              # Another workflow pushed first: replay this commit on top of it (records are separate files).
+              sleep $((i * 5)); git pull --quiet --rebase origin distribution-log || git rebase --abort
+            done
+            if [ "$saved" != yes ]; then echo "::error::could not save the records to distribution-log"; exit 1; fi
           fi

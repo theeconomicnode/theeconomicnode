@@ -67,7 +67,8 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      interpretation or a challenge to an earlier result). "changelog" entries need date, type, text, why and affects_conclusion.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
- 22. Search description: study.json "search_description" (70-160 characters) is what Google and social cards show:
+ 22. Search title and description: study.json "search_title" (at most 60 characters, no brand) is Google's title and
+     the headline ("title") is at most 60 characters too (founder, Dec 14, 2026); "search_description" (70-160 characters) is what Google and social cards show:
      the question or the finding, its key qualification, its scope; never the method, never stronger than the
      evidence (SEARCH-METADATA.md). Missing, wrong length or process wording = FAIL.
  24. Plain top (founder, Dec 13, 2026: "we must remain accessible and true to charter"): the title, "The finding in one
@@ -87,6 +88,10 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
  26. Cross-study consistency (founder decision, Dec 13, 2026): every figure this study reuses from another study, and
      every figure reused from this study in other studies, site pages, study.json related/connections notes and posts,
      matches its source study (tools/consistency_check.py; rounding to fewer decimals allowed). FAIL on any mismatch.
+ 27. Email digest wording (founder, Dec 14, 2026): the study.json fields the weekly email uses (reader_question,
+     finding_sentence, why_it_matters, does_not_show) are plain: no technical term or process wording from the page-top
+     list (tools/plain_words.py), no result label, no sentence over 35 words (tools/distribute/digest.py
+     study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -200,18 +205,7 @@ def structure_errors(page_text):
         errs.append('<!-- where-next --> must come after layer 1, before layer 2')
     return errs
 
-AUDIT_WORDING = re.compile(r"\b(?:the|our|frozen|confirmation) protocol\b|\bprotocol's|timestamp|SHA-256|\bsha256\b|red team|"
-                           r"\bAI reviews?\b|outside review|artefact review|peer review|confirmatory (?:run|scan|test)s?|"
-                           r"exploratory (?:scan|result)s?|pre-?registered|OpenTimestamps|frozen (?:run|rule|code|test|protocol)s?|"
-                           r"review responses|audit trail", re.I)
-
-PLAIN_TOP_TERMS = ['velocity', 'turnover', 'utxo', 'unspent transaction output', 'outputs?', 'elasticity', 'hazards?',
-                   'residuals?', 'bootstrap', 'regressions?', 'coefficients?', 'specifications?', 'decomposition',
-                   'percentiles?', 'quartiles?', 'cohorts?', 'confidence interval', 'intervals?', 'p-value',
-                   'statistically significant', 'standard errors?', 'log(?:arithm)?', 'hhi', 'null', 'hypothes[ie]s',
-                   r'h\d', 'sensitivity', 'fitted', 'age mix', 'stock', 'window averages?', 'thresholds?',
-                   'deviation', 'median', 'variance', 'distribution', 'covariates?', 'proxy', 'denominator']
-PLAIN_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS) + r')\b', re.I)
+from plain_words import AUDIT_WORDING, PLAIN_TOP_TERMS, PLAIN_TOP_RE  # noqa: E402  (shared with the email digest)
 
 
 FINDING_MAX_WORDS = 30  # founder, December 13, 2026: hard limit
@@ -364,6 +358,20 @@ BROWSE_LINK = re.compile(r'href="https://github\.com/[^"]+/(?:tree|blob)/[^"]*"'
 
 SEARCH_PROCESS = re.compile(r'\b(protocol|pre-?regist\w*|timestamp\w*|frozen|red[- ]team|confirmatory|exploratory|'
                             r'hypothes\w*|tested with|predictions?)\b', re.I)
+
+TITLE_MAX = 60   # founder, Dec 14, 2026: headline and search title at most 60 characters (Google cuts at about 60)
+
+def search_title_errors(meta):
+    t = (meta.get('search_title') or '').strip(); h = (meta.get('title') or '').strip(); bad = []
+    if not t:
+        bad.append('study.json search_title is missing (what a searcher types plus what the page is about, at most 60 characters; SEARCH-METADATA.md)')
+    elif len(t) > TITLE_MAX:
+        bad.append(f'search_title is {len(t)} characters (want at most {TITLE_MAX})')
+    elif 'Economic Node' in t:
+        bad.append('search_title must not carry the brand')
+    if len(h) > TITLE_MAX:
+        bad.append(f'headline (study.json title) is {len(h)} characters (want at most {TITLE_MAX}: shorter, plain, same finding)')
+    return bad
 
 def search_description_errors(meta):
     d = (meta.get('search_description') or '').strip()
@@ -640,6 +648,10 @@ def main(d):
     out('FAIL' if se else 'PASS', 'reading structure' + (': ' + '; '.join(se) if se else ': summary and layers 2-3 collapsed, where-next after layer 1'))
     pt_e, pt_w = plain_top(page)
     out('FAIL' if pt_e else ('WARN' if pt_w else 'PASS'), 'plain top' + (': ' + '; '.join(pt_e + pt_w) if pt_e or pt_w else ': title, one-sentence finding and summary in plain language'))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'distribute'))
+    import digest
+    de = digest.study_email_errors(meta)
+    out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
     le = layer1_errors(page)
@@ -665,6 +677,8 @@ def main(d):
     out('FAIL' if le else 'PASS', 'lineage' + (': ' + '; '.join(le[:5]) if le else f': origins and {len(meta.get("depends_on") or [])} dependency(ies) stated'))
     nq = next_question_overlaps(meta, d)
     out('WARN' if nq else 'PASS', 'next questions' + (': near-repeats of other studies (rewrite as a different angle or use addresses): ' + '; '.join(nq[:5]) if nq else ': distinct from other studies\' next questions'))
+    st = search_title_errors(meta)
+    out('FAIL' if st else 'PASS', 'search title and headline length' + (': ' + '; '.join(st) if st else f': {len(meta["search_title"].strip())} and {len(meta["title"].strip())} characters'))
     sd = search_description_errors(meta)
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
     me = mention_errors(meta, page)

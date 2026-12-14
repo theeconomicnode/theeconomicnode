@@ -8,6 +8,7 @@ name: "Research: weekly question discovery"
 on:
   schedule:
     - cron: '37 22 * * 0'     # Sunday 5:37 PM New York; Claude triages the same evening
+    - cron: '37 22 * * 3'     # Wednesday 5:37 PM New York: mid-week current-events pass (same collection)
   push:
     branches: [main]
     paths: ['tools/discovery/**', '.github/workflows/research-discovery.yml']
