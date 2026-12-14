@@ -1,0 +1,82 @@
+{
+ "post": "2026-12-17-why-bitcoin-fees-weigh-more-on-small-transactions-bank-two-answers",
+ "post_sha256": "585d1c1dbc2e8e52537f886ebc2ea926017f111e55ed40ae3c9cce1ee47d08eb",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 22971,
+  "completion_tokens": 7621,
+  "total_tokens": 30592,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3345,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold until the two figures are tied to their respective populations and comparisons. The 72% is from the full-count fitted trend; the published 4.0× comparison excludes transactions matching data-carrying patterns.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 and claim table",
+   "problem": "“Large ones took about 4 times the space” drops the exclusion behind the quoted 4.0× estimate and does not identify the size classes. Following the full-count trend, it reads as the same population. The study reports 3.8× for the full count and 4.0× when data-carrying transactions are excluded.",
+   "fix": "Use “Leaving out data-carrying transactions and averaging the ten years equally (on a logarithmic scale), the average transaction of $10,000 or more took about 4.0 times as much space” as “the average transaction under $100.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Mostly a higher bid per byte (about 72%)” does not name what the percentage is a share of. It is not a share of the fee paid or a pooled estimate over transactions. It is the rate's contribution to the mean fitted elasticity across ten years, measured per virtual byte.",
+   "fix": "Use “In the fitted relationship across transactions” and “Averaged over the ten years, the fee rate accounts for about 72% of the elasticity.” Use “per virtual byte” rather than “per byte.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Mostly a higher bid per byte (about 72%)” does not identify the full count or show how much the result changes under the exclusion used for the second answer. That contrast matters when the two figures are presented side by side.",
+   "fix": "Identify 72% with “the full count” and add “Without data-carrying transactions, the rate accounts for about 55% of the elasticity rather than 72%, and was the larger part in only 5 of 10 years.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Mostly size: large ones took about 4 times the space” gives the space ratio, but not the fee gap it is being compared with. The parallel phrasing also makes it easy to read the second answer as an exact fee breakdown, like the fitted slope split.",
+   "fix": "Add “The size difference was about 80% of the fee difference” and “This is a comparison, not an exact breakdown.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, chart companion text",
+   "problem": "“Stacked bar chart, 2017 to 2026” gives the date labels and the main takeaway but no source or exact cutoff. It also leaves “elasticity” undefined for a reader using the alt.",
+   "fix": "Retain “Source: The Economic Node, nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026 (run of December 14, 2026).” Gloss elasticity as “the percentage rise in the fee for a 1% rise in value.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, part 1 image",
+   "problem": "The supplied “Stacked bar chart” image alt indicates an image in the text-only X version.",
+   "fix": "Omit the chart on X and retain the two comparisons in the post text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered chart itself retains the published source credit, axes and caption; only its alt text was supplied."
+ ],
+ "responses": {}
+}

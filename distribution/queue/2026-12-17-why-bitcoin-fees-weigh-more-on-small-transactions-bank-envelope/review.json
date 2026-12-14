@@ -1,0 +1,48 @@
+{
+ "post": "2026-12-17-why-bitcoin-fees-weigh-more-on-small-transactions-bank-envelope",
+ "post_sha256": "044b16119fb588430f90418ed0ee25adf3b5722cf3381d7e9a153a1c9dd6cf9e",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 22971,
+  "completion_tokens": 7621,
+  "total_tokens": 30592,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3345,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a correction to what Bitcoin prices. The postage analogy and the same-space, same-rate example are supported, but the fee is for a transaction's block space, not for an individual payment.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“Bitcoin prices a payment” names the wrong unit. One transaction can carry several payments or none, and the example that follows compares transaction fees, not fees for individual payments.",
+   "fix": "Replace the opening with “Postage priced by the envelope, not the contents” and keep the two-transaction example."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Whether they move $20 or $50,000” is an illustration, not a finding from the measured period. The post explains the pricing rule but stops before saying what the study observed.",
+   "fix": "Add “Across 2017–2026, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
