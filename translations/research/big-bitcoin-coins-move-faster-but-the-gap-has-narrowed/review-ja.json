@@ -1,0 +1,410 @@
+{
+ "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
+ "lang": "ja",
+ "translation_sha256": "cad3a033a39e29b37682f0c1d5db65ac08f5d882d14789ee8947cc635ec88e67",
+ "source_sha256": "a441c8f43f1640965304abe337a3ea22f3627c010938af7751782e15a0cc532a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 120606,
+ "tokens_in": 35920,
+ "tokens_out": 13831,
+ "cost_usd": 0.1051,
+ "usage": {
+  "prompt_tokens": 35920,
+  "completion_tokens": 13831,
+  "total_tokens": 49751,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6195,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Japanese changes some of the study’s comparisons and thresholds, and several chart explanations make it sound as though coin sizes or coin counts changed when the measure is turnover. The title, methods, and related-research link also need the specific corrections listed below.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "「大口のコイン」 drops Bitcoin from the title, leaving the subject unclear when the title is displayed on its own.",
+   "fix": "ビットコインでは、金額の大きいコインほど速く動くが、その差は縮まった"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「コインの大きさ」 omits Bitcoin, and 「回転が速かった」 drops the magnitude qualifier “far.”",
+   "fix": "ビットコインのコインは、金額の大きさから動く頻度を予測できるのでしょうか。2014–2025 年には、金額の大きいコインの回転は小さいコインよりはるかに速かったものの、その差は約 54 倍から 2023–25 年には 6.5 倍に縮まりました。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「大口のビットコインのコイン」 is a machine-like construction that obscures what is large: the amount in each coin.",
+   "fix": "ビットコインでは、金額の大きいコインほど速く動くが、その差は縮まった"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "「作られ使われたすべてのコイン」 can mean only coins that were both created and spent. The reconstruction requires separate tallies of creations and spendings, including creations that have not been spent.",
+   "fix": "コインが帯を移ることはないので、最初のブロック以降に作られたコインと使われたコインをそれぞれ集計すれば、各帯に毎日どれだけのビットコインがあったかがわかります。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "「平均的な一日に持っていたビットコイン」 can be read as holdings on a representative day rather than the average of daily holdings, which is the denominator.",
+   "fix": "ある大きさの帯から一年間に使われたビットコインの量を、その帯の日ごとの保有量の平均で割ったものです。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "「八つの帯が大きさの順に並び」 reads as a statement about how the size bands were arranged, not the finding that their turnover ranked in size order.",
+   "fix": "期間全体で見ると、八つの帯は金額が大きいほど回転が高く、最も大きい帯の回転は最も小さい帯の約 39 倍でした。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "「コイン一つの送金」 can mean a send that delivers one coin. The subset is defined by using one coin as the input, not by what the recipient gets.",
+   "fix": "2023–25 年には、入力にコインを一つだけ使う最も単純な送金に限ると、小口のコインは使われたときにもはや古いほうではありませんでした。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 48,
+   "problem": "「ある年の一つのコインの大きさ」 reads as the size of an individual coin. Each cell corresponds to a size band for one year.",
+   "fix": "<b>読み方：</b>各セルは、ある年の一つの大きさの帯を表します。行を横に読むとその年の帯どうしを比べられ、列を縦に読むと同じ帯の年ごとの変化がわかります。"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 52,
+   "problem": "「最も高い期間と最も低い期間の差」 does not identify what is highest and lowest. The 6–11 figure is the ratio of the largest period-level size gap to the smallest, not an additional largest-to-smallest coin comparison.",
+   "fix": "特定の月がこれらの数字に与える影響を考慮しても、大きさによる差を表す倍率は、最も高い期間で最も低い期間の約 6～11 倍です。"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 53,
+   "problem": "「2022 年以降」 includes 2022, whereas “after 2022” excludes it. The distinction matters because 2022 is in the earlier period.",
+   "fix": "2022 年の後に、大きさによる差は縮まった"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "「その大きさが大きく変化した」 says that coin size changed; a spread between dots means that turnover changed within a fixed size band. 「大きさどうしが…近くに集まっています」 likewise needs to identify what converged.",
+   "fix": "<b>読み方：</b>各行は一つの大きさの帯を表し、各点はある期間にその帯のコインが使われた頻度を示します。同じ行の点どうしが離れているほど、その帯の回転が期間によって大きく変わったことを意味します。目盛りは倍率で進みます：1、3、10、30、100。2023–25 年（濃い点）には、帯ごとの回転が以前よりずっと近づいています。"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "「五分の一から三分の一になりました」 can describe a rise from one fifth to one third rather than a range across bands. 「どれだけ頻繁か」 also drops the comparison with smaller coins from the main finding.",
+   "fix": "0.01 から 1 BTC の各帯で、2023–25 年にコインが使われた頻度は、2014–19 年の五分の一～三分の一の範囲でした。〔結び〕2014–2025 年には大きいコインほど頻繁に使われましたが、小さいコインの何倍の頻度で使われるかは大きく変わったため、大きさによる差はこの仕組みの固定的な特徴ではありません。"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 79,
+   "problem": "「支出のうち…ものの割合」 can be read as a share of spending events, and 「平均年齢」 does not clearly identify which coins are averaged.",
+   "fix": "100 BTC 以上のコインから使われたビットコインの総額のうち、10,000 BTC 以上のコインが占める割合と、10,000 BTC 以上のコインが使われたときの平均年齢"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 80,
+   "problem": "「支出全体のうち…ものの割合」 does not distinguish a share of the amount spent from a share of spending events. The age figures also need to be attached to the 10,000 BTC-or-more coins, not the entire 100+ BTC band.",
+   "fix": "縦棒：100+ BTC のコインから使われたビットコインの総額のうち、10,000 BTC 以上のコインが占める割合。2014-19 年 5%、2020-22 年 54%、2023-25 年 14%、2026 年（12月8日まで）22%。10,000 BTC 以上のコインが使われたときの平均年齢：31 日、0.7 日、19 日、11 日。"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 85,
+   "problem": "「支出全体のうち…ものの割合」 does not distinguish a share of the amount spent from a share of spending events. The age figures also need to be attached to the 10,000 BTC-or-more coins, not the entire 100+ BTC band.",
+   "fix": "縦棒：100+ BTC のコインから使われたビットコインの総額のうち、10,000 BTC 以上のコインが占める割合。2014-19 年 5%、2020-22 年 54%、2023-25 年 14%、2026 年（12月8日まで）22%。10,000 BTC 以上のコインが使われたときの平均年齢：31 日、0.7 日、19 日、11 日。"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 92,
+   "problem": "「支出の半分以上」 means at least half, while “more than half” excludes exactly half. The sentence deliberately contrasts that strict comparison for the amount spent with the “at least half” threshold for the spending rate.",
+   "fix": "つまり、これらのコインは支出額の半分を超える割合を占めていましたが、その期間の支出率の少なくとも半分を説明するとはデータからは言えません。"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 94,
+   "problem": "「2022 年以降」 includes 2022, and 「コインの大きさどうしは互いに近づきました」 says the coin sizes themselves converged. The turnover rates converged after 2022.",
+   "fix": "2022 年の後には、コインの大きさ別の回転が互いに近づきました。変化は、金額の大きい帯だけで起きたわけではありません。"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 95,
+   "problem": "「大口と小口のコインが近づいた」 leaves the reader to infer that the amounts in the coins converged, rather than their turnover rates.",
+   "fix": "大口と小口のコインの回転が近づいた"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 97,
+   "problem": "「線は 2023-25 年に近づく」 can read as the lines approaching that period rather than one another in that period. 「当てはめた上下の差」 also leaves the endpoints of the fitted ratio unidentified.",
+   "fix": "2023-25 年には線どうしが近づきます。当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比は、順に 54 倍、38 倍、6.5 倍です。"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 106,
+   "problem": "「当てはめた上下の差」 does not identify the endpoints and can suggest subtraction or the chart’s vertical extremes. The figures are ratios of fitted turnover at the largest and smallest size bands.",
+   "fix": "当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比：2014–19 年 54×、2020–22 年 38×、2023–25 年 6.5×。"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "「線は 2023-25 年に近づく」 can read as the lines approaching that period rather than one another in that period. 「当てはめた上下の差」 also leaves the endpoints of the fitted ratio unidentified.",
+   "fix": "2023-25 年には線どうしが近づきます。当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比は、順に 54 倍、38 倍、6.5 倍です。"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 116,
+   "problem": "「当てはめた上下の差」 does not identify the endpoints and can suggest subtraction or the chart’s vertical extremes. The figures are ratios of fitted turnover at the largest and smallest size bands.",
+   "fix": "当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比：54×、38×、6.5×。"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 117,
+   "problem": "「各線は一つのコインの大きさ」 can read as the size of one coin. 「大きさどうしの振る舞い」 then attributes behaviour to the sizes rather than to the coin bands.",
+   "fix": "<b>読み方：</b>各線は一つの大きさの帯を表します。オレンジの線は 100 BTC 以上、青の線は 1,000–10,000 sats です。線どうしが近づくのは、帯ごとのコインの動き方が似てきたことを意味します。目盛りは倍率で進みます。"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 119,
+   "problem": "「保有量が約 2.7 倍から 4.6 倍に増え」 can say that holdings rose from 2.7 times to 4.6 times. The figures are the range of growth factors across bands, each relative to its own 2016 holdings.",
+   "fix": "0.001 から 1 BTC の各帯では、保有量が 2016 年の約 2.7～4.6 倍となり、これが回転の低下の約半分以上を占めます。"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 121,
+   "problem": "「年内の短い集中」 does not say what could have been concentrated. The limitation is that the annualised check cannot rule out a brief surge in activity within the year.",
+   "fix": "これは一つの帯の水準を確かめるもので、すべての大きさの帯にわたるパターンを確かめるものではなく、年内の短い期間にコインの動きが急増した可能性も否定できません。"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 134,
+   "problem": "「誰がある大きさの帯を持っているのか」 asks who owns a size band, rather than who holds the coins in it. 「お金が持ち主を変えることではありません」 also obscures the distinction between what the metric measures and which events can be included in it.",
+   "fix": "ある帯に属するコインを誰が保有しているのか、なぜそれらが動くのかはわかりませんし、誰かを特定しようともしません。〔指標の説明〕測っているのはコインの移動であって、異なる人の間でのお金の受け渡しではありません。"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 136,
+   "problem": "「コインの大きさは…違う使われ方をしています」 makes size itself the thing being used. 「より多くのビットコインが保有される…コインに落ち着いた」 can attach the larger holdings to the destination coins rather than describe the increase in holdings. 「金額を固定した…帯の間で移動させる」 also risks suggesting that existing coins change bands.",
+   "fix": "<b>示唆すること：</b>コインの大きさと移動の関係が変わり、大きさ別に見たコインの使われ方がビットコインの最初の十年とは異なっていることを示唆しています。〔保有量の仮説〕あるいは、誰の支出頻度も変わらないまま、中くらいの大きさのコインとして保有されるビットコインが増えたこと。〔価格の仮説〕価格の変動で使われる金額が変わり、ビットコイン建てで固定した区分の別の帯に入ること。"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 138,
+   "problem": "「より多くのコインを持つと推定されたエンティティ」 attaches estimation to the holdings alone. The English describes entities that were themselves estimated, then compares them by holdings.",
+   "fix": "関連する研究として、ほかの四つのブロックチェーンを対象にした <a href=\"https://arxiv.org/abs/2201.13416\">Campajola、D'Errico、Tessone</a> は、データから推定したエンティティのうち、より多くのコインを保有するエンティティほど、そのコインを速く動かしていたことを見いだしました。"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 141,
+   "problem": "「どれだけが…依存しているかに範囲を与えます」 is unclear and can imply a two-sided range. The study establishes an upper bound on the contribution to peak turnover, not a lower bound.",
+   "fix": "2020–22 年の回転のピークに対して、最大級のコインがどこまで寄与しうるかの上限を示します。"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 143,
+   "problem": "「これほど多く」 drops the comparison in “so much more,” and 「2020 年以降」 includes 2020 rather than starting after it.",
+   "fix": "なぜ 2020 年より後に、0.001 から 1 BTC のコインとして保有されるビットコインが、それ以前よりもこれほど増えたのでしょうか？"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 144,
+   "problem": "「2022 年以降」 includes 2022, while the question is about the increase after that year.",
+   "fix": "2022 年の後に最も小さいコインの回転が上がったのは、手数料の状況によって動きやすくなったからでしょうか、それともコインの作られ方によるのでしょうか？"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 149,
+   "problem": "「未使用トランザクション出力」 is the page’s first use of “transaction output,” but the required first-use form 「出力（アウトプット）」 appears only later, in segment 177.",
+   "fix": "（専門的には「未使用のトランザクション出力（アウトプット）」と呼ばれます。）"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 154,
+   "problem": "「10,000 BTC のコイン」 reads as coins of exactly 10,000 BTC. The English FAQ uses shorthand for the previously defined cohort of coins of 10,000 BTC or more.",
+   "fix": "では、10,000 BTC 以上のコインは重要ではなかったのですか？"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 155,
+   "problem": "「半分以上」 includes exactly half, while “more than half” does not. The comparison is about the amount of bitcoin spent, not the number of coins.",
+   "fix": "2020–22 年に 100 BTC 以上のコインから使われたビットコインの総額のうち、半分を超える割合を占めていました。"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 162,
+   "problem": "「背景を与える研究」 can imply that the linked study provides context for this one, reversing “Gives context to.” The cited page’s English title is also missing.",
+   "fix": "<b>この研究が背景を補う関連研究：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small coins move more, while bitcoin as a whole moves less [小口のコインはより頻繁に動く一方、ビットコイン全体の動きは減っている]</a>。"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 177,
+   "problem": "「累積の作成から支出を引いた」 subtracts a value from an activity rather than clearly specifying the two cumulative amounts. 「当てはめた上下の比」 does not identify the size-band endpoints, and 「10,000 BTC 以上で作られた」 can read as a creation cost rather than the amount in the coin at creation. With the first-use form moved to segment 149, 「出力（アウトプット）」 should be 「出力」 here.",
+   "fix": "「作られた出力と使われた出力の日次の件数と金額」／「各帯のストックは、ジェネシス以降に作られた出力の累計から使われた出力の累計を差し引いたものです。」／「H2 当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比（b1–b8 にわたる回転の自然対数の傾きを 7 倍し、その値を exp に入れたもの）」／「H3 作成時の金額が 10,000 BTC 以上だったコイン（2020–22 年の b8 の支出額の 54%、使用時の平均年齢 0.7 日）を除くと、2020–22 年の b8 の回転は最大 47% 下がります（74.4 から下がっても 39.3 を下回らない）。」"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 180,
+   "problem": "「作られ使われたすべての出力」 can restrict the stock reconstruction to outputs that were both created and spent, excluding unspent outputs.",
+   "fix": "ブロック 0 から 979,414（2026年12月9日）までに作られた出力と使われた出力をそれぞれすべて集計し、再構成したストック"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "「3 か月ごとのブロック」 suggests blocks taken at three-month intervals or a fixed partition. The English specifies the length of each bootstrap block.",
+   "fix": "月単位のブロック・ブートストラップ区間（各期間内で長さ 3 か月のブロックを使用し、再標本化は 1,000 回）"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 194,
+   "problem": "「当てはめた上下の回転の比」 can be read as a ratio of the fitted maximum and minimum turnover values. The endpoints are the largest and smallest size bands.",
+   "fix": "当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比は 53.9（2014–19）、38.5（2020–22）、6.5（2023–25）。期間間の最大値 ÷ 最小値は 8.3（5.9–11.3）。"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 195,
+   "problem": "「10,000 BTC 以上で作られた」 obscures that 10,000 BTC is the coin’s amount at creation. 「100+ BTC の支出価値」 and 「コイン加重」 do not clearly distinguish the amount-weighted spending share from the age average that gives each coin equal weight.",
+   "fix": "作成時の金額が 10,000 BTC 以上だったコインは、2020–22 年に 100+ BTC のコインから使われたビットコインの総額の 54% を占めた（使用時の年齢をコインごとに単純平均すると 0.7 日）。"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 198,
+   "problem": "「コイン加重」 can be read as weighting each coin by the amount it carries. The age average here gives each coin equal weight, unlike the value-weighted construction check.",
+   "fix": "年間の価値回転。使われたときの平均年齢（日、コインごとの単純平均）。"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 225,
+   "problem": "「期間の間で ≥ 2 異なる」 can mean an additive difference of at least 2. The test applies a factor-of-2 threshold to the lower 95% bound of the largest period ratio divided by the smallest.",
+   "fix": "H2 時期への依存：当てはめから求めた最大サイズ帯と最小サイズ帯の回転の比（b1–b8 にわたる回転の自然対数の傾きを 7 倍し、その値を exp に入れたもの）について、期間間の最大値 ÷ 最小値の 95% 下限が ≥ 2。"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 228,
+   "problem": "「10,000 BTC 以上で作られた」 can mean that the coins cost at least 10,000 BTC to create. The cutoff is their amount at creation.",
+   "fix": "H3 極端なコインへの感度：作成時の金額が 10,000 BTC 以上だったコインを除くと、ストックの保守的な境界値でも 2020–22 年の b8 の回転が ≥ 50% 下がる。もう一方の境界値でも低下幅が &lt; 50% なら不支持。"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 229,
+   "problem": "「74.4 から少なくとも 39.3 へ」 can be read as a fall reaching at least as far as 39.3. In the English, 39.3 is a floor on the remaining turnover, not a minimum size of the fall.",
+   "fix": "最大 47.2%（74.4 から下がっても 39.3 を下回らない）。低下幅に有限の下限なし。"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 231,
+   "problem": "「探索の範囲外」 can mean that the question was outside the scope of the exploration. The point is that the 2026 data were not used in exploration.",
+   "fix": "H4 2026 年の12月8日まで（記述的、探索には使っていないデータ）：b8 の回転 ≤ 2020–22 年の水準の半分"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 234,
+   "problem": "「10,000 BTC 以上で作られた」 obscures the coin-amount cutoff; 「日付付け」 obscures the differing time resolutions that prevent exact stock reconstruction. 「コイン加重」 can be read as weighting age by coin value rather than giving each coin equal weight.",
+   "fix": "<b>最も大きいコインのストック：</b>作成時の金額が 10,000 BTC 以上だったコインの支出額は月単位で正確にわかりますが、ストックは上限と下限の間でしか特定できません。チェーン全体の記録では、作成時点は 1,000 ブロック単位の区間で、使用時点は月単位で記録されているためです。b8 の支出額に占めるこれらのコインの割合は 5%（2014–19）、54%（2020–22）、14%（2023–25）です。使用時の年齢をコインごとに単純平均すると、順に 31 日、0.7 日、19 日です。"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 238,
+   "problem": "「最も大きいコインの限界にのみ使っています」 suggests inherent limits of the coins rather than bounds estimated using the cohort records. This obscures the distinction between the uses of the two datasets.",
+   "fix": "この研究では、回転の計算には日次の表を使い、コホート記録は最大級のコインについて境界値を求めるためだけに使っています。"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 242,
+   "problem": "「スクリプト」 departs from the fixed technical term `script`, which must remain unchanged. 「運ぶ金額」 also obscures the exclusion rule: OP_RETURN data outputs are excluded regardless of the amount assigned to them.",
+   "fix": "OP_RETURN のデータ出力（script の種類が nulldata。出力の金額は問いません）と、金額がゼロの出力は数えません。"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 289,
+   "problem": "「弱まりつつある」 makes an ongoing trend claim. The verdict supports a weakening between the periods specified in the test.",
+   "fix": "支持（勾配の弱まり）"
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 292,
+   "problem": "「どれだけが…依存しているかに範囲を与えます」 is unclear and can imply a two-sided range. The study establishes an upper bound on the contribution to peak turnover, not a lower bound.",
+   "fix": "2020–22 年の回転のピークに対して、最大級のコインがどこまで寄与しうるかの上限を示します。"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 293,
+   "problem": "「Delgado-Segura らの共著者」 credits the co-authors of Delgado-Segura and others, not Delgado-Segura and the co-authors themselves. 「自己内の回転」 obscures self-churn, and bare 「速度」 does not identify the monetary velocity finding.",
+   "fix": "「約一時間以内に再送されたコインを同じ主体内での移動として扱っています」／「<a href=\"https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf\">Delgado-Segura と共著者</a>はある時点の未使用コインの集合を記述し」／「<a href=\"https://arxiv.org/abs/2201.13416\">Campajola、D'Errico、Tessone</a> は、ほかの四つのブロックチェーンで、クラスタリングで推定された主体のうち、保有資産が多い主体ほど通貨の流通速度が高いことを見いだしました。」"
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 310,
+   "problem": "「確認結果を置き換えるものでもありません」 says that the file does not replace a confirmation result, but leaves open whether it is itself a new confirmation result. The English explicitly disclaims that status.",
+   "fix": "P009c の機械可読な出力の修正記録（data/p009c_correction.json）：別ファイルであり、再実行の結果でも、元の確認結果に代わる新たな確認結果でもありません。"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 316,
+   "problem": "「作られ使われたコインと sats」 can describe only coins and amounts that were both created and spent. The daily table provides separate totals for creation and spending, each in coin counts and sats.",
+   "fix": "（作られたコインと使われたコインそれぞれの件数と sats 建ての金額、および使われたコインの年齢の合計。2009-01-03 から 2026-12-09）"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered charts and tables were not provided, so their visual encodings and any labels or values not included in the segments could not be checked.",
+  "The contents of linked pages, files, and archives were not part of the supplied material."
+ ],
+ "responses": {}
+}
