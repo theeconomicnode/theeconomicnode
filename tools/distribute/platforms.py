@@ -558,7 +558,10 @@ def youtube(post, parts):
         'refresh_token': _env('YOUTUBE_REFRESH_TOKEN'), 'grant_type': 'refresh_token'})).json()['access_token']
     vid = post.data['video']
     path = os.path.join(post.dir, vid['file'])
-    meta = {'snippet': {'title': vid['title'], 'description': tag_text(parts[0].get('text', ''), 'youtube', post.id),
+    desc = tag_text(parts[0].get('text', ''), 'youtube', post.id)
+    if '#' not in desc:     # founder, Dec 14, 2026: a few relevant hashtags, never a block; YouTube shows the first ones
+        desc += '\n\n' + q.YOUTUBE_TAGS
+    meta = {'snippet': {'title': vid['title'], 'description': desc, 'tags': ['bitcoin', 'economics', 'research'],
                         'categoryId': '27', 'defaultLanguage': 'en'},     # 27 = Education
             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False,
                        'containsSyntheticMedia': bool(vid.get('synthetic'))}}   # AI-voice narration is disclosed

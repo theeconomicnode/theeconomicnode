@@ -645,7 +645,11 @@ def check_review(post):
 # The long narrated 16:9 video stays YouTube only. Test posts, email-only posts and articles are never mirrored.
 MIRRORS = ('tiktok', 'instagram', 'threads', 'facebook')
 MIRROR_LIMITS = {'tiktok': 2200, 'instagram': 2200, 'threads': 500, 'facebook': 10000}
-MIRROR_TAGS = {'tiktok': '#Bitcoin #Economics #Research', 'instagram': '#Bitcoin #Economics #Research'}
+# Hashtags (founder, Dec 14, 2026: where appropriate, the minimum effective number, never a long block). TikTok and
+# Instagram: three. Threads takes one topic tag per post. YouTube: two in the description (platforms.youtube).
+# Bluesky, X and Nostr posts carry none in their text (rule above; Nostr topics go in event tags, communities.py).
+MIRROR_TAGS = {'tiktok': '#Bitcoin #Economics #Research', 'instagram': '#Bitcoin #Economics #Research', 'threads': '#Bitcoin'}
+YOUTUBE_TAGS = '#Bitcoin #Economics'
 AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'
 
 
@@ -684,6 +688,10 @@ def mirror_parts(post, platform):
     base = [dict(p) for p in _base_parts(post)]
     vid = post.data.get('video') or {}
     if platform == 'threads':
+        tag = MIRROR_TAGS.get('threads')
+        first = base[0].get('text', '').rstrip() if base else ''
+        if tag and first and '#' not in first and len(first) + len(tag) + 2 <= MIRROR_LIMITS['threads']:
+            base[0]['text'] = first + '\n\n' + tag        # only where it fits; a post is never dropped for a tag
         return base
     text = '\n\n'.join(p.get('text', '').strip() for p in base if p.get('text', '').strip())
     if vid.get('synthetic') and 'AI-generated voice' not in text:
