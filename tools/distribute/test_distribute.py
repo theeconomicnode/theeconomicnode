@@ -318,10 +318,24 @@ text = "t"
         self.run_publish({**env, 'BUFFER_API_KEY': 'k'})                  # key alone: no mirror goes out
         self.assertEqual([s for s in self.sent if s[1] in q.MIRRORS], [])
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
+        # Mirrors catch up on older posts, oldest first, one send per mirror per run (founder, Dec 14, 2026).
+        self.assertIn(('old', 'threads'), self.sent)
+        self.assertIn(('old', 'facebook'), self.sent)
+        self.assertNotIn(('due', 'threads'), self.sent)                   # spaced: MIRROR_GAP_HOURS after the last one
+        self.assertNotIn(('old', 'instagram'), self.sent)                 # no image: Instagram is not a target
+        self.assertNotIn(('old', 'tiktok'), self.sent)                    # not a video
+        self.sent.clear()
+        self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
+        self.assertEqual([s for s in self.sent if s[1] in q.MIRRORS], [])  # still inside the gap
+        for pid in ('old',):
+            for m in ('threads', 'facebook'):
+                f = os.path.join(self.state, 'posts', pid, f'{m}.json')
+                rec = json.load(open(f))
+                rec['recorded_at'] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=__import__("publish").MIRROR_GAP_HOURS + 1)).isoformat()
+                json.dump(rec, open(f, 'w'))
+        self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         self.assertIn(('due', 'threads'), self.sent)
         self.assertIn(('due', 'facebook'), self.sent)
-        self.assertNotIn(('due', 'instagram'), self.sent)                 # no image: Instagram is not a target
-        self.assertNotIn(('due', 'tiktok'), self.sent)                    # not a video
 
     def test_mirror_targets_and_parts(self):
         now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
@@ -564,3 +578,47 @@ class XTokenTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RewriteMapTests(unittest.TestCase):
+    """After a history rewrite, approval finds the pull request through distribution/history-rewrite-map.tsv."""
+
+    def setUp(self):
+        import publish
+        self.publish = publish
+
+    class Resp:
+        def __init__(self, data): self.data = data
+        def raise_for_status(self): pass
+        def json(self): return self.data
+
+    def approve(self, root, sha, pr_data):
+        def get(url, **kw):
+            return self.Resp([] if '/commits/' in url else pr_data)
+        run = mock.Mock(return_value=mock.Mock(stdout=sha + '\n'))
+        env = {'DISTRIBUTION_APPROVERS': 'founder', 'GITHUB_REPOSITORY': 'o/r', 'GITHUB_TOKEN': 't'}
+        with mock.patch.object(q, 'ROOT', root), mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch('requests.get', get), mock.patch.object(self.publish.subprocess, 'run', run):
+            return self.publish.approval(os.path.join(root, 'distribution', 'queue', 'x'))
+
+    def test_map(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, 'distribution'))
+            with open(os.path.join(root, 'distribution', 'history-rewrite-map.tsv'), 'w') as f:
+                f.write('# new commit\tpull request\nabc123\t42\n')
+            self.assertEqual(self.publish.rewrite_pr('abc123', root), 42)
+            self.assertIsNone(self.publish.rewrite_pr('def456', root))
+            merged = {'base': {'ref': 'main'}, 'merged_at': '2026-12-01', 'merged_by': {'login': 'Founder'}}
+            ok, why = self.approve(root, 'abc123', merged)
+            self.assertTrue(ok, why)
+            self.assertIn('#42', why)
+            ok, _ = self.approve(root, 'def456', merged)              # not in the map: pushed straight to main
+            self.assertFalse(ok)
+            ok, _ = self.approve(root, 'abc123', {**merged, 'merged_at': None})
+            self.assertFalse(ok)
+            ok, _ = self.approve(root, 'abc123', {**merged, 'merged_by': {'login': 'someone'}})
+            self.assertFalse(ok)
+
+    def test_no_map(self):
+        with tempfile.TemporaryDirectory() as root:
+            self.assertIsNone(self.publish.rewrite_pr('abc123', root))

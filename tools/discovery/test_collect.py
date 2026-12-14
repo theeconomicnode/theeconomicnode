@@ -65,10 +65,13 @@ class Feeds(unittest.TestCase):
 class Run(unittest.TestCase):
     def setUp(self):
         self.saved = dict(C.SOURCES)
+        self.saved_news = C.news
+        C.news = lambda store, now, dry_run=False, days=C.DEFAULT_DAYS: ([], {})     # offline
 
     def tearDown(self):
         C.SOURCES.clear()
         C.SOURCES.update(self.saved)
+        C.news = self.saved_news
 
     def test_run_writes_new_items_and_state_and_dedupes(self):
         calls = []
@@ -121,6 +124,26 @@ class Run(unittest.TestCase):
         finally:
             C.arxiv_search, C.crossref_search = saved
             C.time.sleep = sleep
+
+    def test_news_keeps_testable_subjects_once(self):
+        rss = b'''<rss><channel>
+        <item><title>Fed cuts interest rates</title><link>https://n/1</link><pubDate>Sat, 12 Dec 2026 10:00:00 +0000</pubDate><description>x</description></item>
+        <item><title>Celebrity wedding</title><link>https://n/2</link><pubDate>Sat, 12 Dec 2026 10:00:00 +0000</pubDate><description>y</description></item>
+        <item><title>Old bitcoin story</title><link>https://n/3</link><pubDate>Sat, 01 Nov 2026 10:00:00 +0000</pubDate><description>z</description></item>
+        </channel></rss>'''
+        saved_get, saved_feeds = C.get, dict(C.NEWS_FEEDS)
+        C.get = lambda url, params=None, headers=None, as_json=True: rss
+        C.NEWS_FEEDS.clear()
+        C.NEWS_FEEDS['t'] = 'https://feed'
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rows, st = self.saved_news(d, NOW)
+                self.assertEqual([r['url'] for r in rows], ['https://n/1'])
+                self.assertEqual(self.saved_news(d, NOW)[0], [])
+        finally:
+            C.get = saved_get
+            C.NEWS_FEEDS.clear()
+            C.NEWS_FEEDS.update(saved_feeds)
 
     def test_dry_run_writes_nothing(self):
         C.SOURCES.clear()

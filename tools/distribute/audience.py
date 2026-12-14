@@ -14,6 +14,11 @@ Free only (founder decision, Dec 10, 2026: "free only, no API"): the tool never 
 the handle the account published itself, so they are marked untested. <store>/x-recommended.jsonl keeps every
 recommendation, so nobody is listed twice, and FOLLOWS.md lists them day by day next to the automatic follows.
 
+Instagram, Threads and TikTok (Dec 14, 2026) work the same way: none has a follow API and automating their apps breaks
+their terms, so each gets a short daily list ([hand_queue] in follows.toml) from the links accounts put on their own
+Bluesky/Nostr profiles (discovered.jsonl "hand_handles") and <store>/<platform>-research.jsonl, with history in
+<store>/<platform>-recommended.jsonl.
+
 Everything that names an account stays in <store> (the private research repository). This script prints counts only.
 """
 import argparse, datetime as dt, json, os, re, sys
@@ -22,6 +27,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import follows as F
 
 HANDLE_RE = re.compile(r'^[A-Za-z0-9_]{1,15}$')
+
+# Platforms followed by hand (no follow API; automating their apps breaks their terms). X since Dec 10, 2026; Instagram,
+# Threads and TikTok since Dec 14, 2026 (founder: "same as tik tok auto add if possible": not possible, so by hand).
+HAND = {
+    'x': {'label': 'X', 'url': 'https://x.com/{h}', 're': HANDLE_RE},
+    'instagram': {'label': 'Instagram', 'url': 'https://www.instagram.com/{h}/', 're': re.compile(r'^[a-z0-9._]{1,30}$')},
+    'threads': {'label': 'Threads', 'url': 'https://www.threads.com/@{h}', 're': re.compile(r'^[a-z0-9._]{1,30}$')},
+    'tiktok': {'label': 'TikTok', 'url': 'https://www.tiktok.com/@{h}', 're': re.compile(r'^[a-z0-9._]{2,24}$')},
+}
+OTHER_HAND = ('instagram', 'threads', 'tiktok')
 
 
 def log(msg):
@@ -41,22 +56,36 @@ def append_jsonl(path, rows):
             f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n')
 
 
-def qcfg(cfg):
-    x = dict(cfg.get('x_queue', {}))
-    x['size'] = max(0, min(int(x.get('size', 20)), 20))
+def qcfg(cfg, platform='x'):
+    if platform == 'x':
+        x = dict(cfg.get('x_queue', {}))
+        x['size'] = max(0, min(int(x.get('size', 20)), 20))
+    else:
+        x = dict(cfg.get('hand_queue', {}))
+        x['size'] = max(0, min(int(x.get(platform, x.get('size', 5))), 20))
     x.setdefault('min_score', 2)
     return x
 
 
+def hist_name(platform):
+    return f'{platform}-recommended.jsonl'
+
+
+def research_name(platform):
+    return f'{platform}-research.jsonl'
+
+
 # ---- candidates ---------------------------------------------------------------------------------------------------
 
-def gather(store_root, cfg, veto, history):
-    """Unique X candidates from the audience record and the research file, minus history and vetoes, best first."""
+def gather(store_root, cfg, veto, history, platform='x'):
+    """Unique candidates for one hand-follow platform from the audience record and the research file, minus history
+    and vetoes, best first."""
+    rx = HAND[platform]['re']
     done = {h['handle'].lower() for h in history}
     pool = {}
     for r in read_jsonl(os.path.join(store_root, 'discovered.jsonl')):
-        h = (r.get('x_handle') or '').lower()
-        if not h or not HANDLE_RE.match(h) or not F.passes_screen(r, cfg):
+        h = ((r.get('x_handle') if platform == 'x' else (r.get('hand_handles') or {}).get(platform)) or '').lower()
+        if not h or not rx.match(h) or not F.passes_screen(r, cfg):
             continue
         score = (3 if r['signal'] == 'cited' else 1) + min(len(r.get('categories', [])), 3)
         if r.get('followers') is not None and r['followers'] < 5000:
@@ -68,30 +97,30 @@ def gather(store_root, cfg, veto, history):
                 'evidence': r.get('evidence', ''), 'source': f'{r["platform"]} profile'}
         if h not in pool or pool[h]['score'] < score:
             pool[h] = cand
-    for r in read_jsonl(os.path.join(store_root, 'x-research.jsonl')):
+    for r in read_jsonl(os.path.join(store_root, research_name(platform))):
         h = (r.get('handle') or '').lstrip('@').lower()
-        if not HANDLE_RE.match(h):
+        if not rx.match(h):
             continue
         cand = {'handle': h, 'name': r.get('name') or h, 'score': float(r.get('score', 2)), 'why': r.get('why', ''),
                 'category': r.get('category', ''), 'evidence': r.get('evidence', ''), 'source': 'web research'}
         if h not in pool or pool[h]['score'] < cand['score']:
             pool[h] = cand
-    out = [c for h, c in pool.items() if h not in done and not F.is_vetoed(veto, 'x', {'id': h, 'handle': h})]
+    out = [c for h, c in pool.items() if h not in done and not F.is_vetoed(veto, platform, {'id': h, 'handle': h})]
     return sorted(out, key=lambda c: -c['score'])
 
 
 # ---- daily queue --------------------------------------------------------------------------------------------------
 
-def build_queue(cfg, store_root, veto, now):
-    """Today's queue (up to 20, best first) from free sources, appended to the recommendation history."""
-    xq = qcfg(cfg)
-    hist_path = os.path.join(store_root, 'x-recommended.jsonl')
+def build_queue(cfg, store_root, veto, now, platform='x'):
+    """Today's queue for one platform (X up to 20, best first) from free sources, appended to the history."""
+    xq = qcfg(cfg, platform)
+    hist_path = os.path.join(store_root, hist_name(platform))
     history = read_jsonl(hist_path)
     today = [dict(h, tested=False) for h in history
              if h.get('status') == 'recommended' and h['date'][:10] == now.date().isoformat()]
     if today:     # a second run on the same day shows the same list rather than a new one
         return today, {'candidates': len(today)}
-    pool = [c for c in gather(store_root, cfg, veto, history) if c['score'] >= xq['min_score']]
+    pool = [c for c in gather(store_root, cfg, veto, history, platform) if c['score'] >= xq['min_score']]
     rows = [dict(c, tested=False) for c in pool[: xq['size']]]
     append_jsonl(hist_path, [{'date': F.iso(now), 'handle': r['handle'], 'name': r['name'], 'score': r['score'],
                               'why': r['why'], 'category': r['category'], 'evidence': r['evidence'],
@@ -99,16 +128,17 @@ def build_queue(cfg, store_root, veto, now):
     return rows, {'candidates': len(pool)}
 
 
-def queue_markdown(rows, stats):
+def queue_markdown(rows, stats, platform='x'):
+    label = HAND[platform]['label']
     if not rows:
-        return f'No new X accounts today ({stats["candidates"]} new candidates).\n'
+        return f'No new {label} accounts today ({stats["candidates"]} new candidates).\n'
     lines = []
     for i, r in enumerate(rows, 1):
         name = r['name'].replace('[', '(').replace(']', ')')
-        lines.append(f'{i}. [{name} (@{r["handle"]})](https://x.com/{r["handle"]}) · {r["why"]} · '
+        lines.append(f'{i}. [{name} (@{r["handle"]})]({HAND[platform]["url"].format(h=r["handle"])}) · {r["why"]} · '
                      f'{r["category"] or "general"} · score {r["score"]:g}')
     return '\n'.join(lines) + ('\n\nEach handle is one the account published on its own profile or site. Links are not '
-                                'checked against X (free only), so skip any that no longer open.\n')
+                                f'checked against {label} (free only), so skip any that no longer open.\n')
 
 
 # ---- follow-backs -------------------------------------------------------------------------------------------------
@@ -129,7 +159,7 @@ def follow_backs(store, clients):
 
 # ---- report -------------------------------------------------------------------------------------------------------
 
-def report(store, rows, xstats, backs, now, targets, submissions, directory_notes=''):
+def report(store, rows, xstats, backs, now, targets, submissions, directory_notes='', hand=None):
     day = now.date()
     since = now - dt.timedelta(days=1)
     week = now - dt.timedelta(days=7)
@@ -137,6 +167,10 @@ def report(store, rows, xstats, backs, now, targets, submissions, directory_note
     hist = read_jsonl(os.path.join(store.root, 'x-recommended.jsonl'))
     out = [f'# Audience report, {day.isoformat()}', '']
     out += ['## A. X: accounts to follow by hand', '', queue_markdown(rows, xstats)]
+    for p in OTHER_HAND:
+        if hand and p in hand:
+            prow, pst = hand[p]
+            out += [f'### {HAND[p]["label"]}: accounts to follow by hand', '', queue_markdown(prow, pst, p)]
     out += ['## B. Bluesky and Nostr', '']
     for p in ('bluesky', 'nostr'):
         d24 = sum(1 for r in disc if r['platform'] == p and F.parse_time(r['date']) >= since)
@@ -210,6 +244,7 @@ def main():
     store = F.Store(a.store)
     veto = F.load_veto(os.path.join(a.store, 'veto.txt'))
     rows, xstats = [], {'candidates': 0}
+    hand = {}
     if not on:
         log(f'Follows are off ({why}): no X list today.')
     elif a.dry_run:
@@ -217,6 +252,9 @@ def main():
         log(f'dry run: {len(pool)} X candidates; nothing recorded')
     else:
         rows, xstats = build_queue(cfg, a.store, veto, now)
+        for p in OTHER_HAND:
+            hand[p] = build_queue(cfg, a.store, veto, now, p)
+            log(f'{p} list: {len(hand[p][0])} accounts ({hand[p][1]["candidates"]} candidates)')
     log(f'x list: {len(rows)} accounts ({xstats["candidates"]} candidates)')
     clients = {}
     if on and not a.dry_run:
@@ -227,7 +265,7 @@ def main():
                 log(f'{p}: no follow-back check ({type(e).__name__})')
     backs = follow_backs(store, clients)
     import submit
-    text = report(store, rows, xstats, backs, now, submit.load_targets(), load_submissions(a.state))
+    text = report(store, rows, xstats, backs, now, submit.load_targets(), load_submissions(a.state), hand=hand)
     if a.dry_run:
         log(f'dry run: report of {len(text.splitlines())} lines not saved')
         return 0

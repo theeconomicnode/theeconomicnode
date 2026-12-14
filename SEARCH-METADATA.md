@@ -5,7 +5,7 @@ Founder decision, December 11, 2026. The aim is clicks from the readers we want:
 ## Titles
 - Write each title for what a searcher is looking for and what the page is actually about. Don't force a generic Bitcoin keyword or the brand into every title.
 - Top-level pages (`content/*.html`) carry `"seo_title"` in their front matter, and `python3 build.py --check` fails without it. Generated pages (register, podcast, support, corrections, measures) set it in `build.py`.
-- Study titles are the editorial question, unchanged: `<study title> | The Economic Node`.
+- Studies (founder, December 14, 2026): `study.json` `"search_title"` is Google's title, at most 60 characters, no brand: what a searcher types plus what the page is about ("Do big bitcoin coins move faster? Turnover by coin size"), never more conclusive than the finding. The headline (`title`) is also at most 60 characters, plain, the same finding. `tools/release_check.py` check 22 fails on either. Share cards and translations keep the headline.
 - The page's own `title` stays as the heading and the text the translations work from. The search title is English search metadata only.
 
 ## Descriptions
