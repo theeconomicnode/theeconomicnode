@@ -1,0 +1,46 @@
+<!--{"title":"What Bitcoin's own records can and can't tell us","description":"What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.","path":"/methods/notes/what-a-full-node-can-and-cannot-tell-us/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"What Bitcoin's records can't tell us | The Economic Node"}-->
+<h1>What Bitcoin's own records can and can't tell us</h1>
+<p class="lede">Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.</p>
+
+<h2>What the node records exactly</h2>
+<p>A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:</p>
+<ul>
+<li>which earlier outputs it spends (its inputs) and which new outputs it creates, with their exact amounts in satoshis;</li>
+<li>the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;</li>
+<li>the block it was confirmed in, and from that its order relative to every other transaction;</li>
+<li>its fee, which is simply inputs minus outputs, and its size.</li>
+</ul>
+<p>From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Study #9, <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.</p>
+
+<h2>What it records only roughly</h2>
+<ul>
+<li><b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighbouring day.</li>
+<li><b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.</li>
+</ul>
+
+<h2>What can only be inferred</h2>
+<p>The chain records coins and spending conditions, not owners. Anything about who holds or moves bitcoin has to be inferred, and every inference is an assumption that can fail:</p>
+<ul>
+<li><b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a>).</li>
+<li><b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.</li>
+<li><b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.</li>
+</ul>
+<p>Where a study uses a measure of this kind, it is labelled a <b>proxy</b>: an indirect measure used to infer an economic behaviour, kept apart from what was observed directly.</p>
+
+<h2>What needs evidence from outside the chain</h2>
+<p>Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.</p>
+<p>Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href="/methods/">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.</p>
+
+<h2>What it can never see</h2>
+<ul>
+<li><b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.</li>
+<li><b>Purpose and intent.</b> Why someone sent a transaction, what was bought, or whether a price was set in dollars or in bitcoin.</li>
+<li><b>People.</b> How many users there are, who they are, or where they live.</li>
+</ul>
+<p>These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's "What it doesn't show" section names the ones that matter for its result.</p>
+
+<h2>What we publish from the node</h2>
+<p>Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. Study #1's daily table, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href="/data/does-anyone-price-in-bitcoin/v1/README.md">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.</p>
+
+<h2>What this note does not cover</h2>
+<p>It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.</p>
