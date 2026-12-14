@@ -238,19 +238,22 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
     if not user:
         return ('<div class="note">Email updates open soon. Until then, follow new research with the '
                 '<a href="/feed.xml">RSS feed</a>.</div>')
-    # Buttondown's own embed pattern: the confirmation opens in a small window (a new tab without script), so the reader
-    # stays on our page, which then says what happens next (founder, Dec 13, 2026: "remain on website").
+    # Signup stays entirely on our page (founder, Dec 13, 2026: no Buttondown page or window at all): with script on, the
+    # form posts into a hidden frame and the page says what happens next; without script it falls back to a normal post.
+    # The status line is English-only so adding it does not restart translations.
+    frame = f'sub-frame-{html.escape(fid)}'
     return (f'<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{html.escape(user)}" method="post" '
-            'target="popupwindow" onsubmit="window.open(\'about:blank\',\'popupwindow\',\'width=520,height=640\');'
-            'var m=this.parentNode.querySelector(\'.sub-done\');if(m){m.hidden=false}">'
+            f'onsubmit="this.target=\'{frame}\';var f=this,m=f.parentNode.querySelector(\'.sub-done\');'
+            'if(m){m.hidden=false}setTimeout(function(){f.reset()},0)">'
             f'<label for="{fid}">Email address</label> '
             f'<input type="email" name="email" id="{fid}" required autocomplete="email"> '
             '<input type="hidden" name="utm_medium" value="site">'
             f'<input type="hidden" name="utm_campaign" value="{html.escape(page)}">'
             '<input type="hidden" name="utm_source" value="">'
             '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
-            '<p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation email from us. '
-            'You can close the small Buttondown window.</p>' +
+            f'<iframe name="{frame}" hidden tabindex="-1" aria-hidden="true"></iframe>'
+            '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation '
+            'email from us and click the link in it.</p><!--/en-only-->' +
             '<p class="muted">One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, '
             'unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.</p>')
 
@@ -1457,30 +1460,58 @@ def last_revised(sj, published):
 
 def corrections_body():
     """/corrections/: every correction and revision to published work, grouped by study (newest study first), each
-    study's entries newest first; a study's first release is marked "First publication" (website audit, Dec 13, 2026)."""
-    e = html.escape; parts = []
+    study's entries newest first; a study's first release is marked "First publication" (website audit, Dec 13, 2026).
+    Each study is one collapsed section whose summary line gives the count, the latest date and how many changes
+    affected a conclusion (founder, Dec 13, 2026: less wall of text, still obvious; no
+    page-level total). A link to /corrections/#<slug> opens that study's section."""
+    e = html.escape; parts = []; n_all = n_studies = n_aff = 0
     for s in sorted((x for x in REG['studies'] if x.get('published')), key=lambda x: x.get('date') or '', reverse=True):
         log = study_json(s['slug']).get('changelog') or []
         if not log: continue
         fr = first_release(log)
+        changes = [c for k, c in enumerate(log) if k != fr]
+        aff = sum(1 for c in changes if c.get('affects_conclusion'))
+        n_all += len(changes); n_aff += aff; n_studies += 1
         items = []
         for k, c in sorted(enumerate(log), key=lambda kc: (kc[1].get('date', ''), kc[0]), reverse=True):
-            items.append(f'<li><b>{long_date(c["date"])}</b> · {e(change_label(c, k == fr))}'
-                         f'{" · version " + e(str(c["version"])) if c.get("version") else ""}: {e(c["text"])}'
-                         + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '')
-                         + f' <b>Affects the conclusion: {"yes" if c.get("affects_conclusion") else "no"}.</b>' + (f' {e(c["affects"])}' if c.get('affects') else '') + '</li>')
-        parts.append(f'<h2 id="{e(s["slug"])}"><a href="/research/{e(s["slug"])}/#revisions">{e(s["title"])}</a></h2><ul class="corrections">' + ''.join(items) + '</ul>')
+            label = change_label(c, k == fr)
+            items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
+                         f'{" · version " + e(str(c["version"])) if c.get("version") else ""}'
+                         + (' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else
+                            ('' if k == fr else ' · does not affect the conclusion')) + '</div>'
+                         f'<p>{e(c["text"])}'
+                         + (f' {e(c["affects"])}' if c.get('affects') else '') + '</p>'
+                         + (f'<p class="muted">Why: {e(c["why"])}</p>' if c.get('why') else '') + '</li>')
+        latest = max((c.get('date', '') for c in log), default='')
+        summ = (f'{len(changes)} change{"" if len(changes) == 1 else "s"}' if changes else 'No changes since first publication')
+        summ += f' · latest {long_date(latest)}' if latest else ''
+        summ += f' · {aff} affect{"s" if aff == 1 else ""} the conclusion' if aff else ' · none affect the conclusion'
+        parts.append(f'<details class="cstudy" id="{e(s["slug"])}"><summary><span class="ctitle">{e(s["title"])}</span>'
+                     f'<span class="csum">{summ}</span></summary>'
+                     f'<p class="clink"><a href="/research/{e(s["slug"])}/#revisions">Read the study</a></p>'
+                     '<ul class="corrections">' + ''.join(items) + '</ul></details>')
     general = [c for c in (REG.get('corrections') or [])]
     if general:
-        parts.append('<h2 id="other">Other corrections</h2><ul class="corrections">' + ''.join(
-            f'<li><b>{e(c.get("date", ""))}</b> · Correction: {e(c["text"])}</li>' for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul>')
+        parts.append(f'<details class="cstudy" id="other"><summary><span class="ctitle">Other corrections</span><span class="csum">{len(general)}</span></summary>'
+                     '<ul class="corrections">' + ''.join(
+            f'<li><div class="cmeta"><b>{e(c.get("date", ""))}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
+            for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
     body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
-            'and whether it affects a conclusion, grouped by study. Each study\'s first publication is marked as such, and changes made '
-            'before a study was first published are labelled "Before first publication". A correction never silently replaces a published number. '
-            'When a study gets a new version, the previous version stays at its own address, unchanged.</p>'
+            'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
+            'stay online at their own addresses.</p>' +
             '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
-            '<b>Editorial</b> changes wording or presentation only.</p>')
-    return body + (''.join(parts) if parts else '<p>None yet.</p>')
+            '<b>Editorial</b> changes wording or presentation only; <b>Before first publication</b> marks changes made before release.</p>')
+    css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
+           'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
+           'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
+           '.clink{font-family:var(--sans);font-size:var(--t-small);margin:0 0 8px}ul.corrections{list-style:none;padding:0;margin:0 0 12px}'
+           'ul.corrections li{margin:0;padding:10px 0;border-top:1px dashed var(--line)}ul.corrections li p{margin:4px 0 0}'
+           '.cmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}.ctype{text-transform:none}.caff{color:var(--acc)}'
+           '.ctotal{margin:16px 0 8px}</style>'
+           '<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
+           'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);'
+           'if(document.readyState!=="loading")o();else addEventListener("DOMContentLoaded",o);})();</script>')
+    return css + body + (''.join(parts) if parts else '<p>None yet.</p>')
 
 BUILD_CSS = ('<style id="build-parts">'
              # Site UI/UX audit (Dec 13, 2026): header Subscribe link, five header links on one row at 390px, usable tap
@@ -1766,11 +1797,13 @@ def register_body():
                '<li><b>Reviews and responses.</b> Every review, unedited, and our answer to each point.</li>'
                '<li><b>Corrections,</b> dated, on the study and in the list below.</li></ul>'
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
-    out.append('<h2 id="corrections">Corrections and revisions</h2><p>All of them, with reasons, are on the <a href="/corrections/">corrections page</a>.</p>')
+    out.append('<h2 id="corrections">Corrections and revisions</h2>')
     if REG['corrections']:
-        out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>')
+        out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>'
+                   '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
-        out.append('<p>No corrections to published findings yet. Revisions, including changes made before a study was first published, are listed on the <a href="/corrections/">corrections page</a>.</p>')
+        out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
+                   'first published, is on the <a href="/corrections/">corrections page</a>.</p>')
     out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists the fingerprint of every protocol we have frozen, with its real dates and whether its Bitcoin timestamp came before or after the run.</p>')
     return '\n'.join(out)
 
@@ -2004,8 +2037,8 @@ def serve_versions():
             open(f, 'w', encoding='utf-8').write(doc)
 
 def finish_study_pages():
-    """Runs after the translations are built, so neither change creates or breaks a translation segment (website audit,
-    founder decision Dec 13, 2026). (1) The "Layer 2" / "Layer 3" kickers on the closed sections go, in every language:
+    """Runs before the translations are built, on the English page, so translations are made from the finished page that
+    translate.py prepare/check read (website audit, founder decision Dec 13, 2026). (1) The "Layer 2" / "Layer 3" kickers on the closed sections go, in every language:
     the headings ("Methods and full results", "Research materials, code and data") already say what each holds.
     (2) The English page's date line is generated from the record: any hand-written "Last reassessed <date>" is replaced
     by "Last revised <date>", the latest change in the study's changelog after its publication day, or dropped when
@@ -2189,8 +2222,10 @@ def build():
     # for the current English text are built; the English page then gets hreflang links (no visible language switch).
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
     from translation import build_translations
-    translated = build_translations(DIST, S['base_url'])
+    # finish_study_pages runs first: build_translations must read the same English page that translate.py reads
+    # (the finished one), or every segment it changes (date line, layer kickers) blocks the study's translations.
     finish_study_pages()
+    translated = build_translations(DIST, S['base_url'])
     serve_versions()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
