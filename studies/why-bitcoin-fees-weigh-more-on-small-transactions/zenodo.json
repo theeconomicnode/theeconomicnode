@@ -1,0 +1,68 @@
+{
+  "title": "Why Bitcoin fees weigh more on small transactions (v2)",
+  "creators": [
+    {
+      "name": "The Economic Node"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-14",
+  "version": "2",
+  "description": "<p><b>Study 8, version 2.</b> From 2017 to December 6, 2026, how far are Bitcoin transaction fees from value-based pricing (the elasticity of the fee to transaction value, against a pre-set bar of 0.5), how much of the rise in fee with value comes from transaction size and how much from the fee rate, and how much of the recent small-transaction picture depends on counting data-carrying transactions?</p><p>Far from it: in every year from 2017 to 2026 (data through December 6), 1% more transaction value went with only 0.08% to 0.32% more fee, against 1% for value-based pricing; small transactions therefore gave up a far larger share of their value to fees in every year from 2012 to 2025.</p><p>What this evidence cannot tell us:</p><ul><li>These are transactions, not people or purchases: one transaction can carry many payments, and one person can make many transactions.</li><li>Value is the total of qualifying outputs, change included; it is not the amount of any one payment.</li><li>Same history, not held out: the confirmation uses nearly every transaction outside the 1-in-100 exploration sample over the same years; the bars were set after exploration estimates were seen. Only the 2027 check is out of sample.</li><li>Intervals reflect day-to-day variation within each year only.</li><li>The data-carrying classification is a pattern rule (OP_RETURN output, inscription pattern); it flags transactions and does not identify their purpose; 10,000-sat inscription postage outputs are not caught.</li><li>H2b is an operational comparison of log mean gaps, not an exact decomposition.</li><li>The 2026 figures run to December 6; the fee floor and data-carrying traffic are context for 2026, not tested causes.</li><li>Version 1: values truncated to whole dollars per transaction; inscriptions (2023–24) and dice gambling (2012–13) are in the small class in unmeasured proportion; the costliest-month comparisons are descriptive.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Bitcoin",
+    "empirical economics",
+    "Economic constraints",
+    "descriptive claim",
+    "transaction fees",
+    "fee incidence",
+    "block space",
+    "regressive charges",
+    "payment costs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/",
+      "relation": "isVariantFormOf",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-662-48051-9_2",
+      "relation": "cites"
+    },
+    {
+      "identifier": "https://bitview.space",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/theeconomicnode/theeconomicnode/tree/main/studies/why-bitcoin-fees-weigh-more-on-small-transactions/code",
+      "relation": "isCompiledBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://theeconomicnode.com/data/why-bitcoin-fees-weigh-more-on-small-transactions/v2/datapackage.json",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/theeconomicnode/economic-node-why-bitcoin-fees-weigh-more-on-small",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/theeconomicnode/economic-node-why-bitcoin-fees-weigh-more-on-small",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. See LICENSE.md in the deposit. Reviews by AI models are published with the study; they are not peer review.",
+  "references": [
+    "Möser, M. and Böhme, R. (2015). Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees. Financial Cryptography and Data Security workshops (BITCOIN 2015). https://doi.org/10.1007/978-3-662-48051-9_2",
+    "Benedetti, M., Catapano, G., De Sclavis, F., Favaroni, R., Galano, G., Gentili, A., Magnanimi, D. and Mori, M. (2020). Fees, the Bitcoin way. Banca d’Italia Applied Research Team. https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/"
+  ]
+}

@@ -1,0 +1,539 @@
+{
+ "id": "8",
+ "slug": "why-bitcoin-fees-weigh-more-on-small-transactions",
+ "kind": "study",
+ "title": "Why Bitcoin fees weigh more on small transactions",
+ "version": "2",
+ "date": "2026-12-14",
+ "reader_question": "When a Bitcoin transaction moves more value, how much more fee does it pay?",
+ "question": "From 2017 to December 6, 2026, how far are Bitcoin transaction fees from value-based pricing (the elasticity of the fee to transaction value, against a pre-set bar of 0.5), how much of the rise in fee with value comes from transaction size and how much from the fee rate, and how much of the recent small-transaction picture depends on counting data-carrying transactions?",
+ "short_answer": "Far from it: in every year from 2017 to 2026 (data through December 6), 1% more transaction value went with only 0.08% to 0.32% more fee, against 1% for value-based pricing; small transactions therefore gave up a far larger share of their value to fees in every year from 2012 to 2025.",
+ "finding_sentence": "Across 2017–2026, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.",
+ "does_not_show": "These are transactions, not people or purchases.",
+ "why_it_matters": "Bitcoin prices its scarce resource, block space, by the space used rather than by the value carried.",
+ "for_you": "If you move small amounts on the base chain, the fee depends mostly on the space your transaction takes and the rate you bid, not on the amount, so it is likely to be a larger share of what you send.",
+ "discovery": {
+  "number": "1.5–4.3×",
+  "sentence": "On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee."
+ },
+ "surprise": {
+  "text": "Leave them out and the 2026 figure is 0.09 instead of 0.32.",
+  "chart": "elasticity.svg"
+ },
+ "counterargument": "What it suggests: that the heavier burden on small transactions matters less than it looks, because people who send small amounts can batch, wait for cheap days or use other layers.",
+ "finding_type": "confirmed (version 2: all four P008b hypotheses supported; version 1 results unchanged)",
+ "outcome": "P008b (same-history frozen analysis on nearly every eligible transaction outside the 1-in-100 exploration sample, 2017-01-01 to 2026-12-06; frozen by internal commit ecc1a5f, Bitcoin timestamp 2026-12-13T12:48Z, run once 2026-12-14T03:47Z): H1 supported and robust in all six variants (elasticity 0.08 to 0.32, every upper bound below 0.5); H2a supported (fee-rate share of the mean elasticity 0.72, 0.71 to 0.73); H2b supported (size share of the large/small average-fee gap, data-excluded primary, 0.80, 0.79 to 0.82; all transactions 0.71); H3 supported (raw minus data-excluded small share 22.1, 13.2 and 30.9 points in 2024–26). Version 1 (scan 2, 2012–2025): regressive in every year (14 of 14).",
+ "unit": "non-coinbase transactions with at least one output of 1,000 sats or more that is not OP_RETURN; transaction value = sum of those outputs, change included, at the day's close; fee elasticity = within-year OLS slope of ln fee on ln value (fee > 0), split exactly into size (vbytes) and fee-rate slopes",
+ "population": "version 2: 1,190,254,199 transactions in the window 2017-01-01 to 2026-12-06 (blocks 445,500 to 980,015 scanned), excluding the 1-in-100 discovery sample (txid rule); version 1: every eligible transaction 2012–2025 on scan 2",
+ "period": "version 2: 2017-01-01 to 2026-12-06 (2026 partial, 340 days); version 1: 2012–2025 annual",
+ "claim_type": "descriptive",
+ "territory": "Economic constraints",
+ "provenance": {
+  "core_version": "/Satoshi:31.1.0/",
+  "block_range": [
+   445500,
+   980015
+  ],
+  "scan_script": "p008b_scan.py (frozen collection code, P008b manifest)",
+  "scan_script_sha256": "162d63f534c5f38a0a3338e77985a3ca02a16918a18dc4e204fccc749eebac7c",
+  "price_file": "Bitview daily USD close (data/prices/price_close.json)",
+  "price_file_sha256": "95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75",
+  "data_sha256": null,
+  "test_code_sha256": "acac00092a362ea979d765f29304f920b236192c492e721eaf432014ab2d3b9a",
+  "results_sha256": "c435100f9b2dc761bd866706c4c4804f9d5a6c40d7b658e6288909a9f5915c53",
+  "extraction_date": "2026-12-14",
+  "note": "The per-day aggregate table data/p008b_daily.csv reproduces the frozen output exactly (code/rebuild.py). Version 1 provenance: scan 2, econ_scan.py 3d5fcd97…, data/econ_fees.csv, frozen study8() in code/scan2_studies.py (d1fc3790…)."
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "e91cbd7b966a27122133f6ce323a83d8ede3348a763ca1c22315133bd80d86ec",
+  "frozen_utc": "2026-12-13T02:09Z",
+  "timestamped_utc": "2026-12-13T12:48Z",
+  "timestamp_note": "Frozen by internal commit ecc1a5f on December 13, 2026; the OpenTimestamps proof of the manifest was submitted at 12:27 UTC and attested in block 979,977 (12:48 UTC), after data collection had started and before the single analysis run (03:47 UTC, December 14). The freeze before collection rests on our own dated commit.",
+  "manifest": "protocol/MANIFEST-2026-12-13-p008b.txt",
+  "manifest_sha256": "2619bd38ae9093d51244a44b65acef09057c05b34c61df4434af2c242aeea29b",
+  "version_1": {
+   "file": "protocol/v1/protocol.md",
+   "sha256": "04c12a2a33a5a864c80e8b508fcb1e609b394a98dd8545d8334afb8f29397499",
+   "manifest_sha256": "a90ebe23588b4402bed483c3d5d45021542bf45edcbb18586ea1b7e3c7483d74",
+   "timestamped_utc": "2026-12-09T21:51Z"
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "outside AI review, methods, version 2, r1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-14",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/openai-methods-v2-r1-2026-12-14.md"
+  },
+  {
+   "reviewer": "outside AI review, editorial (three readers), version 2, e1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-14",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/openai-editorial-v2-e1-2026-12-14.md"
+  },
+  {
+   "reviewer": "internal methods audit, version 2 (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-14",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/methods-audit-2026-12-14.md"
+  },
+  {
+   "reviewer": "technical-artefact review (Claude)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/artefact-review-2026-12-10.md"
+  },
+  {
+   "reviewer": "AI red team (Claude, adversarial pass)",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/red-team-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, methods, round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.08,
+   "file": "reviews/openai-methods-round1-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, editorial (three readers), round 1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "14dc198c725b7724c40e5d301a0f46a2c42da961135e57ad75e5af7bda582c54",
+   "cost_usd": 0.03,
+   "file": "reviews/openai-editorial-round1-2026-12-10.md"
+  },
+  {
+   "reviewer": "outside AI review, round 2 (challenger)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-10",
+   "brief_sha256": "1cc6754cec2b1f59d4eb4eb575cb67f3f5978ae4b2e40e69c3ec5d3ed0bbe8c7",
+   "cost_usd": 0.09,
+   "file": "reviews/openai-round2-2026-12-10.md"
+  }
+ ],
+ "limitations": [
+  "These are transactions, not people or purchases: one transaction can carry many payments, and one person can make many transactions.",
+  "Value is the total of qualifying outputs, change included; it is not the amount of any one payment.",
+  "Same history, not held out: the confirmation uses nearly every transaction outside the 1-in-100 exploration sample over the same years; the bars were set after exploration estimates were seen. Only the 2027 check is out of sample.",
+  "Intervals reflect day-to-day variation within each year only.",
+  "The data-carrying classification is a pattern rule (OP_RETURN output, inscription pattern); it flags transactions and does not identify their purpose; 10,000-sat inscription postage outputs are not caught.",
+  "H2b is an operational comparison of log mean gaps, not an exact decomposition.",
+  "The 2026 figures run to December 6; the fee floor and data-carrying traffic are context for 2026, not tested causes.",
+  "Version 1: values truncated to whole dollars per transaction; inscriptions (2023–24) and dice gambling (2012–13) are in the small class in unmeasured proportion; the costliest-month comparisons are descriptive."
+ ],
+ "related": [
+  {
+   "study": "1",
+   "relation": "builds_on",
+   "note": "Uses the same dollar size classes at the daily close as the study of round amounts, applied here to whole transactions to measure how much of each transaction's value goes to fees."
+  },
+  {
+   "study": "20",
+   "relation": "provides_context",
+   "note": "The 2026 fee-floor context figure uses the same per-block fee-rate statistics as the study of block supply and fees."
+  }
+ ],
+ "references": [
+  {
+   "citation": "Möser, M. and Böhme, R. (2015). Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees. Financial Cryptography and Data Security workshops (BITCOIN 2015).",
+   "doi": "10.1007/978-3-662-48051-9_2"
+  },
+  {
+   "citation": "Benedetti, M., Catapano, G., De Sclavis, F., Favaroni, R., Galano, G., Gentili, A., Magnanimi, D. and Mori, M. (2020). Fees, the Bitcoin way. Banca d’Italia Applied Research Team.",
+   "url": "https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bitview daily bitcoin price in US dollars (close)",
+   "url": "https://bitview.space"
+  }
+ ],
+ "keywords": [
+  "transaction fees",
+  "fee incidence",
+  "block space",
+  "regressive charges",
+  "payment costs"
+ ],
+ "prior_work": [
+  {
+   "citation": "Möser and Böhme (2015), Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees",
+   "status": "read",
+   "how": "full text",
+   "url": "https://doi.org/10.1007/978-3-662-48051-9_2",
+   "data": "Bitcoin blockchain, all transactions",
+   "period": "2011–2014",
+   "finding": "Fees under 0.1% of transmitted value overall, averaged across transactions; fixed nominal fees irrespective of the amount; concern about micropayments.",
+   "comparison": "Same direction; they average across all transactions and do not split by value. We measure the fee-to-value elasticity by year 2017–2026 and its size and rate parts, and (version 1) the burden by size class 2012–2025.",
+   "note": "Closest academic measurement of fees relative to value."
+  },
+  {
+   "citation": "Benedetti, Catapano, De Sclavis et al. (Banca d’Italia Applied Research Team, 2020), Fees, the Bitcoin way",
+   "status": "read",
+   "how": "full text (web report v-30112020), read December 14, 2026",
+   "url": "https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/",
+   "data": "Bitcoin blockchain from their own full node, with first-seen times",
+   "period": "January 2017 to October 2019",
+   "finding": "Fees correlate with virtual size (ρ 0.64) and hardly with transferred value (ρ 0.07); over 90% of payments would have paid at most 2.4% of the amount.",
+   "comparison": "Consistent: fees follow size more than value. They report correlations; we estimate the elasticity of the fee to value per year through 2026 with intervals, split it exactly into size and rate parts, and show the effect of counting data-carrying transactions. Their 2.4% card benchmark is not used here.",
+   "note": "Closest prior finding on fees versus size and value."
+  },
+  {
+   "citation": "Lehar and Parlour (2025), Market Power and the Bitcoin Protocol",
+   "status": "read",
+   "how": "full text (working paper)",
+   "url": "https://www.aeaweb.org/conference/2026/preliminary/1956",
+   "data": "Bitcoin blocks and mempool",
+   "period": "2017–2023 (working paper)",
+   "finding": "Fee dispersion, unfilled blocks and priority violations; controls for transaction value but reports no fee share by value class.",
+   "comparison": "Fee-market structure, not incidence; context for why fees are set per byte by a market. No figure of theirs is compared with ours.",
+   "note": "Context only; not cited on the page."
+  }
+ ],
+ "mentions": [
+  {
+   "name": "Möser and Böhme (2015)",
+   "text": [
+    "Möser and Böhme"
+   ],
+   "url": "https://doi.org/10.1007/978-3-662-48051-9_2"
+  },
+  {
+   "name": "Bitview daily USD close",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  },
+  {
+   "name": "mempool.space",
+   "text": [
+    "mempool.space"
+   ],
+   "url": "https://mempool.space"
+  },
+  {
+   "name": "Bitcoin Core getblockstats",
+   "text": [
+    "getblockstats"
+   ],
+   "url": "https://developer.bitcoin.org/reference/rpc/getblockstats.html"
+  },
+  {
+   "name": "When bitcoin blocks come slower, fees rise",
+   "text": [
+    "our study of block supply and fees"
+   ],
+   "url": "/research/when-bitcoin-blocks-come-slower-fees-rise/"
+  },
+  {
+   "name": "Banca d’Italia applied research team (2020)",
+   "text": [
+    "Banca d’Italia’s applied research team"
+   ],
+   "url": "https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/"
+  }
+ ],
+ "key_chart": {
+  "file": "elasticity.svg",
+  "figure": "chart-elasticity",
+  "caption": "On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.",
+  "alt": "Dot chart, 2017 to 2026, of how much the fee rises for 1% more value, all transactions and excluding data-carrying ones, with 95% intervals and a dashed bar at 0.5: all transactions between 0.08 and 0.32, every year below the bar."
+ },
+ "charts": [
+  {
+   "file": "burden.svg",
+   "figure": "chart-burden",
+   "caption": "On Bitcoin's own chain, small transactions gave up a far larger share of their recorded value to fees than large ones in every year from 2012 to 2025, and the gap was wider still in each of the three costliest fee months.",
+   "alt": "Line chart, 2014 to 2025, of the share of transactions paying at least 1% of their value in fees, by size: under $100 between 22% and 86%, $100 to under $10,000 under 28%, $10,000 or more under 0.6%."
+  },
+  {
+   "file": "elasticity.svg",
+   "figure": "chart-elasticity",
+   "caption": "On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.",
+   "alt": "Dot chart, 2017 to 2026, of how much the fee rises for 1% more value, all transactions and excluding data-carrying ones, with 95% intervals and a dashed bar at 0.5: all transactions between 0.08 and 0.32, every year below the bar."
+  },
+  {
+   "file": "mechanism.svg",
+   "figure": "chart-mechanism",
+   "caption": "Because a fee is exactly space times rate, the fitted slope splits exactly into a size part and a rate part.",
+   "alt": "Stacked bar chart, 2017 to 2026, splitting each year's elasticity (all transactions) into a size part and a fee-rate part; the fee-rate part is larger in 8 of 10 years."
+  },
+  {
+   "file": "composition.svg",
+   "figure": "chart-composition",
+   "caption": "Counting everything, transactions under $100 rose from 29.8% of all transactions in 2023 to 56.8% in 2026.",
+   "alt": "Line chart, 2017 to 2026, of transactions under $100 as a share of all transactions: counting everything, 29.8% in 2023 rising to 56.8% in 2026; excluding data-carrying transactions, between 23.5% and 26.7% from 2023 to 2026."
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fee incidence",
+   "block space pricing"
+  ],
+  "measurement": [
+   "fee share of recorded value"
+  ]
+ },
+ "measures": [
+  "size-class-transaction-usd",
+  "fee-burden",
+  "high-fee-share"
+ ],
+ "open_questions": [
+  {
+   "id": "why-higher-value-bids-more-per-byte",
+   "text": "Why do higher-value transactions bid slightly more per byte, and does it change between busy and quiet fee markets?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "H2a: the rate part dominates the elasticity."
+   }
+  },
+  {
+   "id": "fee-value-elasticity-2027",
+   "text": "Tested on 2027’s transactions, which nobody has seen yet, do fees stay this far from value-based pricing?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "Same-history confirmation; 2027 is the held-out check."
+   }
+  },
+  {
+   "id": "patterns-separate-payments-from-other-uses",
+   "text": "How far can transaction patterns tell economic payments apart from other uses of block space?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "H3: the small-transaction picture depends on the data-carrying classification."
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Transactions under $100 gave up a larger share of their recorded value to fees than transactions of $10,000 or more in every year from 2012 to 2025 (14 of 14 years).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "version 1 P08"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In 2021, 76% of transactions under $100 paid at least 1% of their value in fees, against 27% of mid-sized ones and 0.55% of those of $10,000 or more.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "version 1 P08"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In each of the three costliest fee months (December 2017, April 2021, December 2023) the gap between small and large transactions was wider than in the months before.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "version 1 P08"
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "observation",
+   "status": "qualified",
+   "text": "Before-and-after comparisons around SegWit and Taproot are descriptive only: demand moved at the same time, so no effect of either upgrade is claimed.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "version 1 P08"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "qualified",
+   "text": "A per-transaction cost that does not scale with value is the likely mechanism; the pattern is about transactions, not what individual people pay, since batching and custodial services spread fees. Version 2 qualifies this: fees are priced by space and rate, and the fee does rise somewhat with value (F4 to F6).",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "version 1"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In every year from 2017 to 2026 (to December 6), the fee elasticity to transaction value was between 0.08 and 0.32, below the pre-set bar of 0.5 in all six variants.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P008b H1"
+   }
+  },
+  {
+   "id": "F5",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Across transactions, the fee rate accounts for about 72% of the elasticity (0.71 to 0.73), and was the larger part in 8 of 10 years.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P008b H2a"
+   }
+  },
+  {
+   "id": "F6",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Between the average transaction of $10,000 or more and the average under $100, the size difference was about 80% of the fee difference (0.79 to 0.82; all transactions 0.71), an operational comparison, not an exact decomposition.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P008b H2b"
+   }
+  },
+  {
+   "id": "F7",
+   "kind": "classification",
+   "status": "supported",
+   "text": "Counting data-carrying transactions changes the small-transaction share by 22.1, 13.2 and 30.9 percentage points in 2024, 2025 and 2026.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P008b H3"
+   }
+  },
+  {
+   "id": "N2",
+   "kind": "observation",
+   "status": "qualified",
+   "text": "The 2026 elasticity, 0.32, is the highest of the ten years; excluding data-carrying transactions it is 0.09.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "descriptive series"
+   }
+  }
+ ],
+ "what_it_adds": "Earlier work found that fees were a tiny share of value overall in 2011 to 2014, in a study by Möser and Böhme, and that fees tracked a transaction’s size in bytes far more closely than its value in 2017 to 2019, in a report by Banca d’Italia’s applied research team. Fee rates are tracked live by public block explorers such as mempool.space. This study measures, over nearly every eligible transaction from 2017 to December 6, 2026, how far fees are from value-based pricing, splits that gap into its two sources (bigger transactions, and higher bids per byte) in a way that can be reproduced, and shows how much of the recent small-transaction picture depends on whether data-carrying traffic is counted.",
+ "changelog": [
+  {
+   "date": "2026-12-14",
+   "version": "2",
+   "type": "revision",
+   "text": "Version 2: a test fixed before it was run (P008b) on nearly every eligible transaction from 2017 to December 6, 2026, measuring how far fees are from value-based pricing and the two reasons fees rise with value; the small-transaction share with and without data-carrying transactions. Version 1 results unchanged and kept.",
+   "why": "Founder decision (December 12, 2026): every empirical publication meets the full study standard.",
+   "affects_conclusion": false,
+   "affects": "Adds findings F4 to F7 and N2; qualifies I1."
+  }
+ ],
+ "connections": [
+  {
+   "id": "round-dollar-fee-share",
+   "study": "1",
+   "question": "Do round-dollar payments, which cluster in small amounts, give up a larger share of their value to fees than other payments of the same size?",
+   "origin": {
+    "type": "several_studies"
+   }
+  }
+ ],
+ "depends_on": [],
+ "search_description": "Bitcoin fees are priced by space, not value. From 2017 to 2026, 100 times more transaction value went with only 1.5 to 4.3 times the fee.",
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "measurement: share of transactions paying at least 1% of value instead of the pooled fee rate",
+   "result": "holds",
+   "note": "Small above large in every year on both measures (version 1 tables)."
+  },
+  {
+   "finding": "F2",
+   "alternative": "aggregation: mid-sized class as a third comparison",
+   "result": "holds",
+   "note": "27% of mid-sized transactions, between the small and large classes."
+  },
+  {
+   "finding": "F3",
+   "alternative": "time window: comparison months other than the three months before",
+   "result": "not tested",
+   "note": "Version 1 compared each costliest month with the three months before only."
+  },
+  {
+   "finding": "N1",
+   "alternative": "time window: other before-and-after windows",
+   "result": "not tested",
+   "note": "Descriptive only; no effect is claimed."
+  },
+  {
+   "finding": "I1",
+   "alternative": "measurement: fee elasticity and its size/rate split (version 2)",
+   "result": "weakens",
+   "note": "The fee is not flat per transaction: it rises 0.08% to 0.32% per 1% of value, mostly through the rate."
+  },
+  {
+   "finding": "F4",
+   "alternative": "measurement: value as the largest output, or in dollars; sample: excluding data-carrying transactions",
+   "result": "holds",
+   "note": "All six variants below 0.5 in every year; maximum upper bound 0.34."
+  },
+  {
+   "finding": "F5",
+   "alternative": "sample definition: excluding data-carrying transactions",
+   "result": "weakens",
+   "note": "Rate share about 55% rather than 72%, and the larger part in only 5 of 10 years (descriptive)."
+  },
+  {
+   "finding": "F6",
+   "alternative": "sample definition: all transactions instead of data-excluded",
+   "result": "holds",
+   "note": "Size share 0.71 (0.70 to 0.73), still above 0.5."
+  },
+  {
+   "finding": "F7",
+   "alternative": "time window: years before 2024 (descriptive only)",
+   "result": "not tested",
+   "note": "The 10-point rule was set for 2024 to 2026 only; earlier years are reported descriptively."
+  },
+  {
+   "finding": "N2",
+   "alternative": "sample definition: excluding data-carrying transactions",
+   "result": "fails",
+   "note": "0.09 instead of 0.32: the 2026 high belongs to the full count."
+  }
+ ],
+ "supersedes": null,
+ "literature_search": {
+  "date": "2026-12-14",
+  "where": [
+   "prior research and differentiation check, stages A and B (December 12, 2026): general web, arXiv, ResearchGate, central-bank research pages, industry research",
+   "final literature comparison (December 14, 2026)"
+  ],
+  "terms": [
+   "bitcoin fee share of transaction value by size",
+   "regressive bitcoin fees",
+   "bitcoin micropayments uneconomical",
+   "bitcoin fee incidence",
+   "bitcoin fee elasticity to value",
+   "fee market structural model"
+  ],
+  "not_included": [
+   {
+    "citation": "Schumacher (2016), Microtransactions in Bitcoin: how expensive are they really? (B.Sc. thesis, Frankfurt)",
+    "reason": "full text unavailable (host refused access)"
+   },
+   {
+    "citation": "Empirical cost analysis of sub-dollar digital payments (ScienceDirect, 2026)",
+    "reason": "full text unavailable (host refused access)"
+   }
+  ]
+ }
+}
