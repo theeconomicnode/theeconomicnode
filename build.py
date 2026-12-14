@@ -1884,13 +1884,19 @@ def material_description(label, f, title):
     return (d or f'{label} for the published study "{title}" by The Economic Node ({f}).')[:158]
 
 def search_meta(dest, sj):
-    """A study page's search and share metadata from study.json: "search_description" (the question or finding, its
+    """A study page's search and share metadata from study.json: "search_title" (at most 60 characters, what a searcher
+    types and what the page is about; replaces only <title>, the headline stays on the page, in share cards and in
+    translations), "search_description" (the question or finding, its
     key qualification, its scope; SEARCH-METADATA.md) replaces the page's description, Open Graph and Twitter
     descriptions; its big-number card (cards/discovery.png) replaces the default share image."""
     page_f = os.path.join(dest, 'index.html')
     if not os.path.isfile(page_f): return
     doc = open(page_f, encoding='utf-8').read(); head, sep, rest = doc.partition('</head>')
     if not sep: return
+    if (t := (sj.get('search_title') or '').strip()):   # Google's title (SEARCH-METADATA.md); headline stays on page and cards
+        if (old := re.search(r'<title>(.*?)</title>', head, re.S)) and 'ten:translate-title' not in head:
+            head += f'<meta name="ten:translate-title" content="{html.escape(html.unescape(old.group(1).split(" | ")[0]))}">\n'
+        head = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(t)}</title>', head, count=1, flags=re.S)
     if (d := (sj.get('search_description') or '').strip()):
         d = html.escape(d)
         if (old := re.search(r'<meta name="description" content="([^"]*)"', head)) and 'ten:translate-description' not in head:

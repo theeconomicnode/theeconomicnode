@@ -155,7 +155,8 @@ class Store:
                'name': c.get('name', ''), 'url': c['url'], 'categories': categories(c.get('bio', '')),
                'signal': c['signal'], 'source': c.get('source') or c.get('query') or c['signal'],
                'evidence': c['post_url'], 'excerpt': c.get('excerpt', '')[:200], 'followers': c.get('followers'),
-               'x_handle': x_handle(c.get('bio', ''), c.get('website', '')), 'run': run_id}
+               'x_handle': x_handle(c.get('bio', ''), c.get('website', '')),
+               'hand_handles': hand_handles(c.get('bio', ''), c.get('website', '')), 'run': run_id}
         with open(os.path.join(self.root, 'discovered.jsonl'), 'a') as f:
             f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + '\n')
         self._disc.add(key)
@@ -232,6 +233,16 @@ class Store:
                         days.setdefault(r['date'][:10], {}).setdefault('x', []).append(
                             f'- X (by hand): [{r.get("name") or r["handle"]} (@{r["handle"]})](https://x.com/{r["handle"]})'
                             f' · {r.get("why", "")}')
+        for hp, (label, fmt) in HAND_LIST_LINKS.items():
+            hpath = os.path.join(self.root, f'{hp}-recommended.jsonl')
+            if not os.path.isfile(hpath):
+                continue
+            with open(hpath) as f:
+                for r in (json.loads(line) for line in f if line.strip()):
+                    if r.get('status') == 'recommended':
+                        days.setdefault(r['date'][:10], {}).setdefault('hand', []).append(
+                            f'- {label} (by hand): [{r.get("name") or r["handle"]} (@{r["handle"]})]'
+                            f'({fmt.format(h=r["handle"])}) · {r.get("why", "")}')
         pauses = []
         for p in PLATFORMS:
             f = self.pause_path(p)
@@ -248,11 +259,14 @@ class Store:
                 body.append(f'Followed automatically ({len(d["auto"])}):\n\n' + '\n'.join(reversed(d['auto'])) + '\n')
             if d.get('x'):
                 body.append(f'X accounts given to the founder to follow by hand ({len(d["x"])}):\n\n' + '\n'.join(d['x']) + '\n')
+            if d.get('hand'):
+                body.append(f'Instagram, Threads and TikTok accounts given to the founder to follow by hand '
+                            f'({len(d["hand"])}):\n\n' + '\n'.join(d['hand']) + '\n')
         text = ('# Who The Economic Node followed, day by day\n\n'
                 'Written by `tools/distribute/follows.py` and `audience.py` (public repository). Do not edit by hand. '
                 'Times are UTC.\n\n'
                 '**Veto:** add the account to `veto.txt` (one per line: `bluesky handle.bsky.social`, `bluesky did:plc:...`, '
-                '`nostr npub1...`, `x handle`). The tool never follows or recommends a vetoed account, and unfollows once '
+                '`nostr npub1...`, `x handle`, `instagram handle`, `threads handle`, `tiktok handle`). The tool never follows or recommends a vetoed account, and unfollows once '
                 'any it already followed.\n\n'
                 + ('\n'.join(pauses) + '\n\n' if pauses else '')
                 + ('\n'.join(body) if body else 'No follows yet.\n'))
@@ -279,7 +293,7 @@ def load_veto(path):
             if not line:
                 continue
             parts = line.split()
-            plat, acct = (parts[0].lower(), parts[1]) if len(parts) > 1 and parts[0].lower() in PLATFORMS else ('*', parts[0])
+            plat, acct = (parts[0].lower(), parts[1]) if len(parts) > 1 and parts[0].lower() in PLATFORMS + tuple(HAND_LIST_LINKS) else ('*', parts[0])
             acct = norm(acct)
             if acct.startswith('npub1'):
                 try:
@@ -319,6 +333,34 @@ X_HANDLE_RE = re.compile(
     r'|(?:^|[\s(|·•,])(?:X|𝕏|Twitter)\s*(?::|-|–)\s*@([A-Za-z0-9_]{1,15})\b', re.I)
 
 
+# Instagram, Threads and TikTok have no follow API (Dec 14, 2026: Instagram Graph API, Threads API and TikTok scopes
+# offer none), and automating their apps breaks their terms, so like X they get a daily list to follow by hand.
+HAND_HANDLE_RES = {
+    'instagram': re.compile(r'(?:https?://)?(?:www\.)?instagram\.com/(?!p/|reel|explore\b|accounts\b|stories\b)'
+                            r'([A-Za-z0-9._]{1,30})(?![A-Za-z0-9._])', re.I),
+    'threads': re.compile(r'(?:https?://)?(?:www\.)?threads\.(?:net|com)/@([A-Za-z0-9._]{1,30})(?![A-Za-z0-9._])', re.I),
+    'tiktok': re.compile(r'(?:https?://)?(?:www\.)?tiktok\.com/@([A-Za-z0-9._]{2,24})(?![A-Za-z0-9._])', re.I),
+}
+
+
+HAND_LIST_LINKS = {
+    'instagram': ('Instagram', 'https://www.instagram.com/{h}/'),
+    'threads': ('Threads', 'https://www.threads.com/@{h}'),
+    'tiktok': ('TikTok', 'https://www.tiktok.com/@{h}'),
+}
+
+
+def hand_handles(*texts):
+    """{platform: handle} for the Instagram, Threads and TikTok links an account put on its own profile or website."""
+    out = {}
+    for t in texts:
+        for p, rx in HAND_HANDLE_RES.items():
+            m = rx.search(t or '')
+            if m and p not in out:
+                out[p] = m.group(1).strip('.').lower()
+    return {p: h for p, h in out.items() if h}
+
+
 def categories(bio):
     return [k for k, words in CATEGORIES.items() if has_any(bio, words)]
 
@@ -356,6 +398,8 @@ def eligible(c, cfg, veto, ever, already, self_ids, now):
         return False, 'carries a moderation label'
     if has_any(f'{c.get("name", "")} {c.get("handle", "")} {c.get("bio", "")}', kw['spam']):
         return False, 'spam screen'
+    if has_any(f'{c.get("name", "")} {c.get("handle", "")}', kw.get('feed_names', [])):
+        return False, 'news feed or bot name'
     posted = c.get('post_time')
     if not posted or now - posted > dt.timedelta(days=cfg.get('max_post_age_days', 14)):
         return False, 'post too old'
@@ -386,7 +430,7 @@ def passes_screen(rec, cfg):
     not saved, so its category stands in). Used by audience.py so the X list meets the follow rules."""
     kw = cfg['keywords']
     text = f'{rec.get("name", "")} {rec.get("handle", "")} {rec.get("excerpt", "")}'
-    if has_any(text, kw['spam']):
+    if has_any(text, kw['spam']) or has_any(f'{rec.get("name", "")} {rec.get("handle", "")}', kw.get('feed_names', [])):
         return False
     if rec.get('signal') == 'cited':
         return True
@@ -401,10 +445,21 @@ def score(c, cfg):
     return s
 
 
+def _post_key(c):
+    return re.sub(r'\W+', ' ', (c.get('excerpt') or '').lower()).strip()[:100]
+
+
 def choose(cands, cfg, veto, ever, already, self_ids, now, n):
     """The best n eligible candidates (one per account), and a count of reasons for the rest (counts only)."""
     best, reasons = {}, {}
+    # The same post text from two or more accounts is a headline feed or a ring of copies (Dec 14, 2026).
+    posters = {}
     for c in cands:
+        posters.setdefault(_post_key(c), set()).add(c['id'])
+    for c in cands:
+        if c['signal'] != 'cited' and _post_key(c) and len(posters[_post_key(c)]) > 1:
+            reasons['same post as another account'] = reasons.get('same post as another account', 0) + 1
+            continue
         ok, why = eligible(c, cfg, veto, ever, already, self_ids, now)
         if not ok:
             reasons[why] = reasons.get(why, 0) + 1
