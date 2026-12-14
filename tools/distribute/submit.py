@@ -30,6 +30,9 @@ import postqueue as q
 SUBS = os.path.join(q.ROOT, 'distribution', 'submissions')
 TARGETS = os.path.join(q.ROOT, 'distribution', 'targets.toml')
 MAX_PER_RUN = 3
+# Lines of a target's mandatory pull request template that our wording checks would otherwise flag. They are the
+# list's words, which its rules require us to keep unchanged (awesomelistsio PULL_REQUEST_TEMPLATE).
+TEMPLATE_PHRASES = ('completing this checklist does not guarantee acceptance',)
 MIN_PUBLISHED_STUDIES = 1          # founder brief, Dec 10, 2026 lifted the 8-study gate; a published study is still needed
 DISCLOSURE = ('\n\n---\nOpened by The Economic Node\'s submission tool on behalf of the project '
               '(https://theeconomicnode.com/about/). Happy to adjust the wording, category or placement.')
@@ -87,6 +90,8 @@ def check_sub(s, targets, published):
         E.append('entry is over 600 characters; list entries are one line')
     for text in (s['entry'], s['title'], s['body']):
         stripped = q.URL_RE.sub(' ', text)
+        for phrase in TEMPLATE_PHRASES:     # a list's own pull request template, quoted as it requires
+            stripped = stripped.replace(phrase, ' ')
         for pat, why in q.FORBIDDEN:
             if re.search(pat, stripped, re.I):
                 E.append(f'wording: {why}')

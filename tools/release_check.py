@@ -67,7 +67,8 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
      interpretation or a challenge to an earlier result). "changelog" entries need date, type, text, why and affects_conclusion.
  15. Embed links: every reusable chart (study.json charts and key_chart, image files in outputs/) names the <figure id>
      it is drawn in ("figure"), and that figure is on the page, so build.py puts "Embed this chart" directly under it.
- 22. Search description: study.json "search_description" (70-160 characters) is what Google and social cards show:
+ 22. Search title and description: study.json "search_title" (at most 60 characters, no brand) is Google's title and
+     the headline ("title") is at most 60 characters too (founder, Dec 14, 2026); "search_description" (70-160 characters) is what Google and social cards show:
      the question or the finding, its key qualification, its scope; never the method, never stronger than the
      evidence (SEARCH-METADATA.md). Missing, wrong length or process wording = FAIL.
  24. Plain top (founder, Dec 13, 2026: "we must remain accessible and true to charter"): the title, "The finding in one
@@ -357,6 +358,20 @@ BROWSE_LINK = re.compile(r'href="https://github\.com/[^"]+/(?:tree|blob)/[^"]*"'
 
 SEARCH_PROCESS = re.compile(r'\b(protocol|pre-?regist\w*|timestamp\w*|frozen|red[- ]team|confirmatory|exploratory|'
                             r'hypothes\w*|tested with|predictions?)\b', re.I)
+
+TITLE_MAX = 60   # founder, Dec 14, 2026: headline and search title at most 60 characters (Google cuts at about 60)
+
+def search_title_errors(meta):
+    t = (meta.get('search_title') or '').strip(); h = (meta.get('title') or '').strip(); bad = []
+    if not t:
+        bad.append('study.json search_title is missing (what a searcher types plus what the page is about, at most 60 characters; SEARCH-METADATA.md)')
+    elif len(t) > TITLE_MAX:
+        bad.append(f'search_title is {len(t)} characters (want at most {TITLE_MAX})')
+    elif 'Economic Node' in t:
+        bad.append('search_title must not carry the brand')
+    if len(h) > TITLE_MAX:
+        bad.append(f'headline (study.json title) is {len(h)} characters (want at most {TITLE_MAX}: shorter, plain, same finding)')
+    return bad
 
 def search_description_errors(meta):
     d = (meta.get('search_description') or '').strip()
@@ -662,6 +677,8 @@ def main(d):
     out('FAIL' if le else 'PASS', 'lineage' + (': ' + '; '.join(le[:5]) if le else f': origins and {len(meta.get("depends_on") or [])} dependency(ies) stated'))
     nq = next_question_overlaps(meta, d)
     out('WARN' if nq else 'PASS', 'next questions' + (': near-repeats of other studies (rewrite as a different angle or use addresses): ' + '; '.join(nq[:5]) if nq else ': distinct from other studies\' next questions'))
+    st = search_title_errors(meta)
+    out('FAIL' if st else 'PASS', 'search title and headline length' + (': ' + '; '.join(st) if st else f': {len(meta["search_title"].strip())} and {len(meta["title"].strip())} characters'))
     sd = search_description_errors(meta)
     out('FAIL' if sd else 'PASS', 'search description' + (': ' + '; '.join(sd) if sd else f': {len(meta["search_description"].strip())} characters, finding-led'))
     me = mention_errors(meta, page)
