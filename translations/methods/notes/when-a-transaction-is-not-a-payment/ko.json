@@ -1,0 +1,271 @@
+{
+ "lang": "ko",
+ "source": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When a transaction is not a payment",
+   "tr": "트랜잭션이 지불이 아닐 때"
+  },
+  {
+   "kind": "description",
+   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
+   "tr": "온체인 출력이 지불이 아닌 이유: 잔돈, 일괄 처리, 통합, 자기 이체가 비트코인 지표를 어떻게 왜곡하는지, 우리 연구는 이를 어떻게 다루는지."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> <span class=\"muted\">2026년 12월 12일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When a transaction is not a payment",
+   "tr": "트랜잭션이 지불이 아닐 때"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
+   "tr": "비트코인 체인은 지불이 아니라 트랜잭션과 출력을 기록합니다. 한 번의 지불이 두 개의 출력을 만들 수 있고, 하나의 트랜잭션이 백 명에게 지불할 수 있으며, 아무에게도 지불하지 않는 트랜잭션도 많습니다. 온체인 데이터로 만든 모든 지표는 이 간극을 물려받습니다. 그래서 다른 이들이 \"지불\"이나 \"사람\"이라고 말할 수도 있는 곳에서 우리 연구는 \"출력\"과 \"트랜잭션\"이라고 말합니다. 이 노트는 연구 #1의 공개 데이터를 사용해 그 이유를 설명합니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "발행물 유형"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>방법론 노트: 방법론에 대한 설명이며 실증적 발견이 아닙니다.</b> 우리가 일하는 방식을 설명합니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What the chain actually records",
+   "tr": "체인이 실제로 기록하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
+   "tr": "비트코인 트랜잭션은 이전 출력(그 트랜잭션의 입력)을 사용하고 새 출력을 만듭니다. 각 출력은 사용 조건(보통 키)에 묶인 비트코인 금액입니다. 체인이 아는 것은 그것뿐입니다. 누가 트랜잭션을 보냈는지, 누가 각 출력을 받았는지, 왜 보냈는지, 재화나 서비스가 오갔는지는 기록하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Four ordinary patterns break the link between an output and a payment:",
+   "tr": "흔한 네 가지 패턴이 출력과 지불 사이의 연결을 끊습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
+   "tr": "<b>잔돈.</b> 입력은 통째로 사용됩니다. 100,000 sats짜리 코인으로 30,000 sats를 지불하려면 지갑은 두 개의 출력을 만듭니다. 수취인에게 가는 30,000과, 나머지에서 수수료를 뺀 뒤 자기 자신에게 돌아오는 출력입니다. 의도한 지불은 한 번일 수 있지만 체인에는 두 개의 출력이 기록되며, 그중 지불을 나타내는 출력이 있는지, 있다면 어느 것인지 식별할 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
+   "tr": "<b>일괄 처리.</b> 출금 처리처럼 많은 고객에게 한꺼번에 지불하는 서비스는 수수료를 아끼기 위해 수십 개에서 수백 개의 출력을 하나의 트랜잭션에 넣을 수 있습니다. 트랜잭션은 하나, 지불은 여러 건이며, 보통 잔돈 출력도 하나 붙습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
+   "tr": "<b>통합.</b> 작은 코인을 많이 가진 지갑은 보통 수수료가 낮을 때 이를 하나의 더 큰 출력으로 합칠 수 있습니다. 입력은 많고, 출력은 하나이며, 지불은 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
+   "tr": "<b>자기 이체.</b> 자신의 지갑들 사이에서, 콜드 스토리지로, 또는 한 서비스의 계정들 사이에서 코인을 옮기는 것은 체인에서 낯선 사람에게 지불하는 것과 똑같아 보입니다."
+  },
+  {
+   "kind": "text",
+   "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
+   "tr": "그리고 어떤 지불은 아예 체인에 없습니다. Lightning을 통한 지불이나 수탁 계정 내부의 지불은 그러한 지불에 자금을 대거나 그 지불을 정산하는 트랜잭션을 통해서만 보입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why it matters: composition moves the averages",
+   "tr": "왜 중요한가: 구성이 평균을 움직인다"
+  },
+  {
+   "kind": "text",
+   "en": "The mix of these patterns is not constant. Study #1's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "이 패턴들의 비중은 일정하지 않습니다. 연구 #1의 일별 표는 대상이 되는 모든 출력(1,000 sats 이상이고, 데이터를 담는 출력이 아니며, coinbase 트랜잭션에 속하지 않는 것)을 그 트랜잭션의 형태에 따라 분류합니다. <b>단순</b>(출력이 한 개 또는 두 개이며 통합이 아닌 것), <b>일괄</b>(출력이 열 개 이상), <b>통합</b>(세 개 이상의 입력에서 하나의 출력), <b>기타</b>입니다. 공개된 이 표를 연도별로 합산하면 다음과 같습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "연도"
+  },
+  {
+   "kind": "text",
+   "en": "Outputs (millions)",
+   "tr": "출력(백만)"
+  },
+  {
+   "kind": "text",
+   "en": "Simple",
+   "tr": "단순"
+  },
+  {
+   "kind": "text",
+   "en": "Batch",
+   "tr": "일괄"
+  },
+  {
+   "kind": "text",
+   "en": "Consolidation",
+   "tr": "통합"
+  },
+  {
+   "kind": "text",
+   "en": "Other",
+   "tr": "기타"
+  },
+  {
+   "kind": "text",
+   "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
+   "tr": "일괄 형태 트랜잭션에 속한 출력의 비중은 2013년 16%에서 2021년 42%로 올랐다가 2025년에는 30%로 떨어졌습니다. 모든 출력에 대해 평균한 지표는 이 그룹들을 섞기 때문에, 어느 그룹 내부에서도 아무것도 바뀌지 않았더라도 구성이 바뀌었다는 이유만으로 달라질 수 있습니다. \"달러 기준으로 딱 떨어지는 출력\"이 늘었다는 것은 달러 금액을 고르는 사람이 많아졌다는 뜻일 수도 있고, 단지 달러 기준 금액으로 일괄 처리된 비트코인 출금이 늘었다는 뜻일 수도 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": "실제로 출력에서 나타나는 양상은 그룹마다 다릅니다. 같은 표의 2025년 데이터에서 달러 기준 금액 구간을 모두 합쳐 보면, 단순 트랜잭션 출력의 4.5%가 10,000 sats의 정확한 배수였던 반면, 일괄에서는 3.8%, 통합에서는 2.7%였습니다. 그래서 연구 #1은 핵심 수치를 단순 트랜잭션에 대해서만 제시하고, 일괄과 그 밖의 형태는 따로 보고합니다."
+  },
+  {
+   "kind": "text",
+   "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
+   "tr": "트랜잭션의 형태는 구조적 분류이지, 그것이 무엇이었는지를 나타내는 라벨이 아닙니다. 단순 트랜잭션에는 지불, 출금, 자기 이체 중 어느 것이든 담길 수 있습니다. 일괄 트랜잭션은 어떤 거래소, 결제 대행사, 수탁 서비스에서든 나올 수 있습니다. 형태는 구성의 범위를 좁혀 줄 뿐, 목적을 식별하지는 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why we don't just remove the change",
+   "tr": "왜 잔돈을 그냥 제거하지 않는가"
+  },
+  {
+   "kind": "text",
+   "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
+   "tr": "체인 분석에서는 어느 출력이 잔돈인지 추측하기 위한 경험칙을 오래전부터 사용해 왔습니다. 비트코인 지불에 관한 가장 초기의 연구 중 하나인 <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn 등(2013)</a>은 이전에 한 번도 나타난 적 없는 주소에 기반한 경험칙을 사용했습니다. 널리 소개된 또 다른 경험칙은 딱 떨어지는 금액이 지불이고 어중간한 금액이 잔돈이라고 가정합니다(<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": "우리는 지표에 이런 추측을 사용하지 않습니다. 이유는 두 가지입니다. 첫째, 그것들은 추측일 뿐입니다. 요즘 지갑은 이런 경험칙을 무력화하려 하며, 지갑 소프트웨어가 바뀌면서 경험칙의 오류율도 시간에 따라 변하므로, 그 자체로 하나의 추세를 끌어들이게 됩니다. 둘째, 그중 일부는 답을 전제합니다. 금액이 비트코인 기준으로 딱 떨어지는지 달러 기준으로 딱 떨어지는지를 묻는 연구는 금액이 얼마나 딱 떨어지는지로 지불을 고르는 규칙을 쓸 수 없습니다. 그 규칙이 결과를 정해 버리기 때문입니다. 그래서 연구 #1은 잔돈을 포함한 모든 출력을 세고, 잔돈이 달러 기준으로 딱 떨어지는 출력의 비중이나 비트코인 기준으로 딱 떨어지는 출력의 비중 어느 쪽이든 움직일 수 있으며 데이터만으로는 잔돈에 해당하는 출력을 따로 구분할 수 없다고 분명히 밝힙니다."
+  },
+  {
+   "kind": "text",
+   "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
+   "tr": "이 선택은 정밀도를 희생합니다. 측정된 비중은 사람들이 지불하려던 금액이 아니라 출력, 즉 지불과 잔돈과 이체가 섞인 것을 설명합니다. 그 대신 2013년과 2025년에 같은 방식으로 지표를 산출하며, 누구의 가정도 그 안에 숨어 있지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "How it shows up in our wording",
+   "tr": "이것이 우리의 표현에 드러나는 방식"
+  },
+  {
+   "kind": "text",
+   "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
+   "tr": "증거가 체인이 보여 주는 것보다 더 나아가지 않는 한, 우리는 \"지불\"이나 \"사람\"이 아니라 <b>출력</b>과 <b>트랜잭션</b>이라고 씁니다."
+  },
+  {
+   "kind": "text",
+   "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
+   "tr": "핵심 수치에는 그 모집단을 명시합니다. 예를 들어 \"단순 트랜잭션에서 100달러 미만인 출력\"처럼 씁니다."
+  },
+  {
+   "kind": "text",
+   "en": "Every study's \"What it doesn't show\" section states what the chain cannot observe, including change and off-chain payments where they matter.",
+   "tr": "모든 연구의 \"보여 주지 않는 것\" 섹션은 체인이 관찰할 수 없는 것을 밝히며, 관련이 있을 때는 잔돈과 오프체인 지불도 포함합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Interpretations about behaviour (\"consistent with amounts chosen in dollars\") are labelled as interpretations and kept apart from what was counted.",
+   "tr": "행동에 대한 해석(\"금액이 달러를 기준으로 정해졌다는 설명과 부합함\")은 해석이라고 표시하고, 실제로 센 것과 구분합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Try it yourself",
+   "tr": "직접 해 보기"
+  },
+  {
+   "kind": "text",
+   "en": "The table above comes from study #1's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": "위 표는 연구 #1의 공개 데이터 파일 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>(CC0)에서 나온 것으로, 이 파일은 UTC 날짜, 트랜잭션 형태, 달러 기준 금액 구간별로 출력을 셉니다. 아래 스크립트는 Python 표준 라이브러리만 사용하며, 각 형태가 전체 출력에서 차지하는 비중과 각 형태의 출력 중 10,000 sats의 정확한 배수인 것의 비중을 출력합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Run it with <code>python3 shapes.py econ_shape.csv</code>. The column meanings are in the dataset's <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>.",
+   "tr": "<code>python3 shapes.py econ_shape.csv</code>로 실행하세요. 각 열의 의미는 데이터 세트의 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "이 노트가 다루지 않는 것"
+  },
+  {
+   "kind": "text",
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of study #1's published table, given to illustrate the point, not new findings.",
+   "tr": "이 노트는 트랜잭션 구조가 온체인 지표의 의미를 어떻게 제한하는지 설명합니다. 출력 중 몇 개가 잔돈인지, 트랜잭션 중 몇 건이 지불인지는 추정하지 않습니다. 체인은 그것을 알려 줄 수 없고, 우리도 추측하려 하지 않았습니다. 위의 비중은 연구 #1의 공개 표를 집계한 것으로, 요점을 보여 주기 위해 제시했을 뿐 새로운 발견이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "이 노트에 대하여"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "유형"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> 방법론에 대한 설명이며 실증적 발견이 아님"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "2026년 12월 12일"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "발행처"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "라이선스"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "본문 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, 노트에 포함된 코드는 MIT. <a href=\"/licence/\">자세히</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "색인"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "모든 발행물과 함께 <a href=\"/research/#methods-notes\">연구 등록부</a>에 수록"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "인용 방법"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": "The Economic Node (2026). When a transaction is not a payment [트랜잭션이 지불이 아닐 때]. 방법론 노트. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+  }
+ ]
+}
