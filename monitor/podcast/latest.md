@@ -1,6 +1,8 @@
-# Podcast health, 2026-12-13
+# Podcast health, 2026-12-14
 
-**All checks passed**
+**1 problem(s)**
+
+- Spotify: episode "Does anyone price in bitcoin?" is in the feed for over 3 days but not listed
 
 - Apple Podcasts: not listed yet (site.json podcast), not checked.
-- 1 episode(s) in the feed; 1 merged.
+- 2 episode(s) in the feed; 2 merged.
