@@ -1,103 +1,81 @@
 # Translation review: /ja/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `4f5d2039cd489fa4d9e594b05f4364d2903e34baf942cf9b09e183d13769dc60`; 37067 tokens in, 11286 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `2239c51ce0dd0bd3c8d439f84d6842faf8b9f94a677a81dc81d44de0a84c5512`; 38830 tokens in, 11770 out; about $0.10.
 
 ## Verdict
 
-Only after the fixes below. The translation changes several findings or their qualifications, including which size class is used in the small-coin comparison, what the spending rate divides by, and what the evidence can establish. It also mislabels age bands and obscures parts of the correction and validation record.
+only after the fixes below — 小口コインの使用頻度と、既存コインから動くビットコインの金額ベースの指標を区別する必要があります。また、比較対象、訂正が及ぶ集計期間、検定の分類に関するずれを直してから、日本語訳として公開してください。
 
 ## Findings
 
-- **F1** (critical, segment 1): 「小口のビットコインのコインほど」 implies a graded relationship: the smaller the coin, the more often it is spent. The title makes a claim about the small-coin category, not a trend across sizes.  
-  Proposed fix: 小口のビットコインのコインは、より頻繁に使われています
-- **F2** (critical, segment 2): 「全体では使われ方が減りました」 does not identify what fell. 「使われ方」 usually means the manner of use; here the contrast is between spending frequency for small coins and the amount of bitcoin spent overall.  
-  Proposed fix: ビットコイン全体では使われる量が減っていますが、そのうちどれだけが単にコインが古くなったためなのかは、まだわかっていません。
-- **F3** (critical, segment 11): 「ビットコイン全体は使われ方が減っています」 leaves the measure unclear, and 「価値のほぼ全体」 can suggest monetary valuation rather than the amount of BTC in the existing coins.  
-  Proposed fix: <b>ビットコイン全体では使われる量が減っています：</b>既存のコインから年間に使われたビットコインの量は、それらのコインに含まれるビットコインのほぼ全量に当たる水準（2016–17 年）から、約三分の二（2023–25 年）に下がりました。
-- **F4** (critical, segment 12): 「約半分が説明できます」 turns the conditional estimate in “would explain about half” into an unqualified statement.  
-  Proposed fix: コインが古くなったことだけを考慮した場合、鈍化の約半分が説明されると推定されますが、その幅は 39% から 96% まであります。
-- **F5** (major, segment 18): The first technical definition of a coin uses 「出力」 without the glossary's required first-use reading, 「出力（アウトプット）」.  
-  Proposed fix: （技術的には、コインとは「未使用のトランザクション出力（アウトプット）」のことです。）
-- **F6** (major, segment 25): 「件数残差」 can be read as a difference in raw counts. The +0.18 on this chart is a difference in annual spending frequency per coin.  
-  Proposed fix: コインの大きさ別に、コイン一枚当たりの年間使用回数が 2013–16 年の同じ年齢のコインと比べてどれだけ違うかを示す折れ線グラフ（2014 年から 2026 年）。0.01 BTC 未満のコインは 2018 年以降ゼロを上回り、2023–25 年には約 +0.18。より大きなコインはゼロ付近かそれ以下です。
-- **F7** (major, segment 30): 「件数残差」 can be read as a difference in raw counts. The +0.18 on this chart is a difference in annual spending frequency per coin.  
-  Proposed fix: コインの大きさ別に、コイン一枚当たりの年間使用回数が 2013–16 年の同じ年齢のコインと比べてどれだけ違うかを示す折れ線グラフ（2014 年から 2026 年）。0.01 BTC 未満のコインは 2018 年以降ゼロを上回り、2023–25 年には約 +0.18。より大きなコインはゼロ付近かそれ以下です。
-- **F8** (critical, segment 37): 「ほかの二つの大きさのうち大きいほう」 selects the class with larger coins. The test selects the larger of the two residuals, as specified in segment 193. 「年 +0.22」 also leaves the per-coin unit implicit.  
-  Proposed fix: （小口のコインの残差は、ほかの二つの大きさの区分の残差のうち、値が大きいほうを、コイン一枚当たり年 +0.22 回上回りました。幅は +0.14 から +0.33 です。）
-- **F9** (critical, segment 55): 「3–12月」 reads as March through December. This age band is three to twelve months.  
-  Proposed fix: 3–12 か月 23%
-- **F10** (critical, segment 56): 「3月未満」 uses the notation for March, not for an age under three months.  
-  Proposed fix: 3 か月未満 15%
-- **F11** (critical, segment 62): 「それらのコインに対する割合」 leaves open whether the denominator is the number of coins. It is the amount of BTC in those coins.  
-  Proposed fix: 既存のコインに含まれるビットコインのうち、年間に使われた量の割合（2012 年から 2026 年）
-- **F12** (major, segment 73): 「何が起きたか」 sounds like a description of what happened. The blue line shows what would have happened under the stated assumption; the orange line shows what happened.  
-  Proposed fix: 青の破線は一つ目の比較で、コインが古くなった影響だけを示します。各年齢のコインが 2013–16 年と同じ頻度で使われ続けたと仮定した場合に、コインが古くなるだけで支出がどう変わっていたかを表しています。
-- **F13** (critical, segment 78): 「同じ年齢のコインも以前より使われなくなっています」 presents the second explanation as an established observation. The English says the results are consistent with that explanation.  
-  Proposed fix: 結果は、コインが古くなったという説明とも、同じ年齢のコインが以前ほど頻繁には使われていないという説明とも整合します。ただし、鈍化のうちどれだけをそれぞれの要因で説明できるかは、この証拠からはわかりません。
-- **F14** (critical, segment 81): 「それらのコインに対する割合」 does not identify the denominator as BTC amount. 「最初の三か月」「最初の六か月」 can refer to the start of the observation period rather than coin ages.  
-  Proposed fix: ドットチャート：2016–17 年から 2023–25 年にかけての鈍化のうち、コインが古くなったことだけで説明される割合を、検定の実行方法 27 通りについて示します。ここでの鈍化とは、既存のコインに含まれるビットコインのうち年間に使われた量の割合が下がったことです。年齢の区分方法ごとに三行あり、作成から三か月未満のコインを別のグループにすると 53–60%、六か月未満を別のグループにすると 47–51%、一年未満をすべてまとめると 37–43% です。半分の基準は破線で示しています。
-- **F15** (critical, segment 83): 「最初の 3 か月」 can denote the first three months of the study period. The label refers to a separate group for coins under three months old.  
-  Proposed fix: 作成から 3 か月未満を別のグループに
-- **F16** (critical, segment 84): 「最初の 6 か月」 can denote the first six months of the study period. The label refers to a separate group for coins under six months old.  
-  Proposed fix: 作成から 6 か月未満を別のグループに
-- **F17** (critical, segment 87): 「それらのコインに対する割合」 does not identify the denominator as BTC amount. 「最初の三か月」「最初の六か月」 can refer to the start of the observation period rather than coin ages.  
-  Proposed fix: ドットチャート：2016–17 年から 2023–25 年にかけての鈍化のうち、コインが古くなったことだけで説明される割合を、検定の実行方法 27 通りについて示します。ここでの鈍化とは、既存のコインに含まれるビットコインのうち年間に使われた量の割合が下がったことです。年齢の区分方法ごとに三行あり、作成から三か月未満のコインを別のグループにすると 53–60%、六か月未満を別のグループにすると 47–51%、一年未満をすべてまとめると 37–43% です。半分の基準は破線で示しています。
-- **F18** (critical, segment 89): 「最初の 3 か月」 can refer to the first three months of the study period rather than the age of the coins.  
-  Proposed fix: 作成から 3 か月未満を別のグループに
-- **F19** (critical, segment 90): 「最初の 6 か月」 can refer to the first six months of the study period rather than the age of the coins.  
-  Proposed fix: 作成から 6 か月未満を別のグループに
-- **F20** (critical, segment 98): The detached 「約四分の三です」 does not say what the fraction refers to. It is the share of the slowdown that the first run attributed to older coins, not the size of the slowdown.  
-  Proposed fix: そのため、鈍化はより大きく見え、コインが古くなった影響もより明確に見えました。最初の実行では、鈍化の約四分の三がその影響で説明されました。
-- **F21** (critical, segment 98): 「知見は変わりませんでした」 can mean that the estimate itself did not change. “The small-coin finding held” says that the finding survived the correction; segment 263 reports a change in the gap.  
-  Proposed fix: 小口のコインに関する知見は、修正後も支持されました。
-- **F22** (critical, segment 99): 「これはこれまでに作られたすべてのビットコインより多い量です」 explicitly makes the 352,633 BTC the amount exceeding total issuance. The English attachment is ambiguous here, but segments 167, 217 and 278 identify the inflated stock totals as what exceeded issuance.  
-  Proposed fix: 2009 年にすでに使われたコインが期初の合計から一度も差し引かれていなかったため、2010 年以降のすべての期初合計に、もう存在しない 352,633 ビットコインが含まれていました。その結果、どの期初合計も、それまでに作られたビットコインの総量を上回っていました。
-- **F23** (major, segment 99): 「元の実行は公開したまま」 says the original remains available but omits that it is kept as published, without modification.  
-  Proposed fix: 元の実行結果は公開時のまま残し、修正後の合計を併せて公開しています。
-- **F24** (critical, segment 113): 「3月未満」 uses the notation for March, not for an age under three months.  
-  Proposed fix: 3 か月未満
-- **F25** (critical, segment 114): 「3–12月」 reads as March through December, not an age band of three to twelve months.  
-  Proposed fix: 3–12 か月
-- **F26** (critical, segment 123): 「誰がどれだけ保有していたか」 reads as who held bitcoin and how much, rather than how long anyone held it. This changes the stated limitation.  
-  Proposed fix: 同じ所有者のウォレット間でコインが移動すると、そのコインの年齢はゼロに戻ります。誰かがビットコインをどのくらいの期間保有していたかは、ブロックチェーンからはわかりません。
-- **F27** (critical, segment 123): 「オンチェーン取引量」 can be read as trading volume rather than all BTC moved on-chain, changing what the 90% refers to. 「経済的に意味のある取引」 also departs from the fixed term for “transaction”.  
-  Proposed fix: <a href="https://www.nber.org/papers/w29396">Makarov と Schoar</a>（2021）は、オンチェーンで移動したビットコインの量の約 90% が、経済的に意味のあるトランザクションに結び付いていないと推計しました。
-- **F28** (critical, segment 132): 「結果は修正を経ても変わりませんでした」 implies an unchanged result, potentially including its numerical estimate. The finding held, but the estimated gap changed.  
-  Proposed fix: 小口のコインに関する結果は、修正後も支持されました。
-- **F29** (major, segment 145): 「長く保有しなくなった」 implies people used to hold for a long time and have stopped doing so. The question asks whether the study rules out longer holding.  
-  Proposed fix: これは、人々が以前より長くビットコインを保有しているわけではない、ということですか？
-- **F30** (critical, segment 167): 「÷ その価値」 most readily points back to the value spent, which would make the numerator and denominator the same. The denominator is the total BTC in the relevant outputs at the start of the quarter.  
-  Proposed fix: 既存ストックの支出速度を四半期ごとに年齢帯別で計算します。計算式は、4 × 期初に存在していた出力から四半期中に使われたビットコインの量 ÷ 期初に存在していた出力に含まれるビットコインの総量、です。
-- **F31** (critical, segment 167): 「ほかの大きさのうち大きいほうとの差」 selects the class with the larger outputs rather than the class with the larger residual.  
-  Proposed fix: 0.01 BTC 未満の出力の残差は +0.18 で、ほかの二つの大きさの区分の残差のうち、値が大きいほうとの差は +0.22（+0.14 から +0.33）でした。
-- **F32** (major, segment 172): 「高さ順」 omits the fixed term “block height”, and 「前の出力」 can mean an output encountered earlier in the scan rather than the previous output referenced by a transaction input. Both distinctions matter to the validation limits.  
-  Proposed fix: 四半期の境界はブロックヘッダーの時刻から決めましたが、その時刻がブロック高の順に並ぶとは限りません。また、トランザクションの入力が参照する出力が見つからない場合は、集計に含めずに飛ばしています。
-- **F33** (major, segment 172): 「2009 年のローダーの誤り」 can date the loader error to 2009. The error was that the loader did not deduct spending from 2009.  
-  Proposed fix: 公開後に行ったその照合で、ローダーが 2009 年の支出を差し引いていなかったことがわかりました。
-- **F34** (critical, segment 178): 「ほかの二つの大きさのクラスのうち大きいほう」 compares with the class containing larger outputs. The comparator is the larger of the two classes’ residuals.  
-  Proposed fix: ほかの二つの大きさの区分の残差のうち、値が大きいほうとの差は +0.22（+0.14 から +0.33）でした。
-- **F35** (critical, segment 182): 「区間の開始点に置くと、…0.74（支持）から 0.54（未解決）に変わりました」 makes bin-start dating the change that produced 0.54. The surrounding correction record assigns 0.74 to bin-start dating and 0.54 to the exact quarter-start analysis.  
-  Proposed fix: 出力の作成時点を 1,000 ブロック区間の開始点で近似した場合、鈍化のうちコインが古くなったことで説明される割合は 0.74（支持）でした。四半期開始時点で区切る方法では 0.54（未解決）でした。価値ベースの結果をどう経済的に解釈するかは、この測定方法の選択に左右されます。
-- **F36** (critical, segment 210): 「ストックと支出を合算したものです」 says the hazards and mix are the totals themselves, rather than being calculated from pooled data. The placement of 「主要な基準では 8+ 年」 can also make the oldest band sound like the younger donor band, rather than the band that borrows its rate.  
-  Proposed fix: <b>基準パラメータ：</b>基準ハザードと基準の年齢構成は、基準期間の各四半期のストックと支出を合算して求めます。基準ストックの 0.5% 未満しか占めない年齢帯（主分析の基準期間では 8 年以上の帯）には、一つ下の年齢帯のハザードを適用します。ある四半期にストックがない年齢帯には、その四半期のハザードとしてゼロを割り当てます。
-- **F37** (major, segment 216): 「四半期の初めへの帰属」 suggests assignment to a point in time. Finding 11 concerns whether an output belonged in the stock already present at that point.  
-  Proposed fix: （指摘事項 17 件。指摘事項 11：どの出力が四半期の期初ストックに含まれるか）
-- **F38** (critical, segment 217): 「曝露期間が支出より三日早く終わっていた」 compares the end of exposure with spending as an event. The three-day difference is between the two cutoff dates.  
-  Proposed fix: 最後の四半期では、年率換算に用いた観測期間の終点が、支出の集計の終点より三日早かったこと
-- **F39** (critical, segment 219): 「オンチェーン取引量」 can be read as exchange trading volume. The 90% uses all on-chain BTC movement as its denominator; the 75% uses economically meaningful volume. 「実質的な取引量」 does not make the second denominator clear, and 「取引」 departs from the fixed term for “transaction”.  
-  Proposed fix: オンチェーンで移動したビットコインの量の約 90% は、経済的に意味のあるトランザクションに結び付いていません。経済的に意味のある移動量の約 75% は、取引所や同様の仲介業者に関連しています。
-- **F40** (major, segment 238): 「2009 年のローダーの誤り」 can be read as an error made in 2009, rather than the failure to deduct spends from 2009.  
-  Proposed fix: 完了（2026年12月13日）：両方のレビューで、ローダーが 2009 年の支出を差し引いていなかったことを発見。指摘事項はそれぞれ 9 件と 6 件。回答を公開。バージョン 2.1 で修正
-- **F41** (major, segment 239): 「前の出力」 can mean the output preceding another in scan order. The reconciliation concerns the outputs that transaction inputs reference.  
-  Proposed fix: ノードレベルの突き合わせ：四半期の境界、トランザクションの入力が参照する出力、スナップショット全体
-- **F42** (major, segment 243): 「ローダー修正版の補完」 does not identify a separate downloadable set of totals and can read as an action that fills in the corrected version. The English lists a separate loader-corrected companion with its own output.  
-  Proposed fix: ローダーを修正した別版の集計データ（2009 年の支出を差し引いたもの。バージョン 2.1）と、その実行結果
-- **F43** (major, segment 266): The log quotes 「30 秒でわかる」 as the section name, but segment 9 calls it 「30 秒で」. The added 「わかる」 makes the quoted label inaccurate.  
-  Proposed fix: &quot;30 秒で&quot;を四つの要点
-- **F44** (major, segment 278): 「四半期の初めへの正確な帰属」 suggests assigning output dates to the start of a quarter. The claim that was replaced concerned correctly determining which outputs belonged in the starting stock.  
-  Proposed fix: どの出力が四半期の期初ストックに含まれるかを正確に判定できたという主張を、検証の限界を示す説明に置き換え
+- **F1** (major, segment 1): 「小口のコインはより動き、ビットコイン全体は動きが減っている」では、両方が同じ指標の増減に見えます。小口側はコインが動く頻度、全体側は動くビットコインの量です。  
+  Proposed fix: 小口のコインは動く頻度が上がり、ビットコイン全体では動く量が減っています
+- **F2** (major, segment 2): 「小口のビットコインのコイン」は機械的な重複で、0.01 BTC 未満という条件が個々のコインにかかることを読み取りにくくしています。  
+  Proposed fix: ビットコインの小口コイン（0.01 BTC未満）は、2013-16年当時の同じ年齢のコインより頻繁に使われています。
+- **F3** (major, segment 4): 「小口のコインはより動き、ビットコイン全体は動きが減っている」では、小口側の頻度と全体側の量の違いが見出しから伝わりません。  
+  Proposed fix: 小口のコインは動く頻度が上がり、ビットコイン全体では動く量が減っています
+- **F4** (critical, segment 7): 「ビットコイン全体の使われる頻度」は、金額ベースの結果を頻度の結果に置き換えています。また、一文で示す知見が二文に分かれています。  
+  Proposed fix: <b>ビットコインの小口コインは以前の同じ年齢のコインより頻繁に使われ、ビットコイン全体では使われる量が減っていますが、その減少のどこまでが単にコインが古くなったことで説明できるかは、まだ分かっていません。</b>
+- **F5** (major, segment 21): 「今のほうが少なくではなく」は文法的に崩れており、全体の低下とは逆に、同年齢で比べた小口コインの使用頻度が上がったという対比が読み取りにくくなっています。  
+  Proposed fix: 2013–16年の同じ年齢のコインと比べると、小口のコインが使われる頻度は、下がるどころか上がっています。
+- **F6** (major, segment 37): 「二四半期ではなく四四半期のブロック」は、ブロックチェーンのブロックと、区間推定で四半期をまとめた単位とを区別しにくい表現です。  
+  Proposed fix: 区間を求める際に、2四半期ずつではなく4四半期ずつをひとまとまりにしていたら、下限は 0.042 となり、結果は未解決だったでしょう。
+- **F7** (critical, segment 77): 「2016–17 年より約 18% 低く、幅は 1% 低いから 32% 低いまでです」は、年齢構成を固定した場合の推定を実測値のように読ませ、1% と 32% がどちらも低下率であることも不明瞭にしています。  
+  Proposed fix: その場合、支出は2016–17年より約 18% 低くなっていたと推定され、低下率の範囲は 1% から 32% です。
+- **F8** (critical, segment 99): 「すでに使われた 352,633 ビットコイン」では、使われたコインが未使用のコインとしてはもう存在しなかった点が抜けています。また、「その時点までに」は原文にない比較時点の指定です。  
+  Proposed fix: 2009年にすでに使われたコインが期初の合計から一度も差し引かれていなかったため、2010年以降のどの期初合計にも、すでに使われて存在しなくなったコインに相当する 352,633 BTC が含まれ、期初合計はそれまでに発行されたビットコインの総量を上回っていました。
+- **F9** (major, segment 120): 「下にあるほど使われていません」は、下側では使用がなかったとも読めます。線の高さが表すのは、年間に使われたビットコインの割合です。  
+  Proposed fix: 左から右へコインの年齢が上がり、線が下にあるほど、年間に使われたビットコインの割合が低いことを示します。
+- **F10** (major, segment 123): 「経済的に意味のある取引」は、オンチェーンの transaction に対する指定語「トランザクション」を使っていません。この箇所では、コインの移動と経済的な意味を持つトランザクションとを区別しています。  
+  Proposed fix: ビットコインのチェーン上で動いた量の約 90% は、経済的に意味のあるトランザクションに結び付いていないと推計しました。
+- **F11** (critical, segment 155): 「同じ年齢なら小口のコインのほうが頻繁に使われる」は、小口と大口を直接比較した結論に読めます。ここでの比較は、同じ年齢のコインの過去の使用頻度との比較です。また、自サイトの引用ページの英語題名が欠落しています。  
+  Proposed fix: <b>背景となる研究：</b><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed [ビットコインの大口コインはより速く動きますが、その差は縮まりました]</a>。研究 #9 は、コインの大きさごとの回転を、その大きさのストックに対する割合で測ります。本研究は、既存ストックの年齢構成と各年齢での使用を分けて捉え、小口のコインが、以前の同じ年齢のコインより頻繁に使われていることを見いだしています。
+- **F12** (critical, segment 159): 「2022 年以降」は 2022 年を含みますが、原文の “after 2022” は含みません。また、自サイトの引用ページの英語題名が欠落しています。  
+  Proposed fix: 2022年より後に、最も小さいコインの区分で回転率が上がったことは、小口のコインが年齢から予測されるより頻繁に使われていることと同じ変化でしょうか？<span class="muted">関連：<a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed [ビットコインの大口コインはより速く動きますが、その差は縮まりました]</a>。</span>
+- **F13** (critical, segment 174): 「2010 年以降に公開したすべてのストック」は、2010 年以降が公開時期にかかると読めます。原文では、誤りが含まれるストック集計の対象時期です。  
+  Proposed fix: 2010年以降の各期について公表したストックには、すでに使われた 352,633 BTC が含まれており、予定発行量を超えていました。
+- **F14** (critical, segment 176): 「取り置いたデータによる確認」では、held-out confirmation の要件である「まだ使っていないデータ」が明示されません。対になる研究区分にも用語集の表記を使ってください。  
+  Proposed fix: 区分：事前に定めたチェック（すでに探索したデータに対する）であり、まだ使っていないデータを取っておいて行う確認ではありません。
+- **F15** (major, segment 192): 「正確な四半期の初め」は、四半期の開始日時そのものを正確に検証した版と読めます。対比されているのは、区間開始点による近似と、各期初に存在した出力を判定する方式です。  
+  Proposed fix: 各四半期の期初ストックを正確に算出した結果（このバージョン）
+- **F16** (critical, segment 194): 「95% の下限」は、95% が何を指すかを落としています。0.5 と比べるのは 95% 区間の下限です。  
+  Proposed fix: 95% 区間の下限が 0.5 以上なら支持、上限が 0.5 未満なら不支持、それ以外は未解決。
+- **F17** (major, segment 203): 「正確な四半期の初め」では、表が期初日時の精度別に集計されているようにも読めます。ここで示しているのは、期初ストックを正確に算出した版の値です。  
+  Proposed fix: 期間別の金額ベースの支出速度（期初ストックを正確に算出した版）
+- **F18** (major, segment 211): 「確認できた最後のそれ以前のブロック」では、何より前のブロックなのかが不明瞭です。年率換算に使った期間の終点は、支出集計の最終ブロックより前で、時刻を確認できた最新のブロックです。  
+  Proposed fix: 年率換算に使う期間の終点は、支出集計の最終ブロックより前にあり、時刻を確認できた最新のブロックの時刻、12月11日 01:44 UTC です。
+- **F19** (major, segment 213): 「最初の四半期を別にする」は、観測期間の最初の暦上の四半期を分けるという意味にも読めます。ここで分けるのは、作成から三か月未満のコインです。  
+  Proposed fix: 作成から三か月未満のコインを独立した年齢帯にする
+- **F20** (major, segment 218): 「最後の 1,000 ブロック区間の時刻で換算」は、その時刻自体を換算に使うように読めます。誤りは、その時刻を年率換算に使う期間の終点にしたことです。  
+  Proposed fix: 凍結した検定では、支出を12月11日まで集計しているにもかかわらず、年率換算に使う期間の終点を最後の 1,000 ブロック区間の時刻（2026年12月6日）としていました。
+- **F21** (critical, segment 224): 「2010 年以降に公開したすべてのストック」は公開時期を表しています。原文の 2010 年以降は、誤りが及ぶストックの集計対象時期です。  
+  Proposed fix: そのため、2010年以降の各期について公表したストックには、すでに使われた 352,633 BTC（2,887 個の出力）が含まれており、予定発行量を超えていました。
+- **F22** (major, segment 226): 「ビットコインのチェーンを取引所やほかの仲介業者と結び付けました」は、研究者がインフラを接続したように読めます。原文はデータ上の対応付けです。また、この推計で言う “transactions” には用語集の「トランザクション」を使ってください。  
+  Proposed fix: <a href="https://www.nber.org/papers/w29396">Makarov と Schoar</a>（2021）は、ビットコインのオンチェーンデータを取引所やほかの仲介業者に対応付けました。オンチェーンで動いた量の約 90% は、経済的に意味のあるトランザクションに結び付いていません。
+- **F23** (major, segment 242): 「正確な四半期の初めでの再スキャン」は、四半期の開始時刻を再スキャンしたように読めます。再スキャンの対象は、どの出力を期初ストックに含めるかです。  
+  Proposed fix: 各四半期の期初ストックに含まれる出力を正確に判定するための再スキャン。
+- **F24** (major, segment 250): 「正確な四半期の初めのスキャン」は、期初に実施したスキャンとも読めます。ここでは、期初時点で存在した出力を特定するスキャンを指します。  
+  Proposed fix: 各四半期の期初ストックに含まれる出力を正確に判定するスキャンによるもの。
+- **F25** (major, segment 257): 指標名「価値支出速度」では、金額で加重する支出速度なのか、市場価値の変化を測る指標なのかが不明瞭です。  
+  Proposed fix: <a href="/methods/measures/#value-velocity-existing-stock">既存ストックの支出速度（金額ベース）</a> <span class="muted">（バージョン 1）</span>
+- **F26** (major, segment 258): 指標名「件数支出速度」は、何の件数かを示さず、支払いやトランザクションの件数と誤読されかねません。ここで数えるのは出力です。  
+  Proposed fix: <a href="/methods/measures/#count-velocity-existing-stock">既存ストックの支出速度（出力数ベース）</a> <span class="muted">（バージョン 1）</span>
+- **F27** (critical, segment 270): 「高齢化の割合 0.74」は、古いコインの構成比に見えます。0.74 と 0.54 は、鈍化のうちコインが古くなったことで説明される割合です。  
+  Proposed fix: コインが古くなったことで説明される鈍化の割合は、0.74（支持）から 0.54（未解決）に変わりました。
+- **F28** (critical, segment 277): 「取り置いたデータによる確認」では、held-out confirmation が未使用データでの確認を指すことが明示されません。改訂履歴でも、本文と同じ用語集の区分を使う必要があります。  
+  Proposed fix: 結果は、まだ使っていないデータを取っておいて行う確認ではなく、事前に定めたチェック（すでに探索したデータに対する）と表示するようにしました。
+- **F29** (major, segment 277): 「批判的な信頼性レビュー」は、あえて反対の立場から主張を検討する “adversarial” の方式を伝えません。「レフェリー形式」も、研究審査を模した方式だと分かりにくい表現です。  
+  Proposed fix: 反対の立場から主張を検討する信頼性レビューと、学術誌の審査を模したレビュー
+- **F30** (major, segment 281): 「手書きの日付」では筆記された日付と読めます。ここでは、改訂履歴から自動生成する日付と、それ以前に手動で入力していた日付との対比です。  
+  Proposed fix: 手動で入力していた &quot;最終再評価&quot; の日付を削除し、ページにはこの記録から生成した &quot;最終改訂&quot; の日付を表示します。
+- **F31** (critical, segment 285): 「2010 年以降に公開したすべてのストック」は、誤りの範囲を公開時期で定める記述になっています。原文の範囲は 2010 年以降の各期のストックです。  
+  Proposed fix: そのため、2010年以降の各期について公表したストックには、すでに使われた 352,633 BTC が含まれており、予定発行量を超えていました。
+- **F32** (major, segment 297): 改訂後の見出し「小口のコインはより動き、ビットコイン全体は動きが減っている」では、頻度と量が区別されません。改訂履歴の引用も、修正後の見出しに合わせてください。  
+  Proposed fix: 改訂後の見出しの引用を「小口のコインは動く頻度が上がり、ビットコイン全体では動く量が減っています」に置き換えます。
 
 ## Could not verify
 
-- In segment 182, the English wording “instead of” is difficult to reconcile with the direction of the stated change. The proposed wording follows the explicit mapping in the correction record: bin-start proxy 0.74, exact quarter-start analysis 0.54.
-- The English in segment 170 associates block 979,718 with December 9, while segment 204 associates the same block with December 11 and segment 278 says the data end on December 11. The translation preserves each local date; the intended date in segment 170 cannot be resolved from that segment alone.
+- セグメント 99 の “more than all the bitcoin ever created” は、比較の主語と発行量の基準時点がその一文だけでは確定しません。セグメント 174、224、285 に従い、期初合計が発行量を上回ったと解しています。
+- セグメント 189 は、英文の “instead of” が示す方式の切り替え方向と、0.74 から 0.54 への変化の方向がかみ合いません。訳文はセグメント 98、148、270 に沿って、近似から期初ストックの正確な算出への変更と解しています。
+- セグメント 177 のブロック 979,718 の日付は12月9日ですが、211 と285では12月11日です。また、224 の「三日早い」と、211 と285の12月6日・12月11日という記載は、対訳だけでは整合を確認できません。
+- セグメント 163 のリンク文言がリンク先の正式な英語題名なのか、案内用の文言なのかは、提示された資料からは確認できません。
