@@ -1,0 +1,271 @@
+{
+ "lang": "pt-BR",
+ "source": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When a transaction is not a payment",
+   "tr": "Quando uma transação não é um pagamento"
+  },
+  {
+   "kind": "description",
+   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
+   "tr": "Por que saídas na cadeia não são pagamentos: troco, lotes, consolidação e autotransferências; como distorcem medidas do Bitcoin e como nossos estudos os tratam."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> <span class=\"muted\">12 de dezembro de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When a transaction is not a payment",
+   "tr": "Quando uma transação não é um pagamento"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
+   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do estudo #1."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Tipo de publicação"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Nota metodológica: uma explicação metodológica, não um achado empírico.</b> Explica como trabalhamos. Não relata nenhum resultado, não tem tipo de resultado e não conta como estudo."
+  },
+  {
+   "kind": "text",
+   "en": "What the chain actually records",
+   "tr": "O que a cadeia realmente registra"
+  },
+  {
+   "kind": "text",
+   "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
+   "tr": "Uma transação de Bitcoin gasta saídas anteriores (suas entradas) e cria novas. Cada saída é uma quantia de bitcoin bloqueada por uma condição de gasto, geralmente uma chave. É tudo o que a cadeia sabe. Ela não registra quem enviou a transação, quem recebeu cada saída, por que ela foi enviada nem se bens ou serviços mudaram de mãos."
+  },
+  {
+   "kind": "text",
+   "en": "Four ordinary patterns break the link between an output and a payment:",
+   "tr": "Quatro padrões comuns rompem a ligação entre uma saída e um pagamento:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
+   "tr": "<b>Troco.</b> As entradas são gastas por inteiro. Para pagar 30.000 sats a partir de uma saída não gasta de 100.000 sats, uma carteira cria duas saídas: 30.000 para o destinatário e o restante, menos a taxa, de volta para si mesma. Pode haver a intenção de um único pagamento, mas a cadeia registra duas saídas e não consegue identificar qual delas, se alguma, representa um pagamento."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
+   "tr": "<b>Lotes.</b> Um serviço que paga muitos clientes de uma vez, por exemplo ao processar saques, pode colocar dezenas ou centenas de saídas em uma única transação para economizar taxas. Uma transação, muitos pagamentos e, em geral, também uma saída de troco."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
+   "tr": "<b>Consolidação.</b> Uma carteira com muitas saídas não gastas de baixo valor pode juntá-las em uma única saída de valor maior, normalmente quando as taxas estão baixas. Muitas entradas, uma saída, nenhum pagamento."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
+   "tr": "<b>Autotransferências.</b> Mover moedas entre as próprias carteiras, para armazenamento a frio ou entre contas de um serviço aparece na cadeia exatamente como pagar a um desconhecido."
+  },
+  {
+   "kind": "text",
+   "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
+   "tr": "E alguns pagamentos nem estão na cadeia: pagamentos pela Lightning ou dentro de contas custodiais só são visíveis pelas transações que os financiam ou liquidam."
+  },
+  {
+   "kind": "text",
+   "en": "Why it matters: composition moves the averages",
+   "tr": "Por que isso importa: a composição move as médias"
+  },
+  {
+   "kind": "text",
+   "en": "The mix of these patterns is not constant. Study #1's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "A mistura desses padrões não é constante. A tabela diária do estudo #1 classifica cada saída elegível (1.000 sats ou mais, que não seja uma saída destinada a carregar dados nem esteja em uma transação coinbase) pelo formato da sua transação: <b>simples</b> (uma ou duas saídas, sem ser consolidação), <b>lote</b> (dez ou mais saídas), <b>consolidação</b> (uma saída a partir de três ou mais entradas) e <b>outra</b>. Somando essa tabela publicada por ano:"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Ano"
+  },
+  {
+   "kind": "text",
+   "en": "Outputs (millions)",
+   "tr": "Saídas (milhões)"
+  },
+  {
+   "kind": "text",
+   "en": "Simple",
+   "tr": "Simples"
+  },
+  {
+   "kind": "text",
+   "en": "Batch",
+   "tr": "Lote"
+  },
+  {
+   "kind": "text",
+   "en": "Consolidation",
+   "tr": "Consolidação"
+  },
+  {
+   "kind": "text",
+   "en": "Other",
+   "tr": "Outra"
+  },
+  {
+   "kind": "text",
+   "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
+   "tr": "A participação das saídas em transações com formato de lote subiu de 16% em 2013 para 42% em 2021 e depois caiu para 30% em 2025. Qualquer medida cuja média seja calculada sobre todas as saídas mistura esses grupos, de modo que pode mudar porque a mistura mudou, mesmo que nada tenha mudado dentro de nenhum grupo. Um aumento das \"saídas com valor redondo em dólares\" pode significar que mais pessoas estão escolhendo valores em dólares, ou simplesmente mais saques em lote de valores em dólares."
+  },
+  {
+   "kind": "text",
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": "Os grupos de fato se comportam de forma diferente. Na mesma tabela, para 2025, considerando todas as faixas de valor em dólares, 4,5% das saídas em transações simples eram múltiplos exatos de 10.000 sats, contra 3,8% nos lotes e 2,7% nas consolidações. É por isso que o estudo #1 apresenta seus números principais apenas para transações simples e relata lotes e outros formatos separadamente."
+  },
+  {
+   "kind": "text",
+   "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
+   "tr": "O formato de uma transação é uma classe estrutural, não um rótulo do que ela foi. Uma transação simples pode conter um pagamento, um saque ou uma autotransferência. Um lote pode vir de qualquer corretora, processador de pagamentos ou serviço custodial. O formato restringe a variedade de operações em cada grupo. Não identifica a finalidade."
+  },
+  {
+   "kind": "text",
+   "en": "Why we don't just remove the change",
+   "tr": "Por que não removemos simplesmente o troco"
+  },
+  {
+   "kind": "text",
+   "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
+   "tr": "A análise de cadeia usa há muito tempo regras práticas para adivinhar qual saída é o troco. Um dos primeiros estudos sobre pagamentos em Bitcoin, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn e colegas (2013)</a>, usou uma baseada em endereços que nunca tinham sido vistos antes. Outra regra amplamente descrita supõe que o valor redondo é o pagamento e o valor não redondo é o troco (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": "Não usamos esses palpites em nossas medidas, por dois motivos. Primeiro, são palpites: as carteiras modernas procuram frustrá-los, e as taxas de erro desses palpites mudam com o tempo à medida que o software das carteiras muda, o que introduziria uma tendência própria. Segundo, alguns deles pressupõem a resposta. Um estudo que pergunta se os valores são redondos em bitcoin ou em dólares não pode usar uma regra que escolhe o pagamento pelo quão redondo ele é; a regra decidiria o resultado. Por isso o estudo #1 conta todas as saídas, inclusive o troco, e diz claramente que o troco pode deslocar a proporção de saídas com valores redondos em dólares ou a de saídas com valores redondos em bitcoin, e que os dados não conseguem separá-lo."
+  },
+  {
+   "kind": "text",
+   "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
+   "tr": "Essa escolha custa precisão. Uma participação medida descreve saídas, uma mistura de pagamentos, troco e transferências, e não os valores que as pessoas pretendiam pagar. Em troca, a medida é a mesma em 2013 e em 2025, e não há suposições de ninguém escondidas nela."
+  },
+  {
+   "kind": "text",
+   "en": "How it shows up in our wording",
+   "tr": "Como isso aparece na nossa redação"
+  },
+  {
+   "kind": "text",
+   "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
+   "tr": "Escrevemos <b>saídas</b> e <b>transações</b>, nunca \"pagamentos\" ou \"pessoas\", a menos que a evidência vá além do que a cadeia mostra."
+  },
+  {
+   "kind": "text",
+   "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
+   "tr": "Os números principais nomeiam sua população, por exemplo \"saídas de menos de 100 dólares em transações simples\"."
+  },
+  {
+   "kind": "text",
+   "en": "Every study's \"What it doesn't show\" section states what the chain cannot observe, including change and off-chain payments where they matter.",
+   "tr": "A seção \"O que não mostra\" de cada estudo informa o que a cadeia não consegue observar, inclusive troco e pagamentos fora da cadeia quando são relevantes."
+  },
+  {
+   "kind": "text",
+   "en": "Interpretations about behaviour (\"consistent with amounts chosen in dollars\") are labelled as interpretations and kept apart from what was counted.",
+   "tr": "Interpretações sobre comportamento (\"compatível com valores escolhidos em dólares\") são identificadas como interpretações e mantidas separadas do que foi contado."
+  },
+  {
+   "kind": "text",
+   "en": "Try it yourself",
+   "tr": "Experimente você mesmo"
+  },
+  {
+   "kind": "text",
+   "en": "The table above comes from study #1's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": "A tabela acima vem do arquivo de dados publicado do estudo #1, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), que conta as saídas por dia UTC, formato de transação e faixa de valor em dólares. Este script usa apenas a biblioteca padrão do Python e imprime a participação de cada formato nas saídas e a parcela das saídas de cada formato que são múltiplos exatos de 10.000 sats:"
+  },
+  {
+   "kind": "text",
+   "en": "Run it with <code>python3 shapes.py econ_shape.csv</code>. The column meanings are in the dataset's <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>.",
+   "tr": "Execute com <code>python3 shapes.py econ_shape.csv</code>. O significado das colunas está no <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> do conjunto de dados."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "O que esta nota não cobre"
+  },
+  {
+   "kind": "text",
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of study #1's published table, given to illustrate the point, not new findings.",
+   "tr": "A nota descreve como a estrutura das transações limita o que uma medida na cadeia pode significar. Ela não estima quantas saídas são troco nem quantas transações são pagamentos; a cadeia não consegue dizer isso, e não tentamos adivinhar. As participações acima são agregados da tabela publicada do estudo #1, apresentados para ilustrar o ponto, não achados novos."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Sobre esta nota"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tipo"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> Explicação metodológica, não um achado empírico"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Publicada em"
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": "12 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Publicado por"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "Licença"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Texto <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; código incluído na nota, MIT. <a href=\"/licence/\">Detalhes</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Índice"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Listada no <a href=\"/research/#methods-notes\">registro de pesquisas</a> com todas as publicações"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Como citar"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": "The Economic Node (2026). When a transaction is not a payment [Quando uma transação não é um pagamento]. Nota metodológica. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+  }
+ ]
+}
