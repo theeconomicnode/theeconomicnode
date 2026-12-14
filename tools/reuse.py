@@ -330,8 +330,9 @@ def finding_statuses(root, reg, slug):
 
 # Wording: founder, December 12, 2026. A prediction fixed in advance does not by itself mean the test was blind to
 # earlier exploration; each study states that separately.
-EVIDENCE = {'confirmatory': 'tested against a prediction and decision rules specified before the confirming test was run; '
-                            'whether the test was designed before the relevant data was examined is stated separately in the study',
+EVIDENCE = {'confirmatory': 'a pre-specified check: tested against a prediction and decision rules fixed before the run. Not a held-out '
+                            'confirmation unless the study says its data were held out; for every study published so far, the data '
+                            'had already been explored',
             'exploratory': 'noticed or investigated without that prior confirmation design',
             'interpretive': 'a reading of what the results mean; not itself a statistical test'}
 

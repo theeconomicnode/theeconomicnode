@@ -14,23 +14,13 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.0 · Published December 10, 2026 · Last reassessed December 10, 2026</span>",
-   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">バージョン 1.0 · 公開：2026年12月10日 · 最終再評価：2026年12月10日</span>"
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 10, 2026 · Last revised December 13, 2026</span>",
+   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">バージョン 1.1 · 公開：2026年12月10日 · 最終改訂：2026年12月13日</span>"
   },
   {
    "kind": "text",
    "en": "Does anyone price in bitcoin?",
    "tr": "ビットコイン建てで価格を付ける人はいるのか？"
-  },
-  {
-   "kind": "text",
-   "en": "<b>The reader's question: Is Bitcoin actually being used as money?</b> This study looks at one telling part of that question. When people send small amounts, are the amounts round in bitcoin, or round in dollars?",
-   "tr": "<b>読者の問い：ビットコインは実際にお金として使われているのか？</b>この研究は、その問いのうち示唆に富む一部分を扱います。人々が小口の金額を送るとき、その金額はビットコインで切りがいいのか、それともドルで切りがいいのか。"
-  },
-  {
-   "kind": "text",
-   "en": "<b>The blockchain offers little sign that small amounts are increasingly round in bitcoin.</b> Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats. Most of the long-run change comes from round-bitcoin amounts fading. These numbers describe how amounts are written, not what anything is priced in.",
-   "tr": "<b>ブロックチェーン上では、小口の金額がビットコインで切りのいい額である割合が高まっている兆しは、ほとんどありません。</b>シンプルなトランザクションに含まれる 100 ドル未満の出力（アウトプット）のうち、2025 年と、2026 年のデータがある期間について、ドルで切りのいい額の推定割合（偶然による分を差し引いた値）は、10,000 sats の整数倍である割合を上回ります。ただし 1,000 sats の整数倍である割合は上回りません。長期的な変化の大部分は、ビットコインで切りのいい金額が以前ほど見られなくなったことによるものです。これらの数値は金額の書かれ方を示すもので、何が何建てで価格付けされているかを示すものではありません。"
   },
   {
    "kind": "attr",
@@ -44,38 +34,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>When people send small amounts of bitcoin, the amounts are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.</b>",
-   "tr": "<b>人々が小口のビットコインを送るとき、その金額は今では、ビットコインで切りがいいかを判定する主な刻みに当てはまる場合よりも、ドルで切りがいい場合のほうが多くなっています。主な理由は、ビットコインで切りのいい金額が十年前よりずっと珍しくなったことです。より細かいビットコインの基準では、今もビットコインが上回っています。</b>"
-  },
-  {
-   "kind": "text",
-   "en": "In plain language",
-   "tr": "やさしい言葉で"
-  },
-  {
-   "kind": "text",
-   "en": "When people choose how much to send, they tend to pick round numbers in the money they count in. We checked Bitcoin's transaction outputs since 2010 for amounts that are round in dollars (like $20) or round in bitcoin (like 0.001 BTC). For small amounts, round-bitcoin figures have become much rarer than ten years ago, while round-dollar figures have moved around a low level, between about 2% and 5% a year since 2014. So round dollars now beat the main round-bitcoin measure. With a finer definition of \"round in bitcoin\", bitcoin still comes out ahead. The chain shows little sign that round-bitcoin amounts are spreading, but it can't say what anything is priced in or which currency people had in mind, and the two measures don't behave exactly alike (see layer 2).",
-   "tr": "人はいくら送るかを決めるとき、金額を考えるときに基準とする通貨で切りのいい数字を選びがちです。私たちは 2010 年以降のビットコインのトランザクション出力を調べ、ドルで切りのいい金額（20 ドルなど）とビットコインで切りのいい金額（0.001 BTC など）を探しました。小口の金額では、ビットコインで切りのいい数字は十年前よりずっと珍しくなった一方、ドルで切りのいい金額の割合は低い水準で上下し、2014 年以降は年ごとにおよそ 2% から 5% の間でした。そのため現在は、ドルで切りのいい金額の割合が、ビットコインの主要な基準で切りのいい金額の割合を上回っています。「ビットコインで切りがいい」をより細かく定義すると、今もビットコインが上回ります。チェーンには、ビットコインで切りのいい金額が広がっている兆しはほとんど見られませんが、何が何建てで価格付けされているか、人々がどの通貨を念頭に置いていたかは分かりません。また、二つの指標の振る舞いは完全には同じではありません（第 2 層を参照）。"
-  },
-  {
-   "kind": "text",
-   "en": "Technical summary <span>methods and principal results</span>",
-   "tr": "技術的な要約 <span>方法と主な結果</span>"
-  },
-  {
-   "kind": "text",
-   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol: confirmed, narrower.",
-   "tr": "ブロック 0 から 979,414 までのすべてを使い、1,000 sats 以上の出力（OP_RETURN 出力とコインベース出力を除き、価格のある日に限る）について、ドルで切りがいいかどうかと、ビットコインで切りがいいかどうかを、それぞれ判定します。ドルで切りがいいとは、日次終値で換算した金額が、1、2、2.5、5 のいずれかに 10ⁿ を掛けた額（USD）の ±1% 以内にあることを指し、3–5% 離れた帯から求めた偶然のベースラインを差し引きます。ビットコインで切りがいいとは、10,000 sats または 1,000 sats の整数倍であることを指します。出力は、トランザクションの形状と、ドルに換算した金額の区分で分けます。予測は二回目のスキャンで生成されたデータを開く前に凍結してタイムスタンプを付け、一回の実行で検定しました。シンプルなトランザクションの小口出力では、ドルで切りのいい金額の割合は 2025 年と 2026 年に 10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。1,000 sats の整数倍の割合は、年ごとの値を平均すると、2015–19 年の 21.5% から 2022–26 年の 6.7% に低下しました。2015 年のスパムの月を除いた場合や期間を 2016 年から始めた場合（いずれも事前登録済み）、また、トークン出力の影響を見るために分母の取り方を変えた探索的な感度分析でも、低いままです。ドルの割合は 2022–26 年の平均が 3.50% で 2015–19 年の 2.75% を上回り、一方 10,000 sats の整数倍の割合は 16.24% から 2.99% に低下しました。プロトコルに基づく結果：確認、より限定的。"
-  },
-  {
-   "kind": "attr",
-   "en": "Layers of this study",
-   "tr": "この研究の層"
-  },
-  {
-   "kind": "text",
-   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
-   "tr": "<span>この研究は三つの層で構成されています：</span><a href=\"#article\">1 · 記事</a><a href=\"#evidence\">2 · 方法と全結果</a><a href=\"#materials\">3 · 研究資料、コード、データ</a>"
+   "en": "<b>Small bitcoin payments are now more often round in dollars than in bitcoin's main round units, mainly because those round-bitcoin amounts have become much rarer.</b>",
+   "tr": "<b>ビットコインの少額の支払いでは今、ビットコインの主な刻みで切りのいい金額よりも、ドルで切りのいい金額のほうが多くなっています。主な理由は、そうしたビットコインで切りのいい金額がずっとまれになったことです。</b>"
   },
   {
    "kind": "attr",
@@ -89,23 +49,33 @@
   },
   {
    "kind": "text",
-   "en": "<b>Small outputs (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% were round in bitcoin.",
-   "tr": "<b>シンプルなトランザクションの小口出力（100 ドル未満）、2025 年：</b>3.9% がドルで切りのいい額、2.0% が 10,000 sats の整数倍でした。1,000 sats の整数倍まで含めると、5.6% がビットコインで切りのいい額でした。"
+   "en": "<b>Small amounts sent (under $100) in simple transactions, 2025:</b> 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.",
+   "tr": "<b>シンプルなトランザクションで送られた少額（100 ドル未満）、2025 年：</b>3.9% がドルで切りのいい額、2.0% が 10,000 sats の整数倍でした（sat はビットコインの一億分の一）。1,000 sats の整数倍まで含めると、5.6% がビットコインで切りのいい額でした。"
   },
   {
    "kind": "text",
-   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further sensitivity check (table in layer 2). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
-   "tr": "<b>以前より少ない：</b>1,000 sats の整数倍である出力の割合は、年ごとの値を平均すると、2015–19 年は 21.5%、2022–26 年は 6.7% でした。この減少は、事前に定めた二つのチェックと、追加の感度チェック一つのいずれでも成り立ちます（表は第 2 層）。ドルで切りのいい金額の割合は、年ごとに 1.7% から 5.1% の間で推移し、平均すると 2015–19 年よりわずかに高くなっています。"
+   "en": "<b>Less than before:</b> the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26. The decline holds in both checks we set in advance and in one further check (table in \"Methods and full results\"). The dollar share moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19.",
+   "tr": "<b>以前より少ない：</b>送られた少額のうち、金額が 1,000 sats の整数倍だったものの割合は、年ごとの値を平均すると、2015–19 年は 21.5%、2022–26 年は 6.7% でした。この減少は、事前に定めた二つのチェックと、追加のチェック一つのいずれでも成り立ちます（表は「方法と全結果」）。ドルで切りのいい金額の割合は、年ごとに 1.7% から 5.1% の間で推移し、平均すると 2015–19 年よりわずかに高くなっています。"
   },
   {
    "kind": "text",
-   "en": "<b>Large outputs (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
-   "tr": "<b>シンプルなトランザクションの大口出力（10,000 ドル超）、2025 年：</b>ドルよりビットコインで切りのいい額であることがはるかに多く、10.9% 対 0.4% でした。大半はどちらでも切りがよくありません。データが示すのは切りのいい金額が現れる割合の違いであって、その理由ではありません。貯蓄、支払い、口座間の移動を見分けることはできません。"
+   "en": "<b>Large amounts sent (over $10,000) in simple transactions, 2025:</b> far more often round in bitcoin than in dollars, at 10.9% against 0.4%. Most are round in neither. The data show the difference in rounding, not its reason: they can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>シンプルなトランザクションで送られた多額（10,000 ドル超）、2025 年：</b>ドルよりビットコインで切りのいい額であることがはるかに多く、10.9% 対 0.4% でした。大半はどちらでも切りがよくありません。データが示すのは切りのいい金額が現れる割合の違いであって、その理由ではありません。貯蓄、支払い、口座間の移動を見分けることはできません。"
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "この研究の層"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>この研究は三つの部分で構成されています：</span><a href=\"#article\">1 · 記事</a><a href=\"#evidence\">2 · 方法と全結果</a><a href=\"#materials\">3 · 研究資料、コード、データ</a>"
   },
   {
    "kind": "text",
    "en": "Round bitcoin amounts have faded among small outputs",
-   "tr": "小口出力では、ビットコインで切りのいい金額が以前ほど見られなくなっています"
+   "tr": "小口の出力（アウトプット）では、ビットコインで切りのいい金額が以前ほど見られなくなっています"
   },
   {
    "kind": "text",
@@ -120,7 +90,7 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> the solid orange line counts outputs that are an exact multiple of 10,000 sats (0.0001 BTC). The dashed orange line also counts multiples of 1,000 sats. The blue line counts outputs within 1% of a round dollar figure at that day's price, minus the ones expected there by chance. The bitcoin side in 2023 may be inflated by <dfn>inscription</dfn> outputs (small coins carrying data, such as images, written into Bitcoin), whose common default is exactly 10,000 sats. We can't separate them in this data. The early years include dice-gambling and spam activity. The scale stretches small numbers so all three lines stay visible.",
-   "tr": "<b>読み方：</b>オレンジの実線は、10,000 sats（0.0001 BTC）の整数倍である出力を数えます。オレンジの破線は 1,000 sats の整数倍も数えます。青の線は、その日の価格で切りのいいドル額の 1% 以内にある出力を数え、偶然そこに入ると見込まれる数を差し引いたものです。2023 年のビットコイン側は、<dfn>インスクリプション</dfn>出力（ビットコインに書き込まれた画像などのデータを持つ少額のコイン）によって膨らんでいる可能性があり、この種の出力でよく使われる既定値はちょうど 10,000 sats です。このデータではそれらを分離できません。初期の年にはダイスギャンブルやスパムの活動が含まれます。目盛は小さな数値を引き伸ばし、三本の線がすべて見えるようにしています。"
+   "tr": "<b>読み方：</b>オレンジの実線は、10,000 sats（0.0001 BTC）の整数倍である出力を数えます。オレンジの破線は 1,000 sats の整数倍も数えます。青の線は、その日の価格でドルに換算した出力の金額が、切りのいいドル額から 1% 以内に収まるものを数え、偶然その範囲に入ると見込まれる件数を差し引いたものです。2023 年のビットコイン側は、<dfn>インスクリプション</dfn>出力（ビットコインに書き込まれた画像などのデータを持つ少額のコイン）によって膨らんでいる可能性があり、この種の出力でよく使われる既定値はちょうど 10,000 sats です。このデータではそれらを分離できません。初期の年にはダイスギャンブルやスパムの活動が含まれます。目盛は小さな数値を引き伸ばし、三本の線がすべて見えるようにしています。"
   },
   {
    "kind": "text",
@@ -144,8 +114,8 @@
   },
   {
    "kind": "text",
-   "en": "The headline numbers use <b>simple transactions</b> (one or two outputs, not a consolidation). Shape is a structural class, not a label for payments or for who sent them: a simple transaction can carry a payment, a withdrawal or a self-transfer, usually with a change output. Outputs in batch-shaped transactions (ten or more outputs) are reported separately in layer 2. Batches can come from any exchange, payment processor or custodial service.",
-   "tr": "主な数値には<b>シンプルなトランザクション</b>（出力が一つか二つで、統合ではないもの）を使います。形状は構造上の分類であり、それが支払いかどうかや、誰が送ったかを示すラベルではありません。シンプルなトランザクションには、支払い、出金、自分宛ての送金が含まれることがあり、通常はおつりの出力を伴います。バッチ型のトランザクション（出力が十以上）の出力は第 2 層で別に報告します。取引所、決済代行業者、カストディサービスはいずれも、バッチを生成することがあります。"
+   "en": "The headline numbers use <b>simple transactions</b> (one or two outputs, not a consolidation). Shape is a structural class, not a label for payments or for who sent them: a simple transaction can carry a payment, a withdrawal or a self-transfer, usually with a change output. Outputs in batch-shaped transactions (ten or more outputs) are reported separately in \"Methods and full results\". Batches can come from any exchange, payment processor or custodial service.",
+   "tr": "主な数値には<b>シンプルなトランザクション</b>（出力が一つか二つで、統合ではないもの）を使います。形状は構造上の分類であり、それが支払いかどうかや、誰が送ったかを示すラベルではありません。シンプルなトランザクションには、支払い、出金、自分宛ての送金が含まれることがあり、通常はおつりの出力を伴います。バッチ型のトランザクション（出力が十以上）の出力は「方法と全結果」で別に報告します。取引所、決済代行業者、カストディサービスはいずれも、バッチを生成することがあります。"
   },
   {
    "kind": "text",
@@ -205,7 +175,7 @@
   {
    "kind": "text",
    "en": "<b>The fixed sat step.</b> The bitcoin test is a fixed step of 10,000 sats. As the price rose, that step became a bigger share of a small payment. At 2025 prices, outputs under about $10 can't pass it at all. The test grew mechanically stricter for small outputs.",
-   "tr": "<b>固定された sats の刻み。</b>ビットコインの検定では、10,000 sats という固定の刻みを使います。価格が上がるにつれ、この刻みは小口の支払いに占める割合が大きくなりました。2025 年の価格では、約 10 ドル未満の出力はこの基準をまったく満たせません。小口出力に対して、検定は機械的に厳しくなったのです。"
+   "tr": "<b>固定された sats の刻み。</b>ビットコインの検定では、10,000 sats という固定の刻みを使います。価格が上がるにつれ、この刻みの額が小口の支払い金額に占める割合は大きくなりました。2025 年の価格では、約 10 ドル未満の出力はこの基準をまったく満たせません。小口出力に対して、検定は機械的に厳しくなったのです。"
   },
   {
    "kind": "text",
@@ -389,8 +359,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a sensitivity under one assumption, not a bound on the true token effect (layer 2).",
-   "tr": "<b>トークン出力。</b>小口出力の数は 2024 年と 2026 年に急増しています。増加の時期はトークンプロトコルの動きと整合しますが、このデータでは、どの出力がトークンプロトコルによるものか特定できません。小口出力の件数のうち 2022 年の件数水準を上回る分がすべてビットコインで切りがよくないと仮定しても、減少は成り立ちます。2015–19 年の 21.5% に対し、2022–26 年は 8.7% です。これは一つの仮定に基づく感度分析であり、トークンの真の影響の上限・下限ではありません（第 2 層）。"
+   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a check under one assumption, not a limit on the true token effect (see \"Methods and full results\").",
+   "tr": "<b>トークン出力。</b>小口出力の数は 2024 年と 2026 年に急増しています。増加の時期はトークンプロトコルの動きと整合しますが、このデータでは、どの出力がトークンプロトコルによるものか特定できません。小口出力の件数のうち 2022 年の件数水準を上回る分がすべてビットコインで切りがよくないと仮定しても、減少は成り立ちます。2015–19 年の 21.5% に対し、2022–26 年は 8.7% です。これは一つの仮定に基づくチェックであり、トークンの真の影響の上限・下限ではありません（「方法と全結果」を参照）。"
   },
   {
    "kind": "text",
@@ -404,8 +374,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Before:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. We found no direct comparison of rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.",
-   "tr": "<b>これまで：</b><a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>（2020）は、ビットコインの金額が次第に小数点以下のより細かい桁まで記されるようになっていたことを示し、これはビットコインが計算単位になることに否定的な材料でした。また、2024 年のアドレスクラスタリングの研究は、人々がドルで金額を選ぶことを前提にしていました。どちらもドルでの切りのよさは測っていません。同じ出力について、規模別に、全期間にわたって、ドルでの切りのよさとビットコインでの切りのよさを直接比較したものは見つかりませんでした。"
+   "en": "<b>Before:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. Among the studies we read, none compares rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.",
+   "tr": "<b>これまで：</b><a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>（2020）は、ビットコインの金額が次第に小数点以下のより細かい桁まで記されるようになっていたことを示し、これはビットコインが計算単位になることに否定的な材料でした。また、2024 年のアドレスクラスタリングの研究は、人々がドルで金額を選ぶことを前提にしていました。どちらもドルでの切りのよさは測っていません。私たちが読んだ研究の中に、同じ出力について、規模別に、全期間にわたって、ドルでの切りのよさとビットコインでの切りのよさを比較したものはありません。"
   },
   {
    "kind": "text",
@@ -530,22 +500,7 @@
   {
    "kind": "text",
    "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
-   "tr": "<b>研究の進め方を見る。</b><a href=\"/methods/\">私たちの研究方法：各知見をどう検定し、その分析をどう再実行し、結果をどうレビューするか。</a>"
-  },
-  {
-   "kind": "attr",
-   "en": "Suggest a research question",
-   "tr": "研究課題を提案する"
-  },
-  {
-   "kind": "text",
-   "en": "Suggest a research question",
-   "tr": "研究課題を提案する"
-  },
-  {
-   "kind": "text",
-   "en": "What should we study next? Readers' questions go into the list our future studies are chosen from, and each one still has to pass our normal research checks. We keep only the question, never your name or address. You can <a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">suggest it on GitHub</a> or <a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">by email</a>.",
-   "tr": "次に何を研究すべきでしょうか。読者から寄せられた問いは、今後の研究を選ぶ候補リストに加わり、それぞれ通常の研究チェックを通過する必要があります。保存するのは問いの内容だけで、お名前やアドレスは保存しません。<a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new?template=reader-question.yml&amp;study=does-anyone-price-in-bitcoin&amp;title=Question%3A%20\">GitHub で提案する</a>か、<a href=\"mailto:research@theeconomicnode.com?subject=Research%20question%3A%20Does%20anyone%20price%20in%20bitcoin%3F\">メールで送る</a>ことができます。"
+   "tr": "<b>研究の進め方を見る。</b><a href=\"/methods/\">私たちの研究方法：各知見をどう検定し、その分析をどう再実行し、知見そのものをどうレビューするか。</a>"
   },
   {
    "kind": "attr",
@@ -574,8 +529,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"label\">Layer 2</span><span class=\"lt\">Methods and full results</span><span class=\"ld\">Definitions, the frozen tests and their results, the calm-day check, sensitivity tables, prior work and how this was checked. For specialists; the article above stands on its own.</span>",
-   "tr": "<span class=\"label\">第 2 層</span><span class=\"lt\">方法と全結果</span><span class=\"ld\">定義、凍結した検定とその結果、平穏日のチェック、感度分析の表、先行研究、そして確認の方法。専門家向けです。上の記事はそれだけで完結しています。</span>"
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">Definitions, the frozen tests and their results, the calm-day check, sensitivity tables, prior work and how this was checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">方法と全結果</span><span class=\"ld\">定義、凍結した検定とその結果、平穏日のチェック、感度分析の表、先行研究、そして確認の方法。専門家向けです。上の記事はそれだけで完結しています。</span>"
   },
   {
    "kind": "attr",
@@ -589,13 +544,23 @@
   },
   {
    "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "技術的な要約 <span>方法と主な結果</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when the 2015 spam months are removed or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol's table: \"confirmed, narrower\", which here means a pre-specified check on previously explored data.",
+   "tr": "ブロック 0 から 979,414 までのすべてを使い、1,000 sats 以上の出力（OP_RETURN 出力とコインベース出力を除き、価格のある日に限る）について、ドルで切りがいいかどうかと、ビットコインで切りがいいかどうかを、それぞれ判定します。ドルで切りがいいとは、日次終値で換算した金額が、1、2、2.5、5 のいずれかに 10ⁿ を掛けた額（USD）の ±1% 以内にあることを指し、3–5% 離れた帯から求めた偶然のベースラインを差し引きます。ビットコインで切りがいいとは、10,000 sats または 1,000 sats の整数倍であることを指します。出力は、トランザクションの形状と、ドルに換算した金額の区分で分けます。予測は二回目のスキャンで生成されたデータを開く前に凍結してタイムスタンプを付け、一回の実行で検定しました。シンプルなトランザクションの小口出力では、ドルで切りのいい金額の割合は 2025 年と 2026 年に 10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。1,000 sats の整数倍の割合は、年ごとの値を平均すると、2015–19 年の 21.5% から 2022–26 年の 6.7% に低下しました。2015 年のスパムの月を除いた場合や期間を 2016 年から始めた場合（いずれも事前登録済み）、また、トークン出力の影響を見るために分母の取り方を変えた探索的な感度分析でも、低いままです。ドルの割合は 2022–26 年の平均が 3.50% で 2015–19 年の 2.75% を上回り、一方 10,000 sats の整数倍の割合は 16.24% から 2.99% に低下しました。プロトコルの結果表に基づく結果：「確認、より限定的」。ここでは、すでに探索したデータに対する事前に定めたチェックを意味します。"
+  },
+  {
+   "kind": "text",
    "en": "What the research outcome means",
    "tr": "研究結果の意味"
   },
   {
    "kind": "text",
-   "en": "<span class=\"label\">Research outcome</span> <b>Confirmed, narrower.</b> Tested against predictions fixed before the results were examined.",
-   "tr": "<span class=\"label\">研究結果</span> <b>確認、より限定的。</b>結果を調べる前に定めた予測に照らして検定しました。"
+   "en": "<span class=\"label\">Research outcome</span> <b>Predictions held, in narrower form: a pre-specified check on previously explored data.</b> The protocol's outcome table names this class \"confirmed, narrower\". The predictions were fixed and timestamped on Bitcoin before the second scan's outputs were opened, but the first scan had already explored the same blockchain, so this is not a held-out confirmation.",
+   "tr": "<span class=\"label\">研究結果</span> <b>予測は、より限定的な形で成り立ちました。すでに探索したデータに対する事前に定めたチェックです。</b>プロトコルの結果表では、この区分を「確認、より限定的」と呼びます。予測は二回目のスキャンで生成されたデータを開く前に定め、ビットコイン上でタイムスタンプを付けましたが、一回目のスキャンがすでに同じブロックチェーンを探索していたため、これはまだ使っていないデータを取っておいて行う確認ではありません。"
   },
   {
    "kind": "text",
@@ -604,23 +569,28 @@
   },
   {
    "kind": "text",
-   "en": "<b>Outcome: confirmed, narrower.</b> We wrote our predictions down and timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once. The first scan's exploratory results were already known, and the protocol discloses them: the first scan suggested the predictions, the second tested them.",
-   "tr": "<b>結果：確認、より限定的。</b>二回目のスキャンで生成されたデータを開く前に予測を書き留め、ビットコイン上でタイムスタンプを付けました。その後、検定を一回だけ実行しました。一回目のスキャンの探索的な結果はすでに分かっており、その結果はプロトコルで開示しています。一回目のスキャンから予測の手がかりを得て、二回目のスキャンでその予測を検定しました。"
+   "en": "<b>Outcome: the protocol's class \"confirmed, narrower\",</b> which here means a pre-specified check on previously explored data. We wrote our predictions down and timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once. The first scan's exploratory results were already known, and the protocol discloses them: the first scan suggested the predictions, the second tested them.",
+   "tr": "<b>結果：プロトコルの区分「確認、より限定的」。</b>ここでは、すでに探索したデータに対する事前に定めたチェックを意味します。二回目のスキャンで生成されたデータを開く前に予測を書き留め、ビットコイン上でタイムスタンプを付けました。その後、検定を一回だけ実行しました。一回目のスキャンの探索的な結果はすでに分かっており、その結果はプロトコルで開示しています。一回目のスキャンから予測の手がかりを得て、二回目のスキャンでその予測を検定しました。"
   },
   {
    "kind": "text",
-   "en": "<b>Confirmed:</b> among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026. The 1,000-sat share fell from 2015–19 to 2022–26, also without the 2015 spam months and when the comparison starts in 2016. The 10,000-sat share fell too (descriptive, not a test). Large outputs are round in bitcoin far more often than in dollars.",
-   "tr": "<b>確認されたこと：</b>シンプルなトランザクションの小口出力では、ドルで切りのいい正味の割合が 2025 年と 2026 年に 10,000 sats の整数倍の割合を上回ります。1,000 sats の整数倍の割合は 2015–19 年から 2022–26 年にかけて低下し、2015 年のスパムの月を除いても、比較を 2016 年から始めても同様でした。10,000 sats の整数倍の割合も低下しました（記述的なもので、検定ではありません）。大口出力では、ビットコインで切りのいい金額の割合が、ドルで切りのいい金額の割合を大きく上回ります。"
+   "en": "<b>Effect sizes:</b> this protocol was frozen before December 11, 2026, so it does not state the smallest effect that would matter or the smallest the test could detect. Our methods page says such studies state them afterwards; for this study that statement is not written yet; it will be added in a later version.",
+   "tr": "<b>効果の大きさ：</b>このプロトコルは2026年12月11日より前に凍結されたため、意味のある最小の効果も、検定で検出できる最小の効果も記していません。方法ページでは、そうした研究はこれらを事後に示すとしていますが、この研究ではその説明はまだ書かれておらず、後の版で追加します。"
   },
   {
    "kind": "text",
-   "en": "<b>Not confirmed:</b> the dollar lead at the 1,000-sat level. Bitcoin rounding still leads there.",
-   "tr": "<b>確認されなかったこと：</b>1,000 sats の水準でのドルの優位。この水準では、ビットコインで切りのいい金額の割合が、今もドルで切りのいい金額の割合を上回っています。"
+   "en": "<b>Held (pre-specified check):</b> among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026. The 1,000-sat share fell from 2015–19 to 2022–26, also without the 2015 spam months and when the comparison starts in 2016. The 10,000-sat share fell too (descriptive, not a test). Large outputs are round in bitcoin far more often than in dollars.",
+   "tr": "<b>成り立ったこと（事前に定めたチェック）：</b>シンプルなトランザクションの小口出力では、ドルで切りのいい正味の割合が 2025 年と 2026 年に 10,000 sats の整数倍の割合を上回ります。1,000 sats の整数倍の割合は 2015–19 年から 2022–26 年にかけて低下し、2015 年のスパムの月を除いても、比較を 2016 年から始めても同様でした。10,000 sats の整数倍の割合も低下しました（記述的なもので、検定ではありません）。大口出力では、ビットコインで切りのいい金額の割合が、ドルで切りのいい金額の割合を大きく上回ります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Did not hold:</b> the dollar lead at the 1,000-sat level. Bitcoin rounding still leads there.",
+   "tr": "<b>成り立たなかったこと：</b>1,000 sats の水準でのドルの優位。この水準では、ビットコインで切りのいい金額の割合が、今もドルで切りのいい金額の割合を上回っています。"
   },
   {
    "kind": "text",
    "en": "<b>Why \"narrower\":</b> the protocol's outcome table gives that label when the main crossover and the decline hold but the finer bitcoin test does not. The claim is limited to the 10,000-sat comparison, and the 1,000-sat result is stated beside it everywhere.",
-   "tr": "<b>「より限定的」である理由：</b>プロトコルの結果表は、主要な比較でのドル優位への転換と割合の減少が確認されても、より細かいビットコインの基準ではドルの優位が確認されない場合に、このラベルを付けます。主張は 10,000 sats との比較に限られ、1,000 sats の結果はどこでもその横に示しています。"
+   "tr": "<b>「より限定的」である理由：</b>プロトコルの結果表では、主要な比較でドルが逆転して上回るという予測と、割合が低下するという予測は成り立つ一方、より細かいビットコインの基準ではドルが上回るという予測が成り立たなかった場合に、このラベルを付けます。主張は 10,000 sats との比較に限られ、1,000 sats の結果はどこでもその横に示しています。"
   },
   {
    "kind": "text",
@@ -669,8 +639,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Classification · <b>Supported</b></span><br>Research outcome: confirmed, narrower. The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · 分類 · <b>支持</b></span><br>研究結果：確認、より限定的。ドルで切りのいい金額の割合は、10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。"
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Classification · <b>Supported</b></span><br>Research outcome: predictions held, narrower (the protocol&#x27;s class &quot;confirmed, narrower&quot;; a pre-specified check on previously explored data). The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · 分類 · <b>支持</b></span><br>研究結果：予測はより限定的な形で成り立ちました（プロトコルの区分「確認、より限定的」。すでに探索したデータに対する事前に定めたチェック）。ドルで切りのいい金額の割合は、10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。"
   },
   {
    "kind": "text",
@@ -845,7 +815,7 @@
   {
    "kind": "text",
    "en": "The confirmation protocol and its amendment were timestamped on Bitcoin in blocks 979,441 (December 9, 2026, 15:59 UTC) and 979,463 (19:38 UTC), before the second scan's outputs were opened. Before T1, the price file was checked to be byte-identical to the first scan's: both scans used the same file, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>, recorded in our decision log on December 9 and in the run log. The timestamps prove when the protocol documents existed. They can't prove when results were first looked at; our run log records that. The tests ran once, unchanged, on December 10 at 11:16 UTC (calm-day check at 14:51 UTC). 2026 figures are partial: to December 9 (to December 8 for calm days).",
-   "tr": "二回目のスキャンで生成されたデータを開く前に、確認プロトコルとその修正に、それぞれビットコインのブロック 979,441（2026年12月9日 15:59 UTC）と 979,463（19:38 UTC）でタイムスタンプを付けました。T1 の前に、価格ファイルが一回目のスキャンのものとバイト単位で同一であることを確認しました。両スキャンで使った同一のファイル（SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>）は、12月9日に意思決定ログに記録され、実行ログにも記録されています。タイムスタンプが証明するのは、プロトコル文書がいつ存在していたかです。結果が初めて見られたのがいつかは証明できず、それは実行ログに記録しています。検定は12月10日 11:16 UTC に、変更なしで 一回実行しました（平穏日のチェックは 14:51 UTC）。2026 年の数値は通年ではなく、12月9日まで（平穏日は12月8日まで）です。"
+   "tr": "二回目のスキャンで生成されたデータを開く前に、確認プロトコルとその修正に、それぞれビットコインのブロック 979,441（2026年12月9日 15:59 UTC）と 979,463（19:38 UTC）でタイムスタンプを付けました。T1 の前に、価格ファイルが一回目のスキャンのものとバイト単位で同一であることを確認しました。両方のスキャンで使った価格ファイルの SHA-256 は <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code> で、この値は12月9日の意思決定ログと実行ログに記録されています。タイムスタンプが証明するのは、プロトコル文書がいつ存在していたかです。結果が初めて見られたのがいつかは証明できず、それは実行ログに記録しています。検定は12月10日 11:16 UTC に、変更なしで 一回実行しました（平穏日のチェックは 14:51 UTC）。2026 年の数値は通年ではなく、12月9日まで（平穏日は12月8日まで）です。"
   },
   {
    "kind": "text",
@@ -995,7 +965,7 @@
   {
    "kind": "text",
    "en": "A calm day here is one when bitcoin's daily high and low (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) were within about 3% of each other. On such days fewer dollar-round amounts drift out of our ±1% band, though some still can. The table repeats the small simple-output comparison on calm days only, for every year from the first full Kraken year (2014; ten 2014 dates are missing from the Kraken file. 2014 is bitcoin-ahead by about 28 points, so it can't affect the crossover year). \"Tied\" means the 95% day-bootstrap interval of the difference includes zero (10,000 draws, fixed seed); it doesn't mean the shares are equal. The bootstrap resamples single days, so it ignores links between neighbouring days and the intervals are somewhat too narrow. The last column compares the calm-day bitcoin share with the all-days share. The amendment's composition flag would trigger if more than a third of years fell outside 0.8–1.25. None do.",
-   "tr": "ここでいう平穏日とは、ビットコインの一日の高値と安値（<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD）の差がおよそ 3% 以内だった日です。そうした日には、±1% の帯から外れるドルで切りのいい金額が少なくなりますが、外れるものがなくなるわけではありません。表は、シンプルなトランザクションの小口出力の比較を平穏日に限って繰り返したもので、Kraken のデータで最初の通年（2014 年。Kraken のファイルには 2014 年の日付が十日分欠けています。2014 年はビットコインが約 28 パーセントポイント上回っているので、これらの欠けた日はドルの優位が持続し始めた年の判定には影響しません）以降の各年を示します。「優劣判定なし」とは、日を単位とするブートストラップで求めた差の 95% 区間がゼロを含むこと（10,000 回の抽出、固定シード）を意味し、割合が等しいことを意味するわけではありません。ブートストラップは個々の日を単位に再標本化するため、隣り合う日の関連を無視しており、区間はやや狭すぎます。最後の列は、平穏日のビットコインの割合を全日の割合と比べたものです。修正で定めた構成フラグは、この比が 0.8–1.25 の範囲を外れる年が三分の一を超えた場合に立ちます。該当する年はありません。"
+   "tr": "ここでいう平穏日とは、ビットコインの一日の高値と安値（<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD）の差がおよそ 3% 以内だった日です。そうした日には、±1% の帯から外れるドルで切りのいい金額が少なくなりますが、外れるものがなくなるわけではありません。表は、シンプルなトランザクションの小口出力の比較を平穏日に限って繰り返したもので、Kraken のデータで最初の通年（2014 年。Kraken のファイルには 2014 年の日付が十日分欠けています。2014 年はビットコインが約 28 パーセントポイント上回っているため、この年の結果がドルの優位が持続し始めた年の判定を左右することはありません）以降の各年を示します。「優劣判定なし」とは、日を単位とするブートストラップで求めた差の 95% 区間がゼロを含むこと（10,000 回の抽出、固定シード）を意味し、割合が等しいことを意味するわけではありません。ブートストラップは個々の日を単位に再標本化するため、隣り合う日の関連を無視しており、区間はやや狭すぎます。最後の列は、平穏日のビットコインの割合を全日の割合と比べたものです。修正で定めた構成フラグは、この比が 0.8–1.25 の範囲を外れる年が三分の一を超えた場合に立ちます。該当する年はありません。"
   },
   {
    "kind": "text",
@@ -1240,7 +1210,7 @@
   {
    "kind": "text",
    "en": "<b>Population and rules:</b> the amendment names all shapes combined (outputs under $100) as the calm-day population, with the shape split secondary. Our code used simple transactions as primary. That choice was committed and logged before the run, but it isn't in the frozen text. Both give 2025 and class C1. With all shapes except consolidations, dollars first lead in every later year from 2025, both on all days (3.66% against 2.34%) and on calm days (4.74% against 2.30%), and no composition flag triggers. On calm days this group shows bitcoin ahead in 2020 and dollars ahead in 2021–22. The all-days crossover year uses point estimates; the calm-day year uses the bootstrap status. A point-estimate rule on calm days also gives 2025. <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s earliest days (October 2013) are thin, and single-trade days count as calm. This doesn't affect any year from 2014 on in which the crossover could fall.",
-   "tr": "<b>母集団とルール：</b>修正では、すべての形状を合わせたもの（100 ドル未満の出力）を平穏日の母集団とし、形状別の区分を副次的なものとしています。私たちのコードでは、シンプルなトランザクションの出力を主要な母集団としました。この選択は実行前にコミットして記録しましたが、凍結した文書には含まれていません。どちらも 2025 年とクラス C1 になります。統合を除くすべての形状では、ドルの優位が以後のすべての年で続く最初の年は 2025 年で、全日（3.66% 対 2.34%）でも平穏日（4.74% 対 2.30%）でも同様で、構成フラグは立ちません。平穏日では、このグループは 2020 年にビットコインが、2021–22 年にドルが上回っています。ドルの優位が持続し始めた年は、全日を対象とする場合は点推定、平穏日を対象とする場合はブートストラップによる優劣判定を使って決めます。平穏日に点推定のルールを使っても 2025 年になります。<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> の最初期の日々（2013年10月）は取引件数が少なく、取引が一件だけの日も平穏日に数えられます。これは、交差が起こり得た 2014 年以降のどの年にも影響しません。"
+   "tr": "<b>母集団とルール：</b>修正では、すべての形状を合わせたもの（100 ドル未満の出力）を平穏日の母集団とし、形状別の区分を副次的なものとしています。私たちのコードでは、シンプルなトランザクションの出力を主要な母集団としました。この選択は実行前にコミットして記録しましたが、凍結した文書には含まれていません。どちらも 2025 年とクラス C1 になります。統合を除くすべての形状では、ドルの優位が以後のすべての年で続く最初の年は 2025 年で、全日（3.66% 対 2.34%）でも平穏日（4.74% 対 2.30%）でも同様で、構成フラグは立ちません。平穏日では、このグループは 2020 年にビットコインが、2021–22 年にドルが上回っています。ドルの優位が持続し始めた年は、全日を対象とする場合は点推定、平穏日を対象とする場合はブートストラップによる優劣判定を使って決めます。平穏日に点推定のルールを使っても 2025 年になります。<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> の最初期の日々（2013年10月）は取引件数が少なく、取引が一件だけの日も平穏日に数えられます。この点は、2014 年以降のうち、ドルが継続して上回り始めた年の候補となり得る年には影響しません。"
   },
   {
    "kind": "text",
@@ -1339,8 +1309,8 @@
   },
   {
    "kind": "text",
-   "en": "As far as we found, this is the first side-by-side count of amounts that are round in dollars and round in bitcoin on the same on-chain outputs, by size, across Bitcoin's whole history.",
-   "tr": "私たちが調べた限り、同じオンチェーンの出力について、ドルで切りのいい金額とビットコインで切りのいい金額を、規模別に、ビットコインの全期間にわたって並べて数えたのはこれが初めてです。"
+   "en": "Among the work we read, none counts amounts that are round in dollars and round in bitcoin side by side on the same on-chain outputs, by size, across Bitcoin's whole history.",
+   "tr": "私たちが読んだ研究の中に、同じオンチェーンの出力について、ドルで切りのいい金額とビットコインで切りのいい金額を、規模別に、ビットコインの全期間にわたって並べて数えたものはありません。"
   },
   {
    "kind": "text",
@@ -1349,13 +1319,18 @@
   },
   {
    "kind": "text",
-   "en": "<b>Other work we compared.</b> <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> (2024, arXiv 2403.00523), a study of address-clustering methods, start from the assumption that \"users frequently think in terms of dollars\": one of their rules picks out the payment in a transaction as the output that is round on a satoshi grid scaled to about $1 at that day's price. They use the idea as a tool and do not measure how often amounts are round in dollars. \"<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts\" (<i>Applied Economics Letters</i>, 2026) measures whole-dollar amounts in dollar stablecoin transfers on Ethereum in 2025: about 187 million transfers, 23.7% of them whole dollars on average, with single transfers far more often whole than transfers inside multi-transfer transactions. Our split of simple from batch transactions makes the same kind of contrast. That paper does not study bitcoin, and its amounts are already in dollars, so no exchange rate is involved; its measure (exact whole dollars) also differs from ours, so its levels can't be set against our shares. We worked from its abstract and its full public replication package (code, data outputs and revision results), since the article text is behind a paywall.",
-   "tr": "<b>比較したほかの研究。</b><a href=\"https://arxiv.org/abs/2403.00523\">Kappos と共同著者</a>（2024、arXiv 2403.00523）はアドレスクラスタリングの手法の研究で、「users frequently think in terms of dollars」（「ユーザーはしばしばドルで考える」）という前提から出発しています。彼らのルールの一つは、その日の価格で約 1 ドルに相当する satoshi の刻みを基準にし、その刻みで切りのいい出力を、トランザクション内の支払いとして選び出すものです。彼らはこの考えを道具として使っており、金額がドルで切りがいい頻度は測っていません。「<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>: round-number clustering in stablecoin transfer amounts」（<i>Applied Economics Letters</i>、2026）は、2025 年の Ethereum 上のドル建てステーブルコイン送金について、ドルの整数額を測っています。約 187 百万件の送金のうち平均 23.7% がドルの整数額で、送金を一件だけ含むトランザクションの送金は、複数の送金を含むトランザクション内の送金よりも、整数ドル額である割合がはるかに高くなっていました。シンプルなトランザクションとバッチトランザクションを分ける私たちの区分も、同種の対比です。この論文はビットコインを対象としておらず、金額はもともとドル建てなので為替レートは関係しません。その指標（ドル単位でちょうど整数となる金額）も私たちのものとは異なるため、その水準を私たちの割合と直接比較することはできません。論文本文は有料のため、要旨と、公開されている完全な再現パッケージ（コード、データ出力、改訂時の結果）をもとに作業しました。"
+   "en": "<b>Other work we compared.</b> <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> (2024, arXiv 2403.00523), a study of address-clustering methods, start from the assumption that \"users frequently think in terms of dollars\": one of their rules picks out the payment in a transaction as the output that is round on a satoshi grid scaled to about $1 at that day's price. They use the idea as a tool and do not measure how often amounts are round in dollars.",
+   "tr": "<b>比較したほかの研究。</b><a href=\"https://arxiv.org/abs/2403.00523\">Kappos と共同著者</a>（2024、arXiv 2403.00523）はアドレスクラスタリングの手法の研究で、「users frequently think in terms of dollars」（「ユーザーはしばしばドルで考える」）という前提から出発しています。彼らのルールの一つは、その日の価格で約 1 ドルに相当する satoshi の刻みを基準にし、その刻みで切りのいい出力を、トランザクション内の支払いとして選び出すものです。彼らはこの考えを道具として使っており、金額がドルで切りがいい頻度は測っていません。"
   },
   {
    "kind": "text",
-   "en": "<b>What this study adds.</b> Among the work we found, none measures rounding in dollars and in bitcoin on the same Bitcoin outputs. We do that: net of chance on the dollar side, split by transaction shape and size, across every block since 2010, with predictions fixed and timestamped before the confirmatory run, and with a calm-day check against price swings. The new result is narrow. Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026 so far, on all days and on calm days, but not above the 1,000-sat share. Most of the long-run change comes from round-bitcoin amounts fading, which <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> had already seen from the bitcoin side. The contrast by size, with large outputs far more often round in bitcoin, is also a new measurement, though part of it may come from the fixed sat step.",
-   "tr": "<b>この研究が加えるもの。</b>私たちが見つけた研究の中に、同じビットコインの出力についてドルでの切りのよさとビットコインでの切りのよさを測ったものはありません。本研究ではその両方を測定しました。ドル側では偶然の一致として見込まれる分を差し引き、トランザクションの形状と出力の金額区分で分け、2010 年以降のすべてのブロックを対象とし、確認のための実行の前に予測を定めてタイムスタンプを付け、価格の変動については平穏日に限ったチェックを行いました。新しい結果は限定的です。シンプルなトランザクションの小口出力では、ドルで切りのいい正味の割合が、2025 年と 2026 年のこれまでについて、全日でも平穏日でも 10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。長期的な変化の大部分は、ビットコインで切りのいい金額が以前ほど見られなくなったことによるもので、これは <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> がすでにビットコイン側から見ていたものです。金額区分別の対比、つまり大口の出力ではドルよりビットコインで切りがいいことがはるかに多いという点も新しい測定ですが、その一部は固定された sats の刻みによるものかもしれません。"
+   "en": "<b>Economics of bitcoin as money.</b> <a href=\"https://www.nber.org/papers/w19747\">Yermack</a> (2013, NBER working paper) argued from prices that bitcoin fails as a unit of account: retail prices in bitcoin needed four or more decimal places, quotes on five exchanges a few minutes apart differed by almost 7%, and bitcoin's price swung far more than major currencies (142% a year in 2013). He did not look at amounts on the chain, which is what we measure; we see no prices. <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021, NBER working paper) found that about 90% of on-chain volume is not tied to economically meaningful transactions and that about 75% of the real volume is linked to exchanges or similar intermediaries. That supports a caution this page already makes: an output is not a payment, and a dollar-round small amount may be an exchange withdrawal of a set dollar sum rather than a price.",
+   "tr": "<b>貨幣としてのビットコインの経済学。</b><a href=\"https://www.nber.org/papers/w19747\">Yermack</a>（2013、NBER ワーキングペーパー）は価格の面から、ビットコインは計算単位として機能していないと論じました。ビットコイン建ての小売価格には小数点以下四桁以上が必要で、五つの取引所で数分違いの相場は 7% 近く食い違い、ビットコインの価格は主要通貨よりはるかに大きく変動していました（2013 年は年 142%）。彼はオンチェーンの金額、つまり私たちが測っているものは調べていません。私たちは価格を観測していません。<a href=\"https://www.nber.org/papers/w29396\">Makarov と Schoar</a>（2021、NBER ワーキングペーパー）は、オンチェーンの取引量の約 90% は経済的に意味のあるトランザクションに結びついておらず、経済的に意味のあるトランザクションに結びつく取引量の約 75% が取引所や同様の仲介業者に関連していることを見いだしました。これは、このページがすでに示している注意点を裏づけます。出力は支払いではなく、ドルで切りのいい小口の金額は、価格ではなく、ドル額を指定して取引所からビットコインを出金した結果かもしれません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds.</b> Among the work we read, none measures rounding in dollars and in bitcoin on the same Bitcoin outputs. We do that: net of chance on the dollar side, split by transaction shape and size, across every block since 2010, with predictions fixed and timestamped before the confirmatory run, and with a calm-day check against price swings. The new result is narrow. Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026 so far, on all days and on calm days, but not above the 1,000-sat share. Most of the long-run change comes from round-bitcoin amounts fading, which <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> had already seen from the bitcoin side. The contrast by size, with large outputs far more often round in bitcoin, is also a new measurement, though part of it may come from the fixed sat step.",
+   "tr": "<b>この研究が加えるもの。</b>私たちが読んだ研究の中に、同じビットコインの出力についてドルでの切りのよさとビットコインでの切りのよさを測ったものはありません。本研究ではその両方を測定しました。ドル側では偶然の一致として見込まれる分を差し引き、トランザクションの形状と出力の金額区分で分け、2010 年以降のすべてのブロックを対象とし、確認のための実行の前に予測を定めてタイムスタンプを付け、価格の変動については平穏日に限ったチェックを行いました。新しい結果は限定的です。シンプルなトランザクションの小口出力では、ドルで切りのいい正味の割合が、2025 年と 2026 年のこれまでについて、全日でも平穏日でも 10,000 sats の整数倍の割合を上回りますが、1,000 sats の整数倍の割合は上回りません。長期的な変化の大部分は、ビットコインで切りのいい金額が以前ほど見られなくなったことによるもので、これは <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> がすでにビットコイン側から見ていたものです。金額区分別の対比、つまり大口の出力ではドルよりビットコインで切りがいいことがはるかに多いという点も新しい測定ですが、その一部は固定された sats の刻みによるものかもしれません。"
   },
   {
    "kind": "text",
@@ -1364,8 +1339,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"label\">Layer 3</span><span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocols and every review with our responses, and how to cite this study.</span>",
-   "tr": "<span class=\"label\">第 3 層</span><span class=\"lt\">研究資料、コード、データ</span><span class=\"ld\">データ、コード、タイムスタンプ付きのプロトコル、すべてのレビューと私たちの回答、そしてこの研究の引用方法。</span>"
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocols and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">研究資料、コード、データ</span><span class=\"ld\">データ、コード、タイムスタンプ付きのプロトコル、すべてのレビューと私たちの回答、そしてこの研究の引用方法。</span>"
   },
   {
    "kind": "attr",
@@ -1409,13 +1384,13 @@
   },
   {
    "kind": "text",
-   "en": "Confirmation tests on the second scan",
-   "tr": "二回目のスキャンでの確認検定"
+   "en": "Tests on the second scan",
+   "tr": "二回目のスキャンでの検定"
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): confirmed, narrower",
-   "tr": "完了（2026年12月10日）：確認、より限定的"
+   "en": "Done (December 10, 2026): predictions held, narrower (protocol class \"confirmed, narrower\")",
+   "tr": "完了（2026年12月10日）：予測はより限定的な形で成り立った（プロトコルの区分「確認、より限定的」）"
   },
   {
    "kind": "text",
@@ -1429,8 +1404,8 @@
   },
   {
    "kind": "text",
-   "en": "Independent rerun of both runs from pinned code and data",
-   "tr": "固定したコードとデータを使った、二つの実行それぞれの独立した再実行"
+   "en": "Separate rerun of both runs from pinned code and data, by our own AI agents (not independent)",
+   "tr": "固定したコードとデータを使った、二つの実行それぞれの別個の再実行。私たち自身の AI エージェントによるもの（独立したものではありません）"
   },
   {
    "kind": "text",
@@ -1454,8 +1429,8 @@
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): 25 findings, each answered (layer 3)",
-   "tr": "完了（2026年12月10日）：25 件の指摘事項、すべてに回答（第 3 層）"
+   "en": "Done (December 10, 2026): 25 findings, each answered (see \"Research materials, code and data\")",
+   "tr": "完了（2026年12月10日）：25 件の指摘事項、すべてに回答（「研究資料、コード、データ」を参照）"
   },
   {
    "kind": "text",
@@ -1464,8 +1439,8 @@
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): 15 findings, each answered (layer 3)",
-   "tr": "完了（2026年12月10日）：15 件の指摘事項、すべてに回答（第 3 層）"
+   "en": "Done (December 10, 2026): 15 findings, each answered (see \"Research materials, code and data\")",
+   "tr": "完了（2026年12月10日）：15 件の指摘事項、すべてに回答（「研究資料、コード、データ」を参照）"
   },
   {
    "kind": "text",
@@ -1474,8 +1449,8 @@
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): 12 findings, each answered (layer 3)",
-   "tr": "完了（2026年12月10日）：12 件の指摘事項、すべてに回答（第 3 層）"
+   "en": "Done (December 10, 2026): 12 findings, each answered (see \"Research materials, code and data\")",
+   "tr": "完了（2026年12月10日）：12 件の指摘事項、すべてに回答（「研究資料、コード、データ」を参照）"
   },
   {
    "kind": "text",
@@ -1484,8 +1459,8 @@
   },
   {
    "kind": "text",
-   "en": "Done (December 10, 2026): <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020), <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> (2024), \"<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>\" (2026)",
-   "tr": "完了（2026年12月10日）：<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>（2020）、<a href=\"https://arxiv.org/abs/2403.00523\">Kappos と共同著者</a>（2024）、「<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">The round-dollar signature</a>」（2026）"
+   "en": "Done (December 10, 2026; updated December 13, 2026): <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020), <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> (2024), <a href=\"https://www.nber.org/papers/w19747\">Yermack</a> (2013), <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021)",
+   "tr": "完了（2026年12月10日、2026年12月13日更新）：<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>（2020）、<a href=\"https://arxiv.org/abs/2403.00523\">Kappos と共同著者</a>（2024）、<a href=\"https://www.nber.org/papers/w19747\">Yermack</a>（2013）、<a href=\"https://www.nber.org/papers/w29396\">Makarov と Schoar</a>（2021）"
   },
   {
    "kind": "text",
@@ -1510,7 +1485,7 @@
   {
    "kind": "text",
    "en": "<b>Code (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">both frozen test scripts</a> and the rebuild script, which reruns the frozen tests on the daily table and redraws every table and chart in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Our checks rerun it on every change and compare the result byte for byte. Every number on this page is tied to a frozen test, an amendment check or a labelled exploratory calculation.",
-   "tr": "<b>コード（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">凍結した二つの検定スクリプト</a>と再構築スクリプト。再構築スクリプトは、日次集計表を使って凍結した検定を再実行し、<a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> の表とグラフをすべて作り直します。私たちのチェックでは、変更のたびにこのスクリプトを再実行し、結果をバイト単位で比較します。このページのすべての数値は、凍結した検定、修正のチェック、または探索的と明示した計算のいずれかに結び付いています。"
+   "tr": "<b>コード（MIT）：</b><a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">凍結した二つの検定スクリプト</a>と再構築スクリプト。再構築スクリプトは、日次集計表を使って凍結した検定を再実行し、<a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a> の表とグラフをすべて作り直します。私たちのチェックでは、変更のたびにこのスクリプトを再実行し、結果をバイト単位で比較します。このページのすべての数値は、凍結した検定、修正に基づくチェック、または探索的と明示した計算のいずれかに結び付いています。"
   },
   {
    "kind": "text",
@@ -1659,6 +1634,106 @@
   },
   {
    "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "改訂"
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language wording at the top of the page: &quot;small outputs&quot; and &quot;large outputs&quot; now read &quot;small amounts sent&quot; and &quot;large amounts sent&quot;, a sat is explained where it first appears, and &quot;sensitivity check&quot; now reads &quot;check&quot;. <span class=\"muted\">Why: Founder reading-level rule (December 13, 2026): the top and the main article must work for newcomers, with specialist terms in layer 2.</span>",
+   "tr": "ページ冒頭をやさしい言葉に変更しました。&quot;小口出力&quot;と&quot;大口出力&quot;を&quot;送られた少額&quot;と&quot;送られた多額&quot;に改め、sat は最初に出てくる箇所で説明し、&quot;感度チェック&quot;を&quot;チェック&quot;に改めました。<span class=\"muted\">理由：創設者の読みやすさの規則（2026年12月13日）：冒頭と本文は初めての読者にも分かるものにし、専門用語は第 2 層に置く。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only; no number, finding or qualification changed.",
+   "tr": "いいえ。言い回しのみで、数字、知見、限定条件は変わっていません。"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "編集上の修正"
+  },
+  {
+   "kind": "text",
+   "en": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now named a pre-specified check on previously explored data, with the protocol&#x27;s own class &quot;confirmed, narrower&quot; kept beside it; &quot;Confirmed&quot; and &quot;Not confirmed&quot; in the results list became &quot;Held&quot; and &quot;Did not hold&quot;; our own rerun is no longer called independent; the page says the after-the-fact effect-size statement promised on our methods page is still to come (version 1.1); internal file paths are marked as not public. <span class=\"muted\">Why: Accuracy and disclosure: credibility audit H3, M2, M4 and referee audit R1, R7 (December 13, 2026), approved by the founder.</span>",
+   "tr": "言い回しのみの変更です。私たち自身の AI エージェントが、公開している主張を二回監査した結果によります（敵対的な信頼性レビューと、審査員の観点を模したレビュー）。結果は、すでに探索したデータに対する事前に定めたチェックと呼ぶことにし、その横にプロトコル自体の区分&quot;確認、より限定的&quot;を残しました。結果一覧の&quot;確認されたこと&quot;と&quot;確認されなかったこと&quot;は&quot;成り立ったこと&quot;と&quot;成り立たなかったこと&quot;に改めました。私たち自身の再実行は、もう独立したものとは呼びません。方法ページで約束した事後の効果の大きさの説明がまだであること（バージョン 1.1）をページに記しました。内部ファイルのパスは非公開と明記しました。<span class=\"muted\">理由：正確さと開示のため。信頼性監査 H3、M2、M4 と審査員型監査 R1、R7（2026年12月13日）。創設者が承認。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. No number, test or conclusion changed.",
+   "tr": "いいえ。数値、検定、結論は一切変わっていません。"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "改訂"
+  },
+  {
+   "kind": "text",
+   "en": "Literature: two sources read in full were added and compared, Yermack (2013) and Makarov and Schoar (2021); the round-dollar stablecoin paper (Applied Economics Letters, 2026), whose article text we could not read, was removed from the sources and the comparison drawn with it was dropped; every source now has a comparison of data, period and findings; the search record and the relevant work we could not read in full are listed. The novelty wording no longer says &quot;first&quot; or &quot;as far as we found&quot;; it now speaks only of the work we read. Page wording: the parts of the study are named by title rather than as layers. <span class=\"muted\">Why: Literature standard (founder, December 13, 2026): cite only what was read in full and assessed, compare it explicitly, disclose unavailable work, never claim a complete review.</span>",
+   "tr": "文献：全文を読んだ二つの資料、Yermack（2013）と Makarov と Schoar（2021）を追加して比較しました。ドルの切りのいい額とステーブルコインに関する論文（Applied Economics Letters、2026）は本文を読めなかったため資料から外し、それとの比較も取り下げました。すべての資料について、データ、期間、知見の比較を示しました。検索の記録と、全文を読めなかった関連研究を一覧にしました。新規性についての表現から&quot;初めて&quot;や&quot;私たちが調べた限り&quot;をなくし、読んだ研究についてだけ述べるようにしました。ページの表現：研究の各部分を「層」ではなく見出しの名前で呼ぶようにしました。<span class=\"muted\">理由：文献の基準（創設者、2026年12月13日）：全文を読んで評価したものだけを引用し、明示的に比較し、入手できなかった研究を開示し、網羅的なレビューだとは決して主張しない。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. No number, test, finding or interpretation changed. The new sources agree with the existing cautions (an output is not a payment; no prices observed). The parallel between our simple-versus-batch split and the stablecoin paper is no longer drawn.",
+   "tr": "いいえ。数値、検定、知見、解釈は一切変わっていません。新しい資料は既存の注意点（出力は支払いではない、価格は観測していない）と一致しています。シンプルなトランザクションとバッチの区分をステーブルコインの論文になぞらえることはやめました。"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "編集上の修正"
+  },
+  {
+   "kind": "text",
+   "en": "The effect-size note said the after-the-fact statement was planned for version 1.1. Version 1.1 added literature only, so the note now says the statement will be added in a later version. <span class=\"muted\">Why: Accuracy: a stale promise on the page.</span>",
+   "tr": "効果の大きさについての注記には、事後の説明をバージョン 1.1 で示す予定だと書いていました。バージョン 1.1 で追加したのは文献だけだったため、注記を、説明は今後のバージョンで追加すると改めました。<span class=\"muted\">理由：正確さのため。ページに古い約束が残っていました。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording only.",
+   "tr": "いいえ。言い回しのみです。"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "編集上の修正"
+  },
+  {
+   "kind": "text",
+   "en": "&quot;The finding in one sentence&quot; shortened to one plain sentence of 30 words or fewer (house rule for all studies); the qualifications it carried stay in &quot;In 30 seconds&quot; and the article. No finding, number or chart changed. <span class=\"muted\">Why: Founder rule, December 13, 2026: one short, general sentence at the top.</span>",
+   "tr": "&quot;知見をひと言で&quot;を、30 語以内の平易な一文に短くしました（すべての研究に共通するルール）。この文に含まれていた限定は、&quot;30 秒で&quot;と記事に残しています。知見、数値、グラフは一切変わっていません。<span class=\"muted\">理由：創設者のルール（2026年12月13日）：冒頭には短く一般的な一文を置く。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No",
+   "tr": "いいえ"
+  },
+  {
+   "kind": "text",
    "en": "Independent copies",
    "tr": "独立したコピー"
   },
@@ -1674,8 +1749,8 @@
   },
   {
    "kind": "text",
-   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.0.zip\">The data download, on the Internet Archive</a>",
-   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.0.zip\">データのダウンロード（Internet Archive）</a>"
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.1.zip\">データのダウンロード（Internet Archive）</a>"
   },
   {
    "kind": "text",
