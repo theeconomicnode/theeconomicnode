@@ -1,12 +1,14 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-short-limits
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.05 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-14, about $0.02 (one call shared by 5 posts on the same source).
 
-No publication-blocking research error: all seven substantive lines match the published limits script. As a standalone Short, it would benefit from stating the finding it qualifies and explaining why the headline test became stricter.
+The narration matches the published limits script. No research claim blocks publication, but the Short should name the specific result it qualifies, and its production and licence disclosures need separate verification.
 
 ## Findings
 
-- **F1** (minor, rule 0, YouTube part 1 and video script, opening): “No result here shows that goods or services are priced in dollars, or in bitcoin” accurately leads with the limit, but “here” refers to a result the Short never states. The only number, 10,000 sats, is a test setting rather than a finding.  
-  Fix: Before the pricing caveat, give the 2025 finding for outputs under $100 in simple transactions: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats, and 5.6% round at the 1,000-sat level.
-- **F2** (major, rule 2, YouTube part 1 and video script, fixed-step passage): “The bitcoin test is a fixed step of 10,000 sats” does not distinguish the headline test from the finer 1,000-sat measure. “The test grew mechanically stricter for small outputs” also leaves out why, making it harder to tell the known property of the test from its untested effect on the results.  
-  Fix: Identify 10,000 sats as the headline level and say that the study also reports the 1,000-sat level. Restore: “As the price rose, that step became a bigger share of a small payment.” Keep “The fixed-step effect remains untested.”
+- **F1** (major, rule 2, YouTube part 1 and Short narration): “The bitcoin test is a fixed step of 10,000 sats” and “These are small on-chain outputs only” are both in the published script. Without the result they qualify, however, the first can sound like the study used just one bitcoin measure and the second like the whole study excluded larger outputs.  
+  Fix: Name the comparison “among small outputs in simple transactions,” and identify 10,000 sats as the “headline” measure alongside the result that the dollar share “does not exceed the share that are multiples of 1,000 sats.”
+- **F2** (minor, rule 0, YouTube part 1 and Short narration): “The test grew mechanically stricter for small outputs” gives neither the reason nor a plain explanation of “sats.” The 10,000-sat step is a test definition, not a measured finding.  
+  Fix: Use “As the price rose, that step became a bigger share of a small payment,” and gloss a sat as “a hundred-millionth of a bitcoin.” Give the 2025 comparison the caveat qualifies: 3.9% round in dollars net of chance, 2.0% round to 10,000 sats, and 5.6% round to 1,000 sats, among outputs of 1,000 sats or more worth under $100 in simple transactions.
+- **F3** (minor, rule 0, YouTube part 1 sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the standard promise into another sentence and changes its capitalisation.  
+  Fix: Use the promise as written: “Understanding Bitcoin's economy, one finding at a time.”

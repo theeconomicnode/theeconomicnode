@@ -3,50 +3,58 @@
  "post_sha256": "ab261a1c1a05970739d19762420f860ece8c0eaed3706c47099c1c2f9e103e60",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0523,
+ "reviewed_with": 5,
+ "cost_usd": 0.0245,
  "usage": {
-  "prompt_tokens": 21479,
-  "completion_tokens": 6167,
-  "total_tokens": 27646,
+  "prompt_tokens": 24975,
+  "completion_tokens": 7247,
+  "total_tokens": 32222,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4373,
+   "reasoning_tokens": 3976,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication-blocking research error: all seven substantive lines match the published limits script. As a standalone Short, it would benefit from stating the finding it qualifies and explaining why the headline test became stricter.",
+ "verdict": "The narration matches the published limits script. No research claim blocks publication, but the Short should name the specific result it qualifies, and its production and licence disclosures need separate verification.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube part 1 and video script, opening",
-   "problem": "“No result here shows that goods or services are priced in dollars, or in bitcoin” accurately leads with the limit, but “here” refers to a result the Short never states. The only number, 10,000 sats, is a test setting rather than a finding.",
-   "fix": "Before the pricing caveat, give the 2025 finding for outputs under $100 in simple transactions: 3.9% round in dollars (net of chance), 2.0% round to 10,000 sats, and 5.6% round at the 1,000-sat level."
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1 and Short narration",
+   "problem": "“The bitcoin test is a fixed step of 10,000 sats” and “These are small on-chain outputs only” are both in the published script. Without the result they qualify, however, the first can sound like the study used just one bitcoin measure and the second like the whole study excluded larger outputs.",
+   "fix": "Name the comparison “among small outputs in simple transactions,” and identify 10,000 sats as the “headline” measure alongside the result that the dollar share “does not exceed the share that are multiples of 1,000 sats.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1 and video script, fixed-step passage",
-   "problem": "“The bitcoin test is a fixed step of 10,000 sats” does not distinguish the headline test from the finer 1,000-sat measure. “The test grew mechanically stricter for small outputs” also leaves out why, making it harder to tell the known property of the test from its untested effect on the results.",
-   "fix": "Identify 10,000 sats as the headline level and say that the study also reports the 1,000-sat level. Restore: “As the price rose, that step became a bigger share of a small payment.” Keep “The fixed-step effect remains untested.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 and Short narration",
+   "problem": "“The test grew mechanically stricter for small outputs” gives neither the reason nor a plain explanation of “sats.” The 10,000-sat step is a test definition, not a measured finding.",
+   "fix": "Use “As the price rose, that step became a bigger share of a small payment,” and gloss a sat as “a hundred-millionth of a bitcoin.” Give the 2025 comparison the caveat qualifies: 3.9% round in dollars net of chance, 2.0% round to 10,000 sats, and 5.6% round to 1,000 sats, among outputs of 1,000 sats or more worth under $100 in simple transactions."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the standard promise into another sentence and changes its capitalisation.",
+   "fix": "Use the promise as written: “Understanding Bitcoin's economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "Whether the finished Short uses the Phonon model, whether that model is open source, or whether a human editor approved the Short.",
-  "Whether the finished Short is vertical and 46 seconds long, reads the supplied lines verbatim, shows them as subtitles, and ends with a card containing the study link.",
-  "Whether CC BY 4.0 applies to the Short; the published study gives licences for its data and code, not for this video."
+  "Whether the finished Short is vertical and 46 seconds long, displays the narration as subtitles, and ends with the study link.",
+  "Whether the finished narration uses Phonon, whether that model is open source, and whether a human editor approved the Short.",
+  "Whether CC BY 4.0 applies to the Short. The source specifies CC0 for the study data and MIT for the code, not a licence for the video."
  ],
  "responses": {}
 }

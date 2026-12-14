@@ -3,35 +3,35 @@
  "post_sha256": "34ae4663520b9c01a7a0e3635cca3f346625aca6ac656407661fd2dda1179f56",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0195,
+ "reviewed_with": 5,
+ "cost_usd": 0.0233,
  "usage": {
-  "prompt_tokens": 29635,
-  "completion_tokens": 7753,
-  "total_tokens": 37388,
+  "prompt_tokens": 27487,
+  "completion_tokens": 6135,
+  "total_tokens": 33622,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3684,
+   "reasoning_tokens": 3492,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "All six miss factors and the count of 11 scorable 2025 forecasts match the source. Keep the exploratory status visible and make the comparison easier to read.",
+ "verdict": "The figures, forecast horizon and scoring cut-off are supported, including the 11 scorable forecasts from 2025. Identify the comparison as exploratory and make the paired figures easier to read.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 3,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The comparison beginning “Scored to December 8, 2026” reports what happened but omits that the year-by-year contrast was noticed during exploration and was not an independent test.",
+   "problem": "The contrast between “2023 and 2024” and “the 11 scorable from 2025” is an accurate description, but the post omits that the year-by-year pattern was noticed in exploration rather than established by a separate test.",
    "fix": "Add: “This is a pattern we noticed while exploring the results, not a separate test that confirms it.”"
   },
   {
@@ -39,8 +39,8 @@
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Typically missed by 1.27 and 1.22 times” and the bare figures for 2025 make the unit and comparator harder to follow. The Bluesky and Nostr versions also leave “1.42” in unlabelled parentheses.",
-   "fix": "Use “missed by a factor of” for the results and “against 1.42 for ‘no change’” for the 2025 comparison. Define “no change” as “assume the price stays where it is” if space allows."
+   "problem": "“One-year power-law forecasts” never names bitcoin’s price as the thing forecast. “Missed by 1.27 and 1.22 times,” the bare benchmark figures, and “the 11 scorable” make the units and the final comparison harder to follow.",
+   "fix": "Name “bitcoin’s price,” use “missed by a factor of” and “against” for the paired scores, and clarify the final group with “Forecasts made in 2025 can only be scored up to December 8, 2026 (11 of 12).”"
   }
  ],
  "could_not_verify": [],

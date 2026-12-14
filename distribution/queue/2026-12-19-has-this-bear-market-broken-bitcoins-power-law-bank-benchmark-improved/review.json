@@ -3,64 +3,78 @@
  "post_sha256": "4f38c2996e61a0d637e25e897cbb1dba5f6d950ac145b535b03c89b9826075bc",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0195,
+ "reviewed_with": 5,
+ "cost_usd": 0.0233,
  "usage": {
-  "prompt_tokens": 29635,
-  "completion_tokens": 7753,
-  "total_tokens": 37388,
+  "prompt_tokens": 27487,
+  "completion_tokens": 6135,
+  "total_tokens": 33622,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3684,
+   "reasoning_tokens": 3492,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures and the distinction between what changed and why are supported. Name the comparison periods, explain what the miss figures measure, and keep the in-sample qualification with the comparison.",
+ "verdict": "The historical comparison and figures are supported. State the two forecast periods and the earlier fit, and give the misses as factors rather than bare numbers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 and image alt",
-   "problem": "“Did not become substantially less accurate after publication” omits the comparison periods from the post text. The alt text gives the dates but calls both sets “forecasts made” without explaining that the earlier prices were used to fit the 2019 line. The two periods are not equivalent tests on unseen data.",
-   "fix": "Name “forecasts made from 2014 to 2019” and “forecasts made from 2020 on,” and retain: “Forecasts from 2014–19 are the ones the 2019 line was fitted to, which flatters the line.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Did not become substantially less accurate after publication” leaves the comparison periods to the alt text. Neither the body nor the alt text says that the earlier forecasts are from the period the line was fitted to, which flatters its earlier score.",
+   "fix": "Name “forecasts made from 2014 to 2019” and “forecasts made from 2020 on.” Add: “Forecasts from 2014–19 are the ones the 2019 line was fitted to, which flatters the line.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 0,
+   "rule": 3,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Two-year miss 4.8 to 2.1” and “its typical miss shrank from 4.8 to 2.1” leave the figures without units. They are factors of error, not percentages or dollar amounts. “No-change benchmark” is also left unexplained.",
-   "fix": "Say “a factor of” with the miss figures. Define “no change” as “assume the price stays where it is.”"
+   "problem": "“This does not show why” correctly rules out a causal reading, but does not tell readers that the comparison was noticed while exploring the same prices.",
+   "fix": "Keep the causal caveat and add: “We noticed this pattern while exploring these prices.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, chart and image alt",
-   "problem": "The supplied dumbbell chart description gives the dates and values but does not identify the source or say that the values are miss factors.",
-   "fix": "Retain “Source: The Economic Node, horizon follow-up of December 12, 2026” and explain the unit using “typically off by a factor of,” with the published chart's “How to read this” caption."
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Two-year miss 4.8 to 2.1” and “its typical miss shrank from 4.8 to 2.1” give the right figures without saying that these are multiplicative errors.",
+   "fix": "Use “typical miss” and write “two years ahead from 4.8× to 2.1×.”"
   },
   {
    "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Dumbbell chart of typical forecast miss” retains the dates and describes the result, but gives bare values and does not credit the chart source.",
+   "fix": "Use “off by a factor of” to give the unit, and add “Source: The Economic Node, horizon follow-up of December 12, 2026.”"
+  },
+  {
+   "id": "F5",
    "severity": "minor",
-   "rule": 9,
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The 2019 power-law line” and “the simpler no-change benchmark” assume readers know what is being forecast and what the benchmark does.",
+   "fix": "Identify “bitcoin’s price” and gloss the comparison as “No change: assume the price stays where it is.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
    "where": "X, part 1 image",
-   "problem": "The image alt identifies an attachment, but the house format for X is text only.",
-   "fix": "Remove the chart from X and keep the two-year comparison in the text."
+   "problem": "The supplied “Dumbbell chart” image alt indicates an image on a text-only X version.",
+   "fix": "Remove the image and keep the two-year comparison in the post text."
   }
  ],
- "could_not_verify": [
-  "Whether the rendered dumbbell chart already displays the source, units and published caption."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

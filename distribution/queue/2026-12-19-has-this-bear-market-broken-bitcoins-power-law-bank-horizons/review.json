@@ -3,35 +3,35 @@
  "post_sha256": "7c91a54c2dcc370badccfe97062907d4cc4bb1f67cc6481a2a959ddbae206514",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0195,
+ "reviewed_with": 5,
+ "cost_usd": 0.0233,
  "usage": {
-  "prompt_tokens": 29635,
-  "completion_tokens": 7753,
-  "total_tokens": 37388,
+  "prompt_tokens": 27487,
+  "completion_tokens": 6135,
+  "total_tokens": 33622,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3684,
+   "reasoning_tokens": 3492,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The ranking, miss factors and thin evidence at the longest horizons match the study. Say explicitly that the growing lead describes this record and does not establish a forecasting advantage.",
+ "verdict": "The average rankings and chart figures are supported, and the post keeps the thin-evidence caveat for the longest horizons. It should also say explicitly that no tested horizon showed a clear advantage over no change.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“It did better on average, more so further out” and “its lead grew with the horizon” accurately describe the observed scores. But the caveat singles out only the longest forecasts, leaving readers without the study's qualification that no tested horizon showed a clear advantage over no change.",
+   "problem": "“It did better on average” is supported, but qualifying only “the longest” can leave readers thinking the one- and two-year leads were clear. The page says none of the horizons provides clear evidence of an advantage over no change.",
    "fix": "Keep the one-or-two-stretches caveat and add: “These results describe the history we examined, not a proven forecasting advantage.”"
   },
   {
@@ -39,20 +39,34 @@
    "severity": "major",
    "rule": 3,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The reported pattern that the lead grew with horizon is from a follow-up on the same prices, fixed after the pattern had been seen. The post gives the result but not that distinction.",
+   "problem": "“More so further out” and “its lead grew with the horizon” accurately describe the scores, but the post does not say that the horizon pattern had already been seen on the same prices before the follow-up was fixed.",
    "fix": "Add: “We noticed this pattern while exploring the data and only then fixed how to report it.”"
   },
   {
    "id": "F3",
    "severity": "minor",
-   "rule": 9,
-   "where": "X, part 1 image",
-   "problem": "The horizon chart is attached to a version that the house requires to be text only.",
-   "fix": "Remove the chart from X. Retain a measured comparison in the text: “Six months ahead … it typically missed by a factor of 1.7, against 1.5.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“One to four years ahead” is less precise than the chart’s four discrete horizons, and “no change” is not explained in the text.",
+   "fix": "Use “12, 24, 36 and 48 months” and gloss “no change” as “the price stays where it is.”"
+  },
+  {
+   "id": "F4",
+   "severity": "note",
+   "rule": 1,
+   "where": "Claim table",
+   "problem": "The table attributes “for guesses a year or more ahead” to “The finding in one sentence,” which does not contain that wording. The comparison itself is supported elsewhere on the page.",
+   "fix": "Cite “How far ahead matters,” which reports the misses “at one, two, three and four years.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image and text",
+   "problem": "The supplied “Line chart” image alt indicates an image on a text-only X version. Without the chart, the text gives horizons but no measured forecast miss.",
+   "fix": "Remove the image and retain a numerical comparison in the text: “It typically missed by a factor of 1.7, against 1.5” six months ahead."
   }
  ],
- "could_not_verify": [
-  "Whether the rendered horizon chart retains its published caption and source; the supplied alt text gives the source, units, date range and values."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
