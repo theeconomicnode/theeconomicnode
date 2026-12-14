@@ -355,8 +355,7 @@ text = "A published sentence. https://theeconomicnode.com/research/x/"
         self.assertEqual(q.mirror_platforms(post), ['tiktok', 'instagram', 'facebook'])
         text = q.mirror_parts(post, 'tiktok')[0]['text']
         self.assertIn(q.AI_VOICE_NOTE, text)
-        self.assertIn('#Bitcoin', text)
-        self.assertNotIn('#Bitcoin', q.mirror_parts(post, 'facebook')[0]['text'])
+        self.assertNotIn('#', text)                                          # no hashtags (founder, Dec 14, 2026)
         post.data['video']['release'] = 'r1'                              # long narrated 16:9 video: YouTube only
         self.assertEqual(q.mirror_platforms(post), [])
         post.kind = 'test'
