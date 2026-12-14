@@ -2040,6 +2040,10 @@ def serve_versions():
                     f'It was superseded by version {e(cur)}{when}. <a href="/research/{e(s["slug"])}/">Read the current version</a> · '
                     f'<a href="/research/{e(s["slug"])}/#revisions">What changed</a></p></aside>')
             doc = re.sub(r'(<main[^>]*>)', lambda m: m.group(1) + note, doc, count=1)
+            # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
+            # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
+            doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
+            doc = compact_top(doc)
             open(f, 'w', encoding='utf-8').write(doc)
 
 def finish_study_pages():
