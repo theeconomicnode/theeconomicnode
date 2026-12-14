@@ -1,0 +1,52 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "ja",
+ "translation_sha256": "020b719bfc098261bc0d9a21adb431a5fc2c154a31da12edb6b6a19479f45e90",
+ "source_sha256": "89dfb1071ea9cd9bf9d40e8478454d71022fc1673f1682b7dc4bc4fd8f9bc3ed",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 25640,
+ "tokens_in": 6610,
+ "tokens_out": 2759,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 6610,
+  "completion_tokens": 2759,
+  "total_tokens": 9369,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2387,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to make clear that a linked image shows the version currently published and that roundness in bitcoin units is a measurement, not evidence of how prices were set.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 30,
+   "problem": "「私たちが公開したとおりに表示されます」 can be read as saying that the image stays as it was when first published. The English contrasts a live image served by the site with a downloaded or versioned copy that cannot change.",
+   "fix": "URL でリンクした画像は私たちのサイトから配信されるため、その時点で公開している版が表示されます。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "「ビットコイン建てで切りのよい金額」 can imply that the amounts were actually denominated in bitcoin. “Bitcoin-round amounts” classifies amounts by whether they are round when expressed in bitcoin units; it does not establish how prices were set.",
+   "fix": "「ビットコイン建てで切りのよい金額」を「ビットコイン単位で表すと切りのよい金額」に置き換えてください。"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 32 does not specify whether “falling” refers to the count or the share of outputs with bitcoin-round amounts. The chart was not supplied."
+ ],
+ "responses": {}
+}

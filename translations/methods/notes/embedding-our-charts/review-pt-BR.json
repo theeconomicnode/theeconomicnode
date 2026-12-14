@@ -1,0 +1,60 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "pt-BR",
+ "translation_sha256": "b3a4614327c03d5828063ee6b2c0a07b6a0b0eddaa7ed17452a87b1cf0377fef",
+ "source_sha256": "89dfb1071ea9cd9bf9d40e8478454d71022fc1673f1682b7dc4bc4fd8f9bc3ed",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 23888,
+ "tokens_in": 6043,
+ "tokens_out": 2820,
+ "cost_usd": 0.0201,
+ "usage": {
+  "prompt_tokens": 6043,
+  "completion_tokens": 2820,
+  "total_tokens": 8863,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2364,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation can be published as a labelled translation once it restores the full scaling claim, preserves the print-size comparison, and clarifies what declines in study #1’s chart.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Pode ser ampliado para qualquer tamanho” describes enlargement only. “Scales to any size” also covers reducing the image without losing sharpness.",
+   "fix": "Ele pode ser redimensionado para qualquer tamanho sem perder nitidez."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Do tamanho do texto comum” loses the specific comparison to ordinary body text. The English uses body text as the benchmark for the size of the credit lines when the image is printed six inches wide.",
+   "fix": "Quando a imagem é impressa com seis polegadas de largura, as linhas de crédito ficam aproximadamente do tamanho das letras do corpo do texto."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Mostra a queda dos valores redondos em bitcoin” reads as a decline in the monetary size of those amounts, rather than a decline in the occurrence of outputs with bitcoin-round amounts. The English does not specify here whether the chart measures a count or a share.",
+   "fix": "O gráfico principal do estudo #1 mostra uma queda na ocorrência de valores redondos em bitcoin, mas \"nenhum resultado aqui mostra que bens ou serviços tenham preços definidos em dólares, ou em bitcoin\"."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the decline in segment 32 is measured as a count, a share, or another frequency measure; the chart and its data were not supplied.",
+  "The displayed interface labels, sample credit band, and HTML, Markdown, and command-line examples referred to in the text were not supplied."
+ ],
+ "responses": {}
+}

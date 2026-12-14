@@ -1,0 +1,60 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "es",
+ "translation_sha256": "435acda65c1447daf723afd08e2dbf0700bf1935fb56058b839a515487c47613",
+ "source_sha256": "89dfb1071ea9cd9bf9d40e8478454d71022fc1673f1682b7dc4bc4fd8f9bc3ed",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 24108,
+ "tokens_in": 6065,
+ "tokens_out": 2782,
+ "cost_usd": 0.02,
+ "usage": {
+  "prompt_tokens": 6065,
+  "completion_tokens": 2782,
+  "total_tokens": 8847,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2347,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2379,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should make the instruction to retain the attribution band explicit and preserve both the trend and the limitation stated in segment 32.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“No recorte la franja” can be read as an instruction not to trim the band itself. The English asks readers not to crop the band out of the image.",
+   "fix": "Por favor, no elimine la franja al recortar la imagen."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“La caída de los importes redondos en bitcoin” can mean that the amounts themselves got smaller. The trend concerns how often amounts are round in bitcoin, not their size.",
+   "fix": "El gráfico principal del estudio #1 muestra que los importes redondos en bitcoin se observan con menor frecuencia"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Ningún resultado aquí demuestra” sets a higher bar than “no result here shows.” In this negative statement, the change weakens the limitation: it leaves open the possibility that a result shows the pricing practice without proving it.",
+   "fix": "“Ningún resultado aquí muestra que los bienes o servicios tengan precios en dólares ni en bitcoin”."
+  }
+ ],
+ "could_not_verify": [
+  "The supplied segments do not establish whether the decline in segment 32 is measured as a count or a share of outputs.",
+  "The chart’s credit band and the code examples introduced in the text were not supplied for review."
+ ],
+ "responses": {}
+}
