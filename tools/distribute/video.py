@@ -25,31 +25,60 @@ MIN_TOTAL, MAX_TOTAL = 30, 60
 FADE = 0.4
 
 
+# Safe area for the platforms' own buttons and captions over a 9:16 video (founder, Dec 14, 2026: content was top-heavy
+# with a large empty area below it). TikTok and Instagram Reels cover roughly the bottom 400 px and a column of buttons
+# about 130 px wide on the right of the lower half; YouTube Shorts, Bluesky and X overlay less. Text and charts stay
+# inside SAFE (top, right, bottom, left), and each frame's content is centred vertically within it.
+SAFE = (210, 150, 380, 72)
+
+
+def _safe_box(extra=''):
+    t, r, b, l = SAFE
+    return (f'position:absolute;top:{t}px;right:{r}px;bottom:{b}px;left:{l}px;display:flex;flex-direction:column;'
+            f'justify-content:center;{extra}')
+
+
+def _header(right=''):
+    return (f'<div style="position:absolute;left:{SAFE[3]}px;top:110px">{wordmark(38)}</div>'
+            + (f'<div style="position:absolute;right:{SAFE[3]}px;top:120px;font:500 30px/1 {SANS};color:{INK3}">{right}</div>'
+               if right else ''))
+
+
+def _footer():
+    """A quiet footer in the band the platforms may cover: harmless where it is hidden, and it keeps the bottom of the
+    frame from looking empty where it isn't (Bluesky, X)."""
+    return (f'<div style="position:absolute;left:{SAFE[3]}px;right:{SAFE[3]}px;bottom:250px;border-top:2px solid #e3e1dc;'
+            f'padding-top:26px;font:500 30px/1 {SANS};color:{INK3}">{html.escape(SITE["domain"])}</div>')
+
+
 def frame_title(spec):
     kicker = html.escape(spec.get('kicker', 'Research'))
     return shell(W, H, f'''
 <div style="position:absolute;inset:0;background:{SOFT}"></div>
 <div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:{BTC_BRAND}"></div>
-<div style="position:absolute;left:96px;top:150px">{wordmark(46)}</div>
-<div style="position:absolute;left:96px;right:96px;top:640px">
-  <div style="font:600 30px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{kicker}</div>
-  <div style="margin-top:34px;font:600 88px/1.08 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
-</div>
-<div style="position:absolute;left:96px;bottom:150px;font:500 34px/1 {SANS};color:{INK2}">{html.escape(SITE["domain"])}</div>''')
+{_header()}
+<div style="{_safe_box(f'padding-left:24px')}">
+  <div style="font:600 32px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{kicker}</div>
+  <div style="margin-top:36px;font:600 92px/1.08 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
+  <div style="margin-top:56px;font:500 36px/1 {SANS};color:{INK2}">{html.escape(SITE["domain"])}</div>
+</div>''')
 
 
 def frame_slide(slide, i, n):
+    """The caption reads first, as the headline, with the chart under it; the pair is centred in the safe area on a soft
+    background, the chart on a white card, so the frame is balanced whatever the caption's length."""
     img = 'file://' + os.path.abspath(slide['image'])
-    words = len(slide['caption'].split())   # the chart sits above its caption and never under it; long captions get smaller type
-    size = 56 if words <= 24 else 48 if words <= 36 else 42
-    img_h = 1000 if words <= 24 else 880 if words <= 36 else 760
+    words = len(slide['caption'].split())
+    size = 60 if words <= 18 else 54 if words <= 28 else 48 if words <= 40 else 42
+    img_h = 700 if words <= 28 else 600 if words <= 40 else 520
     return shell(W, H, f'''
-<div style="position:absolute;inset:0;background:#fff"></div>
-<div style="position:absolute;left:72px;top:110px">{wordmark(34)}</div>
-<div style="position:absolute;right:72px;top:118px;font:500 28px/1 {SANS};color:{INK3}">{i} / {n}</div>
-<div style="position:absolute;left:40px;right:40px;top:200px;bottom:90px;display:flex;flex-direction:column;align-items:center;gap:48px">
- <img src="{img}" style="display:block;width:1000px;height:auto;max-height:{img_h}px;min-height:0;flex:0 1 auto;object-fit:contain;background:#fff;border:1px solid #e3e1dc;border-radius:12px">
- <div style="align-self:stretch;padding:0 32px;font:500 {size}px/1.3 {SANS};color:{INK};text-wrap:pretty">{html.escape(slide["caption"])}</div>
+<div style="position:absolute;inset:0;background:{SOFT}"></div>
+{_header(f"{i} / {n}")}{_footer()}
+<div style="{_safe_box('gap:56px')}">
+ <div style="font:600 {size}px/1.25 {SANS};color:{INK};text-wrap:pretty;letter-spacing:-.005em">{html.escape(slide["caption"])}</div>
+ <div style="background:#fff;border:1px solid #e3e1dc;border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+  <img src="{img}" style="display:block;width:100%;height:auto;max-height:{img_h}px;object-fit:contain">
+ </div>
 </div>''')
 
 
@@ -58,13 +87,12 @@ def frame_end(spec):
     return shell(W, H, f'''
 <div style="position:absolute;inset:0;background:{SOFT}"></div>
 <div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:{BTC_BRAND}"></div>
-<div style="position:absolute;left:96px;top:150px">{wordmark(46)}</div>
-<div style="position:absolute;left:96px;right:96px;top:700px">
-  <div style="font:600 72px/1.12 {SERIF};color:{INK}">Read the study, its methods and data</div>
-  <div style="margin-top:44px;font:600 40px/1.3 {SANS};color:#1f5fae;word-break:break-all">{html.escape(url)}</div>
-</div>
-<div style="position:absolute;left:96px;right:96px;bottom:150px;font:400 30px/1.4 {SANS};color:{INK2}">
-  Not financial advice. Charts and text CC BY 4.0.</div>''')
+{_header()}
+<div style="{_safe_box('padding-left:24px')}">
+  <div style="font:600 76px/1.12 {SERIF};color:{INK};text-wrap:balance">Read the study, its methods and data</div>
+  <div style="margin-top:48px;font:600 40px/1.3 {SANS};color:#1f5fae;word-break:break-all">{html.escape(url)}</div>
+  <div style="margin-top:64px;font:400 30px/1.4 {SANS};color:{INK2}">Not financial advice. Charts and text CC BY 4.0.</div>
+</div>''')
 
 
 def durations(spec):
