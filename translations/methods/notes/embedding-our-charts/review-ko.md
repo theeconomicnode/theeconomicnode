@@ -1,27 +1,19 @@
 # Translation review: /ko/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `57c9050f306ca48bc6f06842564009c14dfea1817261f8787219b65c63afb633`; 6298 tokens in, 3140 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `c02798caf98c94711ff8a7a43cc48bf95370048c7681c431ada547f0f05d851f`; 6517 tokens in, 3336 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish linking from displaying an image, make clear that a linked image is not a fixed copy, and avoid making the study’s finding sound like a decrease in the size of individual amounts.
+Only after the fixes below. The Korean can narrow the main chart’s finding to whole-bitcoin amounts and leave readers unsure whether a linked image is fixed at the time they embed it.
 
 ## Findings
 
-- **F1** (major, segment 11): “같은 이미지를 링크하기 위한 것” can read as instructions for adding a clickable link to the image, rather than displaying that same image on the reader’s own page.  
-  Proposed fix: <b>Copy image URL</b>과 <b>Copy HTML embed code</b>: 자신의 페이지에서 같은 이미지를 불러와 표시하는 데 사용합니다.
-- **F2** (major, segment 12): “차트 뒤에 있는 정확한 숫자” sounds spatial and does not clearly identify the CSV as the exact numerical data underlying the chart.  
-  Proposed fix: <b>Data:</b> 차트의 바탕이 된 정확한 수치를 CSV 형식으로 제공합니다.
-- **F3** (major, segment 16): “어떤 크기로 키워도” covers enlargement only. “It scales to any size” covers both enlarging and reducing the image.  
-  Proposed fix: 어떤 크기로 확대하거나 축소해도 흐려지지 않습니다.
-- **F4** (major, segment 29): “링크할까, 복사할까” turns the neutral heading “Linking or copying” into a rhetorical question.  
-  Proposed fix: 링크와 복사
-- **F5** (major, segment 30): “우리가 발표한 그대로 나타납니다” can suggest that the image stays as originally published. The English contrasts an image served from the site as published with a fixed copy.  
-  Proposed fix: 이미지 주소로 링크하면 우리 사이트에서 제공하는 버전이 표시됩니다.
-- **F6** (critical, segment 32): “비트코인 기준으로 딱 떨어지는 금액이 줄어드는” reads as a decrease in the size of the amounts. The finding concerns bitcoin-round amounts occurring less often, not individual amounts becoming smaller. The English excerpt does not specify whether the decline is in a count or a share.  
-  Proposed fix: 연구 #1의 주요 차트는 비트코인 단위로 딱 떨어지는 금액이 예전보다 덜 나타난다는 점을 보여 주지만,
+- **F1** (major, segment 30): “그때 우리가 공개해 둔 버전” leaves “그때” without a clear reference. Readers may take it to mean the version available when they added the link, missing the contrast between an image served from the site and a fixed copy.  
+  Proposed fix: 이미지 주소로 링크하면 우리 사이트에서 이미지를 불러오므로, 우리 사이트에서 제공하는 이미지가 그대로 표시됩니다.
+- **F2** (critical, segment 32): “비트코인 단위로 딱 떨어지는 금액” can mean exact multiples of one bitcoin. The English says “bitcoin-round amounts,” which does not restrict the finding to whole-bitcoin amounts.  
+  Proposed fix: 연구 #1의 주요 차트는 비트코인으로 표시했을 때 자릿수가 깔끔하게 떨어지는 금액이 덜 나타나는 추세를 보여 주지만,
 
 ## Could not verify
 
-- The supplied segments do not show the live controls or the sample code and images, so their displayed labels and contents could not be checked.
-- The excerpt does not identify the exact measure behind “bitcoin-round amounts falling,” such as a count or a share.
+- The exact rule study #1 uses to classify an amount as “bitcoin-round” is not given in the supplied segments.
+- The credit band, HTML snippet, Python script, Markdown output and conversion command are referenced but not included in the supplied segments.

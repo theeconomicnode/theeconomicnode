@@ -1,81 +1,53 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "ko",
- "translation_sha256": "57c9050f306ca48bc6f06842564009c14dfea1817261f8787219b65c63afb633",
+ "translation_sha256": "c02798caf98c94711ff8a7a43cc48bf95370048c7681c431ada547f0f05d851f",
  "source_sha256": "89dfb1071ea9cd9bf9d40e8478454d71022fc1673f1682b7dc4bc4fd8f9bc3ed",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-14",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24806,
- "tokens_in": 6298,
- "tokens_out": 3140,
- "cost_usd": 0.022,
+ "bytes_sent": 25687,
+ "tokens_in": 6517,
+ "tokens_out": 3336,
+ "cost_usd": 0.0232,
  "usage": {
-  "prompt_tokens": 6298,
-  "completion_tokens": 3140,
-  "total_tokens": 9438,
+  "prompt_tokens": 6517,
+  "completion_tokens": 3336,
+  "total_tokens": 9853,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2459,
+   "reasoning_tokens": 2961,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish linking from displaying an image, make clear that a linked image is not a fixed copy, and avoid making the study’s finding sound like a decrease in the size of individual amounts.",
+ "verdict": "Only after the fixes below. The Korean can narrow the main chart’s finding to whole-bitcoin amounts and leave readers unsure whether a linked image is fixed at the time they embed it.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 11,
-   "problem": "“같은 이미지를 링크하기 위한 것” can read as instructions for adding a clickable link to the image, rather than displaying that same image on the reader’s own page.",
-   "fix": "<b>Copy image URL</b>과 <b>Copy HTML embed code</b>: 자신의 페이지에서 같은 이미지를 불러와 표시하는 데 사용합니다."
+   "segment": 30,
+   "problem": "“그때 우리가 공개해 둔 버전” leaves “그때” without a clear reference. Readers may take it to mean the version available when they added the link, missing the contrast between an image served from the site and a fixed copy.",
+   "fix": "이미지 주소로 링크하면 우리 사이트에서 이미지를 불러오므로, 우리 사이트에서 제공하는 이미지가 그대로 표시됩니다."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“차트 뒤에 있는 정확한 숫자” sounds spatial and does not clearly identify the CSV as the exact numerical data underlying the chart.",
-   "fix": "<b>Data:</b> 차트의 바탕이 된 정확한 수치를 CSV 형식으로 제공합니다."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“어떤 크기로 키워도” covers enlargement only. “It scales to any size” covers both enlarging and reducing the image.",
-   "fix": "어떤 크기로 확대하거나 축소해도 흐려지지 않습니다."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“링크할까, 복사할까” turns the neutral heading “Linking or copying” into a rhetorical question.",
-   "fix": "링크와 복사"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“우리가 발표한 그대로 나타납니다” can suggest that the image stays as originally published. The English contrasts an image served from the site as published with a fixed copy.",
-   "fix": "이미지 주소로 링크하면 우리 사이트에서 제공하는 버전이 표시됩니다."
-  },
-  {
-   "id": "F6",
    "severity": "critical",
    "segment": 32,
-   "problem": "“비트코인 기준으로 딱 떨어지는 금액이 줄어드는” reads as a decrease in the size of the amounts. The finding concerns bitcoin-round amounts occurring less often, not individual amounts becoming smaller. The English excerpt does not specify whether the decline is in a count or a share.",
-   "fix": "연구 #1의 주요 차트는 비트코인 단위로 딱 떨어지는 금액이 예전보다 덜 나타난다는 점을 보여 주지만,"
+   "problem": "“비트코인 단위로 딱 떨어지는 금액” can mean exact multiples of one bitcoin. The English says “bitcoin-round amounts,” which does not restrict the finding to whole-bitcoin amounts.",
+   "fix": "연구 #1의 주요 차트는 비트코인으로 표시했을 때 자릿수가 깔끔하게 떨어지는 금액이 덜 나타나는 추세를 보여 주지만,"
   }
  ],
  "could_not_verify": [
-  "The supplied segments do not show the live controls or the sample code and images, so their displayed labels and contents could not be checked.",
-  "The excerpt does not identify the exact measure behind “bitcoin-round amounts falling,” such as a count or a share."
+  "The exact rule study #1 uses to classify an amount as “bitcoin-round” is not given in the supplied segments.",
+  "The credit band, HTML snippet, Python script, Markdown output and conversion command are referenced but not included in the supplied segments."
  ],
  "responses": {}
 }

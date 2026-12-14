@@ -1,60 +1,46 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "es",
- "translation_sha256": "435acda65c1447daf723afd08e2dbf0700bf1935fb56058b839a515487c47613",
+ "translation_sha256": "0fa71fac855be7af30d9511cdf798a576674f27511484eee8eeb454a61eb1793",
  "source_sha256": "89dfb1071ea9cd9bf9d40e8478454d71022fc1673f1682b7dc4bc4fd8f9bc3ed",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-14",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24108,
- "tokens_in": 6065,
- "tokens_out": 2782,
- "cost_usd": 0.02,
+ "bytes_sent": 24967,
+ "tokens_in": 6271,
+ "tokens_out": 1353,
+ "cost_usd": 0.013,
  "usage": {
-  "prompt_tokens": 6065,
-  "completion_tokens": 2782,
-  "total_tokens": 8847,
+  "prompt_tokens": 6271,
+  "completion_tokens": 1353,
+  "total_tokens": 7624,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2347,
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2379,
+   "reasoning_tokens": 1152,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make the instruction to retain the attribution band explicit and preserve both the trend and the limitation stated in segment 32.",
+ "verdict": "Only after the fixes below. Segment 32 specifies a measure that the English leaves unstated.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“No recorte la franja” can be read as an instruction not to trim the band itself. The English asks readers not to crop the band out of the image.",
-   "fix": "Por favor, no elimine la franja al recortar la imagen."
-  },
-  {
-   "id": "F2",
    "severity": "critical",
    "segment": 32,
-   "problem": "“La caída de los importes redondos en bitcoin” can mean that the amounts themselves got smaller. The trend concerns how often amounts are round in bitcoin, not their size.",
-   "fix": "El gráfico principal del estudio #1 muestra que los importes redondos en bitcoin se observan con menor frecuencia"
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“Ningún resultado aquí demuestra” sets a higher bar than “no result here shows.” In this negative statement, the change weakens the limitation: it leaves open the possibility that a result shows the pricing practice without proving it.",
-   "fix": "“Ningún resultado aquí muestra que los bienes o servicios tengan precios en dólares ni en bitcoin”."
+   "problem": "“Aparecen con menor frecuencia” says the chart shows a decline in frequency. “Bitcoin-round amounts falling” gives the direction of the change but does not specify the measure in this sentence.",
+   "fix": "El gráfico principal del estudio #1 muestra un descenso en los importes redondos en bitcoin"
   }
  ],
  "could_not_verify": [
-  "The supplied segments do not establish whether the decline in segment 32 is measured as a count or a share of outputs.",
-  "The chart’s credit band and the code examples introduced in the text were not supplied for review."
+  "The exact measure behind the decline in segment 32 is not specified in the supplied text.",
+  "The credit band and the HTML, Python, Markdown and image-conversion examples referred to in the text were not supplied."
  ],
  "responses": {}
 }
