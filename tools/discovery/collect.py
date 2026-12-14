@@ -51,6 +51,8 @@ ECON_TERMS = [
     r'econom\w*', r'monetary', r'money', r'hyperbitcoini[sz]ation', r'gresham', r'cantillon', r'thiers', r'incentives?',
     r'demand', r'prices? in (?:bitcoin|btc|sats)', r'priced in', r'round (?:numbers?|amounts?)', r'exchange rates?',
     r'transaction (?:sizes?|volume|count)s?', r'on-?chain (?:activity|volume|data|use)', r'ordinals?', r'inscriptions?',
+    r'barter', r'credit', r'free[- ]rid\w*', r'entropy', r'queu\w*', r'liquidity', r'spreads?', r'lifespans?',
+    r'inherit\w*', r'contagio\w*', r'accounting', r'fair value', r'game theory', r'timelocks?', r'time preference',
     r'quantum', r'cost', r'wealth', r'treasur\w*', r'etfs?', r'collateral', r'lending', r'debt', r'savers?',
 ]
 ECON_RE = re.compile(r'\b(?:' + '|'.join(ECON_TERMS) + r')\b', re.I)
@@ -307,6 +309,14 @@ def src_reader(since, now):
 
 BLUESKY_QUERIES = ['bitcoin economics', 'bitcoin fees', 'bitcoin adoption', 'bitcoin money', 'bitcoin savings',
                    'bitcoin payments', 'bitcoin inflation', 'bitcoin supply', 'bitcoin dollar', 'bitcoin on-chain']
+# Field themes (founder Dec 13): questions people ask about bitcoin through other fields' lenses.
+FIELD_QUERIES = ['bitcoin barter debt history', 'bitcoin free rider nodes', 'bitcoin information theory',
+                 'bitcoin queue mempool', 'bitcoin market microstructure', 'bitcoin lost coins lifespan',
+                 'bitcoin adoption contagion', 'bitcoin cultural evolution', 'bitcoin psychology round numbers',
+                 'bitcoin law inheritance', 'bitcoin accounting fair value', 'bitcoin game theory',
+                 'bitcoin timelock self control', 'bitcoin biology', 'bitcoin network science', 'bitcoin physics',
+                 'bitcoin linguistics', 'bitcoin fiat time preference']
+BLUESKY_QUERIES += FIELD_QUERIES
 
 
 def src_bluesky(since, now):
@@ -336,7 +346,7 @@ def src_bluesky(since, now):
 
 
 NOSTR_QUERIES = ['bitcoin economics', 'bitcoin fees', 'bitcoin adoption', 'bitcoin savings', 'bitcoin payments',
-                 'bitcoin money', 'bitcoin inflation', 'bitcoin utxo']
+                 'bitcoin money', 'bitcoin inflation', 'bitcoin utxo'] + FIELD_QUERIES
 
 
 def src_nostr(since, now):

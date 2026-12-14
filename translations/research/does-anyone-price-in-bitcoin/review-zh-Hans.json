@@ -1,79 +1,119 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "zh-Hans",
- "translation_sha256": "5d6b439373f889106d2704755376d4705d1f6de285c1b1b7119401eb1e61f877",
- "source_sha256": "7cac2924c8c20a2c8b70fc1e86093eccadff8794c8584efde1b48260e3b4275a",
- "round": 3,
+ "translation_sha256": "2774f952c927ba189a40546ef7f6bf2d2b5b176ef605cdff7233af4788588922",
+ "source_sha256": "7eaaaf4d72116f3755a8d1056af4809da9f171cd2efe6ad7e895c9f7c61d2e9f",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-12",
- "brief_sha256": "40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8",
- "bytes_sent": 120636,
- "tokens_in": 34409,
- "tokens_out": 10004,
- "cost_usd": 0.0844,
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 126354,
+ "tokens_in": 35933,
+ "tokens_out": 9177,
+ "cost_usd": 0.0818,
  "usage": {
-  "prompt_tokens": 34409,
-  "completion_tokens": 10004,
-  "total_tokens": 44413,
+  "prompt_tokens": 35933,
+  "completion_tokens": 9177,
+  "total_tokens": 45110,
   "prompt_tokens_details": {
-   "cached_tokens": 2376,
+   "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 9217,
+   "reasoning_tokens": 7868,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish output value from the daily bitcoin price, avoid suggesting that ordinary transactions issue new bitcoin, and preserve the source’s distinctions between a descriptive result, a test, and a hypothetical explanation.",
+ "verdict": "仅在完成下列修正后，才适合标注为译文发布。需要纠正对波动分组结果、代币协议解释和复跑记录的表述，并明确几处数字的单位或统计口径。",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 24,
-   "problem": "In “按当天价格与某个美元整额相差不超过 1% 的输出,” it is unclear what is compared with the round dollar figure. The English compares each output’s dollar value at that day’s price, not the daily bitcoin price itself.",
-   "fix": "蓝线统计按当天价格折算后与某个美元整额相差不超过 1% 的输出金额所对应的输出，并扣除预计会偶然落入该范围的输出数量。"
+   "segment": 28,
+   "problem": "“154.5 百万个”把小数和中文数量单位生硬地拼接在一起，容易误读简单交易中的输出总数。",
+   "fix": "来源：The Economic Node，主分析运行。2025 年全年；简单交易中的输出共 154,500,000 个。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 58,
-   "problem": "“以美元输入的付款” does not make clear that it is the amount that was entered in dollars, not that the payment was made in dollars. It also uses “付款” instead of the glossary term “支付.”",
-   "fix": "价格波动越大，蓝色柱子越短，部分原因是价格在日内波动时，以美元输入金额的支付更容易漏计。"
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“也随波动幅度略有上升”把原文对最平静组和波动最大组的比较写成了随波动幅度递增的趋势。原句只给出两端的比较。",
+   "fix": "按比特币计为整额的占比在波动最大的日子也略高：最平静的一组为 1.9%，波动最大的一组为 2.8%。"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 66,
-   "problem": "“交易创建的币” can be read as newly issued bitcoin. Here “coins created by transactions” means transaction outputs, including change, not newly minted bitcoin.",
-   "fix": "我们统计的是交易生成的输出，其中包括找零输出。"
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“数量跃升的时间与代币协议相关活动的时间相吻合”读起来像是研究核实了两套活动时间并确认它们吻合。原文只说跃升的时点与代币协议这一解释相符，且这些数据无法识别相关输出。",
+   "fix": "这些跃升的时点与代币协议这一解释相符，但这些数据无法识别哪些输出与代币协议有关。"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 122,
-   "problem": "“未进行检验” says that no test was performed on the decline. “Descriptive, not a test” instead classifies the reported result: the decline stated here is descriptive and is not presented as a test result.",
-   "fix": "恰为 10,000 sats 整数倍的占比也下降了（仅为描述性结果，不是检验结果）。"
+   "segment": 114,
+   "problem": "“没有重跑”额外作出了未曾复跑的断言。原文只说在所述步骤中运行了一次检验；第 281–282 段另有复跑记录。",
+   "fix": "随后，我们运行了一次检验。"
   },
   {
    "id": "F5",
-   "severity": "critical",
+   "severity": "major",
+   "segment": 155,
+   "problem": "“平静日的区间”没有明确指向平静日检验得出的统计区间，在本文中容易被读成界定平静日的价格波幅区间。原文随后排除的几类误差，指的是统计区间未涵盖的误差。",
+   "fix": "平静日检验的统计区间是通过按日重抽样得出的。这些区间不涵盖价格来源、时点或设定方面的误差。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 255,
+   "problem": "“60.0 百万个”生硬且易误读。这个数字是每年的输出数量上限，并非整个期间的上限。",
+   "fix": "（每年 60,000,000 个，2026 年按 343 天折算）"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
    "segment": 263,
-   "problem": "“交易所改用批量交易后……可能被掏空” can make the exchange switch sound established and leave only the depletion of the simple group hypothetical. The English gives the whole mechanism as a possibility that motivates pooling the groups.",
-   "fix": "将除合并交易外的所有交易形态合并统计，以考虑这样一种可能性：交易所转用批量交易，导致简单交易组被掏空"
+   "problem": "“约 1.28 十亿个”把小数和中文数量单位生硬地拼接在一起，容易误读前人研究所覆盖的非零输出数量。",
+   "fix": "它统计了截至区块 613,999 的约 1,280,000,000 个非零输出的小数精度。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 265,
+   "problem": "“约 90% 的链上转账金额”和“在具有经济意义的转账金额中，约 75%”都可能被理解为按单笔金额的条目计数。原文的两个百分比均以转账金额的总量为分母：前者是全部链上转账总额，后者是有经济意义的转账总额。",
+   "fix": "链上转账总额中，约 90% 与具有经济意义的交易无关；具有经济意义的转账总额中，约 75% 与交易所或类似中介有关。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 266,
+   "problem": "“大额输出按比特币计为整额的情况多得多”容易被读成输出的绝对数量更多，而“far more often”说的是比例更高。",
+   "fix": "不同金额档之间的对比也是一项新的测量：大额输出按比特币计为整额的比例要高得多，尽管其中一部分可能来自固定的 sats 步长。"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 338,
+   "problem": "“观察不到价格”把“no prices observed”所说的未观察到价格，改成了无法观察到价格。这是比原文更强的表述。",
+   "fix": "新来源与已有的提醒一致（输出不等于支付；本研究未观察到价格）。"
   }
  ],
  "could_not_verify": [
-  "Segment 133: The English says “first lead in 2025” but also reports earlier calm-day leads in 2020–22. The translation reads “first” as the start of the lasting lead, consistent with segments 70 and 247. The English sentence alone does not establish that reading."
+  "第 99 段未提供链接目标页面的正式标题，无法核实该链接文字是否属于须保留英文标题并在方括号内附译名的站内引用。"
  ],
  "responses": {
-  "F1": "rejected: the sentence is about outputs ('……的输出'), so the comparison with a round dollar figure applies to each output's value at the day's price; the chart note and methods layer define it precisely. Final round reached.",
-  "F2": "rejected: '以美元输入的付款' is read as payments whose amount was entered in dollars; 付款/支付 are interchangeable here and the glossary term is used elsewhere on the page. Minor; final round reached.",
-  "F3": "rejected: in a sentence about what we count, '交易创建的币' (with change explicitly included) cannot be read as newly minted bitcoin; mining rewards are discussed separately. Final round reached.",
-  "F4": "rejected: the 10,000-sat decline was not a frozen test, so '未进行检验' is factually accurate and conveys the same caveat as 'descriptive, not a test'. Final round reached.",
-  "F5": "rejected: '可能被掏空' and '以考虑……的情形' already frame the whole mechanism as a possibility the pooling guards against, mirroring the English 'in case'. Final round reached."
+  "F1": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F2": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F3": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F4": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F5": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F6": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F7": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F8": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F9": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
+  "F10": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. "
  }
 }

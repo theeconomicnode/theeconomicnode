@@ -84,6 +84,9 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      error) as [{finding, alternative, result, note}], result one of holds / weakens / fails / not tested, each with a note.
      build.py shows it as a table in "Methods and full results". FAIL when missing or incomplete, from study #20 onward;
      studies published before the rule (#1 to v1.1, #9 v1, #16 to v2.2) WARN until their next version.
+ 26. Cross-study consistency (founder decision, Dec 13, 2026): every figure this study reuses from another study, and
+     every figure reused from this study in other studies, site pages, study.json related/connections notes and posts,
+     matches its source study (tools/consistency_check.py; rounding to fewer decimals allowed). FAIL on any mismatch.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -670,6 +673,11 @@ def main(d):
     out('PASS' if sg == 'signed' else ('WARN' if sg == 'unsigned' else 'FAIL'), 'signature' + (
         ': SHA256SUMS signed and matches every file' if sg == 'signed' else
         ': not signed yet (python3 tools/sign.py sign <study> --key <key>; RUNBOOK "Publish a study")' if sg == 'unsigned' else f': {sg}'))
+    import consistency_check
+    slug = os.path.basename(os.path.abspath(d))
+    cx = [p for p in consistency_check.check() if slug in p]
+    out('FAIL' if cx else 'PASS', 'cross-study consistency' + (': ' + '; '.join(cx[:5]) if cx else
+        ': every reused figure matches its source study'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')

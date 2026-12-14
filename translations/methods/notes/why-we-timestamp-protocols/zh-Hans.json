@@ -9,8 +9,8 @@
   },
   {
    "kind": "description",
-   "en": "Why each study&#x27;s tests are written down and timestamped on Bitcoin before the confirming data is examined, and what that does and doesn&#x27;t prove.",
-   "tr": "为什么每项研究的检验都在查看确认数据之前写下来并在比特币上加盖时间戳，以及这能证明什么、不能证明什么。"
+   "en": "Why we write down each study&#x27;s tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.",
+   "tr": "为什么我们在执行确认检验之前写下每项研究的检验并在比特币上加盖时间戳，这能证明什么，以及我们的做法在哪些地方未达到应有的标准。"
   },
   {
    "kind": "text",
@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "A pattern found in data can almost always be explained afterwards. So before we examine the data that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
-   "tr": "在数据中发现的模式，几乎总能在事后找到解释。因此，在查看用于确认或否定某个结果的数据之前，我们会写明判定该结果的确切方式，并把该文件的数字指纹记录在比特币区块链上。"
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "在数据中发现的模式，几乎总能在事后找到解释。因此，在运行用于确认或否定某个结果的检验之前，我们会写明判定该结果的确切方式，并把该文件的数字指纹记录在比特币区块链上。"
   },
   {
    "kind": "attr",
@@ -84,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "Early exploration happens on separate data, and anything seen there is treated as a candidate observation, not a finding. The confirming data is used once, under the written protocol.",
-   "tr": "早期探索使用单独的数据；从这些数据中看到的任何现象都被视为候选观察，而不是发现。确认数据只使用一次，使用时遵循书面方案。"
+   "en": "Anything seen while exploring is treated as a candidate observation, not a finding. The confirming run happens once, under the written protocol. Ideally it uses data nobody has examined. In our studies so far it used data we had already explored, which makes it a pre-specified check rather than a held-out confirmation, and each study says so.",
+   "tr": "探索过程中看到的任何现象都被视为候选观察，而不是发现。用于确认结果的检验按书面方案执行，且只执行一轮。理想情况下，这一轮检验使用此前无人查看过的数据。在我们迄今的研究中，它使用的是我们已经探索过的数据，因此它是预先设定的检验，而不是使用留出数据的确认，每项研究都对此作了说明。"
   },
   {
    "kind": "text",
@@ -180,7 +180,7 @@
   {
    "kind": "text",
    "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
-   "tr": "<b>尚未实际展示：</b>目前还没有发表任何研究，所以项目之外的人还无法将方案与其证明进行核对，也无法将已发表的结果与该结果原定要通过的检验进行比较。第一项研究发表后，项目外的人就可以进行这些核查。每项研究都将附上其方案、证明文件和一份声明。声明将说明是否完全遵循了方案，并逐一列出任何偏离。"
+   "tr": "<b>尚未在已发表的研究中得到展示：</b>目前还没有发表任何研究，所以项目之外的人还无法将方案与其证明进行核对，也无法将已发表的结果与该结果原定要通过的检验进行比较。第一项研究发表后，项目外的人就可以进行这些核查。每项研究都将附上其方案、证明文件和一份声明。声明将说明是否完全遵循了方案，并逐一列出任何偏离。"
   },
   {
    "kind": "text",
@@ -191,6 +191,11 @@
    "kind": "text",
    "en": "<b>Update, December 10, 2026:</b> our first study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, is now published with its confirmation protocol, its amendment and both proof files, so anyone can check them against Bitcoin.",
    "tr": "<b>2026年12月10日更新：</b>我们的第一项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]现已发布，并附有确认方案、该方案的修订以及这两份证明文件，因此任何人都可以对照比特币核验这些文件。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>2026年12月13日更新：</b>我们的第二项研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [金额较小的比特币单元更常被花费]没有达到这一标准。在该轮检验开始前十秒，我们通过内部记录中一次注明日期的提交冻结了该方案。但当时无法加盖时间戳，因此该方案是在该轮检验结束后才在比特币上加盖时间戳的。这份证明只能说明，该方案最迟在那个较晚的日期就已存在。自12月10日以来冻结的其他几份方案，同样是在执行检验之后才加盖时间戳。12月13日，我们把冻结过的每一份方案都列入了公开的方案账本，写明其真实日期，以及时间戳是在执行检验之前还是之后加盖的；没有更改任何日期。从那天起，新方案会自动加盖时间戳，而且在方案的时间戳于比特币区块中得到确认之前，不能开始执行检验。每项研究都会说明自己具有哪种证据。"
   },
   {
    "kind": "text",

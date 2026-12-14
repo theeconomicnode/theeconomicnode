@@ -1,49 +1,63 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "pt-BR",
- "translation_sha256": "4ccf27624fa306622afdf62acde8461faa56141e8c8a4931cf4be7e14d8bf4ee",
- "source_sha256": "7cac2924c8c20a2c8b70fc1e86093eccadff8794c8584efde1b48260e3b4275a",
- "round": 3,
+ "translation_sha256": "352d377bf528ba37ef6a58d08e4effe7af61d12d13651d18365e985593ee11e3",
+ "source_sha256": "7eaaaf4d72116f3755a8d1056af4809da9f171cd2efe6ad7e895c9f7c61d2e9f",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-12",
- "brief_sha256": "40a9f8b616453253cb9eb1eb840eae8c80239b4f23406dfc870d9160e2a829a8",
- "bytes_sent": 127149,
- "tokens_in": 34271,
- "tokens_out": 7327,
- "cost_usd": 0.0709,
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 133093,
+ "tokens_in": 35786,
+ "tokens_out": 6925,
+ "cost_usd": 0.0704,
  "usage": {
-  "prompt_tokens": 34271,
-  "completion_tokens": 7327,
-  "total_tokens": 41598,
+  "prompt_tokens": 35786,
+  "completion_tokens": 6925,
+  "total_tokens": 42711,
   "prompt_tokens_details": {
-   "cached_tokens": 2376,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2546,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6968,
+   "reasoning_tokens": 6410,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Só após a correção abaixo. A descrição do pacote de replicação deve distinguir os resultados da versão revisada do artigo dos resultados de uma avaliação do trabalho.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish the start of the sustained dollar lead from earlier leads and clarify two limits on what the output data can establish.",
  "findings": [
   {
    "id": "F1",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“Não permitem identificar esses protocolos” resolves the ambiguous English “can't identify them” as a limitation on identifying protocols. That can leave readers thinking the data identify token outputs but cannot tell which protocol produced them. The heading and the sensitivity check point to the limitation on identifying which outputs are token outputs.",
+   "fix": "O momento desses aumentos é compatível com a atividade de protocolos de tokens, mas estes dados não permitem identificar quais saídas são de tokens."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 127,
+   "problem": "“Os dólares lideram pela primeira vez em 2025” reads as an absolute first, but the same sentence reports a dollar lead on calm days in 2020–22. Segment 241 resolves the ambiguity in “first lead”: 2025 is the start of the sustained lead under the pre-set rule.",
+   "fix": "Pela regra fixada de antemão, a liderança duradoura dos dólares começa em 2025, tanto considerando todos os dias quanto considerando apenas os dias calmos;"
+  },
+  {
+   "id": "F3",
    "severity": "major",
-   "segment": 270,
-   "problem": "“Resultados da revisão” pode ser entendido como o parecer ou as conclusões de quem avaliou o artigo. No inglês, “revision results” se refere aos resultados da versão revisada do trabalho.",
-   "fix": "Trabalhamos a partir do resumo e do pacote público completo de replicação (código, dados gerados e resultados da versão revisada), já que o texto do artigo é pago."
+   "segment": 155,
+   "problem": "“Observações independentes de pessoas ou pagamentos” can be read as observations that do not depend on people or payments. The limitation is statistical: outputs do not provide independent observations about people or payments.",
+   "fix": "Milhões de saídas tornam as contagens precisas, mas essas saídas não fornecem observações estatisticamente independentes sobre pessoas ou pagamentos."
   }
  ],
  "could_not_verify": [
-  "No segmento 294, o trecho fornecido não esclarece se “challenger and edit” são rótulos formais ou descrições das etapas da segunda rodada.",
-  "No segmento 326, “open links” é ambíguo: o inglês não esclarece se a revisão verificou que os links funcionavam ou que os destinos eram de acesso aberto.",
-  "O segmento 305 contém apenas o título “Como citar”; a referência recomendada não foi fornecida."
+  "In segment 289, the supplied text does not establish whether “challenger and edit” names review roles, stages, or internal labels."
  ],
  "responses": {
-  "F1": "rejected: in context ('pacote público completo de replicação (código, dados gerados e resultados da revisão)') the list describes files of the replication package, so 'revisão' reads as the paper's revision. Minor; final round reached."
+  "F1": "rejected: raised and declined in earlier rounds; the English \"can't identify them\" follows \"token protocols\", and the heading already says these are outputs we cannot tell apart.",
+  "F2": "rejected: the review has asked both to add and to remove \"duradoura\" across rounds; we follow the English \"Dollars first lead in 2025\" literally, and the crossover rule is defined in the methods section.",
+  "F3": "rejected: unchanged segment accepted in earlier rounds; in context (\"milhões de saídas tornam as contagens precisas\") the statistical meaning is clear."
  }
 }
