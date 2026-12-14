@@ -559,8 +559,6 @@ def youtube(post, parts):
     vid = post.data['video']
     path = os.path.join(post.dir, vid['file'])
     desc = tag_text(parts[0].get('text', ''), 'youtube', post.id)
-    if '#' not in desc:     # founder, Dec 14, 2026: a few relevant hashtags, never a block; YouTube shows the first ones
-        desc += '\n\n' + q.YOUTUBE_TAGS
     meta = {'snippet': {'title': vid['title'], 'description': desc, 'tags': ['bitcoin', 'economics', 'research'],
                         'categoryId': '27', 'defaultLanguage': 'en'},     # 27 = Education
             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False,
