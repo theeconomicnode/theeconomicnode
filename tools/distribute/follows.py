@@ -356,6 +356,8 @@ def eligible(c, cfg, veto, ever, already, self_ids, now):
         return False, 'carries a moderation label'
     if has_any(f'{c.get("name", "")} {c.get("handle", "")} {c.get("bio", "")}', kw['spam']):
         return False, 'spam screen'
+    if has_any(f'{c.get("name", "")} {c.get("handle", "")}', kw.get('feed_names', [])):
+        return False, 'news feed or bot name'
     posted = c.get('post_time')
     if not posted or now - posted > dt.timedelta(days=cfg.get('max_post_age_days', 14)):
         return False, 'post too old'
@@ -386,7 +388,7 @@ def passes_screen(rec, cfg):
     not saved, so its category stands in). Used by audience.py so the X list meets the follow rules."""
     kw = cfg['keywords']
     text = f'{rec.get("name", "")} {rec.get("handle", "")} {rec.get("excerpt", "")}'
-    if has_any(text, kw['spam']):
+    if has_any(text, kw['spam']) or has_any(f'{rec.get("name", "")} {rec.get("handle", "")}', kw.get('feed_names', [])):
         return False
     if rec.get('signal') == 'cited':
         return True
@@ -401,10 +403,21 @@ def score(c, cfg):
     return s
 
 
+def _post_key(c):
+    return re.sub(r'\W+', ' ', (c.get('excerpt') or '').lower()).strip()[:100]
+
+
 def choose(cands, cfg, veto, ever, already, self_ids, now, n):
     """The best n eligible candidates (one per account), and a count of reasons for the rest (counts only)."""
     best, reasons = {}, {}
+    # The same post text from two or more accounts is a headline feed or a ring of copies (Dec 14, 2026).
+    posters = {}
     for c in cands:
+        posters.setdefault(_post_key(c), set()).add(c['id'])
+    for c in cands:
+        if c['signal'] != 'cited' and _post_key(c) and len(posters[_post_key(c)]) > 1:
+            reasons['same post as another account'] = reasons.get('same post as another account', 0) + 1
+            continue
         ok, why = eligible(c, cfg, veto, ever, already, self_ids, now)
         if not ok:
             reasons[why] = reasons.get(why, 0) + 1
