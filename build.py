@@ -2069,7 +2069,34 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
+                new = compact_top(new)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
+
+TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
+              '.topbar{position:relative;font-family:var(--sans);'
+              'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
+              '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.7}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}</style>')
+
+def compact_top(doc):
+    """One slim line between "In 30 seconds" and the article (founder, Dec 14, 2026: the three-parts menu, the section
+    list and the "Use this study" box read as busy and repetitive). English page only: "Contents" opens the article's
+    sections and the two deeper layers; Cite, Data and Ask your AI sit on the right. The old layers menu and top use bar
+    stay in the HTML for translated pages and checks, hidden by the bar's own CSS (inside the English-only block, so translated pages keep them)."""
+    if 'class="topbar"' in doc: return doc
+    m = re.search(r'<nav class="layers"[^>]*>(.*?)</nav>\n?', doc, re.S)
+    if not m: return doc
+    deeper = [(h, re.sub(r'^\s*\d+\s*·\s*', '', html.unescape(t)).strip()) for h, t in re.findall(r'<a href="(#(?:evidence|materials))">(.*?)</a>', m.group(1))]
+    toc = re.search(r'<!--en-only--><details class="toc"><summary>[^<]*</summary>(<ol>.*?</ol>)</details><!--/en-only-->\n?', doc, re.S)
+    ub = re.search(r'<div class="use-bar" data-audio="skip">(.*?)</div>', doc, re.S)
+    dl = re.search(r'<a href="([^"]+)" download>', ub.group(1)) if ub else None
+    acts = ['<a href="#cite">Cite</a>'] + ([f'<a href="{dl.group(1)}" download>Data</a>'] if dl else []) + ['<a href="#ask-ai">Ask your AI</a>']
+    bar = ('<!--en-only--><div class="topbar" data-audio="skip"><details class="contents"><summary>Contents</summary>'
+           + (toc.group(1) if toc else '')
+           + ('<p class="deeper">Go deeper: ' + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in deeper) + '</p>' if deeper else '')
+           + '</details><span class="acts">' + ' · '.join(acts) + '</span></div>' + TOPBAR_CSS + '<!--/en-only-->\n')
+    if toc: doc = doc[:toc.start()] + doc[toc.end():]
+    return doc[:m.end()] + bar + doc[m.end():]
 
 def short_path(sj):
     """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
