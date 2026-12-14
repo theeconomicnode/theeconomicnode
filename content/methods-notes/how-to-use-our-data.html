@@ -74,7 +74,7 @@ cat(sprintf("1,000-sat multiples:    %.1f%%\n", 100 * (sum(b10k) + sum(d$btc_rou
 <p>Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a> explains why that matters).</p>
 <p>Two cautions when you do:</p>
 <ul>
-<li><b>A new cut is exploratory.</b> The study's tests were fixed before the confirming data was examined. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.</li>
+<li><b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.</li>
 <li><b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's "What it doesn't show" section applies to anything you build from it.</li>
 </ul>
 
