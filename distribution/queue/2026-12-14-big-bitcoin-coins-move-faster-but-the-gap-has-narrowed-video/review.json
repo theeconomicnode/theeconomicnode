@@ -1,76 +1,107 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video",
- "post_sha256": "b1e31f027ca89de645e529601cedc1afe53b58f27fe48fb3c31e4fb29ee91d8a",
+ "post_sha256": "cf14b4519ae005b62b8520965471a95e6d9f0b6f93ba5de47ee190089f6402b8",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0175,
+ "reviewed_with": 1,
+ "cost_usd": 0.0791,
  "usage": {
-  "prompt_tokens": 24300,
-  "completion_tokens": 7378,
-  "total_tokens": 31678,
+  "prompt_tokens": 20420,
+  "completion_tokens": 3831,
+  "total_tokens": 24251,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3591,
+   "reasoning_tokens": 2571,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The title and numerical claims match the study. Add the study link on Bluesky, repair the truncated video description for accessibility, and verify the video licence before stating it.",
+ "verdict": "No critical findings. The main figures and the narrowing are supported; make the fitted comparison clearer, fix the chart descriptions, and remove the link from X.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 9,
-   "where": "Bluesky, part 1",
-   "problem": "The Bluesky copy ends at “6.5 in 2023–25” without linking to the original study. The YouTube link already satisfies the rule.",
-   "fix": "Append https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"
+   "rule": 2,
+   "where": "Bluesky part 1, X part 1 and YouTube description",
+   "problem": "“Drawn as one line through all eight sizes, the gap fell from about 54 times in 2014–19 to 6.5 in 2023–25.” The opening comparison is a direct ratio between two bands; these later figures are fitted across all eight. The wording signals the change in method but leaves it easy to miss.",
+   "fix": "Replace “the gap” with “the fitted top-to-bottom gap”."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt and chart captions",
-   "problem": "“Each with its published caption” is followed by chart descriptions drawn from the published alt fields, not the caption fields. The supplied description cuts off at “The lines converg,” leaving the slope chart without its conclusion, explicit date ranges or annual unit. None of the supplied chart descriptions gives the source credit.",
-   "fix": "Restore the full descriptions and retain “Source: The Economic Node” with each chart. Label the slope chart “How many times a year each coin size was spent, for the amount held,” name the periods “2014–19, 2020–22 and 2023–25,” and use the published captions where captions are intended."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1, X part 1 and YouTube description",
+   "problem": "“1,000–10,000-sat coins (incl. own-wallet transfers)” leaves “sat” unexplained and puts the caveat inside the evidence. The caveat is present, but it could more plainly distinguish coin movement from people spending.",
+   "fix": "Gloss “sat” at first use with “a sat is a hundred-millionth of a bitcoin”. After the figures, use “Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube, part 1 sign-off",
-   "problem": "“CC BY 4.0” asserts a reuse licence for the video that the supplied study does not establish. The page identifies the data as CC0 and the code as MIT; neither establishes the video's licence.",
-   "fix": "Remove “CC BY 4.0” unless a human verifies that it applies to the video."
+   "severity": "minor",
+   "rule": 9,
+   "where": "X part 2",
+   "problem": "“The full study, with its data, methods and limitations:” is followed by the study URL. X versions carry no link by house rule.",
+   "fix": "Remove X part 2; retain the study link on Bluesky and YouTube."
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“1,000–10,000-sat coins (incl. own-wallet transfers)” uses an unexplained unit and compressed shorthand where the study supplies plain wording.",
-   "fix": "Use “including transfers between one owner's own wallets” and add “A sat is a hundred-millionth of a bitcoin.”"
+   "rule": 7,
+   "where": "Bluesky, X and YouTube openings",
+   "problem": "All three versions repeat the same two sentences beginning “Over 2014–2025”; Bluesky and X also repeat the same study announcement verbatim.",
+   "fix": "Keep the short answer on YouTube. Lead Bluesky with “The size gap narrowed after 2022” and the fitted figures for the three periods."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, part 1 study link and sign-off",
-   "problem": "“The full study, with its frozen protocol, data, code and reviews” adds methods-process detail to the link line. The sign-off also folds the promise into “The Economic Node: understanding…” instead of giving the standard promise line as written.",
-   "fix": "Use “The full study” for the link and set “Understanding Bitcoin's economy, one finding at a time.” as the standard promise line."
+   "where": "YouTube description, study link",
+   "problem": "“With its frozen protocol, data, code and reviews” foregrounds the research process in a description about a finding. The materials themselves are supported.",
+   "fix": "Use “The full study, with its data, methods and limitations:” before the existing URL."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, all three charts",
+   "problem": "“3 charts from the study, each with its published caption” gives a collective reference, but the supplied chart descriptions do not retain the source credit on each chart.",
+   "fix": "Retain the published credit with each chart: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, slope chart",
+   "problem": "“Across three eras” does not name the periods in the slope chart’s own description, its values have no explicit annual unit, and the text ends mid-caption at “The lines converg”.",
+   "fix": "Name “2014–19, 2020–22 and 2023–25” and use “How many times a year each coin size was spent, for the amount held”. Restore “The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.”"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 10,
+   "where": "Video alt, heatmap",
+   "problem": "“From 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly” follows the published alt text, but the article and chart caption place the combined shift after 2022. Check the timing before publication.",
+   "fix": "Use the published caption’s timing: “Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.”"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "rule": 2,
+   "where": "Claim table, slope chart caption",
+   "problem": "“Across the three periods the lines for big and small coins converge” can read as convergence in each successive period. The observed largest-to-smallest gap widened in 2020–22 before narrowing in 2023–25.",
+   "fix": "Use “The lines converge in 2023-25” and retain the approved band values."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video is captioned and silent, and whether all three displayed charts retain their source credits, units, periods and published captions.",
-  "Whether CC BY 4.0 applies to the video.",
-  "Whether the subscription link delivers new findings by email."
+  "Whether “CC BY 4.0” applies to the video or post. The supplied study specifies CC0 for the data and MIT for the code, not a licence for the video or post.",
+  "Whether the rendered video uses AI narration, captions and the stated title card, or retains each chart’s published caption and source credit. Only the video description and alt text were supplied."
  ],
  "responses": {}
 }

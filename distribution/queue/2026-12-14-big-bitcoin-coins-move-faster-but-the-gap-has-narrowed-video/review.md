@@ -1,18 +1,26 @@
 # Outside review of 2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 7 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-14, about $0.08.
 
-The title and numerical claims match the study. Add the study link on Bluesky, repair the truncated video description for accessibility, and verify the video licence before stating it.
+No critical findings. The main figures and the narrowing are supported; make the fitted comparison clearer, fix the chart descriptions, and remove the link from X.
 
 ## Findings
 
-- **F1** (major, rule 9, Bluesky, part 1): The Bluesky copy ends at “6.5 in 2023–25” without linking to the original study. The YouTube link already satisfies the rule.  
-  Fix: Append https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
-- **F2** (major, rule 5, Video alt and chart captions): “Each with its published caption” is followed by chart descriptions drawn from the published alt fields, not the caption fields. The supplied description cuts off at “The lines converg,” leaving the slope chart without its conclusion, explicit date ranges or annual unit. None of the supplied chart descriptions gives the source credit.  
-  Fix: Restore the full descriptions and retain “Source: The Economic Node” with each chart. Label the slope chart “How many times a year each coin size was spent, for the amount held,” name the periods “2014–19, 2020–22 and 2023–25,” and use the published captions where captions are intended.
-- **F3** (major, rule 10, YouTube, part 1 sign-off): “CC BY 4.0” asserts a reuse licence for the video that the supplied study does not establish. The page identifies the data as CC0 and the code as MIT; neither establishes the video's licence.  
-  Fix: Remove “CC BY 4.0” unless a human verifies that it applies to the video.
-- **F4** (minor, rule 0, Bluesky, X and YouTube, part 1): “1,000–10,000-sat coins (incl. own-wallet transfers)” uses an unexplained unit and compressed shorthand where the study supplies plain wording.  
-  Fix: Use “including transfers between one owner's own wallets” and add “A sat is a hundred-millionth of a bitcoin.”
-- **F5** (minor, rule 0, YouTube, part 1 study link and sign-off): “The full study, with its frozen protocol, data, code and reviews” adds methods-process detail to the link line. The sign-off also folds the promise into “The Economic Node: understanding…” instead of giving the standard promise line as written.  
-  Fix: Use “The full study” for the link and set “Understanding Bitcoin's economy, one finding at a time.” as the standard promise line.
+- **F1** (major, rule 2, Bluesky part 1, X part 1 and YouTube description): “Drawn as one line through all eight sizes, the gap fell from about 54 times in 2014–19 to 6.5 in 2023–25.” The opening comparison is a direct ratio between two bands; these later figures are fitted across all eight. The wording signals the change in method but leaves it easy to miss.  
+  Fix: Replace “the gap” with “the fitted top-to-bottom gap”.
+- **F2** (minor, rule 0, Bluesky part 1, X part 1 and YouTube description): “1,000–10,000-sat coins (incl. own-wallet transfers)” leaves “sat” unexplained and puts the caveat inside the evidence. The caveat is present, but it could more plainly distinguish coin movement from people spending.  
+  Fix: Gloss “sat” at first use with “a sat is a hundred-millionth of a bitcoin”. After the figures, use “Coins, not people; transfers between one owner's wallets count.”
+- **F3** (minor, rule 9, X part 2): “The full study, with its data, methods and limitations:” is followed by the study URL. X versions carry no link by house rule.  
+  Fix: Remove X part 2; retain the study link on Bluesky and YouTube.
+- **F4** (minor, rule 7, Bluesky, X and YouTube openings): All three versions repeat the same two sentences beginning “Over 2014–2025”; Bluesky and X also repeat the same study announcement verbatim.  
+  Fix: Keep the short answer on YouTube. Lead Bluesky with “The size gap narrowed after 2022” and the fitted figures for the three periods.
+- **F5** (minor, rule 0, YouTube description, study link): “With its frozen protocol, data, code and reviews” foregrounds the research process in a description about a finding. The materials themselves are supported.  
+  Fix: Use “The full study, with its data, methods and limitations:” before the existing URL.
+- **F6** (major, rule 5, Video alt, all three charts): “3 charts from the study, each with its published caption” gives a collective reference, but the supplied chart descriptions do not retain the source credit on each chart.  
+  Fix: Retain the published credit with each chart: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
+- **F7** (major, rule 5, Video alt, slope chart): “Across three eras” does not name the periods in the slope chart’s own description, its values have no explicit annual unit, and the text ends mid-caption at “The lines converg”.  
+  Fix: Name “2014–19, 2020–22 and 2023–25” and use “How many times a year each coin size was spent, for the amount held”. Restore “The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.”
+- **F8** (major, rule 10, Video alt, heatmap): “From 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly” follows the published alt text, but the article and chart caption place the combined shift after 2022. Check the timing before publication.  
+  Fix: Use the published caption’s timing: “Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.”
+- **F9** (major, rule 2, Claim table, slope chart caption): “Across the three periods the lines for big and small coins converge” can read as convergence in each successive period. The observed largest-to-smallest gap widened in 2020–22 before narrowing in 2023–25.  
+  Fix: Use “The lines converge in 2023-25” and retain the approved band values.
