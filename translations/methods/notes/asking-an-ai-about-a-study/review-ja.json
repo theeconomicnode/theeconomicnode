@@ -1,103 +1,73 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "ja",
- "translation_sha256": "9ef763bd5394f82f769ca0d530e231fe5947275d5be160a247a8c686d0988c6a",
+ "translation_sha256": "19105fb9d18d51262f4010a9d003a092a9c1b29b10ac09fd98719868526d8dac",
  "source_sha256": "027eaa8451fe59e14bac971fade70fa23ad6ce1e381412e00b8e7292166c4fa4",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-14",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 31739,
- "tokens_in": 8145,
- "tokens_out": 5415,
- "cost_usd": 0.0352,
+ "bytes_sent": 32671,
+ "tokens_in": 8368,
+ "tokens_out": 3582,
+ "cost_usd": 0.0263,
  "usage": {
-  "prompt_tokens": 8145,
-  "completion_tokens": 5415,
-  "total_tokens": 13560,
+  "prompt_tokens": 8368,
+  "completion_tokens": 3582,
+  "total_tokens": 11950,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4365,
+   "reasoning_tokens": 2937,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation turns guidance about keeping AI answers faithful into a guarantee, blurs the distinction between amounts expressed in dollars and prices set in dollars, and narrows two safeguards.",
+ "verdict": "Only after the fixes below. The translation turns the briefing’s purpose into an assurance, blurs the distinction between what a study tested and what it explored, and makes one answer-checking instruction easy to misread.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 2,
-   "problem": "「回答は研究に忠実なままです」 promises that the answers will remain faithful. The English describes keeping answers aligned with the study, not a guarantee that they will be.",
-   "fix": "回答が研究の内容から外れないようにしながら、AI にビットコイン研究を自分に合った形で説明してもらい、質問したり、その研究のデータを調べたり、自分なりの発見を探したりできます。"
+   "segment": 5,
+   "problem": "「付いているので、会話は私たちが実際に見いだしたことに忠実なまま進みます」 reads as an assurance that the conversation will stay faithful. The English explains why the briefing is provided, not what it guarantees.",
+   "fix": "会話が私たちの実際の知見に沿うよう、各研究にはアシスタント向けの短い説明資料が付いています。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "「自分の言葉で説明してもらい」 can be read as asking the assistant to paraphrase in its own words. “In your own terms” calls for an explanation suited to the reader.",
-   "fix": "自分に合った言葉で説明してもらい"
+   "segment": 7,
+   "problem": "「結果の種類も持たず」 does not clearly convey that the note is not assigned a result type, a separate point from its reporting no result.",
+   "fix": "結果は報告せず、結果タイプも付与されず、研究としても数えられません。"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 10,
-   "problem": "「金額がドル建てで切りがよい」 can imply that the amounts are denominated in dollars. The question concerns whether they are round when expressed in dollars, regardless of the original denomination.",
-   "fix": "「金額をドルで表したときに切りのよい数になるかどうかは、なぜ重要なの？」"
+   "severity": "major",
+   "segment": 12,
+   "problem": "「研究では調べていないこと」 means something the study did not investigate. “Something the study didn't test” also allows for questions the study explored without testing.",
+   "fix": "別の年、別の金額の支払い、別の数え方など、研究では検証していないことを探すよう頼んでみてください。"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 12,
-   "problem": "「研究が検定しなかったこと」 narrows “something the study didn't test” to something not subjected to a formal statistical test. The English also covers periods or methods the study did not try.",
-   "fix": "別の年、別の規模の支払い、別の数え方など、研究では検証していないことを調べるようアシスタントに頼んでみてください。"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "「投資助言はしない」 prohibits only investment advice. The English rule prohibits financial advice more broadly.",
-   "fix": "金融に関する助言はしない。"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
    "segment": 28,
-   "problem": "「英語で約1,800語」 adds a language qualifier to the word count. The English gives the count for the study #1 file itself without qualifying it by language.",
+   "problem": "「英語で約1,800語」 adds a claim about the file’s language. The English gives an approximate word count for the study #1 file without specifying its language.",
    "fix": "研究#1のファイルは約1,800語で、現在のどのモデルでも扱える大きさです。"
   },
   {
-   "id": "F7",
+   "id": "F5",
    "severity": "major",
-   "segment": 33,
-   "problem": "「小さな店の店主」 limits the example to a shopkeeper. “Small-business owner” also includes owners of businesses that are not shops.",
-   "fix": "「私がビットコインでの支払いを受け付けている小規模事業の経営者だと思って、この研究を説明して。」"
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 36,
-   "problem": "「ドル建ての切りのよさ」 can imply that the amounts are already denominated in dollars. The question depends on distinguishing the measured roundness of amounts expressed in dollars from the inference that prices were set in dollars.",
-   "fix": "「ドルで表した金額の切りのよさに関する結果から、価格がドルで設定されているとは言えないのはなぜ？」"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "「私たちの主張としている」 limits the disclosure to things presented as the authors' claims. The English covers anything wrongly attributed to the authors, including a number or observation.",
-   "fix": "研究に書かれていないことをアシスタントが私たちによるものとして示した場合、正しいのは研究のほうです。"
+   "segment": 42,
+   "problem": "「すべての知見が ID 付きで引用されているか」 can be read as requiring the answer to cite every finding in the study. The check is whether each finding the answer cites is identified by its ID.",
+   "fix": "<b>回答で引用した知見は、すべて ID で示されているか。</b>"
   }
  ],
  "could_not_verify": [
-  "The Python script and the sample answer referred to in segments 43–45 were not included, so they could not be checked against the displayed output."
+  "The Python script and example answer referred to in segments 43–45 were not supplied, so their presentation and the stated output could not be checked against them."
  ],
- "responses": {
-  "F6": "rejected: the context file is written in English; a word count in Japanese text would mislead readers, so the language is stated"
- }
+ "responses": {}
 }
