@@ -1,0 +1,331 @@
+{
+ "lang": "ja",
+ "source": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "ビットコインの問いはブロックチェーンで答えられるか"
+  },
+  {
+   "kind": "description",
+   "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
+   "tr": "ビットコインの公開記録で答えられること・答えられないことを四つに分けた地図と、研究設計前の使い方、オンチェーンの主張への当てはめ方。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 13, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> <span class=\"muted\">2026年12月13日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": "ビットコインの問いがブロックチェーンから答えられるかを確かめる"
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": "「オンチェーンデータが示している」は、ビットコインについての文章で最もよく使われ、最も確かめられていない言い回しの一つです。ビットコインの公開記録から本当に答えられる問いもあれば、答えられるように見えるだけの問いもあります。研究を設計する前に、私たちはその問いを四種類の限界のいずれかに分類します。これを観測可能性の境界と呼んでいます。このノートでは、公開済みの研究からの例とともに四つを示し、あなたがどんな主張も同じように分類できるようにします。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物の種類"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類も割り当てられず、研究としては数えません。"
+  },
+  {
+   "kind": "text",
+   "en": "The four kinds of limit",
+   "tr": "四種類の限界"
+  },
+  {
+   "kind": "text",
+   "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
+   "tr": "ブロックチェーンは、これまでに承認されたすべてのビットコインのトランザクションを網羅した公開リストです。フルノードは、ビットコインのトランザクションとブロックをネットワークのルールに照らして検証するコンピューターで、私たちのものを含む一部のフルノードはブロックチェーンの完全なコピーも保持しています。各トランザクションは<b>出力（アウトプット）</b>を作ります。出力とは、それぞれが支出の条件に結び付けられたビットコインの金額で、後のトランザクションがそれを使うことができます（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">出力は支払いと同じではありません</a>）。問いがこの記録の範囲を超えるとき、その理由は次の四つのグループのいずれかに当てはまります。"
+  },
+  {
+   "kind": "text",
+   "en": "Kind of limit",
+   "tr": "限界の種類"
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "何を意味するか"
+  },
+  {
+   "kind": "text",
+   "en": "Can it change?",
+   "tr": "変わり得るか"
+  },
+  {
+   "kind": "text",
+   "en": "<b>1. Not on the chain at all</b>",
+   "tr": "<b>1. そもそもチェーン上にない</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.",
+   "tr": "その情報はブロックチェーンに一度も書き込まれていないため、ブロックチェーンのデータだけからは取り出せません。"
+  },
+  {
+   "kind": "text",
+   "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
+   "tr": "チェーンからは変わりません。外部の情報源が証拠を補うことはありますが、それを特定のオンチェーンの活動と結び付けるには独立した裏付けが必要で、できない場合もあります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>2. On the chain, but not in our data yet</b>",
+   "tr": "<b>2. チェーン上にはあるが、まだ私たちのデータにない</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer can be rebuilt from the full record, but the data we have extracted does not hold it.",
+   "tr": "答えは完全な記録から再構築できますが、私たちが抽出したデータには含まれていません。"
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with a new scan of the chain.",
+   "tr": "変わり得ます。チェーンを新たにスキャンすれば可能です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>3. Needs data from outside the chain</b>",
+   "tr": "<b>3. チェーンの外のデータが必要</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The chain holds half the answer; the other half, such as a price, lives elsewhere.",
+   "tr": "チェーンには答えの半分しかなく、残りの半分（たとえば価格）は別の場所にあります。"
+  },
+  {
+   "kind": "text",
+   "en": "Yes, if a reliable outside source exists and its licence allows the use.",
+   "tr": "変わり得ます。信頼できる外部の情報源があり、そのライセンスが利用を認めていれば可能です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>4. Observable in principle, not measurable reliably now</b>",
+   "tr": "<b>4. 原理的には観測できるが、今は信頼できる形で測れない</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The answer exists in the data, but the tools available cannot separate it from measurement error.",
+   "tr": "答えはデータの中にありますが、利用できる手段ではそれを測定誤差から切り分けられません。"
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with better measurement.",
+   "tr": "変わり得ます。よりよい測定があれば可能です。"
+  },
+  {
+   "kind": "text",
+   "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
+   "tr": "一つ目の種類は、チェーンのデータにとっての壁です。残りの三つは埋められる隙間です。四つは互いに排他的ではなく、最後の例が示すように、一つの問いが同時にいくつもの限界に当たることがあります。問いがどの限界に当たるかを知ることで、それを研究するか、設計し直すか、脇に置くかが決まります。"
+  },
+  {
+   "kind": "text",
+   "en": "1. Not on the chain at all",
+   "tr": "1. そもそもチェーン上にない"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.",
+   "tr": "トランザクションが記録するのは金額と支出の条件です。誰が送ったのか、なぜなのか、どこからなのか、何が取引されたのかは記録しません。そのため、人、国、意図についての問いは記録の外にあります。ビットコインを使っている人は何人か、ある支払いはどの国から来たのか、あるコインはなぜ動いたのか、といった問いはすべてこの種類です。"
+  },
+  {
+   "kind": "text",
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Study #16, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "こうした限界の中には、チェーンの指標が答えているように見えるために見落としやすいものがあります。コインが使われたときの年齢は正確ですが、それは誰かがビットコインを保有していた期間ではありません。自分のウォレット間でコインを動かすと、年齢はゼロからやり直しになります。研究#16 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [小口のビットコインのコインはより頻繁に使われている]は、既存のコインがどれだけ頻繁に使われるかを測るもので、人については何も述べていないとはっきり書いています。さらに同じ種類の二つ目の限界も挙げています。失われたコインは集計に残り、決して使われないとても古いコインとまったく同じに見え、チェーンにはそれらを選び出す手段がありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
+   "tr": "外部の証拠がこれを補える場合もあります。たとえば、上場企業自身の開示から、その企業が何を保有しているかがわかることがあります。しかし、そうした証拠を特定のオンチェーンの活動と結び付けるには独立した裏付けが必要で、できない場合もあり、個人や非公開企業についてそれを行うことは決してありません。"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: state the limit in the study's \"What it doesn't show\" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.",
+   "tr": "私たちの対応：研究の「示していないこと」の節でその限界を述べ、決してそれを迂回して推定しません。この壁の向こう側でしか意味をなさない問いは、どんなデータも調べる前に設計し直すか、脇に置きます。"
+  },
+  {
+   "kind": "text",
+   "en": "2. On the chain, but not in our data yet",
+   "tr": "2. チェーン上にはあるが、まだ私たちのデータにない"
+  },
+  {
+   "kind": "text",
+   "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
+   "tr": "フルノードからデータを抽出するには時間がかかるため、私たちはまず日次の合計やトランザクションのサンプルといった、より小さな抽出データから始めることがよくあります。その縮約を経ても残る答えもあれば、残らない答えもあります。サンプルは、ある年齢のコインがどれだけ頻繁に使われるかといった率を推定するには十分です。しかし、過去のある日付におけるコインのストック全体を年齢と大きさ別に再構築するには足りません。作られたコインと使われたコインは別々にサンプリングされ、その差はノイズが大きすぎて信頼できないからです。"
+  },
+  {
+   "kind": "text",
+   "en": "Study #16 explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "研究#16は 1% のサンプルで探索した後、チェーン全体を再構築し、各四半期の初めに存在した 1,000 sats 以上のすべてのコインを測定しました。研究#1 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]は、埋められなかった隙間を一つ記録しています。金額の大きさに応じて調整するビットコインでの切りのよい金額の検定には、その研究の抽出データに含まれていないデータが必要なため、問いのその部分は後のスキャンまで未検定のままです。"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
+   "tr": "私たちの対応：結果がどの抽出データに基づくかを明記し、問いがそれ以上のデータを必要とするときは、手元のデータを無理に使うのではなく、スキャンを計画します。"
+  },
+  {
+   "kind": "text",
+   "en": "3. Needs data from outside the chain",
+   "tr": "3. チェーンの外のデータが必要"
+  },
+  {
+   "kind": "text",
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. Study #1 asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labelled as outside data on the page, with their limits.",
+   "tr": "チェーンには価格がありません。ドルについての問いには、どれも外部の価格系列が必要です。研究#1は金額がドルで切りがよいかを問うため、各出力を外部の情報源による日次の終値で評価し、平穏日のチェックでは取引所の各日の高値と安値を使っています。どちらもページ上で外部データであることを、その限界とともに明示しています。"
+  },
+  {
+   "kind": "text",
+   "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
+   "tr": "手数料の競り合いも一つの例です。承認を待つトランザクションは、各ノードの <b>mempool</b>（未承認のトランザクションを保持するメモリープール）にあります。ノードの mempool は一時的でローカルな見え方であり、完全な過去の記録ではありません。より高い入札に置き換えられた入札や、最後まで承認されなかったトランザクションはブロックチェーンに載らないため、後からそれらを研究するには、過去に待機していたトランザクションについて別途保存されたデータが必要です。"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and licence, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behaviour).",
+   "tr": "私たちの対応：外部データは、ビットコインについての問いを実質的に前進させる場合にだけ使い、その出典とライセンスを記録し、それに基づく主張にはすべて<b>外部データセット</b>のラベルを付けます。ほかのラベルは<b>ノードデータ</b>と<b>代理指標</b>（行動を推し量るために使う間接的な指標）です。"
+  },
+  {
+   "kind": "text",
+   "en": "4. Observable in principle, not measurable reliably now",
+   "tr": "4. 原理的には観測できるが、今は信頼できる形で測れない"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. Study #1 matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "答えがデータの中にあっても、測る道具が粗すぎることがあります。研究#1は各出力をその日の終値に対応させるため、日中に価格が大きく動くと、ドルで切りのよい金額として入力された支払いを見落とすことがあります。2025年の最も平穏な日には、小額の出力の 5.5% がドルで切りがよい金額でした（偶然の分を差し引いた値）。最も変動の大きい日には 1.2% でした。この差の一部は検出漏れで、一部は異なる活動によるものです。変動の大きい日にはビットコインで切りのよい金額の割合も上がっていたからです。日次の価格では、この二つを完全には切り分けられません。一時間ごと、あるいはブロックごとの価格があれば切り分けられるでしょう。"
+  },
+  {
+   "kind": "text",
+   "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
+   "tr": "私たちの対応：結果は不確かさを添えて報告し、どんな測定があれば決着するかを述べ、データが裏付けられない答えを宣言するのではなく、問いを開いたままにします。"
+  },
+  {
+   "kind": "text",
+   "en": "Shown, or only suspected",
+   "tr": "示されたものか、疑われているだけか"
+  },
+  {
+   "kind": "text",
+   "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
+   "tr": "限界は、論じられることもあれば、示されることもあります。私たちはこの違いを保ちます。データで示される限界もあります。たとえば、真の答えがわかっている合成データに指標を当てはめたり、サンプルを完全なチェーンと比べたりする方法です。データの作られ方から疑われているだけの限界もあります。疑われている限界は、指標を信頼する前に検証する理由であって、問いを捨てる理由ではありません。私たちは、出会った限界ごとに、その種類と、示されたものか疑われているだけかを記した内部記録を更新し続け、新しい研究を設計する前に必ず読んでいます。"
+  },
+  {
+   "kind": "text",
+   "en": "Try it on a claim",
+   "tr": "主張に当てはめてみる"
+  },
+  {
+   "kind": "text",
+   "en": "The same four questions work on anything that says \"on-chain data shows\":",
+   "tr": "同じ四つの問いは、「オンチェーンデータが示している」と言うどんな主張にも使えます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
+   "tr": "<b>「長期保有者が売っている。」</b>チェーンには古いコインが使われていることが現れます（観測可能）。その持ち主が売っているのか、長く保有していたのかは、一つ目の種類の限界です。古いコインは、誰も売らずに一人の人のウォレット間を移動することがあり、その年齢は誰かがどれだけの期間それを所有していたかについて何も語りません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
+   "tr": "<b>「ある国でビットコインの利用が増えている。」</b>チェーンには国がありません。これは一つ目の種類です。調査や取引高などの外部の情報源が証拠を補うことはありますが、それを特定のチェーンの記録と結び付けるには独立した裏付けが必要で、できないことも多くあります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
+   "tr": "<b>「利用者がパニックになり、次のブロックに入るために払いすぎた。」</b>支払われた手数料はチェーン上にあります。その前の競り合いには保存された mempool のデータが必要で（三つ目の種類）、パニックは意図です（一つ目）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
+   "tr": "<b>「今では小口の支払いの大半がドル建てで価格が付けられている。」</b>ドルで切りのよい出力は外部の価格を使えば測れます（三つ目の種類）が、出力は支払いではありません（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [トランザクションが支払いではないとき]）。また、検出できるかどうかは、その時点の価格がどれだけ正確にわかっているかに左右されます（四つ目）。"
+  },
+  {
+   "kind": "text",
+   "en": "A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.",
+   "tr": "主張がこれらの線のどれかを越えていても、どの線を越えたのか、そこへ至るために何を仮定したのかを述べていれば、役に立つことはあります。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "このノートが扱わないこと"
+  },
+  {
+   "kind": "text",
+   "en": "It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.",
+   "tr": "このノートは限界の種類と私たちの使い方を説明するものです。すべての限界を網羅した一覧ではなく、結果は報告せず、私たちがデータを処理しているシステムについても説明しません。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "このノートについて"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "種類"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> 方法論の説明であり、実証的な知見ではありません"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "公開日"
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": "2026年12月13日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "発行者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "ライセンス"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "本文は <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>、ノート内のコードは MIT です。<a href=\"/licence/\">詳細</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "すべての出版物とともに<a href=\"/research/#methods-notes\">研究登録簿</a>に掲載"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用形式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [ビットコインの問いがブロックチェーンから答えられるかを確かめる]. 方法ノート. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+  }
+ ]
+}
