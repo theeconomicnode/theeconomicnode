@@ -14,7 +14,7 @@ External sites that refuse automated requests (403/429/999, common for X, Linked
 "unverified", not as failures. Exits 1 on a broken internal link, feed, endpoint, hreflang or certificate problem,
 or an external link that is gone (404/410) or does not resolve.
 """
-import argparse, datetime as dt, json, os, re, socket, ssl, sys, urllib.error, urllib.parse, urllib.request
+import argparse, datetime as dt, json, os, re, socket, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
@@ -27,16 +27,24 @@ NAMESPACE_URLS = ('http://purl.org/rss/1.0/modules/content/', 'http://www.itunes
                   'http://schema.org', 'https://podcastindex.org/namespace/1.0')
 
 
-def fetch(url, method='GET'):
+def fetch(url, method='GET', attempts=2):
+    """Status, final URL and body. A connection-level error (no HTTP answer) is retried once after a pause, and
+    its reason is kept (e.g. 'URLError: timed out', 'URLError: [SSL: ...]'), so a failure in the report says why."""
     req = urllib.request.Request(url, method=method, headers={'User-Agent': UA, 'Accept': '*/*'})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            body = r.read(3_000_000) if method == 'GET' else b''
-            return r.status, r.geturl(), body.decode('utf-8', 'replace')
-    except urllib.error.HTTPError as e:
-        return e.code, url, ''
-    except Exception as e:
-        return 0, url, f'{type(e).__name__}'
+    err = ''
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read(3_000_000) if method == 'GET' else b''
+                return r.status, r.geturl(), body.decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            return e.code, url, ''
+        except Exception as e:
+            reason = getattr(e, 'reason', None) or e
+            err = f'{type(e).__name__}: {reason}'[:160]
+            if i + 1 < attempts:
+                time.sleep(5)
+    return 0, url, err
 
 
 def probe(url):
