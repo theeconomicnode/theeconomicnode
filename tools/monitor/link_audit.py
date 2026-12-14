@@ -158,6 +158,10 @@ def run(base):
             continue
         if is_int:
             fails.append(f'{u} (on {where}): HTTP {st or errname}')
+        elif st == 0 and 'unable to get local issuer certificate' in errname:
+            # The site sends an incomplete certificate chain (no intermediate). Browsers fetch the missing piece and
+            # open the page normally; Python cannot. An expired, wrong-name or self-signed certificate still fails.
+            warns.append(f'external {u} (on {where}): certificate chain incomplete; browsers usually open it (unverified)')
         elif st in (404, 410) or st == 0:
             fails.append(f'external {u} (on {where}): {"HTTP " + str(st) if st else errname or "no answer"}')
         elif st in BOT_WALL:
