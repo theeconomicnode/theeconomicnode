@@ -1,0 +1,56 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-coins-not-people",
+ "post_sha256": "ee2b747d94bc059bdddb73957742408803023aeea9e75f9435c2997e5c623a89",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0546,
+ "usage": {
+  "prompt_tokens": 18594,
+  "completion_tokens": 1741,
+  "total_tokens": 20335,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1186,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker: the measurement caveats are supported by the study. The main editorial issue is that all three versions explain what the measure cannot show without first telling readers what the study found.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The versions open with “Can't tell” or “What this measure can't tell” and never give the observation the caveat qualifies. “1,000 sats” is an exclusion threshold, not a study result.",
+   "fix": "Lead with: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often, for the amount held, as bitcoin in coins of 1,000–10,000 sats.” Follow with: “Coins, not people; transfers between one owner's wallets count.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Who holds a coin size, or why it moves” makes it sound as if a size is held or moves. “Can't tell” and “Counts” on Bluesky and Nostr also leave the subject unstated.",
+   "fix": "Use: “The chain cannot say who holds these coins or why they move.” Name the subject of the next sentence: “The measure counts every movement of a coin, including transfers between one owner's own wallets, change and merging coins together.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Coins under 1,000 sats” leaves both “coin” and “sat” unexplained. A newcomer may read “coin” as a whole bitcoin rather than a piece of a wallet balance.",
+   "fix": "Gloss the terms where first used: “A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one.” “A sat is a hundred-millionth of a bitcoin.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

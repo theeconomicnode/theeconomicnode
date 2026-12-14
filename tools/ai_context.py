@@ -64,7 +64,7 @@ def page_map(doc):
     return items
 
 
-NUM = re.compile(r'(?<![\w.])\d[\d,]*(?:\.\d+)?')
+NUM = re.compile(r"(?<![\w.])\d(?:[\d,]*\d)?(?:\.\d+)?")   # no trailing comma: "Layer 2," is the number 2
 
 
 def unsourced_numbers(ctx, *sources):

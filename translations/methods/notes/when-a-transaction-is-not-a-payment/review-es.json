@@ -1,0 +1,72 @@
+{
+ "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "lang": "es",
+ "translation_sha256": "e4e5531a173c82d290b0adb7c9ad0f523e221a3b898c779b6fb8b7e3f4ddbbfa",
+ "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 26880,
+ "tokens_in": 6631,
+ "tokens_out": 3952,
+ "cost_usd": 0.0264,
+ "usage": {
+  "prompt_tokens": 6631,
+  "completion_tokens": 3952,
+  "total_tokens": 10583,
+  "prompt_tokens_details": {
+   "cached_tokens": 2347,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3299,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description should attribute the handling of these patterns to the studies, the examples should identify the spendable outputs without suggesting coin denominations, and the explanation of transaction shape should make clear what the classification can and cannot tell us.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "\"Cómo los tratamos\" drops the explicit reference to \"our studies\" and leaves \"los\" open to being read as referring to payments rather than the four patterns.",
+   "fix": "Por qué las salidas en cadena no son pagos: cambio, agrupación, consolidación y autotransferencias; cómo estos patrones distorsionan las mediciones de Bitcoin y cómo los tienen en cuenta nuestros estudios."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 11,
+   "problem": "\"Una moneda de 100 000 sats\" can be read as a coin with a fixed denomination. Here the 100 000 sats are the amount of an existing output that is spent whole.",
+   "fix": "Para pagar 30 000 sats gastando una salida de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 13,
+   "problem": "\"Muchas monedas pequeñas\" and \"fusionarlas\" can suggest that the wallet combines coins of small denominations, rather than spending several low-value outputs to create a single higher-value output.",
+   "fix": "Una billetera que tiene muchas salidas de bajo importe puede reunirlas en una sola salida de mayor importe, normalmente cuando las comisiones son bajas."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 26,
+   "problem": "\"No una etiqueta de lo que fue\" can sound as though it refers to a previous state of the transaction, and \"La forma acota la mezcla\" leaves unclear what is narrowed. The distinction is between classifying structure and identifying the underlying activity.",
+   "fix": "La forma de una transacción es una clase estructural, no una etiqueta que identifique qué operación se realizó. Una transacción simple puede corresponder a un pago, un retiro o una autotransferencia. Un lote puede proceder de cualquier plataforma de intercambio, procesador de pagos o servicio de custodia. La forma acota la combinación de actividades posibles, pero no identifica el propósito."
+  }
+ ],
+ "could_not_verify": [
+  "The annual table's headings are supplied, but its data rows are not, so the row labels and the assignment of values to columns could not be checked.",
+  "The command for running the Python script is supplied, but the script itself is not, so its contents could not be compared."
+ ],
+ "responses": {
+  "F1": "rejected: round 3 (last); finding points to the description, whose 'cómo los tratamos' follows the English ('how we handle them') and refers to the four patterns listed just before",
+  "F2": "rejected: round 3 (last); 'moneda' is the glossary term for an output in this note; the sentence says it is spent to pay 30 000, so it is not read as a fixed denomination",
+  "F3": "rejected: round 3 (last); 'monedas pequeñas' follows the English 'many small coins'; the note defines coins as outputs earlier",
+  "F4": "rejected: round 3 (last); wording nuance; 'no una etiqueta de lo que fue' follows the English 'not a label for what it was' and the following sentences make the distinction explicit"
+ }
+}
