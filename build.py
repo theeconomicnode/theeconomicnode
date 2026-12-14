@@ -2098,6 +2098,32 @@ def compact_top(doc):
     if toc: doc = doc[:toc.start()] + doc[toc.end():]
     return doc[:m.end()] + bar + doc[m.end():]
 
+CONTENTS_LABEL = {'es': 'Contenido', 'pt': 'Sumário', 'zh': '目录', 'ja': '目次', 'ko': '목차'}
+
+def compact_top_translated():
+    """The same slim Contents line on translated study pages (founder, Dec 14, 2026: "we're not translating anything,
+    just moving"). Built after translation from the translated page itself: its own section headings and its own
+    (already translated) layer names; only the one-word "Contents" label is fixed per language, like the page's
+    other site labels. Translated pages have no Cite / Data / Ask your AI bar (those are English files), so none here."""
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        for d, label in CONTENTS_LABEL.items():
+            f = os.path.join(DIST, d, 'research', s['slug'], 'index.html')
+            if not os.path.isfile(f): continue
+            doc = open(f, encoding='utf-8').read()
+            if 'class="topbar"' in doc: continue
+            m = re.search(r'<nav class="layers"[^>]*>(.*?)</nav>\n?', doc, re.S)
+            end = doc.find('<details class="layer"')
+            if not m or end < 0: continue
+            deeper = [(h, re.sub(r'^\s*\d+\s*·\s*', '', t).strip()) for h, t in re.findall(r'<a href="(#(?:evidence|materials))">(.*?)</a>', m.group(1))]
+            heads = re.findall(r'<h2[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>', doc[m.end():end], re.S)
+            items = ''.join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t).strip()}</a></li>' for i, t in heads)
+            bar = ('<div class="topbar" data-audio="skip"><details class="contents"><summary>' + label + '</summary>'
+                   + (f'<ol>{items}</ol>' if items else '')
+                   + ('<p class="deeper">' + ' · '.join(f'<a href="{h}">{t}</a>' for h, t in deeper) + '</p>' if deeper else '')
+                   + '</details></div>' + TOPBAR_CSS + '\n')
+            open(f, 'w', encoding='utf-8').write(doc[:m.end()] + bar + doc[m.end():])
+
 def short_path(sj):
     """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
     return f'/s/{str(sj.get("id", "")).lstrip("0") or "0"}/'
@@ -2264,6 +2290,7 @@ def build():
     # (the finished one), or every segment it changes (date line, layer kickers) blocks the study's translations.
     finish_study_pages()
     translated = build_translations(DIST, S['base_url'])
+    compact_top_translated()
     serve_versions()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
