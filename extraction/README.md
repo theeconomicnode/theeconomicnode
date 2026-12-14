@@ -1,0 +1,42 @@
+# Extraction code
+
+These are the programs that read the Bitcoin blockchain from our own full node and wrote the aggregate tables our published studies start from. Each study's own code (its tests and its rebuild script) starts from those aggregates; the programs here are the step before that.
+
+Each file is published exactly as it ran, unchanged, so its SHA-256 fingerprint matches the `provenance.scan_script_sha256` that the study recorded in its `study.json` before publication.
+
+They were published on December 13, 2026, after the studies that used them, so that the extraction can be checked and rebuilt, not only the tests that run on its output.
+
+## What you need
+
+- A fully synced Bitcoin Core node that keeps full blocks (not pruned). The scripts call `getblock` at verbosity 3. We used `/Satoshi:31.1.0/`.
+- Python 3 and a read-only RPC login for the node (`--cookie` takes a file with one `user:password` line; `--rpc` takes the node's address).
+- A daily USD close price file. We used Bitview's daily close, which is not ours to relicense, so it is not included; each study records its fingerprint in `study.json`, `provenance.price_file_sha256`, where the study used it.
+
+A full pass over the chain takes many hours. Both programs are restartable: finished 2,000-block batches are skipped on a rerun.
+
+## econ_scan.py (study: Does anyone price in bitcoin?)
+
+One pass over every block that writes several aggregate tables, among them the daily table by transaction shape and size class that the study's tests read (`econ_shape.csv`). It also writes a 1-in-100 sample of transactions for exploration; that sample is never published, because exact amounts and heights point to individual transactions.
+
+```
+python3 -I econ_scan.py --price price_close.json --cookie <RPC login file> --workers 4 --end 979414 --out econ
+```
+
+Compare `econ/econ_shape.csv` with the study's `data/econ_shape.csv`, which should match for the same days (up to December 9, 2026); the study's `code/rebuild.py` turns that table into every published result.
+
+## cohort_scan_q.py (study: Small bitcoin coins are spent more often)
+
+Counts every output created and spent, by the 1,000-block bin it was created in (split at each calendar-quarter start), its size decade, coinbase flag and spend month.
+
+```
+python3 -I cohort_scan_q.py --price price_close.json --cookie <RPC login file> --workers 4 --end 979718 --out p016_cohort
+python3 agg16.py build p016_cohort quarter_age_size.csv
+```
+
+The second line uses the study's `code/agg16.py` (with `study016c.py` beside it) to turn the bin-level tables into the published file; the result should match the study's `data/quarter_age_size.csv`. The bin-level tables themselves are not published, because some of their cells describe a single output. The price file only sets a USD class that this study's published tables do not use. `--snapshot` is optional: it checks the unspent stock against a separate UTXO snapshot.
+
+## About the comments in the code
+
+The description at the top of each file is as it was written while we worked. It names tables by the internal numbers of the studies they were planned for, file locations in our private research record and example paths for the RPC login file. Those are working labels and examples; they reveal nothing about the node and do not change what the code does. Only published studies are in the research register.
+
+Licence: MIT, like all our code.

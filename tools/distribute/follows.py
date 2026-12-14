@@ -338,6 +338,9 @@ def prefilter(bio, name, cfg):
     return bool(has_any(bio, kw['professional'])) and not has_any(f'{name} {bio}', kw['spam'])
 
 
+GENERAL_MIN_TERMS = 2
+
+
 def eligible(c, cfg, veto, ever, already, self_ids, now):
     """(True, '') or (False, reason). c is a candidate dict (see Bluesky.discover / Nostr.discover)."""
     kw = cfg['keywords']
@@ -370,8 +373,11 @@ def eligible(c, cfg, veto, ever, already, self_ids, now):
         return False, 'post not on topic'
     if kw.get('economic_terms') and not has_any(c.get('excerpt', ''), kw['economic_terms']):
         return False, 'post has no economic angle (price talk only)'
-    if not has_any(c.get('bio', ''), kw['professional']):
-        return False, 'profile does not say research, economics, data or journalism'
+    if not has_any(c.get('bio', ''), kw['professional']) and \
+            len(has_any(c.get('excerpt', ''), kw.get('economic_terms', []))) < GENERAL_MIN_TERMS:
+        # Founder, Dec 12, 2026: general Bitcoiners who discuss the economics count too, so a profile without a
+        # research/economics/journalism word qualifies when the post itself is clearly economic (2+ distinct terms).
+        return False, 'profile does not say research, economics, data or journalism, and the post is not clearly economic'
     return True, ''
 
 
