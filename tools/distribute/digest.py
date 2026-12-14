@@ -10,15 +10,21 @@ one. It replaced the per-study email (founder decision, December 10, 2026).
 
 What goes in: every publication on main that has not been in an earlier digest and whose date is within the last
 WINDOW_DAYS days (so one merged late in a week goes out the following week, and nothing is ever sent twice). Each item is
-built only from its published files: title, type, version and date, the question, the short answer and the first
-limitation (study.json), the key chart (the register thumbnail, already on the site) and the link. A methods note gets
-its published description. Nothing is reworded.
+built only from its published files, and only from the plain fields a general reader sees at the top of the page
+(founder, December 14, 2026: the email follows the reading-level standard, PLAYBOOK 7c): the title, the reader's question
+(study.json reader_question, never the technical protocol question), the one-sentence finding, the key chart, why it
+matters and what it does not show, and the link. No result label ("supported", "confirmed, narrower ..."), protocol
+wording or version history: those stay in the page's methods layer. Nothing is reworded; a field that fails the plain-
+language check (plain_errors) is left out of the email, and a chart caption that repeats the finding is dropped.
 
 Nothing is sent unless every one of these holds:
   1. DISTRIBUTION_ENABLED and EMAIL_ENABLED are "true", and BUTTONDOWN_API_KEY is set.
   2. Each item's page arrived on main through a pull request merged by someone in DISTRIBUTION_APPROVERS (the same
      approval rule as every post: publish.py approval()). An item that fails it is left out and the run fails.
-  3. The email passes the playbook's wording rules (no forbidden claims, addresses, transaction ids).
+  3. The email passes the playbook's wording rules (no forbidden claims, addresses, transaction ids) and the plain-language
+     check: no technical term or process wording (tools/plain_words.py, the same list as the page top) and no sentence
+     over MAX_SENTENCE_WORDS words. The release check (check 27) runs the same test on each study's email fields, so a
+     study that fails it is caught before release, not on a Monday.
 State: <state>/digest/sent.json (items already sent) and <state>/digest/<YYYY-MM-DD>.md (each email as sent), on the
 distribution-log branch.
 """
@@ -26,13 +32,57 @@ import argparse, datetime as dt, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..'))
 import postqueue as q  # noqa: E402
+from plain_words import AUDIT_WORDING, PLAIN_TOP_RE  # noqa: E402
 
 SITE = q.SITE
 WINDOW_DAYS = 14
 LABEL = {'study': 'Study', 'methods-note': 'Methods note'}
-RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
-          'inconclusive': 'Inconclusive'}
+MAX_SENTENCE_WORDS = 35
+# Result labels from study.json finding_type / outcome ("supported (gradient ...)", "Confirmed, narrower than first stated").
+RESULT_LABEL = re.compile(r'\bconfirmed, narrower|\b(?:not )?supported \(|\bnull result\b|\bpredictions held\b', re.I)
+# The study.json fields that go into the email, in order (founder, December 14, 2026). The release check tests the same.
+EMAIL_FIELDS = ('reader_question', 'finding_sentence', 'why_it_matters', 'does_not_show')
+
+
+def plain_errors(text):
+    """Why a piece of reader-facing email text is not plain: technical terms and process wording (the list the page top
+    uses, tools/plain_words.py) and sentences over MAX_SENTENCE_WORDS words. Empty when plain."""
+    paras = [re.sub(r'\s+', ' ', x).strip() for x in re.split(r'\n\s*\n', (text or '').replace('*', ''))]
+    t = ' '.join(paras)
+    E = [f'technical term "{w}"' for w in sorted({m.group(0).lower() for m in PLAIN_TOP_RE.finditer(t)})]
+    E += [f'process wording "{w}"' for w in sorted({m.group(0).lower() for m in AUDIT_WORDING.finditer(t)})]
+    E += [f'result label "{m.group(0)}"' for m in RESULT_LABEL.finditer(t)]
+    for sent in (x for para in paras for x in re.split(r'(?<=[.!?])\s+(?=[A-Z])', para)):
+        if len(sent.split()) > MAX_SENTENCE_WORDS:
+            E.append(f'sentence of {len(sent.split())} words (limit {MAX_SENTENCE_WORDS}): "{sent[:50]}…"')
+    return E
+
+
+def study_email_errors(sj):
+    """Release check 27: each study.json field the digest uses must be plain (reader_question and finding_sentence required)."""
+    E = [f'{k} missing: the email digest needs it' for k in ('reader_question', 'finding_sentence') if not (sj.get(k) or '').strip()]
+    for k in EMAIL_FIELDS:
+        E += [f'{k}: {e}' for e in plain_errors(sj.get(k))]
+    return E
+
+
+def _words(s):
+    return set(re.findall(r'[a-z0-9]+', (s or '').lower()))
+
+
+def repeats(a, b, share=0.6):
+    """True when most of the words of a already appear in b (a chart caption that restates the finding)."""
+    wa = _words(a)
+    return bool(wa) and len(wa & _words(b)) / len(wa) >= share
+
+
+def major(version):
+    try:
+        return int(float(str(version).split('.')[0]))
+    except (TypeError, ValueError):
+        return 1
 
 
 def long_date(iso):
@@ -56,8 +106,8 @@ def publications(root=None):
         kc = sj.get('key_chart') or {}
         out.append({'id': f'{kind}:{s["slug"]}:v{s.get("version") or sj.get("version") or 1}', 'kind': kind, 'title': s['title'],
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
-                    'file': os.path.join('studies', s['slug']), 'question': sj.get('question'),
-                    'short_answer': sj.get('short_answer') or s.get('summary'), 'finding_type': sj.get('finding_type'),
+                    'file': os.path.join('studies', s['slug']), 'question': sj.get('reader_question'),
+                    'short_answer': sj.get('short_answer') or s.get('summary'),
                     'finding': sj.get('finding_sentence'), 'why': sj.get('why_it_matters'),
                     'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
                     'chart': ({'url': f'{url}outputs/{kc["file"]}', 'alt': kc.get('alt', ''), 'caption': kc.get('caption', '')}
@@ -83,27 +133,33 @@ def compose(items, today):
     byline = 'By The Economic Node.'
     for it in items:
         L += ['---', '', f'## [{it["title"]}]({it["url"]})', '']
-        ver = f', version {it["version"]}' if it.get('version') else ''
-        L += [f'*{LABEL.get(it["kind"], it["kind"])}{ver}, {long_date(it["date"])}. {byline}*', '']
+        # Plain dateline: "New study" or "Updated study" (a new major version), no version numbers (founder, Dec 14, 2026).
+        label = LABEL.get(it['kind'], it['kind'])
+        state = f'Updated {label.lower()}' if major(it.get('version')) >= 2 else f'New {label.lower()}'
+        L += [f'*{state}, {long_date(it["date"])}. {byline}*', '']
         if it['kind'] == 'methods-note':
             L += [it['description'], '', 'A methodological explanation, not an empirical finding.', '']
         else:
             # Founder decision, December 10, 2026: each new study carries the central finding, one chart, why it matters
             # and what it doesn't show, inside the weekly digest (no separate email, no new schedule).
-            if it.get('question'):
-                L += [f'**Question.** {it["question"]}', '']
-            if it.get('finding') or it.get('short_answer'):
-                L += [f'**The finding.** {it.get("finding") or it["short_answer"]}', '']
+            # Founder, December 14, 2026: only the plain fields from the top of the page; no result label, no protocol
+            # question. A field that is not plain is left out (the release check stops that before release).
+            def plain(x):
+                return x if x and not plain_errors(x) else None
+            finding = it.get('finding') or it.get('short_answer')
+            if plain(it.get('question')):
+                L += [f'**The question.** {it["question"]}', '']
+            if finding:
+                L += [f'**What we found.** {finding}', '']
             if it.get('chart'):
                 L += [f'![{it["chart"]["alt"]}]({it["chart"]["url"]})', '']
-                if it['chart'].get('caption'):
-                    L += [f'*{it["chart"]["caption"]}*', '']
-            if it.get('why'):
+                cap = it['chart'].get('caption')
+                if plain(cap) and not repeats(cap, finding):
+                    L += [f'*{cap}*', '']
+            if plain(it.get('why')):
                 L += [f'**Why it matters.** {it["why"]}', '']
-            if it.get('finding_type'):
-                L += [f'**Result.** {RESULT.get(it["finding_type"], it["finding_type"])}.', '']
-            if it.get('limitation'):
-                L += [f'**What this does not show.** {it["limitation"]}', '']
+            if plain(it.get('limitation')):
+                L += [f"**What it doesn't show.** {it['limitation']}", '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
     L += ['---', '', f'Everything we publish is listed in the research register: {SITE}/research/. '
           'Text and charts CC BY 4.0. Research, not financial advice.', '',
@@ -121,6 +177,14 @@ def check_text(text):
                     (q.HEX64_RE, '64 hex characters could be a transaction id'), (q.IPV4_RE, 'looks like an IP address')):
         E += [f'"{m.group(0)[:16]}": {why}' for m in rx.finditer(stripped)]
     return E
+
+
+def reader_text(body):
+    """The email text a reader reads, for the plain-language check: without links, image alt text (screen readers
+    describe the chart in its own terms), titles (the published page titles) and the fixed footer."""
+    t = body.split('\n---\n\nEverything we publish')[0]
+    t = '\n'.join(l for l in t.splitlines() if not l.startswith(('## ', '![', '[Read the')))
+    return q.URL_RE.sub(' ', t)
 
 
 def voice_warnings(text):
@@ -147,7 +211,10 @@ def main(argv, approval=None, send=None, today=None):
         print(f'Subject: {subject}\n\n{body}')
         for w in voice_warnings(subject + body):
             print(f'  warn  {w}')
-        return 0 if not check_text(subject + body) else 1
+        pe = plain_errors(reader_text(body))
+        for e in pe:
+            print(f'  FAIL  not plain: {e}')
+        return 0 if not check_text(subject + body) and not pe else 1
     if not a.state:
         ap.error('--state is required (or use --preview)')
     path = os.path.join(a.state, 'digest', 'sent.json')
@@ -172,7 +239,7 @@ def main(argv, approval=None, send=None, today=None):
         print('No new publications this week: no email sent.')
         return 0 if ok else 1
     subject, body = compose(items, today)
-    errs = check_text(subject + body)
+    errs = check_text(subject + body) + [f'not plain: {e}' for e in plain_errors(reader_text(body))]
     if errs:
         print('Refused, wording rules:\n  ' + '\n  '.join(errs))
         return 1

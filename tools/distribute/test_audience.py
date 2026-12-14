@@ -37,6 +37,30 @@ class Queue(unittest.TestCase):
         self.assertTrue(set(r['handle'] for r in nxt).isdisjoint(r['handle'] for r in rows))
         self.assertEqual(len(nxt), 11)
 
+    def test_instagram_threads_tiktok_lists(self):
+        rows = []
+        for i in range(8):
+            r = disc(i)
+            r['hand_handles'] = {'instagram': f'ig.econ{i}', 'tiktok': f'tt_econ{i}'}
+            rows.append(r)
+        write(os.path.join(self.d, 'discovered.jsonl'), rows)
+        write(os.path.join(self.d, 'threads-research.jsonl'),
+              [{'handle': '@money.writer', 'name': 'Money Writer', 'why': 'writes on monetary history', 'evidence': 'u',
+                'category': 'writing', 'score': 3, 'date': '2026-12-11'}])
+        ig, _ = A.build_queue(self.cfg, self.d, {('instagram', 'ig.econ0')}, NOW, 'instagram')
+        self.assertEqual(len(ig), 5)                               # [hand_queue] instagram = 5
+        self.assertNotIn('ig.econ0', [r['handle'] for r in ig])    # vetoed
+        th, _ = A.build_queue(self.cfg, self.d, set(), NOW, 'threads')
+        self.assertEqual([r['handle'] for r in th], ['money.writer'])
+        tt, st = A.build_queue(self.cfg, self.d, set(), NOW, 'tiktok')
+        md = A.queue_markdown(tt, st, 'tiktok')
+        self.assertIn('https://www.tiktok.com/@tt_econ', md)
+        self.assertTrue(os.path.isfile(os.path.join(self.d, 'instagram-recommended.jsonl')))
+        xrows, xs = A.build_queue(self.cfg, self.d, set(), NOW)
+        text = A.report(F.Store(self.d), xrows, xs, {}, NOW, {}, [], hand={'threads': (th, {'candidates': 1})})
+        self.assertIn('### Threads: accounts to follow by hand', text)
+        self.assertIn('https://www.threads.com/@money.writer', text)
+
     def test_screen_drops_spam_and_price_talk(self):
         spam = dict(disc(1), excerpt='Live SOL airdrop! Claim your bitcoin allocation now')
         price = dict(disc(2), excerpt='Bitcoin is back above $47,000 tonight')
