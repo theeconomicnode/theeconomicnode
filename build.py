@@ -1941,12 +1941,10 @@ def add_byline(doc):
     return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->',
                   doc, count=1, flags=re.S)
 
-SHARED_NAMES = {'youtube': 'YouTube', 'bluesky': 'Bluesky', 'x': 'X', 'nostr': 'Nostr'}
-
 def shared_line(slug):
-    """'Watch and discuss': links to the study's narrated video on YouTube and its launch thread on Bluesky, X and
-    Nostr, read from the publishing Action's sent records (SHARED_FILE, written on the deploy by
-    tools/distribute/shared_links.py). Shown only for what actually went out; nothing before the first post."""
+    """'Watch' line: a link to the study's narrated video on YouTube, read from the publishing Action's sent records
+    (SHARED_FILE, written on the deploy by tools/distribute/shared_links.py). Shown only once the video went out.
+    No "Discuss it on Bluesky, X, Nostr" links on study pages (founder, December 14, 2026)."""
     p = os.environ.get('SHARED_FILE')
     if not p or not os.path.isfile(p):
         return ''
@@ -1961,16 +1959,12 @@ def shared_line(slug):
     parts = []
     if S.get('podcast', {}).get('youtube_public') and (v := find('narrated').get('youtube')):
         parts.append(f'<a href="{e(v)}">Watch the narrated study on YouTube</a>')
-    thread = find('thread')
-    links = [f'<a href="{e(thread[k])}">{n}</a>' for k, n in SHARED_NAMES.items() if k != 'youtube' and thread.get(k)]
-    if links:
-        parts.append('Discuss it on ' + ', '.join(links))
     if not parts:
         return ''
     return '<!--tr--><p class="shared muted" data-audio="skip">' + ' · '.join(parts) + '</p><!--/tr-->'
 
 def add_shared(doc, slug):
-    """Puts the 'Watch and discuss' line under the Listen line (or the byline), once."""
+    """Puts the 'Watch' line under the Listen line (or the byline), once."""
     line = shared_line(slug)
     if not line or 'class="shared' in doc:
         return doc
