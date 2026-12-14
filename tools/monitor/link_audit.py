@@ -52,6 +52,8 @@ def probe(url):
 
 def links(html):
     out = set()
+    # Example snippets shown as code (e.g. the embed note's shortened <a href="…">) are not links on the page.
+    html = re.sub(r'<(pre|code)\b.*?</\1>', '', html, flags=re.S | re.I)
     for u in re.findall(r'(?:href|src)="([^"]+)"', html):
         u = u.replace('&amp;', '&').strip()
         if u and not u.startswith(SKIP):
