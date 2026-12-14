@@ -1,0 +1,226 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What we do when a prediction turns out wrong",
+   "tr": "当预测被证明是错的，我们怎么做"
+  },
+  {
+   "kind": "description",
+   "en": "How our Bitcoin studies handle predictions that fail or come out narrower: fixed decision rules, published nulls and narrower claims, and why they matter.",
+   "tr": "我们的比特币研究如何处理失败或范围更窄的预测：事先固定的判定规则、公布的无效结果和更窄的结论，以及这为何重要。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> <span class=\"muted\">2026年12月14日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What we do when a prediction turns out wrong",
+   "tr": "当预测被证明是错的，我们怎么做"
+  },
+  {
+   "kind": "text",
+   "en": "Many of the patterns we expect to find in Bitcoin's data are not there, or not in the form we expected. That is normal in empirical work, and it is useful: a prediction that fails tells you something a confirmed one cannot. This note explains what we do when a test does not come out the way we predicted, using two of our published studies.",
+   "tr": "我们预期在比特币数据中找到的许多规律其实并不存在，或者并不是以我们预期的形式存在。这在实证工作中很正常，而且有用：一个失败的预测能告诉你一个被证实的预测无法告诉你的东西。本说明用我们已发布的两项研究，解释当检验结果与预测不符时我们怎么做。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物类型"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，也没有结果类型，不计作一项研究。"
+  },
+  {
+   "kind": "text",
+   "en": "Every result type is decided in advance",
+   "tr": "每种结果类型都事先确定"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's protocol fixes, before the confirming data is examined, what would count as each outcome. Every published study carries one of four result types:",
+   "tr": "每项研究的方案都会在查看确认数据之前，固定什么情况算作哪种结果。每项已发布的研究都带有四种结果类型之一："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmed:</b> the result meets the pre-stated rule as written.",
+   "tr": "<b>已确认：</b>结果按原文满足事先声明的规则。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmed, narrower:</b> it holds, but only in a more limited form than the question asked.",
+   "tr": "<b>已确认，范围更窄：</b>结果成立，但只以比问题所问更有限的形式成立。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Null:</b> the expected effect is not there, and the test could have detected it if it were.",
+   "tr": "<b>无效结果：</b>预期的效应不存在，而如果它存在，检验本来能够发现。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inconclusive:</b> the data cannot decide between the answers.",
+   "tr": "<b>无定论：</b>数据无法在几个答案之间作出判断。"
+  },
+  {
+   "kind": "text",
+   "en": "Within a study, each hypothesis is also classified separately, as supported, not supported or unresolved, against its own written rule. The study's headline has to carry the result type it earned; a study whose main test came out narrower says so in its first lines.",
+   "tr": "在一项研究内部，每个假设也会依据各自的书面规则单独归类为得到支持、未得到支持或未决。研究的标题必须体现它所得到的结果类型；主要检验结果范围更窄的研究，会在开头几行说明这一点。"
+  },
+  {
+   "kind": "text",
+   "en": "A prediction that came out the opposite way",
+   "tr": "一个结果恰好相反的预测"
+  },
+  {
+   "kind": "text",
+   "en": "Study #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, started from a familiar idea about cash: small banknotes change hands often and large ones sit in drawers. Its first frozen test predicted the same for bitcoin, that coins in smaller sizes would be spent more often than large ones.",
+   "tr": "研究 #9《<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">大额比特币流动更快，但差距已经缩小</a>》从一个关于现金的常见看法出发：小面额钞票经常易手，大面额钞票则躺在抽屉里。它的第一个冻结检验对比特币作了同样的预测，即较小面额的币会比大额的币更常被花费。"
+  },
+  {
+   "kind": "text",
+   "en": "The data said the reverse. Turnover rose with coin size in every one of eight size bands, from about 1.1 times a year for the smallest to about 45 times for the largest, and the age of coins when spent fell with size. Both hypotheses were reported as not supported, in the opposite direction.",
+   "tr": "数据给出的结论恰恰相反。在全部八个大小区间中，周转都随币的大小而上升，从最小一档每年约 1.1 次到最大一档约 45 次；币被花费时的币龄则随大小而下降。两个假设都被报告为未得到支持，且方向相反。"
+  },
+  {
+   "kind": "text",
+   "en": "The failed prediction became the study's starting point. It raised two new questions, each tested under its own rules, fixed and recorded before the test was run, with anything already seen in exploration stated in the protocol: does the size gap survive once the mix of transaction kinds is held constant (it does, though it shrinks), and has it changed over time (it has narrowed sharply since 2023)? The headline of the published study is the result of those follow-up tests, and the original failed prediction stays on the page, in the audit trail, with its numbers.",
+   "tr": "这个失败的预测成了研究的起点。它引出了两个新问题，每个问题都按各自的规则检验，这些规则在运行检验之前就已固定并记录，探索中已经看到的任何情况也都写在方案里：在交易类型的构成保持不变时，大小差距是否依然存在（依然存在，但有所缩小）？它是否随时间变化（自 2023 年以来已大幅缩小）？已发布研究的标题就是这些后续检验的结果，而最初失败的预测仍留在页面上的审计记录中，连同它的数字。"
+  },
+  {
+   "kind": "text",
+   "en": "A prediction that held, but narrower",
+   "tr": "一个成立但范围更窄的预测"
+  },
+  {
+   "kind": "text",
+   "en": "Study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, asked whether small on-chain amounts are now more often round in dollars than round in bitcoin. The answer depends on what \"round in bitcoin\" means. Against exact multiples of 10,000 sats, dollar rounding leads among small outputs in 2025. Against multiples of 1,000 sats, a finer bitcoin measure, bitcoin still leads.",
+   "tr": "研究 #1《<a href=\"/research/does-anyone-price-in-bitcoin/\">有人用比特币定价吗？</a>》问的是：链上小额金额现在按美元计为整额的情况，是否比按比特币计为整额更常见。答案取决于“按比特币计为整额”是什么意思。以 10,000 sats 的精确倍数为标准，2025 年小额输出中按美元计为整额的领先。以 1,000 sats 的倍数这一更细的比特币标准衡量，比特币仍然领先。"
+  },
+  {
+   "kind": "text",
+   "en": "The study could have led with the first comparison alone, which makes the cleaner headline. Instead its result type is \"confirmed, narrower\", and the qualification sits in the one-sentence finding: \"by a finer bitcoin measure, bitcoin still leads.\" The narrower claim is the one the evidence supports, so it is the one we publish.",
+   "tr": "这项研究本可以只突出第一个比较，那样标题会更干脆。然而它的结果类型是“已确认，范围更窄”，限定条件就写在一句话发现里：“按更细的比特币标准，比特币仍然领先。”证据支持的是范围更窄的结论，所以我们发布的就是它。"
+  },
+  {
+   "kind": "text",
+   "en": "What we never do",
+   "tr": "我们从不做的事"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change the rule after seeing the result.</b> Thresholds, groups, years and measures are not swapped after the confirming data is examined. In study #9, removing the very largest coins cut the turnover of 100+ BTC coins in 2020–22 by at most 47.2%, against a pre-stated bar of 50%. The test is reported as not supported, not rounded up.",
+   "tr": "<b>看到结果后改变规则。</b>在查看确认数据之后，门槛、分组、年份和测量方式都不会更换。在研究 #9 中，去掉最大的那些币，最多使 2020–22 年 100+ BTC 币的周转下降 47.2%，而事先声明的门槛是 50%。该检验被报告为未得到支持，而不是向上取整。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Let code overrule the written rule.</b> In the same test, a labelling error in the analysis script printed \"supported\". The written decision rule decides, so the verdict is \"not supported\". The original output is published unchanged, beside a separate correction file that explains the error and is not a rerun.",
+   "tr": "<b>让代码凌驾于书面规则之上。</b>在同一项检验中，分析脚本里的一个标签错误打印出了“supported”。决定结果的是书面判定规则，所以结论是“未得到支持”。原始输出原样公布，旁边附有一份单独的更正文件，说明这个错误，而且它不是重新运行。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Slice the data until something works.</b> A failed test is not followed by a search through other years, sizes or subsets until one passes. A new question gets its own protocol, frozen before it is run and saying what was already seen in exploration, and is reported as a follow-up, not as the original test.",
+   "tr": "<b>切分数据直到有结果。</b>检验失败之后，不会在其他年份、大小或子集中搜索，直到某一个通过为止。新问题有自己的方案，在运行前冻结，并说明探索中已经看到了什么，它被报告为后续研究，而不是原来的检验。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Call a weak test a null.</b> If the test could not have detected an effect large enough to matter, the result is \"could not tell\", not \"no effect\" (<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">how we decide whether a result is economically meaningful</a>).",
+   "tr": "<b>把一个弱检验称为无效结果。</b>如果检验本来就无法发现一个大到有意义的效应，结果就是“无法判断”，而不是“没有效应”（<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">我们如何判断一个结果在经济上是否有意义</a>）。"
+  },
+  {
+   "kind": "text",
+   "en": "Why publish what didn't work",
+   "tr": "为什么要发布不成功的结果"
+  },
+  {
+   "kind": "text",
+   "en": "A literature that only reports successes overstates how often its ideas are right. Readers cannot tell a finding that survived many attempts from one that was the only attempt shown. Publishing failed and narrower results, with the predictions they tested, lets readers see how strong each finding really is, stops others from repeating a test that has already failed, and keeps the record honest when a later study revisits the question.",
+   "tr": "只报告成功的文献，会夸大其想法正确的频率。读者无法区分一个经受住了多次尝试的发现，和一个只展示了唯一一次尝试的发现。发布失败的和范围更窄的结果，连同它们所检验的预测，能让读者看清每个发现究竟有多可靠，避免别人重复一个已经失败的检验，并在之后的研究重新探讨这个问题时让记录保持诚实。"
+  },
+  {
+   "kind": "text",
+   "en": "A failed hypothesis is not a failed study. Study #9's opening prediction was wrong, and the study is better for showing it.",
+   "tr": "假设失败不等于研究失败。研究 #9 最初的预测是错的，而这项研究因为展示了这一点而变得更好。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "本说明不涉及的内容"
+  },
+  {
+   "kind": "text",
+   "en": "It describes how a hypothesis that fails is reported inside a study. It does not cover studies that are stopped before publication because the data cannot answer the question; those decisions are made case by case and are not part of the public record unless a study is published.",
+   "tr": "它描述的是一个失败的假设在研究内部如何报告。它不涉及因数据无法回答问题而在发布前就停止的研究；这类决定逐案作出，除非研究得以发布，否则不属于公开记录。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "关于本说明"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "类型"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法说明</span> 方法层面的解释，而非实证发现"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "发布者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "许可"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "文字采用 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>；说明中的代码采用 MIT。<a href=\"/licence/\">详情</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "与所有出版物一起列入<a href=\"/research/#methods-notes\">研究登记册</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用格式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What we do when a prediction turns out wrong. Methods note. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/",
+   "tr": "The Economic Node (2026). What we do when a prediction turns out wrong [当预测被证明是错的，我们怎么做]. 方法说明. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/"
+  }
+ ]
+}

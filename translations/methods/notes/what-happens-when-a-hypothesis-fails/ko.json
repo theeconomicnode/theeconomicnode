@@ -1,0 +1,226 @@
+{
+ "lang": "ko",
+ "source": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What we do when a prediction turns out wrong",
+   "tr": "예측이 틀린 것으로 드러날 때 우리가 하는 일"
+  },
+  {
+   "kind": "description",
+   "en": "How our Bitcoin studies handle predictions that fail or come out narrower: fixed decision rules, published nulls and narrower claims, and why they matter.",
+   "tr": "우리 비트코인 연구가 실패하거나 더 좁게 나온 예측을 다루는 방법: 고정된 판정 규칙, 공개하는 영 결과와 더 좁은 주장, 그리고 그 의미."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> <span class=\"muted\">2026년 12월 14일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What we do when a prediction turns out wrong",
+   "tr": "예측이 틀린 것으로 드러날 때 우리가 하는 일"
+  },
+  {
+   "kind": "text",
+   "en": "Many of the patterns we expect to find in Bitcoin's data are not there, or not in the form we expected. That is normal in empirical work, and it is useful: a prediction that fails tells you something a confirmed one cannot. This note explains what we do when a test does not come out the way we predicted, using two of our published studies.",
+   "tr": "우리가 비트코인 데이터에서 찾으리라 예상하는 패턴 중 많은 것은 실제로 없거나, 예상한 형태로는 없습니다. 이는 실증 연구에서 흔한 일이며 유용하기도 합니다. 실패한 예측은 확인된 예측이 알려 줄 수 없는 것을 알려 주기 때문입니다. 이 노트는 검정이 예측대로 나오지 않았을 때 우리가 무엇을 하는지, 발행된 연구 두 편을 예로 들어 설명합니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "발행물 유형"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>방법론 노트: 방법론에 대한 설명이며 실증적 발견이 아닙니다.</b> 우리가 일하는 방식을 설명합니다. 어떤 결과도 보고하지 않고, 결과 유형도 없으며, 연구로 집계되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Every result type is decided in advance",
+   "tr": "모든 결과 유형은 미리 정한다"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's protocol fixes, before the confirming data is examined, what would count as each outcome. Every published study carries one of four result types:",
+   "tr": "각 연구의 프로토콜은 확인 데이터를 살펴보기 전에, 무엇을 각 결과로 볼지 고정합니다. 발행된 모든 연구에는 네 가지 결과 유형 중 하나가 붙습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmed:</b> the result meets the pre-stated rule as written.",
+   "tr": "<b>확인됨:</b> 결과가 미리 밝힌 규칙을 쓰인 그대로 충족한다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmed, narrower:</b> it holds, but only in a more limited form than the question asked.",
+   "tr": "<b>확인됨, 더 좁은 범위:</b> 성립하지만, 질문이 던진 것보다 더 제한된 형태로만 성립한다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Null:</b> the expected effect is not there, and the test could have detected it if it were.",
+   "tr": "<b>영(null) 결과:</b> 예상한 효과가 없으며, 만약 있었다면 검정이 그것을 찾아낼 수 있었다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inconclusive:</b> the data cannot decide between the answers.",
+   "tr": "<b>결론 불가:</b> 데이터로는 답들 사이에서 판단할 수 없다."
+  },
+  {
+   "kind": "text",
+   "en": "Within a study, each hypothesis is also classified separately, as supported, not supported or unresolved, against its own written rule. The study's headline has to carry the result type it earned; a study whose main test came out narrower says so in its first lines.",
+   "tr": "연구 안에서는 각 가설도 자체의 서면 규칙에 비추어 뒷받침됨, 뒷받침되지 않음, 미해결 중 하나로 따로 분류합니다. 연구의 제목은 그 연구가 얻은 결과 유형을 담아야 하며, 주요 검정이 더 좁게 나온 연구는 첫 줄에서 그렇게 밝힙니다."
+  },
+  {
+   "kind": "text",
+   "en": "A prediction that came out the opposite way",
+   "tr": "반대로 나온 예측"
+  },
+  {
+   "kind": "text",
+   "en": "Study #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, started from a familiar idea about cash: small banknotes change hands often and large ones sit in drawers. Its first frozen test predicted the same for bitcoin, that coins in smaller sizes would be spent more often than large ones.",
+   "tr": "연구 #9 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">큰 비트코인 코인일수록 빨리 움직이지만, 그 격차는 줄었다</a>는 현금에 대한 익숙한 생각에서 출발했습니다. 작은 지폐는 자주 손을 바꾸고, 큰 지폐는 서랍 속에 머문다는 것입니다. 첫 번째 동결 검정은 비트코인에 대해서도 같은 것을 예측했습니다. 즉 작은 크기의 코인이 큰 코인보다 더 자주 지출되리라는 예측입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The data said the reverse. Turnover rose with coin size in every one of eight size bands, from about 1.1 times a year for the smallest to about 45 times for the largest, and the age of coins when spent fell with size. Both hypotheses were reported as not supported, in the opposite direction.",
+   "tr": "데이터는 반대를 말했습니다. 여덟 개 크기 구간 모두에서 회전은 코인 크기와 함께 높아졌는데, 가장 작은 구간은 연간 약 1.1회, 가장 큰 구간은 약 45회였습니다. 또 지출될 때 코인의 나이는 크기가 클수록 낮아졌습니다. 두 가설 모두 반대 방향으로 뒷받침되지 않음으로 보고했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The failed prediction became the study's starting point. It raised two new questions, each tested under its own rules, fixed and recorded before the test was run, with anything already seen in exploration stated in the protocol: does the size gap survive once the mix of transaction kinds is held constant (it does, though it shrinks), and has it changed over time (it has narrowed sharply since 2023)? The headline of the published study is the result of those follow-up tests, and the original failed prediction stays on the page, in the audit trail, with its numbers.",
+   "tr": "실패한 예측이 이 연구의 출발점이 되었습니다. 그로부터 두 가지 새로운 질문이 나왔고, 각각 자체 규칙으로 검정했습니다. 규칙은 검정을 실행하기 전에 고정해 기록했고, 탐색에서 이미 본 것은 프로토콜에 밝혀 두었습니다. 트랜잭션 종류의 구성을 일정하게 유지해도 크기에 따른 격차가 남는가(남지만 줄어든다), 그리고 격차가 시간에 따라 변했는가(2023년 이후 크게 줄었다)입니다. 발행된 연구의 제목은 이 후속 검정의 결과이며, 원래의 실패한 예측은 그 숫자와 함께 페이지의 감사 기록에 그대로 남아 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "A prediction that held, but narrower",
+   "tr": "성립했지만 더 좁게 나온 예측"
+  },
+  {
+   "kind": "text",
+   "en": "Study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, asked whether small on-chain amounts are now more often round in dollars than round in bitcoin. The answer depends on what \"round in bitcoin\" means. Against exact multiples of 10,000 sats, dollar rounding leads among small outputs in 2025. Against multiples of 1,000 sats, a finer bitcoin measure, bitcoin still leads.",
+   "tr": "연구 #1 <a href=\"/research/does-anyone-price-in-bitcoin/\">비트코인으로 가격을 매기는 사람이 있는가?</a>는 온체인 소액이 이제 비트코인으로 딱 떨어지는 경우보다 달러로 딱 떨어지는 경우가 더 많은지 물었습니다. 답은 \"비트코인으로 딱 떨어진다\"가 무엇을 뜻하는지에 달려 있습니다. 10,000 sats의 정확한 배수를 기준으로 하면, 2025년 소액 출력에서는 달러로 딱 떨어지는 금액이 앞섭니다. 더 세밀한 비트코인 기준인 1,000 sats의 배수를 기준으로 하면, 비트코인이 여전히 앞섭니다."
+  },
+  {
+   "kind": "text",
+   "en": "The study could have led with the first comparison alone, which makes the cleaner headline. Instead its result type is \"confirmed, narrower\", and the qualification sits in the one-sentence finding: \"by a finer bitcoin measure, bitcoin still leads.\" The narrower claim is the one the evidence supports, so it is the one we publish.",
+   "tr": "이 연구는 제목이 더 깔끔해지는 첫 번째 비교만 내세울 수도 있었습니다. 그러나 결과 유형은 \"확인됨, 더 좁은 범위\"이며, 그 단서는 한 문장 발견 안에 들어 있습니다. \"더 세밀한 비트코인 기준으로는 비트코인이 여전히 앞선다.\" 증거가 뒷받침하는 것은 더 좁은 주장이므로, 우리는 그것을 발행합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What we never do",
+   "tr": "우리가 결코 하지 않는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change the rule after seeing the result.</b> Thresholds, groups, years and measures are not swapped after the confirming data is examined. In study #9, removing the very largest coins cut the turnover of 100+ BTC coins in 2020–22 by at most 47.2%, against a pre-stated bar of 50%. The test is reported as not supported, not rounded up.",
+   "tr": "<b>결과를 본 뒤 규칙을 바꾸기.</b> 기준값, 집단, 연도, 척도는 확인 데이터를 살펴본 뒤에 바꾸지 않습니다. 연구 #9에서 가장 큰 코인들을 빼도 2020–22년 100+ BTC 코인의 회전은 최대 47.2% 줄었을 뿐이며, 미리 밝힌 기준은 50%였습니다. 이 검정은 뒷받침되지 않음으로 보고하며, 반올림해 올리지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Let code overrule the written rule.</b> In the same test, a labelling error in the analysis script printed \"supported\". The written decision rule decides, so the verdict is \"not supported\". The original output is published unchanged, beside a separate correction file that explains the error and is not a rerun.",
+   "tr": "<b>코드가 서면 규칙을 뒤집게 두기.</b> 같은 검정에서 분석 스크립트의 라벨 오류 때문에 \"supported\"가 출력되었습니다. 결정하는 것은 서면 판정 규칙이므로 판정은 \"뒷받침되지 않음\"입니다. 원래 출력은 바꾸지 않고 공개하며, 그 옆에 오류를 설명하는 별도의 수정 파일을 둡니다. 이것은 재실행이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Slice the data until something works.</b> A failed test is not followed by a search through other years, sizes or subsets until one passes. A new question gets its own protocol, frozen before it is run and saying what was already seen in exploration, and is reported as a follow-up, not as the original test.",
+   "tr": "<b>무언가 맞을 때까지 데이터를 쪼개기.</b> 검정이 실패한 뒤, 하나가 통과할 때까지 다른 연도, 크기, 부분집합을 뒤지지 않습니다. 새 질문에는 자체 프로토콜을 두어 실행 전에 동결하고 탐색에서 이미 본 것을 밝히며, 원래 검정이 아니라 후속 연구로 보고합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Call a weak test a null.</b> If the test could not have detected an effect large enough to matter, the result is \"could not tell\", not \"no effect\" (<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">how we decide whether a result is economically meaningful</a>).",
+   "tr": "<b>약한 검정을 영 결과라고 부르기.</b> 중요할 만큼 큰 효과를 그 검정이 찾아낼 수 없었다면, 결과는 \"효과 없음\"이 아니라 \"판단할 수 없음\"입니다(<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">결과가 경제적으로 의미 있는지 판단하는 방법</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "Why publish what didn't work",
+   "tr": "효과가 없었던 것을 발행하는 이유"
+  },
+  {
+   "kind": "text",
+   "en": "A literature that only reports successes overstates how often its ideas are right. Readers cannot tell a finding that survived many attempts from one that was the only attempt shown. Publishing failed and narrower results, with the predictions they tested, lets readers see how strong each finding really is, stops others from repeating a test that has already failed, and keeps the record honest when a later study revisits the question.",
+   "tr": "성공만 보고하는 문헌은 그 생각이 맞는 빈도를 부풀립니다. 독자는 많은 시도를 견뎌 낸 발견과, 보여 준 유일한 시도였던 발견을 구분할 수 없습니다. 실패한 결과와 더 좁은 결과를 그것이 검정한 예측과 함께 발행하면, 독자는 각 발견이 실제로 얼마나 강한지 볼 수 있고, 다른 사람들이 이미 실패한 검정을 되풀이하지 않게 되며, 이후 연구가 같은 질문을 다시 다룰 때도 기록이 정직하게 유지됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "A failed hypothesis is not a failed study. Study #9's opening prediction was wrong, and the study is better for showing it.",
+   "tr": "실패한 가설은 실패한 연구가 아닙니다. 연구 #9의 첫 예측은 틀렸고, 연구는 그것을 보여 준 덕분에 더 나아졌습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "이 노트가 다루지 않는 것"
+  },
+  {
+   "kind": "text",
+   "en": "It describes how a hypothesis that fails is reported inside a study. It does not cover studies that are stopped before publication because the data cannot answer the question; those decisions are made case by case and are not part of the public record unless a study is published.",
+   "tr": "이 노트는 실패한 가설을 연구 안에서 어떻게 보고하는지 설명합니다. 데이터가 질문에 답할 수 없어 발행 전에 중단한 연구는 다루지 않습니다. 그런 결정은 사안별로 내리며, 연구가 발행되지 않는 한 공개 기록에 포함되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "이 노트에 대하여"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "유형"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">방법론 노트</span> 방법론에 대한 설명이며 실증적 발견이 아님"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026년 12월 14일"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "발행처"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "라이선스"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "본문 <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, 노트에 포함된 코드는 MIT. <a href=\"/licence/\">자세히</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "색인"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "모든 발행물과 함께 <a href=\"/research/#methods-notes\">연구 등록부</a>에 수록"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "인용 방법"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What we do when a prediction turns out wrong. Methods note. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/",
+   "tr": "The Economic Node (2026). What we do when a prediction turns out wrong [예측이 틀린 것으로 드러날 때 우리가 하는 일]. 방법론 노트. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/"
+  }
+ ]
+}
