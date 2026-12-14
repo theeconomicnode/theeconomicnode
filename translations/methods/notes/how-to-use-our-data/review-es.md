@@ -1,35 +1,27 @@
 # Translation review: /es/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `f3d33366861437f6caf7e345b7f60b2bfeb5694809a4eeff83d6e0576b4c37dc`; 6301 tokens in, 3802 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `fcf48240d263d171010a9d7958d23b39425691ae3f292ea5142becf60fd8a8d3`; 6544 tokens in, 2995 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve how the rounding figures are calculated, what the table excludes, and which limitations apply when readers reuse the data.
+Solo después de aplicar las correcciones indicadas. La traducción debe conservar la distinción entre los datos utilizados y el respaldo de un hallazgo, identificar sin ambigüedad las transacciones por lotes y no añadir al criterio del primer año una condición de adelantamiento.
 
 ## Findings
 
-- **F1** (major, segment 2): “Reconstruya un hallazgo publicado” omits “in a few lines,” so the description no longer says that the finding can be reproduced with a short example.  
-  Proposed fix: reconstruya un hallazgo publicado en pocas líneas y explore sus propias preguntas.
-- **F2** (major, segment 18): “En su mayor unidad redonda” does not clearly identify which column gets the count: the one for the largest rounding unit of which the output amount is an exact multiple.  
-  Proposed fix: Las columnas <code>btc_round_*</code> son mutuamente excluyentes: cada salida se cuenta una sola vez, en la columna correspondiente a la mayor unidad de redondeo de la que su importe es múltiplo exacto.
-- **F3** (critical, segment 19): “Se corrige por azar” reads as though the correction happens by chance. The English says the calculation adjusts for amounts that happen to be near a round dollar figure.  
-  Proposed fix: El redondeo en dólares se ajusta para descontar las coincidencias debidas al azar:
-- **F4** (critical, segment 22): “El 2.0 % eran redondas a 10 000 sats” can be read as amounts rounded to a value of 10 000 sats. The finding counts amounts that are multiples of 10 000 sats.  
-  Proposed fix: y el 2.0 % tenía un importe que era múltiplo de 10 000 sats
-- **F5** (major, segment 29): “Importaciones de una línea” can suggest importing a single row of data rather than importing the data with a one-line instruction.  
-  Proposed fix: El README también incluye instrucciones de una sola línea para importar los datos en hojas de cálculo.
-- **F6** (major, segment 31): “Transacciones agrupadas” suggests that separate transactions are grouped together. “Batched transactions” refers to individual transactions that group outputs.  
-  Proposed fix: Cambie <code>shape</code> a <code>batch</code> para ver en qué se diferencian las transacciones que agrupan salidas
-- **F7** (major, segment 33): “Un corte nuevo” can be read as a new snapshot of the data. The caution is about choosing a new way to break down data that have already been examined.  
-  Proposed fix: <b>Un nuevo desglose de los datos es exploratorio.</b>
-- **F8** (major, segment 34): “Incluido el cambio” does not clearly say that change outputs are included in the output count.  
-  Proposed fix: La tabla cuenta las salidas, incluidas las salidas de cambio,
-- **F9** (critical, segment 34): “Los [pagos] custodiados” describes payments as being held in custody rather than identifying payments made through custodial services, which the table cannot observe.  
-  Proposed fix: y no puede observar los pagos por Lightning ni los realizados a través de servicios de custodia.
-- **F10** (critical, segment 34): “A partir de él” points to the study rather than the data. The caution applies the study's limitations to anything built from the data, including independent reuse.  
-  Proposed fix: Cada limitación de la sección "Lo que no muestra" del estudio se aplica a todo lo que construya a partir de esos datos.
+- **F1** (major, segment 2): «Pruebe sus preguntas» suena a poner a prueba las preguntas mismas, no a usar los datos para investigar preguntas que el lector se plantee.  
+  Proposed fix: y busque respuestas a sus propias preguntas.
+- **F2** (major, segment 5): «Probar una pregunta propia» suena a evaluar la pregunta, en vez de investigarla con los datos.  
+  Proposed fix: ¿Quiere examinar usted mismo las cifras de un estudio o buscar respuesta a una pregunta que usted se plantee?
+- **F3** (critical, segment 5): «Los datos que lo respaldan» afirma que los datos avalan el estudio. El inglés solo identifica los datos en los que se basa.  
+  Proposed fix: Cada estudio que publicamos incluye los datos en los que se basa, que se pueden usar libremente para cualquier fin.
+- **F4** (major, segment 29): «Instrucciones de una sola línea» puede leerse como indicaciones escritas sobre cómo importar los datos. El inglés dice que el README ofrece importaciones que se realizan en una sola línea.  
+  Proposed fix: El README también incluye ejemplos que importan los datos en hojas de cálculo con una sola línea.
+- **F5** (major, segment 31): «Transacciones que agrupan salidas» sustituye la categoría de transacciones por lotes por una descripción más amplia que también puede abarcar transacciones con una salida de pago y otra de cambio.  
+  Proposed fix: las transacciones por lotes
+- **F6** (critical, segment 33): «El año en que los dólares pasan por primera vez a la cabeza» sugiere un adelantamiento respecto de un año anterior. «The year in which dollars first lead» identifica el primer año en que se observa la ventaja, sin exigir una transición observada.  
+  Proposed fix: la regla para determinar el primer año en que la proporción de salidas redondas en dólares supera a la de salidas redondas en sats
 
 ## Could not verify
 
-- The Python, DuckDB SQL, and R code examples were not included, so their contents and outputs could not be checked.
-- The linked files and the cited study were not supplied, so their contents, including the referenced section heading and findings, could not be checked independently.
+- Los bloques de código de los ejemplos de Python, DuckDB SQL y R no se incluyeron, por lo que no se pudo verificar que se conservaran sin cambios.
+- No se incluyó la traducción del estudio citado, por lo que no se pudo comprobar si el título de sección «Lo que no muestra» coincide con el que se usa allí.
