@@ -1,0 +1,74 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-check-2026",
+ "post_sha256": "a493b90b7eef9a1b51d5df36e391e3fc1bbebf4bf486e1beca9337fe80d9107a",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0175,
+ "usage": {
+  "prompt_tokens": 24300,
+  "completion_tokens": 7378,
+  "total_tokens": 31678,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3591,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The rates and the persistence caveat match the study, but the post should state what the advance check tested and make clear that the partial-year rate was annualised.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“2026 check, set in advance” and “set one check in advance” do not say what counted as passing. X's reference to whether “the pattern has persisted” also leaves room to read the check as covering all eight sizes. The numbers themselves are correctly limited to the 100 BTC or more band.",
+   "fix": "Add: “The pre-set check was whether it fell to half the 2020–22 level or below.” Use “This checks one band's level, not the whole pattern across sizes” before the persistence caveat."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "“18 times a year” and “18.0 in 2026 to December 8” give the right rate and cutoff but leave readers to infer that the partial year was annualised. The public copy also does not explain that “spent” includes coin movement within one owner's wallets.",
+   "fix": "Use “2026 to December 8, annualised” for the rate and add “Coins, not people; transfers between one owner's wallets count.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, lollipop chart alt",
+   "problem": "“Lollipop chart of turnover per year” identifies the unit and periods, but the supplied chart text does not carry the published source credit.",
+   "fix": "Retain “Source: The Economic Node” with the chart."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“2026 check, set in advance” and “We kept 2026 aside” lead with the research process rather than what the check found.",
+   "fix": "Lead with “No observed return by December 8, 2026” and put the advance check after the rates."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image attachment",
+   "problem": "The supplied “Lollipop chart” alt indicates an image in the X version, which is text only under the house format.",
+   "fix": "Keep the finding in the X text and drop the image and its alt from that version."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered lollipop chart retains its source credit and labels the partial-year rate as annualised."
+ ],
+ "responses": {}
+}

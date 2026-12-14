@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-year-after-year",
+ "post_sha256": "62347afa07ccfa0b0facfbf809847062f163c4b9dc29a96684c58bd980cb021c",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0175,
+ "usage": {
+  "prompt_tokens": 24300,
+  "completion_tokens": 7378,
+  "total_tokens": 31678,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3591,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The yearly rankings match the full results; the main improvements are to explain what counts as spending and retain the chart credit.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Quietest” and “busiest” are rankings by bitcoin spent relative to holdings, not by payments or how often individual coins move. The denominator is present, but none of the versions tells readers that spending includes own-wallet transfers.",
+   "fix": "Add “Coins, not people; transfers between one owner's wallets count.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, heatmap alt",
+   "problem": "“Heatmap of turnover per year for eight coin sizes” retains the period, unit and reading cue, but the supplied chart text omits the published source credit.",
+   "fix": "Retain “Source: The Economic Node” with the heatmap."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Measured by spending for the amount held, the smallest band measured” repeats “measured” and introduces “sats” without explaining the unit.",
+   "fix": "Use “In every year from 2014 to 2025 the smallest coins were the quietest,” then identify the band and add “A sat is a hundred-millionth of a bitcoin.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 and image attachment",
+   "problem": "“The smallest bitcoin coins we tested” does not name the band, and the supplied “Heatmap” alt indicates an image in the text-only X version.",
+   "fix": "Name “1,000–10,000 sats” in the text and drop the image and its alt from the X version."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered heatmap retains its source credit."
+ ],
+ "responses": {}
+}

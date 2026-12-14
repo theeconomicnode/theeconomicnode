@@ -1,0 +1,82 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread",
+ "post_sha256": "08da4ec48bf771f1d3040446dd9736a4b89607550d95482c922b9999d081f092",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0687,
+ "usage": {
+  "prompt_tokens": 19332,
+  "completion_tokens": 3002,
+  "total_tokens": 22334,
+  "prompt_tokens_details": {
+   "cached_tokens": 2037,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The fitted figures and the own-wallet caveat match the study, but the post should name the bands being compared and make clear that the chart measures bitcoin spent relative to holdings, not how often an individual coin moves.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Big coins”, “small coins” and “all eight sizes” leave the measured bands unnamed, and the opening sentence does not give the period for the overall finding. The study compares bands of outputs of 1,000 sats or more, with 100 BTC or more at the top.",
+   "fix": "Specify “over 2014–2025”, “coins of 100 BTC or more” and “coins of 1,000–10,000 sats” when introducing the finding."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The gap … was about 54 times” and “the gap … fell from about 54 times” identify the line through all eight sizes but leave its endpoints implicit. Make the distinction explicit for human review: the fitted gap fell between the first two periods, whereas the direct comparison of the largest and smallest bands rose. Both show a much smaller gap in 2023–25.",
+   "fix": "Use the study’s wording: “drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Turnover per year” and “the smallest coins turned over … times a year” give the dates and approved figures, but the alt text does not explain the denominator or name the source. On its own, it can sound as though an individual coin was spent repeatedly.",
+   "fix": "Describe the measure as “how many times a year each coin size was spent, for the amount held” and retain the dates and figures. Add “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin held in big coins” uses “coin” in its technical sense without explaining it at first use. The later caveat distinguishes coins from people but does not define a coin.",
+   "fix": "Gloss “coin” as “a separate piece of bitcoin: an amount created by one transaction and used up whole by a later one.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, transition from part 1 to part 2",
+   "problem": "The thread moves from “the gap has narrowed” straight to “This is about coins, not people”, skipping the economic interpretation in the house sequence.",
+   "fix": "Before the caveat, add “coin size alone can't be used to tell working balances from savings.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image alt",
+   "problem": "The “Dot plot” alt text indicates a chart attachment, but the X version is meant to be text only.",
+   "fix": "Remove the chart and its alt text from the X version; keep the fitted comparison in the thread text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the attached chart itself retains the source, units, date range and caption; only its alt text was supplied."
+ ],
+ "responses": {}
+}
