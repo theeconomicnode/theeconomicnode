@@ -1,0 +1,246 @@
+{
+ "lang": "ja",
+ "source": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
+   "tr": "ビットコイン自身の記録からわかること、わからないこと"
+  },
+  {
+   "kind": "description",
+   "en": "What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.",
+   "tr": "ビットコインのフルノードが正確に記録するもの、推測しかできないもの、決して観察できないもの、そして私たちの研究が各証拠をどう表示するか。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> <span class=\"muted\">2026年12月14日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What Bitcoin's own records can and can't tell us",
+   "tr": "ビットコイン自身の記録からわかること、わからないこと"
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "私たちの研究はすべて、自前のビットコインのフルノードから読み取ったデータから始まります。これはブロックチェーンの完全なコピーで、ビットコインのルールに照らして検証されています。そのおかげで、一つの経済についてまれに見るほど完全な記録が得られます。同時に、まれに見るほど狭い記録でもあります。このノートでは、ノードが正確に記録するもの、そこから推測するしかないもの、そして決して見えないものを説明します。"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "出版物の種類"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類も割り当てられず、研究としては数えません。"
+  },
+  {
+   "kind": "text",
+   "en": "What the node records exactly",
+   "tr": "ノードが正確に記録するもの"
+  },
+  {
+   "kind": "text",
+   "en": "A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:",
+   "tr": "フルノードは、2009 年の最初のブロック以降のすべてのブロックをダウンロードし、その中のすべてのトランザクションをプロトコルのルールに照らして検証します。標本抽出も推定も一切ありません。各トランザクションについて、ノードは次のことを知っています。"
+  },
+  {
+   "kind": "text",
+   "en": "which earlier outputs it spends (its inputs) and which new outputs it creates, with their exact amounts in satoshis;",
+   "tr": "それがどの過去の出力（アウトプット）を使うか（その入力）と、どの新しい出力を作るか。金額は satoshi 単位で正確にわかります。"
+  },
+  {
+   "kind": "text",
+   "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
+   "tr": "各出力に付いている支出条件の種類（スクリプトの種類）。そこから、どの出力がビットコインの金額ではなくデータの運び手なのかがわかります。"
+  },
+  {
+   "kind": "text",
+   "en": "the block it was confirmed in, and from that its order relative to every other transaction;",
+   "tr": "それが承認されたブロック。そこから、ほかのすべてのトランザクションに対する順序がわかります。"
+  },
+  {
+   "kind": "text",
+   "en": "its fee, which is simply inputs minus outputs, and its size.",
+   "tr": "その手数料（入力から出力を引いただけのもの）と、そのサイズ。"
+  },
+  {
+   "kind": "text",
+   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Study #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
+   "tr": "ここから、いくつかの量は正確に再構成できます。最もはっきりしているのはコインのストックです。これまでに作られたすべての出力から、これまでに使われたすべての出力を引くと、任意のブロックでの未使用のコインの全体が、それぞれの年齢と大きさとともに得られます。研究 #9「<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">大口のビットコインのコインほど速く動くが、その差は縮まっている</a>」はまさにこれを行っています。検定を一つも実行する前に、再構成したストックがプロトコルによって発行されたビットコインと一致するかを確認し、ブロック 979,414 の時点で発行済みビットコインの 99.9996% に達しました。こうした確認ができるのは、記録が完全だからです。"
+  },
+  {
+   "kind": "text",
+   "en": "What it records only roughly",
+   "tr": "大まかにしか記録しないもの"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighbouring day.",
+   "tr": "<b>時刻。</b>各ブロックには、それを見つけたマイナーが設定したタイムスタンプが付いています。ビットコインのルールはこれを一定の範囲内（直前の十一ブロックの中央値より後で、ネットワークの時刻より二時間を超えて先に進まない）に収めますが、正確ではありません。日単位のパターンはおおむね使えますが、タイムスタンプは正確な時刻についての主張を支えるほど精密ではありません。日付の境目に近い活動が、隣の日に割り振られることもあります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
+   "tr": "<b>未承認のトランザクション。</b>ノードは承認を待っているトランザクション（その mempool）を、待っている間しか見ることができず、その履歴を残しません。過去の待ち行列や、置き換えられた、あるいは承認されなかった手数料の提示は、ブロックチェーンには載っていません。"
+  },
+  {
+   "kind": "text",
+   "en": "What can only be inferred",
+   "tr": "推測するしかないもの"
+  },
+  {
+   "kind": "text",
+   "en": "The chain records coins and spending conditions, not owners. Anything about who holds or moves bitcoin has to be inferred, and every inference is an assumption that can fail:",
+   "tr": "チェーンが記録するのはコインと支出条件であって、所有者ではありません。誰がビットコインを持ち、動かしているかについては、すべて推測するしかなく、推測はどれも外れうる仮定です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
+   "tr": "<b>支払い。</b>出力は支払いではありません。お釣り、バッチ、統合、自分のウォレット間の送金は、どれも誰にも支払わない出力を作ります（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">トランザクションが支払いではないとき</a>）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
+   "tr": "<b>所有。</b>経験則を使えば、おそらく同じ主体が管理しているコインをまとめることはできますが、それは推測にすぎず、ウォレットのソフトウェアはそれを無効にしようとし、その精度は時とともに変わります。私たちの研究が記述するのはコインとトランザクションであって、人ではありません。また、誰かを特定しようとはしません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>保有。</b>コインが使われたときの年齢は正確です。誰かがビットコインをどれだけ長く持っていたかは、それとは別のことです。コインは自分のウォレット間で動かすことができ、そうすると誰も売っていないのにその年齢はリセットされます。"
+  },
+  {
+   "kind": "text",
+   "en": "Where a study uses a measure of this kind, it is labelled a <b>proxy</b>: an indirect measure used to infer an economic behaviour, kept apart from what was observed directly.",
+   "tr": "研究でこの種の尺度を使う場合は、<b>代理指標</b>と表示します。経済的な行動を推測するために使う間接的な尺度で、直接観察したものとは区別します。"
+  },
+  {
+   "kind": "text",
+   "en": "What needs evidence from outside the chain",
+   "tr": "チェーンの外からの証拠が必要なもの"
+  },
+  {
+   "kind": "text",
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "ノードからはまったく答えられない問いもあります。チェーンには価格がありません。ある金額がドルで切りのよい数字だったかを知るために、研究 #1「<a href=\"/research/does-anyone-price-in-bitcoin/\">ビットコイン建てで価格を付ける人はいるのか？</a>」は、外部の情報源による日次終値ですべての出力を評価しています。その価格は<b>外部データセット</b>であり、研究はそのことを、それに伴う限界も含めて明記しています。価格が大きく動いた日には、日次終値ではドルで切りのよい金額の一部を見逃します。"
+  },
+  {
+   "kind": "text",
+   "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
+   "tr": "私たちの研究は、重要な主張のそれぞれを、何に基づいているかで表示します。<b>ノードのデータ</b>、<b>代理指標</b>、<b>外部データセット</b>のいずれかです（<a href=\"/methods/\">私たちの方法の仕組み</a>）。記事が代理指標や外部の結果を、直接観察したものとして示すことはありません。"
+  },
+  {
+   "kind": "text",
+   "en": "What it can never see",
+   "tr": "決して見えないもの"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
+   "tr": "<b>チェーン外の支払い。</b>Lightning による支払いや、取引所などのカストディアル口座の中での支払いは、それに資金を入れたり決済したりするトランザクションを通してしか見えません。小口の支払いがチェーンの外に移ると、チェーン上では小口の支払いが減ったように見えます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Purpose and intent.</b> Why someone sent a transaction, what was bought, or whether a price was set in dollars or in bitcoin.",
+   "tr": "<b>目的と意図。</b>なぜ誰かがトランザクションを送ったのか、何が買われたのか、価格がドルで付けられたのかビットコインで付けられたのか。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>People.</b> How many users there are, who they are, or where they live.",
+   "tr": "<b>人。</b>利用者が何人いるか、誰なのか、どこに住んでいるか。"
+  },
+  {
+   "kind": "text",
+   "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
+   "tr": "これらはデータの限界であって、努力が足りないのではありません。だから、それを避けて推定するのではなく、はっきり述べます。各研究の「示していないこと」のセクションで、その結果にとって重要な限界を挙げています。"
+  },
+  {
+   "kind": "text",
+   "en": "What we publish from the node",
+   "tr": "ノードから公開しているもの"
+  },
+  {
+   "kind": "text",
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. Study #1's daily table, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "私たちが公開するデータは集計値だけです。日、大きさの区分、トランザクションの形ごとの件数と合計です。アドレス、トランザクション識別子、個々の金額は含みません。たとえば研究 #1 の日次の表は、UTC の一日、トランザクションの形、ドルでの大きさの区分ごとに一行で、その <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> がすべての列を説明しています。自分のフルノードを持つ人なら誰でも、同じブロックから同じ集計値を再構成できます。だから私たちは日付だけでなくブロックの範囲を示しています。"
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "このノートで扱わないこと"
+  },
+  {
+   "kind": "text",
+   "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
+   "tr": "このノートは、フルノードが提供する証拠の種類を説明するものです。私たちのデータ抽出の仕組みを詳しく説明するものではなく、それを動かしているマシンについては決して説明しません。"
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "このノートについて"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "種類"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">方法ノート</span> 方法論の説明であり、実証的な知見ではありません"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "公開日"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "発行者"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "ライセンス"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "本文は <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>、ノート内のコードは MIT です。<a href=\"/licence/\">詳細</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "索引"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "すべての出版物とともに<a href=\"/research/#methods-notes\">研究登録簿</a>に掲載"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "引用形式"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [ビットコイン自身の記録からわかること、わからないこと]. 方法ノート. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "lang": "pt-BR",
+ "source": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
+   "tr": "O que os registros do Bitcoin podem e não podem nos dizer"
+  },
+  {
+   "kind": "description",
+   "en": "What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.",
+   "tr": "O que um nó completo de Bitcoin registra com exatidão, o que só pode ser inferido e o que ele nunca observa, e como nossos estudos rotulam cada caso."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> <span class=\"muted\">14 de dezembro de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What Bitcoin's own records can and can't tell us",
+   "tr": "O que os próprios registros do Bitcoin podem e não podem nos dizer"
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "Todos os nossos estudos partem de dados lidos do nosso próprio nó completo de Bitcoin: uma cópia completa da blockchain, verificada pelas regras do Bitcoin. Isso dá um registro excepcionalmente completo de uma economia. É também um registro excepcionalmente estreito. Esta nota expõe o que o nó registra com exatidão, o que só pode ser inferido a partir dele e o que ele nunca consegue ver."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Tipo de publicação"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Nota metodológica: uma explicação metodológica, não um achado empírico.</b> Explica como trabalhamos. Não relata nenhum resultado, não tem tipo de resultado e não é contabilizada como estudo."
+  },
+  {
+   "kind": "text",
+   "en": "What the node records exactly",
+   "tr": "O que o nó registra com exatidão"
+  },
+  {
+   "kind": "text",
+   "en": "A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:",
+   "tr": "Um nó completo baixa todos os blocos desde o primeiro, de 2009, e verifica cada transação neles pelas regras do protocolo. Nada é amostrado e nada é estimado. De cada transação ele sabe:"
+  },
+  {
+   "kind": "text",
+   "en": "which earlier outputs it spends (its inputs) and which new outputs it creates, with their exact amounts in satoshis;",
+   "tr": "quais saídas anteriores ela gasta (suas entradas) e quais novas saídas ela cria, com seus valores exatos em satoshis;"
+  },
+  {
+   "kind": "text",
+   "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
+   "tr": "o tipo de condição de gasto que cada saída carrega (seu tipo de script) e, portanto, quais saídas são portadoras de dados e não quantias de bitcoin;"
+  },
+  {
+   "kind": "text",
+   "en": "the block it was confirmed in, and from that its order relative to every other transaction;",
+   "tr": "o bloco em que foi confirmada e, a partir dele, sua ordem em relação a todas as outras transações;"
+  },
+  {
+   "kind": "text",
+   "en": "its fee, which is simply inputs minus outputs, and its size.",
+   "tr": "sua taxa, que é simplesmente as entradas menos as saídas, e seu tamanho."
+  },
+  {
+   "kind": "text",
+   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Study #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
+   "tr": "A partir disso, algumas grandezas podem ser reconstruídas com exatidão. A mais clara é o estoque de moedas: todas as saídas já criadas, menos todas as saídas já gastas, dão o conjunto completo de moedas não gastas em qualquer bloco, com a idade e o tamanho de cada uma. O estudo #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu</a>, faz exatamente isso. Antes de rodar qualquer um dos seus testes, ele verificou que o estoque reconstruído batia com o bitcoin emitido pelo protocolo, e no bloco 979.414 chegava a 99,9996% do bitcoin emitido. Uma verificação assim só é possível porque o registro é completo."
+  },
+  {
+   "kind": "text",
+   "en": "What it records only roughly",
+   "tr": "O que ele registra só de forma aproximada"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighbouring day.",
+   "tr": "<b>Tempo.</b> Cada bloco traz um carimbo de tempo definido pelo minerador que o encontrou. As regras do Bitcoin o mantêm dentro de limites (posterior à mediana dos onze blocos anteriores e no máximo duas horas à frente do horário da rede), mas não exato. Padrões diários costumam ser utilizáveis, mas os carimbos de tempo não são precisos o bastante para sustentar afirmações sobre horários exatos. A atividade perto da virada do dia também pode ser atribuída ao dia vizinho."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
+   "tr": "<b>Transações não confirmadas.</b> Um nó vê as transações à espera de confirmação (seu mempool) só enquanto esperam, e não guarda histórico delas. Filas passadas e lances de taxa que foram substituídos ou nunca confirmados não estão na blockchain."
+  },
+  {
+   "kind": "text",
+   "en": "What can only be inferred",
+   "tr": "O que só pode ser inferido"
+  },
+  {
+   "kind": "text",
+   "en": "The chain records coins and spending conditions, not owners. Anything about who holds or moves bitcoin has to be inferred, and every inference is an assumption that can fail:",
+   "tr": "A cadeia registra moedas e condições de gasto, não donos. Tudo sobre quem detém ou movimenta bitcoin precisa ser inferido, e cada inferência é uma suposição que pode falhar:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
+   "tr": "<b>Pagamentos.</b> Uma saída não é um pagamento. Troco, lotes, consolidação e transferências entre as próprias carteiras criam saídas que não pagam ninguém (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">quando uma transação não é um pagamento</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
+   "tr": "<b>Propriedade.</b> Regras práticas podem agrupar moedas que provavelmente são controladas em conjunto, mas são palpites, os softwares de carteira trabalham para frustrá-las e a precisão delas muda com o tempo. Nossos estudos descrevem moedas e transações, nunca pessoas, e não tentamos identificar ninguém."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>Posse.</b> A idade de uma moeda quando é gasta é exata. Por quanto tempo alguém manteve bitcoin não é a mesma coisa: uma moeda pode ser movida entre as próprias carteiras, zerando sua idade, sem que ninguém venda."
+  },
+  {
+   "kind": "text",
+   "en": "Where a study uses a measure of this kind, it is labelled a <b>proxy</b>: an indirect measure used to infer an economic behaviour, kept apart from what was observed directly.",
+   "tr": "Quando um estudo usa uma medida desse tipo, ela é rotulada como <b>aproximação</b>: uma medida indireta usada para inferir um comportamento econômico, mantida separada do que foi observado diretamente."
+  },
+  {
+   "kind": "text",
+   "en": "What needs evidence from outside the chain",
+   "tr": "O que exige evidência de fora da cadeia"
+  },
+  {
+   "kind": "text",
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "Algumas perguntas não podem ser respondidas a partir do nó de jeito nenhum. A cadeia não tem preços: para saber se uma quantia era redonda em dólares, o estudo #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Alguém define preços em bitcoin?</a>, avalia cada saída pelo preço de fechamento diário de uma fonte externa. Esse preço é um <b>conjunto de dados externo</b>, e o estudo diz isso, incluindo os limites que ele traz: um fechamento diário deixa passar algumas quantias redondas em dólares nos dias em que o preço se move muito."
+  },
+  {
+   "kind": "text",
+   "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
+   "tr": "Nossos estudos rotulam cada afirmação relevante pelo que a sustenta: <b>dados do nó</b>, uma <b>aproximação</b> ou um <b>conjunto de dados externo</b> (<a href=\"/methods/\">como funcionam nossos métodos</a>). O artigo nunca apresenta uma aproximação ou um resultado externo como algo observado diretamente."
+  },
+  {
+   "kind": "text",
+   "en": "What it can never see",
+   "tr": "O que ele nunca consegue ver"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
+   "tr": "<b>Pagamentos fora da cadeia.</b> Pagamentos pela Lightning ou dentro de contas custodiais, como as de corretoras, só são visíveis pelas transações que os financiam ou liquidam. Uma migração de pagamentos pequenos para fora da cadeia parece, na cadeia, uma queda dos pagamentos pequenos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Purpose and intent.</b> Why someone sent a transaction, what was bought, or whether a price was set in dollars or in bitcoin.",
+   "tr": "<b>Propósito e intenção.</b> Por que alguém enviou uma transação, o que foi comprado, ou se um preço foi definido em dólares ou em bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>People.</b> How many users there are, who they are, or where they live.",
+   "tr": "<b>Pessoas.</b> Quantos usuários existem, quem são ou onde moram."
+  },
+  {
+   "kind": "text",
+   "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
+   "tr": "Esses são limites dos dados, não falta de esforço, então nós os declaramos em vez de fazer estimativas que os contornem. A seção \"O que ele não mostra\" de cada estudo aponta os que importam para o seu resultado."
+  },
+  {
+   "kind": "text",
+   "en": "What we publish from the node",
+   "tr": "O que publicamos a partir do nó"
+  },
+  {
+   "kind": "text",
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. Study #1's daily table, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "Nossas publicações de dados são apenas agregados: contagens e somas por dia, classe de tamanho ou formato de transação. Elas não contêm endereços, identificadores de transação nem valores individuais. A tabela diária do estudo #1, por exemplo, tem uma linha por dia UTC, formato de transação e classe de tamanho em dólares, e seu <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> descreve cada coluna. Qualquer pessoa com seu próprio nó completo pode reconstruir os mesmos agregados a partir dos mesmos blocos; é por isso que informamos intervalos de blocos, e não só datas."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "O que esta nota não cobre"
+  },
+  {
+   "kind": "text",
+   "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
+   "tr": "Ela descreve os tipos de evidência que um nó completo fornece. Não descreve em detalhe como funciona nossa extração de dados e nunca descreve a máquina em que ela roda."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Sobre esta nota"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tipo"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Nota metodológica</span> Explicação metodológica, não um achado empírico"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Publicada em"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "14 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Publicado por"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "Licença"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Texto <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; código incluído na nota, MIT. <a href=\"/licence/\">Detalhes</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Índice"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Listada no <a href=\"/research/#methods-notes\">registro de pesquisas</a> com todas as publicações"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Como citar"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [O que os próprios registros do Bitcoin podem e não podem nos dizer]. Nota metodológica. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+  }
+ ]
+}
