@@ -75,7 +75,7 @@
   {
    "kind": "text",
    "en": "<b>The address never changes its contents.</b> Data at <code>/v1/</code> is fixed at publication. If a study is corrected or extended, the new data gets a new path (<code>/v2/</code>), so code pointing at version 1 keeps returning the numbers it was written for. Changes are announced in the data change feed (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>).",
-   "tr": "<b>이 주소의 내용은 절대 바뀌지 않습니다.</b> <code>/v1/</code>의 데이터는 발표 시점에 고정됩니다. 연구가 정정되거나 확장되면 새 데이터는 새 경로(<code>/v2/</code>)를 받으므로, 버전 1을 가리키는 코드는 작성 당시의 숫자를 계속 반환합니다. 변경 사항은 데이터 변경 피드(<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>)에서 알립니다."
+   "tr": "<b>이 주소의 내용은 절대 바뀌지 않습니다.</b> <code>/v1/</code>의 데이터는 발표 시점에 고정됩니다. 연구가 정정되거나 확장되면 새 데이터는 새 경로(<code>/v2/</code>)를 받으므로, 버전 1을 가리키는 코드는 처음부터 대상으로 삼은 그 버전의 수치를 계속 반환합니다. 변경 사항은 데이터 변경 피드(<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>)에서 알립니다."
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "연구 #1의 발견 F1은 다음과 같습니다. \"2025년 단순 트랜잭션의 소액 출력(100달러 미만) 중 3.9%는 달러 기준으로 딱 떨어졌고(우연 제외), 2.0%는 10,000 sats 단위로 딱 떨어졌다.\" 발견 N1은 5.6%가 1,000 sats의 배수였다고 덧붙입니다. 아래의 각 예제는 이 세 숫자를 모두 재현합니다."
+   "tr": "연구 #1의 발견 F1은 다음과 같습니다. \"2025년 단순 트랜잭션의 소액 출력(100달러 미만) 중 3.9%는 달러 기준으로 딱 떨어졌고(우연히 일치할 것으로 예상되는 비중을 뺀 값), 2.0%는 10,000 sats 단위로 딱 떨어졌다.\" 발견 N1은 5.6%가 1,000 sats의 배수였다고 덧붙입니다. 아래의 각 예제는 이 세 숫자를 모두 재현합니다."
   },
   {
    "kind": "text",
@@ -164,13 +164,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming data was examined. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>새로운 구분은 탐색적입니다.</b> 연구의 검정은 확인 데이터를 살펴보기 전에 고정되었습니다. 데이터를 본 뒤에 고른 비교는 새로운 관찰이지 확인된 발견이 아니며, 그렇게 기술해야 합니다. 달러가 처음으로 앞서는 연도를 정하는 규칙 같은 연구 자체의 판정 규칙은 그 프로토콜에 있습니다."
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>새로운 구분은 탐색적입니다.</b> 연구의 검정은 확인 실행 전에 고정되었습니다. 데이터를 본 뒤에 고른 비교는 새로운 관찰이지 확인된 발견이 아니며, 그렇게 기술해야 합니다. 달러가 처음으로 앞서는 연도를 정하는 규칙 같은 연구 자체의 판정 규칙은 그 프로토콜에 있습니다."
   },
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>한계는 데이터와 함께 따라갑니다.</b> 이 표는 잔돈을 포함한 출력을 세고, 일별 종가로 가치를 매기며, Lightning이나 수탁 지불은 볼 수 없습니다. 연구의 \"보여 주지 않는 것\" 섹션에 있는 모든 한계는 그것을 바탕으로 만드는 모든 것에 적용됩니다."
+   "tr": "<b>한계는 데이터와 함께 따라갑니다.</b> 이 표는 거스름돈 출력도 포함해 출력 건수를 세고, 일별 종가로 가치를 매기며, Lightning이나 수탁 지불은 볼 수 없습니다. 연구의 \"보여 주지 않는 것\" 섹션에 있는 모든 한계는 그것을 바탕으로 만드는 모든 것에 적용됩니다."
   },
   {
    "kind": "text",
@@ -180,7 +180,7 @@
   {
    "kind": "text",
    "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
-   "tr": "CC0이므로 인용은 필수가 아닙니다. 데이터를 바탕으로 만든 것을 발표한다면, 데이터 세트와 그 버전을 인용해 독자가 정확히 무엇을 사용했는지 찾을 수 있게 해 주세요. 각 연구 페이지의 인용 파일에는 데이터 세트용 항목이 따로 들어 있습니다. 데이터에서 문제를 발견하거나, 결과를 재현했는데 다른 답이 나왔다면 <a href=\"/challenge/\">알려 주세요</a>. 확인된 오류는 날짜가 표시된 새 버전에서 정정합니다."
+   "tr": "CC0이므로 인용은 필수가 아닙니다. 데이터를 바탕으로 만든 것을 발표한다면, 데이터 세트와 그 버전을 인용하면 독자가 어떤 데이터를 사용했는지 정확히 찾아볼 수 있습니다. 각 연구 페이지의 인용 파일에는 데이터 세트용 항목이 따로 들어 있습니다. 데이터에서 문제를 발견하거나, 결과를 재현했는데 다른 답이 나왔다면 <a href=\"/challenge/\">알려 주세요</a>. 확인된 오류는 날짜가 표시된 새 버전에서 정정합니다."
   },
   {
    "kind": "text",

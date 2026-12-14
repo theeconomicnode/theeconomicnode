@@ -90,12 +90,12 @@
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "As colunas <code>btc_round_*</code> são exclusivas: uma saída é contada uma única vez, na sua maior unidade redonda. \"Múltiplo de 10.000 sats\" é a soma das colunas de 10.000 para cima; \"múltiplo de 1.000 sats\" acrescenta <code>btc_round_1000</code>."
+   "tr": "As colunas <code>btc_round_*</code> são mutuamente exclusivas: cada saída é contada uma única vez, na coluna da maior unidade redonda da qual seu valor é múltiplo. \"Múltiplo de 10.000 sats\" é a soma das colunas de 10.000 para cima; \"múltiplo de 1.000 sats\" acrescenta <code>btc_round_1000</code>."
   },
   {
    "kind": "text",
    "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
-   "tr": "O arredondamento em dólares é corrigido pelo acaso: a participação líquida é <code>(usd_near − usd_bg / 2) / n</code>, porque alguns valores caem perto de um valor redondo em dólares por acaso."
+   "tr": "No arredondamento em dólares, desconta-se o efeito do acaso: a participação líquida é <code>(usd_near − usd_bg / 2) / n</code>, porque alguns valores caem perto de um valor redondo em dólares por acaso."
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "O achado F1 do estudo #1 diz: \"Entre as saídas pequenas (abaixo de 100 dólares) em transações simples em 2025, 3,9% eram redondas em dólares (descontado o acaso) e 2,0% eram redondas em 10.000 sats.\" O achado N1 acrescenta que 5,6% eram múltiplos de 1.000 sats. Cada um dos exemplos abaixo reproduz os três números."
+   "tr": "O achado F1 do estudo #1 diz: \"Entre as saídas pequenas (abaixo de 100 dólares) em transações simples em 2025, 3,9% eram redondas em dólares (descontado o acaso) e 2,0% eram múltiplos de 10.000 sats.\" O achado N1 acrescenta que 5,6% eram múltiplos de 1.000 sats. Cada um dos exemplos abaixo reproduz os três números."
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
-   "tr": "Se você prefere um caderno, a reprodução completa do estudo também está publicada como caderno <a href=\"https://jupyter.org/\">Jupyter</a>, com link no README do conjunto de dados. O README também traz importações de uma linha para planilhas."
+   "tr": "Se você prefere trabalhar em um notebook interativo, a reprodução completa do estudo também está publicada como notebook <a href=\"https://jupyter.org/\">Jupyter</a>, com link no README do conjunto de dados. O README também traz comandos de uma linha para importar os dados em planilhas."
   },
   {
    "kind": "text",
@@ -164,13 +164,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming data was examined. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>Um novo recorte é exploratório.</b> Os testes do estudo foram fixados antes de os dados de confirmação serem examinados. Uma comparação que você escolhe depois de ver os dados é uma observação nova, não um achado confirmado, e deve ser descrita como tal. As regras de decisão do próprio estudo, como a regra para o ano em que os dólares passam à frente pela primeira vez, estão no seu protocolo."
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>Um novo recorte é exploratório.</b> Os testes do estudo foram fixados antes da execução de confirmação. Uma comparação que você escolhe depois de ver os dados é uma observação nova, não um achado confirmado, e deve ser descrita como tal. As regras de decisão do próprio estudo, como a regra para identificar o primeiro ano em que os dólares passam à frente, estão no seu protocolo."
   },
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>Os limites acompanham os dados.</b> A tabela conta saídas, inclusive o troco, avalia-as a um preço de fechamento diário e não consegue ver pagamentos pela Lightning nem custodiais. Cada limitação da seção \"O que não mostra\" do estudo se aplica a tudo o que você construir a partir dele."
+   "tr": "<b>Os limites acompanham os dados.</b> A tabela conta saídas, inclusive o troco, avalia-as a um preço de fechamento diário e não consegue ver pagamentos pela Lightning nem custodiais. Cada limitação da seção \"O que não mostra\" do estudo se aplica a tudo o que você construir a partir desses dados."
   },
   {
    "kind": "text",

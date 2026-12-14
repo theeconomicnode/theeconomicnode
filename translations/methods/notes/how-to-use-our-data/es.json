@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.",
-   "tr": "Examine por su cuenta las cifras de un estudio sobre Bitcoin: descargue sus datos, reconstruya un hallazgo publicado y pruebe sus propias preguntas."
+   "tr": "Examine por su cuenta las cifras de un estudio sobre Bitcoin: descargue sus datos, reconstruya un hallazgo publicado en pocas líneas y pruebe sus preguntas."
   },
   {
    "kind": "text",
@@ -90,12 +90,12 @@
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "Las columnas <code>btc_round_*</code> son excluyentes: una salida se cuenta una sola vez, en su mayor unidad redonda. \"Múltiplo de 10 000 sats\" es la suma de las columnas desde 10 000 hacia arriba; \"múltiplo de 1000 sats\" añade <code>btc_round_1000</code>."
+   "tr": "Las columnas <code>btc_round_*</code> son mutuamente excluyentes: cada salida se cuenta una sola vez, en la columna de la mayor unidad redonda de la que su importe es múltiplo exacto. \"Múltiplo de 10 000 sats\" es la suma de las columnas desde 10 000 hacia arriba; \"múltiplo de 1000 sats\" añade <code>btc_round_1000</code>."
   },
   {
    "kind": "text",
    "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
-   "tr": "El redondeo en dólares se corrige por azar: la proporción neta es <code>(usd_near − usd_bg / 2) / n</code>, porque algunos importes caen cerca de una cifra redonda en dólares por casualidad."
+   "tr": "El redondeo en dólares se ajusta para descontar las coincidencias debidas al azar: la proporción neta es <code>(usd_near − usd_bg / 2) / n</code>, porque algunos importes caen cerca de una cifra redonda en dólares por casualidad."
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "El hallazgo F1 del estudio #1 dice: \"Entre las salidas pequeñas (menos de 100 dólares) en transacciones simples en 2025, el 3.9 % eran redondas en dólares (descontado el azar) y el 2.0 % eran redondas a 10 000 sats\". El hallazgo N1 añade que el 5.6 % eran múltiplos de 1000 sats. Cada uno de los ejemplos siguientes reproduce las tres cifras."
+   "tr": "El hallazgo F1 del estudio #1 dice: \"Entre las salidas pequeñas (menos de 100 dólares) en transacciones simples en 2025, el 3.9 % eran redondas en dólares (descontado el azar) y el 2.0 % eran múltiplos de 10 000 sats\". El hallazgo N1 añade que el 5.6 % eran múltiplos de 1000 sats. Cada uno de los ejemplos siguientes reproduce las tres cifras."
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
-   "tr": "Si prefiere un cuaderno, la reproducción completa del estudio también está publicada como cuaderno de <a href=\"https://jupyter.org/\">Jupyter</a>, enlazado desde el README del conjunto de datos. El README también incluye importaciones de una línea para hojas de cálculo."
+   "tr": "Si prefiere un cuaderno, la reproducción completa del estudio también está publicada como cuaderno de <a href=\"https://jupyter.org/\">Jupyter</a>, enlazado desde el README del conjunto de datos. El README también incluye instrucciones de una sola línea para importar los datos en hojas de cálculo."
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "Cuando la cifra publicada coincida, cambie una cosa cada vez. Sustituya <code>year(day) = 2025</code> por <code>GROUP BY year(day)</code> para obtener una serie anual. Cambie <code>size</code> a <code>large</code> para ver el patrón opuesto en las salidas grandes (hallazgo F4). Cambie <code>shape</code> a <code>batch</code> para ver en qué se diferencian las transacciones agrupadas (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [cuando una transacción no es un pago] explica por qué importa)."
+   "tr": "Cuando la cifra publicada coincida, cambie una cosa cada vez. Sustituya <code>year(day) = 2025</code> por <code>GROUP BY year(day)</code> para obtener una serie anual. Cambie <code>size</code> a <code>large</code> para ver el patrón opuesto en las salidas grandes (hallazgo F4). Cambie <code>shape</code> a <code>batch</code> para ver en qué se diferencian las transacciones que agrupan salidas (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [cuando una transacción no es un pago] explica por qué importa)."
   },
   {
    "kind": "text",
@@ -164,13 +164,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming data was examined. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>Un corte nuevo es exploratorio.</b> Las pruebas del estudio se fijaron antes de examinar los datos de confirmación. Una comparación que usted elige después de ver los datos es una observación nueva, no un hallazgo confirmado, y debe describirse como tal. Las reglas de decisión propias del estudio, como la regla para el año en que los dólares pasan por primera vez a la cabeza, están en su protocolo."
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>Un nuevo desglose de los datos es exploratorio.</b> Las pruebas del estudio se fijaron antes de la ejecución de confirmación. Una comparación que usted elige después de ver los datos es una observación nueva, no un hallazgo confirmado, y debe describirse como tal. Las reglas de decisión propias del estudio, como la regla para el año en que los dólares pasan por primera vez a la cabeza, están en su protocolo."
   },
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>Los límites viajan con los datos.</b> La tabla cuenta salidas, incluido el cambio, las valora a un precio de cierre diario y no puede ver los pagos por Lightning ni los custodiados. Cada limitación de la sección \"Lo que no muestra\" del estudio se aplica a todo lo que construya a partir de él."
+   "tr": "<b>Los límites viajan con los datos.</b> La tabla cuenta salidas, incluidas las salidas de cambio, las valora a un precio de cierre diario y no puede ver los pagos por Lightning ni los realizados a través de servicios de custodia. Cada limitación de la sección \"Lo que no muestra\" del estudio se aplica a todo lo que construya a partir de esos datos."
   },
   {
    "kind": "text",

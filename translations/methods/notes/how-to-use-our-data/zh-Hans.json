@@ -85,17 +85,17 @@
   {
    "kind": "text",
    "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
-   "tr": "该表格按 UTC 日、交易形态（<code>simple</code>、<code>batch</code>、<code>consolidation</code>、<code>other</code>）和美元规模类别（<code>small</code> 低于100美元，<code>mid</code>，<code>large</code> 高于10,000美元）统计交易输出。每一行记录的是计数而不是份额，因此份额要先对计数求和再相除得到。有两类列需要注意："
+   "tr": "该表格按 UTC 日、交易形态（<code>simple</code>、<code>batch</code>、<code>consolidation</code>、<code>other</code>）和美元规模类别（<code>small</code> 低于100美元，<code>mid</code>，<code>large</code> 高于10,000美元）统计交易输出。每一行记录的是计数而不是份额，因此份额要先对计数求和再相除得到。有两列需要特别留意："
   },
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "<code>btc_round_*</code> 各列是互斥的：一个输出只按其最大的整数单位计一次。\"10,000 sats的倍数\"是从10,000开始往上各列之和；\"1,000 sats的倍数\"还要再加上 <code>btc_round_1000</code>。"
+   "tr": "<code>btc_round_*</code> 各列是互斥的：每个输出只计一次，计入能整除其金额的最大整额单位所对应的列。\"10,000 sats的倍数\"是10,000 sats及以上各列的计数之和；\"1,000 sats的倍数\"还要再加上 <code>btc_round_1000</code>。"
   },
   {
    "kind": "text",
    "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
-   "tr": "美元取整经过了偶然因素校正：净份额为 <code>(usd_near − usd_bg / 2) / n</code>，因为有些金额会偶然落在整美元数字附近。"
+   "tr": "计算按美元计接近整额的份额时，要校正偶然因素：净份额为 <code>(usd_near − usd_bg / 2) / n</code>，因为有些金额只是碰巧落在按美元计的整额附近。"
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "第1项研究的发现 F1 写道：\"在2025年简单交易中的小额输出（低于100美元）里，有3.9%是整美元金额（扣除偶然因素后），有2.0%是10,000 sats的整数倍。\"发现 N1 补充说，有5.6%是1,000 sats的倍数。下面每个示例都会重现这三个数字。"
+   "tr": "第1项研究的发现 F1 写道：\"在2025年简单交易中的小额输出（低于100美元）里，有3.9%按美元计为整额（扣除偶然因素后），有2.0%是10,000 sats的整数倍。\"发现 N1 补充说，有5.6%是1,000 sats的倍数。下面每个示例都会重现这三个数字。"
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
-   "tr": "如果你更喜欢笔记本，该研究的完整重现过程也以 <a href=\"https://jupyter.org/\">Jupyter</a> 笔记本的形式发布，链接见数据集的 README。README 中还有用于电子表格的一行导入代码。"
+   "tr": "如果你更喜欢用交互式笔记本，该研究的完整重现过程也以 <a href=\"https://jupyter.org/\">Jupyter</a> 笔记本的形式发布，链接见数据集的 README。README 中还有用于电子表格的一行导入代码。"
   },
   {
    "kind": "text",
@@ -164,8 +164,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming data was examined. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>新的切分方式属于探索性的。</b>该研究的检验在查看确认数据之前就已固定。你在看到数据之后选择的比较是一项新的观察，而不是已确认的发现，并应如实这样描述。研究自身的判定规则，例如美元首次领先之年份的判定规则，写在其方案中。"
+   "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
+   "tr": "<b>新的切分方式属于探索性的。</b>该研究的检验在确认性运行之前就已固定。你在看到数据之后选择的比较是一项新的观察，而不是已确认的发现，并应如实这样描述。研究自身的判定规则，例如美元首次领先之年份的判定规则，写在其方案中。"
   },
   {
    "kind": "text",
