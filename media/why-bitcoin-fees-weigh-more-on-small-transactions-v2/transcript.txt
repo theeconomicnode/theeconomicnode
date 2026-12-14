@@ -1,0 +1,113 @@
+From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 2, without additions.
+
+# Why Bitcoin fees weigh more on small transactions
+
+## The finding in one sentence
+
+Across 2017–2026, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.
+
+## In 30 seconds
+
+Priced by space, not value: a Bitcoin fee is a bid per virtual byte of block space times the space a transaction takes. Where transaction value (the total of the amounts it sends, its outputs, counting those of at least 1,000 sats and including change returned to the sender) was 1% higher, the fee was only about 0.08% to 0.32% higher, depending on the year. If fees grew in step with value, it would be 1%. 2026 covers transactions through December 6.
+
+So small transactions bear more: in every year our first version measured (2012 to 2025), transactions under $100 gave up a far larger share of their value to fees than transactions of $10,000 or more. That is a comparison of transactions, not of payments or of the people who send them.
+
+Two reasons, two questions: in the fitted relationship (the trend line across all transactions), most of the small rise in fee with value comes from a higher bid per virtual byte. Between large and small transactions on average, most of the gap goes with large ones taking more space.
+
+One caution for recent years: since 2024 many transactions under $100 match our data-carrying patterns (an OP_RETURN output or an inscription pattern); such transactions can also move value. Leave them out and the 2026 figure is 0.09 instead of 0.32.
+
+These are patterns in transactions, not in what people pay: one transaction can carry many people’s payments, and one person can make many transactions. How the test was run.
+
+## Postage priced by the envelope, not the contents
+
+A simple benchmark for pricing a payment is a charge in proportion to value. Bitcoin does not work that way. To be included in a block, a transaction offers a fee rate, a price per unit of block space (measured in sats per virtual byte; a sat is a hundred-millionth of a bitcoin), and pays that rate for the space it takes. Two transactions that take the same space and bid the same rate pay the same fee, whether they move $20 or $50,000.
+
+Throughout, a transaction’s value means the total of its outputs of at least 1,000 sats (OP_RETURN outputs excluded), priced at that day’s bitcoin close. That total can include change returned to the sender, several payments, or none: it is what the blockchain records, not the amount one person paid another.
+
+That design has a plain economic consequence: because the fee depends on space and bid rather than on value, it is a larger share of a small transaction than of a large one. This study asks how far fees are from proportional pricing in practice, and why the fee rises with value at all, since in principle it need not.
+
+## Small transactions bore more in every year measured
+
+Our first version of this study measured every eligible transaction from 2012 to 2025, grouped by its dollar value: under $100, $100 to under $10,000, and $10,000 or more. In each of the 14 years, transactions under $100 gave up the largest share of their value in fees and transactions of $10,000 or more the smallest. Comparing total fees divided by total value for each group, the small group’s ratio was 454 to 8,259 times the large group’s, and more than 1,000 times in 11 of the 14 years. In 2021, three in four small transactions paid at least 1% of their value in fees; fewer than one in a hundred large ones did. These are transactions, not payments or people: an exchange can pay one fee for a withdrawal that carries many customers’ payments, and a small transaction may be part of a larger transfer.
+
+That is the burden. Version 2 asks what drives it, on a far larger and stricter footing: a test fixed before it was run, on nearly every eligible transaction from 2017 to December 6, 2026, leaving out the 1-in-100 sample we used while exploring the question. The test covers 1.19 billion transactions.
+
+## How far from value-based pricing?
+
+The question is a simple one to state. When one transaction moves twice the value of another, how much more fee does it pay? Economists measure this as an elasticity: the percentage rise in the fee for a 1% rise in value. If fees were a percentage of value, it would be 1. If every transaction paid the same flat fee, it would be 0.
+
+Before running the test we set a bar of 0.5, the halfway point: at 0.5, a transfer 100 times larger pays 10 times the fee rather than 100 times. Below it, “far weaker than value-based pricing” is a fair description. In every year from 2017 to 2026 the elasticity sat well below that bar: in the main series between 0.08 (2017) and 0.32 (2026), and all six ways we measured it were below the bar every year. On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee. That is what the fitted relationship implies, not a comparison of two particular transactions.
+
+2026 covers transactions through December 6, not the full calendar year.
+
+## Why the fee rises at all: two different answers
+
+A fee is space times rate, so a higher-value transaction can pay more for two reasons: it takes more space (more inputs and outputs), or it bids more per byte. Which one matters depends on the question, and the two answers are not in conflict.
+
+In the fitted relationship across transactions, most of the small rise comes from the rate: higher-value transactions bid slightly more per virtual byte. This study does not test why. Averaged over the ten years, the fee rate accounts for about 72% of the elasticity (0.71 to 0.73 as a share), and the rate part was the larger one in 8 of 10 years. Because a fee is exactly space times rate, the fitted slope splits exactly into a size part and a rate part.
+
+Between large and small transactions on average, the answer flips. Leaving out data-carrying transactions and averaging the ten years equally (on a logarithmic scale), the average transaction of $10,000 or more took about 4.0 times as much space and paid about 5.7 times the fee of the average transaction under $100 (counting all transactions: 3.8 and 6.7 times). The size difference was about 80% of the fee difference (0.79 to 0.82 as a share). This is a comparison, not an exact breakdown: size and rate vary together inside each group, so the rest of the gap cannot be read as the fee rate’s share.
+
+The two results answer different questions, so they do not conflict. One describes how the fee moves with value across transactions; the other compares the average large transaction with the average small one. We have not tested what makes them differ.
+
+## Who is in the “small” group
+
+Since 2023, a large part of Bitcoin’s traffic has been transactions that match data-carrying patterns (an OP_RETURN output, used for tokens and other data, or an inscription pattern). Most of them move tiny amounts, so they land in the under-$100 group. Counting everything, transactions under $100 rose from 29.8% of all transactions in 2023 to 56.8% in 2026. Leaving data-carrying transactions out of both the small group and the total, the share from 2023 to 2026 stayed between 23.5% and 26.7%.
+
+We tested whether that choice changes the picture by at least 10 percentage points in each year from 2024, and it did: by 22.1 points in 2024, 13.2 in 2025 and 30.9 in 2026. So for 2023 to 2026 we treat the series without data-carrying transactions as the main measure of small transactions, and show the full count beside it. Leaving them out is a classification, not proof that the rest are payments: some transactions that look plain are part of the same data-writing activity.
+
+## 2026: the highest of the ten years, and why to read it carefully
+
+The 2026 elasticity in the main series, 0.32, is the highest in the ten years tested, on data through December 6. It is still well below the 0.5 bar. Two facts frame it. First, fees were near their floor: in 70% of 2026’s blocks the typical fee rate was 1 sat per virtual byte or less, against 47% in 2025 and 3% in 2024 (the measure is defined in the methods). Second, the high figure belongs to the full count: leave data-carrying transactions out and the 2026 figure is 0.09, close to 2017’s. That is a contrast between two sets of transactions, not a measured cause. The fee-rate result also leans on the full count. Without data-carrying transactions, the rate accounts for about 55% of the elasticity rather than 72%, and was the larger part in only 5 of 10 years. Neither the fee floor nor data traffic is tested here as the cause of the 2026 figure; both are context.
+
+## What the blockchain can’t tell us
+
+These are transactions, not people or purchases. One exchange withdrawal can carry dozens of customers’ payments, and the chain does not show what the exchange charged them. The value we measure is the total of a transaction’s outputs, which can include change and several payments, so it is not the amount of any one payment. A transaction’s value class is set at that day’s closing bitcoin price, so a transaction near a class boundary can fall on either side depending on the price used. The data-carrying classification is a rule about patterns: it flags transactions, it does not identify what any transaction was for. And this study does not tell apart the possible reasons behind the patterns, such as wallet fee settings and coin selection, batching, the mix of script types, congestion, changes in relay policy, or differences within a day or a block.
+
+## The strongest counterargument
+
+What it suggests: that the heavier burden on small transactions matters less than it looks, because people who send small amounts can batch, wait for cheap days or use other layers. What else could explain the pattern: small transactions may come from wallets with different fee settings or coin selection, which would shape their burden alongside the pricing design. What would tell them apart: comparing small and large transactions in the same block, with the same wallet type and script type; this study does not make that comparison. What remains open: how much of small senders’ activity has already moved off the chain, which this study cannot see.
+
+## What it means
+
+Bitcoin prices its scarce resource, block space, by the space used rather than by the value carried. The result is a fee that is far from proportional to value, so its weight falls most heavily on small transactions. In plain terms, bitcoin transaction fees exhibit substantially weaker proportionality to transferred value than conventional value-based payment pricing would imply. That is a statement about how the market prices settlement, not a judgement that it is unfair, and not evidence that anyone has been priced out.
+
+## What changed in our understanding, and what comes next
+
+Version 1 showed the burden. Version 2 confirms, on nearly every eligible transaction from 2017 to December 6, 2026, that fees were far from value-based pricing in every year, and separates the two parts of the fee that rise with value. It also shows that recent small-transaction figures depend heavily on how data-carrying traffic is counted.
+
+Next questions (these feed our list of future studies):
+
+Why do higher-value transactions bid slightly more per byte, and does it change between busy and quiet fee markets?
+
+Tested on 2027’s transactions, which nobody has seen yet, do fees stay this far from value-based pricing?
+
+How far can transaction patterns tell economic payments apart from other uses of block space?
+
+## What this means for you
+
+If you move small amounts on the base chain, the fee depends mostly on the space your transaction takes and the rate you bid, not on the amount, so it is likely to be a larger share of what you send. Whether sending less often in larger amounts, or using a payment layer built on top of Bitcoin, works out cheaper depends on your situation; this study did not test it.
+
+## Questions
+
+## Is this the same as saying fees ignore value?
+
+No. Fees do rise with value, just far less than in step with it: in the main series, roughly 0.1% to 0.3% more fee for 1% more value, depending on the year.
+
+## Does this test say the pattern will continue?
+
+No. It removes the chance that our exploration sample was unusual, because it covers nearly every eligible transaction outside that sample over the same years. Whether the relationship holds in new data is a separate question: the same code will be run on 2027’s transactions, which nobody has seen yet.
+
+## Why count transactions that carry data?
+
+The test counts everything, because that is what the fee market prices. For the recent small-transaction picture we show both ways, because the choice changes it.
+
+## What changed from version 1?
+
+Version 1 measured the burden by size class from 2012 to 2025. Version 2 adds a test fixed before it was run, on nearly every eligible transaction from 2017 to December 6, 2026 outside our exploration sample, of how far fees are from value-based pricing and of the two reasons fees rise with value. Version 1’s results are unchanged and kept.
+
+## Do you identify anyone?
+
+No. We publish yearly and daily totals only. No address, transaction or person is identified.
+
+That was "Why Bitcoin fees weigh more on small transactions", a study published by The Economic Node on December 17, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
