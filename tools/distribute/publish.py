@@ -10,7 +10,8 @@ Nothing is sent unless every one of these holds:
   2. The post passes check.py.
   3. Approval: the last commit that changed the post's folder belongs to a pull request merged into main by someone
      listed in DISTRIBUTION_APPROVERS. A post pushed straight to main, or changed after its merge outside a
-     pull request, is not sent.
+     pull request, is not sent. After a history rewrite (which gives every commit a new id), the rewritten commits
+     are matched to their pull requests through distribution/history-rewrite-map.tsv; see rewrite_pr().
   4. Its scheduled time has passed and it has not expired (default 72 hours after the scheduled time), so switching
      on a platform later does not flood it with old posts.
   5. The platform's credentials are present (and for X, X_ENABLED is "true", since X charges per post).
@@ -28,6 +29,23 @@ import platforms as P
 
 MAX_ATTEMPTS = 3
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
+REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
+
+
+def rewrite_pr(sha, root=None):
+    """Pull request number for a commit whose id changed in a history rewrite, or None. GitHub links a pull request
+    to the commit id it merged, so after a rewrite /commits/<sha>/pulls finds nothing. The map (one line per
+    rewritten merge commit: new commit id, tab, pull request number) is written by the rewrite itself; the pull
+    request is still checked through the API (merged into main, by an approver) exactly as before."""
+    path = os.path.join(root or q.ROOT, REWRITE_MAP)
+    if not os.path.isfile(path):
+        return None
+    with open(path) as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) == 2 and not line.startswith('#') and parts[0] == sha and parts[1].isdigit():
+                return int(parts[1])
+    return None
 
 
 def log(msg):
@@ -75,12 +93,19 @@ def approval(path):
     h = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json'}
     r = requests.get(f'https://api.github.com/repos/{repo}/commits/{sha}/pulls', headers=h, timeout=30)
     r.raise_for_status()
-    for pr in r.json():
+    prs = r.json()
+    if not prs and (n := rewrite_pr(sha)):
+        prs = [{'number': n, 'url': f'https://api.github.com/repos/{repo}/pulls/{n}', 'base': {'ref': 'main'},
+                'merged_at': 'see pull request'}]
+    for pr in prs:
         if pr.get('base', {}).get('ref') != 'main' or not pr.get('merged_at'):
             continue
         full = requests.get(pr['url'], headers=h, timeout=30)
         full.raise_for_status()
-        by = ((full.json().get('merged_by') or {}).get('login') or '').lower()
+        data = full.json()
+        if data.get('base', {}).get('ref') != 'main' or not data.get('merged_at'):
+            continue
+        by = ((data.get('merged_by') or {}).get('login') or '').lower()
         if by in approvers:
             return True, f'pull request #{pr["number"]} merged by {by}'
         return False, f'pull request #{pr["number"]} was merged by {by or "unknown"}, who is not an approver'
