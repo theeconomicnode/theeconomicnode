@@ -1,0 +1,71 @@
+{
+ "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "lang": "es",
+ "translation_sha256": "1baae5ca5e059baad5f9deacb641ebc2e49165ca8625d6ee8d595b94bbe52e98",
+ "source_sha256": "14fb0c6b7c685517c9572621da5ab2d85a2d51d2a782cebc5a299e57f0c30598",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 25570,
+ "tokens_in": 6225,
+ "tokens_out": 3354,
+ "cost_usd": 0.023,
+ "usage": {
+  "prompt_tokens": 6225,
+  "completion_tokens": 3354,
+  "total_tokens": 9579,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2744,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description omits part of the publication policy, two study citations omit the required English titles, and two passages leave room for a materially different reading of the research claims.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“reglas fijas, nulos publicados y por qué importan” omits that the rules govern decisions and that narrower claims are published alongside null results.",
+   "fix": "Cómo tratan nuestros estudios de Bitcoin las predicciones que fallan o se cumplen de forma más acotada: reglas fijas de decisión, publicación de resultados nulos y de afirmaciones más acotadas, y por qué importan."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido” replaces the cited study's English title. The glossary requires the original title followed by the Spanish translation in square brackets.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido]</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“¿Alguien fija precios en bitcoin?” replaces the cited study's English title. The glossary requires the original title followed by the Spanish translation in square brackets.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [¿Alguien fija precios en bitcoin?]</a>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“La afirmación más acotada es la que respalda la evidencia” can be read as saying that the claim supports the evidence. The English says the evidence supports the narrower claim.",
+   "fix": "La afirmación más acotada es la que está respaldada por la evidencia, así que es la que publicamos."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Llamar nulo a una prueba débil” can mean declaring the test invalid. The English warns against classifying the result of a weak test as null.",
+   "fix": "<b>Clasificar como nulo el resultado de una prueba débil.</b>"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
