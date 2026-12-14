@@ -84,6 +84,9 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      error) as [{finding, alternative, result, note}], result one of holds / weakens / fails / not tested, each with a note.
      build.py shows it as a table in "Methods and full results". FAIL when missing or incomplete, from study #20 onward;
      studies published before the rule (#1 to v1.1, #9 v1, #16 to v2.2) WARN until their next version.
+ 26. Cross-study consistency (founder decision, Dec 13, 2026): every figure this study reuses from another study, and
+     every figure reused from this study in other studies, site pages, study.json related/connections notes and posts,
+     matches its source study (tools/consistency_check.py; rounding to fewer decimals allowed). FAIL on any mismatch.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -211,6 +214,9 @@ PLAIN_TOP_TERMS = ['velocity', 'turnover', 'utxo', 'unspent transaction output',
 PLAIN_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS) + r')\b', re.I)
 
 
+FINDING_MAX_WORDS = 30  # founder, December 13, 2026: hard limit
+
+
 def plain_top(page_text):
     """Check 24: plain-language top. Returns (errors, warnings)."""
     t = page_text or ''
@@ -232,6 +238,14 @@ def plain_top(page_text):
         n = len(sent.split())
         if n > 45: errs.append(f'sentence of {n} words at the top: "{sent[:70]}…"')
         elif n > 35: warns.append(f'long sentence at the top ({n} words): "{sent[:60]}…"')
+    # Founder, Dec 13, 2026: "The finding in one sentence" holds exactly one plain, general sentence of at most
+    # FINDING_MAX_WORDS words, for curious general readers; "In 30 seconds" and the article carry the context.
+    m1 = re.search(r'The finding in one sentence</h2>(.*?)</section>', t, re.S)
+    if m1:
+        fs = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m1.group(1)))).strip()
+        ns = len(re.findall(r'[.!?](?=\s+[A-Z]|$)', fs))
+        if ns != 1: errs.append(f'"The finding in one sentence" holds {ns} sentences: write one plain sentence (context goes in "In 30 seconds")')
+        elif len(fs.split()) > FINDING_MAX_WORDS: errs.append(f'the one-sentence finding is {len(fs.split())} words: the limit is {FINDING_MAX_WORDS}; keep it general (context goes in "In 30 seconds")')
     k = t.find('<h2>In 30 seconds</h2>')
     if k >= 0:
         sec = t[k + len('<h2>In 30 seconds</h2>'):t.find('</section>', k) if t.find('</section>', k) > k else j]
@@ -659,6 +673,11 @@ def main(d):
     out('PASS' if sg == 'signed' else ('WARN' if sg == 'unsigned' else 'FAIL'), 'signature' + (
         ': SHA256SUMS signed and matches every file' if sg == 'signed' else
         ': not signed yet (python3 tools/sign.py sign <study> --key <key>; RUNBOOK "Publish a study")' if sg == 'unsigned' else f': {sg}'))
+    import consistency_check
+    slug = os.path.basename(os.path.abspath(d))
+    cx = [p for p in consistency_check.check() if slug in p]
+    out('FAIL' if cx else 'PASS', 'cross-study consistency' + (': ' + '; '.join(cx[:5]) if cx else
+        ': every reused figure matches its source study'))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')

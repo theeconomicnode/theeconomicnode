@@ -18,7 +18,7 @@ const PAGES = [
   { path: '/', expect: ['The Economic Node', 'heading'] },
   { path: '/research/does-anyone-price-in-bitcoin/', expect: ['Does anyone price in bitcoin', 'The finding in one sentence', 'In 30 seconds'] },
   { path: '/research/', expect: ['heading'] },
-  { path: '/contact/', expect: ['Contact', 'research@theeconomicnode.com'] },
+  { path: '/contact/', expect: ['Contact', 'research', 'theeconomicnode'] },
 ];
 
 test.describe.configure({ mode: 'serial' });

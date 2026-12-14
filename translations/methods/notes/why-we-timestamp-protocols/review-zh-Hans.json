@@ -1,74 +1,56 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "zh-Hans",
- "translation_sha256": "5f88fb3e4c9f2b0f5d6879d255b23a7756475671a4c588e8a5a106206a572e1c",
- "source_sha256": "7b6f2662fb42528362e18e6f71f2c252c2b2400882d062e58eea2496661725bf",
- "round": 2,
+ "translation_sha256": "61c686fb786c374904605d58054fa0718d2b2de234bfb2bbf26696eec4f4c53b",
+ "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
- "brief_sha256": "5e23b63afadfccd658fb979ff7aa043b20006c2b3b6522204983a1487143f5ea",
- "bytes_sent": 26481,
- "tokens_in": 6788,
- "tokens_out": 4736,
- "cost_usd": 0.0305,
- "verdict": "仅在完成以下修正后，才适合标明为译文发布。主要需要明确第 36 段所说的是外部核验，并在第 38 段准确传达被引研究标题中的计价含义。",
+ "date": "2026-12-13",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 30038,
+ "tokens_in": 7621,
+ "tokens_out": 3351,
+ "cost_usd": 0.0244,
+ "usage": {
+  "prompt_tokens": 7621,
+  "completion_tokens": 3351,
+  "total_tokens": 10972,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2546,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2974,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation narrows the disclosure about what has not yet been demonstrated and can overstate how many other protocols were timestamped late.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "segment": 1,
-   "problem": "“所用的检验”把“our tests”表述为采用的检验，没有直接保留原文的归属关系。",
-   "fix": "我们为什么在查看结果之前为自己的检验加盖时间戳"
-  },
-  {
-   "id": "F2",
-   "severity": "minor",
-   "segment": 4,
-   "problem": "重复出现的标题仍用“所用的检验”代替“our tests”。",
-   "fix": "我们为什么在查看结果之前为自己的检验加盖时间戳"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
+   "severity": "critical",
    "segment": 36,
-   "problem": "“尚未实际展示”容易让人以为只是还没有公开展示材料；“Not yet demonstrated”在本段指程序尚未得到项目外人员的核验。",
+   "problem": "“尚未在已发表的研究中得到展示” limits “Not yet demonstrated” to what has been shown in published studies. The disclosure is that outsiders have not yet been able to perform the checks at all, not merely that the checks have not been demonstrated in a publication.",
    "fix": "<b>尚未得到外部验证：</b>"
   },
   {
-   "id": "F4",
+   "id": "F2",
    "severity": "major",
-   "segment": 38,
-   "problem": "“用比特币定价”没有明确说明比特币是标示价格的单位；“price in bitcoin”问的是价格是否以比特币表示，而不是定价时是否使用比特币。",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人以比特币计价吗？]"
-  },
-  {
-   "id": "F5",
-   "severity": "minor",
-   "segment": 40,
-   "problem": "“2000年一月至2月”在同一月份范围内混用了汉字数字和阿拉伯数字。",
-   "fix": "2000年1月至2月"
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "segment": 41,
-   "problem": "“开始让受试者入组”容易读成开始允许受试者入组；“began enrolling”指试验实际开始纳入受试者。",
-   "fix": "该要求适用于2005年7月1日或之后开始纳入受试者的试验。"
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
-   "segment": 56,
-   "problem": "引文方括号中的中文标题同样用“所用的检验”代替了“our tests”，应与第 1、4 段的修正一致。",
-   "fix": "Why we timestamp our tests before looking at the results [我们为什么在查看结果之前为自己的检验加盖时间戳]"
+   "segment": 39,
+   "problem": "“自12月10日以来冻结的其他几份方案” can be read as referring to the entire remaining set of protocols frozen since December 10. The English says several other protocols were timestamped late, without saying whether that was all of them.",
+   "fix": "自12月10日以来冻结的方案中，还有几份也是在各自的检验结束后才加盖时间戳的。"
   }
  ],
  "could_not_verify": [
-  "第 9 段的“output size”未说明是指输出金额还是输出的序列化字节数；“输出大小”保留了这一歧义，无法根据所给材料进一步确定。",
-  "第 24 至 25 段提到的两条 OpenTimestamps 命令未随材料提供，无法核对命令原文是否在译文中原样保留。"
+  "Segment 9: The English does not specify whether “output size” means the amount of a transaction output or its serialized size. “输出大小” leaves that distinction open as well.",
+  "Segments 24–25: The two OpenTimestamps commands are referred to but not included in the supplied segments, so their preservation could not be checked."
  ],
  "responses": {
-  "F4": "rejected: this link names study #1, and its title is kept word for word as the study page translates it (有人用比特币定价吗？); the meaning (prices stated in bitcoin) is set out in the study itself. Both would change together, never one alone."
+  "F1": "rejected: round 3 of 3; reverses the fix made for the previous round's finding on this label (which asked to drop \"尚未得到外部验证\"); the paragraph that follows states exactly what outsiders could not yet check.",
+  "F2": "rejected: round 3 of 3; \"其他几份方案\" means several other protocols, matching \"Several other protocols\"; it does not say all."
  }
 }
