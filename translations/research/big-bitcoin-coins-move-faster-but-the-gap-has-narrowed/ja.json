@@ -1,0 +1,1731 @@
+{
+ "lang": "ja",
+ "source": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Big bitcoin coins move faster, but the gap has narrowed",
+   "tr": "大口のコインほど速く動くが、その差は縮まっている"
+  },
+  {
+   "kind": "description",
+   "en": "Does a bitcoin coin's size predict how often it moves? Large coins turned over far faster, 2014–2025, but the gap fell from about 54 times to 6.5 times in 2023–25.",
+   "tr": "コインの大きさで動く頻度は予測できるか。2014–2025 年は大口ほど回転が速かったが、差は約 54 倍から 2023–25 年の 6.5 倍に縮小。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 14, 2026</span>",
+   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">バージョン 1.1 · 公開：2026年12月14日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Big bitcoin coins move faster, but the gap has narrowed",
+   "tr": "大口のビットコインのコインほど速く動くが、その差は縮まっている"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "要約"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "知見をひと言で"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bitcoin in large coins is spent far more often, for the amount held, than bitcoin in small coins, but the gap has narrowed sharply since 2014–19.</b>",
+   "tr": "<b>保有量に対して、大口のコインにあるビットコインは小口のコインにあるビットコインよりはるかに頻繁に使われていますが、その差は 2014–19 年以降大きく縮まっています。</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "主な知見"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30 秒で"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bigger coins are spent more often:</b> over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often, for the amount held, as bitcoin in coins of 1,000–10,000 sats (a sat is a hundred-millionth of a bitcoin).",
+   "tr": "<b>大きいコインほど頻繁に使われる：</b>2014–2025 年、保有量に対して、100 BTC 以上のコインにあるビットコインは、1,000–10,000 sats のコインにあるビットコインの約 39 倍の頻度で使われました（一 sat はビットコインの一億分の一です）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>But the gap has narrowed:</b> drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.",
+   "tr": "<b>しかし差は縮まった：</b>八つの大きさすべてに一本の線を当てはめると、保有量に対して、最も大きいコインにあるビットコインは最も小さいコインの約 54 倍の頻度で使われていました（2014–19 年）。2020–22 年は 38 倍、2023–25 年は 6.5 倍です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No return so far:</b> in 2026, to December 8, coins of 100 BTC or more were spent 18 times a year, close to 2023–25 (17) and far below 2020–22 (74).",
+   "tr": "<b>今のところ元に戻っていない：</b>2026 年（12月8日まで）、100 BTC 以上のコインは年 18 回使われました。2023–25 年（17）に近く、2020–22 年（74）を大きく下回っています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people:</b> This is about coins, not people, and coin movement includes transfers between one owner's own wallets. The chain cannot say who holds these coins or why they move.",
+   "tr": "<b>人ではなくコイン：</b>これは人ではなくコインについての話で、コインの移動には同じ所有者が自分のウォレット間で行う送金も含まれます。誰がこれらのコインを持っているのか、なぜ動くのかは、チェーンからはわかりません。"
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "この研究の層"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>この研究は三つの部分で構成されています：</span><a href=\"#article\">1 · 記事</a><a href=\"#evidence\">2 · 方法と全結果</a><a href=\"#materials\">3 · 研究資料、コード、データ</a>"
+  },
+  {
+   "kind": "text",
+   "en": "The apparent rule: bigger coins move more",
+   "tr": "見かけの法則：大きいコインほどよく動く"
+  },
+  {
+   "kind": "text",
+   "en": "A bitcoin balance is held as a set of <b>coins</b>. Each one is created by a transaction and used up whole by a later one, with any change returned to the sender as a new coin. Coin sizes aren't fixed like banknotes: they come out of whatever amounts are sent, plus change. So we grouped every coin of 1,000 sats or more into eight size bands, from 1,000–10,000 sats up to 100 BTC or more. A coin never changes band, so by adding up every coin created and spent since the first block we know how much bitcoin each band held on every day.",
+   "tr": "ビットコインの残高は、<b>コイン</b>の集まりとして保有されています。コインは一つずつトランザクションによって作られ、後のトランザクションで丸ごと使われます。お釣りは新しいコインとして送り手に戻ります。コインの大きさは紙幣のように決まっていません。送られた金額とお釣りから決まります。そこで、1,000 sats 以上のすべてのコインを、1,000–10,000 sats から 100 BTC 以上まで、八つの大きさの帯に分けました。コインが帯を移ることはないので、最初のブロック以降に作られ使われたすべてのコインを合計すれば、各帯が毎日どれだけのビットコインを持っていたかがわかります。"
+  },
+  {
+   "kind": "text",
+   "en": "We measure how often each size is spent, for the amount it holds: the bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day. Researchers call this <b><dfn>turnover</dfn></b>. A turnover of 10 means the band spent ten times its average holdings in a year. It does not mean each coin moved ten times: every coin is spent only once, and many never move.",
+   "tr": "各大きさが、保有している量に対してどれだけ頻繁に使われるかを測ります。ある大きさの帯から一年間に使われたビットコインを、その帯が平均的な一日に持っていたビットコインで割ったものです。研究者はこれを<b><dfn>回転</dfn></b>と呼びます。回転が 10 であれば、その帯は一年間に平均保有量の十倍を使ったという意味です。各コインが十回動いたという意味ではありません。どのコインも使われるのは一度だけで、多くは一度も動きません。"
+  },
+  {
+   "kind": "text",
+   "en": "Cash suggests the big coins would be the quiet ones. On this measure, they are not. That was our prediction, written down before the data were opened, and it failed: the bigger the coin, the more often it was spent. Over 2014 to 2025, bitcoin in coins of 100 BTC or more was spent about 45 times a year, for the amount held, and bitcoin in the smallest coins about once a year. Over the whole period the eight bands lined up in size order, the largest spent about 39 times as often as the smallest. Age when spent fell broadly with size: coins of 10 BTC or more had existed about a week on average when spent, the smallest about three months. This describes each band as a whole, not how likely any single coin is to be spent.",
+   "tr": "現金から考えると、大口のコインは動かないほうだと思えます。この尺度では、そうではありません。それがデータを開く前に書き留めた私たちの予測でしたが、外れました。コインが大きいほど、頻繁に使われていたのです。2014 年から 2025 年にかけて、保有量に対して、100 BTC 以上のコインにあるビットコインは年約 45 回、最も小さいコインにあるビットコインは年約一回使われました。期間全体では八つの帯が大きさの順に並び、最も大きい帯は最も小さい帯の約 39 倍の頻度で使われました。使われたときの年齢は、おおむね大きさとともに下がりました。10 BTC 以上のコインは使われた時点で平均約一週間しか存在しておらず、最も小さいコインは約三か月でした。これは各帯全体を表すもので、個々のコインが使われる可能性を示すものではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "A strong size gap, year after year",
+   "tr": "毎年続く、大きさによる強い差"
+  },
+  {
+   "kind": "text",
+   "en": "The gap is not the result of a few unusual years. In every year from 2014 to 2025 the smallest coins were the quietest. Coins of 100 BTC or more were the busiest band in 8 of the 12 years and never lower than third. Part of the gap does come from how transactions are built. When a large payment returns large change, or a service gathers many coins into one, big coins are created and spent quickly. A separate check on how old coins were when spent (not on how often they were spent) found that giving every size the same mix of transaction kinds shrinks the age gap from about 14 times to about 5, still above the factor of 2 we set in advance as the smallest gap that matters. In 2023–25, within the simplest one-coin sends, small coins were no longer the older ones when spent.",
+   "tr": "この差は、少数の特殊な年によるものではありません。2014 年から 2025 年までのどの年も、最も小さいコインが最も動かないものでした。100 BTC 以上のコインは 12 年のうち 8 年で最も活発な帯で、三位より下になったことはありません。差の一部は、確かにトランザクションの組み立て方から来ています。大きな支払いが大きなお釣りを返すときや、サービスが多くのコインを一つにまとめるときには、大きなコインが作られてすぐに使われます。使われたときのコインの年齢について（使われた頻度ではなく）別に行ったチェックでは、すべての大きさに同じトランザクションの種類の構成を与えると、年齢の差は約 14 倍から約 5 倍に縮まりましたが、意味のある最小の差として事前に定めた 2 倍はなお上回っていました。2023–25 年には、最も単純なコイン一つの送金に限ると、小口のコインは使われたときにもはや古いほうではありませんでした。"
+  },
+  {
+   "kind": "text",
+   "en": "Year by year: the middle slowed, the gap closed",
+   "tr": "年ごとに見る：中間は減速し、差は縮まった"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, 2014 to 2025 and 2026 to December 8; darker cells are faster",
+   "tr": "各大きさのコインが、保有量に対して年に何回使われたか。2014 年から 2025 年と、2026 年の12月8日まで。色が濃いセルほど速い"
+  },
+  {
+   "kind": "attr",
+   "en": "Heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.",
+   "tr": "コインの大きさ八区分の年間回転のヒートマップ。2014 年から 2025 年と、2026 年の12月8日まで（年率換算）。色が濃いセルほど速い。100 BTC 以上のコインは、12 の通年のうち 8 年で最も活発な帯で、三位より下になったことはない。2020 年以降、中間の大きさ（0.01 から 1 BTC）は薄くなり、最も小さい大きさはわずかに濃くなる。100+ BTC は 2022 年に 106.8 でピークとなり、2023 年以降は 12.7 から 19.1。"
+  },
+  {
+   "kind": "text",
+   "en": "1k",
+   "tr": "1k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k",
+   "tr": "10k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "*2026 to December 8, held out until the test; annualised.",
+   "tr": "*2026 年は12月8日まで。検定まで取っておいたデータ。年率換算。"
+  },
+  {
+   "kind": "attr",
+   "en": "Heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.",
+   "tr": "コインの大きさ八区分の年間回転のヒートマップ。2014 年から 2025 年と、2026 年の12月8日まで（年率換算）。色が濃いセルほど速い。100 BTC 以上のコインは、12 の通年のうち 8 年で最も活発な帯で、三位より下になったことはない。2020 年以降、中間の大きさ（0.01 から 1 BTC）は薄くなり、最も小さい大きさはわずかに濃くなる。100+ BTC は 2022 年に 106.8 でピークとなり、2023 年以降は 12.7 から 19.1。"
+  },
+  {
+   "kind": "text",
+   "en": "1k",
+   "tr": "1k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k",
+   "tr": "10k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "*2026 to December 8, held out until the test; annualised.",
+   "tr": "*2026 年は12月8日まで。検定まで取っておいたデータ。年率換算。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each cell is one coin size in one year. Read across a row to compare sizes in that year; read down a column to see one size over time. Each step darker means roughly the same multiple faster. The 2026 row runs to December 8 and is annualised.",
+   "tr": "<b>読み方：</b>各セルは、ある年の一つのコインの大きさです。行を横に読むとその年の大きさどうしを比べられ、列を縦に読むと一つの大きさの時間的な変化がわかります。色が一段濃くなるごとに、おおよそ同じ倍率だけ速くなります。2026 年の行は12月8日までで、年率換算しています。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "出典：The Economic Node。人ではなくコインを数えています。同じ所有者のウォレット間の送金も含みます。"
+  },
+  {
+   "kind": "text",
+   "en": "Read down the columns and the picture changes. The darkest cells, the busiest years, sit in the largest sizes up to 2022. After that, the middle columns fade and the left-hand columns darken slightly.",
+   "tr": "列を縦に読むと、様子が変わります。最も濃いセル、つまり最も活発な年は、2022 年までは最も大きい大きさに集まっています。その後は中間の列が薄くなり、左側の列がわずかに濃くなります。"
+  },
+  {
+   "kind": "text",
+   "en": "The surprise: the gap has narrowed",
+   "tr": "意外な点：差は縮まった"
+  },
+  {
+   "kind": "text",
+   "en": "Split the twelve years into three periods and the size gap shrinks sharply at the end. Measured across all eight sizes, bitcoin in the largest coins was spent about 54 times as often as in the smallest in 2014–19, about 38 times in 2020–22 and about 6.5 times in 2023–25. Comparing only the smallest and largest bands gives about 66, 115 and 9 times: the two earlier periods swap order, but either way 2023–25 is far smaller. Even allowing for how much particular months can move these figures, the gap between the highest and lowest period stays at about 6 to 11 times. That is well above the factor of 2 we fixed in advance as meaningful.",
+   "tr": "十二年を三つの期間に分けると、大きさによる差は最後に大きく縮みます。八つの大きさすべてで測ると、最も大きいコインにあるビットコインは最も小さいコインの約 54 倍の頻度で使われていました（2014–19 年）。2020–22 年は約 38 倍、2023–25 年は約 6.5 倍です。最も小さい帯と最も大きい帯だけを比べると、約 66 倍、115 倍、9 倍になります。前の二つの期間の順序は入れ替わりますが、どちらにしても 2023–25 年ははるかに小さくなります。特定の月がこれらの数字をどれだけ動かしうるかを考慮しても、最も高い期間と最も低い期間の差は約 6 から 11 倍にとどまります。これは、意味があると事前に定めた 2 倍を大きく上回ります。"
+  },
+  {
+   "kind": "text",
+   "en": "The size gap narrowed after 2022",
+   "tr": "2022 年以降、大きさによる差は縮まった"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, in three periods",
+   "tr": "各大きさのコインが、保有量に対して年に何回使われたか（三つの期間）"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25.",
+   "tr": "三つの期間における、コインの大きさ別の年間回転のドットプロット。2023–25 年には、すべての大きさの点がずっと近くに集まっている。"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25.",
+   "tr": "三つの期間における、コインの大きさ別の年間回転のドットプロット。2023–25 年には、すべての大きさの点がずっと近くに集まっている。"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each row is one coin size; each dot shows how often it was spent in one period. Dots far apart mean that size changed a lot. Each step on the scale multiplies: 1, 3, 10, 30, 100. In 2023–25 (dark dots) the sizes sit much closer together than before.",
+   "tr": "<b>読み方：</b>各行は一つのコインの大きさで、各点はある期間にそれがどれだけ頻繁に使われたかを示します。点どうしが離れていれば、その大きさが大きく変化したということです。目盛りは一段ごとに掛け算です：1、3、10、30、100。2023–25 年（濃い点）では、大きさどうしが以前よりずっと近くに集まっています。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "出典：The Economic Node。人ではなくコインを数えています。同じ所有者のウォレット間の送金も含みます。"
+  },
+  {
+   "kind": "text",
+   "en": "Three things happened at once. Coins from 0.01 to 1 BTC were spent a fifth to a third as often in 2023–25 as in 2014–19. The smallest coins, 1,000 to 10,000 sats, sped up from less than once a year to about twice. And the largest, 100 BTC or more, fell from 44 a year in 2014–19, and 74 in 2020–22, to 17. This is the main finding. Over 2014–2025 larger coins were spent more often, but how much more often changed a great deal, so the size gap is not a fixed feature of the system.",
+   "tr": "三つのことが同時に起きました。0.01 から 1 BTC のコインが使われる頻度は、2023–25 年には 2014–19 年の五分の一から三分の一になりました。最も小さいコイン、1,000 から 10,000 sats は、年一回未満から年約二回に速まりました。そして最も大きい 100 BTC 以上のコインは、2014–19 年の年 44 回、2020–22 年の 74 回から、17 回に下がりました。これが主要な知見です。2014–2025 年には大きいコインほど頻繁に使われましたが、どれだけ頻繁かは大きく変わったので、大きさによる差はこの仕組みの固定的な特徴ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "What happened in 2020–22",
+   "tr": "2020–22 年に起きたこと"
+  },
+  {
+   "kind": "text",
+   "en": "Of the three periods, 2020–22 was the busiest for coins of 100 BTC or more (the single busiest years were 2022, 2016 and 2021). Very large coins being spent soon after they were created were a big part of it. Coins of 10,000 BTC or more made up 54% of all the bitcoin spent from coins of 100 BTC or more in those three years, against 5% in 2014–19. The ones that were spent had existed for 0.7 days on average, a simple average over coins, so it doesn't say how many were spent within a day. Very large coins moving quickly may resemble the internal shuffling that <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> and others describe in exchanges' and custodians' wallets. We did not test that, and the chain cannot show who moved them.",
+   "tr": "三つの期間のうち、100 BTC 以上のコインにとって最も活発だったのは 2020–22 年でした（単年で最も活発だったのは 2022 年、2016 年、2021 年）。その大きな部分を占めたのは、作られてすぐに使われた非常に大きなコインです。この三年間、100 BTC 以上のコインから使われたビットコイン全体のうち 54% を 10,000 BTC 以上のコインが占め、2014–19 年の 5% を大きく上回りました。使われたものは平均 0.7 日しか存在していませんでした。これはコイン単位の単純平均なので、一日以内に使われたものがいくつあったかはわかりません。非常に大きなコインの速い動きは、<a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> などが取引所やカストディアンのウォレットについて説明している内部のやりくりに似ているかもしれません。私たちはこれを検定しておらず、誰が動かしたかはチェーンからはわかりません。"
+  },
+  {
+   "kind": "text",
+   "en": "The very largest coins: a burst of quick re-spending",
+   "tr": "最も大きいコイン：すばやい再支出の集中"
+  },
+  {
+   "kind": "text",
+   "en": "Share of spending from coins of 100 BTC or more that came from coins of 10,000 BTC or more, with their mean age when spent",
+   "tr": "100 BTC 以上のコインからの支出のうち、10,000 BTC 以上のコインによるものの割合と、使われたときの平均年齢"
+  },
+  {
+   "kind": "attr",
+   "en": "Columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25, 22% in 2026 to December 8. Their mean age when spent: 31 days, 0.7 days, 19 days, 11 days.",
+   "tr": "縦棒：100+ BTC のコインからの支出全体のうち、10,000 BTC 以上のコインによるものの割合。2014-19 年 5%、2020-22 年 54%、2023-25 年 14%、2026 年（12月8日まで）22%。使われたときの平均年齢：31 日、0.7 日、19 日、11 日。"
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.7 days",
+   "tr": "0.7 日"
+  },
+  {
+   "kind": "text",
+   "en": "19 days",
+   "tr": "19 日"
+  },
+  {
+   "kind": "text",
+   "en": "Second row: mean age of those coins when spent (simple average over coins).",
+   "tr": "二行目：それらのコインが使われたときの平均年齢（コイン単位の単純平均）。"
+  },
+  {
+   "kind": "attr",
+   "en": "Columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25, 22% in 2026 to December 8. Their mean age when spent: 31 days, 0.7 days, 19 days, 11 days.",
+   "tr": "縦棒：100+ BTC のコインからの支出全体のうち、10,000 BTC 以上のコインによるものの割合。2014-19 年 5%、2020-22 年 54%、2023-25 年 14%、2026 年（12月8日まで）22%。使われたときの平均年齢：31 日、0.7 日、19 日、11 日。"
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.7 days",
+   "tr": "0.7 日"
+  },
+  {
+   "kind": "text",
+   "en": "19 days",
+   "tr": "19 日"
+  },
+  {
+   "kind": "text",
+   "en": "Second row: mean age of those coins when spent (simple average over coins).",
+   "tr": "二行目：それらのコインが使われたときの平均年齢（コイン単位の単純平均）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each column is the share of all bitcoin spent from coins of 100 BTC or more that came from coins of 10,000 BTC or more. Below each column is how old those very large coins were, on average over coins, when spent.",
+   "tr": "<b>読み方：</b>各棒は、100 BTC 以上のコインから使われたビットコイン全体のうち、10,000 BTC 以上のコインによるものの割合です。各棒の下には、それらの非常に大きなコインが使われたときの年齢（コイン単位の平均）を示しています。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people.",
+   "tr": "出典：The Economic Node。人ではなくコインを数えています。"
+  },
+  {
+   "kind": "text",
+   "en": "Take them out, with both their spending and the bitcoin they held, and the spending rate for coins of 100 BTC or more in 2020–22 falls by at most 47%, from 74 to no lower than 39. We had set a cut of half or more as the bar for saying the busy period rested on them. They fall short of it. Our records can't put a floor under the cut either: coins re-spent within hours make their own holdings hard to pin down from records dated to the week and the month. So these coins carried more than half of the spending, but the data cannot establish that they account for at least half of that period's spending rate.",
+   "tr": "それらを、その支出と保有していたビットコインごと除くと、2020–22 年の 100 BTC 以上のコインの支出率は最大でも 47% しか下がらず、74 から 39 を下回ることはありません。活発な期間がそれらに依存していたと言うための基準として、半分以上の低下を定めていました。それには届きません。また、私たちの記録では低下幅の下限も定められません。数時間以内に再び使われるコインは、週単位や月単位の日付の記録からは、その保有量を正確に把握しにくいからです。つまり、これらのコインは支出の半分以上を占めていましたが、その期間の支出率の少なくとも半分を説明するとはデータからは言えません。"
+  },
+  {
+   "kind": "text",
+   "en": "What changed afterwards",
+   "tr": "その後に変わったこと"
+  },
+  {
+   "kind": "text",
+   "en": "After 2022 the coin sizes moved toward each other, and not only at the top.",
+   "tr": "2022 年以降、コインの大きさどうしは互いに近づきました。上のほうだけではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Big and small coins converged",
+   "tr": "大口と小口のコインが近づいた"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, in three periods",
+   "tr": "各大きさのコインが、保有量に対して年に何回使われたか（三つの期間）"
+  },
+  {
+   "kind": "attr",
+   "en": "Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.",
+   "tr": "三つの時期にわたるコインの大きさ別回転のスロープチャート（対数目盛り）。100 BTC 以上のコインは 43.7、74.4、16.8、最も小さいコインは 0.66、0.65、1.95。線は 2023-25 年に近づく。当てはめた上下の差は 54 倍、38 倍、そして 6.5 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "Fitted top-to-bottom gap: 54× in 2014–19, 38× in 2020–22, 6.5× in 2023–25.",
+   "tr": "当てはめた上下の差：2014–19 年 54×、2020–22 年 38×、2023–25 年 6.5×。"
+  },
+  {
+   "kind": "attr",
+   "en": "Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.",
+   "tr": "三つの時期にわたるコインの大きさ別回転のスロープチャート（対数目盛り）。100 BTC 以上のコインは 43.7、74.4、16.8、最も小さいコインは 0.66、0.65、1.95。線は 2023-25 年に近づく。当てはめた上下の差は 54 倍、38 倍、そして 6.5 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "Fitted top-to-bottom gap: 54×, 38×, 6.5×.",
+   "tr": "当てはめた上下の差：54×、38×、6.5×。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line is one coin size; the orange line is 100 BTC or more and the blue line is 1,000–10,000 sats. Lines that come together mean the sizes behave more alike. Each step on the scale multiplies.",
+   "tr": "<b>読み方：</b>各線は一つのコインの大きさで、オレンジの線は 100 BTC 以上、青の線は 1,000–10,000 sats です。線が近づくのは、大きさどうしの振る舞いが似てきたことを意味します。目盛りは一段ごとに掛け算です。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "出典：The Economic Node。人ではなくコインを数えています。同じ所有者のウォレット間の送金も含みます。"
+  },
+  {
+   "kind": "text",
+   "en": "Two different things slowed the middle and the top. We split each size's change between two single years, 2016 and 2025, into its two parts, the bitcoin spent and the bitcoin held. This is simple accounting between two chosen years, not one of our tests and not an explanation of why. For coins from 0.001 to 1 BTC, the amount held grew between about 2.7 and 4.6 times, which accounts for about half or more of their slowdown; spending from coins of 0.01 to 1 BTC also fell. For coins of 1 BTC and up, the slowdown came mostly from less spending: 72% to 95% of the fall. The smallest coins sped up because spending from them grew faster than the amount they held. Coins were also older when spent: in 2023–25 the middle sizes were on average 39 to 45 days old when spent, against 10 to 25 days in 2014–19.",
+   "tr": "中間と上位を減速させたのは、別々の二つのことでした。各大きさについて、2016 年と 2025 年という二つの単年の間の変化を、使われたビットコインと保有されたビットコインの二つの部分に分けました。これは選んだ二つの年の間の単純な会計であり、私たちの検定の一つでも、理由の説明でもありません。0.001 から 1 BTC のコインでは、保有量が約 2.7 倍から 4.6 倍に増え、これが減速の約半分以上を占めます。0.01 から 1 BTC のコインからの支出も減りました。1 BTC 以上のコインでは、減速は主に支出の減少によるもので、低下の 72% から 95% を占めました。最も小さいコインが速まったのは、そこからの支出が保有量より速く増えたためです。使われたときのコインも古くなりました。2023–25 年、中間の大きさのコインは使われた時点で平均 39 から 45 日経っており、2014–19 年の 10 から 25 日を上回りました。"
+  },
+  {
+   "kind": "text",
+   "en": "What 2026 tells us",
+   "tr": "2026 年からわかること"
+  },
+  {
+   "kind": "text",
+   "en": "We kept 2026 aside until the period test was fixed, and set one check in advance: was the spending rate of coins of 100 BTC or more in 2026, to December 8, at most half its 2020–22 level? It was: about 18 times a year against 74, and close to the 2023–25 figure of 17. The check was easy to pass: 2023–25 was already far below the bar, so it shows no return to the busy period rather than testing the pattern afresh. The smallest coins stayed at about 2 a year, like 2023–25. This checks one band's level, not the whole pattern across sizes, and it cannot rule out a short burst within the year.",
+   "tr": "期間の検定を固定するまで 2026 年は取っておき、一つのチェックを事前に定めました。2026 年（12月8日まで）の 100 BTC 以上のコインの支出率は、2020–22 年の水準の半分以下だったか、というものです。答えは「はい」でした。年約 18 回で、74 回と比べて低く、2023–25 年の 17 回に近い値です。このチェックは通りやすいものでした。2023–25 年がすでに基準を大きく下回っていたので、パターンを改めて検定したというより、活発な期間に戻っていないことを示すものです。最も小さいコインは 2023–25 年と同様、年約 2 回のままでした。これは一つの帯の水準を確かめるもので、大きさ全体にわたるパターンを確かめるものではなく、年内の短い集中を否定することもできません。"
+  },
+  {
+   "kind": "text",
+   "en": "2026 looks like 2023–25, not 2020–22",
+   "tr": "2026 年は 2020–22 年ではなく 2023–25 年に似ている"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year coins of 100 BTC or more were spent, for the amount held",
+   "tr": "100 BTC 以上のコインが、保有量に対して年に何回使われたか"
+  },
+  {
+   "kind": "attr",
+   "en": "Lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test.",
+   "tr": "100 BTC 以上のコインの年間回転のロリポップチャート：2014-19 年 43.7、2020-22 年 74.4、2023-25 年 16.8、検定まで取っておいた 2026 年（12月8日まで）18.0。"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (held out)",
+   "tr": "2026 年（取っておいたデータ）"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 8, annualised; not looked at before the test.",
+   "tr": "2026 年は12月8日まで、年率換算。検定前には見ていない。"
+  },
+  {
+   "kind": "attr",
+   "en": "Lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test.",
+   "tr": "100 BTC 以上のコインの年間回転のロリポップチャート：2014-19 年 43.7、2020-22 年 74.4、2023-25 年 16.8、検定まで取っておいた 2026 年（12月8日まで）18.0。"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (held out)",
+   "tr": "2026 年（取っておいたデータ）"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 8, annualised; not looked at before the test.",
+   "tr": "2026 年は12月8日まで、年率換算。検定前には見ていない。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line ends at how many times a year coins of 100 BTC or more were spent in one period. The hollow dot is 2026 to December 8, annualised, a year we had not looked at when the test was fixed. The pre-set check was whether it fell to half the 2020–22 level or below.",
+   "tr": "<b>読み方：</b>各線の先端は、ある期間に 100 BTC 以上のコインが年に何回使われたかを示します。白抜きの点は 2026 年（12月8日まで、年率換算）で、検定を固定した時点ではまだ見ていなかった年です。事前に定めたチェックは、それが 2020–22 年の水準の半分以下に下がったかどうかでした。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people.",
+   "tr": "出典：The Economic Node。人ではなくコインを数えています。"
+  },
+  {
+   "kind": "text",
+   "en": "It is consistent with the 2023–25 pattern continuing through December 8, 2026, but one incomplete year cannot establish that the pattern has persisted.",
+   "tr": "これは 2023–25 年のパターンが2026年12月8日まで続いていることと矛盾しませんが、不完全な一年だけでは、そのパターンが続いたと確かめることはできません。"
+  },
+  {
+   "kind": "text",
+   "en": "What the blockchain can't tell us",
+   "tr": "ブロックチェーンからわからないこと"
+  },
+  {
+   "kind": "text",
+   "en": "The data count <b>coins, not people</b>. We can't say who holds a size band or why it moves, and we don't try to identify anyone. The measure counts every movement of a coin, including transfers between one owner's own wallets, change and merging coins together. It is coin movement, not money changing hands between different people. A busy band can still hold many coins that never move. The bands are in bitcoin, so their dollar value changed a great deal over time: 1,000–10,000 sats was worth about half a cent to five cents in 2014 and about $1 to $10 in 2025, at the average daily closing price of each year. Coins under 1,000 sats were left out by a rule set in advance. Payments on second layers such as the Lightning Network don't appear at all. Two features of the measure push in opposite directions: coins created and spent within the same day add to spending but never to the end-of-day holdings, which raises the rate for coins that are re-spent quickly; lost or long-unmoved coins stay in holdings, which lowers it.",
+   "tr": "データが数えているのは<b>人ではなくコイン</b>です。誰がある大きさの帯を持っているのか、なぜそれが動くのかはわかりませんし、誰かを特定しようともしません。この尺度はコインのあらゆる移動を数えます。同じ所有者が自分のウォレット間で行う送金、お釣り、コインの統合も含みます。これはコインの移動であり、異なる人の間でお金が持ち主を変えることではありません。活発な帯にも、一度も動かないコインが多く含まれていることがあります。帯はビットコイン建てなので、そのドル価値は時とともに大きく変わりました。各年の日次終値の平均で見ると、1,000–10,000 sats は 2014 年には約半セントから五セント、2025 年には約 1 ドルから 10 ドルの価値でした。1,000 sats 未満のコインは、事前に定めたルールにより除外しています。Lightning Network のようなセカンドレイヤーでの支払いはまったく現れません。この尺度の二つの特徴は、逆方向に働きます。同じ日に作られて使われたコインは支出には加わるものの日末の保有量には決して加わらないため、すぐに再び使われるコインの率を押し上げます。失われたコインや長く動いていないコインは保有量に残るため、率を押し下げます。"
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "最も強い反論"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it suggests:</b> the link between coin size and movement changed, so Bitcoin's coin sizes are used differently now than in its first decade. <b>What else could explain it?</b> The narrowing could come from a few large operators changing how they manage wallets, from fees making small coins costlier or cheaper to move in different years, or from more bitcoin settling into middle-sized coins that are held, without any change in how often anyone spends. So could wallets' coin-selection and change defaults, batching and consolidation, and price moves that shift amounts across fixed bitcoin bands. Some of these change the spending, some the amount held, some both, and none is tested here. <b>What tells them apart:</b> our breakdown shows that the middle sizes slowed largely because more bitcoin sits in them, and the top sizes mostly because less was spent. It cannot say who did either. <b>Unresolved:</b> whether the change reflects how individual holders behave is not visible in this measure.",
+   "tr": "<b>示唆すること：</b>コインの大きさと移動の関係は変わったので、ビットコインのコインの大きさは、最初の十年とは違う使われ方をしています。<b>ほかに説明はありうるか：</b>差の縮小は、少数の大きな事業者がウォレットの管理方法を変えたこと、手数料によって年ごとに小口のコインを動かすコストが上がったり下がったりしたこと、あるいは誰の支出頻度も変わらないまま、より多くのビットコインが保有される中くらいの大きさのコインに落ち着いたことから来ているかもしれません。ウォレットのコイン選択やお釣りの既定設定、バッチや統合、そして金額を固定したビットコイン建ての帯の間で移動させる価格の変動も、同様に考えられます。これらのうち支出を変えるもの、保有量を変えるもの、その両方を変えるものがありますが、ここではどれも検定していません。<b>それらを見分けるもの：</b>私たちの分解では、中間の大きさが減速したのは主にそこにあるビットコインが増えたためで、上位の大きさは主に支出が減ったためであることがわかります。どちらを誰が行ったのかはわかりません。<b>未解決：</b>この変化が個々の保有者の行動を反映しているかどうかは、この尺度からは見えません。"
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "何を意味するか"
+  },
+  {
+   "kind": "text",
+   "en": "Economists split money holdings into balances kept for paying and balances kept for saving. With cash the split is partly visible in denominations: the <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">European Central Bank</a> estimated that about 80% of the value of euro banknotes in 2019 was not used for payments inside the euro area, with large notes widely held as savings. Bitcoin's coin sizes don't line up that way. Large coins are the busiest, and the strength of the link changes over time. So coin size alone can't be used to tell working balances from savings, and an analysis that assumes a fixed relationship would mislead. A related study on four other blockchains, <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico and Tessone</a>, found that estimated entities holding more coins moved them faster. That is about holders, not coin sizes; ours is the coin-size view for Bitcoin, across its history.",
+   "tr": "経済学者は、お金の保有を支払いのための残高と貯蓄のための残高に分けます。現金の場合、その区別は部分的に額面に表れます。<a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">欧州中央銀行</a>は、2019 年のユーロ紙幣の価値の約 80% がユーロ圏内の支払いに使われておらず、高額紙幣が貯蓄として広く保有されていると推計しました。ビットコインのコインの大きさは、そのようには並んでいません。大口のコインが最も活発で、その関係の強さは時とともに変わります。したがって、コインの大きさだけでは支払い用の残高と貯蓄を見分けることはできず、固定した関係を前提とする分析は誤解を招くことになります。関連する研究として、ほかの四つのブロックチェーンを対象にした <a href=\"https://arxiv.org/abs/2201.13416\">Campajola、D'Errico、Tessone</a> は、より多くのコインを持つと推定されたエンティティほどコインを速く動かしていたことを見いだしました。これは保有者についての研究で、コインの大きさについてのものではありません。私たちの研究は、ビットコインの歴史全体にわたる、コインの大きさの観点からの分析です。"
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding, and what comes next",
+   "tr": "理解がどう変わったか、そして次に何をするか"
+  },
+  {
+   "kind": "text",
+   "en": "We first reported the size gap as one figure for 2014 to 2025. Looking by period showed that the gap itself moved: it was huge before 2023 and much smaller since, and the busiest period for the largest coins included a burst of very large coins being spent soon after they were created.",
+   "tr": "最初は、大きさによる差を 2014 年から 2025 年の一つの数字として報告しました。期間別に見ると、差そのものが動いていたことがわかりました。2023 年より前は非常に大きく、それ以降はずっと小さく、最も大きいコインの最も活発な期間には、作られてすぐに使われた非常に大きなコインの集中が含まれていました。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds:</b> Among the work we reviewed, we found no measurement of how often each coin size is spent, for the amount it holds, across Bitcoin's history; this study adds one for 2014–2025, shows that the size gap narrowed sharply in 2023–25, and bounds how much of the 2020–22 peak rests on the very largest coins.",
+   "tr": "<b>この研究が加えるもの：</b>私たちが調べた研究の中には、ビットコインの歴史全体にわたって、各大きさのコインが保有量に対してどれだけ頻繁に使われるかを測ったものは見当たりませんでした。この研究は 2014–2025 年についてそれを測り、大きさによる差が 2023–25 年に大きく縮まったことを示し、2020–22 年のピークのうちどれだけが最も大きいコインに依存しているかに範囲を与えます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>次の問い</b>（これらの問いは、今後の研究の候補リストに加わります）："
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "なぜ 2020 年以降、これほど多くのビットコインが 0.001 から 1 BTC のコインに落ち着いたのでしょうか？"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "2022 年以降に最も小さいコインが速まったのは、手数料の状況が動きやすくしたからでしょうか、それとも作られ方のためでしょうか？"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "あなたにとっての意味"
+  },
+  {
+   "kind": "text",
+   "en": "When you see on-chain activity described by coin size, remember two things: big coins moving is not the same as big holders spending, and a pattern from one period may not hold in the next. This tells you nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.",
+   "tr": "オンチェーンの活動がコインの大きさ別に説明されているのを見たら、二つのことを思い出してください。大きなコインが動くことは大口保有者が使っていることと同じではないこと、そしてある期間のパターンが次の期間にも成り立つとは限らないことです。これは特定の保有者が何をしているかについては何も教えてくれませんし、投資としてのビットコインについての見解でもありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "よくある質問"
+  },
+  {
+   "kind": "text",
+   "en": "What is a coin here?",
+   "tr": "ここでいうコインとは何ですか？"
+  },
+  {
+   "kind": "text",
+   "en": "A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one. (Technically, an \"unspent transaction output\".) A wallet balance is usually several coins.",
+   "tr": "ビットコインのひとまとまり、つまり一つのトランザクションで作られ、後のトランザクションで丸ごと使われる金額です。（専門的には「未使用トランザクション出力」と呼ばれます。）ウォレットの残高は、ふつう複数のコインからなります。"
+  },
+  {
+   "kind": "text",
+   "en": "Why do the periods end in 2019, 2022 and 2025?",
+   "tr": "なぜ期間は 2019 年、2022 年、2025 年で区切られているのですか？"
+  },
+  {
+   "kind": "text",
+   "en": "2014–19 is the earlier record, 2020–22 the peak for the largest coins and 2023–25 the years since. We chose them after a first look at yearly figures had shown the 2020–22 peak, and fixed them, with the rules for judging them, before running the period test. 2026 had not been looked at.",
+   "tr": "2014–19 年はそれ以前の記録、2020–22 年は最も大きいコインのピーク、2023–25 年はその後の年です。年ごとの数字を最初に見て 2020–22 年のピークがわかった後にこれらを選び、期間の検定を実行する前に、判断のルールとともに固定しました。2026 年はまだ見ていませんでした。"
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean big holders are spending?",
+   "tr": "これは大口保有者が使っているということですか？"
+  },
+  {
+   "kind": "text",
+   "en": "Not necessarily. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet or comes back as change. We measure coins being used up, not people buying or selling.",
+   "tr": "必ずしもそうではありません。コインは、トランザクションがそれを使い切れば、ビットコインが送り手自身のウォレットに行く場合やお釣りとして戻る場合でも、使われたとみなされます。私たちが測っているのはコインが使われることであって、人の売買ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Were the 10,000 BTC coins unimportant then?",
+   "tr": "では、10,000 BTC のコインは重要ではなかったのですか？"
+  },
+  {
+   "kind": "text",
+   "en": "No. They made up more than half of the bitcoin spent from coins of 100 BTC or more in 2020–22. But taking them out would lower how often that group was spent by at most 47%, short of the half we set as the bar, so the data cannot establish that the busy period rested on them.",
+   "tr": "いいえ、重要でした。2020–22 年に 100 BTC 以上のコインから使われたビットコインの半分以上を占めていました。しかし、それらを除いても、そのグループが使われる頻度は最大 47% しか下がらず、基準として定めた半分には届かないので、活発な期間がそれらに依存していたとはデータからは言えません。"
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "誰かを特定していますか？"
+  },
+  {
+   "kind": "text",
+   "en": "No. Only daily totals by size band are published. No address, transaction or holder is identified.",
+   "tr": "いいえ。公開しているのは大きさの帯ごとの日次の合計だけです。アドレス、トランザクション、保有者は一切特定していません。"
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "これらの数値は変わるのか？"
+  },
+  {
+   "kind": "text",
+   "en": "No. The published numbers come from runs of code fixed in advance. Any revision would be published as a new, dated version, with this one kept.",
+   "tr": "いいえ。公開している数字は、事前に固定したコードの実行から得たものです。改訂する場合は、このバージョンを残したうえで、日付を付けた新しいバージョンとして公開します。"
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "関連する研究"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "関連する研究"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Gives context to:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small coins move more, while bitcoin as a whole moves less</a>.",
+   "tr": "<b>背景を与える研究：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">小口のコインはより動き、ビットコイン全体は動きが減っている</a>。"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "次に読むもの"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "次に読むもの"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>研究を探す。</b><a href=\"/research/\">研究登録簿で、ほかの研究や知見を見る。</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>私たちの進め方は初めてですか？</b><a href=\"/methods/notes/why-we-timestamp-protocols/\">結果を見る前に検定を固定する理由。</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>研究の進め方を見る。</b><a href=\"/methods/\">私たちの研究方法：各知見をどう検定し、その分析をどう再実行し、知見そのものをどうレビューするか。</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "次の知見を受け取る"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "次の知見を受け取る"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "ビットコインの経済を、一つずつの知見で理解する。新しい研究をメールで、または <a href=\"/feed.xml\">RSS</a> や<a href=\"/subscribe/\">そのほかのチャンネル</a>でお届けします。"
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">メールアドレス</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">購読する</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "メールは週に一通、新しい公開がある週だけお送りし、訂正があればその通知も送ります。広告はなく、ワンクリックで登録解除できます。アドレスを売ることはありません。Buttondown は、更新情報を送るために、私たちの代理としてのみアドレスを処理します。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the tests set in advance, every band, period and year, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">方法と全結果</span><span class=\"ld\">研究結果、定義、事前に定めた検定、すべての帯・期間・年、そして確認したこと。専門家向けです。上の記事はそれだけで読めます。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "方法と全結果"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "方法と全結果"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "技術的な要約 <span>方法と主な結果</span>"
+  },
+  {
+   "kind": "text",
+   "en": "From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band (b1 1,000–9,999 sats … b8 100 BTC or more); each band's stock is cumulative creation minus spending from genesis. Value turnover = 365.25 × sats spent in a period ÷ the period's sum of end-of-day stock. Three tests were fixed in advance and run once. P09 (December 2026): over 2014–2025 turnover rises with size, 1.14 to 44.7 a year (Spearman ρ +1.00), and mean age at spending falls, 96 to 7–8 days, the opposite of the banknote prediction. P009b: standardising each band to the same mix of transaction kinds shrinks the b1/b8 age-at-spending ratio from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99). P009c (eras 2014–19, 2020–22, 2023–25; 2026 to December 8 held out): H1 b8/b1 turnover 39.1 (27.0–56.5), ρ 1.00, supported; H2 the fitted top-to-bottom ratio (exp of 7 × the slope of ln turnover across b1–b8) was 53.9, 38.5 and 6.5, max/min 8.3 (5.9–11.3), supported (observed end-band ratios b8/b1: 65.8, 114.5, 8.6); H3 removing coins created at 10,000 BTC or more (54% of b8 spending in 2020–22, mean age 0.7 days) cuts 2020–22 b8 turnover by at most 47% (74.4 to at least 39.3) against a 50% bar, not supported (the upper stock bound gives no finite limit; a post-run check on the daily grid gives 47.2%); H4 2026 b8 turnover 18.0 against 74.4 in 2020–22 and 16.8 in 2023–25, supported (descriptive). Intervals describe sensitivity to particular months, not sampling from a population. Turnover counts coin movement, including internal transfers and change.",
+   "tr": "二回目の全体スキャン（ブロック 0 から 979,414）から、作られた出力（アウトプット）と使われた出力の日次の件数と価値を、大きさの帯（b1 1,000–9,999 sats … b8 100 BTC 以上）ごとに集計しています。各帯のストックは、ジェネシス以降の累積の作成から支出を引いたものです。価値回転 = 365.25 × 期間中に使われた sats ÷ その期間の日末ストックの合計。三つの検定を事前に固定し、一回ずつ実行しました。P09（2026年12月）：2014–2025 年、回転は大きさとともに年 1.14 から 44.7 へ上がり（Spearman ρ +1.00）、使われたときの平均年齢は 96 日から 7–8 日へ下がります。紙幣の予測とは逆です。P009b：各帯を同じトランザクションの種類の構成に標準化すると、b1/b8 の使われたときの年齢の比は 13.9 から 4.78 に縮まります（月単位のブートストラップによる 95% 区間 3.91–5.99）。P009c（時期 2014–19、2020–22、2023–25。2026 年の12月8日までは取っておいた）：H1 回転 b8/b1 は 39.1（27.0–56.5）、ρ 1.00、支持。H2 当てはめた上下の比（b1–b8 にわたる ln 回転の傾きの 7 倍の exp）は 53.9、38.5、6.5、最大/最小 8.3（5.9–11.3）、支持（観察された両端の帯の比 b8/b1：65.8、114.5、8.6）。H3 10,000 BTC 以上で作られたコイン（2020–22 年の b8 の支出の 54%、平均年齢 0.7 日）を除くと、2020–22 年の b8 の回転は最大 47% 下がる（74.4 から少なくとも 39.3 へ）。基準は 50% で、不支持（ストックの上限からは有限の限界が得られない。実行後の日次グリッドでのチェックでは 47.2%）。H4 2026 年の b8 の回転は 18.0 で、2020–22 年の 74.4、2023–25 年の 16.8 と比べて、支持（記述的）。区間は特定の月への感度を表すもので、母集団からの標本抽出を表すものではありません。回転はコインの移動を数えるもので、内部の送金やお釣りも含みます。"
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "研究結果の意味"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Size gradient supported; era dependence supported; extreme-coin sensitivity not supported; 2026 consistent with 2023–25.</b> Three tests, each fixed before it was run. P09 was frozen before the scan-2 output was opened. P009c's periods were chosen after exploration had shown the 2020–22 peak, so H1 and H2 are pre-specified checks on explored data, not held-out confirmation; only H4 (2026) used data held back until the test: P09 (banknote prediction, not supported, opposite signs), P009b (construction, gradient survives) and P009c (eras: H1, H2, H4 supported; H3 not supported).",
+   "tr": "<span class=\"label\">研究結果</span> <b>大きさによる勾配は支持。時期への依存は支持。極端なコインへの感度は不支持。2026 年は 2023–25 年と整合。</b>三つの検定は、いずれも実行前に固定しました。P09 は scan-2 の出力を開く前に凍結しました。P009c の期間は、探索で 2020–22 年のピークが見えた後に選んだため、H1 と H2 はすでに探索したデータに対する事前に定めたチェックであり、まだ使っていないデータを取っておいて行う確認ではありません。検定まで取っておいたデータを使ったのは H4（2026 年）だけです：P09（紙幣の予測、不支持、符号が逆）、P009b（組み立て方、勾配は残る）、P009c（時期：H1、H2、H4 は支持、H3 は不支持）。"
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Monetary structure · Study · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025, with 2026 to December 8 held out · Data from our own full node",
+   "tr": "領域：通貨の構造 · 研究 · ブロック 0 から 979,414（2026年12月9日）までに作られ使われたすべての出力から再構成したストック。1,000 sats 以上の帯を対象とする検定、2014–2025 年、2026 年の12月8日までは取っておいた · 自前のフルノードのデータ"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> month-block bootstrap intervals (3-month blocks within each period, 1,000 resamples) describe how sensitive a figure is to particular months, not population sampling uncertainty. The periods are historical stretches, not independent samples, and are reported as observed differences.",
+   "tr": "<b>区間の読み方：</b>月ブロックのブートストラップ区間（各期間内で 3 か月ごとのブロック、再標本化 1,000 回）は、数字が特定の月にどれだけ左右されるかを表すもので、母集団の標本抽出による不確実性ではありません。期間は歴史上の区切りであって独立した標本ではなく、観察された差として報告しています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coin movement, not economic transfers:</b> turnover includes transfers between one owner's wallets, change outputs and consolidation.",
+   "tr": "<b>経済的な移転ではなく、コインの移動：</b>回転には、同じ所有者のウォレット間の送金、お釣りの出力、統合が含まれます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Discovery and test:</b> the 2020–22 activity of coins of 10,000 BTC or more was found while exploring, before P009c was written; P009c measures its size and robustness, it did not discover it. Yearly turnover by band (2014–2025) had been seen before P009c; turnover without coins of 10,000 BTC or more, and every 2026 figure, had not.",
+   "tr": "<b>発見と検定：</b>10,000 BTC 以上のコインの 2020–22 年の活動は、P009c を書く前の探索中に見つかりました。P009c はその大きさと頑健さを測るもので、それを発見したのではありません。帯ごとの年間回転（2014–2025 年）は P009c より前に見ていましたが、10,000 BTC 以上のコインを除いた回転と、2026 年のすべての数字は見ていませんでした。"
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "知見とそのステータス"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "主な結論にはそれぞれ恒久的な ID があり、引用や追跡ができます。種類は主張の性質を示します。観察はチェーンが示すものを数え、分類は事前に定めたルールで結果を区分し、推論は統計的なチェックによって数えたデータの先まで踏み込み、解釈はパターンの意味を読み取ります。ステータスが変わるのは、後から得られた証拠によって知見が再現された場合、その知見に留保や条件を付ける必要が生じた場合、またはその知見と矛盾する証拠が得られた場合に限られます。この報告が書き換えられることはありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observation · <b>Supported</b></span><br>Value turnover 2014–2025 rose with output size, from 1.14 a year (1,000–9,999 sats) to 44.7 a year (100 BTC or more), Spearman ρ +1.00 across eight bands.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · 観察 · <b>支持</b></span><br>2014–2025 年の価値回転は出力の大きさとともに上がり、年 1.14（1,000–9,999 sats）から年 44.7（100 BTC 以上）へ。八つの帯にわたる Spearman ρ は +1.00。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Observation · <b>Supported</b></span><br>Mean age at spending fell with size, from 96 days to 7–8 days for 10 BTC or more (ρ −0.98).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · 観察 · <b>支持</b></span><br>使われたときの平均年齢は大きさとともに下がり、96 日から、10 BTC 以上では 7–8 日へ（ρ −0.98）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Classification · <b>Supported</b></span><br>Both frozen predictions (turnover falls with size; age rises with size) are not supported.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · 分類 · <b>支持</b></span><br>凍結した二つの予測（回転は大きさとともに下がる、年齢は大きさとともに上がる）は、どちらも不支持。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · Observation · <b>Qualified</b></span><br>In every year the smallest band had the lowest turnover and the largest band exceeded it; the order was strictly increasing only in 2016, 2017 and 2019 (exploratory).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · 観察 · <b>限定付き</b></span><br>どの年も最も小さい帯の回転が最も低く、最も大きい帯はそれを上回った。順序が厳密に単調増加だったのは 2016 年、2017 年、2019 年だけ（探索的）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Observation · <b>Supported</b></span><br>Holding the mix of transaction kinds fixed, coins of 1,000–9,999 sats were 4.78 times older when spent than coins of 100 BTC or more (95% interval 3.91–5.99; unadjusted 13.9), and 4.40 times within simple one-input sends (2.89–7.16), 2014–2025.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · 観察 · <b>支持</b></span><br>トランザクションの種類の構成を固定すると、1,000–9,999 sats のコインは使われたとき、100 BTC 以上のコインより 4.78 倍古かった（95% 区間 3.91–5.99、未調整 13.9）。単純な一入力の送金に限ると 4.40 倍（2.89–7.16）、2014–2025 年。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F5\">F5</a> · Observation · <b>Supported</b></span><br>The construction-adjusted age gap narrowed from 9.63 times in 2014–2022 to 1.98 times in 2023–2025 (ratio 0.21, 95% interval 0.15–0.30).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F5\">F5</a> · 観察 · <b>支持</b></span><br>組み立て方で調整した年齢の差は、2014–2022 年の 9.63 倍から 2023–2025 年の 1.98 倍に縮まった（比 0.21、95% 区間 0.15–0.30）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretation · <b>Qualified</b></span><br>Service transfers, change, coin selection and fees are possible mechanisms. Transaction construction was tested (P009b): it explains part but not most of the age gap; holders cannot be identified.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · 解釈 · <b>限定付き</b></span><br>サービスによる送金、お釣り、コイン選択、手数料が考えられる仕組みである。トランザクションの組み立て方は検定した（P009b）：年齢の差の一部は説明するが、大部分は説明しない。保有者は特定できない。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Observation · <b>Supported</b></span><br>Turnover b8 ÷ b1 over 2014–2025 was 39.1 (27.0–56.5, month bootstrap), Spearman ρ 1.00 across eight bands.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · 観察 · <b>支持</b></span><br>2014–2025 年の回転 b8 ÷ b1 は 39.1（27.0–56.5、月単位のブートストラップ）、八つの帯にわたる Spearman ρ は 1.00。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F7\">F7</a> · Observation · <b>Supported</b></span><br>The fitted top-to-bottom turnover ratio was 53.9 (2014–19), 38.5 (2020–22) and 6.5 (2023–25); max ÷ min 8.3 (5.9–11.3).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F7\">F7</a> · 観察 · <b>支持</b></span><br>当てはめた上下の回転の比は 53.9（2014–19）、38.5（2020–22）、6.5（2023–25）。最大 ÷ 最小 8.3（5.9–11.3）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F8\">F8</a> · Observation · <b>Supported</b></span><br>Coins created at 10,000 BTC or more made up 54% of 100+ BTC spent value in 2020–22 (coin-weighted mean age 0.7 days); removing them cuts 2020–22 100+ BTC turnover by at most 47% (daily-grid check 47.2%), below the 50% bar, and the data set no floor on the cut (H3 not supported).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F8\">F8</a> · 観察 · <b>支持</b></span><br>10,000 BTC 以上で作られたコインは、2020–22 年の 100+ BTC の支出価値の 54% を占めた（コイン加重の平均年齢 0.7 日）。それらを除くと、2020–22 年の 100+ BTC の回転は最大 47% 下がる（日次グリッドでのチェックでは 47.2%）が、50% の基準を下回り、データは低下幅の下限を定めない（H3 は不支持）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F9\">F9</a> · Observation · <b>Supported</b></span><br>100+ BTC turnover in 2026 to December 8 was 18.0, against 74.4 (2020–22) and 16.8 (2023–25).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F9\">F9</a> · 観察 · <b>支持</b></span><br>2026 年（12月8日まで）の 100+ BTC の回転は 18.0 で、2020–22 年の 74.4、2023–25 年の 16.8 と比べた値。"
+  },
+  {
+   "kind": "text",
+   "en": "Turnover by period (P009c)",
+   "tr": "期間別の回転（P009c）"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover per year; mean age at spending in days (coin-weighted).",
+   "tr": "年間の価値回転。使われたときの平均年齢（日、コイン加重）。"
+  },
+  {
+   "kind": "text",
+   "en": "Coin size",
+   "tr": "コインの大きさ"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Dec 8)",
+   "tr": "2026（十二月8日まで）"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending 2014–19 / 2020–22 / 2023–25",
+   "tr": "使われたときの平均年齢 2014–19 / 2020–22 / 2023–25"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "181 / 136 / 60 days",
+   "tr": "181 / 136 / 60 日"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "101 / 55 / 44 days",
+   "tr": "101 / 55 / 44 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "25 / 28 / 39 days",
+   "tr": "25 / 28 / 39 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "16 / 23 / 42 days",
+   "tr": "16 / 23 / 42 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10 / 20 / 45 days",
+   "tr": "10 / 20 / 45 日"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "8 / 15 / 28 days",
+   "tr": "8 / 15 / 28 日"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "5 / 9 / 15 days",
+   "tr": "5 / 9 / 15 日"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "6 / 9 / 20 days",
+   "tr": "6 / 9 / 20 日"
+  },
+  {
+   "kind": "text",
+   "en": "The period test (P009c), fixed before it was run",
+   "tr": "期間の検定（P009c）、実行前に固定"
+  },
+  {
+   "kind": "text",
+   "en": "Test (fixed in advance)",
+   "tr": "検定（事前に固定）"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "結果"
+  },
+  {
+   "kind": "text",
+   "en": "Verdict",
+   "tr": "判定"
+  },
+  {
+   "kind": "text",
+   "en": "H1 size gradient 2014–2025: lower 95% bound of turnover b8 ÷ b1 ≥ 2 and Spearman ρ ≥ 0.7",
+   "tr": "H1 大きさによる勾配 2014–2025：回転 b8 ÷ b1 の 95% 下限 ≥ 2 かつ Spearman ρ ≥ 0.7"
+  },
+  {
+   "kind": "text",
+   "en": "39.1 (27.0–56.5); ρ 1.00 (1.00–1.00)",
+   "tr": "39.1（27.0–56.5）、ρ 1.00（1.00–1.00）"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "支持"
+  },
+  {
+   "kind": "text",
+   "en": "H2 era dependence: fitted top-to-bottom ratio (exp of 7 × slope of ln turnover across b1–b8) differs by ≥ 2 between periods (lower 95% bound of max ÷ min)",
+   "tr": "H2 時期への依存：当てはめた上下の比（b1–b8 にわたる ln 回転の傾きの 7 倍の exp）が期間の間で ≥ 2 異なる（最大 ÷ 最小の 95% 下限）"
+  },
+  {
+   "kind": "text",
+   "en": "53.9, 38.5, 6.5; max ÷ min 8.3 (5.9–11.3); adjacent-band inversions 1, 0, 1. Observed end-band ratios (not the tested statistic): 65.8, 114.5, 8.6",
+   "tr": "53.9、38.5、6.5。最大 ÷ 最小 8.3（5.9–11.3）。隣り合う帯の逆転 1、0、1。観察された両端の帯の比（検定した統計量ではない）：65.8、114.5、8.6"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "支持"
+  },
+  {
+   "kind": "text",
+   "en": "H3 extreme-coin sensitivity: removing coins created at 10,000 BTC or more cuts 2020–22 b8 turnover by ≥ 50% at the conservative stock bound; not supported if even the other bound gives &lt; 50%",
+   "tr": "H3 極端なコインへの感度：10,000 BTC 以上で作られたコインを除くと、ストックの保守的な限界で 2020–22 年の b8 の回転が ≥ 50% 下がる。もう一方の限界でも &lt; 50% なら不支持"
+  },
+  {
+   "kind": "text",
+   "en": "At most 47.2% (74.4 to at least 39.3); no finite lower limit on the cut",
+   "tr": "最大 47.2%（74.4 から少なくとも 39.3 へ）。低下幅に有限の下限なし"
+  },
+  {
+   "kind": "text",
+   "en": "Not supported",
+   "tr": "不支持"
+  },
+  {
+   "kind": "text",
+   "en": "H4 2026 to December 8 (descriptive, out of exploration): b8 turnover ≤ half its 2020–22 level",
+   "tr": "H4 2026 年の12月8日まで（記述的、探索の範囲外）：b8 の回転 ≤ 2020–22 年の水準の半分"
+  },
+  {
+   "kind": "text",
+   "en": "18.0 vs 74.4 (0.24); 2023–25 16.8",
+   "tr": "18.0 対 74.4（0.24）。2023–25 年 16.8"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "支持"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Stock of the largest coins:</b> spending by coins created at 10,000 BTC or more is exact by month; their stock is known only within bounds, because the full-chain records date creation to a 1,000-block bin and spending to a month. Share of b8 spent value from them: 5% (2014–19), 54% (2020–22), 14% (2023–25); coin-weighted mean age at spending 31, 0.7 and 19 days. The frozen output's 2026 values for these coins are not cutoff-aligned and are not used.",
+   "tr": "<b>最も大きいコインのストック：</b>10,000 BTC 以上で作られたコインによる支出は月単位で正確ですが、そのストックは限界の範囲でしかわかりません。チェーン全体の記録は、作成を 1,000 ブロックの区間に、支出を月に日付付けしているからです。b8 の支出価値のうちそれらによる割合：5%（2014–19）、54%（2020–22）、14%（2023–25）。コイン加重の使われたときの平均年齢は 31 日、0.7 日、19 日。凍結した出力にあるこれらのコインの 2026 年の値は打ち切り日に合わせておらず、使っていません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A labelling error in our code, corrected in a separate file:</b> for coins re-spent within a day, the upper stock bound exceeds the whole stock of coins of 100 BTC or more, which gives an impossible negative turnover; the analysis script then wrote \"supported\" for H3 and \"true\" for the secondary check. The written decision rule decides: H3 not supported, secondary check unresolved. The frozen run's output is kept unchanged; data/p009c_correction.json records the corrected machine-readable values and states that a non-positive residual stock means no finite upper turnover, not a negative one.",
+   "tr": "<b>コードのラベルの誤り（別ファイルで修正）：</b>一日以内に再び使われるコインについて、ストックの上限が 100 BTC 以上のコインのストック全体を超え、ありえない負の回転が出ます。分析スクリプトはそのため H3 に「supported」、副次チェックに「true」と書き出しました。決めるのは書かれた判定ルールです：H3 は不支持、副次チェックは未解決。凍結した実行の出力は変更せずに保存しています。data/p009c_correction.json は修正した機械可読の値を記録し、正でない残余ストックは負の回転ではなく、回転に有限の上限がないことを意味すると明記しています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Post-run check of the bounds (outside review):</b> the original bounds count fractional days, while the 100+ BTC denominator counts end-of-day holdings. Rebuilt on the same end-of-day grid, the most favourable bound gives a cut of at most 47.2% (unchanged verdict); the other bound still gives no finite limit. For 2026, the 10,000+ BTC figures could only be aligned with the cutoff through November, so the page shows no 2026 share or age for them.",
+   "tr": "<b>実行後の限界のチェック（外部レビュー）：</b>元の限界は日の端数を数えていますが、100+ BTC の分母は日末の保有量を数えています。同じ日末のグリッドで再構成すると、最も有利な限界でも低下は最大 47.2% です（判定は変わらず）。もう一方の限界からは、依然として有限の限界が得られません。2026 年については、10,000+ BTC の数字を打ち切り日に合わせられたのが十一月までだったため、ページには 2026 年のそれらの割合も年齢も示していません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Turnover formulas:</b> P09 averages twelve yearly mean holdings equally; P009c weights holdings by calendar days. Both give 44.70 for 100+ BTC and 1.14 for the smallest band over 2014–2025. <b>Coverage:</b> daily table blocks 0–979,414 (to December 9, 2026; analysis cutoff December 8); construction check blocks 276,000–931,000 (2014–2025); 10,000+ BTC cohort records blocks 0–979,718, used through 2025 and, for the grid check, through November 2026.",
+   "tr": "<b>回転の式：</b>P09 は十二の年平均保有量を均等に平均し、P009c は保有量を暦日で加重します。どちらも 2014–2025 年について、100+ BTC で 44.70、最も小さい帯で 1.14 となります。<b>対象範囲：</b>日次の表はブロック 0–979,414（2026年12月9日まで。分析の打ち切りは12月8日）。組み立て方のチェックはブロック 276,000–931,000（2014–2025）。10,000+ BTC のコホート記録はブロック 0–979,718 で、2025 年まで使い、グリッドでのチェックには2026年11月まで使いました。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Why an earlier full-chain figure was lower (31.9 vs 44.7):</b> an exploration session first computed 100+ BTC turnover for 2014–2025 from the full-chain cohort records and got 31.9 a year. Those records date each coin's creation to the start of its 1,000-block bin, so coins created and re-spent within a bin appear to sit in the stock for up to about a week, inflating the stock and lowering turnover most for the fastest-moving coins. The daily table, which dates creation to the day, reproduces 44.70. The study uses the daily table for turnover and the cohort records only for bounds on the largest coins.",
+   "tr": "<b>以前のチェーン全体の数字が低かった理由（31.9 対 44.7）：</b>ある探索セッションでは、まずチェーン全体のコホート記録から 2014–2025 年の 100+ BTC の回転を計算し、年 31.9 を得ました。これらの記録は各コインの作成を 1,000 ブロックの区間の初めに日付付けるため、区間内で作られて再び使われたコインが、最大で約一週間ストックにあるように見えます。これがストックを膨らませ、最も速く動くコインほど回転を押し下げます。作成を日単位で日付付ける日次の表では 44.70 が再現されます。研究では回転に日次の表を使い、コホート記録は最も大きいコインの限界にのみ使っています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Secondary check, unresolved:</b> whether 2020–22 is still exceptional without the largest coins (ratio to 2014–19 ≤ 1.25). Without them, 2020–22 turnover is at least 39.3 against 49.4–57.0 in 2014–19, but has no finite upper bound.",
+   "tr": "<b>副次チェック、未解決：</b>最も大きいコインを除いても 2020–22 年がなお例外的かどうか（2014–19 年に対する比 ≤ 1.25）。それらを除くと 2020–22 年の回転は少なくとも 39.3 で、2014–19 年は 49.4–57.0 ですが、有限の上限はありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Breakdown of the change, 2016 to 2025 (descriptive, not a test):</b> change in ln turnover split into change in spending and change in stock. 0.001–0.01 BTC: stock +357%; 0.01–0.1 BTC: spending −50%, stock +223%; 0.1–1 BTC: −68%, +173%; 1–10 BTC: −71%, +60% (72% of the fall from spending); 10–100 BTC: −66%, +5% (95%); 100+ BTC: −81%, +23% (89%).",
+   "tr": "<b>2016 年から 2025 年への変化の分解（記述的、検定ではない）：</b>ln 回転の変化を、支出の変化とストックの変化に分けたもの。0.001–0.01 BTC：ストック +357%。0.01–0.1 BTC：支出 −50%、ストック +223%。0.1–1 BTC：−68%、+173%。1–10 BTC：−71%、+60%（低下の 72% が支出による）。10–100 BTC：−66%、+5%（95%）。100+ BTC：−81%、+23%（89%）。"
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "定義"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coin:</b> a spendable transaction output of 1,000 sats or more, from any transaction including coinbase. OP_RETURN data outputs (script type nulldata, whatever amount they carry) and zero-value outputs are not counted. Three early coinbase outputs that can never be spent, the genesis output and two duplicated 2010 coinbase outputs (150 BTC in all), stay in the 10–100 BTC band's stock, where they are 0.003% of it and change no result. <b>Band:</b> by amount in sats: b1 1,000–9,999; b2 10,000–99,999; b3 0.001–0.01 BTC; b4 0.01–0.1; b5 0.1–1; b6 1–10; b7 10–100; b8 100 BTC or more. <b>Stock:</b> for each band and UTC day, cumulative coins and sats created minus spent. <b>Value turnover V:</b> total sats spent from the band in 2014–2025 divided by 12, over the mean of the band's twelve yearly average daily stocks (a ratio of means, so not the simple average of the yearly ratios in the table below: for b8, 44.70 against 44.57; for b1, 1.14 against 1.03). <b>Mean age at spending A:</b> summed age in blocks of spent coins divided by coins spent, over 2014–2025, divided by 144 blocks per day. <b>Count turnover (exploratory):</b> the same ratio of means with numbers of coins instead of sats.",
+   "tr": "<b>コイン：</b>コインベースを含むあらゆるトランザクションの、1,000 sats 以上の使用可能なトランザクション出力。OP_RETURN のデータ出力（スクリプトの種類 nulldata、運ぶ金額にかかわらず）と価値ゼロの出力は数えません。決して使えない初期のコインベース出力三つ、つまりジェネシスの出力と、重複した 2010 年のコインベース出力二つ（合計 150 BTC）は、10–100 BTC の帯のストックに残しています。そのストックの 0.003% で、どの結果も変えません。<b>帯：</b>sats 建ての金額による：b1 1,000–9,999、b2 10,000–99,999、b3 0.001–0.01 BTC、b4 0.01–0.1、b5 0.1–1、b6 1–10、b7 10–100、b8 100 BTC 以上。<b>ストック：</b>各帯と各 UTC 日について、累積で作られたコインと sats から使われたものを引いたもの。<b>価値回転 V：</b>2014–2025 年にその帯から使われた sats の合計を 12 で割り、それをその帯の十二の年平均日次ストックの平均で割ったもの（平均の比なので、下の表の年ごとの比の単純平均とは一致しない。b8 は 44.70 対 44.57、b1 は 1.14 対 1.03）。<b>使われたときの平均年齢 A：</b>2014–2025 年に使われたコインのブロック単位の年齢の合計を使われたコインの数で割り、さらに一日あたり 144 ブロックで割ったもの。<b>件数回転（探索的）：</b>sats の代わりにコインの数を使った同じ平均の比。"
+  },
+  {
+   "kind": "text",
+   "en": "The original test (P09), fixed before it was run",
+   "tr": "元の検定（P09）、実行前に固定"
+  },
+  {
+   "kind": "text",
+   "en": "T0: reconstructed stock between 99.9% and 100% of issuance at block 979,414 and no negative band-day, else stop: passed (99.9996%). H1 (turnover falls with size; supported if Spearman ρ ≤ −0.8) and H2 (age at spending rises with size; supported if ρ ≥ 0.8) were each not supported: ρ = +1.00 for turnover (1.14 to 44.7 a year) and −0.98 for age (96 to 7–8 days), the opposite of the banknote prediction. With eight bands, ρ is descriptive; no p-value is claimed.",
+   "tr": "T0：ブロック 979,414 で再構成したストックが発行量の 99.9% から 100% の間にあり、負になる帯・日がないこと。満たさなければ中止：通過（99.9996%）。H1（回転は大きさとともに下がる。Spearman ρ ≤ −0.8 なら支持）と H2（使われたときの年齢は大きさとともに上がる。ρ ≥ 0.8 なら支持）は、どちらも不支持：回転の ρ = +1.00（年 1.14 から 44.7）、年齢の ρ = −0.98（96 日から 7–8 日）で、紙幣の予測とは逆。帯が八つしかないので ρ は記述的なもので、p 値は主張しません。"
+  },
+  {
+   "kind": "text",
+   "en": "Full results by band",
+   "tr": "帯ごとの全結果"
+  },
+  {
+   "kind": "text",
+   "en": "Coin size",
+   "tr": "コインの大きさ"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover per year",
+   "tr": "年間の価値回転"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover per year",
+   "tr": "年間の件数回転"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "使われたときの平均年齢"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "96 days",
+   "tr": "96 日"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "59 days",
+   "tr": "59 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "24 days",
+   "tr": "24 日"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "18 days",
+   "tr": "18 日"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "13 days",
+   "tr": "13 日"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "7 days",
+   "tr": "7 日"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "8 days",
+   "tr": "8 日"
+  },
+  {
+   "kind": "text",
+   "en": "By year (value turnover)",
+   "tr": "年別（価値回転）"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "年"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0.001–0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0.01–0.1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0.1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "Construction check (P009b)",
+   "tr": "組み立て方のチェック（P009b）"
+  },
+  {
+   "kind": "text",
+   "en": "Frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin on December 12, 2026 while the run was still collecting, before its output was opened; run once on December 12, 2026 (19:08 UTC) on every non-coinbase transaction outside the 1-in-100 exploration sample, blocks 276,000–931,000, months 2014-01 to 2025-12 (1,251,096,310 transactions). Measure: value-weighted mean age at spending (days) by size band, standardised to the pooled 2014–2025 mix of transaction kinds (simple one-input, simple, multi-input, batch, consolidation, inscription, other). R = band b1 (1,000–9,999 sats) ÷ band b8 (100 BTC or more). Uncertainty: month block bootstrap, 1,000 resamples. Meaningful effect fixed in advance: a factor of 2.",
+   "tr": "確認データを集める前にコミット（内部記録）で凍結し、実行がまだデータを集めている間、出力を開く前の2026年12月12日にビットコイン上でタイムスタンプを付けました。2026年12月12日（19:08 UTC）に一回実行。対象は、100 件に 1 件の探索用標本を除く、コインベース以外のすべてのトランザクション、ブロック 276,000–931,000、2014-01 から 2025-12 の月（1,251,096,310 件のトランザクション）。尺度：大きさの帯ごとの価値加重の使われたときの平均年齢（日）を、2014–2025 年をまとめたトランザクションの種類の構成（単純な一入力、単純、複数入力、バッチ、統合、インスクリプション、その他）に標準化したもの。R = b1 の帯（1,000–9,999 sats）÷ b8 の帯（100 BTC 以上）。不確実性：月ブロックのブートストラップ、再標本化 1,000 回。事前に定めた意味のある効果：2 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "Test (fixed in advance)",
+   "tr": "検定（事前に固定）"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "結果"
+  },
+  {
+   "kind": "text",
+   "en": "Verdict",
+   "tr": "判定"
+  },
+  {
+   "kind": "text",
+   "en": "H1: standardised R lower 95% bound ≥ 2 and Spearman ρ ≤ −0.7 across b1–b8",
+   "tr": "H1：標準化した R の 95% 下限 ≥ 2 かつ b1–b8 にわたる Spearman ρ ≤ −0.7"
+  },
+  {
+   "kind": "text",
+   "en": "R = 4.78 (3.91–5.99); ρ = −1.00 (−1.00 to −0.93)",
+   "tr": "R = 4.78（3.91–5.99）、ρ = −1.00（−1.00 から −0.93）"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "支持"
+  },
+  {
+   "kind": "text",
+   "en": "H2: R within simple one-input sends, lower 95% bound ≥ 2",
+   "tr": "H2：単純な一入力の送金に限った R、95% 下限 ≥ 2"
+  },
+  {
+   "kind": "text",
+   "en": "R = 4.40 (2.89–7.16)",
+   "tr": "R = 4.40（2.89–7.16）"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "支持"
+  },
+  {
+   "kind": "text",
+   "en": "H3: R(2023–25) ÷ R(2014–22), upper 95% bound &lt; 0.5",
+   "tr": "H3：R(2023–25) ÷ R(2014–22)、95% 上限 &lt; 0.5"
+  },
+  {
+   "kind": "text",
+   "en": "0.21 (0.15–0.30); R 9.63 in 2014–22, 1.98 in 2023–25",
+   "tr": "0.21（0.15–0.30）。R は 2014–22 年 9.63、2023–25 年 1.98"
+  },
+  {
+   "kind": "text",
+   "en": "Supported (weakening)",
+   "tr": "支持（弱まりつつある）"
+  },
+  {
+   "kind": "text",
+   "en": "Outcome class fixed in advance: <b>gradient survives construction</b>. Unadjusted R = 13.9. Standardised mean age at spending, b1 to b8: 33.7, 17.8, 13.6, 13.4, 12.2, 9.4, 8.2, 7.1 days. Within simple one-input sends in 2023–2025, R = 0.78. This is the spent side only; turnover (flow ÷ stock), the study's main measure, is not recomputed here. Transactions, not people.",
+   "tr": "事前に定めた結果の分類：<b>組み立て方を調整しても勾配は残る</b>。未調整の R = 13.9。標準化した使われたときの平均年齢、b1 から b8：33.7、17.8、13.6、13.4、12.2、9.4、8.2、7.1 日。2023–2025 年の単純な一入力の送金に限ると R = 0.78。これは支出側だけで、この研究の主要な尺度である回転（フロー ÷ ストック）はここでは再計算していません。人ではなくトランザクションです。"
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "これまでの研究に加えるもの"
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no measurement of turnover by coin size relative to each size's stock across Bitcoin's history; this study adds one for 2014–2025, shows that the size gap narrowed sharply in 2023–25, and bounds how much of the 2020–22 peak rests on the very largest coins.",
+   "tr": "私たちが調べた研究の中には、ビットコインの歴史全体にわたって、各大きさのストックに対するコインの大きさ別の回転を測ったものは見当たりませんでした。この研究は 2014–2025 年についてそれを測り、大きさによる差が 2023–25 年に大きく縮まったことを示し、2020–22 年のピークのうちどれだけが最も大きいコインに依存しているかに範囲を与えます。"
+  },
+  {
+   "kind": "text",
+   "en": "Raw on-chain spending includes operators' internal movement: <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> estimate that change outputs alone can overstate transfer value five to ten times, and treat coins re-sent within about an hour as self-churn. Commercial dashboards also show spending split by output size. This study does not claim to have discovered either. <a href=\"https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf\">Delgado-Segura and co-authors</a> described the unspent coin set at one moment; <a href=\"https://arxiv.org/abs/1712.10287\">Smith</a> measured Bitcoin's average dormancy and turnover without splitting by size; <a href=\"https://arxiv.org/abs/2103.00173\">Liu, Zhang and Zhao</a> studied lifespans by age cohort; <a href=\"https://arxiv.org/pdf/2607.03124\">Llanos</a> published open full-node series of dormancy and coin age without size bands. <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico and Tessone</a> found on four other blockchains that wealthier clustered agents have higher velocity. The banknote pattern comes from the <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">European Central Bank</a> and the <a href=\"https://www.imf.org/Publications/fandd/issues/2019/06/what-makes-the-US-100-bill-so-popular-currency\">IMF</a>'s account of the $100 bill. A search record is not proof that nothing comparable exists; paywalled dashboards were not searched.",
+   "tr": "生のオンチェーン支出には、事業者の内部の移動が含まれます。<a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> は、お釣りの出力だけで移転価値が五倍から十倍に過大評価されうると推計し、約一時間以内に再送されたコインを自己内の回転として扱っています。商用のダッシュボードも、出力の大きさ別に分けた支出を示しています。この研究は、そのどちらも発見したとは主張しません。<a href=\"https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf\">Delgado-Segura らの共著者</a>はある時点の未使用コインの集合を記述し、<a href=\"https://arxiv.org/abs/1712.10287\">Smith</a> は大きさで分けずにビットコインの平均休眠度と回転を測り、<a href=\"https://arxiv.org/abs/2103.00173\">Liu、Zhang、Zhao</a> は年齢コホート別の寿命を研究し、<a href=\"https://arxiv.org/pdf/2607.03124\">Llanos</a> は大きさの帯なしで、休眠度とコインの年齢についてフルノードによる公開の系列を発表しました。<a href=\"https://arxiv.org/abs/2201.13416\">Campajola、D'Errico、Tessone</a> は、ほかの四つのブロックチェーンで、より裕福なクラスター化された主体ほど速度が高いことを見いだしました。紙幣のパターンは<a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">欧州中央銀行</a>と、100 ドル札についての<a href=\"https://www.imf.org/Publications/fandd/issues/2019/06/what-makes-the-US-100-bill-so-popular-currency\">IMF</a> の解説によるものです。検索の記録は、比較できるものが存在しないことの証明ではありません。有料のダッシュボードは検索していません。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocols and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">研究資料、コード、データ</span><span class=\"ld\">データ、コード、タイムスタンプ付きのプロトコル、すべてのレビューと私たちの回答、そしてこの研究の引用方法。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "研究資料、コード、データ"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "研究資料、コード、データ"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "監査記録：確認の方法"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P09 frozen with the scan-2 batch and timestamped on Bitcoin before the data were opened",
+   "tr": "プロトコル P09 を scan-2 のバッチとともに凍結し、データを開く前にビットコイン上でタイムスタンプを付与"
+  },
+  {
+   "kind": "text",
+   "en": "Done (block 979,472, December 9, 2026, 21:51 UTC)",
+   "tr": "完了（ブロック 979,472、2026年12月9日、21:51 UTC）"
+  },
+  {
+   "kind": "text",
+   "en": "P09 main run, once, unchanged",
+   "tr": "P09 の本実行、一回、変更なし"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): T0 passed; H1 and H2 not supported, opposite direction",
+   "tr": "完了（2026年12月10日）：T0 は通過。H1 と H2 は逆方向で不支持"
+  },
+  {
+   "kind": "text",
+   "en": "Construction check P009b frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin while the run was still collecting, before its output was opened; run once",
+   "tr": "組み立て方のチェック P009b を、確認データを集める前にコミット（内部記録）で凍結し、実行がまだデータを集めている間、出力を開く前にビットコイン上でタイムスタンプを付与。一回実行"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, 19:08 UTC): gradient survives construction",
+   "tr": "完了（2026年12月12日、19:08 UTC）：組み立て方を調整しても勾配は残る"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration sessions with the founder (full-chain turnover, reconciliation, stock vs spending, the 2020–22 episode)",
+   "tr": "創設者との探索セッション（チェーン全体の回転、突き合わせ、ストックと支出、2020–22 年の出来事）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "完了（2026年12月12日）"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B before the period test, final contribution check",
+   "tr": "先行研究のチェック：開始時の段階 A、期間の検定前の段階 B、最終的な貢献のチェック"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "完了（2026年12月12日）"
+  },
+  {
+   "kind": "text",
+   "en": "Period test P009c frozen by commit before running (Bitcoin timestamp to follow); run once",
+   "tr": "期間の検定 P009c を実行前にコミットで凍結（ビットコインのタイムスタンプは後日）。一回実行"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, 21:40 UTC): H1, H2, H4 supported; H3 not supported",
+   "tr": "完了（2026年12月12日、21:40 UTC）：H1、H2、H4 は支持。H3 は不支持"
+  },
+  {
+   "kind": "text",
+   "en": "Correction record for P009c's machine-readable output (data/p009c_correction.json): a separate file, not a rerun and not a replacement confirmatory result. It sits alongside the untouched frozen output (data/p009c_results.json), which is published unchanged; the written decision rule decides H3",
+   "tr": "P009c の機械可読な出力の修正記録（data/p009c_correction.json）：別ファイルであり、再実行でも、確認結果を置き換えるものでもありません。手を加えていない凍結した出力（data/p009c_results.json）と並べて置き、後者は変更せずに公開しています。H3 を決めるのは書かれた判定ルールです"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, after the run): H3 not supported, secondary check unresolved",
+   "tr": "完了（2026年12月12日、実行後）：H3 は不支持、副次チェックは未解決"
+  },
+  {
+   "kind": "text",
+   "en": "Technical-artefact review, AI red team, outside AI review of version 1.0's methods",
+   "tr": "技術的な成果物のレビュー、AI レッドチーム、バージョン 1.0 の方法に対する外部 AI レビュー"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10–11, 2026); outside AI review of this version (December 12, 2026), every finding answered",
+   "tr": "完了（2026年12月10–11日）。このバージョンに対する外部 AI レビュー（2026年12月12日）、すべての指摘事項に回答"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "創設者による公開の承認"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "完了（2026年12月12日）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#data\">the daily table by size band</a> (coins and sats created and spent, summed age of spent coins, 2009-01-03 to 2026-12-09) the frozen P009c output exactly as the run wrote it, and, as a separate file, the correction record for its H3 labels (not a rerun).",
+   "tr": "<b>データ（CC0）：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#data\">大きさの帯ごとの日次の表</a>（作られ使われたコインと sats、使われたコインの年齢の合計、2009-01-03 から 2026-12-09）、実行が書き出したとおりの P009c の凍結した出力、そして別ファイルとして、その H3 のラベルの修正記録（再実行ではない）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">the frozen analysis scripts</a> and the rebuild scripts for every table and chart in <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">outputs</a>.",
+   "tr": "<b>コード（MIT）：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">凍結した分析スクリプト</a>と、<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">出力結果</a>にあるすべての表とグラフの再構成スクリプト。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocols:</b> P09, P009b and P009c, with their manifests and timestamp proofs, in <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#protocol\">the protocol folder</a>.",
+   "tr": "<b>プロトコル：</b>P09、P009b、P009c を、そのマニフェストとタイムスタンプの証明とともに、<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#protocol\">プロトコルのフォルダ</a>に置いています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>レビュー：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#reviews\">すべてのレビューを編集せず、私たちの回答とともに</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>引用の方法</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "使用した指標"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "共通の定義で、<a href=\"/methods/measures/\">指標のページ</a>に、それを使うすべての研究とともに掲載しています。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#value-turnover-by-band\">Value turnover by output size band</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#value-turnover-by-band\">出力の大きさの帯ごとの価値回転</a> <span class=\"muted\">（バージョン 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#count-turnover-by-band\">Count turnover by output size band</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#count-turnover-by-band\">出力の大きさの帯ごとの件数回転</a> <span class=\"muted\">（バージョン 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#age-at-spending\">Mean age at spending</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#age-at-spending\">使われたときの平均年齢</a> <span class=\"muted\">（バージョン 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "改訂履歴"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "公開後にこの研究に加えたすべての変更を、理由と結論への影響の有無とともに記録しています。私たちの研究全体の訂正は<a href=\"/corrections/\">訂正のページ</a>にまとめています。"
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "日付"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "バージョン"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "種類"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "変更内容"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "結論への影響"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "改訂"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: Release after frozen tests P09, P009b and P009c, exploration sessions, prior-research checks and reviews, approved by the founder.</span>",
+   "tr": "初公開。<span class=\"muted\">理由：凍結した検定 P09、P009b、P009c、探索セッション、先行研究のチェック、レビューを経た公開で、創設者が承認。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "なし。これより前の版はありません（初版）。"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "改訂"
+  },
+  {
+   "kind": "text",
+   "en": "Shorter &quot;In 30 seconds&quot;: four points instead of six; the details on the middle sizes, the 2020–22 peak and the 2026 check stay in the article. <span class=\"muted\">Why: Plain-language top standard (about 120 words, no sentence over 35 words where avoidable).</span>",
+   "tr": "「30 秒で」を短縮：六項目から四項目に。中間の大きさ、2020–22 年のピーク、2026 年のチェックについての詳細は記事に残しています。<span class=\"muted\">理由：ページ冒頭の平易な表現の基準（約 120 語、可能な限り 35 語を超える文をなくす）。</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording of the page top only; no number or finding changed.",
+   "tr": "いいえ。ページ冒頭の表現のみで、数字や知見は一つも変わっていません。"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "独立したコピー"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "公開時に、ページ、データ、コードを独立した公開アーカイブに保存しています。このサイトが利用できなくなっても、引き続き入手できます。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">このページ（Internet Archive）</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.1.zip\">データのダウンロード（Internet Archive）</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">コードとデータのリポジトリ（Software Heritage）</a>"
+  }
+ ]
+}
