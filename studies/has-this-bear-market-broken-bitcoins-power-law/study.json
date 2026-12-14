@@ -536,5 +536,31 @@
    "result": "not tested",
    "note": "Why the no-change forecast improved after 2019 was not tested."
   }
- ]
+ ],
+ "freshness": {
+  "script": "code/study160.py",
+  "script_sha256": "3685e9584d47eba7549f7b2c0088d6f00987981873852f57e52aa65b10a6fd31",
+  "args": [
+   "--price",
+   "{PRICE}",
+   "--end-day",
+   "{END_DAY}",
+   "--out",
+   "{OUT}"
+  ],
+  "tables": [],
+  "frozen": {
+   "end_day": "2026-12-08",
+   "end_height": 979414,
+   "results": "outputs/tests.json"
+  },
+  "headline": [],
+  "outcomes": [
+   {
+    "name": "primary",
+    "label": "Primary outcome class (P160: outcome class unchanged; no numeric tolerance, founder Dec 14)",
+    "path": "primary.outcome"
+   }
+  ]
+ }
 }
