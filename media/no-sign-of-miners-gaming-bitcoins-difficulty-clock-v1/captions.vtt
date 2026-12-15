@@ -1,0 +1,545 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.360
+From The Economic Node: a study, read by an AI-generated voice.
+
+00:00:05.680 --> 00:00:09.437
+Apart from this introduction and a closing note, what follows
+
+00:00:09.437 --> 00:00:12.640
+is the published text, version 1, without additions.
+
+00:00:13.540 --> 00:00:16.900
+No sign of miners gaming Bitcoin's difficulty clock
+
+00:00:18.000 --> 00:00:23.128
+Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine,
+
+00:00:23.128 --> 00:00:28.320
+based on how long those blocks took according to the times miners write into them.
+
+00:00:28.640 --> 00:00:33.440
+A slower or later-dated end to the period would make mining easier afterwards.
+
+00:00:33.760 --> 00:00:35.680
+Do miners do it?
+
+00:00:36.830 --> 00:00:38.910
+The finding in one sentence
+
+00:00:39.710 --> 00:00:44.026
+We find no evidence of economically meaningful, systematic coordination
+
+00:00:44.026 --> 00:00:48.463
+around Bitcoin's difficulty adjustment clock: blocks did not meaningfully
+
+00:00:48.463 --> 00:00:52.110
+slow before resets, nor were timestamps meaningfully pushed.
+
+00:00:53.260 --> 00:00:55.100
+In 30 seconds
+
+00:00:55.900 --> 00:01:01.369
+No meaningful slowdown before the reset: across 235 two-week periods
+
+00:01:01.369 --> 00:01:06.919
+(every other period from December 2009 to late November 2026), blocks
+
+00:01:06.919 --> 00:01:10.940
+on the last day came about 1.6% slower than trend.
+
+00:01:11.260 --> 00:01:15.900
+We had set 5% in advance as the smallest slowdown that would matter.
+
+00:01:16.550 --> 00:01:20.724
+No meaningful clock-pushing: the period's final timestamp was, on average,
+
+00:01:20.724 --> 00:01:24.841
+74 seconds later than our estimate of where it would otherwise have been,
+
+00:01:24.841 --> 00:01:27.830
+about an eighth of the 600 seconds that would matter.
+
+00:01:28.150 --> 00:01:33.270
+That small shift is measurable, but it is not evidence of coordinated manipulation.
+
+00:01:33.920 --> 00:01:38.117
+Rules fixed first: we explored the other half of the periods, then fixed
+
+00:01:38.117 --> 00:01:42.080
+the rules and recorded them on Bitcoin before running the test once.
+
+00:01:42.730 --> 00:01:47.069
+What it can't see: what individual miners or pools did, isolated
+
+00:01:47.069 --> 00:01:50.730
+manipulation, or effects smaller than the bars we set.
+
+00:01:51.880 --> 00:01:54.200
+Bitcoin's difficulty clock
+
+00:01:55.000 --> 00:01:58.567
+Miners compete to add the next block to Bitcoin's chain by doing
+
+00:01:58.567 --> 00:02:01.800
+computer work, and the winner collects the block's reward.
+
+00:02:02.120 --> 00:02:06.920
+Many miners work together in mining pools, which share the work and the rewards.
+
+00:02:07.240 --> 00:02:11.687
+To keep blocks coming about every ten minutes however much computing power
+
+00:02:11.687 --> 00:02:16.615
+(the total work the network does each second) joins, Bitcoin resets the difficulty
+
+00:02:16.615 --> 00:02:20.040
+of that work every 2,016 blocks, roughly every two weeks.
+
+00:02:20.360 --> 00:02:24.687
+The rule is simple: if the last 2,016 blocks took less than
+
+00:02:24.687 --> 00:02:28.280
+two weeks, the work gets harder; if more, easier.
+
+00:02:28.600 --> 00:02:32.125
+The clock it reads is the timestamps miners write into their own
+
+00:02:32.125 --> 00:02:35.320
+blocks, not the time the network actually saw them arrive.
+
+00:02:35.970 --> 00:02:38.210
+That creates a temptation.
+
+00:02:38.530 --> 00:02:42.514
+If miners collectively slowed down near the end of a period, by switching some
+
+00:02:42.514 --> 00:02:46.446
+machines off, the period would run long and the next one would be easier: for
+
+00:02:46.446 --> 00:02:49.970
+the next two weeks each unit of work would find slightly more blocks.
+
+00:02:50.290 --> 00:02:53.800
+But most of the gain goes to everyone while the cost, the blocks
+
+00:02:53.800 --> 00:02:57.090
+a miner gives up by switching off, falls on whoever does it.
+
+00:02:57.410 --> 00:03:01.268
+In one model a large enough miner can still come out ahead acting alone;
+
+00:03:01.268 --> 00:03:05.180
+for everyone else it is what economists call a collective-action problem:
+
+00:03:05.180 --> 00:03:08.770
+everyone would like the shared benefit, nobody wants to pay for it.
+
+00:03:09.090 --> 00:03:14.130
+Bitcoin's miners are competing businesses, and nothing in the system organises them.
+
+00:03:14.450 --> 00:03:16.610
+Do they coordinate anyway?
+
+00:03:17.760 --> 00:03:20.320
+Two levers, two tests
+
+00:03:21.120 --> 00:03:24.560
+We tested the two ways miners could lean on the clock.
+
+00:03:24.880 --> 00:03:28.776
+The first is slowing down: if many miners eased off before the reset,
+
+00:03:28.776 --> 00:03:32.560
+the last day of a period would take longer than the days before it.
+
+00:03:32.880 --> 00:03:37.282
+The second is cheaper: the last block's timestamp is what the reset reads, and
+
+00:03:37.282 --> 00:03:41.741
+Bitcoin's rules let a miner date a block up to two hours ahead of the network's
+
+00:03:41.741 --> 00:03:42.080
+clock.
+
+00:03:42.400 --> 00:03:45.403
+Dating the period's last block ahead makes the period
+
+00:03:45.403 --> 00:03:47.840
+look longer without switching anything off.
+
+00:03:48.160 --> 00:03:52.393
+Taken to the extreme by miners with most of the computing power, this is the
+
+00:03:52.393 --> 00:03:56.904
+"time-warp" attack: keep the dates low through a period, date only its last block
+
+00:03:56.904 --> 00:04:01.360
+far ahead of those low dates, and drive the difficulty down period after period.
+
+00:04:01.680 --> 00:04:05.340
+A proposed rule change, the Consensus Cleanup (BIP 54), would
+
+00:04:05.340 --> 00:04:08.820
+close that attack by not letting a period's first block be
+
+00:04:08.820 --> 00:04:12.000
+dated more than two hours before the block before it.
+
+00:04:12.320 --> 00:04:16.000
+An ordinary two-hour push of one block would still be allowed.
+
+00:04:16.320 --> 00:04:20.618
+This study measures how the network has actually behaved; it does not test
+
+00:04:20.618 --> 00:04:24.800
+whether a time-warp attack by a majority of computing power is possible.
+
+00:04:25.450 --> 00:04:30.113
+Before looking at the test data we chose, for each lever, a benchmark
+
+00:04:30.113 --> 00:04:34.709
+for the smallest effect that would matter: a last day 5% slower than
+
+00:04:34.709 --> 00:04:39.439
+trend, which, all else equal, would lower the next difficulty by about
+
+00:04:39.439 --> 00:04:44.373
+0.36% (5% of one day out of fourteen), and a timestamp pushed 600 seconds
+
+00:04:44.373 --> 00:04:48.090
+forward on average, the normal time between two blocks.
+
+00:04:48.410 --> 00:04:50.650
+We then ran each test once.
+
+00:04:51.800 --> 00:04:54.760
+No meaningful slowdown before the reset
+
+00:04:55.560 --> 00:04:59.815
+Seen day by day, the two-week profile is nearly flat: every day
+
+00:04:59.815 --> 00:05:03.800
+sits within about 1.5% of the period's trend (chart below).
+
+00:05:04.120 --> 00:05:09.660
+For the test itself, on the last day of a period, blocks came on average
+
+00:05:09.660 --> 00:05:15.199
+1.6% slower than the trend of the days before it, compared with the same
+
+00:05:15.199 --> 00:05:20.200
+measure taken in the middle of the period (range −0.7% to +3.9%).
+
+00:05:20.520 --> 00:05:24.040
+The whole range stays below the 5% that would matter.
+
+00:05:24.360 --> 00:05:28.840
+In the half we explored first the figure was −0.8%.
+
+00:05:29.990 --> 00:05:32.630
+What the timestamp test did find
+
+00:05:33.430 --> 00:05:37.670
+The timestamp test did identify a small positive displacement.
+
+00:05:37.990 --> 00:05:42.930
+The final block's timestamp was, on average, 74 seconds
+
+00:05:42.930 --> 00:05:47.510
+later than expected (95% interval: 18–132 seconds).
+
+00:05:47.830 --> 00:05:53.047
+This is statistically distinguishable from zero, but substantially below the
+
+00:05:53.047 --> 00:05:58.744
+600-second threshold set in advance for an economically meaningful effect: 12.3% of
+
+00:05:58.744 --> 00:05:58.950
+it.
+
+00:05:59.270 --> 00:06:04.630
+It is a measurable secondary observation, not evidence of coordinated manipulation.
+
+00:06:05.280 --> 00:06:12.579
+By era, the shift averaged 35 seconds before 2013, 73 in 2013
+
+00:06:12.579 --> 00:06:19.520
+to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026.
+
+00:06:19.840 --> 00:06:23.760
+The eras are block-height ranges that match those years approximately;
+
+00:06:23.760 --> 00:06:26.560
+their figures are descriptive and were not tested.
+
+00:06:26.880 --> 00:06:31.706
+In the half we explored first, the 2022 to 2026 figure was −12 seconds,
+
+00:06:31.706 --> 00:06:35.920
+so they do not establish a recent change in miners' behaviour.
+
+00:06:37.070 --> 00:06:38.910
+The surprising part
+
+00:06:39.710 --> 00:06:47.108
+The temptation is shared and repeats every two weeks, yet across 470 periods since
+
+00:06:47.108 --> 00:06:54.055
+December 2009 the last day before the reset was, on average, within 2% of its
+
+00:06:54.055 --> 00:07:00.190
+trend in both halves of the data (−0.8% in one, +1.6% in the other).
+
+00:07:01.340 --> 00:07:03.580
+The strongest counterargument
+
+00:07:04.380 --> 00:07:09.011
+What it suggests: on average, the network's blocks did not slow or get dated later
+
+00:07:09.011 --> 00:07:13.020
+around the reset by anything close to the amounts we set as meaningful.
+
+00:07:13.340 --> 00:07:17.672
+What else could explain it: the average can hide offsetting behaviour: if some
+
+00:07:17.672 --> 00:07:22.337
+miners slowed while others, seeing an easier block ahead, sped up, or if a few pools
+
+00:07:22.337 --> 00:07:26.780
+pushed timestamps while most did not, the network-wide figures would stay small.
+
+00:07:27.100 --> 00:07:30.939
+The small timestamp shift need not be a clock change at all: a longer gap
+
+00:07:30.939 --> 00:07:34.989
+into the last block or a shorter gap out of it raises the measure, and mining
+
+00:07:34.989 --> 00:07:38.460
+software or pool conventions at the boundary could produce either.
+
+00:07:38.780 --> 00:07:42.103
+A collective-action problem is one explanation for the
+
+00:07:42.103 --> 00:07:45.180
+absence of a larger effect, not a measured motive.
+
+00:07:45.500 --> 00:07:49.220
+What would tell them apart: pool-by-pool block counts and timestamps
+
+00:07:49.220 --> 00:07:53.323
+around each reset, compared with block arrival times recorded independently
+
+00:07:53.323 --> 00:07:57.207
+by other nodes; that could locate offsetting behaviour the network-wide
+
+00:07:57.207 --> 00:07:59.340
+average hides, though not prove intent.
+
+00:07:59.660 --> 00:08:03.078
+Unresolved: whether some miners act and others offset
+
+00:08:03.078 --> 00:08:05.980
+them; this study sees the network as a whole.
+
+00:08:07.130 --> 00:08:08.730
+What it means
+
+00:08:09.530 --> 00:08:13.246
+Bitcoin's difficulty rule offers every miner a shared reward for
+
+00:08:13.246 --> 00:08:16.730
+slowing down together, at a private cost to whoever does it.
+
+00:08:17.050 --> 00:08:21.500
+Across seventeen years of competing, anonymous miners, that temptation has
+
+00:08:21.500 --> 00:08:25.770
+not produced an economically meaningful collective response on average.
+
+00:08:26.090 --> 00:08:29.913
+The one measurable effect, a 74-second later last timestamp,
+
+00:08:29.913 --> 00:08:33.290
+is about an eighth of the bar and has no known cause.
+
+00:08:33.610 --> 00:08:37.108
+The results provide evidence against economically meaningful,
+
+00:08:37.108 --> 00:08:40.090
+systematic coordination around the difficulty clock.
+
+00:08:40.410 --> 00:08:43.636
+They do not rule out isolated manipulation or effects
+
+00:08:43.636 --> 00:08:46.010
+below the thresholds we set in advance.
+
+00:08:47.160 --> 00:08:49.000
+What we can't tell
+
+00:08:49.800 --> 00:08:53.519
+It cannot rule out isolated manipulation by one miner or
+
+00:08:53.519 --> 00:08:56.840
+pool, or effects below the bars we set in advance.
+
+00:08:57.160 --> 00:09:02.040
+It sees only the network as a whole, so offsetting behaviour would not show.
+
+00:09:02.360 --> 00:09:06.389
+Block times are random, so computing power is inferred from them,
+
+00:09:06.389 --> 00:09:10.293
+not observed, and price crashes, outages and seasonal shutdowns
+
+00:09:10.293 --> 00:09:13.640
+add noise to every day of a period, the last included.
+
+00:09:13.960 --> 00:09:17.133
+Timestamps can be off by up to about two hours, and
+
+00:09:17.133 --> 00:09:20.120
+errors at the two ends of a day need not cancel.
+
+00:09:20.440 --> 00:09:24.587
+The ranges treat each period as independent; if neighbouring periods
+
+00:09:24.587 --> 00:09:27.880
+move together, the true uncertainty is somewhat wider.
+
+00:09:29.030 --> 00:09:32.070
+Where this came from, and what comes next
+
+00:09:32.870 --> 00:09:36.948
+This study reuses the record of every block's time that we collected for
+
+00:09:36.948 --> 00:09:40.630
+our study of how fees respond when blocks come slower than usual.
+
+00:09:40.950 --> 00:09:43.686
+There the timing was the cause; here the question
+
+00:09:43.686 --> 00:09:46.310
+was whether miners shape the timing themselves.
+
+00:09:46.630 --> 00:09:50.390
+We found no meaningful sign that they do, on average.
+
+00:09:50.710 --> 00:09:54.710
+The open questions are about who might act when the average hides it.
+
+00:09:55.360 --> 00:09:58.960
+Next questions (these feed our list of future studies):
+
+00:09:59.610 --> 00:10:03.790
+Do individual mining pools time their blocks or timestamps differently
+
+00:10:03.790 --> 00:10:07.850
+around the difficulty reset, in ways the network-wide average hides?
+
+00:10:08.500 --> 00:10:12.261
+What produces the small forward shift in the last timestamp of
+
+00:10:12.261 --> 00:10:15.780
+a period: mining software, pool clocks, or something else?
+
+00:10:16.930 --> 00:10:18.770
+What this means for you
+
+00:10:19.570 --> 00:10:23.004
+If you hold or use bitcoin, the difficulty reset is one of the
+
+00:10:23.004 --> 00:10:26.050
+rules that keeps blocks coming about every ten minutes.
+
+00:10:26.370 --> 00:10:29.721
+This study found no sign, on average, that miners have
+
+00:10:29.721 --> 00:10:33.010
+bent it their way in any economically meaningful way.
+
+00:10:33.330 --> 00:10:36.680
+It does not say an attack on that rule is impossible;
+
+00:10:36.680 --> 00:10:39.650
+that is what the proposed time-warp fix is for.
+
+00:10:40.800 --> 00:10:42.240
+Questions
+
+00:10:43.540 --> 00:10:45.940
+Would slowing down actually pay?
+
+00:10:46.740 --> 00:10:48.420
+Not obviously.
+
+00:10:48.740 --> 00:10:54.301
+A 5% slower last day would, all else equal, lower the next difficulty by about
+
+00:10:54.301 --> 00:10:59.220
+0.36%, so each unit of work finds slightly more blocks for two weeks.
+
+00:10:59.540 --> 00:11:02.510
+Miners who switch off give up their own blocks while they
+
+00:11:02.510 --> 00:11:05.220
+are off, and most of the gain goes to everyone else.
+
+00:11:05.540 --> 00:11:09.780
+In one model a large enough miner can still come out ahead acting alone.
+
+00:11:10.100 --> 00:11:14.100
+This study measured what happened on average, not whether it would pay.
+
+00:11:15.250 --> 00:11:18.210
+Does this mean the time-warp fix isn't needed?
+
+00:11:19.010 --> 00:11:22.425
+No. The fix is aimed at the time-warp attack by miners with
+
+00:11:22.425 --> 00:11:26.014
+most of the computing power, which could drive difficulty down
+
+00:11:26.014 --> 00:11:28.850
+over many periods; this study does not test that.
+
+00:11:29.170 --> 00:11:32.060
+We looked at ordinary behaviour across Bitcoin's
+
+00:11:32.060 --> 00:11:34.770
+history and found no meaningful average push.
+
+00:11:35.920 --> 00:11:38.080
+Will these numbers change?
+
+00:11:38.880 --> 00:11:42.640
+The results through December 12, 2026 are fixed.
+
+00:11:42.960 --> 00:11:47.512
+A later rerun with newer blocks would be reported separately as a dated update,
+
+00:11:47.512 --> 00:11:51.200
+and a changed result would be a new version, with this one kept.
+
+00:11:51.850 --> 00:11:55.948
+That was "No sign of miners gaming Bitcoin's difficulty clock",
+
+00:11:55.948 --> 00:11:59.850
+a study published by The Economic Node on December 17, 2026.
+
+00:12:00.170 --> 00:12:03.314
+You heard an AI-generated voice reading the published
+
+00:12:03.314 --> 00:12:05.450
+text, which a human editor approved.
+
+00:12:05.770 --> 00:12:09.613
+The full study, with its frozen protocol, data,
+
+00:12:09.613 --> 00:12:13.210
+code and reviews, is at theeconomicnode.com.
+
+00:12:13.530 --> 00:12:16.490
+Research, not financial advice.
+
