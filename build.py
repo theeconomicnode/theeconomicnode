@@ -1391,6 +1391,11 @@ def layer3_extra(entry):
         out += ('<!--en-only--><h3 id="signed-files">Signed files</h3><p>Every file in this study\'s package is listed with its '
                 f'fingerprint in <a href="/research/{entry["slug"]}/SHA256SUMS">SHA256SUMS</a>, signed by The Economic Node. '
                 '<a href="/verify/">How to check a file came from us</a>.</p><!--/en-only-->')
+    data_dir = os.path.join(ROOT, 'studies', entry['slug'], 'data')
+    if os.path.isdir(data_dir) and any(f.endswith('.csv') for f in os.listdir(data_dir)):
+        # The Python data package (founder, Dec 15, 2026: subtle, beside the data). English-only: no translation segments.
+        out += (f'<!--en-only--><p class="muted" id="python-package">In Python: <code>pip install theeconomicnode</code>, then '
+                f'<code>theeconomicnode.load("{e(entry["slug"])}")</code> (<a href="https://pypi.org/project/theeconomicnode/">package</a>).</p><!--/en-only-->')
     out += ('<h3 id="archives">Independent copies</h3><p>At publication, the page, its data and its code are saved to independent public archives, '
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
     return out
@@ -2395,7 +2400,7 @@ def build():
              f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
-    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json',
+    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json. In Python: pip install theeconomicnode, then theeconomicnode.load("<study slug>") (https://pypi.org/project/theeconomicnode/)',
              f'Reusable charts (CC BY 4.0) with image, SVG embed, HTML snippet, data and credit: {S["base_url"]}/data/charts.json',
              'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).',
              f'Dataset change feed (releases, revisions, methodology changes, corrections): {S["base_url"]}/data/feed.xml and {S["base_url"]}/data/feed.json',
