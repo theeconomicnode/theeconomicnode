@@ -571,7 +571,31 @@ def youtube(post, parts):
     with open(path, 'rb') as f:
         res = _check(requests.put(start.headers['Location'], data=f, timeout=600,
                                   headers={**h, 'Content-Type': 'video/mp4'})).json()
-    return [{'url': f'https://www.youtube.com/watch?v={res["id"]}', 'id': res['id']}]
+    out = {'url': f'https://www.youtube.com/watch?v={res["id"]}', 'id': res['id']}
+    out['thumbnail'] = youtube_thumbnail(tok, res['id'], post.dir, vid, post.data.get('source'))
+    return [out]
+
+
+def youtube_thumbnail(tok, video_id, post_dir, vid, source):
+    """Sets the study's chart as the video's thumbnail (founder, Dec 15, 2026: never a text frame). thumbnails.set works
+    with the youtube.upload scope once the channel may use custom thumbnails (phone-verified). The video is already up,
+    so a failure here is reported in the log and the record, never raised: raising would upload the video again."""
+    import requests, tempfile
+    import thumbnail as T
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            img = T.for_post(post_dir, vid, source, os.path.join(td, 'thumb.png'))
+            if not img:
+                print(f'  youtube {video_id}: no chart found for a thumbnail')
+                return 'no chart'
+            with open(img, 'rb') as f:
+                _check(requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',
+                                     params={'videoId': video_id}, data=f.read(), timeout=TIMEOUT,
+                                     headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'image/png'}))
+        return 'chart'
+    except Exception as e:      # noqa: BLE001 (see docstring)
+        print(f'  youtube {video_id}: thumbnail not set: {str(e)[:300]}')
+        return f'failed: {str(e)[:200]}'
 
 
 # ---- Email (Buttondown) -------------------------------------------------------------------------------------------
@@ -686,12 +710,16 @@ def buffer_upload(path):
     raise RuntimeError(f'Buffer still processing {name} after the time allowed')
 
 
-def _buffer_assets(post, part, with_video):
+def _buffer_assets(post, part, with_video, platform=None):
     if with_video:
         return [{'video': {'id': buffer_upload(os.path.join(post.dir, post.data['video']['file']))}}]
+    import tempfile, thumbnail as T
     out = []
     for img in part.get('images', [])[:4]:
-        entry = {'id': buffer_upload(post.image_path(img))}
+        path = post.image_path(img)
+        if platform == 'instagram':      # landscape charts sit whole inside a 4:5 frame, not cropped by the grid
+            path = T.portrait(path, os.path.join(tempfile.mkdtemp(), os.path.splitext(os.path.basename(path))[0] + '-4x5.png'))
+        entry = {'id': buffer_upload(path)}
         if img.get('alt'):
             entry['metadata'] = {'altText': img['alt'][:1000]}
         out.append({'image': entry})
@@ -731,7 +759,7 @@ def _mirror(platform):
         if platform == 'instagram':
             meta = {'instagram': {'type': 'reel' if video else 'post', 'shouldShareToFeed': True}}
         return [buffer_create(platform, tag_text(part.get('text', ''), platform, post.id),
-                              _buffer_assets(post, part, video), meta)]
+                              _buffer_assets(post, part, video, platform), meta)]
     send.__name__ = platform
     return send
 

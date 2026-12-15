@@ -577,7 +577,10 @@ def main(argv):
         spec = os.path.join(d, 'video.json')
         with open(spec, 'w', encoding='utf-8') as f:
             summary = st.get('finding_sentence') or st['short_answer']   # the published one-sentence finding, read aloud
-            json.dump({'title': entry['title'], 'kicker': 'Research', 'summary': summary, 'slides': [
+            cover = next((s['image'] for s in slides if kc and os.path.basename(s['image']) == os.path.basename(kc['file'])),
+                         slides[0]['image'])   # title card shows the key chart: it is the cover (founder, Dec 15, 2026)
+            json.dump({'title': entry['title'], 'kicker': 'Research', 'summary': summary,
+                       'cover': os.path.relpath(cover, q.ROOT), 'slides': [
                 {'image': os.path.relpath(s['image'], q.ROOT), 'caption': s['caption']} for s in slides], 'url': url}, f, indent=2)
         subprocess.run([sys.executable, os.path.join(HERE, 'video.py'), spec, os.path.join(d, 'video.mp4')], check=True, cwd=q.ROOT)
         title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
