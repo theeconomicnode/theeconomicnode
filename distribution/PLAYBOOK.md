@@ -322,7 +322,7 @@ The accounts don't argue and don't reply. When someone challenges a result, the 
 
 ## 12a0. Datawrapper charts (founder, December 15, 2026)
 
-Every published study's charts that have their own data file go to Datawrapper automatically (`tools/distribute/datawrapper.py`, workflow `distribution-datawrapper.yml`), as public chart pages with "Get the data", image download and embed code, credited to The Economic Node with the study as source and CC BY 4.0. When a study publishes, the agent writes `distribution/datawrapper/<slug>.toml` (titles = the page's own chart headings; columns = the published CSV's columns as shown on the page; `datawrapper.py check` runs in the distribution check). Datawrapper's River has no API, and the founder chose not to add charts there by hand. On while the secret `DATAWRAPPER_TOKEN` is set; off with `DATAWRAPPER_ENABLED=false`.
+Every published study's charts go to Datawrapper automatically (`tools/distribute/datawrapper.py`, workflow `distribution-datawrapper.yml`), as public chart pages with "Get the data", image download and embed code, credited to The Economic Node with the study as source and CC BY 4.0. When a study publishes, the agent writes `distribution/datawrapper/<slug>.toml` (titles = the page's own chart headings; columns = the published CSV's columns as shown on the page, or, for a chart drawn from a bigger published JSON file, `source` plus the paths of exactly the values the page draws, nothing recomputed; `datawrapper.py check` runs in the distribution check). Datawrapper's River has no API, and the founder chose not to add charts there by hand. On while the secret `DATAWRAPPER_TOKEN` is set; off with `DATAWRAPPER_ENABLED=false`.
 
 ## 12a. Resource-list submissions
 
