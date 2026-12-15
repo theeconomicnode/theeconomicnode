@@ -4,6 +4,7 @@ translate.py: prepare and check the translations of published pages (es, pt-BR, 
 
   python3 tools/translate/translate.py prepare /research/<slug>/      write or refresh translations/research/<slug>/<lang>.json for every language
   python3 tools/translate/translate.py prepare /methods/notes/<n>/ --lang es
+  python3 tools/translate/translate.py prepare /_home/                  the language landing pages (/es/, /pt/, ...): translations/_home/source.html
   python3 tools/translate/translate.py check                          check every translation (CI); exit 1 on a mechanical error
   python3 tools/translate/translate.py check --strict                 also exit 1 if any translation is unreviewed or blocked
   python3 tools/translate/translate.py todo                           list published pages whose translations are missing or out of date
@@ -21,9 +22,9 @@ def build():
     if r.returncode: sys.exit('build.py failed:\n' + r.stdout + r.stderr)
 
 def english(path):
-    f = T.dist_file(os.path.join(T.ROOT, 'dist'), path)
-    if not os.path.isfile(f): sys.exit(f'{path} is not a built page. Is the study published in studies.json, and the path right?')
-    return open(f, encoding='utf-8').read()
+    doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
+    if doc is None: sys.exit(f'{path} is not a built page. Is the study published in studies.json, and the path right?')
+    return doc
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -43,12 +44,11 @@ def main():
         n = 0
         sys.path.insert(0, T.ROOT); import build as B
         B.build()
-        pages = [f'/research/{x["slug"]}/' for x in B.REG['studies'] if x.get('published')] + [m['path'] for m in B.NOTES]
-        print(f'{len(pages)} published page(s) checked.')
+        pages = [f'/research/{x["slug"]}/' for x in B.REG['studies'] if x.get('published')] + [m['path'] for m in B.NOTES] + [T.HOME]
+        print(f'{len(pages)} published page(s) checked (the last is the language landing pages, {T.HOME}).')
         for path in pages:
-            f = T.dist_file(os.path.join(T.ROOT, 'dist'), path)
-            if not os.path.isfile(f): continue
-            doc = open(f, encoding='utf-8').read()
+            doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
+            if doc is None: continue
             for lang in T.LANGS:
                 st, _ = T.status(path, doc, lang)
                 if st in ('missing', 'incomplete'): print(f'{path} {lang} {st}'); n += 1
@@ -59,10 +59,9 @@ def main():
     if not a.no_build: build()
     fail = soft = 0
     for path in T.pages_with_translations():
-        f = T.dist_file(os.path.join(T.ROOT, 'dist'), path)
-        if not os.path.isfile(f):
+        doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
+        if doc is None:
             print(f'NOTE {path}: English page not published; its translations wait'); continue
-        doc = open(f, encoding='utf-8').read()
         for lang in T.LANGS:
             st, details = T.status(path, doc, lang)
             if st == 'missing': continue

@@ -20,8 +20,13 @@ translations/
   <english path>/                   e.g. research/<slug>/ or methods/notes/<name>/
     <lang>.json                     one {"kind", "en", "tr"} pair per segment (es, pt-BR, zh-Hans, ja, ko)
     review-<lang>.json, .md         the outside review of that language's current text (written by CI)
+  _home/                            the language landing pages (/es/, /pt/, /zh/, /ja/, /ko/)
+    source.html                     their English text (title and description in the first-line comment)
+    <lang>.json, review-<lang>.*    translated and reviewed like any page (path /_home/)
   _batch.json                       only while a review batch is pending on a branch (never on main)
 ```
+
+**Language landing pages (founder, Dec 15, 2026).** Each language has a landing page at its own folder (`/es/`, `/pt/`, `/zh/`, `/ja/`, `/ko/`) in place of a translation of the English homepage, which changes too often to keep reviewed. Its fixed text is `_home/source.html`, translated and reviewed like any page (`translate.py prepare /_home/`); build.py puts it inside the homepage's header and footer and adds the list of that language's live pages (studies, then methods notes) from their own reviewed titles and descriptions, so a new translation appears there as soon as it is live, without another review. A landing page is published once its own text is reviewed and its language has at least one live page; it links to the English homepage with hreflang, and the homepage links back. Editing `source.html` restarts its five reviews, like any English edit.
 
 Charts that are inline SVG get their labels translated (each `<text>` is a segment). Data, code, downloadable files and the site navigation stay in English. Translated pages are not part of a study's Zenodo deposit or its release check, so adding or fixing a translation never changes a study's version or DOI.
 

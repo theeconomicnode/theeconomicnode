@@ -159,7 +159,46 @@ def extract(doc):
     return head + segs
 
 def key_of(path): return path.strip('/')
-def tr_path(path, lang): return '/' + LANGS[lang]['dir'] + '/' + key_of(path) + '/'
+
+# ---------- language landing pages ----------
+# Founder, Dec 15, 2026: each language gets a landing page (/es/, /pt/, /zh/, /ja/, /ko/) instead of a translation of the
+# English homepage, which changes too often to keep reviewed. Its fixed text is translations/_home/source.html (an
+# English source like any page: translated, checked and reviewed the same way, under the key '_home'); the list of
+# that language's live pages is filled in at build time from their own reviewed titles and descriptions, so it needs
+# no review and never goes stale. The English homepage, not this source, is the page the landing pages stand in for.
+HOME = '/_home/'
+HOME_SRC = os.path.join(TDIR, '_home', 'source.html')
+GROUPS = (('research', '/research/'), ('methods', '/methods/'))
+
+def home_doc(dist):
+    """The English source of the landing pages: the built homepage's shell (head, header, footer) with its own title,
+    description and <main> replaced by translations/_home/source.html. None if the homepage is not built."""
+    f = os.path.join(dist, 'index.html')
+    if not os.path.isfile(f) or not os.path.isfile(HOME_SRC): return None
+    doc, src = open(f, encoding='utf-8').read(), open(HOME_SRC, encoding='utf-8').read()
+    meta = json.loads(re.match(r'<!--(.*?)-->', src, re.S).group(1)); body = src[src.index('-->') + 3:].strip()
+    doc = MARK.sub('', doc)
+    doc = re.sub(r'\n?<meta name="ten:translate-(?:title|description)" content="[^"]*">', '', doc)
+    doc = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(meta["title"], quote=False)}</title>', doc, count=1, flags=re.S)
+    doc = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(meta['description']) + m.group(2), doc, count=1)
+    return re.sub(r'(<main id="main">).*(</main>)', lambda m: m.group(1) + '\n' + body + '\n' + m.group(2), doc, count=1, flags=re.S)
+
+def source_doc(dist, path):
+    """The built English text that a translation of path is made from, or None if it is not published."""
+    if path == HOME: return home_doc(dist)
+    f = dist_file(dist, path)
+    return open(f, encoding='utf-8').read() if os.path.isfile(f) else None
+
+def fill_home(doc, lang, live):
+    """Puts the list of a language's live pages ({english path: (title, description)}) into its landing page; a group
+    with no live page is left out with its heading."""
+    for g, prefix in GROUPS:
+        items = ''.join(f'<li><a class="pt" href="{tr_path(p, lang)}">{t}</a>' + (f'<br><small>{d}</small>' if d else '') + '</li>'
+                        for p, (t, d) in sorted(live.items()) if p.startswith(prefix))
+        pat = re.compile(r'<section class="tr-group" data-group="' + g + r'">.*?</section>\n?', re.S)
+        doc = pat.sub((lambda m: m.group(0).replace(f'<!--tr-pages:{g}-->', f'<ul class="pubs">{items}</ul>')) if items else '', doc)
+    return doc
+def tr_path(path, lang): return '/' + LANGS[lang]['dir'] + '/' + ('' if path in (HOME, '/') else key_of(path) + '/')
 def tfile(path, lang): return os.path.join(TDIR, key_of(path), lang + '.json')
 def rfile(path, lang): return os.path.join(TDIR, key_of(path), f'review-{lang}.json')
 
@@ -335,7 +374,8 @@ def hreflang_block(base, en_path, langs):
 def assemble(doc, path, lang, trs, segs, base, langs):
     """The translated page: the English page with every segment replaced, then marked as a translation."""
     L = LANGS[lang]; doc = MARK.sub('', doc)
-    en_url, url = base + path, base + tr_path(path, lang)
+    en_path = '/' if path == HOME else path   # a landing page stands in for the English homepage
+    en_url, url = base + en_path, base + tr_path(path, lang)
     title = desc = None
     body = [(s, tr) for s, tr in zip(segs, trs) if s['start'] is not None]
     for s, tr in zip(segs, trs):
@@ -361,9 +401,9 @@ def assemble(doc, path, lang, trs, segs, base, langs):
         doc = doc.replace('</head>', f'<meta property="og:locale" content="{L["og_locale"]}">\n</head>', 1)
     doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc, count=1)
     doc = _ld(doc, en_url, url, L['html_lang'], title, desc)
-    doc = doc.replace('</head>', hreflang_block(base, path, langs) + '</head>', 1)
-    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]} '
-             f'<a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.</p></aside><!--/tr-->\n')
+    doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
+    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]}'
+             + (f' <a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME else '') + '</p></aside><!--/tr-->\n')
     m = re.search(r'</h1>\n?', doc)
     return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
 
@@ -379,14 +419,15 @@ def dist_file(dist, path):
     return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
 
 def build_translations(dist, base, log=print):
-    """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready'.
+    """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready',
+    then each language's landing page (if its text is ready and the language has a live page).
     Returns {translated url: date} for the sitemap."""
-    urls = {}
+    urls, live = {}, {lang: {} for lang in LANGS}
     for path in pages_with_translations():
-        src = dist_file(dist, path)
-        if not os.path.isfile(src):
+        if path == HOME: continue
+        doc = source_doc(dist, path)
+        if doc is None:
             log(f'Translation skipped: {path} is not a published English page'); continue
-        doc = open(src, encoding='utf-8').read()
         ready = []
         for lang in LANGS:
             st, details = status(path, doc, lang)
@@ -400,5 +441,25 @@ def build_translations(dist, base, log=print):
             os.makedirs(os.path.dirname(out), exist_ok=True)
             open(out, 'w', encoding='utf-8').write(assemble(doc, path, lang, trs, segs, base, ready))
             urls[base + tr_path(path, lang)] = (load(rfile(path, lang)) or {}).get('date')
-        open(src, 'w', encoding='utf-8').write(mark_english(doc, path, base, ready))
+            head = {s['kind']: tr for s, tr in zip(segs, trs) if s['kind'] in ('title', 'description')}
+            live[lang][path] = (head.get('title', path), head.get('description', ''))
+        open(dist_file(dist, path), 'w', encoding='utf-8').write(mark_english(doc, path, base, ready))
+    doc = home_doc(dist)
+    if doc is None: return urls
+    ready = []
+    for lang in LANGS:
+        st, details = status(HOME, doc, lang)
+        if st == 'ready' and live[lang]: ready.append(lang)
+        elif st == 'ready': log(f'Landing page not published: {tr_path(HOME, lang)} has no live translated page yet')
+        elif st != 'missing': log(f'Landing page not published: {tr_path(HOME, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
+    segs = extract(doc)
+    for lang in ready:
+        trs, _ = match(segs, load(tfile(HOME, lang)))
+        out = dist_file(dist, tr_path(HOME, lang))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, ready), lang, live[lang]))
+        urls[base + tr_path(HOME, lang)] = max((urls.get(base + tr_path(p, lang)) or '' for p in live[lang]), default='') or None
+    if ready:
+        f = os.path.join(dist, 'index.html')
+        open(f, 'w', encoding='utf-8').write(mark_english(open(f, encoding='utf-8').read(), '/', base, ready))
     return urls
