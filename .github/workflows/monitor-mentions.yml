@@ -1,0 +1,110 @@
+name: "Monitor: weekly mentions without a link"
+# Finds places on the web and in social posts that mention The Economic Node or one of our published studies, and
+# records whether each links to theeconomicnode.com (tools/monitor/mentions.py; founder request, Dec 15, 2026).
+# REPORT ONLY: nothing is sent, posted, replied to or requested (no outreach). Text and links are saved ONLY to the
+# private research repository (mentions/); the public distribution-log branch gets counts per source
+# (monitor/mentions/<date>.json), which the monthly impact report sums. A notable mention (news article, Hacker News
+# story, or a post with real reach) opens one issue labelled `notable-mention` with counts only; the daily audit
+# passes it to the founder. Started by the founder's PC dispatcher (GitHub's cron drops runs).
+on:
+  schedule:
+    - cron: '47 9 * * 1'     # Mondays 09:47 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: fetch and count, save nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write            # counts to distribution-log
+  issues: write              # one `notable-mention` issue when something notable appears
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  mentions:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: distribution
+    env:
+      HAS_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY != '' }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - run: python3 -m unittest tools/monitor/test_mentions.py
+      - name: Load the private mentions store
+        if: env.HAS_KEY == 'true'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: tools/distribute/research_checkout.sh private mentions
+      - name: Load the log branch
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Check for mentions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          NOSTR_SEARCH_RELAYS: ${{ vars.NOSTR_SEARCH_RELAYS }}
+        run: |
+          if [ "$HAS_KEY" != "true" ] || [ "$DRY_RUN" = "true" ]; then
+            [ "$HAS_KEY" = "true" ] || echo "RESEARCH_DEPLOY_KEY is not set (distribution/SETUP.md section 16): dry run only."
+            python3 tools/monitor/mentions.py --store "$RUNNER_TEMP/mentions" --dry-run
+          else
+            python3 tools/monitor/mentions.py --store private/mentions --public state/monitor/mentions
+          fi
+      - name: Save the list to the private repository
+        if: always() && env.HAS_KEY == 'true' && env.DRY_RUN != 'true'
+        run: |
+          [ -d private/.git ] || exit 0
+          cd private
+          git add mentions
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Mentions: weekly check, run ${{ github.run_id }}"
+            for i in 1 2 3 4; do
+              git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi
+      - name: Save counts to distribution-log
+        if: always() && env.DRY_RUN != 'true'
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Mentions: counts, run ${{ github.run_id }}"
+            saved=no
+            for i in 1 2 3 4 5; do
+              if git push --quiet origin HEAD:distribution-log; then saved=yes; break; fi
+              sleep $((i * 5)); git pull --quiet --rebase origin distribution-log || git rebase --abort
+            done
+            if [ "$saved" != yes ]; then echo "::error::could not save the counts to distribution-log"; exit 1; fi
+          fi
+      - name: Notable mention (counts only; the daily audit tells the founder)
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # close last week's notice first, so only the newest one is open
+          for n in $(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&labels=notable-mention&per_page=20" --jq '.[].number'); do
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/$n" -f state=closed > /dev/null
+          done
+          f=state/monitor/mentions/notable.txt
+          [ -f "$f" ] || exit 0
+          gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Notable mention of The Economic Node ($(date -u +%F))" \
+            -f body="$(cat "$f")" -f 'labels[]=notable-mention' > /dev/null

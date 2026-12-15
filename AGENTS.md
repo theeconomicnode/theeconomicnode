@@ -53,5 +53,6 @@ The Economic Node is an independent research project. This repository is its pub
 - Dataset mirrors (Kaggle, Hugging Face; off until SETUP §15): `python3 tools/distribute/datasets.py --preview <slug> /tmp/ds` shows what would be uploaded
 - Data discovery card: `python3 tools/cards/card.py discovery SPEC.json OUT.png`
 - AI answer engines sample (monthly; asks nothing in dry run): `python3 tools/monitor/ai_answers.py --dry-run`
+- Weekly mentions without a link (report only, never outreach; text and links saved only in the private research repo `mentions/`, counts on distribution-log): `python3 tools/monitor/mentions.py --store <research checkout>/mentions --dry-run`; test: `python3 -m unittest tools/monitor/test_mentions.py`
 - Podcast outreach rules (dormant until 8 studies; data lives only in the private research repo): `python3 -m unittest discover -s tools/outreach -p 'test_*.py'`; `python3 tools/outreach/podcasts.py check <dir> --campaign <name>`
 - Deploys run automatically from `main` via `.github/workflows/pages.yml`; approved posts are sent by `.github/workflows/distribution-publish.yml`.
