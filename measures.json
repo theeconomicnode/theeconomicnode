@@ -335,6 +335,48 @@
    ]
   },
   {
+   "id": "blocks-per-day-period",
+   "name": "Blocks per day in a difficulty period",
+   "unit": "blocks per day",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-13",
+     "definition": "For a complete 2,016-block difficulty period: 2,015 block intervals divided by the span in days from the first to the last block's timestamp.",
+     "sha256": "7ffe065cd710835b478ffbb1a9e31a84f9f41507b0ba82792373d8b82ebf6d8b",
+     "formula": "2015 / ((t_last − t_first) / 86400)",
+     "denominator": "One complete difficulty period (2,016 blocks)",
+     "spec_sha256": "dfa4f5afc1d5ad408dfeb33bdd7889ca02de8b0e22c0d6da3ddf6d2bbabd0041"
+    }
+   ],
+   "introduced_by": "when-bitcoin-blocks-come-slower-fees-rise",
+   "coverage": "Every complete difficulty period from block 1; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped.",
+   "limitations": "Block timestamps are set by miners and can be out of order by up to about two hours; small against a two-week span. Measures the pace of blocks, not capacity actually used.",
+   "sensitivities": [],
+   "alternatives": []
+  },
+  {
+   "id": "period-fee-rate-percentile",
+   "name": "Period fee-rate percentile (median over blocks)",
+   "unit": "sats per virtual byte",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-13",
+     "definition": "For a difficulty period and percentile q in {10, 50, 90}: the median, over the period's blocks with at least two transactions, of each block's q-th percentile fee rate over all its transactions (getblockstats).",
+     "sha256": "a426bfce934abfdd65cd2699a3ec3e63652e79ccf8b5eedecac543e5f6e7fa66",
+     "formula": "median_blocks( feerate_percentile_q(block) )",
+     "denominator": "Blocks in the period with at least two transactions",
+     "spec_sha256": "c5f750e8ce9e06b118967ed39ddbebb6603de76b955989d7628f61ebe767b520"
+    }
+   ],
+   "introduced_by": "when-bitcoin-blocks-come-slower-fees-rise",
+   "coverage": "Every complete difficulty period from block 1 to 979,892.",
+   "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "sensitivities": [],
+   "alternatives": []
+  },
+  {
    "id": "difficulty-reset-last-day-excess",
    "name": "Last-day slowdown before a difficulty reset",
    "unit": "log ratio (per period)",

@@ -83,5 +83,45 @@ class ZenodoTests(unittest.TestCase):
             self.assertEqual(Z.apply(root, state, log=lambda *_: None), [])
 
 
+class SyncTests(unittest.TestCase):
+    class Rec:
+        def __init__(self, title, version='1.0'):
+            self.meta, self.calls = {'title': title, 'version': version, 'creators': [{'name': 'The Economic Node'}]}, []
+
+        def call(self, method, url, body=None, raw=None):
+            self.calls.append((method, url))
+            if method == 'PUT':
+                self.meta = body['metadata']
+            return {'id': 8, 'metadata': self.meta} if method == 'GET' else {}
+
+    def root(self, d):
+        make_root(d, doi='10.5281/zenodo.8')
+        zj = os.path.join(d, 'studies', 'a', 'zenodo.json')
+        m = json.load(open(zj)); m['version'] = '1.0'; json.dump(m, open(zj, 'w'))
+
+    def test_retitles_a_record_of_the_same_version(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            z = self.Rec('Old title (v1.0)')
+            self.assertEqual(Z.sync(d, z, log=lambda *_: None), ['a'])
+            self.assertEqual(z.meta['title'], 'A? (v1.0)')
+            self.assertEqual(z.meta['creators'], [{'name': 'The Economic Node'}])
+            self.assertEqual([c[1].rsplit('/', 1)[-1] for c in z.calls], ['8', 'edit', '8', 'publish'])
+
+    def test_leaves_matching_or_other_version_records_alone(self):
+        for rec in (self.Rec('A? (v1.0)'), self.Rec('Old (v0.9)', version='0.9')):
+            with tempfile.TemporaryDirectory() as d:
+                self.root(d)
+                self.assertEqual(Z.sync(d, rec, log=lambda *_: None), [])
+                self.assertEqual([c[0] for c in rec.calls], ['GET'])
+
+    def test_dry_run_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            z = self.Rec('Old title (v1.0)')
+            self.assertEqual(Z.sync(d, z, dry=True, log=lambda *_: None), [])
+            self.assertEqual([c[0] for c in z.calls], ['GET'])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-not-settled",
+ "post_sha256": "ecfd363e3e28ee2d868252d4963a2bed0af896f8f61445c534fd1cae7b912fb5",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0194,
+ "usage": {
+  "prompt_tokens": 18053,
+  "completion_tokens": 8015,
+  "total_tokens": 26068,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The post correctly says that the concentration test was unresolved and did not measure intent. It should identify what fees were responding to and distinguish the overall result from the result under the higher concentration measure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1, test description",
+   "problem": "“A stronger fee response” and “fees should respond more” leave out what fees are responding to. “Our test was unresolved” also leaves the test window unstated.",
+   "fix": "Identify the “supply–fee response” as the response to “changes in the supply of block space” and date the test “2016–2024.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1, result",
+   "problem": "“Our test was unresolved” gives the correct classification but omits the direction of the estimates. Both went against the restriction prediction; one range still included a stronger response.",
+   "fix": "Add “The response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 chart and alt text",
+   "problem": "“No interval settles its question” blurs the difference between the two concentration scenarios and the overall test. The higher measure's interval is wholly in the direction opposite to the restriction prediction. The supplied chart text also omits the source, date range and meaning of the shaded band.",
+   "fix": "Use “Fullness and concentration: neither question is settled” and “The shaded zone, from −25% to +25%, is the size we judged too small to matter.” Add “The high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero,” and retain “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The “Dot chart” alt text indicates an image attachment in a text-only X version.",
+   "fix": "Remove the image and its alt text from X."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered chart retains the published caption, source, units and date range."
+ ],
+ "responses": {}
+}
