@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
-   "tr": "比特币链记录的是交易和输出，而不是支付。一次支付可以产生两个输出，一笔交易可以向一百个人付款，还有许多交易根本没有付款给任何人。所有基于链上数据构建的指标都继承了这一差距，因此在别人可能说\"支付\"或\"人\"的地方，我们的研究说\"输出\"和\"交易\"。本说明借助第1项研究公布的数据解释其原因。"
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "比特币链记录的是交易和输出，而不是支付。一次支付可以产生两个输出，一笔交易可以向一百个人付款，还有许多交易根本没有付款给任何人。所有基于链上数据构建的指标都继承了这一差距，因此在别人可能说\"支付\"或\"人\"的地方，我们的研究说\"输出\"和\"交易\"。本说明借助我们的研究<a href=\"/research/does-anyone-price-in-bitcoin/\">有人用比特币定价吗？</a>公布的数据解释其原因。"
   },
   {
    "kind": "attr",
@@ -84,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "The mix of these patterns is not constant. Study #1's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "这些模式的组合并不是恒定的。第1项研究的每日表格按交易形态对每个合格输出（1,000 sats或以上，不是数据承载输出，也不在 coinbase 交易中）进行分类：<b>简单</b>（一个或两个输出，且不是合并）、<b>批量</b>（十个或以上输出）、<b>合并</b>（由三个或以上输入产生一个输出）和<b>其他</b>。按年份汇总这张已发布的表格："
+   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "这些模式的组合并不是恒定的。该研究的每日表格按交易形态对每个合格输出（1,000 sats或以上，不是数据承载输出，也不在 coinbase 交易中）进行分类：<b>简单</b>（一个或两个输出，且不是合并）、<b>批量</b>（十个或以上输出）、<b>合并</b>（由三个或以上输入产生一个输出）和<b>其他</b>。按年份汇总这张已发布的表格："
   },
   {
    "kind": "text",
@@ -124,8 +124,8 @@
   },
   {
    "kind": "text",
-   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "这些组别的表现确实不同。在同一张表格的2025年数据中，将各美元金额档合并统计，简单交易中有4.5%的输出恰好是10,000 sats的整数倍，而批量交易中为3.8%，合并交易中为2.7%。正因如此，第1项研究只针对简单交易给出其核心数字，并单独报告批量交易和其他形态。"
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": "这些组别的表现确实不同。在同一张表格的2025年数据中，将各美元金额档合并统计，简单交易中有4.5%的输出恰好是10,000 sats的整数倍，而批量交易中为3.8%，合并交易中为2.7%。正因如此，该研究只针对简单交易给出其核心数字，并单独报告批量交易和其他形态。"
   },
   {
    "kind": "text",
@@ -144,8 +144,8 @@
   },
   {
    "kind": "text",
-   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "我们的指标不使用这类猜测，原因有二。第一，它们只是猜测：现代钱包会设法让这些规则失效，而且随着钱包软件的变化，它们的错误率也会随时间改变，这本身就会引入一种趋势。第二，其中一些规则预设了答案。一项研究如果要问金额是按比特币计为整额还是按美元计为整额，就不能使用按金额是否为整额来挑选支付的规则；否则规则本身就会决定结果。因此，第1项研究计入所有输出（包括找零），并明确说明找零既可能改变按美元计为整额的输出份额，也可能改变按比特币计为整额的输出份额，而数据无法把它分离出来。"
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": "我们的指标不使用这类猜测，原因有二。第一，它们只是猜测：现代钱包会设法让这些规则失效，而且随着钱包软件的变化，它们的错误率也会随时间改变，这本身就会引入一种趋势。第二，其中一些规则预设了答案。一项研究如果要问金额是按比特币计为整额还是按美元计为整额，就不能使用按金额是否为整额来挑选支付的规则；否则规则本身就会决定结果。因此，该研究计入所有输出（包括找零），并明确说明找零既可能改变按美元计为整额的输出份额，也可能改变按比特币计为整额的输出份额，而数据无法把它分离出来。"
   },
   {
    "kind": "text",
@@ -184,8 +184,8 @@
   },
   {
    "kind": "text",
-   "en": "The table above comes from study #1's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "上表来自第1项研究公布的数据文件 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>（CC0），该文件按 UTC 日、交易形态和美元金额档统计输出数量。下面的脚本只使用 Python 标准库，输出每种形态在全部输出中的份额，以及每种形态的输出中恰好为10,000 sats整数倍的份额："
+   "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": "上表来自该研究公布的数据文件 <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>（CC0），该文件按 UTC 日、交易形态和美元金额档统计输出数量。下面的脚本只使用 Python 标准库，输出每种形态在全部输出中的份额，以及每种形态的输出中恰好为10,000 sats整数倍的份额："
   },
   {
    "kind": "text",
@@ -199,8 +199,8 @@
   },
   {
    "kind": "text",
-   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of study #1's published table, given to illustrate the point, not new findings.",
-   "tr": "本说明描述了交易结构如何限制链上指标所能表达的含义。它不估计有多少输出是找零，也不估计有多少交易是支付；链无法告诉我们这些，我们也没有尝试去猜测。上面的份额是第1项研究已发布表格的汇总，用于说明这一点，并不是新的发现。"
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
+   "tr": "本说明描述了交易结构如何限制链上指标所能表达的含义。它不估计有多少输出是找零，也不估计有多少交易是支付；链无法告诉我们这些，我们也没有尝试去猜测。上面的份额是该研究已发布表格的汇总，用于说明这一点，并不是新的发现。"
   },
   {
    "kind": "text",
