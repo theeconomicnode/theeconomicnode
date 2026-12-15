@@ -225,7 +225,7 @@ Selected professional engagements (advisory, consulting, bespoke analysis) are c
 - Scope, confidentiality and conflicts are agreed in writing before work begins.
 - The written engagement terms separate confidential client work from public research: they state which deliverables are confidential to the client and that everything in the public research programme stays outside the engagement.
 - The terms also state that a client can never withhold, delay, edit or veto a public finding, including one that is unfavourable to the client or its market. An engagement that would require this is declined.
-- The site describes the capability only: no service pages, packages, prices, testimonials, prominent calls to action, personal backgrounds or claims of expertise beyond published work. Enquiries go through the Contact page; there is no payment mechanism on the site.
+- The site describes the capability only: no service pages, packages, prices, testimonials, prominent calls to action, personal backgrounds or claims of expertise beyond published work. Inquiries go through the Contact page; there is no payment mechanism on the site.
 
 ## Accounts and security
 
