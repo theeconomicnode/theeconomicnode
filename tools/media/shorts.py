@@ -131,7 +131,7 @@ def ass(cues):
     head = (f'[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n'
             '[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, '
             'Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
-            'Style: Default,Inter,58,&H00191919,&H00191919,&H00F2F5F6,&H00F2F5F6,1,0,0,0,100,100,0,0,3,18,0,2,80,80,250,1\n\n'
+            'Style: Default,Inter,58,&H00191919,&H00191919,&H00F2F5F6,&H00F2F5F6,1,0,0,0,100,100,0,0,3,18,0,2,80,150,400,1\n\n'
             '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
     return head + ''.join(f'Dialogue: 0,{t(a)},{t(b)},Default,,0,0,0,,{esc(x)}\n' for a, b, x in cues)
 

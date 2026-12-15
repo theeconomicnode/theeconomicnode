@@ -645,7 +645,9 @@ def check_review(post):
 # The long narrated 16:9 video stays YouTube only. Test posts, email-only posts and articles are never mirrored.
 MIRRORS = ('tiktok', 'instagram', 'threads', 'facebook')
 MIRROR_LIMITS = {'tiktok': 2200, 'instagram': 2200, 'threads': 500, 'facebook': 10000}
-MIRROR_TAGS = {'tiktok': '#Bitcoin #Economics #Research', 'instagram': '#Bitcoin #Economics #Research'}
+# No hashtags in post text on any platform (founder, Dec 14, 2026: "too cluttery"). Nostr topics stay in event tags,
+# which readers don't see in the text (communities.py).
+MIRROR_TAGS = {}
 AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'
 
 
@@ -680,7 +682,7 @@ def mirror_platforms(post):
 
 def mirror_parts(post, platform):
     """Parts for a mirrored platform. Threads keeps the thread; the others get one post whose text is the parts joined,
-    with every image (at most 4). Tags go on TikTok and Instagram; a synthetic voice is always disclosed."""
+    with every image (at most 4). No hashtags; a synthetic voice is always disclosed."""
     base = [dict(p) for p in _base_parts(post)]
     vid = post.data.get('video') or {}
     if platform == 'threads':

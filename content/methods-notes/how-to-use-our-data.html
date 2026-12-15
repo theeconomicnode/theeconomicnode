@@ -1,9 +1,9 @@
 <!--{"title":"Explore our data yourself, with free tools","description":"Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.","path":"/methods/notes/how-to-use-our-data/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Explore our Bitcoin data yourself | The Economic Node"}-->
 <h1>Explore our data yourself, with free tools</h1>
-<p class="lede">Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.</p>
+<p class="lede">Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.</p>
 
 <h2>Where the data lives</h2>
-<p>Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For study #1 that folder holds:</p>
+<p>Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> that folder holds:</p>
 <ul>
 <li><a href="/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv">econ_shape.csv</a>, the daily table, also as <code>.parquet</code> (smaller and faster) and <code>.json</code>;</li>
 <li><a href="/data/does-anyone-price-in-bitcoin/v1/README.md">README.md</a>, which explains every column in words;</li>
@@ -22,7 +22,7 @@
 <p>Skipping these two rules is the quickest way to get numbers that don't match the study.</p>
 
 <h2>Rebuild a published finding</h2>
-<p>Study #1's finding F1 reads: "Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats." Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.</p>
+<p>The study's finding F1 reads: "Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats." Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.</p>
 
 <h3>Python, standard library only</h3>
 <p>Nothing to install. This reads the file straight from the site:</p>

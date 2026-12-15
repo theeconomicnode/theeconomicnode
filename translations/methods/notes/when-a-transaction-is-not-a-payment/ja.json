@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
-   "tr": "ビットコインのチェーンが記録するのはトランザクションと出力（アウトプット）であり、支払いではありません。一回の支払いが二つの出力を生むことがあり、一つのトランザクションが百人に支払うこともあり、誰にも支払わないトランザクションも数多くあります。オンチェーンデータから作られるすべての指標はこのずれを引き継ぐため、他では「支払い」や「人」と言うかもしれないところで、私たちの研究は「出力」や「トランザクション」と言います。このノートでは、研究#1の公開データを使ってその理由を説明します。"
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "ビットコインのチェーンが記録するのはトランザクションと出力（アウトプット）であり、支払いではありません。一回の支払いが二つの出力を生むことがあり、一つのトランザクションが百人に支払うこともあり、誰にも支払わないトランザクションも数多くあります。オンチェーンデータから作られるすべての指標はこのずれを引き継ぐため、他では「支払い」や「人」と言うかもしれないところで、私たちの研究は「出力」や「トランザクション」と言います。このノートでは、私たちの研究<a href=\"/research/does-anyone-price-in-bitcoin/\">ビットコイン建てで価格を付ける人はいるのか？</a>の公開データを使ってその理由を説明します。"
   },
   {
    "kind": "attr",
@@ -84,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "The mix of these patterns is not constant. Study #1's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "これらのパターンの組み合わせは一定ではありません。研究#1の日次テーブルは、対象となる各出力（1,000 sats以上で、データ格納用の出力ではなく、coinbase トランザクションに含まれないもの）を、そのトランザクションの形で分類しています。<b>シンプル</b>（出力が一つまたは二つで、統合ではないもの）、<b>バッチ</b>（出力が十個以上）、<b>統合</b>（三つ以上の入力から一つの出力）、<b>その他</b>です。公開されたこのテーブルを年ごとに合計すると、次のとおりです。"
+   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "これらのパターンの組み合わせは一定ではありません。その研究の日次テーブルは、対象となる各出力（1,000 sats以上で、データ格納用の出力ではなく、coinbase トランザクションに含まれないもの）を、そのトランザクションの形で分類しています。<b>シンプル</b>（出力が一つまたは二つで、統合ではないもの）、<b>バッチ</b>（出力が十個以上）、<b>統合</b>（三つ以上の入力から一つの出力）、<b>その他</b>です。公開されたこのテーブルを年ごとに合計すると、次のとおりです。"
   },
   {
    "kind": "text",
@@ -124,8 +124,8 @@
   },
   {
    "kind": "text",
-   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "実際、グループごとに振る舞いは異なります。同じテーブルの2025年分では、ドル換算額の全区分を合わせると、シンプルなトランザクションの出力の4.5%が10,000 satsのちょうど倍数でしたが、バッチでは3.8%、統合では2.7%でした。そのため研究#1は、主要な数値をシンプルなトランザクションについてのみ示し、バッチやその他の形は別に報告しています。"
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": "実際、グループごとに振る舞いは異なります。同じテーブルの2025年分では、ドル換算額の全区分を合わせると、シンプルなトランザクションの出力の4.5%が10,000 satsのちょうど倍数でしたが、バッチでは3.8%、統合では2.7%でした。そのためその研究は、主要な数値をシンプルなトランザクションについてのみ示し、バッチやその他の形は別に報告しています。"
   },
   {
    "kind": "text",
@@ -144,8 +144,8 @@
   },
   {
    "kind": "text",
-   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "私たちは、こうした推測を指標に使いません。理由は二つあります。第一に、それらは推測にすぎません。現代のウォレットはそれを無効にするよう工夫しており、ウォレットのソフトウェアが変わるにつれて誤り率も時間とともに変わるため、それ自体が一つの傾向を持ち込んでしまいます。第二に、その一部は答えを前提にしています。金額がビットコインで表すと切りがよいのか、ドルに換算すると切りがよいのかを問う研究では、切りのよさで支払いを選ぶ経験則は使えません。その経験則が結果を決めてしまうからです。そこで研究#1は、お釣りを含むすべての出力を数え、お釣りが、ドル換算額が切りのよい出力の割合と、ビットコインで表した金額が切りのよい出力の割合のどちらを動かすこともあり得ること、そしてデータではそれを切り分けられないことを明記しています。"
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": "私たちは、こうした推測を指標に使いません。理由は二つあります。第一に、それらは推測にすぎません。現代のウォレットはそれを無効にするよう工夫しており、ウォレットのソフトウェアが変わるにつれて誤り率も時間とともに変わるため、それ自体が一つの傾向を持ち込んでしまいます。第二に、その一部は答えを前提にしています。金額がビットコインで表すと切りがよいのか、ドルに換算すると切りがよいのかを問う研究では、切りのよさで支払いを選ぶ経験則は使えません。その経験則が結果を決めてしまうからです。そこでその研究は、お釣りを含むすべての出力を数え、お釣りが、ドル換算額が切りのよい出力の割合と、ビットコインで表した金額が切りのよい出力の割合のどちらを動かすこともあり得ること、そしてデータではそれを切り分けられないことを明記しています。"
   },
   {
    "kind": "text",
@@ -184,8 +184,8 @@
   },
   {
    "kind": "text",
-   "en": "The table above comes from study #1's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "上のテーブルは、研究#1の公開データファイル <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>（CC0）から作成したものです。このファイルは、UTC の日、トランザクションの形、出力のドル換算額の区分ごとに出力を数えています。次のスクリプトは Python の標準ライブラリだけを使い、各形が出力全体に占める割合と、各形の出力のうち10,000 satsのちょうど倍数であるものの割合を表示します。"
+   "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": "上のテーブルは、その研究の公開データファイル <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a>（CC0）から作成したものです。このファイルは、UTC の日、トランザクションの形、出力のドル換算額の区分ごとに出力を数えています。次のスクリプトは Python の標準ライブラリだけを使い、各形が出力全体に占める割合と、各形の出力のうち10,000 satsのちょうど倍数であるものの割合を表示します。"
   },
   {
    "kind": "text",
@@ -199,8 +199,8 @@
   },
   {
    "kind": "text",
-   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of study #1's published table, given to illustrate the point, not new findings.",
-   "tr": "このノートは、トランザクションの構造が、オンチェーンの指標が意味し得ることをどのように制限するかを説明するものです。お釣りである出力がいくつあるか、支払いであるトランザクションがいくつあるかは推定しません。チェーンにはそれが分からず、私たちも推測は試みていません。上の割合は研究#1の公開テーブルを集計したもので、論点を説明するために示したものであり、新しい知見ではありません。"
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
+   "tr": "このノートは、トランザクションの構造が、オンチェーンの指標が意味し得ることをどのように制限するかを説明するものです。お釣りである出力がいくつあるか、支払いであるトランザクションがいくつあるかは推定しません。チェーンにはそれが分からず、私たちも推測は試みていません。上の割合はその研究の公開テーブルを集計したもので、論点を説明するために示したものであり、新しい知見ではありません。"
   },
   {
    "kind": "text",
