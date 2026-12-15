@@ -84,12 +84,35 @@ class Sources(unittest.TestCase):
                {'id': 'e2', 'pubkey': own or 'self', 'kind': 1, 'created_at': int(NOW.timestamp()),
                 'content': 'New from The Economic Node: theeconomicnode.com'},
                {'id': 'e3', 'pubkey': 'bb', 'kind': 1, 'created_at': int(NOW.timestamp()), 'content': 'gm'}]
-        rows = M.src_nostr(SINCE, NOW, TITLES, query=lambda f: evs)
+        rows = M.src_nostr(SINCE, NOW, TITLES, query=lambda f: evs, own_ids_lookup=False)
         ids = {r['url'].rsplit('/', 1)[1] for r in rows}
         self.assertIn('e1', ids)
         self.assertNotIn('e3', ids)
         if own:
             self.assertNotIn('e2', ids)
+
+    def test_nostr_bridged_copy_of_our_post_is_skipped(self):
+        ev = {'id': 'e9', 'pubkey': 'cc', 'kind': 1, 'created_at': int(NOW.timestamp()),
+              'content': 'The Economic Node: new study theeconomicnode.com/research/x/',
+              'tags': [['proxy', 'at://did:plc:ours/app.bsky.feed.post/abc', 'atproto']]}
+        self.assertTrue(M.bridged_from_us(ev, ['theeconomicnode', 'did:plc:ours']))
+        self.assertFalse(M.bridged_from_us(ev, ['theeconomicnode', 'did:plc:other']))
+        self.assertFalse(M.bridged_from_us(ev, ['theeconomicnode', '']))
+
+    def test_gdelt_phrase_drops_punctuation(self):
+        self.assertEqual(M.gdelt_phrase('"When bitcoin blocks come slower, fees rise"'),
+                         '"When bitcoin blocks come slower fees rise"')
+        self.assertEqual(M.gdelt_phrase('theeconomicnode'), 'theeconomicnode')
+
+    def test_news_one_failed_query_is_not_fatal(self):
+        calls = []
+
+        def get(url, params=None, headers=None, as_json=True):
+            calls.append(params and params.get('query'))
+            if params and params['query'] == 'theeconomicnode':
+                raise OSError('429')
+            return b'{}'
+        self.assertEqual(M.src_news(SINCE, NOW, [], get, pause=0), [])
 
     def test_bluesky_skipped_without_login(self):
         old = os.environ.pop('BLUESKY_APP_PASSWORD', None)
