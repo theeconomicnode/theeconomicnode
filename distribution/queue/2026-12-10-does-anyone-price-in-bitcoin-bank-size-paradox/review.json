@@ -1,80 +1,82 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox",
- "post_sha256": "4ad957f5ee20ff44ee52820d03bd3b97fd4170f4643ecda95f96775b09cf3077",
+ "post_sha256": "a1ea6a54858addf0936aaa80aa506d59e4754766a7a404b8828a8472250d42ad",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
- "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0245,
+ "reviewed_with": 1,
+ "cost_usd": 0.0711,
  "usage": {
-  "prompt_tokens": 24975,
-  "completion_tokens": 7247,
-  "total_tokens": 32222,
+  "prompt_tokens": 18330,
+  "completion_tokens": 3439,
+  "total_tokens": 21769,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
+   "cached_tokens": 2037,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3976,
+   "reasoning_tokens": 2418,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold until the measured output population and timeframe are explicit. The figures match the study, but the chart description also needs its source and the post should explain why the size contrast may partly reflect the test.",
+ "verdict": "No publication-blocking error: the figures and transaction scope match the study. Put the 1,000-sat reversal and the fixed-step caveat in the post text so the size comparison stands on its own.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1 and image alt",
-   "problem": "“Outputs in simple transactions: under $100” and “Bar chart for 2025, simple transactions, by output size” present the shares as covering all outputs in those size classes. The study excludes outputs below 1,000 sats, a material denominator restriction for the under-$100 group.",
-   "fix": "State “outputs of 1,000 sats or more” in the text and chart description, keeping “in simple transactions.”"
+   "where": "Bluesky, Nostr and X part 1, opening comparison",
+   "problem": "“Under $100, dollar-round amounts now edge out 10,000-sat ones” names the narrower comparison, so it does not claim that dollars beat both bitcoin measures. But the reverse result at 1,000 sats is left to the chart alt text. “Now” also leaves the small-output period implicit while the large-output figure is explicitly dated to 2025.",
+   "fix": "Date both size comparisons to 2025. For outputs under $100, give the published figures together: 3.9% round in dollars, net of chance; 2.0% exact multiples of 10,000 sats; 5.6% exact multiples of 1,000 sats."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Under $100, dollar-round amounts now edge out 10,000-sat ones” makes a present-tense claim with no endpoint. The following “in 2025” is attached to the large-output statistic, not the small-output comparison. The study measured the lead in 2025 and partial 2026, not in 2027.",
-   "fix": "Put “2025” at the start of the comparison so it applies to both size classes, as it does in the chart."
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1, size comparison",
+   "problem": "The contrast between “under $100” and “over $10,000” is measured, but part of it may come from the test itself. Bluesky and Nostr omit that caveat; X’s “The chain shows the difference, not its reason” is accurate but does not identify the measurement issue. Flag the caveat for human approval because it changes how the size contrast should be read.",
+   "fix": "Add the study’s caveat before the link on Bluesky and Nostr, and use it in place of the general caveat on X: “Part of this pattern may come from how the bitcoin test works.” Outputs below 10,000 sats cannot pass it at all."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "The contrast between “under $100” and “over $10,000” omits the known asymmetry in the test. X's “The chain shows the difference, not its reason” correctly avoids explaining behaviour, but does not tell readers that some small outputs cannot pass the 10,000-sat test at all.",
-   "fix": "Add the chart's qualification: “Part of this pattern may come from how the bitcoin test works: it is easier to pass for large amounts.”"
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1, chart and accompanying text",
+   "problem": "“Bar chart for 2025, simple transactions, by output size” gives the period and population, and the post links to the study, but the supplied chart text does not identify the chart’s source or say that the size bands use the daily close.",
+   "fix": "Retain the published source line on the chart or in its caption: “Source: The Economic Node, main run.” Describe the size bands as “by size at the daily close.”"
   },
   {
    "id": "F4",
-   "severity": "major",
+   "severity": "minor",
    "rule": 5,
-   "where": "Bluesky, Nostr and X image alt",
-   "problem": "“Bar chart for 2025, simple transactions, by output size” gives a period and values but no chart source. The shorthand “5.6% of 1,000 sats” also obscures that the unit is the share of outputs that are exact multiples of 1,000 sats. The body gives the dollar chance correction; the chart description does not.",
-   "fix": "Add “Source: The Economic Node, main run. Calendar year 2025”; label the three series as shares of outputs “round in dollars (net of chance),” exact multiples of 10,000 sats, and exact multiples of 1,000 sats."
+   "where": "Bluesky and Nostr part 1, image alt text",
+   "problem": "“5.6% of 1,000 sats” is an unclear shorthand for a share of outputs, and the next two size bands give unlabelled percentages. The figures match the approved alt text, but the series are harder to follow without the visual.",
+   "fix": "Name the three series in order before listing the percentages: share of outputs round in dollars (net of chance), exact multiples of 10,000 sats, and exact multiples of 1,000 sats."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Outputs in simple transactions” and “10,000-sat ones” ask newcomers to know the units before the comparison starts.",
-   "fix": "Gloss an output as “a coin that a transaction creates” and a sat as “a hundred-millionth of a bitcoin”; use “exact multiples of 10,000 sats.”"
+   "where": "Bluesky, Nostr and X part 1, opening",
+   "problem": "“Outputs in simple transactions” assumes a newcomer knows what an output is, and “10,000-sat ones” can be read as outputs of exactly 10,000 sats rather than multiples.",
+   "fix": "Gloss an output as “a coin that a transaction creates” where space permits, and use “exact multiples of 10,000 sats.”"
   },
   {
    "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1 image attachment",
-   "problem": "The supplied “Bar chart for 2025” is an image attachment in a text-only X version.",
-   "fix": "Keep the size comparison in the text and omit the chart attachment on X."
+   "where": "X part 1, image attachment metadata",
+   "problem": "The X version has an image-alt field beginning “Bar chart for 2025” even though the X version is meant to be text only.",
+   "fix": "Remove the X chart and its alt field. Keep the 1,000-sat result in the text."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered chart already carries the published source line and caption; the image itself was not supplied."
+ ],
  "responses": {}
 }

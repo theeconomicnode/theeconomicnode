@@ -19,6 +19,10 @@ Sources (all free; each one is official API access or a feed its owner publishes
 Theory-led track (same run): for the concepts due in <store>/concepts.jsonl (the private concept index), searches
 arXiv (official API) and Crossref (REST API) for each concept and its synonyms together with Bitcoin terms, and saves
 scholarly leads (title, year, venue, link) to <store>/literature/<date>.jsonl for the weekly prior-work check.
+Current-events track (same run, Sundays and Wednesdays): headlines from owner-published RSS feeds of Bitcoin and
+macro news (NEWS_FEEDS) from the last 8 days, kept when they touch Bitcoin or a macro/monetary subject, saved to
+<store>/news/<date>.jsonl (headline, link, date, short scrubbed summary). Claude keeps only events our node can test
+through a real mechanism (discovery/README.md "Current-events track").
 Not used: X (founder refused its API, Dec 10, 2026); Reddit (new API access needs a pre-approved application under
 its Responsible Builder Policy; unauthenticated scraping is not a permitted route); Google Trends (API is an
 invitation-only alpha; scraping is not permitted); Bitcointalk (its RSS answers automated clients with 403
@@ -446,6 +450,59 @@ def literature(store, state, now, dry_run=False):
     return rows
 
 
+# ---- current-events track: news headlines ------------------------------------------------------------------------
+
+NEWS_FEEDS = {
+    'coindesk': 'https://www.coindesk.com/arc/outboundfeeds/rss/',
+    'bitcoinmagazine': 'https://bitcoinmagazine.com/feed',
+    'optech': 'https://bitcoinops.org/feed.xml',
+    'federalreserve': 'https://www.federalreserve.gov/feeds/press_all.xml',
+    'ecb': 'https://www.ecb.europa.eu/rss/press.html',
+    'imf': 'https://www.imf.org/en/News/rss?language=eng',
+}
+MACRO_RE = re.compile(r'\b(?:federal reserve|fed|fomc|ecb|central bank|interest rates?|rate (?:cut|hike)s?|inflation|cpi|'
+                      r'dollar|currenc\w*|devaluation|capital controls?|stablecoins?|etfs?|tariffs?|sanctions?|bank(?:s|ing)? '
+                      r'(?:failure|run|crisis)|recession|liquidity|treasur\w*|reserve|cbdc|legal tender|tax\w*|regulat\w*|'
+                      r'soft fork|fork|quantum|mining|miners?|hashrate|fees?|mempool|halving)\b', re.I)
+
+
+def news(store, now, dry_run=False, days=DEFAULT_DAYS):
+    since = now - dt.timedelta(days=days)
+    seen = set()
+    for path in glob.glob(os.path.join(store, 'news', '*.jsonl')):
+        with open(path) as f:
+            seen.update(json.loads(line)['id'] for line in f if line.strip())
+    rows, status = [], {}
+    for name, url in NEWS_FEEDS.items():
+        try:
+            entries = atom_or_rss(get(url, as_json=False))
+        except Exception as e:
+            status[name] = f'failed {type(e).__name__}'
+            continue
+        kept = 0
+        for title, link, when, body in entries:
+            if not link or not when or when < since:
+                continue
+            text = f'{title} {strip_html(body)}'
+            if not (BTC_RE.search(text) or MACRO_RE.search(text)):
+                continue
+            i = hashlib.sha1(link.encode()).hexdigest()[:16]
+            if i in seen:
+                continue
+            seen.add(i)
+            kept += 1
+            rows.append({'id': i, 'feed': name, 'url': link, 'date': when.strftime('%Y-%m-%d'),
+                         'title': scrub(strip_html(title))[:300], 'summary': scrub(strip_html(body))[:400]})
+        status[name] = f'ok {kept}'
+    print('news           ' + ', '.join(f'{k} {v}' for k, v in status.items()) + f'; {len(rows)} new headlines')
+    if rows and not dry_run:
+        os.makedirs(os.path.join(store, 'news'), exist_ok=True)
+        with open(os.path.join(store, 'news', f'{now:%Y-%m-%d}.jsonl'), 'a') as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + '\n')
+    return rows, status
+
+
 class SkipSource(Exception):
     pass
 
@@ -521,6 +578,11 @@ def run(store, days=None, only=None, dry_run=False, now=None):
         print(f'{name:14s} {s["status"]:8s} ' + (f'{s["kept"]} new items ({s["days"]} days)' if s['status'] == 'ok'
                                                     else s.get('reason', '')))
     print(f'total          {len(items)} new items')
+    if not only or 'news' in only:
+        try:
+            _, state['news'] = news(store, now, dry_run)
+        except Exception as e:
+            print(f'news           failed {type(e).__name__}')
     if not only or 'literature' in only:
         try:
             literature(store, state, now, dry_run)
