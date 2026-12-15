@@ -1,0 +1,1131 @@
+{
+ "lang": "ko",
+ "source": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When bitcoin blocks come slower, fees rise",
+   "tr": "비트코인 블록이 늦게 오면 수수료가 오른다"
+  },
+  {
+   "kind": "description",
+   "en": "Between 2016 and 2024, Bitcoin fee rates rose when blocks arrived more slowly and fell when they arrived faster, most at the cheap end. Fullness and pool concentration: unresolved.",
+   "tr": "2016~2024년 비트코인 수수료율은 블록이 늦게 올 때 오르고 빨리 올 때 내렸으며, 가장 싼 쪽이 가장 크게 움직였습니다. 블록 포화와 풀 집중도의 영향은 미해결입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1 · Published December 15, 2026</span>",
+   "tr": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">버전 1 · 발행: 2026년 12월 15일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "When bitcoin blocks come slower, fees rise",
+   "tr": "비트코인 블록이 늦게 오면 수수료가 오른다"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "요약"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "한 문장으로 본 발견"
+  },
+  {
+   "kind": "text",
+   "en": "<b>From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.</b>",
+   "tr": "<b>2016년부터 2024년까지 비트코인 수수료율은 블록이 평소보다 늦게 올 때 오르고 빨리 올 때 내렸으며, 가장 싼 트랜잭션에서 가장 크게 움직였습니다.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "주요 발견"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30초 요약"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Slower blocks, higher fees:</b> Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher (<dfn>95% interval</dfn>: 21% to 46%), allowing for bitcoin price moves.",
+   "tr": "<b>블록이 느리면 수수료가 높다:</b> 비트코인은 하루 144개 블록을 목표로 하지만, 채굴 연산력이 바뀌면 속도가 달라집니다. 블록이 10% 늦게 왔을 때(하루 10% 적게 왔을 때) 전형적인 수수료율은 약 36% 높았습니다(<dfn>95% 구간</dfn>: 21%~46%). 비트코인 가격 변동을 감안한 값입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Cheapest transactions moved most:</b> about 79% higher at the cheap end of the market (<dfn>95% interval</dfn>: 46% to 104%) and about 16% higher at the dear end (<dfn>95% interval</dfn>: 8% to 24%).",
+   "tr": "<b>가장 싼 트랜잭션이 가장 크게 움직였다:</b> 시장의 싼 쪽에서는 약 79% 높았고(<dfn>95% 구간</dfn>: 46%~104%), 비싼 쪽에서는 약 16% 높았습니다(<dfn>95% 구간</dfn>: 8%~24%)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two open questions:</b> whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.",
+   "tr": "<b>두 가지 열린 질문:</b> 꽉 찬 블록이나 소수의 대형 마이닝 풀이 이 효과를 더 강하게 만드는지. 데이터는 어느 쪽도 결론 내리지 못했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Behaviour, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.",
+   "tr": "<b>의도가 아니라 행동:</b> 이 연구는 어떤 채굴자의 의도도 말해 줄 수 없으며, 개별 풀이 블록 공간을 내놓지 않고 있을 가능성도 배제하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "These ranges show how much each estimate shifts when different stretches of the 2016–2024 history are resampled. They do not mean a 95% chance that the true value lies inside them. <a href=\"#evidence\">How these ranges were made</a>.",
+   "tr": "이 범위는 2016–2024년 역사의 서로 다른 구간을 재표본추출할 때 각 추정치가 얼마나 달라지는지를 보여 줍니다. 참값이 그 안에 있을 확률이 95%라는 뜻은 아닙니다. <a href=\"#evidence\">이 범위를 만든 방법</a>."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "이 연구의 구성"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>이 연구는 세 부분으로 되어 있습니다:</span><a href=\"#article\">1 · 본문</a><a href=\"#evidence\">2 · 방법과 전체 결과</a><a href=\"#materials\">3 · 연구 자료, 코드, 데이터</a>"
+  },
+  {
+   "kind": "text",
+   "en": "A market where supply changes",
+   "tr": "공급이 변하는 시장"
+  },
+  {
+   "kind": "text",
+   "en": "To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.",
+   "tr": "비트코인을 보내려면 블록 안의 공간에 입찰합니다. 각 블록에 담을 수 있는 양은 제한되어 있고, 채굴자는 주로 차지하는 공간에 비해 가장 높은 수수료를 내는 트랜잭션을 고릅니다. 이것이 <b>수수료율</b>입니다(블록 공간 한 단위당 sats로 측정하며, sat 하나는 비트코인 하나의 일억분의 일입니다). 따라서 수수료율은 하나의 가격이며, 다음 블록들에 들어가려는 사람이 얼마나 많은지와 그 블록들이 얼마나 많은 공간을 제공하는지에 따라 정해집니다."
+  },
+  {
+   "kind": "text",
+   "en": "The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?",
+   "tr": "제공되는 공간은 다른 시장에서는 거의 볼 수 없는 방식으로 변합니다. 비트코인은 십 분마다 블록 하나, 하루 144개를 목표로 하며, 이 속도를 유지하기 위해 2,016개 블록마다(약 두 주마다) 블록을 찾는 난이도를 조정합니다. 하지만 조정과 조정 사이에 실제 속도는 달라집니다. 연산력이 더 들어오면 블록이 빨리 오고, 채굴자가 장비를 끄면 늦게 옵니다. 이런 채굴 연산력의 변화는 블록 공간 공급에 유용한 변동을 만들어 내지만, 블록 공간 수요에 영향을 주는 모든 것과 독립적이라는 보장은 없습니다. 이 변화 덕분에 간단한 경제학 질문을 던질 수 있습니다. 블록 공간의 공급이 줄면 가격이 오를까, 오른다면 얼마나 오를까?"
+  },
+  {
+   "kind": "text",
+   "en": "Block supply drifts from period to period",
+   "tr": "블록 공급은 기간마다 달라진다"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks per day in each two-week difficulty period, 2016–2024",
+   "tr": "두 주 단위 난이도 기간별 하루 블록 수, 2016–2024년"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day.",
+   "tr": "2016년부터 2024년까지 두 주 단위 난이도 기간별 하루 블록 수를 목표치 144와 비교한 선 그래프. 기간별 값은 하루 약 104~175개 블록입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "점선: 규칙이 목표로 하는 하루 144개 블록."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day.",
+   "tr": "2016년부터 2024년까지 두 주 단위 난이도 기간별 하루 블록 수를 목표치 144와 비교한 선 그래프. 기간별 값은 하루 약 104~175개 블록입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "점선: 규칙이 목표로 하는 하루 144개 블록."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each point on the line is one two-week period between difficulty adjustments. The dashed line is the 144 blocks a day the rules aim for. Above it, blocks came faster than intended; below it, slower.",
+   "tr": "<b>읽는 법:</b> 선 위의 각 점은 난이도 조정 사이의 두 주 기간 하나입니다. 점선은 규칙이 목표로 하는 하루 144개 블록입니다. 점선 위에서는 블록이 의도보다 빨리 왔고, 아래에서는 늦게 왔습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "출처: The Economic Node, 자체 풀 노드의 블록별 통계. 2016–2024년 난이도 기간(조건을 충족하는 쌍만). 사람이 아니라 블록과 수수료율을 셉니다."
+  },
+  {
+   "kind": "text",
+   "en": "When blocks come slower, fees rise",
+   "tr": "블록이 늦게 오면 수수료가 오른다"
+  },
+  {
+   "kind": "text",
+   "en": "We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.",
+   "tr": "각 두 주 기간을 바로 앞 기간과 비교해(2016년부터 2024년까지 241쌍), 블록 속도가 바뀌었을 때 전형적인 수수료율이 어떻게 변했는지 살펴보았습니다. 채굴과 트랜잭션 수요 모두에 영향을 주는 비트코인 가격 변동을 감안했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping any one year from 2016 to 2024 still leaves a strong relationship.",
+   "tr": "답은 분명합니다. 2016년부터 2024년까지 블록이 10% 늦게 왔을 때 전형적인(중앙값) 수수료율은 약 36% 높았고, 범위는 21%~46%였습니다. 블록이 빨리 왔을 때는 수수료가 내려가는 경향이 있었습니다. 이 범위는 추정치가 역사의 특정 구간에 얼마나 좌우되는지를 나타냅니다. 2016년부터 2024년 중 어느 한 해를 빼도 관계는 여전히 강합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Faster blocks, cheaper fees",
+   "tr": "블록이 빠르면 수수료가 싸다"
+  },
+  {
+   "kind": "text",
+   "en": "Change from one two-week period to the next, 241 pairs, 2016–2024",
+   "tr": "두 주 기간에서 다음 기간으로의 변화, 241쌍, 2016–2024년"
+  },
+  {
+   "kind": "attr",
+   "en": "Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: when blocks came faster the median fee rate fell, and when they came slower it rose.",
+   "tr": "2016년부터 2024년까지 연속된 난이도 기간 241쌍의 산점도. 블록이 빨리 오면 중앙값 수수료율이 내렸고, 늦게 오면 올랐습니다."
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "변화 없음"
+  },
+  {
+   "kind": "text",
+   "en": "Slower blocks",
+   "tr": "블록이 느림"
+  },
+  {
+   "kind": "text",
+   "en": "Faster blocks",
+   "tr": "블록이 빠름"
+  },
+  {
+   "kind": "text",
+   "en": "Across: change in blocks per day. Up: change in the median fee rate.",
+   "tr": "가로: 하루 블록 수의 변화. 세로: 중앙값 수수료율의 변화."
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the fitted relationship. 3 pairs beyond the edges are drawn at the edge.",
+   "tr": "주황색 선: 적합한 관계. 가장자리를 벗어난 3쌍은 가장자리에 그렸습니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: when blocks came faster the median fee rate fell, and when they came slower it rose.",
+   "tr": "2016년부터 2024년까지 연속된 난이도 기간 241쌍의 산점도. 블록이 빨리 오면 중앙값 수수료율이 내렸고, 늦게 오면 올랐습니다."
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "변화 없음"
+  },
+  {
+   "kind": "text",
+   "en": "Slower blocks",
+   "tr": "블록이 느림"
+  },
+  {
+   "kind": "text",
+   "en": "Faster blocks",
+   "tr": "블록이 빠름"
+  },
+  {
+   "kind": "text",
+   "en": "Across: blocks per day. Up: median fee rate.",
+   "tr": "가로: 하루 블록 수. 세로: 중앙값 수수료율."
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the fitted relationship. 3 pairs beyond the edges are drawn at the edge.",
+   "tr": "주황색 선: 적합한 관계. 가장자리를 벗어난 3쌍은 가장자리에 그렸습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is one pair of consecutive periods. Left to right, blocks came faster than in the period before; up, the median fee rate rose. Dots lean from top left to bottom right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.",
+   "tr": "<b>읽는 법:</b> 각 점은 연속된 두 기간의 한 쌍입니다. 오른쪽으로 갈수록 블록이 앞 기간보다 빨리 왔고, 위로 갈수록 중앙값 수수료율이 올랐습니다. 점들은 왼쪽 위에서 오른쪽 아래로 기울어 있습니다. 블록이 느릴수록 수수료가 높았다는 뜻입니다. 선은 비트코인 가격을 감안한 뒤 적합한 관계입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "출처: The Economic Node, 자체 풀 노드의 블록별 통계. 2016–2024년 난이도 기간(조건을 충족하는 쌍만). 사람이 아니라 블록과 수수료율을 셉니다."
+  },
+  {
+   "kind": "text",
+   "en": "A rise of about a third in price for a tenth less supply is a large response. It means that, over these years, fee rates responded strongly to changes in the supply of block space.",
+   "tr": "공급이 십분의 일 줄었는데 가격이 약 삼분의 일 오른 것은 큰 반응입니다. 이 기간 동안 수수료율이 블록 공간 공급의 변화에 강하게 반응했다는 뜻입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The cheapest transactions moved most",
+   "tr": "가장 싼 트랜잭션이 가장 크게 움직였다"
+  },
+  {
+   "kind": "text",
+   "en": "The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth).",
+   "tr": "수수료 시장은 하나의 가격이 아닙니다. 적게 내고 기다릴 수 있는 트랜잭션도 있고, 빨리 들어가려고 많이 내는 트랜잭션도 있습니다. 우리는 세 지점에서 반응을 측정했습니다. 싼 쪽(각 블록 공간 중 가장 싼 십분의 일이 낸 수수료율), 가운데, 비싼 쪽(가장 비싼 십분의 일의 수수료율)입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in every way we ran the test.",
+   "tr": "싼 쪽이 훨씬 크게 움직였습니다. 블록이 10% 늦게 올 때 싼 쪽의 수수료는 약 79% 높았고(범위 46%~104%), 가운데는 약 36%, 비싼 쪽은 약 16% 높았습니다(범위 8%~24%). 싼 쪽과 비싼 쪽의 차이는 우리가 검정을 어떤 방식으로 돌려도 유지되었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The cheap end of the fee market moves most",
+   "tr": "수수료 시장의 싼 쪽이 가장 크게 움직인다"
+  },
+  {
+   "kind": "text",
+   "en": "Change in fee rate for each 1% more blocks per day, at three points of the fee market, 2016–2024",
+   "tr": "하루 블록 수가 1% 늘 때마다의 수수료율 변화, 수수료 시장의 세 지점, 2016–2024년"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day: cheapest tenth -5.5%, median -2.9%, dearest tenth -1.4%.",
+   "tr": "하루 블록 수가 1% 늘 때 수수료율 반응을 95% 구간과 함께 보여 주는 점 차트: 가장 싼 십분의 일 -5.5%, 중앙값 -2.9%, 가장 비싼 십분의 일 -1.4%."
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth",
+   "tr": "가장 싼 십분의 일"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "가운데(중앙값)"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth",
+   "tr": "가장 비싼 십분의 일"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day: cheapest tenth -5.5%, median -2.9%, dearest tenth -1.4%.",
+   "tr": "하루 블록 수가 1% 늘 때 수수료율 반응을 95% 구간과 함께 보여 주는 점 차트: 가장 싼 십분의 일 -5.5%, 중앙값 -2.9%, 가장 비싼 십분의 일 -1.4%."
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth",
+   "tr": "가장 싼 십분의 일"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "가운데(중앙값)"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth",
+   "tr": "가장 비싼 십분의 일"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is the estimated change in the fee rate when blocks come 1% faster, with its range. Further left means a stronger response. The cheapest tenth of fee rates responds most; the dearest tenth least.",
+   "tr": "<b>읽는 법:</b> 각 점은 블록이 1% 빨리 올 때 수수료율의 추정 변화와 그 범위입니다. 왼쪽에 있을수록 반응이 강하다는 뜻입니다. 수수료율의 가장 싼 십분의 일이 가장 크게, 가장 비싼 십분의 일이 가장 작게 반응합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "출처: The Economic Node, 자체 풀 노드의 블록별 통계. 2016–2024년 난이도 기간(조건을 충족하는 쌍만). 사람이 아니라 블록과 수수료율을 셉니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why would that be? When space is short, the transactions that pay least are the first to be pushed out, so they have to bid up to get in. Those already paying a lot were getting in anyway. But this pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.",
+   "tr": "왜 그럴까요? 공간이 부족하면 가장 적게 내는 트랜잭션이 가장 먼저 밀려나므로, 들어가려면 입찰가를 올려야 합니다. 이미 많이 내던 트랜잭션은 어차피 들어가고 있었습니다. 하지만 이 패턴만으로는 작동하는 것이 일반적인 경쟁인지 다른 무엇인지 알 수 없습니다. 채굴자가 공간을 내놓지 않는 시장에서도 가장 싼 트랜잭션이 먼저 타격을 받을 것이기 때문입니다. 이 점은 아래에서 다시 다룹니다."
+  },
+  {
+   "kind": "text",
+   "en": "Two questions the data did not settle",
+   "tr": "데이터가 결론 내리지 못한 두 가지 질문"
+  },
+  {
+   "kind": "text",
+   "en": "Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check will use 2027.",
+   "tr": "일반적인 경쟁과 채굴자의 의도적인 공간 제한은 같은 대략적 패턴을 만들 수 있습니다. 둘을 구분하기 위해 두 가지 예측을 검정했습니다. 최종 검정 규칙을 정하기 전에 우리는 이미 같은 연도들을 탐색했습니다. 최종 실행은 그 규칙을 같은 역사에 비추어 확인한 것이지, 보지 않은 데이터에 대한 독립적인 검정이 아니었습니다. 진정한 첫 표본 외 점검에는 2027년을 사용합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a \"full\" block reverses its direction, so we do not report a direction here: <b>not established</b>.",
+   "tr": "<b>꽉 찬 블록은 효과를 더 강하게 만드는가?</b> 수수료가 단순히 공간이 부족해서 오르는 것이라면, 블록이 이미 꽉 찼을 때 효과가 더 강해야 합니다. 데이터는 이를 입증하지 못했습니다. 추정치가 너무 불확실해 차이가 전혀 없을 가능성을 배제할 수 없고, \"꽉 찬\" 블록의 정의를 조금만 바꿔도 방향이 뒤집히므로 여기서는 방향을 보고하지 않습니다: <b>입증되지 않음</b>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration rose over the years along with other changes, such as the low fees of 2023–24. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.",
+   "tr": "<b>소수의 풀이 대부분의 블록을 찾을 때 효과가 더 강한가?</b> 채굴자가 수수료를 올리려고 공간을 내놓지 않는다면, 소수의 대형 마이닝 풀이 대부분의 블록을 찾을 때 그렇게 하기가 더 쉬울 것이므로, 채굴이 더 집중되어 있을수록 효과가 더 강해야 합니다. 어떤 풀이 찾았는지 밝히지 않는 블록도 있어서 집중도를 두 가지 방식으로 측정했습니다. 하나는 라벨이 없는 블록을 각각 별개의 채굴자로 세는 방식, 다른 하나는 그것들을 모두 하나로 세는 방식입니다. 두 방식 모두에서 추정치는 제한 예측과 반대 방향으로 나왔습니다. 채굴이 더 집중되어 있을 때 반응은 오히려 더 약했습니다. 하지만 첫 번째 방식에서는 범위가 넓어 더 강한 반응도 포함되며, 집중도는 2023–24년의 낮은 수수료 같은 다른 변화와 함께 해마다 높아졌습니다. 검정을 실행하기 전에 정한 규칙에 따른 전체 답은 <b>미해결</b>입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Fullness and concentration: neither question is settled",
+   "tr": "블록 포화와 집중도: 어느 질문도 결론 나지 않았다"
+  },
+  {
+   "kind": "text",
+   "en": "Change in the fee response, as a share of the usual response, with the range of each estimate",
+   "tr": "수수료 반응의 변화(평소 반응에 대한 비율)와 각 추정치의 범위"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question.",
+   "tr": "평소 수수료 반응에 대한 비율로 나타낸 95% 구간 점 차트. -25%~+25%에 음영 구역: 더 꽉 찬 블록, 집중도 하한과 상한. 어느 구간도 해당 질문에 결론을 내리지 못합니다."
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "무시할 만큼 작음(±25%)"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "더 꽉 찬 블록"
+  },
+  {
+   "kind": "text",
+   "en": "Concentration (low)",
+   "tr": "집중도(낮게 잡은 값)"
+  },
+  {
+   "kind": "text",
+   "en": "Concentration (high)",
+   "tr": "집중도(높게 잡은 값)"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "영의 왼쪽: 수수료 반응이 더 강함. 오른쪽: 더 약함."
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question.",
+   "tr": "평소 수수료 반응에 대한 비율로 나타낸 95% 구간 점 차트. -25%~+25%에 음영 구역: 더 꽉 찬 블록, 집중도 하한과 상한. 어느 구간도 해당 질문에 결론을 내리지 못합니다."
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "무시할 만큼 작음(±25%)"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "더 꽉 찬 블록"
+  },
+  {
+   "kind": "text",
+   "en": "Concentration (low)",
+   "tr": "집중도(낮게 잡은 값)"
+  },
+  {
+   "kind": "text",
+   "en": "Concentration (high)",
+   "tr": "집중도(높게 잡은 값)"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "영의 왼쪽: 수수료 반응이 더 강함. 오른쪽: 더 약함."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.",
+   "tr": "<b>읽는 법:</b> 각 점은 평소 수수료 반응이 얼마나 바뀌는지와 그 범위입니다. 영의 왼쪽은 반응이 더 강하다는 뜻이고, 오른쪽은 더 약하다는 뜻입니다. −25%에서 +25%까지의 음영 구역은 무시할 만큼 작다고 판단한 크기입니다. 블록 포화의 경우 범위가 영을 가로지르므로 열린 질문입니다. 집중도의 경우 우리 규칙은 두 측정이 일치할 것을 요구했습니다. 높게 잡은 값은 완전히 영의 오른쪽에 있지만(반응이 더 약함, 제한이 예측하는 것과 반대), 낮게 잡은 값은 영을 가로지르므로 이 질문도 열려 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "출처: The Economic Node, 자체 풀 노드의 블록별 통계. 2016–2024년 난이도 기간(조건을 충족하는 쌍만). 사람이 아니라 블록과 수수료율을 셉니다."
+  },
+  {
+   "kind": "text",
+   "en": "None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.",
+   "tr": "이 중 어느 것도 어떤 채굴자의 의도를 말해 주지 않습니다. 풀이 결코 공간을 내놓지 않는 일이 없다는 것을 보여 줄 수도 없으며, 한 풀이 그렇게 하더라도 이 합계에 반드시 드러나는 것은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "After 2024: a fee floor",
+   "tr": "2024년 이후: 수수료 하한"
+  },
+  {
+   "kind": "text",
+   "en": "In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.",
+   "tr": "2025년과 2026년에는 시장 가운데의 수수료가 대부분 지갑들이 흔히 내는 가장 낮은 수준에 머물렀습니다. 가격이 이 하한에 묶여 있으니 중앙값 수수료는 블록 속도에 뚜렷한 반응을 보이지 않았습니다(26쌍의 기간, 1% 변화당 약 0%의 반응). 추정치는 불확실하며(대략 −1~+1), 26쌍 중 24쌍이 2025년의 것입니다. 이는 수수료가 반응할 수 없었다는 것도, 하한 때문에 평평한 결과가 나왔다는 것도 보여 주지 않습니다. 이 연도들은 별도의 기술로 보고하며 어느 쪽의 증거로도 세지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What the blockchain can't tell us",
+   "tr": "블록체인이 알려 줄 수 없는 것"
+  },
+  {
+   "kind": "text",
+   "en": "These are <b>fee rates, not people</b>. A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why. The pace of blocks is set by mining, which also responds to the bitcoin price, so we allowed for price moves, but we cannot rule out every other influence on both. Which pool found a block comes from labels that pools write themselves, and some blocks carry none; we bound that uncertainty rather than guess. And we explored these same years before setting the final test, so it was not a blind test: the only test on data nobody has seen will come from the periods of 2027.",
+   "tr": "이것은 <b>사람이 아니라 수수료율</b>입니다. 수수료율은 트랜잭션이 공간 한 단위당 제시한 금액을 각 블록 안에서 측정한 것이지, 누군가가 총 얼마를 냈는지나 그 이유가 아닙니다. 블록 속도는 채굴이 정하며 채굴은 비트코인 가격에도 반응하므로 가격 변동을 감안했지만, 둘 모두에 영향을 주는 다른 모든 요인을 배제할 수는 없습니다. 어떤 풀이 블록을 찾았는지는 풀이 직접 적어 넣는 라벨에서 나오며, 라벨이 없는 블록도 있습니다. 우리는 추측하는 대신 그 불확실성의 범위를 정했습니다. 그리고 최종 검정을 정하기 전에 같은 연도들을 탐색했으므로 블라인드 검정이 아니었습니다. 아무도 보지 않은 데이터에 대한 유일한 검정은 2027년의 기간들에서 나올 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "가장 강력한 반론"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Why might the results look this way?</b> When blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.",
+   "tr": "<b>결과가 왜 이렇게 나왔을까?</b> 블록이 부족하면 입찰자들이 더 적은 공간을 두고 경쟁하고 가격이 오르며, 가장 적게 내던 쪽에서 가장 많이 오릅니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What else could produce the same results?</b> Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
+   "tr": "<b>같은 결과를 낳을 수 있는 다른 것은?</b> 채굴자나 풀이 공간을 내놓지 않는 것도 수수료를 올리고 가장 싼 트랜잭션을 먼저 타격할 수 있습니다. 가격이 크게 출렁이는 동안의 활동 급증처럼 채굴과 수요를 함께 움직이는 무언가도 둘을 연결할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What evidence would tell them apart?</b> Whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved; allowing for the passage of time, a sensitivity check, pointed the other way from restriction. <b>Still unresolved:</b> whether any miner restricted space, and why.",
+   "tr": "<b>어떤 증거가 이들을 구분해 줄까?</b> 트랜잭션이 대기 중인데 블록이 일부 비어 있을 때 수수료가 오르는지(이 연구에서는 검정하지 않았습니다), 그리고 효과가 풀 집중도와 함께 커지는지입니다. 집중도에 대한 우리의 검정은 미해결이었고, 민감도 점검으로 시간의 흐름을 감안하자 결과는 제한과 반대 방향을 가리켰습니다. <b>아직 미해결:</b> 공간을 제한한 채굴자가 있었는지, 그리고 왜인지."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "무엇을 의미하나"
+  },
+  {
+   "kind": "text",
+   "en": "Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.",
+   "tr": "블록 공간은 공급에 민감하게 반응하는 가격을 가진 희소한 재화처럼 움직입니다. 블록이 조금 느려지자 수수료율이 크게 올랐고, 상승률이 가장 큰 곳은 시장의 싼 쪽이었습니다. 비트코인의 용량을 고민하는 사람에게 이것은 이 기간 시장이 얼마나 빠듯했는지를 보여 주는 척도입니다. 공급의 작은 변화가 큰 의미를 가졌습니다. 증거가 보여 주지 않는 것은 이유입니다. 일반적인 경쟁은 대략적 패턴에 맞지만, 우리의 검정으로는 그것을 의도적인 제한과 분리할 수 없었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding, and what comes next",
+   "tr": "새롭게 알게 된 점과 다음 단계"
+  },
+  {
+   "kind": "text",
+   "en": "We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.",
+   "tr": "우리는 난이도 조정 사이 블록 생산의 자연스러운 변동을 이용해 블록 공급 변화에 수수료율이 어떻게 반응하는지 측정하려 했습니다. 관계는 아홉 해에 걸쳐 강하고 안정적으로 나타났습니다. 초기 탐색은 블록 포화와 집중도에 대한 답을 가리켰지만, 최종 검정은 어느 쪽도 입증하지 못했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds:</b> <a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+   "tr": "<b>이 연구가 더하는 것:</b> <a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin(2018)</a>은 2017년의 두 사례를 바탕으로 블록 생산의 둔화를 이용해 블록 공간 수요가 가격에 어떻게 반응하는지 추정했습니다. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar와 Parlour</a>는 채굴자가 수수료를 올리기 위해 공간을 내놓지 않을 수 있다고 주장합니다. 이 연구는 2016년부터 2024년까지 모든 두 주 기간에 걸쳐 수수료 시장의 세 지점에서 공급과 수수료의 관계를 측정하고, 용량 제한의 운영상 예측 하나(풀 집중도가 높을수록 반응이 강함)를 두 가지 할당 시나리오에서 검정했으며, 그 질문은 미해결로 남았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>다음 질문</b>(향후 연구 목록에 반영됩니다):"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "아직 아무도 보지 않은 2027년의 기간으로 검정해도, 블록이 늦게 올 때 수수료가 여전히 오를까?"
+  },
+  {
+   "kind": "text",
+   "en": "When the fee floor binds, how much block space goes unused, and who pays above the floor?",
+   "tr": "수수료 하한이 작동할 때 블록 공간은 얼마나 쓰이지 않고 남으며, 누가 하한보다 많이 낼까?"
+  },
+  {
+   "kind": "text",
+   "en": "Do fees rise while blocks are left partly empty, once the passage of time is allowed for?",
+   "tr": "시간의 흐름을 감안해도, 블록이 일부 빈 채로 남을 때 수수료가 오를까?"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "여러분에게 주는 의미"
+  },
+  {
+   "kind": "text",
+   "en": "If you send bitcoin when blocks have been coming slowly, expect to pay more, especially if you usually pay the minimum. It says nothing about what any miner intends, and it isn't a view on bitcoin as an investment.",
+   "tr": "블록이 계속 늦게 오고 있을 때 비트코인을 보낸다면, 특히 평소 최소 수수료를 낸다면 더 많이 낼 각오를 하세요. 이 연구는 어떤 채굴자의 의도에 대해서도 아무것도 말하지 않으며, 투자로서의 비트코인에 대한 견해도 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "자주 묻는 질문"
+  },
+  {
+   "kind": "text",
+   "en": "What is a fee rate?",
+   "tr": "수수료율이란?"
+  },
+  {
+   "kind": "text",
+   "en": "The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.",
+   "tr": "트랜잭션이 사용하는 블록 공간 한 단위당 제시하는 수수료로, 가상 바이트당 sats로 나타냅니다. 수수료율이 같으면 큰 트랜잭션일수록 총액을 더 많이 냅니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why does the pace of blocks change at all?",
+   "tr": "블록 속도는 왜 바뀌는가?"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.",
+   "tr": "블록은 우연히 찾아지며, 그 속도는 얼마나 많은 연산력이 채굴에 참여하는지에 따라 정해집니다. 난이도는 2,016개 블록마다 조정되어 속도를 하루 144개 쪽으로 되돌리지만, 그 사이에는 채굴자의 참여나 이탈로 속도가 빨라지거나 느려집니다."
+  },
+  {
+   "kind": "text",
+   "en": "Does this show that miners hold back space?",
+   "tr": "이것은 채굴자가 공간을 내놓지 않는다는 것을 보여 주는가?"
+  },
+  {
+   "kind": "text",
+   "en": "No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.",
+   "tr": "아닙니다. 그렇지 않다는 것을 보여 주지도 않습니다. 채굴이 집중되어 있을 때 제한이 수수료를 더 민감하게 만든다는 예측에 대한 우리의 검정은 미해결이었고, 여기에는 누구의 의도도 측정하는 것이 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why leave out 2025 and 2026?",
+   "tr": "왜 2025년과 2026년을 제외하는가?"
+  },
+  {
+   "kind": "text",
+   "en": "Fees in the middle of the market mostly sat at the floor, where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.",
+   "tr": "시장 가운데의 수수료가 대부분 하한에 머물러, 공급에 반응할 여지가 거의 없었을 수 있습니다. 이 연도들은 따로 보여 주며 어느 쪽의 증거로도 세지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "누군가를 식별하나요?"
+  },
+  {
+   "kind": "text",
+   "en": "No. We publish totals for each two-week period. No address, transaction or person is identified, and we do not name mining pools.",
+   "tr": "아닙니다. 우리는 두 주 기간별 합계를 발표합니다. 주소, 트랜잭션, 사람은 식별하지 않으며 마이닝 풀의 이름도 밝히지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "이 수치는 바뀌는가?"
+  },
+  {
+   "kind": "text",
+   "en": "The test was fixed before it was run and will not be changed. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.",
+   "tr": "검정은 실행 전에 고정되었고 바뀌지 않습니다. 2027년 기간에 대한 검정은 별도의 실행 스크립트와 그 기간을 보기 전에 정한 규칙으로, 날짜가 붙은 새 버전으로 발표하며 이 버전은 그대로 남깁니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "다음에 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "다음에 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>연구 둘러보기.</b> <a href=\"/research/\">연구 등록부에서 다른 연구와 발견을 살펴보십시오.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>우리의 작업 방식이 처음이신가요?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">결과를 보기 전에 검정을 고정하는 이유.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>연구가 어떻게 이루어지는지 보기.</b> <a href=\"/methods/\">우리의 연구 방법: 각 발견을 어떻게 검정하고, 그 분석을 어떻게 재실행하며, 각 발견을 어떻게 검토하는지.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "비트코인 경제를 발견 하나씩 이해합니다. 새 연구는 이메일이나 <a href=\"/feed.xml\">RSS</a> 및 <a href=\"/subscribe/\">우리의 다른 채널</a>로 받아 볼 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">이메일 주소</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">구독하기</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "새 발행물이 있는 주에만 매주 한 통의 이메일을 보내며, 정정이 있으면 그 알림도 보냅니다. 광고가 없고, 클릭 한 번으로 구독을 해지할 수 있습니다. 주소를 판매하지 않습니다. Buttondown은 오직 우리를 대신해서만 이메일 주소를 처리하며, 그 목적은 소식을 보내는 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the test set before the run, every sensitivity, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">방법과 전체 결과</span><span class=\"ld\">연구 결과, 정의, 실행 전에 정한 검정, 모든 민감도 분석, 그리고 우리가 점검한 것. 전문가를 위한 부분이며, 위의 글은 그 자체로 완결됩니다.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "기술 요약 <span>방법과 주요 결과</span>"
+  },
+  {
+   "kind": "text",
+   "en": "From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.",
+   "tr": "높이 979,892까지 모든 블록의 블록별 통계(getblockstats 수수료율 백분위수. Bitcoin Core가 coinbase를 제외하고 블록 무게에 대해 계산함; 블록 무게; coinbase 태그)로 2,016개 블록의 완전한 난이도 기간을 만듭니다. 공급 = 2,015개 간격 ÷ 타임스탬프 기간(일)(하루 블록 수). 수수료율 q = 기간 내 각 블록의 q번째 백분위수 수수료율의 중앙값(q = 10, 50, 90). 연속된 기간에 대해 Δlog 수수료<sub>q</sub> = a + b·Δlog(블록/일) + c·(BTC 가격 로그 수익률)을 OLS로 추정, 2016–2024년(241쌍). 프로토콜 P020은 같은 데이터로 세 차례 탐색 세션을 한 뒤 동결한 동일 역사 분석으로, 네 가지 가설과 판정 규칙을 정합니다. 구간은 순환 이동 블록 부트스트랩(블록당 8쌍, 재표본 2,000회, 백분위수 방식)입니다. 결과: H1 중앙값 기울기 -2.89(95%: -3.62~-1.82; 기준: 상한 &lt; −0.5): <b>뒷받침됨</b>. H1b p10 − p90 기울기 -4.10(-5.11~-2.53): <b>뒷받침됨</b>. H2 블록 포화에 따른 차이의 |기울기| 대비 비율 -49%(-144%~+14%): <b>미해결</b>. H3 HHI 사분위 범위에 걸친 집중도 상호작용, |기울기| 대비 비율: 하한 +44%(-13%~+148%), 미해결; 상한 +28%(+12%~+199%), 반대 방향; 전체적으로 <b>미해결</b>. 2025–26년(수수료 하한, 기술적, 26쌍): 중앙값 기울기 +0.00."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "연구 결과의 의미"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Mixed: the relationship between block supply and fee rates is supported, as is the finding that the response is stronger at the cheap end of the fee market. Whether block fullness or mining-pool concentration changes that response remains unresolved.</b> One frozen same-history analysis (P020), not blind and not held-out confirmation: every block had been examined in exploration. Under the reading rule fixed in advance (H3 unresolved: narrow to the relationship and fullness; H2 and H1b qualify it), the fullness sentence is dropped because H2 is not supported, and the conclusion is the relationship, qualified by the supported, pre-specified cheap-end result (H1b). Fullness is not reported as a finding.",
+   "tr": "<span class=\"label\">연구 결과</span> <b>혼합: 블록 공급과 수수료율 사이의 관계는 뒷받침되며, 반응이 수수료 시장의 싼 쪽에서 더 강하다는 발견도 뒷받침됩니다. 블록 포화나 마이닝 풀 집중도가 그 반응을 바꾸는지는 미해결로 남아 있습니다.</b> 동결된 동일 역사 분석 하나(P020)로, 블라인드도 아니고 따로 남겨 둔 데이터로 하는 확인도 아닙니다. 모든 블록이 탐색 과정에서 검토되었습니다. 미리 정한 해석 규칙(H3 미해결: 관계와 블록 포화로 좁힘; H2와 H1b가 이를 한정)에 따라, H2가 뒷받침되지 않았으므로 블록 포화에 관한 문장은 빼고, 결론은 뒷받침된 사전 지정 싼 쪽 결과(H1b)로 한정한 관계입니다. 블록 포화는 발견으로 보고하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Fee market · Study · Every complete difficulty period, blocks to 979,892 (December 2026); test window 2016–2024; 2025–26 descriptive · Data from our own full node",
+   "tr": "영역: 수수료 시장 · 연구 · 모든 완전한 난이도 기간, 979,892까지의 블록(2026년 12월); 검정 기간 2016–2024년; 2025–26년은 기술적 · 자체 풀 노드의 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Timing of the freeze, stated exactly:</b> P020 was frozen by an internal commit (an internal record, commit 3c2e386) at 13:30:39 UTC on December 13, 2026 and run once at 13:31:46 UTC. Its Bitcoin timestamp was submitted at 17:01:47 UTC the same day, <b>after the run</b>. The timestamp therefore does not prove the protocol existed before the result; the commit is our own record.",
+   "tr": "<b>동결 시점, 정확히:</b> P020은 2026년 12월 13일 13:30:39 UTC에 내부 커밋(내부 기록, 커밋 3c2e386)으로 동결되었고, 13:31:46 UTC에 한 번 실행되었습니다. 비트코인 타임스탬프는 같은 날 17:01:47 UTC, <b>실행 뒤에</b> 제출되었습니다. 따라서 타임스탬프는 프로토콜이 결과보다 먼저 존재했음을 증명하지 않으며, 커밋은 우리 자신의 기록입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.",
+   "tr": "<b>블라인드도, 따로 남겨 둔 데이터도 아님:</b> H1, H1b, 블록 포화 구분, 두 집중도 상호작용의 점추정치는 같은 블록에 대한 탐색 세션 3에서 이미 보았습니다. 실행에서 새로 나온 것은 부트스트랩 구간, 고정된 블록 포화 구분, 싼 쪽 빼기 비싼 쪽 및 상대적 블록 포화의 구간, 그리고 민감도 분석입니다. 이것들은 이미 탐색한 데이터에 대한 사전 지정 점검이지, 따로 남겨 둔 데이터로 하는 확인이 아닙니다. 유일한 표본 외 검정은 계획된 2027년 점검입니다. 그 단일 연도용 실행 스크립트, 최소 적격 표본, 해석 규칙은 2027년의 어떤 기간을 검토하기 전에 버전 관리, 테스트, 타임스탬프를 마칠 것입니다. 동결된 스크립트는 작성된 그대로는 한 해 기간을 실행할 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bars set after exploration:</b> the materiality bars (−0.5 for H1; 25% of the slope for H2 and H3) were set after sessions 1–3 had been seen. They follow from what would change the economic reading, but they were not set blind.",
+   "tr": "<b>탐색 뒤에 정한 기준:</b> 실질성 기준(H1은 −0.5, H2와 H3은 기울기의 25%)은 세션 1–3을 본 뒤에 정했습니다. 경제적 해석을 바꿀 만한 것에서 도출했지만 블라인드로 정한 것은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>No multiplicity adjustment:</b> each hypothesis is judged on its own 95% interval; the intervals are not a simultaneous 95% guarantee across all findings together.",
+   "tr": "<b>다중성 보정 없음:</b> 각 가설은 자체 95% 구간으로 판단합니다. 구간은 모든 발견에 대해 동시에 성립하는 95% 보장이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the cheap-end contrast means:</b> H1b compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.",
+   "tr": "<b>싼 쪽 대비의 의미:</b> H1b는 같은 로그 척도와 같은 쌍에서 p10과 p90을 비교하므로 비례 기울기를 비교할 수 있습니다. 낮은 기준에서의 큰 비율이 sat/vB나 총수수료로 본 큰 변화를 뜻하지는 않습니다. 아무도 입찰가를 바꾸지 않아도 수수료가 낮은 트랜잭션이 확정 블록에서 빠지면 블록의 p10이 오를 수 있으므로, 입찰과 선별 모두 가능한 메커니즘입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scales of H2 and H3:</b> H2 and H3 are shares of the median slope. The two H3 figures use different HHI interquartile ranges and model-specific slopes, so they do not measure the same increase in concentration and are not the two ends of one effect. H2's rule is one-sided (material strengthening when fuller).",
+   "tr": "<b>H2와 H3의 척도:</b> H2와 H3은 중앙값 기울기에 대한 비율입니다. H3의 두 수치는 서로 다른 HHI 사분위 범위와 모형별 기울기를 쓰므로 같은 집중도 상승을 측정하지 않으며, 한 효과의 양 끝도 아닙니다. H2의 규칙은 단측입니다(더 꽉 찼을 때의 실질적 강화)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes. None of these is tested here.",
+   "tr": "<b>검정하지 않은 다른 설명:</b> 지갑의 기본 수수료와 가격 재조정, 거래소의 일괄 처리와 서비스 수요, 수수료 올리기(fee-bumping)와 패키지 선택, 그리고 SegWit 같은 프로토콜 변경은 확정된 수수료율의 구성이나 블록 하나에 담기는 양을 바꿀 수 있으며, 그중 일부는 주로 싼 쪽에 작용합니다. 블록 포화 자체도 수요를 따라갑니다. 두 번째 기간의 비트코인 가격 수익률은 트랜잭션 수요, 변동성, 국면 변화를 통제하지 않습니다. 이 가운데 어느 것도 여기서 검정하지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> they show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.",
+   "tr": "<b>구간 읽는 법:</b> 구간은 추정치가 역사의 특정 구간(약 16주 블록)에 얼마나 좌우되는지를 보여 줍니다. 적격한 모든 기간이 포함되어 있으므로 모집단 표본추출 구간이 아닙니다. 재표본추출은 같은 역사를 탐색한 뒤 모형과 기준을 고른 점도 바로잡지 않습니다. 2,000회의 재표본(과 블록 길이 및 블록 포화 변형)을 다시 돌린 감사에서는 정의되지 않거나 계수 부족인 추출이 발견되지 않았으므로, 프로토콜의 2.5% 미정의 추출 규칙은 발동하지 않았고 어떤 유형도 바뀌지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.",
+   "tr": "<b>블록 포화, 탐색적 방향일 뿐:</b> 점추정치(더 꽉 참 -3.39, 덜 참 -1.98)는 탐색 때와 마찬가지로 일반적인 경쟁이 예측하는 쪽으로 기울지만, H2는 미해결이며 3,990,000 WU 정의에서는 부호가 뒤집힙니다(+31%, -16%~+114%). 이 방향은 발견이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "발견과 그 상태"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "주요 결론마다 영구 ID가 있어 인용하고 추적할 수 있습니다. 유형은 어떤 종류의 주장인지를 나타냅니다. 관찰은 체인이 보여 주는 것을 세고, 분류는 미리 정한 규칙으로 결과를 나누며, 추론은 통계적 점검을 바탕으로 집계된 데이터의 범위를 넘어 결론을 내리고, 해석은 패턴이 무엇을 의미하는지 읽습니다. 상태는 이후의 증거가 발견을 재현하거나, 한정하거나, 반박할 때만 바뀝니다. 이 보고서는 결코 다시 쓰지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observation · <b>Supported</b></span><br>In 2016–2024, the median block fee rate moved -2.89 log points per log point of blocks per day between consecutive difficulty periods (-3.62 to -1.82), controlling for the price return.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · 관찰 · <b>뒷받침됨</b></span><br>2016–2024년 연속된 난이도 기간 사이에서, 하루 블록 수의 로그 포인트당 블록 중앙값 수수료율은 -2.89 로그 포인트 움직였습니다(-3.62~-1.82). 가격 수익률을 통제한 값입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Observation · <b>Supported</b></span><br>The response was stronger at the 10th percentile (-5.53) than at the 90th (-1.44); difference -4.10 (-5.11 to -2.53).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · 관찰 · <b>뒷받침됨</b></span><br>반응은 90번째 백분위수(-1.44)보다 10번째 백분위수(-5.53)에서 더 강했고, 차이는 -4.10(-5.11~-2.53)이었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Classification · <b>Unresolved</b></span><br>Fuller minus slacker periods&#x27; slope as a share of the median slope: -49% (-144% to +14%).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · 분류 · <b>미해결</b></span><br>더 꽉 찬 기간의 기울기에서 덜 찬 기간의 기울기를 뺀 값의 중앙값 기울기 대비 비율: -49%(-144%~+14%)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N2\">N2</a> · Classification · <b>Unresolved</b></span><br>Change in slope over the concentration interquartile range, share of slope: lower bound +44% (-13% to +148%), upper bound +28% (+12% to +199%, opposite to the restriction prediction); overall unresolved under the rule fixed in advance.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">N2</a> · 분류 · <b>미해결</b></span><br>집중도 사분위 범위에 걸친 기울기의 변화, 기울기 대비 비율: 하한 +44%(-13%~+148%), 상한 +28%(+12%~+199%, 제한 예측과 반대). 미리 정한 규칙에 따라 전체적으로 미해결."
+  },
+  {
+   "kind": "text",
+   "en": "The test (P020), fixed before it was run",
+   "tr": "검정(P020), 실행 전에 고정"
+  },
+  {
+   "kind": "text",
+   "en": "Hypothesis and rule (fixed in advance)",
+   "tr": "가설과 규칙(미리 고정)"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate (95% interval)",
+   "tr": "추정치(95% 구간)"
+  },
+  {
+   "kind": "text",
+   "en": "Decision",
+   "tr": "판정"
+  },
+  {
+   "kind": "text",
+   "en": "H1: median fee-rate slope on Δlog blocks/day. Supported if upper bound &lt; −0.5; not supported if lower bound &gt; −0.5",
+   "tr": "H1: Δlog 블록/일에 대한 중앙값 수수료율의 기울기. 상한 &lt; −0.5이면 뒷받침됨, 하한 &gt; −0.5이면 뒷받침되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "-2.89 (-3.62 to -1.82)",
+   "tr": "-2.89(-3.62~-1.82)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>뒷받침됨</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0",
+   "tr": "H1b: p10에서의 기울기 빼기 p90에서의 기울기. 상한 &lt; 0이면 뒷받침됨, 하한 &gt; 0이면 반박됨"
+  },
+  {
+   "kind": "text",
+   "en": "-4.10 (-5.11 to -2.53); p10 -5.53 (-6.76 to -3.60), p90 -1.44 (-2.02 to -0.72)",
+   "tr": "-4.10(-5.11~-2.53); p10 -5.53(-6.76~-3.60), p90 -1.44(-2.02~-0.72)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>뒷받침됨</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H2: slope(fuller) − slope(slacker) as a share of |median slope|, split at the window median full-block share (≥ 3,998,000 WU). Supported if upper bound ≤ −25%; other classes in the protocol",
+   "tr": "H2: 기울기(더 꽉 참) − 기울기(덜 참)의 |중앙값 기울기| 대비 비율, 분석 기간의 꽉 찬 블록 비율 중앙값(≥ 3,998,000 WU)으로 구분. 상한 ≤ −25%이면 뒷받침됨; 다른 유형은 프로토콜 참고"
+  },
+  {
+   "kind": "text",
+   "en": "-49% (-144% to +14%)",
+   "tr": "-49%(-144%~+14%)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>미해결</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H3: change in slope over the HHI interquartile range, share of |slope|, each concentration bound (negative = the restriction prediction). Five mutually exclusive classes per bound; overall \"consistent\" only if both are material restriction direction, \"not supported\" only if both are opposite or no material interaction; otherwise unresolved",
+   "tr": "H3: HHI 사분위 범위에 걸친 기울기 변화의 |기울기| 대비 비율, 각 집중도 경계별(음수 = 제한 예측). 경계마다 상호 배타적인 다섯 유형; 둘 다 실질적인 제한 방향일 때만 전체 \"부합\", 둘 다 반대이거나 실질적 상호작용이 없을 때만 \"뒷받침되지 않음\"; 그 밖에는 미해결"
+  },
+  {
+   "kind": "text",
+   "en": "Lower bound +44% (-13% to +148%): unresolved. Upper bound +28% (+12% to +199%): opposite direction",
+   "tr": "하한 +44%(-13%~+148%): 미해결. 상한 +28%(+12%~+199%): 반대 방향"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>미해결</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Sensitivities (reported; never used to change a class)",
+   "tr": "민감도 분석(보고만 하며, 유형을 바꾸는 데는 절대 쓰지 않음)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bootstrap block length 4 and 16 pairs:</b> every decision unchanged.",
+   "tr": "<b>부트스트랩 블록 길이 4쌍과 16쌍:</b> 모든 판정 그대로."
+  },
+  {
+   "kind": "text",
+   "en": "<b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.",
+   "tr": "<b>HC1 정규 구간:</b> 중앙값 기울기 -3.56~-2.22; 블록 포화 차이 -2.82~0.01(절대값); 집중도 -6%~+93%(하한), +9%~+47%(상한); 집중도 범위는 기울기 분모를 고정된 것으로 취급합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class \"no material difference\". The sign reverses against the primary definition; this does not show that there is no difference.",
+   "tr": "<b>3,990,000 WU 기준 블록 포화:</b> +31%(-16%~+114%), 유형 \"실질적 차이 없음\". 주 정의와 비교해 부호가 뒤집힙니다. 이것은 차이가 없음을 보여 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Era-adjusted concentration</b> (adds supply × centred year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.",
+   "tr": "<b>시기 조정 집중도</b>(집중도가 시간에 따라 높아지므로 공급 × 중심화한 연도를 추가): 하한 +102%(+16%~+293%), 상한 +31%(+8%~+198%). 두 구간 모두 영보다 위에 있어 제한 예측과 반대 방향입니다. 민감도 분석이므로 동결된 유형은 바뀌지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.",
+   "tr": "<b>한 해씩 빼기(2016–2024년):</b> 중앙값 기울기 -2.41~-3.11; 싼 쪽 빼기 비싼 쪽 -3.55~-4.41; 블록 포화 비율 -29%~-68%; 집중도(두 경계 모두) +17%~+119%."
+  },
+  {
+   "kind": "text",
+   "en": "<b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).",
+   "tr": "<b>2025–26년(수수료 하한, 기술적):</b> 26쌍; 기울기 p10 -0.85, 중앙값 +0.00, p90 -1.11(HC1 표준오차 1.09, 0.54, 0.64). 여기서는 상호작용 추정치가 정보를 주지 않습니다(집중도가 거의 변하지 않음)."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions and rules",
+   "tr": "정의와 규칙"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Period:</b> a complete difficulty period of 2,016 blocks; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped. Block timestamps are set by miners and can be out of order by up to about two hours, small against a two-week span.",
+   "tr": "<b>기간:</b> 2,016개 블록으로 이루어진 완전한 난이도 기간. 시간 폭이 양수가 아니거나, 트랜잭션이 두 개 이상인 블록이 100개 미만인 기간은 제외합니다. 블록 타임스탬프는 채굴자가 정하며 최대 약 두 시간까지 순서가 뒤바뀔 수 있지만, 두 주의 폭에 비하면 작습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rate:</b> getblockstats fee-rate percentiles (Bitcoin Core: fee rate at the 10th, 50th and 90th percentile of the block's weight, coinbase excluded, sat/vB); blocks with fewer than two transactions are dropped; the period value is the median over its blocks. It is not a percentile of all transactions pooled across the period, and not what any user paid. The estimates are regression results (statistical estimates), not counts.",
+   "tr": "<b>수수료율:</b> getblockstats 수수료율 백분위수(Bitcoin Core: 블록 무게의 10번째, 50번째, 90번째 백분위수에서의 수수료율, coinbase 제외, sat/vB). 트랜잭션이 두 개 미만인 블록은 제외하며, 기간 값은 그 블록들의 중앙값입니다. 기간 전체의 모든 트랜잭션을 모은 백분위수가 아니며, 어떤 사용자가 낸 금액도 아닙니다. 추정치는 회귀 결과(통계적 추정)이지 개수가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Pair:</b> consecutive periods; the pair's year is that of the second period's first block. Pairs with a missing price return or a zero fee percentile are dropped. The price return and covariates are those of the second period; a period exactly at the median full-block share goes to the slacker group.",
+   "tr": "<b>쌍:</b> 연속된 두 기간. 쌍의 연도는 두 번째 기간 첫 블록의 연도입니다. 가격 수익률이 없거나 수수료 백분위수가 영인 쌍은 제외합니다. 가격 수익률과 공변량은 두 번째 기간의 것이며, 꽉 찬 블록 비율의 중앙값에 정확히 걸리는 기간은 덜 찬 그룹에 넣습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Full-block share:</b> share of a period's blocks with weight ≥ 3,998,000 WU; the fuller/slacker split is fixed at the window median (0.095).",
+   "tr": "<b>꽉 찬 블록 비율:</b> 기간 내 블록 중 무게가 ≥ 3,998,000 WU인 블록의 비율. 더 꽉 참과 덜 참의 구분은 분석 기간 중앙값(0.095)에 고정합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.",
+   "tr": "<b>집중도:</b> 할당된 풀별로 기간 내 블록에 대해 계산한 허핀달 지수로, 풀이 직접 적어 넣는 coinbase 태그를 수수료 결과를 보기 전에 커밋한 풀 목록과 대조합니다. 하한: 태그가 없거나 일치하지 않는 블록을 각각 별개의 채굴자로 봄; 상한: 그것들 모두를 하나의 별개 채굴자로 봄. 이것은 조건부 할당 시나리오이지 실제 집중도의 경계가 아닙니다. 태그 없는 블록을 알려진 가장 큰 풀에 할당하면 수치가 더 높아지며, 어느 쪽도 잘못 표기된 태그나 공동 지배 아래의 풀은 다루지 않습니다. 풀 이름은 공개하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Excluded from interpretation:</b> used block weight per day as a supply measure (driven by demand, so uninformative), recorded in exploration.",
+   "tr": "<b>해석에서 제외:</b> 하루 사용 블록 무게를 공급 척도로 쓰는 것(수요에 좌우되므로 정보가 없음). 탐색 과정에서 기록했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "기존 연구에 더하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from roughly week-long episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 (equivalent to an elasticity of about 0.35) is steeper than that range, measured over every difficulty period of nine years rather than two episodes, and with the cheap and dear ends measured separately. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and \"excess fees\" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin(2018)</a>은 2017년 팔월과 11월의 블록 생성 속도 하락을 자연 실험으로 삼아, 대략 일주일 정도의 사례로부터 비트코인 트랜잭션 수요 탄력성을 약 0.4–0.7로 추정했습니다. 거꾸로 읽으면 용량 1% 변화당 약 1.4–2.5%의 수수료 반응입니다. 우리의 중앙값 기울기 2.9(탄력성 약 0.35에 해당)는 그 범위보다 가파르며, 두 사례가 아니라 아홉 해의 모든 난이도 기간에 걸쳐, 싼 쪽과 비싼 쪽을 따로 측정했습니다. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu, Koeppl(캐나다 은행, 2022)</a>은 2016–2021년의 일일 수수료율을 혼잡, 가격, SegWit 채택에 대해 추정해, 유효 블록 크기가 1% 클 때 수수료가 약 7.7% 낮다는 것을 발견했습니다. 이는 용량의 장기적 이동이지 우리가 쓰는 블록 도착의 단기적 출렁임이 아니며, 수수료 척도도 다릅니다(KB당 USD). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar와 Parlour</a>는 트랜잭션이 대기 중인데 블록이 일부 빈 채로 남는 현상, 우선순위 위반, 풀 집중도와 함께 커지는 수수료 격차와 \"초과 수수료\"를 보여 주고, 채굴자가 낮은 수수료 트랜잭션을 늦추는 모형을 세웁니다. 그러나 수수료가 블록 공급에 어떻게 반응하는지는 추정하지 않습니다. 우리는 그들의 메커니즘이 내놓는 예측 하나, 즉 공급과 수수료의 반응이 집중도와 함께 강해진다는 예측을 검정했고, 그 검정은 미해결이었습니다. 이것은 공급과 수수료 관계에 대한 최초의 추정이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin(2018)</a>은 2017년의 두 사례를 바탕으로 블록 생산의 둔화를 이용해 블록 공간 수요가 가격에 어떻게 반응하는지 추정했습니다. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar와 Parlour</a>는 채굴자가 수수료를 올리기 위해 공간을 내놓지 않을 수 있다고 주장합니다. 이 연구는 2016년부터 2024년까지 모든 두 주 기간에 걸쳐 수수료 시장의 세 지점에서 공급과 수수료의 관계를 측정하고, 용량 제한의 운영상 예측 하나(풀 집중도가 높을수록 반응이 강함)를 두 가지 할당 시나리오에서 검정했으며, 그 질문은 미해결로 남았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, the frozen protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">연구 자료, 코드, 데이터</span><span class=\"ld\">데이터, 코드, 동결된 프로토콜, 모든 검토와 우리의 답변, 그리고 이 연구를 인용하는 방법.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "감사 기록: 검증 방법"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration sessions with the founder (supply shocks; controls and units; fullness and concentration)",
+   "tr": "창립자와의 탐색 세션(공급 충격; 통제 변수와 단위; 블록 포화와 집중도)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12–13, 2026)",
+   "tr": "완료(2026년 12월 12–13일)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B on capacity restriction before the freeze",
+   "tr": "선행 연구 점검: 착수 시 A 단계, 동결 전 용량 제한에 관한 B 단계"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "완료(2026년 12월 12일)"
+  },
+  {
+   "kind": "text",
+   "en": "Per-block statistics collected on our own node by frozen collection code (every block to 979,892)",
+   "tr": "자체 노드에서 동결된 수집 코드로 모은 블록별 통계(979,892까지의 모든 블록)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "완료(2026년 12월 13일)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P020 approved by the founder with four amendments; frozen by internal commit 3c2e386 at 13:30:39 UTC; run once at 13:31:46 UTC",
+   "tr": "프로토콜 P020을 창립자가 네 가지 수정안과 함께 승인; 13:30:39 UTC에 내부 커밋 3c2e386으로 동결; 13:31:46 UTC에 한 번 실행"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): H1, H1b supported; H2, H3 unresolved",
+   "tr": "완료(2026년 12월 13일): H1, H1b 뒷받침됨; H2, H3 미해결"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the P020 manifest, submitted after the run (17:01:47 UTC)",
+   "tr": "P020 매니페스트의 비트코인 타임스탬프, 실행 뒤에 제출(17:01:47 UTC)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "완료(2026년 12월 13일)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review of this study",
+   "tr": "이 연구에 대한 외부 AI 검토"
+  },
+  {
+   "kind": "text",
+   "en": "Pending",
+   "tr": "대기 중"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "발행에 대한 창립자 승인"
+  },
+  {
+   "kind": "text",
+   "en": "Pending",
+   "tr": "대기 중"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a> (one row per difficulty period: blocks per day, full-block shares, both concentration bounds, price return, fee percentiles), the frozen output and the series behind every chart.",
+   "tr": "<b>데이터(CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">기간 표</a>(난이도 기간마다 한 행: 하루 블록 수, 꽉 찬 블록 비율, 두 집중도 경계, 가격 수익률, 수수료 백분위수), 동결된 산출물, 그리고 모든 차트의 바탕이 된 계열."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">the frozen test script, the chart script and a rebuild script</a> that reruns the test from the period table and checks it reproduces the published output.",
+   "tr": "<b>코드(MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">동결된 검정 스크립트, 차트 스크립트, 재구성 스크립트</a>. 재구성 스크립트는 기간 표로 검정을 다시 실행하고 발표된 산출물이 재현되는지 확인합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P020 with its manifest and Bitcoin timestamp in <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">the protocol folder</a>.",
+   "tr": "<b>프로토콜:</b> P020과 그 매니페스트, 비트코인 타임스탬프는 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">프로토콜 폴더</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>검토:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">모든 검토를 편집 없이, 우리의 답변과 함께</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>인용 방법</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "사용한 지표"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "공유 정의이며, 이를 사용하는 모든 연구와 함께 <a href=\"/methods/measures/\">지표 페이지</a>에 실려 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#blocks-per-day-period\">Blocks per day in a difficulty period</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#blocks-per-day-period\">난이도 기간의 하루 블록 수</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#period-fee-rate-percentile\">Period fee-rate percentile (median over blocks)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#period-fee-rate-percentile\">기간 수수료율 백분위수(블록들의 중앙값)</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "수정 기록"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "발행 후 이 연구에 가한 모든 변경을 그 이유, 결론에 영향을 주는지와 함께 기록합니다. 우리 연구 전체의 정정은 <a href=\"/corrections/\">정정 페이지</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "날짜"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "버전"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "유형"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "변경 내용"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "결론에 영향?"
+  },
+  {
+   "kind": "text",
+   "en": "December 15, 2026",
+   "tr": "2026년 12월 15일"
+  },
+  {
+   "kind": "text",
+   "en": "First",
+   "tr": "최초"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: Founder approval.</span>",
+   "tr": "최초 발행. <span class=\"muted\">이유: 창립자 승인.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No",
+   "tr": "아니요"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "독립 사본"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "발행 시점에 페이지, 데이터, 코드를 독립된 공개 아카이브에 저장하므로, 이 사이트를 쓸 수 없게 되더라도 계속 이용할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">이 페이지(Internet Archive)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.zip\">데이터 다운로드(Internet Archive)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">코드와 데이터 저장소(Software Heritage)</a>"
+  }
+ ]
+}
