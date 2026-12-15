@@ -1,0 +1,54 @@
+name: "Distribution: Python package (PyPI)"
+# Tests the theeconomicnode package (python/) on every pull request that touches it, and on main releases it to PyPI
+# with trusted publishing: no token or password is stored anywhere (founder, December 15, 2026). The version is
+# 0.1.<number of published studies with data> (python/prepare.py), so each newly published study releases once, with
+# its page listed on the PyPI page; a run with nothing new skips the upload. Off until PYPI_ENABLED is "true" and the
+# trusted publisher is set on pypi.org (distribution/SETUP.md section 20).
+on:
+  pull_request:
+    paths: ['python/**', '.github/workflows/pypi.yml']
+  push:
+    branches: [main]
+    paths: ['python/**', 'studies.json', '.github/workflows/pypi.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pypi
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the package and its release script
+        run: python3 -m unittest discover -s python/tests -v
+      - name: Build the release copy
+        run: |
+          pip install --quiet build twine
+          python3 python/prepare.py release
+          python3 -m build release --outdir release-dist
+          python3 -m twine check --strict release-dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-package
+          path: release-dist/
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PYPI_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write    # trusted publishing to PyPI
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-package
+          path: release-dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: release-dist/
+          skip-existing: true

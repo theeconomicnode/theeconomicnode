@@ -37,7 +37,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Sign or verify a study package: `python3 tools/sign.py sign studies/<slug> --key <signing key>`, `python3 tools/sign.py verify studies/<slug>`; test: `python3 -m unittest tools/test_sign.py`
 - Rebuild every study's outputs and compare byte for byte: `python3 tools/rebuild_check.py`
 - Cross-study consistency (a figure reused from a study on another study, a site page, a related/connections note, a post or an explainer must match its source; release check 26, blocks deploy): `python3 tools/consistency_check.py [--research <research checkout>]`; mark this page's own figure inside a sentence that links another study `data-ten-own`, and a reused figure outside such a sentence `data-ten-from="<slug>"`; test: `python3 -m unittest tools/test_consistency_check.py`
-- Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>`
+- Write a study's Zenodo metadata and CITATION.cff: `python3 tools/zenodo_meta.py studies/<slug>` (cited works as DOIs where a rule gives one; links to and from our later studies are added on Zenodo by the daily `zenodo_deposit.py sync`, not written into the signed package)
 - Check the protocol ledger: `python3 tools/ledger_check.py` (CI adds `--online --base origin/main`); it is append-only
 - Test these trust tools: `python3 -m unittest tools/test_trust.py`
 - Weekly freshness check of published studies against newer data (never edits the site): `python3 tools/freshness/check.py --research <research checkout>`; tests: `python3 -m unittest tools/freshness/test_freshness.py`
@@ -51,6 +51,7 @@ The Economic Node is an independent research project. This repository is its pub
 - Automated following (Bluesky, Nostr) and the daily X list and audience report (PLAYBOOK 12d): `python3 tools/distribute/follows.py --store <research checkout>/follows --dry-run`, `python3 tools/distribute/audience.py daily --store <research checkout>/follows --dry-run`; settings `distribution/follows.toml`; everything that names an account lives only in the private research repo `follows/`
 - Weekly research-question discovery (research tooling; questions and links are saved only in the private research repo `discovery/`, triaged there into the idea intake): `python3 tools/discovery/collect.py --store <research checkout>/discovery --dry-run`; test: `python3 -m unittest tools/discovery/test_collect.py`
 - Dataset mirrors (Kaggle, Hugging Face; off until SETUP §15): `python3 tools/distribute/datasets.py --preview <slug> /tmp/ds` shows what would be uploaded
+- Python data package `theeconomicnode` (python/; released to PyPI by `pypi.yml` with trusted publishing, version 0.1.<published studies with data>, off until SETUP §20): test `python3 -m unittest discover -s python/tests`; release copy `python3 python/prepare.py <out>`
 - Data discovery card: `python3 tools/cards/card.py discovery SPEC.json OUT.png`
 - AI answer engines sample (monthly; asks nothing in dry run): `python3 tools/monitor/ai_answers.py --dry-run`
 - Weekly mentions without a link (report only, never outreach; text and links saved only in the private research repo `mentions/`, counts on distribution-log): `python3 tools/monitor/mentions.py --store <research checkout>/mentions --dry-run`; test: `python3 -m unittest tools/monitor/test_mentions.py`

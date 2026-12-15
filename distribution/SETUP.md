@@ -446,6 +446,26 @@ research into Bitcoin as an economic system."). Never link them to a personal ac
 Posts expire 72 hours after their time, so switching an account on later sends only recent posts. No follows: none of
 these platforms offers following through an API, and their rules ban automating it.
 
+## 20. PyPI: the Python data package (5 minutes, once; approved December 15, 2026)
+
+The package `theeconomicnode` (folder `python/`, workflow `pypi.yml`) lets anyone load a study's data with `pip install theeconomicnode`. Its PyPI page lists every published study with a link to its page, and a new version goes out by itself each time a study is published. It uses PyPI "trusted publishing": GitHub proves who it is to PyPI, so there is no token or password to store.
+
+1. Go to https://pypi.org/account/register/ and sign up with the research mailbox (research@mail.theeconomicnode.com). Username: `theeconomicnode` (or close to it); it shows as the package's maintainer, so never a personal name. Confirm the email, then set up two-factor authentication when PyPI asks (an authenticator app is fine).
+2. Go to https://pypi.org/manage/account/publishing/ and fill in **Add a new pending publisher**, GitHub tab:
+
+| Field | Value |
+|---|---|
+| PyPI Project Name | `theeconomicnode` |
+| Owner | `theeconomicnode` |
+| Repository name | `theeconomicnode` |
+| Workflow name | `pypi.yml` |
+| Environment name | `pypi` |
+
+   Click **Add**.
+3. GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**: name `PYPI_ENABLED`, value `true`.
+
+That's all. The first release goes out on the next change to `studies.json`, or straight away if an agent starts the workflow.
+
 ## What happens afterwards
 
 Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
