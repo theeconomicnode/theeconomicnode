@@ -1723,25 +1723,6 @@ def use_more(entry):
     return ('<!--tr--><div class="use-bar use-end" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + challenge + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
-def most_read():
-    """The "Most read" list (founder decision, December 10, 2026): published work ranked by GoatCounter's public page
-    views, written weekly by tools/most_read.py on the deploy (MOST_READ_FILE). Hidden until at least three pages have
-    views, and whenever the counts can't be read."""
-    p = os.environ.get('MOST_READ_FILE')
-    if not p or not os.path.isfile(p):
-        return ''
-    sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    import most_read as MR
-    d = json.load(open(p, encoding='utf-8'))
-    items = [i for i in d.get('items', []) if i.get('kind') in CATS][:MR.SHOW]
-    if d.get('error') or len(items) < MR.MIN_ITEMS:
-        return ''
-    e = html.escape
-    return ('<h2 id="most-read">Most read</h2>'
-            f'<p>Ranked by page views, from our <a href="{e(d["source"])}">public GoatCounter statistics</a>. Updated weekly, last on {long_date(d["updated"])}. '
-            'Popularity is not a measure of quality or certainty.</p><ol class="most-read">'
-            + ''.join(f'<li>{badge(i["kind"])} <a href="{e(i["path"])}">{e(i["title"])}</a></li>' for i in items) + '</ol>')
-
 def open_questions_register(pub):
     """A quiet, collapsed list of the next questions our studies leave open: the visible list of future studies."""
     e = html.escape; lis = []
@@ -1782,7 +1763,6 @@ def register_body():
     if pub:
         out.append(TOPIC_FILTER_NOTE + '<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>' + TOPIC_FILTER_JS)
         out.append(open_questions_register(pub))
-        out.append(most_read())
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
@@ -1941,12 +1921,10 @@ def add_byline(doc):
     return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->',
                   doc, count=1, flags=re.S)
 
-SHARED_NAMES = {'youtube': 'YouTube', 'bluesky': 'Bluesky', 'x': 'X', 'nostr': 'Nostr'}
-
 def shared_line(slug):
-    """'Watch and discuss': links to the study's narrated video on YouTube and its launch thread on Bluesky, X and
-    Nostr, read from the publishing Action's sent records (SHARED_FILE, written on the deploy by
-    tools/distribute/shared_links.py). Shown only for what actually went out; nothing before the first post."""
+    """'Watch' line: a link to the study's narrated video on YouTube, read from the publishing Action's sent records
+    (SHARED_FILE, written on the deploy by tools/distribute/shared_links.py). Shown only once the video went out.
+    No "Discuss it on Bluesky, X, Nostr" links on study pages (founder, December 14, 2026)."""
     p = os.environ.get('SHARED_FILE')
     if not p or not os.path.isfile(p):
         return ''
@@ -1961,16 +1939,12 @@ def shared_line(slug):
     parts = []
     if S.get('podcast', {}).get('youtube_public') and (v := find('narrated').get('youtube')):
         parts.append(f'<a href="{e(v)}">Watch the narrated study on YouTube</a>')
-    thread = find('thread')
-    links = [f'<a href="{e(thread[k])}">{n}</a>' for k, n in SHARED_NAMES.items() if k != 'youtube' and thread.get(k)]
-    if links:
-        parts.append('Discuss it on ' + ', '.join(links))
     if not parts:
         return ''
     return '<!--tr--><p class="shared muted" data-audio="skip">' + ' · '.join(parts) + '</p><!--/tr-->'
 
 def add_shared(doc, slug):
-    """Puts the 'Watch and discuss' line under the Listen line (or the byline), once."""
+    """Puts the 'Watch' line under the Listen line (or the byline), once."""
     line = shared_line(slug)
     if not line or 'class="shared' in doc:
         return doc
@@ -2040,6 +2014,10 @@ def serve_versions():
                     f'It was superseded by version {e(cur)}{when}. <a href="/research/{e(s["slug"])}/">Read the current version</a> · '
                     f'<a href="/research/{e(s["slug"])}/#revisions">What changed</a></p></aside>')
             doc = re.sub(r'(<main[^>]*>)', lambda m: m.group(1) + note, doc, count=1)
+            # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
+            # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
+            doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
+            doc = compact_top(doc)
             open(f, 'w', encoding='utf-8').write(doc)
 
 def finish_study_pages():
@@ -2063,8 +2041,66 @@ def finish_study_pages():
                 vs = superseded_versions(s['slug'])
                 if vs and 'class="earlier-versions"' not in new:
                     links = ', '.join(f'<a href="/research/{s["slug"]}/v{html.escape(v)}/">version {html.escape(v)}</a>' for v, _ in vs)
-                    new = re.sub(r'(<p class="kicker">.*?</p>)', lambda m: m.group(1) + f'<!--en-only--><p class="earlier-versions muted">Earlier: {links}</p><!--/en-only-->', new, count=1, flags=re.S)
+                    # Founder, Dec 14, 2026: not at the top of the page; listed in layer 3 with the revision log
+                    block = f'<!--en-only--><p class="earlier-versions">Earlier versions of this study: {links}.</p><!--/en-only-->'
+                    if '<h3 id="revisions">' in new:
+                        new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
+                    else:
+                        new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
+                new = compact_top(new)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
+
+TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
+              '.topbar{position:relative;font-family:var(--sans);'
+              'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
+              '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.7}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}</style>')
+
+def compact_top(doc):
+    """One slim line between "In 30 seconds" and the article (founder, Dec 14, 2026: the three-parts menu, the section
+    list and the "Use this study" box read as busy and repetitive). English page only: "Contents" opens the article's
+    sections and the two deeper layers; Cite, Data and Ask your AI sit on the right. The old layers menu and top use bar
+    stay in the HTML for translated pages and checks, hidden by the bar's own CSS (inside the English-only block, so translated pages keep them)."""
+    if 'class="topbar"' in doc: return doc
+    m = re.search(r'<nav class="layers"[^>]*>(.*?)</nav>\n?', doc, re.S)
+    if not m: return doc
+    deeper = [(h, re.sub(r'^\s*\d+\s*·\s*', '', html.unescape(t)).strip()) for h, t in re.findall(r'<a href="(#(?:evidence|materials))">(.*?)</a>', m.group(1))]
+    toc = re.search(r'<!--en-only--><details class="toc"><summary>[^<]*</summary>(<ol>.*?</ol>)</details><!--/en-only-->\n?', doc, re.S)
+    ub = re.search(r'<div class="use-bar" data-audio="skip">(.*?)</div>', doc, re.S)
+    dl = re.search(r'<a href="([^"]+)" download>', ub.group(1)) if ub else None
+    acts = ['<a href="#cite">Cite</a>'] + ([f'<a href="{dl.group(1)}" download>Data</a>'] if dl else []) + ['<a href="#ask-ai">Ask your AI</a>']
+    bar = ('<!--en-only--><div class="topbar" data-audio="skip"><details class="contents"><summary>Contents</summary>'
+           + (toc.group(1) if toc else '')
+           + ('<p class="deeper">Go deeper: ' + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in deeper) + '</p>' if deeper else '')
+           + '</details><span class="acts">' + ' · '.join(acts) + '</span></div>' + TOPBAR_CSS + '<!--/en-only-->\n')
+    if toc: doc = doc[:toc.start()] + doc[toc.end():]
+    return doc[:m.end()] + bar + doc[m.end():]
+
+CONTENTS_LABEL = {'es': 'Contenido', 'pt': 'Sumário', 'zh': '目录', 'ja': '目次', 'ko': '목차'}
+
+def compact_top_translated():
+    """The same slim Contents line on translated study pages (founder, Dec 14, 2026: "we're not translating anything,
+    just moving"). Built after translation from the translated page itself: its own section headings and its own
+    (already translated) layer names; only the one-word "Contents" label is fixed per language, like the page's
+    other site labels. Translated pages have no Cite / Data / Ask your AI bar (those are English files), so none here."""
+    for s in REG['studies']:
+        if not s.get('published'): continue
+        for d, label in CONTENTS_LABEL.items():
+            f = os.path.join(DIST, d, 'research', s['slug'], 'index.html')
+            if not os.path.isfile(f): continue
+            doc = open(f, encoding='utf-8').read()
+            if 'class="topbar"' in doc: continue
+            m = re.search(r'<nav class="layers"[^>]*>(.*?)</nav>\n?', doc, re.S)
+            end = doc.find('<details class="layer"')
+            if not m or end < 0: continue
+            deeper = [(h, re.sub(r'^\s*\d+\s*·\s*', '', t).strip()) for h, t in re.findall(r'<a href="(#(?:evidence|materials))">(.*?)</a>', m.group(1))]
+            heads = re.findall(r'<h2[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>', doc[m.end():end], re.S)
+            items = ''.join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t).strip()}</a></li>' for i, t in heads)
+            bar = ('<div class="topbar" data-audio="skip"><details class="contents"><summary>' + label + '</summary>'
+                   + (f'<ol>{items}</ol>' if items else '')
+                   + ('<p class="deeper">' + ' · '.join(f'<a href="{h}">{t}</a>' for h, t in deeper) + '</p>' if deeper else '')
+                   + '</details></div>' + TOPBAR_CSS + '\n')
+            open(f, 'w', encoding='utf-8').write(doc[:m.end()] + bar + doc[m.end():])
 
 def short_path(sj):
     """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
@@ -2232,6 +2268,7 @@ def build():
     # (the finished one), or every segment it changes (date line, layer kickers) blocks the study's translations.
     finish_study_pages()
     translated = build_translations(DIST, S['base_url'])
+    compact_top_translated()
     serve_versions()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
@@ -2349,6 +2386,19 @@ def latest_check():
         bad.append(f'index.html: "Latest publication" is not the newest study (published {newest})')
     return bad
 
+INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#\d+|研究\s?#\d|연구\s?#\d|第\d+项研究')
+
+def internal_number_check():
+    """Study numbers such as "#9" are internal only (founder, Dec 14, 2026): no reader-facing page may say "study #9".
+    Frozen records shown as materials (protocols, reviews, published outputs) and archived versions keep their text."""
+    bad = []
+    for f in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True):
+        rel = os.path.relpath(f, DIST)
+        if re.search(r'/(protocol|reviews|outputs|materials)/|/v\d[\d.]*/', '/' + rel): continue
+        m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', open(f, encoding='utf-8').read()))
+        if m: bad.append(f'{rel}: internal study number "{m.group(0)}" on a reader-facing page (use the study title)')
+    return bad
+
 def embed_check():
     """Every reusable chart of a published study has its "Embed this chart" control directly under the chart."""
     bad = []
@@ -2463,6 +2513,7 @@ def check():
     bad += search_title_check()
     bad += podcast_check()
     bad += embed_check()
+    bad += internal_number_check()
     bad += latest_check()
     bad += dataset_check()
     bad += measures_errors()
