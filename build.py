@@ -1723,25 +1723,6 @@ def use_more(entry):
     return ('<!--tr--><div class="use-bar use-end" data-audio="skip"><span class="label">Use this study</span> '
             + ' · '.join(parts) + challenge + '</div>' + CORPUS.COPY_SCRIPT + '<!--/tr-->\n')
 
-def most_read():
-    """The "Most read" list (founder decision, December 10, 2026): published work ranked by GoatCounter's public page
-    views, written weekly by tools/most_read.py on the deploy (MOST_READ_FILE). Hidden until at least three pages have
-    views, and whenever the counts can't be read."""
-    p = os.environ.get('MOST_READ_FILE')
-    if not p or not os.path.isfile(p):
-        return ''
-    sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    import most_read as MR
-    d = json.load(open(p, encoding='utf-8'))
-    items = [i for i in d.get('items', []) if i.get('kind') in CATS][:MR.SHOW]
-    if d.get('error') or len(items) < MR.MIN_ITEMS:
-        return ''
-    e = html.escape
-    return ('<h2 id="most-read">Most read</h2>'
-            f'<p>Ranked by page views, from our <a href="{e(d["source"])}">public GoatCounter statistics</a>. Updated weekly, last on {long_date(d["updated"])}. '
-            'Popularity is not a measure of quality or certainty.</p><ol class="most-read">'
-            + ''.join(f'<li>{badge(i["kind"])} <a href="{e(i["path"])}">{e(i["title"])}</a></li>' for i in items) + '</ol>')
-
 def open_questions_register(pub):
     """A quiet, collapsed list of the next questions our studies leave open: the visible list of future studies."""
     e = html.escape; lis = []
@@ -1782,7 +1763,6 @@ def register_body():
     if pub:
         out.append(TOPIC_FILTER_NOTE + '<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>' + TOPIC_FILTER_JS)
         out.append(open_questions_register(pub))
-        out.append(most_read())
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
