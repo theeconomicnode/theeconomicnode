@@ -20,7 +20,7 @@ NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
-          ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+          ('Connect', [('Contact', '/contact/'), ('Media kit', '/media-kit/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -1391,6 +1391,11 @@ def layer3_extra(entry):
         out += ('<!--en-only--><h3 id="signed-files">Signed files</h3><p>Every file in this study\'s package is listed with its '
                 f'fingerprint in <a href="/research/{entry["slug"]}/SHA256SUMS">SHA256SUMS</a>, signed by The Economic Node. '
                 '<a href="/verify/">How to check a file came from us</a>.</p><!--/en-only-->')
+    data_dir = os.path.join(ROOT, 'studies', entry['slug'], 'data')
+    if os.path.isdir(data_dir) and any(f.endswith('.csv') for f in os.listdir(data_dir)):
+        # The Python data package (founder, Dec 15, 2026: subtle, beside the data). English-only: no translation segments.
+        out += (f'<!--en-only--><p class="muted" id="python-package">In Python: <code>pip install theeconomicnode</code>, then '
+                f'<code>theeconomicnode.load("{e(entry["slug"])}")</code> (<a href="https://pypi.org/project/theeconomicnode/">package</a>).</p><!--/en-only-->')
     out += ('<h3 id="archives">Independent copies</h3><p>At publication, the page, its data and its code are saved to independent public archives, '
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
     return out
@@ -1787,6 +1792,93 @@ def register_body():
     out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists the fingerprint of every protocol we have frozen, with its real dates and whether its Bitcoin timestamp came before or after the run.</p>')
     return '\n'.join(out)
 
+MEDIA_KIT_CSS = ('<style>.mk-study{margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid var(--line)}.mk-study h3{margin:0 0 6px}'
+                 '.mk-key{font-family:var(--serif,inherit);font-size:1.6em;font-weight:600;margin:4px 0}.mk-charts{display:grid;'
+                 'grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:12px 0 0;padding:0;list-style:none}'
+                 '.mk-charts li{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0}.mk-charts img{display:block;width:100%;'
+                 'height:auto;background:#fff;border-radius:6px}.mk-charts p{font-size:var(--t-small);margin:8px 0 4px}'
+                 '.mk-acts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-small)}.mk-study details{margin:10px 0 0;font-size:var(--t-small)}'
+                 '.mk-study pre{white-space:pre-wrap}</style>')
+
+def media_kit_body():
+    """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
+    our research. Generated entirely from the published record (studies.json, each study.json, the facts files and the
+    reusable-chart index), so a new study appears here when it publishes. Findings and their qualifications are quoted
+    word for word; no metrics, rankings, prices or founder identity."""
+    e = html.escape
+    pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
+    rel = lambda u: u[len(S['base_url']):] if isinstance(u, str) and u.startswith(S['base_url'] + '/') else u
+    charts = [{k: rel(v) for k, v in c.items()} for c in REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem)['charts']]
+    mail = S.get('contact_email')
+    out = [MEDIA_KIT_CSS, '<h1>Media kit</h1>',
+           '<p class="lede">For journalists, writers and editors covering Bitcoin, money and economics: our published findings, '
+           'charts you are free to use, and how to credit us and reach us.</p>',
+           '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
+           'which carries the full method, data and limitations.</p>',
+           '<h2 id="findings">Key findings</h2>']
+    if not pub:
+        out.append('<p>No studies have been published yet.</p>')
+    for s in pub:
+        url = f'/research/{s["slug"]}/'
+        sj = study_json(s['slug']); f = study_facts(s)
+        finding = f.get('finding') or f.get('shortAnswer') or s.get('summary') or ''
+        key = f.get('keyNumber') or {}
+        qual = f.get('doesNotShow')
+        version = str(sj.get('version') or s.get('version') or '1.0')
+        tc = REUSE.text_citations(S, s, sj)
+        cite = f.get('citation') or tc['APA']
+        sc = [c for c in charts if c['study'] == url]
+        out.append(f'<section class="mk-study" id="study-{e(s["slug"])}" data-ten-from="{e(s["slug"])}">'
+                   f'<h3><a href="{url}">{e(s["title"])}</a></h3>'
+                   f'<p class="muted">Study, version {e(version)}, published {long_date(s["date"])}'
+                   + (f'. DOI <a href="https://doi.org/{e(sj["doi"])}">{e(sj["doi"])}</a>' if sj.get('doi') else '') + '</p>'
+                   + (f'<p class="mk-key">{e(key["number"])}</p>' + (f'<p class="muted">{e(key["sentence"])}</p>' if key.get('sentence') else '')
+                      if key.get('number') else '')
+                   + f'<p><b>The finding.</b> {e(finding)}</p>'
+                   + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
+                   + f'<p class="mk-acts"><a href="{url}">Read the study</a><a href="{url}press.md">Reuse package</a>'
+                   f'<a href="/data/{e(s["slug"])}/facts.json">Facts file</a><a href="{url}#data">Data</a></p>')
+        if sc:
+            out.append('<ul class="mk-charts">' + ''.join(
+                f'<li><a href="{e(c["embedSvg"])}"><img src="{e(c["image"])}" alt="{e(c.get("alt", ""))}" loading="lazy"></a>'
+                f'<p>{e(c.get("caption", ""))}</p><p class="mk-acts"><a href="{e(c["embedSvg"])}" download>Download (credit included)</a>'
+                f'<a href="{e(c["embedHtml"])}">Embed code</a><a href="{e(c["data"])}">Chart data</a>'
+                + (f'<a href="{e(c["figure"])}">In the study</a>' if c.get('figure') else '') + '</p></li>' for c in sc) + '</ul>')
+        out.append(f'<details><summary>Cite this study</summary><pre tabindex="0">{e(cite)}</pre>'
+                   + ''.join(f'<p class="muted">{k}</p><pre tabindex="0">{e(v)}</pre>' for k, v in tc.items())
+                   + f'<p><a href="{url}cite.bib" download>BibTeX</a> · <a href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></p></details>'
+                   '</section>')
+    out += ['<h2 id="charts">Charts free to use</h2>',
+            '<p>Every chart above may be republished, in print or online, free of charge under '
+            '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. "Download (credit included)" gives an image with the '
+            'credit and a link to the study drawn in; "Embed code" gives a ready-made HTML snippet. Each study page also has an '
+            '"Embed this chart" link under every chart. The full list, with images, data and credits, is in our '
+            '<a href="/data/charts.json">chart index</a>.</p>',
+            '<p>Please keep the chart\'s caption and its "what it doesn\'t show" line with it, and link the study.</p>',
+            '<h2 id="credit">How to credit, link and cite us</h2>',
+            '<p>Credit the research to <b>The Economic Node</b> and link to the study you are reporting on, not only our home page. A line like this is enough:</p>',
+            '<div class="note">Source: The Economic Node, "Study title", theeconomicnode.com, CC BY 4.0.</div>',
+            '<p>For academic or formal citation, each study above has its citation in APA and Chicago styles, with BibTeX and RIS files; '
+            'once a study has a DOI, cite the DOI. Text and charts are licensed CC BY 4.0, datasets CC0 1.0 and code MIT: see our '
+            '<a href="/licence/">licence page</a>. Please don\'t imply that we endorse your use of our work.</p>',
+            '<p>If you think a finding is wrong, please use <a href="/challenge/">challenge our research</a>, so the response is published. '
+            'Every correction is listed on the <a href="/corrections/">corrections page</a>.</p>',
+            '<h2 id="about">Who we are</h2>',
+            '<p>The Economic Node practises empirical Bitcoin economics: the study of Bitcoin as a monetary and economic system through its '
+            'observable history, structure and behaviour.</p>',
+            '<p>An independent research project. We read the public Bitcoin ledger from our own full node and publish what it shows about '
+            'money, behaviour and economic systems, in aggregate, with the aggregate data and analysis code needed to recalculate every result. '
+            'A human editor chooses the research questions and approves every publication before release.</p>',
+            '<p>We are not market signals, not conventional on-chain analytics and not investment advice. The project is self-funded and '
+            'editorially independent: see our <a href="/independence/">independence policy</a> and <a href="/about/">About</a> page.</p>',
+            '<h2 id="contact">Media inquiries</h2>',
+            '<p>Available for media discussions about Bitcoin, money, economics and findings from The Economic Node\'s research. '
+            'We answer in writing, as The Economic Node, and reply within 48 hours.</p>',
+            (f'<p>Write to <a href="mailto:{e(mail)}?subject=Media%20inquiry">{e(mail)}</a>.</p>' if mail else
+             '<p>See our <a href="/contact/">contact page</a>.</p>'),
+            '<p>We can explain our findings and methods. We don\'t give investment advice, price views or trading signals.</p>']
+    return '\n'.join(out)
+
 def study_head(entry, sj, files, head_doc=''):
     """Scholarly markup for a published study page, from its study.json: Highwire citation_* tags (Google Scholar,
     Zotero) and JSON-LD ScholarlyArticle + Dataset (Google, Dataset Search, AI crawlers). Added to the study's own
@@ -2170,6 +2262,9 @@ def build():
                        'description': f"Support independent research into Bitcoin's economy {rails}. No membership or special access."}, support_body()))
     pages.append(({'title': 'Thank you for your support', 'path': '/thank-you/', 'noindex': True,
                    'description': 'Thank you for supporting The Economic Node\'s independent research into Bitcoin as an economic system.'}, thanks_body()))
+    pages.append(({'title': 'Media kit', 'path': '/media-kit/', 'seo_title': f'Media kit for journalists | {S["name"]}',
+                   'description': 'For journalists and writers: our key Bitcoin economics findings with their qualifications, charts free to use, how to credit and cite us, and media contact.'},
+                  media_kit_body()))
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
@@ -2291,6 +2386,7 @@ def build():
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
+            f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
@@ -2304,7 +2400,7 @@ def build():
              f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
-    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json',
+    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json. In Python: pip install theeconomicnode, then theeconomicnode.load("<study slug>") (https://pypi.org/project/theeconomicnode/)',
              f'Reusable charts (CC BY 4.0) with image, SVG embed, HTML snippet, data and credit: {S["base_url"]}/data/charts.json',
              'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).',
              f'Dataset change feed (releases, revisions, methodology changes, corrections): {S["base_url"]}/data/feed.xml and {S["base_url"]}/data/feed.json',
@@ -2398,6 +2494,17 @@ def internal_number_check():
         if re.search(r'/(protocol|reviews|outputs|materials)/|/v\d[\d.]*/', '/' + rel): continue
         m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', open(f, encoding='utf-8').read()))
         if m: bad.append(f'{rel}: internal study number "{m.group(0)}" on a reader-facing page (use the study title)')
+    return bad
+
+def media_kit_check():
+    """The media kit is generated, so tools/consistency_check.py (which reads content/) never sees it: check its quoted
+    figures against each study here, and that it links nowhere into GitHub."""
+    f = os.path.join(DIST, 'media-kit', 'index.html')
+    if not os.path.isfile(f): return ['media-kit/index.html: not built']
+    import consistency_check as CC
+    doc = open(f, encoding='utf-8').read()
+    bad = CC.html_reuse(doc, 'media-kit/index.html', CC.studies())
+    if re.search(r'href="https://github\.com/', doc): bad.append('media-kit/index.html: a link into GitHub (link the site\'s own pages)')
     return bad
 
 def embed_check():
@@ -2515,6 +2622,7 @@ def check():
     bad += podcast_check()
     bad += embed_check()
     bad += internal_number_check()
+    bad += media_kit_check()
     bad += latest_check()
     bad += dataset_check()
     bad += measures_errors()

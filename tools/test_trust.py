@@ -156,7 +156,8 @@ STUDY = {
     'limitations': ['Outputs are not payments.'], 'concept_doi': '10.5281/zenodo.100', 'doi': '10.5281/zenodo.101',
     'references': [{'citation': 'BitMEX Research (2020). Output precision', 'url': 'https://example.org/a'},
                    {'citation': 'Baquero and Menezes (2026)', 'arxiv': '2605.21316'},
-                   {'citation': 'Kristoufek (2021)', 'doi': '10.1000/xyz'}],
+                   {'citation': 'Kristoufek (2021)', 'doi': '10.1000/xyz'},
+                   {'citation': 'Yermack (2013)', 'url': 'https://www.nber.org/papers/w19747'}],
     'sources': [{'name': 'Kraken OHLC', 'url': 'https://example.org/ohlc'}],
     'provenance': {'repo_commit': 'abc1234'},
 }
@@ -172,12 +173,29 @@ class Zenodo(unittest.TestCase):
         self.assertIn(('isVariantFormOf', 'https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/'), rel)
         self.assertIn(('isVersionOf', 'https://doi.org/10.5281/zenodo.100'), rel)
         self.assertIn(('cites', 'https://doi.org/10.1000/xyz'), rel)
-        self.assertIn(('cites', 'arXiv:2605.21316'), rel)
+        self.assertIn(('cites', 'https://doi.org/10.48550/arXiv.2605.21316'), rel)  # arXiv's DataCite DOI
+        self.assertIn(('cites', 'https://doi.org/10.3386/w19747'), rel)  # NBER working paper DOI by rule
+        self.assertIn(('cites', 'https://example.org/a'), rel)  # no DOI: the URL, so the citation is still recorded
         self.assertIn(('isDerivedFrom', 'https://example.org/ohlc'), rel)
         self.assertIn(('isCompiledBy', 'https://github.com/theeconomicnode/theeconomicnode/tree/abc1234/studies/does-anyone-price-in-bitcoin'), rel)
         self.assertIn(('isSupplementedBy', 'https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/datapackage.json'), rel)
-        self.assertEqual(len(m['references']), 3)
+        self.assertEqual(len(m['references']), 4)
+        self.assertIn('arXiv:2605.21316. https://doi.org/10.48550/arXiv.2605.21316', m['references'][1])
         self.assertIn('not peer review', m['notes'])
+
+    def test_related_entries_name_studies(self):
+        # study.json related holds {"study": id, "relation": ...} entries; an earlier study of ours with a DOI is referenced
+        reg = {'studies': [{'id': 8, 'slug': 'fees', 'date': '2026-12-11', 'doi': '10.5281/zenodo.8'},
+                           {'id': 9, 'slug': 'later', 'date': '2027-02-01', 'doi': '10.5281/zenodo.9'}]}
+        sj = dict(STUDY, related=[{'study': '8', 'relation': 'provides_context'}, {'study': '9', 'relation': 'builds_on'}])
+        old = zenodo_meta.REG
+        zenodo_meta.REG = reg
+        try:
+            rel = {(r['relation'], r['identifier']) for r in json.loads(zenodo_meta.zenodo(sj))['related_identifiers']}
+        finally:
+            zenodo_meta.REG = old
+        self.assertIn(('references', 'https://doi.org/10.5281/zenodo.8'), rel)
+        self.assertNotIn(('references', 'https://doi.org/10.5281/zenodo.9'), rel)  # later: added live by the deposit sync
 
     def test_minimal_study_has_no_empty_identifiers(self):
         sj = {k: v for k, v in STUDY.items() if k not in ('concept_doi', 'doi', 'references', 'sources', 'provenance')}

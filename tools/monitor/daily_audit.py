@@ -15,6 +15,8 @@ Checks:
                    version; a missing one re-requests the archive workflow (--dispatch)
   6. freshness     each published study has a study.json "freshness" block, so the weekly check covers it
   7. translations  no published page is held back with blocked translations
+  8. mentions      the weekly mention check (mentions.py) found something notable in the last day: a news article,
+                   a Hacker News story or a post with real reach. Not a fault; listed so the founder hears of it.
 
   python3 tools/monitor/daily_audit.py --out report.md --json report.json [--dispatch]
 
@@ -82,6 +84,15 @@ def gh(path, token, method='GET', body=None):
     with urllib.request.urlopen(req, timeout=60) as r:
         raw = r.read()
         return json.loads(raw) if raw else {}
+
+
+def check_mentions(token, now):
+    out = []
+    for i in gh('issues?state=open&labels=notable-mention&per_page=10', token):
+        if now - dt.datetime.fromisoformat(i['created_at'].replace('Z', '+00:00')) <= dt.timedelta(hours=26):
+            out.append(f'Not a fault, for the founder\'s information: {(i.get("body") or i["title"]).strip()} '
+                       f'(issue {i["number"]})')
+    return out
 
 
 def check_escalations(token, now):
@@ -192,7 +203,8 @@ def check_translations():
 
 SECTIONS = [('escalations', 'Workflows failing on main'), ('schedules', 'Scheduled workflows'),
             ('posts', 'Posts and releases, next 7 days'), ('archives', 'Independent archive copies'),
-            ('freshness', 'Weekly freshness coverage'), ('translations', 'Translations')]
+            ('freshness', 'Weekly freshness coverage'), ('translations', 'Translations'),
+            ('mentions', 'Notable mentions (weekly mention check)')]
 
 
 def run(now=None, dispatch=False):
@@ -204,7 +216,8 @@ def run(now=None, dispatch=False):
                     ('posts', lambda: check_posts(now)),
                     ('archives', lambda: check_archives(token, dispatch)),
                     ('freshness', check_freshness),
-                    ('translations', check_translations)):
+                    ('translations', check_translations),
+                    ('mentions', lambda: check_mentions(token, now) if token else None)):
         try:
             v = fn()
             res[key] = {'status': 'skipped (no GitHub token)'} if v is None else {'status': 'problem' if v else 'ok', 'items': v}
