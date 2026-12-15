@@ -147,7 +147,7 @@ def src_bluesky(since, now, titles, get=C.get):
 def own_bluesky_did(get=C.get):
     """Our Bluesky DID (public lookup, no login), to recognise bridged copies of our own posts on Nostr."""
     try:
-        handle = read_json(os.path.join(ROOT, 'site.json')).get('bluesky', '')
+        handle = read_json(os.path.join(ROOT, 'site.json')).get('social', {}).get('bluesky', '')
         return get('https://bsky.social/xrpc/com.atproto.identity.resolveHandle', {'handle': handle})['did'] if handle else ''
     except Exception:
         return ''
@@ -164,7 +164,7 @@ def bridged_from_us(ev, own_ids):
 def own_nostr_pubkey():
     try:
         import platforms as P
-        npub = read_json(os.path.join(ROOT, 'site.json')).get('nostr_npub', '')
+        npub = read_json(os.path.join(ROOT, 'site.json')).get('social', {}).get('nostr_npub', '')
         return P.bech32_decode(npub, 'npub').hex() if npub else ''
     except Exception:
         return ''

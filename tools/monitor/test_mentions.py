@@ -91,6 +91,9 @@ class Sources(unittest.TestCase):
         if own:
             self.assertNotIn('e2', ids)
 
+    def test_own_nostr_key_is_found(self):
+        self.assertEqual(len(M.own_nostr_pubkey()), 64)   # our own notes must be recognised and left out
+
     def test_nostr_bridged_copy_of_our_post_is_skipped(self):
         ev = {'id': 'e9', 'pubkey': 'cc', 'kind': 1, 'created_at': int(NOW.timestamp()),
               'content': 'The Economic Node: new study theeconomicnode.com/research/x/',
