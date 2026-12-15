@@ -1,83 +1,100 @@
 {
  "post": "2026-12-17-why-bitcoin-fees-weigh-more-on-small-transactions-video",
- "post_sha256": "c0d4e62f0febf103aea04f4b57cdb6e74b6fecaa11c4cab7aa215410ac35e098",
+ "post_sha256": "d215ca81f190f1c851993a30c91d94ee5ae33aaac4070853ed76eb21100fe374",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0204,
+ "reviewed_with": 5,
+ "cost_usd": 0.0227,
  "usage": {
-  "prompt_tokens": 22971,
-  "completion_tokens": 7621,
-  "total_tokens": 30592,
+  "prompt_tokens": 22360,
+  "completion_tokens": 6861,
+  "total_tokens": 29221,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3345,
+   "reasoning_tokens": 2825,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The short answer matches the study, but it was copied without the question it answers. Make the two measurements and their limits explicit in the descriptions, add the missing Bluesky study link, and verify the chart credits in the video.",
+ "verdict": "Block as written. The figures match the approved short answer, but as standalone copy it needs the populations and the size-class comparator from the page. Bluesky also needs the study link.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 8,
-   "where": "Bluesky, X and YouTube, part 1 opening",
-   "problem": "“Far from it” answers a question that does not appear in any of the standalone descriptions. The video title is a statement, not that question.",
-   "fix": "Delete “Far from it:” and start with “From 2017 to December 6, 2026”."
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and X, part 1; YouTube description; claim table, short answer",
+   "problem": "“From 2017 to December 6, 2026, 1% more transaction value went with only 0.08% to 0.32% more fee each year” does not say these are annual fitted estimates for the main series of eligible transactions outside the exploration sample. The quoted short answer leaves that scope to the adjoining page text.",
+   "fix": "Specify “nearly every eligible transaction from 2017 to December 6, 2026, leaving out the 1-in-100 sample we used while exploring the question”, and tie the range to “the fitted relationship” and “depending on the year”."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“So small transactions gave up a far larger share of their value to fees” joins the fitted 2017–2026 result to a separate 2012–2025 comparison without naming the comparator. It can read as a conclusion derived from the fit rather than a separately measured result for specific size classes.",
-   "fix": "Use a separate sentence: “In every year our first version measured (2012 to 2025), transactions under $100 gave up a far larger share of their value to fees than transactions of $10,000 or more.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and X, part 1; YouTube description; claim table, short answer",
+   "problem": "“Small transactions gave up a far larger share of their value to fees in every year from 2012 to 2025” omits both the measured population and the comparator. Neither “small” nor “far larger” is defined in the description.",
+   "fix": "Use “Our first version of this study measured every eligible transaction from 2012 to 2025” and “transactions under $100 gave up a far larger share of their value to fees than transactions of $10,000 or more.” Add: “That is a comparison of transactions, not of payments or of the people who send them.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“1% more transaction value went with only 0.08% to 0.32% more fee each year” gives the correct range and cutoff but does not identify it as the fitted main-series result for eligible transactions. The text also drops the study's distinction between recorded transaction values and individual purchases.",
-   "fix": "Qualify the estimate with “in the main series” and “nearly every eligible transaction.” Add “These are transactions, not people or purchases.”"
+   "rule": 3,
+   "where": "Bluesky and X, part 1; YouTube description",
+   "problem": "“Against 1% for value-based pricing; so small transactions gave up” makes the separately measured 2012–2025 burden read like a result established by the 2017–2026 fit.",
+   "fix": "End the first result with “If fees grew in step with value, it would be 1%.” Introduce the second as a separate finding with “Our first version of this study measured every eligible transaction from 2012 to 2025”."
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 9,
    "where": "Bluesky, part 1",
-   "problem": "The description ending “in every year from 2012 to 2025” has no link to the original study.",
-   "fix": "Add https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/."
+   "problem": "The version ends at “2012 to 2025” without a link to the original study.",
+   "fix": "Append https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/"
   },
   {
    "id": "F5",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt and chart credits",
-   "problem": "“3 charts from the study, each with its published caption” does not show whether each chart retains its source credit. The burden chart and the other two charts come from different runs, and the two version 2 charts stop on December 6, 2026.",
-   "fix": "Retain “Source: The Economic Node, main run of December 10, 2026” on the burden chart and the published “2017 to December 6, 2026 (run of December 14, 2026)” source line on the other two."
+   "where": "Video alt, three charts",
+   "problem": "“Each with its published caption” does not identify the charts’ sources in the description. The stacked-bar range “2017 to 2026” omits the December 6 cutoff, and the dot-chart phrase “all eligible transactions between 0.08 and 0.32” does not make clear that those are estimates by year.",
+   "fix": "Retain each chart’s published source line. Use “2017 to December 6, 2026” for both version 2 charts, and “each dot is one year” for the elasticity chart."
   },
   {
    "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "Video, burden chart caption cited in the claim table",
+   "problem": "“The gap was wider still in each of the three costliest fee months” leaves the comparison period unstated. The study compared each month with the three preceding months, not with all other months or with the annual gaps.",
+   "fix": "Use “the gap between small and large transactions was wider than in the months before” and specify “the three months before only”."
+  },
+  {
+   "id": "F7",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, study-link lead-in and sign-off",
-   "problem": "“With its frozen protocol, data, code and reviews” adds methods detail to the finding description, and “understanding Bitcoin's economy, one finding at a time” changes the capitalisation of the fixed promise line.",
-   "fix": "Keep the study link, omit the methods lead-in and use “Understanding Bitcoin's economy, one finding at a time.”"
+   "where": "Bluesky and X, part 1; YouTube description, opening",
+   "problem": "“Far from it” answers a question the standalone copy has not asked; the video title does not supply that question.",
+   "fix": "Replace the fragment with the published reader question: “When a Bitcoin transaction moves more value, how much more fee does it pay?”"
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, study link and sign-off",
+   "problem": "“With its frozen protocol, data, code and reviews” foregrounds process in a findings description. “The Economic Node: understanding Bitcoin's economy, one finding at a time” embeds the promise instead of using it unchanged as a standalone line.",
+   "fix": "Remove the process list and keep the study link. Use the promise unchanged: “Understanding Bitcoin's economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "The “CC BY 4.0” licence claim is not stated in the supplied page or study.json.",
-  "The actual video's title card, sound, captions and on-screen chart credits cannot be checked from the alt text."
+  "Whether the rendered video has no sound and shows the stated title card, all three published captions, and each chart's source and units.",
+  "Whether “CC BY 4.0” applies to the video or its assets; the supplied source does not state a licence.",
+  "Whether the subscription URL offers the stated email signup; the supplied study does not document it."
  ],
  "responses": {}
 }

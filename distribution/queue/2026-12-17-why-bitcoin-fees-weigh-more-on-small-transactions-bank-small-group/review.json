@@ -1,82 +1,74 @@
 {
  "post": "2026-12-17-why-bitcoin-fees-weigh-more-on-small-transactions-bank-small-group",
- "post_sha256": "9dc5142447e0d3d85d88325bb34a0149ee99f75513f1aa79f9656f6c1b4faf16",
+ "post_sha256": "99274d923920b961204a9213dc96c559b63a886f83c678b6445909b2ea043f5e",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0204,
+ "reviewed_with": 5,
+ "cost_usd": 0.0227,
  "usage": {
-  "prompt_tokens": 22971,
-  "completion_tokens": 7621,
-  "total_tokens": 30592,
+  "prompt_tokens": 22360,
+  "completion_tokens": 6861,
+  "total_tokens": 29221,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3345,
+   "reasoning_tokens": 2825,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold until the population and the December 6 cutoff are explicit. The published percentages are correct, but the filtered series is a range over four years, not a rise between two endpoints.",
+ "verdict": "Block as written. Bluesky and Nostr make a four-year range read like a change between two endpoints, and the alt text overstates which transactions were counted.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 and image alt",
-   "problem": "“Counting all,” “of all” and “as a share of all transactions” present the percentages as shares of all Bitcoin transactions without defining the study population. The full-count series includes transactions matching the data patterns, but it still excludes ineligible transactions and the exploration sample.",
-   "fix": "Qualify the full count with “nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample.”"
+   "rule": 4,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Without data-carrying: 23.5% to 26.7%” follows a 2023-to-2026 comparison and reads as another pair of endpoints. The data-excluded share was 26.7% in 2023 and 25.9% in 2026; 23.5% was the 2024 low.",
+   "fix": "Use: “Leaving data-carrying transactions out of both the small group and the total, the share from 2023 to 2026 stayed between 23.5% and 26.7%.”"
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 and image alt",
-   "problem": "“56.8% in 2026” is presented alongside completed calendar years, and the scheduled January post reads as a full-year comparison. The 2026 count stops on December 6.",
-   "fix": "Add “2026 covers transactions through December 6, not the full calendar year.” In the chart date range, use “2017 to December 6, 2026.”"
+   "where": "Bluesky, Nostr and X, part 1 image alt; claim table",
+   "problem": "“Counting every eligible transaction” and “counting all” overstate the population. The full series retains transactions matching data-carrying patterns, but it still excludes the exploration sample.",
+   "fix": "State the population as “nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample”; use “counting everything” only within that population."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 4,
-   "where": "Bluesky and Nostr, part 1; all versions, image alt",
-   "problem": "After “rose from 29.8% in 2023 to 56.8% in 2026,” the shorthand “Leaving data-carrying ones out: 23.5% to 26.7%” can read as another pair of endpoints. The alt gives a range but does not make clear that the filtered line also uses a different denominator.",
-   "fix": "Use “Leaving data-carrying transactions out of both the small group and the total, the share from 2023 to 2026 stayed between 23.5% and 26.7%.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 opening",
+   "problem": "“Who counts as a ‘small’ Bitcoin transaction” sounds as though the definition of small changes. The cutoff stays at under $100; what changes is the share when the counted population changes.",
+   "fix": "Use the chart heading: “Data-carrying traffic swells the small group.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“Who counts as a ‘small’ Bitcoin transaction” and “depends on data-carrying traffic” blur what changes. The under-$100 cutoff stays fixed; the share changes when transactions matching a pattern are excluded. The pattern does not establish what any transaction was for.",
-   "fix": "Use “Data-carrying traffic swells the small group” and refer to “transactions that match data-carrying patterns.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "“Without data-carrying” and “excluding data-carrying transactions” give the result without stating that the exclusion is pattern-based and applies to both the numerator and the denominator. The gap is not a measure of how many transactions carry data.",
+   "fix": "Use “leaves out transactions with data patterns from both the small group and the total”."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, chart companion text",
-   "problem": "The supplied “Line chart, 2017 to 2026” description gives the measure but no chart source. The study link in the post is not a source credit attached to the chart.",
-   "fix": "Retain “Source: The Economic Node, nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026 (run of December 14, 2026).”"
-  },
-  {
-   "id": "F6",
    "severity": "minor",
-   "rule": 9,
+   "rule": 0,
    "where": "X, part 1 image",
-   "problem": "The supplied “Line chart” image alt indicates an image in the text-only X version.",
-   "fix": "Omit the chart on X and retain the comparison in the post text."
+   "problem": "The supplied “image alt” indicates an image in a version that should be text only.",
+   "fix": "Remove the X image and its alt text; retain the finding in the post text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart itself retains the published source credit, axes and caption; only its alt text was supplied."
+  "Whether the Bluesky and Nostr chart images themselves retain the published source credit and caption; only the alt text was supplied."
  ],
  "responses": {}
 }

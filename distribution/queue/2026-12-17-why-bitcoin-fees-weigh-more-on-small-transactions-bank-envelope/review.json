@@ -1,46 +1,46 @@
 {
  "post": "2026-12-17-why-bitcoin-fees-weigh-more-on-small-transactions-bank-envelope",
- "post_sha256": "044b16119fb588430f90418ed0ee25adf3b5722cf3381d7e9a153a1c9dd6cf9e",
+ "post_sha256": "e08400c0ad239562c6c913b4ef87639c5c2baefb739918dd2f4d55a427a8ac88",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0204,
+ "reviewed_with": 5,
+ "cost_usd": 0.0227,
  "usage": {
-  "prompt_tokens": 22971,
-  "completion_tokens": 7621,
-  "total_tokens": 30592,
+  "prompt_tokens": 22360,
+  "completion_tokens": 6861,
+  "total_tokens": 29221,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3345,
+   "reasoning_tokens": 2825,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a correction to what Bitcoin prices. The postage analogy and the same-space, same-rate example are supported, but the fee is for a transaction's block space, not for an individual payment.",
+ "verdict": "No publication blocker. The postage analogy and the equal-fee example are both supported; the dollar amounts illustrate the pricing rule rather than report a measured result.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“Bitcoin prices a payment” names the wrong unit. One transaction can carry several payments or none, and the example that follows compares transaction fees, not fees for individual payments.",
-   "fix": "Replace the opening with “Postage priced by the envelope, not the contents” and keep the two-transaction example."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Take the same space and bid the same rate” leaves a newcomer to infer what space and rate mean in Bitcoin.",
+   "fix": "Introduce the rate as “a price per unit of block space (measured in sats per virtual byte; a sat is a hundred-millionth of a bitcoin)”."
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Whether they move $20 or $50,000” is an illustration, not a finding from the measured period. The post explains the pricing rule but stops before saying what the study observed.",
-   "fix": "Add “Across 2017–2026, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.”"
+   "problem": "“Whether they move $20 or $50,000” is a useful example, but it is not the measured finding called for by the house signature.",
+   "fix": "Add: “Across 2017–2026, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.”"
   }
  ],
  "could_not_verify": [],
