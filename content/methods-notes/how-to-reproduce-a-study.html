@@ -1,6 +1,6 @@
 <!--{"title":"Check our results yourself, on your own computer","description":"You don't have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.","path":"/methods/notes/how-to-reproduce-a-study/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Check our results on your own computer | The Economic Node"}-->
 <h1>Check our results yourself, on your own computer</h1>
-<p class="lede">You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>.</p>
+<p class="lede">You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>.</p>
 
 <h2>What reproduction means here</h2>
 <p>There are three different checks, and they establish different things:</p>
@@ -11,11 +11,11 @@
 </ul>
 
 <h2>What you need</h2>
-<p>Python 3 and a command line. Study #1's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.</p>
+<p>Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.</p>
 <p>Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.</p>
 
 <h2>Step by step</h2>
-<p>This script downloads study #1's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:</p>
+<p>This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:</p>
 <pre><code>set -e
 BASE=https://theeconomicnode.com/research/does-anyone-price-in-bitcoin
 OUTPUTS="calm.csv calm.svg gap.csv gap.svg sensitivity.csv size.csv size.svg tests.json tests.md trend.csv trend.svg yearly.csv"
@@ -36,7 +36,7 @@ All 12 published outputs rebuilt identically; none missing, none extra.</code></
 
 <h2>What rebuild.py does</h2>
 <p>The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href="/methods/notes/why-we-timestamp-protocols/">why we timestamp our tests</a>).</p>
-<p>One check in study #1 cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.</p>
+<p>One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.</p>
 
 <h2>We run the same check</h2>
 <p>This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.</p>
