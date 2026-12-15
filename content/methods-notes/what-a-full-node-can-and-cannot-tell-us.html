@@ -10,7 +10,7 @@
 <li>the block it was confirmed in, and from that its order relative to every other transaction;</li>
 <li>its fee, which is simply inputs minus outputs, and its size.</li>
 </ul>
-<p>From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Study #9, <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.</p>
+<p>From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.</p>
 
 <h2>What it records only roughly</h2>
 <ul>
@@ -28,7 +28,7 @@
 <p>Where a study uses a measure of this kind, it is labelled a <b>proxy</b>: an indirect measure used to infer an economic behaviour, kept apart from what was observed directly.</p>
 
 <h2>What needs evidence from outside the chain</h2>
-<p>Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.</p>
+<p>Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.</p>
 <p>Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href="/methods/">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.</p>
 
 <h2>What it can never see</h2>
@@ -40,7 +40,7 @@
 <p>These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's "What it doesn't show" section names the ones that matter for its result.</p>
 
 <h2>What we publish from the node</h2>
-<p>Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. Study #1's daily table, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href="/data/does-anyone-price-in-bitcoin/v1/README.md">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.</p>
+<p>Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href="/data/does-anyone-price-in-bitcoin/v1/README.md">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.</p>
 
 <h2>What this note does not cover</h2>
 <p>It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.</p>

@@ -2,8 +2,6 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '41 6 * * 1'     # Mondays: refreshes the "Most read" list on the research register
   workflow_dispatch:
     inputs:
       indexnow_all:
@@ -51,8 +49,6 @@ jobs:
         with:
           name: media-live
           path: media
-      - name: Most read (GoatCounter public counts; never fails the build)
-        run: python3 tools/most_read.py --out "$RUNNER_TEMP/most-read.json" || true
       - name: Where each publication was posted (sent records on distribution-log; never fails the build)
         run: |
           echo '{}' > "$RUNNER_TEMP/shared.json"
@@ -63,7 +59,6 @@ jobs:
         run: pip install --quiet pyarrow
       - run: python3 build.py --check
         env:
-          MOST_READ_FILE: ${{ runner.temp }}/most-read.json
           SHARED_FILE: ${{ runner.temp }}/shared.json
       - name: Reused figures must match their source study (no deploy on mismatch; tools/consistency_check.py)
         run: python3 tools/consistency_check.py
