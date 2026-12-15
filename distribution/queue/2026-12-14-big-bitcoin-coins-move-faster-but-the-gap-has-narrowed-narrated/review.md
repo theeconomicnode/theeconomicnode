@@ -2,19 +2,19 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-15, about $0.07.
 
-No publication-blocking research error in the supplied text. The figures match the study, but the description could distinguish the fitted gap more clearly from the direct comparison, and the chart needs a meaningful description in the video alt text.
+No blocking factual error in the supplied text: the headline figures match the approved study summary. Make the distinction between the two ratios clearer, and check the narration and chart against the published page before release.
 
 ## Findings
 
-- **F1** (major, rule 3, YouTube part 1, opening paragraph): “Drawn as one line through all eight sizes, the gap fell” signals a different method, but “the gap” can still read as the direct largest-to-smallest comparison in the preceding sentence. The period figures are fitted estimates across all eight bands.  
-  Fix: Replace the second sentence with: “Measured across all eight sizes, the fitted top-to-bottom turnover ratio was 53.9 (2014–19), 38.5 (2020–22) and 6.5 (2023–25).”
-- **F2** (major, rule 2, YouTube part 1, opening paragraph): “(incl. own-wallet transfers)” keeps the key qualification but leaves its implication unstated: the study measures coin movement, not spending by people.  
-  Fix: Replace the parenthetical with a sentence after the two findings: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
-- **F3** (major, rule 5, Video alt text, key chart): “The study's key chart” names a visual without giving its source, units, periods or takeaway. The supplied alt text does not let a reader understand the chart without seeing it.  
-  Fix: Add: “Source: The Economic Node. Dot plot of turnover per year by coin size in 2014–19, 2020–22 and 2023–25. In 2023–25 the middle sizes slowed and the dots for all sizes sit much closer together.”
-- **F4** (minor, rule 0, YouTube part 1, opening paragraph): “1,000–10,000-sat coins” uses the approved shorthand but leaves “sat” unexplained and does not give the exact upper boundary of the smallest band.  
-  Fix: Use “coins of 1,000–9,999 sats (a sat is a hundred-millionth of a bitcoin)” on first mention.
-- **F5** (minor, rule 0, YouTube part 1 and video alt text, description of the excerpts): “From the top of its published page” and “reads the top of the study” describe all three excerpts as opening material, but “What it means” appears later in the article.  
-  Fix: Say the excerpts are from the published page, and name them as “The finding in one sentence”, “In 30 seconds” and “What it means” in both places.
-- **F6** (minor, rule 0, YouTube part 1, sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline instead of using the standard line as written.  
-  Fix: Set the promise on its own: “Understanding Bitcoin's economy, one finding at a time.”
+- **F1** (major, rule 3, YouTube description, opening paragraph and matching claim-table entry): “Drawn as one line through all eight sizes, the gap fell” signals a different calculation, but does not say what the line estimates. Following the direct 39-times comparison, readers may take 54 and 6.5 as direct comparisons of the same two bands rather than estimates fitted across all eight.  
+  Fix: Use the published summary: “But the gap has narrowed: drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”
+- **F2** (major, rule 2, YouTube description, opening paragraph): “(incl. own-wallet transfers)” retains the key caveat in shorthand, but does not plainly say that spending here is coin movement, not spending by people. The distinction matters in a standalone description.  
+  Fix: Replace the parenthesis with the published caveat after the two findings: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
+- **F3** (major, rule 5, Video alt text, chart): “The study's key chart” names the asset without giving its units, periods, source or takeaway. The rendered chart was not supplied, so the alt text does not establish whether those details are retained on screen.  
+  Fix: Use the published chart wording: “Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25, log scale.” Add: “In 2023-25 the middle sizes slowed and the dots for all sizes sit much closer together.” Retain the published on-screen credit: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
+- **F4** (minor, rule 0, YouTube description, opening paragraph): “1,000–10,000-sat coins” uses “sat” without explaining it on first use, although the published summary provides a plain-language gloss.  
+  Fix: Use “coins of 1,000–10,000 sats (a sat is a hundred-millionth of a bitcoin)”.
+- **F5** (minor, rule 0, YouTube description, order before the study link): After the figures, “The study's summary, read by an AI-generated voice” moves straight to production details. The description leaves the economic takeaway to the video.  
+  Fix: Before the caveat and study link, add the published interpretation: “So coin size alone can't be used to tell working balances from savings”. Keep the narration disclosure after the study link.
+- **F6** (minor, rule 0, YouTube description, sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline and changes its capitalisation instead of using the standard promise line.  
+  Fix: Use the house promise line as written: “Understanding Bitcoin's economy, one finding at a time.”

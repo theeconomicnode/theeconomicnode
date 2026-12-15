@@ -1,87 +1,86 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-narrated",
- "post_sha256": "c40a51e3b6d18e454535b21d1bf69f9832125661801a9b63962e83b86aaafa98",
+ "post_sha256": "5893a1e33a8e254b9e58223dabdefc0ed78f9e1c4c8dd9bce12f1397ed51087a",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-15",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0675,
+ "cost_usd": 0.0664,
  "usage": {
   "prompt_tokens": 19596,
-  "completion_tokens": 2835,
-  "total_tokens": 22431,
+  "completion_tokens": 2716,
+  "total_tokens": 22312,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1868,
+   "reasoning_tokens": 1644,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication-blocking research error in the supplied text. The figures match the study, but the description could distinguish the fitted gap more clearly from the direct comparison, and the chart needs a meaningful description in the video alt text.",
+ "verdict": "No blocking factual error in the supplied text: the headline figures match the approved study summary. Make the distinction between the two ratios clearer, and check the narration and chart against the published page before release.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 3,
-   "where": "YouTube part 1, opening paragraph",
-   "problem": "“Drawn as one line through all eight sizes, the gap fell” signals a different method, but “the gap” can still read as the direct largest-to-smallest comparison in the preceding sentence. The period figures are fitted estimates across all eight bands.",
-   "fix": "Replace the second sentence with: “Measured across all eight sizes, the fitted top-to-bottom turnover ratio was 53.9 (2014–19), 38.5 (2020–22) and 6.5 (2023–25).”"
+   "where": "YouTube description, opening paragraph and matching claim-table entry",
+   "problem": "“Drawn as one line through all eight sizes, the gap fell” signals a different calculation, but does not say what the line estimates. Following the direct 39-times comparison, readers may take 54 and 6.5 as direct comparisons of the same two bands rather than estimates fitted across all eight.",
+   "fix": "Use the published summary: “But the gap has narrowed: drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, opening paragraph",
-   "problem": "“(incl. own-wallet transfers)” keeps the key qualification but leaves its implication unstated: the study measures coin movement, not spending by people.",
-   "fix": "Replace the parenthetical with a sentence after the two findings: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
+   "where": "YouTube description, opening paragraph",
+   "problem": "“(incl. own-wallet transfers)” retains the key caveat in shorthand, but does not plainly say that spending here is coin movement, not spending by people. The distinction matters in a standalone description.",
+   "fix": "Replace the parenthesis with the published caveat after the two findings: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt text, key chart",
-   "problem": "“The study's key chart” names a visual without giving its source, units, periods or takeaway. The supplied alt text does not let a reader understand the chart without seeing it.",
-   "fix": "Add: “Source: The Economic Node. Dot plot of turnover per year by coin size in 2014–19, 2020–22 and 2023–25. In 2023–25 the middle sizes slowed and the dots for all sizes sit much closer together.”"
+   "where": "Video alt text, chart",
+   "problem": "“The study's key chart” names the asset without giving its units, periods, source or takeaway. The rendered chart was not supplied, so the alt text does not establish whether those details are retained on screen.",
+   "fix": "Use the published chart wording: “Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25, log scale.” Add: “In 2023-25 the middle sizes slowed and the dots for all sizes sit much closer together.” Retain the published on-screen credit: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, opening paragraph",
-   "problem": "“1,000–10,000-sat coins” uses the approved shorthand but leaves “sat” unexplained and does not give the exact upper boundary of the smallest band.",
-   "fix": "Use “coins of 1,000–9,999 sats (a sat is a hundred-millionth of a bitcoin)” on first mention."
+   "where": "YouTube description, opening paragraph",
+   "problem": "“1,000–10,000-sat coins” uses “sat” without explaining it on first use, although the published summary provides a plain-language gloss.",
+   "fix": "Use “coins of 1,000–10,000 sats (a sat is a hundred-millionth of a bitcoin)”."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1 and video alt text, description of the excerpts",
-   "problem": "“From the top of its published page” and “reads the top of the study” describe all three excerpts as opening material, but “What it means” appears later in the article.",
-   "fix": "Say the excerpts are from the published page, and name them as “The finding in one sentence”, “In 30 seconds” and “What it means” in both places."
+   "where": "YouTube description, order before the study link",
+   "problem": "After the figures, “The study's summary, read by an AI-generated voice” moves straight to production details. The description leaves the economic takeaway to the video.",
+   "fix": "Before the caveat and study link, add the published interpretation: “So coin size alone can't be used to tell working balances from savings”. Keep the narration disclosure after the study link."
   },
   {
    "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline instead of using the standard line as written.",
-   "fix": "Set the promise on its own: “Understanding Bitcoin's economy, one finding at a time.”"
+   "where": "YouTube description, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline and changes its capitalisation instead of using the standard promise line.",
+   "fix": "Use the house promise line as written: “Understanding Bitcoin's economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration uses Phonon and whether Phonon is open source.",
-  "Whether the narration matches the published excerpts word for word apart from the opening and closing, and whether a human editor approved the narrated text.",
-  "Whether the full study is available in the podcast.",
-  "The video runtime, chapter timings, section cards and completeness of the subtitles.",
-  "Whether the chart as rendered in the video retains its source, units, date range and caption.",
-  "Whether the video is licensed under CC BY 4.0."
+  "Whether the video uses Phonon, whether that model is open source, and whether a human editor approved this narration. The source records approval of the study, not the video.",
+  "Whether the narration matches the stated sections of published version 1.1 word for word outside the opening and closing, and whether every sentence is subtitled.",
+  "The 2:49 runtime, chapter timestamps, card sequence, and whether the rendered key chart retains its source, units, date range and caption.",
+  "Whether the full study, including its limits and evidence, is available in the podcast.",
+  "Whether CC BY 4.0 applies to the video. The source specifies CC0 for the data and MIT for the code, not a video licence."
  ],
  "responses": {}
 }
