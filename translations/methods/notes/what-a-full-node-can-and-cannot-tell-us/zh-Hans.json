@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
-   "tr": "每个输出带有的花费条件类型（它的脚本类型），从而知道哪些输出是数据载体，而不是比特币的数额；"
+   "tr": "每个输出所带的花费条件属于哪种类型（即其 script 类型），由此可知哪些输出承载的是数据，而非一定金额的比特币；"
   },
   {
    "kind": "text",
@@ -69,8 +69,8 @@
   },
   {
    "kind": "text",
-   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Study #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "由此，有些数量可以被精确重建。最清楚的是币的存量：所有曾经创建的输出，减去所有曾经花费的输出，就得到任一区块上全部未花费的币，以及每枚币的币龄和大小。研究 #9《<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">大额比特币流动更快，但差距已经缩小</a>》正是这样做的。在运行任何检验之前，它先核对重建的存量是否与协议发行的比特币相符；在区块 979,414，它达到已发行比特币的 99.9996%。只有记录完整，这样的核对才有可能。"
+   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
+   "tr": "由此，有些数量可以被精确重建。最清楚的是币的存量：所有曾经创建的输出，减去所有曾经花费的输出，就得到任一区块上全部未花费的币，以及每枚币的币龄和大小。我们的研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [大额比特币流动更快，但差距已经缩小] 正是这样做的。在运行任何检验之前，该研究先核对重建的存量是否与协议发行的比特币相符；在区块高度 979,414，重建的存量相当于协议已发行比特币的 99.9996%。只有记录完整，这样的核对才有可能。"
   },
   {
    "kind": "text",
@@ -80,12 +80,12 @@
   {
    "kind": "text",
    "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighbouring day.",
-   "tr": "<b>时间。</b>每个区块都带有由找到它的矿工设定的时间戳。比特币的规则把它限制在一定范围内（晚于前十一个区块的中位数，并且不超过网络时间两个小时以上），但并不精确。日内规律一般可以使用，但时间戳不够精确，无法支持关于确切时刻的结论。接近日界的活动也可能被归到相邻的一天。"
+   "tr": "<b>时间。</b>每个区块都带有由找到它的矿工设定的时间戳。比特币的规则把它限制在一定范围内（晚于前十一个区块时间戳的中位数，且最多比网络时间早两个小时），但并不精确。按日观察到的规律通常可用，但时间戳的精度不足以支持关于确切时刻的论断。接近日界的活动也可能被归到相邻的一天。"
   },
   {
    "kind": "text",
    "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
-   "tr": "<b>未确认交易。</b>节点只在交易等待确认期间看到它们（它的内存池），而且不保存它们的历史。过去的排队情况，以及被替换或从未确认的手续费出价，都不在区块链中。"
+   "tr": "<b>未确认交易。</b>节点只能在交易留在其内存池中等待确认时看到这些交易，而且不保存这些交易的历史记录。过去的排队情况，以及被替换或从未确认的手续费出价，都不在区块链中。"
   },
   {
    "kind": "text",
@@ -100,12 +100,12 @@
   {
    "kind": "text",
    "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
-   "tr": "<b>支付。</b>一个输出不是一次支付。找零、批量、合并以及在自己钱包之间的转账，都会产生不付给任何人的输出（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">当一笔交易不是一次支付</a>）。"
+   "tr": "<b>支付。</b>一个输出不是一次支付。找零、将多笔支付放在同一笔交易中处理、合并以及在自己的钱包之间转账，都会产生不付给任何人的输出（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [当一笔交易不是一次支付]）。"
   },
   {
    "kind": "text",
    "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
-   "tr": "<b>所有权。</b>一些经验法则可以把很可能由同一方控制的币归为一组，但它们只是猜测，钱包软件会设法使其失效，而且它们的准确度会随时间变化。我们的研究描述的是币和交易，从不描述人，我们也不试图识别任何人。"
+   "tr": "<b>所有权。</b>一些经验法则可以把很可能处于同一控制权之下的币归为一组，但它们只是猜测，钱包软件会设法使其失效，而且它们的准确度会随时间变化。我们的研究描述的是币和交易，从不描述人，我们也不试图识别任何人。"
   },
   {
    "kind": "text",
@@ -124,13 +124,13 @@
   },
   {
    "kind": "text",
-   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "有些问题完全无法从节点得到回答。链上没有价格：为了知道一个金额以美元计是否为整数，研究 #1《<a href=\"/research/does-anyone-price-in-bitcoin/\">有人用比特币定价吗？</a>》用外部来源的每日收盘价为每个输出估值。这个价格是一个<b>外部数据集</b>，研究对此作了说明，包括它带来的局限：在价格波动很大的日子里，每日收盘价会漏掉一些以美元计的整额。"
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "有些问题完全无法从节点得到回答。链上没有价格：为了判断一个金额按美元计是否为整额，我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 用外部来源的每日收盘价为每个输出估值。这个价格是一个<b>外部数据集</b>，研究对此作了说明，包括它带来的局限：在价格波动很大的日子里，每日收盘价会漏掉一些以美元计的整额。"
   },
   {
    "kind": "text",
    "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
-   "tr": "我们的研究按照每项重要结论所依据的内容加以标注：<b>节点数据</b>、<b>代理指标</b>或<b>外部数据集</b>（<a href=\"/methods/\">我们的方法如何运作</a>）。文章从不把代理指标或外部结果当作直接观察到的东西来呈现。"
+   "tr": "我们的研究会为每项重要论断标注其依据：<b>节点数据</b>、<b>代理指标</b>或<b>外部数据集</b>（<a href=\"/methods/\">我们的方法如何运作</a>）。文章从不把代理指标或外部结果当作直接观察到的东西来呈现。"
   },
   {
    "kind": "text",
@@ -140,7 +140,7 @@
   {
    "kind": "text",
    "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
-   "tr": "<b>链下支付。</b>通过闪电网络或在托管账户（例如交易所）内部进行的支付，只能通过为其注资或结算的交易看到。小额支付向链下转移，在链上看起来就像小额支付减少。"
+   "tr": "<b>链下支付。</b>通过闪电网络或在托管账户（例如交易所账户）内进行的支付，只能通过为这些支付提供资金或进行结算的交易看到。小额支付向链下转移，在链上看起来就像小额支付减少。"
   },
   {
    "kind": "text",
@@ -160,12 +160,12 @@
   {
    "kind": "text",
    "en": "What we publish from the node",
-   "tr": "我们从节点发布的内容"
+   "tr": "我们发布哪些来自节点的内容"
   },
   {
    "kind": "text",
-   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. Study #1's daily table, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "我们发布的数据只有汇总：按日、按大小类别或按交易形态统计的计数和总和。其中不含地址、交易标识符，也不含单笔金额。例如，研究 #1 的每日表格按每个 UTC 日、交易形态和美元大小类别各占一行，它的 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> 说明了每一列。任何拥有自己全节点的人，都可以从相同的区块重建相同的汇总，这就是我们给出区块范围而不只是日期的原因。"
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "我们发布的数据只有汇总：按日、按大小类别或按交易形态统计的计数和总和。其中不含地址、交易标识符，也不含任何未经汇总的金额。例如，<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 的每日表格中，UTC 日期、交易形态和美元金额档的每一种组合各占一行，其 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> 说明了每一列。任何拥有自己全节点的人，都可以从相同的区块重建相同的汇总，这就是我们给出区块范围而不只是日期的原因。"
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
-   "tr": "它描述的是全节点能提供的证据种类。它不详细描述我们的数据提取如何运作，也从不描述它所运行的机器。"
+   "tr": "它描述的是全节点能提供的证据种类。本说明不详细介绍我们的数据提取过程，也完全不介绍相关软件运行所在的机器。"
   },
   {
    "kind": "text",

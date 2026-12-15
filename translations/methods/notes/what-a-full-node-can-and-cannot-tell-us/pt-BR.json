@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.",
-   "tr": "O que um nó completo de Bitcoin registra com exatidão, o que só pode ser inferido e o que ele nunca observa, e como nossos estudos rotulam cada caso."
+   "tr": "O que um nó completo de Bitcoin registra com exatidão, o que só pode ser inferido e o que ele nunca poderá observar, e como rotulamos cada tipo de evidência."
   },
   {
    "kind": "text",
@@ -69,8 +69,8 @@
   },
   {
    "kind": "text",
-   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Study #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "A partir disso, algumas grandezas podem ser reconstruídas com exatidão. A mais clara é o estoque de moedas: todas as saídas já criadas, menos todas as saídas já gastas, dão o conjunto completo de moedas não gastas em qualquer bloco, com a idade e o tamanho de cada uma. O estudo #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu</a>, faz exatamente isso. Antes de rodar qualquer um dos seus testes, ele verificou que o estoque reconstruído batia com o bitcoin emitido pelo protocolo, e no bloco 979.414 chegava a 99,9996% do bitcoin emitido. Uma verificação assim só é possível porque o registro é completo."
+   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
+   "tr": "A partir disso, algumas grandezas podem ser reconstruídas com exatidão. A mais clara é o estoque de moedas: todas as saídas já criadas, menos todas as saídas já gastas, dão o conjunto completo de moedas não gastas em qualquer bloco, com a idade e o tamanho de cada uma. Nosso estudo <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu] faz exatamente isso. Antes de rodar qualquer um dos seus testes, ele verificou que o estoque reconstruído batia com o bitcoin emitido pelo protocolo, e no bloco 979.414 chegava a 99,9996% do bitcoin emitido. Uma verificação assim só é possível porque o registro é completo."
   },
   {
    "kind": "text",
@@ -100,7 +100,7 @@
   {
    "kind": "text",
    "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
-   "tr": "<b>Pagamentos.</b> Uma saída não é um pagamento. Troco, lotes, consolidação e transferências entre as próprias carteiras criam saídas que não pagam ninguém (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">quando uma transação não é um pagamento</a>)."
+   "tr": "<b>Pagamentos.</b> Uma saída não é um pagamento. Troco, agrupamento de pagamentos em uma única transação, consolidação e transferências entre as próprias carteiras criam saídas que não pagam ninguém (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [quando uma transação não é um pagamento])."
   },
   {
    "kind": "text",
@@ -115,7 +115,7 @@
   {
    "kind": "text",
    "en": "Where a study uses a measure of this kind, it is labelled a <b>proxy</b>: an indirect measure used to infer an economic behaviour, kept apart from what was observed directly.",
-   "tr": "Quando um estudo usa uma medida desse tipo, ela é rotulada como <b>aproximação</b>: uma medida indireta usada para inferir um comportamento econômico, mantida separada do que foi observado diretamente."
+   "tr": "Quando um estudo usa uma medida desse tipo, ela é rotulada como <b>proxy</b>: uma medida indireta usada para inferir um comportamento econômico, mantida separada do que foi observado diretamente."
   },
   {
    "kind": "text",
@@ -124,13 +124,13 @@
   },
   {
    "kind": "text",
-   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Algumas perguntas não podem ser respondidas a partir do nó de jeito nenhum. A cadeia não tem preços: para saber se uma quantia era redonda em dólares, o estudo #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Alguém define preços em bitcoin?</a>, avalia cada saída pelo preço de fechamento diário de uma fonte externa. Esse preço é um <b>conjunto de dados externo</b>, e o estudo diz isso, incluindo os limites que ele traz: um fechamento diário deixa passar algumas quantias redondas em dólares nos dias em que o preço se move muito."
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "Algumas perguntas não podem ser respondidas a partir do nó de jeito nenhum. A cadeia não tem preços: para saber se uma quantia era redonda em dólares, nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?] avalia cada saída pelo preço de fechamento diário de uma fonte externa. Esse preço é um <b>conjunto de dados externo</b>, e o estudo diz isso, incluindo os limites que ele traz: um fechamento diário deixa passar algumas quantias redondas em dólares nos dias em que o preço se move muito."
   },
   {
    "kind": "text",
    "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
-   "tr": "Nossos estudos rotulam cada afirmação relevante pelo que a sustenta: <b>dados do nó</b>, uma <b>aproximação</b> ou um <b>conjunto de dados externo</b> (<a href=\"/methods/\">como funcionam nossos métodos</a>). O artigo nunca apresenta uma aproximação ou um resultado externo como algo observado diretamente."
+   "tr": "Nossos estudos rotulam cada afirmação relevante pelo que a sustenta: <b>dados do nó</b>, uma <b>proxy</b> ou um <b>conjunto de dados externo</b> (<a href=\"/methods/\">como funcionam nossos métodos</a>). O artigo nunca apresenta uma proxy ou um resultado externo como algo observado diretamente."
   },
   {
    "kind": "text",
@@ -164,8 +164,8 @@
   },
   {
    "kind": "text",
-   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. Study #1's daily table, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Nossas publicações de dados são apenas agregados: contagens e somas por dia, classe de tamanho ou formato de transação. Elas não contêm endereços, identificadores de transação nem valores individuais. A tabela diária do estudo #1, por exemplo, tem uma linha por dia UTC, formato de transação e classe de tamanho em dólares, e seu <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> descreve cada coluna. Qualquer pessoa com seu próprio nó completo pode reconstruir os mesmos agregados a partir dos mesmos blocos; é por isso que informamos intervalos de blocos, e não só datas."
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "Nossas publicações de dados são apenas agregados: contagens e somas por dia, classe de tamanho ou formato de transação. Elas não contêm endereços, identificadores de transação nem valores individuais. A tabela diária de <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?], por exemplo, tem uma linha para cada combinação de dia UTC, formato de transação e classe de tamanho em dólares, e seu <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> descreve cada coluna. Qualquer pessoa com seu próprio nó completo pode reconstruir os mesmos agregados a partir dos mesmos blocos; é por isso que informamos intervalos de blocos, e não só datas."
   },
   {
    "kind": "text",
