@@ -1,0 +1,94 @@
+{
+ "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-narrated",
+ "post_sha256": "96394f16356503db9d60e801f3aa99947f030285c25bff6d01e51f4800e73c48",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0767,
+ "usage": {
+  "prompt_tokens": 19383,
+  "completion_tokens": 3793,
+  "total_tokens": 23176,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2632,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise the video title before publication: on its own, it drops the same-age comparison and makes a fall in spending from existing coins sound like a fall in all Bitcoin movement. The description’s lead matches the approved short answer, but should distinguish the two measures and carry the key caveats.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube video title",
+   "problem": "Although it reproduces the published headline, “Small coins move more, while bitcoin as a whole moves less” is broader when displayed on its own. “Small coins move more” drops the same-age comparison and blurs coin count with value moved. “Bitcoin as a whole moves less” implies all Bitcoin movement was measured, rather than spending from eligible coins already existing at each quarter’s start.",
+   "fix": "Use “Small coins are spent more often at the same age; spending from existing bitcoin slowed”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 4,
+   "where": "YouTube description, opening paragraph",
+   "problem": "“Spending from existing bitcoin slowed” does not say that the slowdown is measured by amount of bitcoin, rather than by coin count. It also leaves the reader to infer the comparison period from the preceding sentence, which gives a different baseline: 2013–16 rather than 2016–17.",
+   "fix": "Use “Each year, the bitcoin spent from existing coins fell from about their whole value in 2016–17 to about two thirds in 2023–25.” Keep the qualification that how much is ageing is open."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, opening paragraph",
+   "problem": "“Those under 0.01 BTC were spent more often” accurately reports the observed comparison, but the written description leaves out how narrowly the small-coin result passed the study’s test.",
+   "fix": "After the small-coin figure, add “This passed the test we set, but only narrowly.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, opening paragraph",
+   "problem": "“Were spent more often” and “Spending from existing bitcoin slowed” can be read as statements about payments. The description identifies the coins measured but does not explain that moving coins between one owner’s wallets also counts as spending.",
+   "fix": "Add “Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "YouTube video alt text",
+   "problem": "“The study’s key chart” does not give the reader the chart’s takeaway, units, date range or source. The supplied text does not show whether those details are retained on the video card itself.",
+   "fix": "Describe the chart with its published caption and labels: “Small coins are spent more often than coins of the same age used to be. Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026. Hollow dots: 2026 to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 8,
+   "where": "YouTube description, opening sentence",
+   "problem": "“Small coins, yes” answers a question the description does not ask, and “per five or six” leaves the unit implicit.",
+   "fix": "Open with “Small coins are spent more often:” and use “about one extra spend a year for every five or six coins”. Retain the quarter-start population, size limits and comparison periods."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the fixed promise line into the byline instead of presenting it as written.",
+   "fix": "Keep the byline separate and use the promise line verbatim: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether Phonon was used for the narration or is open source.",
+  "Whether the actual recording reads the named sections verbatim apart from the opening and closing, whether a human editor approved the narration text as used, and whether every sentence is subtitled.",
+  "The runtime, chapter timings, card sequence, and source, units, date range and caption on the rendered chart.",
+  "Whether the podcast carries the full study with its limits and evidence.",
+  "Whether CC BY 4.0 applies to the video; the source specifies licences for the study’s data and code, not for the video."
+ ],
+ "responses": {}
+}
