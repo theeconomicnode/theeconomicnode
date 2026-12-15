@@ -3,7 +3,7 @@
  "slug": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
  "kind": "study",
  "title": "Big bitcoin coins move faster, but the gap has narrowed",
- "version": "1",
+ "version": "1.1",
  "date": "2026-12-14",
  "reader_question": "Does the size of a bitcoin coin predict how often it moves, and has that changed?",
  "question": "Does turnover (bitcoin spent per year relative to average stock) rise with output size on Bitcoin, and did the size-turnover relationship change across 2014–19, 2020–22 and 2023–25?",
@@ -476,6 +476,15 @@
    "why": "Release after frozen tests P09, P009b and P009c, exploration sessions, prior-research checks and reviews, approved by the founder.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
+  },
+  {
+   "date": "2026-12-14",
+   "version": "1.1",
+   "type": "revision",
+   "text": "Shorter \"In 30 seconds\": four points instead of six; the details on the middle sizes, the 2020–22 peak and the 2026 check stay in the article.",
+   "why": "Plain-language top standard (about 120 words, no sentence over 35 words where avoidable).",
+   "affects_conclusion": false,
+   "affects": "Wording of the page top only; no number or finding changed."
   }
  ],
  "connections": [
@@ -489,5 +498,76 @@
   }
  ],
  "depends_on": [],
- "search_description": "Does a bitcoin coin's size predict how often it moves? Large coins were spent far more often, 2014–2025, but the gap fell from 54× to 6.5× in 2023–25."
+ "search_description": "Does a bitcoin coin's size predict how often it moves? Large coins were spent far more often, 2014–2025, but the gap fell from 54× to 6.5× in 2023–25.",
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "measurement: fitted top-to-bottom ratio across all eight bands instead of band rates",
+   "result": "holds",
+   "note": "Turnover rises with size in both; rank correlation +1.00 across eight bands."
+  },
+  {
+   "finding": "F2",
+   "alternative": "aggregation: holding the mix of transaction kinds fixed (P009b)",
+   "result": "weakens",
+   "note": "The small-coin age gap is 4.78 times adjusted against 13.9 unadjusted (F4)."
+  },
+  {
+   "finding": "F3",
+   "alternative": "time window: single years instead of the pooled period",
+   "result": "weakens",
+   "note": "Smallest lowest and largest above it in every year, but strictly increasing only in 2016, 2017 and 2019."
+  },
+  {
+   "finding": "F4",
+   "alternative": "sample definition: simple one-input sends only",
+   "result": "holds",
+   "note": "4.40 times within simple one-input sends."
+  },
+  {
+   "finding": "F5",
+   "alternative": "time window: other cut points between periods",
+   "result": "not tested",
+   "note": "The period boundaries were fixed in advance."
+  },
+  {
+   "finding": "N1",
+   "alternative": "measurement: value turnover by year instead of the pooled test",
+   "result": "holds",
+   "note": "Both frozen predictions fail in every year as well (F3)."
+  },
+  {
+   "finding": "I1",
+   "alternative": "measurement: holder-level data",
+   "result": "not tested",
+   "note": "Holders cannot be identified from the chain."
+  },
+  {
+   "finding": "F6",
+   "alternative": "aggregation: month bootstrap interval instead of the point ratio",
+   "result": "holds",
+   "note": "39.1, with an interval of 27.0 to 56.5."
+  },
+  {
+   "finding": "F7",
+   "alternative": "measurement: largest band over smallest band instead of the fitted line",
+   "result": "holds",
+   "note": "About 66, 115 and 9 times: same narrowing in 2023–25."
+  },
+  {
+   "finding": "F8",
+   "alternative": "measurement: daily-grid check of the bound",
+   "result": "holds",
+   "note": "47.2%, still below the 50% bar."
+  },
+  {
+   "finding": "F9",
+   "alternative": "time window: a full calendar year",
+   "result": "not tested",
+   "note": "2026 runs to December 8 only."
+  }
+ ],
+ "doi": "10.5281/zenodo.25199825",
+ "concept_doi": "10.5281/zenodo.25199824",
+ "search_title": "Do big bitcoin coins move faster? Turnover by coin size"
 }

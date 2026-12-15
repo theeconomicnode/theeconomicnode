@@ -1,0 +1,37 @@
+<!--{"title":"When is a finding big enough to matter?","description":"Why a statistically real result is not enough: how our studies fix the smallest effect that matters, and what the test can detect, before seeing the data.","path":"/methods/notes/when-is-a-result-economically-meaningful/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"When is a finding big enough to matter? | The Economic Node"}-->
+<h1>When is a finding big enough to matter?</h1>
+<p class="lede">With hundreds of millions of transactions, almost any difference between two groups is "statistically significant". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.</p>
+
+<h2>Real is not the same as important</h2>
+<p>A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.</p>
+<p>That shifts the real question from "is it there?" to "is it big enough to matter?" A result has to be more than statistically real. It must materially improve what we understand, or materially establish what we don't (<a href="/methods/">how our methods work</a>).</p>
+
+<h2>Two numbers fixed in advance</h2>
+<p>Since December 11, 2026, every frozen protocol states, before the confirming data is examined:</p>
+<ul>
+<li><b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behaviour, whatever its statistical strength. It is chosen from the question, not from the data.</li>
+<li><b>The test's detection capability.</b> What this design can reveal for each outcome it tests. Detection depends on the design and the outcome, so it is stated test by test, in the terms that fit (an interval, a bound, or the size of effects already seen), not as one threshold comparable across studies. If a test cannot detect the meaningful effect, a failure to find something cannot be read as evidence that it isn't there.</li>
+</ul>
+<p>Fixing these in advance matters for the same reason fixing the tests does (<a href="/methods/notes/why-we-timestamp-protocols/">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, did not state these two numbers.</p>
+
+<h2>A worked example: coin size and turnover</h2>
+<p>Our study <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behaviour.</p>
+<p>Two of its results show the bar at work:</p>
+<ul>
+<li><b>Clearly above the bar.</b> The fitted ratio between the largest and smallest coin sizes was about 54 in 2014–19, 38 in 2020–22 and 6.5 in 2023–25. The test asked whether the highest and lowest period differ by at least a factor of 2, judged on the lower end of the interval. The difference was 8.3, with an interval of 5.9 to 11.3. Even its lower end is well above 2, so "the gap has narrowed" is a meaningful result, not just a detectable one.</li>
+<li><b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.</li>
+</ul>
+
+<h2>Detection: when "nothing found" means "could not tell"</h2>
+<p>The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as "could not tell", never as "no effect".</p>
+<p>Detection works differently for different designs, and the protocol says which applies:</p>
+<ul>
+<li><b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.</li>
+<li><b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and "unresolved by bounds" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.</li>
+</ul>
+
+<h2>No automatic cut-off</h2>
+<p>These numbers guide the reading; they do not publish or reject a study by themselves. At the final decision, a human editor judges three questions separately: is the result statistically reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. A careful, well-measured result that is too small to matter can still be worth publishing, as long as it is described as small. "Not informative enough to publish" is also a legitimate outcome.</p>
+
+<h2>What this note does not cover</h2>
+<p>It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgement calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.</p>

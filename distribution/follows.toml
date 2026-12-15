@@ -24,6 +24,14 @@ farm_ratio = 10
 size = 20               # 20 a day (founder, Dec 12: fill it; general Bitcoiners who discuss economics or research count)
 min_score = 2           # weaker candidates are left out rather than used to fill the list
 
+# Instagram, Threads and TikTok: no follow API, and automating their apps breaks their terms (Dec 14, 2026), so the
+# founder gets a short daily list for each to follow by hand, built the same way as the X list (audience.py).
+[hand_queue]
+instagram = 5
+threads = 5
+tiktok = 5
+min_score = 2
+
 [keywords]
 # A "topic" candidate's profile must contain one of these (it says what they do: research, economics, data, journalism).
 # A candidate who cited or discussed our own work needs none of them.

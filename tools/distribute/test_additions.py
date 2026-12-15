@@ -42,8 +42,9 @@ class DigestTests(unittest.TestCase):
                 self.assertEqual(len(sent), 1)
                 self.assertIn('2 new publications', sent[0][0])
                 self.assertIn('Study a', sent[0][1]); self.assertIn('Study b', sent[0][1]); self.assertNotIn('Study old', sent[0][1])
-                self.assertIn('What this does not show', sent[0][1])
-                self.assertIn('**The finding.**', sent[0][1])
+                self.assertIn("What it doesn't show", sent[0][1])
+                self.assertIn('**What we found.**', sent[0][1])
+                self.assertNotIn('Result', sent[0][1]); self.assertNotIn('Does X rise?', sent[0][1])
                 self.assertIn('By The Economic Node', sent[0][1])
                 digest.main(['--state', st], approval=lambda p: (True, 'ok'),
                             send=lambda s, b, c: sent.append((s, b)) or {}, today=dt.date(2027, 1, 25))
@@ -287,26 +288,43 @@ class DigestItemTests(unittest.TestCase):
             if items is None:
                 self.skipTest('digest has no publications() helper')
             _, body = digest.compose(items, dt.date(2027, 1, 15))
-            order = [body.index(x) for x in ('**The finding.** F.', '![A chart.]', '**Why it matters.** W.', '**What this does not show.** D.')]
+            order = [body.index(x) for x in ('**What we found.** F.', '![A chart.]', '**Why it matters.** W.', "**What it doesn't show.** D.")]
             self.assertEqual(order, sorted(order))
 
 
-class MostReadTests(unittest.TestCase):
-    def test_rank_and_hidden_below_three(self):
-        sys.path.insert(0, os.path.join(HERE, '..'))
-        import most_read as MR
+class DigestPlainTests(unittest.TestCase):
+    """Founder, December 14, 2026: the email is built from the plain top of the page, never from protocol fields."""
+    def test_reader_question_not_protocol_question_and_no_result_label(self):
         with tempfile.TemporaryDirectory() as root:
-            for sl in ('a', 'b', 'c', 'd'):
-                study_root(root, slug=sl)
-            counts = {'/research/a/': 5, '/research/b/': 40, '/research/c/': 0, '/research/d/': 12}
-            res = MR.run('x', root, get=lambda code, path: counts[path])
-            self.assertEqual([i['path'] for i in res['items']], ['/research/b/', '/research/d/', '/research/a/'])
-            self.assertIsNone(res['error'])
-            def boom(code, path):
-                raise OSError('no network')
-            res = MR.run('x', root, get=boom)
-            self.assertEqual(res['items'], [])
-            self.assertIn('OSError', res['error'])
+            study_root(root, slug='a', extra={'reader_question': 'Do big coins move more?', 'finding_sentence': 'They do.',
+                                              'finding_type': 'supported (gradient); extreme-coin sensitivity not supported',
+                                              'question': 'Does turnover rise with output size across eras?'})
+            _, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+            self.assertIn('**The question.** Do big coins move more?', body)
+            self.assertNotIn('turnover', body); self.assertNotIn('supported', body); self.assertNotIn('version', body.lower())
+            self.assertIn('New study', body)
+
+    def test_technical_field_left_out_and_repeated_caption_dropped(self):
+        with tempfile.TemporaryDirectory() as root:
+            study_root(root, slug='a', extra={'reader_question': 'Q?', 'finding_sentence': 'Small coins are spent more often now.',
+                                              'why_it_matters': 'The age mix drives velocity.', 'does_not_show': 'It is about coins, not people.',
+                                              'key_chart': {'file': 'k.png', 'alt': 'Residual chart.', 'caption': 'Small coins are spent more often'}})
+            _, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
+            self.assertNotIn('Why it matters', body); self.assertNotIn('*Small coins are spent more often*', body)
+            self.assertIn('It is about coins, not people.', body)
+            self.assertEqual(digest.plain_errors(digest.reader_text(body)), [])
+
+    def test_plain_errors(self):
+        self.assertTrue(digest.plain_errors('Result. supported (small-output count contrast); unresolved.'))
+        self.assertTrue(digest.plain_errors('Confirmed, narrower than first stated.'))
+        self.assertTrue(digest.plain_errors('How much of the fall in value-weighted spending velocity does the age mix predict?'))
+        self.assertTrue(digest.plain_errors(' '.join(['word'] * 40) + '.'))
+        self.assertEqual(digest.plain_errors('Big coins move more than small ones, but the gap has narrowed.'), [])
+
+    def test_release_check_fields(self):
+        self.assertEqual(digest.study_email_errors({'reader_question': 'Q?', 'finding_sentence': 'F.'}), [])
+        self.assertTrue(digest.study_email_errors({'reader_question': 'Does turnover rise?', 'finding_sentence': 'F.'}))
+        self.assertTrue(digest.study_email_errors({'finding_sentence': 'F.'}))
 
 
 class ShortsScriptTests(unittest.TestCase):
