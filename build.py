@@ -102,7 +102,7 @@ def org_ld():
     if S.get('promise'):
         org['slogan'] = S['promise']
     if S.get('contact_email'):
-        org['contactPoint'] = {'@type': 'ContactPoint', 'contactType': 'research enquiries', 'email': S['contact_email']}
+        org['contactPoint'] = {'@type': 'ContactPoint', 'contactType': 'research inquiries', 'email': S['contact_email']}
     return org
 
 def page_ld(meta, url, title):
@@ -1999,6 +1999,7 @@ def serve_versions():
                 d = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', d, count=1)
                 d = re.sub(r'<meta name="robots"[^>]*>', '', d)
                 d = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', d)
+                d = d.replace('"contactType":"research enquiries"', '"contactType":"research inquiries"')  # site metadata, not kept text (US spelling sitewide, founder Dec 15, 2026)
                 open(g, 'w', encoding='utf-8').write(d.replace('</head>', '<meta name="robots" content="noindex"></head>', 1))
             # A kept copy can link a podcast episode that was live in the build it was taken from but is not in this one
             # (episodes go live only from published releases): keep the words, drop the dead link.
@@ -2289,7 +2290,7 @@ def build():
             f'- [How our methods work]({S["base_url"]}/methods/): protocols fixed before each run (Bitcoin-timestamped where stated); recalculation from published aggregates; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
-            f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries',
+            f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',

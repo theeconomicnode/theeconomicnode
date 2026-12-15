@@ -4,6 +4,7 @@ zenodo_deposit.py: deposits each published study on Zenodo and writes its DOI ba
 
   python3 tools/distribute/zenodo_deposit.py deposit --state <dir> [--dry-run]   deposit what has no DOI yet
   python3 tools/distribute/zenodo_deposit.py apply --state <dir>                 write recorded DOIs into the study files
+  python3 tools/distribute/zenodo_deposit.py sync [--dry-run]                     bring published records' titles in step
 
 Why: RUNBOOK "Publish a study", step 8, was a manual deposit, and agents cannot create GitHub releases, so study #1
 went out without a DOI and the scholarly indexes (DataCite, OpenAlex, Google Scholar) had nothing to pick up.
@@ -145,6 +146,40 @@ def deposit(root, state, z, dry=False, log=print):
     return done
 
 
+def sync(root, z, dry=False, log=print):
+    """Brings the title of each study's published Zenodo record in step with its zenodo.json when the page was
+    retitled after its DOI was minted (same version). A different version is a new deposit, never an edit, so a
+    record whose version differs is left alone. Returns the slugs edited."""
+    reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
+    done = []
+    for s in reg['studies']:
+        if not s.get('published') or (s.get('kind') or 'study') not in KINDS:
+            continue
+        d = os.path.join(root, 'studies', s['slug'])
+        if not os.path.isfile(os.path.join(d, 'zenodo.json')):
+            continue
+        sj = json.load(open(os.path.join(d, 'study.json'), encoding='utf-8'))
+        doi = sj.get('doi') or ''
+        if not doi.startswith('10.5281/zenodo.'):
+            continue
+        want = metadata(root, s['slug'])
+        dep = z.call('GET', f'/api/deposit/depositions/{doi.rsplit(".", 1)[1]}')
+        have = dep.get('metadata') or {}
+        if str(have.get('version') or '') != str(want.get('version') or '') or have.get('title') == want.get('title'):
+            continue
+        if dry:
+            log(f'{s["slug"]}: would retitle {doi} "{have.get("title")}" -> "{want.get("title")}"')
+            continue
+        z.call('POST', f'/api/deposit/depositions/{dep["id"]}/actions/edit')
+        meta = dict(have)
+        meta['title'] = want['title']
+        z.call('PUT', f'/api/deposit/depositions/{dep["id"]}', body={'metadata': meta})
+        z.call('POST', f'/api/deposit/depositions/{dep["id"]}/actions/publish')
+        log(f'{s["slug"]}: retitled {doi} to "{want["title"]}"')
+        done.append(s['slug'])
+    return done
+
+
 def apply(root, state, log=print):
     """Writes every recorded DOI that the study files lack. Returns the slugs changed."""
     sys.path.insert(0, os.path.dirname(HERE))
@@ -179,10 +214,12 @@ def apply(root, state, log=print):
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('deposit', 'apply'))
-    ap.add_argument('--state', required=True)
+    ap.add_argument('cmd', choices=('deposit', 'apply', 'sync'))
+    ap.add_argument('--state')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args(argv)
+    if a.cmd in ('deposit', 'apply') and not a.state:
+        ap.error('--state is required for deposit and apply')
     if a.cmd == 'apply':
         apply(ROOT, a.state)
         return 0
@@ -193,7 +230,11 @@ def main(argv):
     if not token and not a.dry_run:
         print('ZENODO_TOKEN is not set (SETUP.md section 17): nothing deposited.')
         return 1
-    deposit(ROOT, a.state, Zenodo(token, os.environ.get('ZENODO_URL') or 'https://zenodo.org'), dry=a.dry_run)
+    z = Zenodo(token, os.environ.get('ZENODO_URL') or 'https://zenodo.org')
+    if a.cmd == 'sync':
+        sync(ROOT, z, dry=a.dry_run)
+    else:
+        deposit(ROOT, a.state, z, dry=a.dry_run)
     return 0
 
 

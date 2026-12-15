@@ -21,6 +21,8 @@ jobs:
         run: python3 tools/distribute/bank.py check
       - name: Check resource-list submissions
         run: python3 tools/distribute/submit.py --check
+      - name: Check the Datawrapper chart specs
+        run: python3 tools/distribute/datawrapper.py check
       - name: Test the publisher (no network)
         run: python3 -m unittest discover -s tools/distribute -p 'test_*.py' -v
       - name: Test the monitors (no network)
