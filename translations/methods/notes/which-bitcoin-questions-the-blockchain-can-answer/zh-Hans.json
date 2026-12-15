@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
-   "tr": "一张四类划分图：比特币公开记录能回答和不能回答什么，我们在设计研究前如何使用它，以及如何用它检验任何链上说法。"
+   "tr": "一张四类划分图：比特币公开记录能回答和不能回答什么，我们在设计研究前如何使用它，以及如何用这套分类方法判断任何链上说法涉及哪些局限。"
   },
   {
    "kind": "text",
@@ -75,7 +75,7 @@
   {
    "kind": "text",
    "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
-   "tr": "无法从链上改变。外部来源可以补充证据，但要把它与特定的链上活动联系起来，需要独立的支持，而且可能做不到。"
+   "tr": "无法从链上改变。外部来源可能提供补充证据，但要把这些证据与特定的链上活动联系起来，需要独立的证据支持，而且这种关联未必能建立。"
   },
   {
    "kind": "text",
@@ -139,13 +139,13 @@
   },
   {
    "kind": "text",
-   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Study #16, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
-   "tr": "有些局限很容易被忽略，因为某个链上指标看起来能回答它们。一枚币被花费时的币龄是精确的，但它并不是任何人持有比特币的时间：在自己的钱包之间移动币会让币龄从零重新开始。第16项研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [小额比特币更常被花费] 测量的是现有币被花费的频率，并明确说明它不涉及任何关于人的结论。它还补充了同一类的第二个局限：丢失的币仍在统计之中，看起来与从未被花费的非常老的币完全一样，而链上没有办法把它们挑出来。"
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": "有些局限很容易被忽略，因为某个链上指标看起来能回答它们。一枚币被花费时的币龄是精确的，但它并不是任何人持有比特币的时间：在自己的钱包之间移动币会让币龄从零重新开始。我们的研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [小额比特币更常被花费] 测量的是现有币被花费的频率，并明确说明，这项测量并不能说明任何关于人的情况。它还补充了同一类的第二个局限：丢失的币仍在统计之中，看起来与从未被花费的非常老的币完全一样，而链上没有办法把它们挑出来。"
   },
   {
    "kind": "text",
    "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
-   "tr": "外部证据有时可以补充这一点。例如，一家上市公司自己的披露可以告诉我们它持有什么。但要把这类证据与特定的链上活动联系起来，需要独立的支持，可能做不到，而且绝不针对个人或私人公司这样做。"
+   "tr": "外部证据有时可以补充这一点。例如，一家上市公司自己的披露可以告诉我们它持有什么。但要把这类证据与特定的链上活动联系起来，需要独立的证据支持，而这种关联未必能建立。对于个人或私人公司，我们绝不建立这种关联。"
   },
   {
    "kind": "text",
@@ -164,8 +164,8 @@
   },
   {
    "kind": "text",
-   "en": "Study #16 explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
-   "tr": "第16项研究先用 1% 的样本进行探索，然后重建整条链，测量每个季度开始时每一枚 1,000 sats 及以上的现有币。第1项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 记录了一个它未能弥合的缺口：一项随金额大小调整的比特币整额检验所需的数据，不在该研究的提取数据中，因此问题的这一部分在之后的扫描之前一直未经检验。"
+   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": "该研究先用 1% 的样本进行探索，然后重建整条链，测量每个季度开始时每一枚 1,000 sats 及以上的现有币。我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 记录了一个它未能弥合的缺口：检验以比特币计的金额是否圆整时，检验方法要随金额大小调整，而所需数据不在该研究提取的数据中，因此问题的这一部分要等到后续扫描才能检验。"
   },
   {
    "kind": "text",
@@ -179,8 +179,8 @@
   },
   {
    "kind": "text",
-   "en": "The chain has no prices. Any question about dollars needs an outside price series. Study #1 asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labelled as outside data on the page, with their limits.",
-   "tr": "链上没有价格。任何关于美元的问题都需要外部价格序列。第1项研究问的是金额按美元计是否为整额，因此它用来自外部来源的每日收盘价为每个输出估值，而它的平静日检查使用的是一家交易所每天的最高价和最低价。两者在页面上都标注为外部数据，并说明了各自的局限。"
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labelled as outside data on the page, with their limits.",
+   "tr": "链上没有价格。任何关于美元的问题都需要外部价格序列。该研究问的是金额以美元计是否圆整，因此用外部来源提供的每日收盘价为每个输出估值；针对价格波动较小日期的检验则使用一家交易所的每日最高价和最低价。两者在页面上都标注为外部数据，并说明了各自的局限。"
   },
   {
    "kind": "text",
@@ -190,7 +190,7 @@
   {
    "kind": "text",
    "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and licence, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behaviour).",
-   "tr": "我们的做法：只有在外部数据能实质性推进一个关于比特币的问题时才使用它，记录其来源和许可，并把每一项依赖它的说法标注为<b>外部数据集</b>，与<b>节点数据</b>和<b>代理指标</b>（用来推断行为的间接测量）并列。"
+   "tr": "我们的做法：只有在外部数据能实质性推进一个关于比特币的问题时才使用它，记录其来源和许可，并给每一项以外部数据为依据的说法加上<b>外部数据集</b>标签，该标签与<b>节点数据</b>和<b>代理指标</b>（用于推断行为的间接测量指标）并列。"
   },
   {
    "kind": "text",
@@ -199,8 +199,8 @@
   },
   {
    "kind": "text",
-   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. Study #1 matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "有时答案就在数据中，但测量工具太粗糙。第1项研究把每个输出与当天的收盘价相匹配，因此当价格在一天之内大幅波动时，一笔按整美元金额输入的支付可能会被漏掉。在2025年最平静的日子里，5.5% 的小额输出按美元计为整额（扣除偶然因素后）；在波动最大的日子里，这一比例为 1.2%。这一差距部分来自漏检，部分来自不同的活动，因为在波动大的日子里，按比特币计为整额的份额也上升了。用每日价格，两者无法完全区分；用每小时或每个区块的价格则可以。"
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": "有时答案就在数据中，但测量工具太粗糙。<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 将每个输出与当天的收盘价相匹配，因此，当天价格波动较大时，一笔以圆整美元金额输入的支付可能无法被识别为这类支付。在2025年价格波动最小的日子里，小额输出中按美元计为圆整金额的比例为5.5%（扣除预期由巧合产生的比例后）；在价格波动最大的日子里，这一比例为1.2%。这一差距部分来自漏检，部分来自实际活动的差异，因为在价格波动较大的日子里，按比特币计为圆整金额的输出占比也上升了。仅凭每日价格无法完全区分两者；如果有每小时或每个区块的价格，就有可能将两者完全区分开。"
   },
   {
    "kind": "text",
@@ -210,12 +210,12 @@
   {
    "kind": "text",
    "en": "Shown, or only suspected",
-   "tr": "已证明，还是仅仅怀疑"
+   "tr": "有数据表明，还是仅怀疑存在"
   },
   {
    "kind": "text",
    "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
-   "tr": "一个局限可以是推论出来的，也可以是证明出来的。我们保留这一区别。有些局限是用数据证明的，例如把测量方法用在真实答案已知的合成数据上，或把样本与完整的链进行比较。另一些只是根据数据的生成方式而被怀疑。被怀疑的局限是在信任某个测量之前先检验它的理由，而不是放弃一个问题的理由。我们为遇到的每一个局限保留一份持续更新的内部记录，记下它的类型以及它是被证明还是被怀疑的，并在设计任何新研究之前阅读这份记录。"
+   "tr": "一项局限可以通过论证提出，也可以用数据展示。我们区分这两种情况。有些局限可以用数据展示，例如在已知正确答案的合成数据上应用该测量方法，或将样本与完整的区块链进行比较。另一些局限则只是根据数据的生成方式而怀疑存在。怀疑存在某项局限，是在信赖测量方法之前先检验它的理由，而不是放弃问题的理由。我们持续更新一份内部记录，记下遇到的每项局限、所属类型，以及数据是否已显示该局限，还是仅怀疑它存在。设计任何新研究前，我们都会查阅这份记录。"
   },
   {
    "kind": "text",
@@ -235,17 +235,17 @@
   {
    "kind": "text",
    "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
-   "tr": "<b>“比特币在某个国家的使用正在增长。”</b>链上没有国家。这属于第一类；调查或交易量等外部来源可以补充证据，但要把它们与特定的链上记录联系起来需要独立的支持，而且往往做不到。"
+   "tr": "<b>“比特币在某个国家的使用正在增长。”</b>链上没有国家。这属于第一类；调查或交易量等外部来源可以补充证据，但要把它们与特定的链上记录联系起来需要独立的证据支持，而且往往做不到。"
   },
   {
    "kind": "text",
    "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
-   "tr": "<b>“用户恐慌了，为挤进下一个区块而多付了手续费。”</b>已支付的手续费在链上。此前的竞价需要存档的 mempool 数据（第三类），而恐慌是意图（第一类）。"
+   "tr": "<b>“用户恐慌了，为了让交易进入下一个区块，支付了过高的手续费。”</b>已支付的手续费在链上。此前的竞价需要存档的 mempool 数据（第三类），而恐慌是意图（第一类）。"
   },
   {
    "kind": "text",
    "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
-   "tr": "<b>“现在大多数小额支付都以美元定价。”</b>按美元计为整额的输出可以借助外部价格来测量（第三类），但输出不是支付（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [当一笔交易不是一次支付]），而且能否检测到取决于当时的价格有多准确（第四类）。"
+   "tr": "<b>“现在大多数小额支付都以美元定价。”</b>按美元计为整额的输出可以借助外部价格来测量（第三类），但输出不是支付（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [当一笔交易不是一次支付]），而能否检出这类输出，取决于我们对那一时刻的价格掌握得有多精确（第四类）。"
   },
   {
    "kind": "text",
