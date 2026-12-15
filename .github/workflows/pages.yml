@@ -64,6 +64,8 @@ jobs:
         run: python3 tools/consistency_check.py
       - name: Published outputs must rebuild from their data and code (no deploy on mismatch)
         run: python3 tools/rebuild_check.py --install
+      - name: Study code requirements (release_check reruns each rebuild.py with the system Python)
+        run: for r in studies/*/code/requirements.txt; do [ -f "$r" ] && pip install --quiet -r "$r"; done; true
       - run: for s in studies/*/; do [ -f "$s/study.json" ] && python3 tools/release_check.py "$s"; done; true
       - name: PDF of each study for Google Scholar (tools/study_pdf.py; a page whose PDF fails keeps no PDF tag)
         run: python3 tools/study_pdf.py dist
