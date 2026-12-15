@@ -8,25 +8,25 @@ slug = "why-bitcoin-fees-weigh-more-on-small-transactions"
 [announcement]
 [[announcement.part]]
 chart = "elasticity.svg"
-text = """Bitcoin fees rise far less than the value a transaction moves. Across 2017–2026, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.
+text = """Bitcoin fees rise far less than value. For nearly every eligible transaction from 2017 to Dec 6, 2026 (minus our 1-in-100 exploration sample), 100 times the value went with 1.5 to 4.3 times the fee.
 
-A fee is a bid per virtual byte of block space times the space taken, not a share of value."""
+A fee prices block space, not value."""
 x_text = """Bitcoin fees rise far less than the value a transaction moves.
 
-Across 2017–2026, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee. A fee prices block space, not value."""
+For nearly every eligible transaction from 2017 to December 6, 2026, a 100-fold increase in value went with only a 1.5- to 4.3-fold increase in the fee. A fee prices block space, not value."""
 [[announcement.part]]
 chart = "burden.svg"
-text = """So small transactions bear more. In every year from 2012 to 2025, transactions under $100 gave up a far larger share of their value to fees than those of $10,000 or more. In 2021, three in four small ones paid at least 1%; fewer than one in a hundred large ones did."""
+text = """So small transactions bear more. Comparing total fees with total value, in every year 2012–2025 transactions under $100 gave up a far larger share than those of $10,000 or more. In 2021, three in four small ones paid at least 1%; fewer than one in a hundred large ones did."""
 x_text = """So small transactions bear more.
 
-In every year from 2012 to 2025, transactions under $100 gave up a far larger share of their value to fees than those of $10,000 or more. In 2021, three in four small ones paid at least 1%; fewer than one in a hundred large ones did."""
+Comparing total fees with total value, in every year 2012–2025 transactions under $100 gave up a far larger share than those of $10,000 or more. In 2021, three in four small ones paid at least 1%; fewer than one in a hundred large ones did."""
 [[announcement.part]]
-text = """These are transactions, not people or purchases: one exchange withdrawal can carry many customers' payments. And 2026's figure (0.32) depends on data-carrying transactions: leave them out and it is 0.09.
+text = """Transactions, not people or purchases: one exchange withdrawal can carry many customers' payments. 2026's 0.32 counts all transactions; without data-carrying ones it is 0.09. A contrast, not a measured cause.
 
 https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/"""
 x_text = """These are transactions, not people or purchases: one exchange withdrawal can carry many customers' payments.
 
-And 2026's figure (0.32) depends on data-carrying transactions: leave them out and it is 0.09."""
+2026's 0.32 counts all transactions; without data-carrying ones it is 0.09. A contrast, not a measured cause."""
 [[announcement.claims]]
 claim = "100-fold value increase associated with only 1.5-4.3-fold fee increase, 2017-2026; fee = bid per vbyte times space"
 support = "Page finding: 'On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.' and 'Priced by space, not value: a Bitcoin fee is a bid per virtual byte of block space times the space a transaction takes.'"
@@ -42,10 +42,10 @@ id = "envelope"
 type = "method"
 priority = "essential"
 status = "initial"
-text = """Bitcoin prices a payment like postage priced by the envelope, not the contents. Two transactions that take the same space and bid the same rate pay the same fee, whether they move $20 or $50,000.
+text = """Bitcoin fees work like postage priced by the envelope, not the contents. Two transactions that take the same space and bid the same rate pay the same fee, whether they move $20 or $50,000.
 
 https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/"""
-x_text = """Bitcoin prices a payment like postage priced by the envelope, not the contents.
+x_text = """Bitcoin fees work like postage priced by the envelope, not the contents.
 
 Two transactions that take the same space and bid the same rate pay the same fee, whether they move $20 or $50,000."""
 [[post.claims]]
@@ -58,12 +58,12 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "mechanism.svg"
-text = """Why do Bitcoin fees rise with value? Across transactions, mostly a higher bid per byte (about 72%). Between the average large and small transaction, mostly size: large ones took about 4 times the space.
+text = """Why do Bitcoin fees rise with value? Across transactions, mostly a higher bid per byte (about 72%). Average $10,000+ vs under-$100: mostly size, 3.8 times the space (4.0 without data-carrying).
 
 https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/"""
 x_text = """Why do Bitcoin fees rise with value at all? Two questions, two answers.
 
-In the trend across transactions, mostly a higher bid per byte (about 72%). Between the average large and small transaction, mostly size: large ones took about 4 times the space."""
+In the trend across transactions, mostly a higher bid per byte (about 72%). Between the average $10,000+ and under-$100 transaction, mostly size: about 3.8 times the space (4.0 without data-carrying ones)."""
 [[post.claims]]
 claim = "Fitted relationship: rate about 72% of elasticity; between large and small on average: size, large took about 4.0 times the space"
 support = "Page: 'Averaged over the ten years, the fee rate accounts for about 72% of the elasticity' and 'the average transaction of $10,000 or more took about 4.0 times as much space and paid about 5.7 times the fee of the average transaction under $100' and 'The two results answer different questions, so they do not conflict.'"
@@ -74,12 +74,12 @@ type = "limitation"
 priority = "high"
 status = "initial"
 chart = "composition.svg"
-text = """How many Bitcoin transactions are "small" depends on data-carrying traffic. Counting all, those under $100 rose from 29.8% in 2023 to 56.8% in 2026. Leaving data-carrying ones out: 23.5% to 26.7%.
+text = """Small Bitcoin transactions' share depends on data-carrying traffic. Of eligible ones on our node, under-$100 rose from 29.8% in 2023 to 56.8% in 2026 (through Dec 6). Without data-carrying: 23.5% to 26.7%.
 
 https://theeconomicnode.com/research/why-bitcoin-fees-weigh-more-on-small-transactions/"""
 x_text = """Who counts as a "small" Bitcoin transaction depends on data-carrying traffic.
 
-Counting everything, transactions under $100 rose from 29.8% of all in 2023 to 56.8% in 2026. Leaving data-carrying ones out, the share stayed between 23.5% and 26.7%."""
+Of eligible transactions on our node, those under $100 rose from 29.8% in 2023 to 56.8% in 2026 (through Dec 6). Leaving data-carrying ones out, the share stayed between 23.5% and 26.7%."""
 [[post.claims]]
 claim = "Under-$100 share 29.8% (2023) to 56.8% (2026) counting all; 23.5%-26.7% without data-carrying"
 support = "Page: 'Counting everything, transactions under $100 rose from 29.8% of all transactions in 2023 to 56.8% in 2026. Leaving data-carrying transactions out of both the small group and the total, the share from 2023 to 2026 stayed between 23.5% and 26.7%.'"
