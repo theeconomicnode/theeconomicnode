@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "你不必仅凭信任就接受我们的数字。我们研究中的每张表格和图表，都是由已发布的代码根据已发布的数据生成的，因此你可以在自己的电脑上重建它们，并核对你的副本是否与我们的完全一致，逐字节相同。本说明以第1项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，逐步说明如何做到这一点。"
+   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "你不必仅凭信任就接受我们的数字。我们研究中的每张表格和图表，都是由已发布的代码根据已发布的数据生成的，因此你可以在自己的电脑上重建它们，并核对你的副本是否与我们的完全一致，逐字节相同。本说明以我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，逐步说明如何做到这一点。"
   },
   {
    "kind": "attr",
@@ -69,8 +69,8 @@
   },
   {
    "kind": "text",
-   "en": "Python 3 and a command line. Study #1's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
-   "tr": "Python 3 和命令行。第1项研究的代码只使用 Python 标准库，因此无需安装任何东西。需要额外软件包的研究会在其 <code>code/requirements.txt</code> 中列出这些软件包及其确切版本。"
+   "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+   "tr": "Python 3 和命令行。该研究的代码只使用 Python 标准库，因此无需安装任何东西。需要额外软件包的研究会在其 <code>code/requirements.txt</code> 中列出这些软件包及其确切版本。"
   },
   {
    "kind": "text",
@@ -84,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "This script downloads study #1's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
-   "tr": "这个脚本会下载第1项研究的代码、数据以及其材料页面上列出的十二个已发布输出结果，打印数据的指纹，重建每个输出结果，并比较两个文件夹。任何一次下载失败，它都会立即停止，因此缺失或无法访问的文件永远不会被当作一致而通过："
+   "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+   "tr": "这个脚本会下载该研究的代码、数据以及其材料页面上列出的十二个已发布输出结果，打印数据的指纹，重建每个输出结果，并比较两个文件夹。任何一次下载失败，它都会立即停止，因此缺失或无法访问的文件永远不会被当作一致而通过："
   },
   {
    "kind": "text",
@@ -119,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "One check in study #1 cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
-   "tr": "第1项研究中有一项检查无法仅凭已发布的文件重新运行。平静日检查需要一组每日最高价和最低价序列，而我们无权再分发这些数据。它的冻结输出结果原样发布（<code>data/calm_day_results.json</code>），代码也已发布（<code>code/study01_a2.py</code>），所用价格文件的指纹也有记录，因此任何拥有该序列的人都可以重新运行它。"
+   "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+   "tr": "该研究中有一项检查无法仅凭已发布的文件重新运行。平静日检查需要一组每日最高价和最低价序列，而我们无权再分发这些数据。它的冻结输出结果原样发布（<code>data/calm_day_results.json</code>），代码也已发布（<code>code/study01_a2.py</code>），所用价格文件的指纹也有记录，因此任何拥有该序列的人都可以重新运行它。"
   },
   {
    "kind": "text",

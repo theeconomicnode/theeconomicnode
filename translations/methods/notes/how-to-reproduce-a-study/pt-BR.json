@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "Você não precisa confiar nos nossos números. Cada tabela e cada gráfico dos nossos estudos é produzido por código publicado a partir de dados publicados, então você pode reconstruí-los no seu próprio computador e conferir se a sua cópia bate exatamente com a nossa, byte a byte. Esta nota mostra como, passo a passo, usando o estudo #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]."
+   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "Você não precisa aceitar nossos números sem verificá-los. Cada tabela e cada gráfico dos nossos estudos é produzido por código publicado a partir de dados publicados, então você pode reconstruí-los no seu próprio computador e conferir se a sua cópia bate exatamente com a nossa, byte a byte. Esta nota mostra como, passo a passo, usando o nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]."
   },
   {
    "kind": "attr",
@@ -69,8 +69,8 @@
   },
   {
    "kind": "text",
-   "en": "Python 3 and a command line. Study #1's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
-   "tr": "Python 3 e uma linha de comando. O código do estudo #1 usa apenas a biblioteca padrão do Python, então não há nada para instalar. Um estudo que precise de pacotes extras os lista, com as versões exatas, no seu <code>code/requirements.txt</code>."
+   "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+   "tr": "Python 3 e uma linha de comando. O código do estudo usa apenas a biblioteca padrão do Python, então não há nada para instalar. Um estudo que precise de pacotes extras os lista, com as versões exatas, no seu <code>code/requirements.txt</code>."
   },
   {
    "kind": "text",
@@ -84,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "This script downloads study #1's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
-   "tr": "Este script baixa o código e os dados do estudo #1 e os doze arquivos de saída publicados listados na sua página de materiais, imprime a impressão digital dos dados, reconstrói cada arquivo de saída e compara as duas pastas. Ele para no primeiro download que falhar, de modo que um arquivo ausente ou inacessível nunca é dado como correspondente:"
+   "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+   "tr": "Este script baixa o código e os dados do estudo e os doze arquivos de saída publicados listados na sua página de materiais, imprime a impressão digital dos dados, reconstrói cada arquivo de saída e compara as duas pastas. Ele para no primeiro download que falhar, de modo que um arquivo ausente ou inacessível nunca é dado como correspondente:"
   },
   {
    "kind": "text",
@@ -115,12 +115,12 @@
   {
    "kind": "text",
    "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
-   "tr": "O script de reconstrução executa o script de testes do estudo, o mesmo código que o protocolo fixou antes da execução de confirmação, sobre a tabela diária e, em seguida, desenha as tabelas e os gráficos da página a partir dos resultados. Ele roda em uma pasta temporária e não precisa de rede. Lê-lo é a forma mais rápida de ver exatamente como cada número da página é calculado. O protocolo que ele implementa, e a evidência de quando o protocolo foi fixado, estão nos mesmos materiais (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [por que carimbamos nossos testes])."
+   "tr": "O script de reconstrução executa o script de testes do estudo, o mesmo código que o protocolo fixou antes da execução de confirmação, sobre a tabela diária e, em seguida, desenha as tabelas e os gráficos da página a partir dos resultados. Ele roda em uma pasta temporária e não precisa de rede. Lê-lo é a forma mais rápida de ver exatamente como cada número da página é calculado. O protocolo que ele implementa, e a evidência de quando o protocolo foi fixado, estão nos mesmos materiais (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a> [por que aplicamos carimbos de tempo aos nossos testes])."
   },
   {
    "kind": "text",
-   "en": "One check in study #1 cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
-   "tr": "Uma verificação do estudo #1 não pode ser executada novamente só com os arquivos publicados. A verificação dos dias calmos precisa de uma série diária de preços máximos e mínimos que não temos o direito de redistribuir. O arquivo de saída congelado dela é publicado sem alterações (<code>data/calm_day_results.json</code>), o código é publicado (<code>code/study01_a2.py</code>) e a impressão digital do arquivo de preços usado está registrada, então qualquer pessoa que tenha essa série pode executá-la novamente."
+   "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+   "tr": "Uma verificação desse estudo não pode ser executada novamente só com os arquivos publicados. A verificação dos dias calmos precisa de uma série diária de preços máximos e mínimos que não temos o direito de redistribuir. O arquivo de saída congelado dela é publicado sem alterações (<code>data/calm_day_results.json</code>), o código é publicado (<code>code/study01_a2.py</code>) e a impressão digital do arquivo de preços usado está registrada, então qualquer pessoa que tenha essa série pode executá-la novamente."
   },
   {
    "kind": "text",

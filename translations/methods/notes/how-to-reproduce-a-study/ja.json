@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": "私たちの数字を鵜呑みにする必要はありません。私たちの研究にあるすべての表とグラフは、公開されたデータから公開されたコードによって作られているので、自分のコンピューターで再構築し、あなたの手元のものが私たちのものとバイト単位で完全に一致するか確かめられます。このノートでは、研究#1 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]を使って、その方法を一歩ずつ説明します。"
+   "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "私たちの数字を鵜呑みにする必要はありません。私たちの研究にあるすべての表とグラフは、公開されたデータから公開されたコードによって作られているので、自分のコンピューターで再構築し、あなたの手元のものが私たちのものとバイト単位で完全に一致するか確かめられます。このノートでは、私たちの研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]を使って、その方法を一歩ずつ説明します。"
   },
   {
    "kind": "attr",
@@ -69,8 +69,8 @@
   },
   {
    "kind": "text",
-   "en": "Python 3 and a command line. Study #1's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
-   "tr": "Python 3 とコマンドライン。研究#1のコードは Python の標準ライブラリしか使わないので、インストールするものはありません。追加のパッケージが必要な研究では、その <code>code/requirements.txt</code> に正確なバージョンとともに記載しています。"
+   "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+   "tr": "Python 3 とコマンドライン。この研究のコードは Python の標準ライブラリしか使わないので、インストールするものはありません。追加のパッケージが必要な研究では、その <code>code/requirements.txt</code> に正確なバージョンとともに記載しています。"
   },
   {
    "kind": "text",
@@ -84,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "This script downloads study #1's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
-   "tr": "このスクリプトは、研究#1のコード、データ、資料ページに記載された十二個の公開出力結果をダウンロードし、データの指紋を表示し、すべての出力結果を再構築して、二つのフォルダーを比較します。ダウンロードが一つでも失敗した時点で止まるので、欠けているファイルや取得できないファイルが一致として通ってしまうことはありません。"
+   "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+   "tr": "このスクリプトは、この研究のコード、データ、資料ページに記載された十二個の公開出力結果をダウンロードし、データの指紋を表示し、すべての出力結果を再構築して、二つのフォルダーを比較します。ダウンロードが一つでも失敗した時点で止まるので、欠けているファイルや取得できないファイルが一致として通ってしまうことはありません。"
   },
   {
    "kind": "text",
@@ -119,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "One check in study #1 cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
-   "tr": "研究#1の確認のうち一つは、公開ファイルだけでは再実行できません。値動きの小さい日（平穏日）のチェックには日次の高値・安値の価格系列が必要ですが、それは私たちが再配布してよいものではありません。その凍結された出力結果はそのまま公開し（<code>data/calm_day_results.json</code>）、コードも公開し（<code>code/study01_a2.py</code>）、使用した価格ファイルの指紋も記録しているので、その系列を持っている人なら誰でも再実行できます。"
+   "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+   "tr": "その研究の確認のうち一つは、公開ファイルだけでは再実行できません。値動きの小さい日（平穏日）のチェックには日次の高値・安値の価格系列が必要ですが、それは私たちが再配布してよいものではありません。その凍結された出力結果はそのまま公開し（<code>data/calm_day_results.json</code>）、コードも公開し（<code>code/study01_a2.py</code>）、使用した価格ファイルの指紋も記録しているので、その系列を持っている人なら誰でも再実行できます。"
   },
   {
    "kind": "text",
