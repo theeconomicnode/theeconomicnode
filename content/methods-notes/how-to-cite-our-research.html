@@ -1,6 +1,6 @@
 <!--{"title":"Cite our research in your paper or article","description":"Writing about a Bitcoin study? How to cite it, its data or one numbered finding, with ready-made citations, BibTeX and RIS files and finding links.","path":"/methods/notes/how-to-cite-our-research/","nav":"methods","kind":"methods-note","series":"use","date":"2026-12-12","seo_title":"Cite our research in your work | The Economic Node"}-->
 <h1>Cite our research in your paper or article</h1>
-<p class="lede">Writing a paper, article, post or report that draws on one of our studies? Every study comes with citations that are ready to copy, for the whole study, for its data and for each numbered finding, so your readers can find exactly what you read: the same version, the same numbers and the same qualifications. This note shows how to use them, with study #1, <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, as the example throughout.</p>
+<p class="lede">Writing a paper, article, post or report that draws on one of our studies? Every study comes with citations that are ready to copy, for the whole study, for its data and for each numbered finding, so your readers can find exactly what you read: the same version, the same numbers and the same qualifications. This note shows how to use them, with our study <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, as the example throughout.</p>
 
 <h2>Cite the version you read</h2>
 <p>Studies are versioned. If a later version corrects or extends a study, it gets a new version number, and the earlier versions stay available with a dated note of what changed and why (<a href="/methods/">how our methods work</a>). The report itself is never rewritten. So every citation we generate names the version, and yours should too: "version 1.0" tells a reader which numbers you saw, even after version 2 exists.</p>
@@ -12,7 +12,7 @@
 <li><b>BibTeX</b> (<code>cite.bib</code>), for LaTeX and most reference software;</li>
 <li><b>RIS</b> (<code>cite.ris</code>), which Zotero, Mendeley and EndNote import directly.</li>
 </ul>
-<p>Both files sit next to the study at a predictable address, <code>/research/&lt;study&gt;/cite.bib</code> and <code>/research/&lt;study&gt;/cite.ris</code>. This is the first entry of study #1's <a href="/research/does-anyone-price-in-bitcoin/cite.bib">cite.bib</a>, shortened only by leaving out its abstract and keywords:</p>
+<p>Both files sit next to the study at a predictable address, <code>/research/&lt;study&gt;/cite.bib</code> and <code>/research/&lt;study&gt;/cite.ris</code>. This is the first entry of that study's <a href="/research/does-anyone-price-in-bitcoin/cite.bib">cite.bib</a>, shortened only by leaving out its abstract and keywords:</p>
 <pre><code>@techreport{economicnode1v10,
   author = {{The Economic Node}},
   title = {{Does anyone price in bitcoin?}},
@@ -41,10 +41,10 @@
 <p>Use it when you work with the numbers themselves: a new chart, a regression, a comparison with another source. Our datasets are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, so no citation is legally required. We still ask for one, because it is the only way your readers can find the exact table you used. Dataset versions follow the study's: data at a <code>/v1/</code> address never changes, and a revised dataset gets a new path, so a citation to version 1 stays true.</p>
 
 <h2>Cite a single finding</h2>
-<p>A study usually makes several claims of different strength. Each one is numbered, labelled and linkable. In study #1, the decline in bitcoin rounding is finding F2, at <a href="/research/does-anyone-price-in-bitcoin/#finding-F2">#finding-F2</a>. Linking to the finding rather than the top of the page takes your reader to the sentence you relied on, with its label beside it.</p>
+<p>A study usually makes several claims of different strength. Each one is numbered, labelled and linkable. In that study, the decline in bitcoin rounding is finding F2, at <a href="/research/does-anyone-price-in-bitcoin/#finding-F2">#finding-F2</a>. Linking to the finding rather than the top of the page takes your reader to the sentence you relied on, with its label beside it.</p>
 <p>The labels matter when you cite. A <b>confirmatory</b> finding was tested against a prediction and decision rules specified before the confirming test was run. Whether the test was designed before the relevant data were examined is stated separately. An <b>exploratory</b> finding was noticed or investigated without a prior confirmation design. An <b>interpretive</b> finding is our reading of what the results mean. Citing an interpretation as if it were a tested result is the most common way a careful study gets misquoted.</p>
 <p>A finding's <b>status</b> (supported, qualified, contradicted and so on) is different from the study's version. The version fixes the published report: its numbers and its findings as first stated, which never change. The status is the current assessment, and it changes if a later study replicates, qualifies or contradicts the finding. The page and the facts file show the current status and name each later study that changed it. The status at publication remains in the study's own published record, <code>study.json</code>, and in the archived copies made at publication. So a citation identifies the version and the finding; if you quote a status, give the date you read it, because it may since have changed.</p>
-<p>Each study's facts file, <code>/data/&lt;study&gt;/facts.json</code>, holds every finding word for word with its label, status, link and a ready-made citation, plus the study's "does not show" line. These five lines of Python pull them out for finding F2 of study #1:</p>
+<p>Each study's facts file, <code>/data/&lt;study&gt;/facts.json</code>, holds every finding word for word with its label, status, link and a ready-made citation, plus the study's "does not show" line. These five lines of Python pull them out for finding F2 of that study:</p>
 <pre><code>import json, urllib.request
 url = "https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/facts.json"
 facts = json.load(urllib.request.urlopen(url))
@@ -64,7 +64,7 @@ No result here shows that goods or services are priced in dollars, or in bitcoin
 
 <h2>Three mistakes to avoid</h2>
 <ul>
-<li><b>Dropping the qualification.</b> Study #1 finds that small outputs are more often round in dollars than in 10,000-sat steps, but not more often than in 1,000-sat steps. Quoting the first half alone reverses part of the result.</li>
+<li><b>Dropping the qualification.</b> The study finds that small outputs are more often round in dollars than in 10,000-sat steps, but not more often than in 1,000-sat steps. Quoting the first half alone reverses part of the result.</li>
 <li><b>Calling it peer-reviewed.</b> Our studies are tested against protocols fixed in advance, published with their data and code, and checked by adversarial reviews. They are not journal peer review, and a citation should not imply that they are.</li>
 <li><b>Citing outputs as payments.</b> Our measures count transaction outputs, which include change and batched transfers. Write "outputs" or "transactions" where the study does, not "payments" or "people".</li>
 </ul>
