@@ -1,0 +1,90 @@
+{
+ "post": "2026-12-21-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-bank-fee-marks",
+ "post_sha256": "fc46672a8277d739d60bd70ea2c301d62345e8d15054dd82569e6e9e2a6cc46c",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0194,
+ "usage": {
+  "prompt_tokens": 24677,
+  "completion_tokens": 8620,
+  "total_tokens": 33297,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3392,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block as written. The 32.5% figure and the distinction between a mark and a cause are supported, but the post broadens the dollars counted and changes how both chart groups are defined.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“Money paid above the typical rate on quiet days” reads as all dollars above the benchmark. The 32.5% and 4.1% shares use only the above-benchmark portion of far-above-typical fees in the eligible transactions.",
+   "fix": "Specify “dollars paid above the day's typical rate by far-above-typical fees on quiet days”; state that inscriptions and the 1-in-100 exploration sample were left out."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“Round sat amounts or whole sat-per-unit rates” and “whole sat-per-byte rates” do not identify the measured groups. Round means an exact multiple of 1,000 sats, and the whole-rate category includes near matches on virtual size, not just exactly whole rates per byte.",
+   "fix": "Use “an exact multiple of 1,000 sats” or “a fee within 2 sats of a whole number times the vsize”; gloss vsize as “virtual size in vbytes”."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“The 20 most repeated fee and size pairs” reads as the top 20 in the data being charted. The 4.1% is for exact pairs selected among quiet-day outliers in the exploratory sample and frozen before the confirmation run.",
+   "fix": "Use “the 20 fee-and-size combinations that repeated most often in our exploratory sample”, “fixed in advance”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“A mark, not a cause” avoids a causal claim but does not explain why the marks cannot identify a fixed setting. The X copy does.",
+   "fix": "Add “ordinary fee estimates are often rounded and can leave the same marks”."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“Two 100% bars” gives the layout, but the supplied alt omits the date range and source credit. It also does not explain that the groups can overlap.",
+   "fix": "Add “2022 to December 6, 2026”, “Source: The Economic Node” and “The two groups overlap, so the bars are separate views, not parts of one total.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Sat” is not explained for a reader new to Bitcoin fees.",
+   "fix": "Gloss “sats” as “hundred-millionths of a bitcoin”."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X image attachment",
+   "problem": "The supplied X image alt indicates a chart attachment; the house specifies text-only X posts.",
+   "fix": "Remove the X chart attachment and keep the corrected finding in the post text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart artwork itself retains the published source, date range and caption; only the alt text was supplied."
+ ],
+ "responses": {}
+}

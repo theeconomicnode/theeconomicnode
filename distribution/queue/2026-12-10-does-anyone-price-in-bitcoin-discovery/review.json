@@ -1,82 +1,74 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
- "post_sha256": "3075b357f3793776eac5cff93a4059f00589c9ca77a7185a9de2fab2a8b55399",
+ "post_sha256": "f8e477dd96e52f109b04a07b2724de4362c63ad28c1b69a1b6eb295841383146",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-12",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0554,
+ "cost_usd": 0.0626,
  "usage": {
-  "prompt_tokens": 18641,
-  "completion_tokens": 1809,
-  "total_tokens": 20450,
+  "prompt_tokens": 20966,
+  "completion_tokens": 2068,
+  "total_tokens": 23034,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2037,
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1081,
+   "reasoning_tokens": 1308,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The figures match the study, the post keeps the finding scoped to small outputs in simple transactions, and the pricing caveat is intact.",
+ "verdict": "No publication-blocking findings. The figures, measured population and pricing caveat match the study; clarify how the averages were calculated, update the card’s source label and keep X text-only.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1 and image alt text",
-   "problem": "“Worth under $100” gives the right size class but does not say that the study valued outputs at the day's closing price.",
-   "fix": "Use “worth under $100 at the day's close”."
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The source line says “v1.0”, which matches the page’s older “How to cite” entry, but the linked page header and study.json identify the current study as version 1.1. The version change did not alter the figures.",
+   "fix": "Replace “v1.0” with “Version 1.1” on the retained cards and in their alt text."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X part 1 and image alt text",
-   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” is accurate, but does not distinguish an average of yearly shares from a share calculated by pooling all outputs in each period.",
-   "fix": "Use “The period figure is the mean of the yearly shares.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 and image alt; claim table",
+   "problem": "“The share round to 1,000 sats averaged” does not say whether the figures are means of yearly shares or shares of all outputs pooled within each period. The study reports means of yearly shares, including a partial 2026.",
+   "fix": "Add: “The period figure is the mean of the yearly shares.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1 opening",
-   "problem": "“21.5% → 6.7%” is the approved figure, but as an opener it does not tell readers what fell.",
-   "fix": "Lead with “Round bitcoin amounts have faded among small outputs”."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "“Worth under $100” leaves the valuation time implicit. The study uses the day’s closing price, not the price when each output was created.",
+   "fix": "Use “under $100 at the day’s close” in the population description."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1 and image alt text",
-   "problem": "“The share round to 1,000 sats” may sound as though the amounts were rounded for the analysis. The study counted amounts that were already exact multiples.",
-   "fix": "Use “the share that are exact multiples of 1,000 sats”."
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "“21.5% → 6.7%” does not name the finding on its own, and “outputs”, “sats” and “simple transactions” arrive without explanation. “Round to 1,000 sats” can also sound like an instruction to round the amounts rather than a test for exact multiples.",
+   "fix": "Use “Round bitcoin amounts have faded among small outputs” to label the figures and “exact multiples of 1,000 sats” for the measure. At first use, gloss an output as “a coin that a transaction creates”, a sat as “a hundred-millionth of a bitcoin”, and simple transactions as “one or two outputs, not a consolidation”."
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Among outputs of 1,000 sats or more” introduces two specialist terms without explaining either.",
-   "fix": "Gloss an output as “a coin that a transaction creates” and a sat with “one sat is a hundred-millionth of a bitcoin”."
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 1 image alt text",
-   "problem": "“Data discovery card from The Economic Node” indicates an image is planned for X, where the house format is text only.",
-   "fix": "Use the text-only version. Carry “2026 to December 9” into the post text in place of “2026 partial”."
+   "rule": 9,
+   "where": "X, part 1 image and alt text",
+   "problem": "The attached “Data discovery card” does not follow the text-only rule for X. Its alt text also contains the study URL.",
+   "fix": "Remove the card and its alt text from X; keep the post text without a link."
   }
  ],
  "could_not_verify": [
-  "The supplied alt text gives the discovery card's source, units, date ranges and caption, but the rendered image was not supplied, so those details cannot be checked on the card itself."
+  "The rendered cards were not supplied, so the alt text does not establish whether the visible cards retain the source, units, date ranges and explanatory caption."
  ],
  "responses": {}
 }

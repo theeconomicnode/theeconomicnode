@@ -1,20 +1,18 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-12, about $0.06.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-15, about $0.06.
 
-No publication blocker. The figures match the study, the post keeps the finding scoped to small outputs in simple transactions, and the pricing caveat is intact.
+No publication-blocking findings. The figures, measured population and pricing caveat match the study; clarify how the averages were calculated, update the card’s source label and keep X text-only.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1 and image alt text): “Worth under $100” gives the right size class but does not say that the study valued outputs at the day's closing price.  
-  Fix: Use “worth under $100 at the day's close”.
-- **F2** (major, rule 4, Bluesky, Nostr and X part 1 and image alt text): “Averaged 21.5% in 2015–19 and 6.7% in 2022–26” is accurate, but does not distinguish an average of yearly shares from a share calculated by pooling all outputs in each period.  
-  Fix: Use “The period figure is the mean of the yearly shares.”
-- **F3** (minor, rule 0, Bluesky, Nostr and X part 1 opening): “21.5% → 6.7%” is the approved figure, but as an opener it does not tell readers what fell.  
-  Fix: Lead with “Round bitcoin amounts have faded among small outputs”.
-- **F4** (minor, rule 0, Bluesky, Nostr and X part 1 and image alt text): “The share round to 1,000 sats” may sound as though the amounts were rounded for the analysis. The study counted amounts that were already exact multiples.  
-  Fix: Use “the share that are exact multiples of 1,000 sats”.
-- **F5** (minor, rule 0, Bluesky, Nostr and X part 1): “Among outputs of 1,000 sats or more” introduces two specialist terms without explaining either.  
-  Fix: Gloss an output as “a coin that a transaction creates” and a sat with “one sat is a hundred-millionth of a bitcoin”.
-- **F6** (minor, rule 0, X part 1 image alt text): “Data discovery card from The Economic Node” indicates an image is planned for X, where the house format is text only.  
-  Fix: Use the text-only version. Carry “2026 to December 9” into the post text in place of “2026 partial”.
+- **F1** (major, rule 5, Bluesky, Nostr and X, part 1 image alt): The source line says “v1.0”, which matches the page’s older “How to cite” entry, but the linked page header and study.json identify the current study as version 1.1. The version change did not alter the figures.  
+  Fix: Replace “v1.0” with “Version 1.1” on the retained cards and in their alt text.
+- **F2** (major, rule 2, Bluesky, Nostr and X, part 1 and image alt; claim table): “The share round to 1,000 sats averaged” does not say whether the figures are means of yearly shares or shares of all outputs pooled within each period. The study reports means of yearly shares, including a partial 2026.  
+  Fix: Add: “The period figure is the mean of the yearly shares.”
+- **F3** (major, rule 2, Bluesky, Nostr and X, part 1 and image alt): “Worth under $100” leaves the valuation time implicit. The study uses the day’s closing price, not the price when each output was created.  
+  Fix: Use “under $100 at the day’s close” in the population description.
+- **F4** (minor, rule 0, Bluesky, Nostr and X, part 1 and image alt): “21.5% → 6.7%” does not name the finding on its own, and “outputs”, “sats” and “simple transactions” arrive without explanation. “Round to 1,000 sats” can also sound like an instruction to round the amounts rather than a test for exact multiples.  
+  Fix: Use “Round bitcoin amounts have faded among small outputs” to label the figures and “exact multiples of 1,000 sats” for the measure. At first use, gloss an output as “a coin that a transaction creates”, a sat as “a hundred-millionth of a bitcoin”, and simple transactions as “one or two outputs, not a consolidation”.
+- **F5** (minor, rule 9, X, part 1 image and alt text): The attached “Data discovery card” does not follow the text-only rule for X. Its alt text also contains the study URL.  
+  Fix: Remove the card and its alt text from X; keep the post text without a link.

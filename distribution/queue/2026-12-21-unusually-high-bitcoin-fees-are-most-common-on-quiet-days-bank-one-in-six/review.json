@@ -1,0 +1,74 @@
+{
+ "post": "2026-12-21-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-bank-one-in-six",
+ "post_sha256": "0819dca68cab206654b6b672541dab6a495d95780c6ab85bc6ac2f3fbbb76447",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.0194,
+ "usage": {
+  "prompt_tokens": 24677,
+  "completion_tokens": 8620,
+  "total_tokens": 33297,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3392,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block as written. The one-in-six figure and dollar comparison are supported, but the body makes the numerator sound like every fee dollar above the benchmark on quiet days.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Paid above the day's typical rate on quiet days” omits the far-above-typical cutoff. The chart alt identifies that cutoff, but the standalone body still reads as counting all above-typical fees. The numerator also excludes inscriptions and the exploration sample.",
+   "fix": "Use “dollars paid above the day's typical rate by far-above-typical fees on quiet days”; state that inscriptions and the 1-in-100 exploration sample were left out of those counts."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“About one dollar in every six” gives the share without the source's explanation that the larger share did not mean a larger dollar amount. The X copy preserves that distinction.",
+   "fix": "Add “a larger share of a much smaller total, not a larger amount” or “about $11.8 million, against $39.3 million in 2024”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Paid above the day's typical rate” gives the benchmark but does not say that paying that rate has not been shown to get the same confirmation speed. The post does not explicitly claim a saving.",
+   "fix": "Add “That is a benchmark, not a saving anyone was offered.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "The column-chart alt gives the dollar amounts, shares and years, but not the study and price credits. “Of all fees” does not spell out that each annual denominator includes all days and inscriptions.",
+   "fix": "Add “Prices: daily USD close (Bitview). Source: The Economic Node” and specify “every fee paid in the year, on all days, including inscriptions”; note that the “1-in-100 exploration sample is left out of both”."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X image attachment",
+   "problem": "The supplied X image alt indicates a chart attachment; the house specifies text-only X posts.",
+   "fix": "Remove the X chart attachment and keep the corrected finding in the post text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart artwork itself retains the published credits and caption."
+ ],
+ "responses": {}
+}
