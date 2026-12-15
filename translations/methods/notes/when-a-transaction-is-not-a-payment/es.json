@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of study #1.",
-   "tr": "La cadena de Bitcoin registra transacciones y salidas, no pagos. Un pago puede crear dos salidas, una transacción puede pagar a cien personas y muchas transacciones no pagan a nadie. Toda medida construida a partir de datos en cadena hereda esta brecha, por eso nuestros estudios dicen \"salidas\" y \"transacciones\" donde otros podrían decir \"pagos\" o \"personas\". Esta nota explica por qué, con los datos publicados del estudio #1."
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": "La cadena de Bitcoin registra transacciones y salidas, no pagos. Un pago puede crear dos salidas, una transacción puede pagar a cien personas y muchas transacciones no pagan a nadie. Toda medida construida a partir de datos en cadena hereda esta brecha, por eso nuestros estudios dicen \"salidas\" y \"transacciones\" donde otros podrían decir \"pagos\" o \"personas\". Esta nota explica por qué, con los datos publicados de nuestro estudio <a href=\"/research/does-anyone-price-in-bitcoin/\">¿Alguien fija precios en bitcoin?</a>."
   },
   {
    "kind": "attr",
@@ -84,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "The mix of these patterns is not constant. Study #1's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "La mezcla de estos patrones no es constante. La tabla diaria del estudio #1 clasifica cada salida elegible (1000 sats o más, que no sea una salida portadora de datos ni esté en una transacción coinbase) según la forma de su transacción: <b>simple</b> (una o dos salidas, sin ser una consolidación), <b>lote</b> (diez o más salidas), <b>consolidación</b> (una salida a partir de tres o más entradas) y <b>otra</b>. Sumando esa tabla publicada por año:"
+   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": "La mezcla de estos patrones no es constante. La tabla diaria de ese estudio clasifica cada salida elegible (1000 sats o más, que no sea una salida portadora de datos ni esté en una transacción coinbase) según la forma de su transacción: <b>simple</b> (una o dos salidas, sin ser una consolidación), <b>lote</b> (diez o más salidas), <b>consolidación</b> (una salida a partir de tres o más entradas) y <b>otra</b>. Sumando esa tabla publicada por año:"
   },
   {
    "kind": "text",
@@ -124,8 +124,8 @@
   },
   {
    "kind": "text",
-   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why study #1 states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": "Los grupos sí se comportan de forma distinta. En la misma tabla para 2025, considerando en conjunto todas las clases de tamaño en dólares, el 4.5 % de las salidas en transacciones simples eran múltiplos exactos de 10 000 sats, frente al 3.8 % en los lotes y el 2.7 % en las consolidaciones. Por eso el estudio #1 da sus cifras principales solo para transacciones simples e informa por separado de los lotes y las demás formas."
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": "Los grupos sí se comportan de forma distinta. En la misma tabla para 2025, considerando en conjunto todas las clases de tamaño en dólares, el 4.5 % de las salidas en transacciones simples eran múltiplos exactos de 10 000 sats, frente al 3.8 % en los lotes y el 2.7 % en las consolidaciones. Por eso el estudio da sus cifras principales solo para transacciones simples e informa por separado de los lotes y las demás formas."
   },
   {
    "kind": "text",
@@ -144,8 +144,8 @@
   },
   {
    "kind": "text",
-   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So study #1 counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "No usamos esas conjeturas en nuestras medidas, por dos razones. Primero, son conjeturas: las billeteras modernas se esfuerzan por burlarlas, y las tasas de error de esas reglas cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia. Segundo, algunas dan por supuesta la respuesta. Un estudio que pregunta si los importes son redondos en bitcoin o en dólares no puede usar una regla que elige el pago por lo redondo que es; la regla decidiría el resultado. Así que el estudio #1 cuenta todas las salidas, incluido el cambio, y dice claramente que el cambio puede desplazar la proporción de salidas con importes redondos en dólares o la de salidas con importes redondos en bitcoin, y que los datos no pueden separarlo."
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": "No usamos esas conjeturas en nuestras medidas, por dos razones. Primero, son conjeturas: las billeteras modernas se esfuerzan por burlarlas, y las tasas de error de esas reglas cambian con el tiempo a medida que cambia el software de las billeteras, lo que introduciría una tendencia propia. Segundo, algunas dan por supuesta la respuesta. Un estudio que pregunta si los importes son redondos en bitcoin o en dólares no puede usar una regla que elige el pago por lo redondo que es; la regla decidiría el resultado. Así que el estudio cuenta todas las salidas, incluido el cambio, y dice claramente que el cambio puede desplazar la proporción de salidas con importes redondos en dólares o la de salidas con importes redondos en bitcoin, y que los datos no pueden separarlo."
   },
   {
    "kind": "text",
@@ -184,8 +184,8 @@
   },
   {
    "kind": "text",
-   "en": "The table above comes from study #1's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": "La tabla anterior procede del archivo de datos publicado del estudio #1, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), que cuenta las salidas por día UTC, forma de transacción y clase de tamaño en dólares. Este script usa solo la biblioteca estándar de Python e imprime la proporción del total de salidas que corresponde a cada forma de transacción y, para cada forma, la proporción de sus salidas que son múltiplos exactos de 10 000 sats:"
+   "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": "La tabla anterior procede del archivo de datos publicado del estudio, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), que cuenta las salidas por día UTC, forma de transacción y clase de tamaño en dólares. Este script usa solo la biblioteca estándar de Python e imprime la proporción del total de salidas que corresponde a cada forma de transacción y, para cada forma, la proporción de sus salidas que son múltiplos exactos de 10 000 sats:"
   },
   {
    "kind": "text",
@@ -199,8 +199,8 @@
   },
   {
    "kind": "text",
-   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of study #1's published table, given to illustrate the point, not new findings.",
-   "tr": "La nota describe cómo la estructura de las transacciones limita lo que puede significar una medida en cadena. No estima cuántas salidas son cambio ni cuántas transacciones son pagos; la cadena no puede decirlo y no hemos intentado adivinarlo. Las proporciones anteriores son agregados de la tabla publicada del estudio #1, presentados para ilustrar la idea, no hallazgos nuevos."
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
+   "tr": "La nota describe cómo la estructura de las transacciones limita lo que puede significar una medida en cadena. No estima cuántas salidas son cambio ni cuántas transacciones son pagos; la cadena no puede decirlo y no hemos intentado adivinarlo. Las proporciones anteriores son agregados de la tabla publicada del estudio, presentados para ilustrar la idea, no hallazgos nuevos."
   },
   {
    "kind": "text",
