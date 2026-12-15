@@ -1,0 +1,87 @@
+From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 1, without additions.
+
+# When fees rise, Bitcoin clean-ups get smaller
+
+Bitcoin wallets fill up with coins of different sizes, and every coin costs a fee to spend. So wallets periodically tidy up, merging many small coins into one bigger coin. Fees go up and down from week to week. When tidying up gets more expensive, what gives: how often it happens, or how much gets tidied at once?
+
+## The finding in one sentence
+
+Since 2020, a doubling of daily fee rates has been associated with merges of many bitcoin coins gathering about 10% fewer coins each; whether merges became rarer stayed unsettled.
+
+## In 30 seconds
+
+Smaller clean-ups on dearer days: comparing days up to December 13, 2026, a day with twice the fee rate saw merges gather about 10% fewer coins (separate pieces, not less bitcoin) in 2020 to 2022 and 9% fewer from 2023. This compares days, not the same wallets changing what they do.
+
+No clear change in frequency: the estimated number of merges changed little as fees rose (era estimates from −2.8% to −0.4% per doubling). But the 2015 to 2019 range was too wide to rule out a meaningful change, so the test of frequency was inconclusive.
+
+Small coins: the test that merges leave out more of the smallest coins when fees are high fell short of its bar. That is not evidence that they don't.
+
+How we know: about 1.43 billion transactions over 4,365 days, 2015 to December 2026, tested once with rules fixed and recorded on Bitcoin before the data were opened.
+
+## Why bitcoin needs tidying
+
+A bitcoin wallet does not hold one balance. It holds separate spendable pieces, called coins, and spending means feeding whole coins into a transaction. Every coin added takes up more room in the transaction, and Bitcoin's fee is charged for the room used, not for the amount of bitcoin moved. So adding a coin costs more when the price of that room, the fee rate, is higher. A wallet or service that accumulates many small coins can face a substantial future spending cost, because each coin adds transaction size.
+
+The standard advice is to merge them when fees are low: one transaction with many coins in and one coin out. That is what economists would call an inventory problem. Paying a fixed cost to reshape what you hold is an old question in monetary economics, from William Baumol's and James Tobin's models of how often to go to the bank. The chain lets us watch it happen in the open, at scale. The models predict an answer to an exact question: when the cost goes up, does the activity get less frequent, or smaller?
+
+We recognise a merge by its shape alone: three or more coins in and a single coin out (not counting data-only outputs). Shape is a stand-in, not proof: a one-out transaction can also be a payment, a second output may be a payment or may be change, and some genuine clean-ups have other shapes. The chain never says who merged or why, so this study makes no claim about anyone's intentions or wallet software. We report every share three ways: strict one-out merges (the lower bound), plus two-output merges that do not look like change, and all merge shapes (the upper bound). The tests use the strict merges.
+
+## What gives when fees rise
+
+For each day from January 2015 to December 13, 2026 we counted the strict merges and the coins in each, and compared them with that day's typical fee rate. The comparison holds fixed how busy the network was, how full blocks were, the share of inscription transactions, the day of the week and the month, so like is compared with like as far as the record allows. We did this separately for three eras with different fee markets: 2015 to 2019, 2020 to 2022, and 2023 to December 2026.
+
+The size of merges answered clearly. In 2020 to 2022 a doubling of fees went with merges gathering 10% fewer coins (range −14.7% to −4.5%); from 2023 the figure was 9% (range −11.9% to −6.6%). We had set in advance that the response should be at least about 3.4% per doubling to count, and both eras clear it. In 2015 to 2019, which we reported but did not test, it was close to zero.
+
+The estimated number of merges changed little. Per doubling of fees it changed by −2.8% in 2015 to 2019, −0.4% in 2020 to 2022 and −1.3% from 2023. We had set a bar for "small": between about −5.4% and +5.7% per doubling (the same band in both directions on the scale we tested, which is slightly lopsided once converted to a doubling). The two recent eras fall wholly inside it. The 2015 to 2019 range (−6.3% to +1.6%) crosses it, so the test, which needed all three eras inside, is inconclusive. That is not the same as showing the number is insensitive to fees, and we don't claim it.
+
+## The smallest coins
+
+In our exploration, dear-fee days also seemed to come with fewer of the smallest coins: holding the day's average number of coins per merge fixed, a smaller share of the coins merged were under 10,000 sats (a sat is the smallest unit of bitcoin; 10,000 sats is 0.0001 bitcoin). The test, on 2020 to December 2026 together, found a drop of 0.55 percentage points per doubling of fees, a little past the bar we set (−0.49 points), but with a range from −1.68 to +0.24. Because the range includes zero, the test fell short. The measure is the share of very small coins among the coins that were merged; it cannot show that particular coins were available and left out. The test had only about 14% power to confirm an effect as large as the pre-set threshold, so it was poorly equipped to tell a small composition response from no response. Its failure to pass does not rule out a smaller response in the share of small coins merged.
+
+Several checks we fixed in advance, reported but not deciding, point the same way as the exploration: with coins under 100,000 sats instead of 10,000, the drop is −1.03 points per doubling, with a range that stays below zero. That check covers a broader group of coins, so it is not evidence of a stronger response among the very smallest. We report the result as it fell: not supported.
+
+## The surprising part
+
+On dearer days in both recent eras the estimated number of merges was close to unchanged (−0.4% and −1.3% per doubling of the fee rate), yet each merge gathered about a tenth fewer coins. Before 2020 the size estimate was near zero (−0.7%), but that era was reported, not tested, so it does not show when the pattern began.
+
+## The strongest counterargument
+
+What it suggests: when fees rise, merges carry on but each one gathers fewer coins. What else could explain it: the merges seen on dear days may come from different senders than those on cheap days. If large, regular mergers such as payout services keep a fixed schedule while occasional, bigger clean-ups wait for cheap days, the average merge on a dear day is smaller without any one sender changing what it does. The study holds network activity, block fullness and the calendar fixed, but it cannot hold the population of senders fixed. Other mechanisms could also play a part: wallet coin-selection defaults or size limits, exchange batching and payout conventions, shifts between address types, and which transactions miners confirm first on busy days, all of which can change what appears on a dear day without anyone redesigning a clean-up. The day's fee rate is itself measured from confirmed transactions, so it is a stand-in for what a wallet faced when it built the transaction. What would tell them apart: following the coins that were left out, to see whether they are merged later when fees fall (postponed) or never (stranded), and comparing merges that come from the same source over time. Unresolved: who does the merging, and whether the change is a choice or a side effect of who is active on dear days.
+
+## What it means
+
+Merge-shaped transactions take a fifth to half of the space transactions use in Bitcoin's blocks, the limited room for recording transactions, depending on how merges are counted. The result says how that activity lines up with a rising price: its size responded clearly, while whether its frequency responds stayed unsettled. The pattern is consistent with merging continuing as a routine while the amount gathered in each transaction varies with prevailing fees, but changes in which sources are active could also produce it. It matters because counting merges alone would miss part of the change: merges that gather fewer coins use less room, so a count can stay flat while their use of space falls. It is the inventory problem of monetary economics, seen in transaction shapes rather than inferred from bank balances; the theory motivates the question here, and the study does not test it.
+
+## What we can't tell
+
+It cannot say who merged or why, or whether coins left out on dear days were merged later or never. It compares days, so it shows an association with fees, not a price effect.
+
+## Where this came from, and what comes next
+
+This study grew from our work on how the fee market sorts small coins. Its open questions are about what happens to the coins a merge leaves behind.
+
+Next questions (these feed our list of future studies):
+
+Are the small coins a merge leaves out on a dear day merged later when fees fall, or are they stranded for good?
+
+Did merges shrink on dear days before 2020 too? A test of the 2015 to 2019 era, which this study only reported, would tell.
+
+## What this means for you
+
+If your wallet holds many small coins, each one adds room, and so fee, to any transaction that spends it, and what that costs depends on fee rates when you spend. Merging on cheap days is common advice; this study measures how the network behaves, not what you should do.
+
+## Questions
+
+## Is merging coins good or bad for privacy?
+
+Merging links the merged coins together on the public record, so anyone watching can see they were spent together. Being spent together often, but not always, means one owner: collaborative transactions combine coins from several people. This study does not look at privacy; it measures how often merges happen and how big they are.
+
+## Does "fewer coins per merge" mean people waited for cheaper days?
+
+Not necessarily. The study compares days, so it shows that dear days have smaller merges. Whether the left-out coins were merged later, or by whom, is beyond what it can see.
+
+## Will these numbers change?
+
+The results through December 13, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
+
+That was "When fees rise, Bitcoin clean-ups get smaller", a study published by The Economic Node on December 26, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.

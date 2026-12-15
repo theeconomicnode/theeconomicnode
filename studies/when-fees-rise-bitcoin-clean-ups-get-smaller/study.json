@@ -1,0 +1,360 @@
+{
+ "id": "154",
+ "slug": "when-fees-rise-bitcoin-clean-ups-get-smaller",
+ "kind": "study",
+ "title": "When fees rise, Bitcoin clean-ups get smaller",
+ "version": "1.0",
+ "date": "2026-12-26",
+ "reader_question": "When Bitcoin fees rise, do people tidy up their coins less often, or tidy up less at a time?",
+ "question": "From January 2015 to December 13, 2026, how do the daily number of Bitcoin coin merges (three or more inputs, one output) and the number of coins per merge respond to the day's fee rate, and does the share of small coins in merges fall on dear days?",
+ "short_answer": "Coins per merge fell about 10% per doubling of fees in 2020–22 (−10.2%) and 2023–26 (−9.3%); the merge count changed little, but 2015–19 was too uncertain: the frequency test was inconclusive.",
+ "finding_sentence": "Since 2020, a doubling of daily fee rates has been associated with merges of many bitcoin coins gathering about 10% fewer coins each; whether merges became rarer stayed unsettled.",
+ "does_not_show": "It cannot say who merged or why, or whether coins left out on dear days were merged later or never. It compares days, so it shows an association with fees, not a price effect.",
+ "why_it_matters": "Merge-shaped transactions take a fifth to half of the space transactions use in Bitcoin's blocks, the limited room for recording transactions, depending on how merges are counted. The result says how that activity lines up with a rising price: its size responded clearly, while whether its frequency responds stayed unsettled. The pattern is consistent with merging continuing as a routine while the amount gathered in each transaction varies with prevailing fees, but changes in which sources are active could also produce it. It matters because counting merges alone would miss part of the change: merges that gather fewer coins use less room, so a count can stay flat while their use of space falls. It is the inventory problem of monetary economics, seen in transaction shapes rather than inferred from bank balances; the theory motivates the question here, and the study does not test it.",
+ "for_you": "If your wallet holds many small coins, each one adds room, and so fee, to any transaction that spends it, and what that costs depends on fee rates when you spend. Merging on cheap days is common advice; this study measures how the network behaves, not what you should do.",
+ "discovery": {
+  "number": "10%",
+  "sentence": "On dearer days in both recent eras the estimated number of merges was close to unchanged (−0.4% and −1.3% per doubling of the fee rate), yet each merge gathered about a tenth fewer coins."
+ },
+ "surprise": {
+  "text": "On dearer days in both recent eras the estimated number of merges was close to unchanged (−0.4% and −1.3% per doubling of the fee rate), yet each merge gathered about a tenth fewer coins. Before 2020 the size estimate was near zero (−0.7%), but that era was reported, not tested, so it does not show when the pattern began.",
+  "chart": "margins.svg"
+ },
+ "counterargument": "the merges seen on dear days may come from different senders than those on cheap days. If large, regular mergers such as payout services keep a fixed schedule while occasional, bigger clean-ups wait for cheap days, the average merge on a dear day is smaller without any one sender changing what it does. The study holds network activity, block fullness and the calendar fixed, but it cannot hold the population of senders fixed.",
+ "finding_type": "confirmed",
+ "outcome": "H1 inconclusive; H2 supported; H3 not supported",
+ "unit": "UTC days; strict merges (3+ inputs, 1 non-OP_RETURN output)",
+ "population": "Every non-coinbase transaction outside the 1-in-100 discovery sample, inscriptions excluded from merge classes",
+ "period": "2015-01-01 to 2026-12-13",
+ "claim_type": "descriptive",
+ "territory": "Human behaviour",
+ "provenance": {
+  "block_range": [
+   336000,
+   980170
+  ],
+  "test_code_sha256": "41b6c4b915128d592217b2decc33cc107b46ed5138c450e0f749a874efbc3a7e",
+  "scan_code_sha256": "dcfc675b7505140319afd28381c7755b4b434a0c1e63107e80ea726bbd5d954b",
+  "results_sha256": "2593bc91e65e2b8fb1419c228cbb6bc1174f71e23d626dd34a3ed183e4f5752b",
+  "run_utc": "2026-12-15T11:25Z"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "e335af25a26ffed51aac1dd8ca734365b76250fe11154ffebdb5b09927171165",
+  "manifest": "protocol/MANIFEST-PDEC14.txt",
+  "manifest_sha256": "6c35be6afda4a8d0af340bbce60b2722d759b4c366f4e62bdb4b2d5a0178813c",
+  "attested_block": 980169,
+  "amendment": {
+   "file": "protocol/AMENDMENT-A1.md",
+   "manifest": "protocol/MANIFEST-PDEC14-A1.txt",
+   "manifest_sha256": "ae9f2cf36424f2c1336b95c2184e5272794ad0296d76c9ef898f26c38da11f85",
+   "attested_block": 980264
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.1529,
+   "file": "reviews/outside-methods-openai-2026-12-15.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.0643,
+   "file": "reviews/outside-editorial-openai-2026-12-15.md"
+  }
+ ],
+ "limitations": [
+  "Merges are recognised by shape only; who merged and why are unknown, and change-shape rules misclassify some payments (three bounds reported).",
+  "Fee coefficients are associations conditional on the controls, not causal price effects; the population of senders can differ between cheap and dear days.",
+  "H1 is inconclusive because 2015–19 is undetermined; it is never read as evidence that the number of merges ignores fees.",
+  "H3 had about 14% power at its line; NOT SUPPORTED does not rule out a smaller composition response, and several fixed checks point to one.",
+  "Whether coins left out are merged later or stranded needs coin-level linkage and was not part of this run.",
+  "Intervals resample calendar quarters (12 in 2020–22, 16 from 2023, the last partial); dependence across quarters and classifier uncertainty are not modelled; intervals are per estimate, with no joint coverage.",
+  "The fee measure is the median rate of confirmed non-inscription transactions (merges included), a stand-in for the rate a wallet faced when building a transaction.",
+  "The frozen code did not run two robustness variants the protocol lists (probable class for H2; the 500+ exclusion beyond H2).",
+  "The run output records transactions read over all scanned heights (1,426,761,959), not the in-window count (about 1.43 billion, estimated from block counts)."
+ ],
+ "references": [
+  {
+   "citation": "Baumol (1952), The Transactions Demand for Cash: An Inventory Theoretic Approach, Quarterly Journal of Economics 66(4)",
+   "url": "https://doi.org/10.2307/1882104"
+  },
+  {
+   "citation": "Tobin (1956), The Interest-Elasticity of Transactions Demand for Cash, Review of Economics and Statistics 38(3)",
+   "url": "https://fraser.stlouisfed.org/title/review-economics-statistics-1171/interest-elasticity-transactions-demand-cash-3313"
+  },
+  {
+   "citation": "Pérez-Solà, Delgado-Segura, Navarro-Arribas and Herrera-Joancomartí (2019), Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies, Royal Society Open Science 6",
+   "url": "https://doi.org/10.1098/rsos.180817"
+  }
+ ],
+ "keywords": [
+  "coin consolidation",
+  "UTXO",
+  "fees",
+  "inventory theory",
+  "block space demand"
+ ],
+ "charts": [
+  {
+   "file": "margins.svg",
+   "figure": "chart-margins",
+   "caption": "When fees doubled, merges since 2020 gathered about a tenth fewer coins; their estimated number changed little, but 2015 to 2019 was too uncertain, so the frequency test was inconclusive.",
+   "alt": "Dot-and-interval chart by era. Number of merges per doubling of fees: 2015–19 −2.8% (−6.3% to +1.6%); 2020–22 −0.4% (−2.5% to +1.7%); 2023–26 −1.3% (−4.6% to +2.2%). Coins per merge: 2015–19 −0.7% (−5.4% to +4.3%); 2020–22 −10.2% (−14.7% to −4.5%); 2023–26 −9.3% (−11.9% to −6.6%)."
+  },
+  {
+   "file": "shares.svg",
+   "figure": "chart-shares",
+   "caption": "Merge-shaped transactions use a fifth to half of the space transactions take, depending on how they are counted.",
+   "alt": "Range bars by era: Block space 2015–19 17% to 50%, central 27%; Block space 2020–22 23% to 54%, central 31%; Block space 2023–26 20% to 37%, central 25%; Fees paid 2015–19 10% to 43%, central 20%; Fees paid 2020–22 14% to 46%, central 20%; Fees paid 2023–26 14% to 31%, central 17%."
+  },
+  {
+   "file": "smallcoins.svg",
+   "figure": "chart-small",
+   "caption": "The small-coin test passed its bar at the point estimate, but its range includes zero.",
+   "alt": "Dot-and-interval chart of the change in the under-10,000-sat share per doubling of fees: 2015–19 −2.12 pts (−3.90 to −0.37); 2020–22 −1.04 pts (−1.82 to −0.44); 2023–26 −0.28 pts (−2.10 to +0.88); 2020–26 pooled (the test) −0.55 pts (−1.68 to +0.24)."
+  }
+ ],
+ "key_chart": {
+  "file": "margins.svg",
+  "figure": "chart-margins",
+  "caption": "When fees doubled, merges since 2020 gathered about a tenth fewer coins; their estimated number changed little, but 2015 to 2019 was too uncertain, so the frequency test was inconclusive.",
+  "alt": "Dot-and-interval chart by era. Number of merges per doubling of fees: 2015–19 −2.8% (−6.3% to +1.6%); 2020–22 −0.4% (−2.5% to +1.7%); 2023–26 −1.3% (−4.6% to +2.2%). Coins per merge: 2015–19 −0.7% (−5.4% to +4.3%); 2020–22 −10.2% (−14.7% to −4.5%); 2023–26 −9.3% (−11.9% to −6.6%)."
+ },
+ "measures": [
+  "merge-count-fee-elasticity",
+  "coins-per-merge-fee-elasticity",
+  "merge-small-coin-share"
+ ],
+ "open_questions": [
+  {
+   "id": "merge-left-out-coins",
+   "text": "Are the small coins a merge leaves out on a dear day merged later when fees fall, or are they stranded for good?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "P154 caveat: temporary vs persistent exclusion needs UTXO linkage; not in this run."
+   }
+  },
+  {
+   "id": "merge-size-since-2020",
+   "text": "Did merges shrink on dear days before 2020 too? A test of the 2015 to 2019 era, which this study only reported, would tell.",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "H2 2015-19 elasticity -0.010 (reported) vs -0.15 and -0.14 after 2020."
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Inputs per strict merge elasticity −0.155 (−0.229 to −0.067) in 2020–22 and −0.141 (−0.183 to −0.099) in 2023–end.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P154 H2"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "unresolved",
+   "text": "Strict-merge count elasticity inside ±0.08 in 2020–22 and 2023–end; 2015–19 undetermined.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P154 H1"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "unresolved",
+   "text": "Under-10k share, 2020–end pooled: −0.789 (−2.430 to +0.353) pp per log-fee unit; line −0.7 with upper < 0.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P154 H3"
+   }
+  }
+ ],
+ "related": [],
+ "depends_on": [],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fee market",
+   "inventory management",
+   "coin consolidation"
+  ],
+  "measurement": [
+   "merges per day",
+   "coins per merge",
+   "small-coin share of merged coins"
+  ]
+ },
+ "connections": [
+  {
+   "id": "merges-and-slow-blocks",
+   "study": "20",
+   "question": "When blocks come slower than usual and fees rise for reasons nobody chose, do merges shrink on those days the way they do on other dear days?",
+   "origin": {
+    "type": "several_studies",
+    "note": "#20 gives fee shocks from block luck; this study measures how merges respond to fees."
+   }
+  }
+ ],
+ "mentions": [
+  {
+   "name": "Baumol (1952)",
+   "text": [
+    "William Baumol's"
+   ],
+   "url": "https://doi.org/10.2307/1882104"
+  },
+  {
+   "name": "Tobin (1956)",
+   "text": [
+    "James Tobin's"
+   ],
+   "url": "https://fraser.stlouisfed.org/title/review-economics-statistics-1171/interest-elasticity-transactions-demand-cash-3313"
+  },
+  {
+   "name": "Pérez-Solà and co-authors (2019)",
+   "text": [
+    "Pérez-Solà and co-authors (2019)"
+   ],
+   "url": "https://doi.org/10.1098/rsos.180817"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Pérez-Solà, Delgado-Segura, Navarro-Arribas and Herrera-Joancomartí (2019), Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies, Royal Society Open Science 6, 180817",
+   "status": "read",
+   "how": "full text (PubMed Central PMC6366196), December 15, 2026",
+   "note": "Defines dust (Bitcoin Core rule) and unprofitable outputs (value below the fee to spend them) and measures them in UTXO sets.",
+   "data": "Bitcoin UTXO set at block 507,964 (February 6, 2018), plus snapshots every 50,000 blocks from 100,000; Litecoin, Bitcoin Cash and others",
+   "period": "to February 2018",
+   "finding": "At about 100 sat/byte, 35 to 45% of Bitcoin UTXOs are dust or unprofitable, holding about 0.01% of the supply; consolidation is named as future work and not analysed.",
+   "comparison": "Describes small coins in snapshots; we test how merging responds to daily fees, split into how often and how much, 2015 to 2026.",
+   "url": "https://doi.org/10.1098/rsos.180817"
+  },
+  {
+   "citation": "Baumol (1952) and Tobin (1956), inventory models of transactions demand for cash",
+   "status": "read",
+   "how": "full text, standard references",
+   "note": "Theory motivating the question.",
+   "data": "n/a",
+   "period": "n/a",
+   "finding": "With a fixed cost per transfer, the size and frequency of transfers respond to costs.",
+   "comparison": "Motivation only; this study does not test the model.",
+   "url": "https://doi.org/10.2307/1882104"
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-15",
+  "where": [
+   "web search across academic indexes, arXiv, IACR ePrint, PubMed Central and industry guidance (December 12 and 15, 2026)"
+  ],
+  "terms": [
+   "Baumol-Tobin cash management bitcoin UTXO consolidation fees empirical",
+   "bitcoin UTXO consolidation timing low fee periods",
+   "UTXO consolidation transaction fees empirical analysis number of inputs fee rate",
+   "bitcoin consolidation transactions fee sensitivity coin selection empirical"
+  ],
+  "not_included": [
+   {
+    "citation": "Delgado-Segura, Pérez-Solà, Navarro-Arribas and Herrera-Joancomartí (2017), Analysis of the Bitcoin UTXO set, IACR ePrint 2017/1095",
+    "why": "abstract only (full text not reachable); descriptive snapshot, no fee-response test"
+   },
+   {
+    "citation": "A Survey on Coin Selection Algorithms in UTXO-based Blockchains (2023), arXiv 2311.01113",
+    "why": "abstract only; wallet algorithms, not chain-wide behaviour"
+   },
+   {
+    "citation": "Industry guidance on consolidating when fees are low",
+    "why": "advice, not tests"
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Fee rank within the month instead of log fee",
+   "result": "holds",
+   "note": "2020–22 −0.216 (−0.332 to −0.093), 2023–end −0.249 (−0.318 to −0.168) (rank scale; sign only compares)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Central class (strict + probable)",
+   "result": "holds",
+   "note": "2020–22 −0.122 (−0.183 to −0.054), 2023–end −0.129 (−0.168 to −0.092)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Excluding merges of 500+ coins",
+   "result": "holds",
+   "note": "2020–22 −0.131 (−0.185 to −0.067), 2023–end −0.089 (−0.120 to −0.056)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Probable class alone",
+   "result": "not tested",
+   "note": "Listed in the protocol; not run by the frozen code."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Narrower band ±0.05 (secondary outcome)",
+   "result": "holds",
+   "note": "Also inconclusive."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Fee rank within the month",
+   "result": "weakens",
+   "note": "2015–19 −0.110 (−0.175 to −0.045): wholly below zero on the rank scale."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Probable and central classes",
+   "result": "holds",
+   "note": "2020–22 probable −0.048 (−0.079 to −0.030) (interval below zero); central −0.020 (−0.048 to +0.003)."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Under 100,000 sats instead of 10,000",
+   "result": "holds",
+   "note": "Pooled −1.487 (−2.669 to −0.724); a broader category, not the primary measure."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Taproot-key inputs excluded",
+   "result": "holds",
+   "note": "Pooled −0.722 (−2.233 to +0.343)."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Judged era by era (secondary outcome)",
+   "result": "holds",
+   "note": "Inconclusive."
+  }
+ ],
+ "what_it_adds": "Among the work we reviewed, we found no test of how coin merging on Bitcoin responds to fees, split into how often and how much. This study adds one over every eligible transaction from 2015 to December 2026, with the smallest meaningful effects fixed in advance and three ways of counting merges.",
+ "changelog": [
+  {
+   "date": "2026-12-26",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release, after the outside AI reviews.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "search_title": "Do Bitcoin users consolidate coins less when fees are high?",
+ "search_description": "Since 2020, doubled daily fee rates were associated with Bitcoin merges gathering about 10% fewer coins each; whether merges became rarer stayed unsettled."
+}
