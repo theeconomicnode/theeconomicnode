@@ -1,0 +1,387 @@
+{
+ "id": "F19",
+ "slug": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+ "kind": "study",
+ "title": "No sign of miners gaming Bitcoin's difficulty clock",
+ "version": "1.0",
+ "date": "2026-12-17",
+ "reader_question": "Do Bitcoin miners slow down or bend the clock to make mining easier after each difficulty reset?",
+ "question": "Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
+ "short_answer": "No economically meaningful, systematic coordination: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).",
+ "finding_sentence": "We find no evidence of economically meaningful, systematic coordination around Bitcoin's difficulty adjustment clock: blocks did not meaningfully slow before resets, nor were timestamps meaningfully pushed.",
+ "does_not_show": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show.",
+ "why_it_matters": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
+ "for_you": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.",
+ "discovery": {
+  "number": "12.3%",
+  "sentence": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other)."
+ },
+ "surprise": {
+  "text": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+  "chart": "phase.svg"
+ },
+ "counterargument": "the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive.",
+ "finding_type": "confirmed",
+ "outcome": "H1 ruled out; H2 ruled out",
+ "unit": "difficulty periods (2,016 blocks); block header times",
+ "population": "Even-numbered difficulty periods 16 to 484 (235 periods, blocks 32,256 to 979,776); odd periods used for exploration",
+ "period": "2009-12-30 to 2026-12-12 (difficulty periods 16 to 485)",
+ "claim_type": "descriptive",
+ "territory": "Emergence and coordination",
+ "provenance": {
+  "block_range": [
+   1,
+   979892
+  ],
+  "block_table": "data/blocks-f19.csv.gz (height and header time from data/p020/blockstats-979892/blocks.csv.gz, sha256 b4ade5e8f6ac6943f9614740b456242afd15e4ee85312396d81e9c50274bfebd)",
+  "test_code_sha256": "5b80d023ec1b014cbfceab134666261391522541994de8ddfd1b6c1c43032ad5",
+  "results_sha256": "f3243817c75bac762d21aa461b99755abf61d24cd0d47d693d7d1ef4a6dd5d06",
+  "run_utc": "2026-12-15T00:24Z",
+  "extraction_date": "2026-12-13"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "6e1fee56af214257e8e5783f564686dc7c0d7f136d1a1d9c9b6f017d15881956",
+  "timestamped_utc": "2026-12-14T21:38Z",
+  "manifest": "protocol/MANIFEST-2026-12-14-pf19.txt",
+  "manifest_sha256": "4826cc57025865d21b9151d6f52a0342124f8aefa33c527a7508da127032d59d",
+  "manifest_files": {
+   "PF19-protocol.md": "6e1fee56af214257e8e5783f564686dc7c0d7f136d1a1d9c9b6f017d15881956",
+   "studyf19.py": "5b80d023ec1b014cbfceab134666261391522541994de8ddfd1b6c1c43032ad5",
+   "test_studyf19.py": "81b5947499d7ae0b8d6da8e30df3984c34558cab73b430280f9370ac6bac4c4d",
+   "data/p020/blockstats-979892/blocks.csv.gz": "b4ade5e8f6ac6943f9614740b456242afd15e4ee85312396d81e9c50274bfebd",
+   "explore/pF19/00-split.md": "10fbc5b58d15b5ec1c9b2eb5e1a391c99554b0e20684a4d72ab4d2c311ca88df"
+  }
+ },
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.2111,
+   "file": "reviews/outside-methods-openai-2026-12-15.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.0586,
+   "file": "reviews/outside-editorial-openai-2026-12-15.md"
+  }
+ ],
+ "limitations": [
+  "Network-wide averages: a slowdown or timestamp push by some miners offset by others cannot be seen; pools are not identified.",
+  "Isolated manipulation and effects below the pre-registered thresholds (5% slower last day; 600 s timestamp push) are not ruled out.",
+  "Computing power is inferred from random block times, not observed; outages, price crashes and seasonal shutdowns add noise.",
+  "Header timestamps can be off by up to about two hours, and errors at the two ends of a window need not cancel; H2 is a gap contrast, not a measured clock change.",
+  "Intervals resample periods as independent units; serial dependence is not modelled, so true uncertainty may be somewhat wider.",
+  "The timestamp shift is statistically distinguishable from zero in the confirmation half (74 s, 18 to 132) but not in the exploration half (-48 s); its source is unknown.",
+  "Era figures are descriptive, single-half and without intervals; one era (2018 to 2021) averages above 5% on the H1 measure in the tested half but not in the exploration half.",
+  "A majority-hashrate time-warp attack, which BIP 54 addresses, is outside what this study tests."
+ ],
+ "related": [],
+ "references": [
+  {
+   "citation": "Goren and Spiegelman (2019), Mind the Mining",
+   "url": "https://arxiv.org/abs/1902.03899"
+  },
+  {
+   "citation": "Kim and Seo (2026), Mind the Gap in the Mining Game",
+   "url": "https://arxiv.org/abs/2606.03153"
+  },
+  {
+   "citation": "Kılıç and Akar (2026), Capital Costs Protect the Network",
+   "url": "https://arxiv.org/abs/2610.22451"
+  },
+  {
+   "citation": "Poinsot and Corallo (2025), BIP 54: Consensus Cleanup",
+   "url": "https://bips.dev/54"
+  }
+ ],
+ "sources": [],
+ "keywords": [
+  "difficulty adjustment",
+  "mining",
+  "collective action",
+  "time-warp",
+  "block timestamps",
+  "coordination"
+ ],
+ "prior_work": [
+  {
+   "citation": "Goren and Spiegelman (2019), Mind the Mining, arXiv 1902.03899",
+   "status": "read",
+   "how": "full text (arXiv PDF), December 15, 2026",
+   "note": "Theory of \"smart mining\": idling in one difficulty period to lower the next one's difficulty.",
+   "data": "None (deterministic model)",
+   "period": "n/a",
+   "finding": "Smart mining is profitable when x(1 − x) > y (x the miner's hash share, y the fixed-cost share of costs), e.g. 12% of hash power at 10% fixed costs; it exposes coins to sub-50% attacks.",
+   "comparison": "Shows the incentive in a model; we test on chain data whether blocks slow before resets across all periods since 2010.",
+   "url": "https://arxiv.org/abs/1902.03899"
+  },
+  {
+   "citation": "Kim and Seo (2026), Mind the Gap in the Mining Game, Quantitative Finance 26(2), 213–233 (arXiv 2606.03153)",
+   "status": "read",
+   "how": "full text (arXiv HTML), December 15, 2026",
+   "note": "Differential game of miners who delay starting to mine (\"mining gaps\"), with a stylised difficulty rule.",
+   "data": "Bitcoin block times and hash rates; fees from mempool.observer",
+   "period": "2022 to 2023",
+   "finding": "No strategic or intentional mining gaps in 2022 to 2023; block times consistent with exponential arrivals.",
+   "comparison": "Checks gaps over whole periods in two years; we test the period boundary and the last timestamp over every period since 2010, with thresholds fixed in advance.",
+   "url": "https://arxiv.org/abs/2606.03153"
+  },
+  {
+   "citation": "Kılıç and Akar (2026), Capital Costs Protect the Network: Mining Gap Dynamics in Proof-of-Work Blockchains Under a Stochastic Mempool, arXiv 2610.22451",
+   "status": "read",
+   "how": "full text (arXiv PDF), December 15, 2026",
+   "note": "Model of fee-driven mining gaps with carried-over fees and free entry.",
+   "data": "Calibration to six 2026 difficulty periods (heights 957,600 to 969,695) from mempool.space",
+   "period": "July to October 2026",
+   "finding": "No mining gap under 2026 conditions; gaps appear only after several more halvings (2044 or 2056 in their scenarios).",
+   "comparison": "Predicts no gaps now from a model; we observe no meaningful slowing at resets in the chain record.",
+   "url": "https://arxiv.org/abs/2610.22451"
+  },
+  {
+   "citation": "Poinsot and Corallo (2025), BIP 54: Consensus Cleanup",
+   "status": "read",
+   "how": "full text (bips.dev), December 15, 2026",
+   "note": "Soft-fork proposal; among other fixes, the first block of a difficulty period may not be dated more than 7,200 s before the previous block.",
+   "data": "n/a",
+   "period": "n/a",
+   "finding": "The time-warp bug lets a majority-hashrate attacker lower difficulty arbitrarily; the rule closes it.",
+   "comparison": "Addresses a majority attack; we measure ordinary miners' average timestamp at the period boundary.",
+   "url": "https://bips.dev/54"
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-15",
+  "where": [
+   "web search across arXiv, academic indexes and Bitcoin development sources (December 14 and 15, 2026)"
+  ],
+  "terms": [
+   "difficulty adjustment withholding hash rate",
+   "smart mining difficulty",
+   "time-warp attack Bitcoin timestamps",
+   "mining gap Bitcoin",
+   "epoch end hash rate"
+  ],
+  "not_included": []
+ },
+ "mentions": [
+  {
+   "name": "Goren and Spiegelman (2019), Mind the Mining",
+   "text": [
+    "Goren and Spiegelman"
+   ],
+   "url": "https://arxiv.org/abs/1902.03899"
+  },
+  {
+   "name": "Kim and Seo (2026), Mind the Gap in the Mining Game",
+   "text": [
+    "Kim and Seo"
+   ],
+   "url": "https://arxiv.org/abs/2606.03153"
+  },
+  {
+   "name": "Kılıç and Akar (2026), Capital Costs Protect the Network",
+   "text": [
+    "Kılıç and Akar"
+   ],
+   "url": "https://arxiv.org/abs/2610.22451"
+  },
+  {
+   "name": "Poinsot and Corallo (2025), BIP 54: Consensus Cleanup",
+   "text": [
+    "Consensus Cleanup proposal (BIP 54)",
+    "Consensus Cleanup (BIP 54)"
+   ],
+   "url": "https://bips.dev/54"
+  }
+ ],
+ "charts": [
+  {
+   "file": "thresholds.svg",
+   "figure": "chart-thresholds",
+   "caption": "Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.",
+   "alt": "Dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%."
+  },
+  {
+   "file": "phase.svg",
+   "figure": "chart-phase",
+   "caption": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend.",
+   "alt": "Line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower."
+  },
+  {
+   "file": "eras.svg",
+   "figure": "chart-eras",
+   "caption": "Every era sits far below the 600 seconds that would matter.",
+   "alt": "Column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds."
+  }
+ ],
+ "key_chart": {
+  "file": "thresholds.svg",
+  "figure": "chart-thresholds",
+  "caption": "Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.",
+  "alt": "Dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%."
+ },
+ "themes": {
+  "question": "Understanding what the blockchain reveals",
+  "mechanism": [
+   "difficulty adjustment",
+   "collective action",
+   "timestamps"
+  ],
+  "measurement": [
+   "block intervals around the reset",
+   "last-block timestamp shift"
+  ]
+ },
+ "measures": [
+  "difficulty-reset-last-day-excess",
+  "difficulty-reset-timestamp-shift"
+ ],
+ "open_questions": [
+  {
+   "id": "difficulty-clock-pools",
+   "text": "Do individual mining pools time their blocks or timestamps differently around the difficulty reset, in ways the network-wide average hides?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "PF19 sees the network as a whole; offsetting behaviour by pools cannot be seen."
+   }
+  },
+  {
+   "id": "difficulty-clock-small-shift",
+   "text": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "H2: +74 s (18 to 132), excluding zero but far below the 600 s threshold; exploration half -48 s."
+   }
+  }
+ ],
+ "connections": [
+  {
+   "id": "difficulty-clock-and-fees",
+   "study": "20",
+   "question": "When blocks come slower near the end of a period for reasons miners do not control, do fees rise the way they do after other slowdowns?",
+   "origin": {
+    "type": "several_studies",
+    "note": "Both use the block-time record; #20 treats slow blocks as a cause."
+   }
+  }
+ ],
+ "depends_on": [],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Last-day excess minus placebo 0.0155 (1.56% slower; 95% interval -0.0074 to 0.0386) over 235 even periods; upper bound below ln 1.05.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF19 H1"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Last-timestamp shift 73.7 s (95% interval 18.3 to 131.9); upper bound below 600 s; lower bound above 0.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF19 H2"
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "classification",
+   "status": "supported",
+   "text": "Research outcome: H1 ruled out; H2 ruled out (evidence against the specified economically meaningful average effects).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF19 decision rules"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "unresolved",
+   "text": "No economically meaningful, systematic coordination around the difficulty clock; whether offsetting behaviour by individual pools hides smaller or isolated effects is unresolved.",
+   "basis": {
+    "evidence": "interpretive",
+    "test": "reading of F1, F2"
+   }
+  }
+ ],
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Exploration half (odd periods, run before the freeze)",
+   "result": "holds",
+   "note": "−0.8% (−3.0% to +1.5%); also ruled out."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Last 12 blocks (about two hours) instead of the last day",
+   "result": "holds",
+   "note": "−0.6% (−5.7% to +4.8%); descriptive."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Each era separately (descriptive, no interval)",
+   "result": "weakens",
+   "note": "2018 to 2021: 5.1% slower (49 periods), above 5%; same era in the exploration half 0.8%; other eras 0.8% to 1.9%."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Day-by-day profile against a line through all 14 days",
+   "result": "holds",
+   "note": "Every day within 1.4% of trend; last day +1.4%."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Exploration half (odd periods)",
+   "result": "weakens",
+   "note": "-48 s (-103 to 5): also ruled out, but the sign differs and the interval includes zero."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Each era separately (descriptive)",
+   "result": "holds",
+   "note": "32 to 131 s, all far below 600 s."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Median instead of mean shift",
+   "result": "not tested",
+   "note": "Not in the frozen output; per-period values are published."
+  },
+  {
+   "finding": "N1",
+   "alternative": "Rerun from the published block table (height and time only)",
+   "result": "holds",
+   "note": "Identical output for both halves."
+  },
+  {
+   "finding": "I1",
+   "alternative": "Pool-level offsetting behaviour",
+   "result": "not tested",
+   "note": "Pools are not identified in this study; listed as a next question."
+  }
+ ],
+ "what_it_adds": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.",
+ "changelog": [
+  {
+   "date": "2026-12-17",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release, after the outside AI reviews.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "search_title": "Do Bitcoin miners game the difficulty adjustment?",
+ "search_description": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out."
+}

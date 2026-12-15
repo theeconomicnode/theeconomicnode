@@ -333,6 +333,46 @@
    "alternatives": [
     "Median age at spending (needs a per-output scan, not computed)."
    ]
+  },
+  {
+   "id": "difficulty-reset-last-day-excess",
+   "name": "Last-day slowdown before a difficulty reset",
+   "unit": "log ratio (per period)",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-17",
+     "definition": "For one difficulty period: ln of the time its last 144 block intervals took, minus a straight line through the five previous one-day windows (in logs) evaluated at the last window; minus the same quantity for window 7 from windows 2 to 6 (placebo).",
+     "sha256": "014df31a0661dee7e41adc84ebaec1d1323861d09dba2d505fa11947ea29d2c6",
+     "formula": "ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]",
+     "spec_sha256": "509168b69dd785df372528a06ddd7ff603d97e0944674c661ea85629d481af0c"
+    }
+   ],
+   "introduced_by": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+   "coverage": "Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "limitations": "Computing power inferred from random block times; network-wide, so offsetting behaviour by different miners is invisible.",
+   "sensitivities": [],
+   "alternatives": []
+  },
+  {
+   "id": "difficulty-reset-timestamp-shift",
+   "name": "Forward shift of the last timestamp before a difficulty reset",
+   "unit": "seconds (per period)",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-17",
+     "definition": "For one difficulty period with last block h: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, r the retarget ratio from the consensus rule; minus the same unscaled quantity averaged over the period's other blocks.",
+     "sha256": "c816c675996b1899fe6e758cd998670bd81807a4d77093951ace59f40b02793c",
+     "formula": "S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2",
+     "spec_sha256": "4287b30eb023cf99ce14dedf14a4b0cf85dd2b2e509d4c496223eca4506bae6c"
+    }
+   ],
+   "introduced_by": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+   "coverage": "Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "limitations": "Header timestamps can differ from true time by up to about two hours; network-wide average.",
+   "sensitivities": [],
+   "alternatives": []
   }
  ]
 }
