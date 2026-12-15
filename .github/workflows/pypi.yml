@@ -30,7 +30,8 @@ jobs:
         run: |
           pip install --quiet build twine
           python3 python/prepare.py release
-          python3 -m build release --outdir release-dist
+          # from inside the copy: at the repository root, `python3 -m build` would run the site's build.py instead
+          (cd release && python3 -m build --outdir ../release-dist .)
           python3 -m twine check --strict release-dist/*
       - uses: actions/upload-artifact@v4
         with:

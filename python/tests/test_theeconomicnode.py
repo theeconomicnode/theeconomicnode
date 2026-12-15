@@ -74,9 +74,9 @@ class Prepare(unittest.TestCase):
             v = prepare.prepare(out, root)
             n = len(prepare.published(root))
             self.assertEqual(v, f'0.1.{n}')
-            init = open(os.path.join(out, 'src', 'theeconomicnode', '__init__.py'), encoding='utf-8').read()
+            init = prepare._read(os.path.join(out, 'src', 'theeconomicnode', '__init__.py'))
             self.assertIn(f"__version__ = '{v}'", init)
-            readme = open(os.path.join(out, 'README.md'), encoding='utf-8').read()
+            readme = prepare._read(os.path.join(out, 'README.md'))
             self.assertNotIn('<!-- studies -->', readme)
             for s in prepare.published(root):
                 self.assertIn(f'https://theeconomicnode.com/research/{s["slug"]}/', readme)

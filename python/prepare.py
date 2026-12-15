@@ -14,11 +14,21 @@ import json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SITE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))['base_url']
+def _read(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def _write(p, text):
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
+SITE = json.loads(_read(os.path.join(ROOT, 'site.json')))['base_url']
 
 
 def published(root=ROOT):
-    reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
+    reg = json.loads(_read(os.path.join(root, 'studies.json')))
     out = []
     for s in reg['studies']:
         d = os.path.join(root, 'studies', s['slug'], 'data')
@@ -49,13 +59,12 @@ def prepare(out, root=ROOT):
     shutil.copy(os.path.join(root, 'LICENSE'), os.path.join(out, 'LICENSE'))  # MIT, the code licence
     items = published(root)
     init = os.path.join(out, 'src', 'theeconomicnode', '__init__.py')
-    text = open(init, encoding='utf-8').read()
+    text = _read(init)
     committed = re.search(r"__version__ = '([^']+)'", text).group(1)
     v = version(committed, len(items))
-    open(init, 'w', encoding='utf-8').write(text.replace(f"__version__ = '{committed}'", f"__version__ = '{v}'"))
+    _write(init, text.replace(f"__version__ = '{committed}'", f"__version__ = '{v}'"))
     readme = os.path.join(out, 'README.md')
-    text = open(readme, encoding='utf-8').read().replace('<!-- studies -->', studies_md(items))
-    open(readme, 'w', encoding='utf-8').write(text)
+    _write(readme, _read(readme).replace('<!-- studies -->', studies_md(items)))
     return v
 
 
