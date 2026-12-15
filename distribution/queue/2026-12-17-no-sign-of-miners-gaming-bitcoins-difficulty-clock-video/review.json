@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-video",
+ "post_sha256": "984b838a53eed10f79b0bed037c18efe8ca712536b2e7f9573f25ccae545c2cf",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0197,
+ "usage": {
+  "prompt_tokens": 18720,
+  "completion_tokens": 8060,
+  "total_tokens": 26780,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4144,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication: the standalone descriptions turn a bounded no-evidence finding into an unqualified statement of absence and do not identify the confirmation sample. The video title and the finding quoted on the title card are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, X and YouTube, part 1 and claim table",
+   "problem": "“No economically meaningful, systematic coordination” copies the short-answer field, but as a standalone statement it asserts absence. The tests provide evidence against specified network-wide average effects; they cannot rule out isolated or offsetting behaviour.",
+   "fix": "Use the title card's “We find no evidence of economically meaningful, systematic coordination around Bitcoin's difficulty adjustment clock” and retain “It sees only the network as a whole, so offsetting behaviour would not show.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube, part 1 and claim table",
+   "problem": "“The last day before a reset was 1.6% slower” and “the last timestamp 74 s later” give the two pooled confirmation estimates as unqualified results for a Bitcoin reset. Neither the tested half nor the fact that these are averages is stated.",
+   "fix": "Identify “235 two-week periods (every other period from December 2009 to late November 2026)” and state that the estimates are averages over those periods."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, X and YouTube, part 1; video threshold chart description",
+   "problem": "“74 s later than expected” does not explain what was estimated, and “last timestamp pushed” in the chart description can sound like a measured clock change. The positive estimate was not replicated in the exploration half.",
+   "fix": "Use “the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been” and “The small timestamp shift need not be a clock change at all.” Describe it as “a small, sub-threshold shift, not replicated.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text and chart claims",
+   "problem": "The alt text says there are “3 charts from the study, each with its published caption” but cuts off at “A” in the second chart. The supplied description does not complete the phase chart, describe the era chart or give chart sources and sample dates. “Every era sits far below the 600 seconds” also needs its chart context: descriptive timestamp averages from the tested half, not separate tests.",
+   "fix": "Complete the phase description with “The dashed line at 5% is the test's bar, shown only for scale.” Restore the published era-chart description and “The eras were described in advance but not tested separately.” Retain each chart's published caption, units, tested date range and “Source: The Economic Node.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, description sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the standard promise line into another line rather than preserving it as written.",
+   "fix": "Use “Understanding Bitcoin's economy, one finding at a time.” as its own sentence."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the actual video uses an AI-generated voice that reads the on-screen text, or whether all three charts appear with their published captions and source details.",
+  "Whether “CC BY 4.0” is the licence for the video. The supplied study specifies CC0 for the data and MIT for the code, but does not specify the video's licence."
+ ],
+ "responses": {}
+}

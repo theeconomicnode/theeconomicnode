@@ -1,0 +1,58 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
+ "post_sha256": "c3c51111190de9182ea1d7cb312c4cb06637525d6cb8277f0e8e06245ad4d1f6",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0197,
+ "usage": {
+  "prompt_tokens": 18720,
+  "completion_tokens": 8060,
+  "total_tokens": 26780,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4144,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the headline 12.3% is labelled. It is a timestamp result relative to its benchmark, not the last-day slowdown described immediately below it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr card alt text; claim table",
+   "problem": "The standalone “12.3%” is a published figure, but nothing in the post says what it measures. Above a paragraph about last-day slowdowns across 470 periods, it reads as a headline figure for that result. It instead describes the timestamp estimate from the tested half as a share of its own 600-second benchmark.",
+   "fix": "Label the figure “the timestamp shift is 12.3% of its bar”, identify the “600-second threshold set in advance for an economically meaningful effect”, and keep it separate from the 470-period slowdown comparison."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr card alt text",
+   "problem": "“Across 470 periods since December 2009” supplies the count and start but leaves the end of the fixed historical sample open.",
+   "fix": "Give the range as “December 30, 2009 to December 12, 2026.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr card alt text",
+   "problem": "“The temptation is shared” relies on the preceding explanation on the study page. The standalone post does not say what miners have an incentive to do or what the reset changes.",
+   "fix": "Lead with “Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine” and “A slower or later-dated end to the period would make mining easier afterwards.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered discovery card matches its supplied alt text."
+ ],
+ "responses": {}
+}
