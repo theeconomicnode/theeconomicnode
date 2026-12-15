@@ -1,0 +1,379 @@
+{
+ "id": "20",
+ "slug": "when-bitcoin-blocks-come-slower-fees-rise",
+ "kind": "study",
+ "title": "When bitcoin blocks come slower, fees rise",
+ "version": "1",
+ "date": "2026-12-15",
+ "reader_question": "When blocks come slower than usual, do bitcoin fees rise, and is that just competition for space?",
+ "question": "Between consecutive Bitcoin difficulty periods in 2016–2024, how does the change in block-space fee rates (10th, 50th and 90th percentiles) relate to the change in blocks per day, controlling for the bitcoin price return, and does the response strengthen with block fullness or with mining-pool concentration as a capacity-restriction explanation predicts?",
+ "short_answer": "Yes, strongly: when blocks came 10% slower, the median fee rate was about 36% higher (2016–2024), most at the cheap end. Whether fullness or pool concentration changes that response was not settled.",
+ "finding_sentence": "From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.",
+ "does_not_show": "It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.",
+ "why_it_matters": "Block space behaves like a scarce good with a price that responds sharply to supply.",
+ "for_you": "If you send bitcoin when blocks have been coming slowly, expect to pay more, especially if you usually pay the minimum.",
+ "discovery": {
+  "number": "+36%",
+  "sentence": "From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%."
+ },
+ "surprise": {
+  "text": "The cheap end moved far more.",
+  "chart": "ends.svg"
+ },
+ "counterargument": "Miners or pools holding back space could also raise fees and hit the cheapest transactions first.",
+ "finding_type": "supported (supply–fee relationship; strongest at the cheap end); unresolved (fullness interaction; concentration interaction)",
+ "outcome": "P020 (same-history frozen analysis, frozen by internal commit 3c2e386 at 13:30:39Z Dec 13, 2026, run 13:31:46Z; Bitcoin timestamp submitted 17:01:47Z, after the run): H1 supported (median slope -2.89, -3.62 to -1.82); H1b supported (p10 − p90 -4.10, -5.11 to -2.53); H2 unresolved (fullness -49%, -144% to +14%); H3 unresolved (lower bound +44%, -13% to +148%, unresolved; upper bound +28%, +12% to +199%, opposite direction).",
+ "unit": "complete 2,016-block difficulty periods; blocks per day; period median of each block's 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
+ "population": "every complete difficulty period from block 1 to 979,892; 241 consecutive-period pairs in 2016–2024; 26 pairs in 2025–26 reported descriptively",
+ "period": "2016–2024 (test window); 2025–26 descriptive (fee floor)",
+ "claim_type": "associational",
+ "territory": "Economic constraints",
+ "provenance": {
+  "core_version": "/Satoshi:31.1.0/",
+  "block_range": [
+   1,
+   979892
+  ],
+  "scan_script": "collect020.py (getblockstats per block, frozen collection code)",
+  "scan_script_sha256": null,
+  "price_file": "data/prices/price_close.json (daily close; return control only)",
+  "price_file_sha256": null,
+  "data_sha256": "9b686b75fcc56da91b9fe4c855c20f32c18ed14072643736787f516cfd2edf50",
+  "test_code_sha256": "b0309bdb07212b0e95809245ecbee58060873a197711f27f01ff1ff04f2c18cf",
+  "extraction_date": "2026-12-13",
+  "note": "Published data are one row per difficulty period (data/periods020.csv) that reproduce the frozen output exactly (code/rebuild.py); the block file is kept privately because it carries coinbase tags (pool names stay private)."
+ },
+ "protocol": {
+  "file": "protocol/P020-protocol.md",
+  "sha256": "7f4b92c1d138cf94d3d13a10dc311ae4699043b533af52ad6a62ecd16fcaa37c",
+  "frozen_utc": "2026-12-13T13:30:39Z",
+  "timestamped_utc": null,
+  "timestamp_note": "Frozen by internal commit 3c2e386 at 13:30:39Z and run at 13:31:46Z on December 13, 2026; the OpenTimestamps proof of the manifest was submitted at 17:01:47Z, after the run, so it does not prove the protocol existed before the result.",
+  "manifest": "protocol/MANIFEST-2026-12-13-p020.txt",
+  "manifest_sha256": "a9c192a2635d3cc163d81c49c64904401c34023519498505d23dd6b536aafe3f"
+ },
+ "reviews": [
+  {
+   "reviewer": "outside AI review, editorial (wording only), version 1, e1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-13",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/openai-editorial-v1-e1-2026-12-13.md"
+  },
+  {
+   "reviewer": "outside AI review, methods, version 1, r1",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-13",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/openai-methods-v1-r1-2026-12-13.md"
+  }
+ ],
+ "limitations": [
+  "Fee rates, not people: block percentile fee rates over all transactions, not what any user paid or why.",
+  "Associational: block supply is set by mining, which also responds to the bitcoin price; the price return is controlled, other common influences are not ruled out.",
+  "Not blind and not held out: the point estimates were seen in exploration on the same blocks before the test was frozen; the materiality bars were also set after exploration. Only a 2027 test is out of sample.",
+  "No multiplicity adjustment: each hypothesis is judged on its own 95% interval.",
+  "Fullness also tracks demand, and the fullness result reverses sign under a 3,990,000-WU definition; the fullness direction is not a finding.",
+  "Pool concentration comes from self-written coinbase tags, bounded for untagged blocks, and rises over time, so it is confounded with era and the 2023–24 fee floor.",
+  "Nothing here measures intentions; it does not rule out capacity restriction by any individual pool.",
+  "2025–26: fees at the floor, no median response; reported separately."
+ ],
+ "related": [],
+ "references": [
+  {
+   "citation": "Buterin, V. (2018). Estimating cryptocurrency transaction demand elasticity from natural experiments. ethresear.ch.",
+   "url": "https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330"
+  },
+  {
+   "citation": "Lehar, A. and Parlour, C. A. (2025). Market Power and the Bitcoin Protocol. Working paper, version of July 18, 2025.",
+   "url": "https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf"
+  },
+  {
+   "citation": "Brown, C., Chiu, J. and Koeppl, T. V. (2022). What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability. Bank of Canada Staff Working Paper 2022-2.",
+   "url": "https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/"
+  }
+ ],
+ "sources": [],
+ "keywords": [
+  "transaction fees",
+  "block space",
+  "supply shock",
+  "demand elasticity",
+  "capacity restriction",
+  "mining pool concentration"
+ ],
+ "prior_work": [
+  {
+   "citation": "Buterin (2018), Estimating cryptocurrency transaction demand elasticity from natural experiments (ethresear.ch, with 2020 addendum)",
+   "status": "read",
+   "how": "full text (post and 2020 addendum), read December 13, 2026",
+   "note": "Origin of the natural-experiment design.",
+   "url": "https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330",
+   "data": "Bitcoin block-rate drops of August 22–26 and November 11–12, 2017; Ethereum gas-limit and block-time changes",
+   "period": "2017 (Ethereum addendum 2020)",
+   "finding": "Bitcoin transaction demand elasticity of about 0.4–0.7 (log capacity change over log fee change, average and marginal fees), short-run, from two week-long episodes.",
+   "comparison": "Same design idea; we use every difficulty period 2016–2024 at three fee percentiles with a price control. Our median slope of −2.89 equals an elasticity of about 0.35, steeper than his range."
+  },
+  {
+   "citation": "Brown, Chiu and Koeppl (2022), What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability, Bank of Canada Staff Working Paper 2022-2",
+   "status": "read",
+   "how": "full text, read December 13, 2026 (figures present only as axis labels in the copy read)",
+   "note": "Fee rates against congestion, price and SegWit adoption.",
+   "url": "https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/",
+   "data": "Daily block data January 2016 to March 2021 (appendix 2014–2021)",
+   "period": "2016–2021",
+   "finding": "2SLS: fees rise with congestion and price; each 1% of SegWit adoption cuts fee rates by more than 3%; about 7.7% lower fees per 1% more effective block size; revenue-maximising block size about 0.6 MB.",
+   "comparison": "A long-run capacity shift and USD-per-KB fees, versus our short swings in block arrival and sats-per-vbyte block percentiles; both find a steep fee response to capacity."
+  },
+  {
+   "citation": "Lehar and Parlour (2025), Market Power and the Bitcoin Protocol (working paper, version of July 18, 2025)",
+   "status": "read",
+   "how": "main text, proofs and appendix B read in full December 12–13, 2026; the available file is cut off in appendix B, so appendices C–E (weight measurement, mempool data, fee determinants) were not available and nothing here relies on them",
+   "note": "Competing mechanism: capacity restriction.",
+   "url": "https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf",
+   "data": "Every block to 809,160 (September 2023); mempool snapshots from December 2016; pools from coinbase signatures; daily HHI",
+   "period": "2016–2023",
+   "finding": "Blocks often left partly empty while the mempool could fill them; priority violations; fullness after long gaps only when HHI is high; fee spread and excess fees rise with HHI; fees rose after the 2021 Xinjiang shutdown. No estimate of the fee response to block supply.",
+   "comparison": "We test one prediction of their mechanism (the supply–fee response strengthens with concentration) under two concentration bounds; unresolved."
+  }
+ ],
+ "mentions": [
+  {
+   "name": "Vitalik Buterin (2018)",
+   "text": [
+    "Vitalik Buterin (2018)",
+    "Buterin (2018)"
+   ],
+   "url": "https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330"
+  },
+  {
+   "name": "Lehar and Parlour",
+   "text": [
+    "Lehar and Parlour"
+   ],
+   "url": "https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf"
+  },
+  {
+   "name": "Brown, Chiu and Koeppl (2022)",
+   "text": [
+    "Brown, Chiu and Koeppl"
+   ],
+   "url": "https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/"
+  }
+ ],
+ "charts": [
+  {
+   "file": "supply.svg",
+   "figure": "chart-supply",
+   "caption": "Block supply drifts from period to period",
+   "alt": "Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day."
+  },
+  {
+   "file": "scatter.svg",
+   "figure": "chart-scatter",
+   "caption": "Faster blocks, cheaper fees",
+   "alt": "Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9."
+  },
+  {
+   "file": "ends.svg",
+   "figure": "chart-ends",
+   "caption": "The cheap end of the fee market moves most",
+   "alt": "Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day: cheapest tenth -5.5%, median -2.9%, dearest tenth -1.4%."
+  },
+  {
+   "file": "open.svg",
+   "figure": "chart-open",
+   "caption": "Fullness and concentration: neither question is settled",
+   "alt": "Dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question."
+  }
+ ],
+ "key_chart": {
+  "file": "scatter.svg",
+  "figure": "chart-scatter",
+  "caption": "Faster blocks, cheaper fees",
+  "alt": "Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: when blocks came faster the median fee rate fell, and when they came slower it rose."
+ },
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fee competition for block space",
+   "supply shocks",
+   "capacity restriction"
+  ],
+  "measurement": [
+   "fee-rate response to blocks per day",
+   "fee percentiles"
+  ]
+ },
+ "measures": [
+  "blocks-per-day-period",
+  "period-fee-rate-percentile"
+ ],
+ "open_questions": [
+  {
+   "id": "supply-fee-2027",
+   "text": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "Every period to 2026 was seen in exploration; only a later period is held out."
+   }
+  },
+  {
+   "id": "fee-floor-unused-space",
+   "text": "When the fee floor binds, how much block space goes unused, and who pays above the floor?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "In 2025–26 the median fee no longer responded to supply."
+   }
+  },
+  {
+   "id": "fees-with-partly-empty-blocks",
+   "text": "Do fees rise while blocks are left partly empty, once the passage of time is allowed for?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The concentration test was unresolved and confounded with era."
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In 2016–2024, the median block fee rate moved -2.89 log points per log point of blocks per day between consecutive difficulty periods (-3.62 to -1.82), controlling for the price return.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P020 H1",
+    "note": "pre-specified check on explored data (same-history frozen analysis), not held-out confirmation"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The response was stronger at the 10th percentile (-5.53) than at the 90th (-1.44); difference -4.10 (-5.11 to -2.53).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P020 H1b",
+    "note": "pre-specified check on explored data (same-history frozen analysis), not held-out confirmation"
+   }
+  },
+  {
+   "id": "N1",
+   "kind": "classification",
+   "status": "unresolved",
+   "text": "Fuller minus slacker periods' slope as a share of the median slope: -49% (-144% to +14%).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P020 H2",
+    "note": "pre-specified check on explored data (same-history frozen analysis), not held-out confirmation"
+   }
+  },
+  {
+   "id": "N2",
+   "kind": "classification",
+   "status": "unresolved",
+   "text": "Change in slope over the concentration interquartile range, share of slope: lower bound +44% (-13% to +148%), upper bound +28% (+12% to +199%, opposite to the restriction prediction); overall unresolved under the rule fixed in advance.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P020 H3",
+    "note": "pre-specified check on explored data (same-history frozen analysis), not held-out confirmation"
+   }
+  }
+ ],
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Bootstrap blocks of 4 or 16 pairs instead of 8",
+   "result": "holds",
+   "note": "Supported under both (-3.59 to -2.04; -3.77 to -1.65)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "HC1 normal intervals instead of the bootstrap",
+   "result": "holds",
+   "note": "-3.56 to -2.22."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Drop each year 2016–2024 in turn",
+   "result": "holds",
+   "note": "Median slope -2.41 to -3.11."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Extend to 2025–26 (fee floor)",
+   "result": "weakens",
+   "note": "26 pairs, median slope +0.00: no median response at the floor; reported separately, not part of the test."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Bootstrap blocks of 4 or 16 pairs",
+   "result": "holds",
+   "note": "-5.06 to -2.81; -5.22 to -2.31."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Drop each year 2016–2024 in turn",
+   "result": "holds",
+   "note": "Cheap minus dear -3.55 to -4.41."
+  },
+  {
+   "finding": "N1",
+   "alternative": "Full block defined as 3,990,000 WU instead of 3,998,000",
+   "result": "weakens",
+   "note": "Sign reverses: +31% (-16% to +114%); the exploratory direction does not survive."
+  },
+  {
+   "finding": "N1",
+   "alternative": "HC1 normal intervals",
+   "result": "holds",
+   "note": "Absolute difference -2.82 to 0.01: still includes zero."
+  },
+  {
+   "finding": "N2",
+   "alternative": "Era adjustment (supply × centred year added)",
+   "result": "weakens",
+   "note": "Both bounds above zero (+16% to +293%; +8% to +198%), the direction opposite to the restriction prediction; a sensitivity, so the frozen class stays unresolved."
+  },
+  {
+   "finding": "N2",
+   "alternative": "Drop each year 2016–2024 in turn",
+   "result": "holds",
+   "note": "Both bounds positive in every case (+17% to +119%)."
+  }
+ ],
+ "what_it_adds": "Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+ "changelog": [
+  {
+   "date": "2026-12-15",
+   "version": "1",
+   "type": "first",
+   "text": "First published.",
+   "why": "Founder approval.",
+   "affects_conclusion": false,
+   "affects": ""
+  }
+ ],
+ "connections": [],
+ "depends_on": [],
+ "search_description": "Do bitcoin fees rise when blocks come slower? Yes, strongly, 2016–2024, most at the cheap end. Fullness and pool concentration: unresolved.",
+ "literature_search": {
+  "date": "2026-12-13",
+  "where": [
+   "web search across academic indexes, working-paper series and research blogs (December 12, 2026, prior research check)",
+   "stage B search on capacity restriction (December 12, 2026)",
+   "working papers and journal versions found by web search (December 13, 2026, final literature check)"
+  ],
+  "terms": [
+   "bitcoin transaction fee block supply elasticity",
+   "block interval hash rate shock fees",
+   "bitcoin miner capacity restriction market power",
+   "bitcoin fee market congestion"
+  ],
+  "not_included": []
+ },
+ "search_title": "Do bitcoin fees rise when blocks come slower?"
+}
