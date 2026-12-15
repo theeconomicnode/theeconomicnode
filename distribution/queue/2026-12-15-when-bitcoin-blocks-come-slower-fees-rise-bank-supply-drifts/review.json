@@ -3,57 +3,64 @@
  "post_sha256": "51477799d0da5cd97b80bf5b268734a39bccf5c8caec0b83de55c7a1f3eebda3",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0272,
+ "reviewed_with": 6,
+ "cost_usd": 0.0194,
  "usage": {
-  "prompt_tokens": 15757,
-  "completion_tokens": 5016,
-  "total_tokens": 20773,
+  "prompt_tokens": 18053,
+  "completion_tokens": 8015,
+  "total_tokens": 26068,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2037,
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3348,
+   "reasoning_tokens": 4048,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The target, observed range and demand caveat all match the source; bring the observed range into the post text and check chart attribution.",
+ "verdict": "The description of the block pace and the demand caveat are supported. The body would stand better on its own if it gave the observed range, not just the protocol target.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“144-a-day target” and “a target of 144 blocks a day” give the protocol target, but the study’s measured result appears only in the image alt text. The body explains why supply varies without showing how much it varied.",
-   "fix": "Add the observed range to the text: “2016 to 2024”; “periods range from about 104 to 175 blocks a day.”"
+   "where": "Bluesky, Nostr and X part 1, opening",
+   "problem": "“Between difficulty adjustments” assumes readers know what adjusts and why. “Block supply isn't fixed” is less precise than saying the pace of blocks varies.",
+   "fix": "Use “Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 chart",
-   "problem": "“Line chart of blocks per day in each two-week difficulty period, 2016 to 2024” gives the units, dates and observed range, but the supplied chart text does not identify the data source or say that it shows eligible pairs only.",
-   "fix": "Retain the published caption and source with the chart: “Block supply drifts from period to period”; “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1, evidence",
+   "problem": "“Useful variation in supply” gives neither the size of the observed variation nor what it helps the study ask. The 144-a-day figure is a target; the observed range appears only in the image alt text.",
+   "fix": "Bring “2016 to 2024” and “periods range from about 104 to 175 blocks a day” into the body. If explaining why the variation matters, use “When the supply of block space falls, do prices rise, and by how much?”"
   },
   {
    "id": "F3",
    "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 chart and alt text",
+   "problem": "The “Line chart” description gives the units, range and dates, but the supplied chart text omits the published source line.",
+   "fix": "Retain “Block supply drifts from period to period” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 image alt",
-   "problem": "“Line chart of blocks per day” is listed as X image alt text, but the X version is text only.",
-   "fix": "Keep “periods range from about 104 to 175 blocks a day” in the X text and omit the chart and its alt text."
+   "where": "X part 1 image alt",
+   "problem": "The “Line chart” alt text indicates an image attachment in a text-only X version.",
+   "fix": "Remove the image and its alt text from X; keep “about 104 to 175 blocks a day” and “2016 to 2024” in the post itself."
   }
  ],
  "could_not_verify": [
-  "Whether the Bluesky and Nostr chart artwork itself retains the published source and caption.",
-  "Whether an image is actually attached to the X version or only its alt text is listed."
+  "Whether the rendered chart retains the published caption, source, units and date range."
  ],
  "responses": {}
 }

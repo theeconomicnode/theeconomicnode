@@ -1,18 +1,16 @@
 # Outside review of 2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-not-settled
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-13, about $0.02 (one call shared by 5 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-15, about $0.02 (one call shared by 6 posts on the same source).
 
-The unresolved verdict and the qualification about intent are supported. No blocking finding; identify what fees were responding to and report why the concentration test remained unresolved.
+The post correctly says that the concentration test was unresolved and did not measure intent. It should identify what fees were responding to and distinguish the overall result from the result under the higher concentration measure.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1, prediction and result): “A stronger fee response” and “fees should respond more” do not say what changes in this test. The prediction concerns the fee-rate response to the pace of blocks when mining is more concentrated, not simply higher fees when a few pools dominate.  
-  Fix: Specify “the fee response to the pace of blocks” and date the test “2016–2024”.
-- **F2** (major, rule 10, Bluesky, Nostr and X part 1, result): “Our test was unresolved” is the correct overall classification, but this post is about that test and omits the directional evidence. Both estimates went against the restriction prediction; one measure’s interval crossed zero and the other’s did not.  
-  Fix: Keep “unresolved” and add “In both, the estimates went the other way from the restriction prediction”, then note that “on the first measure the range is wide enough to include a stronger response”.
-- **F3** (major, rule 5, Bluesky and Nostr part 1, chart copy): The alt text beginning “Dot chart with 95% intervals” supplies the percentage scale, but neither it nor the post copy gives the chart’s date range or data source. “Concentration lower bound and upper bound” also needs care: these are separate assignment scenarios, not two ends of one effect.  
-  Fix: Retain “Fullness and concentration: neither question is settled”, “2016–2024” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only)”. Describe the concentration measures as “conditional assignment scenarios”.
-- **F4** (minor, rule 0, X part 1, image): The alt text beginning “Dot chart with 95% intervals” indicates an attachment, but X versions are text only.  
-  Fix: Remove the image attachment and retain the concentration result in the text.
-- **F5** (minor, rule 7, Bluesky and Nostr part 1): Both versions repeat the same question, prediction and “Our test was unresolved” line verbatim.  
-  Fix: Use “Fullness and concentration: neither question is settled” as the lead for one version, with the study’s distinction between the two results.
+- **F1** (major, rule 2, Bluesky, Nostr and X part 1, test description): “A stronger fee response” and “fees should respond more” leave out what fees are responding to. “Our test was unresolved” also leaves the test window unstated.  
+  Fix: Identify the “supply–fee response” as the response to “changes in the supply of block space” and date the test “2016–2024.”
+- **F2** (major, rule 3, Bluesky, Nostr and X part 1, result): “Our test was unresolved” gives the correct classification but omits the direction of the estimates. Both went against the restriction prediction; one range still included a stronger response.  
+  Fix: Add “The response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response.”
+- **F3** (major, rule 5, Bluesky and Nostr part 1 chart and alt text): “No interval settles its question” blurs the difference between the two concentration scenarios and the overall test. The higher measure's interval is wholly in the direction opposite to the restriction prediction. The supplied chart text also omits the source, date range and meaning of the shaded band.  
+  Fix: Use “Fullness and concentration: neither question is settled” and “The shaded zone, from −25% to +25%, is the size we judged too small to matter.” Add “The high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero,” and retain “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”
+- **F4** (minor, rule 0, X part 1 image alt): The “Dot chart” alt text indicates an image attachment in a text-only X version.  
+  Fix: Remove the image and its alt text from X.
