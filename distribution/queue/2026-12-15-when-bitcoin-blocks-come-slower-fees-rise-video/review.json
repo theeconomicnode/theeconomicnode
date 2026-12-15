@@ -1,0 +1,85 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-video",
+ "post_sha256": "73153f37261684e06c83ccd09d10e3c7941f09c77dfdc2fe9c2872775966e448",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0194,
+ "usage": {
+  "prompt_tokens": 18053,
+  "completion_tokens": 8015,
+  "total_tokens": 26068,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The title and short answer match the source. The standalone copy should separate the median estimate from the larger cheap-end estimate, and the reviewer should check the video chart labels and licence before posting.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube part 1, opening",
+   "problem": "“Yes, strongly” answers a question that is not stated in the post or video title.",
+   "fix": "Delete “Yes, strongly:” and lead with “When blocks came 10% slower (10% fewer a day).”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1, estimate",
+   "problem": "“The median fee rate was about 36% higher (2016–2024), most at the cheap end” puts the median estimate and the cheap-end finding in the same clause. It is easy to miss that 36% is the middle estimate, not the cheap-end estimate.",
+   "fix": "Separate the findings: “From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%.” Then add “The cheap end moved far more.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube part 1, caveat",
+   "problem": "“Fullness or pool concentration” uses technical labels without saying what they mean.",
+   "fix": "Use “Whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video chart alt text",
+   "problem": "“Each with its published caption” does not establish that the source lines or units are carried into the video. The supplied description gives no date range for the cheap-end chart and does not identify the scatter's log-change scale.",
+   "fix": "Retain each published caption and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).” For the scatter, use “consecutive-period log changes”; for the cheap-end chart, use “Change in fee rate for each 1% more blocks per day, at three points of the fee market, 2016–2024.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1, study link and licence",
+   "problem": "“With its ... reviews” is supported by the research-materials listing, but the audit trail still marks outside AI review as pending. “CC BY 4.0” is not established for the video by the supplied source; the page specifies CC0 for data and MIT for code.",
+   "fix": "Check the review links and video licence before publication. If the reviews are not available, omit “and reviews.” If the video licence is not confirmed, omit “CC BY 4.0.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the fixed promise line into the byline and changes its opening capitalisation.",
+   "fix": "Keep the byline separate and use the promise line as written: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "The actual video sequence, whether it has sound, and whether all three rendered charts preserve the published captions, sources, units and dates.",
+  "Whether the listed review files are accessible from the published study, given the conflicting pending status in the audit trail.",
+  "Whether CC BY 4.0 applies to the video.",
+  "Whether the supplied subscribe URL offers new findings by email."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,73 @@
+# Datawrapper copies of this study's charts (tools/distribute/datawrapper.py). Titles are the page's own chart headings.
+# Charts other than eras.svg are drawn from the published data/p009c_results.json and outputs/tests.json; the values
+# here are the ones the page draws.
+
+[[chart]]
+file = "eras.svg"
+type = "d3-dot-plot"
+title = "Turnover per year by coin size in 2014–19, 2020–22 and 2023–25"
+columns = ["size", "turnover_era1_2014_2019", "turnover_era2_2020_2022", "turnover_era3_2023_2025"]
+labels = ["Coin size", "2014–19", "2020–22", "2023–25"]
+notes = "Value turnover: bitcoin spent in a year, for the amount held in coins of that size (365.25 × sats spent ÷ sum of end-of-day stock)."
+
+[[chart]]
+file = "heatmap.svg"
+type = "tables"
+title = "Year by year: the middle slowed, the gap closed"
+source = "data/p009c_results.json"
+rows = [
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  {key = "2026", label = "2026*", columns = ["{label}", "turnover.heldout_2026.b1", "turnover.heldout_2026.b2", "turnover.heldout_2026.b3", "turnover.heldout_2026.b4", "turnover.heldout_2026.b5", "turnover.heldout_2026.b6", "turnover.heldout_2026.b7", "turnover.heldout_2026.b8"]},
+]
+columns = ["{label}", "@outputs/tests.json:by_year.{row}.b1.velocity", "@outputs/tests.json:by_year.{row}.b2.velocity", "@outputs/tests.json:by_year.{row}.b3.velocity", "@outputs/tests.json:by_year.{row}.b4.velocity", "@outputs/tests.json:by_year.{row}.b5.velocity", "@outputs/tests.json:by_year.{row}.b6.velocity", "@outputs/tests.json:by_year.{row}.b7.velocity", "@outputs/tests.json:by_year.{row}.b8.velocity"]
+labels = ["Year", "1k–10k sats", "10k–100k sats", "0.001–0.01 BTC", "0.01–0.1 BTC", "0.1–1 BTC", "1–10 BTC", "10–100 BTC", "100+ BTC"]
+digits = 1
+notes = "Value turnover: times a year each coin size was spent, for the amount held. *2026 to December 8, held out until the test; annualised."
+
+[[chart]]
+file = "slope.svg"
+type = "d3-lines"
+title = "Big and small coins converged"
+source = "data/p009c_results.json"
+rows = ["era1_2014_2019", "era2_2020_2022", "era3_2023_2025"]
+row_labels = ["2014–19", "2020–22", "2023–25"]
+columns = ["{label}", "turnover.{row}.b1", "turnover.{row}.b2", "turnover.{row}.b3", "turnover.{row}.b4", "turnover.{row}.b5", "turnover.{row}.b6", "turnover.{row}.b7", "turnover.{row}.b8"]
+labels = ["Period", "1k–10k sats", "10k–100k sats", "0.001–0.01 BTC", "0.01–0.1 BTC", "0.1–1 BTC", "1–10 BTC", "10–100 BTC", "100+ BTC"]
+digits = 2
+notes = "Value turnover: times a year each coin size was spent, for the amount held. The page draws this on a log scale."
+
+[[chart]]
+file = "largest.svg"
+type = "tables"
+title = "The very largest coins: a burst of quick re-spending"
+source = "data/p009c_results.json"
+rows = ["era1_2014_2019", "era2_2020_2022", "era3_2023_2025"]
+row_labels = ["2014–19", "2020–22", "2023–25"]
+columns = ["{label}", "H3.share_of_b8_spending_from_10k_by_period.{row}", "H3.mean_age_days_10k.{row}"]
+labels = ["Period", "Share of spending from coins of 100 BTC or more that came from coins of 10,000 BTC or more (%)", "Mean age of those coins when spent (days)"]
+scale = [1, 100, 1]
+digits = [0, 0, 1]
+notes = "Mean age is a simple average over coins."
+
+[[chart]]
+file = "heldout.svg"
+type = "d3-bars"
+title = "2026 looks like 2023–25, not 2020–22"
+source = "data/p009c_results.json"
+rows = ["era1_2014_2019", "era2_2020_2022", "era3_2023_2025", "heldout_2026"]
+row_labels = ["2014–19", "2020–22", "2023–25", "2026 (held out)"]
+columns = ["{label}", "turnover.{row}.b8"]
+labels = ["Period", "Times a year coins of 100 BTC or more were spent"]
+digits = 1
+notes = "Value turnover, for the amount held. 2026 runs to December 8, annualised; it was not looked at before the test."

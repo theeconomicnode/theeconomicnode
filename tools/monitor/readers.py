@@ -117,7 +117,7 @@ def goatcounter(code, token, since, until, get=http):
 
 def goatcounter_public(code, since, until, paths, get=None):
     """Without an API token: GoatCounter's public visitor counter (the "Allow adding visitor counts on your website"
-    setting, already on for the "Most read" list). It gives visitors per page and for the whole site in a date range,
+    setting, already on in GoatCounter). It gives visitors per page and for the whole site in a date range,
     but no referrers, so channels stay unmeasured. {'public': True, 'refs': [], 'pages': [(path, n)], 'total': n}."""
     def fetch(path):
         url = (f'https://{code}.goatcounter.com/counter/{urllib.parse.quote(path, safe="")}.json?'
@@ -132,11 +132,25 @@ def goatcounter_public(code, since, until, paths, get=None):
     return {'public': True, 'refs': [], 'pages': [(p, fetch(p)) for p in paths], 'total': fetch('TOTAL')}
 
 
+def published_pages(root=ROOT):
+    """Every published study and methods note: [{'path', 'title', 'kind'}]."""
+    reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
+    out = [{'path': f'/research/{s["slug"]}/', 'title': s['title'], 'kind': s.get('kind') or 'study'}
+           for s in reg['studies'] if s.get('published') and s.get('slug')]
+    d = os.path.join(root, 'content', 'methods-notes')
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if fn.endswith('.html'):
+            head = open(os.path.join(d, fn), encoding='utf-8').read(4000)
+            m = re.search(r'<!--\s*(\{.*?\})\s*-->', head, re.S)
+            meta = json.loads(m.group(1)) if m else {}
+            if meta.get('path') and meta.get('title') and not meta.get('draft'):
+                out.append({'path': meta['path'], 'title': meta['title'], 'kind': 'methods-note'})
+    return out
+
+
 def public_paths(root=ROOT):
-    """The home page, the research register and every published page that the "Most read" list ranks."""
-    sys.path.insert(0, os.path.join(root, 'tools'))
-    import most_read
-    return ['/', '/research/'] + [it['path'] for it in most_read.pages(root)]
+    """The home page, the research register and every published study and methods note."""
+    return ['/', '/research/'] + [it['path'] for it in published_pages(root)]
 
 
 def by_channel(refs, total):

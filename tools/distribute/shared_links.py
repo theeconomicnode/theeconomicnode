@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-shared_links.py: lists where each publication was posted, for the "Watch and discuss" line on its page.
+shared_links.py: lists where each publication was posted, for the "Watch" line (narrated video) on its page.
 
   python3 tools/distribute/shared_links.py <distribution-log checkout> --out shared.json
 

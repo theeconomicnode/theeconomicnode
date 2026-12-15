@@ -1,0 +1,117 @@
+From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 1, without additions.
+
+# When bitcoin blocks come slower, fees rise
+
+## The finding in one sentence
+
+From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.
+
+## In 30 seconds
+
+Slower blocks, higher fees: Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves.
+
+Cheapest transactions moved most: about 79% higher at the cheap end of the market (95% interval: 46% to 104%) and about 16% higher at the dear end (95% interval: 8% to 24%).
+
+Two open questions: whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.
+
+Behaviour, not intentions: this cannot say what any miner intended, and it does not rule out that individual pools hold back space.
+
+These ranges show how much each estimate shifts when different stretches of the 2016–2024 history are resampled. They do not mean a 95% chance that the true value lies inside them. How these ranges were made.
+
+## A market where supply changes
+
+To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the fee rate (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.
+
+The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?
+
+## When blocks come slower, fees rise
+
+We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.
+
+The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping any one year from 2016 to 2024 still leaves a strong relationship.
+
+A rise of about a third in price for a tenth less supply is a large response. It means that, over these years, fee rates responded strongly to changes in the supply of block space.
+
+## The cheapest transactions moved most
+
+The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth).
+
+The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in every way we ran the test.
+
+Why would that be? When space is short, the transactions that pay least are the first to be pushed out, so they have to bid up to get in. Those already paying a lot were getting in anyway. But this pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.
+
+## Two questions the data did not settle
+
+Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check will use 2027.
+
+Do full blocks make the effect stronger? If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a "full" block reverses its direction, so we do not report a direction here: not established.
+
+Is the effect stronger when a few pools find most blocks? If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration rose over the years along with other changes, such as the low fees of 2023–24. The overall answer, under the rule we set before running the test, is unresolved.
+
+None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.
+
+## After 2024: a fee floor
+
+In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.
+
+## What the blockchain can't tell us
+
+These are fee rates, not people. A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why. The pace of blocks is set by mining, which also responds to the bitcoin price, so we allowed for price moves, but we cannot rule out every other influence on both. Which pool found a block comes from labels that pools write themselves, and some blocks carry none; we bound that uncertainty rather than guess. And we explored these same years before setting the final test, so it was not a blind test: the only test on data nobody has seen will come from the periods of 2027.
+
+## The strongest counterargument
+
+Why might the results look this way? When blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.
+
+What else could produce the same results? Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.
+
+What evidence would tell them apart? Whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved; allowing for the passage of time, a sensitivity check, pointed the other way from restriction. Still unresolved: whether any miner restricted space, and why.
+
+## What it means
+
+Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.
+
+## What changed in our understanding, and what comes next
+
+We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.
+
+What this study adds: Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.
+
+Next questions (these feed our list of future studies):
+
+Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?
+
+When the fee floor binds, how much block space goes unused, and who pays above the floor?
+
+Do fees rise while blocks are left partly empty, once the passage of time is allowed for?
+
+## What this means for you
+
+If you send bitcoin when blocks have been coming slowly, expect to pay more, especially if you usually pay the minimum. It says nothing about what any miner intends, and it isn't a view on bitcoin as an investment.
+
+## Questions
+
+## What is a fee rate?
+
+The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.
+
+## Why does the pace of blocks change at all?
+
+Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.
+
+## Does this show that miners hold back space?
+
+No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.
+
+## Why leave out 2025 and 2026?
+
+Fees in the middle of the market mostly sat at the floor, where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.
+
+## Do you identify anyone?
+
+No. We publish totals for each two-week period. No address, transaction or person is identified, and we do not name mining pools.
+
+## Will these numbers change?
+
+The test was fixed before it was run and will not be changed. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.
+
+That was "When bitcoin blocks come slower, fees rise", a study published by The Economic Node on December 15, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.

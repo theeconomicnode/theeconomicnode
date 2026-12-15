@@ -18,7 +18,7 @@ Where The Economic Node's published work goes, in order of expected return for t
 
 **Founder decisions, December 10, 2026 (last of the day):** every study package carries a standalone data discovery (one number, one sentence, one caveat, the link, with a big-number card), built for social media; each study's CC0 datasets are mirrored to Kaggle and Hugging Face with a dataset card linking back, starting after study #1 (`tools/distribute/datasets.py`, off until SETUP.md section 15); a static, versioned data API on the site (`/data/index.json`, no server); a read-only MCP server over published research, dormant until 8 studies; a calendar of predictable moments added to the timely-commentary watch. The annual lecture is the annual synthesis narrated by the podcast pipeline, so nothing separate is built. Rejected: a guessing game, a quiz, Wikipedia work, a prediction scoreboard, Observable, an atlas, chart showcases, a benchmark, assignments and a replication record.
 
-**Founder decisions, December 10, 2026 (evening):** a "Most read" list on the research register, ranked weekly from GoatCounter's public counts and hidden until three pages have views; the reading paths page becomes the site's "Start here" page when it is built (8-study trigger); a book is on the roadmap for 2028.
+**Founder decisions, December 10, 2026 (evening):** a "Most read" list on the research register (removed December 15, 2026, founder decision); the reading paths page becomes the site's "Start here" page when it is built (8-study trigger); a book is on the roadmap for 2028.
 
 **Founder decision, December 9, 2026: nothing by hand after setup.** A channel is used only if, once its one-time setup is done, it runs without the founder's hands. The founder's only recurring step is approving research publications; distribution batches are merged by agents once no critical outside-review finding is open (founder decision, December 10, 2026). Channels that would need a per-study upload, a hand-sent pitch or a hand-made post are not used (see "Not used: needs the founder's hands" below). Also declined that day: a Telegram channel and YouTube Shorts. Google Search Console and Bing Webmaster Tools are verified, and IndexNow pings run after each deploy.
 
@@ -59,7 +59,7 @@ Founder decision, December 9, 2026. Each would need the founder's time per study
 |---|---|
 | **SSRN** | Upload through the founder's account for every study. |
 | **OSF Preprints / SocArXiv** | Same: a per-study upload. |
-| **Newsletter pitches, researcher and journalist emails** | Each pitch is sent by a person; rejected again on December 9, 2026. Inbound enquiries use the Contact page. Podcast pitches are the exception, accepted on December 10, 2026 as a dormant, founder-approved campaign (see above). |
+| **Newsletter pitches, researcher and journalist emails** | Each pitch is sent by a person; rejected again on December 9, 2026. Inbound inquiries use the Contact page. Podcast pitches are the exception, accepted on December 10, 2026 as a dormant, founder-approved campaign (see above). |
 | **Hacker News and Reddit, by hand** | Posting is manual only (automation is banned there and by our rules). Exception (founder decision, December 10, 2026): one Hacker News post by the founder once 20 reports are published, prepared by the `research-map` milestone. |
 | **Telegram channel** | Declined. |
 | **Bluesky starter packs and feed requests** | Asking curators is manual outreach. |
