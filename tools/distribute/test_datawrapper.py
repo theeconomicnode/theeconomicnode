@@ -25,6 +25,30 @@ class Specs(unittest.TestCase):
         self.assertTrue(any('nope' in e for e in errs))
         self.assertTrue(any('must match' in e for e in errs))
 
+    def test_json_source_values_are_the_published_ones(self):
+        slug = 'big-bitcoin-coins-move-faster-but-the-gap-has-narrowed'
+        res = json.load(open(os.path.join(D.q.ROOT, 'studies', slug, 'data', 'p009c_results.json')))
+        spec = next(c for c in D.load_specs()[slug] if c['file'] == 'heldout.svg')
+        rows = D.json_rows(slug, spec)
+        self.assertEqual(rows[-1], ['2026 (held out)', f"{res['turnover']['heldout_2026']['b8']:.1f}"])
+
+    def test_json_paths_blank_and_list_filters(self):
+        slug = 'small-bitcoin-coins-are-spent-more-often'
+        hz = next(c for c in D.load_specs()[slug] if c['file'] == 'hazard.svg')
+        self.assertEqual(D.json_rows(slug, hz)[-1][1], '')          # left out on the page, left empty here
+        spec = {'file': 'spec.svg', 'source': 'data/results016c-q.json', 'rows': ['x'],
+                'columns': ['{label}', 'sensitivity.specs.bands=primary6&min_size=dec>=3&base=2013-16.share_accounted']}
+        self.assertEqual(D.json_rows(slug, spec)[0][1], '0.539')
+
+    def test_bad_json_path_caught(self):
+        slug = 'small-bitcoin-coins-are-spent-more-often'
+        sj = D.study_json(slug)
+        bad = {'file': 'count.svg', 'type': 'd3-lines', 'title': 'x', 'source': 'outputs/series.json',
+               'rows': ['2014'], 'columns': ['{label}', 'count_small.{row}.nope'], 'labels': ['a', 'b']}
+        self.assertTrue(any('no key nope' in e for e in D.check_chart(slug, bad, sj)))
+        bad['source'] = '../../site.json'
+        self.assertTrue(any('published file' in e for e in D.check_chart(slug, bad, sj)))
+
     def test_sync_creates_once_then_skips(self):
         calls = []
 
@@ -39,7 +63,7 @@ class Specs(unittest.TestCase):
                 mock.patch.dict(os.environ, {'DATAWRAPPER_TOKEN': 't', 'DATAWRAPPER_ENABLED': ''}):
             self.assertEqual(D.sync(st), 0)
             n = len(calls)
-            self.assertEqual(sum(1 for c in calls if c == ('POST', '/charts')), 5)
+            self.assertEqual(sum(1 for c in calls if c == ('POST', '/charts')), sum(len(v) for v in D.load_specs().values()))
             self.assertEqual(D.sync(st), 0)
             self.assertEqual(len(calls), n)       # unchanged: nothing sent again
             rec = json.load(open(os.path.join(st, 'datawrapper', 'does-anyone-price-in-bitcoin', 'trend.json')))
