@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "研究の背後にある数字を自分で確かめたい、あるいは自分の問いを試してみたいと思いませんか。私たちが公開するすべての研究には、その研究の基になったデータが付いており、どんな目的にも無料で使えます。このノートでは、研究#1 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]を例に、データの読み込み方、公開された知見を数行で再現する方法、さらに先へ進む方法を示します。紹介するツールはすべて無料のオープンソース（Python、DuckDB、R）で、各例は公開ファイルで実際に実行しています。"
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "研究の背後にある数字を自分で確かめたい、あるいは自分の問いを試してみたいと思いませんか。私たちが公開するすべての研究には、その研究の基になったデータが付いており、どんな目的にも無料で使えます。このノートでは、私たちの研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]を例に、データの読み込み方、公開された知見を数行で再現する方法、さらに先へ進む方法を示します。紹介するツールはすべて無料のオープンソース（Python、DuckDB、R）で、各例は公開ファイルで実際に実行しています。"
   },
   {
    "kind": "attr",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For study #1 that folder holds:",
-   "tr": "各研究のデータは、固定されたバージョン付きのアドレス <code>/data/&lt;study&gt;/v1/</code> にあります。研究#1の場合、このフォルダには次のものがあります。"
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
+   "tr": "各研究のデータは、固定されたバージョン付きのアドレス <code>/data/&lt;study&gt;/v1/</code> にあります。<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]の場合、このフォルダには次のものがあります。"
   },
   {
    "kind": "text",
@@ -109,8 +109,8 @@
   },
   {
    "kind": "text",
-   "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "研究#1の知見 F1 は次のとおりです。「2025年のシンプルなトランザクションにおける小額の出力（100ドル未満）のうち、3.9%がドル換算で切りがよく（偶然の分を差し引いた値）、2.0%が10,000 sats単位で切りがよかった。」知見 N1 は、5.6%が1,000 satsの倍数だったことを付け加えています。以下の各例は、この三つの数字をすべて再現します。"
+   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "この研究の知見 F1 は次のとおりです。「2025年のシンプルなトランザクションにおける小額の出力（100ドル未満）のうち、3.9%がドル換算で切りがよく（偶然の分を差し引いた値）、2.0%が10,000 sats単位で切りがよかった。」知見 N1 は、5.6%が1,000 satsの倍数だったことを付け加えています。以下の各例は、この三つの数字をすべて再現します。"
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>新しい切り口は探索的なものです。</b>研究の検定は、確認のための実行より前に固定されていました。データを見た後で選んだ比較は新たな観察であって、確認された知見ではなく、そのように記述すべきです。ドルが初めて上回った年を判定するルールなど、研究自体の判定ルールはそのプロトコルにあります。"
+   "tr": "<b>新しい切り口は探索的なものです。</b>研究の検定は、確認のための実行より前に固定されていました。データを見た後で選んだ比較は新たな観察であって、確認された知見ではなく、そのように記述すべきです。ドル換算で切りのよい出力の割合が初めて比較対象を上回る年を判定するルールなど、研究自体の判定ルールはそのプロトコルにあります。"
   },
   {
    "kind": "text",
@@ -175,12 +175,12 @@
   {
    "kind": "text",
    "en": "Citing what you build",
-   "tr": "作ったものを引用する"
+   "tr": "データを使った成果を公開する際の出典表記"
   },
   {
    "kind": "text",
    "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
-   "tr": "CC0 なので引用は必須ではありません。データを基に作ったものを公開する場合、データセットとそのバージョンを引用すれば、読者はあなたが使ったものを正確に見つけられます。各研究ページの引用ファイルには、データセット用の別項目が含まれています。データに問題を見つけた場合や、結果を再現して異なる答えが出た場合は、<a href=\"/challenge/\">お知らせください</a>。確認された誤りは、日付入りの新しいバージョンで訂正します。"
+   "tr": "CC0 なので引用は必須ではありません。データを基に作ったものを公開する場合、データセットとそのバージョンを引用すれば、読者はあなたが使ったものを正確に見つけられます。各研究ページの引用ファイルには、データセット用の別項目が含まれています。データに問題を見つけた場合や、公表された結果を自分で計算し直して、異なる答えが出た場合は、<a href=\"/challenge/\">お知らせください</a>。確認された誤りは、日付入りの新しいバージョンで訂正します。"
   },
   {
    "kind": "text",

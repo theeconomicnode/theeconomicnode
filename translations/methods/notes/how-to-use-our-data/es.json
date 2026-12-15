@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.",
-   "tr": "Examine por su cuenta las cifras de un estudio sobre Bitcoin: descargue sus datos, reconstruya un hallazgo publicado en pocas líneas y pruebe sus preguntas."
+   "tr": "Examine las cifras de un estudio sobre Bitcoin: descargue sus datos, reconstruya un hallazgo en pocas líneas y busque respuestas a sus propias preguntas."
   },
   {
    "kind": "text",
@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "¿Quiere examinar usted mismo las cifras de un estudio, o probar una pregunta propia? Cada estudio que publicamos viene con los datos que lo respaldan, de uso libre para cualquier fin. Esta nota muestra cómo cargarlos, cómo reconstruir un hallazgo publicado en pocas líneas y cómo ir más allá, con el estudio #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?], como ejemplo. Todas las herramientas que se muestran son gratuitas y de código abierto (Python, DuckDB y R), y cada ejemplo se ejecutó sobre el archivo publicado."
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "¿Quiere examinar usted mismo las cifras de un estudio o buscar respuesta a una pregunta que usted se plantee? Cada estudio que publicamos incluye los datos en los que se basa, que se pueden usar libremente para cualquier fin. Esta nota muestra cómo cargarlos, cómo reconstruir un hallazgo publicado en pocas líneas y cómo ir más allá, con nuestro estudio <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?] como ejemplo. Todas las herramientas que se muestran son gratuitas y de código abierto (Python, DuckDB y R), y cada ejemplo se ejecutó sobre el archivo publicado."
   },
   {
    "kind": "attr",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For study #1 that folder holds:",
-   "tr": "Los datos de cada estudio están en una dirección fija y versionada: <code>/data/&lt;study&gt;/v1/</code>. Para el estudio #1, esa carpeta contiene:"
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
+   "tr": "Los datos de cada estudio están en una dirección fija y versionada: <code>/data/&lt;study&gt;/v1/</code>. Para <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [¿Alguien fija precios en bitcoin?], esa carpeta contiene:"
   },
   {
    "kind": "text",
@@ -109,8 +109,8 @@
   },
   {
    "kind": "text",
-   "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "El hallazgo F1 del estudio #1 dice: \"Entre las salidas pequeñas (menos de 100 dólares) en transacciones simples en 2025, el 3.9 % eran redondas en dólares (descontado el azar) y el 2.0 % eran múltiplos de 10 000 sats\". El hallazgo N1 añade que el 5.6 % eran múltiplos de 1000 sats. Cada uno de los ejemplos siguientes reproduce las tres cifras."
+   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "El hallazgo F1 del estudio dice: \"Entre las salidas pequeñas (menos de 100 dólares) en transacciones simples en 2025, el 3.9 % eran redondas en dólares (descontado el azar) y el 2.0 % eran múltiplos de 10 000 sats\". El hallazgo N1 añade que el 5.6 % eran múltiplos de 1000 sats. Cada uno de los ejemplos siguientes reproduce las tres cifras."
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "If you prefer a notebook, the study's full reproduction is also published as a <a href=\"https://jupyter.org/\">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.",
-   "tr": "Si prefiere un cuaderno, la reproducción completa del estudio también está publicada como cuaderno de <a href=\"https://jupyter.org/\">Jupyter</a>, enlazado desde el README del conjunto de datos. El README también incluye instrucciones de una sola línea para importar los datos en hojas de cálculo."
+   "tr": "Si prefiere un cuaderno, la reproducción completa del estudio también está publicada como cuaderno de <a href=\"https://jupyter.org/\">Jupyter</a>, enlazado desde el README del conjunto de datos. El README también incluye ejemplos que importan los datos en hojas de cálculo con una sola línea."
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "Cuando la cifra publicada coincida, cambie una cosa cada vez. Sustituya <code>year(day) = 2025</code> por <code>GROUP BY year(day)</code> para obtener una serie anual. Cambie <code>size</code> a <code>large</code> para ver el patrón opuesto en las salidas grandes (hallazgo F4). Cambie <code>shape</code> a <code>batch</code> para ver en qué se diferencian las transacciones que agrupan salidas (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [cuando una transacción no es un pago] explica por qué importa)."
+   "tr": "Cuando la cifra publicada coincida, cambie una cosa cada vez. Sustituya <code>year(day) = 2025</code> por <code>GROUP BY year(day)</code> para obtener una serie anual. Cambie <code>size</code> a <code>large</code> para ver el patrón opuesto en las salidas grandes (hallazgo F4). Cambie <code>shape</code> a <code>batch</code> para ver en qué se diferencian las transacciones por lotes (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [cuando una transacción no es un pago] explica por qué importa)."
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>Un nuevo desglose de los datos es exploratorio.</b> Las pruebas del estudio se fijaron antes de la ejecución de confirmación. Una comparación que usted elige después de ver los datos es una observación nueva, no un hallazgo confirmado, y debe describirse como tal. Las reglas de decisión propias del estudio, como la regla para el año en que los dólares pasan por primera vez a la cabeza, están en su protocolo."
+   "tr": "<b>Un nuevo desglose de los datos es exploratorio.</b> Las pruebas del estudio se fijaron antes de la ejecución de confirmación. Una comparación que usted elige después de ver los datos es una observación nueva, no un hallazgo confirmado, y debe describirse como tal. Las reglas de decisión propias del estudio, como la regla para determinar el primer año en que la proporción de salidas redondas en dólares supera a la de salidas redondas en sats, están en su protocolo."
   },
   {
    "kind": "text",

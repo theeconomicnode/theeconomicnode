@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Look at the numbers behind a Bitcoin study yourself: download its data, rebuild a published finding in a few lines, and try questions of your own.",
-   "tr": "亲自查看一项比特币研究背后的数字：下载其数据，用几行代码重现已发布的发现，并尝试你自己的问题。"
+   "tr": "亲自查看一项比特币研究背后的数字：下载其数据，用几行代码重现已发布的发现，并用这些数据探究自己提出的问题。"
   },
   {
    "kind": "text",
@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "想亲自查看一项研究背后的数字，或者尝试一个你自己的问题吗？我们发布的每项研究都附带其背后的数据，可免费用于任何目的。本说明以第1项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，展示如何加载数据、如何用几行代码重现已发布的发现，以及如何进一步深入。文中展示的所有工具都是免费、开源的（Python、DuckDB 和 R），每个示例都已在发布的文件上运行过。"
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "想亲自查看一项研究背后的数字，或者用这些数据探究自己提出的问题吗？我们发布的每项研究都附带其背后的数据，可免费用于任何目的。本说明以我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？]为例，展示如何加载数据、如何用几行代码重现已发布的发现，以及如何进一步深入。文中展示的所有工具都是免费、开源的（Python、DuckDB 和 R），每个示例都已在发布的文件上运行过。"
   },
   {
    "kind": "attr",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For study #1 that folder holds:",
-   "tr": "每项研究的数据都位于一个固定的、带版本号的地址：<code>/data/&lt;study&gt;/v1/</code>。对第1项研究而言，该文件夹包含："
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
+   "tr": "每项研究的数据都位于一个固定的、带版本号的地址：<code>/data/&lt;study&gt;/v1/</code>。对 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 而言，该文件夹包含："
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "The table counts transaction outputs per UTC day, transaction shape (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) and dollar size class (<code>small</code> under $100, <code>mid</code>, <code>large</code> over $10,000). Each row holds counts, not shares, so shares are computed by summing counts and then dividing. Two columns need care:",
-   "tr": "该表格按 UTC 日、交易形态（<code>simple</code>、<code>batch</code>、<code>consolidation</code>、<code>other</code>）和美元规模类别（<code>small</code> 低于100美元，<code>mid</code>，<code>large</code> 高于10,000美元）统计交易输出。每一行记录的是计数而不是份额，因此份额要先对计数求和再相除得到。有两列需要特别留意："
+   "tr": "该表格按 UTC 日、交易形态（<code>simple</code>、<code>batch</code>、<code>consolidation</code>、<code>other</code>）和输出金额的美元档位（<code>small</code> 低于100美元，<code>mid</code>，<code>large</code> 高于10,000美元）统计交易输出。每一行记录的是计数而不是份额，因此份额要先对计数求和再相除得到。有两列需要特别留意："
   },
   {
    "kind": "text",
@@ -109,8 +109,8 @@
   },
   {
    "kind": "text",
-   "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "第1项研究的发现 F1 写道：\"在2025年简单交易中的小额输出（低于100美元）里，有3.9%按美元计为整额（扣除偶然因素后），有2.0%是10,000 sats的整数倍。\"发现 N1 补充说，有5.6%是1,000 sats的倍数。下面每个示例都会重现这三个数字。"
+   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "该研究的发现 F1 写道：\"在2025年简单交易中的小额输出（低于100美元）里，有3.9%按美元计为整额（扣除偶然因素后），有2.0%是10,000 sats的整数倍。\"发现 N1 补充说，有5.6%是1,000 sats的倍数。下面每个示例都会重现这三个数字。"
   },
   {
    "kind": "text",
@@ -165,12 +165,12 @@
   {
    "kind": "text",
    "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>新的切分方式属于探索性的。</b>该研究的检验在确认性运行之前就已固定。你在看到数据之后选择的比较是一项新的观察，而不是已确认的发现，并应如实这样描述。研究自身的判定规则，例如美元首次领先之年份的判定规则，写在其方案中。"
+   "tr": "<b>按新条件分析数据属于探索性分析。</b>研究所用的检验在进行确认分析之前就已确定。你在看到数据之后选择的比较是一项新的观察，而不是已确认的发现，并应如实这样描述。研究自身的判定规则，例如美元首次领先之年份的判定规则，写在其方案中。"
   },
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>局限随数据一起存在。</b>该表格统计的是输出（包括找零），按每日收盘价计价，并且看不到 Lightning 或托管支付。研究\"它没有表明什么\"部分中的每一项局限，都适用于你基于它构建的任何内容。"
+   "tr": "<b>局限随数据一起存在。</b>该表格统计的是输出（包括找零），按每日收盘价计价，并且看不到 Lightning 或托管支付。该研究中“它没有表明什么”一节列出的每一项局限，都适用于你用这些数据做的任何分析或制作的其他内容。"
   },
   {
    "kind": "text",

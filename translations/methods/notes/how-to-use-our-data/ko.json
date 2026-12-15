@@ -24,8 +24,8 @@
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using study #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "연구 뒤에 있는 숫자를 직접 살펴보거나 자신만의 질문을 시험해 보고 싶으신가요? 우리가 발표하는 모든 연구에는 그 근거가 된 데이터가 함께 제공되며, 어떤 목적으로든 무료로 사용할 수 있습니다. 이 노트는 연구 #1 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]를 예로 들어, 데이터를 불러오는 방법, 발표된 발견을 몇 줄로 재현하는 방법, 그리고 더 나아가는 방법을 보여 줍니다. 소개하는 도구는 모두 무료 오픈 소스(Python, DuckDB, R)이며, 각 예제는 발표된 파일로 실제 실행해 보았습니다."
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "연구 뒤에 있는 숫자를 직접 살펴보거나 자신만의 질문을 시험해 보고 싶으신가요? 우리가 발표하는 모든 연구에는 그 근거가 된 데이터가 함께 제공되며, 어떤 목적으로든 무료로 사용할 수 있습니다. 이 노트는 우리 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]를 예로 들어, 데이터를 불러오는 방법, 발표된 발견을 몇 줄로 재현하는 방법, 그리고 더 나아가는 방법을 보여 줍니다. 소개하는 도구는 모두 무료 오픈 소스(Python, DuckDB, R)이며, 각 예제는 발표된 파일로 실제 실행해 보았습니다."
   },
   {
    "kind": "attr",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For study #1 that folder holds:",
-   "tr": "각 연구의 데이터는 고정된 버전별 주소 <code>/data/&lt;study&gt;/v1/</code>에 있습니다. 연구 #1의 경우 이 폴더에는 다음이 들어 있습니다."
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
+   "tr": "각 연구의 데이터는 고정된 버전별 주소 <code>/data/&lt;study&gt;/v1/</code>에 있습니다. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [비트코인으로 가격을 매기는 사람이 있는가?]의 경우 이 폴더에는 다음이 들어 있습니다."
   },
   {
    "kind": "text",
@@ -90,12 +90,12 @@
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "<code>btc_round_*</code> 열들은 상호 배타적입니다. 한 출력은 가장 큰 딱 떨어지는 단위에서 한 번만 셉니다. \"10,000 sats의 배수\"는 10,000 이상 열들의 합이고, \"1,000 sats의 배수\"는 여기에 <code>btc_round_1000</code>을 더한 것입니다."
+   "tr": "<code>btc_round_*</code> 열들은 상호 배타적입니다. 각 출력은 그 금액이 나누어떨어지는 집계 단위 중 가장 큰 단위에 해당하는 열에서 한 번만 셉니다. \"10,000 sats의 배수\"는 10,000 sats 이상의 단위에 해당하는 열의 건수를 합한 것이고, \"1,000 sats의 배수\"는 여기에 <code>btc_round_1000</code> 열의 건수를 더한 것입니다."
   },
   {
    "kind": "text",
    "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
-   "tr": "달러 기준 딱 떨어짐은 우연에 대해 보정합니다. 순비중은 <code>(usd_near − usd_bg / 2) / n</code>입니다. 일부 금액은 우연히 딱 떨어지는 달러 금액 근처에 놓이기 때문입니다."
+   "tr": "달러 기준으로 딱 떨어지는 금액에 가까운 출력의 비중을 구할 때는 우연의 영향을 보정합니다. 일부 금액은 우연히 그런 값에 가까워지기 때문에 순비중은 <code>(usd_near − usd_bg / 2) / n</code>입니다."
   },
   {
    "kind": "text",
@@ -109,8 +109,8 @@
   },
   {
    "kind": "text",
-   "en": "Study #1's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "연구 #1의 발견 F1은 다음과 같습니다. \"2025년 단순 트랜잭션의 소액 출력(100달러 미만) 중 3.9%는 달러 기준으로 딱 떨어졌고(우연히 일치할 것으로 예상되는 비중을 뺀 값), 2.0%는 10,000 sats 단위로 딱 떨어졌다.\" 발견 N1은 5.6%가 1,000 sats의 배수였다고 덧붙입니다. 아래의 각 예제는 이 세 숫자를 모두 재현합니다."
+   "en": "The study's finding F1 reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
+   "tr": "이 연구의 발견 F1은 다음과 같습니다. \"2025년 단순 트랜잭션의 소액 출력(100달러 미만) 중 달러 기준으로 딱 떨어지는 금액에 가까운 출력의 비중은 우연에 의한 비중을 빼면 3.9%였고, 10,000 sats의 배수인 출력의 비중은 2.0%였다.\" 발견 N1은 5.6%가 1,000 sats의 배수였다고 덧붙입니다. 아래의 각 예제는 이 세 숫자를 모두 재현합니다."
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "<b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.",
-   "tr": "<b>새로운 구분은 탐색적입니다.</b> 연구의 검정은 확인 실행 전에 고정되었습니다. 데이터를 본 뒤에 고른 비교는 새로운 관찰이지 확인된 발견이 아니며, 그렇게 기술해야 합니다. 달러가 처음으로 앞서는 연도를 정하는 규칙 같은 연구 자체의 판정 규칙은 그 프로토콜에 있습니다."
+   "tr": "<b>데이터를 새 기준으로 나누어 살펴보는 것은 탐색적 분석입니다.</b> 연구의 검정은 확인 분석을 실행하기 전에 정해 두었습니다. 데이터를 본 뒤에 고른 비교는 새로운 관찰이지 확인된 발견이 아니며, 그렇게 기술해야 합니다. 달러가 처음으로 앞서는 연도를 정하는 규칙 같은 연구 자체의 판정 규칙은 그 프로토콜에 있습니다."
   },
   {
    "kind": "text",
@@ -180,7 +180,7 @@
   {
    "kind": "text",
    "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
-   "tr": "CC0이므로 인용은 필수가 아닙니다. 데이터를 바탕으로 만든 것을 발표한다면, 데이터 세트와 그 버전을 인용하면 독자가 어떤 데이터를 사용했는지 정확히 찾아볼 수 있습니다. 각 연구 페이지의 인용 파일에는 데이터 세트용 항목이 따로 들어 있습니다. 데이터에서 문제를 발견하거나, 결과를 재현했는데 다른 답이 나왔다면 <a href=\"/challenge/\">알려 주세요</a>. 확인된 오류는 날짜가 표시된 새 버전에서 정정합니다."
+   "tr": "CC0이므로 인용은 필수가 아닙니다. 데이터를 바탕으로 만든 것을 발표한다면, 데이터 세트와 그 버전을 인용하면 독자가 어떤 데이터를 사용했는지 정확히 찾아볼 수 있습니다. 각 연구 페이지의 인용 파일에는 데이터 세트용 항목이 따로 들어 있습니다. 데이터에서 문제를 발견하거나, 결과를 다시 계산했는데 다른 답이 나왔다면 <a href=\"/challenge/\">알려 주세요</a>. 확인된 오류는 날짜가 표시된 새 버전에서 정정합니다."
   },
   {
    "kind": "text",
