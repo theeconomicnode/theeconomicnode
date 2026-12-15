@@ -3,90 +3,89 @@
  "post_sha256": "0c9180f7fa825de63252e3d3d04cdc201b92c3a6c42fcb0db2c52fbd5b7bb28a",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0195,
+ "reviewed_with": 3,
+ "cost_usd": 0.0383,
  "usage": {
-  "prompt_tokens": 29635,
-  "completion_tokens": 7753,
-  "total_tokens": 37388,
+  "prompt_tokens": 27314,
+  "completion_tokens": 6026,
+  "total_tokens": 33340,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3684,
+   "reasoning_tokens": 3671,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The short answer and chart figures match the study. The Bluesky version needs the study link, the descriptions need clearer measurement bounds, and the video licence needs confirmation.",
+ "verdict": "The short answer and chart figures are supported. No publication blocker, but the social copy needs clearer scope and a Bluesky study link, and the video should preserve the distinctions between chart sources and forecast comparisons.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 9,
-   "where": "Bluesky, part 1",
-   "problem": "The description ends at “were below it” without linking to the original study.",
-   "fix": "Add https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/."
+   "rule": 8,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“Unresolved. Since 2020 the 2019 formula” depends on the video title to identify Bitcoin’s power law and say what remains unresolved. Neither is named in the standalone copy.",
+   "fix": "Lead with: “Since 2020, the 2019 ‘power law’ formula has not clearly beaten a simple no-change guess at predicting bitcoin’s price, so whether it has broken is unresolved.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“A year or more ahead” leaves the longest tested horizon unstated. “Not clearly” preserves uncertainty, but it does not tell the reader how far out the study actually looked.",
-   "fix": "Name the tested horizons as “one, two, three and four years,” and retain the qualification that the difference “could be luck.”"
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“The price stayed in its usual range on 92% of days” does not identify the study-defined band or give the full scoring window for that percentage. The later dates explicitly describe the 41-day stretch, not the denominator for 92%.",
+   "fix": "Use: “The price spent 92% of days from 2020 to December 8, 2026 inside the band.” Define the band as the range from 0.42 to 5 times the line that held 90% of daily prices from 2010 to 2019."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“The price stayed in its usual range on 92% of days” does not explicitly attach the scoring window to the percentage or say that the range was set from the pre-2020 record. The dates on the 40-of-41 count identify only the shorter interval.",
-   "fix": "Use “92% of days from 2020 to December 8, 2026 inside the band” and define it as “the range that held 90% of days before 2020.”"
+   "where": "Bluesky, X and YouTube part 1; video horizon chart",
+   "problem": "“A year or more ahead” leaves the tested horizons implicit. The horizon chart shows increasingly large gaps out to 48 months, but its supplied description does not explain how little separate evidence the longest horizons contain. The follow-up used the same prices after the pattern had been noticed.",
+   "fix": "Specify “at one, two, three and four years”. Retain the chart’s qualification: “Long horizons rest on only one or two separate periods of market history, so their points carry less weight than they appear to.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 5,
-   "where": "Video, price-to-line chart and forecast-error bar chart",
-   "problem": "The video alt attributes the horizon chart but does not supply the sources for the first two charts. Saying that each has “its published caption” does not establish that those source lines are visible.",
-   "fix": "Retain the published captions and the respective source lines: “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.” and “Source: The Economic Node, main run of December 10, 2026.”"
+   "rule": 3,
+   "where": "Video forecast-miss bar chart caption, reproduced in the claim table",
+   "problem": "“Better forecasts on average, but not clearly” groups “no change” and the four-year growth rule in a way that can obscure the one comparison whose corrected interval excludes zero: the two-year comparison against the growth rule. That comparison still rests on a thin base.",
+   "fix": "Say the edge over “no change” was not statistically clear. Add that the two-year lead over the growth rule rests on “about two and a half non-overlapping two-year windows”."
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 10,
-   "where": "YouTube, closing line",
-   "problem": "“CC BY 4.0.” reads as a licence for the video. The source confirms that licence for the Bitview price series, not for the finished video.",
-   "fix": "Remove the unqualified “CC BY 4.0.” unless the video's licence is confirmed for publication."
+   "rule": 5,
+   "where": "Video alt and the first two charts",
+   "problem": "The only explicit source credit in the supplied alt is “Source: The Economic Node, horizon follow-up of December 12, 2026.” That credit belongs to the horizon chart, not to the price-multiple chart or the main-run forecast-miss chart.",
+   "fix": "Credit the price chart “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.” Credit the forecast-miss bars “Source: The Economic Node, main run of December 10, 2026.” Keep the December 12 credit with the horizon chart."
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 8,
-   "where": "Bluesky and X, opening",
-   "problem": "“Unresolved. Since 2020 the 2019 formula…” assumes the reader has seen the video title. The social text by itself does not name the formula or say what is unresolved.",
-   "fix": "Open with the study's finding: “Since 2020, the 2019 ‘power law’ formula has not clearly beaten a simple no-change guess at predicting bitcoin's price, so whether it has broken is unresolved.”"
+   "severity": "major",
+   "rule": 9,
+   "where": "Bluesky part 1",
+   "problem": "The Bluesky version ends with “were below it” and does not link to the original study.",
+   "fix": "Add https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/"
   },
   {
    "id": "F7",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, study link and sign-off; Bluesky, video description",
-   "problem": "“With its frozen protocol, data, code and reviews” puts methods detail in the finding description. YouTube also folds the promise line into “The Economic Node: understanding…,” and Bluesky omits the sign-off.",
-   "fix": "Use the direct study link without the methods inventory. In the non-X video descriptions, retain the standard sign-off with the exact promise line: “Understanding Bitcoin's economy, one finding at a time.”"
+   "where": "YouTube part 1 sign-off and study link",
+   "problem": "“The Economic Node: understanding Bitcoin’s economy, one finding at a time” folds the promise into the byline rather than using it as the standard sentence. “With its frozen protocol, data, code and reviews” foregrounds methods in the link label.",
+   "fix": "Keep “The full study:” and the URL. Use the promise line as written: “Understanding Bitcoin’s economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "Whether the finished video displays all three published chart captions and source lines; only its description and alt text were supplied.",
-  "Whether CC BY 4.0 applies to the finished video.",
-  "Whether the video is attached to the X post or X carries only the supplied text."
+  "Whether the rendered video is silent and displays all three published captions and the source credit for each chart.",
+  "Whether “CC BY 4.0” is the licence for the video itself. The study explicitly applies that licence to Bitview’s daily price file and lists CC0 and MIT for other materials."
  ],
  "responses": {}
 }

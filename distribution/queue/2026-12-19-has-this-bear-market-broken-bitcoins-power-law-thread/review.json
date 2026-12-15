@@ -3,72 +3,72 @@
  "post_sha256": "d12ee0e1428b101e51b7855268ff38c393fc6d0224896af49c60e4cdd2b73395",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0195,
+ "reviewed_with": 3,
+ "cost_usd": 0.0383,
  "usage": {
-  "prompt_tokens": 29635,
-  "completion_tokens": 7753,
-  "total_tokens": 37388,
+  "prompt_tokens": 27314,
+  "completion_tokens": 6026,
+  "total_tokens": 33340,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3684,
+   "reasoning_tokens": 3671,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The thread gets the record low, the no-change comparison and the unresolved conclusion right. Bound the forecast horizons and make clear what was fixed before the price history was known.",
+ "verdict": "The forecast comparison, record-low ratio and unresolved conclusion are supported. No publication blocker; specify the tested horizons and retain the chart credit on platforms that carry the image.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A year or more ahead” is the source's shorthand, but the standalone thread does not give the upper bound. The observed advantage was for the tested horizons through four years, not an open-ended result.",
-   "fix": "Name the horizons as “one, two, three and four years,” and retain “not by enough to rule out luck.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“A year or more ahead” is shorthand for the tested horizons of one, two, three and four years. “Not by enough to rule out luck” gives the right bottom line but leaves out why the three- and four-year results carry especially little weight.",
+   "fix": "Specify “at one, two, three and four years” and add: “Long horizons rest on only one or two separate periods of market history.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“We tested the 2019 formula, as published, on prices from 2020” correctly says the formula was unchanged, but leaves out that the study's own rules were chosen after those prices were known. An unchanged model is not the same as an advance test design.",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“We tested the 2019 formula, as published” correctly describes the unchanged formula. It does not distinguish those fixed parameters from the researchers’ rules, which were written after the scored prices were already public.",
    "fix": "Add: “We wrote our rules in December 2026, after those prices were known, though before scoring them.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky and Nostr, part 2",
-   "problem": "“The record is too short to decide” preserves the unresolved result but omits why the years supply so little separate evidence. X keeps both shortness and persistence.",
+   "where": "Bluesky and Nostr part 2",
+   "problem": "“The record is too short to decide” gives only part of the study’s explanation. The price can stray from the line for long stretches, so the record contains few separate periods that could distinguish a lasting break from a long swing. The X version retains this qualification.",
    "fix": "Use: “The price record is too short and too persistent to decide it.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 chart and image alt",
-   "problem": "The supplied chart description gives the multiples, dates and last-point exception but does not give the chart's attribution. The surrounding forecast text does not supply it either.",
-   "fix": "Retain the published caption and attribution: “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.”"
+   "where": "Bluesky and Nostr part 1 chart",
+   "problem": "The supplied “Line chart of bitcoin’s month-end price” alt text retains the units, date range and final-point exception, but the supplied chart copy does not show the figure’s source credit or a separate caption.",
+   "fix": "Retain the caption “Month-end price divided by the formula’s line (each gridline a multiple of the one below), with the range that held 90% of days before 2020” and the credit “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 9,
-   "where": "X, part 1 image",
-   "problem": "The price-to-line chart is attached to a version that the house requires to be text only.",
-   "fix": "Remove the chart from X and retain the measured comparison already in part 2: “the price was 0.22 times the line.”"
+   "where": "X part 1 image alt",
+   "problem": "The “Line chart” attachment indicated by the image alt conflicts with the house rule that X versions are text only.",
+   "fix": "Remove the chart and its alt text from X. Keep the text thread without a link."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered price-to-line chart already carries its source attribution and published caption."
+  "Whether the rendered Bluesky and Nostr charts already display the published caption and source credit."
  ],
  "responses": {}
 }
