@@ -732,12 +732,34 @@ def buffer_create(platform, text, assets=None, metadata=None):
         inp['assets'] = assets
     if metadata:
         inp['metadata'] = metadata
-    res = buffer_gql('mutation($input: CreatePostInput!) { createPost(input: $input) { __typename '
-                     '... on PostActionSuccess { post { id } } ... on MutationError { message } } }', {'input': inp})['createPost']
+    q_ = ('mutation($input: CreatePostInput!) { createPost(input: $input) { __typename '
+          '... on PostActionSuccess { post { id } } ... on MutationError { message } } }')
+    try:
+        res = buffer_gql(q_, {'input': inp})['createPost']
+    except RuntimeError as e:
+        # The AI-generated flag (isAiGenerated in the platform's metadata) is new in Buffer's API; if this account or
+        # schema refuses it, post without it: the caption still discloses the AI voice (AI_LINE).
+        if 'isAiGenerated' not in str(e) or not _drop_ai_flag(inp):
+            raise
+        print(f'  {platform}: Buffer refused isAiGenerated ({str(e)[:200]}); posted with the caption disclosure only')
+        res = buffer_gql(q_, {'input': inp})['createPost']
     if 'post' not in res:
         raise RuntimeError(f'Buffer refused the {platform} post: {res.get("message") or res}')
     pid = res['post']['id']
     return {'url': f'https://publish.buffer.com/post/{pid}', 'id': pid}
+
+
+# Caption disclosure on mirrored videos with an AI voice (founder, Dec 15, 2026, after a TikTok notice): every narrated
+# video says so in its caption as well as through the platform's AI-generated label (isAiGenerated) where Buffer has one.
+AI_LINE = 'Narrated by an AI-generated voice reading the published text.'
+
+
+def _drop_ai_flag(inp):
+    dropped = False
+    for v in (inp.get('metadata') or {}).values():
+        if isinstance(v, dict) and v.pop('isAiGenerated', None) is not None:
+            dropped = True
+    return dropped
 
 
 def _mirror(platform):
@@ -756,10 +778,16 @@ def _mirror(platform):
             return [buffer_create(platform, thread[0]['text'], metadata={'threads': {'thread': thread}})]
         part = parts[0]
         meta = None
+        ai = video and bool(post.data['video'].get('synthetic'))
         if platform == 'instagram':
             meta = {'instagram': {'type': 'reel' if video else 'post', 'shouldShareToFeed': True}}
-        return [buffer_create(platform, tag_text(part.get('text', ''), platform, post.id),
-                              _buffer_assets(post, part, video, platform), meta)]
+        if ai and platform in ('instagram', 'tiktok'):
+            meta = meta or {}
+            meta.setdefault(platform, {})['isAiGenerated'] = True
+        text = tag_text(part.get('text', ''), platform, post.id)
+        if ai and AI_LINE not in text:
+            text = f'{text}\n\n{AI_LINE}'
+        return [buffer_create(platform, text, _buffer_assets(post, part, video, platform), meta)]
     send.__name__ = platform
     return send
 
