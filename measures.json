@@ -375,6 +375,44 @@
    "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
    "sensitivities": [],
    "alternatives": []
+  },
+  {
+   "id": "small-transaction-gap-own-trend",
+   "name": "Small-transaction gap against own pre-surge trend",
+   "unit": "percent",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-28",
+     "definition": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
+     "sha256": "eaa4c149ac0df6d556cf62053668337b0214d0adb66291f12f62aa3dec5bebe6",
+     "formula": "mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
+     "denominator": "Weekly counts; no denominator (log level against trend)",
+     "spec_sha256": "3ee507a6cbde2809fde088a2a850677a751065e931efe13ade829a6308b595fb"
+    }
+   ],
+   "introduced_by": "small-dollar-on-chain-activity-lagged-after-two-fee-surges",
+   "coverage": "Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "limitations": "Trend extrapolation over 65 to 103 weeks; sensitive to the trend window; dollar bands move in sats with the price; a proxy for small-value activity, not payments or people."
+  },
+  {
+   "id": "small-transaction-gap-vs-large",
+   "name": "Small-to-large transaction count ratio change",
+   "unit": "percent",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-28",
+     "definition": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
+     "sha256": "2d064ffbffa0ceb2c0aff0d7978c9e5e53b3f02aaef2a3a67483884ac4420fe6",
+     "formula": "mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
+     "denominator": "Weekly count of payment-shaped transactions with smallest output $1,000 or more (2024 dollars)",
+     "spec_sha256": "9ce66a9007c802b58fa6fdeff4824a908910149292090c7d76c1159fcf3cf7c6"
+    }
+   ],
+   "introduced_by": "small-dollar-on-chain-activity-lagged-after-two-fee-surges",
+   "coverage": "Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "limitations": "The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price."
   }
  ]
 }

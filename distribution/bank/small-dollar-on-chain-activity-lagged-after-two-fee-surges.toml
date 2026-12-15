@@ -1,0 +1,142 @@
+# Content bank for #22 (PLAYBOOK.md section 7d). Launch thread: the dollar result with the gaps chart, then the
+# fixed-satoshi check that points the other way, then what the study cannot see. Wording rules: "payment-shaped
+# transactions" or "small transactions", never payments or people; "fixed bitcoin amounts", never "price-neutral";
+# "below their expected path", never "stayed" or "never recovered"; no fee causation.
+slug = "small-dollar-on-chain-activity-lagged-after-two-fee-surges"
+
+[announcement]
+[[announcement.part]]
+chart = "gaps.svg"
+text = """When Bitcoin fees surge, a $2 fee is nothing on $5,000 but 40% of $5. A year after a surge ends, is small-value activity back on its earlier path?
+
+About a year after the 2020-21 surge, transactions under $20 (2024 dollars) ran 29% below theirs."""
+x_text = """When Bitcoin fees surge, a $2 fee is nothing on $5,000 but 40% of $5.
+
+A year after a surge ends, is small-value activity back on its earlier path? About a year after the 2020-21 surge, transactions under $20 (2024 dollars) ran 29% below theirs."""
+[[announcement.part]]
+text = """But the yardstick matters. Counted in fixed bitcoin amounts, no comparable shortfall was detected: bitcoin's price was about 2.7 times higher, which moves an unchanged transaction into a higher dollar band."""
+x_text = """But the yardstick matters. Counted in fixed bitcoin amounts, no comparable shortfall was detected.
+
+Bitcoin's price was about 2.7 times higher a year later, which moves an unchanged transaction into a higher dollar band."""
+[[announcement.part]]
+text = """What it can't say: whether fewer people made small payments, how much is fees and how much price, or whether activity moved off the main chain.
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """What our study can't say: whether fewer people made small payments, how much is fees and how much price, or whether activity moved off the main chain."""
+[[announcement.claims]]
+claim = "$2 fee: nothing on $5,000, 40% of $5; 2020-21: under-$20 transactions 29% below their path about a year later"
+support = "Lede: 'a $2 fee barely matters on $5,000, but it is 40% of $5.' In 30 seconds: 'About a year after the 2020–21 fee surge ended, they ran 29% below that path.'"
+[[announcement.claims]]
+claim = "Fixed bitcoin amounts: no comparable shortfall; price about 2.7 times higher moves unchanged transactions into a higher band"
+support = "In 30 seconds: 'Counted in fixed bitcoin amounts, no comparable shortfall was detected.' and 'Bitcoin's price was about 2.7 and 3.2 times higher a year after each surge than before it, which moves an unchanged transaction into a higher dollar band'."
+[[announcement.claims]]
+claim = "Cannot say whether fewer people paid, fees vs price, or activity off the main chain"
+support = "What we can't tell: 'it cannot say whether fewer people made small payments. It cannot separate fees from bitcoin's rising price, or see activity that moved off the main chain.'"
+
+[[post]]
+id = "two-yardsticks"
+type = "unexpected"
+priority = "essential"
+status = "initial"
+chart = "pricecheck.svg"
+text = """Two ways of counting point in opposite directions. After the 2020-21 Bitcoin fee surge, small transactions fell 16% relative to large ones in dollars, but grew +144% in fixed bitcoin amounts.
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """Two ways of counting point in opposite directions.
+
+After the 2020-21 Bitcoin fee surge, small transactions fell 16% relative to large ones in dollars, but grew +144% relative to large ones in fixed bitcoin amounts."""
+[[post.claims]]
+claim = "Opposite directions: -16% in dollars, +144% in fixed bitcoin amounts, relative to large ones"
+support = "The surprising part: 'In dollars, the count of small transactions relative to large ones fell 16% after the 2020–21 surge; in fixed bitcoin amounts, small transactions grew +144% relative to large ones over the same weeks.'"
+
+[[post]]
+id = "second-surge"
+type = "secondary-finding"
+priority = "essential"
+status = "initial"
+chart = "gaps.svg"
+text = """After the 2023-24 Bitcoin fee surge, the second and weaker test, transactions under $20 ran 41% below their expected path a year later. With a shorter trend window, that comparison becomes inconclusive.
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """After the 2023-24 Bitcoin fee surge, the second and weaker test, transactions under $20 ran 41% below their expected path a year later.
+
+With a shorter trend window, that comparison becomes inconclusive."""
+[[post.claims]]
+claim = "2023-24 second and weaker test: 41% below expected path; shorter trend window makes it inconclusive"
+support = "In 30 seconds: '2023–24, the second and weaker test: 41% below the expected path ... with a shorter trend window, both trend comparisons become inconclusive'."
+
+[[post]]
+id = "not-payments"
+type = "limitation"
+priority = "high"
+status = "initial"
+text = """Bitcoin's public record lists transactions, not purchases. A study of small transactions after fee surges counts transaction shapes, so it cannot say whether fewer people made small payments.
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """Bitcoin's public record lists transactions, not purchases.
+
+Our study of small transactions after fee surges counts transaction shapes, so it cannot say whether fewer people made small payments."""
+[[post.claims]]
+claim = "Record lists transactions not purchases; counts shapes, cannot say whether fewer people paid"
+support = "Why fee surges hit: 'Bitcoin's public record lists transactions, not purchases.' What we can't tell: 'It counts transaction shapes, not payments, so it cannot say whether fewer people made small payments.'"
+
+[[post]]
+id = "price-moves-bands"
+type = "method"
+priority = "high"
+status = "reserve"
+text = """Counting in dollars has a side effect: when bitcoin's price rises, an unchanged transaction can leave the under-$20 group. That is why we also counted in fixed bitcoin amounts.
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """Counting Bitcoin transactions in dollars has a side effect: when the price rises, an unchanged transaction can leave the under-$20 group without anything about it changing.
+
+That is why we also counted in fixed bitcoin amounts."""
+[[post.claims]]
+claim = "Price rise moves unchanged transactions out of under-$20; hence a fixed-amount count"
+support = "The price check: 'When bitcoin's price rises ... an unchanged transaction can move out of the under-$20 group ... without anything about either changing.' and 'So we set a check in advance: count transactions in fixed bitcoin amounts'."
+
+[[post]]
+id = "hysteresis"
+type = "implication"
+priority = "optional"
+status = "reserve"
+text = """Economists call it hysteresis when a temporary shock leaves a lasting mark. Small-dollar Bitcoin activity a year after two fee surges fits that, but one window can't show it, or say who stopped or why.
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """Economists call it hysteresis when a temporary shock leaves a lasting mark.
+
+Small-dollar Bitcoin activity a year after two fee surges is consistent with it, but one window can't show it, or say who stopped or why."""
+[[post.claims]]
+claim = "Hysteresis definition; consistent with it, one window cannot show it or say who stopped or why"
+support = "Why fee surges hit: 'Economists call it hysteresis when a temporary shock leaves a lasting mark. ... That is consistent with hysteresis but cannot show it, because it measures one window, not an unbroken gap, and it cannot say which users stopped or why.'"
+
+[[post]]
+id = "yearly-peak"
+type = "historical-change"
+priority = "high"
+status = "reserve"
+chart = "annual.svg"
+text = """Small Bitcoin transactions, counted in 2024 dollars, have been lower every year since their peak. A yearly total can't say whether that is a fee surge's mark or a long trend.
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """Small Bitcoin transactions, counted in 2024 dollars, have been lower every year since their peak.
+
+A yearly total can't say whether that is a fee surge's lasting mark or a long trend; comparing each surge with its earlier path can."""
+[[post.claims]]
+claim = "Lower every year since the peak; yearly total can't tell surge mark from trend"
+support = "Yearly chart note: 'The count peaked in 2016, with 2017 second, and has been lower in every year since, but a yearly total cannot say whether that is a surge's lasting mark or a long trend, which is what the comparisons below are for.'"
+
+[[post]]
+id = "off-chain-question"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """Next question from our fee-surge study: did small-value use of Lightning or custodial platforms change after each surge, and does any change line up with the gap on Bitcoin's main chain?
+
+https://theeconomicnode.com/research/small-dollar-on-chain-activity-lagged-after-two-fee-surges/"""
+x_text = """A next question from our study of small Bitcoin transactions after fee surges:
+
+Did small-value use of Lightning or custodial platforms change after each surge, and does any change line up with the main-chain gap?"""
+[[post.claims]]
+claim = "Open question: Lightning or custodial small-value use after each surge, lining up with main-chain gap"
+support = "Next questions: 'Did small-value use of Lightning or custodial platforms change after each surge, and does any change line up with the main-chain gap?'"
