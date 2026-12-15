@@ -1,76 +1,91 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video",
- "post_sha256": "b1e31f027ca89de645e529601cedc1afe53b58f27fe48fb3c31e4fb29ee91d8a",
+ "post_sha256": "8391d45d4da8ff9c3580d577beeed24009187b8d57bd02f57b6e98f7e2bad7da",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0175,
+ "reviewed_with": 1,
+ "cost_usd": 0.0796,
  "usage": {
-  "prompt_tokens": 24300,
-  "completion_tokens": 7378,
-  "total_tokens": 31678,
+  "prompt_tokens": 20376,
+  "completion_tokens": 3880,
+  "total_tokens": 24256,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3591,
+   "reasoning_tokens": 2746,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The title and numerical claims match the study. Add the study link on Bluesky, repair the truncated video description for accessibility, and verify the video licence before stating it.",
+ "verdict": "No publication-blocking claim errors. The platform copy supports the main finding and distinguishes the fitted gap from the pooled comparison; restore the truncated video alt text and carry the coin-movement caveat into the video itself.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 9,
-   "where": "Bluesky, part 1",
-   "problem": "The Bluesky copy ends at “6.5 in 2023–25” without linking to the original study. The YouTube link already satisfies the rule.",
-   "fix": "Append https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"
+   "rule": 5,
+   "where": "video alt, chart credits and slope chart",
+   "problem": "The alt text says '3 charts from the study' without retaining their published source credit. The slope-chart description ends at 'The lines converg' and does not give the three date ranges or say that the rates are per year.",
+   "fix": "Retain 'Source: The Economic Node.' for each chart. For the slope chart, use 'Big and small coins converged' and 'How many times a year each coin size was spent, for the amount held', with '2014–19, 2020–22 and 2023–25'."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 5,
-   "where": "Video alt and chart captions",
-   "problem": "“Each with its published caption” is followed by chart descriptions drawn from the published alt fields, not the caption fields. The supplied description cuts off at “The lines converg,” leaving the slope chart without its conclusion, explicit date ranges or annual unit. None of the supplied chart descriptions gives the source credit.",
-   "fix": "Restore the full descriptions and retain “Source: The Economic Node” with each chart. Label the slope chart “How many times a year each coin size was spent, for the amount held,” name the periods “2014–19, 2020–22 and 2023–25,” and use the published captions where captions are intended."
+   "rule": 2,
+   "where": "video alt, title-card finding",
+   "problem": "'Bitcoin in large coins is spent far more often' is the published finding, but the supplied video description does not carry the qualification that spending includes movement between one owner's wallets. The platform copy does; viewers should not have to read it to know that the video is not measuring payments between people.",
+   "fix": "Add to the video and reflect in the alt text: 'This is about coins, not people, and coin movement includes transfers between one owner's own wallets.'"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 10,
-   "where": "YouTube, part 1 sign-off",
-   "problem": "“CC BY 4.0” asserts a reuse licence for the video that the supplied study does not establish. The page identifies the data as CC0 and the code as MIT; neither establishes the video's licence.",
-   "fix": "Remove “CC BY 4.0” unless a human verifies that it applies to the video."
+   "rule": 3,
+   "where": "video alt, heatmap",
+   "problem": "'From 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly' follows the study's chart alt, but blurs the timing of the smallest band's rise. The article and the caption in the claim table place the clear shift after 2022.",
+   "fix": "Use the published caption: 'Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.'"
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“1,000–10,000-sat coins (incl. own-wallet transfers)” uses an unexplained unit and compressed shorthand where the study supplies plain wording.",
-   "fix": "Use “including transfers between one owner's own wallets” and add “A sat is a hundred-millionth of a bitcoin.”"
+   "severity": "major",
+   "rule": 3,
+   "where": "video, slope-chart caption in the claim table",
+   "problem": "'Across the three periods the lines for big and small coins converge' can read as convergence in each successive period. The end-band rates in the caption show that the two bands first moved farther apart, then converged after 2022.",
+   "fix": "Replace the lead-in with 'After 2022 the coin sizes moved toward each other, and not only at the top.' Keep the published rates."
   },
   {
    "id": "F5",
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, X and YouTube part 1; claim table",
+   "problem": "'39 times' and '1,000–10,000-sat coins' reproduce the approved short answer, but the ratio is rounded and the upper endpoint is a band label: outputs of exactly 10,000 sats belong to the next band.",
+   "fix": "Use 'about 39 times' and '1,000–9,999 sats' where the comparison band is named."
+  },
+  {
+   "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, part 1 study link and sign-off",
-   "problem": "“The full study, with its frozen protocol, data, code and reviews” adds methods-process detail to the link line. The sign-off also folds the promise into “The Economic Node: understanding…” instead of giving the standard promise line as written.",
-   "fix": "Use “The full study” for the link and set “Understanding Bitcoin's economy, one finding at a time.” as the standard promise line."
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "'1,000–10,000-sat coins' introduces 'sat' and uses 'coin' in its technical sense without a newcomer gloss.",
+   "fix": "Where space allows, use 'a sat is a hundred-millionth of a bitcoin' and explain a coin as 'an amount created by one transaction and used up whole by a later one.'"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, study link and sign-off",
+   "problem": "'With its frozen protocol, data, code and reviews' foregrounds methods-layer process at the link, and 'The Economic Node: understanding Bitcoin's economy, one finding at a time' does not preserve the promise line as a standalone sentence.",
+   "fix": "Label the link 'The full study, with its data, methods and limitations' and use 'Understanding Bitcoin's economy, one finding at a time.' as written."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video is captioned and silent, and whether all three displayed charts retain their source credits, units, periods and published captions.",
-  "Whether CC BY 4.0 applies to the video.",
-  "Whether the subscription link delivers new findings by email."
+  "Whether an AI-generated voice reads the on-screen text, and whether the rendered video retains each published chart caption, source credit, unit and date range; only the alt text and claim table were supplied.",
+  "Whether 'CC BY 4.0' applies to the video or its description. The source specifies CC0 for the study data and MIT for the code, but does not state the video's licence."
  ],
  "responses": {}
 }
