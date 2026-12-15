@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "theeconomicnode"
+dynamic = ["version"]
+description = "Load the open data behind The Economic Node's studies of Bitcoin as an economic system."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [{ name = "The Economic Node" }]
+keywords = ["bitcoin", "economics", "empirical economics", "open data", "research", "reproducibility"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas"]
+
+[project.urls]
+Homepage = "https://theeconomicnode.com"
+Research = "https://theeconomicnode.com/research/"
+"Data API" = "https://theeconomicnode.com/data/index.json"
+"How to use our data" = "https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+Source = "https://github.com/theeconomicnode/theeconomicnode/tree/main/python"
+
+[tool.setuptools.dynamic]
+version = { attr = "theeconomicnode.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
