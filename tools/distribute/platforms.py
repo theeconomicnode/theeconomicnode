@@ -106,6 +106,18 @@ def _check(r):
 
 # ---- Bluesky ------------------------------------------------------------------------------------------------------
 
+def bluesky_hashtag(text, facets):
+    """Adds #Bitcoin (founder, Dec 15, 2026) with its tag facet: on the line of a community tag if there is one."""
+    if q.HASHTAG.lower() in text.lower():
+        return text, facets
+    new = text + (' ' if facets and text.rstrip().split('\n')[-1].startswith('#') else '\n\n') + q.HASHTAG
+    if q.text_length('bluesky', new) > q.LIMITS['bluesky']:
+        return text, facets
+    start = len(new.encode()) - len(q.HASHTAG.encode())
+    return new, facets + [{'index': {'byteStart': start, 'byteEnd': len(new.encode())},
+                           'features': [{'$type': 'app.bsky.richtext.facet#tag', 'tag': q.HASHTAG[1:]}]}]
+
+
 def bluesky(post, parts):
     import requests
     service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
@@ -130,6 +142,7 @@ def bluesky(post, parts):
         text, tag_facets = part.get('text', ''), []
         if not prev:                  # community feed tag on the first post only (communities.py)
             text, tag_facets = C.bluesky_tag(post, text)
+            text, tag_facets = bluesky_hashtag(text, tag_facets)
         rec = {'$type': 'app.bsky.feed.post', 'text': text, 'langs': ['en'],
                'createdAt': dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}
         if f := facets(text) + tag_facets:
@@ -343,6 +356,8 @@ def nostr(post, parts):
     def send(part, prev):
         nonlocal root
         text = tag_text(part.get('text', ''), 'nostr', post.id)
+        if not prev:
+            text = q.with_hashtag(text, 'nostr')
         tags = []
         for img in part.get('images', []):
             mime, w, h = q.image_info(post.image_path(img))
@@ -558,7 +573,7 @@ def youtube(post, parts):
         'refresh_token': _env('YOUTUBE_REFRESH_TOKEN'), 'grant_type': 'refresh_token'})).json()['access_token']
     vid = post.data['video']
     path = os.path.join(post.dir, vid['file'])
-    desc = tag_text(parts[0].get('text', ''), 'youtube', post.id)
+    desc = q.with_hashtag(tag_text(parts[0].get('text', ''), 'youtube', post.id), 'youtube')
     meta = {'snippet': {'title': vid['title'], 'description': desc, 'tags': ['bitcoin', 'economics', 'research'],
                         'categoryId': '27', 'defaultLanguage': 'en'},     # 27 = Education
             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False,
@@ -785,7 +800,7 @@ def _mirror(platform):
             meta = meta or {}
             meta.setdefault(platform, {})['isAiGenerated'] = True
         text = tag_text(part.get('text', ''), platform, post.id)
-        if ai and AI_LINE not in text:
+        if ai and 'AI-generated voice' not in text:     # mirror_parts normally adds q.AI_VOICE_NOTE already
             text = f'{text}\n\n{AI_LINE}'
         return [buffer_create(platform, text, _buffer_assets(post, part, video, platform), meta)]
     send.__name__ = platform

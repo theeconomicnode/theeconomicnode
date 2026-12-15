@@ -81,7 +81,9 @@ Plain, precise, calm. Write like a careful researcher explaining a result to a s
 - Short sentences; active voice; one idea per post.
 - Numbers as numerals with units and ranges spelled out: "12% of outputs", "blocks 0 to 900,000", "January 2020 to June 2025".
 - No hype words (breaking, huge, massive, shocking), no rhetorical questions as hooks, no engagement bait ("thoughts?", "like and share").
-- Emoji: none. Hashtags: none, except at most one on Mastodon where it aids discovery (for example `#Bitcoin` or `#Economics`).
+- Emoji: none. Hashtags (founder, December 15, 2026): one `#Bitcoin` at the end of the first post on every platform except X, for discovery; added at send time and only where it fits (`postqueue.with_hashtag`). Bluesky's community tag (`#EconSky`, section 7e) sits on the same line. Nothing else.
+- Links (founder, December 15, 2026): every link must be clickable where the platform allows it. Bluesky gets link facets, Nostr, Threads and YouTube link URLs themselves, and X carries no links. Instagram and TikTok captions can't link, so study URLs become the short link `theeconomicnode.com/s/<id>`, with "(link in bio)" on Instagram.
+- Covers and thumbnails (founder, December 15, 2026): always the chart, never text alone or black. Vertical videos open on a title card with the key chart, YouTube gets the key chart card as its thumbnail (`thumbnail.py`), and Instagram images sit whole on a 4:5 canvas.
 - British spelling, as on the site (behaviour, organisation, licence).
 - Name what we don't know as readily as what we do.
 - Same message on every platform; only the length and link handling change.
