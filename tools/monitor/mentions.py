@@ -144,6 +144,23 @@ def src_bluesky(since, now, titles, get=C.get):
     return out
 
 
+def own_bluesky_did(get=C.get):
+    """Our Bluesky DID (public lookup, no login), to recognise bridged copies of our own posts on Nostr."""
+    try:
+        handle = read_json(os.path.join(ROOT, 'site.json')).get('bluesky', '')
+        return get('https://bsky.social/xrpc/com.atproto.identity.resolveHandle', {'handle': handle})['did'] if handle else ''
+    except Exception:
+        return ''
+
+
+def bridged_from_us(ev, own_ids):
+    """A Nostr copy of one of our own posts made by a bridge (NIP-48 "proxy" tag pointing at our account)."""
+    for t in ev.get('tags', []):
+        if t[:1] == ['proxy'] and len(t) > 1 and any(i and i in t[1] for i in own_ids):
+            return True
+    return False
+
+
 def own_nostr_pubkey():
     try:
         import platforms as P
@@ -153,7 +170,7 @@ def own_nostr_pubkey():
         return ''
 
 
-def src_nostr(since, now, titles, query=None):
+def src_nostr(since, now, titles, query=None, own_ids_lookup=True):
     if query is None:
         try:
             import follows
@@ -162,10 +179,11 @@ def src_nostr(since, now, titles, query=None):
         relays = (os.environ.get('NOSTR_SEARCH_RELAYS', '').strip() or follows.DEFAULT_SEARCH_RELAYS).split()
         query = lambda f: follows.query_relays(relays, f)[0]
     own = own_nostr_pubkey()
+    own_ids = [OWN_ORG, own_bluesky_did() if own_ids_lookup else '']
     out = []
     for q in queries(titles):
         for ev in query([{'kinds': [1, 30023], 'search': q.strip('"'), 'since': int(since.timestamp()), 'limit': 100}]):
-            if ev.get('pubkey') == own:
+            if ev.get('pubkey') == own or bridged_from_us(ev, own_ids):
                 continue
             text = ev.get('content', '')
             term = matched(text, titles)                     # relays without search support return anything
@@ -201,17 +219,34 @@ def page_check(url, titles, get=C.get):
     return matched(html.unescape(re.sub(r'<[^>]+>', ' ', body)), titles), linked
 
 
+def gdelt_phrase(q):
+    """GDELT phrase search takes words only: drop punctuation inside the quotes."""
+    return '"' + ' '.join(re.sub(r'[^\w ]+', ' ', q.strip('"')).split()) + '"' if q.startswith('"') else q
+
+
 def src_news(since, now, titles, get=C.get, pause=6):
-    seen, out, pages = set(), [], 0
-    for q in queries(titles):
-        raw = get('https://api.gdeltproject.org/api/v2/doc/doc', {
-            'query': q, 'mode': 'artlist', 'format': 'json', 'maxrecords': 250, 'sort': 'datedesc',
-            'startdatetime': since.strftime('%Y%m%d%H%M%S'), 'enddatetime': now.strftime('%Y%m%d%H%M%S')}, as_json=False)
-        raw = raw.decode('utf-8', 'replace').strip() if isinstance(raw, bytes) else (raw or '').strip()
-        if not raw.startswith('{'):
-            raise RuntimeError(f'GDELT answered without JSON: {raw[:80]!r}')
-        d = json.loads(raw)
-        for a in (d or {}).get('articles', []):
+    seen, out, pages, failed = set(), [], 0, []
+    qs = queries(titles)
+    for q in qs:
+        d = None
+        for attempt in range(2):
+            try:
+                raw = get('https://api.gdeltproject.org/api/v2/doc/doc', {
+                    'query': gdelt_phrase(q), 'mode': 'artlist', 'format': 'json', 'maxrecords': 250,
+                    'sort': 'datedesc', 'startdatetime': since.strftime('%Y%m%d%H%M%S'),
+                    'enddatetime': now.strftime('%Y%m%d%H%M%S')}, as_json=False)
+                raw = raw.decode('utf-8', 'replace').strip() if isinstance(raw, bytes) else (raw or '').strip()
+                if not raw.startswith('{'):
+                    raise RuntimeError(f'GDELT answered without JSON: {raw[:80]!r}')
+                d = json.loads(raw)
+                break
+            except Exception as e:
+                err = e
+                time.sleep(pause * 2)                        # usually 429: GDELT wants one request per 5 seconds
+        if d is None:
+            failed.append(f'{type(err).__name__}')
+            continue
+        for a in d.get('articles', []):
             url = a.get('url', '')
             if not url or url in seen or DOMAIN in urllib.parse.urlparse(url).netloc:
                 continue
@@ -234,7 +269,9 @@ def src_news(since, now, titles, get=C.get, pause=6):
                 term = f'query {q} (page not checked)'
             out.append(item('news', url, when, a.get('title', ''), term, linked,
                             {'site': a.get('domain', ''), 'language': a.get('language', '')}, 'article'))
-        time.sleep(pause)                                     # GDELT asks for one request every 5 seconds
+        time.sleep(pause)
+    if failed and len(failed) == len(qs):
+        raise RuntimeError(f'every GDELT query failed ({failed[0]})')
     return out
 
 
@@ -285,7 +322,7 @@ def run(store, public=None, days=None, only=None, dry_run=False, now=None, sourc
     since = now - dt.timedelta(days=days)
     seen = set(state.get('seen', []))
     new, counts, errors = [], {}, {}
-    for name, fn in (sources or SOURCES).items():
+    for name, fn in (SOURCES if sources is None else sources).items():
         if only and name not in only:
             continue
         try:
