@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Chartbook', '/chartbook/'), ('Upcoming releases', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Upcoming releases', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Media kit', '/media-kit/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
@@ -1931,8 +1931,8 @@ def chart_pages():
         body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
                 'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
-                'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us. '
-                '<a href="/chartbook/">The monthly chartbook</a> puts the key chart from each study on one page, with a PDF.</p>'
+                'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
+                + chartbook_box() +
                 f'<nav class="chart-topics" aria-label="Topics">{"".join(chips)}</nav><p class="chart-note" hidden></p>'
                 + ''.join(sections) + CHART_FILTER_JS)
         pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
@@ -1966,7 +1966,7 @@ CHARTBOOK_CSS = ('<style>.cb-stamp{border-left:3px solid var(--btc,#c2571a);padd
                  '.cb-item{margin:18px 0 34px;break-inside:avoid;page-break-inside:avoid}.cb-item h3{margin:0 0 4px}'
                  '.cb-q{margin:0 0 8px;color:var(--ink3,#59636e)}.cb-item figure{margin:10px 0}.cb-item img{width:100%;max-width:760px;height:auto;'
                  'border:1px solid var(--line,#d0d7de);background:#fff}.cb-item figcaption{margin-top:6px}.cb-meta{font-size:var(--t-small)}'
-                 '.cb-new{font-size:var(--t-small);font-weight:600;color:var(--btc,#c2571a);margin-left:6px}.cb-topic{margin-top:30px}'
+                 '.cb-box{margin:18px 0 22px;padding:14px 18px}.cb-box h2{margin:0 0 6px;font-size:1.2em}.cb-box p{margin:6px 0}.cb-new{font-size:var(--t-small);font-weight:600;color:var(--btc,#c2571a);margin-left:6px}.cb-topic{margin-top:30px}'
                  '.rel-list{list-style:none;padding:0}.rel-list li{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--line,#d0d7de)}'
                  '.rel-date{font-weight:600}.rel-list h2{font-size:1.25em;margin:4px 0}'
                  '@media print{.cb-item img{max-width:150mm}.cb-topic{margin-top:12px}}</style>')
@@ -1985,8 +1985,8 @@ def chartbook_body(ed, eds, home):
            f'through {CHARTBOOK.long_date(ed["cutoff"])}. A new edition comes out on the 1st of each month.</p>',
            '<p>Each chart is shown as its study published it, in the version current on that day: charts here never update '
            'themselves with newer data. Under each one: when its study was published, the version, and the period its data covers.</p>',
-           f'<p><!-- chartbook-pdf:{ed["id"]} -->'
-           + (' <a href="/chartbook/">Latest edition</a> · ' if not home and ed is not eds[0] else ' ')
+           f'<p><!-- chartbook-pdf:{ed["id"]} --> '
+           + ('<a href="/charts/#chartbook">Latest edition and earlier ones</a> · ' if ed is not eds[0] else '<a href="/charts/#chartbook">Earlier editions</a> · ')
            + '<a href="/charts/">Every chart</a> · <a href="/research/">All research</a> · <a href="/subscribe/">Get new studies by email</a></p>']
     if new:
         out.append('<p><b>New in this edition:</b> ' + '; '.join(f'<a href="{i["url"]}">{e(i["title"])}</a>' for i in new) + '.</p>')
@@ -2009,26 +2009,35 @@ def chartbook_body(ed, eds, home):
                        + (f' · <a href="{i["chart_page"]}">Use this chart</a>' if not i['superseded'] else '') + f'.{later}</p></article>')
         out.append('</section>')
     out.append(f'<p>Free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study.</p>')
-    if len(eds) > 1 and home:
-        out.append('<h2>Earlier editions</h2><ul>' + ''.join(
-            f'<li><a href="/chartbook/{x["id"]}/">{e(x["label"])}</a> ({len(x["items"])} chart{"s" if len(x["items"]) != 1 else ""})</li>'
-            for x in eds[1:]) + '</ul>')
     return CHARTBOOK_CSS + ''.join(out)
 
 def chartbook_pages():
+    """One page per edition, /chartbook/<YYYY-MM>/. The chartbook has no landing page of its own: it is a box at the
+    top of /charts/ (founder, December 16, 2026: the two pages looked too alike), and /chartbook/ redirects there."""
     eds = CHARTBOOK.editions(ROOT, REG)
-    if not eds: return []
-    desc = 'The key chart from every Bitcoin economics study we have published, in one page and a PDF, with a new edition each month.'
-    pages = [({'title': 'Chartbook', 'path': '/chartbook/', 'nav': 'research', 'date': eds[0]['issued'].isoformat(),
-               'seo_title': f'Bitcoin economics chartbook, {eds[0]["label"]} | {S["name"]}', 'description': desc},
-              chartbook_body(eds[0], eds, True))]
-    for ed in eds:
-        # The newest edition is also the /chartbook/ page, so its own address stays out of search until it is archived.
-        pages.append(({'title': f'Chartbook, {ed["label"]} edition', 'path': f'/chartbook/{ed["id"]}/', 'nav': 'research',
-                       'date': ed['issued'].isoformat(), 'noindex': ed is eds[0],
-                       'seo_title': f'Bitcoin economics chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
-                      chartbook_body(ed, eds, False)))
-    return pages
+    desc = 'The key chart from every Bitcoin economics study we have published, on one page and in a PDF: one dated edition a month.'
+    return [({'title': f'Chartbook, {ed["label"]} edition', 'path': f'/chartbook/{ed["id"]}/', 'nav': 'research',
+              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economics chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
+             chartbook_body(ed, eds, False)) for ed in eds]
+
+def chartbook_box():
+    """The monthly chartbook box at the top of /charts/: the latest edition, its PDF and the earlier editions."""
+    eds = CHARTBOOK.editions(ROOT, REG)
+    if not eds: return ''
+    e = html.escape; ed = eds[0]
+    earlier = (' Earlier editions: ' + ', '.join(f'<a href="/chartbook/{x["id"]}/">{e(x["label"])}</a>' for x in eds[1:]) + '.') if len(eds) > 1 else ''
+    return (f'<section class="note cb-box" id="chartbook"><h2>Monthly chartbook</h2>'
+            f'<p>The key chart from every study on one page, to read or print, with a new dated edition on the 1st of each month. '
+            f'Latest: the {e(ed["label"])} edition ({len(ed["items"])} chart{"s" if len(ed["items"]) != 1 else ""}).{earlier}</p>'
+            f'<p><!-- chartbook-pdf:{ed["id"]} --> <a href="/chartbook/{ed["id"]}/">Read it online</a></p></section>')
+
+def chartbook_redirect():
+    to = f'{S["base_url"]}/charts/#chartbook'; e = html.escape(to)
+    d = os.path.join(DIST, 'chartbook'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+        f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Chartbook</title>'
+        f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
+        f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
 
 def chartbook_check():
     """Every chartbook edition page shows an existing image, with alt text, for every chart it lists."""
@@ -2057,7 +2066,7 @@ def releases_page():
         body.append('<p class="note">Approved studies appear here with their release dates as soon as they are booked.</p>')
     body.append('<p>Add these dates to your calendar app with our <a href="/releases/calendar.ics">calendar file</a>, follow them in a '
                 'feed reader with the <a href="/releases/feed.xml">release feed</a>, or <a href="/subscribe/">get each new study by email</a>. '
-                'Everything already published is in the <a href="/research/">research register</a> and the <a href="/chartbook/">chartbook</a>.</p>')
+                'Everything already published is in the <a href="/research/">research register</a> and on our <a href="/charts/">charts page</a>, with its monthly chartbook.</p>')
     return ({'title': 'Upcoming releases', 'path': '/releases/', 'nav': 'research',
              'seo_title': f'Upcoming Bitcoin economics studies | {S["name"]}',
              'description': 'Approved studies of Bitcoin\'s economy booked for release, with their dates, as a page, a calendar file and a feed.'},
@@ -2750,6 +2759,7 @@ def build():
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
     write_release_feeds()
+    chartbook_redirect()
     short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -2833,7 +2843,7 @@ def build():
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
             f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
             f'- [Charts]({S["base_url"]}/charts/): every chart from our studies on its own page, with caption, limits, data and credit (CC BY 4.0)',
-            f'- [Chartbook]({S["base_url"]}/chartbook/): the key chart of every published study on one page and in a PDF, one dated edition a month',
+            f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
             f'- [Upcoming releases]({S["base_url"]}/releases/): approved studies booked for release, with dates; calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
@@ -2917,6 +2927,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
+        if rel == 'chartbook/index.html': continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head

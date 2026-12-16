@@ -21,6 +21,7 @@ Release calendar (/releases/, /releases/calendar.ics, /releases/feed.xml):
 
   python3 tools/chartbook.py editions      list the chartbook editions that exist today
   python3 tools/chartbook.py releases      list what the release calendar shows today
+  python3 tools/chartbook.py bookings OUT  write the bookings held in open release pull requests (Pages build)
 Standard library only. TEN_TODAY=YYYY-MM-DD overrides today's date (tests).
 """
 import datetime as dt, json, os, re, sys, tomllib
@@ -139,18 +140,61 @@ def pdf_name(eid):
 
 # ---------- release calendar ----------
 
-def releases(root, now=None):
-    """Booked, approved releases still to come: [{slug, title, date, question}] oldest first."""
+def releases(root, now=None, extra=None):
+    """Booked, approved releases still to come: [{slug, title, date, question}] oldest first. `extra` adds bookings
+    that are not on main yet (the release pull requests' own releases.toml entries, from `bookings`; the file named by
+    BOOKINGS_FILE in the Pages build); an entry on main wins over one from a pull request."""
     now = now or today()
     path = os.path.join(root, 'distribution', 'releases.toml')
     rel = tomllib.load(open(path, 'rb')).get('release', []) if os.path.isfile(path) else []
+    if extra is None and os.environ.get('BOOKINGS_FILE') and os.path.isfile(os.environ['BOOKINGS_FILE']):
+        extra = json.load(open(os.environ['BOOKINGS_FILE'], encoding='utf-8'))
+    on_main = {r.get('slug') for r in rel}
+    rel = rel + [r for r in (extra or []) if r.get('slug') not in on_main]
     out = []
     for r in rel:
         d = r.get('date'); d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d))
         if r.get('status', 'scheduled') != 'scheduled' or d < now or not r.get('title'): continue
-        q = (r.get('question') or '').strip() or _json(os.path.join(root, 'studies', r['slug'], 'study.json')).get('reader_question') or ''
+        q = ((r.get('question') or '').strip() or _json(os.path.join(root, 'studies', r['slug'], 'study.json')).get('reader_question')
+             or r.get('reader_question') or '')
         out.append({'slug': r['slug'], 'title': r['title'], 'date': d, 'question': q})
     return sorted(out, key=lambda r: r['date'])
+
+
+def bookings(repo, token=None):
+    """Release bookings that exist only in open release pull requests. Each approved study's release pull request books
+    its day in its own copy of distribution/releases.toml (release_slot.py assign, run only after the founder's
+    approve), so main does not see it until the release morning. Reads, for every open, non-draft pull request from
+    this repository, its releases.toml and the booked study's reader_question. Read-only GitHub API calls."""
+    import base64, urllib.request
+
+    def get(path):
+        req = urllib.request.Request(f'https://api.github.com/repos/{repo}/{path}', headers={'Accept': 'application/vnd.github+json',
+                                     'User-Agent': 'release-calendar', **({'Authorization': f'Bearer {token}'} if token else {})})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+
+    def file(path, ref):
+        try:
+            return base64.b64decode(get(f'contents/{path}?ref={ref}')['content']).decode('utf-8')
+        except Exception:
+            return None
+
+    main = {r.get('slug') for r in tomllib.loads(file('distribution/releases.toml', 'main') or '').get('release', [])}
+    out, seen = [], set()
+    for pr in get('pulls?state=open&per_page=100'):
+        if pr.get('draft') or (pr.get('head') or {}).get('repo', {}).get('full_name') != repo: continue
+        sha = pr['head']['sha']
+        text = file('distribution/releases.toml', sha)
+        if not text: continue
+        for r in tomllib.loads(text).get('release', []):
+            if r.get('status', 'scheduled') != 'scheduled' or r.get('slug') in main or r.get('slug') in seen: continue
+            sj = json.loads(file(f'studies/{r["slug"]}/study.json', sha) or '{}')
+            if not sj: continue   # only a pull request that carries the booked study itself counts
+            seen.add(r['slug'])
+            out.append({'slug': r['slug'], 'title': r.get('title') or sj.get('title') or '', 'date': str(r['date']),
+                        'status': 'scheduled', 'question': r.get('question') or '', 'reader_question': sj.get('reader_question') or ''})
+    return out
 
 
 def _ics_text(s):
@@ -207,6 +251,15 @@ def main(argv):
             print(f'{ed["id"]}: issued {ed["issued"]}, cut-off {ed["cutoff"]}, {len(ed["items"])} chart(s)')
             for i in ed['items']:
                 print(f'  {i["published"]} v{i["version"]} {i["title"]}' + (' (new)' if i['new'] else ''))
+        return 0
+    if argv[:1] == ['bookings']:
+        # python3 tools/chartbook.py bookings OUT.json  (Pages build; never fails it: an error writes an empty list)
+        try:
+            found = bookings(os.environ.get('GITHUB_REPOSITORY', 'theeconomicnode/theeconomicnode'), os.environ.get('GITHUB_TOKEN'))
+        except Exception as e:
+            print(f'bookings: could not read open release pull requests ({type(e).__name__}: {e}); main only'); found = []
+        json.dump(found, open(argv[1], 'w', encoding='utf-8'), indent=1)
+        print(f'bookings: {len(found)} booked release(s) from open pull requests')
         return 0
     if argv[:1] == ['releases']:
         for r in releases(ROOT):
