@@ -20,8 +20,15 @@ translations/
   <english path>/                   e.g. research/<slug>/ or methods/notes/<name>/
     <lang>.json                     one {"kind", "en", "tr"} pair per segment (es, pt-BR, zh-Hans, ja, ko)
     review-<lang>.json, .md         the outside review of that language's current text (written by CI)
+  _home/                            the language landing pages (/es/, /pt/, /zh/, /ja/, /ko/)
+    source.html                     their English text (title and description in the first-line comment)
+    <lang>.json, review-<lang>.*    translated and reviewed like any page (path /_home/)
   _batch.json                       only while a review batch is pending on a branch (never on main)
 ```
+
+**Language landing pages (founder, Dec 15, 2026).** Each language has a landing page at its own folder (`/es/`, `/pt/`, `/zh/`, `/ja/`, `/ko/`) in place of a translation of the English homepage, which changes too often to keep reviewed. Its fixed text is `_home/source.html`, translated and reviewed like any page (`translate.py prepare /_home/`); build.py puts it inside the homepage's header and footer and adds the list of that language's live pages (studies, then methods notes) from their own reviewed titles and descriptions, so a new translation appears there as soon as it is live, without another review. A landing page is published once its own text is reviewed and its language has at least one live page; it links to the English homepage with hreflang, and the homepage links back. Editing `source.html` restarts its five reviews, like any English edit.
+
+**Site pages (founder, Dec 16, 2026).** The research register (`/research/`), About (`/about/`) and Get new research (`/subscribe/`) are translated like any page (`translate.py prepare /about/`; `translation.SITE_PAGES`), each in its own pull request, and `translate.py todo` lists them when their English changes. Contact, the media kit, Terms, Privacy and the methods page stay in English. Parts of these pages that change with every publication are marked `<!--tr-keep-->` in build.py and are neither translated nor reviewed: the register's lists of studies and methods notes (`<!--tr-keep:list-->`) show each page that is live in the reader's language with its own reviewed title and description, linked to the translation, and every other page in English, labelled as such; About's "where things stand" count and per-study record appear in English. So a new publication never takes these translations offline, while an edit to their fixed text does, as on any page. On every translated page, links to our pages that are live in the same language (the header's Research, About and Subscribe, the logo once the landing page is live) go to those translations; there is still no visible language switch.
 
 Charts that are inline SVG get their labels translated (each `<text>` is a segment). Data, code, downloadable files and the site navigation stay in English. Translated pages are not part of a study's Zenodo deposit or its release check, so adding or fixing a translation never changes a study's version or DOI.
 
