@@ -242,7 +242,8 @@ def main(argv):
                 sent = P.PUBLISHERS[p](post, parts)
                 state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent],
                                        'ids': [x['id'] for x in sent], 'labels': post.labels,
-                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind})
+                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
+                                       **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
                 log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
             except P.Partial as e:
                 state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
