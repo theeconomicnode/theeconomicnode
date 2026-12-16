@@ -18,7 +18,7 @@ review in the pull request before merging; the merge remains the only approval.
 The key: secret OPENAI_TRANSLATION_KEY, the separate OpenAI project key with a hard monthly budget that the translation
 review already uses (no new account or setup). Without a key it does nothing and says so.
 """
-import argparse, datetime as dt, hashlib, json, os, re, sys
+import argparse, datetime as dt, hashlib, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -127,22 +127,67 @@ MULTI = ('This request holds several posts that draw on the same published sourc
          '"findings": [...], "could_not_verify": [...]}, ...]}, one entry per post, each with the fields the brief asks for.')
 
 
+_SOURCE_SHA = {}
+
+
+def source_sha(post):
+    """Hash of the published source text sent with the post (cached per source page)."""
+    key = post.source or ''
+    if key not in _SOURCE_SHA:
+        _SOURCE_SHA[key] = hashlib.sha256(source_text(post).encode()).hexdigest()
+    return _SOURCE_SHA[key]
+
+
+def reuse_review(p, brief_sha):
+    """Copy a review of the same post text, brief and source text from another branch instead of paying for it again.
+    Daily API audit, Dec 16, 2026: a post that sits on two pull request branches was reviewed once on each (about
+    $0.20-0.60 a day). The review is unchanged: the reviewer saw exactly this input. Records written before
+    Dec 16, 2026 carry no source_sha256, so they are never reused."""
+    rel = os.path.relpath(os.path.join(p.dir, 'review.json'), q.ROOT)
+    try:
+        commits = subprocess.run(['git', 'log', '--all', '--format=%H', '--', rel], cwd=q.ROOT, capture_output=True,
+                                 text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    want = (post_sha(p), brief_sha, source_sha(p))
+    for c in commits[:50]:
+        try:
+            rec = json.loads(subprocess.run(['git', 'show', f'{c}:{rel}'], cwd=q.ROOT, capture_output=True, text=True,
+                                            check=True).stdout)
+        except (OSError, subprocess.CalledProcessError, ValueError):
+            continue
+        if not isinstance(rec, dict) or (rec.get('post_sha256'), rec.get('brief_sha256'), rec.get('source_sha256')) != want:
+            continue
+        rec['reused_from'] = c[:12]   # same record otherwise, so the monthly cost check counts its cost once
+        json.dump(rec, open(os.path.join(p.dir, 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        write_md(p, rec, rec.get('cost_usd') or 0, rec.get('reviewed_with') or 1)
+        print(f'Reused the review of {p.id} from commit {c[:12]}: same text, brief and source, no call.')
+        return True
+    return False
+
+
 def write(p, out, brief_sha, source_sent, cost, shared, usage=None):
     findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
                  'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
                 for i, f in enumerate(out.get('findings') or [], 1)]
     rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR_MODEL[0], 'date': dt.date.today().isoformat(),
-           'brief_sha256': brief_sha, 'source_sent': source_sent, 'reviewed_with': shared, 'cost_usd': round(cost, 4),
+           'brief_sha256': brief_sha, 'source_sha256': source_sha(p), 'source_sent': source_sent, 'reviewed_with': shared,
+           'cost_usd': round(cost, 4),
            'usage': usage or {},   # raw usage of the shared call, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
     json.dump(rec, open(os.path.join(p.dir, 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    write_md(p, rec, cost, shared)
+    blocking = sum(x['severity'] == 'critical' for x in findings)
+    print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical (blocking), about ${cost:.2f}')
+
+
+def write_md(p, rec, cost, shared):
+    findings = rec['findings']
     md = [f'# Outside review of {p.id}', '', f'Outside AI review against the published source and the ten editorial rules; '
           f'not peer review. {rec["model"]}, {rec["date"]}, about ${cost:.2f}'
           + (f' (one call shared by {shared} posts on the same source)' if shared > 1 else '') + '.', '', rec['verdict'], '', '## Findings', '']
     md += [f'- **{x["id"]}** ({x["severity"]}, rule {x["rule"]}, {x["where"]}): {x["problem"]}  \n  Fix: {x["fix"]}' for x in findings] or ['None.']
     open(os.path.join(p.dir, 'review.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
-    blocking = sum(x['severity'] == 'critical' for x in findings)
-    print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical (blocking), about ${cost:.2f}')
 
 
 TR_MODEL = ['']
@@ -168,6 +213,8 @@ def main(argv):
                              cwd=q.ROOT, capture_output=True, text=True, check=True).stdout.split()
         changed = {f.split('/')[2] for f in out if f.count('/') >= 3}
         work = [p for p in work if p.id in changed]
+    if not a.dry_run:
+        work = [p for p in work if not reuse_review(p, brief_sha)]
     if not work:
         print('Nothing to review: every post has a review of its current text.')
         return 0
