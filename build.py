@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Media kit', '/media-kit/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
@@ -136,6 +136,8 @@ def page_ld(meta, url, title):
                       'image': b + meta.get('image', S['og_image']), 'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
                       'isPartOf': {'@id': url + '#page'}})
     graph.insert(2, pg)
+    for n in meta.get('ld_extra') or []:  # e.g. a chart page's ImageObject (chart_pages)
+        graph.append(n); pg['primaryImageOfPage'] = {'@id': n['@id']}
     return {'@context': 'https://schema.org', '@graph': graph}
 
 def page(meta, body):
@@ -1800,6 +1802,150 @@ MEDIA_KIT_CSS = ('<style>.mk-study{margin:0 0 30px;padding:0 0 22px;border-botto
                  '.mk-acts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-small)}.mk-study details{margin:10px 0 0;font-size:var(--t-small)}'
                  '.mk-study pre{white-space:pre-wrap}</style>')
 
+# ---------- chart pages for image search (founder approval, December 16, 2026: idea 6 of the owned-channels list) ----------
+# Study pages draw their charts as inline SVG, which image search does not index. Each reusable chart therefore also
+# gets its own page, /charts/<study-slug>-<chart>/, with the chart as an ordinary image under a descriptive file name,
+# its caption, alt text, "what it doesn't show" line, credit and licence, and schema.org ImageObject markup with the
+# licence fields Google Images reads ("Licensable"). Generated from the published record only; nothing is written for it.
+
+CHART_TITLES = (json.load(open(os.path.join(ROOT, 'content', 'chart-titles.json'), encoding='utf-8'))
+                if os.path.isfile(os.path.join(ROOT, 'content', 'chart-titles.json')) else {})
+CHART_IMAGES = []   # (source file, destination under dist/) copied once the study folders are built
+IMAGE_SITEMAP = {}  # page URL -> [image URL] for the sitemap's image entries
+
+def chart_short_title(c):
+    """A short name for a chart from its caption: the part before the first colon or semicolon, else the first
+    sentence, cut at a word boundary to about 70 characters."""
+    cap = (c.get('caption') or c.get('alt') or '').strip()
+    seg = re.split(r'(?<=[a-z0-9)])[:;]\s|\.\s', cap)[0].strip().rstrip('.')
+    if len(seg) > 72:
+        seg = seg[:72].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    return seg
+
+def chart_entries():
+    """[(study entry, study.json, chart, page slug, image file name, image source path, generated)] for every reusable chart
+    of every published study. The page slug is the study slug plus the chart's file stem, so it never changes when a
+    caption is reworded. The image is the study's chart card (cards/<stem>.png, with the credit drawn in) when there is
+    one, else the embed SVG (also with the credit drawn in), which the build writes into the study folder."""
+    out = []
+    for st in REG['studies']:
+        if not st.get('published'): continue
+        sj = study_json(st['slug'])
+        for c in CORPUS.embed_charts(sj):
+            if not os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', c['file'])): continue
+            stem = CORPUS.chart_stem(c['file']); slug = f'{st["slug"]}-{stem}'
+            png = os.path.join(ROOT, 'studies', st['slug'], 'cards', stem + '.png')
+            if os.path.isfile(png):
+                out.append((st, sj, c, slug, slug + '-chart.png', png, False))
+            else:
+                out.append((st, sj, c, slug, slug + '-chart.svg', os.path.join(DIST, 'research', st['slug'], 'embed', stem + '.svg'), True))
+    return out
+
+def png_size(path):
+    try:
+        with open(path, 'rb') as fh:
+            head = fh.read(24)
+        if head[:8] == b'\x89PNG\r\n\x1a\n':
+            return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+    except OSError:
+        pass
+    return None
+
+def chart_pages():
+    """(meta, body) for each chart page and for the /charts/ index; records the images to copy and the sitemap entries."""
+    e = html.escape; b = S['base_url']; pages = []; cards = []
+    entries = chart_entries()
+    for st, sj, c, slug, img_name, src, generated in entries:
+        url = f'/charts/{slug}/'; img = f'/charts/img/{img_name}'; study = f'/research/{st["slug"]}/'
+        title = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
+        alt = c.get('alt') or c.get('caption') or title
+        cap = c.get('caption') or ''
+        qual = sj.get('does_not_show') or ''
+        version = str(sj.get('version') or st.get('version') or '')
+        period = sj.get('period') or st.get('date')
+        credit = f'Source: The Economic Node, "{st["title"]}" ({period}). CC BY 4.0'
+        stem = CORPUS.chart_stem(c['file'])
+        csv_name = os.path.splitext(c['file'])[0] + '.csv'
+        data = f'{study}outputs/{csv_name}' if os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', csv_name)) else f'{study}#data'
+        size = None if generated else png_size(src)
+        CHART_IMAGES.append((src, os.path.join('charts', 'img', img_name)))
+        IMAGE_SITEMAP[b + url] = [b + img]
+        obj = {'@type': 'ImageObject', '@id': b + url + '#image', 'contentUrl': b + img, 'url': b + img, 'name': title,
+               'caption': cap or title, 'description': alt, 'encodingFormat': 'image/png' if img_name.endswith('.png') else 'image/svg+xml',
+               'license': LICENCE_URL, 'acquireLicensePage': f'{b}/licence/', 'creditText': credit,
+               'copyrightNotice': f'{S["name"]}, CC BY 4.0', 'creator': {'@id': b + '/#org'}, 'copyrightHolder': {'@id': b + '/#org'},
+               'datePublished': sj.get('updated') or st.get('date'), 'representativeOfPage': True, 'isAccessibleForFree': True,
+               'isPartOf': {'@type': 'ScholarlyArticle', 'name': st['title'], 'url': b + study}, 'mainEntityOfPage': b + url}
+        if size: obj['width'], obj['height'] = size
+        body = CHART_CSS + (f'<p class="muted"><a href="/charts/">Charts</a> · from the study <a href="{study}">{e(st["title"])}</a></p>'
+                f'<h1>{e(title)}</h1>'
+                f'<figure class="chart-page"><a href="{img}"><img src="{img}" alt="{e(alt)}"'
+                + (f' width="{size[0]}" height="{size[1]}"' if size else '') + '></a>'
+                + (f'<figcaption>{e(cap)}</figcaption>' if cap else '') + '</figure>'
+                + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
+                + f'<p>From <a href="{study}">{e(st["title"])}</a>' + (f', version {e(version)}' if version else '')
+                + (f'. <a href="{e(study + "#" + c["figure"])}">See this chart in the study</a>' if c.get('figure') else '') + '.</p>'
+                f'<h2>Use this chart</h2>'
+                f'<p>Free to republish, in print or online, under <a href="{LICENCE_URL}">CC BY 4.0</a>. Keep the credit and link the study:</p>'
+                f'<div class="note">{e(credit)}</div>'
+                f'<p class="mk-acts"><a href="{img}" download>Download image (credit included)</a> · '
+                f'<a href="{study}embed/{stem}.svg" download>SVG</a> · <a href="{study}embed/{stem}-embed.txt">Embed code</a> · '
+                f'<a href="{data}">Chart data</a> · <a href="{study}press.md">Reuse package</a></p>')
+        desc = cap or alt
+        if len(desc) < 70: desc = f'{desc.rstrip(".")}. Chart from our study "{st["title"]}", free to reuse with credit.'
+        desc = desc if len(desc) <= 158 else desc[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+        seo = title if len(title) <= 60 else title[:60].rsplit(' ', 1)[0].rstrip(',;:(')
+        pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
+                       'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
+                       'ld_extra': [obj], 'chart_page': True}, body))
+        cards.append((st, url, img, title, alt, size))
+    if entries:
+        grid = ''.join(f'<li><a href="{u}"><img src="{i}" alt="{e(a)}" loading="lazy"' + (f' width="{z[0]}" height="{z[1]}"' if z else '')
+                       + f'><span>{e(t)}</span></a><p class="muted">From <a href="/research/{st["slug"]}/">{e(st["title"])}</a></p></li>'
+                       for st, u, i, t, a, z in cards)
+        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, each on its own page with its '
+                'caption, what it doesn\'t show, its data and how to reuse it.</p>'
+                f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
+                'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
+                f'<ul class="chart-grid">{grid}</ul>')
+        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
+                       'description': 'Charts from our Bitcoin economics studies, free to republish under CC BY 4.0, each with its caption, limits, data and credit.'},
+                      CHART_CSS + body))
+    return pages
+
+CHART_CSS = ('<style>.chart-page{margin:16px 0}.chart-page img{width:100%;height:auto;border:1px solid var(--rule,#ddd);background:#fff}'
+             '.chart-page figcaption{margin-top:8px}.chart-grid{list-style:none;padding:0;display:grid;gap:20px;'
+             'grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.chart-grid img{width:100%;height:auto;border:1px solid var(--rule,#ddd);'
+             'background:#fff}.chart-grid a span{display:block;margin-top:6px;font-weight:600}</style>')
+
+def copy_chart_images():
+    """Copies each chart page's image under its descriptive name; run after the study folders (and their embed SVGs) exist."""
+    for src, rel in CHART_IMAGES:
+        if os.path.isfile(src):
+            os.makedirs(os.path.dirname(os.path.join(DIST, rel)), exist_ok=True)
+            shutil.copy(src, os.path.join(DIST, rel))
+
+def chart_pages_check():
+    """Every reusable chart of a published study has a chart page whose image exists, carries alt text and ImageObject
+    markup with the licence fields, and the /charts/ index lists it."""
+    bad = []
+    idx = os.path.join(DIST, 'charts', 'index.html')
+    listing = open(idx, encoding='utf-8').read() if os.path.isfile(idx) else ''
+    for st, sj, c, slug, img_name, src, generated in chart_entries():
+        f = os.path.join(DIST, 'charts', slug, 'index.html'); where = f'charts/{slug}'
+        if not os.path.isfile(f): bad.append(f'{where}: chart page not built'); continue
+        doc = open(f, encoding='utf-8').read()
+        if not os.path.isfile(os.path.join(DIST, 'charts', 'img', img_name)): bad.append(f'{where}: image charts/img/{img_name} missing')
+        if not re.search(r'<img src="/charts/img/' + re.escape(img_name) + r'" alt="[^"]{20,}"', doc): bad.append(f'{where}: chart image lacks alt text')
+        objs = [n for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)
+                for n in (json.loads(blob).get('@graph') or [json.loads(blob)]) if n.get('@type') == 'ImageObject']
+        if not objs or not all(objs[0].get(k) for k in ('contentUrl', 'license', 'acquireLicensePage', 'creditText', 'creator')):
+            bad.append(f'{where}: ImageObject markup missing or lacks licence fields')
+        if f'href="/charts/{slug}/"' not in listing: bad.append(f'{where}: not listed on /charts/')
+        if not CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])):
+            print(f'WARNING: {where}: no search title in content/chart-titles.json (using the start of its caption)')
+    return bad
+
 def media_kit_body():
     """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
     our research. Generated entirely from the published record (studies.json, each study.json, the facts files and the
@@ -1852,7 +1998,7 @@ def media_kit_body():
             '<p>Every chart above may be republished, in print or online, free of charge under '
             '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. "Download (credit included)" gives an image with the '
             'credit and a link to the study drawn in; "Embed code" gives a ready-made HTML snippet. Each study page also has an '
-            '"Embed this chart" link under every chart. The full list, with images, data and credits, is in our '
+            '"Embed this chart" link under every chart, and every chart has its own page on our <a href="/charts/">charts page</a>. The full list, with images, data and credits, is in our '
             '<a href="/data/charts.json">chart index</a>.</p>',
             '<p>Please keep the chart\'s caption and its "what it doesn\'t show" line with it, and link the study.</p>',
             '<h2 id="credit">How to credit, link and cite us</h2>',
@@ -1889,6 +2035,53 @@ def media_kit_body():
             '<p>We can explain our findings and methods. We don\'t give investment advice, price views or trading signals.</p>']
     return '\n'.join(out)
 
+def iso_coverage(slug, csvs, period=''):
+    """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
+    Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
+    has one, from the years named in the study's period text. '' when neither gives a span."""
+    lo = hi = None
+    for f in csvs:
+        path = os.path.join(ROOT, 'studies', slug, f)
+        if not os.path.isfile(path): continue
+        with open(path, encoding='utf-8') as fh:
+            head = fh.readline().strip().split(',')
+            col = next((i for i, c in enumerate(head) if c in ('day', 'date')), None)
+            ycol = next((i for i, c in enumerate(head) if c in ('year', 'y')), None)
+            if col is None and ycol is None: continue
+            for line in fh:
+                cells = line.rstrip('\n').split(',')
+                v = cells[col] if col is not None else cells[ycol]
+                if col is not None and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', v): continue
+                if col is None and not re.fullmatch(r'\d{4}', v): continue
+                lo = v if lo is None or v < lo else lo; hi = v if hi is None or v > hi else hi
+    if lo is None:
+        years = sorted(set(re.findall(r'\b(20[0-3]\d)\b', period or '')))
+        if years: lo, hi = years[0], years[-1]
+    return f'{lo}/{hi}' if lo and hi and lo != hi else (lo or '')
+
+def measured_variables(slug, csvs):
+    """schema.org variableMeasured for each published CSV: one PropertyValue per column, described from the
+    "| Column | Meaning |" table under that file's heading in data/README.md, else named from the CSV header."""
+    readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
+    text = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
+    out, seen = [], set()
+    for f in csvs:
+        name = f.split('/')[-1]
+        sec = re.search(r'^##\s+' + re.escape(name) + r'\b.*?$(.*?)(?=^##\s|\Z)', text, re.M | re.S)
+        rows = re.findall(r'^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$', sec.group(1) if sec else '', re.M)
+        desc = {}
+        for cols, meaning in rows:
+            if cols.lower() == 'column' or set(cols) <= set('-: '): continue
+            for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
+        path = os.path.join(ROOT, 'studies', slug, f)
+        header = open(path, encoding='utf-8').readline().strip().split(',') if os.path.isfile(path) else []
+        for c in header or list(desc):
+            if c in seen: continue
+            seen.add(c)
+            d = desc.get(c) or next((v for k, v in desc.items() if '…' in k and c.startswith(k.split('…')[0].strip().rstrip('_').rsplit('_', 1)[0])), '')
+            out.append({k: v for k, v in {'@type': 'PropertyValue', 'name': c, 'description': d[:300]}.items() if v})
+    return out
+
 def study_head(entry, sj, files, head_doc=''):
     """Scholarly markup for a published study page, from its study.json: Highwire citation_* tags (Google Scholar,
     Zotero) and JSON-LD ScholarlyArticle + Dataset (Google, Dataset Search, AI crawlers). Added to the study's own
@@ -1909,8 +2102,11 @@ def study_head(entry, sj, files, head_doc=''):
                'keywords': [k for k in dict.fromkeys(['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')] + list(sj.get('keywords') or [])) if k],
                'subjectOf': {'@id': url + '#article'},
                'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
-    if sj.get('period'): dataset['temporalCoverage'] = sj['period']
-    if sj.get('unit'): dataset['variableMeasured'] = sj['unit']
+    # ISO 8601 interval from the data itself (Dataset Search reads only that form); the period wording stays in the description.
+    if (cov := iso_coverage(entry['slug'], csvs, sj.get('period'))) or sj.get('period'): dataset['temporalCoverage'] = cov or sj['period']
+    if (mv := measured_variables(entry['slug'], csvs)) or sj.get('unit'): dataset['variableMeasured'] = mv or sj['unit']
+    dataset['measurementTechnique'] = 'Aggregates computed from the public Bitcoin blockchain with our own full node, by a method fixed in advance in a published protocol (see the study\'s methods)'
+    dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalogue', 'url': f'{b}/research/'}
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
            'abstract': sj.get('short_answer', ''), 'description': sj.get('short_answer', ''), 'datePublished': sj['date'],
            'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
@@ -2275,6 +2471,7 @@ def build():
     pages.append(({'title': 'Media kit', 'path': '/media-kit/', 'seo_title': f'Media kit for journalists | {S["name"]}',
                    'description': 'For journalists and writers: our key Bitcoin economics findings with their qualifications, charts free to use, how to credit and cite us, and media contact.'},
                   media_kit_body()))
+    pages += chart_pages()
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
@@ -2314,6 +2511,7 @@ def build():
             add_press(s, os.path.join(DIST, 'research', s['slug']))
             add_ai_context(s, os.path.join(DIST, 'research', s['slug']))
             REUSE.citation_files(ROOT, S, s, os.path.join(DIST, 'research', s['slug']))  # cite.bib, cite.ris
+    copy_chart_images()
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
@@ -2385,8 +2583,12 @@ def build():
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
     urls.update({f'{S["base_url"]}/research/{s["slug"]}/': s.get('date') for s in REG['studies'] if s.get('published')})
     urls.update(translated)
-    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + ''.join(f'<url><loc>{u}</loc>' + (f'<lastmod>{urls[u]}</lastmod>' if urls[u] else '') + '</url>\n' for u in sorted(urls)) + '</urlset>\n')
+    # Chart pages list their image too (Google image sitemap extension), so the charts are found by image search.
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + ''.join(f'<url><loc>{u}</loc>' + (f'<lastmod>{urls[u]}</lastmod>' if urls[u] else '')
+                  + ''.join(f'<image:image><image:loc>{i}</image:loc></image:image>' for i in IMAGE_SITEMAP.get(u, [])) + '</url>\n'
+                  for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]
     llms = [f'# {S["name"]}', '', f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
@@ -2397,6 +2599,7 @@ def build():
             f'- [Independence policy]({S["base_url"]}/independence/)',
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
             f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
+            f'- [Charts]({S["base_url"]}/charts/): every chart from our studies on its own page, with caption, limits, data and credit (CC BY 4.0)',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
@@ -2635,6 +2838,7 @@ def check():
     bad += media_kit_check()
     bad += latest_check()
     bad += dataset_check()
+    bad += chart_pages_check()
     bad += measures_errors()
     bad += external_errors()
     bad += conversion_check()
