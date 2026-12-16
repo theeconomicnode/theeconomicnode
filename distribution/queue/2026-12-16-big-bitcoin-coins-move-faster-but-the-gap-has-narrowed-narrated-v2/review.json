@@ -1,0 +1,84 @@
+{
+ "post": "2026-12-16-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-narrated-v2",
+ "post_sha256": "e6d524569616248c584e010d71bd84c2083c597b3625f428ad9fa9b2c7e68afe",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0657,
+ "usage": {
+  "prompt_tokens": 19694,
+  "completion_tokens": 2631,
+  "total_tokens": 22325,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1528,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication: the standalone YouTube description gives the spending finding without saying that it measures coin movement, including transfers between an owner’s own wallets. The title and claim-table figures match the study.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1, finding and caveat",
+   "problem": "“Bitcoin in large coins is spent far more often” can read as a finding about payments or holders. “The full study, with its limits and evidence, is on the page” points readers elsewhere without carrying the qualification that changes what “spent” means. The claim table does not supply that qualification to readers of the description.",
+   "fix": "Add before the study link: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 4,
+   "where": "YouTube part 1, evidence after the opening finding",
+   "problem": "“Far more often” and “narrowed sharply since 2014–19” leave the stand-alone description without a figure, the bands compared or the endpoint of the narrowing. The approved figures are in the claim table but not in the description.",
+   "fix": "Use the published comparisons: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent 39 times as often, for the amount held, as in 1,000–10,000-sat coins (incl. own-wallet transfers). Drawn as one line through all eight sizes, the gap fell from about 54 times in 2014–19 to 6.5 in 2023–25.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, key chart",
+   "problem": "“Shown large beside the title, each section heading and its caption” describes the layout but does not tell a reader what the chart measures, which periods it covers, what it shows or where it comes from. The alt text does not establish whether the rendered chart retains those details.",
+   "fix": "Add the published chart measure, caption and credit: “How many times a year each coin size was spent, for the amount held, in three periods. Measured across all eight coin sizes, the turnover gap between the largest and smallest coins was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25. Source: The Economic Node.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Video narration and subtitles",
+   "problem": "“Every word is the published text” cannot be checked from the description or claim table. Human review should confirm that the edit preserves the all-eight-size fit and the coin-movement caveat; dropping either would change how viewers read the result.",
+   "fix": "Check the narration and subtitles against version 1.1, including “drawing one line through all eight sizes” and “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, narration disclosure and study link",
+   "problem": "The paragraph beginning “The study's summary, read by an AI-generated voice” sends the description from the finding into production details before giving the reader the interpretation promised by “what it means.”",
+   "fix": "Keep the AI-voice disclosure brief and put the published interpretation before the caveat and study link: “So coin size alone can't be used to tell working balances from savings, and an analysis that assumes a fixed relationship would mislead.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise line into the byline rather than using it as written.",
+   "fix": "Set the promise line as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "That the video uses Phonon, that Phonon is an open-source text-to-speech model, or that a human editor approved the narration. The source records approval of the study, not of this video.",
+  "Verbatim narration, subtitle completeness, runtime, chapter timings, chart placement and what chart labels and captions are legible in the final video.",
+  "That the full study appears in the podcast or that CC BY 4.0 applies to the video."
+ ],
+ "responses": {}
+}

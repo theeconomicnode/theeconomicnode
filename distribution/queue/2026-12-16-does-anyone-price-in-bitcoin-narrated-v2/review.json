@@ -1,0 +1,102 @@
+{
+ "post": "2026-12-16-does-anyone-price-in-bitcoin-narrated-v2",
+ "post_sha256": "2d1bffa2cbe2558a828bdfb38015fc1441d2a53a60e298aa537b66e865b9bed6",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0734,
+ "usage": {
+  "prompt_tokens": 20524,
+  "completion_tokens": 3236,
+  "total_tokens": 23760,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1639,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the YouTube description distinguishes outputs from payments and states that the dollar lead holds against the 10,000-sat measure, not the 1,000-sat measure. The claim table has the qualified result, but the description does not, and the narration is described as repeating the misleading opening sentence.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube part 1, claim table, and the advertised narrated finding",
+   "problem": "“Small bitcoin payments” identifies the measured population as payments. The study counts eligible on-chain outputs, including change, and cannot tell payments from withdrawals or self-transfers. Quoting the page's headline verbatim does not preserve the qualifications that accompany it on the page.",
+   "fix": "Replace “Small bitcoin payments” with “outputs worth under $100 in simple transactions”. If a gloss is needed, use “We count coins created by transactions, and change outputs are included.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1, finding paragraph",
+   "problem": "“Now more often round in dollars than in bitcoin's main round units” omits the period, the chance adjustment on the dollar side and, crucially, the finer comparison that reverses the ordering. The claim table states those limits, but they need to travel with the public-facing result.",
+   "fix": "Use the approved short answer: “Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, opening question and finding paragraph",
+   "problem": "The description asks “Is Bitcoin actually being used as money?” and gives a rounding result without saying what it cannot show. “The full study, with its limits and evidence, is on the page” sends readers elsewhere for the distinction between how amounts are written and how things are priced. The advertised “What it means” section does make that distinction.",
+   "fix": "Add before the study link: “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "YouTube part 1, finding paragraph",
+   "problem": "“Mainly because those round-bitcoin amounts have become much rarer” leaves the time horizon implicit. It describes the long-run change in the measured gap, not the final 2024–25 step, when both shares moved and the dollar share moved more. It is not an explanation of why bitcoin rounding declined.",
+   "fix": "Use “Most of the long-run change comes from round-bitcoin amounts fading.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text and key chart",
+   "problem": "“Over the study's key chart, shown large” describes the layout but does not convey the chart's result, population, units, dates or source. The alt text mentions a caption but does not establish which labels or source credit are visible in the rendered video.",
+   "fix": "Keep the published chart title and labels in the video and use them in the alt text: “Round bitcoin amounts have faded among small outputs. Share of small outputs (under $100) in simple transactions that are a round amount, by year, 2014–2026 (2026 to December 9).” Retain “Source: The Economic Node, main run of December 10, 2026” and identify the three series: round in dollars net of chance, exact multiples of 10,000 sats, and multiples of 1,000 sats."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "Video narration and YouTube part 1, verbatim-text disclosure",
+   "problem": "“Apart from the opening and closing that say so, every word is the published text” means that correcting the narrated finding requires checking the audio, subtitles and disclosure together. A description-only edit would leave the advertised spoken “payments” claim in place.",
+   "fix": "Have the editor approve the revised audio and subtitles together. Use the published results wording in the narration: “Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026 so far, on all days and on calm days, but not above the 1,000-sat share.” Remove “from the top of its published page” if that passage is read as part of the finding."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, finding paragraph",
+   "problem": "“More often round” gives the direction but no measured share in the description itself. The scheduled chapter labels and the claim table do not supply that evidence to a reader of the description.",
+   "fix": "Use the approved figures: “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats. Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level.”"
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, production paragraph and sign-off",
+   "problem": "The paragraph beginning “The study's summary, read by an AI-generated voice (Phonon, an open-source text-to-speech model)” gives production detail more space than the result. The sign-off embeds the promise as “The Economic Node: understanding Bitcoin's economy, one finding at a time” rather than keeping the standard line intact.",
+   "fix": "Keep “read by an AI-generated voice” and move the finding, caveat and study link ahead of production details. Use the standard promise as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "That the video uses Phonon or that the model used is open source.",
+  "That the narration and subtitles match the published text as described, that a human editor approved this narration, or that the runtime and chapter timings match the finished video. The source records approval of the study page, not of this video.",
+  "That the rendered video displays the key chart with its source, units, date range and caption intact.",
+  "That the podcast contains the full study with its limits and evidence.",
+  "That the video is licensed CC BY 4.0. The source specifies CC0 for the study data and MIT for the code, but does not state a video licence."
+ ],
+ "responses": {}
+}
