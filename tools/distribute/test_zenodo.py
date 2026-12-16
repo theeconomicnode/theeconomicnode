@@ -83,5 +83,69 @@ class ZenodoTests(unittest.TestCase):
             self.assertEqual(Z.apply(root, state, log=lambda *_: None), [])
 
 
+class SyncTests(unittest.TestCase):
+    class Rec:
+        def __init__(self, title, version='1.0'):
+            self.meta, self.calls = {'title': title, 'version': version, 'creators': [{'name': 'The Economic Node'}]}, []
+
+        def call(self, method, url, body=None, raw=None):
+            self.calls.append((method, url))
+            if method == 'PUT':
+                self.meta = body['metadata']
+            return {'id': 8, 'metadata': self.meta} if method == 'GET' else {}
+
+    def root(self, d):
+        make_root(d, doi='10.5281/zenodo.8')
+        zj = os.path.join(d, 'studies', 'a', 'zenodo.json')
+        m = json.load(open(zj)); m['version'] = '1.0'; json.dump(m, open(zj, 'w'))
+
+    def test_retitles_a_record_of_the_same_version(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            z = self.Rec('Old title (v1.0)')
+            self.assertEqual(Z.sync(d, z, log=lambda *_: None), ['a'])
+            self.assertEqual(z.meta['title'], 'A? (v1.0)')
+            self.assertEqual(z.meta['creators'], [{'name': 'The Economic Node'}])
+            self.assertEqual([c[1].rsplit('/', 1)[-1] for c in z.calls], ['8', 'edit', '8', 'publish'])
+
+    def test_leaves_matching_or_other_version_records_alone(self):
+        for rec in (self.Rec('A? (v1.0)'), self.Rec('Old (v0.9)', version='0.9')):
+            with tempfile.TemporaryDirectory() as d:
+                self.root(d)
+                self.assertEqual(Z.sync(d, rec, log=lambda *_: None), [])
+                self.assertEqual([c[0] for c in rec.calls], ['GET'])
+
+    def test_adds_links_to_and_from_later_studies_and_is_then_quiet(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            # study b (published later, with a DOI) names a in related; a names b back
+            reg = json.load(open(os.path.join(d, 'studies.json')))
+            reg['studies'].append({'id': '2', 'slug': 'b', 'kind': 'study', 'published': True, 'date': '2026-12-20',
+                                   'version': '1.0', 'doi': '10.5281/zenodo.20'})
+            json.dump(reg, open(os.path.join(d, 'studies.json'), 'w'))
+            os.makedirs(os.path.join(d, 'studies', 'b'))
+            json.dump({'id': '2', 'slug': 'b', 'related': [{'study': '1', 'relation': 'builds_on'}]},
+                      open(os.path.join(d, 'studies', 'b', 'study.json'), 'w'))
+            sa = os.path.join(d, 'studies', 'a', 'study.json')
+            sj = json.load(open(sa)); sj['related'] = [{'study': '2', 'relation': 'provides_context'}]; json.dump(sj, open(sa, 'w'))
+            z = self.Rec('A? (v1.0)')
+            z.meta['related_identifiers'] = [{'identifier': 'https://example.org/kept', 'relation': 'isCitedBy'}]
+            self.assertEqual(Z.sync(d, z, log=lambda *_: None), ['a'])
+            rel = {(r['relation'], r['identifier']) for r in z.meta['related_identifiers']}
+            self.assertIn(('references', 'https://doi.org/10.5281/zenodo.20'), rel)
+            self.assertIn(('isReferencedBy', 'https://doi.org/10.5281/zenodo.20'), rel)
+            self.assertIn(('isCitedBy', 'https://example.org/kept'), rel)  # what Zenodo holds is kept
+            z.calls = []
+            self.assertEqual(Z.sync(d, z, log=lambda *_: None), [])  # in step: no edit, no loop
+            self.assertEqual([c[0] for c in z.calls], ['GET'])
+
+    def test_dry_run_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            z = self.Rec('Old title (v1.0)')
+            self.assertEqual(Z.sync(d, z, dry=True, log=lambda *_: None), [])
+            self.assertEqual([c[0] for c in z.calls], ['GET'])
+
+
 if __name__ == '__main__':
     unittest.main()

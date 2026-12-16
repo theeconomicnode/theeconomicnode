@@ -17,10 +17,12 @@ S = json.load(open(os.path.join(ROOT, 'site.json')))
 REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
-# Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
-          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
-          ('Connect', [('Contact', '/contact/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+# Footer columns: (heading, [(label, href)]). Social accounts and the podcast are appended to Follow from site.json.
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research program', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
+          ('Follow', [('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+# Shorter footer (founder, Dec 16, 2026): license, privacy, terms and file verification sit on the bottom legal line.
+FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Verify our files', '/verify/')]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -46,6 +48,9 @@ import repec as REPEC  # noqa: E402
 import reuse as REUSE  # noqa: E402
 import ai_context as AICTX  # noqa: E402
 import sign as SIGN  # noqa: E402
+import chartbook as CHARTBOOK  # noqa: E402
+import shortlink as SHORT  # noqa: E402
+import research_index as RINDEX  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -94,23 +99,43 @@ def social_urls():
     urls = [u.format(soc[k]) for k, _, u in SOCIAL if soc.get(k)]
     return urls + ([S['repo_url']] if S.get('repo_url') else [])
 
+def official_profiles():
+    """Every official profile for the Organization JSON-LD sameAs: social accounts, the GitHub repository, then the
+    other profiles in site.json "profiles" and the podcast directory listings (founder approval, December 16, 2026)."""
+    prof = [u for k, u in (S.get('profiles') or {}).items() if not k.startswith('_') and u]
+    pod = [(S.get('podcast') or {}).get(k) for k in ('apple_url', 'spotify_url')]
+    out = []
+    for u in social_urls() + prof + [u for u in pod if u]:
+        if u not in out: out.append(u)
+    return out
+
 def org_ld():
     b = S['base_url']
-    org = {'@type': 'Organization', '@id': b + '/#org', 'name': S['name'], 'url': b + '/', 'description': S['tagline'] + '.',
+    # Name disambiguation (founder approval, December 16, 2026): "economic node" is also a Bitcoin term, so the
+    # organization carries its short name, the identity line and an explicit "not the Bitcoin term" description.
+    org = {'@type': 'Organization', '@id': b + '/#org', 'name': S['name'], 'url': b + '/',
+           'description': f'{S.get("identity") or S["name"]}: empirical studies of Bitcoin as an economic system.',
            'logo': {'@type': 'ImageObject', 'url': b + '/brand/avatar.png', 'width': 1000, 'height': 1000},
-           'sameAs': social_urls()}
+           'sameAs': official_profiles(),
+           'knowsAbout': ['Bitcoin economics', 'Monetary economics', 'Blockchain data analysis', 'Transaction fees', 'Empirical economics']}
+    if S.get('short_name'):
+        org['alternateName'] = [S['short_name'], f'{S["name"]} ({S["short_name"]})']
+    if S.get('disambiguation'):
+        org['disambiguatingDescription'] = S['disambiguation']
     if S.get('promise'):
         org['slogan'] = S['promise']
     if S.get('contact_email'):
-        org['contactPoint'] = {'@type': 'ContactPoint', 'contactType': 'research enquiries', 'email': S['contact_email']}
+        org['contactPoint'] = {'@type': 'ContactPoint', 'contactType': 'research inquiries', 'email': S['contact_email']}
     return org
 
 def page_ld(meta, url, title):
-    """JSON-LD per page type: the organisation and website on every page, then the page itself (AboutPage, ContactPage,
+    """JSON-LD per page type: the organization and website on every page, then the page itself (AboutPage, ContactPage,
     CollectionPage for the register, TechArticle for a methods note, else WebPage) and its breadcrumb trail."""
     b = S['base_url']
-    graph = [org_ld(), {'@type': 'WebSite', '@id': b + '/#website', 'name': S['name'], 'url': b + '/', 'inLanguage': 'en-GB',
-                        'description': S['tagline'] + '.', 'publisher': {'@id': b + '/#org'}}]
+    site = {'@type': 'WebSite', '@id': b + '/#website', 'name': S['name'], 'url': b + '/', 'inLanguage': 'en-GB',
+            'description': f'{S.get("identity") or S["name"]}: empirical studies of Bitcoin as an economic system.', 'publisher': {'@id': b + '/#org'}}
+    if S.get('short_name'): site['alternateName'] = S['short_name']
+    graph = [org_ld(), site]
     pg = {'@type': PAGE_TYPES.get(meta['path'], 'WebPage'), '@id': url + '#page', 'url': url, 'name': title,
           'description': meta['description'], 'inLanguage': 'en-GB', 'isPartOf': {'@id': b + '/#website'},
           'publisher': {'@id': b + '/#org'}}
@@ -136,6 +161,9 @@ def page_ld(meta, url, title):
                       'image': b + meta.get('image', S['og_image']), 'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
                       'isPartOf': {'@id': url + '#page'}})
     graph.insert(2, pg)
+    graph += meta.get('ld_list') or []    # e.g. /data/'s list of datasets
+    for n in meta.get('ld_extra') or []:  # e.g. a chart page's ImageObject (chart_pages)
+        graph.append(n); pg['primaryImageOfPage'] = {'@id': n['@id']}
     return {'@context': 'https://schema.org', '@graph': graph}
 
 def page(meta, body):
@@ -202,22 +230,23 @@ def page(meta, body):
 '''
 
 def footer():
-    """Quiet footer: identity, three link groups, then a not-advice line and the licence on a restrained bottom line."""
+    """Quiet footer: identity, three link groups, then a not-advice line and the license on a restrained bottom line."""
     soc = S.get('social') or {}
     social = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
     cols = []
     for head, links in FOOTER:
         items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
-        if head == 'Connect' and EPISODES:
+        if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
-        if head == 'Connect' and social:
+        if head == 'Follow' and social:
             items += f'<li class="social">{" · ".join(social)}</li>'
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
     return f'''<footer><div class="in">
 <div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p>{support_button()}</div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
 <div class="flegal"><p>Research, not financial advice. <a href="/independence/">Independence policy</a></p>
-<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p></div>
+<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])}</p>
+<p class="flinks">{" · ".join(f'<a href="{h}">{t}</a>' for t, h in FOOTER_LEGAL)}</p></div>
 </div></footer>'''
 
 SOCIAL = [('bluesky', 'Bluesky', 'https://bsky.app/profile/{}'), ('mastodon', 'Mastodon', '{}'),
@@ -343,8 +372,8 @@ def trust_record():
               f'({"from one AI developer" if dev == 1 else f"from {_n(dev)} AI developers"})' if r['ai_reviews'] else 'no AI review')
         rv += (f' and {_n(r["human_reviews"])} by an outside human expert' if r['human_reviews'] else ', none yet by an outside human expert')
         out.append(f'<li>{link}: {stamp}; {held}; {rv}.</li>')
-    return ('<ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
-            'timestamp record</a> and each study\'s list of reviews each time the site is built.</p>') if out else ''
+    return ('<!--tr-keep--><ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
+            'timestamp record</a> and each study\'s list of reviews each time the site is built.</p><!--/tr-keep-->') if out else ''
 
 def not_yet_in_place():
     """About, "Where things stand": what is not yet in place, derived from the records where it can be (timestamps,
@@ -376,13 +405,19 @@ def home_signup():
 # The five research territories (Charter). Each homepage card links to the register showing that territory's studies,
 # once at least one is published; until then it is a plain description, not a card that looks clickable but is not.
 TERRITORIES = [('Monetary structure', 'What Bitcoin money is actually made of, and what it can do.'),
-               ('Human economic behaviour', 'How people save, spend, price and plan, as recorded on the ledger.'),
+               ('Human economic behavior', 'How people save, spend, price and plan, as recorded on the ledger.'),
                ('Economic constraints', 'Costs, limits and trade-offs built into the system.'),
                ('Emergence and coordination', 'Order that arises without a central authority.'),
                ('Monetary evolution', 'Transitions, shocks, layers and regimes over time.')]
 
 def territory_id(name):
-    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    # The topic address keeps its first spelling (/research/?topic=human-economic-behaviour) so shared links still work
+    # after the US-spelling switch (founder, Dec 16, 2026).
+    return re.sub(r'[^a-z0-9]+', '-', name.lower().replace('behavior', 'behaviour')).strip('-')
+
+def territory_name(name):
+    """A study's territory as shown on the site, in US spelling (signed study.json files keep their recorded text)."""
+    return (name or '').replace('behaviour', 'behavior')
 
 def territories_html():
     e = html.escape
@@ -418,7 +453,7 @@ def suggest_box(slug, title):
 # ---- reader support -----------------------------------------------------------------------------------------------
 # One persistent "Support the research" button (footer of every page, end of every study's article), never a popup on
 # page load (founder design, December 11, 2026). It opens a small dialog with three separate payment rails, each with
-# its own hosted checkout: card (Stripe Payment Links, monthly emphasised, one-time kept), bitcoin on-chain (hosted
+# its own hosted checkout: card (Stripe Payment Links, monthly emphasized, one-time kept), bitcoin on-chain (hosted
 # BTCPay checkout, a fresh address per payment) and Lightning. An option appears only once its URL is set in
 # site.json "support"; with none set there is no button, dialog or /support/ page, so nothing broken ever shows.
 # Without JavaScript the button is a plain link to /support/, which shows the same options.
@@ -576,8 +611,8 @@ def notes_list():
     for key, label in NOTE_SERIES:
         group = [m for m in NOTES if (m.get('series') == 'use') == (key == 'use')]
         if group:
-            out.append(f'<h3 id="notes-{key}">{label}</h3><ul class="pubs">' + ''.join(
-                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul>')
+            out.append(f'<h3 id="notes-{key}">{label}</h3><!--tr-keep:list--><ul class="pubs">' + ''.join(
+                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul><!--/tr-keep-->')
     return ''.join(out)
 
 def pub_item(kind, href, title, date, summary):
@@ -610,7 +645,7 @@ def note_page(meta, body):
              f'<dt>Type</dt><dd>{badge("methods-note")} {note_type(meta)}</dd>'
              f'<dt>Published</dt><dd>{long_date(meta["date"])}</dd>{upd}'
              f'<dt>Publisher</dt><dd>{html.escape(S["name"])}</dd>'
-             f'<dt>Licence</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
+             f'<dt>License</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
              f'<dt>Index</dt><dd>Listed in the <a href="/research/#methods-notes">research register</a> with every publication</dd>'
              f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. Methods note. {url}</dd>'
              f'</dl></section>\n')
@@ -821,7 +856,7 @@ def latest_publication():
              for s in REG['studies'] if s.get('published') and s.get('date')]
     if not items:
         return ('<aside class="status" aria-label="Status"><p class="label">Pre-publication</p>'
-                '<p class="head">Research programme underway</p><p>Our first studies are in confirmation testing. Each will be '
+                '<p class="head">Research program underway</p><p>Our first studies are in confirmation testing. Each will be '
                 'published with its methods, limitations and supporting materials, once it has passed technical review and '
                 'independent challenge. Nothing is published to fill a calendar.</p></aside>')
     items.sort(key=lambda x: x[0], reverse=True)
@@ -855,7 +890,7 @@ def register_item(s):
     # One form for every entry (website audit, founder decision Dec 13, 2026): the register's one-sentence summary,
     # the same finding sentence the study page leads with; the key chart's caption stays with the chart.
     caption = s.get('summary') or kc.get('caption') or ''
-    # Territory only (founder, Dec 13, 2026): the outcome class and version/date stay in study.json, the catalogue,
+    # Territory only (founder, Dec 13, 2026): the outcome class and version/date stay in study.json, the catalog,
     # facts and llms files and the study's own page, but are not shown in the register listing.
     meta = e(s['territory'])
     sj = study_json(s['slug']); th = sj.get('themes') or {}
@@ -928,7 +963,8 @@ MATERIAL_GROUPS = [('data', 'Data', 'Aggregate data (CC0 1.0). Column notes are 
                    ('outputs', 'Outputs', 'Every published table and chart, exactly as the rebuild script writes them.'),
                    ('protocol', 'Protocol', 'The confirmation protocol and its amendment, each with its OpenTimestamps proof.'),
                    ('reviews', 'Reviews', 'Every review, unedited, and our response to every finding.'),
-                   ('', 'Citation and licence', 'Citation files, deposit metadata and the licence.')]
+                   ('exploratory', 'Exploratory checks', 'Checks run after the result, with their scripts and tables. None can change the research outcome.'),
+                   ('', 'Citation and license', 'Citation files, deposit metadata and the license.')]
 
 EXTRACTION = os.path.join(ROOT, 'extraction')
 
@@ -1391,6 +1427,11 @@ def layer3_extra(entry):
         out += ('<!--en-only--><h3 id="signed-files">Signed files</h3><p>Every file in this study\'s package is listed with its '
                 f'fingerprint in <a href="/research/{entry["slug"]}/SHA256SUMS">SHA256SUMS</a>, signed by The Economic Node. '
                 '<a href="/verify/">How to check a file came from us</a>.</p><!--/en-only-->')
+    data_dir = os.path.join(ROOT, 'studies', entry['slug'], 'data')
+    if os.path.isdir(data_dir) and any(f.endswith('.csv') for f in os.listdir(data_dir)):
+        # The Python data package (founder, Dec 15, 2026: subtle, beside the data). English-only: no translation segments.
+        out += (f'<!--en-only--><p class="muted" id="python-package">In Python: <code>pip install theeconomicnode</code>, then '
+                f'<code>theeconomicnode.load("{e(entry["slug"])}")</code> (<a href="https://pypi.org/project/theeconomicnode/">package</a>).</p><!--/en-only-->')
     out += ('<h3 id="archives">Independent copies</h3><p>At publication, the page, its data and its code are saved to independent public archives, '
             'so they stay available even if this site does not.</p><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in archive_links(entry)) + '</ul>')
     return out
@@ -1504,7 +1545,7 @@ def corrections_body():
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
            'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
            'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
-           '.clink{font-family:var(--sans);font-size:var(--t-small);margin:0 0 8px}ul.corrections{list-style:none;padding:0;margin:0 0 12px}'
+           '.clink{font-family:var(--sans);font-size:var(--t-small);margin:0 0 8px}.clink a{display:inline-block;padding:3px 0}ul.corrections{list-style:none;padding:0;margin:0 0 12px}'
            'ul.corrections li{margin:0;padding:10px 0;border-top:1px dashed var(--line)}ul.corrections li p{margin:4px 0 0}'
            '.cmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}.ctype{text-transform:none}.caff{color:var(--acc)}'
            '.ctotal{margin:16px 0 8px}</style>'
@@ -1732,6 +1773,8 @@ def open_questions_register(pub):
             status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'open'
             lis.append(f'<li><a href="/research/{s["slug"]}/#q-{e(q["id"])}">{e(q["text"])}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
         for c in study_json(s['slug']).get('connections') or []:
+            # Only connections the study page shows (to another published study), so every link has its anchor
+            if not any(x.get('published') and _match(c.get('study'), x) and x['slug'] != s['slug'] for x in REG['studies']): continue
             later = addressed_by(s['slug'], c.get('id'))
             status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'untested connection'
             lis.append(f'<li><a href="/research/{s["slug"]}/#c-{e(c.get("id") or "")}">{e(c.get("question") or "")}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
@@ -1759,10 +1802,14 @@ def register_body():
            '<p class="lede">The authoritative index of everything we publish, including null and narrower results. Each study\'s '
            'own page carries its current version, and corrections are listed below.</p>',
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
+           '<!--en-only--><p>Earlier research by others on these questions, with full credit and plain notes: the '
+           '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
            '<h2 id="findings">Studies</h2>']
     if pub:
-        out.append(TOPIC_FILTER_NOTE + '<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>' + TOPIC_FILTER_JS)
-        out.append(open_questions_register(pub))
+        # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
+        out.append(TOPIC_FILTER_NOTE + '<!--tr-keep:list--><ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul><!--/tr-keep-->' + TOPIC_FILTER_JS)
+        oq = open_questions_register(pub)  # links into the English studies' question lists: English page only
+        out.append(f'<!--en-only-->{oq}<!--/en-only-->' if oq else '')
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
@@ -1770,7 +1817,7 @@ def register_body():
                '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type, which says whether the test used data already explored or held-out data.</li>'
-               '<li><b>Version and stable address.</b> Each version is dated and logged, and earlier versions stay online at their own addresses, unchanged; DOIs are still to come.</li>'
+               '<li><b>Version and stable address.</b> Each version is dated and logged, and earlier versions stay online at their own addresses, unchanged; each study also has a permanent DOI.</li>'
                '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with the evidence of when they were fixed: a Bitcoin timestamp made before the run where we have one, otherwise our internal record, and the study says which.</li>'
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
@@ -1779,13 +1826,567 @@ def register_body():
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
     if REG['corrections']:
-        out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>'
+        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul><!--/tr-keep-->'
                    '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
                    'first published, is on the <a href="/corrections/">corrections page</a>.</p>')
     out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists the fingerprint of every protocol we have frozen, with its real dates and whether its Bitcoin timestamp came before or after the run.</p>')
     return '\n'.join(out)
+
+MEDIA_KIT_CSS = ('<style>.mk-study{margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid var(--line)}.mk-study h3{margin:0 0 6px}'
+                 '.mk-key{font-family:var(--serif,inherit);font-size:1.6em;font-weight:600;margin:4px 0}.mk-charts{display:grid;'
+                 'grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:12px 0 0;padding:0;list-style:none}'
+                 '.mk-charts li{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0}.mk-charts img{display:block;width:100%;'
+                 'height:auto;background:#fff;border-radius:6px}.mk-charts p{font-size:var(--t-small);margin:8px 0 4px}'
+                 '.mk-acts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-small)}.mk-study details{margin:10px 0 0;font-size:var(--t-small)}'
+                 '.mk-study pre{white-space:pre-wrap}</style>')
+
+# ---------- chart pages for image search (founder approval, December 16, 2026: idea 6 of the owned-channels list) ----------
+# Study pages draw their charts as inline SVG, which image search does not index. Each reusable chart therefore also
+# gets its own page, /charts/<study-slug>-<chart>/, with the chart as an ordinary image under a descriptive file name,
+# its caption, alt text, "what it doesn't show" line, credit and license, and schema.org ImageObject markup with the
+# license fields Google Images reads ("Licensable"). Generated from the published record only; nothing is written for it.
+
+CHART_TITLES = (json.load(open(os.path.join(ROOT, 'content', 'chart-titles.json'), encoding='utf-8'))
+                if os.path.isfile(os.path.join(ROOT, 'content', 'chart-titles.json')) else {})
+CHART_IMAGES = []   # (source file, destination under dist/) copied once the study folders are built
+IMAGE_SITEMAP = {}  # page URL -> [image URL] for the sitemap's image entries
+
+def chart_short_title(c):
+    """A short name for a chart from its caption: the part before the first colon or semicolon, else the first
+    sentence, cut at a word boundary to about 70 characters."""
+    cap = (c.get('caption') or c.get('alt') or '').strip()
+    seg = re.split(r'(?<=[a-z0-9)])[:;]\s|\.\s', cap)[0].strip().rstrip('.')
+    if len(seg) > 72:
+        seg = seg[:72].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    return seg
+
+def chart_entries():
+    """[(study entry, study.json, chart, page slug, image file name, image source path, generated)] for every reusable chart
+    of every published study. The page slug is the study slug plus the chart's file stem, so it never changes when a
+    caption is reworded. The image is the study's chart card (cards/<stem>.png, with the credit drawn in) when there is
+    one, else the embed SVG (also with the credit drawn in), which the build writes into the study folder."""
+    out = []
+    for st in REG['studies']:
+        if not st.get('published'): continue
+        sj = study_json(st['slug'])
+        for c in CORPUS.embed_charts(sj):
+            if not os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', c['file'])): continue
+            stem = CORPUS.chart_stem(c['file']); slug = f'{st["slug"]}-{stem}'
+            png = os.path.join(ROOT, 'studies', st['slug'], 'cards', stem + '.png')
+            if os.path.isfile(png):
+                out.append((st, sj, c, slug, slug + '-chart.png', png, False))
+            else:
+                out.append((st, sj, c, slug, slug + '-chart.svg', os.path.join(DIST, 'research', st['slug'], 'embed', stem + '.svg'), True))
+    return out
+
+def png_size(path):
+    try:
+        with open(path, 'rb') as fh:
+            head = fh.read(24)
+        if head[:8] == b'\x89PNG\r\n\x1a\n':
+            return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+    except OSError:
+        pass
+    return None
+
+def chart_pages():
+    """(meta, body) for each chart page and for the /charts/ index; records the images to copy and the sitemap entries."""
+    e = html.escape; b = S['base_url']; pages = []; cards = []
+    entries = chart_entries()
+    for st, sj, c, slug, img_name, src, generated in entries:
+        url = f'/charts/{slug}/'; img = f'/charts/img/{img_name}'; study = f'/research/{st["slug"]}/'
+        title = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
+        alt = c.get('alt') or c.get('caption') or title
+        cap = c.get('caption') or ''
+        qual = sj.get('does_not_show') or ''
+        version = str(sj.get('version') or st.get('version') or '')
+        period = sj.get('period') or st.get('date')
+        credit = f'Source: The Economic Node, "{st["title"]}" ({period}). CC BY 4.0'
+        stem = CORPUS.chart_stem(c['file'])
+        csv_name = os.path.splitext(c['file'])[0] + '.csv'
+        data = f'{study}outputs/{csv_name}' if os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', csv_name)) else f'{study}materials/#data'
+        size = None if generated else png_size(src)
+        CHART_IMAGES.append((src, os.path.join('charts', 'img', img_name)))
+        IMAGE_SITEMAP[b + url] = [b + img]
+        obj = {'@type': 'ImageObject', '@id': b + url + '#image', 'contentUrl': b + img, 'url': b + img, 'name': title,
+               'caption': cap or title, 'description': alt, 'encodingFormat': 'image/png' if img_name.endswith('.png') else 'image/svg+xml',
+               'license': LICENCE_URL, 'acquireLicensePage': f'{b}/licence/', 'creditText': credit,
+               'copyrightNotice': f'{S["name"]}, CC BY 4.0', 'creator': {'@id': b + '/#org'}, 'copyrightHolder': {'@id': b + '/#org'},
+               'datePublished': sj.get('updated') or st.get('date'), 'representativeOfPage': True, 'isAccessibleForFree': True,
+               'isPartOf': {'@type': 'ScholarlyArticle', 'name': st['title'], 'url': b + study}, 'mainEntityOfPage': b + url}
+        if size: obj['width'], obj['height'] = size
+        body = CHART_CSS + (f'<p class="muted"><a href="/charts/">Charts</a> · from the study <a href="{study}">{e(st["title"])}</a></p>'
+                f'<h1>{e(title)}</h1>'
+                f'<figure class="chart-page"><a href="{img}"><img src="{img}" alt="{e(alt)}"'
+                + (f' width="{size[0]}" height="{size[1]}"' if size else '') + '></a>'
+                + (f'<figcaption>{e(cap)}</figcaption>' if cap else '') + '</figure>'
+                + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
+                + f'<p>From <a href="{study}">{e(st["title"])}</a>' + (f', version {e(version)}' if version else '')
+                + (f'. <a href="{e(study + "#" + c["figure"])}">See this chart in the study</a>' if c.get('figure') else '') + '.</p>'
+                f'<h2>Use this chart</h2>'
+                f'<p>Free to republish, in print or online, under <a href="{LICENCE_URL}">CC BY 4.0</a>. Keep the credit and link the study:</p>'
+                f'<div class="note">{e(credit)}</div>'
+                f'<p class="mk-acts"><a href="{img}" download>Download image (credit included)</a> · '
+                f'<a href="{study}embed/{stem}.svg" download>SVG</a> · <a href="{study}embed/{stem}-embed.txt">Embed code</a> · '
+                f'<a href="{data}">Chart data</a> · <a href="{study}press.md">Reuse package</a></p>')
+        desc = cap or alt
+        if len(desc) < 70: desc = f'{desc.rstrip(".")}. Chart from our study "{st["title"]}", free to reuse with credit.'
+        desc = desc if len(desc) <= 158 else desc[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+        seo = title if len(title) <= 60 else title[:60].rsplit(' ', 1)[0].rstrip(',;:(')
+        pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
+                       'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
+                       'ld_extra': [obj], 'chart_page': True}, body))
+        cards.append((st, url, img, title, alt, size, CORPUS.chart_stem(c['file']) == CORPUS.chart_stem((sj.get('key_chart') or {}).get('file') or '')))
+    if entries:
+        # Organized the way Our World in Data organizes its charts (founder, Dec 16, 2026): grouped by topic (the research
+        # territories, the same topics as the research page filter), one key chart per study in each topic with the rest
+        # behind "More from this study", and a topic filter (/charts/?topic=<territory>). Every chart keeps its own page.
+        def card(st, u, i, t, a, z, key):
+            return (f'<li><a href="{u}"><img src="{i}" alt="{e(a)}" loading="lazy"' + (f' width="{z[0]}" height="{z[1]}"' if z else '')
+                    + f'><span>{e(t)}</span></a></li>')
+        pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
+        sections, chips = [], []
+        for name, _ in TERRITORIES:
+            studies = [s for s in pub if s.get('territory') == name and any(c[0]['slug'] == s['slug'] for c in cards)]
+            if not studies: continue
+            tid = territory_id(name)
+            n = sum(1 for c in cards if c[0].get('territory') == name)
+            chips.append(f'<a href="/charts/?topic={tid}#{tid}" data-chip="{tid}">{e(name)} <span class="muted">({n})</span></a>')
+            blocks = []
+            for st in studies:
+                mine = [c for c in cards if c[0]['slug'] == st['slug']]
+                mine.sort(key=lambda c: not c[6])          # the study's key chart first
+                first, rest = mine[0], mine[1:]
+                more = (f'<details class="chart-more"><summary>More from this study ({len(rest)})</summary>'
+                        f'<ul class="chart-grid">{"".join(card(*c) for c in rest)}</ul></details>') if rest else ''
+                blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
+                              f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
+            sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}"><h2>{e(name)}</h2>{"".join(blocks)}</section>')
+        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
+                'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
+                f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
+                'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
+                + chartbook_box() +
+                f'<nav class="chart-topics" aria-label="Topics">{"".join(chips)}</nav><p class="chart-note" hidden></p>'
+                + ''.join(sections) + CHART_FILTER_JS)
+        pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
+                       'description': 'Charts from our Bitcoin economics studies by topic, free to republish under CC BY 4.0, each with its caption, limits, data and credit.'},
+                      CHART_CSS + body))
+    return pages
+
+# /charts/?topic=<territory>: show that topic only, with a line to show all (as the research page's filter does).
+CHART_FILTER_JS = ('<script>(function(){var t=new URLSearchParams(location.search).get("topic");if(!t)return;'
+                   'var sec=document.querySelectorAll("section.chart-topic"),hit=null;sec.forEach(function(x){if(x.dataset.topic===t)hit=x});'
+                   'if(!hit)return;sec.forEach(function(x){x.hidden=x!==hit});var p=document.querySelector(".chart-note");p.innerHTML="";'
+                   'p.append("Showing charts on "+hit.querySelector("h2").textContent+". ");var a=document.createElement("a");a.href="/charts/";'
+                   'a.textContent="Show all topics";a.onclick=function(ev){ev.preventDefault();sec.forEach(function(x){x.hidden=false});p.hidden=true;'
+                   'history.replaceState(null,"","/charts/")};p.append(a);p.hidden=false})()</script>')
+
+CHART_CSS = ('<style>.chart-page{margin:16px 0}.chart-page img{width:100%;height:auto;border:1px solid var(--rule,#ddd);background:#fff}'
+             '.chart-page figcaption{margin-top:8px}.chart-grid{list-style:none;padding:0;display:grid;gap:20px;'
+             'grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.chart-grid img{width:100%;height:auto;border:1px solid var(--rule,#ddd);'
+             'background:#fff}.chart-grid a span{display:block;margin-top:6px;font-weight:600}'
+             '.chart-topics{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0}.chart-topic{margin-top:28px}'
+             '.chart-study{margin:14px 0 22px}.chart-study h3{margin-bottom:8px}.chart-key{grid-template-columns:minmax(0,560px)}'
+             '.chart-more>summary{cursor:pointer;margin:6px 0}</style>')
+
+# ---------- monthly chartbook and release calendar (founder approval, December 16, 2026; tools/chartbook.py) ----------
+# The chartbook: the key chart of every published study on one page, one edition a month (issued on the 1st, covering
+# studies published up to the day before), each chart as its study published it, with its date, version and data
+# period; tools/study_pdf.py prints each edition as a PDF. The release calendar: approved, booked releases from
+# distribution/releases.toml, with an iCalendar file and an RSS feed. Both come from the published record only.
+
+CHARTBOOK_CSS = ('<style>.cb-stamp{border-left:3px solid var(--btc,#c2571a);padding:4px 0 4px 12px;margin:14px 0}'
+                 '.cb-item{margin:18px 0 34px;break-inside:avoid;page-break-inside:avoid}.cb-item h3{margin:0 0 4px}'
+                 '.cb-q{margin:0 0 8px;color:var(--ink3,#59636e)}.cb-item figure{margin:10px 0}.cb-item img{width:100%;max-width:760px;height:auto;'
+                 'border:1px solid var(--line,#d0d7de);background:#fff}.cb-item figcaption{margin-top:6px}.cb-meta{font-size:var(--t-small)}'
+                 '.cb-box{margin:18px 0 22px;padding:14px 18px}.cb-box h2{margin:0 0 6px;font-size:1.2em}.cb-box p{margin:6px 0}.cb-new{font-size:var(--t-small);font-weight:600;color:var(--btc,#c2571a);margin-left:6px}.cb-topic{margin-top:30px}'
+                 '.rel-list{list-style:none;padding:0}.rel-list li{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--line,#d0d7de)}'
+                 '.rel-date{font-weight:600}.rel-list h2{font-size:1.25em;margin:4px 0}'
+                 '@media print{.cb-item img{max-width:150mm}.cb-topic{margin-top:12px}}</style>')
+
+def chartbook_body(ed, eds, home):
+    e = html.escape
+    first = ed is eds[-1]
+    pdf = f'/chartbook/{ed["id"]}/{CHARTBOOK.pdf_name(ed["id"])}'
+    new = [i for i in ed['items'] if i['new']] if not first else []
+    out = [f'<h1>The Economic Node chartbook</h1>',
+           '<p class="lede">What our research has found about Bitcoin\'s economy so far, in one chart per study.</p>',
+           '<p>Bitcoin\'s ledger is public, so how people actually hold, spend and price bitcoin, and what they pay to use it, can be '
+           'measured directly. Each of our studies asks one economic question of that record. This chartbook gathers, from every '
+           'published study, the chart that best shows its answer, with what the chart doesn\'t show.</p>',
+           f'<p class="cb-stamp"><b>{e(ed["label"])} edition.</b> Issued {CHARTBOOK.long_date(ed["issued"])}; covers studies published '
+           f'through {CHARTBOOK.long_date(ed["cutoff"])}. A new edition comes out on the 1st of each month.</p>',
+           '<p>Each chart is shown as its study published it, in the version current on that day: charts here never update '
+           'themselves with newer data. Under each one: when its study was published, the version, and the period its data covers.</p>',
+           f'<p><!-- chartbook-pdf:{ed["id"]} --> '
+           + ('<a href="/charts/#chartbook">Latest edition and earlier ones</a> · ' if ed is not eds[0] else '<a href="/charts/#chartbook">Earlier editions</a> · ')
+           + '<a href="/charts/">Every chart</a> · <a href="/research/">All research</a> · <a href="/subscribe/">Get new studies by email</a></p>']
+    if new:
+        out.append('<p><b>New in this edition:</b> ' + '; '.join(f'<a href="{i["url"]}">{e(i["title"])}</a>' for i in new) + '.</p>')
+    for name, _ in TERRITORIES:
+        items = [i for i in ed['items'] if i['territory'] == name]
+        if not items: continue
+        out.append(f'<section class="cb-topic" id="{territory_id(name)}"><h2>{e(name)}</h2>')
+        for i in items:
+            later = (f' A newer version has since been published: <a href="/research/{i["slug"]}/">read the current study</a>.'
+                     if i['superseded'] else '')
+            out.append(f'<article class="cb-item"><h3><a href="{i["url"]}">{e(i["title"])}</a>'
+                       + ('<span class="cb-new">New</span>' if i['new'] and not first else '') + '</h3>'
+                       + (f'<p class="cb-q">{e(i["question"])}</p>' if i['question'] else '')
+                       + (f'<p><b>What we found.</b> {e(i["finding"])}</p>' if i['finding'] else '')
+                       + f'<figure><img src="{i["img"]}" alt="{e(i["alt"])}" loading="lazy">'
+                       + (f'<figcaption>{e(i["caption"])}</figcaption>' if i['caption'] else '') + '</figure>'
+                       + (f'<p><b>What it doesn\'t show.</b> {e(i["limits"])}</p>' if i['limits'] else '')
+                       + f'<p class="cb-meta muted">Published {CHARTBOOK.long_date(i["published"])} · version {e(i["version"])}'
+                       + (f' · Data: {e(i["period"])}' if i['period'] else '')
+                       + (f' · <a href="{i["chart_page"]}">Use this chart</a>' if not i['superseded'] else '') + f'.{later}</p></article>')
+        out.append('</section>')
+    out.append(f'<p>Free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study.</p>')
+    return CHARTBOOK_CSS + ''.join(out)
+
+def chartbook_pages():
+    """One page per edition, /chartbook/<YYYY-MM>/. The chartbook has no landing page of its own: it is a box at the
+    top of /charts/ (founder, December 16, 2026: the two pages looked too alike), and /chartbook/ redirects there."""
+    eds = CHARTBOOK.editions(ROOT, REG)
+    desc = 'The key chart from every Bitcoin economics study we have published, on one page and in a PDF: one dated edition a month.'
+    return [({'title': f'Chartbook, {ed["label"]} edition', 'path': f'/chartbook/{ed["id"]}/', 'nav': 'research',
+              'date': ed['issued'].isoformat(), 'seo_title': f'Bitcoin economics chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
+             chartbook_body(ed, eds, False)) for ed in eds]
+
+def chartbook_box():
+    """The monthly chartbook box at the top of /charts/: the latest edition, its PDF and the earlier editions."""
+    eds = CHARTBOOK.editions(ROOT, REG)
+    if not eds: return ''
+    e = html.escape; ed = eds[0]
+    earlier = (' Earlier editions: ' + ', '.join(f'<a href="/chartbook/{x["id"]}/">{e(x["label"])}</a>' for x in eds[1:]) + '.') if len(eds) > 1 else ''
+    return (f'<section class="note cb-box" id="chartbook"><h2>Monthly chartbook</h2>'
+            f'<p>The key chart from every study on one page, to read or print, with a new dated edition on the 1st of each month. '
+            f'Latest: the {e(ed["label"])} edition ({len(ed["items"])} chart{"s" if len(ed["items"]) != 1 else ""}).{earlier}</p>'
+            f'<p><!-- chartbook-pdf:{ed["id"]} --> <a href="/chartbook/{ed["id"]}/">Read it online</a></p></section>')
+
+def chartbook_redirect():
+    to = f'{S["base_url"]}/charts/#chartbook'; e = html.escape(to)
+    d = os.path.join(DIST, 'chartbook'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+        f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Chartbook</title>'
+        f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
+        f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
+
+def chartbook_check():
+    """Every chartbook edition page shows an existing image, with alt text, for every chart it lists."""
+    bad = []
+    for ed in CHARTBOOK.editions(ROOT, REG):
+        f = os.path.join(DIST, 'chartbook', ed['id'], 'index.html')
+        if not os.path.isfile(f): bad.append(f'chartbook/{ed["id"]}: not built'); continue
+        doc = open(f, encoding='utf-8').read()
+        for i in ed['items']:
+            if not os.path.isfile(os.path.join(DIST, i['img'].lstrip('/'))): bad.append(f'chartbook/{ed["id"]}: image {i["img"]} missing')
+            if not re.search(r'<img src="' + re.escape(i['img']) + r'" alt="[^"]{20,}"', doc): bad.append(f'chartbook/{ed["id"]}: {i["slug"]} chart lacks alt text')
+    return bad
+
+# Stage labels the pipeline export uses (research repo tools/pipeline/public_export.py), with what each means.
+PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question worth testing; nothing is concluded at this stage.'),
+                   ('Protocol development', 'The test, its data and its decision rules are being written down.'),
+                   ('Frozen', 'The test and its decision rules are locked and timestamped before it is run.'),
+                   ('Confirmation', 'The locked test is running on data it has not seen.'),
+                   ('Writing up', 'The result is in and the study page is being written and checked.'),
+                   ('Final review', 'Outside review and final checks before release.'),
+                   ('Approved', 'Accepted for investigation; work has not started.')]
+
+def pipeline_entries():
+    f = os.path.join(ROOT, 'distribution', 'pipeline.json')
+    return json.load(open(f, encoding='utf-8')).get('studies', []) if os.path.isfile(f) else []
+
+def releases_page():
+    """/releases/, the research program (founder, December 16, 2026): published research, booked releases with dates,
+    active investigations and the approved pipeline. In-progress studies show their question and stage only, from
+    distribution/pipeline.json (exported from the private pipeline record); never findings, estimates, charts or dates."""
+    e = html.escape; rel = CHARTBOOK.releases(ROOT); pipe = pipeline_entries()
+    active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']; approved = [p for p in pipe if p.get('section') == 'approved']
+    pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
+    def qlist(items):
+        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
+    body = ['<h1>Research program</h1>',
+            '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
+            '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
+            'study is published, so no result is announced before its test has run, and a question can still end in a null result.</p>',
+            f'<h2 id="published">Published research <span class="muted">({len(pub)})</span></h2>',
+            '<ul class="pipe-pub">' + ''.join(f'<li><a href="/research/{x["slug"]}/">{e(x["title"])}</a> <span class="muted">· {CHARTBOOK.long_date(x["date"])}</span></li>' for x in pub) + '</ul>'
+            '<p>Every study with its data, methods and DOI is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
+            f'<h2 id="upcoming">Coming next</h2>',
+            f'<p>Finished, approved studies with their release day. New studies go live on Mondays, Tuesdays, Thursdays and Saturdays, at {CHARTBOOK.TZ_NOTE}; '
+            'a date can still move if a last check finds something to fix.</p>']
+    if rel:
+        body.append('<ul class="rel-list">' + ''.join(
+            f'<li><p class="rel-date">{CHARTBOOK.long_date(r["date"])} <span class="muted">({r["date"].strftime("%A")})</span></p>'
+            f'<h3>{e(r["title"])}</h3>' + (f'<p>{e(r["question"])}</p>' if r['question'] else '') + '</li>' for r in rel) + '</ul>')
+    else:
+        body.append('<p class="muted">No release is booked right now.</p>')
+    body.append('<p>Add these dates to your calendar app with our <a href="/releases/calendar.ics">calendar file</a>, follow them with the '
+                '<a href="/releases/feed.xml">release feed</a>, or <a href="/subscribe/">get each new study by email</a>.</p>')
+    body.append(f'<h2 id="active">Active investigations <span class="muted">({len(active)})</span></h2>'
+                '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
+                + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
+    body.append(f'<h2 id="approved">Approved pipeline <span class="muted">({len(approved)})</span></h2>'
+                '<p>Questions accepted for future investigation, before any work on them starts.</p>'
+                + (qlist(approved) if approved else '<p class="muted">None waiting right now: accepted questions are opened as soon as there is room.</p>'))
+    body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
+                + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
+                '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
+    return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
+             'seo_title': f'Bitcoin economics research program | {S["name"]}',
+             'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
+            CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
+
+PIPE_CSS = ('<style>.pipe-list,.pipe-pub{list-style:none;padding:0}.pipe-list li{padding:9px 0;border-bottom:1px solid var(--line,#d0d7de)}'
+            '.pipe-pub li{margin:6px 0}.pipe-stage{display:inline-block;min-width:11em;font-size:var(--t-small);font-weight:600;color:var(--ink2,#5f5f5f)}'
+            '.rel-list h3{font-size:1.15em;margin:4px 0}.pipe-key{margin:24px 0}.pipe-key dt{font-weight:600;margin-top:8px}.pipe-key dd{margin:0}</style>')
+
+def write_release_feeds():
+    rel = CHARTBOOK.releases(ROOT); now = CHARTBOOK.today()
+    d = os.path.join(DIST, 'releases'); os.makedirs(d, exist_ok=True)
+    stamp = now.strftime('%Y%m%dT000000Z')
+    open(os.path.join(d, 'calendar.ics'), 'w', encoding='utf-8', newline='').write(CHARTBOOK.ics(rel, S['base_url'], S['domain'], S['name'], stamp))
+    open(os.path.join(d, 'feed.xml'), 'w', encoding='utf-8').write(CHARTBOOK.rss(rel, S['base_url'], S['name'], now))
+
+def data_page():
+    """(meta, body) for /data/: every published dataset in one place for teachers and students (founder, December 16,
+    2026: our CC0 datasets as ready-made examples for economics courses). Only published files and study.json fields."""
+    e = html.escape; b = S['base_url']
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'distribute'))
+    from datasets import mirror_slug
+    secs, items = [], []
+    for st in sorted((x for x in REG['studies'] if x.get('published') and (x.get('kind') or 'study') == 'study'),
+                     key=lambda x: x.get('date') or '', reverse=True):
+        slug = st['slug']; sj = json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8'))
+        csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
+        if not csvs:
+            continue
+        files = []
+        for f in csvs:
+            with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
+                n = sum(1 for _ in fh) - 1
+            cols = measured_variables(slug, [f'data/{f}'])
+            table = ''.join(f'<tr><td><code>{e(c["name"])}</code></td><td>{e(c.get("description", ""))}</td></tr>' for c in cols)
+            files.append(f'<li><a href="/research/{slug}/data/{f}"><code>{e(f)}</code></a>, {n:,} rows, {len(cols)} columns'
+                         f'<details><summary>Columns</summary><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead>'
+                         f'<tbody>{table}</tbody></table></details></li>')
+        oq = [q['text'] for q in (sj.get('open_questions') or []) if q.get('text')][:2]
+        ms = mirror_slug(slug); first = csvs[0]
+        api = str(sj.get('version') or st.get('version') or '1').split('.')[0] or '1'   # as tools/corpus.py
+        secs.append(
+            f'<section class="data-set" id="{slug}"><h2><a href="/research/{slug}/">{e(st["title"])}</a></h2>'
+            f'<p><strong>The question.</strong> {e(sj.get("reader_question") or "")}</p>'
+            + (f'<p><strong>What is measured.</strong> {e(sj["unit"])}</p>' if sj.get('unit') else '')
+            + (f'<p><strong>Period.</strong> {e(sj["period"])}</p>' if sj.get('period') else '')
+            + f'<ul>{"".join(files)}</ul>'
+            + (('<p><strong>Open questions from the study</strong>, for students to take further:</p><ul>'
+                + ''.join(f'<li>{e(q)}</li>' for q in oq) + '</ul>') if oq else '')
+            + f'<p class="data-links">Also on <a href="https://www.kaggle.com/datasets/theeconomicnode/{ms}">Kaggle</a> (with a notebook that '
+              f'reproduces the study\'s charts) and <a href="https://huggingface.co/datasets/theeconomicnode/{ms}">Hugging Face</a>. '
+              f'Column notes: <a href="/research/{slug}/data/README.md">data README</a>. All files: '
+              f'<a href="/data/{slug}/v{api}/index.json">data API</a>.</p>'
+            + f'<pre><code>pip install theeconomicnode\nimport theeconomicnode\ndf = theeconomicnode.load("{slug}")</code></pre>'
+            + f'<pre><code>df &lt;- read.csv("{b}/research/{slug}/data/{first}")</code></pre></section>')
+        items.append((f'{b}/research/{slug}/#dataset', st['title']))
+    body = ('<h1>Data for teaching and research</h1><p class="lede">The data behind every published study, ready to load in a class '
+            'or a project. Each dataset answers one plain economic question about Bitcoin, with every column explained.</p>'
+            '<p>All of it is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use it in lectures, assignments, '
+            'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
+            'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
+            '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
+            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>.</p>'
+            + ''.join(secs))
+    ld = [{'@type': 'ItemList', '@id': f'{b}/data/#datasets', 'name': 'Datasets for teaching and research',
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}]
+    return ({'title': 'Data', 'path': '/data/', 'nav': 'research', 'ld_list': ld,
+             'seo_title': f'Bitcoin economics datasets for teaching | {S["name"]}',
+             'description': 'Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.'},
+            DATA_CSS + body)
+
+DATA_CSS = ('<style>.data-set{margin:28px 0;padding-top:8px;border-top:1px solid var(--rule,#ddd)}.data-set table{font-size:.9em;margin:8px 0}'
+            '.data-set td,.data-set th{padding:4px 8px;vertical-align:top;text-align:left}.data-set pre{overflow-x:auto;font-size:.85em}'
+            '.data-set details>summary{cursor:pointer}</style>')
+
+def copy_chart_images():
+    """Copies each chart page's image under its descriptive name; run after the study folders (and their embed SVGs) exist."""
+    for src, rel in CHART_IMAGES:
+        if os.path.isfile(src):
+            os.makedirs(os.path.dirname(os.path.join(DIST, rel)), exist_ok=True)
+            shutil.copy(src, os.path.join(DIST, rel))
+
+def chart_pages_check():
+    """Every reusable chart of a published study has a chart page whose image exists, carries alt text and ImageObject
+    markup with the license fields, and the /charts/ index lists it."""
+    bad = []
+    idx = os.path.join(DIST, 'charts', 'index.html')
+    listing = open(idx, encoding='utf-8').read() if os.path.isfile(idx) else ''
+    for st, sj, c, slug, img_name, src, generated in chart_entries():
+        f = os.path.join(DIST, 'charts', slug, 'index.html'); where = f'charts/{slug}'
+        if not os.path.isfile(f): bad.append(f'{where}: chart page not built'); continue
+        doc = open(f, encoding='utf-8').read()
+        if not os.path.isfile(os.path.join(DIST, 'charts', 'img', img_name)): bad.append(f'{where}: image charts/img/{img_name} missing')
+        if not re.search(r'<img src="/charts/img/' + re.escape(img_name) + r'" alt="[^"]{20,}"', doc): bad.append(f'{where}: chart image lacks alt text')
+        objs = [n for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)
+                for n in (json.loads(blob).get('@graph') or [json.loads(blob)]) if n.get('@type') == 'ImageObject']
+        if not objs or not all(objs[0].get(k) for k in ('contentUrl', 'license', 'acquireLicensePage', 'creditText', 'creator')):
+            bad.append(f'{where}: ImageObject markup missing or lacks license fields')
+        if f'href="/charts/{slug}/"' not in listing: bad.append(f'{where}: not listed on /charts/')
+        if not CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])):
+            print(f'WARNING: {where}: no search title in content/chart-titles.json (using the start of its caption)')
+    return bad
+
+def feed_did_json():
+    """/.well-known/did.json for the Bluesky custom feed (founder approval, Dec 16, 2026): when the feed's DID is
+    did:web on our own domain, Bluesky reads here where the feed is served (a Cloudflare Worker;
+    tools/distribute/bsky_feed.py). Moving the server only changes this file, never the feed."""
+    cfg_f = os.path.join(ROOT, 'distribution', 'bluesky-feed.toml')
+    if not os.path.isfile(cfg_f): return ''
+    import tomllib
+    f = tomllib.load(open(cfg_f, 'rb')).get('feed') or {}
+    host = S['base_url'].split('://', 1)[-1].strip('/')
+    if f.get('did') != f'did:web:{host}' or not str(f.get('endpoint', '')).startswith('https://'): return ''
+    return json.dumps({'@context': ['https://www.w3.org/ns/did/v1'], 'id': f['did'],
+                       'service': [{'id': '#bsky_fg', 'type': 'BskyFeedGenerator', 'serviceEndpoint': f['endpoint']}]}, indent=1) + '\n'
+
+def media_kit_body():
+    """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
+    our research. Generated entirely from the published record (studies.json, each study.json, the facts files and the
+    reusable-chart index), so a new study appears here when it publishes. Findings and their qualifications are quoted
+    word for word; no metrics, rankings, prices or founder identity."""
+    e = html.escape
+    pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
+    rel = lambda u: u[len(S['base_url']):] if isinstance(u, str) and u.startswith(S['base_url'] + '/') else u
+    charts = [{k: rel(v) for k, v in c.items()} for c in REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem)['charts']]
+    mail = S.get('contact_email')
+    out = [MEDIA_KIT_CSS, '<h1>Media kit</h1>',
+           '<p class="lede">For journalists, writers and editors covering Bitcoin, money and economics: our published findings, '
+           'charts you are free to use, and how to credit us and reach us.</p>',
+           '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
+           'which carries the full method, data and limitations.</p>',
+           '<h2 id="findings">Key findings</h2>']
+    if not pub:
+        out.append('<p>No studies have been published yet.</p>')
+    for s in pub:
+        url = f'/research/{s["slug"]}/'
+        sj = study_json(s['slug']); f = study_facts(s)
+        finding = f.get('finding') or f.get('shortAnswer') or s.get('summary') or ''
+        key = f.get('keyNumber') or {}
+        qual = f.get('doesNotShow')
+        version = str(sj.get('version') or s.get('version') or '1.0')
+        tc = REUSE.text_citations(S, s, sj)
+        cite = f.get('citation') or tc['APA']
+        sc = [c for c in charts if c['study'] == url]
+        out.append(f'<section class="mk-study" id="study-{e(s["slug"])}" data-ten-from="{e(s["slug"])}">'
+                   f'<h3><a href="{url}">{e(s["title"])}</a></h3>'
+                   f'<p class="muted">Study, version {e(version)}, published {long_date(s["date"])}'
+                   + (f'. DOI <a href="https://doi.org/{e(sj["doi"])}">{e(sj["doi"])}</a>' if sj.get('doi') else '') + '</p>'
+                   + (f'<p class="mk-key">{e(key["number"])}</p>' + (f'<p class="muted">{e(key["sentence"])}</p>' if key.get('sentence') else '')
+                      if key.get('number') else '')
+                   + f'<p><b>The finding.</b> {e(finding)}</p>'
+                   + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
+                   + f'<p class="mk-acts"><a href="{url}">Read the study</a><a href="{url}press.md">Reuse package</a>'
+                   f'<a href="/data/{e(s["slug"])}/facts.json">Facts file</a><a href="{url}materials/#data">Data</a></p>')
+        if sc:
+            out.append('<ul class="mk-charts">' + ''.join(
+                f'<li><a href="{e(c["embedSvg"])}"><img src="{e(c["image"])}" alt="{e(c.get("alt", ""))}" loading="lazy"></a>'
+                f'<p>{e(c.get("caption", ""))}</p><p class="mk-acts"><a href="{e(c["embedSvg"])}" download>Download (credit included)</a>'
+                f'<a href="{e(c["embedHtml"])}">Embed code</a><a href="{e(c["data"])}">Chart data</a>'
+                + (f'<a href="{e(c["figure"])}">In the study</a>' if c.get('figure') else '') + '</p></li>' for c in sc) + '</ul>')
+        out.append(f'<details><summary>Cite this study</summary><pre tabindex="0">{e(cite)}</pre>'
+                   + ''.join(f'<p class="muted">{k}</p><pre tabindex="0">{e(v)}</pre>' for k, v in tc.items())
+                   + f'<p><a href="{url}cite.bib" download>BibTeX</a> · <a href="{url}cite.ris" download>RIS (Zotero, Mendeley, EndNote)</a></p></details>'
+                   '</section>')
+    out += ['<h2 id="charts">Charts free to use</h2>',
+            '<p>Every chart above may be republished, in print or online, free of charge under '
+            '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. "Download (credit included)" gives an image with the '
+            'credit and a link to the study drawn in; "Embed code" gives a ready-made HTML snippet. Each study page also has an '
+            '"Embed this chart" link under every chart, and every chart has its own page on our <a href="/charts/">charts page</a>. The full list, with images, data and credits, is in our '
+            '<a href="/data/charts.json">chart index</a>.</p>',
+            '<p>Please keep the chart\'s caption and its "what it doesn\'t show" line with it, and link the study.</p>',
+            '<h2 id="credit">How to credit, link and cite us</h2>',
+            '<p>Credit the research to <b>The Economic Node</b> and link to the study you are reporting on, not only our home page. A line like this is enough:</p>',
+            '<div class="note">Source: The Economic Node, "Study title", theeconomicnode.com, CC BY 4.0.</div>',
+            '<p>For academic or formal citation, each study above has its citation in APA and Chicago styles, with BibTeX and RIS files; '
+            'once a study has a DOI, cite the DOI. Text and charts are licensed CC BY 4.0, datasets CC0 1.0 and code MIT: see our '
+            '<a href="/licence/">license page</a>. Please don\'t imply that we endorse your use of our work.</p>',
+            '<p>If you think a finding is wrong, please use <a href="/challenge/">challenge our research</a>, so the response is published. '
+            'Every correction is listed on the <a href="/corrections/">corrections page</a>.</p>',
+            '<h2 id="about">Who we are</h2>',
+            # Order of claims (founder decision, Dec 15, 2026, competitor map): no product to sell first, then the dated
+            # cross-era record with its nulls, then writing for general readers; fixed-in-advance methods are the proof
+            # underneath, not the lead (others now freeze protocols too). PLAYBOOK section 13, "Describing TEN".
+            '<p>The Economic Node practices empirical Bitcoin economics: the study of Bitcoin as a monetary and economic system through its '
+            'observable history, structure and behavior.</p>',
+            '<p><b>Nothing to sell.</b> The Economic Node does not sell the financial, exchange, custody or analytics products it investigates, '
+            'and it has no token. The project is self-funded and editorially independent: see our <a href="/independence/">independence policy</a> '
+            'and <a href="/about/">About</a> page.</p>',
+            '<p><b>A dated record across Bitcoin\'s history.</b> We read the public Bitcoin ledger from our own full node and publish what it shows '
+            'about money, behavior and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
+            'with what they can and cannot rule out, and every correction is listed.</p>',
+            '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the qualifications '
+            'that change its reading kept in view. Our Founder and Research Director chooses the research questions and approves every publication before release.</p>',
+            '<p><b>Checkable underneath.</b> Each study\'s test is fixed in writing before it is run (our <a href="/methods/timestamps/">timestamp record</a> '
+            'shows when), and the aggregate '
+            'data and analysis code needed to recalculate every result are published. We are not market signals, not conventional on-chain '
+            'analytics and not investment advice.</p>',
+            '<h2 id="contact">Media inquiries</h2>',
+            '<p>Available for media discussions about Bitcoin, money, economics and findings from The Economic Node\'s research. '
+            'We answer in writing, as The Economic Node, and reply within 48 hours.</p>',
+            (f'<p>Write to <a href="mailto:{e(mail)}?subject=Media%20inquiry">{e(mail)}</a>.</p>' if mail else
+             '<p>See our <a href="/contact/">contact page</a>.</p>'),
+            '<p>We can explain our findings and methods. We don\'t give investment advice, price views or trading signals.</p>']
+    return '\n'.join(out)
+
+def iso_coverage(slug, csvs, period=''):
+    """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
+    Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
+    has one, from the years named in the study's period text. '' when neither gives a span."""
+    lo = hi = None
+    for f in csvs:
+        path = os.path.join(ROOT, 'studies', slug, f)
+        if not os.path.isfile(path): continue
+        with open(path, encoding='utf-8') as fh:
+            head = fh.readline().strip().split(',')
+            col = next((i for i, c in enumerate(head) if c in ('day', 'date')), None)
+            ycol = next((i for i, c in enumerate(head) if c in ('year', 'y')), None)
+            if col is None and ycol is None: continue
+            for line in fh:
+                cells = line.rstrip('\n').split(',')
+                v = cells[col] if col is not None else cells[ycol]
+                if col is not None and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', v): continue
+                if col is None and not re.fullmatch(r'\d{4}', v): continue
+                lo = v if lo is None or v < lo else lo; hi = v if hi is None or v > hi else hi
+    if lo is None:
+        years = sorted(set(re.findall(r'\b(20[0-3]\d)\b', period or '')))
+        if years: lo, hi = years[0], years[-1]
+    return f'{lo}/{hi}' if lo and hi and lo != hi else (lo or '')
+
+def measured_variables(slug, csvs):
+    """schema.org variableMeasured for each published CSV: one PropertyValue per column, described from the
+    "| Column | Meaning |" table under that file's heading in data/README.md, else named from the CSV header."""
+    readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
+    text = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
+    out, seen = [], set()
+    for f in csvs:
+        name = f.split('/')[-1]
+        sec = re.search(r'^##\s+' + re.escape(name) + r'\b.*?$(.*?)(?=^##\s|\Z)', text, re.M | re.S)
+        rows = re.findall(r'^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$', sec.group(1) if sec else '', re.M)
+        desc = {}
+        for cols, meaning in rows:
+            if cols.lower() == 'column' or set(cols) <= set('-: '): continue
+            for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
+        path = os.path.join(ROOT, 'studies', slug, f)
+        header = open(path, encoding='utf-8').readline().strip().split(',') if os.path.isfile(path) else []
+        for c in header or list(desc):
+            if c in seen: continue
+            seen.add(c)
+            d = desc.get(c) or next((v for k, v in desc.items() if '…' in k and c.startswith(k.split('…')[0].strip().rstrip('_').rsplit('_', 1)[0])), '')
+            out.append({k: v for k, v in {'@type': 'PropertyValue', 'name': c, 'description': d[:300]}.items() if v})
+    return out
 
 def study_head(entry, sj, files, head_doc=''):
     """Scholarly markup for a published study page, from its study.json: Highwire citation_* tags (Google Scholar,
@@ -1802,13 +2403,16 @@ def study_head(entry, sj, files, head_doc=''):
     csvs = sorted(f for f in files if f.startswith('data/') and f.endswith('.csv'))
     dataset = {'@type': 'Dataset', '@id': url + '#dataset', 'name': f'Data for "{sj["title"]}"',
                'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
-               'url': url + '#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
+               'url': url + 'materials/#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
                'creator': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'datePublished': sj['date'], 'version': str(sj.get('version', '')),
                'keywords': [k for k in dict.fromkeys(['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')] + list(sj.get('keywords') or [])) if k],
                'subjectOf': {'@id': url + '#article'},
                'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': f'{url}{f}', 'name': f.split('/')[-1]} for f in csvs]}
-    if sj.get('period'): dataset['temporalCoverage'] = sj['period']
-    if sj.get('unit'): dataset['variableMeasured'] = sj['unit']
+    # ISO 8601 interval from the data itself (Dataset Search reads only that form); the period wording stays in the description.
+    if (cov := iso_coverage(entry['slug'], csvs, sj.get('period'))) or sj.get('period'): dataset['temporalCoverage'] = cov or sj['period']
+    if (mv := measured_variables(entry['slug'], csvs)) or sj.get('unit'): dataset['variableMeasured'] = mv or sj['unit']
+    dataset['measurementTechnique'] = 'Aggregates computed from the public Bitcoin blockchain with our own full node, by a method fixed in advance in a published protocol (see the study\'s methods)'
+    dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalog', 'url': f'{b}/research/'}
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
            'abstract': sj.get('short_answer', ''), 'description': sj.get('short_answer', ''), 'datePublished': sj['date'],
            'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
@@ -1831,7 +2435,7 @@ def study_head(entry, sj, files, head_doc=''):
 # Which rendered research-materials pages search engines may index (decided page type by page type, founder Dec 11,
 # 2026; SEARCH-METADATA.md). Indexed: pages a researcher could search for on their own (the protocol, the data guide,
 # the red-team review and our responses to reviews). Not indexed (still public, linked and in the materials list):
-# supporting artefacts (amendments, raw test output, AI review rounds, artefact checks, the licence file, which
+# supporting artefacts (amendments, raw test output, AI review rounds, artefact checks, the license file, which
 # /licence/ covers). A study can override any file in study.json "materials_index": {"reviews/x.md": true}.
 MATERIAL_RULES = [  # (path pattern, readable label, indexed)
     (r'protocol/protocol\.md$', 'Pre-registered protocol', True),
@@ -1842,7 +2446,7 @@ MATERIAL_RULES = [  # (path pattern, readable label, indexed)
     (r'reviews/openai-round(\d+)[^/]*\.md$', 'Outside AI review, round {0}', False),
     (r'reviews/artefact-review[^/]*\.md$', 'Artefact check', False),
     (r'outputs/[^/]*\.md$', 'Test results', False),
-    (r'LICENSE\.md$', 'Licence', False),
+    (r'LICENSE\.md$', 'License', False),
 ]
 
 def material_label(f, policy=None):
@@ -1999,7 +2603,25 @@ def serve_versions():
                 d = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', d, count=1)
                 d = re.sub(r'<meta name="robots"[^>]*>', '', d)
                 d = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', d)
+                d = d.replace('"contactType":"research enquiries"', '"contactType":"research inquiries"')  # site metadata, not kept text (US spelling sitewide, founder Dec 15, 2026)
                 open(g, 'w', encoding='utf-8').write(d.replace('</head>', '<meta name="robots" content="noindex"></head>', 1))
+            # A kept copy links its own version's data archive, which the current build no longer writes: rebuild it
+            # from the kept files (the version's CSVs, data README and CITATION.cff), so the download keeps working.
+            kept_page = open(os.path.join(dest, 'index.html'), encoding='utf-8').read()
+            for zurl in sorted(set(re.findall(re.escape(S['base_url']) + r'(/data/[^"#?]+\.zip)', kept_page))):
+                zpath = os.path.join(DIST, zurl.strip('/'))
+                if os.path.exists(zpath): continue
+                import zipfile
+                os.makedirs(os.path.dirname(zpath), exist_ok=True)
+                ddir = os.path.join(folder, 'data')
+                with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
+                    for csv in sorted(glob.glob(os.path.join(ddir, '**', '*.csv'), recursive=True)):
+                        z.write(csv, os.path.relpath(csv, ddir).replace(os.sep, '/'))
+                    for extra, name in ((os.path.join(ddir, 'README.md'), 'README.md'), (os.path.join(folder, 'CITATION.cff'), 'CITATION.cff')):
+                        if os.path.isfile(extra): z.write(extra, name)
+                    z.writestr('LICENSE.txt', f'The data files in this archive are released under CC0 1.0 '
+                               f'(https://creativecommons.org/publicdomain/zero/1.0/).\nSource study: {S["base_url"]}/research/{s["slug"]}/v{v}/\n'
+                               f'Version: {v} (superseded by {cur}; current version: {S["base_url"]}/research/{s["slug"]}/)\n')
             # A kept copy can link a podcast episode that was live in the build it was taken from but is not in this one
             # (episodes go live only from published releases): keep the words, drop the dead link.
             for g in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
@@ -2026,13 +2648,15 @@ def finish_study_pages():
     the headings ("Methods and full results", "Research materials, code and data") already say what each holds.
     (2) The English page's date line is generated from the record: any hand-written "Last reassessed <date>" is replaced
     by "Last revised <date>", the latest change in the study's changelog after its publication day, or dropped when
-    there is none."""
+    there is none. (3) The footer is replaced by the current site footer."""
     label = re.compile(r'(<summary class="layer-h">)\s*<span class="label">[^<]*</span>')
     for s in REG['studies']:
         if not s.get('published'): continue
         sj = study_json(s['slug'])
         for f in glob.glob(os.path.join(DIST, '**', 'research', s['slug'], 'index.html'), recursive=True):
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
+            # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
+            new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
@@ -2054,7 +2678,7 @@ TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
-              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.7}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}</style>')
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}</style>')
 
 def compact_top(doc):
     """One slim line between "In 30 seconds" and the article (founder, Dec 14, 2026: the three-parts menu, the section
@@ -2076,7 +2700,8 @@ def compact_top(doc):
     if toc: doc = doc[:toc.start()] + doc[toc.end():]
     return doc[:m.end()] + bar + doc[m.end():]
 
-CONTENTS_LABEL = {'es': 'Contenido', 'pt': 'Sumário', 'zh': '目录', 'ja': '目次', 'ko': '목차'}
+CONTENTS_LABEL = {'es': 'Contenido', 'pt': 'Sumário', 'zh': '目录', 'ja': '目次', 'ko': '목차',
+                  'tr': 'İçindekiler', 'vi': 'Mục lục', 'hi': 'विषय-सूची', 'id': 'Daftar isi', 'de': 'Inhalt'}
 
 def compact_top_translated():
     """The same slim Contents line on translated study pages (founder, Dec 14, 2026: "we're not translating anything,
@@ -2102,22 +2727,22 @@ def compact_top_translated():
                    + '</details></div>' + TOPBAR_CSS + '\n')
             open(f, 'w', encoding='utf-8').write(doc[:m.end()] + bar + doc[m.end():])
 
-def short_path(sj):
-    """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
-    return f'/s/{str(sj.get("id", "")).lstrip("0") or "0"}/'
+def short_path(slug):
+    """The short address printed on every chart image posted to social media: /s/<code>/ (tools/shortlink.py; letters
+    only, never an internal study number, founder Dec 16, 2026)."""
+    return f'/s/{SHORT.code(slug)}/'
 
 def short_links():
-    """Redirect pages /s/<id>/ -> the study page, so a screenshot of any of our charts leads back to its study."""
-    for s in REG['studies']:
-        sj_f = os.path.join(ROOT, 'studies', s['slug'], 'study.json')
-        if not (s.get('published') and os.path.isfile(sj_f)): continue
-        sj = json.load(open(sj_f, encoding='utf-8'))
-        if not sj.get('id'): continue
+    """Redirect pages /s/<code>/ -> the study page, so a screenshot of any of our charts leads back to its study; the
+    numeric links used before Dec 16, 2026 keep redirecting."""
+    pages = [(short_path(s['slug']), s) for s in REG['studies'] if s.get('published')]
+    pages += [(f'/s/{n}/', s) for n, slug in SHORT.LEGACY.items() for s in REG['studies'] if s['slug'] == slug and s.get('published')]
+    for path, s in pages:
         to = f'{S["base_url"]}/research/{s["slug"]}/'; e = html.escape(to)
-        dest = os.path.join(DIST, short_path(sj).strip('/'), 'index.html')
+        dest = os.path.join(DIST, path.strip('/'), 'index.html')
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, 'w', encoding='utf-8').write(
-            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(sj.get("title", "Study"))}</title>'
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(s.get("title", "Study"))}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
             f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
 
@@ -2140,7 +2765,7 @@ def build():
             meta.setdefault('og_type', 'article'); body = note_page(meta, body)
         pages.append((meta, subs(body)))
     pages.append(({'title': 'Research register', 'seo_title': f'Bitcoin economics studies and findings | {S["name"]}',
-                   'description': "Browse empirical studies of Bitcoin's monetary structure, economic behaviour, transaction costs and changing use, with findings, data and code.",
+                   'description': "Browse empirical studies of Bitcoin's monetary structure, economic behavior, transaction costs and changing use, with findings, data and code.",
                    'path': '/research/', 'nav': 'research'}, register_body()))
     if EPISODES:
         pages.append(({'title': 'Podcast', 'seo_title': f'Bitcoin research podcast | {S["name"]}',
@@ -2169,6 +2794,17 @@ def build():
                        'description': f"Support independent research into Bitcoin's economy {rails}. No membership or special access."}, support_body()))
     pages.append(({'title': 'Thank you for your support', 'path': '/thank-you/', 'noindex': True,
                    'description': 'Thank you for supporting The Economic Node\'s independent research into Bitcoin as an economic system.'}, thanks_body()))
+    pages.append(({'title': 'Media kit', 'path': '/media-kit/', 'seo_title': f'Media kit for journalists | {S["name"]}',
+                   'description': 'For journalists and writers: our key Bitcoin economics findings with their qualifications, charts free to use, how to credit and cite us, and media contact.'},
+                  media_kit_body()))
+    pages += chart_pages()
+    pages += chartbook_pages()
+    pages.append(releases_page())
+    pages.append(data_page())
+    pages.append(({'title': 'Bitcoin economics research index', 'path': '/research-index/', 'nav': 'research', 'ld_list': RINDEX.ld(S, ROOT),
+                   'seo_title': f'Bitcoin economics research index | {S["name"]}',
+                   'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
+                  RINDEX.body(S, ROOT)))
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
@@ -2208,6 +2844,7 @@ def build():
             add_press(s, os.path.join(DIST, 'research', s['slug']))
             add_ai_context(s, os.path.join(DIST, 'research', s['slug']))
             REUSE.citation_files(ROOT, S, s, os.path.join(DIST, 'research', s['slug']))  # cite.bib, cite.ris
+    copy_chart_images()
     for meta, body in pages:
         p = meta['path']
         dest = os.path.join(DIST, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(DIST, p.strip('/'))
@@ -2217,8 +2854,10 @@ def build():
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
+    write_release_feeds()
+    chartbook_redirect()
     short_links()
-    # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
+    # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
@@ -2231,7 +2870,8 @@ def build():
             json.dump(all_facts[-1], open(os.path.join(DIST, 'data', s['slug'], 'facts.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False, indent=1)
     # Every published finding in one plain-text file for AI tools (llmstxt.org convention), built from the facts files.
-    open(os.path.join(DIST, 'llms-full.txt'), 'w', encoding='utf-8').write(REUSE.llms_full(S, all_facts, NOTES))
+    open(os.path.join(DIST, 'llms-full.txt'), 'w', encoding='utf-8').write(REUSE.llms_full(S, all_facts, NOTES) + RINDEX.llms_section(S, ROOT))
+    json.dump(RINDEX.json_index(S, ROOT), open(os.path.join(DIST, 'research-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(DIST, 'badge'), exist_ok=True)
     open(os.path.join(DIST, REUSE.BADGE_PATH.lstrip('/')), 'w').write(REUSE.badge_svg())
     for s in REG['studies']:  # one static badge per dataset version
@@ -2258,6 +2898,9 @@ def build():
     if (nj := nostr_json()):
         os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
         open(os.path.join(DIST, '.well-known', 'nostr.json'), 'w').write(nj)
+    if (dj := feed_did_json()):  # identity of the Bluesky feed "Bitcoin Economics" (distribution/bluesky-feed.toml)
+        os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
+        open(os.path.join(DIST, '.well-known', 'did.json'), 'w').write(dj)
     if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
         open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
     # Spanish and Portuguese versions (tools/translate): only those that pass the number check and the outside review
@@ -2270,6 +2913,7 @@ def build():
     translated = build_translations(DIST, S['base_url'])
     compact_top_translated()
     serve_versions()
+    add_lang_support()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
     open(os.path.join(DIST, 'robots.txt'), 'w').write(''.join(f'User-agent: {a}\n' for a in AI_CRAWLERS) + 'Allow: /\n\n'
@@ -2279,31 +2923,41 @@ def build():
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
     urls.update({f'{S["base_url"]}/research/{s["slug"]}/': s.get('date') for s in REG['studies'] if s.get('published')})
     urls.update(translated)
-    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + ''.join(f'<url><loc>{u}</loc>' + (f'<lastmod>{urls[u]}</lastmod>' if urls[u] else '') + '</url>\n' for u in sorted(urls)) + '</urlset>\n')
+    # Chart pages list their image too (Google image sitemap extension), so the charts are found by image search.
+    open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + ''.join(f'<url><loc>{u}</loc>' + (f'<lastmod>{urls[u]}</lastmod>' if urls[u] else '')
+                  + ''.join(f'<image:image><image:loc>{i}</image:loc></image:image>' for i in IMAGE_SITEMAP.get(u, [])) + '</url>\n'
+                  for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]
-    llms = [f'# {S["name"]}', '', f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
+    llms = [f'# {S["name"]}', '', f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
+            f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
             'Two publication types: studies (original empirical findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
             f'- [How our methods work]({S["base_url"]}/methods/): protocols fixed before each run (Bitcoin-timestamped where stated); recalculation from published aggregates; reviews',
             f'- [About]({S["base_url"]}/about/): what we are and are not; accountability; funding',
             f'- [Independence policy]({S["base_url"]}/independence/)',
-            f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media enquiries',
+            f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
+            f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
+            f'- [Charts]({S["base_url"]}/charts/): every chart from our studies on its own page, with caption, limits, data and credit (CC BY 4.0)',
+            f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
+            f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
+            f'- [Bitcoin economics research index]({S["base_url"]}/research-index/): outside papers and reports on Bitcoin economics with authors, title, year and link; plain notes (finding, method, data, how solid the evidence is) only for work read in full; JSON {S["base_url"]}/research-index.json',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
             f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
             f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file',
-            f'- [Research catalogue]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
+            f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
-             f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
+             f'Data: {S["base_url"]}/research/{s["slug"]}/materials/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
-    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json',
+    llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json. In Python: pip install theeconomicnode, then theeconomicnode.load("<study slug>") (https://pypi.org/project/theeconomicnode/)',
              f'Reusable charts (CC BY 4.0) with image, SVG embed, HTML snippet, data and credit: {S["base_url"]}/data/charts.json',
              'Citation files: each study page has cite.bib and cite.ris next to it (study and dataset).',
              f'Dataset change feed (releases, revisions, methodology changes, corrections): {S["base_url"]}/data/feed.xml and {S["base_url"]}/data/feed.json',
@@ -2312,12 +2966,51 @@ def build():
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
              'see each study for what they can and cannot show.', '',
-             '## Licence', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
+             '## License', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
     open(os.path.join(DIST, 'llms.txt'), 'w').write('\n'.join(llms) + '\n')
     print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
 
+def add_lang_support():
+    """Keeps readers in their language (founder, Dec 16, 2026; tools/translate/lang.js): writes /lang.js with each
+    language's notice text and the English paths live in it, and adds it to every site page. Also adds the visit counter
+    to site pages built outside page() (study pages and their translations), which had none."""
+    from translation import LANGS as TL, NOTICE
+    langs = {}
+    for k, v in TL.items():
+        if k not in NOTICE: continue   # a language without notice text yet: no notice, links still localised at build
+        root = os.path.join(DIST, v['dir'])
+        rels = (os.path.relpath(os.path.dirname(f), root) for f in glob.glob(os.path.join(root, '**', 'index.html'), recursive=True))
+        live = sorted('/' if r == '.' else '/' + r.replace(os.sep, '/') + '/' for r in rels)
+        langs[k] = {'dir': v['dir'], 'name': v['name'], 'read_en': v['read_en'], **NOTICE[k], 'live': live}
+    data = json.dumps({'langs': langs, 'origin': S['base_url']}, ensure_ascii=False, separators=(',', ':'))
+    js = open(os.path.join(ROOT, 'tools', 'translate', 'lang.js'), encoding='utf-8').read().replace('__TEN_LANG_DATA__', data)
+    open(os.path.join(DIST, 'lang.js'), 'w', encoding='utf-8').write(js)
+    tag = f'<script src="/lang.js?v={hashlib.sha256(js.encode()).hexdigest()[:10]}" defer></script>'
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<header class="site">' not in doc or '</head>' not in doc: continue
+        head, rest = doc.split('</head>', 1)
+        if 'src="/lang.js' in head: continue
+        if 'gc.zgo.at/count.js' not in head: head += analytics().lstrip('\n') + '\n'
+        open(f, 'w', encoding='utf-8').write(head + tag + '\n</head>' + rest)
+
+def lang_check():
+    """Every site page carries lang.js and the visit counter; every translated page says its own language."""
+    from translation import LANGS as TL
+    bad = []
+    dirs = {v['dir']: v['html_lang'] for v in TL.values()}
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<header class="site">' not in doc: continue
+        rel = os.path.relpath(f, DIST); head = doc.split('</head>')[0]
+        if 'src="/lang.js' not in head: bad.append(f'{rel}: no lang.js')
+        if S.get('goatcounter') and 'gc.zgo.at/count.js' not in head: bad.append(f'{rel}: no visit counter')
+        want = dirs.get(rel.split(os.sep)[0], 'en-GB')
+        if not re.search(f'<html lang="{re.escape(want)}"', doc): bad.append(f'{rel}: html lang is not {want}')
+    return bad
+
 AI_CRAWLERS = ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
-               'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User')
+               'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User')
 
 def seo_check(files):
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
@@ -2333,6 +3026,7 @@ def seo_check(files):
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
+        if rel == 'chartbook/index.html': continue  # redirect to the chartbook box on /charts/ (chartbook_redirect()), noindex
         doc = open(f, encoding='utf-8').read()
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
@@ -2386,7 +3080,7 @@ def latest_check():
         bad.append(f'index.html: "Latest publication" is not the newest study (published {newest})')
     return bad
 
-INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#\d+|研究\s?#\d|연구\s?#\d|第\d+项研究')
+INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#?\d{1,3}\b(?![\d,.])|研究\s?#\d|연구\s?#\d|第\d+项研究')
 
 def internal_number_check():
     """Study numbers such as "#9" are internal only (founder, Dec 14, 2026): no reader-facing page may say "study #9".
@@ -2397,6 +3091,36 @@ def internal_number_check():
         if re.search(r'/(protocol|reviews|outputs|materials)/|/v\d[\d.]*/', '/' + rel): continue
         m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', open(f, encoding='utf-8').read()))
         if m: bad.append(f'{rel}: internal study number "{m.group(0)}" on a reader-facing page (use the study title)')
+    return bad
+
+def anchor_check():
+    """Every link to a section of one of our pages (/path/#id, or #id on the same page) lands on an element with that id
+    (site audit, Dec 16, 2026: 31 "Data" links pointed at a #data that study pages no longer had)."""
+    ids, bad = {}, []
+    def page_ids(path):
+        if path not in ids:
+            f = os.path.join(DIST, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(DIST, path.strip('/'))
+            ids[path] = set(re.findall(r'\bid="([^"]+)"', open(f, encoding='utf-8').read())) if os.path.isfile(f) else None
+        return ids[path]
+    base = re.escape(S['base_url'])
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        rel = '/' + os.path.relpath(f, DIST).replace(os.sep, '/')
+        here = rel[:-len('index.html')] if rel.endswith('/index.html') else rel
+        doc = open(f, encoding='utf-8').read()
+        for path, frag in re.findall(r'href="(?:' + base + r')?(/[^"#?]*)?(?:\?[^"#]*)?#([^"]+)"', doc):
+            got = page_ids(path or here)
+            if got is not None and html.unescape(frag) not in got: bad.append(f'{rel.lstrip("/")} -> {path or here}#{frag}: no such section')
+    return sorted(set(bad))
+
+def media_kit_check():
+    """The media kit is generated, so tools/consistency_check.py (which reads content/) never sees it: check its quoted
+    figures against each study here, and that it links nowhere into GitHub."""
+    f = os.path.join(DIST, 'media-kit', 'index.html')
+    if not os.path.isfile(f): return ['media-kit/index.html: not built']
+    import consistency_check as CC
+    doc = open(f, encoding='utf-8').read()
+    bad = CC.html_reuse(doc, 'media-kit/index.html', CC.studies())
+    if re.search(r'href="https://github\.com/', doc): bad.append('media-kit/index.html: a link into GitHub (link the site\'s own pages)')
     return bad
 
 def embed_check():
@@ -2430,7 +3154,7 @@ DATASET_REQUIRED = ('name', 'description', 'url', 'license', 'creator', 'datePub
                     'temporalCoverage', 'variableMeasured')
 
 def dataset_check():
-    """Every published study's Dataset markup carries what Google Dataset Search and other dataset catalogues read:
+    """Every published study's Dataset markup carries what Google Dataset Search and other dataset catalogs read:
     the fields in DATASET_REQUIRED, a description of 50 to 5,000 characters, a DOI identifier once the study has one,
     and a download for every CSV in its data/ folder that resolves in the built site."""
     bad = []
@@ -2495,7 +3219,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
@@ -2514,12 +3238,19 @@ def check():
     bad += podcast_check()
     bad += embed_check()
     bad += internal_number_check()
+    bad += anchor_check()
+    bad += SHORT.problems(REG)
+    bad += media_kit_check()
     bad += latest_check()
     bad += dataset_check()
+    bad += chart_pages_check()
+    bad += chartbook_check()
     bad += measures_errors()
     bad += external_errors()
+    bad += ['research index: ' + x for x in RINDEX.errors(ROOT)]
     bad += conversion_check()
     bad += support_check()
+    bad += lang_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
