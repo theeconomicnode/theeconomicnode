@@ -2423,7 +2423,8 @@ def compact_top(doc):
     if toc: doc = doc[:toc.start()] + doc[toc.end():]
     return doc[:m.end()] + bar + doc[m.end():]
 
-CONTENTS_LABEL = {'es': 'Contenido', 'pt': 'Sumário', 'zh': '目录', 'ja': '目次', 'ko': '목차'}
+CONTENTS_LABEL = {'es': 'Contenido', 'pt': 'Sumário', 'zh': '目录', 'ja': '目次', 'ko': '목차',
+                  'tr': 'İçindekiler', 'vi': 'Mục lục', 'hi': 'विषय-सूची', 'id': 'Daftar isi', 'de': 'Inhalt'}
 
 def compact_top_translated():
     """The same slim Contents line on translated study pages (founder, Dec 14, 2026: "we're not translating anything,
