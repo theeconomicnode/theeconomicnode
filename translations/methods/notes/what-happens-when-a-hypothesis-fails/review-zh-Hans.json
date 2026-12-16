@@ -1,106 +1,52 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "zh-Hans",
- "translation_sha256": "17108f1e6fa555f6b43233d4bebfc82c036f2204a16dbc53c1a9f21e66763512",
+ "translation_sha256": "e454932eec892e354142f66563435ff7a2628887a78e096a52993494ae084e32",
  "source_sha256": "19d59d3df048ebcfb2f0c084f1cbefc5d4defe05ef4221c83bee586ce9de4897",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25136,
- "tokens_in": 6335,
- "tokens_out": 5021,
- "cost_usd": 0.0314,
+ "bytes_sent": 25193,
+ "tokens_in": 6354,
+ "tokens_out": 3486,
+ "cost_usd": 0.0238,
  "usage": {
-  "prompt_tokens": 6335,
-  "completion_tokens": 5021,
-  "total_tokens": 11356,
+  "prompt_tokens": 6354,
+  "completion_tokens": 3486,
+  "total_tokens": 9840,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4030,
+   "reasoning_tokens": 3133,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation sometimes makes an empirical outcome sound like proof and obscures distinctions between a prediction, a test, and its result classification.",
+ "verdict": "Only after the fixes below. The internal methods-note citation needs its English wording retained, and the opening of segment 28 needs to make clear that the selective reporting concerns successful results, not successful publications.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 1,
-   "problem": "“被证明是错的” says the prediction was proved wrong. “Turns out wrong” describes what the test showed without claiming proof.",
-   "fix": "发现预测有误时，我们怎么做"
+   "severity": "major",
+   "segment": 26,
+   "problem": "The citation to the project's own methods note replaces “how we decide whether a result is economically meaningful” with the Chinese-only label “我们如何判断一个结果在经济上是否有意义”. The glossary requires the English to be retained, followed by the Chinese in square brackets.",
+   "fix": "（<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">how we decide whether a result is economically meaningful</a> [我们如何判断一个结果在经济上是否有意义]）"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 4,
-   "problem": "“被证明是错的” again elevates an empirical outcome to proof.",
-   "fix": "发现预测有误时，我们怎么做"
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "“被证实的预测” presents the prediction as established to be true rather than as confirmed under the study’s decision rule. It also loses the glossary term “已确认”.",
-   "fix": "未成立的预测能告诉我们一些已确认的预测无法告诉我们的事。"
-  },
-  {
-   "id": "F4",
    "severity": "major",
-   "segment": 10,
-   "problem": "“结果按原文满足” leaves it unclear what must be taken as written. The English says the pre-stated rule itself is applied as written.",
-   "fix": "<b>已确认：</b>以事先写明的规则原文为准，结果符合该规则。"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 11,
-   "problem": "“结果成立” makes it sound as though the test result itself is valid only in a limited form. What holds in a more limited form is the proposition being tested.",
-   "fix": "<b>已确认，范围更窄：</b>所检验的判断成立，但成立的范围比原问题所问的更有限。"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“首项检验事先冻结了规则” identifies this as the study’s first test overall. The English identifies it as the first among the tests whose rules were frozen.",
-   "fix": "这项研究中首个规则已冻结的检验对比特币作出了同样的预测，即金额较小的币会比金额较大的币更常被花费。"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“成立但范围更窄的预测” can describe a prediction that was itself narrower. The English says the prediction held only within a narrower scope.",
-   "fix": "一个只在更窄范围内成立的预测"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 25,
-   "problem": "In “不会在其他年份、大小或子集中搜索，直到某一个通过为止”, “某一个” appears to refer to a year, size, or subset, and the scope of the negation is unclear. The prohibition is on searching those alternatives to find a version of the test that passes.",
-   "fix": "检验未通过后，不会为了找出能通过检验的情形，就在其他年份、金额区间或数据子集中反复搜寻。"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“把一个弱检验称为无效结果” labels the test itself as a result. The prohibition is on classifying the outcome as null when the test lacked the ability to detect an effect large enough to matter.",
-   "fix": "<b>在检验能力不足时，把结果判为无效结果。</b>"
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 44,
-   "problem": "“当预测被证明是错的” repeats the stronger proof claim in the translated citation title. The authoritative English title should remain unchanged.",
-   "fix": "The Economic Node (2026). What we do when a prediction turns out wrong [发现预测有误时，我们怎么做]. 方法说明. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/"
+   "segment": 28,
+   "problem": "“只报告成功的文献” can be read as “report only successful publications.” The English instead describes a body of literature that reports only successful results.",
+   "fix": "如果研究文献只报告成功的结果，就会夸大其中提出的想法正确的频率。"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the linked methods note in segment 26 has a formal title different from the English link text supplied."
+ ],
  "responses": {}
 }

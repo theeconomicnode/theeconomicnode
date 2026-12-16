@@ -1,59 +1,64 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "pt-BR",
- "translation_sha256": "ff42c57450411070f6411719a31ef94edb51293c073976a584040edb5fc70ab1",
+ "translation_sha256": "0c194b9b146aad70f629a05e34f800dac3525c97d8af3351e9f3b6324366a754",
  "source_sha256": "19d59d3df048ebcfb2f0c084f1cbefc5d4defe05ef4221c83bee586ce9de4897",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25852,
- "tokens_in": 6280,
- "tokens_out": 3110,
- "cost_usd": 0.0218,
+ "bytes_sent": 25955,
+ "tokens_in": 6300,
+ "tokens_out": 3136,
+ "cost_usd": 0.022,
  "usage": {
-  "prompt_tokens": 6280,
-  "completion_tokens": 3110,
-  "total_tokens": 9390,
+  "prompt_tokens": 6300,
+  "completion_tokens": 3136,
+  "total_tokens": 9436,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2530,
+   "reasoning_tokens": 2647,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publicável como tradução identificada somente após as correções abaixo. A descrição deve recuperar o foco em como os estudos tratam as previsões, e os segmentos 18 e 20 precisam distinguir com precisão o que cada teste compara.",
+ "verdict": "Only after the fixes below. The description needs to restore the focus on how the studies handle predictions, and the body needs to distinguish a narrower result from a narrower test, identify the blockchain clearly, and use a consistent verdict label for the same test.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Previsões sobre Bitcoin que falham ou saem mais restritas” omite que a nota explica como os estudos do projeto lidam com essas previsões. “Afirmações restritas” também perde o comparativo de “narrower claims”.",
-   "fix": "Como nossos estudos sobre Bitcoin lidam com previsões que não se sustentam ou só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas e por que essas práticas são importantes."
+   "problem": "“Previsões sobre Bitcoin que falham ou saem mais restritas” makes the description about the predictions themselves. It omits that the note explains how our Bitcoin studies handle those predictions.",
+   "fix": "Como nossos estudos sobre Bitcoin lidam com previsões que não se sustentam ou que só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas, e por que isso importa."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“A diferença entre as faixas de valor em BTC” pode ser lida como a distância entre as próprias faixas. O teste verifica se a diferença observada no padrão de gasto entre moedas de valores distintos persiste quando se controla a composição por tipo de transação.",
-   "fix": "a diferença no padrão de gasto entre moedas de diferentes valores em BTC persiste quando se mantém constante a composição por tipo de transação (sim, embora diminua) e essa diferença mudou ao longo do tempo (diminuiu acentuadamente desde 2023)?"
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Cujo teste principal saiu mais restrito” can be read as saying that the main test itself was narrower. The English refers to the result of that test.",
+   "fix": "Um estudo em que o teste principal produziu um resultado mais restrito informa isso nas primeiras linhas."
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 20,
-   "problem": "“Quando o critério é ser um múltiplo exato de 10.000 sats” pode ser entendido como um filtro aplicado a todas as saídas da comparação. No inglês, o critério define apenas quais valores contam como redondos em bitcoin. “Com múltiplos de 1.000 sats” deixa implícita a mesma distinção no segundo teste.",
-   "fix": "Se forem considerados redondos em bitcoin os múltiplos exatos de 10.000 sats, os valores redondos em dólares são mais frequentes do que os redondos em bitcoin entre as saídas de pequeno valor em 2025. Se o critério para o bitcoin for o de múltiplos de 1.000 sats, uma medida mais fina, os valores redondos em bitcoin ainda são mais frequentes do que os redondos em dólares."
+   "problem": "“Valores pequenos na cadeia” is a literal rendering that leaves the blockchain reference unclear. “On-chain” specifies where the amounts are recorded.",
+   "fix": "Replace “valores pequenos na cadeia” with “valores pequenos registrados na blockchain”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“O veredito é ‘não sustentada’” shifts the label to an unstated feminine referent. The English repeats the verdict for the same test introduced in segment 23, where it is rendered as “não sustentado”.",
+   "fix": "Quem decide é a regra de decisão escrita, então o veredito do teste é \"não sustentado\"."
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: the full rewrite would take the description far past the 160-character search limit; \"mais restritas\" has been restored, and the body states that the note is about how our studies handle these predictions."
- }
+ "responses": {}
 }

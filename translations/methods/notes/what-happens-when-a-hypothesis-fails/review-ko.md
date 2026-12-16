@@ -1,19 +1,21 @@
 # Translation review: /ko/methods/notes/what-happens-when-a-hypothesis-fails/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `d9d333c50aec64471f0d51006708e66fa7c7a2706dd97751151d961a656a71dc`; 6593 tokens in, 2621 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `19e989cb6ae2842f6b9d429dbc10658dddcb5aef1fdf4817e0372d1de5e8671e`; 6610 tokens in, 4563 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The description should state why the practices matter, the discussion of selective reporting should identify whose ideas are at issue, and the licence notice should not imply that only the main body text is covered.
+Only after the fixes below. The translation needs to make clear that the observed result, not the prediction itself, went in the opposite direction; that the rounding comparisons concern frequency; and that prior exploratory observations are disclosed in the follow-up protocol. The correction-file paragraph also adds a sentence with an unclear referent.
 
 ## Findings
 
-- **F1** (major, segment 2): “그리고 그 의미” means “and what they mean,” not “and why they matter.”  
-  Proposed fix: 그리고 이런 방식이 중요한 이유
-- **F2** (major, segment 28): “그 생각이 맞는 빈도” leaves “그 생각” without a clear referent and can point to a particular idea discussed earlier. The English makes a general claim about how often the ideas presented in a literature are right.  
-  Proposed fix: 성공 사례만 보고하는 문헌은 그 문헌에서 다루는 아이디어가 실제보다 더 자주 맞는 것처럼 보이게 합니다.
-- **F3** (major, segment 40): “본문” can restrict the CC BY 4.0 notice to the main body text. The English says “Text” without that restriction and separately licenses the code in the note under MIT.  
-  Proposed fix: 노트의 텍스트는 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, 노트에 포함된 코드는 MIT. <a href="/licence/">자세히</a>
+- **F1** (major, segment 15): “반대로 나온 예측” can be read as a prediction that went against another prediction. The English refers to a prediction whose observed result went in the opposite direction.  
+  Proposed fix: 결과가 예측과 반대로 나온 사례
+- **F2** (major, segment 20): “달러로 딱 떨어지는 금액이 앞섭니다” makes it sound as though the dollar amounts are larger. “비트코인이 여전히 앞섭니다” likewise leaves the basis of comparison unstated. The findings compare how often small outputs meet the respective rounding criteria.  
+  Proposed fix: 10,000 sats의 정확한 배수를 기준으로 하면, 2025년 소액 출력에서는 달러로 딱 떨어지는 경우가 비트코인으로 딱 떨어지는 경우보다 더 많습니다. 더 세밀한 비트코인 기준인 1,000 sats의 배수를 적용하면, 비트코인으로 딱 떨어지는 경우가 여전히 더 많습니다.
+- **F3** (major, segment 24): The added sentence “이것은 재실행이 아닙니다” leaves “이것” open to interpretation. The English applies the no-rerun qualification specifically to the separate correction file, and the preceding Korean sentence already says this.  
+  Proposed fix: 마지막 문장 “이것은 재실행이 아닙니다.”를 삭제합니다.
+- **F4** (major, segment 25): “실행 전에 동결하고 탐색에서 이미 본 것을 밝히며” says that prior exploratory observations are disclosed, but leaves open where. The English specifies that the protocol itself records them and is frozen before the test is run.  
+  Proposed fix: 새 질문은 별도의 프로토콜에 따라 검정합니다. 이 프로토콜에는 탐색에서 이미 본 내용을 명시하며, 검정을 실행하기 전에 프로토콜을 동결합니다. 이 검정은 원래 검정이 아니라 후속 검정으로 보고합니다.
 
 ## Could not verify
 
