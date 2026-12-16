@@ -1,35 +1,45 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "es",
- "translation_sha256": "cd810e571bb5699814c721952a85527cbc5573eaf17818935f2aceed66a78f62",
- "source_sha256": "b5a10cea3f2db6a92aff9d266eddf351b0a1ee1303ed9c77f8ce8fdeeb0fcd7e",
+ "translation_sha256": "963dcfd18b588419f0cb71d2876e9d84be104c1323b326ec93b9d42031abf7a2",
+ "source_sha256": "f3493b4ce4896fb1bc0bc5af1e8520ef3818894fc181fd30ec3bd49c208f536b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25886,
- "tokens_in": 6261,
- "tokens_out": 2263,
- "cost_usd": 0.0176,
+ "bytes_sent": 25885,
+ "tokens_in": 6248,
+ "tokens_out": 2192,
+ "cost_usd": 0.0172,
  "usage": {
-  "prompt_tokens": 6261,
-  "completion_tokens": 2263,
-  "total_tokens": 8524,
+  "prompt_tokens": 6248,
+  "completion_tokens": 2192,
+  "total_tokens": 8440,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2184,
+   "reasoning_tokens": 1973,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Spanish is faithful enough to publish as a labelled translation. No critical or major issues require correction.",
- "findings": [],
- "could_not_verify": [],
+ "verdict": "Solo después de la corrección indicada. La descripción debe dejar claro que la comparación es entre los resultados reconstruidos y los publicados.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Y compararlos» se puede leer como una indicación de comparar las tablas y los gráficos entre sí. El original se refiere a cotejar cada tabla y gráfico reconstruidos con su versión publicada.",
+   "fix": "No tiene por qué fiarse de nuestras cifras: cómo reconstruir cada tabla y gráfico de un estudio sobre Bitcoin a partir de los datos y el código publicados y cotejar cada uno con su versión publicada."
+  }
+ ],
+ "could_not_verify": [
+  "No se incluyeron el bloque de código anunciado en el segmento 17 ni el ejemplo de salida anunciado en el segmento 18."
+ ],
  "responses": {}
 }

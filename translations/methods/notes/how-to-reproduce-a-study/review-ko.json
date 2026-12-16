@@ -1,46 +1,46 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ko",
- "translation_sha256": "9b3ca09fc8da7922c0ea081b52c5f10230715b1602d06790dc9ed7e8079b5e49",
- "source_sha256": "b5a10cea3f2db6a92aff9d266eddf351b0a1ee1303ed9c77f8ce8fdeeb0fcd7e",
+ "translation_sha256": "00135f0f115c171df9058191083fff008f51f3c8b505542db80a4a97c086c1b1",
+ "source_sha256": "f3493b4ce4896fb1bc0bc5af1e8520ef3818894fc181fd30ec3bd49c208f536b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26587,
- "tokens_in": 6481,
- "tokens_out": 1686,
- "cost_usd": 0.0149,
+ "bytes_sent": 26598,
+ "tokens_in": 6472,
+ "tokens_out": 1951,
+ "cost_usd": 0.0162,
  "usage": {
-  "prompt_tokens": 6481,
-  "completion_tokens": 1686,
-  "total_tokens": 8167,
+  "prompt_tokens": 6472,
+  "completion_tokens": 1951,
+  "total_tokens": 8423,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1495,
+   "reasoning_tokens": 1745,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. Segment 15 changes the label readers need to locate the study materials.",
+ "verdict": "Only after the fix below. The translation changes the label readers are told to look for when locating the study materials.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 15,
-   "problem": "“3부” means “Part 3,” but the English directs readers to “layer 3.” Readers may look for a section with the wrong label.",
+   "problem": "“해당 연구 페이지의 3부에” renders “under layer 3” as “in Part 3,” which directs readers to look for a different section label.",
    "fix": "각 연구의 자료는 해당 연구 페이지의 레이어 3에 공개됩니다."
   }
  ],
  "could_not_verify": [
-  "The exact Korean label, if any, for “layer 3” on the study page.",
-  "The script and sample terminal output introduced in segments 17 and 18 were not included in the supplied material."
+  "The exact Korean label for “layer 3” on the study page was not supplied.",
+  "The script and sample terminal output introduced in segments 17–18 were not included, so their preservation could not be checked."
  ],
  "responses": {}
 }
