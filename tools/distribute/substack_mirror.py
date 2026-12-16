@@ -100,9 +100,9 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
         if dry:
             print(f'Would post to Substack: {it["title"]}\n\n{md}\n')
             return it['id']
-        res = retry(lambda: api.create_draft_from_markdown(
-            title=it['title'], markdown=md, publish=True, send=True,
-            subtitle=it.get('question') or "Understanding Bitcoin's economy, one finding at a time."))
+        # Earlier studies go to the Substack site only, not as emails: Buttondown readers already had them.
+        res = publish(api, it['title'], md, it.get('question') or "Understanding Bitcoin's economy, one finding at a time.",
+                      send=False)
         post = (res or {}).get('publish') or {}
         done[it['id']] = {'posted': today.isoformat(),
                           'url': post.get('canonical_url') or post.get('slug') or str(((res or {}).get('draft') or {}).get('id'))}
@@ -134,6 +134,22 @@ def retry(fn, waits=WAITS, sleep=None):
         except Exception as e:      # noqa: BLE001 (the library raises its own and requests' errors)
             if not challenged(e) or i == len(waits):
                 raise
+
+
+def publish(api, title, md, subtitle, send):
+    """Create the post as a draft and publish it, the way the Substack editor does (prepublish, then publish). A draft
+    with the same title left by an earlier run that failed at publishing is reused, so a retry never makes a second
+    draft (Dec 16, 2026: the first PC run made a draft, then publishing was refused)."""
+    drafts = retry(lambda: api.get_drafts(limit=50)) or []
+    old = next((d for d in drafts if (d.get('draft_title') or d.get('title')) == title), None)
+    if old:
+        draft_id = old['id']
+        print(f'Reusing the draft left by an earlier run: {title}')
+    else:
+        res = retry(lambda: api.create_draft_from_markdown(title=title, markdown=md, subtitle=subtitle, publish=False))
+        draft_id = (res.get('draft') or {}).get('id')
+    retry(lambda: api.prepublish_draft(draft_id))
+    return {'draft': {'id': draft_id}, 'publish': retry(lambda: api.publish_draft(draft_id, send=send))}
 
 
 def connect(cookie, pub):
@@ -212,9 +228,7 @@ def main(argv=None, api=None, today=None):
         if a.dry_run:
             print(f'Would post to Substack: {title}\n\n{md}\n')
             continue
-        res = api.create_draft_from_markdown(title=title, markdown=md,
-                                             subtitle="Understanding Bitcoin's economy, one finding at a time.",
-                                             publish=True, send=True)
+        res = publish(api, title, md, "Understanding Bitcoin's economy, one finding at a time.", send=True)
         post = (res or {}).get('publish') or {}
         url = post.get('canonical_url') or post.get('slug') or str((res.get('draft') or {}).get('id'))
         rec[os.path.basename(f)[:10]] = {'posted': today.isoformat(), 'url': url}
