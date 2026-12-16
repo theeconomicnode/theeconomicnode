@@ -94,6 +94,16 @@ class Mirror(unittest.TestCase):
         self.assertEqual(api.posts, [])
         self.assertFalse(out['publish']['send'])
 
+    def test_refused_draft_list_does_not_stop_the_post(self):
+        api = FakeApi()
+        def refuse(**kw):
+            if kw.get('limit'): raise RuntimeError('APIError(code=400): Invalid value')
+            return []
+        api.get_drafts = refuse
+        out = M.publish(api, 'Study 2', 'md', 'sub', send=False)
+        self.assertEqual(len(api.posts), 1)
+        self.assertIn(out['draft']['id'], api.published)
+
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)
         self.assertEqual(M.main(['--state', tempfile.gettempdir()]), 0)
