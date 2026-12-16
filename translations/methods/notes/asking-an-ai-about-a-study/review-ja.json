@@ -1,52 +1,59 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "ja",
- "translation_sha256": "2cf74cc58466d4b9f3b16ddd07bf554a645b89ef4f6303a000b6c529a5f95806",
+ "translation_sha256": "3c252de644adcd8c5ad3e5c1d9c68b3fb069119c7c326c0fc2bbd1766c5e09c9",
  "source_sha256": "73aa2bfda42472139e3895dde5c6e0c428e0c29de62923439e489686cd2febf0",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 32881,
- "tokens_in": 8416,
- "tokens_out": 3291,
- "cost_usd": 0.0249,
+ "bytes_sent": 32887,
+ "tokens_in": 8418,
+ "tokens_out": 3261,
+ "cost_usd": 0.0247,
  "usage": {
-  "prompt_tokens": 8416,
-  "completion_tokens": 3291,
-  "total_tokens": 11707,
+  "prompt_tokens": 8418,
+  "completion_tokens": 3261,
+  "total_tokens": 11679,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2885,
+   "reasoning_tokens": 2738,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation obscures what makes the first method portable and narrows the check for finding IDs.",
+ "verdict": "Only after the fixes below. The translation should distinguish patterns readers find for themselves from their personal patterns, preserve the definition of confirmatory evidence without implying that it requires a statistical test, and state the browsing limitation clearly.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 24,
-   "problem": "「最も持ち運びやすい方法」 suggests physical portability. Here, “most portable” means the method works across assistants and computing environments, including with local models that cannot browse.",
-   "fix": "最も幅広い環境で使えるのは、次の方法です。無料のツールでローカル実行する、ウェブ閲覧機能のないオープンウェイトモデルも含め、どのアシスタントでも使えます。"
+   "segment": 5,
+   "problem": "「自分なりのパターンを探して」 makes the patterns sound personal to the reader. The English asks readers to look for patterns in the data for themselves.",
+   "fix": "データを掘り下げ、自分でパターンを探してみてください。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 42,
-   "problem": "「回答で引用した知見」 limits the check to findings already cited or quoted. The English calls for an ID for every finding mentioned in the answer, including findings only paraphrased.",
-   "fix": "<b>回答で述べられた知見すべてに ID が示されているか。</b>ID をたどってページ（たとえば <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">#finding-F1</a>）に行き、表現を比べてください。"
+   "severity": "critical",
+   "segment": 22,
+   "problem": "「検定」 suggests a statistical hypothesis test, narrowing the definition of 「確認的」. The English requires a test against a prediction and decision rules specified before the test was run; it does not specify a statistical test.",
+   "fix": "<b>確認的</b>とは、確認のためのテストを実施する前に定めた予測と判定ルールに照らして検証したという意味です。関連データを調べる前にそのテストを設計したかどうかは、別に記載しています。"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "「ウェブを閲覧できない、無料のツールでローカル実行するオープンウェイトモデル」 can read as defining a subset of local models that cannot browse, or as saying the tools cannot browse. The English presents the inability to browse as a limitation of the locally run models it describes.",
+   "fix": "最も幅広い環境で使えるのは、次の方法です。無料のツールでローカル実行するオープンウェイトモデルはウェブを閲覧できませんが、この方法はそうしたモデルも含め、どのアシスタントでも使えます。"
   }
  ],
  "could_not_verify": [
-  "The prompt introduced in segment 30, the Python script introduced in segment 43, and the example answer referred to in segments 44–45 were not supplied. Their preservation in the translation could not be checked."
+  "The Python script and example answer referred to in segments 43–46 were not included in the supplied material."
  ],
  "responses": {}
 }

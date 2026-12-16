@@ -1,52 +1,81 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "es",
- "translation_sha256": "9061e48f80af9e41dc918fdf34120d5c375527d1da15d7b603454449bf282f54",
+ "translation_sha256": "574216be40b8a570289683cf3f1a947c29d0f0047091dc66a909de5bce75d9e6",
  "source_sha256": "73aa2bfda42472139e3895dde5c6e0c428e0c29de62923439e489686cd2febf0",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 30550,
- "tokens_in": 7552,
- "tokens_out": 3025,
- "cost_usd": 0.0227,
+ "bytes_sent": 30561,
+ "tokens_in": 7558,
+ "tokens_out": 3746,
+ "cost_usd": 0.0263,
  "usage": {
-  "prompt_tokens": 7552,
-  "completion_tokens": 3025,
-  "total_tokens": 10577,
+  "prompt_tokens": 7558,
+  "completion_tokens": 3746,
+  "total_tokens": 11304,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2640,
+   "reasoning_tokens": 3061,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas. La descripción debe dejar claro que la IA adapta la explicación al lector y que las respuestas deben mantenerse fieles al estudio. El ejemplo de exploración debe identificar con claridad el importe del pago.",
+ "verdict": "Only after the fixes below. The translation needs to clarify whose preferences guide the explanation, how the reader can explore patterns with the assistant, and what the reader should check in an answer.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "«Use una IA para entender un estudio de Bitcoin a su manera» no dice que la IA adapte la explicación al lector. Además, «fiel al estudio» queda sin un referente claro y omite que son las respuestas las que deben mantenerse fieles al estudio.",
-   "fix": "Pida a una IA que le explique un estudio de Bitcoin en los términos que usted prefiera, hágale preguntas, explore los datos del estudio y busque sus propios descubrimientos, cuidando que las respuestas se mantengan fieles al estudio."
+   "problem": "In «Pida a una IA que le explique un estudio de Bitcoin a su manera», «a su manera» can refer to the AI's preferred way of explaining. The English refers to the reader's preferences.",
+   "fix": "Pida a una IA que le explique un estudio de Bitcoin de la manera que usted prefiera"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 12,
-   "problem": "«Otro tamaño de pago» no deja claro que se trata del importe del pago. En el contexto de Bitcoin, «tamaño» puede confundirse con el tamaño de una transacción en bytes.",
-   "fix": "Pídale que busque algo que el estudio no puso a prueba, como otro año, pagos de otro importe u otra forma de contar."
+   "segment": 5,
+   "problem": "«Busque patrones por su cuenta» can tell readers to search without the assistant. «Look for patterns of your own» makes the exploration the reader's, without excluding the assistant's help.",
+   "fix": "y use el asistente para hacer su propia búsqueda de patrones."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 28,
+   "problem": "«Ni de que ningún servicio siga en línea» can be read as saying the answer does not depend on all services being offline. The disclosure is that no service needs to stay online.",
+   "fix": "Como el archivo viaja con su pregunta, la respuesta no depende de lo que recuerde el modelo, de si puede navegar ni de que algún servicio siga en línea."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 42,
+   "problem": "«Cada hallazgo citado por su identificador» can be read as referring only to findings that already have an identifier in the answer. The first check is that every finding mentioned in the answer is cited by its identifier.",
+   "fix": "<b>Compruebe que cada hallazgo se cite por su identificador.</b>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 43,
+   "problem": "«Cada cifra, publicada» reads like a statement that the numbers have been published, rather than an instruction to check whether each number in the answer was published.",
+   "fix": "<b>Compruebe que todas las cifras de la respuesta estén publicadas.</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 47,
+   "problem": "«En todos nuestros estudios» suggests something found in each study individually. The heading introduces questions that draw on multiple studies together.",
+   "fix": "Consultas que abarcan varios de nuestros estudios"
   }
  ],
  "could_not_verify": [
-  "No se incluyeron el código del script ni la respuesta de ejemplo citados en los segmentos 43–45, por lo que no se pudo comprobar que produzcan la salida indicada."
+  "In segment 24, the English relative clause «which cannot browse the web» could refer to the locally run models or to the free tools. The translation takes it to refer to the models as run locally.",
+  "The Python script introduced in segment 43 and the example answer referenced in segments 44–45 were not included, so their treatment in the translation could not be checked."
  ],
  "responses": {}
 }
