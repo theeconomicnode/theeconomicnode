@@ -4,6 +4,7 @@ translate.py: prepare and check the translations of published pages (es, pt-BR, 
 
   python3 tools/translate/translate.py prepare /research/<slug>/      write or refresh translations/research/<slug>/<lang>.json for every language
   python3 tools/translate/translate.py prepare /methods/notes/<n>/ --lang es
+  python3 tools/translate/translate.py prepare /about/                  a site page (/research/, /about/, /subscribe/; translation.SITE_PAGES)
   python3 tools/translate/translate.py prepare /_home/                  the language landing pages (/es/, /pt/, ...): translations/_home/source.html
   python3 tools/translate/translate.py check                          check every translation (CI); exit 1 on a mechanical error
   python3 tools/translate/translate.py check --strict                 also exit 1 if any translation is unreviewed or blocked
@@ -44,8 +45,8 @@ def main():
         n = 0
         sys.path.insert(0, T.ROOT); import build as B
         B.build()
-        pages = [f'/research/{x["slug"]}/' for x in B.REG['studies'] if x.get('published')] + [m['path'] for m in B.NOTES] + [T.HOME]
-        print(f'{len(pages)} published page(s) checked (the last is the language landing pages, {T.HOME}).')
+        pages = [f'/research/{x["slug"]}/' for x in B.REG['studies'] if x.get('published')] + [m['path'] for m in B.NOTES] + list(T.SITE_PAGES) + [T.HOME]
+        print(f'{len(pages)} published page(s) checked (with the site pages {", ".join(T.SITE_PAGES)} and the language landing pages, {T.HOME}).')
         for path in pages:
             doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
             if doc is None: continue

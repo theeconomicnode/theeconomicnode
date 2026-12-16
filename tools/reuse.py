@@ -181,7 +181,9 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
            f'Coverage: ' + '; '.join(f'{k}: {v}' for k, v in pkg.get('x-coverage', {}).items()) + '.', '', f'Update policy: {UPDATE_POLICY}', '',
            f'Cite: {citation}', '', 'Machine-readable description (Frictionless Data): datapackage.json in this folder.', ''] + \
           (nb_lines(root, entry['slug'])) + words + \
-          ['## Examples', '', '### Python', '', '```python', ex['python'], '```', '', '### R', '', '```r', ex['r'], '```', '',
+          ['## Examples', '', '### Python', '', '```python', ex['python'], '```', '',
+           'Or with our package (https://pypi.org/project/theeconomicnode/):', '', '```python',
+           f'# pip install theeconomicnode\nimport theeconomicnode as ten\ndf = ten.load("{entry["slug"]}")', '```', '', '### R', '', '```r', ex['r'], '```', '',
            '### DuckDB SQL', '', '```sql', ex['duckdb_sql'], '```', '',
            '### Google Sheets', '', 'Paste into cell A1 (large files can exceed Sheets\' import limits; use Python, R or DuckDB for those):', '',
            '```', ex['google_sheets'], '```', '', '### Excel (Power Query)', '', 'Data → Get Data → From Other Sources → Blank Query → Advanced Editor:', '',
