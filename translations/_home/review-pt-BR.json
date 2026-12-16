@@ -1,0 +1,43 @@
+{
+ "page": "/_home/",
+ "lang": "pt-BR",
+ "translation_sha256": "908ca04ff351e9cf62fe5ac3551e198ca6438cac8cc7b38327b66ed9b89cafc4",
+ "source_sha256": "ca399858cd338e51d638c130bd079a4571812a92dea34a28becc05693809ca2a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 12913,
+ "tokens_in": 3087,
+ "tokens_out": 478,
+ "cost_usd": 0.0055,
+ "usage": {
+  "prompt_tokens": 3087,
+  "completion_tokens": 478,
+  "total_tokens": 3565,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 333,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The translation overstates what the methods notes exclude by saying they contain no results, rather than no research findings.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Não contêm resultados” says the notes contain no results of any kind. The English says only that they contain no findings, for which the glossary specifies “achados”.",
+   "fix": "Como fazemos nossa pesquisa: estas notas explicam nossos métodos e não contêm achados."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

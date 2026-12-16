@@ -1,0 +1,50 @@
+{
+ "page": "/_home/",
+ "lang": "ko",
+ "translation_sha256": "7da3d1e8408cfa2ab7e905f2f3a91fc5c15f4d7e54129245aab6b54c03609ab4",
+ "source_sha256": "ca399858cd338e51d638c130bd079a4571812a92dea34a28becc05693809ca2a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 13036,
+ "tokens_in": 3139,
+ "tokens_out": 804,
+ "cost_usd": 0.0072,
+ "usage": {
+  "prompt_tokens": 3139,
+  "completion_tokens": 804,
+  "total_tokens": 3943,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 553,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation must distinguish on-chain transactions from trades and preserve the narrower statement that the methods notes contain no findings.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“온체인 거래” translates “on-chain transactions” with a word that can mean commercial trades, obscuring what the blockchain records. The glossary specifies “트랜잭션.”",
+   "fix": "Replace “온체인 거래” with “온체인 트랜잭션.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“연구 결과는 담고 있지 않습니다” says the notes contain no research results at all. The English says only that they contain no findings, for which the glossary specifies “발견.”",
+   "fix": "우리의 연구 방식: 이 노트는 우리의 방법을 설명하며, 연구에서 얻은 발견은 담고 있지 않습니다."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
