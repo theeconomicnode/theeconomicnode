@@ -1,81 +1,67 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "f0e43152086e5c9dfe407019ba64e981611850544650ca6f7f2b0268c290560e",
+ "post_sha256": "445485e6206415771078252ae295993b9a2cb6f725ff42c19a467a198f9c092d",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0372,
+ "reviewed_with": 4,
+ "cost_usd": 0.0307,
  "usage": {
-  "prompt_tokens": 23479,
-  "completion_tokens": 6458,
-  "total_tokens": 29937,
+  "prompt_tokens": 24424,
+  "completion_tokens": 7391,
+  "total_tokens": 31815,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2235,
+   "cache_write_tokens": 2357,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3522,
+   "reasoning_tokens": 4069,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until each first part states which coins were counted and explains the study's terms. The estimate and range are supported, but the headline can be mistaken for the fraction of coins spent.",
+ "verdict": "No publication blocker: the text gives the measured population, periods and approved estimate. The second part could usefully explain what counts as a spend and how narrowly the result passed, rather than repeating the starting-population caveat.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Bitcoin coins from 1,000 sats to under 0.01 BTC were spent more often” reads as applying to all coins of that size. The first part's text leaves the population limit to part 2, even though coins created after the start of a period were excluded from that period's measure.",
-   "fix": "Put “of coins that already existed at the start of each three-month period” in the sentence that gives the result. Keep the study link in part 2 on Bluesky and Nostr."
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“Were spent more often” accurately describes the measured contrast, but the only caveat repeats which coins were counted. The study says the small-coin result passed its test narrowly and was not firmly established.",
+   "fix": "Keep the population in part 1 and use part 2 to say, “The small-coin result passed the test we set, but narrowly.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt text",
-   "problem": "“1,000 sats to under 0.01 BTC” uses unexplained shorthand, and “spent more often” can sound as if the same coin was spent repeatedly or as if the result counts payments.",
-   "fix": "Write “0.01 bitcoin,” explain that a sat is a hundred-millionth of a bitcoin, and introduce coins as separate pieces of bitcoin, each spent only once. Clarify that moving bitcoin between one's own wallets counts as spending here."
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“One extra spend” counts coin movement, not necessarily an extra payment. The current caveat does not make that distinction.",
+   "fix": "Add “Moves between one owner's own wallets count as spending.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card headline as described in alt text",
-   "problem": "On its own, “1 in 5 or 6” looks like the share of small coins spent. The body gives a different measure: the extra spends compared with the earlier period, for coins of the same age.",
-   "fix": "Replace the bare number with “About one extra spend a year for every five or six small coins.” Keep the same-age comparison immediately below it."
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed, v2” uses the former headline and an imprecise version label. The supplied study citation and study.json identify the current version as 2.3.",
+   "fix": "Use “Small coins move more, while bitcoin as a whole moves less, version 2.3” in the card's source line and alt text."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card",
-   "problem": "The “+0.10 to +0.28” range describes the small-coin estimate. It does not tell readers that the study's full small-coin test passed narrowly and would have been unresolved under another way of grouping the three-month periods.",
-   "fix": "Keep the numerical result and add the study's qualification: “This passed the test we set, but only narrowly.”"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr card source line in alt text",
-   "problem": "“Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed, v2” is an older title and version label. The URL is correct, but the current study citation uses a different title and version 2.3.",
-   "fix": "Retain the URL and cite “The Economic Node · Small coins move more, while bitcoin as a whole moves less · Study, version 2.3.”"
-  },
-  {
-   "id": "F6",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and Nostr card alt text",
-   "problem": "“Ours follows only the coins” has no clear antecedent on the card; on the study page it answers a question comparing two measures.",
-   "fix": "Use the wording already in part 2: “The study follows only the coins that exist at the start of each three-month period and leaves out coins created during it.”"
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 discovery card as described in the alt text",
+   "problem": "The large-type “1 in 5 or 6” can look like the share of coins spent, rather than a comparison with the earlier spending rate. The smaller text explains it correctly.",
+   "fix": "Label the large figure “About one extra spend a year for every five or six coins”."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the discovery card itself displays all the qualifications and source details described in its alt text."
+ ],
  "responses": {}
 }

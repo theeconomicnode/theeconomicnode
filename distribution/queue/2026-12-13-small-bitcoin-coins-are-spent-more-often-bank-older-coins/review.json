@@ -1,73 +1,59 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "499ff1470a5e85047b4d7327812b7cee10278ed7d84945e47b05d571fd81b582",
+ "post_sha256": "46f4a748d8fe3bf36bc34442d57e5fd62de447d88eb11c15069d7cbb7bba36da",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0372,
+ "reviewed_with": 4,
+ "cost_usd": 0.0307,
  "usage": {
-  "prompt_tokens": 23479,
-  "completion_tokens": 6458,
-  "total_tokens": 29937,
+  "prompt_tokens": 24424,
+  "completion_tokens": 7391,
+  "total_tokens": 31815,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2235,
+   "cache_write_tokens": 2357,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3522,
+   "reasoning_tokens": 4069,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the post explains what it counts and distinguishes the observed shift in coin ages from the estimate of what ageing alone would do. The 21% and 39% figures are supported.",
+ "verdict": "The 21% and 39% figures are supported, and the comparison using unchanged spending rates is correctly presented as hypothetical. Publication is blocked until the second part makes clear whose bitcoin is in the denominator.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1 and image alt text",
-   "problem": "“Coins of 1,000 sats+” and “coins of 1,000 sats or more” leave both the study's counting unit and the size cutoff unexplained. Here a coin is a separate piece of bitcoin, not a whole bitcoin or someone's balance.",
-   "fix": "At first use, explain that a coin is a separate piece of bitcoin and that a sat is a hundred-millionth of a bitcoin. Use “at the start of each three-month period” for “at each quarter's start.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“A smaller share of bitcoin spent each year” sounds like a share of all bitcoin. The comparison measures spending only from the coins of 1,000 sats or more that existed at the start of each three-month period.",
+   "fix": "Replace “a smaller share of bitcoin spent each year” with “a smaller share of the bitcoin in those starting coins spent each year”."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky and Nostr part 1",
-   "problem": "“So a smaller share is spent yearly even at 2013–16 rates by age” blurs the observed slowdown with a hypothetical comparison. It also leaves unclear whether the share is of the number of coins or of the bitcoin they contain.",
-   "fix": "Say: “If coins of each age had kept being spent as often as in 2013–16, the older mix alone would have lowered the share of their bitcoin spent each year.”"
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Stacked area chart … 2012 to 2026” describes the measure and the dates, but does not name the source or say that 2026 is a partial year.",
+   "fix": "Retain the published caption and source on the chart, and add to the description: “Source: The Economic Node. 2026 is to December 11, a partial year.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 3,
-   "where": "X part 1",
-   "problem": "“Even if each age keeps its 2013–16 rate” makes the comparison hypothetical, but “a smaller share is spent each year” leaves the denominator unstated and can sound like a year-by-year decline.",
-   "fix": "Say that under that comparison, “the yearly rate would have fallen,” and specify that it is the share of bitcoin in those coins, not the share of coins by count."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr image alt text",
-   "problem": "“Stacked area chart … 2012 to 2026” gives the range, units and main takeaway, but the supplied text omits the chart's source and does not say 2026 is a partial year.",
-   "fix": "Retain the chart caption “The coins got older” and add “Source: The Economic Node. 2026 is to December 11, a partial year.”"
-  },
-  {
-   "id": "F5",
    "severity": "minor",
-   "rule": 9,
-   "where": "X part 1 image",
-   "problem": "The supplied “Stacked area chart” alt text indicates an image in the text-only X version.",
-   "fix": "Omit the image on X and keep the 21% and 39% comparison in the text."
+   "rule": 0,
+   "where": "X, part 1 image attachment",
+   "problem": "The supplied “part 1 image alt” indicates an image attachment, but the X version is text only under the house format.",
+   "fix": "Remove the X image attachment; keep the finding in the text."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the attached chart itself retains the published source, caption and partial-year label; only its alt text was supplied."
+ ],
  "responses": {}
 }

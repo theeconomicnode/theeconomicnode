@@ -1,71 +1,55 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
- "post_sha256": "f3fbdc05e8a201d0a1d5727e94127dbdd355de313e92533fba400b3353fdd463",
+ "post_sha256": "3f129aec667230f1a7084abc0b9e7207aa6ee8ecb1e8e2a4e9d5f50e3d5f77e8",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "1d1aa022ae30aef09cc79d8b66b2c7b87f14b9cfd9e8259c6fef08c85d1dd1ae",
+ "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0219,
+ "reviewed_with": 4,
+ "cost_usd": 0.0255,
  "usage": {
-  "prompt_tokens": 18358,
-  "completion_tokens": 9487,
-  "total_tokens": 27845,
+  "prompt_tokens": 17474,
+  "completion_tokens": 6698,
+  "total_tokens": 24172,
   "prompt_tokens_details": {
-   "cached_tokens": 2235,
+   "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3617,
+   "reasoning_tokens": 3729,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication: “likely between” changes what the published range means. The 36% estimate and its endpoints are supported; the text and card alt also need plain wording.",
+ "verdict": "Hold: the opening number does not identify what it measures, and the uncertainty range needs to be explained in plain language. The figures and the caveat about individual pools agree with the source.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Likely between 21% and 46%” presents the range as where the true increase is likely to lie. The study says the range shows how the estimate shifts when different stretches of the observed history are used, not the probability that the true value is inside it.",
-   "fix": "Replace “likely between” with “with a range of 21% to 46% when different stretches of those years were used to check the estimate”."
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "The first line is “+36%” on its own. It does not say what was 36% higher; that information comes in the next paragraph.",
+   "fix": "Delete the standalone “+36%” and open with “From 2016 to 2024, when bitcoin blocks came 10% slower, the typical fee per unit of block space was about 36% higher.”"
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Bitcoin blocks” and “block space” are central to the result but are not explained.",
-   "fix": "Explain that blocks are batches with limited room for Bitcoin transactions. Say “10% fewer blocks a day” and “the typical fee per unit of room used”."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Estimate range: 21% to 46%” gives the endpoints without explaining what the range means.",
+   "fix": "Write “The estimate ranged from 21% to 46% higher when we repeated the comparison using different mixes of stretches from those years.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“When bitcoin blocks came 10% slower” does not say that the estimate compares one roughly two-week period with the previous one and allows for moves in the bitcoin price. The wording is an association, but the basis for the comparison is missing.",
-   "fix": "Add “comparing consecutive periods of about two weeks and allowing for bitcoin price moves”."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 2; Bluesky and Nostr part 1 image alt",
-   "problem": "“Mining pools” or “pools”, “hold back space” and “these totals” leave a newcomer without a plain account of who might have done what and why the study could miss it.",
-   "fix": "Say “The overall figures can’t rule out that a mining pool—a group of miners working together—deliberately held back room for transactions. What one group did might not show up in the figures.”"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky and Nostr part 1 image alt",
-   "problem": "“The typical (median) fee rate” adds two specialist terms without explaining the unit, and “blocks came 10% slower” leaves the unit of the slowdown implicit.",
-   "fix": "Use “From 2016 to 2024, 10% fewer blocks a day went with a roughly 36% rise in the typical fee per unit of room used by Bitcoin transactions. Blocks are batches of those transactions.” Keep the range and the study credit."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“When bitcoin blocks came 10% slower” gives the right estimate but leaves out the basis of comparison: blocks per day from one roughly two-week period to the next, allowing for changes in bitcoin’s price.",
+   "fix": "Write “From 2016 to 2024, when 10% fewer blocks came per day than in the previous two-week period, the typical fee per unit of block space was about 36% higher, allowing for bitcoin price moves.”"
   }
  ],
  "could_not_verify": [],
