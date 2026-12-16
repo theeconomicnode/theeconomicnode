@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Upcoming releases', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research programme', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Media kit', '/media-kit/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
@@ -2051,26 +2051,64 @@ def chartbook_check():
             if not re.search(r'<img src="' + re.escape(i['img']) + r'" alt="[^"]{20,}"', doc): bad.append(f'chartbook/{ed["id"]}: {i["slug"]} chart lacks alt text')
     return bad
 
+# Stage labels the pipeline export uses (research repo tools/pipeline/public_export.py), with what each means.
+PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question worth testing; nothing is concluded at this stage.'),
+                   ('Protocol development', 'The test, its data and its decision rules are being written down.'),
+                   ('Frozen', 'The test and its decision rules are locked and timestamped before it is run.'),
+                   ('Confirmation', 'The locked test is running on data it has not seen.'),
+                   ('Writing up', 'The result is in and the study page is being written and checked.'),
+                   ('Final review', 'Outside review and final checks before release.'),
+                   ('Paused', 'Waiting on data or on another study first.'),
+                   ('Approved', 'Accepted for investigation; work has not started.')]
+
+def pipeline_entries():
+    f = os.path.join(ROOT, 'distribution', 'pipeline.json')
+    return json.load(open(f, encoding='utf-8')).get('studies', []) if os.path.isfile(f) else []
+
 def releases_page():
-    e = html.escape; rel = CHARTBOOK.releases(ROOT)
-    body = ['<h1>Upcoming releases</h1>',
-            '<p class="lede">New studies of Bitcoin\'s economy that are finished, approved and booked, with the day each goes out.</p>',
-            f'<p>New studies go live on Mondays, Tuesdays, Thursdays and Saturdays, at {CHARTBOOK.TZ_NOTE}. A study appears here only '
-            'once it is finished and approved; work in progress is never announced. A date can still move if a last check finds '
-            'something to fix.</p>']
+    """/releases/, the research programme (founder, December 16, 2026): published research, booked releases with dates,
+    active investigations and the approved pipeline. In-progress studies show their question and stage only, from
+    distribution/pipeline.json (exported from the private pipeline record); never findings, estimates, charts or dates."""
+    e = html.escape; rel = CHARTBOOK.releases(ROOT); pipe = pipeline_entries()
+    active = [p for p in pipe if p.get('section') == 'active']; approved = [p for p in pipe if p.get('section') == 'approved']
+    pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
+    def qlist(items):
+        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
+    body = ['<h1>Research programme</h1>',
+            '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
+            '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
+            'study is published, so no result is announced before its test has run, and a question can still end in a null result.</p>',
+            f'<h2 id="published">Published research <span class="muted">({len(pub)})</span></h2>',
+            '<ul class="pipe-pub">' + ''.join(f'<li><a href="/research/{x["slug"]}/">{e(x["title"])}</a> <span class="muted">· {CHARTBOOK.long_date(x["date"])}</span></li>' for x in pub) + '</ul>'
+            '<p>Every study with its data, methods and DOI is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
+            f'<h2 id="upcoming">Coming next</h2>',
+            f'<p>Finished, approved studies with their release day. New studies go live on Mondays, Tuesdays, Thursdays and Saturdays, at {CHARTBOOK.TZ_NOTE}; '
+            'a date can still move if a last check finds something to fix.</p>']
     if rel:
         body.append('<ul class="rel-list">' + ''.join(
             f'<li><p class="rel-date">{CHARTBOOK.long_date(r["date"])} <span class="muted">({r["date"].strftime("%A")})</span></p>'
-            f'<h2>{e(r["title"])}</h2>' + (f'<p>{e(r["question"])}</p>' if r['question'] else '') + '</li>' for r in rel) + '</ul>')
+            f'<h3>{e(r["title"])}</h3>' + (f'<p>{e(r["question"])}</p>' if r['question'] else '') + '</li>' for r in rel) + '</ul>')
     else:
-        body.append('<p class="note">Approved studies appear here with their release dates as soon as they are booked.</p>')
-    body.append('<p>Add these dates to your calendar app with our <a href="/releases/calendar.ics">calendar file</a>, follow them in a '
-                'feed reader with the <a href="/releases/feed.xml">release feed</a>, or <a href="/subscribe/">get each new study by email</a>. '
-                'Everything already published is in the <a href="/research/">research register</a> and on our <a href="/charts/">charts page</a>, with its monthly chartbook.</p>')
-    return ({'title': 'Upcoming releases', 'path': '/releases/', 'nav': 'research',
-             'seo_title': f'Upcoming Bitcoin economics studies | {S["name"]}',
-             'description': 'Approved studies of Bitcoin\'s economy booked for release, with their dates, as a page, a calendar file and a feed.'},
-            CHARTBOOK_CSS + ''.join(body))
+        body.append('<p class="muted">No release is booked right now.</p>')
+    body.append('<p>Add these dates to your calendar app with our <a href="/releases/calendar.ics">calendar file</a>, follow them with the '
+                '<a href="/releases/feed.xml">release feed</a>, or <a href="/subscribe/">get each new study by email</a>.</p>')
+    body.append(f'<h2 id="active">Active investigations <span class="muted">({len(active)})</span></h2>'
+                '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
+                + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
+    body.append(f'<h2 id="approved">Approved pipeline <span class="muted">({len(approved)})</span></h2>'
+                '<p>Questions accepted for future investigation, before any work on them starts.</p>'
+                + (qlist(approved) if approved else '<p class="muted">None waiting right now: accepted questions are opened as soon as there is room.</p>'))
+    body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
+                + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
+                '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
+    return ({'title': 'Research programme', 'path': '/releases/', 'nav': 'research',
+             'seo_title': f'Bitcoin economics research programme | {S["name"]}',
+             'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
+            CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
+
+PIPE_CSS = ('<style>.pipe-list,.pipe-pub{list-style:none;padding:0}.pipe-list li{padding:9px 0;border-bottom:1px solid var(--line,#d0d7de)}'
+            '.pipe-pub li{margin:6px 0}.pipe-stage{display:inline-block;min-width:11em;font-size:var(--t-small);font-weight:600;color:var(--btc,#c2571a)}'
+            '.rel-list h3{font-size:1.15em;margin:4px 0}.pipe-key{margin:24px 0}.pipe-key dt{font-weight:600;margin-top:8px}.pipe-key dd{margin:0}</style>')
 
 def write_release_feeds():
     rel = CHARTBOOK.releases(ROOT); now = CHARTBOOK.today()
@@ -2844,7 +2882,7 @@ def build():
             f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
             f'- [Charts]({S["base_url"]}/charts/): every chart from our studies on its own page, with caption, limits, data and credit (CC BY 4.0)',
             f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
-            f'- [Upcoming releases]({S["base_url"]}/releases/): approved studies booked for release, with dates; calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
+            f'- [Research programme]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
