@@ -11,6 +11,67 @@
   "activity": "Economic activity and wider effects",
   "methods": "Data, measurement and methods"
  },
+ "scope": {
+  "money": {
+   "covers": "Bitcoin as a unit of account, medium of exchange and store of value; theories of its price as money.",
+   "gaps": [
+    "currency substitution and dollarization outside El Salvador",
+    "demand for bitcoin as a savings asset in high-inflation countries"
+   ]
+  },
+  "holding": {
+   "covers": "Unspent coins, coin age and dormancy, velocity, the size distribution of holdings and investor behaviour.",
+   "gaps": [
+    "the distribution of bitcoin wealth across people rather than addresses"
+   ]
+  },
+  "payments": {
+   "covers": "On-chain payments, the Lightning Network, payment channels and remittances.",
+   "gaps": [
+    "measured Lightning payment volumes and routing revenue (only simulations so far)",
+    "merchant acceptance after 2015",
+    "the cost of bitcoin remittances measured end to end"
+   ]
+  },
+  "fees": {
+   "covers": "Fee markets, demand for block space, confirmation times and fee estimation.",
+   "gaps": []
+  },
+  "mining": {
+   "covers": "Mining incentives and costs, the security budget, electricity markets and where mining happens.",
+   "gaps": [
+    "mining-pool competition and concentration as an industry",
+    "mining's grid effects measured outside Texas and New York"
+   ]
+  },
+  "markets": {
+   "covers": "Exchanges, price formation, intermediaries and market efficiency.",
+   "gaps": [
+    "futures and options: price discovery, basis and funding rates (two key papers could not be read)",
+    "spot bitcoin ETFs and custody",
+    "exchange competition and market power"
+   ]
+  },
+  "institutions": {
+   "covers": "Government adoption, regulation and international standards.",
+   "gaps": [
+    "taxation and its effect on use",
+    "bitcoin-backed lending, collateral and liquidations",
+    "institutional adoption by companies and funds"
+   ]
+  },
+  "activity": {
+   "covers": "Effects on households, local economies and cross-border money flows.",
+   "gaps": [
+    "business use of bitcoin in ordinary trade",
+    "capital controls and flight measured beyond one peer-to-peer exchange"
+   ]
+  },
+  "methods": {
+   "covers": "Measuring on-chain activity, address clustering, datasets and statistical methods.",
+   "gaps": []
+  }
+ },
  "sources": [
   {
    "id": "delgado-segura-2018-utxo",
@@ -1752,6 +1813,274 @@
     "how": "Full text (Federal Reserve Bank of Cleveland working paper 22-19, June 2022), read through the conclusion and appendix.",
     "date": "2026-12-16"
    }
+  },
+  {
+   "id": "carotti-2023-lightning-behaviour",
+   "authors": [
+    "Andrea Carotti",
+    "Cosimo Sguanci",
+    "Anastasios Sidiropoulos"
+   ],
+   "title": "Rational Economic Behaviours in the Bitcoin Lightning Network",
+   "year": 2023,
+   "venue": "arXiv preprint 2312.16496",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2312.16496",
+   "topics": [
+    "payments"
+   ],
+   "note": {
+    "finding": "In simulated payments over a January 2023 snapshot of the Lightning Network (over 14,000 nodes, about 70,900 channels), the largest hubs earn more routing fees per unit of locked liquidity than smaller nodes, and the gap grows when routing favours large channels: a rich-get-richer pattern. Copying the channels of higher-earning nodes generally raised revenue for large nodes.",
+    "method": "Discrete-event simulation of routing over the 1,000 highest-capacity nodes with simulated payments, testing channel-copying and fee or peer changes over repeated rounds.",
+    "data": "One public network snapshot (19 January 2023); payment traffic is simulated because Lightning does not publish it.",
+    "evidence": "Simulation only: traffic, balances, rebalancing and channel costs are assumed or left out, and failed payments are dropped, so the results show what the model implies, not observed earnings."
+   },
+   "read": {
+    "how": "Full text (arXiv 2312.16496), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "menati-2022-mining-flexibility",
+   "authors": [
+    "Ali Menati",
+    "Kiyeob Lee",
+    "Le Xie"
+   ],
+   "title": "Modeling and Analysis of Utilizing Cryptocurrency Mining for Demand Flexibility in Electric Energy Systems: A Synthetic Texas Grid Case Study",
+   "year": 2022,
+   "venue": "arXiv preprint 2207.02428",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2207.02428",
+   "topics": [
+    "mining",
+    "activity"
+   ],
+   "note": {
+    "finding": "On a synthetic Texas grid, adding large mining loads raises average power prices and their swings, very unevenly by location: 840 MW at one site lifts the average price by about 3 USD/MWh and the afternoon peak by about 6.5, while a weaker site cannot host even 100 MW on most days. Miners that sell demand response earn about 50,000 to 100,000 USD per MW a year from reserve programs.",
+    "method": "Unit commitment and economic dispatch on a 2,000-bus synthetic grid with mining added as fixed load at three chosen sites, and a profit comparison of demand-response options with simulated price noise.",
+    "data": "Synthetic ERCOT grid with 2020 load and generation profiles, one summer (61 days); price noise from ERCOT 2019-2021.",
+    "evidence": "A model, not observed miner behaviour: loads are fixed and uniform, sites were chosen arbitrarily, the market is simplified, and the authors call the results preliminary; the paper's own counts of days without a solution are inconsistent in places."
+   },
+   "read": {
+    "how": "Full text (arXiv 2207.02428v2, December 2022), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "bartolucci-2020-percolation",
+   "authors": [
+    "Silvia Bartolucci",
+    "Fabio Caccioli",
+    "Pierpaolo Vivo"
+   ],
+   "title": "A percolation model for the emergence of the Bitcoin Lightning Network",
+   "year": 2020,
+   "venue": "Scientific Reports 10, 4488",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1038/s41598-020-61137-5",
+   "topics": [
+    "payments"
+   ],
+   "note": {
+    "finding": "Treats the growth of Lightning as percolation: a connected network that most users can reach appears only when enough users have high 'fitness' (wealth times activity) relative to the cost of opening a channel versus paying on-chain. Higher Lightning-to-on-chain fee ratios need more transaction volume to sustain the network; more average wealth enlarges it.",
+    "method": "Analytical percolation theory with generating functions, checked by simulating networks of 50,000 nodes.",
+    "data": "No empirical data fitted; illustrative fee and size figures from public Lightning and blockchain statistics.",
+    "evidence": "A stylised theoretical model: nodes and wealth are fixed, and the authors defer calibration to real data until the network matures."
+   },
+   "read": {
+    "how": "Full text (Scientific Reports, 2020, open access), read through the discussion and appendices.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "sun-2022-spatial-mining",
+   "authors": [
+    "Wei Sun",
+    "Haitao Jin",
+    "Fengjun Jin",
+    "Lingming Kong",
+    "Yihao Peng",
+    "Zhengjun Dai"
+   ],
+   "title": "Spatial analysis of global Bitcoin mining",
+   "year": 2022,
+   "venue": "Scientific Reports 12, 10694",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1038/s41598-022-14987-0",
+   "topics": [
+    "mining"
+   ],
+   "note": {
+    "finding": "Mining was found at 6,062 locations in 139 countries and regions from June 2018 to May 2019, but 18 grid cells held 61.8% of the hashrate. Hashrate clusters strongly in space and goes with local energy capacity (fossil slightly more than renewable); monthly swings follow price, season and regulation.",
+    "method": "Locations of miners connected to two large pools, geocoded and aggregated on a hexagonal grid; spatial statistics (Moran's I, hot spots) and clustering, joined to a global power-plant database.",
+    "data": "42,820 anonymised, geocoded monthly records from BTC.com and AntPool, June 2018 to May 2019; World Resources Institute power-plant data.",
+    "evidence": "Two pools may over-represent large miners; VPNs and cloud services can misplace locations; the period ends before China's 2021 ban moved mining elsewhere, as the authors note."
+   },
+   "read": {
+    "how": "Full text (Scientific Reports, 2022, open access, via PubMed Central), read through the discussion, methods and limitations.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "dasaklis-malamas-2023-lightning-review",
+   "authors": [
+    "Thomas K. Dasaklis",
+    "Vangelis Malamas"
+   ],
+   "title": "A Review of the Lightning Network's Evolution: Unraveling Its Present State and the Emergence of Disruptive Digital Business Models",
+   "year": 2023,
+   "venue": "Journal of Theoretical and Applied Electronic Commerce Research 18(3), 1338-1364",
+   "kind": "journal article",
+   "url": "https://doi.org/10.3390/jtaer18030068",
+   "topics": [
+    "payments"
+   ],
+   "note": {
+    "finding": "Reviews 64 papers and 3 reports on Lightning to April 2023, when the network had almost 5,600 BTC of capacity, about 18,000 nodes and 80,000 channels. Research centres on security and privacy (22 papers) and network structure (19); few papers study uses. Business models grouped as micropayments, remittances, machine-to-machine payments, exchanges and service providers; open issues are liquidity, routing fees, centralization, privacy and regulation.",
+    "method": "Semi-systematic narrative review of Scopus and web sources with thematic coding; no quality assessment of the papers.",
+    "data": "Scopus search February to April 2023; network statistics as of April 2023.",
+    "evidence": "A descriptive review, not new evidence: papers were not quality-rated, the search used titles in one database, and two remittance-cost figures in the text disagree (6.3% and 6.4%)."
+   },
+   "read": {
+    "how": "Main text (open access, 2023), read through the discussion; the short concluding section did not load in our copy.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "benetton-2023-cryptomining-town",
+   "authors": [
+    "Matteo Benetton",
+    "Giovanni Compiani",
+    "Adair Morse"
+   ],
+   "title": "When Cryptomining Comes to Town: High Electricity-use Spillovers to the Local Economy",
+   "year": 2023,
+   "venue": "NBER Working Paper 31312",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w31312",
+   "topics": [
+    "mining",
+    "activity"
+   ],
+   "note": {
+    "finding": "In upstate New York, crypto-mining demand raised local electricity prices, costing households about 204 million USD a year (about 88 USD each) and small businesses about 92 million USD (about 168 USD each); local tax gains of about 40 million USD offset only a small part. In Chinese cities with mining, GDP fell about 8%, fixed investment about 19% and wages about 10% after 2016.",
+    "method": "Instrumental variables with the bitcoin price as an instrument for local electricity prices (household elasticity about -0.07, small business -0.18); difference-in-differences for providers, taxes and Chinese cities.",
+    "data": "Monthly town-level electricity use and prices in upstate New York with hand-collected mining sites (15 communities), town tax and utility data; annual yearbooks for 218 inland Chinese city-areas, 2011 to 2017.",
+    "evidence": "The instrument assumes the bitcoin price affects local electricity demand only through miners (household wealth effects are argued to be small); tax gains are an upper bound; the China results are effects on mining cities, may not generalize, and GDP may be understated because mining income is booked elsewhere. A working paper."
+   },
+   "read": {
+    "how": "Main text (NBER working paper 31312, June 2023), read through the New York and China results; the closing summary section did not load in our copy.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "corbet-lucey-yarovaya-2021-energy",
+   "authors": [
+    "Shaen Corbet",
+    "Brian Lucey",
+    "Larisa Yarovaya"
+   ],
+   "title": "Bitcoin-energy markets interrelationships - New evidence",
+   "year": 2021,
+   "venue": "Resources Policy 70, 101916",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1016/j.resourpol.2020.101916",
+   "urls": [
+    "https://eprints.soton.ac.uk/444849/"
+   ],
+   "topics": [
+    "mining",
+    "markets"
+   ],
+   "note": {
+    "finding": "Bitcoin returns show small positive correlations with Chinese electricity companies (about 0.05), Russian energy companies (about 0.07) and utility ETFs (about 0.09), and a small negative one with carbon credits (about -0.06); none with green energy ETFs. Correlations peaked around the late-2017 price surge. The authors read this as mining energy demand feeding into utility pricing.",
+    "method": "Dynamic conditional correlation (DCC-GARCH) models of daily returns, with robustness checks using hashrate, difficulty, addresses and block size.",
+    "data": "Daily Bitfinex bitcoin prices and Thomson Reuters series for utilities, ETFs and EU carbon credits, to May 2019 (about 3,000 observations).",
+    "evidence": "Correlations are small and do not show a channel from mining to utility prices; the 'Russian electricity companies' are oil and gas firms; the authors call their perspective narrow. We read the version submitted to the journal (November 2020)."
+   },
+   "read": {
+    "how": "Full text of the preprint submitted to Resources Policy (November 2020, University of Southampton repository), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "almeida-goncalves-2024-microstructure-review",
+   "authors": [
+    "José Almeida",
+    "Tiago Cruz Gonçalves"
+   ],
+   "title": "Cryptocurrency market microstructure: a systematic literature review",
+   "year": 2024,
+   "venue": "Annals of Operations Research 332, 1035-1068",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1007/s10479-023-05627-5",
+   "topics": [
+    "markets",
+    "methods"
+   ],
+   "note": {
+    "finding": "Reviews 138 journal articles on cryptocurrency market microstructure from 2009 to 2021. Evidence on market efficiency is mixed and changes over time; liquidity falls after bad news and rises after good; bitcoin prices cluster at round numbers; studies report diversification and hedging properties; simple equal-weight portfolios often did better than optimized ones.",
+    "method": "Systematic review with bibliometric analysis and bibliographic-coupling clusters, limited to English-language journals on the 2021 ABS list.",
+    "data": "Web of Science, January 2009 to November 2021; 138 articles.",
+    "evidence": "A map of published work, not new evidence; one database and a journal-ranking filter shape what is included, as the authors note; findings are summarized rather than re-tested."
+   },
+   "read": {
+    "how": "Full text (Annals of Operations Research, open access), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "boos-grigera-2025-two-legal-tenders",
+   "authors": [
+    "Tobias Boos",
+    "Juan Grigera"
+   ],
+   "title": "Two legal tenders, no currency. El Salvador's bitcoin adoption between world money and international money",
+   "year": 2025,
+   "venue": "Progress in Economic Geography 3(2), 100045",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1016/j.peg.2025.100045",
+   "topics": [
+    "institutions",
+    "money",
+    "payments"
+   ],
+   "note": {
+    "finding": "El Salvador's 2021 bitcoin legal-tender law was a low-cost gamble for an already dollarized economy: direct costs of at least 203 million USD (about 0.6% of GDP), bitcoin carried about 1.3% of remittances from September 2021 to September 2024, credit ratings fell and no clear investment gain appears. Legal-tender status was revoked in January 2025 as a condition of an IMF agreement.",
+    "method": "Mixed methods: macroeconomic data, analysis of laws and official documents, and expert interviews, read against theories of world and international money.",
+    "data": "El Salvador from the 1990s to 2024, focused on 2021 to 2025; central bank remittance data.",
+    "evidence": "Government motives and bitcoin holdings are not officially documented, so some figures are inferred or minimum estimates; the period is short and overlaps COVID-19; parts rest on secondary studies and interviews, as the authors note."
+   },
+   "read": {
+    "how": "Full text (Progress in Economic Geography, 2025, open access), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "howard-2023-remittances",
+   "authors": [
+    "Seamus A. Howard"
+   ],
+   "title": "Remittances and Global Development",
+   "year": 2023,
+   "venue": "Georgetown Immigration Law Journal 37, 321-343",
+   "kind": "journal article",
+   "url": "https://www.law.georgetown.edu/immigration-law-journal/wp-content/uploads/sites/19/2024/03/GT-GILJ230004.pdf",
+   "topics": [
+    "payments",
+    "institutions"
+   ],
+   "note": {
+    "finding": "Argues that high transfer costs (6.01% on average to send 200 USD in mid-2022, against a 3% UN target) are the main remittance problem and that cryptocurrency is unlikely to solve it soon, because of technical barriers, the cost of converting back to local money and price swings. In El Salvador, about 1.6% of remittances went via bitcoin and about 20% of surveyed households kept using the government wallet after its sign-up bonus.",
+    "method": "Legal and policy review drawing on World Bank, IMF and academic sources and press reports.",
+    "data": "Secondary sources, mostly 2018 to 2022; no original data.",
+    "evidence": "A policy argument built on cited figures, several from news reports; stablecoins are left out; no new measurement."
+   },
+   "read": {
+    "how": "Full text (Georgetown Immigration Law Journal, 2023), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   }
  ],
  "not_included": [
@@ -1924,6 +2253,55 @@
     "money"
    ],
    "reason": "Full text behind a paywall."
+  },
+  {
+   "id": "aleti-mizrach-2021-futures",
+   "authors": [
+    "Saketh Aleti",
+    "Bruce Mizrach"
+   ],
+   "title": "Bitcoin spot and futures market microstructure",
+   "year": 2021,
+   "venue": "Journal of Futures Markets 41(2), 194-225",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1002/fut.22163",
+   "topics": [
+    "markets"
+   ],
+   "reason": "Full text could not be retrieved; no open version found."
+  },
+  {
+   "id": "augustin-rubtsov-shin-2023-futures",
+   "authors": [
+    "Patrick Augustin",
+    "Alexey Rubtsov",
+    "Donghwa Shin"
+   ],
+   "title": "The Impact of Derivatives on Spot Markets: Evidence from the Introduction of Bitcoin Futures Contracts",
+   "year": 2023,
+   "venue": "Management Science 69(11), 6752-6776",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1287/mnsc.2023.4900",
+   "topics": [
+    "markets"
+   ],
+   "reason": "Full text could not be retrieved; the open working-paper copies did not load for us."
+  },
+  {
+   "id": "boos-grigera-2023-el-salvador",
+   "authors": [
+    "Tobias Boos",
+    "Juan Grigera"
+   ],
+   "title": "The political economy of Bitcoin as legal tender in El Salvador: Temporary bandages to permanent wounds?",
+   "year": 2023,
+   "venue": "Working paper (EconStor)",
+   "kind": "working paper",
+   "url": "https://www.econstor.eu/handle/10419/283832",
+   "topics": [
+    "institutions"
+   ],
+   "reason": "Full text could not be retrieved; the repository copy did not load for us. The authors' 2025 journal article is in the index."
   }
  ],
  "exclude": [

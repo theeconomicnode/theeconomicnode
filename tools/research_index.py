@@ -270,7 +270,7 @@ def coverage(entries, topics, root=ROOT):
         xs = [e for e in entries if k in (e.get('topics') or [])]
         n = len(xs)
         out.append({'topic': k, 'name': v, 'works': n, 'with_our_study': sum(bool(our_studies(e, root)) for e in xs),
-                    'level': 'none yet' if n == 0 else 'thin' if n < 5 else 'some' if n < 12 else 'broad',
+                    'level': 'none yet' if n == 0 else 'thin' if n < 8 else 'some' if n < 15 else 'broad',
                     'covers': (scope.get(k) or {}).get('covers', ''), 'gaps': (scope.get(k) or {}).get('gaps') or []})
     return out
 
