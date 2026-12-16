@@ -1864,13 +1864,23 @@ def media_kit_body():
             '<p>If you think a finding is wrong, please use <a href="/challenge/">challenge our research</a>, so the response is published. '
             'Every correction is listed on the <a href="/corrections/">corrections page</a>.</p>',
             '<h2 id="about">Who we are</h2>',
+            # Order of claims (founder decision, Dec 15, 2026, competitor map): no product to sell first, then the dated
+            # cross-era record with its nulls, then writing for general readers; fixed-in-advance methods are the proof
+            # underneath, not the lead (others now freeze protocols too). PLAYBOOK section 13, "Describing TEN".
             '<p>The Economic Node practises empirical Bitcoin economics: the study of Bitcoin as a monetary and economic system through its '
             'observable history, structure and behaviour.</p>',
-            '<p>An independent research project. We read the public Bitcoin ledger from our own full node and publish what it shows about '
-            'money, behaviour and economic systems, in aggregate, with the aggregate data and analysis code needed to recalculate every result. '
-            'A human editor chooses the research questions and approves every publication before release.</p>',
-            '<p>We are not market signals, not conventional on-chain analytics and not investment advice. The project is self-funded and '
-            'editorially independent: see our <a href="/independence/">independence policy</a> and <a href="/about/">About</a> page.</p>',
+            '<p><b>Nothing to sell.</b> The Economic Node does not sell the financial, exchange, custody or analytics products it investigates, '
+            'and it has no token. The project is self-funded and editorially independent: see our <a href="/independence/">independence policy</a> '
+            'and <a href="/about/">About</a> page.</p>',
+            '<p><b>A dated record across Bitcoin\'s history.</b> We read the public Bitcoin ledger from our own full node and publish what it shows '
+            'about money, behaviour and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
+            'with what they can and cannot rule out, and every correction is listed.</p>',
+            '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the qualifications '
+            'that change its reading kept in view. A human editor chooses the research questions and approves every publication before release.</p>',
+            '<p><b>Checkable underneath.</b> Each study\'s test is fixed in writing before it is run (our <a href="/methods/timestamps/">timestamp record</a> '
+            'shows when), and the aggregate '
+            'data and analysis code needed to recalculate every result are published. We are not market signals, not conventional on-chain '
+            'analytics and not investment advice.</p>',
             '<h2 id="contact">Media inquiries</h2>',
             '<p>Available for media discussions about Bitcoin, money, economics and findings from The Economic Node\'s research. '
             'We answer in writing, as The Economic Node, and reply within 48 hours.</p>',
