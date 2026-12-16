@@ -257,7 +257,7 @@ def body(S, root=ROOT):
     ds = ''.join(f'<li class="ri-item" id="data-{e_(x["id"])}"><p class="ri-cite"><a href="{e_(x["url"])}">{e_(x["name"])}</a>, {e_(x["publisher"])}.</p>'
                  f'<dl class="ri-note"><dt>What it measures</dt><dd>{e_(x["measures"])}</dd>'
                  + (f'<dt>Coverage</dt><dd>{e_(x["coverage"])}</dd>' if x.get('coverage') else '')
-                 + f'<dt>Licence</dt><dd>{e_(x["licence"])}</dd><dt>Limits</dt><dd>{e_(x["limits"])}</dd></dl></li>' for x in datasets)
+                 + f'<dt>License</dt><dd>{e_(x["licence"])}</dd><dt>Limits</dt><dd>{e_(x["limits"])}</dd></dl></li>' for x in datasets)
     return (RI_CSS + '<h1>Bitcoin economics research index</h1>'
             '<p class="lede">Serious papers and reports on Bitcoin as an economic system, with full credit to their authors and a '
             'link to every original. Where we have read a work in full, a plain note says what it found, how, from what data, '
@@ -274,7 +274,7 @@ def body(S, root=ROOT):
             f'<nav class="chips" aria-label="Topics">{chips}<a class="chip" href="#data-sources">Data sources</a></nav>'
             + secs +
             '<section class="ri-sec" id="data-sources"><h2>Data sources</h2><p>Outside datasets we use or have assessed for Bitcoin economics: '
-            'what each measures, its licence and its limits. This is not a catalogue of metrics.</p>'
+            'what each measures, its license and its limits. This is not a catalog of metrics.</p>'
             f'<ol class="ri-list">{ds}</ol></section>' + RI_JS)
 
 
@@ -314,11 +314,11 @@ def llms_section(S, root=ROOT):
             out += [f'Status: read in full by The Economic Node.', f'What it found: {n["finding"]}', f'Method: {n["method"]}',
                     f'Data: {n["data"]}', f'How solid the evidence is: {n["evidence"]}']
         else:
-            out.append('Status: listed, not assessed (not read in full; no judgement made).')
+            out.append('Status: listed, not assessed (not read in full; no judgment made).')
         out.append('')
     out += ['## Data sources', '']
     for x in datasets:
-        out += [f'- {x["name"]} ({x["publisher"]}), {x["url"]}: measures {x["measures"]} Licence: {x["licence"]} Limits: {x["limits"]}']
+        out += [f'- {x["name"]} ({x["publisher"]}), {x["url"]}: measures {x["measures"]} License: {x["licence"]} Limits: {x["limits"]}']
     return '\n'.join(out) + '\n'
 
 
