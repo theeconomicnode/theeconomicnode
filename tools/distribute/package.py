@@ -367,9 +367,12 @@ def claim_lines(cl):
 
 def lead(st):
     """How a YouTube description opens (founder, Dec 16, 2026: the bare short answer, "Yes, strongly: ...", gave no
-    context): the reader's question, then the published one-sentence finding."""
-    f = st.get('finding_sentence') or st['short_answer']
-    return f'{st["reader_question"]}\n\n{f}' if st.get('reader_question') else f
+    context): the reader's question, the short answer (scoped, as approved), and what the study does not show (outside
+    review, Dec 16: the one-sentence finding alone dropped scope that changes its meaning)."""
+    out = ([st['reader_question']] if st.get('reader_question') else []) + [st['short_answer']]
+    if st.get('does_not_show'):
+        out.append(f'What it does not show: {st["does_not_show"]}')
+    return '\n\n'.join(out)
 
 
 def narrated_video_text(M, ep, st, entry, url):
