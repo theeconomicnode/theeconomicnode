@@ -31,6 +31,11 @@ VERDICT = re.compile(r'\b(debunk\w*|proves?|proven|disproves?|true claim|false c
 # Organisations credited as authors (reports by companies and institutions are credited to the organisation).
 ORGS = {'Glassnode', 'Unchained', 'Coin Metrics', 'BitMEX Research', 'Galaxy Research', 'mempool research',
         'Bank for International Settlements', 'International Monetary Fund, Finance & Development'}
+# How a study responds to a work it read (study.json prior_work[].relation; founder, Dec 16, 2026): shown on the index
+# beside the study's own comparison. Describes how our result relates to theirs; never a verdict on their claim.
+RELATIONS = {'agrees': 'Our result is consistent with it', 'replicates': 'We repeat its measurement on new data',
+             'extends': 'We extend it', 'qualifies': 'Our result qualifies it', 'contradicts': 'Our result differs from it',
+             'method': 'We use its method', 'context': 'Background for our study'}
 FULL = re.compile(r'^\s*(full text|main text)', re.I)
 
 
@@ -93,7 +98,8 @@ def merged(root=ROOT):
                     problems.append(f'{slug}: prior_work "{p.get("citation")}" has no research-index.json entry (add one with authors, '
                                     f'title, year and url, or an alias)')
                 continue
-            if not any(c['slug'] == slug for c in e['cited_by']): e['cited_by'].append({'slug': slug, 'title': title})
+            if not any(c['slug'] == slug for c in e['cited_by']):
+                e['cited_by'].append({'slug': slug, 'title': title, 'relation': p.get('relation'), 'comparison': p.get('comparison')})
             if p.get('status') == 'read' and FULL.match(p.get('how') or ''):
                 e['reads'].append({'slug': slug, 'title': title, 'how': p['how'],
                                    **{k: p[k] for k in ('finding', 'data', 'period') if p.get(k)}})
@@ -144,6 +150,9 @@ def errors(root=ROOT):
                 if not e['note'].get(f): out.append(f'{tag}: note.{f} missing')
                 w = check_text(e['note'].get(f))
                 if w: out.append(f'{tag}: note.{f} uses verdict wording "{w}": describe the evidence, never judge the claim')
+    for c in (c for e in entries for c in e.get('cited_by') or []):
+        if c.get('relation') and c['relation'] not in RELATIONS:
+            out.append(f'{c["slug"]}: prior_work relation {c["relation"]!r} must be one of {", ".join(RELATIONS)}')
     for x in datasets:
         for f in DATASET_FIELDS:
             if not x.get(f): out.append(f'dataset {x.get("id", "?")}: missing {f}')
@@ -181,6 +190,9 @@ def record(e, base):
         r['why_not_assessed'] = e['listed_reason']
     if e.get('cited_by'):
         r['used_in'] = [{'title': c['title'], 'url': f'{base}/research/{c["slug"]}/'} for c in e['cited_by']]
+        resp = [{'study': f'{base}/research/{c["slug"]}/', 'relation': c.get('relation') or '', 'comparison': c.get('comparison') or ''}
+                for c in e['cited_by'] if c.get('relation') or c.get('comparison')]
+        if resp: r['our_responses'] = resp
     return r
 
 
@@ -247,6 +259,12 @@ def body(S, root=ROOT):
             if x.get('cited_by'):
                 h += ('<p class="ri-used">Credited in our studies: ' + ', '.join(f'<a href="/research/{c["slug"]}/">{e_(c["title"])}</a>'
                       for c in x['cited_by']) + '.</p>')
+        resp = [c for c in x.get('cited_by') or [] if c.get('relation') or c.get('comparison')]
+        if resp:
+            h += ('<div class="ri-resp"><p class="ri-resp-h">How our studies respond</p><ul>' + ''.join(
+                f'<li><a href="/research/{c["slug"]}/">{e_(c["title"])}</a>'
+                + (f' <span class="ri-rel">{e_(RELATIONS.get(c["relation"], c["relation"]))}</span>' if c.get('relation') else '')
+                + (f': {e_(c["comparison"])}' if c.get('comparison') else '') + '</li>' for c in resp) + '</ul></div>')
         if tl: h += f'<p class="ri-topics">{tl}</p>'
         return h + '</li>'
     chips = ''.join(f'<a class="chip" href="?topic={k}" data-topic="{k}">{e_(v)}</a>' for k, v in topics.items())
@@ -257,24 +275,22 @@ def body(S, root=ROOT):
     ds = ''.join(f'<li class="ri-item" id="data-{e_(x["id"])}"><p class="ri-cite"><a href="{e_(x["url"])}">{e_(x["name"])}</a>, {e_(x["publisher"])}.</p>'
                  f'<dl class="ri-note"><dt>What it measures</dt><dd>{e_(x["measures"])}</dd>'
                  + (f'<dt>Coverage</dt><dd>{e_(x["coverage"])}</dd>' if x.get('coverage') else '')
-                 + f'<dt>Licence</dt><dd>{e_(x["licence"])}</dd><dt>Limits</dt><dd>{e_(x["limits"])}</dd></dl></li>' for x in datasets)
+                 + f'<dt>License</dt><dd>{e_(x["licence"])}</dd><dt>Limits</dt><dd>{e_(x["limits"])}</dd></dl></li>' for x in datasets)
     return (RI_CSS + '<h1>Bitcoin economics research index</h1>'
             '<p class="lede">Serious papers and reports on Bitcoin as an economic system, with full credit to their authors and a '
             'link to every original. Where we have read a work in full, a plain note says what it found, how, from what data, '
             'and how solid the evidence is.</p>'
             f'<p>{len(entries)} works, {len(read)} of them read in full. Works we have not read in full are listed without any assessment: '
             'we never judge research from its abstract. The notes describe evidence and its limits; they do not score '
-            'anyone\'s claims as true or false. The list grows as each of our studies checks the earlier research on its question; it is not '
+            'anyone\'s claims as true or false. Under each work our studies cite, we say how our result relates to it. The list grows as each of our studies checks the earlier research on its question; it is not '
             'a complete review of the literature. Missing something? <a href="/contact/">Tell us</a>.</p>'
             '<p class="ri-links">For programs and AI tools: <a href="/research-index.json">research-index.json</a> (CC BY 4.0 for our notes). '
-            'See also our <a href="/research/">own studies</a>.</p>'
-            # Awesome Bitcoin Economics link removed Dec 16, 2026: the repository is private (404 for readers). Put it back
-            # ('and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome Bitcoin Economics</a>
-            # reading list') once it is public.
+            'See also our <a href="/research/">own studies</a> and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome '
+            'Bitcoin Economics</a> reading list.</p>'
             f'<nav class="chips" aria-label="Topics">{chips}<a class="chip" href="#data-sources">Data sources</a></nav>'
             + secs +
             '<section class="ri-sec" id="data-sources"><h2>Data sources</h2><p>Outside datasets we use or have assessed for Bitcoin economics: '
-            'what each measures, its licence and its limits. This is not a catalogue of metrics.</p>'
+            'what each measures, its license and its limits. This is not a catalog of metrics.</p>'
             f'<ol class="ri-list">{ds}</ol></section>' + RI_JS)
 
 
@@ -283,6 +299,8 @@ RI_CSS = ('<style>.ri-sec{margin:28px 0;padding-top:8px;border-top:1px solid var
           '.ri-read{background:#e6f2ea;color:#1d5a32}.ri-listed{background:#eee;color:#555}@media (prefers-color-scheme:dark){.ri-read{background:#1d3a28;color:#cfe8d6}'
           '.ri-listed{background:#333;color:#ccc}}.ri-note{margin:0 0 0 2px;font-size:.95em}.ri-note dt{font-weight:600;margin-top:4px}'
           '.ri-note dd{margin:0 0 2px 0}.ri-why,.ri-used,.ri-topics{font-size:.9em;margin:2px 0;color:var(--ink2,#5f5f5f)}'
+          '.ri-resp{font-size:.93em;margin:6px 0 2px;padding:6px 10px;border-left:3px solid var(--rule,#ccc)}.ri-resp ul{margin:2px 0;padding-left:18px}'
+          '.ri-resp-h{font-weight:600;margin:0}.ri-rel{font-style:italic}'
           '.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{border:1px solid var(--rule,#ccc);border-radius:14px;padding:2px 10px;'
           'text-decoration:none;font-size:.9em}.chip.on{font-weight:600}</style>')
 # ?topic=<id> shows only that topic's entries (as /charts/ does); without JavaScript everything stays visible.
@@ -314,11 +332,15 @@ def llms_section(S, root=ROOT):
             out += [f'Status: read in full by The Economic Node.', f'What it found: {n["finding"]}', f'Method: {n["method"]}',
                     f'Data: {n["data"]}', f'How solid the evidence is: {n["evidence"]}']
         else:
-            out.append('Status: listed, not assessed (not read in full; no judgement made).')
+            out.append('Status: listed, not assessed (not read in full; no judgment made).')
+        for c in e.get('cited_by') or []:
+            if c.get('relation') or c.get('comparison'):
+                out.append(f'Our study "{c["title"]}" ({b}/research/{c["slug"]}/): ' + RELATIONS.get(c.get('relation') or '', 'How it compares')
+                           + (f'. {c["comparison"]}' if c.get('comparison') else ''))
         out.append('')
     out += ['## Data sources', '']
     for x in datasets:
-        out += [f'- {x["name"]} ({x["publisher"]}), {x["url"]}: measures {x["measures"]} Licence: {x["licence"]} Limits: {x["limits"]}']
+        out += [f'- {x["name"]} ({x["publisher"]}), {x["url"]}: measures {x["measures"]} License: {x["licence"]} Limits: {x["limits"]}']
     return '\n'.join(out) + '\n'
 
 
