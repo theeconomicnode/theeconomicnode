@@ -1,0 +1,65 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction",
+ "post_sha256": "10f3bf2536acdf3746bcaa2aebcc9e4e2c3f914bdffca140e84f2101b2d753c0",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "feac6bcbf34537f97594faa2daa2043c80a79598fc25f7c11ca6e2b7109affd9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0606,
+ "usage": {
+  "prompt_tokens": 19335,
+  "completion_tokens": 2189,
+  "total_tokens": 21524,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1487,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the post identifies which coins and years the 14-to-5 comparison covers and makes clear that the check measured age at spending, not how often coins were spent. The rounded figures and the factor-of-2 threshold are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1, opening sentence",
+   "problem": "“Part of the size gap comes from how transactions are built” (X: “Part of bitcoin's coin-size gap comes from how transactions are built”) presents transaction construction as an established explanation of the general size gap. The evidence that follows shows how the age comparison changes when the transaction mix is held fixed. It does not establish a causal effect on how often coins were spent.",
+   "fix": "Drop the opening sentence. Describe the result as “a separate check on how old coins were when spent (not on how often they were spent)”."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1, numerical finding; claim table",
+   "problem": "“Giving every size the same mix of transaction kinds shrinks the gap in age at spending from about 14 times to about 5” leaves both ends of the comparison and the period unstated. The figures compare coins of 1,000–9,999 sats with coins of 100 BTC or more over 2014–2025. The adjusted ratio was 1.98 in 2023–25, so the unqualified statement also makes the result sound more stable over time than it was.",
+   "fix": "Specify “2014–2025” and that, “holding the mix of transaction kinds fixed”, “coins of 1,000–9,999 sats were” about 5 times “older when spent than coins of 100 BTC or more”, against about 14 times unadjusted."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1, measure",
+   "problem": "“The gap in age at spending” does not identify the statistic as a comparison of value-weighted means. It can read as a claim about the age of a typical individual coin.",
+   "fix": "Name the measure as “value-weighted mean age at spending”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr part 1, threshold",
+   "problem": "“Above our bar of 2” leaves readers to work out that 2 is a ratio and why it was chosen. The X version explains both.",
+   "fix": "Use “above the factor of 2 we set in advance as the smallest gap that matters”."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
