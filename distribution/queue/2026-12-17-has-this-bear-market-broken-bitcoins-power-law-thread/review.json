@@ -1,74 +1,65 @@
 {
  "post": "2026-12-17-has-this-bear-market-broken-bitcoins-power-law-thread",
- "post_sha256": "d12ee0e1428b101e51b7855268ff38c393fc6d0224896af49c60e4cdd2b73395",
+ "post_sha256": "b82f0f1d187473dcb7261a7ac3a98e34b67ad38be50927087949c3902a7f3bf7",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "f968603424ae1c77d95041786d9087551588b84570c91f86e289f804a4cc09b7",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0383,
+ "reviewed_with": 8,
+ "cost_usd": 0.017,
  "usage": {
-  "prompt_tokens": 27314,
-  "completion_tokens": 6026,
-  "total_tokens": 33340,
+  "prompt_tokens": 30690,
+  "completion_tokens": 7423,
+  "total_tokens": 38113,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3671,
+   "reasoning_tokens": 3443,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The forecast comparison, record-low ratio and unresolved conclusion are supported. No publication blocker; specify the tested horizons and retain the chart credit on platforms that carry the image.",
+ "verdict": "The thread supports its central claim: the 2019 formula did better on average at the longer tested horizons, but the record does not resolve whether the relationship has broken. Add the retrospective-design caveat and make the chart attribution explicit.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“A year or more ahead” is shorthand for the tested horizons of one, two, three and four years. “Not by enough to rule out luck” gives the right bottom line but leaves out why the three- and four-year results carry especially little weight.",
-   "fix": "Specify “at one, two, three and four years” and add: “Long horizons rest on only one or two separate periods of market history.”"
+   "problem": "“As published” correctly says the formula was not refitted, but does not distinguish the 2019 formula from the study's own rules, which were written after the scored prices were public. “A year or more ahead” also leaves the tested horizons implicit.",
+   "fix": "Add “we wrote our rules in December 2026, after those prices were known, though before scoring them” and specify “at one, two, three and four years”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“We tested the 2019 formula, as published” correctly describes the unchanged formula. It does not distinguish those fixed parameters from the researchers’ rules, which were written after the scored prices were already public.",
-   "fix": "Add: “We wrote our rules in December 2026, after those prices were known, though before scoring them.”"
+   "rule": 2,
+   "where": "Bluesky and Nostr part 2",
+   "problem": "“The record is too short to decide” preserves the unresolved verdict but drops the reason the available years carry so little separate evidence. X retains that qualification.",
+   "fix": "Use: “The price record is too short and too persistent to decide it.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky and Nostr part 2",
-   "problem": "“The record is too short to decide” gives only part of the study’s explanation. The price can stray from the line for long stretches, so the record contains few separate periods that could distinguish a lasting break from a long swing. The X version retains this qualification.",
-   "fix": "Use: “The price record is too short and too persistent to decide it.”"
+   "rule": 5,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“Line chart of bitcoin's month-end price divided by the 2019 power-law line” gives the chart's units and dates, but the supplied chart text does not carry the source credit. A link elsewhere in the post does not travel with the chart.",
+   "fix": "Retain on the chart: “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 1 chart",
-   "problem": "The supplied “Line chart of bitcoin’s month-end price” alt text retains the units, date range and final-point exception, but the supplied chart copy does not show the figure’s source credit or a separate caption.",
-   "fix": "Retain the caption “Month-end price divided by the formula’s line (each gridline a multiple of the one below), with the range that held 90% of days before 2020” and the credit “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.”"
-  },
-  {
-   "id": "F5",
    "severity": "minor",
-   "rule": 9,
-   "where": "X part 1 image alt",
-   "problem": "The “Line chart” attachment indicated by the image alt conflicts with the house rule that X versions are text only.",
-   "fix": "Remove the chart and its alt text from X. Keep the text thread without a link."
+   "rule": 0,
+   "where": "X image alt",
+   "problem": "The “Line chart” is supplied for a text-only X version.",
+   "fix": "Omit the image on X and keep the record-low observation in part 2."
   }
  ],
- "could_not_verify": [
-  "Whether the rendered Bluesky and Nostr charts already display the published caption and source credit."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

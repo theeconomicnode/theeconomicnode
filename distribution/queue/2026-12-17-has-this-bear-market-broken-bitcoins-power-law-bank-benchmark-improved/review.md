@@ -1,18 +1,16 @@
 # Outside review of 2026-12-17-has-this-bear-market-broken-bitcoins-power-law-bank-benchmark-improved
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.05 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.02 (one call shared by 8 posts on the same source).
 
-Hold for the missing qualification on the pre-publication comparison. The reported misses match the study, but the post needs to distinguish the period the line was fitted to from the later period used to score it.
+The figures and the before-and-after comparison are supported. Make the typical-miss metric explicit and carry the exploratory framing into Bluesky and Nostr.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1; corresponding chart alt text): “The 2019 power-law line did not become substantially less accurate after publication” and “forecasts made 2014 to 2019 and 2020 to 2026” make the comparison sound like two periods of forecast testing. The 2014–19 comparison was in sample for the 2019 line, which flatters its score. “This does not show why” does not supply that qualification.  
-  Fix: Add: “Forecasts from 2014–19 are the ones the 2019 line was fitted to, which flatters the line.”
-- **F2** (major, rule 3, Bluesky, Nostr and X part 1): “This does not show why” rules out a causal reading but does not say that the before-and-after comparison was noticed during exploration, rather than set up as an independent test.  
+- **F1** (major, rule 3, Bluesky and Nostr part 1): “Later it did not get substantially worse, while ‘no change’ improved” reports a historical comparison correctly, but “Not why” does not tell readers that the comparison was noticed during exploration.  
   Fix: Add: “We noticed this pattern while exploring these prices.”
-- **F3** (minor, rule 0, Bluesky, Nostr and X part 1): “No-change benchmark” is not explained, and “4.8 to 2.1” gives no unit. The figures are factors by which forecasts missed, not percentage or dollar errors.  
-  Fix: Use “assume the price stays where it is” to explain the benchmark and “off by a factor of” to introduce the figures.
-- **F4** (major, rule 5, Bluesky, Nostr and X image alt text): The alt text beginning “Dumbbell chart of typical forecast miss” gives both date ranges and describes the result, but leaves out the source and does not say that the misses are factors.  
-  Fix: State that the forecasts were “off by a factor of” the values shown and retain “Source: The Economic Node, horizon follow-up of December 12, 2026.”
-- **F5** (minor, rule 0, X part 1 image): The supplied “Dumbbell chart” alt text indicates an image in a version that should be text only.  
-  Fix: Remove the image and its alt text from the X version.
+- **F2** (minor, rule 0, Bluesky, Nostr and X part 1): “Off by a factor of 4.8, then 2.1” leaves the measure implicit, and “Not why” is terse enough to obscure the distinction between what changed and why. On Bluesky and Nostr, “no change” is also unglossed.  
+  Fix: Use “the price stays where it is” for the benchmark and lead with “The no-change forecast's misses shrank: two years ahead from 4.8 to 2.1.” Say “typically missed” for the measure and “This describes what changed; it does not show why” for the caveat.
+- **F3** (minor, rule 0, Bluesky, Nostr and X image alt): “How many times off forecasts were (off by a factor of)” is less clear than the study's metric name, and the horizon list switches from “months” to bare numbers.  
+  Fix: Use “typical forecast miss” and give the horizons as “6, 12, 24, 36 and 48 months”.
+- **F4** (minor, rule 0, X image alt): The “Dumbbell chart” is supplied for a text-only X version.  
+  Fix: Omit the image on X and keep the published comparison in the text.
