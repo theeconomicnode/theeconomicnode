@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-translate.py: prepare and check the translations of published pages (es, pt-BR, zh-Hans, ja, ko; see translations/README.md).
+translate.py: prepare and check the translations of published pages (es, pt-BR, zh-Hans, ja, ko, tr, vi,
+hi, id, de; see translations/README.md).
 
   python3 tools/translate/translate.py prepare /research/<slug>/      write or refresh translations/research/<slug>/<lang>.json for every language
   python3 tools/translate/translate.py prepare /methods/notes/<n>/ --lang es
@@ -47,15 +48,28 @@ def main():
         B.build()
         pages = [f'/research/{x["slug"]}/' for x in B.REG['studies'] if x.get('published')] + [m['path'] for m in B.NOTES] + list(T.SITE_PAGES) + [T.HOME]
         print(f'{len(pages)} published page(s) checked (with the site pages {", ".join(T.SITE_PAGES)} and the language landing pages, {T.HOME}).')
+        backfill = []
         for path in pages:
             doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
             if doc is None: continue
-            for lang in T.LANGS:
-                st, _ = T.status(path, doc, lang)
+            states = {lang: T.status(path, doc, lang)[0] for lang in T.LANGS}
+            # a language added after this page was translated (founder, Dec 16, 2026: five more languages): its missing
+            # translations are backfill, paced so the review key's spend limit is never hit (translations/README.md)
+            late = [l for l, st in states.items() if st == 'missing'] if any(st != 'missing' for st in states.values()) else []
+            if late: backfill.append((path, late))
+            for lang, st in states.items():
+                if lang in late: continue
                 if st in ('missing', 'incomplete'): print(f'{path} {lang} {st}'); n += 1
                 # merged with open review findings: build.py keeps it offline until the findings are fixed or declined
                 elif st == 'blocked': print(f'{path} {lang} blocked (fix or decline the findings in review-{lang}.json)'); n += 1
         print(f'{n} translation(s) to prepare.' if n else 'Every published page is translated.')
+        if backfill:
+            # the landing pages and site pages first (short, and they make a language reachable), then studies, then notes
+            first = [T.HOME] + list(T.SITE_PAGES)
+            backfill.sort(key=lambda x: (first.index(x[0]) if x[0] in first else len(first), not x[0].startswith('/research/')))
+            path, late = backfill[0]
+            print(f'Backfill: {len(backfill)} page(s) lack languages added later. Next (at most one per run, after the work above): '
+                  f'{path} {" ".join(late)}')
         return
     if not a.no_build: build()
     fail = soft = 0
