@@ -1,6 +1,6 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "ac88cfebc91efc260b3d4442b44bad7ada6ab84354239556a6ad883def0b037a",
+ "post_sha256": "499ff1470a5e85047b4d7327812b7cee10278ed7d84945e47b05d571fd81b582",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
@@ -8,68 +8,76 @@
  "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0436,
+ "cost_usd": 0.0482,
  "usage": {
-  "prompt_tokens": 22220,
-  "completion_tokens": 4276,
-  "total_tokens": 26496,
+  "prompt_tokens": 22374,
+  "completion_tokens": 5157,
+  "total_tokens": 27531,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2235,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2781,
+   "reasoning_tokens": 3024,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The 21% and 39% figures are supported. Revise before publication: the last sentence makes a counterfactual about the yearly share spent from existing coins sound like a finding about how much bitcoin moves overall.",
+ "verdict": "Hold for revision. The 21% and 39% figures are supported, but all versions need to explain what a coin and a sat are, and Bluesky and Nostr need to distinguish the study's hypothetical comparison from what actually happened.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1; claim table",
-   "problem": "“So less moves even if each age moves as before” (X: “even if each age is spent as often as before”) drops the measure and the reference period. The comparison predicts a fall in the yearly share spent from eligible existing coins at fixed 2013–16 rates by age, not a fall in the total amount of bitcoin moved.",
-   "fix": "Replace the clause with: “Bitcoin spent each year from existing coins, as a share of those coins, would have fallen if coins of each age had kept being spent as often as in 2013–16.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1 and chart alt text",
+   "problem": "“Coins of 1,000 sats+” and “coins of 1,000 sats or more” leave both the unit being counted and the size threshold unexplained. A coin here is a separate piece of bitcoin, not a whole bitcoin or a wallet balance.",
+   "fix": "On first use, explain: “A coin is a separate piece of bitcoin, spent only once. A sat is a hundred-millionth of a bitcoin.” Use “at the start of each three-month period” for “at each quarter's start”."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Old coins rarely move, so less moves” gives one explanation without saying that the study could not settle how much of the observed slowdown it explains. The post does not claim that aging explains most or all of it, but the distinction is worth making explicit.",
-   "fix": "Add: “How much is just older coins? Not settled.”"
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“A smaller share is spent yearly even at 2013–16 rates by age” states a hypothetical result as if it were measured. The study held spending at each age constant to estimate what a change in the mix of coin ages alone would have done.",
+   "fix": "“If coins of each age had kept being spent as often as in 2013–16, the share of bitcoin spent each year from existing coins would still have fallen from 2016–17 to 2023–25. How much of the actual fall older coins explain is unresolved.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "The alt text gives the measure and the takeaway, but “2012 to 2026” does not identify 2026 as partial, and the supplied chart description omits the source credit.",
-   "fix": "Add: “2026 is to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.”"
+   "rule": 2,
+   "where": "X, part 1",
+   "problem": "“Even if each age keeps its 2013–16 rate” signals a hypothetical, but “a smaller share is spent each year” leaves the comparison period and what is being measured unclear. It also leaves open the reading that ageing explains the whole slowdown.",
+   "fix": "“If coins of each age had kept being spent as often as in 2013–16, the share of bitcoin spent each year from existing coins would still have fallen from 2016–17 to 2023–25. How much of the actual fall older coins explain is unresolved.”"
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X, part 1 image alt",
-   "problem": "“Stacked area chart” indicates a chart attachment is planned for a text-only X post.",
-   "fix": "Remove the chart attachment and its alt text from X; keep the figures in part 1."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Coins got older” could be read as evidence that people held bitcoin longer. The study measures the age of the pieces, which can start again at zero when someone moves bitcoin between their own wallets.",
+   "fix": "Add: “A coin's age is not how long anyone held bitcoin.”"
   },
   {
    "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, chart alt text",
+   "problem": "The supplied description gives the measure and the main takeaway, but gives no source credit and says “2012 to 2026” without noting that 2026 is partial.",
+   "fix": "Retain the chart description and add “Source: The Economic Node. Existing coins only; coins, not people.” Clarify that “2026 is to December 11, a partial year.”"
+  },
+  {
+   "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Coins” and “1,000 sats” are not explained on first use. A newcomer may read “coin” as one whole bitcoin rather than a separate piece of any eligible size.",
-   "fix": "Use the source’s glosses: “a separate piece of bitcoin” and “a sat is a hundred-millionth of a bitcoin.”"
+   "where": "X, part 1 image",
+   "problem": "The draft supplies chart alt text for a version that should be text only.",
+   "fix": "Keep the finding in the post text and omit the chart and its alt text on X."
   }
  ],
  "could_not_verify": [
-  "Whether the chart artwork itself retains the source credit, units, date range and caption; only the alt text was supplied."
+  "The chart image was not supplied, so its visible source credit, units, date range and caption could not be checked."
  ],
  "responses": {}
 }

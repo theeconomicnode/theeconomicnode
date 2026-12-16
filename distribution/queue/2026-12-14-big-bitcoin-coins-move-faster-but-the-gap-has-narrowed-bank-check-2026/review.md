@@ -1,20 +1,20 @@
 # Outside review of 2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-check-2026
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.03 (one call shared by 4 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.04 (one call shared by 2 posts on the same source).
 
-Hold publication until the post makes clear that the 2026 figure is an annualised rate through 8 December, not a year's observed spending. The figures and the caveat about persistence are supported.
+Block pending revision. The figures match the study, but the text needs to explain that they measure how much bitcoin moved relative to what the group held, not how often individual coins moved or how much people paid.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 1; claim table): “Had a year's spending equal to about 18 times what they held” reads as an observed year's spending total. The 18 is a rate annualised from data through 8 December, relative to average holdings. The final sentence acknowledges the incomplete year but does not explain the rate.  
-  Fix: Use “In 2026 to December 8, coins of 100 BTC or more turned over 18 times a year, close to 2023–25 (17) and far below 2020–22 (74).” Add “annualised” to the 2026 figure in the copy and claim table.
-- **F2** (major, rule 3, Bluesky, Nostr and X part 1): “Check, set in advance” and “set one check in advance” do not say what was checked. The persistence caveat is sound, but the check was whether one band's rate stayed at or below half its 2020–22 level, not a fresh test of the pattern across sizes.  
-  Fix: Add “This checks one band's level, not the whole pattern across sizes.”
-- **F3** (major, rule 2, Bluesky, Nostr and X part 1): “Spending” is not distinguished from payment activity. The text describes a coin band, not holders, but readers are not told that turnover counts transfers to the same owner.  
-  Fix: Add “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
-- **F4** (major, rule 5, Bluesky, Nostr and X image alt): The alt gives the periods and rates, but “18.0 in 2026 to December 8” does not explicitly identify the partial-year point as annualised, and the alt does not credit the chart source.  
-  Fix: Use “2026 to December 8, annualised” and add “Source: The Economic Node. Coins, not people.”
-- **F5** (minor, rule 0, Bluesky, Nostr and X part 1): “2026 check, set in advance” and “We kept 2026 aside” lead with procedure rather than the finding.  
-  Fix: Lead with “2026 looks like 2023–25, not 2020–22.”
-- **F6** (minor, rule 0, X image alt): The “Lollipop chart” alt is supplied for X, which is text only under the house format.  
-  Fix: If the chart is attached, remove it from X and keep the finding and caveat in the text.
+- **F1** (critical, rule 2, Bluesky, Nostr and X part 1; claim table): “Coins of 100 BTC or more were spent at a yearly pace of about 18 times their average holdings” leaves the group-level measure implicit and does not say that “spent” includes moves that are not payments. The claim table’s “coins spent about 18 times a year” drops the holdings denominator altogether.  
+  Fix: Say that the amount of bitcoin moved from coins of 100 bitcoin or more, put on a yearly basis through 8 December 2026, was about 18 times what that group held on an average day, versus 74 times in 2020–22 and 17 in 2023–25. Add: “Moves between one owner’s own wallets count. It does not mean each coin moved 18 times.” Keep the denominator in the claim table.
+- **F2** (critical, rule 0, Bluesky, Nostr and X part 1 and image alt text): “Coins of 100 BTC or more” assumes the reader knows both the abbreviation and what counts as a coin here. The alt text also uses “turnover” and “held out” without explanation.  
+  Fix: Write “100 bitcoin or more” and explain that a coin here is a separate piece of bitcoin used up whole when moved. In the alt text, replace “turnover per year” with “bitcoin moved per year, compared with what the group held on an average day” and “held out” with “we had not looked at the 2026 figures when we set the check”.
+- **F3** (major, rule 3, Bluesky, Nostr and X part 1): “Set in advance” highlights the test design without saying what was checked. “It lasts” and “the pattern has persisted” leave unclear whether the caveat refers to the largest coins or to the gap across all sizes. The study reports a descriptive check on the largest coins, not a fresh test of the whole pattern.  
+  Fix: Say the check was whether the rate for the largest coins was at most half its 2020–22 level. State the interpretation narrowly: “No return to the busy period for these coins. One incomplete year cannot establish that the lower rate has persisted.”
+- **F4** (major, rule 5, Bluesky and Nostr part 1 image alt text): The alt text gives the correct values and periods, but omits “Source: The Economic Node” and does not explicitly say the partial 2026 period was put on the same yearly basis as the earlier periods.  
+  Fix: Retain the figures and dates, say that 2026 runs to 8 December and is put on a yearly basis, and use the study’s takeaway as the caption: “2026 looks like 2023–25, not 2020–22.” Credit “Source: The Economic Node.”
+- **F5** (minor, rule 0, Bluesky, Nostr and X part 1 opening): “2026 check, set in advance” and “We kept 2026 aside” lead with process rather than the economic observation.  
+  Fix: Lead with the 2026 rate being close to 2023–25 and far below 2020–22. Put the pre-set check after the figures if it is retained.
+- **F6** (minor, rule 0, X part 1 image alt text): An image alt entry is supplied for the text-only X version.  
+  Fix: Remove the X image and alt entry; keep the finding and caveat in the post text.

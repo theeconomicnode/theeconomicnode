@@ -1,6 +1,6 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts",
- "post_sha256": "9f7120f37f53ae9393adea68ff1053db7a05dbc3d6a97541934a3c03735c8c00",
+ "post_sha256": "66a8ee3636ef4bace2ad0d48ac5681fa683255e9e670b95328008d5598ecbefa",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
@@ -8,60 +8,76 @@
  "source_sha256": "1d1aa022ae30aef09cc79d8b66b2c7b87f14b9cfd9e8259c6fef08c85d1dd1ae",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0287,
+ "cost_usd": 0.03,
  "usage": {
-  "prompt_tokens": 15573,
-  "completion_tokens": 5487,
-  "total_tokens": 21060,
+  "prompt_tokens": 16016,
+  "completion_tokens": 5799,
+  "total_tokens": 21815,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
+   "cached_tokens": 2235,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3691,
+   "reasoning_tokens": 3256,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Bluesky and Nostr preserve the approximate timing and the demand caveat. Hold the X version until it states that difficulty adjusts by block count, not on a fixed two-week schedule.",
+ "verdict": "Block publication until the post and chart description explain what changes every 2,016 blocks and why the daily pace varies. The target of 144 blocks a day and the chart's range of about 104 to 175 are supported.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "X part 1, difficulty adjustment",
-   "problem": "“Mining difficulty resets every two weeks” states a fixed calendar schedule. Bitcoin adjusts difficulty every 2,016 blocks; the duration varies with the very change in block pace the post is explaining.",
-   "fix": "Use “adjusts the difficulty of finding a block every 2,016 blocks (about two weeks).”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 opening",
+   "problem": "“Mining difficulty resets” and “block pace drifts with mining power” leave blocks, difficulty and mining power unexplained. “Resets” can also suggest a return to a fixed setting, whereas the study describes an adjustment towards a target pace.",
+   "fix": "Say “Bitcoin aims to add 144 batches of transactions, called blocks, a day. Every 2,016 blocks (about two weeks), it adjusts how hard it is to find a block. Between adjustments, more computing power means blocks come faster; less means they come slower.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
+   "severity": "critical",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1, opening",
-   "problem": "“Block supply isn't fixed” and “Bitcoin's block supply isn't fixed” lead with the mechanism. The observed 2016–2024 range, which shows how far production drifted from the target, is only in the image alt text.",
-   "fix": "Lead with the chart's finding: “2016 to 2024, … periods range from about 104 to 175 blocks a day,” against “the target of 144.” Then explain the difficulty adjustment."
+   "where": "Bluesky, Nostr and X part 1 closing",
+   "problem": "“Useful variation in supply” and “not fully independent of demand” do not say what is on offer, what people want, or why the distinction matters.",
+   "fix": "Say “That lets us study how fees change when there is more or less room for transactions. But some things, including moves in the bitcoin price, can affect both mining and how much people want to send bitcoin.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
+   "severity": "critical",
    "rule": 0,
-   "where": "Bluesky and Nostr part 1, caveat",
-   "problem": "“Useful variation in supply, if maybe not fully independent of demand” is a fragment that leaves readers to work out what might not be independent.",
-   "fix": "Use the study's wording: “These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it.”"
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "“Each two-week difficulty period” uses an unexplained technical term and can sound like a fixed calendar period.",
+   "fix": "Replace it with “each span of 2,016 blocks (about two weeks) between changes to how hard a block is to find”."
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky and Nostr part 1, chart copy",
-   "problem": "“Line chart of blocks per day in each two-week difficulty period, 2016 to 2024” supplies the units, dates and a useful description. The supplied copy does not show the source credit or the published caption.",
-   "fix": "Retain “Block supply drifts from period to period” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).” Keep X text only."
+   "where": "Bluesky and Nostr part 1 chart",
+   "problem": "The supplied “Line chart” description gives the dates, units, target and observed range, but does not credit the data source or state that the chart includes only eligible pairs of periods.",
+   "fix": "Keep the dates, units and range. Add the source credit to The Economic Node's per-block statistics and retain the caption explaining that points above 144 show blocks coming faster than intended, and points below show them coming slower. Note that only eligible pairs are shown."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Mining difficulty resets every 2,016 blocks” leads with how Bitcoin works, while the measured variation that makes it relevant appears only in the chart description.",
+   "fix": "Lead with the measured pace: “From 2016 to 2024, the pace ranged from about 104 to 175 blocks a day across roughly two-week periods, against a target of 144.” Then explain why it varied."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X part 1 image",
+   "problem": "The supplied chart and image alt indicate an image on X, where the house format is text only.",
+   "fix": "Remove the image and its alt text from X; put the observed range in the post text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart itself retains the source credit and caption; only its alt text was supplied."
+  "Whether the rendered chart already contains the source credit, eligible-pairs qualification and caption; only its alt text was supplied."
  ],
  "responses": {}
 }

@@ -1,6 +1,6 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-cheap-end",
- "post_sha256": "feafdd83d2191b7a86ef08746c04db5eb90bf1596c20df5a4442692f2410d6f6",
+ "post_sha256": "723c73ccb7c21c6b90282c5667c6f24c3414dd69474d6db556e53b5a7b1843e0",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
@@ -8,52 +8,76 @@
  "source_sha256": "1d1aa022ae30aef09cc79d8b66b2c7b87f14b9cfd9e8259c6fef08c85d1dd1ae",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.0287,
+ "cost_usd": 0.03,
  "usage": {
-  "prompt_tokens": 15573,
-  "completion_tokens": 5487,
-  "total_tokens": 21060,
+  "prompt_tokens": 16016,
+  "completion_tokens": 5799,
+  "total_tokens": 21815,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
+   "cached_tokens": 2235,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3691,
+   "reasoning_tokens": 3256,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures and the Bluesky and Nostr interpretations match the study. Hold the X version: its last sentence says that miners, rather than the cheapest transactions, would lose out first.",
+ "verdict": "Block publication until the post and chart description explain the Bitcoin and statistical terms in plain language. The 79% and 16% estimates match the study; the post should make clearer what was compared and what the result cannot explain.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 3,
-   "where": "X part 1, interpretation and caveat",
-   "problem": "In “The cheapest lose out first when space is short. Miners holding back space would too,” the second sentence reads as saying miners would lose out first. The study's point is that either explanation could produce the same pattern for the cheapest transactions. The study did not establish which explanation was at work.",
-   "fix": "Replace both sentences with: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Blocks came 10% slower” and “the cheapest tenth of each block's space” assume the reader knows what a block is and what its space is used for.",
+   "fix": "On first use, explain that blocks are batches of bitcoin transactions with limited room. Say “10% fewer blocks a day” and keep “per unit of space” so the figures are not mistaken for total fees."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1, opening finding",
-   "problem": "“When blocks came 10% slower” and “were about 79% higher … 16%” give the approved estimates, but leave the comparison and adjustment implicit. These are estimated changes between consecutive difficulty periods, allowing for bitcoin price moves, not changes measured block by block.",
-   "fix": "Clarify “10% slower” with “10% fewer a day” and specify “between consecutive difficulty periods, allowing for bitcoin price moves.” Keep “about” for both estimates."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Fees … were about 79% higher … for the priciest tenth, 16%” gives the right estimates but leaves out that they come from comparisons between consecutive roughly two-week periods, allowing for bitcoin price moves.",
+   "fix": "Add “Comparing one roughly two-week period with the next, and allowing for bitcoin price moves” before the estimates. Say “about 16%” as well as “about 79%”."
   },
   {
    "id": "F3",
    "severity": "major",
+   "rule": 3,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Competition fits; so would miners holding back space” names both explanations, but leaves the reader to infer that the study could not distinguish them.",
+   "fix": "Say “Competition for space fits the pattern. So would miners holding back space; the data can't tell which.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "“95% intervals,” “fee-rate response” and “median” are unexplained. The shorthand also leaves “cheapest tenth” and “dearest tenth” without a clear reference to space in a block.",
+   "fix": "Say “For each 1% more blocks per day, the estimated fee per unit of space fell by 5.5% at the cheapest tenth of block space, 2.9% in the middle and 1.4% at the dearest tenth. The ranges show how much the estimates shift when the calculation is repeated with different stretches of the study years.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
    "rule": 5,
-   "where": "Bluesky and Nostr part 1, chart copy",
-   "problem": "“Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day” gives the units and estimates. The dates appear in the post body but not in the supplied chart copy, which also does not show the chart's source credit or caption.",
-   "fix": "Retain the approved caption “The cheap end of the fee market moves most,” the date range “2016–2024,” and the credit “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).” Keep X text only."
+   "where": "Bluesky and Nostr part 1 chart",
+   "problem": "The supplied “Dot chart” description gives the units, but not the chart's source, date range or takeaway caption. The date in the surrounding post does not travel with the chart.",
+   "fix": "Retain the caption “The cheap end of the fee market moves most”, the 2016–2024 date range and the source credit to The Economic Node's per-block statistics. State that the chart uses only eligible pairs of periods."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X part 1 image",
+   "problem": "The supplied chart and image alt indicate an image on X, where the house format is text only.",
+   "fix": "Remove the image and its alt text from X; keep the finding in the post text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart itself retains the source credit, date range and caption; only its alt text was supplied."
+  "Whether the rendered chart already contains the source, date range and caption; only its alt text was supplied."
  ],
  "responses": {}
 }

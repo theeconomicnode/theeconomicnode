@@ -2,13 +2,19 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.03 (one call shared by 3 posts on the same source).
 
-The figures and the Bluesky and Nostr interpretations match the study. Hold the X version: its last sentence says that miners, rather than the cheapest transactions, would lose out first.
+Block publication until the post and chart description explain the Bitcoin and statistical terms in plain language. The 79% and 16% estimates match the study; the post should make clearer what was compared and what the result cannot explain.
 
 ## Findings
 
-- **F1** (critical, rule 3, X part 1, interpretation and caveat): In “The cheapest lose out first when space is short. Miners holding back space would too,” the second sentence reads as saying miners would lose out first. The study's point is that either explanation could produce the same pattern for the cheapest transactions. The study did not establish which explanation was at work.  
-  Fix: Replace both sentences with: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”
-- **F2** (major, rule 2, Bluesky, Nostr and X part 1, opening finding): “When blocks came 10% slower” and “were about 79% higher … 16%” give the approved estimates, but leave the comparison and adjustment implicit. These are estimated changes between consecutive difficulty periods, allowing for bitcoin price moves, not changes measured block by block.  
-  Fix: Clarify “10% slower” with “10% fewer a day” and specify “between consecutive difficulty periods, allowing for bitcoin price moves.” Keep “about” for both estimates.
-- **F3** (major, rule 5, Bluesky and Nostr part 1, chart copy): “Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day” gives the units and estimates. The dates appear in the post body but not in the supplied chart copy, which also does not show the chart's source credit or caption.  
-  Fix: Retain the approved caption “The cheap end of the fee market moves most,” the date range “2016–2024,” and the credit “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).” Keep X text only.
+- **F1** (critical, rule 0, Bluesky, Nostr and X part 1): “Blocks came 10% slower” and “the cheapest tenth of each block's space” assume the reader knows what a block is and what its space is used for.  
+  Fix: On first use, explain that blocks are batches of bitcoin transactions with limited room. Say “10% fewer blocks a day” and keep “per unit of space” so the figures are not mistaken for total fees.
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1): “Fees … were about 79% higher … for the priciest tenth, 16%” gives the right estimates but leaves out that they come from comparisons between consecutive roughly two-week periods, allowing for bitcoin price moves.  
+  Fix: Add “Comparing one roughly two-week period with the next, and allowing for bitcoin price moves” before the estimates. Say “about 16%” as well as “about 79%”.
+- **F3** (major, rule 3, Bluesky and Nostr part 1): “Competition fits; so would miners holding back space” names both explanations, but leaves the reader to infer that the study could not distinguish them.  
+  Fix: Say “Competition for space fits the pattern. So would miners holding back space; the data can't tell which.”
+- **F4** (critical, rule 0, Bluesky, Nostr and X part 1 image alt): “95% intervals,” “fee-rate response” and “median” are unexplained. The shorthand also leaves “cheapest tenth” and “dearest tenth” without a clear reference to space in a block.  
+  Fix: Say “For each 1% more blocks per day, the estimated fee per unit of space fell by 5.5% at the cheapest tenth of block space, 2.9% in the middle and 1.4% at the dearest tenth. The ranges show how much the estimates shift when the calculation is repeated with different stretches of the study years.”
+- **F5** (major, rule 5, Bluesky and Nostr part 1 chart): The supplied “Dot chart” description gives the units, but not the chart's source, date range or takeaway caption. The date in the surrounding post does not travel with the chart.  
+  Fix: Retain the caption “The cheap end of the fee market moves most”, the 2016–2024 date range and the source credit to The Economic Node's per-block statistics. State that the chart uses only eligible pairs of periods.
+- **F6** (minor, rule 9, X part 1 image): The supplied chart and image alt indicate an image on X, where the house format is text only.  
+  Fix: Remove the image and its alt text from X; keep the finding in the post text.

@@ -1,50 +1,75 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
- "post_sha256": "67664263f71e5afc0bd7fe47073a4cc0500468900605f8b41f5d1dd2f104fb65",
+ "post_sha256": "f3fbdc05e8a201d0a1d5727e94127dbdd355de313e92533fba400b3353fdd463",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "1d1aa022ae30aef09cc79d8b66b2c7b87f14b9cfd9e8259c6fef08c85d1dd1ae",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0194,
+ "reviewed_with": 3,
+ "cost_usd": 0.03,
  "usage": {
-  "prompt_tokens": 18053,
-  "completion_tokens": 8015,
-  "total_tokens": 26068,
+  "prompt_tokens": 16016,
+  "completion_tokens": 5799,
+  "total_tokens": 21815,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
+   "cached_tokens": 2235,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4048,
+   "reasoning_tokens": 3256,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The headline number, date range, interval and caveat all match the published discovery fields. No publication blocker; identifying the comparison and the totals would make the post clearer on its own.",
+ "verdict": "Block publication until “likely between” is corrected and the post and card explain the Bitcoin terms in plain language. The +36% estimate and the two range endpoints match the study, but the range is not a probability statement.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt text",
-   "problem": "“When blocks came 10% slower” reproduces the approved sentence, but on its own it leaves implicit that the estimate compares consecutive difficulty periods, measures pace in blocks per day and allows for bitcoin price moves.",
-   "fix": "Add “(10% fewer a day)” and “allowing for bitcoin price moves.” For the comparison, use “We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Likely between 21% and 46%” implies that the true increase probably lies in that range. The study explicitly says the range shows how the estimate shifts when stretches of the study history are resampled, not the chance that the true value lies inside it.",
+   "fix": "Replace “likely between 21% and 46%” with “with a range of 21% to 46% based on repeating the calculation with different stretches of that history”."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X part 2; Bluesky and Nostr card alt text",
-   "problem": "The caveat refers to “these totals,” but the post has not said what was pooled or over what period. The reference to pools also arrives without explaining why holding back space is relevant.",
-   "fix": "Before the caveat, use “Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern.” If retaining “these totals,” identify them with “We publish totals for each two-week period.”"
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Bitcoin blocks” and “per unit of block space” assume the reader knows that a block is a batch of transactions with limited room. “10% slower” also leaves the measure implicit.",
+   "fix": "Explain on first use that blocks are batches of bitcoin transactions with limited room. Say “10% fewer blocks a day” and keep the fee expressed per unit of space."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Mining pools,” “hold back space” and “these totals” leave a newcomer without a clear picture of who could be doing what or why it might not be visible.",
+   "fix": "Say “The study cannot tell whether any group of miners working together deliberately left room unused. If one group did, it would not necessarily show up in the figures for each roughly two-week period.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky and Nostr part 1 image alt",
+   "problem": "“Blocks came 10% slower,” “typical (median) fee rate” and “pools … in these totals” reproduce specialist shorthand in the card description. “Typical” does not explain what the fee is measured per.",
+   "fix": "Use “when 10% fewer batches of bitcoin transactions were added each day, the typical fee for each unit of room in a batch was about 36% higher”. Explain that the 21% to 46% range comes from recalculating the estimate with different stretches of the study history, and describe pools as groups of miners working together. Keep the dates and source."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr part 1 image alt",
+   "problem": "“When bitcoin blocks came 10% slower, the typical fee … was about 36% higher” gives the estimated relationship without saying that the comparison was between consecutive roughly two-week periods and allowed for bitcoin price moves.",
+   "fix": "Add “Comparing one roughly two-week period with the next, and allowing for bitcoin price moves” to the finding where space permits."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered discovery card matches the supplied alt text."
+  "Whether the rendered discovery card matches its supplied alt text, including its caveat and source credit."
  ],
  "responses": {}
 }
