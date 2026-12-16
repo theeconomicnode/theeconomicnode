@@ -573,5 +573,5 @@ def llms_full(site, facts_list, notes):
     if not facts_list: L += ['No study is published yet.', '']
     if notes:
         L += ['## Methods notes (how we work; not findings)', ''] + [f'- {n["title"]}: {n["description"]} {b}{n["path"]}' for n in notes] + ['']
-    L += [f'Licence: text and charts CC BY 4.0, data CC0, code MIT. {b}/licence/']
+    L += [f'License: text and charts CC BY 4.0, data CC0, code MIT. {b}/licence/']
     return '\n'.join(L) + '\n'
