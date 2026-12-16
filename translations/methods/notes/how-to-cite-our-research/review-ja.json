@@ -1,66 +1,66 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "ja",
- "translation_sha256": "fe9f53cdca5abf932850e605b3d2a27ddeb2a17edb47380bc22c9548340c85c9",
+ "translation_sha256": "535652df5e16750e10cdabc31510b25b8918f4a96e37af0e96bc4aae115efe4e",
  "source_sha256": "4741ea2e450787c902d8a610525c23b248e33ae55adff18f283e44bd86244a3d",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 32163,
- "tokens_in": 8132,
- "tokens_out": 4865,
- "cost_usd": 0.0325,
+ "bytes_sent": 32190,
+ "tokens_in": 8139,
+ "tokens_out": 2917,
+ "cost_usd": 0.0227,
  "usage": {
-  "prompt_tokens": 8132,
-  "completion_tokens": 4865,
-  "total_tokens": 12997,
+  "prompt_tokens": 8139,
+  "completion_tokens": 2917,
+  "total_tokens": 11056,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4261,
+   "reasoning_tokens": 2373,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish an unassigned result type from the absence of results, preserve the scope of the test-design disclosure, and make clear when a sentence describes an interpretation or an assessment of a finding.",
+ "verdict": "Only after the fixes below. The translation overstates BibTeX compatibility and blurs distinctions about when data were examined, what a finding’s status means, and how transfers are batched.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 7,
-   "problem": "「結果の種類も持たず」 reads as another statement about the absence of results. “Carries no result type” separately says that the note is not assigned a result-type classification.",
-   "fix": "結果は報告しておらず、結果の種別も付与されていません。研究としても数えません。"
+   "severity": "critical",
+   "segment": 13,
+   "problem": "「ほとんどの文献管理ソフト」 suggests nearly all reference software, which is stronger than “most reference software.”",
+   "fix": "<b>BibTeX</b>（<code>cite.bib</code>）：LaTeX と大半の文献管理ソフト向け。"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 23,
-   "problem": "「検証の手順を設計したかどうか」 narrows the disclosure to whether the test procedure was designed before the relevant data were examined. The English refers to the test design as a whole, not just its procedure.",
-   "fix": "その検証自体を関連データの確認前に設計したかどうかは、別に記載しています。"
+   "problem": "「関連データの確認前」 can mean before the data were checked or verified. The separate disclosure is about whether the test was designed before the relevant data were examined at all.",
+   "fix": "関連データを調べる前にその検証を設計したかどうかは、別に記載しています。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 23,
-   "problem": "「解釈を検証した結果であるかのように引用する」 can be read as referring to the result of testing the interpretation. The English says that the interpretation itself is cited as though it were a tested result.",
-   "fix": "解釈的な知見を、検証を経た結果であるかのように引用するのは、慎重に行われた研究が誤って引用される最もよくあるパターンです。"
+   "segment": 24,
+   "problem": "The status label 「矛盾」 can suggest that the finding is internally inconsistent. “Contradicted” means that later evidence goes against the finding.",
+   "fix": "知見の<b>状態</b>（支持された、留保が付いた、反する結果が得られた、など）は、研究のバージョンとは別のものです。"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "「相反する結果あり」 says that conflicting results exist. As a status label, “contradicted” records the assessment that later results contradict the finding itself.",
-   "fix": "知見の<b>状態</b>（支持、限定付き、後続研究の結果と矛盾する、など）は、研究のバージョンとは別のものです。"
+   "severity": "major",
+   "segment": 34,
+   "problem": "「バッチによる送金」 can be read as transfers carried out by a batch job. “Batched transfers” refers to transfers grouped in the same transaction, a distinction that matters when explaining what the output count measures.",
+   "fix": "私たちの指標が数えているのはトランザクションの出力であり、お釣りや、同じトランザクションにまとめられた送金も含まれます。"
   }
  ],
  "could_not_verify": [
-  "The BibTeX example introduced in segment 15, the dataset citation entry introduced in segment 19, and the Python snippet and its output introduced in segments 25–26 were not supplied."
+  "The example citation entries introduced in segments 15 and 19, and the Python snippet and its output introduced in segments 25 and 26, were not included."
  ],
  "responses": {}
 }
