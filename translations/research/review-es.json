@@ -1,66 +1,35 @@
 {
  "page": "/research/",
  "lang": "es",
- "translation_sha256": "dcddfa6c6887f2eee24ba49861725ae55200d62781b57127bac45c2d98402a09",
+ "translation_sha256": "ba1e00f5f27b3b82de5498178269eb60e2a007bca4a4d2bd413c8a1857810805",
  "source_sha256": "d8b392a833ba958273b4321d5ecd03eef9c944d569aecd3f1aea79dd131553f7",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 16533,
- "tokens_in": 3997,
- "tokens_out": 1187,
- "cost_usd": 0.0099,
+ "bytes_sent": 16554,
+ "tokens_in": 4002,
+ "tokens_out": 566,
+ "cost_usd": 0.0068,
  "usage": {
-  "prompt_tokens": 3997,
-  "completion_tokens": 1187,
-  "total_tokens": 5184,
+  "prompt_tokens": 4002,
+  "completion_tokens": 566,
+  "total_tokens": 4568,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 753,
+   "reasoning_tokens": 510,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas. La traducción omite la indicación de que el índice permite consultar los estudios, vuelve menos precisa la función del protocolo en las pruebas y no usa el término fijado para el registro contable de protocolos.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "«Estudios empíricos sobre…» omite «Browse»: describe el contenido, pero no indica que el lector puede consultar los estudios en esta página.",
-   "fix": "Consulta estudios empíricos sobre la estructura monetaria de Bitcoin, su comportamiento económico, los costos de transacción y la evolución de su uso, con hallazgos, datos y código."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 6,
-   "problem": "«Puestos a prueba con un protocolo» presenta el protocolo como un medio para realizar la prueba, sin dejar claro que sus criterios sirven para evaluar los hallazgos.",
-   "fix": "Hallazgos empíricos originales, puestos a prueba según los criterios de un protocolo fijado antes de la ejecución."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 18,
-   "problem": "«Reglas de aprobado o suspenso» remite a calificaciones escolares en el español de España y no comunica con claridad al público latinoamericano que son reglas para decidir si se supera una prueba.",
-   "fix": "Las pruebas y las reglas para determinar si se superan o no"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 26,
-   "problem": "«Registro público de protocolos» omite el término fijo «registro contable» para «ledger» y debilita la distinción entre ese registro y el registro de investigaciones de la página.",
-   "fix": "Nuestro registro contable público de protocolos"
-  }
- ],
+ "verdict": "Yes. The Spanish text is faithful enough to publish as a labelled translation. No critical or major problems were found.",
+ "findings": [],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: adding \"Consulta\" and the longer wording pushes the description past the 160-character search limit (181); the page title and the list below already invite browsing."
- }
+ "responses": {}
 }

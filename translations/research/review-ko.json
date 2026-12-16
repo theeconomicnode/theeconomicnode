@@ -1,62 +1,41 @@
 {
  "page": "/research/",
  "lang": "ko",
- "translation_sha256": "d76b76622618d8825ece7651751d5aa29e3825b6ac5bfff5213eb3e1c4c50cbc",
+ "translation_sha256": "91ad415841ec70b64faf02c6554e5385ecb06afcad3b45ab603c31d460c0208a",
  "source_sha256": "d8b392a833ba958273b4321d5ecd03eef9c944d569aecd3f1aea79dd131553f7",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 16750,
- "tokens_in": 4116,
- "tokens_out": 2383,
- "cost_usd": 0.016,
+ "bytes_sent": 16772,
+ "tokens_in": 4122,
+ "tokens_out": 1902,
+ "cost_usd": 0.0136,
  "usage": {
-  "prompt_tokens": 4116,
-  "completion_tokens": 2383,
-  "total_tokens": 6499,
+  "prompt_tokens": 4122,
+  "completion_tokens": 1902,
+  "total_tokens": 6024,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1877,
+   "reasoning_tokens": 1708,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The study description can imply that the findings were verified rather than tested, and the wording on DOIs does not explicitly say that they are forthcoming.",
+ "verdict": "Only after the fix below. Segment 20 should make clear that studies provide the aggregate datasets themselves and that the code rebuilds the charts and tables.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "In “실증 연구를 발견, 데이터, 코드와 함께 살펴보세요,” the placement of “발견” makes it read like the verb “discover” with “실증 연구를” as its object, rather than like the findings that accompany the studies.",
-   "fix": "비트코인의 통화 구조, 경제적 행태, 트랜잭션 비용, 변화하는 쓰임새에 관한 실증 연구를 살펴보세요. 연구에서 얻은 발견과 데이터, 코드도 함께 볼 수 있습니다."
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "segment": 6,
-   "problem": "“검증한 독창적인 실증적 발견” can imply that the findings were verified and are especially novel. The English says they came from original research and were tested against a protocol fixed before the run; it does not say they passed.",
-   "fix": "자체 연구에서 얻은 실증적 발견으로, 실행 전에 고정한 프로토콜을 기준으로 시험했습니다."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“DOI는 아직 부여되지 않았습니다” states only that DOIs have not yet been assigned. “DOIs are still to come” explicitly says they are forthcoming.",
-   "fix": "DOI는 추후 부여될 예정입니다."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“각 지적에 대한” reads as a promise to answer each criticism or issue raised. “Our answer to each point” covers all points in the review, not just criticisms.",
-   "fix": "<b>검토와 답변.</b> 모든 검토를 편집 없이 싣고, 검토에서 언급된 각 사항에 대한 저희의 답변을 함께 제공합니다."
+   "segment": 20,
+   "problem": "“집계 데이터 세트와 모든 차트와 표를 다시 만드는 코드” can read as code that rebuilds the datasets as well as the charts and tables. The English lists the datasets as a separate item and says the code rebuilds every chart and table.",
+   "fix": "<b>데이터와 코드.</b> 집계 데이터 세트를 제공하며, 모든 차트와 표를 다시 만드는 코드도 제공합니다."
   }
  ],
  "could_not_verify": [],
