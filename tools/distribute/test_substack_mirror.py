@@ -10,9 +10,14 @@ DIGEST = ('Subject: The Economic Node this week: 1 new publication\n\nIntro.\n\n
 
 
 class FakeApi:
-    def __init__(self): self.posts = []
+    def __init__(self): self.posts = []; self.drafts = []; self.published = []
+    def get_drafts(self, **kw): return [d for d in self.drafts if d['id'] not in self.published]
     def create_draft_from_markdown(self, **kw):
-        self.posts.append(kw); return {'draft': {'id': 1}, 'publish': {'canonical_url': 'https://x.substack.com/p/a'}}
+        self.posts.append(kw); d = {'id': len(self.drafts) + 1, 'draft_title': kw['title']}; self.drafts.append(d)
+        return {'draft': d}
+    def prepublish_draft(self, i): return {}
+    def publish_draft(self, i, send=True):
+        self.published.append(i); return {'canonical_url': f'https://x.substack.com/p/{i}', 'send': send}
 
 
 class Mirror(unittest.TestCase):
@@ -23,7 +28,7 @@ class Mirror(unittest.TestCase):
         self.assertNotIn('.svg', md)
         self.assertIn('Intro.', md); self.assertIn('End.', md)
 
-    def test_only_new_digests_from_switch_on_day_once(self):
+    def test_digests_not_copied_when_each_study_is_posted(self):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'digest'))
             for day in ('2026-12-14', '2026-12-21'):
@@ -33,9 +38,9 @@ class Mirror(unittest.TestCase):
             try:
                 api = FakeApi()
                 M.main(['--state', d], api=api, today=dt.date(2026, 12, 21))
-                self.assertEqual(len(api.posts), 1)                  # 2026-12-14 predates the switch-on day
+                self.assertEqual(len(api.posts), 0)                  # each study has its own post: digests not copied
                 M.main(['--state', d], api=api, today=dt.date(2026, 12, 22))
-                self.assertEqual(len(api.posts), 1)                  # never twice
+                self.assertEqual(len(api.posts), 0)
                 rec = json.load(open(os.path.join(d, 'digest', 'substack.json')))
                 self.assertEqual(rec['_start'], '2026-12-21')
             finally:
@@ -80,6 +85,43 @@ class Mirror(unittest.TestCase):
             raise RuntimeError('APIError(code=401): not signed in')
         with self.assertRaises(RuntimeError):
             M.retry(broken, waits=(1,), sleep=lambda s: None)
+
+    def test_failed_publish_reuses_the_draft(self):
+        api = FakeApi()
+        api.drafts.append({'id': 7, 'draft_title': 'Study 1'})          # left by a run whose publish was refused
+        out = M.publish(api, 'Study 1', 'md', 'sub', send=False)
+        self.assertEqual(out['draft']['id'], 7)
+        self.assertEqual(api.posts, [])
+        self.assertFalse(out['publish']['send'])
+
+    def test_refused_draft_list_does_not_stop_the_post(self):
+        api = FakeApi()
+        def refuse(**kw):
+            if kw.get('limit'): raise RuntimeError('APIError(code=400): Invalid value')
+            return []
+        api.get_drafts = refuse
+        out = M.publish(api, 'Study 2', 'md', 'sub', send=False)
+        self.assertEqual(len(api.posts), 1)
+        self.assertIn(out['draft']['id'], api.published)
+
+    def test_full_article_and_refresh_of_short_post(self):
+        pubs = [p for p in __import__('digest').publications() if p['id'].startswith('study:does-anyone-price-in-bitcoin')]
+        md = M.body_for(pubs[0])
+        self.assertIn('## In 30 seconds', md)
+        self.assertIn('/cards/trend.png', md)
+        self.assertIn('Evidence, data and method are on the site', md)
+        self.assertNotIn('<', md.replace('<-', ''))
+        calls = []
+        class Api(FakeApi):
+            def update_draft_from_markdown(self, pid, md, **kw): calls.append(('update', pid)); return {}
+        api = Api()
+        rec = {'backfill': {pubs[0]['id']: {'posted': '2026-12-16', 'url': 'x', 'id': 42}}}
+        M.refresh_old(rec, api, pubs, False)
+        self.assertEqual(calls, [('update', 42)])
+        self.assertEqual(api.published, [42])
+        self.assertEqual(rec['backfill'][pubs[0]['id']]['format'], M.FORMAT)
+        M.refresh_old(rec, api, pubs, False)                   # once only
+        self.assertEqual(len(calls), 1)
 
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)

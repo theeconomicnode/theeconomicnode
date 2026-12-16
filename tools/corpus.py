@@ -95,7 +95,7 @@ def catalogue(root, site, reg, notes):
                         else 'A methodological explanation, not an empirical finding.')}
               for m in notes]
     return {'@context': 'https://schema.org', '@type': 'DataCatalog', '@id': b + '/research/catalogue.json',
-            'name': f'{site["name"]}: research catalogue', 'description': site['tagline'] + '. Every published study, research '
+            'name': f'{site["name"]}: research catalog', 'description': site['tagline'] + '. Every published study, research '
             'note and methods note, with its question, answer, measure, limitations, data, code, protocol and links between studies.',
             'url': b + '/research/', 'publisher': {'@type': 'Organization', 'name': site['name'], 'url': b + '/'},
             'license': 'https://creativecommons.org/licenses/by/4.0/', 'inLanguage': 'en',
