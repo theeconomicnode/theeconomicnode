@@ -12,11 +12,12 @@ visual = "chart"
 
 [video]
 file = "video.mp4"
+synthetic = true
 title = """Has this bear market broken Bitcoin's power law?"""
-alt = """Captioned video, no sound. Title card "Has this bear market broken Bitcoin's power law?", then 3 charts from the study, each with its published caption: Line chart of bitcoin's month-end price divided by the 2019 power-law line, log scale, 2010 to December 2026, with the pre-2020 band from 0.42 to 5 times the line; the last point, 0.24 times the line and below the band, is December 8, 2026, the last day scored, not a month-end. Horizontal bar chart of typical forecast miss 2020–2026: 12 months ahead, power law 1.7×, no change 2.0×, four-year growth 1.8×; 24 months ahead, 1.6×, 2.1×, 2.5×. Line chart of typical forecast miss by horizon for forecasts made 2020 to 2026. The 2019 power law misses by a factor of 1.7, 1.7, 1.6, 1.6 and 1.5 at 6, 12, 24, 36 and 48 months; no change by 1.5, 2.0, 2.1, 2.4 and 3.2; a four-year growth rule by 1.4, 1.8, 2.5, 2.7 and 3.5. Source: The Economic Node, horizon follow-up of December 12, 2026."""
+alt = """Narrated captioned video: an AI-generated voice reads the words on screen. Title card "Has this bear market broken Bitcoin's power law?" with the finding "Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved.", then 3 charts from the study, each with its published caption: Line chart of bitcoin's month-end price divided by the 2019 power-law line, log scale, 2010 to December 2026, with the pre-2020 band from 0.42 to 5 times the line; the last point, 0.24 times the line and below the band, is December 8, 2026, the last day scored, not a month-end. Horizontal bar chart of typical forecast miss 2020–2026: 12 months ahead, power law 1.7×, no change 2.0×, four-year growth 1.8×; 24 months ahead, 1.6×, 2.1×, 2.5×. Line chart of typical forecast miss by horizon for forecasts made 2020 to 2026. The 2019 power law misses by a factor of 1.7, 1.7, 1.6, 1.6 and 1.5 at 6, 12, 24, 36 and 48 months; no change by 1.5, 2.0, 2.1, 2.4 and 3.2; a four-year growth rule by 1.4, 1.8, 2.5, 2.7 and 3.5. Source: The Economic Node, horizon follow-up of December 12, 2026."""
 
 [[claims]]
-claim = """Unresolved. Since 2020 the 2019 formula has guessed better on average than "no change" a year or more ahead, but not clearly, and did worse six months ahead. The price stayed in its usual range on 92% of days, but 40 of the 41 days from Oct 29 to Dec 8, 2026 were below it."""
+claim = """Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved."""
 support = """study.json short_answer: 'Unresolved. Since 2020 the 2019 formula has guessed better on average than "no change" a year or more ahead, but not clearly, and did worse six months ahead. The price stayed in its usual range on 92% of days, but 40 of the 41 days from Oct 29 to Dec 8, 2026 were below it.'"""
 
 [[claims]]
@@ -31,16 +32,27 @@ support = """study.json charts caption: 'Better forecasts on average, but not cl
 claim = """Six months ahead, the 2019 line did worse than "the price stays where it is": it typically missed by a factor of 1.7, against 1.5, and beat it from only 40% of forecast dates."""
 support = """study.json charts caption: 'Six months ahead, the 2019 line did worse than "the price stays where it is": it typically missed by a factor of 1.7, against 1.5, and beat it from only 40% of forecast dates.'"""
 
+[[claims]]
+claim = """Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved."""
+support = """study.json finding_sentence: 'Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved.'"""
+
 [[parts]]
-text = """Unresolved. Since 2020 the 2019 formula has guessed better on average than "no change" a year or more ahead, but not clearly, and did worse six months ahead. The price stayed in its usual range on 92% of days, but 40 of the 41 days from Oct 29 to Dec 8, 2026 were below it."""
+text = """Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved."""
+
+[[parts]]
+text = """The full study, with its data, methods and limitations: https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/"""
 
 [[variants.x.parts]]
-text = """Unresolved. Since 2020 the 2019 formula has guessed better on average than "no change" a year or more ahead, but not clearly, and did worse six months ahead. The price stayed in its usual range on 92% of days, but 40 of the 41 days from Oct 29 to Dec 8, 2026 were below it."""
+text = """Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved."""
 
 [[variants.youtube.parts]]
-text = """Unresolved. Since 2020 the 2019 formula has guessed better on average than "no change" a year or more ahead, but not clearly, and did worse six months ahead. The price stayed in its usual range on 92% of days, but 40 of the 41 days from Oct 29 to Dec 8, 2026 were below it.
+text = """With bitcoin's price far below the "power law" line, has this bear market broken it?
 
-The full study, with its frozen protocol, data, code and reviews: https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/
+Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved.
+
+What it does not show: none of this says where the price goes next.
+
+The full study, with its data and methods: https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/
 
 The Economic Node: understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. New findings by email: https://theeconomicnode.com/subscribe/
 Not financial advice. CC BY 4.0."""
