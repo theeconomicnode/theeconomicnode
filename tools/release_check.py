@@ -231,11 +231,12 @@ def plain_top(page_text):
         return ['cannot find "The finding in one sentence" ... layers menu'], []
     h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
     top = (h1.group(1) if h1 else '') + ' . ' + t[i:j]
+    defined = {_term_key(m.group(0)) for d in re.findall(r'<dfn>(.*?)</dfn>', top, flags=re.S) for m in PAGE_TOP_RE.finditer(html.unescape(re.sub(r'<[^>]+>', ' ', d)))}
     top = re.sub(r'<dfn>.*?</dfn>', ' ', top, flags=re.S)
     top = re.sub(r'</(?:h[1-6]|li|p|b)>', lambda m: '. ' if m.group(0) != '</b>' else ' ', top)
     text = html.unescape(re.sub(r'<[^>]+>', ' ', top))
     text = re.sub(r'(?:\s*\.\s*){2,}', '. ', text)
-    hits = sorted({m.group(0).lower() for m in PAGE_TOP_RE.finditer(text)})
+    hits = sorted({m.group(0).lower() for m in PAGE_TOP_RE.finditer(text) if _term_key(m.group(0)) not in defined})   # a title may name a term the top then explains
     if hits:
         errs.append('technical term(s) at the top without a plain explanation (<dfn>): ' + ', '.join(hits))
     for sent in re.split(r'(?<=[.!?])\s+(?=[A-Z])|(?<=[;:])\s+', re.sub(r'\s+', ' ', text).replace('The finding in one sentence. ', '').replace('In 30 seconds. ', '')):
