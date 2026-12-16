@@ -64,27 +64,30 @@ def _footer():
 
 
 def frame_title(spec):
-    kicker = html.escape(spec.get('kicker', 'Research'))
+    """The first frame, which is the cover on TikTok and Instagram and a likely Shorts pick. Founder, Dec 15, 2026: covers
+    always show the chart, in the layout of the model reel ("Does anyone price in bitcoin?"): orange rule along the top,
+    wordmark, a small upper-case label, the title in the serif, then the study's key chart across the full width."""
+    from card import LINE
+    kicker = html.escape(spec.get('kicker', 'The finding'))
     summ = spec.get('summary')
-    tsize = 92 if not summ else 80 if len(spec['title']) <= 70 else 70
-    extra = (f'<div style="margin-top:48px;padding-left:28px;border-left:6px solid {BTC_BRAND};font:500 44px/1.32 {SANS};'
-             f'color:{INK};text-wrap:pretty">{html.escape(summ)}</div>') if summ else ''
-    # The first frame is the cover on TikTok and Instagram and a likely pick for Shorts: it shows the key chart (founder,
-    # Dec 15, 2026: covers and thumbnails always show the chart, never text alone).
     img = cover_image(spec)
-    cover = (f'<div style="margin-top:44px;background:#fff;border:1px solid #e3e1dc;border-radius:18px;padding:16px;'
-             f'box-shadow:0 2px 10px rgba(0,0,0,.05)"><img src="file://{os.path.abspath(img)}" style="display:block;'
-             f'width:100%;height:auto;max-height:{460 if summ else 640}px;object-fit:contain"></div>') if img else (
-             f'<div style="margin-top:56px;font:500 36px/1 {SANS};color:{INK2}">{html.escape(SITE["domain"])}</div>')
+    tsize = 58 if len(spec['title']) <= 70 else 52
+    extra = (f'<div style="margin-top:28px;font:500 36px/1.34 {SANS};color:{INK2};text-wrap:pretty">'
+             f'{html.escape(summ)}</div>') if summ else ''
+    chart = (f'<img src="file://{os.path.abspath(img)}" style="display:block;width:100%;height:auto;max-height:100%;'
+             f'object-fit:contain;object-position:top;border:1px solid {LINE};border-radius:12px;background:#fff">') if img else (
+             f'<div style="font:500 36px/1 {SANS};color:{INK2}">{html.escape(SITE["domain"])}</div>')
     return shell(W, H, f'''
-<div style="position:absolute;inset:0;background:{SOFT}"></div>
-<div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;inset:0;background:#fff"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:12px;background:{BTC_BRAND}"></div>
 {_header(voice=narrates(spec))}
-<div style="{_safe_box(f'padding-left:24px')}">
-  <div style="font:600 32px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{kicker}</div>
-  <div style="margin-top:36px;font:600 {tsize}px/1.08 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
-  {extra}
-  {cover}
+<div style="position:absolute;left:{SAFE[3]}px;right:{SAFE[3]}px;top:250px;bottom:{SAFE[2]}px;display:flex;flex-direction:column;gap:40px">
+  <div>
+    <div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">{kicker}</div>
+    <div style="margin-top:22px;font:600 {tsize}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
+    {extra}
+  </div>
+  <div style="flex:1;min-height:0;margin:0 -32px">{chart}</div>
 </div>''')
 
 

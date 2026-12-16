@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SIZE = (1280, 720)
 SOFT = (245, 244, 240)
+SITE_DOMAIN = 'theeconomicnode.com'
 
 
 def study_slug(source):
@@ -60,17 +61,68 @@ def make(image, out):
     return out
 
 
-def portrait(image, out, size=(1080, 1350), side=0.07):
-    """A chart image centred on a 4:5 canvas for Instagram (founder, Dec 15, 2026: landscape charts were cropped in the
-    grid). The chart stays clear of the side bands that Instagram's 3:4 grid tile cuts off."""
+def chart_source(image, source):
+    """The study's own chart (outputs/<name>.svg: drawn for phones, close to square) for a card image, else the image."""
+    slug = study_slug(source)
+    stem = os.path.splitext(os.path.basename(image))[0]
+    svg = os.path.join(ROOT, 'studies', slug or '', 'outputs', stem + '.svg')
+    return svg if slug and os.path.isfile(svg) else image
+
+
+def study_title(source):
+    try:
+        reg = json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))
+        return next((s.get('title') for s in reg.get('studies', []) if s.get('slug') == study_slug(source)), None)
+    except (OSError, ValueError):
+        return None
+
+
+def portrait(image, out, size=(1080, 1350), source=None, link=None, kicker='The finding'):
+    """A 4:5 Instagram image in the layout of the founder's model reel ("Does anyone price in bitcoin?", Dec 15, 2026):
+    orange rule along the top, wordmark, a small upper-case label, the study title in the serif, then the study's own
+    chart across the full width, and the short link at the bottom; inside the centre 3:4 the grid tile shows. Drawn with
+    the site's card renderer (headless Chrome); without Chrome, the chart is centred on the canvas instead."""
+    try:
+        return _portrait_card(chart_source(image, source), out, size, study_title(source), link, kicker)
+    except (SystemExit, Exception) as e:   # noqa: BLE001: fall back to the plain layout, never lose the post
+        print(f'  portrait card not drawn ({str(e)[:120]}); plain layout used')
     from PIL import Image
     src = Image.open(image).convert('RGB')
     canvas = Image.new('RGB', size, SOFT)
-    box = (size[0] * (1 - 2 * side), size[1] * 0.9)
+    box = (size[0] * 0.86, size[1] * 0.9)
     k = min(box[0] / src.width, box[1] / src.height)
     im = src.resize((max(1, round(src.width * k)), max(1, round(src.height * k))), Image.LANCZOS)
     canvas.paste(im, ((size[0] - im.width) // 2, (size[1] - im.height) // 2))
     canvas.save(out, 'PNG')
+    return out
+
+
+def _portrait_card(image, out, size, title, link, kicker):
+    import html
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
+    from card import INK, INK2, INK3, LINE, BTC_BRAND, SERIF, SANS, wordmark, shell, render
+    w, h = size
+    side = 60                                     # clear of the 3:4 grid crop (about 34 px a side)
+    head = (f'<div style="font:600 28px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">'
+            f'{html.escape(kicker)}</div>'
+            f'<div style="margin-top:18px;font:600 {56 if len(title) <= 60 else 48}px/1.12 {SERIF};color:{INK};'
+            f'letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>') if title else ''
+    body = f'''
+<div style="position:absolute;inset:0;background:#fff"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:12px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;left:{side}px;top:64px">{wordmark(36)}</div>
+<div style="position:absolute;left:{side}px;right:{side}px;top:150px;bottom:100px;display:flex;flex-direction:column;gap:36px">
+  <div>{head}</div>
+  <div style="flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center">
+    <img src="file://{os.path.abspath(image)}" style="display:block;width:100%;height:auto;max-height:100%;object-fit:contain;
+      border:1px solid {LINE};border-radius:12px">
+  </div>
+</div>
+<div style="position:absolute;left:{side}px;right:{side}px;bottom:44px;font:500 28px/1 {SANS};color:{INK3}">
+  {html.escape(link or SITE_DOMAIN)}</div>'''
+    render(shell(w, h, body), size, out)
+    if not os.path.isfile(out):
+        raise RuntimeError('renderer wrote nothing')
     return out
 
 
