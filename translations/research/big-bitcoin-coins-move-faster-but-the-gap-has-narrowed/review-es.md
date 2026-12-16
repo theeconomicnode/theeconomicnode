@@ -1,113 +1,67 @@
 # Translation review: /es/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `c74ba1fdd6afc90bc60f4cbf866d811a5856054d7c231aff0256e7cde1a34018`; 32881 tokens in, 10822 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `5c6045c6f227cc479cbacbc9dd710db095d816b3bc9888c53f4bdff422450f12`; 33276 tokens in, 9566 out; about $0.08.
 
 ## Verdict
 
-Solo después de las correcciones indicadas. La traducción cambia el sentido de algunos resultados y limitaciones: confunde la frecuencia con la cantidad de movimiento, presenta una brecha que se redujo como si se hubiera cerrado y deja imprecisos varios cocientes y criterios de prueba.
+Only after the fixes below. The Spanish needs to state the headline ratios unambiguously, preserve the exact calculation used in the period test, and clarify several methodological and review disclosures.
 
 ## Findings
 
-- **F1** (major, segment 1): «Monedas grandes» omite «bitcoin» y deja sin identificar el objeto del estudio en el título.  
+- **F1** (major, segment 1): “Más rápidas, pero con menos brecha” neither says what the coins do faster nor clearly says that the gap has narrowed over time.  
   Proposed fix: Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido
-- **F2** (critical, segment 2): «Cuánto se mueve» pregunta por la cantidad, no por la frecuencia. «Una moneda» omite que es de bitcoin, y «de 54 a 6.5 veces» presenta 54 como una cifra exacta.  
-  Proposed fix: ¿Permite el tamaño de una moneda de bitcoin predecir con qué frecuencia se mueve? Las monedas grandes rotaron mucho más rápido en 2014–2025, pero la brecha pasó de unas 54 veces a 6.5 veces en 2023–25.
-- **F3** (major, segment 11): «Trazando una sola línea a través de los ocho tamaños» puede entenderse como unir los puntos observados. La comparación procede de un ajuste que usa los ocho tamaños.  
-  Proposed fix: al ajustar una sola recta a los datos de los ocho tamaños
-- **F4** (critical, segment 12): «Sin vuelta atrás» sugiere que el cambio es irreversible. El original solo dice que hasta entonces no se había vuelto al nivel de actividad anterior.  
-  Proposed fix: <b>Por ahora, no se ha vuelto al nivel de actividad de 2020–22:</b>
-- **F5** (major, segment 16): «Las monedas grandes se mueven más» convierte una relación gradual con el tamaño en una afirmación sobre un grupo.  
-  Proposed fix: La regla aparente: cuanto mayor es la moneda, más se mueve
-- **F6** (critical, segment 19): «Las ocho franjas se ordenaron por tamaño» parece describir cómo se organizaron los datos. El resultado es que el orden observado de las tasas de gasto coincidió con el orden por tamaño.  
-  Proposed fix: En el conjunto del periodo, la tasa de gasto aumentó con el tamaño a lo largo de las ocho franjas: la de mayor tamaño registró una tasa unas 39 veces superior a la de menor tamaño.
-- **F7** (critical, segment 21): «Ya no eran las más viejas» solo dice que las monedas pequeñas dejaron de ocupar el primer lugar por edad. El original dice que ya no eran más antiguas que las grandes al gastarse en ese tipo de envío.  
-  Proposed fix: En 2023–25, en los envíos más simples de una sola moneda, las monedas pequeñas ya no tenían mayor edad al gastarse que las grandes.
-- **F8** (critical, segment 22): «La brecha se cerró» da a entender que desapareció, cuando el resultado es que se redujo. «El medio» tampoco identifica las franjas intermedias.  
-  Proposed fix: Año a año: las franjas intermedias perdieron ritmo y la brecha se redujo
-- **F9** (major, segment 24): «100+ BTC alcanza su máximo de 106.8» no identifica qué se mide y puede leerse como un importe en BTC. Las cifras son tasas de rotación anual de esa franja.  
-  Proposed fix: La rotación de la franja de 100 BTC o más alcanza un máximo de 106.8 veces al año en 2022 y se sitúa entre 12.7 y 19.1 veces al año desde 2023.
-- **F10** (major, segment 36): «100+ BTC alcanza su máximo de 106.8» no identifica qué se mide y puede leerse como un importe en BTC. Las cifras son tasas de rotación anual de esa franja.  
-  Proposed fix: La rotación de la franja de 100 BTC o más alcanza un máximo de 106.8 veces al año en 2022 y se sitúa entre 12.7 y 19.1 veces al año desde 2023.
-- **F11** (major, segment 48): «El mismo múltiplo más rápido» no explica que cada paso de oscuridad representa aproximadamente el mismo factor multiplicativo en la rotación.  
-  Proposed fix: Con cada paso hacia un tono más oscuro, la rotación se multiplica aproximadamente por el mismo factor.
-- **F12** (critical, segment 52): «2023–25 es mucho menor» no identifica la magnitud que disminuyó. «La diferencia entre el periodo más alto y el más bajo» tampoco deja claro que las 6 a 11 veces son un cociente entre la mayor y la menor brecha por tamaño.  
-  Proposed fix: Si se comparan solo las franjas de menor y mayor tamaño, los cocientes son de unas 66, 115 y 9 veces: los dos primeros periodos intercambian su orden, pero en ambos casos la brecha es mucho menor en 2023–25. Incluso teniendo en cuenta cuánto pueden variar estas cifras por efecto de meses concretos, la mayor brecha entre los tres periodos sigue siendo entre unas 6 y 11 veces la menor.
-- **F13** (major, segment 73): «Ese tamaño cambió mucho» atribuye el cambio al tamaño de la moneda, no a su frecuencia de gasto. «Cada paso de la escala multiplica: 1, 3, 10, 30, 100» puede presentar las marcas como factores sucesivos.  
-  Proposed fix: Si los puntos de una fila están muy separados, la frecuencia de gasto de ese tamaño cambió mucho. La escala es multiplicativa, con marcas en 1, 3, 10, 30 y 100. En 2023–25 (puntos oscuros), las frecuencias de gasto de los distintos tamaños están mucho más cerca entre sí que antes.
-- **F14** (critical, segment 75): «Entre una quinta y una tercera parte de veces [...] que» no expresa con claridad que la tasa de 2023–25 fue entre un quinto y un tercio de la tasa anterior.  
-  Proposed fix: En 2023–25, las monedas de 0.01 a 1 BTC se gastaron con una frecuencia de entre un quinto y un tercio de la observada en 2014–19.
-- **F15** (critical, segment 77): «Gran parte se debió a» presenta como causa lo que el original describe como un componente importante de la actividad observada. «No lo hemos probado» puede significar que no se demostró la hipótesis, cuando la limitación es que no se puso a prueba.  
-  Proposed fix: Sustituir «Gran parte se debió a monedas muy grandes que se gastaban poco después de crearse» por «Las monedas muy grandes que se gastaron poco después de crearse representaron una parte importante de esa actividad», y «No lo hemos probado» por «No pusimos a prueba esa hipótesis».
-- **F16** (major, segment 78): «Las monedas más grandes» no distingue el extremo de 10 000 BTC o más de la franja de 100 BTC o más. «Regastos» no comunica con claridad que se trata de monedas gastadas poco después de su creación.  
-  Proposed fix: Las monedas más grandes de todas: un repunte breve del gasto poco después de su creación
-- **F17** (critical, segment 92): «Poner un suelo al recorte» oscurece la limitación estadística: los registros no permiten establecer un límite inferior para la reducción de la tasa.  
-  Proposed fix: Nuestros registros tampoco permiten establecer un límite inferior para esa reducción:
-- **F18** (critical, segment 94): «Los tamaños de las monedas se acercaron entre sí» se lee como una convergencia de los importes de las monedas. Lo que se acercó fueron las tasas de rotación de las distintas franjas.  
-  Proposed fix: Después de 2022, las tasas de rotación se acercaron entre las distintas franjas de tamaño, no solo entre las de mayor tamaño.
-- **F19** (major, segment 95): «Las monedas grandes y pequeñas convergieron» deja sin identificar qué convergió y puede leerse como un cambio en el tamaño de las monedas.  
-  Proposed fix: Las tasas de rotación de las monedas grandes y pequeñas se acercaron
-- **F20** (critical, segment 97): «Las monedas [...] pasan por» no identifica las cifras como tasas de rotación. «Brecha ajustada de arriba abajo» tampoco indica que las últimas cifras son cocientes estimados entre las dos franjas extremas.  
-  Proposed fix: Gráfico de pendientes de la rotación por tamaño de moneda en tres periodos, en escala logarítmica. La rotación de las monedas de 100 BTC o más es de 43.7, 74.4 y 16.8; la de las más pequeñas, de 0.66, 0.65 y 1.95. Las líneas convergen en 2023-25: el cociente estimado mediante el ajuste entre la rotación de la franja de mayor tamaño y la de menor tamaño es de 54 veces, 38 veces y luego 6.5 veces.
-- **F21** (major, segment 106): «Brecha ajustada de arriba abajo» no identifica las dos franjas comparadas ni deja claro que se trata de un cociente, no de una diferencia.  
-  Proposed fix: Cociente de rotación estimado mediante el ajuste, de la franja de mayor tamaño a la de menor tamaño: 54× en 2014–19, 38× en 2020–22 y 6.5× en 2023–25.
-- **F22** (critical, segment 107): «Las monedas [...] pasan por» no identifica las cifras como tasas de rotación. «Brecha ajustada de arriba abajo» tampoco indica que las últimas cifras son cocientes estimados entre las dos franjas extremas.  
-  Proposed fix: Gráfico de pendientes de la rotación por tamaño de moneda en tres periodos, en escala logarítmica. La rotación de las monedas de 100 BTC o más es de 43.7, 74.4 y 16.8; la de las más pequeñas, de 0.66, 0.65 y 1.95. Las líneas convergen en 2023-25: el cociente estimado mediante el ajuste entre la rotación de la franja de mayor tamaño y la de menor tamaño es de 54 veces, 38 veces y luego 6.5 veces.
-- **F23** (major, segment 116): «Brecha ajustada de arriba abajo» no identifica las dos franjas comparadas ni deja claro que se trata de un cociente, no de una diferencia.  
-  Proposed fix: Cociente de rotación estimado mediante el ajuste, de la franja de mayor tamaño a la de menor tamaño: 54×, 38×, 6.5×.
-- **F24** (critical, segment 121): «Muestra que no hubo vuelta al periodo activo más que poner a prueba el patrón de nuevo» oscurece una limitación: la comprobación constata que no se volvió al nivel de actividad anterior, pero no vuelve a poner a prueba el patrón.  
-  Proposed fix: Era una comprobación fácil de superar: 2023–25 ya estaba muy por debajo del umbral. Por eso, muestra que no se volvió al nivel de actividad de 2020–22, pero no vuelve a poner a prueba el patrón.
-- **F25** (major, segment 124): En «hasta el 8 de diciembre, que se reservó hasta la prueba», la relativa puede referirse al día de corte. Lo que se reservó fue todo el tramo de datos de 2026 indicado.  
-  Proposed fix: y 18.0 para los datos de 2026 hasta el 8 de diciembre, que se reservaron hasta la prueba.
-- **F26** (major, segment 127): En «hasta el 8 de diciembre, que se reservó hasta la prueba», la relativa puede referirse al día de corte. Lo que se reservó fue todo el tramo de datos de 2026 indicado.  
-  Proposed fix: y 18.0 para los datos de 2026 hasta el 8 de diciembre, que se reservaron hasta la prueba.
-- **F27** (critical, segment 134): «Entre medio centavo y cinco centavos» y «entre 1 y 10 dólares» omiten «about» y hacen que ambos rangos de equivalencia parezcan exactos.  
-  Proposed fix: Las franjas están denominadas en bitcoin, así que su valor en dólares cambió mucho con el tiempo: 1000–10 000 sats valían aproximadamente entre medio centavo y cinco centavos de dólar en 2014, y aproximadamente entre 1 y 10 dólares en 2025, según el promedio de los precios de cierre diarios de cada año.
-- **F28** (critical, segment 136): «Sin ningún cambio en la frecuencia con que alguien gasta» puede referirse solo a alguna persona, no a que no cambie la frecuencia de gasto de nadie. «También podrían influir» dice que los mecanismos podrían contribuir, no que podrían explicar la reducción. «Ninguno se prueba aquí» no distingue entre no evaluar un mecanismo y no demostrarlo.  
-  Proposed fix: Usar «sin que cambie la frecuencia con que gasta ninguna persona»; «La reducción también podría explicarse por los valores predeterminados de las billeteras para seleccionar monedas y generar cambio, la agrupación de pagos, la consolidación o las variaciones del precio que desplazan importes entre franjas fijas en bitcoin»; y «aquí no se pone a prueba ninguno de estos mecanismos».
-- **F29** (major, segment 138): «Saldos de trabajo» puede entenderse como capital de trabajo, en vez de los saldos que se mantienen para hacer pagos. «Billetes grandes» puede referirse al tamaño físico, en lugar de a la denominación.  
-  Proposed fix: Sustituir «saldos de trabajo» por «saldos destinados a pagos» y «los billetes grandes se guardaban mucho como ahorro» por «era común guardar los billetes de mayor denominación como ahorro».
-- **F30** (major, segment 141): «Las monedas más grandes» pierde la distinción entre la franja mayor y el subconjunto de monedas de tamaño extremo al que se aplican las cotas.  
-  Proposed fix: y acota cuánto del pico de 2020–22 se atribuye a las monedas más grandes de todas.
-- **F31** (major, segment 162): La cita de un estudio propio sustituye su título en inglés por la traducción. El glosario exige el título original seguido de la traducción entre corchetes.  
-  Proposed fix: <b>Da contexto a:</b> <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small coins move more, while bitcoin as a whole moves less [Las monedas pequeñas se mueven más, mientras que el bitcoin en su conjunto se mueve menos]</a>.
-- **F32** (critical, segment 177): «La suma del stock de final del día del periodo» puede leerse como si se usara el saldo del último día, no la suma de los saldos de cierre diarios. En H2, «entre b1 y b8» puede sugerir que la pendiente se calcula solo con los extremos, y «exp de 7 × la pendiente» no delimita el argumento de la exponencial.  
-  Proposed fix: Usar «Rotación en valor = 365.25 × sats gastados en un periodo ÷ la suma de los saldos al cierre de cada día del periodo» y «H2 el cociente de rotación estimado para la franja de mayor tamaño respecto de la menor, exp(7 × la pendiente del ln de la rotación ajustada a las ocho franjas, de b1 a b8), fue».
-- **F33** (major, segment 179): «La salida del análisis scan-2» no distingue claramente los resultados del escaneo de las salidas de transacción que estudia la página. «Construcción, el gradiente se mantiene» no indica que el gradiente persiste tras ajustar por el tipo de transacción.  
-  Proposed fix: Usar «P09 se congeló antes de abrir los resultados del segundo escaneo (scan-2)» y «P009b (el gradiente persiste tras ajustar por el tipo de transacción)».
-- **F34** (major, segment 191): «Brecha de edad ajustada por construcción» no identifica la variable de ajuste: cómo están construidas las transacciones.  
-  Proposed fix: La brecha de edad al gastarse, ajustada por el tipo de transacción, se redujo de 9.63 veces en 2014–2022 a 1.98 veces en 2023–2025 (cociente 0.21, intervalo del 95 % 0.15–0.30).
-- **F35** (major, segment 192): «Transferencias de servicios» puede leerse como transferencias de los propios servicios, en vez de transferencias hechas por servicios. «Se probó la construcción de las transacciones» sugiere que se ensayó cómo construirlas, no que se evaluó su contribución a la brecha.  
-  Proposed fix: Las transferencias realizadas por servicios, el cambio, la selección de monedas y las comisiones son mecanismos posibles. Se evaluó el efecto de la estructura de las transacciones (P009b): explica parte de la brecha de edad, pero no la mayor parte; no se puede identificar a los tenedores.
-- **F36** (major, segment 194): «Cociente ajustado de rotación de arriba abajo» no identifica el numerador ni el denominador.  
-  Proposed fix: El cociente entre las rotaciones estimadas mediante el ajuste para la franja de mayor tamaño y la de menor tamaño fue 53.9 (2014–19), 38.5 (2020–22) y 6.5 (2023–25); máx ÷ mín 8.3 (5.9–11.3).
-- **F37** (critical, segment 195): «El 54 % del valor gastado de 100+ BTC» no deja claro que el denominador es todo el valor gastado desde monedas de 100 BTC o más. «No fijan un suelo al recorte» oscurece que no se puede establecer un límite inferior para la reducción.  
-  Proposed fix: Usar «supusieron el 54 % de todo el valor gastado desde monedas de 100 BTC o más en 2020–22» y «los datos no permiten establecer un límite inferior para la reducción».
-- **F38** (critical, segment 225): «Difiere en ≥ 2» expresa una diferencia aditiva, pero el criterio es un factor multiplicativo. «Entre b1 y b8» puede entenderse como un cálculo que usa solo los extremos, no un ajuste a las ocho franjas.  
-  Proposed fix: H2 dependencia del periodo: el cociente de rotación estimado para la franja de mayor tamaño respecto de la menor, exp(7 × la pendiente del ln de la rotación ajustada a las ocho franjas, de b1 a b8), difiere entre periodos por un factor de al menos 2 (cota inferior del 95 % de máx ÷ mín).
-- **F39** (critical, segment 235): «No hay rotación superior finita» no dice que lo que falta es una cota superior finita. La distinción es parte de la corrección del resultado.  
-  Proposed fix: indica que, si el stock residual no es positivo, la rotación no tiene una cota superior finita; eso no significa que sea negativa.
-- **F40** (major, segment 238): «Acotar las monedas más grandes» sugiere delimitar qué monedas entran en el grupo. Los registros se usan para calcular cotas relativas a ese grupo, no para definirlo.  
-  Proposed fix: El estudio usa la tabla diaria para calcular la rotación y los registros de cohortes solo para establecer las cotas relativas a las monedas más grandes.
-- **F41** (critical, segment 244): «Ningún día de franja negativo» no identifica qué no puede ser negativo. La condición de parada se refiere al stock de cada franja en cada día.  
-  Proposed fix: T0: stock reconstruido entre el 99.9 % y el 100 % de la emisión en el bloque 979 414, sin stock negativo en ninguna franja en ningún día; si no se cumplen ambas condiciones, detener la ejecución. Prueba superada (99.9996 %).
-- **F42** (major, segment 276): «Comprobación de construcción» parece referirse a comprobar cómo se construyó algo, sin identificar que la prueba trata de la estructura de las transacciones.  
-  Proposed fix: Comprobación del efecto de la estructura de las transacciones (P009b)
-- **F43** (critical, segment 281): «ρ de Spearman ≤ −0.7 entre b1 y b8» puede entenderse como una condición calculada solo con las dos franjas extremas. El criterio se aplica a las ocho.  
-  Proposed fix: H1: cota inferior del 95 % de R estandarizado ≥ 2 y ρ de Spearman ≤ −0.7 en las ocho franjas, de b1 a b8
-- **F44** (major, segment 289): «Respaldada (se debilita)» no indica qué se debilita; puede leerse como una reserva sobre el respaldo a H3, en vez de como el resultado sobre el gradiente.  
-  Proposed fix: Respaldada (el gradiente se debilita)
-- **F45** (major, segment 290): «El gradiente sobrevive a la construcción» no comunica que la categoría de resultado exige que el gradiente persista tras ajustar por el tipo de transacción.  
-  Proposed fix: Clase de resultado fijada de antemano: <b>el gradiente persiste tras ajustar por el tipo de transacción</b>.
-- **F46** (major, segment 292): «Las monedas más grandes» pierde la distinción entre la franja mayor y el subconjunto de monedas de tamaño extremo al que se aplican las cotas.  
-  Proposed fix: y acota cuánto del pico de 2020–22 se atribuye a las monedas más grandes de todas.
-- **F47** (critical, segment 293): «Solo las salidas de cambio pueden» puede excluir otros factores, cuando el original dice que las salidas de cambio bastan por sí solas. «En aproximadamente una hora» no conserva el límite de «within about an hour». «Paneles de pago» puede entenderse como paneles sobre pagos, no como paneles cuyo acceso es de pago.  
-  Proposed fix: Usar «estima que las salidas de cambio, por sí solas, pueden sobrestimar el valor transferido por un factor de entre cinco y diez, y clasifica como movimientos internos los reenvíos de monedas que se producen dentro de un plazo de aproximadamente una hora» y «no se consultaron paneles de acceso restringido por suscripción o pago».
-- **F48** (major, segment 302): «Comprobación de construcción P009b» no identifica qué se evaluó y puede leerse como una comprobación del proceso de construcción.  
-  Proposed fix: Comprobación del efecto de la estructura de las transacciones P009b
-- **F49** (major, segment 303): «El gradiente sobrevive a la construcción» no dice que el resultado se mantiene tras ajustar por el tipo de transacción.  
-  Proposed fix: Hecho (12 de diciembre de 2026, 19:08 UTC): el gradiente persiste tras ajustar por el tipo de transacción
+- **F2** (critical, segment 2): “Rotaron mucho más” can refer to more movement in total rather than a higher turnover rate. In “de unas 54 a 6.5×”, only the second figure is explicitly marked as a multiple.  
+  Proposed fix: ¿Predice el tamaño de una moneda de bitcoin con qué frecuencia se mueve? En 2014–2025, las monedas grandes registraron una rotación mucho más alta, pero la brecha pasó de aproximadamente 54 veces a 6.5 veces en 2023–25.
+- **F3** (critical, segment 10): “Unas 39 veces más a menudo” can be read as an increase over the baseline rather than a ratio of about 39 to 1. The heading also drops the comparison in “bigger” by saying “grandes”.  
+  Proposed fix: <b>Las monedas más grandes se gastan más a menudo:</b> en 2014–2025, la frecuencia de gasto del bitcoin en monedas de 100 BTC o más, en relación con la cantidad guardada, fue unas 39 veces la del bitcoin en monedas de 1000–10 000 sats (un sat es una cienmillonésima de bitcoin).
+- **F4** (critical, segment 11): “Unas 54 veces más a menudo” leaves room for an additive reading, whereas the English gives ratios of spending frequencies in all three periods.  
+  Proposed fix: <b>Pero la brecha se ha reducido:</b> al ajustar una sola recta a los datos de las ocho franjas, la frecuencia de gasto del bitcoin en las monedas más grandes, en relación con la cantidad guardada, fue unas 54 veces la de las más pequeñas en 2014–19, 38 veces en 2020–22 y 6.5 veces en 2023–25.
+- **F5** (critical, segment 19): “Una tasa unas 39 veces superior” does not unambiguously express the ratio of about 39 to 1 between the two rates.  
+  Proposed fix: En el conjunto del periodo, la tasa de gasto aumentó con el tamaño en las ocho franjas: la de la franja de mayor tamaño fue unas 39 veces la de la franja de menor tamaño.
+- **F6** (major, segment 23): “Las celdas más oscuras son más rápidas” assigns speed to the cells rather than telling readers what the shading encodes.  
+  Proposed fix: las celdas más oscuras indican una rotación más alta
+- **F7** (major, segment 24): “Las celdas más oscuras son más rápidas” does not clearly explain the color scale in the alternative text.  
+  Proposed fix: Las celdas más oscuras indican una rotación más alta.
+- **F8** (major, segment 36): “Las celdas más oscuras son más rápidas” does not clearly explain the color scale in the alternative text.  
+  Proposed fix: Las celdas más oscuras indican una rotación más alta.
+- **F9** (critical, segment 52): “Unas 54 veces más a menudo” can be read as an increase over the baseline, not a ratio. The same construction carries over to the next two figures.  
+  Proposed fix: Al analizar las ocho franjas de tamaño en conjunto, la frecuencia de gasto del bitcoin en las monedas más grandes fue unas 54 veces la de las más pequeñas en 2014–19, unas 38 veces en 2020–22 y unas 6.5 veces en 2023–25.
+- **F10** (major, segment 78): “Una ráfaga de regastos rápidos” is not idiomatic and can suggest repeated spending of the same coin rather than a burst of spending of newly created coins. “Las monedas más grandes” also blurs the distinction between the largest band and the very largest coins within it.  
+  Proposed fix: Las monedas más grandes de todas: una oleada de gasto poco después de su creación
+- **F11** (critical, segment 119): “Dividimos el cambio de cada tamaño entre dos años” can mean splitting a change in coin size between years, rather than decomposing the change in turnover from one selected year to the other. “Creció entre unas 2.7 y 4.6 veces” also leaves it unclear whether the multiples describe the resulting holdings or the increase alone.  
+  Proposed fix: En la caída de la rotación pesaron factores distintos en las franjas intermedias y en las de mayor tamaño. Para cada franja, desglosamos el cambio de rotación entre 2016 y 2025, tomando solo esos dos años, en sus dos componentes: el bitcoin gastado y el bitcoin guardado. Es un desglose contable entre dos años elegidos, no una de nuestras pruebas ni una explicación del porqué. En las monedas de 0.001 a 1 BTC, el saldo de 2025 fue entre unas 2.7 y 4.6 veces el de 2016, lo que representa aproximadamente la mitad o más de la caída de su rotación; el gasto de las monedas de 0.01 a 1 BTC también cayó.
+- **F12** (critical, segment 121): “Las monedas más pequeñas se mantuvieron en unas 2 al año” can be read as a count of coins rather than a turnover rate of about two times per year.  
+  Proposed fix: La rotación de las monedas más pequeñas se mantuvo en unas 2 veces al año, como en 2023–25.
+- **F13** (critical, segment 136): “Ninguno se prueba aquí” can mean that none of the mechanisms is proven, whereas the English discloses that none was tested here. “La agrupación” also fails to distinguish batching payments from consolidation, which is listed separately.  
+  Proposed fix: También podrían influir los valores predeterminados de las billeteras para seleccionar monedas y generar cambio, la agrupación de varios pagos en una sola transacción, la consolidación y los movimientos de precio que desplazan importes entre franjas fijas en bitcoin. Algunos de estos factores cambian el gasto, otros la cantidad guardada y otros ambos; aquí no se puso a prueba ninguno.
+- **F14** (critical, segment 177): “Segundo análisis completo” conflates a full blockchain scan with the subsequent analysis. “Pendiente del ln de la rotación ajustada” can mean taking the logarithm after fitting turnover, rather than fitting log turnover across the bands. “Monedas creadas con 10 000 BTC o más” can also refer to the funds used to create the coins rather than their own value.  
+  Proposed fix: Use “A partir del segundo escaneo completo de la cadena (bloques 0 a 979 414)”; “(exp(7 × la pendiente del ajuste de ln(rotación) a lo largo de las franjas b1 a b8))”; and “quitar las monedas cuyo importe al crearse era de 10 000 BTC o más”.
+- **F15** (critical, segment 190): “4.78 veces más viejas” can be read as an age difference of 4.78 times the baseline, rather than an age ratio of 4.78 to 1.  
+  Proposed fix: Al mantener fija la composición por tipos de transacción, la edad media al gastarse de las monedas de 1000–9999 sats fue 4.78 veces la de las monedas de 100 BTC o más (intervalo del 95 %: 3.91–5.99; sin ajuste: 13.9). En los envíos simples de una sola entrada, el cociente fue de 4.40 (2.89–7.16). Ambas cifras corresponden a 2014–2025.
+- **F16** (critical, segment 195): “Creadas con 10 000 BTC o más” can refer to funding rather than the value of each coin at creation. “Edad media ponderada por monedas” does not make clear that each coin counts equally, as opposed to being weighted by its BTC value.  
+  Proposed fix: Las monedas cuyo importe al crearse era de 10 000 BTC o más supusieron el 54 % de todo el valor gastado desde monedas de 100 BTC o más en 2020–22 (edad media de 0.7 días, con el mismo peso para cada moneda)
+- **F17** (major, segment 198): “Ponderada por monedas” does not clearly tell readers how the mean age in the table is calculated.  
+  Proposed fix: Rotación anual en valor; edad media al gastarse, en días, con el mismo peso para cada moneda.
+- **F18** (critical, segment 222): “Cota inferior del 95 % de la rotación b8 ÷ b1” can be read as a bound on 95% of turnover rather than the lower endpoint of the 95% interval for the turnover ratio.  
+  Proposed fix: H1 gradiente por tamaño 2014–2025: límite inferior del intervalo del 95 % para el cociente de rotación b8 ÷ b1 ≥ 2 y ρ de Spearman ≥ 0.7
+- **F19** (critical, segment 225): “Pendiente del ln de la rotación ajustada” can put the fit before the logarithm. The test fits log turnover across the eight bands. “Cota inferior del 95 % de máx ÷ mín” also leaves the scope of the 95% qualifier unclear.  
+  Proposed fix: H2 dependencia del periodo: el cociente de rotación ajustado entre la franja de mayor tamaño y la de menor tamaño, exp(7 × la pendiente del ajuste de ln(rotación) a lo largo de las franjas b1 a b8), difiere entre periodos por un factor de al menos 2 (límite inferior del intervalo del 95 % para máx ÷ mín).
+- **F20** (critical, segment 228): “Monedas creadas con 10 000 BTC o más” can describe the funding used to create the coins. The exclusion rule concerns the value of each coin at creation.  
+  Proposed fix: H3 sensibilidad a las monedas extremas: quitar las monedas cuyo importe al crearse era de 10 000 BTC o más reduce la rotación de b8 en 2020–22 en ≥ 50 % con la cota conservadora del stock; no respaldada si incluso la otra cota da &lt; 50 %
+- **F21** (critical, segment 234): “Creadas con 10 000 BTC o más” blurs the cohort definition, and “ponderada por monedas” does not identify the averaging rule. In this paragraph about coins, “en la salida congelada” can also be mistaken for a transaction output rather than the frozen analysis results.  
+  Proposed fix: Use “el gasto de las monedas cuyo importe al crearse era de 10 000 BTC o más”; “edad media al gastarse, con el mismo peso para cada moneda: 31, 0.7 y 19 días”; and “Los valores de 2026 para estas monedas en los resultados congelados no están alineados con la fecha de corte y no se usan.”
+- **F22** (critical, segment 236): “Hasta noviembre” leaves November's inclusion open, while “through November” explicitly includes it. That distinction matters in the explanation of the cutoff.  
+  Proposed fix: Para 2026, las cifras de las monedas de 10 000 BTC o más solo pudieron alinearse con la fecha de corte hasta noviembre inclusive, así que la página no muestra la proporción ni la edad de esas monedas para 2026.
+- **F23** (critical, segment 237): “Hasta noviembre de 2026” does not explicitly include November as “through November 2026” does. “Comprobación de construcción” also obscures that this coverage applies to the transaction-structure check named in segment 276.  
+  Proposed fix: comprobación del efecto de la estructura de las transacciones: bloques 276 000–931 000 (2014–2025); registros de la cohorte de monedas de 10 000 BTC o más: bloques 0–979 718, usados hasta 2025 y, para la comprobación en la cuadrícula, hasta noviembre de 2026 inclusive.
+- **F24** (critical, segment 242): “Dividida por las monedas gastadas” does not make clear that the denominator is the number of spent coins, not their total value.  
+  Proposed fix: <b>Edad media al gastarse A:</b> suma de las edades, en bloques, de las monedas gastadas en 2014–2025, dividida por el número de monedas gastadas en ese periodo y luego por 144 bloques por día.
+- **F25** (major, segment 293): “Los agentes agrupados más ricos tienen mayor velocidad” does not clearly convey that the agents were inferred through clustering and that the result concerns monetary velocity. “Por suscripción o pago” also broadens the search exclusion to potentially free subscriptions, while the English excludes paywalled dashboards.  
+  Proposed fix: Use “encontraron en otras cuatro cadenas de bloques que los agentes identificados mediante agrupamiento con mayores tenencias presentaban una mayor velocidad de circulación” and “la búsqueda no abarcó los paneles de acceso de pago”.
+- **F26** (major, segment 313): “Con respuesta a cada hallazgo” can refer to the study's findings. The audit entry says the authors answered every point raised in the outside AI review.  
+  Proposed fix: Hecho (10–11 de diciembre de 2026); revisión externa por IA de esta versión (12 de diciembre de 2026), con respuesta a cada punto señalado en la revisión
 
 ## Could not verify
 
-- No se pudo comprobar qué muestra el gráfico publicado para las monedas de 10 000 BTC o más en 2026. Los textos alternativos de los segmentos 80 y 85 dan una proporción y una edad para ese año, mientras que el segmento 236 dice que la página no las muestra. La traducción reproduce ambas afirmaciones.
-- El segmento 306 no identifica qué se abrió en «stage A at opening», por lo que no se pudo precisar el referente de «fase A al abrir».
+- Whether the rendered charts and tables match their captions and alternative text, or whether the linked materials match the supplied descriptions; only the text segments were provided.
+- Whether the internal link label in segment 166 is an official page title or descriptive link text.
