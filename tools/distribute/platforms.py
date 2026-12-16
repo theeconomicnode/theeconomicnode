@@ -730,10 +730,11 @@ def _buffer_assets(post, part, with_video, platform=None):
         return [{'video': {'id': buffer_upload(os.path.join(post.dir, post.data['video']['file']))}}]
     import tempfile, thumbnail as T
     out = []
-    for img in part.get('images', [])[:4]:
+    for i, img in enumerate(part.get('images', [])[:4]):
         path = post.image_path(img)
-        if platform == 'instagram':      # landscape charts sit whole inside a 4:5 frame, not cropped by the grid
-            path = T.portrait(path, os.path.join(tempfile.mkdtemp(), os.path.splitext(os.path.basename(path))[0] + '-4x5.png'))
+        if platform == 'instagram':      # a 4:5 card in the model reel's layout: label, title, the study's chart, link
+            path = T.portrait(path, os.path.join(tempfile.mkdtemp(), os.path.splitext(os.path.basename(path))[0] + '-4x5.png'),
+                              source=post.source, link=q.short_links(post.source or '', 'tiktok') if post.source else None)
         entry = {'id': buffer_upload(path)}
         if img.get('alt'):
             entry['metadata'] = {'altText': img['alt'][:1000]}
