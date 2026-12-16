@@ -1,67 +1,69 @@
 {
  "post": "2026-12-24-when-fees-rise-bitcoin-clean-ups-get-smaller-short-finding",
- "post_sha256": "e296744857e964f061b25d4f6aac46d93b4231bf4235e94ddfa4631dce2b3e22",
+ "post_sha256": "2c20857a09fc830e4adb7d28862a97ce223fdc71322d673aa474c14c6b79e023",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "993bf581424b6809e6a148319319be1fcea30b3456bf808c8d2abbaec6579c59",
  "source_sent": true,
  "reviewed_with": 9,
- "cost_usd": 0.0145,
+ "cost_usd": 0.0141,
  "usage": {
-  "prompt_tokens": 21632,
-  "completion_tokens": 8767,
-  "total_tokens": 30399,
+  "prompt_tokens": 21634,
+  "completion_tokens": 8324,
+  "total_tokens": 29958,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4294,
+   "reasoning_tokens": 3119,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for an outcome-label correction. The short answer preserves the association and the unresolved frequency finding, but the result line does not distinguish the three tests.",
+ "verdict": "The headline association and frequency caveat are supported. Clarify what “Confirmed” refers to so it cannot be mistaken for the outcome of all three tests.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1 result line; claim table",
-   "problem": "“Result: Confirmed.” follows a question covering frequency, size and small-coin composition. The metadata label is real, but as an unqualified answer to that question it implies broader confirmation than the study reports. Only the size test was supported.",
-   "fix": "Replace the result line with “H1 inconclusive; H2 supported; H3 not supported.” For a plain-language account of the third result, use “Small coins: the test that merges leave out more of the smallest coins when fees are high fell short of its bar. That is not evidence that they don't.”"
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description, result label",
+   "problem": "“Result: Confirmed.” matches the headline finding label, but it follows a question about frequency, size and small-coin share. It could be read as confirming all three, although the short answer already says frequency was unsettled.",
+   "fix": "Replace the bare label with “H1 inconclusive; H2 supported; H3 not supported”, or use the plain-language outcomes “the frequency test was inconclusive”, “both recent eras met the scale rule” and “the small-coin test fell short”."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1 opening question",
-   "problem": "“Three or more inputs, one output” identifies the strict merge shape but leaves unclear whether a data-only output counts towards the one-output limit.",
-   "fix": "Use “three or more coins in and a single coin out (not counting data-only outputs).”"
+   "where": "YouTube description, opening question",
+   "problem": "“Three or more inputs, one output” gives the core shape but does not say that data-only outputs are not counted or that the shape is a proxy, not proof of a clean-up.",
+   "fix": "Use “We recognise a merge by its shape alone: three or more coins in and a single coin out (not counting data-only outputs). Shape is a stand-in, not proof”."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt",
-   "problem": "“The study's key chart” is not a meaningful description of the chart behind the subtitles. The alt does not convey the chart's measures, units, period or source.",
-   "fix": "Add the published key-chart caption and alt text, with “Source: The Economic Node”, “the day's fee rate doubles” and “January 1, 2015 to December 13, 2026.”"
+   "where": "Short's key chart and alt text",
+   "problem": "“Over the study's key chart” identifies a visual but gives no chart source credit, measures, dates or caption in the supplied alt text.",
+   "fix": "Use the published key-chart alt and caption, with “Source: The Economic Node” and “January 1, 2015 to December 13, 2026”."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1 opening question",
-   "problem": "“How do the daily number of Bitcoin coin merges … and the number of coins per merge respond” leads with the protocol wording rather than the economic question a newcomer can follow.",
-   "fix": "Lead with “When Bitcoin fees rise, do people tidy up their coins less often, or tidy up less at a time?”"
+   "where": "YouTube description, opening question and sign-off",
+   "problem": "The opening uses the three-part protocol question rather than the plain reader question, and “The Economic Node: understanding Bitcoin's economy, one finding at a time” rewrites the promise line as a byline.",
+   "fix": "Lead with “When Bitcoin fees rise, do people tidy up their coins less often, or tidy up less at a time?” Keep the shape definition with the evidence and use “Understanding Bitcoin's economy, one finding at a time.” as its own sentence."
   }
  ],
  "could_not_verify": [
-  "The voice model used and its open-source status, human approval of the narration, the 43-second runtime, and what appears in the subtitles, rendered chart and end card.",
-  "Whether CC BY 4.0 applies to this Short."
+  "The use of Phonon, its open-source status, whether the narration is verbatim and whether a human editor approved the adaptation.",
+  "The 43-second runtime, vertical format, subtitles, chart presentation and linked end card.",
+  "The Short's CC BY 4.0 licence."
  ],
  "responses": {}
 }

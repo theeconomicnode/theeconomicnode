@@ -2,13 +2,15 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.01 (one call shared by 9 posts on the same source).
 
-Hold the YouTube description until it specifies the daily fee rate and the transactions measured. The title and numerical estimates are supported.
+Hold the YouTube description until it scopes the estimates to strict merges. The figures are correct, but the standalone summary should also specify that it compares daily fee rates and does not measure a causal price effect.
 
 ## Findings
 
-- **F1** (critical, rule 2, YouTube part 1 opening; claim table): “Coins per merge fell about 10% per doubling of fees” can be read as a drop caused by a doubling of fees paid. The study compared days at different daily fee rates and measured coins per strict merge, not a response across all clean-up shapes.  
-  Fix: Use “How the daily number of strict merges, and the coins each one gathers, change when the day's fee rate doubles, other things held fixed” to identify the measure. Keep −10.2% and −9.3%, and add “It compares days, so it shows an association with fees, not a price effect.”
-- **F2** (major, rule 3, YouTube part 1 opening): “The merge count changed little” states the change as a fact about the count. The following inconclusive-test caveat is useful, but the small changes were estimates.  
-  Fix: Use “The estimated number of merges changed little” and “the 2015 to 2019 range was too wide to rule out a meaningful change, so the test of frequency was inconclusive.”
-- **F3** (major, rule 5, Video alt): “The study's key chart” names a visual without conveying its finding, measure, period or source in the accessible description. This does not establish that the rendered chart lacks those details.  
-  Fix: Add the published key-chart caption and alt text, with “Source: The Economic Node”, “the day's fee rate doubles” and “January 1, 2015 to December 13, 2026.”
+- **F1** (critical, rule 2, YouTube description, opening result): “Coins per merge fell about 10%” and “the merge count changed little” give results for merges without saying that both main tests were of strict merge-shaped transactions. The description cannot rely on the linked study or promised narration to supply the population.  
+  Fix: Use “the daily number of strict merges, and the coins each one gathers” for the measured outcomes. Define a strict merge as “a transaction with three or more coins in and one out, not counting data-only outputs”.
+- **F2** (major, rule 3, YouTube description, opening result): “Fell … per doubling of fees” leaves the association implicit and can be read as a doubling of fees paid rather than of the day's fee rate. “The merge count changed little” also drops “estimated”, although the following clause does say the frequency test was inconclusive.  
+  Fix: Use “a doubling of daily fee rates has been associated with” and “the estimated number of merges changed little”. Add “It compares days, so it shows an association with fees, not a price effect.”
+- **F3** (major, rule 5, Video key chart and alt text): The alt text says only “the study's key chart”. It does not convey the chart's source, measures, date range or conclusion; the chart itself is not supplied.  
+  Fix: Use the published key-chart alt and caption, with “Source: The Economic Node” and “January 1, 2015 to December 13, 2026”.
+- **F4** (minor, rule 0, YouTube description, sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise line into the byline instead of preserving it as written.  
+  Fix: Use “Understanding Bitcoin's economy, one finding at a time.” as its own sentence.

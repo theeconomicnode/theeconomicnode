@@ -2,13 +2,15 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.01 (one call shared by 9 posts on the same source).
 
-No publication blocker. The thread preserves the observational comparison and the inconclusive frequency result; it could be clearer about what counts as a merge and what the chart intervals mean.
+Hold the thread until the copy distinguishes the strict merge shapes studied from intentional wallet clean-ups. The figures and frequency caveat are supported.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X parts 1 and 3): “Bitcoin wallets tidy up by merging many small coins into one bigger coin” explains the one-output shape, but the thread does not say that shape is a proxy and can also catch a payment. “About 10% fewer coins” would also be clearer to newcomers if it distinguished the number of pieces from the amount of bitcoin.  
-  Fix: Add “Shape is a stand-in, not proof: a one-out transaction can also be a payment” and gloss “coins” as “separate pieces, not less bitcoin.”
-- **F2** (major, rule 5, Bluesky and Nostr part 1 image alt): The “Dot-and-interval chart by era” values match the study, but the alt does not say the intervals are 95% intervals, that the 2015–19 size estimate was reported rather than tested, or that the final era ends on December 13, 2026. It also lacks a source credit and does not specify the daily fee rate.  
-  Fix: Add “How the daily number of strict merges, and the coins each one gathers, change when the day's fee rate doubles, other things held fixed”, “95% interval”, and “Source: The Economic Node”. Label the 2015–19 size row “reported only” and give the endpoint as “December 13, 2026.”
-- **F3** (minor, rule 0, X part 1 image alt): The X package includes “Dot-and-interval chart by era” as image alt, although the X version is text only.  
-  Fix: Remove the image from the X version and keep the finding and caveats in the thread text.
+- **F1** (critical, rule 2, Bluesky, Nostr and X part 1): The move from “Bitcoin wallets tidy up” to “merges gather about 10% fewer coins each” attributes the result to wallet clean-ups generally. The tests counted a strict transaction shape that can include payments and miss genuine clean-ups. The later caveat about not knowing who merged or why does not identify that restriction.  
+  Fix: After the wallet example, add “We recognise a merge by its shape alone: three or more coins in and a single coin out (not counting data-only outputs). Shape is a stand-in, not proof”. Use “strict merges” in the finding.
+- **F2** (major, rule 2, Bluesky, Nostr and X parts 1 and 2): “Since 2020, a day with twice the fee rate saw merges gather about 10% fewer coins each” is consistent with the study and the later day-versus-wallet caveat, but the text does not say that the data end on December 13, 2026, or that the coins counted are separate pieces rather than an amount of bitcoin.  
+  Fix: Use “comparing days up to December 13, 2026” and “fewer coins (separate pieces, not less bitcoin)”. Keep “This compares days, not the same wallets changing what they do.”
+- **F3** (major, rule 5, Bluesky and Nostr part 1 chart and alt text; supplied X chart alt text): “Dot-and-interval chart by era. Number of merges per doubling of fees” gives the correct values, but the supplied alt does not identify the study source, say the intervals are 95% intervals, or mark the 2015–19 size row as reported but not tested.  
+  Fix: Retain “Source: The Economic Node” and the published caption “Clean-ups got smaller, not clearly fewer”. Use “daily number of strict merges”, “the day's fee rate doubles, other things held fixed”, “95% interval” and “reported only” for the 2015–19 coins-per-merge estimate.
+- **F4** (minor, rule 0, X part 1 image): The supplied “Dot-and-interval chart” image alt indicates a chart in a text-only X version.  
+  Fix: Omit the chart attachment on X and keep the finding and caveat in the text.
