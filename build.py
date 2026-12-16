@@ -963,6 +963,7 @@ MATERIAL_GROUPS = [('data', 'Data', 'Aggregate data (CC0 1.0). Column notes are 
                    ('outputs', 'Outputs', 'Every published table and chart, exactly as the rebuild script writes them.'),
                    ('protocol', 'Protocol', 'The confirmation protocol and its amendment, each with its OpenTimestamps proof.'),
                    ('reviews', 'Reviews', 'Every review, unedited, and our response to every finding.'),
+                   ('exploratory', 'Exploratory checks', 'Checks run after the result, with their scripts and tables. None can change the research outcome.'),
                    ('', 'Citation and license', 'Citation files, deposit metadata and the license.')]
 
 EXTRACTION = os.path.join(ROOT, 'extraction')
