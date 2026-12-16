@@ -4,7 +4,7 @@ zenodo_deposit.py: deposits each published study on Zenodo and writes its DOI ba
 
   python3 tools/distribute/zenodo_deposit.py deposit --state <dir> [--dry-run]   deposit what has no DOI yet
   python3 tools/distribute/zenodo_deposit.py apply --state <dir>                 write recorded DOIs into the study files
-  python3 tools/distribute/zenodo_deposit.py sync [--dry-run]                     bring published records' titles in step
+  python3 tools/distribute/zenodo_deposit.py sync [--dry-run]                     bring published records' metadata in step
 
 Why: RUNBOOK "Publish a study", step 8, was a manual deposit, and agents cannot create GitHub releases, so study #1
 went out without a DOI and the scholarly indexes (DataCite, OpenAlex, Google Scholar) had nothing to pick up.
@@ -81,9 +81,54 @@ def package_zip(root, slug):
     return f'{slug}.zip', buf.getvalue()
 
 
+def _study_links(root, slug):
+    """Links between our own studies that can change after a deposit (founder, December 15, 2026: richer Zenodo
+    metadata, so citation graphs connect the studies). For this study: references to every study it names in related,
+    and isReferencedBy from every published study that names it, wherever that study has a DOI. They are added at
+    deposit and kept current by sync, not written into the signed zenodo.json, which would go out of date each time a
+    later study gets its DOI."""
+    sys.path.insert(0, os.path.dirname(HERE))
+    import zenodo_meta
+    reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
+    pub = {str(s['id']): s for s in reg['studies'] if s.get('published') and s.get('doi')}
+    me = next((s for s in reg['studies'] if s['slug'] == slug), None)
+    if me is None:
+        return []
+    out = []
+
+    def related_of(sl):
+        p = os.path.join(root, 'studies', sl, 'study.json')
+        return zenodo_meta.related_study_ids(json.load(open(p, encoding='utf-8'))) if os.path.isfile(p) else []
+
+    for rid in related_of(slug):
+        other = pub.get(rid)
+        if other and other['slug'] != slug:
+            out.append({'identifier': f'https://doi.org/{other["doi"]}', 'relation': 'references',
+                        'resource_type': 'publication-workingpaper'})
+    for other in pub.values():
+        if other['slug'] != slug and str(me['id']) in related_of(other['slug']):
+            out.append({'identifier': f'https://doi.org/{other["doi"]}', 'relation': 'isReferencedBy',
+                        'resource_type': 'publication-workingpaper'})
+    return out
+
+
+def _key(r):
+    ident = str(r.get('identifier') or '').strip().lower()
+    for pre in ('https://doi.org/', 'http://doi.org/', 'doi:'):
+        if ident.startswith(pre):
+            ident = ident[len(pre):]
+    return (str(r.get('relation') or '').lower(), ident.rstrip('/'))
+
+
 def metadata(root, slug):
     meta = json.load(open(os.path.join(root, 'studies', slug, 'zenodo.json'), encoding='utf-8'))
     meta.pop('doi', None)  # Zenodo assigns it
+    rel, seen = [], set()
+    for r in (meta.get('related_identifiers') or []) + _study_links(root, slug):
+        if _key(r) not in seen:
+            seen.add(_key(r))
+            rel.append(r)
+    meta['related_identifiers'] = rel
     return meta
 
 
@@ -146,10 +191,15 @@ def deposit(root, state, z, dry=False, log=print):
     return done
 
 
+SYNCED = ('title', 'related_identifiers', 'references')
+
+
 def sync(root, z, dry=False, log=print):
-    """Brings the title of each study's published Zenodo record in step with its zenodo.json when the page was
-    retitled after its DOI was minted (same version). A different version is a new deposit, never an edit, so a
-    record whose version differs is left alone. Returns the slugs edited."""
+    """Brings each study's published Zenodo record in step with its metadata (same version only): the title when the
+    page was retitled after its DOI was minted, and the related identifiers and references, including links to and
+    from studies that received their DOI later (founder, December 15, 2026: richer Zenodo metadata). A metadata edit
+    keeps the DOI. A different version is a new deposit, never an edit, so a record whose version differs is left
+    alone. Identifiers Zenodo holds that are not ours to set are kept. Returns the slugs edited."""
     reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
     done = []
     for s in reg['studies']:
@@ -165,17 +215,33 @@ def sync(root, z, dry=False, log=print):
         want = metadata(root, s['slug'])
         dep = z.call('GET', f'/api/deposit/depositions/{doi.rsplit(".", 1)[1]}')
         have = dep.get('metadata') or {}
-        if str(have.get('version') or '') != str(want.get('version') or '') or have.get('title') == want.get('title'):
+        if str(have.get('version') or '') != str(want.get('version') or ''):
+            continue
+        have_rel = {_key(r) for r in have.get('related_identifiers') or []}
+        missing = [r for r in want.get('related_identifiers') or [] if _key(r) not in have_rel]
+        changes = []
+        if have.get('title') != want.get('title'):
+            changes.append(f'title "{have.get("title")}" -> "{want.get("title")}"')
+        if missing:
+            changes.append(f'{len(missing)} related identifier(s): ' + ', '.join(f'{r["relation"]} {r["identifier"]}' for r in missing))
+        if (want.get('references') or []) != (have.get('references') or []) and want.get('references'):
+            changes.append('references')
+        if not changes:
             continue
         if dry:
-            log(f'{s["slug"]}: would retitle {doi} "{have.get("title")}" -> "{want.get("title")}"')
+            log(f'{s["slug"]}: would update {doi}: ' + '; '.join(changes))
             continue
-        z.call('POST', f'/api/deposit/depositions/{dep["id"]}/actions/edit')
         meta = dict(have)
         meta['title'] = want['title']
+        mine = {_key(r) for r in want.get('related_identifiers') or []}
+        meta['related_identifiers'] = list(want.get('related_identifiers') or []) + [
+            r for r in have.get('related_identifiers') or [] if _key(r) not in mine]
+        if want.get('references'):
+            meta['references'] = want['references']
+        z.call('POST', f'/api/deposit/depositions/{dep["id"]}/actions/edit')
         z.call('PUT', f'/api/deposit/depositions/{dep["id"]}', body={'metadata': meta})
         z.call('POST', f'/api/deposit/depositions/{dep["id"]}/actions/publish')
-        log(f'{s["slug"]}: retitled {doi} to "{want["title"]}"')
+        log(f'{s["slug"]}: updated {doi}: ' + '; '.join(changes))
         done.append(s['slug'])
     return done
 
