@@ -1,67 +1,53 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "pt-BR",
- "translation_sha256": "9117245bd7b1ce24cee0d7407beda8361987f1c087aea4fa0919389bed6d2334",
+ "translation_sha256": "9c69e7ed3d8132336199c2feb8b5beb7f25b218f5b9a5969ab8bbec9a803d4c5",
  "source_sha256": "8c2da90d2737375b7a2a733acb84d2bf7d292e41ce4ef11503a032aca84adda9",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26543,
- "tokens_in": 6516,
- "tokens_out": 4510,
- "cost_usd": 0.0291,
+ "bytes_sent": 26581,
+ "tokens_in": 6521,
+ "tokens_out": 3166,
+ "cost_usd": 0.0224,
  "usage": {
-  "prompt_tokens": 6516,
-  "completion_tokens": 4510,
-  "total_tokens": 11026,
+  "prompt_tokens": 6521,
+  "completion_tokens": 3166,
+  "total_tokens": 9687,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3980,
+   "reasoning_tokens": 2819,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits that the evidence labels are used in the studies, and several passages need clearer wording to preserve the distinctions made in the English.",
+ "verdict": "Only after the fixes below. The title should preserve the distinction between Bitcoin’s own records and other data about Bitcoin, and the description should make clear that the studies label types of evidence, not individual pieces of evidence.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Como rotulamos cada tipo de evidência” omits “our studies,” changing a description of how evidence is labelled in the studies into a statement about the project’s practice in general.",
-   "fix": "e como nossos estudos rotulam cada tipo de evidência."
+   "segment": 1,
+   "problem": "“Os registros do Bitcoin” omits “own,” which limits the title’s scope to records produced by Bitcoin itself. Segment 4 preserves that distinction.",
+   "fix": "O que os próprios registros do Bitcoin podem e não podem nos dizer"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Um registro excepcionalmente estreito” is a literal rendering that does not clearly convey the contrast: the record is unusually complete, but the range of things it records is unusually limited.",
-   "fix": "Isso fornece um registro incomumente completo de uma economia. Esse registro também tem um escopo incomumente restrito."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 16,
-   "problem": "After “o mantêm dentro de limites,” the fragment “mas não exato” can be read as saying the rules keep the timestamp inexact. The point is that the rules constrain the timestamp without ensuring its accuracy.",
-   "fix": "Replace “mas não exato” with “mas não garantem sua exatidão”."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 22,
-   "problem": "The heading “Posse” reads as another label for ownership or control. Here “Holding” introduces holding duration, which the paragraph distinguishes from the observable age of a coin.",
-   "fix": "<b>Tempo de posse.</b>"
+   "segment": 2,
+   "problem": "“Rotulam cada evidência” says the studies label each piece of evidence. The English says they label “each kind of evidence.”",
+   "fix": "e como nossos estudos rotulam cada tipo de evidência."
   }
  ],
  "could_not_verify": [
-  "Segment 31: The Portuguese versions of the studies were not provided, so the quoted section heading “O que ele não mostra” could not be checked against the heading those studies use.",
-  "Segment 35: The English does not unambiguously identify whether “it” in “the machine it runs on” refers to the data extraction process or the full node. “Ela” selects the data extraction process."
+  "Segment 26: The material does not establish whether “how our methods work” is the title of the linked page, which would require retaining the English and adding a bracketed translation, or simply descriptive link text.",
+  "Segment 35: The final “it” in “the machine it runs on” could refer to the full node or the data extraction process. “Em que ela roda” selects the extraction process; the English does not settle the referent."
  ],
  "responses": {}
 }

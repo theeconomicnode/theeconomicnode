@@ -1,18 +1,18 @@
 # Translation review: /ko/methods/notes/what-a-full-node-can-and-cannot-tell-us/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `68fc2593ca7670d1d9450e2dca5665c71134f04390f189303ea2dad705ae9a0c`; 6963 tokens in, 2999 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `51791365bb8cafb585b8940e59409923bfd98d1edbb98112b6081605934cf962`; 6976 tokens in, 3604 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation should make the direction of the timestamp limit unambiguous and preserve the full scope of the limitation on mempool history.
+Only after the fixes below. Segment 5 should make clear that the node’s records are the basis for inference, and segment 17 should retain the English definition of the mempool.
 
 ## Findings
 
-- **F1** (major, segment 16): “네트워크 시간보다 두 시간 넘게 앞서지 않음” can be read as a limit on how much earlier the timestamp may be. The English sets an upper bound of two hours after the network time.  
-  Proposed fix: 네트워크 시간에 두 시간을 더한 시각을 넘지 않음
-- **F2** (critical, segment 17): “그 대기 이력은 보관하지 않습니다” can suggest that the node discards only records of the transactions’ time in the queue. The English says it keeps no history of the unconfirmed transactions it saw in its mempool.  
-  Proposed fix: 멤풀에서 본 미확인 트랜잭션의 이력은 보관하지 않습니다.
+- **F1** (major, segment 5): “노드에서 추론만 할 수 있는 것” can read as what can only be inferred on the node. “Inferred from it” identifies the node’s records as evidence for the inference, not where the inference happens.  
+  Proposed fix: 노드의 기록을 바탕으로 추론만 할 수 있는 것
+- **F2** (major, segment 17): “자신의 멤풀에 있는 트랜잭션을 그 트랜잭션이 확인을 기다리는 동안에만” assumes readers already know what a mempool is. The English explicitly identifies the transactions waiting for confirmation as the node’s mempool.  
+  Proposed fix: 노드는 확인을 기다리는 트랜잭션(즉, 자기 멤풀에 있는 트랜잭션)을 대기 중에만 볼 수 있으며, 그 이력은 보관하지 않습니다.
 
 ## Could not verify
 
-- Segment 35: The English does not explicitly identify whether “it” in “the machine it runs on” refers to the full node or the data extraction process. The Korean leaves the referent unspecified as well.
+- Segment 35: The English does not clearly identify whether “it” in “the machine it runs on” refers to the full node or the data extraction process. The Korean “그것이” leaves the same question open.

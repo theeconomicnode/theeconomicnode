@@ -1,22 +1,26 @@
 # Translation review: /zh/methods/notes/what-a-full-node-can-and-cannot-tell-us/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `734eaa0a178dbbb5ab7be5167195510086431c312bf790a886a032cc2d31a0ee`; 6537 tokens in, 3435 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `865edb5cebc83b06fefa049261bc6356020f0525710bfec5b019c7bea1dea56b`; 6539 tokens in, 3761 out; about $0.03.
 
 ## Verdict
 
-仅在完成以下修正后，才适合标明为译文发布。第 16 段把区块时间戳上限的方向译反了；另外几处措辞容易让读者误解存量的统计范围、美元整档金额的判定标准，以及研究局限一节的标题。
+Only after the fixes below. The translation should make clear that the record starts with Bitcoin’s first-ever block, distinguish what the node knows from what a transaction does, and preserve the distinctions between outputs and payments, coin age and ownership, and data limitations and shortcomings of the research.
 
 ## Findings
 
-- **F1** (major, segment 14): “任一区块上全部未花费的币”容易被理解为某个区块内的未花费币，而原文指截至该区块的全部未花费币，即当时的存量。  
-  Proposed fix: 就得到截至任一区块的全部未花费币，以及每枚币的币龄和金额。
-- **F2** (critical, segment 16): “最多比网络时间早两个小时”把时间方向译反了。原文限制的是区块时间戳可以比网络时间晚多久，而不是早多久。  
-  Proposed fix: 且最多比网络时间晚两个小时
-- **F3** (major, segment 25): “按美元计是否为整额”和“以美元计的整额”容易被理解为只要金额没有美分就符合条件。原文说的是折合美元后是否为整档金额；后文所述的漏判也针对这一类金额。  
-  Proposed fix: 将“为了判断一个金额按美元计是否为整额”改为“为了判断某个金额按美元计是否为整档金额”；将“每日收盘价会漏掉一些以美元计的整额”改为“用每日收盘价折算会漏判一些按美元计的整档金额”。
-- **F4** (major, segment 31): “它没有表明什么”可以读成“这项研究没说明任何事”。原文引用的是列明研究未能说明哪些事项的章节标题，并非否定研究结果。  
-  Proposed fix: 每项研究的“本研究未能说明的事项”一节都会列出与其结果相关的局限。
+- **F1** (critical, segment 9): “自 2009 年第一个区块以来” can read as starting with the first block of 2009. The English identifies 2009 as the year of Bitcoin’s first-ever block and says the full node downloads every block from that point.  
+  Proposed fix: 全节点从比特币在 2009 年产生的首个区块开始，下载每个区块，并按照协议规则校验其中的每一笔交易。
+- **F2** (major, segment 10): After “它知道” in segment 9, “它花费了……它创建了……” can make the node sound like the actor. The transaction spends and creates the outputs; the node knows which outputs they are and their exact amounts. “并附有” can also suggest that both sets of amounts are attached to the transaction itself.  
+  Proposed fix: 该交易花费了哪些较早的输出（即该交易的输入）、创建了哪些新输出，以及这些输出各自以 satoshi 计的精确金额；
+- **F3** (major, segment 14): “每枚币的币龄和大小” leaves “大小” open to being read as data size, the sense used for transaction size in segment 13. Here it means the amount of bitcoin in each unspent output.  
+  Proposed fix: 以及每枚未花费币的币龄和金额
+- **F4** (major, segment 20): “一个输出不是一次支付” reads as a categorical statement that an output cannot be a payment. The point is that an output and a payment are not equivalent: some outputs do not pay anyone. The bare “合并” also leaves unclear what is being consolidated, especially immediately after the description of payment batching.  
+  Proposed fix: <b>支付。</b>输出不等同于支付。找零、将多笔支付放在同一笔交易中处理、归并未花费输出以及在自己的钱包之间转账，都会产生不付给任何人的输出（<a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a> [当一笔交易不是一次支付]）。
+- **F5** (major, segment 22): In “一枚币可以在自己的钱包之间移动,” “自己的” grammatically points to the coin. The example depends on both wallets belonging to the same holder: the coin’s age can reset without a sale.  
+  Proposed fix: 某人持有比特币多长时间则是另一回事：持有者可以在自己的钱包之间转移一枚币，即使没有任何人卖出，这枚币的币龄也会归零。
+- **F6** (major, segment 31): “本研究未能说明的事项” suggests things the study failed to explain. “What it doesn’t show” identifies what the evidence cannot establish, consistent with the preceding distinction between limits of the data and lack of effort.  
+  Proposed fix: 每项研究的“本研究无法说明什么”一节，都会列出与其结果相关的局限。
 
 ## Could not verify
 
-- 未提供所引用研究的中文正文，无法核对第 31 段引用的章节标题与各研究页面上的实际标题是否一致。
+- In segment 35, the English does not specify whether “the machine it runs on” refers to the machine running the full node or the one running the data extraction.
