@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-24-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-block-space",
+ "post_sha256": "f5d597945ca61e9646bd8340d3eec4c854eca42990ba1c5779263c1667a08db0",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0145,
+ "usage": {
+  "prompt_tokens": 21632,
+  "completion_tokens": 8767,
+  "total_tokens": 30399,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4294,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a unit correction. The space and fee shares match the study, but the fee comparison is per virtual byte, not per byte.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "“Paid less per byte” changes the denominator. The study measured transaction space in virtual bytes and does not establish the same comparison per raw byte. “Their share of fees is lower” also leaves the comparator implicit.",
+   "fix": "Use “Merges' share of fees is lower than their share of space in every era and counting rule” and “on average they paid less per virtual byte.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Depending on how merges are counted” is accurate, and “merge-shaped” avoids calling every transaction a clean-up. It would help to explain that the broad count captures other activity, so the range is not an estimate of the minimum and maximum shares of genuine tidying.",
+   "fix": "Add “The broadest count also includes other activity with many coins in, so the bars are shares under narrower and broader counting rules, not bounds on genuine tidying.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 image alt",
+   "problem": "“Range bars by era” gives the right percentages, but does not credit the source, specify that space is measured in virtual bytes, or explain what the ends and central marks represent. The final era label does not give the December 13, 2026 cutoff.",
+   "fix": "Add “Share of the space used by transactions (in virtual bytes) and of fees paid that went to merge-shaped transactions, from the strictest counting rule to the broadest”, “The tick is the middle estimate”, and “Source: The Economic Node”. Give the period as “January 1, 2015 to December 13, 2026” and keep the listed values."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The X package includes “Range bars by era” as image alt even though X is text only. The X copy should not rely on the image to supply the study period.",
+   "fix": "Keep X text only and put “January 1, 2015 to December 13, 2026” in the text."
+  }
+ ],
+ "could_not_verify": [
+  "The rendered chart is not supplied, so its on-image source credit, units, date range and caption cannot be checked."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-24-when-fees-rise-bitcoin-clean-ups-get-smaller-short-limits",
+ "post_sha256": "04f17928736eddd768a3fbf33515da7dc427305db71a97b067b3b04a3c97be32",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0145,
+ "usage": {
+  "prompt_tokens": 21632,
+  "completion_tokens": 8767,
+  "total_tokens": 30399,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4294,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The substantive caveats are supported, but the description should explain the counting rules and the test labels in plain language.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1 first paragraph; claim table",
+   "problem": "“Three bounds reported” is less precise than the full explanation. The study reports shares under three counting rules, including a middle estimate. The ends are not bounds on genuine tidying.",
+   "fix": "Use “the bars are shares under narrower and broader counting rules, not bounds on genuine tidying.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, second through fourth paragraphs",
+   "problem": "“Fee coefficients”, “H1 is inconclusive”, and “H3 had about 14% power at its line” read like methods notes. A standalone Short does not tell a newcomer what H1 and H3 measure or what the 14% means.",
+   "fix": "Use “It compares days, so it shows an association with fees, not a price effect”, “the test of frequency was inconclusive”, and “The test had only about 14% power to confirm an effect as large as the pre-set threshold.” Identify the last measure as “the share of merged coins under 10,000 sats.”"
+  }
+ ],
+ "could_not_verify": [
+  "The voice model used and its open-source status, human approval of the narration, the 56-second runtime, and the contents of the subtitles and end card.",
+  "Whether CC BY 4.0 applies to this Short."
+ ],
+ "responses": {}
+}
