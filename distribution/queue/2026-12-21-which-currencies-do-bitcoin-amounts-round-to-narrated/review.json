@@ -1,103 +1,79 @@
 {
  "post": "2026-12-21-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "e13b020bbff12cea72620b95f299c289f905d7d397f312799d7109d8d6ced0ed",
+ "post_sha256": "cbfccc86b4431cbe42582655694fbb7764e641e776db3828e826b9356efcae6b",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "08266f59c3581c9a12a33b1c1ec6918e5388efede3ba9c2b250b0e3858ca6c8b",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0734,
+ "reviewed_with": 8,
+ "cost_usd": 0.0167,
  "usage": {
-  "prompt_tokens": 18391,
-  "completion_tokens": 3666,
-  "total_tokens": 22057,
+  "prompt_tokens": 23893,
+  "completion_tokens": 8584,
+  "total_tokens": 32477,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2370,
+   "reasoning_tokens": 4202,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revisions to the YouTube description. The 2.7-in-100 figure is supported, but the description leaves its measured population implicit and gives the faint euro result without its under-$10,000 limit.",
+ "verdict": "The description reproduces the approved short answer, but it should give the scope and caveat directly. The study does not verify the production claims or the rendered video.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, opening finding",
-   "problem": "“Under $10,000, about 2.7 in every 100 amounts” reads as a figure for Bitcoin amounts generally below that threshold. The denominator is eligible on-chain outputs: amounts of at least 1,000 sats, excluding data outputs. The description also omits the January 2020 to November 2026 study period for this figure.",
-   "fix": "From 2020 to November 2026, about 2.7 in every 100 eligible Bitcoin outputs under $10,000 landed on round dollar figures beyond what chance would give. An output is an amount created by a transaction; eligible outputs are at least 1,000 sats and are not data outputs."
+   "where": "YouTube, description opening",
+   "problem": "“And almost all were under $3,000” leaves the denominator implicit. The study's finding concerns the extra round-dollar amounts, not all amounts or all amounts observed to be round.",
+   "fix": "Replace the clause with “97% of the extra round-dollar amounts were under $3,000.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, euro result",
-   "problem": "“The euro shows a faint pattern in 2023 to 2026” gives the period but drops the size limit. The euro met the study’s rule below $10,000 only; the cell at $10,000 and up did not meet it.",
-   "fix": "The euro shows a faint pattern under $10,000 in 2023 to November 2026, in a side check."
+   "where": "YouTube, description opening",
+   "problem": "“The euro shows a faint pattern in 2023 to 2026” leaves the size limit implicit, and “no yen, pound or yuan pattern was found” leaves out the study's detection caveat. The euro met the descriptive rule under $10,000, not in the larger bin.",
+   "fix": "Specify “the euro under $10,000 in 2023–26” and retain “No yen, pound or yuan pattern was detected, though small ones can be missed.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, comparison across currencies",
-   "problem": "“Far more than in the euro, yuan, yen or pound” attaches the comparison to the pooled dollar figure without identifying the period in which all five currencies can be compared. The euro’s 2020 to 2022 values are not interpretable, and the ordering is descriptive.",
-   "fix": "The dollar is far ahead of the other four under $10,000 in 2023 to November 2026, the years in which each can be measured."
+   "where": "YouTube, description before the study link",
+   "problem": "“The full study, with its limits and evidence, is on the page” sends readers elsewhere for the key interpretive limit. The description itself does not distinguish measured roundness from proof of who chose the dollar.",
+   "fix": "Add “Round dollar amounts are a clue to the unit an amount was set in, not proof.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 4,
-   "where": "YouTube part 1, concentration below $3,000",
-   "problem": "“Almost all were under $3,000” leaves it unclear whether this refers to all measured amounts or to the extra round-dollar amounts. The study reports 97% for the latter.",
-   "fix": "97% of the extra round-dollar amounts were under $3,000."
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, description opening",
+   "problem": "“About 2.7 in every 100 amounts” has no measurement period. The later “2023 to 2026” refers to the euro, not the headline dollar estimate.",
+   "fix": "Add “from 2020 to November 2026” to the dollar finding."
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1, yen, pound and yuan result",
-   "problem": "“No yen, pound or yuan pattern was found” reports non-detection rather than absence, but leaves out the study’s useful qualification that small patterns can be missed.",
-   "fix": "No yen, pound or yuan pattern was detected, though small ones can be missed."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "rule": 3,
-   "where": "YouTube part 1, before the study link",
-   "problem": "“The full study, with its limits and evidence, is on the page and in our podcast” points readers elsewhere for the key interpretive limit. The description does not claim to measure payments or people, but it does not explain that a wallet or payment service could have chosen the dollar.",
-   "fix": "Amounts, not people: the chain can't tell whether a person, their wallet or a payment service chose the dollar, or where anyone lives."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
    "rule": 5,
-   "where": "Video chart card and video alt text",
-   "problem": "“The study’s key chart” does not tell a reader what the chart shows. The supplied copy gives no chart-specific source, units, date range or meaningful caption, and the rendered card is not available to check.",
-   "fix": "Retain the published key-chart caption and “Source: The Economic Node” on the chart card. In the video alt text, identify it as a “Horizontal bar chart of the extra share of outputs on round amounts under $10,000, 2023 to November 2026: US dollar 2.57%, euro 0.19%, yuan 0.15%, yen −0.01%, pound −0.09% (no excess).”"
-  },
-  {
-   "id": "F8",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube part 1, sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise line into the byline and changes its opening capital.",
-   "fix": "Set “Understanding Bitcoin's economy, one finding at a time.” as a separate sentence. Keep the tagline unchanged."
+   "where": "Narrated video, key chart and video alt text",
+   "problem": "“The study's key chart” names an asset but gives none of its data, units, period or caption in the alt text. The supplied material also does not show what attribution and caption appear on screen.",
+   "fix": "Use the published key-chart alt and retain its published caption and “Source: The Economic Node.” on screen."
   }
  ],
  "could_not_verify": [
-  "Whether the narration uses Phonon and whether that model is open source.",
-  "Whether every word between the opening and closing matches the three published sections, and whether a human editor approved the narration as used.",
-  "Whether the video is 2:57 long, the chapter timestamps are correct, and the video contains the stated cards and subtitles of every sentence.",
-  "Whether the rendered chart card retains the published source, units, date range and caption.",
-  "Whether the podcast contains the full study.",
-  "Whether CC BY 4.0 applies to the narrated video."
+  "Whether the voice used was Phonon and whether Phonon is an open-source text-to-speech model.",
+  "Whether every narrated word outside the opening and closing matches the published page, and whether a human editor approved this narration. The source documents approval of the study.",
+  "Whether the full study is in the podcast.",
+  "The 2:57 runtime, chapter timestamps, card sequence, on-screen chart and subtitles of every sentence.",
+  "Whether the narration or video is licensed CC BY 4.0; the source specifies CC0 for the aggregates and MIT for the published code."
  ],
  "responses": {}
 }
