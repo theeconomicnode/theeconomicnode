@@ -4,8 +4,8 @@
 # match the rules below. Bitcoin-only; price talk, trading, altcoins and promotions are left out.
 #
 # How it runs: the "Bluesky feed" workflow builds the post list every 30 minutes and saves it on the `bsky-feed`
-# branch; a small server (a free Hugging Face Space, code in tools/distribute/bsky_feed_space/) answers Bluesky's
-# requests from that list. Our site serves the feed's identity file /.well-known/did.json, so the server can move
+# branch; a small server (a Cloudflare Worker on the free plan, code in tools/distribute/bsky_feed_worker/) answers
+# Bluesky's requests from that list. Our site serves the feed's identity file /.well-known/did.json, so the server can move
 # without the feed changing.
 
 [feed]
@@ -13,8 +13,9 @@ rkey = "bitcoin-econ"                       # the feed's record name on our Blue
 name = "Bitcoin Economics"                  # at most 24 characters
 description = "Posts about Bitcoin as an economic system: money, payments, fees, saving, adoption and research. No price talk, trading or altcoins. Automatic, by The Economic Node (theeconomicnode.com)."
 did = "did:web:theeconomicnode.com"         # served as /.well-known/did.json by build.py
-space = "theeconomicnode/bitcoin-economics-feed"                       # Hugging Face Space that serves the feed
-endpoint = "https://theeconomicnode-bitcoin-economics-feed.hf.space"   # that Space's address (the did.json service)
+# The Worker's address (https://bitcoin-economics-feed.<account>.workers.dev), set once it is first deployed; until
+# then the site writes no did.json and the feed is not registered.
+endpoint = ""
 source = "https://raw.githubusercontent.com/theeconomicnode/theeconomicnode/bsky-feed/feed.json"
 hours = 72                                  # how far back posts are kept
 max_posts = 150

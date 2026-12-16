@@ -466,6 +466,17 @@ The package `theeconomicnode` (folder `python/`, workflow `pypi.yml`) lets anyon
 
 That's all. The first release goes out on the next change to `studies.json`, or straight away if an agent starts the workflow.
 
+## 21. Cloudflare: the server for the Bluesky feed (5 minutes, once; approved December 16, 2026)
+
+The Bluesky feed "Bitcoin Economics" needs a tiny always-on server, which GitHub Pages can't be. Cloudflare Workers' free plan runs it at no cost; after this, an agent deploys and updates it, and nothing recurring needs you.
+
+1. Go to https://dash.cloudflare.com/sign-up and sign up with the research mailbox (research@mail.theeconomicnode.com). Confirm the email. Free plan; no card is needed.
+2. In the dashboard open **Workers & Pages**. If it asks for a workers.dev subdomain, type `theeconomicnode` (or the closest one available) and save. On the same page, copy the **Account ID** shown on the right.
+3. Click your profile icon → **My Profile → API Tokens → Create Token**, use the template **Edit Cloudflare Workers**, set **Account Resources** to your account and **Zone Resources** to **All zones**, then **Continue to summary → Create Token**, and copy the token.
+4. GitHub: **Settings → Environments → distribution → Add environment secret**, twice: `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the Account ID).
+
+That's all. An agent then deploys the Worker, records its address in `distribution/bluesky-feed.toml` and registers the feed.
+
 ## What happens afterwards
 
 Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.

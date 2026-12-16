@@ -5,23 +5,21 @@ bsky_feed.py: the Bluesky custom feed "Bitcoin Economics" (founder approval, Dec
   python3 tools/distribute/bsky_feed.py build --out feed.json     search Bluesky, apply the rules, write the post list
   python3 tools/distribute/bsky_feed.py build --dry-run           print what the feed would hold, write nothing
   python3 tools/distribute/bsky_feed.py register                  create or update the feed's record on our account
-  python3 tools/distribute/bsky_feed.py space                     create or update the Hugging Face Space that serves it
   python3 tools/distribute/bsky_feed.py health                    ask the served feed for its first page
 
 Settings and rules: distribution/bluesky-feed.toml. Secrets (GitHub environment `distribution`): BLUESKY_HANDLE (a
-variable), BLUESKY_APP_PASSWORD, and for `space` HF_TOKEN with HF_NAMESPACE. Nothing here posts, replies, follows or
+variable) and BLUESKY_APP_PASSWORD. Nothing here posts, replies, follows or
 messages anyone: the feed only lists public posts that match the rules, newest and most engaged first.
 
 How the pieces fit: Bluesky asks the feed's DID (did:web:theeconomicnode.com, whose /.well-known/did.json build.py
-writes) where the feed is served; that is the Space, a tiny server (tools/distribute/bsky_feed_space/app.py) that
-answers app.bsky.feed.getFeedSkeleton from the list `build` saved on the `bsky-feed` branch. GitHub Pages can't
-serve that request itself (it would not send it as JSON).
+writes) where the feed is served; that is a Cloudflare Worker on the free plan (tools/distribute/bsky_feed_worker/), which
+answers app.bsky.feed.getFeedSkeleton from the list `build` saved on the `bsky-feed` branch. GitHub Pages can't serve
+that request itself (it would not send it as JSON), and Hugging Face now charges for server Spaces (Dec 2026).
 """
 import argparse, datetime as dt, json, math, os, re, sys, tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CONFIG = os.path.join(ROOT, 'distribution', 'bluesky-feed.toml')
-SPACE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bsky_feed_space')
 TIMEOUT = 30
 
 
@@ -216,25 +214,12 @@ def register(args, cfg):
     print(f'https://bsky.app/profile/{bs.did}/feed/{f["rkey"]}')
 
 
-def space(args, cfg):
-    """Creates (once) and updates the Hugging Face Space that serves the feed: a Docker Space running app.py."""
-    from huggingface_hub import HfApi
-    f = cfg['feed']
-    api = HfApi(token=os.environ['HF_TOKEN'])
-    if args.dry_run:
-        print('would upload', sorted(os.listdir(SPACE_DIR)), 'to space', f['space']); return
-    api.create_repo(f['space'], repo_type='space', space_sdk='docker', exist_ok=True, private=False)
-    for k, v in (('FEED_SOURCE', f['source']), ('FEED_DID', f['did'])):
-        api.add_space_variable(f['space'], k, v)
-    api.upload_folder(folder_path=SPACE_DIR, repo_id=f['space'], repo_type='space',
-                      commit_message='Update the Bitcoin Economics feed server', ignore_patterns=['__pycache__/*', 'test_*'])
-    print(f'space updated: https://huggingface.co/spaces/{f["space"]} -> {f["endpoint"]}')
-
-
 def health(args, cfg):
-    """Asks the served feed for its first page, the way Bluesky does; also keeps the free Space awake."""
+    """Asks the served feed for its first page, the way Bluesky does."""
     import requests
     f = cfg['feed']
+    if not f.get('endpoint'):
+        print('no endpoint in distribution/bluesky-feed.toml yet (the Worker is not deployed): nothing to check'); return
     r = requests.get(f'{f["endpoint"]}/xrpc/app.bsky.feed.getFeedSkeleton', params={'feed': 'x', 'limit': 5}, timeout=90)
     ok = r.status_code == 200 and r.headers.get('content-type', '').startswith('application/json') and 'feed' in r.json()
     print(f'served feed: HTTP {r.status_code}, {r.headers.get("content-type")}, '
@@ -245,13 +230,13 @@ def health(args, cfg):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('action', choices=['build', 'register', 'space', 'health'])
+    ap.add_argument('action', choices=['build', 'register', 'health'])
     ap.add_argument('--out', default='feed.json')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--config', default=CONFIG)
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
-    {'build': build, 'register': register, 'space': space, 'health': health}[args.action](args, cfg)
+    {'build': build, 'register': register, 'health': health}[args.action](args, cfg)
 
 
 if __name__ == '__main__':

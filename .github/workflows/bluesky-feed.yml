@@ -2,9 +2,9 @@ name: "Distribution: Bluesky feed and starter pack"
 # The Bluesky custom feed "Bitcoin Economics" and the starter pack (founder approval, December 16, 2026;
 # tools/distribute/bsky_feed.py, tools/distribute/bsky_starter.py, distribution/bluesky-feed.toml).
 # Every 30 minutes: rebuild the feed's post list from public Bluesky posts and save it on the `bsky-feed` branch (one
-# commit, replaced each time), then ask the serving Space for a page (health check; it also keeps the free Space awake).
+# commit, replaced each time), then ask the serving Cloudflare Worker for a page (health check).
 # Nothing is posted, followed, messaged or replied to. One-off tasks run by hand: register the feed record, create or
-# update the Space, find starter-pack candidates (saved only to the private research repo), check or publish the pack.
+# deploy the Worker (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, distribution/SETUP.md section 21), find starter-pack candidates (saved only to the private research repo), check or publish the pack.
 on:
   schedule:
     - cron: '7,37 * * * *'
@@ -13,7 +13,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [build, space, register, health, starter-candidates, starter-check, starter-publish]
+        options: [build, worker, register, health, starter-candidates, starter-check, starter-publish]
         default: build
       dry_run:
         description: 'Dry run: change nothing'
@@ -59,13 +59,13 @@ jobs:
         if: env.TASK == 'build' || env.TASK == 'health'
         continue-on-error: ${{ env.TASK == 'build' }}
         run: python3 tools/distribute/bsky_feed.py health
-      - name: Create or update the Space that serves the feed
-        if: env.TASK == 'space'
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          pip install --quiet huggingface_hub
-          python3 tools/distribute/bsky_feed.py space $DRY
+      - name: Deploy the Worker that serves the feed
+        if: env.TASK == 'worker' && env.DRY == ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: tools/distribute/bsky_feed_worker
       - name: Register the feed on our Bluesky account
         if: env.TASK == 'register'
         run: python3 tools/distribute/bsky_feed.py register $DRY
