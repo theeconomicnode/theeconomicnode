@@ -1,78 +1,102 @@
 {
  "post": "2026-12-16-when-bitcoin-blocks-come-slower-fees-rise-narrated-v2",
- "post_sha256": "3a898f0ad80a0f3ae4407431cc7124bc0639d0f28a7b036eb363b528b5cb2dde",
+ "post_sha256": "f4022bbbd22a795a24355f7ef752a917d1120de6d1f933a7cecad9838fb116cc",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0688,
+ "cost_usd": 0.0651,
  "usage": {
-  "prompt_tokens": 14506,
-  "completion_tokens": 3974,
-  "total_tokens": 18480,
+  "prompt_tokens": 14477,
+  "completion_tokens": 3616,
+  "total_tokens": 18093,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2880,
+   "reasoning_tokens": 2362,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No critical issue in the supplied wording. The claim table matches the study, but the YouTube description should give the measured result and answer the question it raises about competition; the chart treatment still needs checking against the video.",
+ "verdict": "No publication-blocking error in the stated result: the 36% estimate and the unresolved tests match the study. Clarify that the evidence does not establish why fee rates rose, and verify the chart labelling and human-approval claim against the finished video.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1, opening question and finding",
-   "problem": "The description asks “is that just competition for space?” but answers only whether fee rates rose. “The full study, with its limits and evidence, is on the page” does not tell viewers that the study could not distinguish ordinary competition from deliberate restriction.",
-   "fix": "Add after the finding: “What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
+   "rule": 3,
+   "where": "YouTube part 1, opening question and answer",
+   "problem": "“Yes, strongly” follows both “do bitcoin fees rise” and “is that just competition for space?” The unresolved tests and the caveat about individual pools point to the right reading, but the opening does not plainly say that the study could not distinguish the two explanations.",
+   "fix": "Drop “Yes, strongly” and add: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, finding paragraph",
-   "problem": "“More slowly than usual” and “most of all for the cheapest transactions” reproduce the approved finding, but leave the comparison and the measure implicit. The study compares consecutive two-week periods and finds the largest percentage change at the cheap end of the fee-rate distribution. The 36% estimate in the claim table is absent from the public description.",
-   "fix": "Add: “We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024.” Then give the published estimate: “When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves.” Use “the largest percentage rise was at the cheap end of the market.”"
+   "where": "YouTube part 1, 36% estimate",
+   "problem": "“When blocks came 10% slower, the median fee rate was about 36% higher (2016–2024)” gives the right figure and dates, but not the comparison behind the estimate. Readers could take it as a day-to-day result rather than a comparison between consecutive two-week periods.",
+   "fix": "Add “We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024.” Clarify “10% slower” with “10% fewer a day” and retain “allowing for bitcoin price moves.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
    "where": "Video title",
-   "problem": "“When bitcoin blocks come slower, fees rise” is the published title, and the description gives the test window. Seen on its own, the title can read as a general claim about fees rather than a 2016–2024 finding about fee rates. The study reports no clear median fee-rate response in 2025–26.",
-   "fix": "Use “Slower blocks, higher fee rates (2016–2024)”."
+   "problem": "“When bitcoin blocks come slower, fees rise” reproduces the study title, but on its own it does not distinguish fee rates from total fees or identify the test window. The description supplies both qualifications; the title may be seen without it.",
+   "fix": "Use “From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt text and on-screen chart",
-   "problem": "“Over the study's key chart” describes the layout, not the evidence. The alt text omits the plotted measures, period, source and result. It mentions a caption but does not establish that the video retains the chart's units and source.",
-   "fix": "Add the study's chart description: “Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9.” Check that the frame retains the caption “Faster blocks, cheaper fees”, the original axis labels and units, the date range, and the source: “The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
+   "where": "Video chart and video alt",
+   "problem": "“The study's key chart, shown large beside the title” describes the layout, not what the chart shows. The alt mentions a caption but does not establish that the video retains the chart's source, units, date range or explanatory caption.",
+   "fix": "Keep the published caption “Faster blocks, cheaper fees,” the axis labels and units, “Change from one two-week period to the next, 241 pairs, 2016–2024,” and the published source line visible. Use the study's key-chart alt for the chart portion of the video alt."
   },
   {
    "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1, narration disclosure",
+   "problem": "“Every word is the published text, approved by a human editor” can read as approval of the narration wording. The study metadata records founder approval for publication, while the page audit trail still says “Pending”; neither establishes approval of the video script.",
+   "fix": "Remove “approved by a human editor” unless approval of the narration wording is documented."
+  },
+  {
+   "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, narration paragraph and study-link label",
-   "problem": "“Apart from the opening and closing that say so, every word is the published text” and “its frozen protocol, data, code and reviews” give production and methods details more room than the result. The AI-voice disclosure is useful; the process detail need not interrupt the finding, evidence and caveat.",
-   "fix": "Keep the AI-voice disclosure brief and place it after the result and caveat. Shorten the link label to “The study” and keep the existing study URL."
+   "where": "YouTube part 1, short answer",
+   "problem": "“Fee rate,” “the cheap end” and “pool concentration” are left unexplained. A newcomer may also miss that “most” describes the largest percentage rise, not the largest increase in total fees.",
+   "fix": "Gloss fee rate as “the fee a transaction offers for each unit of block space it uses.” Use “the largest percentage rise was at the cheap end of the market” and “whether full blocks, or a few large mining pools, make the effect stronger.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, study-link placement",
+   "problem": "The production paragraph beginning “The study's summary, read by an AI-generated voice” separates the caveat from the study link.",
+   "fix": "Move the study link directly after “What it does not show,” then keep the narration disclosure below it."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” lowercases the opening word of the fixed promise line.",
+   "fix": "Set the promise line as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "Whether Phonon generated the narration and is an open-source text-to-speech model.",
-  "Whether every word outside the opening and closing matches the published text and whether a human editor approved that wording. The study changelog records founder approval for publication, while the page audit trail still marks it pending; neither establishes approval of the video wording.",
-  "Whether the podcast contains the full study, including its limits and evidence.",
-  "The 2:49 runtime, chapter timings, subtitle completeness, and on-screen chart layout, caption, units and source.",
-  "Whether CC BY 4.0 applies to the video. The study identifies CC0 for the data and MIT for the code."
+  "Whether Phonon is the open-source text-to-speech model used in the finished video.",
+  "Whether the narration matches the cited published sections word for word outside the opening and closing, and whether a human editor approved the narration wording.",
+  "The 2:49 runtime, chapter timestamps, subtitle coverage, and the chart's actual layout, source line, units, date range and caption in the finished video.",
+  "Whether the full study is available in the podcast.",
+  "Whether CC BY 4.0 applies to the video or narration; the source specifies CC0 for data and MIT for code."
  ],
  "responses": {}
 }
