@@ -1,0 +1,63 @@
+name: "Distribution: Datawrapper charts"
+# Puts each published study's charts on Datawrapper with their data, source and CC BY 4.0 credit
+# (tools/distribute/datawrapper.py; founder, Dec 15, 2026: automatic, no River). Runs when a chart spec or a study's
+# data changes, daily as a retry, and by hand. On while the secret DATAWRAPPER_TOKEN is set; off with the variable
+# DATAWRAPPER_ENABLED=false. Records (chart ids, public URLs) live on distribution-log under datawrapper/.
+on:
+  push:
+    branches: [main]
+    paths: ['distribution/datawrapper/**', 'studies/*/outputs/*.csv', 'studies/*/study.json', 'studies.json']
+  schedule:
+    - cron: '43 12 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: list what would be created or updated, send nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: write        # chart records on distribution-log
+concurrency:
+  group: datawrapper
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load chart records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --quiet origin distribution-log
+          git worktree add --quiet --detach state FETCH_HEAD
+      - name: Create or update the charts
+        env:
+          DATAWRAPPER_TOKEN: ${{ secrets.DATAWRAPPER_TOKEN }}
+          DATAWRAPPER_ENABLED: ${{ vars.DATAWRAPPER_ENABLED }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/datawrapper.py sync --state state --dry-run
+          else
+            python3 tools/distribute/datawrapper.py sync --state state
+          fi
+      - name: Save the chart records
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Datawrapper charts: run ${{ github.run_id }}"
+            saved=no
+            for i in 1 2 3 4 5; do
+              if git push --quiet origin HEAD:distribution-log; then saved=yes; break; fi
+              sleep $((i * 5)); git pull --quiet --rebase origin distribution-log || git rebase --abort
+            done
+            if [ "$saved" != yes ]; then echo "::error::could not save the records to distribution-log"; exit 1; fi
+          fi

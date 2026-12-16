@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
@@ -80,9 +81,9 @@ form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;b
 .b-study{background:var(--ink);color:var(--bg)}
 .b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
 .kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
-dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats{display:grid;grid-template-columns:minmax(128px,max-content) 1fr;gap:8px 12px;align-items:baseline;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:contents}
 dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
-@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+@media (max-width:440px){dl.cats{grid-template-columns:1fr;row-gap:2px}dl.cats dd{margin-bottom:6px}}
 ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
 ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
 ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
@@ -110,6 +111,7 @@ ul.register .muted{font-size:14px;margin-left:6px}ul.register .rsum{margin:6px 0
 .data-through p{margin:6px 0}
 /* Translations (tools/translate): language switch on English pages, label on translated pages */
 .tr-label{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.tr-kept{border-left:3px solid var(--line);padding-left:14px;margin:0 0 16px}.tr-kept>p.muted{font-size:var(--t-small);margin:0 0 4px}
 .tr-label p{margin:0}
 .listen{margin:-6px 0 24px;font-size:var(--t-small);color:var(--ink2)}.listen summary{cursor:pointer;width:fit-content}.listen summary:hover{color:var(--ink)}.listen audio,.episodes audio{display:block;width:100%;max-width:560px;margin:10px 0 6px}.listen p{margin:0;color:var(--ink3)}
 /* Site UI/UX audit (founder decision, Dec 13, 2026). Header Subscribe: same restraint as the other links, set apart

@@ -11,7 +11,9 @@ const [base = 'https://theeconomicnode.com', out = 'live-ux.md', shots = 'live-u
 fs.mkdirSync(shots, { recursive: true });
 const PAGES = ['/', '/research/', '/research/?topic=monetary-structure', '/research/does-anyone-price-in-bitcoin/',
   '/research/small-bitcoin-coins-are-spent-more-often/', '/methods/', '/methods/notes/how-to-cite-our-research/', '/about/',
-  '/contact/', '/subscribe/', '/support/', '/verify/'];
+  '/contact/', '/subscribe/', '/support/', '/verify/',
+  // Added in the Dec 16, 2026 audit: pages new that day, plus the newest study and the corrections page.
+  '/data/', '/charts/', '/releases/', '/research-index/', '/corrections/', '/research/when-bitcoin-blocks-come-slower-fees-rise/'];
 const SIZES = [['phone', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 900 }]];
 const IGNORE_CONSOLE = /goatcounter|gc\.zgo\.at/i;
 const lines = [`# Live UI/UX check: ${base}`, '', `Run ${new Date().toISOString()}.`, ''];

@@ -5,22 +5,22 @@
 <h2>Where to find it</h2>
 <p>Under each reusable chart on a study page is a collapsed control, <b>Embed this chart</b>, with:</p>
 <ul>
-<li><b>Download SVG:</b> the chart with a credit band drawn underneath it: the study's title and period, the licence and the study's address;</li>
+<li><b>Download SVG:</b> the chart with a credit band drawn underneath it: the study's title and period, the license and the study's address;</li>
 <li><b>Copy image URL</b> and <b>Copy HTML embed code</b>, for linking the same image from your own page;</li>
 <li><b>Data:</b> the exact numbers behind the chart, as CSV;</li>
 <li><b>HTML snippet file:</b> the embed code as a plain-text file.</li>
 </ul>
-<p>Every reusable chart from every study is also listed in one file, <a href="/data/charts.json">/data/charts.json</a>, with its image, embed SVG, snippet, data, caption, alt text, credit, licence and the study's "does not show" line.</p>
+<p>Every reusable chart from every study is also listed in one file, <a href="/data/charts.json">/data/charts.json</a>, with its image, embed SVG, snippet, data, caption, alt text, credit, license and the study's "does not show" line.</p>
 
 <h2>The easiest option: download the image</h2>
 <p>An SVG is an open, plain-text image format supported by current browsers and many publishing tools. It scales to any size without blurring. Because the credit is part of the picture, not a caption beside it, it survives being copied, cropped from a web page, pasted into a document or screenshotted. The study's main chart is at <a href="/research/does-anyone-price-in-bitcoin/embed/trend.svg">embed/trend.svg</a>; its credit band reads:</p>
 <pre><code>Source: The Economic Node, "Does anyone price in bitcoin?"
 (2010-08-16 to 2026-12-09 (blocks 0 to 979,414; 2026 partial)). CC BY 4.0
 theeconomicnode.com/research/does-anyone-price-in-bitcoin/</code></pre>
-<p>Please don't crop the band off. It is the attribution the licence asks for, and it points readers to the limitations that go with the chart.</p>
+<p>Please don't crop the band off. It is the attribution the license asks for, and it points readers to the limitations that go with the chart.</p>
 
 <h2>On a web page</h2>
-<p>The HTML snippet is a standard <code>&lt;figure&gt;</code>: the image, linked to the study, with a caption that carries the finding, the credit and the licence. It works in any page or any publishing tool that accepts HTML, and needs no script and no tracking. The study's main chart:</p>
+<p>The HTML snippet is a standard <code>&lt;figure&gt;</code>: the image, linked to the study, with a caption that carries the finding, the credit and the license. It works in any page or any publishing tool that accepts HTML, and needs no script and no tracking. The study's main chart:</p>
 <pre><code>&lt;figure style="margin:0;max-width:600px"&gt;
   &lt;a href="https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"&gt;
     &lt;img src="https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/embed/trend.svg"
@@ -58,4 +58,4 @@ for c in json.load(urllib.request.urlopen(URL))["charts"]:
 <p>A chart shows a pattern; the study says what it does and doesn't mean. Its main chart shows bitcoin-round amounts falling, but "no result here shows that goods or services are priced in dollars, or in bitcoin." When a chart is used to support an argument, linking or quoting that line keeps the argument from going further than the evidence. If you redraw a chart from our data in your own style, credit the study as the source of the data, and describe the measure as the study does: outputs, not payments.</p>
 
 <h2>What this note does not cover</h2>
-<p>Citing a study, its dataset or a single finding in writing, and working with the data itself, have their own notes. The licence terms in full are on our <a href="/licence/">licence page</a>.</p>
+<p>Citing a study, its dataset or a single finding in writing, and working with the data itself, have their own notes. The license terms in full are on our <a href="/licence/">license page</a>.</p>

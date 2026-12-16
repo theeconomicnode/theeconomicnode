@@ -10,6 +10,7 @@ SPEC is JSON:
    "slides": [{"image": "path/to/chart-card.png", "caption": "<the published sentence for this chart>"}, ...],
    "url": "https://theeconomicnode.com/research/<slug>/",
    "summary": "<the study's published one-sentence finding>",   (optional; shown and read on the title card)
+   "cover": "path/to/key-chart-card.png",                   (optional; the chart on the title card, default: first slide)
    "narrate": true}                                          (optional, default true when "summary" is set)
 
 Every caption must be a sentence from the published page (PLAYBOOK.md): the video adds no claim. Frames are drawn in the
@@ -63,21 +64,37 @@ def _footer():
 
 
 def frame_title(spec):
-    kicker = html.escape(spec.get('kicker', 'Research'))
+    """The first frame, which is the cover on TikTok and Instagram and a likely Shorts pick. Founder, Dec 15, 2026: covers
+    always show the chart, in the layout of the model reel ("Does anyone price in bitcoin?"): orange rule along the top,
+    wordmark, a small upper-case label, the title in the serif, then the study's key chart across the full width."""
+    from card import LINE
+    kicker = html.escape(spec.get('kicker', 'The finding'))
     summ = spec.get('summary')
-    tsize = 92 if not summ else 80 if len(spec['title']) <= 70 else 70
-    extra = (f'<div style="margin-top:48px;padding-left:28px;border-left:6px solid {BTC_BRAND};font:500 44px/1.32 {SANS};'
-             f'color:{INK};text-wrap:pretty">{html.escape(summ)}</div>') if summ else ''
+    img = cover_image(spec)
+    tsize = 58 if len(spec['title']) <= 70 else 52
+    extra = (f'<div style="margin-top:28px;font:500 36px/1.34 {SANS};color:{INK2};text-wrap:pretty">'
+             f'{html.escape(summ)}</div>') if summ else ''
+    chart = (f'<img src="file://{os.path.abspath(img)}" style="display:block;width:100%;height:auto;max-height:100%;'
+             f'object-fit:contain;object-position:top;border:1px solid {LINE};border-radius:12px;background:#fff">') if img else (
+             f'<div style="font:500 36px/1 {SANS};color:{INK2}">{html.escape(SITE["domain"])}</div>')
     return shell(W, H, f'''
-<div style="position:absolute;inset:0;background:{SOFT}"></div>
-<div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;inset:0;background:#fff"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:12px;background:{BTC_BRAND}"></div>
 {_header(voice=narrates(spec))}
-<div style="{_safe_box(f'padding-left:24px')}">
-  <div style="font:600 32px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{kicker}</div>
-  <div style="margin-top:36px;font:600 {tsize}px/1.08 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
-  {extra}
-  <div style="margin-top:56px;font:500 36px/1 {SANS};color:{INK2}">{html.escape(SITE["domain"])}</div>
+<div style="position:absolute;left:{SAFE[3]}px;right:{SAFE[3]}px;top:250px;bottom:{SAFE[2]}px;display:flex;flex-direction:column;gap:40px">
+  <div>
+    <div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">{kicker}</div>
+    <div style="margin-top:22px;font:600 {tsize}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(spec["title"])}</div>
+    {extra}
+  </div>
+  <div style="flex:1;min-height:0;margin:0 -32px">{chart}</div>
 </div>''')
+
+
+def cover_image(spec):
+    """The chart on the title card: spec "cover" (the study's key chart card), else the first slide's chart."""
+    img = spec.get('cover') or next((sl.get('image') for sl in spec.get('slides', []) if sl.get('image')), None)
+    return img if img and os.path.isfile(img) else None
 
 
 def narrates(spec):
@@ -189,8 +206,8 @@ def make(spec, out):
             cmd += ['-i', wav]
         else:
             cmd += ['-f', 'lavfi', '-t', f'{total:.2f}', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']
-        chains = [f'[{i}:v]scale={W}:{H},format=yuv420p,setsar=1,fade=t=in:st=0:d={FADE},fade=t=out:st={t - FADE:.3f}:d={FADE}[v{i}]'
-                  for i, t in enumerate(durs)]
+        chains = [f'[{i}:v]scale={W}:{H},format=yuv420p,setsar=1,{f"fade=t=in:st=0:d={FADE}," if i else ""}fade=t=out:st={t - FADE:.3f}:d={FADE}[v{i}]'
+                  for i, t in enumerate(durs)]   # no fade-in on the first frame: it is the cover (TikTok, Instagram), never black
         bar = f"drawbox=x=0:y=0:w='iw*t/{total:.3f}':h=10:color=0xF7931A@1:t=fill"   # progress along the top
         filt = (';'.join(chains) + ';' + ''.join(f'[v{i}]' for i in range(len(durs))) + f'concat=n={len(durs)}:v=1:a=0[c];'
                 f'[c]{bar}[v]')

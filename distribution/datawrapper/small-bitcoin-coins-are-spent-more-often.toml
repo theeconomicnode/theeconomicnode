@@ -1,0 +1,70 @@
+# Datawrapper copies of this study's charts (tools/distribute/datawrapper.py). Titles are the page's own chart headings.
+# The charts are drawn from the published outputs/series.json and data/results016c-q.json; the values here are the
+# ones the page draws (shares shown as percent).
+
+[[chart]]
+file = "count.svg"
+type = "d3-lines"
+title = "Small coins are spent more often than coins of the same age used to be"
+source = "outputs/series.json"
+rows = ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
+columns = ["{label}", "count_small.{row}.R", "count_mid.{row}.R", "count_large.{row}.R"]
+labels = ["Year", "Under 0.01 BTC", "0.01–1 BTC", "1 BTC or more"]
+notes = "Extra spends per coin each year: coins spent per year, actual minus what 2013–16 spending rates for coins of the same age predict. Coins of 1,000 sats or more; coins, not people. 2026 runs to December 11 and is descriptive only."
+
+[[chart]]
+file = "mix.svg"
+type = "d3-area"
+title = "The coins got older"
+source = "outputs/series.json"
+rows = ["2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
+columns = ["{label}", "value_mix.{row}.<1q", "value_mix.{row}.2-3q", "value_mix.{row}.1-2y", "value_mix.{row}.2-4y", "value_mix.{row}.4-8y", "value_mix.{row}.8y+"]
+labels = ["Year", "Under 3 months (%)", "3–12 months (%)", "1–2 years (%)", "2–4 years (%)", "4–8 years (%)", "8+ years (%)"]
+scale = 100
+digits = 1
+notes = "Share of bitcoin held in coins of each age (mean over the year's quarters). Coins of 1,000 sats or more. 2026 runs to December 11."
+
+[[chart]]
+file = "lines.svg"
+type = "d3-lines"
+title = "Older coins explain part of the slowdown"
+source = "outputs/series.json"
+rows = ["2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
+columns = ["{label}", "value_all.{row}.A", "value_all.{row}.M", "value_all.{row}.F"]
+labels = ["Year", "Actual", "Ageing alone", "Fixed age mix"]
+notes = "Bitcoin spent each year from existing coins, as a share of those coins (yearly rate). Ageing alone: what 2013–16 spending rates by age predict for that year's age mix. Fixed age mix: that year's rates applied to the 2013–16 age mix. 2026 runs to December 11 and is descriptive only."
+
+[[chart]]
+file = "spec.svg"
+type = "tables"
+title = "How you group coins by age changes the answer"
+source = "data/results016c-q.json"
+rows = "sensitivity.specs"
+columns = ["bands", "min_size", "base", "share_accounted"]
+labels = ["Age groups", "Smallest coins counted", "Base period", "Share of the slowdown older coins alone explain (%)"]
+scale = 100
+digits = 0
+notes = "27 ways of running the test. The bar set before the run was half (50%). Slowdown: 2016–17 to 2023–25."
+
+[chart.value_labels]
+primary6 = "First 3 months separate"
+alt6 = "First 6 months separate"
+coarse5 = "Under 1 year combined"
+"dec>=3" = "1,000 sats"
+"dec>=4" = "10,000 sats"
+all = "All coins"
+"2013-16" = "2013–16"
+"2012-15" = "2012–15"
+"2014-17" = "2014–17"
+
+[[chart]]
+file = "hazard.svg"
+type = "d3-lines"
+title = "Old coins are spent more than they were"
+source = "outputs/series.json"
+rows = ["<1q", "2-3q", "1-2y", "2-4y", "4-8y", "8y+"]
+row_labels = ["Under 3 months", "3–12 months", "1–2 years", "2–4 years", "4–8 years", "8+ years"]
+columns = ["{label}", "value_hazard_by_era.2013–16.{row}", "value_hazard_by_era.2017–21.{row}", "value_hazard_by_era.2022–25.{row}"]
+labels = ["Age of the coin", "2013–16", "2017–21", "2022–25"]
+blank = ["value_hazard_by_era.2013–16.8y+"]
+notes = "Bitcoin spent each year as a share of the bitcoin held in coins of that age (yearly rate; 0.1 = a tenth a year). The page draws this on a log scale. No coins were 8 years old before 2017, so 2013–16 has no value there."
