@@ -215,7 +215,7 @@ def structure_errors(page_text):
         errs.append('<!-- where-next --> must come after layer 1, before layer 2')
     return errs
 
-from plain_words import AUDIT_WORDING, PLAIN_TOP_TERMS, PLAIN_TOP_RE  # noqa: E402  (shared with the email digest)
+from plain_words import AUDIT_WORDING, PLAIN_TOP_TERMS, PLAIN_TOP_RE, PAGE_TOP_RE  # noqa: E402  (shared with the email digest)
 
 
 FINDING_MAX_WORDS = 30  # founder, December 13, 2026: hard limit
@@ -235,7 +235,7 @@ def plain_top(page_text):
     top = re.sub(r'</(?:h[1-6]|li|p|b)>', lambda m: '. ' if m.group(0) != '</b>' else ' ', top)
     text = html.unescape(re.sub(r'<[^>]+>', ' ', top))
     text = re.sub(r'(?:\s*\.\s*){2,}', '. ', text)
-    hits = sorted({m.group(0).lower() for m in PLAIN_TOP_RE.finditer(text)})
+    hits = sorted({m.group(0).lower() for m in PAGE_TOP_RE.finditer(text)})
     if hits:
         errs.append('technical term(s) at the top without a plain explanation (<dfn>): ' + ', '.join(hits))
     for sent in re.split(r'(?<=[.!?])\s+(?=[A-Z])|(?<=[;:])\s+', re.sub(r'\s+', ' ', text).replace('The finding in one sentence. ', '').replace('In 30 seconds. ', '')):
