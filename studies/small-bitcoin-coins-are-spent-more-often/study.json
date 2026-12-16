@@ -3,11 +3,11 @@
  "slug": "small-bitcoin-coins-are-spent-more-often",
  "kind": "study",
  "title": "Small coins move more, while bitcoin as a whole moves less",
- "version": "2.2",
+ "version": "2.3",
  "date": "2026-12-13",
  "reader_question": "Is bitcoin spent less because people hold it longer, or because the coins got older?",
  "question": "For Bitcoin's existing stock of outputs at each quarter start, how much of the fall in value-weighted spending velocity between 2016–17 and 2023–25 does the changing age mix predict at 2013–16 age-specific rates, does velocity at a fixed age mix fall materially, and are outputs of a given age spent more often by count, concentrated in outputs under 0.01 BTC?",
- "short_answer": "Small coins, yes: of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16, about one extra spend a year per five or six. Spending from existing bitcoin slowed; how much is ageing is open.",
+ "short_answer": "Small coins, yes: of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16, about one extra spend a year per five or six. Spending from existing bitcoin slowed; how much is aging is open.",
  "finding_sentence": "Small bitcoin coins are spent more often than same-age coins used to be, while bitcoin overall is spent less, and how much of that is just older coins is unresolved.",
  "does_not_show": "Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.",
  "why_it_matters": "Any claim about holding habits from how often bitcoin moves needs to account for older coins first.",
@@ -21,7 +21,7 @@
   "chart": "spec.svg"
  },
  "counterargument": "The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster.",
- "finding_type": "supported (small-output count contrast); unresolved (ageing share and fixed-mix fall of value velocity)",
+ "finding_type": "supported (small-output count contrast); unresolved (aging share and fixed-mix fall of value velocity)",
  "outcome": "P016c on exact quarter-start data (correction record, frozen code unchanged): H1 unresolved, H2 unresolved, H3 supported, narrowly (condition (a) lower bound 0.052 against 0.05; 0.042, unresolved, with four-quarter bootstrap blocks). Loader-corrected companion (2009 spends deducted, v2.1): H1 0.542, H2 0.815, no verdict changed. First run on bin-start dating (kept): H1, H2, H3 supported.",
  "unit": "transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
  "population": "every output created from block 0 to 979,718 (December 11, 2026), stock rebuilt from genesis at each quarter start with creation bins split exactly at quarter starts; outputs created during a quarter excluded from that quarter",
@@ -97,8 +97,8 @@
  "limitations": [
   "This is about coins, not people: coin movement includes transfers between one owner's own wallets, change and consolidation, and a coin's age is not how long anyone held bitcoin.",
   "The measure covers only coins existing at each quarter start; anything created and spent within a quarter is left out, so it is not all bitcoin movement.",
-  "Ageing's share of the value fall (0.54, 0.39–0.96) and the fixed-mix fall (0.82, 0.68–0.99) are unresolved: their ranges across particular quarters cross the bars set before the run.",
-  "The ageing share depends on how coins are grouped by age (53–60%, 47–51% or 37–43% of the fall); these are specification ranges, not the uncertainty of the main estimate.",
+  "Aging's share of the value fall (0.54, 0.39–0.96) and the fixed-mix fall (0.82, 0.68–0.99) are unresolved: their ranges across particular quarters cross the bars set before the run.",
+  "The aging share depends on how coins are grouped by age (53–60%, 47–51% or 37–43% of the fall); these are specification ranges, not the uncertainty of the main estimate.",
   "Not a blind confirmation: the main yearly figures were seen in exploration before the thresholds were set.",
   "The small-coin contrast is a count-based residual against 2013–16 rates by age; it does not identify its cause (wallet handling, fee conditions or what kinds of small coins are created).",
   "Intervals come from resampling quarters within each window; they show dependence on particular quarters, not population sampling uncertainty.",
@@ -149,7 +149,7 @@
  "keywords": [
   "velocity of money",
   "UTXO age",
-  "age standardisation",
+  "age standardization",
   "Kitagawa decomposition",
   "coin size",
   "store of value"
@@ -164,7 +164,8 @@
    "data": "Method paper: demographic rates",
    "period": "n/a",
    "finding": "Splits a difference between two crude rates into a composition effect and a rate effect.",
-   "comparison": "We apply the same decomposition (ageing alone, fixed age mix, residual) to spending velocity by coin age; method credit only."
+   "comparison": "We apply the same decomposition (aging alone, fixed age mix, residual) to spending velocity by coin age; method credit only.",
+   "relation": "method"
   },
   {
    "citation": "Glassnode (Schröck 2024), Time is Money",
@@ -175,7 +176,8 @@
    "data": "Bitcoin outputs, daily spending probability by age",
    "period": "2015–November 2024",
    "finding": "The chance of a coin being spent falls steeply with its age, roughly as a power law; coins three to four years old are spent slightly more than the law predicts.",
-   "comparison": "Closest: age-specific spending rates. It does not decompose the long-run fall in velocity or separate count from value; we use rates like these as the 2013–16 reference."
+   "comparison": "Closest: age-specific spending rates. It does not decompose the long-run fall in velocity or separate count from value; we use rates like these as the 2013–16 reference.",
+   "relation": "extends"
   },
   {
    "citation": "Liu, Zhang and Zhao (2022), Scientific Data 9:136",
@@ -186,18 +188,20 @@
    "data": "Bitcoin output cohort tables (creation and spending)",
    "period": "2009–February 2021",
    "finding": "Publishes cohort tables, the age distribution of unspent outputs and a 30-day velocity definition.",
-   "comparison": "Same cohort idea on the same kind of data; it publishes series but no rate decomposition or long-run comparison."
+   "comparison": "Same cohort idea on the same kind of data; it publishes series but no rate decomposition or long-run comparison.",
+   "relation": "extends"
   },
   {
    "citation": "Unchained (Bansal), The Geology of Lost Coins",
    "status": "read",
    "how": "full text",
-   "note": "The ageing stock by age band; descriptive.",
+   "note": "The aging stock by age band; descriptive.",
    "url": "https://www.unchained.com/blog/geology-of-lost-coins",
    "data": "Unspent outputs by age band, normalised by supply",
    "period": "2009–2026",
-   "finding": "Describes the ageing stock of coins as strata and estimates lost coins.",
-   "comparison": "Descriptive view of the ageing we measure; we add the comparison of coins of the same age across eras."
+   "finding": "Describes the aging stock of coins as strata and estimates lost coins.",
+   "comparison": "Descriptive view of the aging we measure; we add the comparison of coins of the same age across eras.",
+   "relation": "extends"
   },
   {
    "citation": "Llanos (2026), Open Bitcoin Metrics, arXiv 2607.03124",
@@ -208,7 +212,8 @@
    "data": "Open full-node metrics, including spent value by age band",
    "period": "2009–2026",
    "finding": "Open series of coin-days destroyed, dormancy, liveliness and spent value by age band.",
-   "comparison": "Data infrastructure with no velocity decomposition; a possible outside route to rebuild our series."
+   "comparison": "Data infrastructure with no velocity decomposition; a possible outside route to rebuild our series.",
+   "relation": "context"
   },
   {
    "citation": "CryptoSlate (2024), Bitcoin velocity hits 12-year low",
@@ -219,7 +224,8 @@
    "data": "All value moved ÷ supply",
    "period": "to December 2024",
    "finding": "Velocity at a 12-year low, read as accumulation and holding.",
-   "comparison": "Different measure (all movement, not the existing stock by age); the popular reading our result qualifies."
+   "comparison": "Different measure (all movement, not the existing stock by age); the popular reading our result qualifies.",
+   "relation": "qualifies"
   },
   {
    "citation": "Makarov and Schoar (2021), Blockchain analysis of the Bitcoin market, NBER Working Paper 29396",
@@ -230,7 +236,8 @@
    "data": "Full Bitcoin blockchain, with addresses clustered and linked to exchanges and other intermediaries",
    "period": "volume early 2015–May 2021 (chain data to June 28, 2021); holdings as of end-2020",
    "finding": "About 90% of on-chain volume is not tied to economically meaningful transactions; about 75% of the real volume is linked to exchanges or similar intermediaries; at end-2020 intermediaries held about 5.5 million BTC and individuals about 8.5 million.",
-   "comparison": "No decomposition by coin age. Supports our cautions that velocity here is coin movement, not economic transfer, and that coin age is not holding time, since much of the stock sits with intermediaries."
+   "comparison": "No decomposition by coin age. Supports our cautions that velocity here is coin movement, not economic transfer, and that coin age is not holding time, since much of the stock sits with intermediaries.",
+   "relation": "context"
   }
  ],
  "mentions": [
@@ -327,7 +334,7 @@
   "mechanism": [
    "velocity of money",
    "store of value versus means of payment",
-   "stock ageing"
+   "stock aging"
   ],
   "measurement": [
    "age-standardised spending velocity",
@@ -353,7 +360,7 @@
    "text": "Did spending shift within a coin's first year, from its first weeks to its later months?",
    "origin": {
     "type": "measurement_limit",
-    "note": "The ageing share moves from 53–60% to 37–43% with the age grouping of the first year."
+    "note": "The aging share moves from 53–60% to 37–43% with the age grouping of the first year."
    }
   },
   {
@@ -390,7 +397,7 @@
    "id": "N1",
    "kind": "classification",
    "status": "unresolved",
-   "text": "Ageing alone predicts 0.54 (0.39–0.96) of the 2016–17 to 2023–25 fall in value velocity; the bar (lower bound at least 0.5) is not met and not contradicted; at or above half in 12 of 27 specifications.",
+   "text": "Aging alone predicts 0.54 (0.39–0.96) of the 2016–17 to 2023–25 fall in value velocity; the bar (lower bound at least 0.5) is not met and not contradicted; at or above half in 12 of 27 specifications.",
    "basis": {
     "evidence": "confirmatory",
     "test": "P016c H1"
@@ -410,14 +417,136 @@
    "id": "I1",
    "kind": "interpretation",
    "status": "supported",
-   "text": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved the ageing share from 0.74 (supported) to 0.54 (unresolved): the economic reading of the value result depends on this measurement choice.",
+   "text": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved the aging share from 0.74 (supported) to 0.54 (unresolved): the economic reading of the value result depends on this measurement choice.",
    "basis": {
     "evidence": "interpretive",
     "test": "P016c run on bin-start and on exact quarter-start data (correction record)"
    }
   }
  ],
- "what_it_adds": "Glassnode measured how the chance of a coin being spent falls as it gets older. Unchained described how Bitcoin's coins have aged over time. This study compares coins of the same age across Bitcoin's history: it finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range), shows that small coins are spent more often than coins of the same age used to be, and documents how much counting coins exactly changes the answer.",
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "aggregation: bootstrap blocks of one quarter instead of two",
+   "result": "holds",
+   "note": "Condition (a) lower bound 0.063; condition (b) stays between 0.135 and 0.140 at every block length tried."
+  },
+  {
+   "finding": "F1",
+   "alternative": "aggregation: bootstrap blocks of four quarters instead of two",
+   "result": "weakens",
+   "note": "Condition (a) lower bound 0.042, below the 0.05 bar: the result would read unresolved. The frozen two-quarter rule governs the verdict."
+  },
+  {
+   "finding": "F1",
+   "alternative": "measurement: loader-corrected stocks (spends made in 2009 deducted)",
+   "result": "holds",
+   "note": "Condition (a) +0.128, lower bound 0.0522; small-coin gap +0.22 (+0.14 to +0.33); verdict unchanged."
+  },
+  {
+   "finding": "F1",
+   "alternative": "measurement: coin creation dated at the start of its 1,000-block bin (first run)",
+   "result": "holds",
+   "note": "(a) +0.14 and (b) +0.29: supported, same direction."
+  },
+  {
+   "finding": "F1",
+   "alternative": "specification grid: other age bands, minimum sizes and base periods",
+   "result": "not tested",
+   "note": "The 27-specification grid covered the value results only."
+  },
+  {
+   "finding": "F1",
+   "alternative": "time window: leaving out one block of quarters at a time, or the year 2016 shared by two windows",
+   "result": "not tested",
+   "note": "Not run: descriptive only, and it could not change the frozen verdict rule."
+  },
+  {
+   "finding": "F1",
+   "alternative": "sample definition: which kinds of transactions spend small coins, and fee conditions",
+   "result": "not tested",
+   "note": "Named in the article as the evidence that would separate the explanations."
+  },
+  {
+   "finding": "F2",
+   "alternative": "measurement: coins counted one by one instead of by value",
+   "result": "holds",
+   "note": "About 60 spends a year for every 100 coins in 2016–17 and 47 in 2023–25: also lower."
+  },
+  {
+   "finding": "F2",
+   "alternative": "measurement: loader-corrected stocks",
+   "result": "holds",
+   "note": "1.01 in 2016–17 and 0.64 in 2023–25."
+  },
+  {
+   "finding": "F2",
+   "alternative": "time window: 2020–22 as the later period",
+   "result": "holds",
+   "note": "0.73: the fall was already under way."
+  },
+  {
+   "finding": "N1",
+   "alternative": "measurement: other age bands (alternative six bands; one under-one-year band)",
+   "result": "weakens",
+   "note": "Share 47%–51% and 37%–43%, against 53%–60% with the primary bands; at or above half in 12 of 27 specifications (point estimates)."
+  },
+  {
+   "finding": "N1",
+   "alternative": "time window: base period 2012–15 or 2014–17 instead of 2013–16",
+   "result": "holds",
+   "note": "53% and 60% with the primary bands."
+  },
+  {
+   "finding": "N1",
+   "alternative": "sample definition: minimum size 10,000 sats, or all outputs",
+   "result": "holds",
+   "note": "No change: the 27 specifications are effectively nine."
+  },
+  {
+   "finding": "N1",
+   "alternative": "time window: 2015–17 as the early window",
+   "result": "weakens",
+   "note": "Share 72% (point estimate only): the size of the aging share depends on the early window chosen."
+  },
+  {
+   "finding": "N1",
+   "alternative": "measurement: loader-corrected stocks",
+   "result": "holds",
+   "note": "0.542 (0.389–0.955): still unresolved."
+  },
+  {
+   "finding": "N1",
+   "alternative": "sample definition: only age bands present in both periods (a separate test of coins 8 years and older)",
+   "result": "not tested",
+   "note": "Listed as a limitation; the frozen result was not revised."
+  },
+  {
+   "finding": "N2",
+   "alternative": "specification grid: other age bands, minimum sizes and base periods",
+   "result": "holds",
+   "note": "Ratio 0.76–0.82 in all 27 specifications (point estimates, no intervals)."
+  },
+  {
+   "finding": "N2",
+   "alternative": "measurement: loader-corrected stocks",
+   "result": "holds",
+   "note": "0.815 (0.673–0.986): still unresolved."
+  },
+  {
+   "finding": "I1",
+   "alternative": "measurement: loader-corrected stocks",
+   "result": "holds",
+   "note": "Aging share 0.542 against 0.539: the dependence on dating stands."
+  },
+  {
+   "finding": "I1",
+   "alternative": "measurement: node-level reconciliation of quarter boundaries, previous outputs and the full snapshot",
+   "result": "not tested",
+   "note": "Still outstanding; if it changes anything material, a new version follows."
+  }
+ ],
+ "what_it_adds": "Glassnode measured how the chance of a coin being spent falls as it gets older. Unchained described how Bitcoin's coins have aged over time. This study compares coins of the same age across Bitcoin's history. It finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range). It shows that small coins are spent more often than coins of the same age used to be. It also documents how much counting coins exactly changes the answer.",
  "changelog": [
   {
    "date": "2026-12-13",
@@ -426,7 +555,7 @@
    "text": "First published, as version 2: built on exact quarter-start data after an outside review found the first run's bin-start dating put some newly created coins into quarter-start stocks. Version 1 (first run) was never published; its output is kept in the materials.",
    "why": "Correction before publication, approved by the founder.",
    "affects_conclusion": true,
-   "affects": "Ageing share 0.74 supported -> 0.54 unresolved; fixed-mix ratio 0.85 supported -> 0.82 unresolved; small-coin result unchanged in direction (gap +0.29 -> +0.22, supported)."
+   "affects": "Aging share 0.74 supported -> 0.54 unresolved; fixed-mix ratio 0.85 supported -> 0.82 unresolved; small-coin result unchanged in direction (gap +0.29 -> +0.22, supported)."
   },
   {
    "date": "2026-12-13",
@@ -440,7 +569,7 @@
    "date": "2026-12-13",
    "version": "2",
    "type": "editorial",
-   "text": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now labelled a pre-specified check on previously explored data, not a held-out confirmation; the page says the thresholds were set after rough estimates had been seen and that the protocol's Bitcoin timestamp was made after the run; the audit trail shows that version 2's corrected data and rerun have not yet had a methods review; internal file paths are marked as not public; the two editorial reviews of version 2 are listed with the reviews. The first entry of this log is now marked as a change made before first publication.",
+   "text": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now labeled a pre-specified check on previously explored data, not a held-out confirmation; the page says the thresholds were set after rough estimates had been seen and that the protocol's Bitcoin timestamp was made after the run; the audit trail shows that version 2's corrected data and rerun have not yet had a methods review; internal file paths are marked as not public; the two editorial reviews of version 2 are listed with the reviews. The first entry of this log is now marked as a change made before first publication.",
    "why": "Accuracy and disclosure: credibility audit C1, H2, H3, M4, M5 and referee audit R1, R2 (December 13, 2026), approved by the founder.",
    "affects_conclusion": false,
    "affects": "No number, test, verdict or conclusion changed."
@@ -489,6 +618,24 @@
    "why": "Founder decision, December 14, 2026: headlines at most 60 characters, plain and accurate; separate search titles for Google.",
    "affects_conclusion": false,
    "affects": "Wording of the headline only."
+  },
+  {
+   "date": "2026-12-16",
+   "version": "2.3",
+   "type": "revision",
+   "text": "Version 2.3. A \"What survives the alternatives\" table in \"Methods and full results\" sets every finding against the reasonable alternatives already run and recorded for this study (bootstrap block length, the loader-corrected stocks, the 27-specification grid, other windows, the first run's dating), including the ones that weaken a result and the ones never tested. Each source read also now says how this study's result relates to it (release check 29, shown on the research index). No new analysis was run.",
+   "why": "Release check 25 (founder decision, December 13, 2026), applied to this study now rather than at its next version (founder, December 16, 2026).",
+   "affects_conclusion": false,
+   "affects": "No number, test, verdict or conclusion changed. The table restates results already published on this page or in its data."
+  },
+  {
+   "date": "2026-12-16",
+   "version": "2.3",
+   "type": "editorial",
+   "text": "Long sentences in the article split into shorter ones, aiming at about a US grade-8 reading level.",
+   "why": "Reading level: grade 8 as a guide (founder, December 16, 2026).",
+   "affects_conclusion": false,
+   "affects": "Article wording only; no number, finding, caveat or chart changed."
   }
  ],
  "connections": [
@@ -502,7 +649,7 @@
   }
  ],
  "depends_on": [],
- "search_description": "Is bitcoin spent less because coins got older? Small coins are spent more often than same-age coins were; how much of the slowdown is ageing is unresolved.",
+ "search_description": "Is bitcoin spent less because coins got older? Small coins are spent more often than same-age coins were; how much of the slowdown is aging is unresolved.",
  "literature_search": {
   "date": "2026-12-13",
   "where": [
@@ -533,7 +680,13 @@
    }
   ]
  },
- "doi": "10.5281/zenodo.25199811",
  "concept_doi": "10.5281/zenodo.25199810",
- "search_title": "Is bitcoin being spent less? Velocity by coin age and size"
+ "search_title": "Is bitcoin being spent less? Velocity by coin age and size",
+ "supersedes": [
+  {
+   "version": "2.2",
+   "doi": "10.5281/zenodo.25199811"
+  }
+ ],
+ "doi": "10.5281/zenodo.25299991"
 }
