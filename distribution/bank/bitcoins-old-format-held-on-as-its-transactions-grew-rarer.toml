@@ -1,0 +1,129 @@
+# Content bank for F23 (PLAYBOOK.md section 7d). Launch thread: the share kept (annual chart), then the count that fell
+# (population chart), then what the study cannot see. Wording rules: transactions, never wallets, users or people;
+# change is "identifiable" or "inferred"; never "switched" or "turnover" as a finding; the two observations stay
+# separate (no measured split of the decline); fees are a comparison, never money lost.
+slug = "bitcoins-old-format-held-on-as-its-transactions-grew-rarer"
+
+[announcement]
+[[announcement.part]]
+chart = "annual.svg"
+text = """When a cheaper Bitcoin format arrived in 2017, an old practice could fade in two ways: switch over, or fewer transactions use it at all.
+
+In 2019–20 and 2023–26, old-style transactions sent their identifiable change back to old-style addresses 94.7% of the time."""
+x_text = """When a cheaper Bitcoin format arrived in 2017, an old practice could fade in two ways: switch over, or fewer transactions use it at all.
+
+In 2019–20 and 2023–26, old-style transactions sent their identifiable change back to old-style addresses 94.7% of the time."""
+[[announcement.part]]
+chart = "population.svg"
+text = """Meanwhile those transactions became rare: per week, there were about an eighth as many in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users."""
+x_text = """Meanwhile those transactions became rare: per week, there were about an eighth as many in 2023–25 as in 2019–20.
+
+Fewer transactions does not mean fewer users."""
+[[announcement.part]]
+text = """What it can't say: why the old format was kept, or who was behind the shrinking. It sees formats, not people, and the share rests on the 6 to 10% of such transactions with identifiable change.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """What our study can't say: why the old format was kept, or who was behind the shrinking.
+
+It sees formats on the chain, not people, and the share rests on the 6 to 10% of such transactions with identifiable change."""
+[[announcement.claims]]
+claim = "Cheaper format 2017; old practice can fade by switching or by fewer transactions; change back to old-style 94.7% in 2019-20 and 2023-26"
+support = "Lede: 'In 2017 Bitcoin gained a cheaper way to spend coins. When something cheaper arrives, an old practice can fade in two ways: the transactions that keep it switch over, or fewer and fewer transactions use it at all.' In 30 seconds: 'went back to an old-style address 94.7% of the time in 2019–20 and 2023–26, pooled.'"
+[[announcement.claims]]
+claim = "Per week about an eighth as many in 2023-25 as 2019-20; fewer transactions not fewer users"
+support = "In 30 seconds: 'per week, there were about an eighth as many in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.'"
+[[announcement.claims]]
+claim = "Cannot say why kept or who was behind the shrinking; formats not people; 6 to 10% identifiable"
+support = "What we can't tell: 'It sees formats on the chain, not the people behind them, so it cannot say why the old format was kept' and 'The share rests on the 6 to 10% of such transactions in the tested years where a round amount identifies the change'."
+
+[[post]]
+id = "no-step-2020"
+type = "unexpected"
+priority = "essential"
+status = "initial"
+chart = "weekly.svg"
+text = """In June 2020 Bitcoin Core made native SegWit its change default. In old-style transactions, the non-legacy share of change moved −0.15 points in the four weeks from the release: no detectable step.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """In June 2020 Bitcoin Core made native SegWit its change default.
+
+In transactions paying only from old-style addresses, the non-legacy share of change moved −0.15 points in the four weeks from the release: no detectable step."""
+[[post.claims]]
+claim = "June 2020 Core native SegWit change default; non-legacy share -0.15 points in four weeks; no detectable step"
+support = "In 30 seconds: 'when the Bitcoin Core wallet made native SegWit its change default in June 2020, the non-legacy share changed by −0.15 percentage points.' Article: 'It did not rise: it changed by −0.15 percentage points, comparing the four weeks from the release week'. Heading: 'No detectable step when the default changed'."
+
+[[post]]
+id = "two-trends"
+type = "historical-change"
+priority = "essential"
+status = "initial"
+chart = "ratios.svg"
+text = """Per week, old-format two-output Bitcoin transactions in 2023 to 2025 were about an eighth of their 2019 to 2020 number. Those spending native SegWit single-key inputs were about four times as many.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Per week, old-format two-output Bitcoin transactions in 2023 to 2025 were about an eighth of their 2019 to 2020 number.
+
+Two-output transactions spending native SegWit single-key inputs were about four times as many."""
+[[post.claims]]
+claim = "Old-format two-output per week 2023-25 about an eighth of 2019-20; native SegWit single-key two-output about four times"
+support = "Chart caption: 'Per week, old-format two-output transactions in 2023 to 2025 were about an eighth of their 2019 to 2020 number, while two-output transactions spending native SegWit single-key inputs were about four times as many.'"
+
+[[post]]
+id = "round-amount-clue"
+type = "method"
+priority = "high"
+status = "initial"
+text = """The Bitcoin chain doesn't label which output is the change. When exactly one of two outputs is an exact multiple of 0.001 bitcoin, we take the other as change: an informed guess, not a label.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """The Bitcoin chain doesn't label which output of a payment is the change.
+
+When exactly one of two outputs is an exact multiple of 0.001 bitcoin, we take the other as change: an informed guess, not a label."""
+[[post.claims]]
+claim = "Chain doesn't label change; exact multiple of 0.001 BTC rule; informed guess"
+support = "What we measured: 'The chain, the public record of every transaction, does not label which output is the change.' and 'when exactly one of the two outputs is an exact multiple of 0.001 bitcoin (100,000 sats), that one is taken as the payment and the other as the change. A round amount is a clue, not a label, so this is an informed guess'."
+
+[[post]]
+id = "fee-comparison"
+type = "implication"
+priority = "high"
+status = "reserve"
+text = """Had old-format two-output Bitcoin transactions spent native SegWit coins at the same fee rate, total fees would have been 40.4 to 43.1 percent lower each year. A comparison, not money lost.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Had old-format two-output Bitcoin transactions spent native SegWit coins at the same fee rate, their total fees would have been 40.4 to 43.1 percent lower each year.
+
+A comparison under an assumption, not money lost."""
+[[post.claims]]
+claim = "Total fees 40.4 to 43.1 percent lower each year under assumed native SegWit inputs at same fee rate; comparison not money lost"
+support = "Fee section: 'the same transaction with each old-format input replaced by a native SegWit single-key input' and 'at the same price per unit of room. On that comparison total fees would have been 40.4 to 43.1 percent lower in every year we looked at' and 'It is a comparison, not a saving open to every transaction or money anyone lost'."
+
+[[post]]
+id = "back-office"
+type = "limitation"
+priority = "high"
+status = "reserve"
+text = """Bitcoin transactions that kept the old format may come mostly from a few automated systems, such as exchanges or mining payouts, never updated. Our study counts no operators, so it can't rule that out.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """The Bitcoin transactions that kept the old format may be dominated by a few automated systems, such as exchanges or mining payout services, whose software was never updated.
+
+Our study counts no operators, so it can't rule that out."""
+[[post.claims]]
+claim = "Remaining transactions may be a few automated systems never updated; no operator count, can't rule out"
+support = "Counterargument: 'the transactions that kept the old format may be dominated by a few automated systems, such as exchanges, payment processors or mining payout services, whose software was simply never updated.' and 'Nothing in this study counts operators, so it cannot rule this out.'"
+
+[[post]]
+id = "who-stays"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """A next question from our Bitcoin old-format study: which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions still paying from old addresses?
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """A next question from our study of Bitcoin's old address format:
+
+Which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions that still pay from old-style addresses?"""
+[[post.claims]]
+claim = "Open question: which kinds of activity make up the remaining old-style transactions"
+support = "Next questions: 'Which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions that still pay from old-style addresses?'"
