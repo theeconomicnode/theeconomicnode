@@ -602,8 +602,12 @@ def doi_status(meta, reg=None, today=None):
         return 'PASS', f'DOI: {doi}'
     if doi:
         return 'FAIL', f'DOI: study.json has {doi} but studies.json has {row.get("doi")!r}; run zenodo_deposit.py apply'
+    # A new version of a live study gets a new version DOI (a new version of concept_doi): the grace runs from the
+    # version's first changelog date, not the first publication (study #1 v1.2, #16 v2.3, Dec 16, 2026).
+    since = next((c.get('date') for c in meta.get('changelog') or [] if isinstance(c, dict)
+                  and str(c.get('version')) == str(meta.get('version')) and c.get('date')), None)
     try:
-        age = ((today or dt.date.today()) - dt.date.fromisoformat(str(row.get('date') or meta.get('date')))).days
+        age = ((today or dt.date.today()) - dt.date.fromisoformat(str(since or row.get('date') or meta.get('date')))).days
     except ValueError:
         age = DOI_GRACE_DAYS + 1
     if age <= DOI_GRACE_DAYS:
