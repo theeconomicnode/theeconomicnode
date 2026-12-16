@@ -1,5 +1,6 @@
 """
-translation.py: Translations of published pages (Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean) (studies and methods notes).
+translation.py: Translations of published pages (studies, methods notes and some site pages) into Spanish, Brazilian Portuguese,
+Simplified Chinese, Japanese, Korean, Turkish, Vietnamese, Hindi, Indonesian and German.
 
 How it works (details in translations/README.md):
   1. The English page is built as usual. Its readable text is split into segments: each run of text between block
@@ -73,6 +74,98 @@ LANGS = {
         'read_en': '영어 원문 읽기', 'in_en': '(영어)', 'kept': '이 부분은 발행할 때마다 바뀌므로 영어로 표시합니다.',
         'peer': [r'동료\s?심사', r'동료\s?평가', r'동료\s?검토', r'피어\s?리뷰'],
     },
+    # Founder, Dec 16, 2026: five more languages. Turkish, Vietnamese, Indonesian and German write numbers like Brazilian
+    # Portuguese (decimal comma, thousands point); Hindi like English, with international grouping (1,234,567, never
+    # lakh/crore grouping) and Latin digits. Vietnamese dates write the month as a number (ngày 9 tháng 12 năm 2026).
+    'tr': {
+        'dir': 'tr', 'html_lang': 'tr', 'og_locale': 'tr_TR', 'name': 'Türkçe', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Çeviri.</b> Bu metin yapay zekâ ile İngilizceden çevrildi, ikinci bir yapay zekâ modeli tarafından '
+                  'incelendi ve her sayının orijinalle aynı olduğu otomatik olarak denetlendi. Resmî sürüm İngilizce '
+                  'olandır: bir fark varsa İngilizce geçerlidir. Grafikler, veriler ve kod İngilizcedir.'),
+        'read_en': 'İngilizce orijinali okuyun', 'in_en': '(İngilizce)', 'kept': 'Bu bölüm her yayında değişir ve İngilizce gösterilir.',
+        'peer': [r'hakem değerlendirme', r'hakemli', r'akran değerlendirme', r'akran incelemesi', r'eş değerlendirme'],
+    },
+    'vi': {
+        'dir': 'vi', 'html_lang': 'vi', 'og_locale': 'vi_VN', 'name': 'Tiếng Việt', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': True,
+        'label': ('<b>Bản dịch.</b> Văn bản này được dịch từ tiếng Anh bằng AI, được một mô hình AI thứ hai rà soát và được '
+                  'kiểm tra tự động để mọi con số đều khớp với bản gốc. Bản tiếng Anh là bản chính thức: nếu có khác biệt, '
+                  'bản tiếng Anh được ưu tiên. Biểu đồ, dữ liệu và mã nguồn bằng tiếng Anh.'),
+        'read_en': 'Đọc bản gốc tiếng Anh', 'in_en': '(tiếng Anh)', 'kept': 'Phần này thay đổi theo mỗi lần xuất bản nên được hiển thị bằng tiếng Anh.',
+        'peer': [r'bình duyệt', r'phản biện đồng cấp', r'đánh giá đồng cấp', r'thẩm định đồng cấp'],
+    },
+    'hi': {
+        'dir': 'hi', 'html_lang': 'hi', 'og_locale': 'hi_IN', 'name': 'हिन्दी', 'decimal': '.', 'group': ',',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>अनुवाद।</b> यह पाठ AI की मदद से अंग्रेज़ी से अनुवाद किया गया है, एक दूसरे AI मॉडल ने इसकी समीक्षा की है, '
+                  'और स्वचालित जाँच से पक्का किया गया है कि हर संख्या मूल पाठ से मेल खाती है। आधिकारिक संस्करण अंग्रेज़ी वाला है: '
+                  'कोई अंतर हो तो अंग्रेज़ी संस्करण मान्य होगा। चार्ट, डेटा और कोड अंग्रेज़ी में हैं।'),
+        'read_en': 'मूल अंग्रेज़ी पाठ पढ़ें', 'in_en': '(अंग्रेज़ी में)', 'kept': 'यह हिस्सा हर प्रकाशन के साथ बदलता है, इसलिए अंग्रेज़ी में दिखाया गया है।',
+        'peer': [r'सहकर्मी\s?समीक्षा', r'समकक्ष\s?समीक्षा', r'पीयर\s?रिव्यू', r'peer[- ]?review'],
+    },
+    'id': {
+        'dir': 'id', 'html_lang': 'id', 'og_locale': 'id_ID', 'name': 'Bahasa Indonesia', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Terjemahan.</b> Teks ini diterjemahkan dari bahasa Inggris dengan AI, ditinjau oleh model AI kedua, dan '
+                  'diperiksa secara otomatis agar setiap angka sama dengan aslinya. Versi resmi adalah versi bahasa Inggris: '
+                  'jika ada perbedaan, yang berlaku adalah versi bahasa Inggris. Grafik, data, dan kode dalam bahasa Inggris.'),
+        'read_en': 'Baca versi asli bahasa Inggris', 'in_en': '(bahasa Inggris)', 'kept': 'Bagian ini berubah setiap kali ada publikasi dan ditampilkan dalam bahasa Inggris.',
+        'peer': [r'tinjauan sejawat', r'telaah sejawat', r'ditinjau (?:oleh )?(?:rekan )?sejawat', r'mitra bestari', r'peer[- ]?review'],
+    },
+    'de': {
+        'dir': 'de', 'html_lang': 'de', 'og_locale': 'de_DE', 'name': 'Deutsch', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Übersetzung.</b> Dieser Text wurde mit KI aus dem Englischen übersetzt, von einem zweiten KI-Modell '
+                  'geprüft und automatisch darauf kontrolliert, dass jede Zahl mit dem Original übereinstimmt. Maßgeblich '
+                  'ist die englische Fassung: Bei Abweichungen gilt das Englische. Grafiken, Daten und Code sind auf Englisch.'),
+        'read_en': 'Das englische Original lesen', 'in_en': '(auf Englisch)', 'kept': 'Dieser Teil ändert sich mit jeder Veröffentlichung und wird auf Englisch angezeigt.',
+        'peer': [r'peer[- ]?review', r'begutachtet', r'Begutachtung', r'Fachgutachten'],
+    },
+}
+# The language notice on English pages (build.py writes it into /lang.js; founder, Dec 16, 2026: a reader should never
+# feel they have left their language). Shown only to a reader whose language is one of ours: one they read our pages in
+# (remembered in their own browser), else their browser's language. A page live in that language: a link to our reviewed
+# translation. Any other page: a one-click machine translation, labelled as not reviewed by us, pointing back to the
+# English original. Never an automatic redirect, never a language switch in the header. gt: Google Translate's code.
+NOTICE = {
+    'es': {'gt': 'es', 'has': 'Esta página está disponible en español.', 'read': 'Leer en español',
+           'none': 'Esta página todavía no está disponible en español.', 'mt': 'Traducir al español',
+           'mt_note': 'Traducción automática de Google, no revisada por The Economic Node. El original en inglés es la versión oficial.',
+           'close': 'Cerrar'},
+    'pt-BR': {'gt': 'pt', 'has': 'Esta página está disponível em português.', 'read': 'Ler em português',
+              'none': 'Esta página ainda não está disponível em português.', 'mt': 'Traduzir para o português',
+              'mt_note': 'Tradução automática do Google, não revisada pelo The Economic Node. O original em inglês é a versão oficial.',
+              'close': 'Fechar'},
+    'zh-Hans': {'gt': 'zh-CN', 'has': '本页有中文版本。', 'read': '阅读中文版',
+                'none': '本页尚无中文版本。', 'mt': '机器翻译成中文',
+                'mt_note': '由 Google 机器翻译，未经 The Economic Node 审阅。以英文原文为准。', 'close': '关闭'},
+    'ja': {'gt': 'ja', 'has': 'このページには日本語版があります。', 'read': '日本語版を読む',
+           'none': 'このページはまだ日本語に翻訳されていません。', 'mt': '日本語に機械翻訳する',
+           'mt_note': 'Google による機械翻訳で、The Economic Node はレビューしていません。正式な版は英語の原文です。', 'close': '閉じる'},
+    'ko': {'gt': 'ko', 'has': '이 페이지는 한국어로도 볼 수 있습니다.', 'read': '한국어로 읽기',
+           'none': '이 페이지는 아직 한국어로 번역되지 않았습니다.', 'mt': '한국어로 기계 번역하기',
+           'mt_note': 'Google 기계 번역이며 The Economic Node가 검토하지 않았습니다. 공식 버전은 영어 원문입니다.', 'close': '닫기'},
+    'tr': {'gt': 'tr', 'has': 'Bu sayfanın Türkçesi var.', 'read': 'Türkçe okuyun',
+           'none': 'Bu sayfa henüz Türkçeye çevrilmedi.', 'mt': 'Türkçeye makine çevirisi',
+           'mt_note': 'Google makine çevirisidir, The Economic Node tarafından incelenmemiştir. Resmî sürüm İngilizce orijinaldir.',
+           'close': 'Kapat'},
+    'vi': {'gt': 'vi', 'has': 'Trang này có bản tiếng Việt.', 'read': 'Đọc bằng tiếng Việt',
+           'none': 'Trang này chưa có bản tiếng Việt.', 'mt': 'Dịch máy sang tiếng Việt',
+           'mt_note': 'Bản dịch máy của Google, chưa được The Economic Node rà soát. Bản gốc tiếng Anh là bản chính thức.',
+           'close': 'Đóng'},
+    'hi': {'gt': 'hi', 'has': 'यह पेज हिन्दी में भी उपलब्ध है।', 'read': 'हिन्दी में पढ़ें',
+           'none': 'यह पेज अभी हिन्दी में उपलब्ध नहीं है।', 'mt': 'हिन्दी में मशीन अनुवाद करें',
+           'mt_note': 'Google का मशीन अनुवाद, जिसकी The Economic Node ने समीक्षा नहीं की है। आधिकारिक संस्करण मूल अंग्रेज़ी पाठ है।',
+           'close': 'बंद करें'},
+    'id': {'gt': 'id', 'has': 'Halaman ini tersedia dalam bahasa Indonesia.', 'read': 'Baca dalam bahasa Indonesia',
+           'none': 'Halaman ini belum tersedia dalam bahasa Indonesia.', 'mt': 'Terjemahkan otomatis ke bahasa Indonesia',
+           'mt_note': 'Terjemahan mesin oleh Google, tidak ditinjau oleh The Economic Node. Versi resmi adalah naskah asli bahasa Inggris.',
+           'close': 'Tutup'},
+    'de': {'gt': 'de', 'has': 'Diese Seite gibt es auch auf Deutsch.', 'read': 'Auf Deutsch lesen',
+           'none': 'Diese Seite ist noch nicht auf Deutsch verfügbar.', 'mt': 'Maschinell ins Deutsche übersetzen',
+           'mt_note': 'Maschinelle Übersetzung von Google, nicht von The Economic Node geprüft. Maßgeblich ist das englische Original.',
+           'close': 'Schließen'},
 }
 MONTHS = {m: i for i, m in enumerate('January February March April May June July August September October November December'.split(), 1)}
 EN_PEER = r'peer[- ]review'
@@ -132,11 +225,19 @@ def fill_keep(doc, full, lang, live):
 
 def localize_links(doc, lang, live):
     """Links on a translated page to our pages that are live in the same language go to those translations (the logo
-    to the language's landing page). Links marked hreflang (the link to the English original) are left alone."""
+    to the language's landing page). Links marked hreflang (the link to the English original) are left alone. Links to
+    our pages that are not live in the language are marked hreflang="en"."""
     def tag(m):
         t = m.group(0)
         if 'hreflang=' in t: return t
-        return re.sub(r'href="(/[^"#?]*)([^"]*)"', lambda h: f'href="{tr_path(h.group(1), lang)}{h.group(2)}"' if h.group(1) in live else h.group(0), t, count=1)
+        h = re.search(r'href="(/[^"#?]*)([^"]*)"', t)
+        if not h: return t
+        if h.group(1) in live: return t[:h.start()] + f'href="{tr_path(h.group(1), lang)}{h.group(2)}"' + t[h.end():]
+        # a page of ours that is not live in this language: say so to the browser (hreflang), and lang.js offers the
+        # reader a machine translation there; files (data, feeds) are not pages
+        dirs = tuple('/' + L['dir'] + '/' for L in LANGS.values())
+        if h.group(1).endswith('/') and not h.group(1).startswith(dirs): return t[:-1] + ' hreflang="en">'
+        return t
     return re.sub(r'<a\b[^>]*>', tag, doc)
 
 def sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
@@ -336,6 +437,7 @@ def check_pairs(segs, trs, lang):
         if tr is None: errs.append(f'[{i}] not translated (or the English changed): {plain(s["en"])[:70]}'); continue
         ne, _ = _numbers(s['en'], 'en', months=LANGS[lang]['months']); nt, bad = _numbers(tr, lang, s['en'])
         errs += [f'[{i}] {b}' for b in bad]
+        if re.search(r'(?![0-9])\d', tr): errs.append(f'[{i}] write digits as 0-9 (no native or full-width digits), as the English does')
         if ne != nt: errs.append(f'[{i}] numbers differ: English {ne}, translation {nt}')
         if s['kind'] == 'text':
             te, ce = _inline(s['en']); tt, ct = _inline(tr)
@@ -442,6 +544,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
         return f'{m.group(1)}="{urljoin(path, v)}"'
     doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
     doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
+    doc = re.sub(r'(<meta name="citation_language" content=")[^"]*(")', lambda m: m.group(1) + L['html_lang'].split('-')[0] + m.group(2), doc, count=1)
     doc = re.sub(r'<title>.*?</title>', f'<title>{_title_tag(title, lang)}</title>', doc, count=1, flags=re.S)
     for attr, val in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc),
                       ('name="twitter:title"', title), ('name="twitter:description"', desc),
