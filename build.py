@@ -2035,6 +2035,13 @@ def media_kit_body():
             '<p>We can explain our findings and methods. We don\'t give investment advice, price views or trading signals.</p>']
     return '\n'.join(out)
 
+def _open_csv(path):
+    """A published CSV opened as text, gzip-compressed (.csv.gz) or not."""
+    if path.endswith('.gz'):
+        import gzip
+        return gzip.open(path, 'rt', encoding='utf-8')
+    return open(path, encoding='utf-8')
+
 def iso_coverage(slug, csvs, period=''):
     """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
     Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
@@ -2043,7 +2050,7 @@ def iso_coverage(slug, csvs, period=''):
     for f in csvs:
         path = os.path.join(ROOT, 'studies', slug, f)
         if not os.path.isfile(path): continue
-        with open(path, encoding='utf-8') as fh:
+        with _open_csv(path) as fh:
             head = fh.readline().strip().split(',')
             col = next((i for i, c in enumerate(head) if c in ('day', 'date')), None)
             ycol = next((i for i, c in enumerate(head) if c in ('year', 'y')), None)
@@ -2074,7 +2081,7 @@ def measured_variables(slug, csvs):
             if cols.lower() == 'column' or set(cols) <= set('-: '): continue
             for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
         path = os.path.join(ROOT, 'studies', slug, f)
-        header = open(path, encoding='utf-8').readline().strip().split(',') if os.path.isfile(path) else []
+        header = _open_csv(path).readline().strip().split(',') if os.path.isfile(path) else []
         for c in header or list(desc):
             if c in seen: continue
             seen.add(c)
