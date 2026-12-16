@@ -1,0 +1,291 @@
+{
+ "lang": "vi",
+ "source": "/methods/notes/why-we-timestamp-protocols/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Vì sao đóng dấu thời gian kiểm định trước khi xem kết quả"
+  },
+  {
+   "kind": "description",
+   "en": "Why we write down each study&#x27;s tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.",
+   "tr": "Vì sao chúng tôi ghi lại kiểm định của mỗi nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian trên Bitcoin, điều đó chứng minh gì và thiếu sót ở đâu."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 9, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> <span class=\"muted\">ngày 9 tháng 12 năm 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "Vì sao chúng tôi đóng dấu thời gian cho các kiểm định trước khi xem kết quả"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "Một quy luật tìm thấy trong dữ liệu gần như luôn có thể được giải thích sau khi đã thấy nó. Vì vậy, trước khi chạy kiểm định xác nhận hoặc bác bỏ một kết quả, chúng tôi ghi lại chính xác kết quả sẽ được đánh giá như thế nào, rồi đưa dấu vân tay của tài liệu đó lên chuỗi khối (blockchain) Bitcoin."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Loại ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Ghi chú phương pháp: một phần giải thích về phương pháp, không phải một phát hiện thực nghiệm.</b> Ghi chú giải thích cách chúng tôi làm việc. Ghi chú không báo cáo kết quả nào, không có loại kết quả và không được tính là một nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "The problem: deciding after you've seen the answer",
+   "tr": "Vấn đề: quyết định sau khi đã thấy câu trả lời"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
+   "tr": "Sổ cái Bitcoin vô cùng lớn. Hãy chia nó theo năm, theo kích thước đầu ra, theo giờ trong ngày hay theo loại script, và sẽ có điều gì đó trông đáng ngạc nhiên. Nếu kiểm định được chọn sau khi kết quả đã hiện ra, thì rất dễ, kể cả khi không cố ý, chọn khoảng thời gian, ngưỡng hay nhóm so sánh khiến một quy luật trông mạnh nhất. Mỗi lựa chọn riêng lẻ đều có thể biện minh được; gộp lại, chúng có thể biến nhiễu thành một \"phát hiện\"."
+  },
+  {
+   "kind": "text",
+   "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enrol patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
+   "tr": "Biện pháp phòng vệ tiêu chuẩn trong nghiên cứu thực nghiệm là đăng ký trước: cố định giả thuyết, định nghĩa, kiểm định và quy tắc đạt/không đạt trước khi dữ liệu xác nhận được xem xét. Các thử nghiệm lâm sàng đã được đăng ký trước từ nhiều thập kỷ: sổ đăng ký công khai của Hoa Kỳ ClinicalTrials.gov ra đời năm 2000 [1], và các tạp chí y khoa hàng đầu đã yêu cầu thử nghiệm phải đăng ký trước khi tuyển bệnh nhân từ năm 2005 [2]. Tâm lý học áp dụng rộng rãi việc đăng ký trước sau khi nhiều kết quả đã công bố không lặp lại được: khi 100 nghiên cứu từ các tạp chí hàng đầu được thực hiện lại, 97% nghiên cứu gốc đã báo cáo kết quả có ý nghĩa thống kê nhưng chỉ 36% lần lặp lại có kết quả như vậy [3, 4]. Chúng tôi áp dụng cùng ý tưởng đó cho dữ liệu Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "What we write down in advance",
+   "tr": "Những gì chúng tôi ghi lại trước"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a confirmation protocol. It fixes:",
+   "tr": "Mỗi nghiên cứu có một giao thức xác nhận. Giao thức cố định:"
+  },
+  {
+   "kind": "text",
+   "en": "the question and the hypotheses, including the competing explanations;",
+   "tr": "câu hỏi và các giả thuyết, bao gồm cả những cách giải thích cạnh tranh;"
+  },
+  {
+   "kind": "text",
+   "en": "the exact data: block range, what counts as an observation, and what is excluded;",
+   "tr": "dữ liệu chính xác: khoảng khối, điều gì được tính là một quan sát và điều gì bị loại trừ;"
+  },
+  {
+   "kind": "text",
+   "en": "the tests, thresholds and the correction for running several tests at once;",
+   "tr": "các kiểm định, các ngưỡng và cách hiệu chỉnh khi chạy nhiều kiểm định cùng lúc;"
+  },
+  {
+   "kind": "text",
+   "en": "what result would count as confirmed, narrower, null or inconclusive.",
+   "tr": "kết quả nào sẽ được tính là đã xác nhận, hẹp hơn, kết quả rỗng (null) hay chưa kết luận được."
+  },
+  {
+   "kind": "text",
+   "en": "Anything seen while exploring is treated as a candidate observation, not a finding. The confirming run happens once, under the written protocol. Ideally it uses data nobody has examined. In our studies so far it used data we had already explored, which makes it a pre-specified check rather than a held-out confirmation, and each study says so.",
+   "tr": "Bất cứ điều gì nhìn thấy trong lúc khám phá đều được coi là quan sát ứng viên, không phải phát hiện. Lần chạy xác nhận chỉ diễn ra một lần, theo giao thức đã viết. Lý tưởng nhất là nó dùng dữ liệu chưa ai xem xét. Trong các nghiên cứu của chúng tôi cho đến nay, nó dùng dữ liệu chúng tôi đã khám phá, nên đó là một kiểm tra định trước chứ không phải xác nhận bằng dữ liệu giữ lại, và mỗi nghiên cứu đều nói rõ điều này."
+  },
+  {
+   "kind": "text",
+   "en": "How the timestamp works",
+   "tr": "Dấu thời gian hoạt động như thế nào"
+  },
+  {
+   "kind": "text",
+   "en": "We use <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.",
+   "tr": "Chúng tôi dùng <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, một giao thức mở để chứng minh rằng một tệp đã tồn tại vào một thời điểm nhất định."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
+   "tr": "<b>Dấu vân tay.</b> Tệp giao thức được băm bằng SHA-256. Chỉ thay đổi một ký tự cũng làm hash thay đổi hoàn toàn, và hash không tiết lộ gì về nội dung."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.",
+   "tr": "<b>Tổng hợp.</b> Các máy chủ lịch công khai thu thập nhiều hash, gộp chúng vào một cây Merkle và ghi gốc của cây vào một giao dịch Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
+   "tr": "<b>Bằng chứng.</b> Một tệp bằng chứng nhỏ (<code>.ots</code>) ghi lại đường đi từ hash của chúng tôi đến giao dịch đó. Khi giao dịch đã nằm trong một khối, bằng chứng hoàn tất."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
+   "tr": "<b>Xác minh.</b> Bất kỳ ai có giao thức và bằng chứng của nó đều có thể kiểm tra, dựa trên tiêu đề khối của Bitcoin, rằng tệp đã tồn tại không muộn hơn khối đó. Không cần tin tưởng chúng tôi hay các máy chủ lịch."
+  },
+  {
+   "kind": "text",
+   "en": "Checking a proof takes two commands with the OpenTimestamps client:",
+   "tr": "Kiểm tra một bằng chứng cần hai lệnh với phần mềm OpenTimestamps:"
+  },
+  {
+   "kind": "text",
+   "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
+   "tr": "Lệnh thứ nhất in ra dấu vân tay; lệnh thứ hai xác nhận khối Bitcoin nào chứng thực cho nó."
+  },
+  {
+   "kind": "text",
+   "en": "What a timestamp proves, and what it doesn't",
+   "tr": "Dấu thời gian chứng minh được gì, và không chứng minh được gì"
+  },
+  {
+   "kind": "text",
+   "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
+   "tr": "Nó chứng minh rằng chính xác tài liệu này đã tồn tại vào một thời điểm nhất định. Nếu kết quả của nghiên cứu không thể có trước thời điểm đó, thì các kiểm định đã được cố định trước khi có kết quả. Nó cũng làm lộ ra những thay đổi âm thầm: một giao thức bị sửa sau đó sẽ không còn khớp với bằng chứng của nó."
+  },
+  {
+   "kind": "text",
+   "en": "It does not prove three things, and we don't claim it does:",
+   "tr": "Nó không chứng minh ba điều, và chúng tôi không tuyên bố rằng nó chứng minh được:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>Rằng không ai xem trước.</b> Dấu thời gian cố định tài liệu, không cố định hành vi của chúng tôi. Chúng tôi tách riêng dữ liệu khám phá và dữ liệu xác nhận, và ghi nhật ký những gì đã được xem xét và khi nào, nhưng nhật ký đó là hồ sơ của chính chúng tôi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>Rằng chúng tôi đã công bố mọi giao thức.</b> Ai đó có thể đóng dấu thời gian cho nhiều giao thức và chỉ công bố giao thức cho kết quả như ý. Cách chúng tôi phòng vệ là cam kết công bố các kết quả rỗng, hẹp hơn và chưa kết luận được trong <a href=\"/research/\">sổ đăng ký nghiên cứu</a>, và công bố giao thức của mỗi nghiên cứu cùng với nghiên cứu đó."
+  },
+  {
+   "kind": "text",
+   "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
+   "tr": "<b>Rằng các kiểm định là tốt.</b> Một kiểm định được thiết kế kém, dù cố định từ trước, vẫn là thiết kế kém. Đó là lý do có rà soát kỹ thuật và ý kiến phản bác độc lập."
+  },
+  {
+   "kind": "text",
+   "en": "Changes after freezing",
+   "tr": "Thay đổi sau khi đóng băng"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
+   "tr": "Đôi khi một giao thức có lỗi chỉ lộ ra về sau: chẳng hạn một định nghĩa không thể tính được như đã viết. Chúng tôi không bao giờ sửa một tệp đã đóng băng. Một chỉnh sửa là một bản sửa đổi mới, có ghi ngày và có dấu thời gian riêng, được lập trước khi xem xét kết quả xác nhận. Mọi thay đổi thực hiện sau khi đã thấy kết quả đều được ghi lại, và phân tích bị ảnh hưởng được dán nhãn lại là khám phá."
+  },
+  {
+   "kind": "text",
+   "en": "What we have done so far, and what we haven't",
+   "tr": "Những gì chúng tôi đã làm được, và chưa làm được"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
+   "tr": "<b>Đã làm:</b> các giao thức xác nhận cho những nghiên cứu đầu tiên của chúng tôi được viết và đóng dấu thời gian vào tháng 12 năm 2026, trước khi dữ liệu xác nhận của chúng được xem xét. Một giao thức đã cần một bản sửa đổi; bản sửa đổi được viết thành một tệp riêng và đóng dấu thời gian riêng, cũng trước khi xem xét bất kỳ kết quả xác nhận nào."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
+   "tr": "<b>Chưa được chứng minh:</b> chưa có nghiên cứu nào được công bố, nên chưa ai bên ngoài dự án có thể đối chiếu một giao thức với bằng chứng của nó, hay so sánh một kết quả đã công bố với các kiểm định mà nó phải vượt qua. Điều đó sẽ diễn ra với nghiên cứu đầu tiên. Mỗi nghiên cứu sẽ kèm theo giao thức, tệp bằng chứng và một tuyên bố về việc giao thức có được tuân thủ chính xác hay không, liệt kê mọi sai lệch."
+  },
+  {
+   "kind": "text",
+   "en": "Until then, this note describes a procedure we follow, not one that others have verified. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "Cho đến lúc đó, ghi chú này mô tả một quy trình chúng tôi tuân theo, chứ không phải một quy trình đã được người khác xác minh. Xem <a href=\"/methods/\">how our methods work</a> [phương pháp của chúng tôi hoạt động như thế nào] để biết toàn bộ con đường mà mỗi nghiên cứu đi qua."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Update, December 10, 2026:</b> our first study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, is now published with its confirmation protocol, its amendment and both proof files, so anyone can check them against Bitcoin.",
+   "tr": "<b>Cập nhật, ngày 10 tháng 12 năm 2026:</b> nghiên cứu đầu tiên của chúng tôi, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?], nay đã được công bố cùng giao thức xác nhận, bản sửa đổi và cả hai tệp bằng chứng, để bất kỳ ai cũng có thể đối chiếu chúng với Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>Cập nhật, ngày 13 tháng 12 năm 2026:</b> nghiên cứu thứ hai của chúng tôi, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Những đồng bitcoin nhỏ được tiêu thường xuyên hơn], đã không đạt tiêu chuẩn này. Giao thức của nó được đóng băng bằng một commit có ghi ngày trong hồ sơ nội bộ của chúng tôi mười giây trước lần chạy, nhưng dấu thời gian không thể tạo được vào lúc đó, nên dấu thời gian Bitcoin của nó được tạo sau lần chạy. Bằng chứng đó chỉ cho thấy giao thức đã tồn tại vào ngày muộn hơn ấy. Một số giao thức khác được đóng băng từ ngày 10 tháng 12 cũng chỉ được đóng dấu thời gian sau lần chạy của chúng. Ngày 13 tháng 12, chúng tôi đã đưa mọi giao thức đã đóng băng vào sổ cái giao thức công khai, kèm ngày thật và thông tin dấu thời gian được tạo trước hay sau lần chạy; không ngày nào bị thay đổi. Từ hôm đó, các giao thức mới được đóng dấu thời gian tự động, và một lần chạy không thể bắt đầu cho đến khi dấu thời gian của giao thức được xác nhận trong một khối Bitcoin. Mỗi nghiên cứu đều nêu rõ nó có loại bằng chứng nào."
+  },
+  {
+   "kind": "text",
+   "en": "References",
+   "tr": "Tài liệu tham khảo"
+  },
+  {
+   "kind": "text",
+   "en": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, January–February 2000. The registry was created under the US Food and Drug Administration Modernization Act of 1997.",
+   "tr": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, tháng Giêng–tháng 2 năm 2000. Sổ đăng ký được lập theo đạo luật Food and Drug Administration Modernization Act of 1997 của Hoa Kỳ."
+  },
+  {
+   "kind": "text",
+   "en": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. The requirement applies to trials that began enrolling on or after 1 July 2005.",
+   "tr": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. Yêu cầu này áp dụng cho các thử nghiệm bắt đầu tuyển người tham gia từ ngày 1 tháng 7 năm 2005 trở đi."
+  },
+  {
+   "kind": "text",
+   "en": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015.",
+   "tr": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015."
+  },
+  {
+   "kind": "text",
+   "en": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018.",
+   "tr": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Về ghi chú này"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Loại"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> Giải thích về phương pháp, không phải phát hiện thực nghiệm"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Ngày xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "December 9, 2026",
+   "tr": "ngày 9 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Đơn vị xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "Giấy phép"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Văn bản <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; mã trong ghi chú theo MIT. <a href=\"/licence/\">Chi tiết</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Danh mục"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Được liệt kê trong <a href=\"/research/#methods-notes\">sổ đăng ký nghiên cứu</a> cùng mọi ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Trích dẫn"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [Vì sao chúng tôi đóng dấu thời gian cho các kiểm định trước khi xem kết quả]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ]
+}

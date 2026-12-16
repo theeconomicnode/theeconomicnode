@@ -1,0 +1,291 @@
+{
+ "lang": "hi",
+ "source": "/methods/notes/why-we-timestamp-protocols/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "नतीजों से पहले हम परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं"
+  },
+  {
+   "kind": "description",
+   "en": "Why we write down each study&#x27;s tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.",
+   "tr": "हम हर अध्ययन के परीक्षण पुष्टि वाले रन से पहले क्यों लिखते हैं और Bitcoin पर उन पर टाइमस्टैम्प क्यों लगाते हैं, इससे क्या साबित होता है और हम कहाँ चूके हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 9, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">पद्धति नोट</span> <span class=\"muted\">9 दिसंबर 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Why we timestamp our tests before looking at the results",
+   "tr": "नतीजे देखने से पहले हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "डेटा में मिले किसी पैटर्न को बाद में लगभग हमेशा समझाया जा सकता है। इसलिए किसी नतीजे की पुष्टि करने या उसे खारिज करने वाला परीक्षण चलाने से पहले, हम ठीक-ठीक लिख लेते हैं कि उसे कैसे परखा जाएगा, और उस दस्तावेज़ का फ़िंगरप्रिंट Bitcoin ब्लॉकचेन पर दर्ज कर देते हैं।"
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "प्रकाशन का प्रकार"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>पद्धति नोट: पद्धति की व्याख्या, कोई अनुभवजन्य निष्कर्ष नहीं।</b> यह बताता है कि हम कैसे काम करते हैं। यह कोई नतीजा नहीं बताता, इसका कोई परिणाम-प्रकार नहीं है और इसे अध्ययन के रूप में नहीं गिना जाता।"
+  },
+  {
+   "kind": "text",
+   "en": "The problem: deciding after you've seen the answer",
+   "tr": "समस्या: जवाब देख लेने के बाद फ़ैसला करना"
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin ledger is enormous. Split it by year, by output size, by hour of the day or by script type and something will look surprising. If the tests are chosen after the results are visible, it is easy, even without meaning to, to pick the window, threshold or comparison group that makes a pattern look strongest. Each choice is defensible on its own; together they can turn noise into a \"finding\".",
+   "tr": "Bitcoin का बहीखाता बहुत विशाल है। इसे साल के हिसाब से, आउटपुट के आकार के हिसाब से, दिन के घंटे के हिसाब से या script के प्रकार के हिसाब से बाँटिए, और कुछ न कुछ चौंकाने वाला दिखेगा। अगर परीक्षण नतीजे दिख जाने के बाद चुने जाएँ, तो अनजाने में भी वह समय-अवधि, सीमा-मान या तुलना-समूह चुन लेना आसान है जिससे कोई पैटर्न सबसे मज़बूत दिखे। हर चुनाव अपने आप में उचित ठहराया जा सकता है; मिलकर वे शोर को एक \"निष्कर्ष\" में बदल सकते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enrol patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
+   "tr": "अनुभवजन्य शोध में इसका मानक बचाव पूर्व-पंजीकरण है: पुष्टि वाले डेटा की जाँच से पहले परिकल्पनाएँ, परिभाषाएँ, परीक्षण और पास/फ़ेल के नियम तय कर दिए जाते हैं। क्लिनिकल ट्रायल दशकों से पहले से पंजीकृत किए जाते रहे हैं: अमेरिका की सार्वजनिक रजिस्ट्री ClinicalTrials.gov 2000 में शुरू हुई [1], और प्रमुख चिकित्सा पत्रिकाएँ 2005 से यह शर्त रखती हैं कि ट्रायल मरीज़ों को शामिल करने से पहले पंजीकृत हों [2]। कई प्रकाशित नतीजे दोहराए न जा सकने के बाद मनोविज्ञान ने पूर्व-पंजीकरण को बड़े पैमाने पर अपनाया: जब प्रमुख पत्रिकाओं के 100 अध्ययन दोहराए गए, तो मूल अध्ययनों में से 97% ने सांख्यिकीय रूप से महत्वपूर्ण नतीजे बताए थे, लेकिन दोहराए गए अध्ययनों में से केवल 36% में ऐसे नतीजे मिले [3, 4]। हम यही विचार Bitcoin डेटा पर लागू करते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "What we write down in advance",
+   "tr": "हम पहले से क्या लिखते हैं"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a confirmation protocol. It fixes:",
+   "tr": "हर अध्ययन का एक पुष्टि प्रोटोकॉल होता है। वह ये बातें तय करता है:"
+  },
+  {
+   "kind": "text",
+   "en": "the question and the hypotheses, including the competing explanations;",
+   "tr": "प्रश्न और परिकल्पनाएँ, जिनमें प्रतिस्पर्धी व्याख्याएँ भी शामिल हैं;"
+  },
+  {
+   "kind": "text",
+   "en": "the exact data: block range, what counts as an observation, and what is excluded;",
+   "tr": "सटीक डेटा: ब्लॉक की सीमा, किसे एक अवलोकन माना जाएगा, और किसे बाहर रखा जाएगा;"
+  },
+  {
+   "kind": "text",
+   "en": "the tests, thresholds and the correction for running several tests at once;",
+   "tr": "परीक्षण, सीमा-मान, और एक साथ कई परीक्षण चलाने के लिए किया जाने वाला सुधार;"
+  },
+  {
+   "kind": "text",
+   "en": "what result would count as confirmed, narrower, null or inconclusive.",
+   "tr": "कौन-सा नतीजा पुष्ट, अधिक सीमित, शून्य परिणाम (null) या अनिर्णायक माना जाएगा।"
+  },
+  {
+   "kind": "text",
+   "en": "Anything seen while exploring is treated as a candidate observation, not a finding. The confirming run happens once, under the written protocol. Ideally it uses data nobody has examined. In our studies so far it used data we had already explored, which makes it a pre-specified check rather than a held-out confirmation, and each study says so.",
+   "tr": "खोजबीन के दौरान दिखी किसी भी चीज़ को संभावित अवलोकन माना जाता है, निष्कर्ष नहीं। पुष्टि वाला रन लिखित प्रोटोकॉल के तहत एक ही बार होता है। आदर्श रूप से वह ऐसे डेटा का उपयोग करता है जिसे किसी ने जाँचा न हो। अब तक के हमारे अध्ययनों में उसने वह डेटा इस्तेमाल किया जिसकी हम पहले ही खोजबीन कर चुके थे, इसलिए वह अलग रखे गए डेटा से पुष्टि नहीं, बल्कि पूर्व-निर्धारित जाँच है, और हर अध्ययन यह बात बताता है।"
+  },
+  {
+   "kind": "text",
+   "en": "How the timestamp works",
+   "tr": "टाइमस्टैम्प कैसे काम करता है"
+  },
+  {
+   "kind": "text",
+   "en": "We use <a href=\"https://opentimestamps.org/\">OpenTimestamps</a>, an open protocol for proving that a file existed at a given time.",
+   "tr": "हम <a href=\"https://opentimestamps.org/\">OpenTimestamps</a> का उपयोग करते हैं, जो यह साबित करने का एक खुला प्रोटोकॉल है कि कोई फ़ाइल किसी निश्चित समय पर मौजूद थी।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fingerprint.</b> The protocol file is hashed with SHA-256. Changing a single character changes the hash completely, and the hash reveals nothing about the contents.",
+   "tr": "<b>फ़िंगरप्रिंट।</b> प्रोटोकॉल फ़ाइल का SHA-256 से हैश बनाया जाता है। एक भी अक्षर बदलने से हैश पूरी तरह बदल जाता है, और हैश से सामग्री के बारे में कुछ पता नहीं चलता।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Aggregate.</b> Public calendar servers collect many hashes, combine them into one Merkle tree and record its root in a Bitcoin transaction.",
+   "tr": "<b>संग्रह।</b> सार्वजनिक कैलेंडर सर्वर बहुत-से हैश इकट्ठा करते हैं, उन्हें एक मर्कल ट्री में जोड़ते हैं और उसकी जड़ (root) को एक Bitcoin लेनदेन में दर्ज करते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
+   "tr": "<b>प्रमाण।</b> एक छोटी प्रमाण फ़ाइल (<code>.ots</code>) हमारे हैश से उस लेनदेन तक का रास्ता दर्ज करती है। जब लेनदेन किसी ब्लॉक में आ जाता है, तो प्रमाण पूरा हो जाता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
+   "tr": "<b>सत्यापन।</b> जिसके पास प्रोटोकॉल और उसका प्रमाण है, वह Bitcoin के ब्लॉक हेडर से जाँच सकता है कि फ़ाइल उस ब्लॉक से पहले या उसी समय मौजूद थी। इसके लिए न हम पर भरोसा करना ज़रूरी है, न कैलेंडर सर्वरों पर।"
+  },
+  {
+   "kind": "text",
+   "en": "Checking a proof takes two commands with the OpenTimestamps client:",
+   "tr": "किसी प्रमाण की जाँच OpenTimestamps क्लाइंट के दो कमांड से होती है:"
+  },
+  {
+   "kind": "text",
+   "en": "The first prints the fingerprint; the second confirms which Bitcoin block attests to it.",
+   "tr": "पहला कमांड फ़िंगरप्रिंट दिखाता है; दूसरा पुष्टि करता है कि कौन-सा Bitcoin ब्लॉक उसे प्रमाणित करता है।"
+  },
+  {
+   "kind": "text",
+   "en": "What a timestamp proves, and what it doesn't",
+   "tr": "टाइमस्टैम्प क्या साबित करता है, और क्या नहीं"
+  },
+  {
+   "kind": "text",
+   "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
+   "tr": "यह साबित करता है कि ठीक यही दस्तावेज़ एक निश्चित समय तक मौजूद था। अगर अध्ययन के नतीजे उस समय से पहले मौजूद नहीं हो सकते थे, तो परीक्षण नतीजों से पहले तय हुए थे। यह चुपचाप किए गए बदलावों को भी उजागर करता है: बाद में संपादित किया गया प्रोटोकॉल अपने प्रमाण से मेल नहीं खाता।"
+  },
+  {
+   "kind": "text",
+   "en": "It does not prove three things, and we don't claim it does:",
+   "tr": "यह तीन बातें साबित नहीं करता, और हम ऐसा दावा भी नहीं करते:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>कि किसी ने पहले नहीं देखा।</b> टाइमस्टैम्प दस्तावेज़ को तय करता है, हमारे व्यवहार को नहीं। हम अन्वेषण डेटा और पुष्टि डेटा को अलग रखते हैं और दर्ज करते हैं कि कब क्या जाँचा गया, लेकिन वह रिकॉर्ड हमारा अपना है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>कि हमने हर प्रोटोकॉल प्रकाशित किया।</b> कोई कई प्रोटोकॉल पर टाइमस्टैम्प लगाकर केवल वही जारी कर सकता है जो काम कर गया। इसके विरुद्ध हमारा बचाव यह प्रतिबद्धता है कि हम शून्य, अधिक सीमित और अनिर्णायक नतीजे <a href=\"/research/\">शोध रजिस्टर</a> में प्रकाशित करेंगे, और हर अध्ययन का प्रोटोकॉल अध्ययन के साथ जारी करेंगे।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.",
+   "tr": "<b>कि परीक्षण अच्छे थे।</b> बुरी तरह बनाया गया परीक्षण, पहले से तय होने पर भी, बुरी तरह बनाया गया ही रहता है। इसी के लिए तकनीकी समीक्षा और स्वतंत्र आपत्ति की व्यवस्था है।"
+  },
+  {
+   "kind": "text",
+   "en": "Changes after freezing",
+   "tr": "फ़्रीज़ करने के बाद बदलाव"
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
+   "tr": "कभी-कभी किसी प्रोटोकॉल में ऐसी खामी होती है जो बाद में ही साफ़ होती है: जैसे कोई परिभाषा जिसकी गणना लिखे गए रूप में नहीं की जा सकती। हम फ़्रीज़ की गई फ़ाइल को कभी संपादित नहीं करते। सुधार एक नया, तारीख वाला संशोधन होता है, जिसका अपना टाइमस्टैम्प होता है और जो पुष्टि वाले नतीजे जाँचे जाने से पहले किया जाता है। नतीजे देखे जाने के बाद किया गया कोई भी बदलाव दर्ज किया जाता है, और प्रभावित विश्लेषण पर दोबारा खोजपरक (exploratory) का लेबल लगाया जाता है।"
+  },
+  {
+   "kind": "text",
+   "en": "What we have done so far, and what we haven't",
+   "tr": "अब तक हमने क्या किया है, और क्या नहीं"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
+   "tr": "<b>पूरा हुआ:</b> हमारे पहले अध्ययनों के पुष्टि प्रोटोकॉल दिसंबर 2026 में, उनके पुष्टि डेटा की जाँच से पहले, लिखे गए और उन पर टाइमस्टैम्प लगाया गया। एक प्रोटोकॉल को पहले ही एक संशोधन की ज़रूरत पड़ चुकी है, जिसे अलग फ़ाइल के रूप में लिखा गया और अलग से टाइमस्टैम्प किया गया, यह भी किसी पुष्टि वाले नतीजे की जाँच से पहले।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not yet demonstrated:</b> no study has been published, so nobody outside the project has yet been able to check a protocol against its proof, or compare a published result with the tests it was meant to pass. That happens with the first study. Each study will include its protocol, the proof file, and a statement of whether the protocol was followed exactly, listing any deviation.",
+   "tr": "<b>अभी तक प्रदर्शित नहीं:</b> अभी तक कोई अध्ययन प्रकाशित नहीं हुआ है, इसलिए परियोजना से बाहर का कोई व्यक्ति अब तक किसी प्रोटोकॉल को उसके प्रमाण से नहीं मिला पाया है, न किसी प्रकाशित नतीजे की तुलना उन परीक्षणों से कर पाया है जिन्हें उसे पास करना था। यह पहले अध्ययन के साथ होगा। हर अध्ययन में उसका प्रोटोकॉल, प्रमाण फ़ाइल, और यह बयान होगा कि प्रोटोकॉल का ठीक-ठीक पालन हुआ या नहीं, जिसमें हर विचलन की सूची होगी।"
+  },
+  {
+   "kind": "text",
+   "en": "Until then, this note describes a procedure we follow, not one that others have verified. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "तब तक यह नोट उस प्रक्रिया का वर्णन करता है जिसका हम पालन करते हैं, न कि ऐसी प्रक्रिया का जिसे दूसरों ने सत्यापित किया हो। हर अध्ययन जिस पूरे रास्ते से गुज़रता है, उसके लिए <a href=\"/methods/\">how our methods work</a> [हमारी पद्धतियाँ कैसे काम करती हैं] देखें।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Update, December 10, 2026:</b> our first study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, is now published with its confirmation protocol, its amendment and both proof files, so anyone can check them against Bitcoin.",
+   "tr": "<b>अपडेट, 10 दिसंबर 2026:</b> हमारा पहला अध्ययन, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई bitcoin में दाम तय करता है?], अब अपने पुष्टि प्रोटोकॉल, अपने संशोधन और दोनों प्रमाण फ़ाइलों के साथ प्रकाशित है, ताकि कोई भी उन्हें Bitcoin से मिलाकर जाँच सके।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>अपडेट, 13 दिसंबर 2026:</b> हमारा दूसरा अध्ययन, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [छोटे bitcoin कॉइन ज़्यादा बार खर्च होते हैं], इस मानक पर खरा नहीं उतरा। उसका प्रोटोकॉल रन से दस सेकंड पहले हमारे आंतरिक रिकॉर्ड में एक तारीख वाले commit से फ़्रीज़ किया गया था, लेकिन उस समय टाइमस्टैम्प नहीं बन सका, इसलिए उसका Bitcoin टाइमस्टैम्प रन के बाद बना। वह प्रमाण केवल यह दिखाता है कि प्रोटोकॉल उस बाद की तारीख तक मौजूद था। 10 दिसंबर से फ़्रीज़ किए गए कई अन्य प्रोटोकॉल पर भी टाइमस्टैम्प उनके रन के बाद ही लगा। 13 दिसंबर को हमने अपना फ़्रीज़ किया हुआ हर प्रोटोकॉल अपने सार्वजनिक प्रोटोकॉल बहीखाते में जोड़ा, उसकी असली तारीखों के साथ और यह बताते हुए कि उसका टाइमस्टैम्प रन से पहले बना या बाद में; कोई तारीख नहीं बदली गई। उस दिन से नए प्रोटोकॉल पर टाइमस्टैम्प अपने आप लगता है, और कोई रन तब तक शुरू नहीं हो सकता जब तक प्रोटोकॉल के टाइमस्टैम्प की पुष्टि किसी Bitcoin ब्लॉक में न हो जाए। हर अध्ययन बताता है कि उसके पास किस तरह का प्रमाण है।"
+  },
+  {
+   "kind": "text",
+   "en": "References",
+   "tr": "संदर्भ"
+  },
+  {
+   "kind": "text",
+   "en": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, January–February 2000. The registry was created under the US Food and Drug Administration Modernization Act of 1997.",
+   "tr": "National Library of Medicine. <a href=\"https://www.nlm.nih.gov/pubs/techbull/jf00/jf00_technote_debut_of_clinicaltrials_gov.html\">Debut of ClinicalTrials.gov</a>. <i>NLM Technical Bulletin</i>, जनवरी–फ़रवरी 2000. यह रजिस्ट्री अमेरिका के Food and Drug Administration Modernization Act of 1997 के तहत बनाई गई थी।"
+  },
+  {
+   "kind": "text",
+   "en": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. The requirement applies to trials that began enrolling on or after 1 July 2005.",
+   "tr": "De Angelis C, Drazen JM, Frizelle FA, et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/15355883/\">Clinical trial registration: a statement from the International Committee of Medical Journal Editors</a>. <i>Annals of Internal Medicine</i> 141(6): 477–478, 2004. यह शर्त उन ट्रायल पर लागू होती है जिन्होंने 1 जुलाई 2005 को या उसके बाद प्रतिभागियों को शामिल करना शुरू किया।"
+  },
+  {
+   "kind": "text",
+   "en": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015.",
+   "tr": "Open Science Collaboration. <a href=\"https://doi.org/10.1126/science.aac4716\">Estimating the reproducibility of psychological science</a>. <i>Science</i> 349(6251): aac4716, 2015."
+  },
+  {
+   "kind": "text",
+   "en": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018.",
+   "tr": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. <a href=\"https://doi.org/10.1073/pnas.1708274114\">The preregistration revolution</a>. <i>Proceedings of the National Academy of Sciences</i> 115(11): 2600–2606, 2018."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "इस नोट के बारे में"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "प्रकार"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">पद्धति नोट</span> पद्धति की व्याख्या, कोई अनुभवजन्य निष्कर्ष नहीं"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "प्रकाशित"
+  },
+  {
+   "kind": "text",
+   "en": "December 9, 2026",
+   "tr": "9 दिसंबर 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "प्रकाशक"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "Licence",
+   "tr": "लाइसेंस"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "पाठ <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; नोट में दिया गया कोड MIT. <a href=\"/licence/\">विवरण</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "सूची"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "सभी प्रकाशनों के साथ <a href=\"/research/#methods-notes\">शोध रजिस्टर</a> में सूचीबद्ध"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "ऐसे उद्धृत करें"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [नतीजे देखने से पहले हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं]. पद्धति नोट. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ]
+}
