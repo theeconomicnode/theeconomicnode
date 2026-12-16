@@ -5,7 +5,7 @@
   {
    "kind": "title",
    "en": "Why we timestamp our tests before looking at the results",
-   "tr": "नतीजों से पहले हम परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं"
+   "tr": "नतीजे देखने से पहले परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं"
   },
   {
    "kind": "description",
@@ -49,8 +49,8 @@
   },
   {
    "kind": "text",
-   "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enrol patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
-   "tr": "अनुभवजन्य शोध में इसका मानक बचाव पूर्व-पंजीकरण है: पुष्टि वाले डेटा की जाँच से पहले परिकल्पनाएँ, परिभाषाएँ, परीक्षण और पास/फ़ेल के नियम तय कर दिए जाते हैं। क्लिनिकल ट्रायल दशकों से पहले से पंजीकृत किए जाते रहे हैं: अमेरिका की सार्वजनिक रजिस्ट्री ClinicalTrials.gov 2000 में शुरू हुई [1], और प्रमुख चिकित्सा पत्रिकाएँ 2005 से यह शर्त रखती हैं कि ट्रायल मरीज़ों को शामिल करने से पहले पंजीकृत हों [2]। कई प्रकाशित नतीजे दोहराए न जा सकने के बाद मनोविज्ञान ने पूर्व-पंजीकरण को बड़े पैमाने पर अपनाया: जब प्रमुख पत्रिकाओं के 100 अध्ययन दोहराए गए, तो मूल अध्ययनों में से 97% ने सांख्यिकीय रूप से महत्वपूर्ण नतीजे बताए थे, लेकिन दोहराए गए अध्ययनों में से केवल 36% में ऐसे नतीजे मिले [3, 4]। हम यही विचार Bitcoin डेटा पर लागू करते हैं।"
+   "en": "The standard defense in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enroll patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
+   "tr": "अनुभवजन्य शोध में इसका मानक बचाव पूर्व-पंजीकरण है: पुष्टि वाले डेटा की जाँच से पहले परिकल्पनाएँ, परिभाषाएँ, परीक्षण और पास/फ़ेल के नियम तय कर दिए जाते हैं। क्लिनिकल ट्रायल दशकों से पहले से पंजीकृत किए जाते रहे हैं: अमेरिका की सार्वजनिक रजिस्ट्री ClinicalTrials.gov 2000 में शुरू हुई [1], और प्रमुख चिकित्सा पत्रिकाएँ 2005 से यह शर्त रखती हैं कि ट्रायल मरीज़ों को शामिल करने से पहले पंजीकृत हों [2]। कई प्रकाशित नतीजे अध्ययनों को दोहराने पर फिर नहीं मिले। इसके बाद मनोविज्ञान में पूर्व-पंजीकरण को बड़े पैमाने पर अपनाया गया: जब प्रमुख पत्रिकाओं के 100 अध्ययन दोहराए गए, तो मूल अध्ययनों में से 97% ने सांख्यिकीय रूप से महत्वपूर्ण नतीजे बताए थे, लेकिन दोहराए गए अध्ययनों में से केवल 36% ने ऐसे नतीजे बताए [3, 4]। हम यही विचार Bitcoin डेटा पर लागू करते हैं।"
   },
   {
    "kind": "text",
@@ -70,12 +70,12 @@
   {
    "kind": "text",
    "en": "the exact data: block range, what counts as an observation, and what is excluded;",
-   "tr": "सटीक डेटा: ब्लॉक की सीमा, किसे एक अवलोकन माना जाएगा, और किसे बाहर रखा जाएगा;"
+   "tr": "सटीक डेटा: किस ब्लॉक से किस ब्लॉक तक का डेटा लिया जाएगा, किसे एक अवलोकन माना जाएगा, और किसे बाहर रखा जाएगा;"
   },
   {
    "kind": "text",
    "en": "the tests, thresholds and the correction for running several tests at once;",
-   "tr": "परीक्षण, सीमा-मान, और एक साथ कई परीक्षण चलाने के लिए किया जाने वाला सुधार;"
+   "tr": "परीक्षण, सीमा-मान और एक साथ कई परीक्षण चलाने पर लागू होने वाला सांख्यिकीय समायोजन;"
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
-   "tr": "यह साबित करता है कि ठीक यही दस्तावेज़ एक निश्चित समय तक मौजूद था। अगर अध्ययन के नतीजे उस समय से पहले मौजूद नहीं हो सकते थे, तो परीक्षण नतीजों से पहले तय हुए थे। यह चुपचाप किए गए बदलावों को भी उजागर करता है: बाद में संपादित किया गया प्रोटोकॉल अपने प्रमाण से मेल नहीं खाता।"
+   "tr": "यह साबित करता है कि ठीक यही दस्तावेज़ किसी निश्चित समय पर या उससे पहले मौजूद था। अगर अध्ययन के नतीजे उस समय से पहले मौजूद नहीं हो सकते थे, तो परीक्षण नतीजों से पहले तय हुए थे। यह चुपचाप किए गए बदलावों को भी उजागर करता है: बाद में संपादित किया गया प्रोटोकॉल अपने प्रमाण से मेल नहीं खाता।"
   },
   {
    "kind": "text",
@@ -144,13 +144,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
-   "tr": "<b>कि किसी ने पहले नहीं देखा।</b> टाइमस्टैम्प दस्तावेज़ को तय करता है, हमारे व्यवहार को नहीं। हम अन्वेषण डेटा और पुष्टि डेटा को अलग रखते हैं और दर्ज करते हैं कि कब क्या जाँचा गया, लेकिन वह रिकॉर्ड हमारा अपना है।"
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behavior. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "tr": "<b>कि किसी ने पहले नहीं देखा।</b> टाइमस्टैम्प दस्तावेज़ के उस संस्करण को एक समय से जोड़ता है, हमारे व्यवहार को नहीं। हम अन्वेषण डेटा और पुष्टि डेटा को अलग रखते हैं और दर्ज करते हैं कि कब क्या जाँचा गया, लेकिन वह रिकॉर्ड हमारा अपना है।"
   },
   {
    "kind": "text",
-   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
-   "tr": "<b>कि हमने हर प्रोटोकॉल प्रकाशित किया।</b> कोई कई प्रोटोकॉल पर टाइमस्टैम्प लगाकर केवल वही जारी कर सकता है जो काम कर गया। इसके विरुद्ध हमारा बचाव यह प्रतिबद्धता है कि हम शून्य, अधिक सीमित और अनिर्णायक नतीजे <a href=\"/research/\">शोध रजिस्टर</a> में प्रकाशित करेंगे, और हर अध्ययन का प्रोटोकॉल अध्ययन के साथ जारी करेंगे।"
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defense is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>कि हमने हर प्रोटोकॉल प्रकाशित किया।</b> कोई कई प्रोटोकॉल पर टाइमस्टैम्प लगाकर केवल वही जारी कर सकता है जो काम कर गया। इसके विरुद्ध हमारा बचाव यह प्रतिबद्धता है कि हम शून्य परिणाम (null), अधिक सीमित नतीजे और अनिर्णायक नतीजे <a href=\"/research/\">शोध रजिस्टर</a> में प्रकाशित करेंगे, और हर अध्ययन का प्रोटोकॉल अध्ययन के साथ जारी करेंगे।"
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "Sometimes a protocol has a flaw that only becomes clear later: a definition that can't be computed as written, say. We never edit a frozen file. A correction is a new, dated amendment with its own timestamp, made before the confirming results are examined. Any change made after results are seen is logged and the affected analysis is relabelled exploratory.",
-   "tr": "कभी-कभी किसी प्रोटोकॉल में ऐसी खामी होती है जो बाद में ही साफ़ होती है: जैसे कोई परिभाषा जिसकी गणना लिखे गए रूप में नहीं की जा सकती। हम फ़्रीज़ की गई फ़ाइल को कभी संपादित नहीं करते। सुधार एक नया, तारीख वाला संशोधन होता है, जिसका अपना टाइमस्टैम्प होता है और जो पुष्टि वाले नतीजे जाँचे जाने से पहले किया जाता है। नतीजे देखे जाने के बाद किया गया कोई भी बदलाव दर्ज किया जाता है, और प्रभावित विश्लेषण पर दोबारा खोजपरक (exploratory) का लेबल लगाया जाता है।"
+   "tr": "कभी-कभी किसी प्रोटोकॉल में ऐसी खामी होती है जो बाद में ही साफ़ होती है: जैसे कोई परिभाषा जिसकी गणना लिखे गए रूप में नहीं की जा सकती। हम फ़्रीज़ की गई फ़ाइल को कभी संपादित नहीं करते। सुधार एक नया, तारीख वाला संशोधन होता है, जिसका अपना टाइमस्टैम्प होता है और जो पुष्टि वाले नतीजे जाँचे जाने से पहले किया जाता है। नतीजे देखे जाने के बाद किया गया कोई भी बदलाव दर्ज किया जाता है, और प्रभावित विश्लेषण का लेबल बदलकर ‘खोजपरक’ (exploratory) कर दिया जाता है।"
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
-   "tr": "<b>पूरा हुआ:</b> हमारे पहले अध्ययनों के पुष्टि प्रोटोकॉल दिसंबर 2026 में, उनके पुष्टि डेटा की जाँच से पहले, लिखे गए और उन पर टाइमस्टैम्प लगाया गया। एक प्रोटोकॉल को पहले ही एक संशोधन की ज़रूरत पड़ चुकी है, जिसे अलग फ़ाइल के रूप में लिखा गया और अलग से टाइमस्टैम्प किया गया, यह भी किसी पुष्टि वाले नतीजे की जाँच से पहले।"
+   "tr": "<b>पूरा हुआ:</b> हमारे पहले अध्ययनों के पुष्टि प्रोटोकॉल दिसंबर 2026 में, उनके पुष्टि डेटा की जाँच से पहले, लिखे गए और उन पर टाइमस्टैम्प लगाया गया। एक प्रोटोकॉल में पहले ही संशोधन करना पड़ा। संशोधन अलग फ़ाइल में लिखा गया और उस पर अलग से टाइमस्टैम्प लगाया गया। ये दोनों काम पुष्टि वाले किसी भी नतीजे की जाँच से पहले हुए।"
   },
   {
    "kind": "text",
@@ -195,7 +195,7 @@
   {
    "kind": "text",
    "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
-   "tr": "<b>अपडेट, 13 दिसंबर 2026:</b> हमारा दूसरा अध्ययन, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [छोटे bitcoin कॉइन ज़्यादा बार खर्च होते हैं], इस मानक पर खरा नहीं उतरा। उसका प्रोटोकॉल रन से दस सेकंड पहले हमारे आंतरिक रिकॉर्ड में एक तारीख वाले commit से फ़्रीज़ किया गया था, लेकिन उस समय टाइमस्टैम्प नहीं बन सका, इसलिए उसका Bitcoin टाइमस्टैम्प रन के बाद बना। वह प्रमाण केवल यह दिखाता है कि प्रोटोकॉल उस बाद की तारीख तक मौजूद था। 10 दिसंबर से फ़्रीज़ किए गए कई अन्य प्रोटोकॉल पर भी टाइमस्टैम्प उनके रन के बाद ही लगा। 13 दिसंबर को हमने अपना फ़्रीज़ किया हुआ हर प्रोटोकॉल अपने सार्वजनिक प्रोटोकॉल बहीखाते में जोड़ा, उसकी असली तारीखों के साथ और यह बताते हुए कि उसका टाइमस्टैम्प रन से पहले बना या बाद में; कोई तारीख नहीं बदली गई। उस दिन से नए प्रोटोकॉल पर टाइमस्टैम्प अपने आप लगता है, और कोई रन तब तक शुरू नहीं हो सकता जब तक प्रोटोकॉल के टाइमस्टैम्प की पुष्टि किसी Bitcoin ब्लॉक में न हो जाए। हर अध्ययन बताता है कि उसके पास किस तरह का प्रमाण है।"
+   "tr": "<b>अपडेट, 13 दिसंबर 2026:</b> हमारा दूसरा अध्ययन, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [छोटे bitcoin कॉइन ज़्यादा बार खर्च होते हैं], इस मानक पर खरा नहीं उतरा। उसका प्रोटोकॉल रन से दस सेकंड पहले हमारे आंतरिक रिकॉर्ड में एक तारीख वाले commit से फ़्रीज़ किया गया था, लेकिन उस समय टाइमस्टैम्प नहीं बन सका, इसलिए उसका Bitcoin टाइमस्टैम्प रन के बाद बना। वह प्रमाण केवल यह दिखाता है कि प्रोटोकॉल उस बाद की तारीख को या उससे पहले मौजूद था। 10 दिसंबर से फ़्रीज़ किए गए कई अन्य प्रोटोकॉल पर भी टाइमस्टैम्प उनके रन के बाद ही लगा। 13 दिसंबर को हमने अपना फ़्रीज़ किया हुआ हर प्रोटोकॉल अपने सार्वजनिक प्रोटोकॉल बहीखाते में जोड़ा, उसकी असली तारीखों के साथ और यह बताते हुए कि उसका टाइमस्टैम्प रन से पहले बना या बाद में; कोई तारीख नहीं बदली गई। उस दिन से नए प्रोटोकॉल पर टाइमस्टैम्प अपने आप लगता है, और कोई रन तब तक शुरू नहीं हो सकता जब तक प्रोटोकॉल के टाइमस्टैम्प की पुष्टि किसी Bitcoin ब्लॉक में न हो जाए। हर अध्ययन बताता है कि उसके पास किस तरह का प्रमाण है।"
   },
   {
    "kind": "text",
@@ -259,7 +259,7 @@
   },
   {
    "kind": "text",
-   "en": "Licence",
+   "en": "License",
    "tr": "लाइसेंस"
   },
   {

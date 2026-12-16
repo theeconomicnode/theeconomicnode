@@ -49,8 +49,8 @@
   },
   {
    "kind": "text",
-   "en": "The standard defence in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enrol patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
-   "tr": "Ampirik araştırmada standart savunma ön kayıttır: hipotezler, tanımlar, testler ve geçme/kalma kuralları, doğrulama verisi incelenmeden önce sabitlenir. Klinik deneyler onlarca yıldır önceden kaydediliyor: ABD'nin kamuya açık kayıt sistemi ClinicalTrials.gov 2000 yılında açıldı [1] ve önde gelen tıp dergileri 2005'ten beri deneylerin hasta almadan önce kaydedilmesini şart koşuyor [2]. Psikoloji, yayımlanmış pek çok sonuç tekrarlanamayınca ön kaydı yaygın biçimde benimsedi: önde gelen dergilerden 100 çalışma tekrarlandığında, orijinallerin %97'si anlamlı sonuçlar bildirmişti, ama tekrarların yalnızca %36'sı anlamlı sonuç verdi [3, 4]. Aynı fikri Bitcoin verilerine uyguluyoruz."
+   "en": "The standard defense in empirical research is pre-registration: fix the hypotheses, definitions, tests and pass/fail rules before the confirming data is examined. Clinical trials have been registered in advance for decades: the US public registry ClinicalTrials.gov opened in 2000 [1], and leading medical journals have required trials to be registered before they enroll patients since 2005 [2]. Psychology adopted pre-registration widely after many published results failed to replicate: when 100 studies from leading journals were repeated, 97% of the originals had reported significant results but only 36% of the replications did [3, 4]. We apply the same idea to Bitcoin data.",
+   "tr": "Ampirik araştırmada standart savunma ön kayıttır: hipotezler, tanımlar, testler ve geçme/kalma kuralları, doğrulama verisi incelenmeden önce sabitlenir. Klinik deneyler onlarca yıldır önceden kaydediliyor: ABD'nin kamuya açık kayıt sistemi ClinicalTrials.gov 2000 yılında açıldı [1] ve önde gelen tıp dergileri 2005'ten beri deneylerin hasta almadan önce kaydedilmesini şart koşuyor [2]. Psikoloji, yayımlanmış pek çok sonuç tekrarlanamayınca ön kaydı yaygın biçimde benimsedi: önde gelen dergilerde yayımlanan 100 çalışma tekrarlandığında, özgün çalışmaların %97'si istatistiksel olarak anlamlı sonuçlar bildirmişti; tekrarlama çalışmalarının ise yalnızca %36'sı bu tür sonuçlar bildirdi [3, 4]. Aynı fikri Bitcoin verilerine uyguluyoruz."
   },
   {
    "kind": "text",
@@ -75,7 +75,7 @@
   {
    "kind": "text",
    "en": "the tests, thresholds and the correction for running several tests at once;",
-   "tr": "testler, eşikler ve aynı anda birden fazla test çalıştırmanın düzeltmesi;"
+   "tr": "testler, eşikler ve birden fazla test birlikte yürütüldüğünde uygulanan düzeltme;"
   },
   {
    "kind": "text",
@@ -115,7 +115,7 @@
   {
    "kind": "text",
    "en": "<b>Verify.</b> Anyone holding the protocol and its proof can check, against Bitcoin's block headers, that the file existed no later than that block. No trust in us or in the calendar servers is needed.",
-   "tr": "<b>Doğrulama.</b> Protokole ve kanıtına sahip olan herkes, Bitcoin'in blok başlıklarına bakarak dosyanın en geç o blok zamanında var olduğunu kontrol edebilir. Ne bize ne de takvim sunucularına güvenmek gerekir."
+   "tr": "<b>Doğrulama.</b> Protokole ve kanıtına sahip olan herkes, Bitcoin'in blok başlıklarını kullanarak dosyanın en geç o blok oluşturulduğunda var olduğunu kontrol edebilir. Ne bize ne de takvim sunucularına güvenmek gerekir."
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.",
-   "tr": "Bu belgenin tam olarak bu hâliyle belirli bir zamanda var olduğunu kanıtlar. Çalışmanın sonuçları o zamandan önce var olamayacaksa, testler sonuçlardan önce sabitlenmiş demektir. Ayrıca sessiz değişiklikleri görünür kılar: sonradan düzenlenen bir protokol artık kanıtıyla eşleşmez."
+   "tr": "Belgenin tam olarak bu hâliyle en geç belirli bir zamanda var olduğunu kanıtlar. Çalışmanın sonuçlarının o zamandan önce var olması mümkün değilse, testler sonuçlardan önce sabitlenmiş demektir. Ayrıca sessiz değişiklikleri görünür kılar: sonradan düzenlenen bir protokol artık kanıtıyla eşleşmez."
   },
   {
    "kind": "text",
@@ -144,13 +144,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behaviour. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
+   "en": "<b>That nobody looked early.</b> A timestamp fixes the document, not our behavior. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.",
    "tr": "<b>Kimsenin erken bakmadığını.</b> Zaman damgası belgeyi sabitler, davranışımızı değil. Keşif ve doğrulama verilerini ayrı tutuyor ve neyin ne zaman incelendiğini kayda geçiriyoruz, ama bu kayıt bizim kendi kaydımızdır."
   },
   {
    "kind": "text",
-   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defence is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
-   "tr": "<b>Her protokolü yayımladığımızı.</b> Biri birkaç protokole zaman damgası vurup yalnızca işe yarayanı yayımlayabilir. Buna karşı savunmamız, sıfır, daha dar ve sonuçsuz sonuçları <a href=\"/research/\">araştırma kaydında</a> yayımlama ve her çalışmanın protokolünü çalışmayla birlikte yayımlama taahhüdümüzdür."
+   "en": "<b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defense is a commitment to publish null, narrower and inconclusive results in the <a href=\"/research/\">research register</a>, and to release each study's protocol with the study.",
+   "tr": "<b>Her protokolü yayımladığımızı.</b> Biri birkaç protokole zaman damgası vurup yalnızca işe yarayanı yayımlayabilir. Buna karşı savunmamız, “sıfır sonuç (null)”, “daha dar” ve “sonuçsuz” olarak sınıflandırılan sonuçları <a href=\"/research/\">araştırma kaydında</a> yayımlama ve her çalışmanın protokolünü çalışmayla birlikte yayımlama taahhüdümüzdür."
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "<b>Done:</b> the confirmation protocols for our first studies were written and timestamped in December 2026, before their confirming data was examined. One protocol has already needed an amendment, which was written as a separate file and timestamped on its own, also before any confirming results were examined.",
-   "tr": "<b>Yapıldı:</b> İlk çalışmalarımızın doğrulama protokolleri Aralık 2026'da, doğrulama verileri incelenmeden önce yazıldı ve zaman damgası vuruldu. Bir protokol şimdiden bir değişiklik gerektirdi; bu değişiklik ayrı bir dosya olarak yazıldı ve yine hiçbir doğrulama sonucu incelenmeden önce kendi başına zaman damgası vuruldu."
+   "tr": "<b>Yapıldı:</b> İlk çalışmalarımızın doğrulama protokolleri Aralık 2026'da, doğrulama verileri incelenmeden önce yazıldı ve zaman damgası vuruldu. Bir protokol şimdiden bir değişiklik gerektirdi; bu değişiklik ayrı bir dosya olarak yazıldı ve yine hiçbir doğrulama sonucu incelenmeden önce bu dosyaya ayrı bir zaman damgası vuruldu."
   },
   {
    "kind": "text",
@@ -190,12 +190,12 @@
   {
    "kind": "text",
    "en": "<b>Update, December 10, 2026:</b> our first study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, is now published with its confirmation protocol, its amendment and both proof files, so anyone can check them against Bitcoin.",
-   "tr": "<b>Güncelleme, 10 Aralık 2026:</b> İlk çalışmamız <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?], doğrulama protokolü, değişikliği ve iki kanıt dosyasıyla birlikte yayımlandı; böylece herkes bunları Bitcoin'e karşı kontrol edebilir."
+   "tr": "<b>Güncelleme, 10 Aralık 2026:</b> İlk çalışmamız <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?], doğrulama protokolü, değişikliği ve iki kanıt dosyasıyla birlikte yayımlandı; böylece herkes bunları Bitcoin blokzincirindeki kayıtlarla karşılaştırarak doğrulayabilir."
   },
   {
    "kind": "text",
    "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
-   "tr": "<b>Güncelleme, 13 Aralık 2026:</b> İkinci çalışmamız <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Küçük bitcoin coin'leri daha sık harcanıyor] bu standardı karşılamadı. Protokolü, çalıştırmadan on saniye önce iç kayıtlarımızdaki tarihli bir commit ile donduruldu, ancak zaman damgası o anda oluşturulamadı; bu yüzden Bitcoin zaman damgası çalıştırmadan sonra vuruldu. Bu kanıt, protokolün yalnızca o sonraki tarihte var olduğunu gösterir. 10 Aralık'tan bu yana dondurulan diğer birkaç protokole de ancak çalıştırmalarından sonra zaman damgası vuruldu. 13 Aralık'ta dondurduğumuz her protokolü, gerçek tarihleriyle ve zaman damgasının çalıştırmadan önce mi sonra mı vurulduğu bilgisiyle birlikte herkese açık protokol defterimize ekledik; hiçbir tarih değiştirilmedi. O günden itibaren yeni protokollere otomatik olarak zaman damgası vuruluyor ve protokolün zaman damgası bir Bitcoin bloğunda doğrulanmadan çalıştırma başlayamıyor. Her çalışma, ne tür bir kanıta sahip olduğunu belirtir."
+   "tr": "<b>Güncelleme, 13 Aralık 2026:</b> İkinci çalışmamız <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Küçük bitcoin coin'leri daha sık harcanıyor] bu standardı karşılamadı. Protokolü, çalıştırmadan on saniye önce iç kayıtlarımızdaki tarihli bir commit ile donduruldu, ancak zaman damgası o anda oluşturulamadı; bu yüzden Bitcoin zaman damgası çalıştırmadan sonra vuruldu. Bu kanıtın gösterdiği tek şey, protokolün en geç zaman damgasının sonradan vurulduğu tarihte var olduğudur. 10 Aralık'tan bu yana dondurulan diğer birkaç protokole de ancak çalıştırmalarından sonra zaman damgası vuruldu. Dondurduğumuz tüm protokolleri 13 Aralık'ta, gerçek tarihleriyle ve zaman damgasının çalıştırmadan önce mi sonra mı vurulduğu bilgisiyle birlikte herkese açık protokol defterimize ekledik; hiçbir tarih değiştirilmedi. O günden itibaren yeni protokollere otomatik olarak zaman damgası vuruluyor ve protokolün zaman damgası bir Bitcoin bloğunda doğrulanmadan çalıştırma başlayamıyor. Her çalışma, ne tür bir kanıta sahip olduğunu belirtir."
   },
   {
    "kind": "text",
@@ -259,7 +259,7 @@
   },
   {
    "kind": "text",
-   "en": "Licence",
+   "en": "License",
    "tr": "Lisans"
   },
   {
