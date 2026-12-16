@@ -1,104 +1,55 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "pt-BR",
- "translation_sha256": "1c86983c4a3700e3437df4e33316ad96fe12abab6e92a74624794086e96cf4b0",
- "source_sha256": "14fb0c6b7c685517c9572621da5ab2d85a2d51d2a782cebc5a299e57f0c30598",
+ "translation_sha256": "ff42c57450411070f6411719a31ef94edb51293c073976a584040edb5fc70ab1",
+ "source_sha256": "19d59d3df048ebcfb2f0c084f1cbefc5d4defe05ef4221c83bee586ce9de4897",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25467,
- "tokens_in": 6216,
- "tokens_out": 4619,
- "cost_usd": 0.0293,
+ "bytes_sent": 25852,
+ "tokens_in": 6280,
+ "tokens_out": 3110,
+ "cost_usd": 0.0218,
  "usage": {
-  "prompt_tokens": 6216,
-  "completion_tokens": 4619,
-  "total_tokens": 10835,
+  "prompt_tokens": 6280,
+  "completion_tokens": 3110,
+  "total_tokens": 9390,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3309,
+   "reasoning_tokens": 2530,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore the decision-rule and result terminology, clarify what the tests found and how they were classified, and retain the English titles of the cited studies.",
+ "verdict": "Publicável como tradução identificada somente após as correções abaixo. A descrição deve recuperar o foco em como os estudos tratam as previsões, e os segmentos 18 e 20 precisam distinguir com precisão o que cada teste compara.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Regras fixas” omits that these are rules for deciding outcomes, and “nulos publicados” leaves it unclear that null results are published.",
-   "fix": "Como nossos estudos sobre o Bitcoin lidam com previsões que falham ou só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas, e por que isso importa."
+   "problem": "“Previsões sobre Bitcoin que falham ou saem mais restritas” omite que a nota explica como os estudos do projeto lidam com essas previsões. “Afirmações restritas” também perde o comparativo de “narrower claims”.",
+   "fix": "Como nossos estudos sobre Bitcoin lidam com previsões que não se sustentam ou só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas e por que essas práticas são importantes."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 14,
-   "problem": "“Cujo teste principal saiu mais restrito” can be read as saying the test itself was more restricted, rather than that it yielded a narrower result.",
-   "fix": "Um estudo cujo teste principal produziu um resultado mais restrito diz isso nas primeiras linhas."
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“A diferença entre as faixas de valor em BTC” pode ser lida como a distância entre as próprias faixas. O teste verifica se a diferença observada no padrão de gasto entre moedas de valores distintos persiste quando se controla a composição por tipo de transação.",
+   "fix": "a diferença no padrão de gasto entre moedas de diferentes valores em BTC persiste quando se mantém constante a composição por tipo de transação (sim, embora diminua) e essa diferença mudou ao longo do tempo (diminuiu acentuadamente desde 2023)?"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 16,
-   "problem": "The cited study title appears only as “Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu”. The glossary requires the English title followed by the translation in square brackets.",
-   "fix": "O estudo #9, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Moedas de maior valor em BTC circulam mais rápido, mas a diferença diminuiu],"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Notas pequenas” followed by “moedas de tamanhos menores” invites a reading about physical size. The analogy concerns banknote denominations and coin amounts in BTC.",
-   "fix": "Partiu de uma ideia conhecida sobre dinheiro em espécie: notas de menor valor trocam de mãos com frequência, enquanto as de maior valor ficam na gaveta. Seu primeiro teste congelado previa o mesmo para o bitcoin: moedas com valores menores em BTC seriam gastas com mais frequência do que as de valores maiores."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“Relatadas como não sustentadas, na direção oposta” does not clearly distinguish the classification of the two hypotheses from the observed direction of the results. It can be read as saying the hypotheses lacked support in the opposite direction.",
-   "fix": "As duas hipóteses foram relatadas como não sustentadas: os resultados foram na direção oposta à prevista."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 18,
-   "problem": "After “a mistura de tipos de transação”, the pronoun in “e ela mudou ao longo do tempo” can refer to that mix. The follow-up finding is that the gap by coin size narrowed, not that the transaction mix changed.",
-   "fix": "A diferença entre as faixas de valor em BTC persiste quando se mantém constante a composição por tipo de transação (sim, embora diminua) e essa diferença mudou ao longo do tempo (diminuiu acentuadamente desde 2023)?"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 20,
-   "problem": "The cited study title appears only as “Alguém define preços em bitcoin?”. The glossary requires the English title followed by the translation in square brackets.",
-   "fix": "O estudo #1, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?],"
-  },
-  {
-   "id": "F8",
    "severity": "critical",
    "segment": 20,
-   "problem": "“Contra múltiplos exatos de 10.000 sats” and “Contra múltiplos de 1.000 sats” obscure that the two thresholds define what counts as round in bitcoin. “O arredondamento em dólares fica à frente” can also sound like a claim about the act of rounding rather than the observed frequency of round amounts.",
-   "fix": "Quando o critério para um valor redondo em bitcoin é ser um múltiplo exato de 10.000 sats, os valores redondos em dólares são mais frequentes entre as saídas pequenas em 2025. Com múltiplos de 1.000 sats, uma medida de granularidade mais fina para o bitcoin, os valores redondos em bitcoin ainda são mais frequentes."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“Até que um passe” leaves it unclear what passes, and “congelado antes de rodar” leaves it unclear what is run. The rule concerns finding a subset on which the test passes and freezing the new protocol before running the new test.",
-   "fix": "Depois que um teste falha, não se vasculham outros anos, tamanhos ou subconjuntos até encontrar um recorte em que o teste passe. Cada nova pergunta recebe seu próprio protocolo, que é congelado antes da execução do teste e declara o que já foi observado na exploração. O novo teste é relatado como teste de acompanhamento, não como o teste original."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Se o teste não conseguiria detectar” is malformed in Brazilian Portuguese and makes the key condition hard to parse: the test lacked the ability to detect an effect large enough to matter.",
-   "fix": "Se o teste não tinha capacidade de detectar um efeito grande o bastante para ser relevante, o resultado é \"não foi possível determinar\", e não \"sem efeito\""
+   "problem": "“Quando o critério é ser um múltiplo exato de 10.000 sats” pode ser entendido como um filtro aplicado a todas as saídas da comparação. No inglês, o critério define apenas quais valores contam como redondos em bitcoin. “Com múltiplos de 1.000 sats” deixa implícita a mesma distinção no segundo teste.",
+   "fix": "Se forem considerados redondos em bitcoin os múltiplos exatos de 10.000 sats, os valores redondos em dólares são mais frequentes do que os redondos em bitcoin entre as saídas de pequeno valor em 2025. Se o critério para o bitcoin for o de múltiplos de 1.000 sats, uma medida mais fina, os valores redondos em bitcoin ainda são mais frequentes do que os redondos em dólares."
   }
  ],
  "could_not_verify": [],

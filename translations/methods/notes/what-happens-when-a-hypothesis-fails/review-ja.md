@@ -1,40 +1,28 @@
 # Translation review: /ja/methods/notes/what-happens-when-a-hypothesis-fails/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `dd40a0581ed202f12ce0ea697433fb7afd8eb62ea9ab1f5f2c97327d61f3df83`; 6840 tokens in, 6475 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `84d3314979cdcf24c72e502219bfa9779d0153a4ddcb8ab832e8cceab310ca8a`; 6921 tokens in, 5875 out; about $0.04.
 
 ## Verdict
 
-only after the fixes below。観測と解釈の区別、検定の判定条件、数値が指す対象を修正し、固定用語と引用タイトルの表記をそろえたうえで、翻訳として公開できます。
+Only after the fixes below. The translation needs to distinguish a trend across coin-size bands from a trend within each band, preserve the dependence of the rounding result on its definition, and make clear that a failed prediction is not a faulty test or an erroneous result.
 
 ## Findings
 
-- **F1** (major, segment 2): 「公開するヌルと限定的な主張」では、ヌルの固定表記が使われておらず、「限定的な」からは元の問いより範囲が狭いという比較が伝わりません。  
-  Proposed fix: 固定した判定ルール、ヌル（効果なし）の結果やより限定的な主張の公表、そしてそれらの意義。
-- **F2** (critical, segment 5): 「実際には存在しない」は、データにパターンが見られないという記述を、パターン自体が現実に存在しないという断定に広げています。  
-  Proposed fix: ビットコインのデータに見つかると予想したパターンの多くは、そのデータには見られないか、予想した形では現れません。
-- **F3** (major, segment 14): 「結果の種類を反映しなければなりません」では、見出しが結果をほのめかすだけでもよいと読めます。原文では、判定された結果の種類を見出しに掲げることが必須です。  
-  Proposed fix: 研究の見出しには、判定された結果の種類を明記しなければなりません。
-- **F4** (major, segment 16): 自サイトの研究タイトル「大口のビットコインのコインほど速く動くが、その差は縮まっている」から、引用時に残すべき英語の原題が抜けています。  
-  Proposed fix: 研究 #9「<a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed [ビットコインでは金額の大きいコインほど速く動くが、その差は縮まっている]</a>」
-- **F5** (major, segment 16): 「小さい大きさのコインのほうが大きいコインより」は、比較しているのがコインの金額ではなく、物理的な寸法であるかのように読めます。  
-  Proposed fix: つまり、金額の小さいコインのほうが、金額の大きいコインより頻繁に使われる、という予測です。
-- **F6** (critical, segment 17): 「年約 1.1 回」に対して「約 45 回」には年あたりの単位が明示されていません。原文では、最小と最大の区分をいずれも年間の回転率で比較しています。  
-  Proposed fix: 金額別の八つの区分すべてで、コインの金額が大きいほど回転率は高く、最小の区分では年に約1.1回、最大の区分では年に約45回でした。
-- **F7** (critical, segment 17): 「逆方向での不支持」は、逆方向の仮説を検定して不支持だったとも読めます。観測結果が予測と逆方向であり、元の二つの仮説がともに不支持でした。  
-  Proposed fix: 観測結果はいずれも予測と逆方向で、二つの仮説はどちらも不支持と報告しました。
-- **F8** (major, segment 18): 「取引の種類の構成」は、ブロックチェーン上のトランザクションではなく、経済的な取引や売買の内訳を指すように読めます。  
-  Proposed fix: トランザクションの種類別の構成比を一定にしても、コインの金額による差は残るのか（残るが、縮む）
-- **F9** (major, segment 20): 自サイトの研究タイトル「ビットコイン建てで価格を付ける人はいるのか？」から、引用時に残すべき英語の原題が抜けています。  
-  Proposed fix: 研究 #1「<a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin? [ビットコイン建てで価格を付ける人はいるのか？]</a>」
-- **F10** (critical, segment 20): 「ドルで切りのいい金額が上回ります」と「今もビットコインが上回ります」では、金額の大小や通貨そのものの比較に読めます。比較しているのは、それぞれの基準で切りのいい金額の出現頻度です。また、「出力」はページ内での初出なので、用語集に従い「出力（アウトプット）」とします。  
-  Proposed fix: ビットコインで切りのいい金額を10,000 satsの整数倍とすると、2025年の小口の出力（アウトプット）では、ドルで切りのいい金額のほうが多く見られます。一方、ビットコイン側をより細かい1,000 satsの整数倍で判定すると、今もビットコインで切りのいい金額のほうが多く見られます。
-- **F11** (major, segment 25): 「追加の研究として報告します」は、別の研究として公表すると読めます。原文が区別しているのは、元の検定と、新しい問いに対する追加検定です。  
-  Proposed fix: その検定は、元の検定ではなく追加検定として報告します。
-- **F12** (critical, segment 26): 「検出できなかったのなら」は、検出する能力がなかった場合ではなく、実際に効果が検出されなかった場合とも読めます。原文の条件は、意味のある大きさの効果が仮に存在しても検出できないことです。見出しの「ヌル」も固定表記に直します。  
-  Proposed fix: <b>弱い検定をヌル（効果なし）と呼ぶ。</b>意味のある大きさの効果が仮に存在しても検出できない検定なら、結果は「効果なし」ではなく「判断できない」です
-- **F13** (major, segment 28): 「示された唯一の試みだった知見」は知見そのものを試みとして扱っており、何度も検証してなお成り立った知見と、試みが一つしか公開されていない知見との対比が不明瞭です。  
-  Proposed fix: 読者には、何度も検証してなお成り立った知見と、公開された検証の試みが一つしかない知見とを見分けることができません。
+- **F1** (critical, segment 17): 「金額別の八つの区分すべてで、コインの金額が大きいほど回転率は高く」 reads as a claim that turnover rose within each band. The smallest-to-largest comparison in English points to a trend across the eight bands. 「大きさとともに下がりました」 also leaves less clear that age fell as coin amount increased.  
+  Proposed fix: 金額別の八つの区分を比べると、金額の大きい区分ほど回転率は高く、最小の区分では年に約1.1回、最大の区分では年に約45回でした。また、コインが使われた時点での年齢は、金額が大きいほど低くなりました。
+- **F2** (critical, segment 20): The translation omits the explicit qualification “The answer depends on what ‘round in bitcoin’ means.” It also renders “still leads” as 「今も」, committing to a historical comparison that the two threshold comparisons do not establish.  
+  Proposed fix: 答えは、「ビットコインで切りのいい金額」をどう定義するかによって変わります。ビットコインで切りのいい金額を10,000 satsの整数倍とすると、2025年の小口の出力（アウトプット）では、ドルで切りのいい金額のほうが多く見られます。一方、ビットコイン側をより細かい1,000 satsの整数倍で判定すると、なおビットコインで切りのいい金額のほうが多く見られます。
+- **F3** (critical, segment 21): In the quoted finding, 「今もビットコインが上回る」 again makes “still” explicitly temporal. The finding qualifies the result by the finer rounding measure, without explicitly establishing a prior lead.  
+  Proposed fix: 「ビットコイン側の基準をより細かくすると、なおビットコインで切りのいい金額のほうが多く見られます」
+- **F4** (critical, segment 23): 「コインの回転」 drops the distinction between turnover as a rate and turnover activity in general. The reduction of at most 47.2% applies to the turnover rate, translated as 「回転率」 in segment 17.  
+  Proposed fix: コインの金額についての研究では、最も大きいコインを除いた場合、2020–22年の100+ BTCのコインの回転率は最大で47.2%低下しました。事前に示した判定基準は50%でした。
+- **F5** (major, segment 25): 「検定が外れた後に、どれかが通るまで」 leaves unclear whether the test malfunctioned and what must pass. The prohibition is on searching other slices of the data for a result that meets the decision rule after the original test did not support the prediction.  
+  Proposed fix: 検定で予測が支持されなかった後に、判定基準を満たす結果が出るまで、別の年やコインの金額帯、データの部分集合を次々に調べることはしません。
+- **F6** (major, segment 28): 「成功だけを報告する文献」 can read as a single publication, whereas “a literature” refers to the research record as a whole. The point is that selective reporting distorts how often ideas appear to be right across that record.  
+  Proposed fix: 研究文献に成功例しか載らなければ、そこで検証される考えが正しい頻度は実際よりも高く見えます。
+- **F7** (major, segment 28): 「外れた結果」「それが検定した予測」「すでに外れた検定」 blur the roles of the prediction, the test and the result. The claim is about publishing results that did not support a prediction, or supported it only in a narrower form, alongside the predictions that were tested. It is not about publishing erroneous results or avoiding tests that malfunctioned.  
+  Proposed fix: 予測を支持しなかった結果や、予測がより限定的な形で成り立った結果を、検定の対象となった予測とともに公開すれば、読者は各知見が実際にどれほど強い証拠に支えられているかを判断できます。そうすることで、すでに予測を支持しない結果が出た検定をほかの人が繰り返すのを防ぎ、後の研究が同じ問いを改めて検討する際にも、これまでの結果がありのまま記録に残ります。
 
 ## Could not verify
 
-Nothing listed.
+- Segment 17: “in every one of eight size bands” could also be read as asserting a trend within each band. The endpoints support the across-band reading used in the fix, but the supplied material does not establish whether an additional within-band claim was intended.

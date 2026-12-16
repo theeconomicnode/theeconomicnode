@@ -1,23 +1,19 @@
 # Translation review: /es/methods/notes/what-happens-when-a-hypothesis-fails/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `1baae5ca5e059baad5f9deacb641ebc2e49165ca8625d6ee8d595b94bbe52e98`; 6225 tokens in, 3354 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `240dd76f2ce127ba45a8f580f5c6940d89dafdbb527d4b4531a55887c06b8d86`; 6253 tokens in, 2171 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description omits part of the publication policy, two study citations omit the required English titles, and two passages leave room for a materially different reading of the research claims.
+Solo después de aplicar las correcciones indicadas puede publicarse como traducción etiquetada. La descripción debe explicar cómo tratan los estudios las predicciones que no se cumplen o que solo se cumplen de forma más acotada, y dos pasajes deben aclarar qué ocurrió con las predicciones originales.
 
 ## Findings
 
-- **F1** (major, segment 2): “reglas fijas, nulos publicados y por qué importan” omits that the rules govern decisions and that narrower claims are published alongside null results.  
-  Proposed fix: Cómo tratan nuestros estudios de Bitcoin las predicciones que fallan o se cumplen de forma más acotada: reglas fijas de decisión, publicación de resultados nulos y de afirmaciones más acotadas, y por qué importan.
-- **F2** (major, segment 16): “Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido” replaces the cited study's English title. The glossary requires the original title followed by the Spanish translation in square brackets.  
-  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed [Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido]</a>
-- **F3** (major, segment 20): “¿Alguien fija precios en bitcoin?” replaces the cited study's English title. The glossary requires the original title followed by the Spanish translation in square brackets.  
-  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin? [¿Alguien fija precios en bitcoin?]</a>
-- **F4** (major, segment 21): “La afirmación más acotada es la que respalda la evidencia” can be read as saying that the claim supports the evidence. The English says the evidence supports the narrower claim.  
-  Proposed fix: La afirmación más acotada es la que está respaldada por la evidencia, así que es la que publicamos.
-- **F5** (major, segment 26): “Llamar nulo a una prueba débil” can mean declaring the test invalid. The English warns against classifying the result of a weak test as null.  
-  Proposed fix: <b>Clasificar como nulo el resultado de una prueba débil.</b>
+- **F1** (major, segment 2): «Predicciones de Bitcoin que fallan o salen más acotadas» omite que la nota explica cómo abordan esas predicciones nuestros estudios sobre Bitcoin. Además, «afirmaciones acotadas» pierde el comparativo de «narrower claims».  
+  Proposed fix: Cómo tratan nuestros estudios sobre Bitcoin las predicciones que no se cumplen o que solo se cumplen de forma más acotada: reglas fijas de decisión, publicación de resultados nulos y de afirmaciones más acotadas, y por qué importa todo ello.
+- **F2** (major, segment 17): En «Ambas hipótesis se informaron como no respaldadas, en la dirección opuesta», el inciso puede leerse como si la falta de respaldo correspondiera a la dirección opuesta. Lo que fue en la dirección opuesta a la prevista fueron los resultados de ambas pruebas.  
+  Proposed fix: Se informó que los resultados no respaldaron ninguna de las dos hipótesis: en ambos casos, fueron en la dirección opuesta a la prevista.
+- **F3** (major, segment 19): En «Una predicción que se cumplió, pero más acotada», «más acotada» puede leerse como una modificación de la predicción misma. El inglés indica que la predicción original solo se cumplió de forma más acotada.  
+  Proposed fix: Una predicción que se cumplió, pero solo de forma más acotada
 
 ## Could not verify
 
