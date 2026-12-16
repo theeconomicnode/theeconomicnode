@@ -641,7 +641,17 @@
    ],
    "topics": [
     "markets"
-   ]
+   ],
+   "note": {
+    "finding": "Estimates that a patient over-the-counter sale of the roughly 1.15 million BTC attributed to Bitcoin's creator would lower the price by about 5% to 25%, with a central range of 10% to 12%. It argues that 16 years of dormancy fit best with the coins staying unspent or being burned.",
+    "method": "Conceptual analysis: a three-scenario partial-equilibrium price-impact model with assumed demand elasticities (0.3 to 1.5), anchored on past large sales, plus a qualitative ranking of possible holder behaviour.",
+    "data": "The Patoshi attribution from earlier public analysis, supply figures as of April 2026, a lost-coin estimate of about 3.7 million BTC, and past government and exchange sales (German 2024 sales, Mt. Gox, Silk Road auctions).",
+    "evidence": "The author calls the paper conceptual, not empirical: the elasticity range is a heuristic, the anchoring sales are few and mixed with other market moves, and the model is static. The ranking of holder behaviour is ordinal, not a probability."
+   },
+   "read": {
+    "how": "Full text (arXiv 2604.27694v1, April 2026), read to the end including the appendix.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "karau-moench-2025-mining-shocks",
@@ -676,7 +686,17 @@
    "url": "https://arxiv.org/abs/2606.00587",
    "topics": [
     "mining"
-   ]
+   ],
+   "note": {
+    "finding": "Large flexible loads in Texas, used as a proxy for Bitcoin miners, cut electricity use when power prices or near-peak risk rise, and cut less when mining revenue per unit of hashrate (hashprice) is high. The preferred price elasticity is about -0.3, near -0.5 at low hashprice and close to zero at high hashprice.",
+    "method": "Panel regressions with load-zone and calendar fixed effects; instrumental-variable estimation (wind generation and the bitcoin price as instruments) of a reduced translog model; a matched sample as the preferred specification.",
+    "data": "Confidential hourly ERCOT large-flexible-load data for three Texas load zones (2021 to 2022), hourly ERCOT prices and forecasts, daily hashprice and bitcoin price, and weather data.",
+    "evidence": "The load data are zone totals and may include flexible loads that are not miners; coverage differs by zone and is short. Estimates vary by specification (about -0.12 on the full sample against -0.30 matched), and the device-breakeven explanation is an interpretation, not observed. Scripts on restricted data cannot be rerun from public material."
+   },
+   "read": {
+    "how": "Full text (arXiv 2606.00587, 2026), read through the discussion, methods and declarations.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "aronoff-2026-fee-model",
@@ -696,7 +716,17 @@
    "related_studies": [
     "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
     "when-bitcoin-blocks-come-slower-fees-rise"
-   ]
+   ],
+   "note": {
+    "finding": "Within each half-hour, fees are lower where paying for higher priority cuts waiting time more steeply (coefficient -0.046). Replace-by-fee transactions pay about 93% more; each 10-point rise in block-space use goes with about 2.5% higher fees. The model explains differences between transactions at the same time, not the overall fee level.",
+    "method": "Two stages: a random forest predicts waiting time from fee-rate rank and mempool state to get a local delay slope; then fee rates are regressed on that slope and controls with epoch fixed effects, framed as a priority-pricing model after Huberman et al. (2021).",
+    "data": "11.1 million confirmed transactions in 1,988 half-hour windows from a Bitcoin Core node, 3 August to 9 October 2025, with weights checked against mempool.space.",
+    "evidence": "About ten weeks in a fairly calm period; the delay slope is flat in about 80% of windows, so identification rests on the other 20%. The key coefficient moves with the window and the first-stage model, and out-of-sample fit is modest (R-squared about 0.15 to 0.30)."
+   },
+   "read": {
+    "how": "Full text (arXiv 2604.17183, April 2026), read through the conclusion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "candia-2023-crypto-bro",
@@ -755,7 +785,17 @@
    ],
    "related_studies": [
     "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
-   ]
+   ],
+   "note": {
+    "finding": "At eight block heights from 2012 to 2025 the values of unspent outputs are heavy-tailed but a pure power law is rejected at every height; lognormal, stretched-exponential and cutoff power-law fits do better, and the fitted exponent changes with the cutoff. Outputs of 10 to 10,000 BTC hold 70% to 82% of supply at every height.",
+    "method": "Clauset-Shalizi-Newman power-law testing adapted for discrete values and resampling by transaction (2,500 replicates), held-out comparison with alternative distributions, and several robustness checks; the protocol was frozen before the run.",
+    "data": "Exact unspent-output sets rebuilt from the chain at eight heights from 200,000 (2012) to 900,000 (2025), sampled by transaction.",
+    "evidence": "The unit is the output, not the holder, so it says nothing directly about wealth concentration. The snapshots share surviving outputs and are not independent; the alternatives fit better but are not shown to be adequate, and only four families were tested."
+   },
+   "read": {
+    "how": "Full text (arXiv 2609.35395, September 2026), read through the conclusion and references; the appendix on protocol amendments was only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "baquero-menezes-2026-deceleration",
@@ -778,7 +818,17 @@
    "urls": [],
    "related_studies": [
     "has-this-bear-market-broken-bitcoins-power-law"
-   ]
+   ],
+   "note": {
+    "finding": "A pre-registered test rejects constant price growth in favour of a power-law (log-age) trend under the declared noise models, but the rejection does not survive allowing more persistent noise; a Gompertz curve with a ceiling fits about as well, so the data do not single out the power law. Registered 2030 medians range from about 85,000 to 1,000,000 USD by model.",
+    "method": "A test on six low-frequency averages of the detrended log price, with critical values simulated over 1,216 declared noise models; the procedure was fixed, validated and hashed before one run, and forecasts were registered on OSF.",
+    "data": "820 weekly bitcoin closing prices, January 2011 to September 2026 (Mt. Gox to 2012, Bitstamp from 2013).",
+    "evidence": "The authors had studied the same record before, so this is a pre-registered reanalysis rather than a fresh test. Power at the published exponent is about 26%; the result depends on how much noise persistence is allowed, and the forecast intervals are, by the authors' account, probably too narrow."
+   },
+   "read": {
+    "how": "Full text (arXiv 2611.13962, 2026), read through the discussion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "schumacher-2016-microtransactions",
@@ -907,7 +957,17 @@
    "url": "https://bitcoin.org/bitcoin.pdf",
    "topics": [
     "money"
-   ]
+   ],
+   "note": {
+    "finding": "Describes a payment system without a trusted third party: transactions are timestamped into a proof-of-work chain, the longest chain is the valid history, and new coins and later fees pay the nodes that extend it. An attacker with 10% of computing power has under 0.1% chance of catching up after 5 blocks; at 30% it takes 24 blocks.",
+    "method": "Design description with a probability model of an attacker's race (gambler's ruin with a Poisson approximation) and a storage estimate for block headers (about 4.2 MB a year).",
+    "data": "No empirical data; analytical results and numerical tables.",
+    "evidence": "A design paper, not an empirical study: security assumes honest nodes hold most computing power; the incentive argument that following the rules pays better than attacking is asserted, not modelled; privacy depends on fresh keys, and multi-input transactions reveal common ownership."
+   },
+   "read": {
+    "how": "Full text (bitcoin.org PDF, 2008), read through the conclusion and references.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "bohme-2015-economics-technology",
@@ -1088,7 +1148,17 @@
    "url": "https://www.nber.org/papers/w24717",
    "topics": [
     "mining"
-   ]
+   ],
+   "note": {
+    "finding": "In equilibrium, payments to miners equal the cost of mining, and security requires that the cost of an attack exceed what it gains; so the recurring payments to miners must be large relative to the one-off value of attacking. With a one-hour wait, miner payments would need to be about 30% of the largest transaction value; an attack aimed at sabotage cost roughly 1.5 to 2 billion USD in early 2018.",
+    "method": "Economic model joining free-entry mining with an incentive-compatibility condition for majority attacks; simulated attacks across attacker power and waiting times; magnitudes from market data.",
+    "data": "March 2018 market data (futures open interest, bitcoin and gold prices, hashrate) and retail ASIC prices.",
+    "evidence": "A working paper. The sabotage value is hard to measure and proxied; some attack-cost estimates leave out electricity; consumer ASIC prices may overstate large buyers' costs. The argument concerns open proof-of-work chains, not databases with trusted parties."
+   },
+   "read": {
+    "how": "Full text (NBER working paper 24717, June 2018), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "auer-2019-doomsday",
@@ -1172,7 +1242,17 @@
    ],
    "related_studies": [
     "has-this-bear-market-broken-bitcoins-power-law"
-   ]
+   ],
+   "note": {
+    "finding": "The power-law fit of price on age is tight (exponent about 5.6, R-squared 0.96) but its structure is weak: the exponent swings with how age is measured, distribution tests reject a power law in most cases, and wave-like sigmoid fits beat it in sample. Out of sample, the plain power law has the lowest error at 12 to 24 months while the best in-sample fit is among the worst.",
+    "method": "Clauset-Shalizi-Newman tests, shift and residual diagnostics, multi-sigmoid and spline alternatives, a stability bootstrap across nine series, Granger causality tests, and walk-forward forecasts compared with Diebold-Mariano tests.",
+    "data": "Daily bitcoin closing prices (CoinDesk) August 2010 to March 2026, on-chain series from the authors' own node, and comparison series (stock indices, gold, Ethereum, a lithium ETF).",
+    "evidence": "Only 11 yearly forecast cutoffs, so several long-horizon comparisons are marginal (p about 0.04 to 0.06); several diagnostics cannot tell the power law from the alternatives; the on-chain data come from one node; no mechanism is proposed."
+   },
+   "read": {
+    "how": "Main text (arXiv 2605.21316, May 2026), read through the forecasting results in section 8; the short closing synthesis and summary did not load in our copy.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "goren-spiegelman-2019-mind-mining",
@@ -1193,7 +1273,17 @@
    ],
    "related_studies": [
     "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
-   ]
+   ],
+   "note": {
+    "finding": "Shows in a model that a miner can earn more by mining only in alternate difficulty periods (or with part of its power) when its share of hashpower x and fixed-cost share y satisfy x(1-x) > y: with fixed costs at 10% of total costs, about 12% of hashpower is enough. Such strategies lower the hashpower an attacker needs.",
+    "method": "A deterministic model of difficulty periods with closed-form profit expressions and numerical illustrations; equilibrium entry assumed.",
+    "data": "No chain data; Bitcoin's parameters (2,016-block periods, 12.5 BTC subsidy) and 2018 context figures.",
+    "evidence": "Theory only. It ignores the cap on difficulty changes, assumes constant power within a period and a single coin, and the results depend on the assumed cost structure."
+   },
+   "read": {
+    "how": "Full text (arXiv 1902.03899, 2019), read through the discussion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "kim-seo-2026-mining-gap",
@@ -1238,7 +1328,17 @@
    ],
    "related_studies": [
     "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
-   ]
+   ],
+   "note": {
+    "finding": "Models the 'mining gap' (time early in a block when fees do not yet cover miners' operating cost). Capital costs keep equilibrium hashpower finite and the gap from filling the block interval. With 2026 estimates there is no gap; under illustrative scenarios a gap forms between 2044 and 2064, earlier with cheap hardware and later with high capital cost.",
+    "method": "Queueing model of a two-tier fee backlog, threshold mining activation, difficulty adjustment as a fixed-point map, and a free-entry zero-profit condition, with numerical scenarios along the halving schedule.",
+    "data": "Bitcoin blocks at heights 957,600 to 969,695 (July to October 2026) for fee parameters; cost inputs from published industry and academic estimates; projections to 2070.",
+    "evidence": "The authors call the scenarios illustrative, not forecasts, and the results an optimistic limit: forks, large pools, cost differences between miners and strategic fee bidding are left out, and the security measures are proxies, not attack probabilities."
+   },
+   "read": {
+    "how": "Full text (arXiv 2610.22451, October 2026), read through the discussion and conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "moser-narayanan-2022-clustering",
@@ -1261,7 +1361,17 @@
    "related_studies": [
     "which-currencies-do-bitcoin-amounts-round-to",
     "does-anyone-price-in-bitcoin"
-   ]
+   ],
+   "note": {
+    "finding": "Builds ground truth for change outputs from later address reuse and trains a random forest that finds about 82% of change outputs at a 0.06% false-positive rate, against 39% for a vote of simple heuristics. A constrained merging rule avoids the giant 'supercluster' that naive merging creates; refined clustering raises measured darknet-to-exchange volume by 13.8% and lowers a published velocity estimate by about 12%.",
+    "method": "Change-output ground truth from address reuse, 26 change heuristics, random-forest classification, constrained union-find clustering, and validation on ransomware payments and tagged-entity transactions.",
+    "data": "The Bitcoin blockchain to June 2021 (height 689,256); 35 million ground-truth transactions; 310 million two-output transactions classified.",
+    "evidence": "Ground truth cannot be checked off-chain and may over-represent entities that reuse addresses; CoinJoin and PayJoin can break the multi-input assumption; only two-output transactions are covered. The authors call it a first step."
+   },
+   "read": {
+    "how": "Full text (arXiv 2107.05749), read through the conclusion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "nershi-2025-standards",
@@ -1330,7 +1440,17 @@
    "related_studies": [
     "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
     "when-bitcoin-blocks-come-slower-fees-rise"
-   ]
+   ],
+   "note": {
+    "finding": "Argues that Bitcoin's pay-your-bid fee auction is unstable and proposes that every transaction in a block pays the lowest included fee, with miner revenue averaged over recent blocks. Re-pricing December 2017 blocks under that rule gives about 272.5 million USD in user savings and miner fee income about 7.4 times less variable.",
+    "method": "Auction theory with proofs, simulations of miner manipulation, and a counterfactual re-pricing of actual blocks.",
+    "data": "Bitcoin transaction fee bids in December 2017 (Ethereum for comparison).",
+    "evidence": "The savings are counterfactual: actual bids were made under the existing rule and behaviour under the new rule is unknown. Results rely on many users with similar values and one transaction each; manipulation is reduced, not removed."
+   },
+   "read": {
+    "how": "Full text (arXiv 1901.06830, December 2018 version), read through the conclusion and appendix.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "gundlach-2024-confirmation",
@@ -1354,7 +1474,17 @@
    "related_studies": [
     "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
     "when-bitcoin-blocks-come-slower-fees-rise"
-   ]
+   ],
+   "note": {
+    "finding": "Models confirmation time as the time for a queueing (Cramér-Lundberg) process to first reach zero; the model matches average observed confirmation times reasonably, less well at low fees. In 70 test periods its fee choice was the cheapest sufficient fee in 46% of cases against 11% for a data-driven method, which overpaid in 84% of cases but was late less often (4% against 21%).",
+    "method": "Batch-service queueing theory with fluid and diffusion limits and an inverse-Gaussian approximation; parameters estimated from mempool data; out-of-sample fee-selection tests.",
+    "data": "Mempool data recorded from a node, December 2018 to December 2020; 70 test periods of about 42 hours.",
+    "evidence": "Assumes fixed block sizes and that miners take the highest fees first; the approximation needs high arrival rates; the model tends to underestimate waiting at low fees, which the authors attribute to an unmodelled mechanism."
+   },
+   "read": {
+    "how": "Full text (arXiv 2402.17474, February 2024), read through the conclusion; the technical appendices were only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "zhang-2024-fee-estimation",
@@ -1379,7 +1509,17 @@
    "related_studies": [
     "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
     "when-bitcoin-blocks-come-slower-fees-rise"
-   ]
+   ],
+   "note": {
+    "finding": "A neural-network fee estimator using recent block features, the mempool and transaction features beats Bitcoin Core's estimator and two published methods on error in most of six test windows; retraining every block works best.",
+    "method": "LSTM and attention models for feature extraction with a fully connected prediction layer, compared on RMSE and MAPE with three baseline estimators.",
+    "data": "Six windows of 225 consecutive blocks around heights 621,000 to 622,000 (early 2020), about 400,000 training transactions each.",
+    "evidence": "Six short windows from one period, point estimates without confidence intervals, and no limitations section; in one window a plain LSTM edges out the preferred model, so the text's claim that it wins everywhere is stronger than its own table."
+   },
+   "read": {
+    "how": "Full text (arXiv 2405.15293), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "galaxy-2025-fees",
@@ -1468,7 +1608,17 @@
    ],
    "related_studies": [
     "when-fees-rise-bitcoin-clean-ups-get-smaller"
-   ]
+   ],
+   "note": {
+    "finding": "Reviews wallet coin-selection algorithms and scores them on fees, privacy, number of coins held, confirmation time and value range. In simulation, highest-value-first leaves a wallet with 10 to 20 times more coins, mostly dust; knapsack spreads input counts (some over 100 inputs); greedy and lowest-value-first keep wallets small. No algorithm meets every objective.",
+    "method": "Conceptual review plus a wallet simulation of 10,000 rounds per algorithm with identical deposits and payments.",
+    "data": "Synthetic deposits and payments (normal or Poisson); no chain data.",
+    "evidence": "Only two synthetic distributions and one deposit-to-payment ratio; input counts and pool size stand in for fees rather than fees themselves; some algorithms are described from secondary sources because they were never formally published."
+   },
+   "read": {
+    "how": "Full text (arXiv 2311.01113, 2023), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "divakaruni-zimmerman-2022-lightning",
