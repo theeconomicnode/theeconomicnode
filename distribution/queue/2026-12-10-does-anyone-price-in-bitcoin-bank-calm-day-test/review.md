@@ -1,28 +1,22 @@
 # Outside review of 2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.08.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.09.
 
-Block publication until Bluesky and Nostr distinguish the December 9 all-days cutoff from the December 8 calm-day cutoff. The rounding figures are supported, but the post should distinguish the lasting lead from earlier leads and show the evidence behind X’s interpretation.
+No publication blocker. The figures and crossover year match the study, but the copy should distinguish the all-days 1,000-sat result from the calm-day check and make clear what the volatility comparison cannot show.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky and Nostr part 1; claim table): “2025 to Dec 9, 2026” governs both the all-days and calm-day comparisons. The calm-day check ends on December 8; the claim table cites the overall study period, which does not establish calm-day coverage through December 9.  
-  Fix: Use the methods qualification: “2026 figures are partial: to December 9 (to December 8 for calm days).”
-- **F2** (major, rule 2, Bluesky and Nostr part 1): “Start set by our advance rule” is unclear about what the rule dates. It dates the lasting lead, not the first year dollars led or the start of the data used in the check.  
-  Fix: Replace the parenthetical with “The rule we set in advance therefore dates the lasting lead to 2025.”
-- **F3** (major, rule 10, Bluesky and Nostr part 1; claim table): “In simple transactions” alongside “our advance rule” could leave readers thinking the frozen amendment named simple transactions as the primary calm-day population. The amendment named all shapes combined; the code used simple transactions as primary. Both give 2025.  
-  Fix: Keep the advance-rule wording about dating the lead. If describing the population choice, use “Our code used simple transactions as primary” and “Both give 2025 and class C1.”
-- **F4** (major, rule 2, Bluesky, Nostr and X part 1): “At 1,000 sats, bitcoin leads on all days” does not distinguish the finer rounding measure from the eligibility floor introduced at the start. It also leaves “on all days” open to a day-by-day reading, whereas the comparison uses annual shares.  
-  Fix: State the result in terms of shares: “Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share.” On X, keep the comparison to 2025.
-- **F5** (major, rule 3, X part 1): “Those days carry different activity, not only different detection” is supported by the page, but X gives only the dollar figures. The study also points to the rise in the 10,000-sat share; the dollar figures alone cannot separate detection from differences in activity.  
-  Fix: Give the supporting observation: “The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%.” If retaining the interpretation, keep the qualification that the comparison “can't separate detection from changes in the mix of activity.”
-- **F6** (major, rule 2, Bluesky and Nostr part 1): “On calm days too” reports what the volatility check found, but leaves out what it did not test: whether the fixed 10,000-sat step itself helps explain the pattern. The omission does not invalidate the comparison, but the limitation matters in a post about this check.  
-  Fix: Add “The fixed-step effect remains untested.”
-- **F7** (minor, rule 5, Bluesky and Nostr chart and accompanying text): The alt text supplies the source, units and 2025 date range, but the accompanying text leads with the 2025–26 crossover. The chart shows 2025 volatility bands, not the crossover over time or the 1,000-sat result.  
-  Fix: Caption the chart with its published finding: “On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile.”
-- **F8** (minor, rule 9, X part 1 image alt): The supplied “Bar chart for 2025” alt text indicates a chart is prepared for X, but X versions are text only by house rule.  
-  Fix: Remove the X chart and its alt text; retain the published figures in the text.
-- **F9** (minor, rule 7, Bluesky and Nostr part 1 and image alt): Bluesky and Nostr repeat the same copy and chart description verbatim.  
-  Fix: Keep one version on “Since 2025, dollars lead on all days and on calm days” and lead the other with “Dollar rounding shows most on calm days.”
-- **F10** (minor, rule 0, Bluesky, Nostr and X part 1): “Outputs of 1,000+ sats under $100 in simple transactions” puts technical terms before the finding and leaves “output” and “sat” unexplained.  
-  Fix: Lead with the measured rounding comparison. Where the terms first appear, use the page’s glosses: an output is “a coin that a transaction creates” and “one sat is a hundred-millionth of a bitcoin.”
+- **F1** (major, rule 2, Bluesky and Nostr part 1): “Not 1,000-sat multiples” follows “on calm days too”, leaving it unclear whether the finer comparison was also tested on calm days. The published calm-day table compares dollars with 10,000-sat multiples; the reported 1,000-sat test pools all days.  
+  Fix: Replace the fragment with “On all days, the estimated share that are round in dollars (net of chance) does not exceed the share that are multiples of 1,000 sats.”
+- **F2** (major, rule 2, Bluesky and Nostr part 1 and chart alt text): “2025–early Dec 2026” is accurate but obscures the two cutoffs. The text also leaves “calm days” undefined next to a chart whose calmest band is under 2%, whereas the main calm-day check uses about 3%.  
+  Fix: Specify “daily range within about 3%” for the calm-day check and “2026 figures are partial: to December 9 (to December 8 for calm days).” Keep the chart labelled 2025.
+- **F3** (major, rule 10, Bluesky and Nostr part 1): Flag “our advance rule dates the lasting lead to 2025” for human review. The dating rule was set in advance, but the frozen amendment named all shapes combined as the calm-day population. The code's choice to use simple transactions as primary was logged before the run but was not in the frozen text. Both populations give 2025.  
+  Fix: Use the result without the protocol shorthand: “Since 2025, dollars lead on all days and on calm days.” Keep the stated population and 10,000-sat comparator.
+- **F4** (major, rule 2, Bluesky and Nostr part 1): “On calm days too” reports the robustness check accurately, but the check addresses missed dollar rounding, not whether the fixed 10,000-sat test grew mechanically stricter for small outputs.  
+  Fix: Add “The bitcoin test is a fixed step of 10,000 sats. The fixed-step effect remains untested.”
+- **F5** (major, rule 3, X part 1): “Those days carry different activity, not only different detection” echoes the article, but the text gives only the dollar percentages before drawing that interpretation. The evidence for a difference in activity is that the bitcoin-round share also rose; the check cannot separate the two effects.  
+  Fix: Use “The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%,” and “it can't separate detection from changes in the mix of activity.”
+- **F6** (minor, rule 0, Bluesky, Nostr and X part 1): The opening “Outputs of 1,000+ sats under $100 in simple transactions” stacks unexplained terms. “Dollar-round sums … top” and “at 1,000 sats, bitcoin still leads” also make readers infer that the study compares shares and that 1,000 sats is a rounding step, not an exact output amount.  
+  Fix: Use the study's glosses “a coin that a transaction creates” and “a sat is a hundred-millionth of a bitcoin”, and name the measured shares. For X, use “5.6% of the same outputs were round in bitcoin”, counting “1,000-sat amounts too”, against “3.9% round in dollars” in 2025.
+- **F7** (minor, rule 0, X image attachment): The “Bar chart for 2025” image alt indicates an attachment on a channel that is text only by house rule.  
+  Fix: Remove the image and alt text. Keep the published percentages in the post text.
