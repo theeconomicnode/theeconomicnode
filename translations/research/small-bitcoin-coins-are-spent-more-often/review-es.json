@@ -1,137 +1,94 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "es",
- "translation_sha256": "416b924ab0ef49dd29a9006b52c144395bf9ee4e1d5ff5bdafb66caee8863950",
- "source_sha256": "4ecb8684bfa26368c42340a125750b636b766cc6f98cfa8af9f30da124083e56",
+ "translation_sha256": "0bbb86050d965a6f71bd6288e14577671dd6824fab40425b9297b6919898ceeb",
+ "source_sha256": "1e1882c9232f1be5674f1938a81c0639b31f9b5573539582f6bc39ae94e2fba2",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 131362,
- "tokens_in": 34620,
- "tokens_out": 8218,
- "cost_usd": 0.0757,
+ "bytes_sent": 131498,
+ "tokens_in": 34649,
+ "tokens_out": 6069,
+ "cost_usd": 0.065,
  "usage": {
-  "prompt_tokens": 34620,
-  "completion_tokens": 8218,
-  "total_tokens": 42838,
+  "prompt_tokens": 34649,
+  "completion_tokens": 6069,
+  "total_tokens": 40718,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6277,
+   "reasoning_tokens": 4813,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas y aclarar dos pasajes del original. La descripción no conserva con precisión la limitación sobre el envejecimiento de las monedas, y dos pasajes técnicos cambian el referente de una cifra o el sentido de una comparación entre métodos.",
+ "verdict": "Only after the fixes below. The Spanish needs to distinguish spending frequency from amount in the description, make the denominators clear in the chart and methods, and preserve what the correction records say about the affected figures.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "«Cuánto por su edad» no conserva la pregunta del original: qué parte de la disminución se explica únicamente porque las monedas son más viejas, no cuánto influye su edad en general.",
-   "fix": "Las monedas pequeñas de bitcoin (de menos de 0.01 BTC) se gastan más a menudo que las de la misma edad en 2013-16. El bitcoin en su conjunto se gasta menos; sigue sin resolverse qué parte de esa disminución se debe únicamente a que las monedas son más viejas."
+   "problem": "“Se gastan más” can mean a larger amount is spent, whereas the small-coin finding is about frequency. “Cuánto es por edad” also loses the specific unresolved question: how much of the overall decline is explained solely by the coins being older.",
+   "fix": "Las monedas pequeñas de bitcoin (menos de 0.01 BTC) se gastan más a menudo que las monedas de la misma edad en 2013-16. El bitcoin en conjunto se gasta menos; sigue sin resolverse qué parte de esa disminución se debe solo a que las monedas son más viejas."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 81,
-   "problem": "«El umbral de la mitad es discontinuo» atribuye la discontinuidad al umbral estadístico. El original describe el trazo de la línea que lo representa.",
-   "fix": "Una línea discontinua marca el umbral de la mitad."
+   "severity": "critical",
+   "segment": 99,
+   "problem": "“Y, por tanto, superaban todo el bitcoin creado hasta entonces” makes the starting totals the subject of the comparison, adds a causal link, and limits issuance to what had been created by the date of each total. The English leaves the comparison's attachment open and says “ever created,” not “created up to then.”",
+   "fix": "Las monedas ya gastadas en 2009 nunca se habían restado de los totales iniciales, así que todos los totales desde 2010 incluían 352 633 bitcoin que ya no existían, más que todo el bitcoin que se ha creado."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 87,
-   "problem": "«El umbral de la mitad es discontinuo» atribuye la discontinuidad al umbral estadístico. El original describe el trazo de la línea que lo representa.",
-   "fix": "Una línea discontinua marca el umbral de la mitad."
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“Proporción del bitcoin gastado cada año, según la edad de su moneda” reads as a breakdown of all bitcoin spent by coin age. The chart instead shows what proportion of the bitcoin held in each age group was spent per year.",
+   "fix": "Proporción del bitcoin de cada grupo de edad que se gasta al año, en tres periodos (el valor de cada línea de la cuadrícula es diez veces el de la línea inmediatamente inferior)"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 99,
-   "problem": "«Incluían 352 633 bitcoin ya gastados y, por tanto, superaban la cantidad total de bitcoin emitida hasta entonces» hace que la comparación recaiga en los totales y añade «hasta entonces». La lectura literal del inglés compara los 352 633 bitcoin con todo el bitcoin creado y dice que esos bitcoin ya no existían.",
-   "fix": "Según la lectura literal del original: «Las monedas ya gastadas en 2009 nunca se habían restado de los totales iniciales, así que todos los totales desde 2010 incluían 352 633 bitcoin que ya no existían, una cantidad superior a todo el bitcoin que se haya creado jamás»."
+   "severity": "major",
+   "segment": 120,
+   "problem": "“El gasto raro” suggests strange or abnormal spending. “Rare” here means infrequent, not unusual in kind.",
+   "fix": "La escala se multiplica por diez en cada línea de la cuadrícula para mostrar en un mismo gráfico tanto el gasto poco frecuente como el frecuente."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 101,
-   "problem": "«Las monedas de cuatro a ocho años tuvieron gastado» presenta a las monedas como sujeto del gasto. Lo que se midió fue qué proporción del bitcoin contenido en esas monedas se gastó al año.",
-   "fix": "Del bitcoin contenido en monedas de cuatro a ocho años se gastó en torno al 2 % al año en 2013–16 y en torno al 22 % al año en 2022–25 (estos periodos difieren ligeramente de los que se pusieron a prueba)."
+   "segment": 159,
+   "problem": "The citation replaces “Big bitcoin coins move faster, but the gap has narrowed” with the Spanish title. The glossary requires the English title to remain, followed by the Spanish translation in square brackets, as in segment 155.",
+   "fix": "<span class=\"muted\">Con <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido].</span>"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 104,
-   "problem": "«En torno al 2 % […] y al 22 %» extiende la aproximación a ambas cifras. En este texto alternativo, el original solo antepone «about» al 2 %.",
-   "fix": "Monedas de cuatro a ocho años: se gastó en torno al 2 % de su valor al año en 2013–16 y el 22 % al año en 2022–25."
+   "segment": 174,
+   "problem": "In “4 × valor gastado durante el trimestre de las salidas existentes a su inicio ÷ ese valor,” “ese valor” reads as the amount spent, which would make the numerator and denominator the same. The denominator is the total value of the outputs that existed at the start of the quarter.",
+   "fix": "4 × valor gastado durante el trimestre a partir de las salidas que existían al inicio del trimestre ÷ valor total de esas salidas al inicio del trimestre."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 112,
-   "problem": "«En torno al 2 % […] y al 22 %» extiende la aproximación a ambas cifras. En este texto alternativo, el original solo antepone «about» al 2 %.",
-   "fix": "Monedas de cuatro a ocho años: se gastó en torno al 2 % de su valor al año en 2013–16 y el 22 % al año en 2022–25."
+   "severity": "major",
+   "segment": 178,
+   "problem": "“Extrae el periodo 2020–22” and “extrae solo los tres periodos especificados” read as though the code draws whole periods. The bootstrap draws samples from within those periods.",
+   "fix": "El código principal también extrae muestras del periodo 2020–22 dentro del mismo bucle con semilla (hallazgo 3 de la revisión externa); una comprobación que solo extrajo muestras de los tres periodos especificados cambió los intervalos de v1 en menos de 0.01."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 132,
-   "problem": "«Aferrándose a sus monedas» sugiere apego o resistencia a desprenderse de ellas. «Sitting on their coins» plantea si los tenedores las mantienen sin moverlas, sin atribuirles un motivo.",
-   "fix": "Empezamos preguntándonos si el hecho de que se mueva menos bitcoin indica que los tenedores mantienen sus monedas sin moverlas."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 155,
-   "problem": "«Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido» sustituye el título inglés de un estudio propio. El glosario exige conservar el título inglés y añadir la traducción entre corchetes.",
-   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido]</a>"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 159,
-   "problem": "«Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido» sustituye el título inglés del estudio citado en lugar de conservarlo con la traducción entre corchetes.",
-   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido]</a>"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 176,
-   "problem": "«Comprobación especificada de antemano sobre datos ya explorados» no usa la denominación fija de la clase de resultado, que se distingue expresamente de una confirmación con datos reservados.",
-   "fix": "Clase: comprobación preespecificada sobre datos ya explorados, no una confirmación con datos reservados."
-  },
-  {
-   "id": "F12",
    "severity": "critical",
    "segment": 189,
-   "problem": "«Pasar de fechar las salidas por el inicio de su intervalo […] a contar exactamente» invierte el sentido literal de «Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts». El original de este segmento atribuye el paso de 0.74 a 0.54 al uso de la aproximación en lugar del recuento exacto; los segmentos 174 y 270 asocian las cifras con los métodos en el orden contrario.",
-   "fix": "Si se mantiene el sentido literal de este segmento: «Fechar las salidas al inicio de su intervalo de 1000 bloques, en vez de determinar con exactitud cuáles existían al inicio de cada trimestre, hizo que la proporción atribuida al envejecimiento pasara de 0.74 (respaldada) a 0.54 (sin resolver)»."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 194,
-   "problem": "«El límite inferior al 95 %» puede leerse como un límite por debajo del 95 %. El 95 % corresponde al intervalo cuyo límite inferior se compara con 0.5.",
-   "fix": "Respaldada si el límite inferior del intervalo del 95 % es ≥ 0.5; no respaldada si el límite superior es &lt; 0.5; en otro caso, sin resolver."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 277,
-   "problem": "«Comprobación especificada de antemano sobre datos ya explorados» no conserva la denominación fija que el registro indica que se adoptó para clasificar el resultado.",
-   "fix": "El resultado se etiqueta ahora como una comprobación preespecificada sobre datos ya explorados, no como una confirmación con datos reservados."
+   "problem": "“Es lo que separa ... 0.74 ... de ... 0.54” makes the comparison undirected and leaves readers to infer which result belongs to which method. The correction lowered the estimate from 0.74 with the bin-start proxy to 0.54 with the quarter-start data, changing its status from supported to unresolved.",
+   "fix": "Al sustituir el fechado de las salidas al inicio de su intervalo de 1000 bloques por datos con cortes exactos al inicio de cada trimestre, la proporción de la caída atribuible al envejecimiento pasó de 0.74 (respaldada) a 0.54 (sin resolver): la lectura económica del resultado en valor depende de esta decisión de medición."
   }
  ],
  "could_not_verify": [
-  "Segmento 99: no se pudo confirmar si «more than all the bitcoin ever created» pretendía comparar los 352 633 bitcoin con toda la emisión histórica o comparar cada total con la emisión acumulada hasta ese momento, como indican los pasajes técnicos.",
-  "Segmento 189: no se pudo confirmar el sentido pretendido de la comparación entre métodos, porque la lectura literal de este segmento invierte el orden que se desprende de los segmentos 174 y 270."
+  "Segment 99: The English does not unambiguously say whether “more than all the bitcoin ever created” refers to the 352 633 BTC or to the starting totals that included them. The proposed fix preserves that ambiguity rather than choosing a referent."
  ],
  "responses": {}
 }

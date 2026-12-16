@@ -1,256 +1,187 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "zh-Hans",
- "translation_sha256": "6699d267bb13abdb8b48e30c66eee37623a752750b327753f5477d006b1fdd3c",
- "source_sha256": "4ecb8684bfa26368c42340a125750b636b766cc6f98cfa8af9f30da124083e56",
+ "translation_sha256": "371f8c7f40e7a83967ef35740c6cc48ccad23c8b858157d34237f77ed76db035",
+ "source_sha256": "1e1882c9232f1be5674f1938a81c0639b31f9b5573539582f6bc39ae94e2fba2",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 119524,
- "tokens_in": 34027,
- "tokens_out": 11632,
- "cost_usd": 0.0922,
+ "bytes_sent": 120013,
+ "tokens_in": 34156,
+ "tokens_out": 8190,
+ "cost_usd": 0.0751,
  "usage": {
-  "prompt_tokens": 34027,
-  "completion_tokens": 11632,
-  "total_tokens": 45659,
+  "prompt_tokens": 34156,
+  "completion_tokens": 8190,
+  "total_tokens": 42346,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8055,
+   "reasoning_tokens": 5619,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish spending frequency from the amount of bitcoin spent, preserve the qualifications on the findings, and correct several references to the study’s methods and review record before it can be published as a labelled translation.",
+ "verdict": "Only after the fixes below. The translation preserves the main results overall, but several passages blur what was measured, what remained unresolved, or what the review established.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“小额币流动更多” can read as a greater amount of bitcoin moving in small coins. The small-coin finding is about how often those coins move, not how much bitcoin they move.",
-   "fix": "小额币更常移动，而比特币整体流动放缓"
+   "problem": "“比特币整体流动放缓” can mean that transfers became slower. The headline says bitcoin as a whole moves less, not that individual transfers take longer.",
+   "fix": "小额币更常转移，而比特币整体转移得更少"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“小额币流动更多” can read as an increase in the amount moved rather than in how often small coins move.",
-   "fix": "小额币更常移动，而比特币整体流动放缓"
+   "problem": "“比特币整体流动放缓” blurs the distinction between less movement and slower transfers.",
+   "fix": "小额币更常转移，而比特币整体转移得更少"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“四个季度而不是两个季度的区块” can be read as referring to Bitcoin blocks. The comparison is between runs of four consecutive quarters and runs of two consecutive quarters when calculating the interval.",
-   "fix": "如果计算区间时以连续四个季度而不是连续两个季度为一组，下限将是 0.042，结果就无法判定。"
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“这些币的十分之一” and “它们的 40%” can be read as fractions of the number of coins. Both fractions refer to the amount of bitcoin in those coins.",
+   "fix": "例如，如果一个季度内花费的比特币占这些币所含比特币总量的十分之一，年率就是 0.4：按这个速度，一年内花费的比特币将相当于这笔总量的 40%。"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 56,
-   "problem": "“3 月” reads as March in a chart label; “3m” is a duration of three months.",
-   "fix": "不足 3 个月 15%"
+   "segment": 25,
+   "problem": "“币自 2018 年起高于零” and “较大的币接近零或低于零” attach the comparison with zero to the coins rather than to their count residuals. This is standalone chart alt text.",
+   "fix": "按币的大小划分的计数残差折线图，2014 至 2026 年：低于 0.01 BTC 的币这一组的计数残差自 2018 年起高于零，2023–25年约为 +0.18；较大币额组的计数残差接近零或低于零。"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 62,
-   "problem": "“这些币比特币总值” can be read as the aggregate market value of those coins. The denominator is the amount of bitcoin contained in the existing coins.",
-   "fix": "每年从现有币中花费的比特币占这些币所含比特币总量的比例，2012 至 2026 年"
+   "severity": "major",
+   "segment": 30,
+   "problem": "“币自 2018 年起高于零” and “较大的币接近零或低于零” attach the comparison with zero to the coins rather than to their count residuals.",
+   "fix": "按币的大小划分的计数残差折线图，2014 至 2026 年：低于 0.01 BTC 的币这一组的计数残差自 2018 年起高于零，2023–25年约为 +0.18；较大币额组的计数残差接近零或低于零。"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 78,
-   "problem": "“同龄的币被花费的频率也降低了” reads as a second factual finding. The English presents lower spending at the same age as an explanation consistent with the results, not as a separately established finding here.",
-   "fix": "结果与两种解释都相符：一是币变老了，二是在相同币龄下，币被花费的频率比过去低。但证据无法确定两种因素各能解释多少。"
+   "segment": 123,
+   "problem": "“研究提示，链上的大部分转移可能属于这一类” adds “可能” inside an already hedged claim. The English says the work suggests that most movement is of this kind, not merely that it could be.",
+   "fix": "将币追踪至交易所的研究提示，链上的大部分转移属于这一类："
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 81,
-   "problem": "“占这些币比特币总值的比例” can suggest a market-value denominator. The slowdown is in the share of the existing coins’ bitcoin amount that is spent each year.",
-   "fix": "这里的放缓指每年从现有币中花费的比特币占这些币所含比特币总量的比例下降"
+   "severity": "major",
+   "segment": 132,
+   "problem": "“这一结论缩减为一个尚未解决的‘约一半’” conflates the revised estimate with its evidentiary status. The estimated share fell to about half, and the evidence did not settle the question.",
+   "fix": "精确统计每个期初存在哪些币之后，由币龄变老解释的占比估计降至约一半，但这一占比究竟有多大，仍无定论。"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“占这些币比特币总值的比例” can suggest a market-value denominator rather than the amount of bitcoin in the existing coins.",
-   "fix": "这里的放缓指每年从现有币中花费的比特币占这些币所含比特币总量的比例下降"
+   "severity": "major",
+   "segment": 148,
+   "problem": "“占比……并变为未解决” makes “unresolved” sound like a change in the share itself. The share is an estimate; what became unresolved was the conclusion.",
+   "fix": "精确统计每个期初存在哪些币之后，由币龄变老解释的占比估计从约四分之三降至约一半，但这一占比究竟有多大，仍无定论。"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 99,
-   "problem": "“352,633 个已被花费的比特币” drops the point that the spent coins no longer existed as coins in the starting stock. It also blurs the distinction between the number of coins and their bitcoin amount.",
-   "fix": "2009 年已被花费的币从未从期初总量中扣除，因此从 2010 年起，每个期初总量仍计入了这些已不复存在的币，合计 352,633 BTC；这些总量因而超过了截至各期初累计创建的全部比特币。"
+   "severity": "major",
+   "segment": 174,
+   "problem": "“一项外部审查（发现 11）” can be read as a count of what the review found. The English points to the review’s numbered finding 11.",
+   "fix": "一项外部审查的第 11 项发现表明"
   },
   {
    "id": "F10",
    "severity": "critical",
-   "segment": 100,
-   "problem": "“更常被花费” states a frequency finding. Here “are spent more” refers to a higher share of the bitcoin in older coins being spent, not to a higher frequency of spending per coin.",
-   "fix": "老币中被花费的比特币占比比过去高"
+   "segment": 176,
+   "problem": "“H3 通过只说明” adds an exclusivity claim. The English states what passing shows and separately explains that the threshold was not independent; it does not say this is the only thing passing shows.",
+   "fix": "因此，H3 通过说明，估计值仍高于在已知这些探索性估计的情况下选定的门槛；该门槛并不独立于这些估计。"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "“老币被花费的比例” can mean the proportion of old coins that are spent. The 2% and 22% describe the share of bitcoin held in those coins that is spent.",
-   "fix": "还有一个现象，仅作描述，不属于检验：老币所含比特币中，被花费的比例比过去高。"
+   "severity": "major",
+   "segment": 178,
+   "problem": "“外部审查发现 3” can be read as “the outside review found three,” rather than as a reference to a numbered review finding.",
+   "fix": "（见外部审查的第 3 项发现）"
   },
   {
    "id": "F12",
    "severity": "critical",
-   "segment": 102,
-   "problem": "“更常被花费” changes the chart heading from a bitcoin-amount result to a spending-frequency result.",
-   "fix": "老币中被花费的比特币占比比过去高"
+   "segment": 187,
+   "problem": "“门槛……既未达到也未被否定” makes it sound as if the threshold itself might be refuted. The point is that the evidence neither meets the support criterion nor rules out a share of at least half.",
+   "fix": "区间下限未达到 0.5，因而未满足支持条件；但该区间也不能排除占比达到或超过一半。"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 113,
-   "problem": "“3 月” reads as March in a chart label; “3m” denotes three months of coin age.",
-   "fix": "不足 3 个月"
+   "segment": 218,
+   "problem": "“按……的时间……对其进行缩放” does not say how the timestamp is used and can be read as scaling the quarter itself. The timestamp is the cutoff for the exposure period used to scale the spending rate.",
+   "fix": "<b>最后一个季度：</b>冻结的检验以最后一个 1,000 个区块区段的时间（2026年12月6日）为暴露期终点，据此换算花费率，尽管花费统计到12月11日；上文的图表和 2026 年这一行使用12月11日（版本 2.1）。2026 年仅作描述。"
   },
   {
    "id": "F14",
    "severity": "critical",
-   "segment": 123,
-   "problem": "“研究显示” strengthens “work … suggests” into a more definite claim about the nature of most on-chain movement.",
-   "fix": "将币追踪至交易所的研究提示，链上的大部分转移可能属于这一类："
+   "segment": 224,
+   "problem": "“暴露期比其花费早三天结束” can be read as saying that spending itself stopped three days later. This disclosure compares the cutoff used for exposure with the cutoff used to count spending.",
+   "fix": "最后一个季度的暴露期截止时间比花费统计的截止时间早三天"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 155,
-   "problem": "The link replaces the English title of the project’s own study instead of retaining it with a bracketed translation. Also, “在同样币龄下，小额币更常被花费” can read as a comparison with larger coins, whereas the finding referred to here compares small coins with same-age coins in the past.",
-   "fix": "<b>提供背景：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [大额比特币流动更快，但差距已经缩小]</a>。研究 #9 按币的大小衡量周转率，以各大小组的存量为基准；本研究把现有存量的币龄与各币龄的花费区分开来，发现小额币比过去同币龄的币更常被花费。"
+   "segment": 226,
+   "problem": "“定年方式” suggests determining a year or an age. Here “dating” means how creation times are assigned, which affects whether an output belongs in quarter-start stock.",
+   "fix": "本研究的贡献在于这一应用、结果对币龄分组和输出创建时间归定方式的敏感性，以及单独的计数结果。"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 159,
-   "problem": "The citation replaces the English title of the project’s own study with Chinese only, contrary to the fixed citation convention.",
-   "fix": "<span class=\"muted\">相关研究：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [大额比特币流动更快，但差距已经缩小]</a>。</span>"
+   "segment": 244,
+   "problem": "“Claude 代理” can be read as a representative or proxy. The audit trail discloses that the separate red-team check was performed by an AI agent that had not participated in the study.",
+   "fix": "另行进行的一项红队检查（由未参与本研究的 Claude AI 智能体执行）"
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 176,
-   "problem": "“对先前已探索数据的预先设定检查” does not use the fixed label for the research classification. The glossary distinguishes this type of check from a held-out confirmation.",
-   "fix": "类别：预先设定检验（对已探索过的数据），而不是使用留出数据的确认。"
+   "segment": 257,
+   "problem": "“价值花费速度” does not clearly identify value as the basis for measuring velocity. This is the name of the amount-based measure, in contrast with the count-based one.",
+   "fix": "<a href=\"/methods/measures/#value-velocity-existing-stock\">现有存量的花费速度（按比特币金额计）</a> <span class=\"muted\">（版本 1）</span>"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 178,
-   "problem": "“抽取2020–22年时间段” and “只抽取三个指定时间段” can mean selecting entire windows. The bootstrap draws are made within the windows.",
-   "fix": "主代码还在同一个设定了随机种子的循环中，对2020–22年这一时间段内的季度进行重抽样（外部审查发现 3）；只在三个指定时间段内进行重抽样的核查，使 v1 的区间变动不到 0.01。"
+   "segment": 258,
+   "problem": "“计数花费速度” does not clearly identify what is counted. The measure uses the number of outputs, not the amount of bitcoin.",
+   "fix": "<a href=\"/methods/measures/#count-velocity-existing-stock\">现有存量的花费速度（按输出个数计）</a> <span class=\"muted\">（版本 1）</span>"
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 179,
-   "problem": "“2009 年的加载程序错误” dates the loader error to 2009. The error concerns spending that occurred in 2009, not a loader operating in that year.",
-   "fix": "这项在发布后进行的核对发现，加载程序漏扣了 2009 年发生的花费。"
+   "segment": 269,
+   "problem": "“区段起点定年方式” suggests assigning a year. The error came from assigning coins’ creation times to the starts of their bins, which could place them on the wrong side of a quarter boundary.",
+   "fix": "一项外部审查发现，首次运行把币的创建时间近似记为所在区段的起点，导致一些在季度开始后才创建的币被计入期初存量"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“输出每年被花费的次数……多 +0.18 次” can read as a total count difference for the group or as repeated spending of an individual output. The finding is an annual rate difference per output.",
-   "fix": "2023–25年，低于 0.01 BTC 的输出与2013–16年同龄的输出相比，花费频率之差为每个输出每年 +0.18 次（+0.10 至 +0.28）；与另外两个大小类别中残差较高者的差距为 +0.22（+0.14 至 +0.33）。"
+   "severity": "major",
+   "segment": 277,
+   "problem": "“对先前已探索数据的预先设定检查” changes the fixed name of the research classification used in segment 176. “检查” can read as a routine audit rather than the specified statistical check.",
+   "fix": "结果现在标注为预先设定检验（对已探索过的数据），而不是使用留出数据的确认"
   },
   {
    "id": "F21",
-   "severity": "critical",
-   "segment": 187,
-   "problem": "“预测了……价值流通速度下降的 0.54” can be read as a predicted fall of 0.54 in velocity. The figure is the share of the fall predicted by ageing alone.",
-   "fix": "2016–17年到2023–25年价值流通速度的降幅中，仅由币龄变老预测的占比为 0.54（0.39–0.96）；门槛（下限至少 0.5）既未达到也未被否定；在 27 种设定中有 12 种达到或超过一半。"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 189,
-   "problem": "“1,000 个区块区段” can be read as 1,000 bins. The approximation dates an output to the start of its own bin, which spans 1,000 blocks.",
-   "fix": "从把输出的创建时间近似记为其所在区段的起点（每个区段包含 1,000 个区块），改为精确统计每个季度起点已存在的输出，使放缓中归因于币龄变老的占比从 0.74（得到支持）变为 0.54（未解决）：价值结果的经济学解读取决于这一测量选择。"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 213,
-   "problem": "“第一个季度单列” can refer to the first calendar quarter. The specification instead puts coins less than three months old in their own age band.",
-   "fix": "币龄段 {币龄不足三个月的币单列（主要：不足 3 个月、3–12 个月、1–2、2–4、4–8、8+ 年）；"
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 216,
-   "problem": "“1,000 个区块区段” leaves it unclear whether 1,000 counts blocks or bins. The creation sub-bin comes from splitting a bin of 1,000 blocks at quarter starts.",
-   "fix": "<b>币龄：</b>在每个季度起点测量，自该输出所在创建子区段的起点算起，以每年 365.25 天计。创建子区段由每段包含 1,000 个区块的区段在季度起点处切分而成。"
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 226,
-   "problem": "“约 75% 的真实交易量” can be read as excluding fabricated or erroneous data. “Real volume” here means economically meaningful on-chain volume, the subset distinguished in the preceding clause.",
-   "fix": "与具有经济意义的交易相关的链上转移量中，约 75% 与交易所或类似中介机构有关"
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 241,
-   "problem": "“仅以更窄的主张形式可发布” adds “可发布” and specifies that the claims are what must be narrowed, neither of which is explicit in the quoted verdict “only in narrower form.”",
-   "fix": "已完成（2026年12月13日）：“仅限范围更窄的版本”，17 项发现；回应已公布"
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 245,
-   "problem": "“2009 年的加载程序错误” suggests an error dating to 2009 rather than an error in how the loader handled spending from 2009.",
-   "fix": "已完成（2026年12月13日）：两项审查都发现加载程序漏扣了 2009 年的花费；分别提出 9 项和 6 项发现；回应已公布；已在版本 2.1 中更正"
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 277,
-   "problem": "“对先前已探索数据的预先设定检查” replaces the fixed research classification that this log entry explicitly records.",
-   "fix": "结果现在标注为预先设定检验（对已探索过的数据），而不是使用留出数据的确认；"
-  },
-  {
-   "id": "F29",
-   "severity": "critical",
-   "segment": 285,
-   "problem": "“四季度的自助法区块” can refer to bootstrap blocks from the fourth calendar quarter. The alternative that makes H3 unresolved uses blocks four quarters long.",
-   "fix": "页面现在说明 H3 只是勉强通过；若自助法以连续四个季度为一组，H3 将无法判定；"
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 293,
-   "problem": "“30 个英文单词” adds an English-only qualification to the stated house limit of 30 words.",
-   "fix": "&quot;一句话概括发现&quot;缩短为一句不超过 30 个词的浅白句子（适用于所有研究的本站规则）；"
-  },
-  {
-   "id": "F31",
    "severity": "major",
    "segment": 297,
-   "problem": "The quoted new headline repeats “小额币流动更多,” which can be read as a claim about the amount moved rather than how often small coins move. The log should quote the corrected headline used in segments 1 and 4.",
-   "fix": "缩短为“小额币更常移动，而比特币整体流动放缓”"
+   "problem": "The quoted new headline uses “比特币整体流动放缓,” which can mean slower transfers rather than less movement. The quoted title should match the corrected headline.",
+   "fix": "“小额币更常转移，而比特币整体转移得更少”"
   }
  ],
  "could_not_verify": [
-  "In segment 99, “more than all the bitcoin ever created” has an ambiguous attachment in isolation. Segments 174, 224 and 285 support the reading that the inflated totals, not the 352,633 BTC alone, exceeded issuance.",
-  "In segment 189, the local wording “instead of” leaves the direction of the comparison unclear. The surrounding segments establish that 0.74 came from the bin-start proxy and 0.54 from the exact quarter-start data."
+  "Segment 99: “more than all the bitcoin ever created” has an ambiguous attachment in English. The translation takes it to describe the starting totals, not the 352,633 BTC; segments 174, 224 and 285 support that reading.",
+  "Segment 189: the English construction “at the start of their 1,000-block bin instead of exactly at quarter starts” points in the opposite direction from “from 0.74 … to 0.54.” The translation’s assignment of 0.74 to the proxy and 0.54 to the exact scan agrees with segments 195–196 and 270.",
+  "The supplied English associates block 979,718 with December 9 in segment 177 and December 11 in segment 211; segment 285 says the data end on December 11, not December 9. The translation follows each supplied segment, but the block date cannot be independently verified from the material given."
  ],
  "responses": {}
 }

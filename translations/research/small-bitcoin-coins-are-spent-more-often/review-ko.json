@@ -1,236 +1,264 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "ko",
- "translation_sha256": "15ba291714d6b582d3258b34931f141e2b47e07b32eef6cd1ce97cec5afa6cd2",
- "source_sha256": "4ecb8684bfa26368c42340a125750b636b766cc6f98cfa8af9f30da124083e56",
+ "translation_sha256": "61ec8cfb88da3c6d0479e5d43b8093af973711f89015a52c2d91e988aab164b3",
+ "source_sha256": "1e1882c9232f1be5674f1938a81c0639b31f9b5573539582f6bc39ae94e2fba2",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 131665,
- "tokens_in": 36303,
- "tokens_out": 9256,
- "cost_usd": 0.0826,
+ "bytes_sent": 132301,
+ "tokens_in": 36431,
+ "tokens_out": 10661,
+ "cost_usd": 0.0897,
  "usage": {
-  "prompt_tokens": 36303,
-  "completion_tokens": 9256,
-  "total_tokens": 45559,
+  "prompt_tokens": 36431,
+  "completion_tokens": 10661,
+  "total_tokens": 47092,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5644,
+   "reasoning_tokens": 6679,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean needs to distinguish the share of the slowdown from the share of bitcoin spent, preserve the historical same-age comparison, and state the test verdicts and limitations precisely. The English description of the correction in segment 189 also needs clarification before publication.",
+ "verdict": "Only after the fixes below. The Korean needs to distinguish the share of bitcoin value spent from the share of coins spent, make the age bands and denominators explicit, and preserve the uncertainty of the alternative explanations. The audit trail also needs to distinguish review comments from research findings.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 2,
-   "problem": "“그중 코인 노화 때문인 몫” can refer to a share of the bitcoin spent, rather than a share of the decline in spending. It also does not explicitly preserve “just older coins.”",
-   "fix": "비트코인 전체는 덜 지출되지만, 그 감소분 가운데 코인의 나이 구성 변화만으로 설명되는 몫이 얼마나 되는지는 아직 확정할 수 없습니다."
+   "segment": 11,
+   "problem": "“약 삼분의 이로 줄었습니다” can mean that spending fell to two thirds of its earlier level. The English means about two thirds of the value of the existing coins in 2023–25.",
+   "fix": "<b>비트코인 전체는 덜 지출됩니다:</b> 기존 코인에서 한 해에 지출된 비트코인 양은 2016–17년에는 그 코인에 담긴 비트코인 총량과 거의 같았지만, 2023–25년에는 해당 기간의 기존 코인에 담긴 총량의 약 3분의 2로 줄었습니다."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 7,
-   "problem": "In “비트코인 전체는 덜 지출되며, 그중 얼마가,” the referent of “그중” can be the bitcoin spent. The unresolved quantity is the share of the decline.",
-   "fix": "비트코인 전체는 덜 지출되며, 그 감소분 가운데 코인의 나이 구성 변화만으로 설명되는 몫이 얼마나 되는지는 아직 밝혀지지 않았습니다."
+   "segment": 19,
+   "problem": "“그 코인들의 십분의 일에 해당하는 가치” and “그 코인들의 40%에 해당하는 가치” can be read as the value of a fraction of the coins by count. Both fractions refer to the total amount of bitcoin in the starting coins.",
+   "fix": "예를 들어 분기 시작 시점의 코인에 담긴 비트코인 총량 중 10분의 1이 그 분기에 지출되면, 연간 비율은 0.4입니다. 그 속도라면 한 해에 그 총량의 40%에 해당하는 비트코인이 지출되는 셈입니다."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 10,
-   "problem": "“뚜렷한 변화가 없었습니다” states that there was no clear change. The English reports that the larger coins did not show one, a limitation on what the data reveal.",
-   "fix": "더 큰 코인에서는 뚜렷한 변화가 관찰되지 않았습니다."
+   "segment": 39,
+   "problem": "“2023–25년에는 약 삼분의 이였습니다” leaves it open whether 0.63 is relative to the earlier spending level or to the existing stock. It is relative to the stock in 2023–25.",
+   "fix": "2023–25년에는 해당 기간의 기존 코인에 담긴 비트코인 총량의 약 3분의 2가 한 해에 지출된 셈입니다(0.63배)."
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 18,
-   "problem": "“코인이 그저 오래되었고, 오래된 코인일수록 덜 지출되는 것일 수 있습니다” puts the established pattern that older coins are spent less under the hedge. The possibility in the English is that the coins simply got older.",
-   "fix": "아니면 단지 코인들의 나이 구성이 더 오래된 쪽으로 바뀌었을 수 있습니다. 오래된 코인은 덜 지출됩니다."
+   "segment": 81,
+   "problem": "“그 코인들에서 차지하는 비율” does not clearly identify the bitcoin amount in the starting stock as the denominator. “처음 석 달” and “처음 여섯 달” can also be read as periods of observation rather than ages of coins.",
+   "fix": "여기서 둔화는 기존 코인에 담긴 비트코인 총량 대비 그 코인에서 해마다 지출된 비트코인 양의 비율이 하락했다는 뜻입니다. 나이 구분별로 세 줄입니다. 생성 후 3개월 미만인 코인을 별도 집단으로 두면 53–60%, 6개월 미만인 코인을 별도 집단으로 두면 47–51%, 1년 미만인 코인을 한 집단으로 묶으면 37–43%입니다."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 37,
-   "problem": "“눈을 가린 예측” is a literal rendering of “blind prediction.” The disclosure concerns whether the estimate was already known when the criterion was chosen, not whether anyone was blinded during the run.",
-   "fix": "이 기준은 대략적인 추정치를 본 뒤에 정했으므로, 추정치를 보지 않은 상태에서 세운 예측은 아니었습니다."
+   "segment": 83,
+   "problem": "“처음 3개월 분리” can be read as splitting off the first three calendar months of the analysis. The label refers to an age band.",
+   "fix": "생성 후 3개월 미만 별도"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 37,
-   "problem": "“지갑이 작은 코인을 더 자주 모으고” can mean that wallets accumulate more small coins by receiving them. The hypothesis is that wallets consolidate existing small coins more often.",
-   "fix": "지갑에서 여러 작은 코인을 한데 합치는 일이 더 잦아졌을 수도 있고"
+   "segment": 84,
+   "problem": "“처음 6개월 분리” can be read as splitting off the first six months of the analysis. The label means that coins under six months old form their own group.",
+   "fix": "생성 후 6개월 미만 별도"
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 67,
-   "problem": "“서술용” does not clearly convey “descriptive only”: the partial-year points are shown to describe the data, not used in the test.",
-   "fix": "속이 빈 점: 2026년 12월 11일까지의 수치로, 현황 설명에만 사용합니다. 음영: 검정에서 비교한 기간."
+   "segment": 87,
+   "problem": "“그 코인들에서 차지하는 비율” leaves the value denominator unclear, and “처음 석 달” and “처음 여섯 달” can be mistaken for observation windows rather than coin-age bands.",
+   "fix": "여기서 둔화는 기존 코인에 담긴 비트코인 총량 대비 그 코인에서 해마다 지출된 비트코인 양의 비율이 하락했다는 뜻입니다. 나이 구분별로 세 줄입니다. 생성 후 3개월 미만인 코인을 별도 집단으로 두면 53–60%, 6개월 미만인 코인을 별도 집단으로 두면 47–51%, 1년 미만인 코인을 한 집단으로 묶으면 37–43%입니다."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 72,
-   "problem": "“2026년(서술용)” is an unclear chart label for the distinction between descriptive figures and the test windows.",
-   "fix": "속이 빈 점: 2026년(현황 설명용). 음영: 검정 기간."
+   "segment": 89,
+   "problem": "“처음 3개월 분리” does not say that three months is a coin-age cutoff.",
+   "fix": "생성 후 3개월 미만 별도"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 99,
-   "problem": "“이미 지출된 352,633 비트코인” omits that the spent coins no longer existed as outputs eligible for the starting totals. The Korean also resolves the ambiguous attachment of “more than all the bitcoin ever created”; the technical account supports comparing each inflated stock total with issuance.",
-   "fix": "2009년에 이미 지출된 코인을 기초 합계에서 한 번도 빼지 않아, 2010년부터 모든 기초 합계에 이미 지출되어 더는 존재하지 않는 코인에 해당하는 352,633 비트코인이 포함되었습니다. 그 결과 각 합계가 해당 시점까지 발행된 비트코인 총량을 넘었습니다."
+   "severity": "major",
+   "segment": 90,
+   "problem": "“처음 6개월 분리” does not say that six months is a coin-age cutoff.",
+   "fix": "생성 후 6개월 미만 별도"
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 123,
-   "problem": "“연구들은” explicitly attributes the caution to multiple studies. The English uses the unnumbered “Work” and gives one named estimate.",
-   "fix": "코인을 거래소까지 추적한 연구는 체인에서 일어나는 이동의 대부분이 이런 종류임을 시사합니다."
+   "severity": "critical",
+   "segment": 95,
+   "problem": "“처음 여섯 달을 합치면 47%에서 51%” can be read as pooling the first six months of the data. The 47% to 51% range applies when coins under six months old are pooled into one age band.",
+   "fix": "생성 후 6개월 미만인 코인을 한 집단으로 묶으면 47%에서 51%"
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 124,
-   "problem": "“눈을 가린 검정” is a literal rendering of “blind test” that obscures what was not blind: the authors had seen the main figures before setting the tests.",
-   "fix": "검정을 정하기 전 탐색 단계에서 주요 연간 수치를 이미 보았으므로, 그 수치를 보지 않고 설계한 검정은 아니었습니다."
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“해마다 지출된 비트코인의 비중, 그 코인의 나이별” can read as a breakdown of all spending by age. The chart shows the fraction of bitcoin held in each age group that was spent per year.",
+   "fix": "세 기간의 코인 나이별 연간 지출 비율: 각 나이대의 코인에 담긴 비트코인 중 한 해에 지출된 비중(각 눈금선의 값은 바로 아래 눈금선 값의 10배)"
   },
   {
    "id": "F12",
    "severity": "critical",
-   "segment": 130,
-   "problem": "The standalone “약 절반이며” states the share as a fact before adding a caveat. In the English, “about half” is the uncertain estimate of a share the evidence could not settle.",
-   "fix": "이미 존재하는 코인의 경우, 둔화의 일부는 그저 코인이 오래되면서 나타나는 변화입니다. 그 몫은 약 절반으로 추정되지만, 불확실성 범위가 넓어 얼마인지는 확정할 수 없었습니다."
+   "segment": 127,
+   "problem": "“그런 코인이 더 빨리 지출되어서가 아니라” can rule out faster spending even though the English presents a change in the kinds of coins created as a possible alternative, not a settled explanation.",
+   "fix": "비슷한 코인이 더 빨리 지출된 것이 아니라, 새로 만들어지는 작은 코인의 종류가 달라져 이런 결과가 나왔을 가능성도 있습니다(예를 들어 지갑이 거스름돈을 돌려주는 방식이 달라졌거나 데이터를 담은 코인이 만들어졌을 수 있습니다)."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 135,
-   "problem": "“어떤 종류의 트랜잭션 때문에” asks what types of transactions cause the increase. The English asks which transaction types themselves spend small coins more often than before.",
-   "fix": "어떤 종류의 트랜잭션이 예전보다 더 자주 작은 코인을 지출하며, 작은 코인이 움직일 때 수수료 상황은 달라집니까?"
+   "segment": 130,
+   "problem": "“약 절반이며, 불확실성이 큽니다” repeats the previous sentence’s estimate and uncertainty. The English gives one qualified estimate, not two statements of the result.",
+   "fix": "그 몫은 약 절반으로 추정되지만, 불확실성 범위가 넓어 얼마인지는 확정할 수 없었습니다."
   },
   {
    "id": "F14",
-   "severity": "critical",
+   "severity": "major",
    "segment": 155,
-   "problem": "“같은 나이라면 작은 코인이 더 자주 지출된다” reads as a comparison with larger coins of the same age, with no historical baseline. The linked title also omits the required English title.",
-   "fix": "<b>배경 제공:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [큰 비트코인 코인은 더 빨리 움직이지만 격차는 줄었습니다]</a>. 연구 #9는 코인 크기별 회전을 각 크기의 스톡 대비로 측정합니다. 이 연구는 기존 스톡의 나이와 각 나이에서의 지출을 구분하고, 작은 코인이 과거의 같은 나이 코인보다 더 자주 지출된다는 사실을 발견했습니다."
+   "problem": "“코인 크기별 회전을 각 크기의 스톡 대비로 측정” obscures what the other study measures: turnover relative to the stock in the same size group. “사실을 발견했습니다” also frames the present study’s result as an established fact.",
+   "fix": "그 연구는 코인 크기 구간별로 해당 구간의 코인 보유량 대비 회전율을 측정합니다. 이 연구는 기존 코인의 나이 구성과 나이별 지출을 구분한 결과, 작은 코인이 과거의 같은 나이 코인보다 더 자주 지출된 것으로 나타났습니다."
   },
   {
    "id": "F15",
    "severity": "major",
    "segment": 159,
-   "problem": "The link replaces the cited Economic Node page’s English title with a Korean-only title. The glossary requires the English title followed by the translation in brackets.",
-   "fix": "<span class=\"muted\">관련: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [큰 비트코인 코인은 더 빨리 움직이지만 격차는 줄었습니다]</a>.</span>"
+   "problem": "“가장 작은 코인 크기의 회전이 높아진” sounds as though the coins themselves are rotating. The question is about an increase in turnover in the smallest size groups.",
+   "fix": "2022년 이후 가장 작은 크기 구간의 코인 회전율이 높아진 것은, 작은 코인이 나이로 예측되는 것보다 더 자주 지출되는 것과 같은 변화일까요?"
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 167,
-   "problem": "“받아 보십시오” adds a direct exhortation where the English simply lists ways to receive the studies. “다른 채널” also drops “our.”",
-   "fix": "새 연구는 이메일이나 <a href=\"/feed.xml\">RSS</a> 또는 저희의 <a href=\"/subscribe/\">다른 채널</a>을 통해 받아 볼 수 있습니다."
+   "severity": "critical",
+   "segment": 174,
+   "problem": "“각 시점의 예정 발행량” can mean the amount scheduled to be issued at each individual date. The stock totals exceeded the cumulative amount scheduled to have been issued by each date.",
+   "fix": "2010년부터 공개된 각 스톡 합계에는 이미 지출된 352,633 BTC가 포함되어 있었고, 각 시점까지 발행 일정에 따라 발행되었어야 할 누적량을 넘었습니다."
   },
   {
    "id": "F17",
-   "severity": "critical",
+   "severity": "major",
    "segment": 174,
-   "problem": "“2010년 이후 발행된 모든 스톡” can mean stocks issued since 2010, or stock figures published since then. The error applies to every published stock total for a period from 2010 onward.",
-   "fix": "버전 2.1: 동결된 로더가 2009년에 이루어진 지출을 한 번도 빼지 않았으므로, 2010년부터 각 기간에 대해 공개한 스톡 합계에는 이미 지출된 352,633 BTC가 포함되어 각 시점의 예정 발행량을 넘었습니다."
+   "problem": "“외부 검토(발견 11)” labels a numbered comment from the outside review as a research finding.",
+   "fix": "외부 검토의 11번 지적 사항에서 이 근사가 분기 시작 후에 생성된 출력을 시작 스톡에 포함한다는 점이 드러났고, 정확한 분기 시작 데이터 파일로 이를 대체했습니다."
   },
   {
    "id": "F18",
-   "severity": "critical",
-   "segment": 174,
-   "problem": "“차이는 +0.22(+0.14~+0.33)로 뒷받침됨” attaches the support verdict to the size-class gap. The verdict applies to H3 as a whole because both conditions passed.",
-   "fix": "0.01 BTC 미만 출력의 잔차는 +0.18이고, 다른 두 크기 등급의 잔차 중 높은 쪽과의 차이는 +0.22(+0.14~+0.33)입니다. 두 조건을 모두 통과해 H3은 뒷받침되지만, 아슬아슬하게 통과했습니다. 조건 (a)의 하한은 0.05를 0.002 넘을 뿐이며, 네 분기 부트스트랩 블록을 사용하면 하한이 0.042로 떨어져 판정은 미해결이 됩니다."
+   "severity": "major",
+   "segment": 176,
+   "problem": "“눈을 가린 검정이 아닙니다” is a literal rendering of “not blind.” It does not clearly state the methodological disclosure: the researchers had already seen exploratory estimates.",
+   "fix": "동결된 검정은 하나(P016c)이며, 탐색 단계에서 추정치를 이미 본 상태에서 검정을 정했습니다."
   },
   {
    "id": "F19",
-   "severity": "major",
+   "severity": "critical",
    "segment": 176,
-   "problem": "The formal evidence-class labels “이미 탐색한 데이터에 대한 사전에 정한 점검” and “따로 남겨 둔 데이터로 한 확인” do not use the fixed glossary terms.",
-   "fix": "분류: 사전 지정 점검(이미 탐색한 데이터에 대한)이며, 따로 남겨 둔 데이터로 하는 확인은 아닙니다."
+   "problem": "“보여 줄 뿐이며” adds “only.” The English explains what passing the chosen threshold shows and notes that the threshold was not independent; it does not make an exclusive claim about what the result can show.",
+   "fix": "따라서 H3이 통과했다는 것은 앞서 본 탐색적 추정치를 참고해 정한 기준보다 추정치가 높게 유지되었다는 뜻입니다. 그 기준은 탐색적 추정치와 독립적이지 않았습니다."
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 180,
-   "problem": "“눈을 가린 검정이 아님” is a literal rendering of the study-design disclosure. “2026년은 서술용” also fails to clearly mark the 2026 figures as descriptive rather than part of the tests.",
-   "fix": "<b>주요 수치를 미리 본 검정:</b> 주요 연간 계열은 탐색 중에 집계했고, 기준값은 그 뒤에 정했습니다. 대안 설정과 구간은 이번 실행에서 새로 나온 것이지만, 새로운 과거 데이터는 아닙니다. 2026년 수치는 현황 설명에만 사용합니다."
+   "segment": 178,
+   "problem": "“외부 검토 발견 3” presents the third point raised by the outside reviewer as a research finding.",
+   "fix": "외부 검토의 3번 지적 사항"
   },
   {
    "id": "F21",
    "severity": "critical",
-   "segment": 189,
-   "problem": "“근사하던 방식에서 … 정확히 세는 방식으로 바꾸자” attributes the move from 0.74 to 0.54 to switching from the proxy to the exact count. The English sentence, read literally, describes the opposite switch. The correction history supports the Korean attribution, but the authoritative sentence needs clarification rather than a silent reversal.",
-   "fix": "After confirming the attribution against the correction record, use: “출력의 생성 시점을 1,000블록 구간의 시작점으로 근사했을 때 노화로 설명되는 비중은 0.74(뒷받침됨)였고, 각 분기 시작 시점에 존재한 출력을 정확히 셌을 때는 0.54(미해결)였습니다.”"
+   "segment": 179,
+   "problem": "“각 분기 시작 시점의 발행량” can mean issuance at the boundary rather than total issuance up to that boundary. The omitted validation was a reconciliation of stock levels against cumulative issuance.",
+   "fix": "스톡 합계는 각 분기 시작 시점까지의 누적 발행량과 대조하지 않았습니다."
   },
   {
    "id": "F22",
-   "severity": "critical",
-   "segment": 224,
-   "problem": "“2010년 이후 발행된 모든 스톡” places the time reference on publication or issuance, rather than on the periods whose starting stocks are overstated.",
-   "fix": "그래서 2010년부터 각 기간에 대해 공개한 스톡 합계에는 이미 지출된 352,633 BTC(출력 2,887개)가 포함되어 각 시점의 예정 발행량을 넘었습니다."
+   "severity": "major",
+   "segment": 209,
+   "problem": "“보고용” means “for reporting.” The English marks 2020–22 as a window whose figures were reported, not one designated for reporting.",
+   "fix": "2020–22년(수치 보고됨)"
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 241,
-   "problem": "“더 좁은 주장으로만 발표 가능” adds an explicit publication permission and limits the narrowing to claims. The quoted verdict only says “only in narrower form,” and the glossary fixes “narrower” as “더 좁은 범위.”",
-   "fix": "\"더 좁은 범위로만\""
+   "segment": 213,
+   "problem": "“첫 분기 분리” can be read as separating a calendar quarter. This specification separates coins under three months old from the next age band.",
+   "fix": "생성 후 3개월 미만인 코인을 별도 구간으로 분리"
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 257,
-   "problem": "“가치 지출 속도” can read as the speed of spending value. The measure name identifies value as the basis of the rate, in contrast to output count.",
-   "fix": "<a href=\"/methods/measures/#value-velocity-existing-stock\">기존 스톡의 가치 기준 지출 속도</a> <span class=\"muted\">(버전 1)</span>"
+   "segment": 223,
+   "problem": "“발견 17건. 발견 11: 어떤 출력을 각 분기 시작 스톡에 넣을지” treats review comments as research findings and makes quarter-start membership sound like a discretionary inclusion decision. The issue is which outputs actually existed at the boundary.",
+   "fix": "외부 검토 study-16-v1-r1(지적 사항 17건. 11번: 분기 시작 시점에 실제로 존재한 출력의 판별)."
   },
   {
    "id": "F25",
    "severity": "major",
-   "segment": 258,
-   "problem": "“개수 지출 속도” does not clearly identify count as the basis of the rate.",
-   "fix": "<a href=\"/methods/measures/#count-velocity-existing-stock\">기존 스톡의 개수 기준 지출 속도</a> <span class=\"muted\">(버전 1)</span>"
+   "segment": 224,
+   "problem": "“외부 AI 방법 검토” can mean an outside review of AI methods. AI conducted the review; the study’s methods were what it reviewed.",
+   "fix": "수정된 데이터, 스캔 코드, 재실행을 대상으로 한 외부 AI 검토와 별도의 레드팀 점검에서 모두, 연구 방법을 점검하는 과정에서 동결된 로더가 2009년에 이루어진 지출을 한 번도 빼지 않았다는 점을 발견했습니다."
   },
   {
    "id": "F26",
-   "severity": "major",
-   "segment": 277,
-   "problem": "The revision log quotes the evidence classification using “이미 탐색한 데이터에 대한 사전에 정한 점검” and “따로 남겨 둔 데이터로 한 확인” instead of the fixed labels.",
-   "fix": "결과는 이제 따로 남겨 둔 데이터로 하는 확인이 아니라 사전 지정 점검(이미 탐색한 데이터에 대한)으로 표시됩니다."
+   "severity": "critical",
+   "segment": 224,
+   "problem": "“각 시점의 예정 발행량” can be read as scheduled issuance at that moment rather than the cumulative amount scheduled to have been issued by then. The comparison is between cumulative totals.",
+   "fix": "그래서 2010년부터 공개된 각 스톡 합계에는 이미 지출된 352,633 BTC(출력 2,887개)가 포함되어 있었고, 각 시점까지 발행 일정에 따라 발행되었어야 할 누적량을 넘었습니다."
   },
   {
    "id": "F27",
    "severity": "major",
-   "segment": 281,
-   "problem": "The log says the page displays “마지막 개정,” but the actual translated label in segment 3 is “최종 수정.” A reader cannot find the quoted label.",
-   "fix": "페이지는 이 기록에서 생성한 &quot;최종 수정&quot; 날짜를 표시합니다."
+   "segment": 241,
+   "problem": "“발견 17건” labels the points raised in the first AI review as 17 research findings.",
+   "fix": "완료(2026년 12월 13일): \"더 좁은 범위로만\", 검토 지적 사항 17건. 답변 공개"
   },
   {
    "id": "F28",
+   "severity": "major",
+   "segment": 245,
+   "problem": "“발견 각각 9건과 6건” does not distinguish the two reviews’ numbered comments from discoveries made by the study.",
+   "fix": "완료(2026년 12월 13일): 두 검토 모두 2009년 로더 오류를 발견했습니다. 검토 지적 사항은 각각 9건과 6건이며, 답변을 공개했습니다. 오류는 버전 2.1에서 수정했습니다."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "“노화 비중 0.74 … 0.54” can be read as the share of old coins in the stock. These numbers are the share of the slowdown explained by the stock getting older.",
+   "fix": "둔화 중 코인이 오래된 것만으로 설명되는 비중: 0.74(뒷받침됨) -&gt; 0.54(미해결)."
+  },
+  {
+   "id": "F30",
    "severity": "critical",
    "segment": 285,
-   "problem": "“2010년 이후 발행된 모든 스톡” again attaches the year to publication or issuance, not to the periods covered by the erroneous stock figures.",
-   "fix": "그래서 2010년부터 각 기간에 대해 공개한 스톡 합계에는 이미 지출된 352,633 BTC가 포함되어 각 시점의 예정 발행량을 넘었습니다."
+   "problem": "“각 시점의 예정 발행량” makes the comparator sound like scheduled issuance at each date rather than the scheduled cumulative issuance by that date.",
+   "fix": "그래서 2010년부터 공개된 각 스톡 합계에는 이미 지출된 352,633 BTC가 포함되어 있었고, 각 시점까지 발행 일정에 따라 발행되었어야 할 누적량을 넘었습니다."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 289,
+   "problem": "“경제적으로 의미 있는 트랜잭션과 연결되어 있지 않다” changes what this log entry says was cited: here the English describes an estimate that most on-chain volume itself was not economically meaningful.",
+   "fix": "&quot;블록체인이 알려 줄 수 없는 것&quot;의 한 문장은 이제 온체인 이동량의 대부분이 경제적으로 의미 있는 이동이 아니라는 그들의 추정치를 인용합니다."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 290,
+   "problem": "“코인의 이동은 경제적 이전이 아님” can be read as saying that no coin movement is an economic transfer. The caution is that observing coin movement does not by itself establish that an economic transfer took place.",
+   "fix": "새 출처는 기존의 주의 사항(코인이 움직였다고 해서 경제적 이전이 일어났다는 뜻은 아니며, 코인의 나이는 보유 기간이 아님)을 뒷받침합니다."
   }
  ],
  "could_not_verify": [
-  "Segment 189: The intended direction of the method switch cannot be established from that English sentence alone. The correction history assigns 0.74 to the bin-start proxy and 0.54 to the exact quarter-start count.",
-  "Segment 99: The English does not clearly attach “more than all the bitcoin ever created” to the inflated totals or specify the comparison date. Segments 174, 224 and 285 support the reading that each affected total exceeded issuance as of the corresponding period.",
-  "The date associated with block 979,718 cannot be reconciled from the supplied English: segment 177 gives December 9, whereas segments 211 and 285 give December 11. The Korean preserves the dates as supplied."
+  "In segment 99, “more than all the bitcoin ever created” can grammatically attach to 352,633 BTC or to each inflated stock total. The translation chooses the stock totals, consistent with segments 174, 224 and 285.",
+  "In segments 37, 174 and 185, “the larger” can refer to the larger size class or to the larger residual of the two other classes. The Korean chooses the larger residual, consistent with the explicit rule in segment 200.",
+  "In segment 189, the order implied by “instead of” is difficult to reconcile with the stated move from 0.74 to 0.54. The Korean pairs 0.74 with the bin-start proxy and 0.54 with the exact quarter-start count, consistent with the results table and revision log."
  ],
  "responses": {}
 }
