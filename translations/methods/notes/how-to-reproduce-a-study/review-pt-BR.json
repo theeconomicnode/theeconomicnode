@@ -1,52 +1,45 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "09da1111d188b0ae8b330ca4680b0bf86973191710b0636d93789acdcf3cfc2b",
+ "translation_sha256": "8dc3a3c4c374f71e5467199b3d264beac0d76cc65ac754b9c3b582c343cbca26",
  "source_sha256": "f3493b4ce4896fb1bc0bc5af1e8520ef3818894fc181fd30ec3bd49c208f536b",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25815,
- "tokens_in": 6233,
- "tokens_out": 2515,
- "cost_usd": 0.0188,
+ "bytes_sent": 25811,
+ "tokens_in": 6232,
+ "tokens_out": 1557,
+ "cost_usd": 0.014,
  "usage": {
-  "prompt_tokens": 6233,
-  "completion_tokens": 2515,
-  "total_tokens": 8748,
+  "prompt_tokens": 6232,
+  "completion_tokens": 1557,
+  "total_tokens": 7789,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2237,
+   "reasoning_tokens": 1349,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should distinguish accepting the numbers without verification from trusting them at all, and the provenance paragraph should identify the block range as scanned rather than analyzed.",
+ "verdict": "Only after the fix below. The description turns the reader’s option to verify the results into an instruction.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Você não precisa confiar nos nossos números” omits the qualification in “take our numbers on trust”: readers need not accept the numbers without checking them.",
-   "fix": "Você não precisa aceitar nossos números sem verificá-los:"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“o intervalo de blocos analisado” can be read as the range covered by the analysis. The English identifies the range scanned, not the blocks included in the analysis.",
-   "fix": "o intervalo de blocos percorrido (de 0 a 979.414)"
+   "problem": "“Não aceite nossos números sem verificar” tells readers not to accept the numbers without checking. “You don't have to take our numbers on trust” says they can check for themselves, not that they should.",
+   "fix": "Você não precisa aceitar nossos números sem verificá-los: veja como reconstruir cada tabela e cada gráfico de um estudo sobre Bitcoin a partir dos dados e do código publicados com o estudo e comparar os resultados."
   }
  ],
  "could_not_verify": [
-  "The script and sample terminal output introduced in segments 17–18 were not included, so their presentation on the translated page could not be checked."
+  "The script and terminal output referred to in segments 17–19 were not included, so those blocks could not be compared."
  ],
  "responses": {}
 }

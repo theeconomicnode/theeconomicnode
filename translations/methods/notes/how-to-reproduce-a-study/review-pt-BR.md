@@ -1,18 +1,16 @@
 # Translation review: /pt/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `09da1111d188b0ae8b330ca4680b0bf86973191710b0636d93789acdcf3cfc2b`; 6233 tokens in, 2515 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `8dc3a3c4c374f71e5467199b3d264beac0d76cc65ac754b9c3b582c343cbca26`; 6232 tokens in, 1557 out; about $0.01.
 
 ## Verdict
 
-Only after the fixes below. The description should distinguish accepting the numbers without verification from trusting them at all, and the provenance paragraph should identify the block range as scanned rather than analyzed.
+Only after the fix below. The description turns the reader’s option to verify the results into an instruction.
 
 ## Findings
 
-- **F1** (major, segment 2): “Você não precisa confiar nos nossos números” omits the qualification in “take our numbers on trust”: readers need not accept the numbers without checking them.  
-  Proposed fix: Você não precisa aceitar nossos números sem verificá-los:
-- **F2** (major, segment 21): “o intervalo de blocos analisado” can be read as the range covered by the analysis. The English identifies the range scanned, not the blocks included in the analysis.  
-  Proposed fix: o intervalo de blocos percorrido (de 0 a 979.414)
+- **F1** (major, segment 2): “Não aceite nossos números sem verificar” tells readers not to accept the numbers without checking. “You don't have to take our numbers on trust” says they can check for themselves, not that they should.  
+  Proposed fix: Você não precisa aceitar nossos números sem verificá-los: veja como reconstruir cada tabela e cada gráfico de um estudo sobre Bitcoin a partir dos dados e do código publicados com o estudo e comparar os resultados.
 
 ## Could not verify
 
-- The script and sample terminal output introduced in segments 17–18 were not included, so their presentation on the translated page could not be checked.
+- The script and terminal output referred to in segments 17–19 were not included, so those blocks could not be compared.
