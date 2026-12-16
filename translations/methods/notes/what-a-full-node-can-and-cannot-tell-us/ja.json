@@ -45,12 +45,12 @@
   {
    "kind": "text",
    "en": "A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:",
-   "tr": "フルノードは、2009 年の最初のブロック以降のすべてのブロックをダウンロードし、その中のすべてのトランザクションをプロトコルのルールに照らして検証します。標本抽出も推定も一切ありません。各トランザクションについて、ノードは次のことを知っています。"
+   "tr": "フルノードは、ビットコインで最初に作られたブロック（2009 年）から、すべてのブロックをダウンロードし、その中のすべてのトランザクションをプロトコルのルールに照らして検証します。標本抽出も推定も一切ありません。各トランザクションについて、ノードは次のことを知っています。"
   },
   {
    "kind": "text",
    "en": "which earlier outputs it spends (its inputs) and which new outputs it creates, with their exact amounts in satoshis;",
-   "tr": "そのトランザクションが入力として使う過去の出力（アウトプット）と、新たに作る出力、およびそれぞれの正確な金額（satoshi 単位）。"
+   "tr": "そのトランザクションが入力として消費する過去の出力（アウトプット）と、新たに作る出力、およびそれぞれの正確な金額（satoshi 単位）。"
   },
   {
    "kind": "text",
@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "its fee, which is simply inputs minus outputs, and its size.",
-   "tr": "その手数料（入力から出力を引いただけのもの）と、そのサイズ。"
+   "tr": "その手数料（入力の合計額から出力の合計額を引いたもの）と、そのサイズ。"
   },
   {
    "kind": "text",
@@ -79,13 +79,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighbouring day.",
+   "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighboring day.",
    "tr": "<b>時刻。</b>各ブロックには、それを見つけたマイナーが設定したタイムスタンプが付いています。ビットコインのルールでは、タイムスタンプは直前の十一ブロックのタイムスタンプの中央値より後で、かつネットワークの時刻の二時間後を超えないことが求められます。ただし、その時刻は正確ではありません。日単位のパターンはおおむね使えますが、タイムスタンプは正確な時刻についての主張を支えるほど精密ではありません。日付の境目に近い活動が、隣の日に割り振られることもあります。"
   },
   {
    "kind": "text",
    "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
-   "tr": "<b>未承認のトランザクション。</b>ノードが自身の mempool 内のトランザクションを観察できるのは、それらが承認を待っている間だけで、その履歴は残しません。過去の承認待ちの列も、置き換えられたトランザクションや一度も承認されなかったトランザクションで提示された手数料も、ブロックチェーンには記録されていません。"
+   "tr": "<b>未承認のトランザクション。</b>ノードは、承認待ちのトランザクションの集まり（そのノードの mempool）を、承認待ちの間しか観察できず、その履歴は残しません。過去の承認待ちの列も、置き換えられたトランザクションや一度も承認されなかったトランザクションで提示された手数料も、ブロックチェーンには記録されていません。"
   },
   {
    "kind": "text",
@@ -114,7 +114,7 @@
   },
   {
    "kind": "text",
-   "en": "Where a study uses a measure of this kind, it is labelled a <b>proxy</b>: an indirect measure used to infer an economic behaviour, kept apart from what was observed directly.",
+   "en": "Where a study uses a measure of this kind, it is labeled a <b>proxy</b>: an indirect measure used to infer an economic behavior, kept apart from what was observed directly.",
    "tr": "研究でこの種の尺度を使う場合は、<b>代理指標</b>と表示します。経済的な行動を推測するために使う間接的な尺度で、直接観察したものとは区別します。"
   },
   {
@@ -214,7 +214,7 @@
   },
   {
    "kind": "text",
-   "en": "Licence",
+   "en": "License",
    "tr": "ライセンス"
   },
   {
