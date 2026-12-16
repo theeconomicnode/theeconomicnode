@@ -33,7 +33,8 @@ VERDICT = re.compile(r'\b(debunk\w*|proves?|proven|disproves?|true claim|false c
                      r'rating of \d|score of \d|verdict|wrong|correct(ly)? (shows|finds)|reliable source|unreliable)\b', re.I)
 # Organisations credited as authors (reports by companies and institutions are credited to the organisation).
 ORGS = {'Glassnode', 'Unchained', 'Coin Metrics', 'BitMEX Research', 'Galaxy Research', 'mempool research',
-        'Bank for International Settlements', 'International Monetary Fund, Finance & Development'}
+        'Bank for International Settlements', 'International Monetary Fund, Finance & Development',
+        'Board of Governors of the Federal Reserve System'}
 # How a study responds to a work it read (study.json prior_work[].relation; founder, Dec 16, 2026): shown on the index
 # beside the study's own comparison. Describes how our result relates to theirs; never a verdict on their claim.
 RELATIONS = {'agrees': 'Our result is consistent with it', 'replicates': 'We repeat its measurement on new data',
@@ -219,8 +220,8 @@ def json_index(S, root=ROOT):
         'name': 'Bitcoin economics research index',
         'publisher': S['name'], 'url': f'{b}/research-index/', 'licence': 'CC BY 4.0 (our notes); each work belongs to its authors',
         'rules': ['Authors, title, year and a link to the original for every entry.',
-                  'Every work listed has been read in full and has a note; works we could not read in full are under not_included, '
-                  'credited but never assessed.',
+                  'A work is included only when its full text is freely available without an account and we have read all of it; '
+                  'every work listed has a note. Works we could not read in full are under not_included, credited but never assessed.',
                   'Notes describe the evidence, its quality and its limits. No truth scores or verdicts on claims.'],
         'topics': topics,
         'coverage': coverage(entries, topics, root),
@@ -318,12 +319,12 @@ def body(S, root=ROOT):
                     '<p class="ri-empty">No work in this area has been read in full yet.</p>')
                  + ('<p class="ri-also">Also relevant here: ' + ', '.join(f'<a href="#{e_(x["id"])}">{e_(credit(x))}</a>' for x in also) + '.</p>'
                     if also else '') + '</section>')
-    rows = ''.join(f'<tr><th scope="row"><a href="#{c["topic"]}">{e_(c["name"])}</a></th><td>{c["works"]}</td><td>{c["with_our_study"]}</td>'
+    rows = ''.join(f'<tr><th scope="row"><a href="#{c["topic"]}">{e_(c["name"])}</a></th><td>{c["works"]}</td>'
                    f'<td><span class="ri-lv ri-lv-{c["level"].replace(" ", "-")}">{LEVELS[c["level"]]}</span></td></tr>' for c in cov)
     scope = ('<section class="ri-scope" id="coverage"><h2>What the index covers</h2>'
              '<p>Works we have read in full, by area; a work can count in more than one area. A thin area means we have read little there so far, not that little research exists. '
              'Each section names the questions we have not covered yet.</p>'
-             '<table><thead><tr><th scope="col">Area</th><th scope="col">Works</th><th scope="col">With our study</th><th scope="col">Coverage</th></tr></thead>'
+             '<table><thead><tr><th scope="col">Area</th><th scope="col">Works</th><th scope="col">Coverage</th></tr></thead>'
              f'<tbody>{rows}</tbody></table></section>')
     ds = ''.join(f'<li class="ri-item ri-ds" id="data-{e_(x["id"])}"><p class="ri-cite"><a href="{e_(x["url"])}">{e_(x["name"])}</a>, {e_(x["publisher"])}.</p>'
                  f'<p class="ri-meta">{e_(x["measures"])}</p><details class="ri-more"><summary>License and limits</summary><dl class="ri-note">'
@@ -341,7 +342,6 @@ def body(S, root=ROOT):
             '<label class="ri-q"><span>Search</span><input type="search" id="ri-q" placeholder="Author, title or subject" autocomplete="off"></label>'
             f'<label><span>Area</span><select id="ri-topic"><option value="">All areas</option>{topt}</select></label>'
             f'<label><span>Type</span><select id="ri-type"><option value="">All types</option>{yopt}</select></label>'
-            '<label class="ri-cb"><input type="checkbox" id="ri-ours"> With our study</label>'
             '<p class="ri-count" id="ri-count" aria-live="polite"></p></form>')
     return (RI_CSS + '<h1>Bitcoin economics research index</h1>'
             '<p class="lede">Papers and reports on Bitcoin as an economic system, credited to their authors and linked to the original. '
@@ -349,7 +349,8 @@ def body(S, root=ROOT):
             f'<p>{len(entries)} works, grouped by area. Each shows what it found and our most relevant study, if we have one; open '
             '"Method, data and evidence" for how it was done, how solid the evidence is and how our result relates to it. We describe '
             'the evidence and its limits; we never score anyone\'s claims as true or false. The index grows as each of our studies checks '
-            'the earlier research on its question. It is not a complete review of the literature. Missing something? '
+            'the earlier research on its question. It is not a complete review of the literature: we include a work only when its full text is '
+            'freely available without an account and we have read all of it, so paywalled work is left out (listed at the end of the page). Missing something? '
             '<a href="/contact/">Tell us</a>.</p>'
             + scope + filt + secs +
             '<section class="ri-sec" id="data-sources"><h2>Data sources</h2><p>Outside datasets we use or have assessed for Bitcoin economics: '
@@ -386,19 +387,19 @@ RI_CSS = ('<style>.ri-sec{margin:28px 0;padding-top:8px;border-top:1px solid var
 # A work shows under an area if that is any of its topics; the "Also relevant here" lines hide while a filter is on.
 RI_JS = ('<script>(function(){var f=document.querySelector(".ri-filter");if(!f)return;f.hidden=false;'
          'var q=document.getElementById("ri-q"),tp=document.getElementById("ri-topic"),ty=document.getElementById("ri-type"),'
-         'ou=document.getElementById("ri-ours"),ct=document.getElementById("ri-count"),'
+         'ct=document.getElementById("ri-count"),'
          'items=[].slice.call(document.querySelectorAll(".ri-item[data-text]")),u=new URLSearchParams(location.search);'
          'if(u.get("topic"))tp.value=u.get("topic");if(u.get("q"))q.value=u.get("q");'
-         'function run(){var w=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0,on_=!!(w.length||tp.value||ty.value||ou.checked);'
+         'function run(){var w=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0,on_=!!(w.length||tp.value||ty.value);'
          'items.forEach(function(i){var on=(!tp.value||(" "+i.dataset.topics+" ").indexOf(" "+tp.value+" ")>=0)&&(!ty.value||i.dataset.type===ty.value)'
-         '&&(!ou.checked||i.dataset.ours==="1")&&w.every(function(x){return i.dataset.text.indexOf(x)>=0});'
+         '&&w.every(function(x){return i.dataset.text.indexOf(x)>=0});'
          'i.hidden=!on;if(on)n++;});'
          'document.querySelectorAll(".ri-sec").forEach(function(s){if(s.id==="data-sources"||s.id==="not-included")return;'
          'var k=s.querySelectorAll(".ri-item[data-text]:not([hidden])").length;s.hidden=on_&&!k;'
          's.querySelectorAll(".ri-also,.ri-gaps,.ri-covers,.ri-empty").forEach(function(p){p.hidden=on_;});var c=s.querySelector(".ri-n");if(c)c.textContent=k;});'
          'var sc=document.getElementById("coverage");if(sc)sc.hidden=on_;'
          'ct.textContent=on_?n+" of "+items.length+" works"+(n?"":". Try fewer words or another area."):items.length+" works";}'
-         '[q,tp,ty,ou].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});run();})();</script>')
+         '[q,tp,ty].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});run();})();</script>')
 
 
 def llms_section(S, root=ROOT):
