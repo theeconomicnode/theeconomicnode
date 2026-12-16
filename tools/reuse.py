@@ -538,7 +538,8 @@ def llms_full(site, facts_list, notes):
     """/llms-full.txt: every published finding in plain text, one file, for AI tools that read a site's llms files
     instead of crawling it. Built only from the facts files (word for word from each study), never written by hand."""
     b = site['base_url']
-    L = [f'# {site["name"]}: published findings in full', '',
+    L = [f'# {site["name"]}: published findings in full', '', f'{site.get("identity") or site["name"]}.', '',
+         *([site['disambiguation'], ''] if site.get('disambiguation') else []),
          f'> {site.get("tagline") or site["name"]}. Every value below is quoted from the published study; the study page is authoritative. '
          f'Index: {b}/llms.txt. Machine-readable: {b}/research/catalogue.json and /data/<study>/facts.json.', '',
          'How to read the evidence labels: ' + '; '.join(f'{k}: {v}' for k, v in EVIDENCE.items()) + '. '
