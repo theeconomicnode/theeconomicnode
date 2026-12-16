@@ -28,7 +28,7 @@
   "payments": {
    "covers": "On-chain payments, the Lightning Network, payment channels and remittances.",
    "gaps": [
-    "measured Lightning payment volumes and routing revenue (only simulations so far)",
+    "measured Lightning payment volumes and routing revenue (only simulations and a small sample of payment sizes so far)",
     "merchant acceptance after 2015",
     "the cost of bitcoin remittances measured end to end"
    ]
@@ -47,7 +47,7 @@
   "markets": {
    "covers": "Exchanges, price formation, intermediaries and market efficiency.",
    "gaps": [
-    "futures and options: price discovery, basis and funding rates (two key papers could not be read)",
+    "options markets and price discovery between futures and spot",
     "spot bitcoin ETFs and custody",
     "exchange competition and market power"
    ]
@@ -2220,6 +2220,232 @@
    }
   },
   {
+   "id": "athey-2016-pricing-adoption",
+   "authors": [
+    "Susan Athey",
+    "Ivo Parashkevov",
+    "Vishnu Sarukkai",
+    "Jing Xia"
+   ],
+   "title": "Bitcoin Pricing, Adoption, and Usage: Theory and Evidence",
+   "year": 2016,
+   "venue": "Stanford GSB Research Paper 3469",
+   "kind": "working paper",
+   "url": "https://www.gsb.stanford.edu/faculty-research/working-papers/bitcoin-pricing-adoption-usage-theory-evidence",
+   "aliases": [
+    "Athey, Parashkevov, Sarukkai and Xia, \"Bitcoin pricing, adoption, and usage: theory and evidence\" (2016)"
+   ],
+   "topics": [
+    "money",
+    "holding",
+    "activity",
+    "methods"
+   ],
+   "note": {
+    "finding": "In their model the long-run exchange rate equals payment volume divided by supply, and in 2013 to 2015 that ratio explains much of the price (R-squared 0.83). On the ledger, about three quarters of value moved between individuals and small unclassified entities, 12.5% with exchanges and about 1.4% with contraband markets. Investors and occasional users held most coins, and short-term or one-time users rose from under 20% of entities in 2012 to over 40% in 2015.",
+    "method": "A model of bitcoin as a payment technology that might fail, tested with aggregate price and volume data, plus ledger analysis that groups addresses into entities and labels some of them.",
+    "data": "Blockchain.info price and volume series; the chain to block 381,500 (November 2015), 78 million addresses grouped into 27.5 million entities, 3.9 million labelled addresses, and 2,858 forum-labelled users for a region classifier.",
+    "evidence": "Every ledger result depends on the grouping and labelling rules; the region classifier misclassifies 40% of cases; payments off the chain are invisible; price and volume move together for many reasons, so the fit is not a causal test."
+   },
+   "read": {
+    "how": "Full text of Stanford GSB Research Paper 3469 (draft of August 2016), with its online appendix, read in full.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "ron-shamir-2013-graph",
+   "authors": [
+    "Dorit Ron",
+    "Adi Shamir"
+   ],
+   "title": "Quantitative Analysis of the Full Bitcoin Transaction Graph",
+   "year": 2013,
+   "venue": "Financial Cryptography and Data Security 2013",
+   "kind": "conference paper",
+   "url": "https://eprint.iacr.org/2012/584",
+   "aliases": [
+    "Ron and Shamir, \"Quantitative analysis of the full Bitcoin transaction graph\" (2013)"
+   ],
+   "topics": [
+    "holding",
+    "activity",
+    "methods"
+   ],
+   "note": {
+    "finding": "By May 2012, 78% of the 9.0 million bitcoins sat at addresses that had only ever received coins, and about 60% had not moved for more than three months (55% if coins from before July 2010 are left out). 97% of entities held under 10 BTC and made fewer than 10 transactions. Of 364 transactions of 50,000 BTC or more, 348 descend from a single 90,000 BTC transaction in November 2010, moved through long chains, splits and merges, and \"saving accounts\" of 5,000 BTC pieces.",
+    "method": "Downloaded the whole transaction history, merged addresses into entities by the common-input rule (union-find), then described balances, dormancy, transaction sizes and the flows of the largest transactions.",
+    "data": "The full chain from the first block to 13 May 2012 (blocks 0 to about 180,000), 3.7 million addresses grouped into 2.5 million entities, collected from a public block explorer.",
+    "evidence": "An early, descriptive census. The common-input rule merges only some addresses of the same owner, so entity counts overstate the number of holders; one data source, not cross-checked; the data stop in 2012."
+   },
+   "read": {
+    "how": "Full text of the IACR ePrint 2012/584 version (19 pages), read in full.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "halaburda-2022-microeconomics",
+   "authors": [
+    "Hanna Halaburda",
+    "Guillaume Haeringer",
+    "Joshua Gans",
+    "Neil Gandal"
+   ],
+   "title": "The Microeconomics of Cryptocurrencies",
+   "year": 2022,
+   "venue": "Journal of Economic Literature",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1257/jel.20201593",
+   "topics": [
+    "money",
+    "mining",
+    "fees",
+    "markets"
+   ],
+   "note": {
+    "finding": "A survey of the economics of cryptocurrencies. It sets out what is known about miners' incentives (the longest-chain rule as an equilibrium, selfish mining, forks), the cost of attacking a chain and why security spending must rise with the value it protects, fee markets after the block subsidy, who holds and uses cryptocurrencies, what moves their prices, and competition between coins and exchanges.",
+    "method": "Narrative review of theoretical and empirical work, organised by supply, security, fees, demand, prices and competition.",
+    "data": "Published and working papers up to mid-2020.",
+    "evidence": "A review, not a systematic search, and it stops in 2020; its value is as a map of the questions and models, not as new evidence."
+   },
+   "read": {
+    "how": "Full text of NBER Working Paper 27477 (July 2020), read in full; the 2022 Journal of Economic Literature version was not read.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "huberman-2021-monopoly",
+   "authors": [
+    "Gur Huberman",
+    "Jacob D. Leshno",
+    "Ciamac Moallemi"
+   ],
+   "title": "Monopoly without a Monopolist: An Economic Analysis of the Bitcoin Payment System",
+   "year": 2021,
+   "venue": "Review of Economic Studies",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1093/restud/rdab014",
+   "topics": [
+    "fees",
+    "mining"
+   ],
+   "note": {
+    "finding": "With a fixed block size, users' fees equal the delay their transaction imposes on others, the same as priority sold in a VCG auction, and free entry of miners drives their expected profit to zero, so the number of miners equals revenue over cost. Revenue depends on congestion: when blocks are rarely full it collapses (in their example, $0.002 per ten minutes with blocks of 20,000 transactions against $1,205 at 2,000), so larger blocks cut miners' revenue while leaving users' delay costs. They suggest adjusting the block rate to load.",
+    "method": "A queueing model of the fee market: blocks arrive at random, each holds a fixed number of transactions, users with different costs of waiting bid fees, and miners enter until profit is zero.",
+    "data": "Mainly theory; an illustration compares fees per block with block size from 2011 to 2017.",
+    "evidence": "Stylized: no block subsidy, random block times and users who cannot see the queue. The fit to real fees rests on an assumed spread of waiting costs, so it is an illustration rather than a test."
+   },
+   "read": {
+    "how": "Full text of the Bank of Finland Research Discussion Paper 27/2017 version (30 August 2017), read in full; the 2021 journal version was not read.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "augustin-rubtsov-shin-2023-futures",
+   "authors": [
+    "Patrick Augustin",
+    "Alexey Rubtsov",
+    "Donghwa Shin"
+   ],
+   "title": "The Impact of Derivatives on Spot Markets: Evidence from the Introduction of Bitcoin Futures Contracts",
+   "year": 2023,
+   "venue": "Management Science 69(11), 6752-6776",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1287/mnsc.2023.4900",
+   "topics": [
+    "markets"
+   ],
+   "note": {
+    "finding": "After CBOE and CME launched bitcoin futures in December 2017, bitcoin-dollar prices on different exchanges moved together more closely than bitcoin prices in other currencies: return correlation rose by 5 to 12 percentage points more. Liquidity and price efficiency improved, volatility fell and flows between dollar exchanges fell. The effect was larger when futures traded heavily, only while the futures market was open, and where short selling had been hard and arbitrage slow.",
+    "method": "Difference in differences: bitcoin-dollar pairs against bitcoin pairs in nine other currencies, before and after the futures launch, with placebo dates and event-study checks for earlier trends.",
+    "data": "Trade data from Kaiko and CryptoCompare, July 2016 to December 2018 (leaving out a six-month run-up), 46 exchange and currency pairs on 22 exchanges, plus purchased cross-exchange flow data.",
+    "evidence": "One event, so other changes at the same time cannot be ruled out entirely, though placebos and pre-trends are flat. Reported exchange volumes include wash trading, and the control groups are small."
+   },
+   "read": {
+    "how": "Main text and tables of LawFin Working Paper No. 41 (draft of 30 June 2022, SSRN 3648406), read in full; the Management Science version and its separate internet appendix were not read.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "boos-grigera-2023-el-salvador",
+   "authors": [
+    "Tobias Boos",
+    "Juan Grigera"
+   ],
+   "title": "The political economy of Bitcoin as legal tender in El Salvador: Temporary bandages to permanent wounds?",
+   "year": 2023,
+   "venue": "WIDER Working Paper 2023/136, UNU-WIDER",
+   "kind": "working paper",
+   "url": "https://doi.org/10.35188/UNU-WIDER/2023/444-1",
+   "topics": [
+    "institutions",
+    "payments",
+    "money"
+   ],
+   "note": {
+    "finding": "The official reasons for the Bitcoin law (financial inclusion and foreign investment) find little support: most users of the government wallet stopped after the $30 bonus, investment stayed flat and credit ratings fell. The law was unpopular while the president was popular, so it was not a bid for popularity. The authors read it instead as a response to strains from dollarization, remittance dependence (about 24% of GDP) and foreign debt. Digital wallets carried only 1.9% of remittances from October 2021 to January 2023.",
+    "method": "Qualitative political-economy case study weighing three explanations against official documents, surveys and economic data.",
+    "data": "Government and central-bank documents and remittance statistics, World Bank and IMF data, and public opinion surveys.",
+    "evidence": "Interpretive, and the authors call it a preliminary agenda; government data on the scheme are sparse, so the alternative explanation is argued rather than tested."
+   },
+   "read": {
+    "how": "Full text of WIDER Working Paper 2023/136 (UNU-WIDER, November 2023), read in full.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "grotschla-2024-lightning-lifecycle",
+   "authors": [
+    "Florian Grötschla",
+    "Lioba Heimbach",
+    "Severin Richner",
+    "Roger Wattenhofer"
+   ],
+   "title": "On the Lifecycle of a Lightning Network Payment Channel",
+   "year": 2024,
+   "venue": "arXiv 2409.15930",
+   "kind": "working paper",
+   "url": "https://arxiv.org/abs/2409.15930",
+   "topics": [
+    "payments"
+   ],
+   "note": {
+    "finding": "Lightning channel openings peaked near 15,000 a month in 2021, and public nodes fell from about 12,500 in early 2022 to about 7,500 by mid-2022. Channels lived 125 to 143 days on average, most closed cooperatively, and cheating attempts were very rare (181 in all). At closing, channels were very lopsided: in over 60% of cooperative public closings one side held at least 95%. Payments caught mid-flight at closing give a first sample of real payment sizes (21,168 payments, mean about 230,000 sats in public channels), with clusters at round amounts.",
+    "method": "Follows channels from opening through fee updates to closing, matching Lightning gossip messages to on-chain transactions; private channels found with published heuristics.",
+    "data": "Public Lightning gossip archives and on-chain data, 2019 to September 2023 (most analysis to July 2022).",
+    "evidence": "Gaps in the gossip archive; the heuristics can miss private channels; payments caught at closing are a small and possibly unusual sample, so they show sizes, not total volume."
+   },
+   "read": {
+    "how": "Full text of arXiv 2409.15930v1 (24 September 2024), read in full.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "schmeling-schrimpf-todorov-2023-crypto-carry",
+   "authors": [
+    "Maik Schmeling",
+    "Andreas Schrimpf",
+    "Karamfil Todorov"
+   ],
+   "title": "Crypto carry",
+   "year": 2023,
+   "venue": "BIS Working Paper No 1087",
+   "kind": "working paper",
+   "url": "https://www.bis.org/publ/work1087.htm",
+   "topics": [
+    "markets"
+   ],
+   "note": {
+    "finding": "The gap between bitcoin futures and spot prices (carry) averaged about 10% a year and reached about 60%, moved almost identically across exchanges, and is barely explained by interest rates, pointing to demand for leveraged long exposure. High carry rose with small traders' long positions and with online attention, predicted falling prices, and predicted forced liquidations of short positions (a 10-point rise in carry went with liquidations of 44% of open interest). The cash-and-carry trade on CME had a Sharpe ratio near 0.6 but needed large margin buffers.",
+    "method": "Panel regressions of the futures basis on interest rates, positions, attention and past returns; predictive (Fama) regressions; returns and liquidation risk of the cash-and-carry trade.",
+    "data": "Bitcoin and ether futures on eight exchanges including CME, March 2019 to January 2022, with lending rates, CFTC trader positions and Reddit subscriber counts.",
+    "evidence": "A short sample in one boom-and-bust cycle; attention data start only in 2021 and CME positions in 2020; the constant-maturity basis is interpolated."
+   },
+   "read": {
+    "how": "Full text of BIS Working Paper No 1087 (April 2023), read in full.",
+    "date": "2026-12-16"
+   }
+  },
+  {
    "id": "perez-sola-2018-segwit-adoption",
    "authors": [
     "Cristina Pérez-Solà",
@@ -2299,47 +2525,6 @@
    "reason": "Full text behind a paywall."
   },
   {
-   "id": "athey-2016-pricing-adoption",
-   "authors": [
-    "Susan Athey",
-    "Iva Parashkevov",
-    "Vishnu Sarukkai",
-    "Jing Xia"
-   ],
-   "title": "Bitcoin Pricing, Adoption, and Usage: Theory and Evidence",
-   "year": 2016,
-   "venue": "Stanford GSB Working Paper 3469",
-   "kind": "working paper",
-   "url": "https://www.gsb.stanford.edu/faculty-research/working-papers/bitcoin-pricing-adoption-usage-theory-evidence",
-   "aliases": [
-    "Athey, Parashkevov, Sarukkai and Xia, \"Bitcoin pricing, adoption, and usage: theory and evidence\" (2016)"
-   ],
-   "topics": [
-    "money",
-    "markets"
-   ],
-   "reason": "Full text could not be retrieved (download page only)."
-  },
-  {
-   "id": "ron-shamir-2013-graph",
-   "authors": [
-    "Dorit Ron",
-    "Adi Shamir"
-   ],
-   "title": "Quantitative Analysis of the Full Bitcoin Transaction Graph",
-   "year": 2013,
-   "venue": "Financial Cryptography and Data Security 2013",
-   "kind": "conference paper",
-   "url": "https://eprint.iacr.org/2012/584",
-   "aliases": [
-    "Ron and Shamir, \"Quantitative analysis of the full Bitcoin transaction graph\" (2013)"
-   ],
-   "topics": [
-    "holding"
-   ],
-   "reason": "Full text could not be retrieved."
-  },
-  {
    "id": "baur-hong-lee-2018-medium",
    "authors": [
     "Dirk G. Baur",
@@ -2398,41 +2583,6 @@
    "reason": "Full text could not be retrieved; no open version found."
   },
   {
-   "id": "halaburda-2022-microeconomics",
-   "authors": [
-    "Hanna Halaburda",
-    "Guillaume Haeringer",
-    "Joshua Gans",
-    "Neil Gandal"
-   ],
-   "title": "The Microeconomics of Cryptocurrencies",
-   "year": 2022,
-   "venue": "Journal of Economic Literature",
-   "kind": "journal article",
-   "url": "https://doi.org/10.1257/jel.20201593",
-   "topics": [
-    "money"
-   ],
-   "reason": "Open full text exists, but our copy could not be loaded to the end."
-  },
-  {
-   "id": "huberman-2021-monopoly",
-   "authors": [
-    "Gur Huberman",
-    "Jacob D. Leshno",
-    "Ciamac Moallemi"
-   ],
-   "title": "Monopoly without a Monopolist: An Economic Analysis of the Bitcoin Payment System",
-   "year": 2021,
-   "venue": "Review of Economic Studies",
-   "kind": "journal article",
-   "url": "https://doi.org/10.1093/restud/rdab014",
-   "topics": [
-    "fees"
-   ],
-   "reason": "Full text could not be retrieved."
-  },
-  {
    "id": "baumol-1952-transactions-demand",
    "authors": [
     "William J. Baumol"
@@ -2465,39 +2615,6 @@
     "markets"
    ],
    "reason": "Full text could not be retrieved; no open version found."
-  },
-  {
-   "id": "augustin-rubtsov-shin-2023-futures",
-   "authors": [
-    "Patrick Augustin",
-    "Alexey Rubtsov",
-    "Donghwa Shin"
-   ],
-   "title": "The Impact of Derivatives on Spot Markets: Evidence from the Introduction of Bitcoin Futures Contracts",
-   "year": 2023,
-   "venue": "Management Science 69(11), 6752-6776",
-   "kind": "journal article",
-   "url": "https://doi.org/10.1287/mnsc.2023.4900",
-   "topics": [
-    "markets"
-   ],
-   "reason": "Full text could not be retrieved; the open working-paper copies did not load for us."
-  },
-  {
-   "id": "boos-grigera-2023-el-salvador",
-   "authors": [
-    "Tobias Boos",
-    "Juan Grigera"
-   ],
-   "title": "The political economy of Bitcoin as legal tender in El Salvador: Temporary bandages to permanent wounds?",
-   "year": 2023,
-   "venue": "Working paper (EconStor)",
-   "kind": "working paper",
-   "url": "https://www.econstor.eu/handle/10419/283832",
-   "topics": [
-    "institutions"
-   ],
-   "reason": "Full text could not be retrieved; the repository copy did not load for us. The authors' 2025 journal article is in the index."
   }
  ],
  "exclude": [
