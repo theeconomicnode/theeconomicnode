@@ -9,7 +9,7 @@
 <tbody>
 <tr><td><b>1. Not on the chain at all</b></td><td>The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.</td><td>Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.</td></tr>
 <tr><td><b>2. On the chain, but not in our data yet</b></td><td>The answer can be rebuilt from the full record, but the data we have extracted does not hold it.</td><td>Yes, with a new scan of the chain.</td></tr>
-<tr><td><b>3. Needs data from outside the chain</b></td><td>The chain holds half the answer; the other half, such as a price, lives elsewhere.</td><td>Yes, if a reliable outside source exists and its licence allows the use.</td></tr>
+<tr><td><b>3. Needs data from outside the chain</b></td><td>The chain holds half the answer; the other half, such as a price, lives elsewhere.</td><td>Yes, if a reliable outside source exists and its license allows the use.</td></tr>
 <tr><td><b>4. Observable in principle, not measurable reliably now</b></td><td>The answer exists in the data, but the tools available cannot separate it from measurement error.</td><td>Yes, with better measurement.</td></tr>
 </tbody>
 </table></div>
@@ -27,9 +27,9 @@
 <p>What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.</p>
 
 <h2>3. Needs data from outside the chain</h2>
-<p>The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labelled as outside data on the page, with their limits.</p>
+<p>The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.</p>
 <p>Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.</p>
-<p>What we do: use outside data only where it materially advances a question about Bitcoin, document its source and licence, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behaviour).</p>
+<p>What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).</p>
 
 <h2>4. Observable in principle, not measurable reliably now</h2>
 <p>Sometimes the answer is in the data, but the measuring tool is too blunt. <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.</p>

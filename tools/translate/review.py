@@ -128,9 +128,8 @@ def pending(build_first=True):
         if r.returncode: sys.exit('build.py failed:\n' + r.stdout + r.stderr)
     todo = []
     for path in T.pages_with_translations():
-        f = T.dist_file(os.path.join(T.ROOT, 'dist'), path)
-        if not os.path.isfile(f): continue
-        doc = open(f, encoding='utf-8').read()
+        doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
+        if doc is None: continue
         for lang in T.LANGS:
             st, _ = T.status(path, doc, lang)
             if st == 'unreviewed': todo.append((path, doc, lang))

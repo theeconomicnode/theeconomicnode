@@ -446,6 +446,53 @@ research into Bitcoin as an economic system."). Never link them to a personal ac
 Posts expire 72 hours after their time, so switching an account on later sends only recent posts. No follows: none of
 these platforms offers following through an API, and their rules ban automating it.
 
+## 20. PyPI: the Python data package (5 minutes, once; approved December 15, 2026)
+
+The package `theeconomicnode` (folder `python/`, workflow `pypi.yml`) lets anyone load a study's data with `pip install theeconomicnode`. Its PyPI page lists every published study with a link to its page, and a new version goes out by itself each time a study is published. It uses PyPI "trusted publishing": GitHub proves who it is to PyPI, so there is no token or password to store.
+
+1. Go to https://pypi.org/account/register/ and sign up with the research mailbox (research@mail.theeconomicnode.com). Username: `theeconomicnode` (or close to it); it shows as the package's maintainer, so never a personal name. Confirm the email, then set up two-factor authentication when PyPI asks (an authenticator app is fine).
+2. Go to https://pypi.org/manage/account/publishing/ and fill in **Add a new pending publisher**, GitHub tab:
+
+| Field | Value |
+|---|---|
+| PyPI Project Name | `theeconomicnode` |
+| Owner | `theeconomicnode` |
+| Repository name | `theeconomicnode` |
+| Workflow name | `pypi.yml` |
+| Environment name | `pypi` |
+
+   Click **Add**.
+3. GitHub: **Settings → Secrets and variables → Actions → Variables → New repository variable**: name `PYPI_ENABLED`, value `true`.
+
+That's all. The first release goes out on the next change to `studies.json`, or straight away if an agent starts the workflow.
+
+## 21. Cloudflare: the server for the Bluesky feed (5 minutes, once; approved December 16, 2026)
+
+The Bluesky feed "Bitcoin Economics" needs a tiny always-on server, which GitHub Pages can't be. Cloudflare Workers' free plan runs it at no cost; after this, an agent deploys and updates it, and nothing recurring needs you.
+
+1. Go to https://dash.cloudflare.com/sign-up and sign up with the research mailbox (research@mail.theeconomicnode.com). Confirm the email. Free plan; no card is needed.
+2. In the dashboard open **Workers & Pages**. If it asks for a workers.dev subdomain, type `theeconomicnode` (or the closest one available) and save. On the same page, copy the **Account ID** shown on the right.
+3. Click your profile icon → **My Profile → API Tokens → Create Token**, use the template **Edit Cloudflare Workers**, set **Account Resources** to your account and **Zone Resources** to **All zones**, then **Continue to summary → Create Token**, and copy the token.
+4. GitHub: **Settings → Environments → distribution → Add environment secret**, twice: `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the Account ID).
+
+That's all. An agent then deploys the Worker, records its address in `distribution/bluesky-feed.toml` and registers the feed.
+
+## 22. Substack: a copy of the weekly digest (10 minutes, once; approved December 16, 2026)
+
+Each Monday's digest is also posted to a Substack publication, so Substack's recommendations can show it to new readers. Substack has no official way to post automatically, so the copy signs in with your browser's Substack login cookie (founder choice, December 16, 2026). If Substack ever signs that cookie out, the Monday run fails, the daily audit tells you, and you repeat steps 3 and 4.
+
+Earlier studies are posted too, one a day, oldest first, until Substack holds every published study (workflow substack.yml, founder December 16, 2026); a digest whose studies are all already there is not copied again. The same workflow's `check` task confirms the cookie works.
+
+**Where it runs (Dec 16, 2026):** Substack's Cloudflare bot check turns GitHub's servers away, so the posting runs once a day on the founder's PC from his own home connection (research repo `pc/substack-run.sh`, timer `econ-substack`), with the cookie in a private file on the PC. When Substack signs the cookie out, paste a fresh one into that file (the install note in the research repo says how); the GitHub secret is then only used by the manual `check` task.
+
+1. Go to https://substack.com and sign up with the research mailbox (research@mail.theeconomicnode.com). Name: "The Economic Node", never a personal name.
+2. Create a publication: name **The Economic Node**, address `theeconomicnode` (so it is theeconomicnode.substack.com, or the closest one available). Description: "Understanding Bitcoin's economy, one finding at a time." Skip importing subscribers and skip paid plans.
+3. On a computer, while signed in to Substack in Chrome, Edge or Firefox: press F12 → **Application** tab (Firefox: **Storage**) → **Cookies** → `https://substack.com` → click `substack.sid` and copy its **Value**.
+4. GitHub: **Settings → Environments → distribution → Add environment secret**: name `SUBSTACK_COOKIE`, value the copied text. Save.
+5. GitHub: **Settings → Secrets and variables → Actions → Variables**, twice: `SUBSTACK_PUBLICATION_URL` = your publication's address (for example `https://theeconomicnode.substack.com`), and `SUBSTACK_ENABLED` = `true`.
+
+That's all. The next Monday digest is copied to Substack after the email goes out; earlier digests are not back-posted.
+
 ## What happens afterwards
 
 Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.

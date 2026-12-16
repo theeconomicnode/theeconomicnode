@@ -115,6 +115,30 @@ class SyncTests(unittest.TestCase):
                 self.assertEqual(Z.sync(d, rec, log=lambda *_: None), [])
                 self.assertEqual([c[0] for c in rec.calls], ['GET'])
 
+    def test_adds_links_to_and_from_later_studies_and_is_then_quiet(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            # study b (published later, with a DOI) names a in related; a names b back
+            reg = json.load(open(os.path.join(d, 'studies.json')))
+            reg['studies'].append({'id': '2', 'slug': 'b', 'kind': 'study', 'published': True, 'date': '2026-12-20',
+                                   'version': '1.0', 'doi': '10.5281/zenodo.20'})
+            json.dump(reg, open(os.path.join(d, 'studies.json'), 'w'))
+            os.makedirs(os.path.join(d, 'studies', 'b'))
+            json.dump({'id': '2', 'slug': 'b', 'related': [{'study': '1', 'relation': 'builds_on'}]},
+                      open(os.path.join(d, 'studies', 'b', 'study.json'), 'w'))
+            sa = os.path.join(d, 'studies', 'a', 'study.json')
+            sj = json.load(open(sa)); sj['related'] = [{'study': '2', 'relation': 'provides_context'}]; json.dump(sj, open(sa, 'w'))
+            z = self.Rec('A? (v1.0)')
+            z.meta['related_identifiers'] = [{'identifier': 'https://example.org/kept', 'relation': 'isCitedBy'}]
+            self.assertEqual(Z.sync(d, z, log=lambda *_: None), ['a'])
+            rel = {(r['relation'], r['identifier']) for r in z.meta['related_identifiers']}
+            self.assertIn(('references', 'https://doi.org/10.5281/zenodo.20'), rel)
+            self.assertIn(('isReferencedBy', 'https://doi.org/10.5281/zenodo.20'), rel)
+            self.assertIn(('isCitedBy', 'https://example.org/kept'), rel)  # what Zenodo holds is kept
+            z.calls = []
+            self.assertEqual(Z.sync(d, z, log=lambda *_: None), [])  # in step: no edit, no loop
+            self.assertEqual([c[0] for c in z.calls], ['GET'])
+
     def test_dry_run_changes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             self.root(d)

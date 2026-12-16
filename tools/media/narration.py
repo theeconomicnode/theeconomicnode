@@ -173,8 +173,11 @@ def sources():
 
 def find(arg):
     a = arg.rstrip('/')
+    # A path is compared as a path relative to the repository. (Until Dec 16, 2026 the argument's own relative path was
+    # in the list it was compared against, so every argument matched the first source: #9's narrated post got #20's video.)
+    keys = {a, os.path.relpath(os.path.abspath(a), ROOT).rstrip('/')} if os.path.exists(a) else {a}
     for s in sources():
-        if a in (s['id'], s['slug'], s['path'].rstrip('/'), s['file'], s.get('study_dir'), os.path.relpath(os.path.abspath(a), ROOT)):
+        if keys & {s['id'], s['slug'], s['path'].rstrip('/'), s['file'], (s.get('study_dir') or '').rstrip('/')} - {''}:
             return s
     sys.exit(f'{arg}: not a published study or methods note')
 
