@@ -52,6 +52,8 @@ class Rules:
         self.labels = {x.lower() for x in r.get('exclude_labels', [])}
         self.research = [x.lower() for x in r.get('research_links', [])]
         self.min_eng = int(r.get('min_engagement', 1))
+        self.max_tags = int(r.get('max_hashtags', 99))
+        self.bad_links = [x.lower() for x in r.get('exclude_links', [])]
 
 
 def post_text(post):
@@ -96,9 +98,14 @@ def keep(post, rules, own_did=None):
     if labels_of(post) & rules.labels:
         return False, 'moderation label'
     text = post_text(post)
+    own_text = rec.get('text') or ''
     if rules.bad.search(text):
         return False, 'excluded term'
-    if not rules.btc.search(text):
+    if len(re.findall(r'(?:^|\s)#\w', own_text)) > rules.max_tags:
+        return False, 'too many hashtags'
+    if any(x in text.lower() for x in rules.bad_links):
+        return False, 'excluded link'
+    if not rules.btc.search(own_text):
         return False, 'no Bitcoin term'
     if not rules.econ.search(text):
         return False, 'no economic term'

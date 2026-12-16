@@ -29,23 +29,35 @@ queries = ["bitcoin economics", "bitcoin economy", "bitcoin monetary", "bitcoin 
            "bitcoin unit of account", "bitcoin medium of exchange", "bitcoin store of value", "lightning network payments",
            "bitcoin remittances", "bitcoin central bank", "sats economy", "theeconomicnode.com"]
 # Terms match whole words, case ignored, plurals included; a trailing * matches any ending ("econom*" = economy,
-# economics, economist...). A post must name Bitcoin AND an economic subject, and none of the exclusions.
-bitcoin_terms = ["bitcoin*", "btc", "sats", "satoshis", "lightning network", "on-chain", "onchain", "utxo*", "mempool"]
-economic_terms = ["econom*", "monetar*", "money", "inflation*", "deflation*", "fee", "payment", "pay", "paid", "price level",
-                  "unit of account", "medium of exchange", "store of value", "saving", "velocity", "remittance",
-                  "adoption", "merchant", "wage", "salary", "central bank", "interest rate", "fiscal", "currenc*",
-                  "research*", "paper", "study", "studies", "data", "evidence", "survey", "incentive", "market structure",
-                  "mining revenue", "block space", "blockspace", "lending", "credit", "spending", "hodl*", "dormant"]
-# Any of these leaves a post out: trading, price calls, promotions, scams, other coins.
-exclude_terms = ["giveaway", "airdrop", "pump*", "100x", "10x", "presale", "pre-sale", "signal group", "signals", "buy now",
-                 "promo code", "referral", "ref code", "casino", "bet", "betting", "to the moon", "price prediction",
-                 "price target", "price analysis", "technical analysis", "support level", "resistance level", "breakout",
-                 "long position", "short position", "leverage*", "liquidat*", "bull run", "bear market", "ath",
-                 "all-time high", "memecoin", "meme coin", "altcoin", "ethereum", "eth", "solana", "xrp", "doge*",
-                 "bnb", "token sale", "nft", "trading bot", "copy trading", "dm me", "whatsapp", "telegram", "crypto signals"]
+# economics, economist...). A post's OWN TEXT must name Bitcoin; it, or the article it links, must name a core economic
+# subject; and nothing in it may match an exclusion. The first review (Dec 16) showed that loose terms such as "money",
+# "inflation" or "data" fill the feed with price news, so only subjects about how Bitcoin works as an economy count.
+bitcoin_terms = ["bitcoin*", "sats", "satoshis", "lightning network", "utxo*", "mempool"]
+economic_terms = ["econom*", "monetar*", "unit of account", "medium of exchange", "store of value", "velocity",
+                  "transaction fee", "fee market", "fee rate", "block space", "blockspace", "block reward", "block subsidy",
+                  "halving", "remittance", "merchant", "wage", "salary", "salaries", "spending", "saving", "savers",
+                  "circular economy", "payment adoption", "everyday payments", "hodl*", "dormant", "coin age", "on-chain data",
+                  "onchain data", "research*", "working paper", "paper", "study", "studies", "evidence", "survey",
+                  "incentive", "game theory", "mining economics", "hashprice", "miner revenue", "security budget",
+                  "monetary policy", "money supply", "sound money", "hard money", "gresham", "austrian"]
+# Any of these leaves a post out: price and market news, trading, promotions, scams, other coins, politics gossip.
+exclude_terms = ["price*", "rally", "rallies", "sell-off", "selloff", "selling pressure", "slides", "slipped", "plunge*",
+                 "crash*", "dip", "dips", "surge*", "soar*", "tumble*", "bull*", "bear*", "ath", "all-time high",
+                 "moving average", "fear & greed", "fear and greed", "etf", "etfs", "etp", "futures", "options", "stocks",
+                 "stock market", "s&p", "nasdaq", "nvda", "portfolio", "investor*", "investing", "invest", "positioning",
+                 "trader*", "trading", "trades", "tradingbot", "algotrading", "signals", "signal group", "pump*", "100x", "10x",
+                 "giveaway", "airdrop", "presale", "pre-sale", "buy now", "buy the dip", "on sale", "promo code", "referral",
+                 "ref code", "casino", "bet", "betting", "gambl*", "to the moon", "leverage*", "liquidat*", "long position",
+                 "short position", "memecoin", "meme coin", "altcoin*", "ethereum", "eth", "solana", "xrp", "doge*", "bnb",
+                 "zcash", "tron", "kaspa", "token sale", "nft", "copy trading", "dm me", "whatsapp", "telegram", "premium",
+                 "new intelligence", "breaking", "trump", "saylor", "escort", "dating", "provider", "onlyfans", "$btc"]
+# A post with more than this many hashtags is treated as promotion.
+max_hashtags = 3
+# Link hosts that mark promotion or content farms.
+exclude_links = ["blogspot.com", "linktr.ee", "t.me/", "bit.ly", "discretedelights"]
 # Moderation labels (on the post or its author) that leave a post out.
 exclude_labels = ["porn", "sexual", "nudity", "graphic-media", "gore", "spam", "!hide", "!warn", "impersonation", "scam"]
 # Links that mark a post as pointing at research (ranked a little higher).
 research_links = ["arxiv.org", "ssrn.com", "nber.org", "doi.org", "theeconomicnode.com", "bis.org", "imf.org",
                   "federalreserve.gov", "ecb.europa.eu", "zenodo.org", ".pdf"]
-min_engagement = 1          # likes + reposts + quotes + replies needed (research links and our own posts exempt)
+min_engagement = 2          # likes + reposts + quotes + replies needed (research links and our own posts exempt)
