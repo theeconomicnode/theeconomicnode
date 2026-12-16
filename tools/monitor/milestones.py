@@ -272,6 +272,22 @@ MILESTONES = [{
              'If the request at 25 studies was not made or did not succeed and the data is still needed, repeat that task; '
              'otherwise close this issue with a note saying why.\n\n'
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
+}, {
+    'label': 'syndication-outreach', 'min_published': 25,
+    'title': 'Prepare the first syndication outreach batch',
+    'body': ('{n} studies are published, the threshold the founder set on December 16, 2026 for syndication outreach '
+             '(moved from 8 to 25).\n\nTask, in the private research repository (outreach/syndication/), never in this '
+             'public repository:\n'
+             '1. Refresh shortlist.md: check each outlet still exists, still covers money or Bitcoin, and still takes '
+             'outside material. Organisations and public outlets only, through routes they publish themselves. Exclude '
+             'anyone selling a Bitcoin product (exchanges, brokers, custodians, data vendors, funds, treasury companies '
+             'and their media).\n'
+             '2. Write one pitch per chosen outlet: one specific published study matched to its readers, offering '
+             'republication of our CC BY 4.0 text and charts (credit and link to the study page; CC0 data), unchanged '
+             'findings and limits, no payment either way. Signed by The Economic Node research team; no personal names.\n'
+             '3. Open ONE pull request in the research repository with the batch (at most 3 sends a week) and send the '
+             'founder its preview. Nothing is sent until the founder approves the batch; a decline is final.\n\n'
+             'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }]
 
 
