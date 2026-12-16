@@ -1,0 +1,84 @@
+{
+ "post": "2026-12-28-small-dollar-on-chain-activity-lagged-after-two-fee-surges-short-limits",
+ "post_sha256": "ea989ab20c44f050722c62ba108c43a3c314a075cf72cc678052e4a764863deb",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0165,
+ "usage": {
+  "prompt_tokens": 27458,
+  "completion_tokens": 9318,
+  "total_tokens": 36776,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3426,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for human review of the limitations copied from metadata. The detailed methods do not support reading the episodes as independent replications or the simulated false-alarm rate as the probability that the reported result is false.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube description, first paragraph; claim table",
+   "problem": "“Payment-shaped transactions are not payments” says categorically that the counted transactions are not payments. The study cannot verify which are payments; some may be.",
+   "fix": "Use “They are a proxy (a stand-in measure), not verified payments or people,” or “It counts transaction shapes, not payments, so it cannot say whether fewer people made small payments.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, dollar-valuation paragraph; claim table",
+   "problem": "“The fixed-sat control finds no shortfall” is ambiguous between not detecting a comparable gap and establishing its absence. The 2020–21 fixed-amount trend interval was too wide to distinguish a shortfall from a rise.",
+   "fix": "Use “Counted in fixed bitcoin amounts, no comparable shortfall was detected.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube description, episode-count paragraph; claim table",
+   "problem": "“Only two independent surges are tested” implies independent evidence. The page treats 2023–24 as secondary evidence rather than an independent replication.",
+   "fix": "Use “only two episodes are tested, the second as secondary evidence rather than an independent replication.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube description, power and false-alarm paragraph; claim table",
+   "problem": "“A 2023-24 shortfall reading carries about a 7% false-alarm rate” invites readers to take 7% as the chance that the observed finding is false. It is the share of simulated zero-gap histories that were labelled a shortfall or stronger. The 17–18% estimate likewise comes from simulations of the dollar test, not the fixed-amount check.",
+   "fix": "Specify “dollar test only” and “shortfall or stronger 17 to 18% of the time.” For 2023–24, say “in the simulated zero-gap scenario … a shortfall-or-stronger label came up in … 72 for 2023–24 … 7.2%.” Retain “These are properties of the simulated design under its noise model, not the probability that this result is a false alarm.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, final limitations paragraph",
+   "problem": "“Activity on Lightning, exchanges and other layers is not observed” is broader than the stated blind spot. The exchange example is transfers inside exchanges that leave no main-chain record, not every transaction involving an exchange.",
+   "fix": "Use “Lightning or to transfers inside exchanges, which need not leave a record on the main chain,” and “This study sees only the main chain.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, trend-sensitivity paragraph",
+   "problem": "“78-week pre-trend,” “own-trend interval” and “log-price covariate” are left unexplained in a Short aimed at a general audience.",
+   "fix": "Use “with a shorter trend window, both trend comparisons become inconclusive, and allowing for bitcoin's price makes the 2023–24 trend comparison inconclusive.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether Phonon was used and is open-source, whether the narration matches the published text, and whether it was approved by a human editor.",
+  "The 57-second runtime, subtitles and the end card with the study link.",
+  "The Short's CC BY 4.0 licence."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-28-small-dollar-on-chain-activity-lagged-after-two-fee-surges-video",
+ "post_sha256": "e49c92d9f3bab2e2f70e8ad6a3ad0f354e99967969771d2262211f652ea36cdd",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0165,
+ "usage": {
+  "prompt_tokens": 27458,
+  "completion_tokens": 9318,
+  "total_tokens": 36776,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3426,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold the platform copy and video captions until they distinguish non-detection from absence and identify the dollar test's population. The supplied video alt is also incomplete.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1; video title card as quoted in the alt",
+   "problem": "“Yes in dollars: 2020-07 shortfall (−29% vs trend, −16% vs large), 2023-24 material shortfall (−41%, −16%)” does not identify whose counts changed, when, or what “vs large” measures. The title card adds timing and a dollar threshold but does not identify the payment-shaped subset or the smallest-output basis.",
+   "fix": "Specify “payment-shaped transactions with a smallest output under $20 in 2024 dollars” and “weeks 49 to 56 after each one ended.” Use “against their own trend” and “small-to-large count ratio”; define large as “smallest output $1,000 or more.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, X and YouTube part 1; fixed-amount video chart caption in the claim table",
+   "problem": "“In fixed-sat bands, no shortfall” and “the shortfall disappears” both sound like findings of absence. The page explicitly says that no shortfall detected is not the same as no shortfall. The title card's more careful wording does not repair the separate claims.",
+   "fix": "Use “measured in fixed bitcoin amounts, no comparable shortfall was detected” in the platform copy and fixed-amount chart caption."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“2023-24 material shortfall” is the correct main result but omits that 2023–24 was the weaker test and the trend comparison becomes inconclusive under plausible alternatives.",
+   "fix": "Add “2023–24, the second and weaker test” and “allowing for bitcoin's price makes the 2023–24 trend comparison inconclusive.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt and chart captions in the claim table",
+   "problem": "The alt says “each with its published caption” but does not give the charts' source, explain the 95% intervals or distinguish the count ratio from raw counts. “Millions per year January to November” does not explain that the annual chart uses whole weeks starting in those months, some ending in December. “Peaked in 2016 to 2017” is less precise than the yearly series, which has one peak in 2016.",
+   "fix": "Add “Source: The Economic Node.” For the dot plots use “Lines are 95% intervals” and “weeks 49 to 56 after each one ended”; for the fixed-amount comparison add “The dashed 10% shortfall line decides only the dollar test.” Use “weeks starting January through November of each year, in millions” and “The count peaked in 2016, with 2017 second.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt, final chart",
+   "problem": "The alt stops mid-interval at “−48.3% t” and leaves out the rest of the fixed-amount comparison, including the second episode.",
+   "fix": "Restore the complete published “Dollar bands and fixed-sat bands give different answers” chart alt."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the AI voice reads the words shown on screen, or whether the rendered video contains all three charts with their captions, units, date ranges and attribution.",
+  "The video's CC BY 4.0 licence."
+ ],
+ "responses": {}
+}
