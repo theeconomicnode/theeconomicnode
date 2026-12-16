@@ -17,22 +17,25 @@ link_position = "last"
 claim = """Pace drifts with mining power against a 144 target; useful variation, may not be fully independent of demand"""
 support = """Page: 'Bitcoin aims for one block every ten minutes, 144 a day' and 'when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it.'"""
 
+
 [[parts]]
-text = """Mining difficulty resets every 2,016 blocks (about two weeks), aiming at 144 blocks a day; in between, block pace drifts with mining power.
-
-Useful variation in supply, if maybe not fully independent of demand.
-
-https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
+text = """Bitcoin adjusts mining difficulty every 2,016 blocks (about two weeks), aiming at 144 blocks a day. In between, the pace drifts as mining power joins or leaves."""
 [[parts.images]]
 file = "supply.png"
 alt = """Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day."""
 url = "https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/cards/supply.png"
 
-[[variants.x.parts]]
-text = """Bitcoin's block supply isn't fixed. Mining difficulty resets every 2,016 blocks (about two weeks), aiming at 144 blocks a day; in between, the pace drifts as mining power joins or leaves.
+[[parts]]
+text = """So the supply of block space varies, which gives a natural test of how fees respond, though not one fully separate from demand.
 
-That gives useful variation in supply, though it may not be fully independent of demand."""
+https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
+
+[[variants.x.parts]]
+text = """Bitcoin adjusts mining difficulty every 2,016 blocks (about two weeks), aiming at 144 blocks a day. In between, the pace drifts as mining power joins or leaves."""
 [[variants.x.parts.images]]
 file = "supply.png"
 alt = """Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day."""
 url = "https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/cards/supply.png"
+
+[[variants.x.parts]]
+text = """So the supply of block space varies, which gives a natural test of how fees respond, though not one fully separate from demand."""
