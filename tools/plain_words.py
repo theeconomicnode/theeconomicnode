@@ -18,3 +18,13 @@ PLAIN_TOP_TERMS = ['velocity', 'turnover', 'utxo', 'unspent transaction output',
                    r'h\d', 'sensitivity', 'fitted', 'age mix', 'stock', 'window averages?', 'thresholds?',
                    'deviation', 'median', 'variance', 'distribution', 'covariates?', 'proxy', 'denominator']
 PLAIN_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS) + r')\b', re.I)
+
+# Bitcoin and study jargon a newcomer can't read (founder, December 16, 2026: "make that a hard check before approvals are
+# sent to me"). Page top only (title, one-sentence finding, "In 30 seconds"), where a term the study is about can be
+# explained on the spot inside <dfn>; the email digest keeps PLAIN_TOP_TERMS alone, because its reader question may name
+# the subject itself.
+BITCOIN_TOP_TERMS = ['confirmations?', 'bunching', 'power law', 'difficulty (?:adjustment|clock|reset)', 'classified',
+                     'expected path', 'placebos?', 'counterfactual', 'mempool', 'inscriptions?', 'address (?:types?|formats?)',
+                     'identifiable change', 'old-style address(?:es)?', 'non-legacy', 'legacy', r'P2[A-Z]+', 'SegWit', 'Taproot',
+                     'consolidation', 'coinbase', 'hash ?rate']
+PAGE_TOP_RE = re.compile(r'\b(?:' + '|'.join(PLAIN_TOP_TERMS + BITCOIN_TOP_TERMS) + r')\b', re.I)
