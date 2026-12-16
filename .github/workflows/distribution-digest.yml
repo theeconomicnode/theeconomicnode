@@ -56,6 +56,8 @@ jobs:
           else
             python3 tools/distribute/digest.py --state state
           fi
+      # The Substack copy of the digest runs on the founder's PC (research repo pc/substack-run.sh), not here:
+      # Substack's Cloudflare bot check turns GitHub's servers away (Dec 16, 2026).
       - name: Save the sent record
         if: always()
         run: |
