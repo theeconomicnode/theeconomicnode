@@ -17,9 +17,11 @@ import bsky_feed as FEED  # noqa: E402
 
 ROOT = FEED.ROOT
 CONFIG = os.path.join(ROOT, 'distribution', 'bluesky-starter-pack.toml')
-QUERIES = ['bitcoin research', 'bitcoin economics', 'bitcoin data', 'bitcoin policy institute', 'monetary economics',
-           'economics research', 'central bank research', 'economic research institute', 'economic history',
-           'payments research', 'statistics office', 'economics journal']
+# Founder, December 16, 2026: Bitcoin economics only, not general economics. Every candidate must name Bitcoin.
+QUERIES = ['bitcoin research', 'bitcoin economics', 'bitcoin data', 'bitcoin policy', 'bitcoin institute',
+           'bitcoin foundation', 'bitcoin developers', 'bitcoin education', 'bitcoin analytics', 'bitcoin mining research',
+           'lightning network', 'bitcoin open source', 'bitcoin journal', 'bitcoin magazine', 'bitcoin conference',
+           'bitcoin podcast', 'satoshi', 'sats', 'mempool', 'bitcoin nonprofit']
 ORG_HINTS = ('institute', 'centre', 'center', 'research', 'journal', 'bank', 'university', 'foundation', 'official',
              'statistics', 'data', 'lab', 'review', 'press', 'society', 'association', 'council', 'school', 'department',
              'program', 'programme', 'initiative', 'project', 'we ', 'our ')
@@ -35,9 +37,10 @@ def now():
 
 
 def looks_like_org(p):
-    """A weak first filter only: a person still decides from the bio. True when the name or bio reads as an organisation."""
-    text = f'{p.get("displayName", "")} {p.get("description", "")}'.lower()
-    return any(h in text for h in ORG_HINTS)
+    """A weak first filter only: a person still decides from the bio. True when the name or bio names Bitcoin and reads
+    as an organisation."""
+    text = f'{p.get("handle", "")} {p.get("displayName", "")} {p.get("description", "")}'.lower()
+    return any(h in text for h in ORG_HINTS) and any(b in text for b in ('bitcoin', 'btc', 'lightning', 'sats', 'satoshi'))
 
 
 def candidates(args, cfg):
@@ -94,15 +97,27 @@ def check(args, cfg):
 
 
 def list_items(bs, list_uri):
+    """The list's items, read from our own repository (the app view can lag behind a list that was just created)."""
     items, cursor = [], None
     while True:
-        params = {'list': list_uri, 'limit': 100}
+        params = {'repo': bs.did, 'collection': 'app.bsky.graph.listitem', 'limit': 100}
         if cursor: params['cursor'] = cursor
-        res = bs.call('get', 'app.bsky.graph.getList', params=params)
-        items += res.get('items', [])
+        res = bs.call('get', 'com.atproto.repo.listRecords', params=params)
+        items += [{'subject': {'did': r['value']['subject']}, 'uri': r['uri']}
+                  for r in res.get('records', []) if r.get('value', {}).get('list') == list_uri]
         cursor = res.get('cursor')
-        if not cursor or not res.get('items'):
+        if not cursor or not res.get('records'):
             return items
+
+
+def unpublish(bs, pk, list_uri):
+    """Take a published pack, its list and the list's items down (a pack that no longer meets its own rules)."""
+    for it in list_items(bs, list_uri):
+        bs.call('post', 'com.atproto.repo.deleteRecord', json={'repo': bs.did, 'collection': 'app.bsky.graph.listitem',
+                                                                'rkey': it['uri'].rsplit('/', 1)[1]})
+    for col in ('app.bsky.graph.starterpack', 'app.bsky.graph.list'):
+        bs.call('post', 'com.atproto.repo.deleteRecord', json={'repo': bs.did, 'collection': col, 'rkey': pk['rkey']})
+    print('starter pack taken down (deleting a record that does not exist is a no-op)')
 
 
 def publish(args, cfg):
@@ -112,10 +127,12 @@ def publish(args, cfg):
     for h in missing:
         print(f'skipped (does not resolve): {h}')
     members = [bs.did] + [p['did'] for p in found if p['did'] != bs.did]
+    list_uri = f'at://{bs.did}/app.bsky.graph.list/{pk["rkey"]}'
     if len(members) - 1 < int(pk.get('min_accounts', 7)):
         print(f'only {len(members) - 1} listed organisations resolve; the pack needs {pk.get("min_accounts", 7)}: not published')
+        if not args.dry_run:
+            unpublish(bs, pk, list_uri)
         return
-    list_uri = f'at://{bs.did}/app.bsky.graph.list/{pk["rkey"]}'
     feed_uri = f'at://{bs.did}/app.bsky.feed.generator/{feed["rkey"]}'
     if args.dry_run:
         print(f'would publish {len(members)} accounts (ours included) with feed {feed_uri}'); return

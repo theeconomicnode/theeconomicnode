@@ -10,10 +10,16 @@ date (study.json date, package.py) and is merged on the morning of that day, bef
 post can go out before the page is live (publish.py also refuses posts whose study is not published).
 
   python3 tools/distribute/release_slot.py next [--after YYYY-MM-DD]          print the next free release day
-  python3 tools/distribute/release_slot.py assign <slug> --title "<title>"    reserve it (prints the date)
+  python3 tools/distribute/release_slot.py assign <slug> --title "<title>" --question "<reader question>"
+                                                                              reserve it (prints the date)
   python3 tools/distribute/release_slot.py done <slug>                        mark a release live after the merge
   python3 tools/distribute/release_slot.py list                               upcoming releases
   python3 tools/distribute/release_slot.py check                              validate releases.toml (also in check.py)
+
+The public release calendar (/releases/, built by build.py with tools/chartbook.py; founder approval, December 16,
+2026) shows every "scheduled" entry from its date's morning back: its title, date and `question`, the one-line reader
+question in plain words (study.json reader_question once written; never an internal study number). Only approved
+publications are ever assigned, so nothing unapproved can appear there.
 
 Smaller posts (bank posts, follow-ups, updates) are placed by package.py and bank.py on the days between releases.
 Standard library only.
@@ -42,6 +48,8 @@ def save(releases, path=None):
     for r in sorted(releases, key=lambda r: _date(r['date'])):
         out += ['', '[[release]]', f'slug = "{_esc(r["slug"])}"', f'title = "{_esc(r.get("title", ""))}"',
                 f'date = {_date(r["date"]).isoformat()}', f'status = "{r.get("status", "scheduled")}"']
+        if r.get('question'):
+            out.append(f'question = "{_esc(r["question"])}"')
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
 
@@ -52,10 +60,11 @@ def next_day(after=None, path=None, exclude_slugs=()):
     return q.next_release_day(posts, after, q.load_releases(path), exclude_slugs)
 
 
-def assign(slug, title, after=None, path=None):
+def assign(slug, title, after=None, path=None, question=''):
+    old = {r.get('slug'): r for r in q.load_releases(path)}.get(slug) or {}
     rel = [r for r in q.load_releases(path) if r.get('slug') != slug]
     d = next_day(after, path, exclude_slugs={slug})
-    rel.append({'slug': slug, 'title': title, 'date': d, 'status': 'scheduled'})
+    rel.append({'slug': slug, 'title': title, 'date': d, 'status': 'scheduled', 'question': question or old.get('question', '')})
     save(rel, path)
     # a smaller post already on that day moves to the next free day (the release takes precedence)
     import package
@@ -80,6 +89,7 @@ def main(argv):
     sub = ap.add_subparsers(dest='cmd', required=True)
     n = sub.add_parser('next'); n.add_argument('--after')
     a = sub.add_parser('assign'); a.add_argument('slug'); a.add_argument('--title', default=''); a.add_argument('--after')
+    a.add_argument('--question', default='', help='one-line reader question for the public release calendar')
     d = sub.add_parser('done'); d.add_argument('slug')
     sub.add_parser('list'); sub.add_parser('check')
     x = ap.parse_args(argv)
@@ -87,7 +97,7 @@ def main(argv):
     if x.cmd == 'next':
         print(next_day(after))
     elif x.cmd == 'assign':
-        print(assign(x.slug, x.title, after))
+        print(assign(x.slug, x.title, after, question=x.question))
     elif x.cmd == 'done':
         done(x.slug)
     elif x.cmd == 'list':
