@@ -1,106 +1,87 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "es",
- "translation_sha256": "35e9f89e9aa4b23bd251cf471623d2b3ba419f62bcf3c431e92c185c0f5a87b9",
- "source_sha256": "e339bc4856f9f8643ffbe2d5d6debcef2473a74aa8bbe67452ba18ee2d49836d",
+ "translation_sha256": "3c3243abb87503c89a7d33946c80bbf2e07f463bd4cc781f6b1b2774687e2dcc",
+ "source_sha256": "a9a8746fd747e0d43fe73cc7d7bd397251a7c4083d956551f44626f86e356832",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 34022,
- "tokens_in": 8136,
- "tokens_out": 4848,
- "cost_usd": 0.0324,
+ "bytes_sent": 34392,
+ "tokens_in": 8210,
+ "tokens_out": 5258,
+ "cost_usd": 0.0345,
  "usage": {
-  "prompt_tokens": 8136,
-  "completion_tokens": 4848,
-  "total_tokens": 12984,
+  "prompt_tokens": 8210,
+  "completion_tokens": 5258,
+  "total_tokens": 13468,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3816,
+   "reasoning_tokens": 4349,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits when the framework is used and broadens its scope. The translation also obscures when a fresh scan is required, which companies are covered by a disclosure, and what is counted in a reported proportion.",
+ "verdict": "Only after the fixes below. The title and description need to preserve what can and cannot be answered from the blockchain, and the body needs to preserve the scope of the stated research limits and distinguish dollar pricing from amounts that merely look round in dollars.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“¿Puede la blockchain responder su pregunta sobre Bitcoin?” replaces the instruction to check whether a question is answerable with a rhetorical question about the reader’s own question. It also skips the glossary’s first-use term, “cadena de bloques”.",
+   "problem": "“Se responde en la cadena” asks whether the question is answered on the chain, not whether it can be answered using the chain as a source.",
    "fix": "Compruebe si una pregunta sobre Bitcoin se puede responder a partir de la cadena de bloques"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“cómo lo usamos” omits that the framework is used before designing a study, and “cualquier afirmación” drops the restriction to on-chain claims.",
-   "fix": "Un mapa con cuatro categorías que muestra qué preguntas puede responder el registro público de Bitcoin y cuáles no, cómo usamos el mapa antes de diseñar un estudio y cómo aplicarlo a cualquier afirmación basada en datos en cadena."
+   "problem": "“Qué puede responder” omits what the public record cannot answer. “Cualquier afirmación” drops the restriction to on-chain claims, and “Cuatro tipos de límite” leaves it unclear that the framework is what readers should apply.",
+   "fix": "Un esquema de cuatro categorías que muestra qué preguntas puede responder el registro público de Bitcoin y cuáles no, cómo usamos el esquema antes de diseñar un estudio y cómo aplicarlo a cualquier afirmación basada en datos de la cadena."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 18,
-   "problem": "“un nuevo análisis de la cadena” can mean reanalyzing the existing extract. The English specifies a fresh scan of the chain as the condition for closing this data gap.",
-   "fix": "Sí, con un nuevo recorrido de la cadena."
+   "segment": 29,
+   "problem": "“Empresa cotizada” and “empresas que no cotizan en bolsa” make stock-exchange listing the criterion. A company's shares can be publicly traded without being listed on an exchange, so the translation broadens the stated exclusion.",
+   "fix": "A veces la evidencia externa puede aportar información adicional. Por ejemplo, una empresa cuyas acciones se negocian públicamente puede dar a conocer lo que posee. Pero vincular esa evidencia con actividad concreta en la cadena requiere respaldo independiente, puede no ser posible y nunca se hace con particulares ni con empresas de capital cerrado."
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 29,
-   "problem": "“empresas privadas” can mean private-sector companies, including listed companies. Here “private companies” is contrasted with the publicly traded company in the preceding sentence, so the wording obscures the scope of the policy.",
-   "fix": "y nunca se establece ese vínculo en el caso de particulares ni de empresas que no cotizan en bolsa."
+   "segment": 40,
+   "problem": "“La proporción de salidas pequeñas con importes redondos en bitcoin” explicitly restricts the second measure to small outputs. The English explicitly restricts the dollar-round percentages to small outputs but leaves the denominator of “the bitcoin-round share” implicit.",
+   "fix": "Parte de esa diferencia se debe a casos que no se detectaron y parte a diferencias en la actividad, ya que la proporción de salidas con importes redondos en bitcoin también aumentó en los días volátiles."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 30,
-   "problem": "“nunca estimar para rodearlo” is an opaque calque. The policy is never to use estimates to get around the stated limit.",
-   "fix": "y no recurrir nunca a estimaciones para eludir ese límite."
+   "segment": 46,
+   "problem": "“Cuánto tiempo la tuvo nadie” makes “anyone” read as “no one.” The point is that the coin's age reveals no person's holding period.",
+   "fix": "Una moneda vieja puede moverse entre las propias billeteras de una persona sin que nadie venda, y su edad no dice nada sobre cuánto tiempo la haya poseído alguien."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“queda sin probar hasta un análisis posterior” makes it sound as though another analysis could suffice. The test remains unrun until a later scan obtains data the extract does not contain.",
-   "fix": "así que esa parte de la pregunta queda sin ponerse a prueba hasta que se vuelva a recorrer la cadena."
+   "severity": "major",
+   "segment": 48,
+   "problem": "“El pánico es una intención” reads as saying that panic is itself a specific intention. The English classifies the claim about panic as a question of intent, outside the on-chain record.",
+   "fix": "Las pujas previas requieren datos archivados de la mempool (el tercer tipo), y el pánico es una cuestión de intención (el primero)."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 34,
-   "problem": "“planificar el análisis” changes the stated procedure: the team plans a scan to obtain more data, not simply another analysis.",
-   "fix": "y, cuando una pregunta requiere más datos, planificar un nuevo recorrido de la cadena en lugar de forzar los datos que tenemos."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 40,
-   "problem": "“la proporción de importes redondos en bitcoin” does not identify the measured items and can be read as a share of monetary value. In context, the English refers to the share of small outputs whose amounts are round in bitcoin.",
-   "fix": "ya que la proporción de salidas pequeñas con importes redondos en bitcoin también aumentó en los días volátiles."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“Si sus dueños están vendiendo, o si las conservaron mucho tiempo, es el primer tipo de límite” reads like a condition under which the limit applies. The English says that determining whether either is true is what lies beyond the record.",
-   "fix": "Saber si sus dueños las están vendiendo o si las conservaron durante mucho tiempo queda fuera del registro: es el primer tipo de límite."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“el pánico es una intención” says that panic is itself an intention. The English classifies the claim that users panicked as an inference about what motivated them, not as something observed on the chain.",
-   "fix": "y determinar si actuaron por pánico es una cuestión de intención (el primer tipo)."
+   "segment": 49,
+   "problem": "“Ya tienen precios en dólares” can describe prices that are simply expressed or converted into dollars. The example claims that the amounts are now set in dollars, which is what the observation about round amounts cannot establish.",
+   "fix": "<b>\"Ahora, los importes de la mayoría de los pagos pequeños se fijan en dólares.\"</b>"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The supplied text does not explicitly establish whether the bitcoin-round share in segment 40 was calculated only for small outputs."
+ ],
  "responses": {}
 }

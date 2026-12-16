@@ -1,34 +1,28 @@
 # Translation review: /es/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `35e9f89e9aa4b23bd251cf471623d2b3ba419f62bcf3c431e92c185c0f5a87b9`; 8136 tokens in, 4848 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `3c3243abb87503c89a7d33946c80bbf2e07f463bd4cc781f6b1b2774687e2dcc`; 8210 tokens in, 5258 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The description omits when the framework is used and broadens its scope. The translation also obscures when a fresh scan is required, which companies are covered by a disclosure, and what is counted in a reported proportion.
+Only after the fixes below. The title and description need to preserve what can and cannot be answered from the blockchain, and the body needs to preserve the scope of the stated research limits and distinguish dollar pricing from amounts that merely look round in dollars.
 
 ## Findings
 
-- **F1** (major, segment 1): “¿Puede la blockchain responder su pregunta sobre Bitcoin?” replaces the instruction to check whether a question is answerable with a rhetorical question about the reader’s own question. It also skips the glossary’s first-use term, “cadena de bloques”.  
+- **F1** (major, segment 1): “Se responde en la cadena” asks whether the question is answered on the chain, not whether it can be answered using the chain as a source.  
   Proposed fix: Compruebe si una pregunta sobre Bitcoin se puede responder a partir de la cadena de bloques
-- **F2** (major, segment 2): “cómo lo usamos” omits that the framework is used before designing a study, and “cualquier afirmación” drops the restriction to on-chain claims.  
-  Proposed fix: Un mapa con cuatro categorías que muestra qué preguntas puede responder el registro público de Bitcoin y cuáles no, cómo usamos el mapa antes de diseñar un estudio y cómo aplicarlo a cualquier afirmación basada en datos en cadena.
-- **F3** (critical, segment 18): “un nuevo análisis de la cadena” can mean reanalyzing the existing extract. The English specifies a fresh scan of the chain as the condition for closing this data gap.  
-  Proposed fix: Sí, con un nuevo recorrido de la cadena.
-- **F4** (critical, segment 29): “empresas privadas” can mean private-sector companies, including listed companies. Here “private companies” is contrasted with the publicly traded company in the preceding sentence, so the wording obscures the scope of the policy.  
-  Proposed fix: y nunca se establece ese vínculo en el caso de particulares ni de empresas que no cotizan en bolsa.
-- **F5** (major, segment 30): “nunca estimar para rodearlo” is an opaque calque. The policy is never to use estimates to get around the stated limit.  
-  Proposed fix: y no recurrir nunca a estimaciones para eludir ese límite.
-- **F6** (critical, segment 33): “queda sin probar hasta un análisis posterior” makes it sound as though another analysis could suffice. The test remains unrun until a later scan obtains data the extract does not contain.  
-  Proposed fix: así que esa parte de la pregunta queda sin ponerse a prueba hasta que se vuelva a recorrer la cadena.
-- **F7** (major, segment 34): “planificar el análisis” changes the stated procedure: the team plans a scan to obtain more data, not simply another analysis.  
-  Proposed fix: y, cuando una pregunta requiere más datos, planificar un nuevo recorrido de la cadena en lugar de forzar los datos que tenemos.
-- **F8** (critical, segment 40): “la proporción de importes redondos en bitcoin” does not identify the measured items and can be read as a share of monetary value. In context, the English refers to the share of small outputs whose amounts are round in bitcoin.  
-  Proposed fix: ya que la proporción de salidas pequeñas con importes redondos en bitcoin también aumentó en los días volátiles.
-- **F9** (major, segment 46): “Si sus dueños están vendiendo, o si las conservaron mucho tiempo, es el primer tipo de límite” reads like a condition under which the limit applies. The English says that determining whether either is true is what lies beyond the record.  
-  Proposed fix: Saber si sus dueños las están vendiendo o si las conservaron durante mucho tiempo queda fuera del registro: es el primer tipo de límite.
-- **F10** (major, segment 48): “el pánico es una intención” says that panic is itself an intention. The English classifies the claim that users panicked as an inference about what motivated them, not as something observed on the chain.  
-  Proposed fix: y determinar si actuaron por pánico es una cuestión de intención (el primer tipo).
+- **F2** (critical, segment 2): “Qué puede responder” omits what the public record cannot answer. “Cualquier afirmación” drops the restriction to on-chain claims, and “Cuatro tipos de límite” leaves it unclear that the framework is what readers should apply.  
+  Proposed fix: Un esquema de cuatro categorías que muestra qué preguntas puede responder el registro público de Bitcoin y cuáles no, cómo usamos el esquema antes de diseñar un estudio y cómo aplicarlo a cualquier afirmación basada en datos de la cadena.
+- **F3** (critical, segment 29): “Empresa cotizada” and “empresas que no cotizan en bolsa” make stock-exchange listing the criterion. A company's shares can be publicly traded without being listed on an exchange, so the translation broadens the stated exclusion.  
+  Proposed fix: A veces la evidencia externa puede aportar información adicional. Por ejemplo, una empresa cuyas acciones se negocian públicamente puede dar a conocer lo que posee. Pero vincular esa evidencia con actividad concreta en la cadena requiere respaldo independiente, puede no ser posible y nunca se hace con particulares ni con empresas de capital cerrado.
+- **F4** (critical, segment 40): “La proporción de salidas pequeñas con importes redondos en bitcoin” explicitly restricts the second measure to small outputs. The English explicitly restricts the dollar-round percentages to small outputs but leaves the denominator of “the bitcoin-round share” implicit.  
+  Proposed fix: Parte de esa diferencia se debe a casos que no se detectaron y parte a diferencias en la actividad, ya que la proporción de salidas con importes redondos en bitcoin también aumentó en los días volátiles.
+- **F5** (major, segment 46): “Cuánto tiempo la tuvo nadie” makes “anyone” read as “no one.” The point is that the coin's age reveals no person's holding period.  
+  Proposed fix: Una moneda vieja puede moverse entre las propias billeteras de una persona sin que nadie venda, y su edad no dice nada sobre cuánto tiempo la haya poseído alguien.
+- **F6** (major, segment 48): “El pánico es una intención” reads as saying that panic is itself a specific intention. The English classifies the claim about panic as a question of intent, outside the on-chain record.  
+  Proposed fix: Las pujas previas requieren datos archivados de la mempool (el tercer tipo), y el pánico es una cuestión de intención (el primero).
+- **F7** (major, segment 49): “Ya tienen precios en dólares” can describe prices that are simply expressed or converted into dollars. The example claims that the amounts are now set in dollars, which is what the observation about round amounts cannot establish.  
+  Proposed fix: <b>"Ahora, los importes de la mayoría de los pagos pequeños se fijan en dólares."</b>
 
 ## Could not verify
 
-Nothing listed.
+- The supplied text does not explicitly establish whether the bitcoin-round share in segment 40 was calculated only for small outputs.
