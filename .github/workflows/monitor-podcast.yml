@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '17 9 * * *'     # daily 09:17 UTC
   workflow_dispatch:
+    inputs:
+      apple_id:
+        description: 'Optional: an Apple Podcasts show ID to look up (to see whether a submitted show is live yet)'
+        type: string
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -32,6 +37,14 @@ jobs:
             git -C state rm -rf --quiet .
             printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
           fi
+      - name: Look up a submitted Apple Podcasts show
+        if: inputs.apple_id != ''
+        env:
+          APPLE_ID: ${{ inputs.apple_id }}
+        run: |
+          case "$APPLE_ID" in *[!0-9]*) echo "::error::apple_id must be digits"; exit 1;; esac
+          body=$(curl -sS --max-time 30 "https://itunes.apple.com/lookup?id=${APPLE_ID}&entity=podcastEpisode&limit=200")
+          echo "$body" | python3 -c 'import json,sys; r=json.load(sys.stdin).get("results",[]); shows=[x for x in r if x.get("wrapperType")=="track" or x.get("kind")=="podcast"]; eps=[x for x in r if x.get("wrapperType")=="podcastEpisode"]; print("APPLE LOOKUP: " + ("LIVE: %s, %d episode(s), %s" % (shows[0].get("collectionName"), len(eps), shows[0].get("collectionViewUrl")) if shows else "NOT LIVE (no results)"))' | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check the feed and the listings
         run: python3 tools/monitor/podcast_health.py --state state
       - name: Save the state
