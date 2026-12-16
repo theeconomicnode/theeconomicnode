@@ -96,6 +96,12 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      studies.json) carries a Zenodo DOI in study.json and studies.json. The DOI is minted after publication by
      distribution-zenodo.yml, so a study published in the last DOI_GRACE_DAYS days WARNs; after that a missing DOI
      FAILs (the deposit workflow missed it: dispatch it, RUNBOOK "Publish a study" step 8). Not yet published = PASS.
+ 29. Responses to prior work (founder, Dec 16, 2026): every prior_work entry records how this study responds to the work:
+     "relation" (agrees, replicates, extends, qualifies, contradicts, method, context; tools/research_index.py RELATIONS)
+     and "comparison" (one plain sentence on how our result relates to theirs). Both appear on the research index
+     (/research-index/) under the work. Studies published or in a release pull request before the rule WARN until their
+     next version; all others FAIL. Every prior_work and not_included source also needs a research-index.json row
+     (build.py --check).
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -564,6 +570,22 @@ def robustness_errors(meta):
     old = ROBUSTNESS_BEFORE_RULE.get(str(meta.get('id')))
     return errs, bool(old) and _vt(meta.get('version')) <= _vt(old)
 
+# Check 29: studies published or with an open release pull request on Dec 16, 2026, when the rule began.
+RESPONSES_BEFORE_RULE = {'1', '9', '16', '20', '160', 'F19', '6', '68', '154', '8', '22', 'F17'}
+
+def response_errors(meta):
+    """Check 29: how the study responds to each work it read. Returns (errors, grandfathered)."""
+    import research_index
+    errs = []
+    for p in meta.get('prior_work') or []:
+        if not isinstance(p, dict): continue
+        name = str(p.get('citation'))[:50]
+        if p.get('relation') not in research_index.RELATIONS:
+            errs.append(f'{name}: relation must be one of {", ".join(research_index.RELATIONS)}')
+        if not p.get('comparison'):
+            errs.append(f'{name}: no comparison (one sentence on how our result relates to theirs)')
+    return errs, str(meta.get('id')) in RESPONSES_BEFORE_RULE
+
 DOI_GRACE_DAYS = 2  # the deposit runs on the push that publishes and daily as a retry; 2 days covers a failed day
 
 
@@ -672,6 +694,8 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     pw_w = prior_work_warnings(meta)
     if pw_w and not pe: out('WARN', 'literature standard: ' + '; '.join(pw_w[:4]) + (f' (+{len(pw_w) - 4} more)' if len(pw_w) > 4 else ''))
+    rs_e, rs_old = response_errors(meta)
+    out(('WARN' if rs_old else 'FAIL') if rs_e else 'PASS', 'responses to prior work' + (': ' + '; '.join(rs_e[:4]) + (f' (+{len(rs_e) - 4} more)' if len(rs_e) > 4 else '') + (' (before check 29: required at the next version)' if rs_old else '') if rs_e else ': relation and comparison for every source (shown on the research index)'))
     rb_e, rb_old = robustness_errors(meta)
     out(('WARN' if rb_old else 'FAIL') if rb_e else 'PASS', 'what survives' + (': ' + '; '.join(rb_e[:4]) + (' (published before check 25: required at the next version)' if rb_old else '') if rb_e else f': {len(meta.get("robustness") or [])} alternative(s) across every finding'))
     se = structure_errors(page)
