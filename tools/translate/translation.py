@@ -74,6 +74,30 @@ LANGS = {
         'peer': [r'동료\s?심사', r'동료\s?평가', r'동료\s?검토', r'피어\s?리뷰'],
     },
 }
+# The language notice on English pages (build.py writes it into /lang.js; founder, Dec 16, 2026: a reader should never
+# feel they have left their language). Shown only to a reader whose language is one of ours: one they read our pages in
+# (remembered in their own browser), else their browser's language. A page live in that language: a link to our reviewed
+# translation. Any other page: a one-click machine translation, labelled as not reviewed by us, pointing back to the
+# English original. Never an automatic redirect, never a language switch in the header. gt: Google Translate's code.
+NOTICE = {
+    'es': {'gt': 'es', 'has': 'Esta página está disponible en español.', 'read': 'Leer en español',
+           'none': 'Esta página todavía no está disponible en español.', 'mt': 'Traducir al español',
+           'mt_note': 'Traducción automática de Google, no revisada por The Economic Node. El original en inglés es la versión oficial.',
+           'close': 'Cerrar'},
+    'pt-BR': {'gt': 'pt', 'has': 'Esta página está disponível em português.', 'read': 'Ler em português',
+              'none': 'Esta página ainda não está disponível em português.', 'mt': 'Traduzir para o português',
+              'mt_note': 'Tradução automática do Google, não revisada pelo The Economic Node. O original em inglês é a versão oficial.',
+              'close': 'Fechar'},
+    'zh-Hans': {'gt': 'zh-CN', 'has': '本页有中文版本。', 'read': '阅读中文版',
+                'none': '本页尚无中文版本。', 'mt': '机器翻译成中文',
+                'mt_note': '由 Google 机器翻译，未经 The Economic Node 审阅。以英文原文为准。', 'close': '关闭'},
+    'ja': {'gt': 'ja', 'has': 'このページには日本語版があります。', 'read': '日本語版を読む',
+           'none': 'このページはまだ日本語に翻訳されていません。', 'mt': '日本語に機械翻訳する',
+           'mt_note': 'Google による機械翻訳で、The Economic Node はレビューしていません。正式な版は英語の原文です。', 'close': '閉じる'},
+    'ko': {'gt': 'ko', 'has': '이 페이지는 한국어로도 볼 수 있습니다.', 'read': '한국어로 읽기',
+           'none': '이 페이지는 아직 한국어로 번역되지 않았습니다.', 'mt': '한국어로 기계 번역하기',
+           'mt_note': 'Google 기계 번역이며 The Economic Node가 검토하지 않았습니다. 공식 버전은 영어 원문입니다.', 'close': '닫기'},
+}
 MONTHS = {m: i for i, m in enumerate('January February March April May June July August September October November December'.split(), 1)}
 EN_PEER = r'peer[- ]review'
 BLOCK_SEVERITIES = ('critical', 'major')
@@ -132,11 +156,19 @@ def fill_keep(doc, full, lang, live):
 
 def localize_links(doc, lang, live):
     """Links on a translated page to our pages that are live in the same language go to those translations (the logo
-    to the language's landing page). Links marked hreflang (the link to the English original) are left alone."""
+    to the language's landing page). Links marked hreflang (the link to the English original) are left alone. Links to
+    our pages that are not live in the language are marked hreflang="en"."""
     def tag(m):
         t = m.group(0)
         if 'hreflang=' in t: return t
-        return re.sub(r'href="(/[^"#?]*)([^"]*)"', lambda h: f'href="{tr_path(h.group(1), lang)}{h.group(2)}"' if h.group(1) in live else h.group(0), t, count=1)
+        h = re.search(r'href="(/[^"#?]*)([^"]*)"', t)
+        if not h: return t
+        if h.group(1) in live: return t[:h.start()] + f'href="{tr_path(h.group(1), lang)}{h.group(2)}"' + t[h.end():]
+        # a page of ours that is not live in this language: say so to the browser (hreflang), and lang.js offers the
+        # reader a machine translation there; files (data, feeds) are not pages
+        dirs = tuple('/' + L['dir'] + '/' for L in LANGS.values())
+        if h.group(1).endswith('/') and not h.group(1).startswith(dirs): return t[:-1] + ' hreflang="en">'
+        return t
     return re.sub(r'<a\b[^>]*>', tag, doc)
 
 def sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
@@ -442,6 +474,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
         return f'{m.group(1)}="{urljoin(path, v)}"'
     doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
     doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
+    doc = re.sub(r'(<meta name="citation_language" content=")[^"]*(")', lambda m: m.group(1) + L['html_lang'].split('-')[0] + m.group(2), doc, count=1)
     doc = re.sub(r'<title>.*?</title>', f'<title>{_title_tag(title, lang)}</title>', doc, count=1, flags=re.S)
     for attr, val in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc),
                       ('name="twitter:title"', title), ('name="twitter:description"', desc),

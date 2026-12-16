@@ -2625,6 +2625,7 @@ def build():
     translated = build_translations(DIST, S['base_url'])
     compact_top_translated()
     serve_versions()
+    add_lang_support()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
     open(os.path.join(DIST, 'robots.txt'), 'w').write(''.join(f'User-agent: {a}\n' for a in AI_CRAWLERS) + 'Allow: /\n\n'
@@ -2676,6 +2677,45 @@ def build():
              '## Licence', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
     open(os.path.join(DIST, 'llms.txt'), 'w').write('\n'.join(llms) + '\n')
     print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
+
+def add_lang_support():
+    """Keeps readers in their language (founder, Dec 16, 2026; tools/translate/lang.js): writes /lang.js with each
+    language's notice text and the English paths live in it, and adds it to every site page. Also adds the visit counter
+    to site pages built outside page() (study pages and their translations), which had none."""
+    from translation import LANGS as TL, NOTICE
+    langs = {}
+    for k, v in TL.items():
+        if k not in NOTICE: continue   # a language without notice text yet: no notice, links still localised at build
+        root = os.path.join(DIST, v['dir'])
+        rels = (os.path.relpath(os.path.dirname(f), root) for f in glob.glob(os.path.join(root, '**', 'index.html'), recursive=True))
+        live = sorted('/' if r == '.' else '/' + r.replace(os.sep, '/') + '/' for r in rels)
+        langs[k] = {'dir': v['dir'], 'name': v['name'], 'read_en': v['read_en'], **NOTICE[k], 'live': live}
+    data = json.dumps({'langs': langs, 'origin': S['base_url']}, ensure_ascii=False, separators=(',', ':'))
+    js = open(os.path.join(ROOT, 'tools', 'translate', 'lang.js'), encoding='utf-8').read().replace('__TEN_LANG_DATA__', data)
+    open(os.path.join(DIST, 'lang.js'), 'w', encoding='utf-8').write(js)
+    tag = f'<script src="/lang.js?v={hashlib.sha256(js.encode()).hexdigest()[:10]}" defer></script>'
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<header class="site">' not in doc or '</head>' not in doc: continue
+        head, rest = doc.split('</head>', 1)
+        if 'src="/lang.js' in head: continue
+        if 'gc.zgo.at/count.js' not in head: head += analytics().lstrip('\n') + '\n'
+        open(f, 'w', encoding='utf-8').write(head + tag + '\n</head>' + rest)
+
+def lang_check():
+    """Every site page carries lang.js and the visit counter; every translated page says its own language."""
+    from translation import LANGS as TL
+    bad = []
+    dirs = {v['dir']: v['html_lang'] for v in TL.values()}
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<header class="site">' not in doc: continue
+        rel = os.path.relpath(f, DIST); head = doc.split('</head>')[0]
+        if 'src="/lang.js' not in head: bad.append(f'{rel}: no lang.js')
+        if S.get('goatcounter') and 'gc.zgo.at/count.js' not in head: bad.append(f'{rel}: no visit counter')
+        want = dirs.get(rel.split(os.sep)[0], 'en-GB')
+        if not re.search(f'<html lang="{re.escape(want)}"', doc): bad.append(f'{rel}: html lang is not {want}')
+    return bad
 
 AI_CRAWLERS = ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
                'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User')
@@ -2894,6 +2934,7 @@ def check():
     bad += external_errors()
     bad += conversion_check()
     bad += support_check()
+    bad += lang_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
