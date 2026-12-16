@@ -31,878 +31,866 @@ associated with only a 1.5- to 4.3-fold increase in the fee.
 In 30 seconds
 
 9
-00:00:36,210 --> 00:00:40,161
-Priced by space, not value: a Bitcoin fee is a bid per virtual
+00:00:36,210 --> 00:00:39,883
+Priced by space, not value: a Bitcoin fee is a price for
 
 10
-00:00:40,161 --> 00:00:43,730
-byte of block space times the space a transaction takes.
+00:00:39,883 --> 00:00:43,490
+room in a block, times the room a transaction takes up.
 
 11
-00:00:44,050 --> 00:00:50,093
-Where transaction value (the total of the amounts it sends, its outputs, counting
+00:00:43,810 --> 00:00:50,328
+Across all transactions, a value 1% higher came with a fee only 0.08% to 0.32%
 
 12
-00:00:50,093 --> 00:00:56,060
-those of at least 1,000 sats and including change returned to the sender) was 1%
+00:00:50,328 --> 00:00:56,930
+higher, depending on the year, not the 1% you would see if fees followed value.
 
 13
-00:00:56,060 --> 00:01:01,730
-higher, the fee was only about 0.08% to 0.32% higher, depending on the year.
+00:00:57,250 --> 00:01:01,624
+Value means the total sent, including any change, the leftover
 
 14
-00:01:02,050 --> 00:01:05,810
-If fees grew in step with value, it would be 1%.
+00:01:01,624 --> 00:01:05,010
+returned to the sender; 2026 runs to December 6.
 
 15
-00:01:06,130 --> 00:01:09,890
-2026 covers transactions through December 6.
+00:01:05,660 --> 00:01:10,567
+So small transactions pay more for their size: in every year our first
 
 16
-00:01:10,540 --> 00:01:15,588
-So small transactions bear more: in every year our first version measured
+00:01:10,567 --> 00:01:15,684
+version measured, 2012 to 2025, transactions under $100 lost a far larger
 
 17
-00:01:15,588 --> 00:01:20,359
-(2012 to 2025), transactions under $100 gave up a far larger share of
+00:01:15,684 --> 00:01:19,820
+share of their value to fees than those of $10,000 or more.
 
 18
-00:01:20,359 --> 00:01:24,300
-their value to fees than transactions of $10,000 or more.
+00:01:20,140 --> 00:01:23,820
+This compares transactions, not people or payments.
 
 19
-00:01:24,620 --> 00:01:27,176
-That is a comparison of transactions, not of
+00:01:24,470 --> 00:01:28,896
+Two reasons: across all transactions, the small rise in fee with value comes
 
 20
-00:01:27,176 --> 00:01:29,500
-payments or of the people who send them.
+00:01:28,896 --> 00:01:33,030
+mostly from bigger transactions offering a higher price for their room.
 
 21
-00:01:30,150 --> 00:01:33,969
-Two reasons, two questions: in the fitted relationship (the trend
+00:01:33,350 --> 00:01:36,291
+Between large and small ones on average, the gap
 
 22
-00:01:33,969 --> 00:01:37,495
-line across all transactions), most of the small rise in fee
+00:01:36,291 --> 00:01:39,110
+comes mostly from large ones taking more room.
 
 23
-00:01:37,495 --> 00:01:40,550
-with value comes from a higher bid per virtual byte.
+00:01:39,760 --> 00:01:45,423
+One caution for recent years: since 2024 many transactions under $100 look like ones
 
 24
-00:01:40,870 --> 00:01:44,040
-Between large and small transactions on average, most
+00:01:45,423 --> 00:01:50,480
+that store data, such as pictures or text, though they can also move value.
 
 25
-00:01:44,040 --> 00:01:47,030
-of the gap goes with large ones taking more space.
+00:01:50,800 --> 00:01:56,560
+Without them, the 2026 figure is 0.09, not 0.32.
 
 26
-00:01:47,680 --> 00:01:52,146
-One caution for recent years: since 2024 many transactions under
-
-27
-00:01:52,146 --> 00:01:56,613
-$100 match our data-carrying patterns (an OP_RETURN output or an
-
-28
-00:01:56,613 --> 00:02:00,800
-inscription pattern); such transactions can also move value.
-
-29
-00:02:01,120 --> 00:02:06,800
-Leave them out and the 2026 figure is 0.09 instead of 0.32.
-
-30
-00:02:07,450 --> 00:02:12,096
+00:01:57,210 --> 00:02:01,856
 These are patterns in transactions, not in what people pay: one transaction can
 
-31
-00:02:12,096 --> 00:02:16,330
+27
+00:02:01,856 --> 00:02:06,090
 carry many people’s payments, and one person can make many transactions.
 
-32
-00:02:16,650 --> 00:02:18,490
+28
+00:02:06,410 --> 00:02:08,250
 How the test was run.
 
-33
-00:02:19,640 --> 00:02:23,080
+29
+00:02:09,400 --> 00:02:12,840
 Postage priced by the envelope, not the contents
 
-34
-00:02:23,880 --> 00:02:28,680
+30
+00:02:13,640 --> 00:02:18,440
 A simple benchmark for pricing a payment is a charge in proportion to value.
 
-35
-00:02:29,000 --> 00:02:31,320
+31
+00:02:18,760 --> 00:02:21,080
 Bitcoin does not work that way.
 
-36
-00:02:31,640 --> 00:02:36,143
+32
+00:02:21,400 --> 00:02:25,903
 To be included in a block, a transaction offers a fee rate, a price per unit
 
-37
-00:02:36,143 --> 00:02:40,823
+33
+00:02:25,903 --> 00:02:30,583
 of block space (measured in sats per virtual byte; a sat is a hundred-millionth
 
-38
-00:02:40,823 --> 00:02:44,200
+34
+00:02:30,583 --> 00:02:33,960
 of a bitcoin), and pays that rate for the space it takes.
 
-39
-00:02:44,520 --> 00:02:48,387
+35
+00:02:34,280 --> 00:02:38,147
 Two transactions that take the same space and bid the same
 
-40
-00:02:48,387 --> 00:02:52,120
+36
+00:02:38,147 --> 00:02:41,880
 rate pay the same fee, whether they move $20 or $50,000.
 
-41
-00:02:52,770 --> 00:02:58,337
-Throughout, a transaction’s value means the total of its outputs of at least 1,000
+37
+00:02:42,530 --> 00:02:46,944
+Throughout, a transaction’s value means the total of the amounts
 
-42
-00:02:58,337 --> 00:03:03,090
-sats (OP_RETURN outputs excluded), priced at that day’s bitcoin close.
+38
+00:02:46,944 --> 00:02:51,358
+it sends (its outputs) of at least 1,000 sats (OP_RETURN outputs
 
-43
-00:03:03,410 --> 00:03:07,981
+39
+00:02:51,358 --> 00:02:54,530
+excluded), priced at that day’s bitcoin close.
+
+40
+00:02:54,850 --> 00:02:59,421
 That total can include change returned to the sender, several payments, or none:
 
-44
-00:03:07,981 --> 00:03:12,210
+41
+00:02:59,421 --> 00:03:03,650
 it is what the blockchain records, not the amount one person paid another.
 
-45
-00:03:12,860 --> 00:03:16,427
+42
+00:03:04,300 --> 00:03:07,867
 That design has a plain economic consequence: because the fee
 
-46
-00:03:16,427 --> 00:03:19,995
+43
+00:03:07,867 --> 00:03:11,435
 depends on space and bid rather than on value, it is a larger
 
-47
-00:03:19,995 --> 00:03:22,860
+44
+00:03:11,435 --> 00:03:14,300
 share of a small transaction than of a large one.
 
-48
-00:03:23,180 --> 00:03:27,628
+45
+00:03:14,620 --> 00:03:19,068
 This study asks how far fees are from proportional pricing in practice, and
 
-49
-00:03:27,628 --> 00:03:31,660
+46
+00:03:19,068 --> 00:03:23,100
 why the fee rises with value at all, since in principle it need not.
 
-50
-00:03:32,810 --> 00:03:36,170
+47
+00:03:24,250 --> 00:03:27,610
 Small transactions bore more in every year measured
 
-51
-00:03:36,970 --> 00:03:42,837
+48
+00:03:28,410 --> 00:03:34,277
 Our first version of this study measured every eligible transaction
 
-52
-00:03:42,837 --> 00:03:48,004
+49
+00:03:34,277 --> 00:03:39,444
 from 2012 to 2025, grouped by its dollar value: under $100,
 
-53
-00:03:48,004 --> 00:03:51,770
+50
+00:03:39,444 --> 00:03:43,210
 $100 to under $10,000, and $10,000 or more.
 
-54
-00:03:52,090 --> 00:03:56,956
+51
+00:03:43,530 --> 00:03:48,396
 In each of the 14 years, transactions under $100 gave up the largest share
 
-55
-00:03:56,956 --> 00:04:01,690
+52
+00:03:48,396 --> 00:03:53,130
 of their value in fees and transactions of $10,000 or more the smallest.
 
-56
-00:04:02,010 --> 00:04:06,428
+53
+00:03:53,450 --> 00:03:57,868
 Comparing total fees divided by total value for each group,
 
-57
-00:04:06,428 --> 00:04:11,296
+54
+00:03:57,868 --> 00:04:02,736
 the small group’s ratio was 454 to 8,259 times the large group’s,
 
-58
-00:04:11,296 --> 00:04:14,890
+55
+00:04:02,736 --> 00:04:06,330
 and more than 1,000 times in 11 of the 14 years.
 
-59
-00:04:15,210 --> 00:04:19,712
+56
+00:04:06,650 --> 00:04:11,152
 In 2021, three in four small transactions paid at least 1% of their
 
-60
-00:04:19,712 --> 00:04:23,610
+57
+00:04:11,152 --> 00:04:15,050
 value in fees; fewer than one in a hundred large ones did.
 
-61
-00:04:23,930 --> 00:04:27,542
+58
+00:04:15,370 --> 00:04:18,982
 These are transactions, not payments or people: an exchange can
 
-62
-00:04:27,542 --> 00:04:31,382
+59
+00:04:18,982 --> 00:04:22,822
 pay one fee for a withdrawal that carries many customers’ payments,
 
-63
-00:04:31,382 --> 00:04:34,650
+60
+00:04:22,822 --> 00:04:26,090
 and a small transaction may be part of a larger transfer.
 
-64
-00:04:35,300 --> 00:04:37,060
+61
+00:04:26,740 --> 00:04:28,500
 That is the burden.
 
-65
-00:04:37,380 --> 00:04:42,542
+62
+00:04:28,820 --> 00:04:33,982
 Version 2 asks what drives it, on a far larger and stricter footing: a test fixed
 
-66
-00:04:42,542 --> 00:04:47,640
+63
+00:04:33,982 --> 00:04:39,080
 before it was run, on nearly every eligible transaction from 2017 to December 6,
 
-67
-00:04:47,640 --> 00:04:52,420
+64
+00:04:39,080 --> 00:04:43,860
 2026, leaving out the 1-in-100 sample we used while exploring the question.
 
-68
-00:04:52,740 --> 00:04:56,660
+65
+00:04:44,180 --> 00:04:48,100
 The test covers 1.19 billion transactions.
 
-69
-00:04:57,810 --> 00:05:00,290
+66
+00:04:49,250 --> 00:04:51,730
 How far from value-based pricing?
 
-70
-00:05:01,090 --> 00:05:03,570
+67
+00:04:52,530 --> 00:04:55,010
 The question is a simple one to state.
 
-71
-00:05:03,890 --> 00:05:06,719
+68
+00:04:55,330 --> 00:04:58,159
 When one transaction moves twice the value of
 
-72
-00:05:06,719 --> 00:05:09,170
+69
+00:04:58,159 --> 00:05:00,610
 another, how much more fee does it pay?
 
-73
-00:05:09,490 --> 00:05:13,263
+70
+00:05:00,930 --> 00:05:04,703
 Economists measure this as an elasticity: the percentage
 
-74
-00:05:13,263 --> 00:05:15,890
+71
+00:05:04,703 --> 00:05:07,330
 rise in the fee for a 1% rise in value.
 
-75
-00:05:16,210 --> 00:05:20,370
+72
+00:05:07,650 --> 00:05:11,810
 If fees were a percentage of value, it would be 1.
 
-76
-00:05:20,690 --> 00:05:25,090
+73
+00:05:12,130 --> 00:05:16,530
 If every transaction paid the same flat fee, it would be 0.
 
-77
-00:05:25,740 --> 00:05:31,539
+74
+00:05:17,180 --> 00:05:22,979
 Before running the test we set a bar of 0.5, the halfway point: at 0.5, a
 
-78
-00:05:31,539 --> 00:05:37,100
+75
+00:05:22,979 --> 00:05:28,540
 transfer 100 times larger pays 10 times the fee rather than 100 times.
 
-79
-00:05:37,420 --> 00:05:41,660
+76
+00:05:28,860 --> 00:05:33,100
 Below it, “far weaker than value-based pricing” is a fair description.
 
-80
-00:05:41,980 --> 00:05:47,457
+77
+00:05:33,420 --> 00:05:38,897
 In every year from 2017 to 2026 the elasticity sat well below that
 
-81
-00:05:47,457 --> 00:05:52,767
+78
+00:05:38,897 --> 00:05:44,207
 bar: in the main series between 0.08 (2017) and 0.32 (2026), and
 
-82
-00:05:52,767 --> 00:05:57,580
+79
+00:05:44,207 --> 00:05:49,020
 all six ways we measured it were below the bar every year.
 
-83
-00:05:57,900 --> 00:06:02,566
+80
+00:05:49,340 --> 00:05:54,006
 On these estimates, a 100-fold increase in transaction value was
 
-84
-00:06:02,566 --> 00:06:06,940
+81
+00:05:54,006 --> 00:05:58,380
 associated with only a 1.5- to 4.3-fold increase in the fee.
 
-85
-00:06:07,260 --> 00:06:10,253
-That is what the fitted relationship implies, not
+82
+00:05:58,700 --> 00:06:02,389
+That is what the trend line across all transactions implies,
 
-86
-00:06:10,253 --> 00:06:12,940
-a comparison of two particular transactions.
+83
+00:06:02,389 --> 00:06:05,340
+not a comparison of two particular transactions.
 
-87
-00:06:13,590 --> 00:06:18,870
+84
+00:06:05,990 --> 00:06:11,270
 2026 covers transactions through December 6, not the full calendar year.
 
-88
-00:06:20,020 --> 00:06:23,300
+85
+00:06:12,420 --> 00:06:15,700
 Why the fee rises at all: two different answers
 
-89
-00:06:24,100 --> 00:06:28,778
+86
+00:06:16,500 --> 00:06:21,178
 A fee is space times rate, so a higher-value transaction can pay more for two
 
-90
-00:06:28,778 --> 00:06:33,700
+87
+00:06:21,178 --> 00:06:26,100
 reasons: it takes more space (more inputs and outputs), or it bids more per byte.
 
-91
-00:06:34,020 --> 00:06:38,660
+88
+00:06:26,420 --> 00:06:31,060
 Which one matters depends on the question, and the two answers are not in conflict.
 
-92
-00:06:39,310 --> 00:06:43,999
-In the fitted relationship across transactions, most of the small rise comes from
+89
+00:06:31,710 --> 00:06:35,899
+In the trend line across transactions, most of the small rise comes from
 
-93
-00:06:43,999 --> 00:06:48,110
+90
+00:06:35,899 --> 00:06:40,030
 the rate: higher-value transactions bid slightly more per virtual byte.
 
-94
-00:06:48,430 --> 00:06:50,830
+91
+00:06:40,350 --> 00:06:42,750
 This study does not test why.
 
-95
-00:06:51,150 --> 00:06:57,066
+92
+00:06:43,070 --> 00:06:48,986
 Averaged over the ten years, the fee rate accounts for about 72% of the elasticity
 
-96
-00:06:57,066 --> 00:07:02,910
+93
+00:06:48,986 --> 00:06:54,830
 (0.71 to 0.73 as a share), and the rate part was the larger one in 8 of 10 years.
 
-97
-00:07:03,230 --> 00:07:06,803
-Because a fee is exactly space times rate, the fitted slope
+94
+00:06:55,150 --> 00:06:58,700
+Because a fee is exactly space times rate, the slope of that
 
-98
-00:07:06,803 --> 00:07:09,710
-splits exactly into a size part and a rate part.
+95
+00:06:58,700 --> 00:07:02,190
+trend line splits exactly into a size part and a rate part.
 
-99
-00:07:10,360 --> 00:07:14,680
+96
+00:07:02,840 --> 00:07:07,160
 Between large and small transactions on average, the answer flips.
 
-100
-00:07:15,000 --> 00:07:20,285
+97
+00:07:07,480 --> 00:07:12,765
 Leaving out data-carrying transactions and averaging the ten years equally (on
 
-101
-00:07:20,285 --> 00:07:25,367
+98
+00:07:12,765 --> 00:07:17,847
 a logarithmic scale), the average transaction of $10,000 or more took about
 
-102
-00:07:25,367 --> 00:07:30,990
+99
+00:07:17,847 --> 00:07:23,470
 4.0 times as much space and paid about 5.7 times the fee of the average transaction
 
-103
-00:07:30,990 --> 00:07:34,920
+100
+00:07:23,470 --> 00:07:27,400
 under $100 (counting all transactions: 3.8 and 6.7 times).
 
-104
-00:07:35,240 --> 00:07:42,040
+101
+00:07:27,720 --> 00:07:34,520
 The size difference was about 80% of the fee difference (0.79 to 0.82 as a share).
 
-105
-00:07:42,360 --> 00:07:47,098
+102
+00:07:34,840 --> 00:07:39,578
 This is a comparison, not an exact breakdown: size and rate vary together inside
 
-106
-00:07:47,098 --> 00:07:51,480
+103
+00:07:39,578 --> 00:07:43,960
 each group, so the rest of the gap cannot be read as the fee rate’s share.
 
-107
-00:07:52,130 --> 00:07:56,370
+104
+00:07:44,610 --> 00:07:48,850
 The two results answer different questions, so they do not conflict.
 
-108
-00:07:56,690 --> 00:08:00,681
+105
+00:07:49,170 --> 00:07:53,161
 One describes how the fee moves with value across transactions; the other
 
-109
-00:08:00,681 --> 00:08:04,290
+106
+00:07:53,161 --> 00:07:56,770
 compares the average large transaction with the average small one.
 
-110
-00:08:04,610 --> 00:08:07,330
+107
+00:07:57,090 --> 00:07:59,810
 We have not tested what makes them differ.
 
-111
-00:08:08,480 --> 00:08:10,400
+108
+00:08:00,960 --> 00:08:02,880
 Who is in the “small” group
 
+109
+00:08:03,680 --> 00:08:08,707
+Since 2023, a large part of Bitcoin’s traffic has been transactions that match
+
+110
+00:08:08,707 --> 00:08:13,604
+data-carrying patterns (an OP_RETURN output, used for tokens and other data,
+
+111
+00:08:13,604 --> 00:08:17,600
+or an inscription pattern, a way of storing pictures or text).
+
 112
-00:08:11,200 --> 00:08:15,701
-Since 2023, a large part of Bitcoin’s traffic has been transactions
-
-113
-00:08:15,701 --> 00:08:20,001
-that match data-carrying patterns (an OP_RETURN output, used for
-
-114
-00:08:20,001 --> 00:08:23,360
-tokens and other data, or an inscription pattern).
-
-115
-00:08:23,680 --> 00:08:28,080
+00:08:17,920 --> 00:08:22,320
 Most of them move tiny amounts, so they land in the under-$100 group.
 
-116
-00:08:28,400 --> 00:08:34,078
+113
+00:08:22,640 --> 00:08:28,318
 Counting everything, transactions under $100 rose from
 
-117
-00:08:34,078 --> 00:08:39,440
+114
+00:08:28,318 --> 00:08:33,680
 29.8% of all transactions in 2023 to 56.8% in 2026.
 
-118
-00:08:39,760 --> 00:08:45,731
+115
+00:08:34,000 --> 00:08:39,971
 Leaving data-carrying transactions out of both the small group and the
 
-119
-00:08:45,731 --> 00:08:51,360
+116
+00:08:39,971 --> 00:08:45,600
 total, the share from 2023 to 2026 stayed between 23.5% and 26.7%.
 
-120
-00:08:52,010 --> 00:08:57,232
+117
+00:08:46,250 --> 00:08:51,472
 We tested whether that choice changes the picture by at least
 
-121
-00:08:57,232 --> 00:09:02,284
+118
+00:08:51,472 --> 00:08:56,524
 10 percentage points in each year from 2024, and it did: by
 
-122
-00:09:02,284 --> 00:09:06,650
+119
+00:08:56,524 --> 00:09:00,890
 22.1 points in 2024, 13.2 in 2025 and 30.9 in 2026.
 
-123
-00:09:06,970 --> 00:09:11,784
+120
+00:09:01,210 --> 00:09:06,024
 So for 2023 to 2026 we treat the series without data-carrying transactions as
 
-124
-00:09:11,784 --> 00:09:16,410
+121
+00:09:06,024 --> 00:09:10,650
 the main measure of small transactions, and show the full count beside it.
 
-125
-00:09:16,730 --> 00:09:20,983
+122
+00:09:10,970 --> 00:09:15,223
 Leaving them out is a classification, not proof that the rest are payments: some
 
-126
-00:09:20,983 --> 00:09:24,810
+123
+00:09:15,223 --> 00:09:19,050
 transactions that look plain are part of the same data-writing activity.
 
-127
-00:09:25,960 --> 00:09:30,760
+124
+00:09:20,200 --> 00:09:25,000
 2026: the highest of the ten years, and why to read it carefully
 
-128
-00:09:31,560 --> 00:09:36,103
+125
+00:09:25,800 --> 00:09:30,343
 The 2026 elasticity in the main series, 0.32, is the highest
 
-129
-00:09:36,103 --> 00:09:40,040
+126
+00:09:30,343 --> 00:09:34,280
 in the ten years tested, on data through December 6.
 
-130
-00:09:40,360 --> 00:09:43,400
+127
+00:09:34,600 --> 00:09:37,640
 It is still well below the 0.5 bar.
 
-131
-00:09:43,720 --> 00:09:45,720
+128
+00:09:37,960 --> 00:09:39,960
 Two facts frame it.
 
-132
-00:09:46,040 --> 00:09:51,403
+129
+00:09:40,280 --> 00:09:45,643
 First, fees were near their floor: in 70% of 2026’s blocks the typical
 
-133
-00:09:51,403 --> 00:09:56,306
+130
+00:09:45,643 --> 00:09:50,546
 fee rate was 1 sat per virtual byte or less, against 47% in 2025
 
-134
-00:09:56,306 --> 00:10:00,520
+131
+00:09:50,546 --> 00:09:54,760
 and 3% in 2024 (the measure is defined in the methods).
 
-135
-00:10:00,840 --> 00:10:06,058
+132
+00:09:55,080 --> 00:10:00,298
 Second, the high figure belongs to the full count: leave data-carrying
 
-136
-00:10:06,058 --> 00:10:10,680
+133
+00:10:00,298 --> 00:10:04,920
 transactions out and the 2026 figure is 0.09, close to 2017’s.
 
-137
-00:10:11,000 --> 00:10:15,880
+134
+00:10:05,240 --> 00:10:10,120
 That is a contrast between two sets of transactions, not a measured cause.
 
-138
-00:10:16,200 --> 00:10:19,480
+135
+00:10:10,440 --> 00:10:13,720
 The fee-rate result also leans on the full count.
 
-139
-00:10:19,800 --> 00:10:24,960
+136
+00:10:14,040 --> 00:10:19,200
 Without data-carrying transactions, the rate accounts for about 55% of the
 
-140
-00:10:24,960 --> 00:10:30,120
+137
+00:10:19,200 --> 00:10:24,360
 elasticity rather than 72%, and was the larger part in only 5 of 10 years.
 
-141
-00:10:30,440 --> 00:10:33,816
+138
+00:10:24,680 --> 00:10:28,056
 Neither the fee floor nor data traffic is tested here
 
-142
-00:10:33,816 --> 00:10:37,000
+139
+00:10:28,056 --> 00:10:31,240
 as the cause of the 2026 figure; both are context.
 
-143
-00:10:38,150 --> 00:10:40,550
+140
+00:10:32,390 --> 00:10:34,790
 What the blockchain can’t tell us
 
-144
-00:10:41,350 --> 00:10:44,790
+141
+00:10:35,590 --> 00:10:39,030
 These are transactions, not people or purchases.
 
-145
-00:10:45,110 --> 00:10:48,607
+142
+00:10:39,350 --> 00:10:42,847
 One exchange withdrawal can carry dozens of customers’ payments,
 
-146
-00:10:48,607 --> 00:10:51,830
+143
+00:10:42,847 --> 00:10:46,070
 and the chain does not show what the exchange charged them.
 
-147
-00:10:52,150 --> 00:10:56,587
+144
+00:10:46,390 --> 00:10:50,827
 The value we measure is the total of a transaction’s outputs, which can include
 
-148
-00:10:56,587 --> 00:11:00,630
+145
+00:10:50,827 --> 00:10:54,870
 change and several payments, so it is not the amount of any one payment.
 
-149
-00:11:00,950 --> 00:11:05,142
+146
+00:10:55,190 --> 00:10:59,382
 A transaction’s value class is set at that day’s closing bitcoin price, so a
 
-150
-00:11:05,142 --> 00:11:09,554
+147
+00:10:59,382 --> 00:11:03,794
 transaction near a class boundary can fall on either side depending on the price
 
-151
-00:11:09,554 --> 00:11:09,830
+148
+00:11:03,794 --> 00:11:04,070
 used.
 
-152
-00:11:10,150 --> 00:11:14,446
+149
+00:11:04,390 --> 00:11:08,686
 The data-carrying classification is a rule about patterns: it flags
 
-153
-00:11:14,446 --> 00:11:18,550
+150
+00:11:08,686 --> 00:11:12,790
 transactions, it does not identify what any transaction was for.
 
-154
-00:11:18,870 --> 00:11:23,688
+151
+00:11:13,110 --> 00:11:17,928
 And this study does not tell apart the possible reasons behind the patterns, such
 
-155
-00:11:23,688 --> 00:11:28,269
+152
+00:11:17,928 --> 00:11:22,509
 as wallet fee settings and coin selection, batching, the mix of script types,
 
-156
-00:11:28,269 --> 00:11:32,790
+153
+00:11:22,509 --> 00:11:27,030
 congestion, changes in relay policy, or differences within a day or a block.
 
-157
-00:11:33,940 --> 00:11:36,180
+154
+00:11:28,180 --> 00:11:30,420
 The strongest counterargument
 
-158
-00:11:36,980 --> 00:11:40,471
+155
+00:11:31,220 --> 00:11:34,711
 What it suggests: that the heavier burden on small transactions
 
-159
-00:11:40,471 --> 00:11:44,074
+156
+00:11:34,711 --> 00:11:38,314
 matters less than it looks, because people who send small amounts
 
-160
-00:11:44,074 --> 00:11:46,900
+157
+00:11:38,314 --> 00:11:41,140
 can batch, wait for cheap days or use other layers.
 
-161
-00:11:47,220 --> 00:11:50,577
+158
+00:11:41,460 --> 00:11:44,817
 What else could explain the pattern: small transactions may come
 
-162
-00:11:50,577 --> 00:11:53,987
+159
+00:11:44,817 --> 00:11:48,227
 from wallets with different fee settings or coin selection, which
 
-163
-00:11:53,987 --> 00:11:56,820
+160
+00:11:48,227 --> 00:11:51,060
 would shape their burden alongside the pricing design.
 
-164
-00:11:57,140 --> 00:12:00,786
+161
+00:11:51,380 --> 00:11:55,026
 What would tell them apart: comparing small and large transactions
 
-165
-00:12:00,786 --> 00:12:04,155
+162
+00:11:55,026 --> 00:11:58,395
 in the same block, with the same wallet type and script type;
 
-166
-00:12:04,155 --> 00:12:06,420
+163
+00:11:58,395 --> 00:12:00,660
 this study does not make that comparison.
 
-167
-00:12:06,740 --> 00:12:10,250
+164
+00:12:00,980 --> 00:12:04,490
 What remains open: how much of small senders’ activity has
 
-168
-00:12:10,250 --> 00:12:13,700
+165
+00:12:04,490 --> 00:12:07,940
 already moved off the chain, which this study cannot see.
 
-169
-00:12:14,850 --> 00:12:16,450
+166
+00:12:09,090 --> 00:12:10,690
 What it means
 
-170
-00:12:17,250 --> 00:12:20,465
+167
+00:12:11,490 --> 00:12:14,705
 Bitcoin prices its scarce resource, block space, by
 
-171
-00:12:20,465 --> 00:12:23,490
+168
+00:12:14,705 --> 00:12:17,730
 the space used rather than by the value carried.
 
-172
-00:12:23,810 --> 00:12:27,164
+169
+00:12:18,050 --> 00:12:21,404
 The result is a fee that is far from proportional to value,
 
-173
-00:12:27,164 --> 00:12:30,290
+170
+00:12:21,404 --> 00:12:24,530
 so its weight falls most heavily on small transactions.
 
-174
-00:12:30,610 --> 00:12:34,538
+171
+00:12:24,850 --> 00:12:28,778
 In plain terms, bitcoin transaction fees exhibit substantially weaker
 
-175
-00:12:34,538 --> 00:12:39,207
+172
+00:12:28,778 --> 00:12:33,447
 proportionality to transferred value than conventional value-based payment pricing
 
-176
-00:12:39,207 --> 00:12:39,890
+173
+00:12:33,447 --> 00:12:34,130
 would imply.
 
-177
-00:12:40,210 --> 00:12:44,448
+174
+00:12:34,450 --> 00:12:38,688
 That is a statement about how the market prices settlement, not a judgement
 
-178
-00:12:44,448 --> 00:12:48,290
+175
+00:12:38,688 --> 00:12:42,530
 that it is unfair, and not evidence that anyone has been priced out.
 
-179
-00:12:49,440 --> 00:12:52,960
+176
+00:12:43,680 --> 00:12:47,200
 What changed in our understanding, and what comes next
 
-180
-00:12:53,760 --> 00:12:55,840
+177
+00:12:48,000 --> 00:12:50,080
 Version 1 showed the burden.
 
-181
-00:12:56,160 --> 00:13:00,818
+178
+00:12:50,400 --> 00:12:55,058
 Version 2 confirms, on nearly every eligible transaction from 2017 to
 
-182
-00:13:00,818 --> 00:13:05,544
+179
+00:12:55,058 --> 00:12:59,784
 December 6, 2026, that fees were far from value-based pricing in every
 
-183
-00:13:05,544 --> 00:13:10,000
+180
+00:12:59,784 --> 00:13:04,240
 year, and separates the two parts of the fee that rise with value.
 
-184
-00:13:10,320 --> 00:13:13,691
+181
+00:13:04,560 --> 00:13:07,931
 It also shows that recent small-transaction figures depend
 
-185
-00:13:13,691 --> 00:13:16,480
+182
+00:13:07,931 --> 00:13:10,720
 heavily on how data-carrying traffic is counted.
 
-186
-00:13:17,130 --> 00:13:20,730
+183
+00:13:11,370 --> 00:13:14,970
 Next questions (these feed our list of future studies):
 
-187
-00:13:21,380 --> 00:13:24,917
+184
+00:13:15,620 --> 00:13:19,157
 Why do higher-value transactions bid slightly more per byte,
 
-188
-00:13:24,917 --> 00:13:28,100
+185
+00:13:19,157 --> 00:13:22,340
 and does it change between busy and quiet fee markets?
 
-189
-00:13:28,750 --> 00:13:32,652
+186
+00:13:22,990 --> 00:13:26,892
 Tested on 2027’s transactions, which nobody has seen yet,
 
-190
-00:13:32,652 --> 00:13:35,870
+187
+00:13:26,892 --> 00:13:30,110
 do fees stay this far from value-based pricing?
 
-191
-00:13:36,520 --> 00:13:39,724
+188
+00:13:30,760 --> 00:13:33,964
 How far can transaction patterns tell economic payments
 
-192
-00:13:39,724 --> 00:13:41,880
+189
+00:13:33,964 --> 00:13:36,120
 apart from other uses of block space?
 
-193
-00:13:43,030 --> 00:13:44,870
+190
+00:13:37,270 --> 00:13:39,110
 What this means for you
 
-194
-00:13:45,670 --> 00:13:49,289
+191
+00:13:39,910 --> 00:13:43,529
 If you move small amounts on the base chain, the fee depends mostly
 
-195
-00:13:49,289 --> 00:13:52,961
+192
+00:13:43,529 --> 00:13:47,201
 on the space your transaction takes and the rate you bid, not on the
 
-196
-00:13:52,961 --> 00:13:56,310
+193
+00:13:47,201 --> 00:13:50,550
 amount, so it is likely to be a larger share of what you send.
 
-197
-00:13:56,630 --> 00:14:01,361
+194
+00:13:50,870 --> 00:13:55,601
 Whether sending less often in larger amounts, or using a payment layer built on top
 
-198
-00:14:01,361 --> 00:14:06,150
+195
+00:13:55,601 --> 00:14:00,390
 of Bitcoin, works out cheaper depends on your situation; this study did not test it.
 
-199
-00:14:07,300 --> 00:14:08,740
+196
+00:14:01,540 --> 00:14:02,980
 Questions
 
-200
-00:14:10,040 --> 00:14:13,320
+197
+00:14:04,280 --> 00:14:07,560
 Is this the same as saying fees ignore value?
 
-201
-00:14:14,120 --> 00:14:21,057
+198
+00:14:08,360 --> 00:14:15,297
 No. Fees do rise with value, just far less than in step with it: in the main series,
 
-202
-00:14:21,057 --> 00:14:26,920
+199
+00:14:15,297 --> 00:14:21,160
 roughly 0.1% to 0.3% more fee for 1% more value, depending on the year.
 
-203
-00:14:28,070 --> 00:14:30,950
+200
+00:14:22,310 --> 00:14:25,190
 Does this test say the pattern will continue?
 
-204
-00:14:31,750 --> 00:14:36,854
+201
+00:14:25,990 --> 00:14:31,094
 No. It removes the chance that our exploration sample was unusual, because it covers
 
-205
-00:14:36,854 --> 00:14:41,350
+202
+00:14:31,094 --> 00:14:35,590
 nearly every eligible transaction outside that sample over the same years.
 
-206
-00:14:41,670 --> 00:14:46,107
+203
+00:14:35,910 --> 00:14:40,347
 Whether the relationship holds in new data is a separate question: the same
 
-207
-00:14:46,107 --> 00:14:50,070
+204
+00:14:40,347 --> 00:14:44,310
 code will be run on 2027’s transactions, which nobody has seen yet.
 
-208
-00:14:51,220 --> 00:14:53,940
+205
+00:14:45,460 --> 00:14:48,180
 Why count transactions that carry data?
 
-209
-00:14:54,740 --> 00:14:59,060
+206
+00:14:48,980 --> 00:14:53,300
 The test counts everything, because that is what the fee market prices.
 
-210
-00:14:59,380 --> 00:15:02,141
+207
+00:14:53,620 --> 00:14:56,381
 For the recent small-transaction picture we show
 
-211
-00:15:02,141 --> 00:15:04,500
+208
+00:14:56,381 --> 00:14:58,740
 both ways, because the choice changes it.
 
-212
-00:15:05,650 --> 00:15:07,890
+209
+00:14:59,890 --> 00:15:02,130
 What changed from version 1?
 
-213
-00:15:08,690 --> 00:15:13,810
+210
+00:15:02,930 --> 00:15:08,050
 Version 1 measured the burden by size class from 2012 to 2025.
 
-214
-00:15:14,130 --> 00:15:19,545
+211
+00:15:08,370 --> 00:15:13,785
 Version 2 adds a test fixed before it was run, on nearly every eligible transaction
 
-215
-00:15:19,545 --> 00:15:24,829
+212
+00:15:13,785 --> 00:15:19,069
 from 2017 to December 6, 2026 outside our exploration sample, of how far fees are
 
-216
-00:15:24,829 --> 00:15:29,330
+213
+00:15:19,069 --> 00:15:23,570
 from value-based pricing and of the two reasons fees rise with value.
 
-217
-00:15:29,650 --> 00:15:32,690
+214
+00:15:23,890 --> 00:15:26,930
 Version 1’s results are unchanged and kept.
 
-218
-00:15:33,840 --> 00:15:36,000
+215
+00:15:28,080 --> 00:15:30,240
 Do you identify anyone?
 
-219
-00:15:36,800 --> 00:15:40,480
+216
+00:15:31,040 --> 00:15:34,720
 No. We publish yearly and daily totals only.
 
-220
-00:15:40,800 --> 00:15:44,480
+217
+00:15:35,040 --> 00:15:38,720
 No address, transaction or person is identified.
 
-221
-00:15:45,130 --> 00:15:49,324
+218
+00:15:39,370 --> 00:15:43,564
 That was "Why Bitcoin fees weigh more on small transactions",
 
-222
-00:15:49,324 --> 00:15:53,450
+219
+00:15:43,564 --> 00:15:47,690
 a study published by The Economic Node on December 26, 2026.
 
-223
-00:15:53,770 --> 00:15:56,914
+220
+00:15:48,010 --> 00:15:51,154
 You heard an AI-generated voice reading the published
 
-224
-00:15:56,914 --> 00:15:59,050
+221
+00:15:51,154 --> 00:15:53,290
 text, which a human editor approved.
 
-225
-00:15:59,370 --> 00:16:03,213
+222
+00:15:53,610 --> 00:15:57,453
 The full study, with its frozen protocol, data,
 
-226
-00:16:03,213 --> 00:16:06,810
+223
+00:15:57,453 --> 00:16:01,050
 code and reviews, is at theeconomicnode.com.
 
-227
-00:16:07,130 --> 00:16:10,090
+224
+00:16:01,370 --> 00:16:04,330
 Research, not financial advice.
 
