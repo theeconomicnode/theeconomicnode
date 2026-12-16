@@ -40,6 +40,7 @@ import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.dirname(HERE))
 import postqueue as q  # noqa: E402
 
 SITE = q.SITE
@@ -313,9 +314,10 @@ STRIP_H = 64   # the link strip under every chart posted to social media
 
 
 def short_url(study_dir):
-    """theeconomicnode.com/s/<id>: the short address (a redirect page built by build.py short_links()) of the study."""
-    st = json.load(open(os.path.join(study_dir, 'study.json'), encoding='utf-8'))
-    return SITE_HOST + f'/s/{str(st.get("id", "")).lstrip("0") or "0"}'
+    """theeconomicnode.com/s/<code>: the short address (a redirect page built by build.py short_links()) of the study;
+    letters only, never an internal study number (tools/shortlink.py, founder Dec 16, 2026)."""
+    import shortlink
+    return SITE_HOST + f'/s/{shortlink.code(os.path.basename(os.path.normpath(study_dir)))}'
 
 
 def link_strip(study_dir):
@@ -365,6 +367,16 @@ def claim_lines(cl):
     return out
 
 
+def lead(st):
+    """How a YouTube description opens (founder, Dec 16, 2026: the bare short answer, "Yes, strongly: ...", gave no
+    context): the reader's question, the short answer (scoped, as approved), and what the study does not show (outside
+    review, Dec 16: the one-sentence finding alone dropped scope that changes its meaning)."""
+    out = ([st['reader_question']] if st.get('reader_question') else []) + [st['short_answer']]
+    if st.get('does_not_show'):
+        out.append(f'What it does not show: {st["does_not_show"]}')
+    return '\n\n'.join(out)
+
+
 def narrated_video_text(M, ep, st, entry, url):
     """Description, title and alt text of a study's narrated YouTube video. Since Dec 13, 2026 the video reads only the
     page top (episode.json "video"); the podcast has the whole article."""
@@ -381,10 +393,11 @@ def narrated_video_text(M, ep, st, entry, url):
         what = ('The full study, read by an AI-generated voice from its published text (Phonon, an open-source text-to-speech '
                 'model). Apart from the opening and closing that say so, every word is the published text, approved by a human '
                 'editor. Tables and code are left out; the page is the authoritative version.')
-    desc = (f'{st["short_answer"]}\n\n{what}\n\nThe study, its frozen protocol, data, code and reviews: {url}\n\n'
+    desc = (f'{lead(st)}\n\n{what}\n\nThe study, its frozen protocol, data, code and reviews: {url}\n\n'
             + (f'Chapters\n{chap}\n\n' if len(chs) >= 3 else '') + q.SIGNOFF)
-    title = f'{entry["title"]} (narrated summary)' if top else f'{entry["title"]} (narrated study)'
-    title = title if len(title) <= 100 else entry['title'][:100]
+    # The title is the study's own (founder, Dec 16, 2026: no "(narrated summary)"); the AI voice is disclosed in the
+    # description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
+    title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
     dur = M.clock(v.get('duration_s', ep['duration_s']))
     alt = (f'Narrated video, {dur} long. An AI-generated voice reads the top of the study "{entry["title"]}" (its finding, '
            'summary and what it means) over a title card, one card per section and the study\'s key chart, with subtitles of '
@@ -577,14 +590,17 @@ def main(argv):
         spec = os.path.join(d, 'video.json')
         with open(spec, 'w', encoding='utf-8') as f:
             summary = st.get('finding_sentence') or st['short_answer']   # the published one-sentence finding, read aloud
-            json.dump({'title': entry['title'], 'kicker': 'Research', 'summary': summary, 'slides': [
+            cover = next((s['image'] for s in slides if kc and os.path.basename(s['image']) == os.path.basename(kc['file'])),
+                         slides[0]['image'])   # title card shows the key chart: it is the cover (founder, Dec 15, 2026)
+            json.dump({'title': entry['title'], 'kicker': 'The finding', 'summary': summary,
+                       'cover': os.path.relpath(cover, q.ROOT), 'slides': [
                 {'image': os.path.relpath(s['image'], q.ROOT), 'caption': s['caption']} for s in slides], 'url': url}, f, indent=2)
         subprocess.run([sys.executable, os.path.join(HERE, 'video.py'), spec, os.path.join(d, 'video.mp4')], check=True, cwd=q.ROOT)
         title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
                ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
-        desc = (f'{st["short_answer"]}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n' + q.SIGNOFF)
+        desc = (f'{lead(st)}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n' + q.SIGNOFF)
         # Founder, Dec 14, 2026: the video post carries the finding; a second post under it links the full study (a reply on
         # Bluesky and Threads; TikTok and Instagram join the parts, so the link lands in the caption). X keeps its house
         # rule: no link (a link post costs about 13 times as much and reaches fewer people).

@@ -1,5 +1,6 @@
 """
-translation.py: Translations of published pages (Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean) (studies and methods notes).
+translation.py: Translations of published pages (studies, methods notes and some site pages) into Spanish, Brazilian Portuguese,
+Simplified Chinese, Japanese, Korean, Turkish, Vietnamese, Hindi, Indonesian and German.
 
 How it works (details in translations/README.md):
   1. The English page is built as usual. Its readable text is split into segments: each run of text between block
@@ -37,7 +38,7 @@ LANGS = {
         'label': ('<b>Traducción.</b> Este texto fue traducido del inglés con IA, revisado por un segundo modelo de IA '
                   'y comprobado automáticamente para que cada cifra coincida con el original. La versión en inglés es la '
                   'oficial: si difieren, prevalece el inglés. Los gráficos, los datos y el código están en inglés.'),
-        'read_en': 'Leer el original en inglés',
+        'read_en': 'Leer el original en inglés', 'in_en': '(en inglés)', 'kept': 'Esta parte cambia con cada publicación y se muestra en inglés.',
         'peer': [r'revisi[oó]n(?:es)? (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'arbitraje por pares'],
     },
     'pt-BR': {
@@ -46,7 +47,7 @@ LANGS = {
         'label': ('<b>Tradução.</b> Este texto foi traduzido do inglês com IA, revisado por um segundo modelo de IA e '
                   'conferido automaticamente para que cada número coincida com o original. A versão em inglês é a '
                   'oficial: em caso de divergência, vale o inglês. Gráficos, dados e código estão em inglês.'),
-        'read_en': 'Ler o original em inglês',
+        'read_en': 'Ler o original em inglês', 'in_en': '(em inglês)', 'kept': 'Esta parte muda a cada publicação e aparece em inglês.',
         'peer': [r'revis[aã]o (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'avalia[cç][aã]o (?:por|entre) pares'],
     },
     'zh-Hans': {
@@ -54,7 +55,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>译文。</b>本文由人工智能从英文翻译，经第二个人工智能模型审查，并经自动核对，确保每个数字与原文一致。'
                   '英文版本为正式版本：如有出入，以英文为准。图表、数据和代码为英文。'),
-        'read_en': '阅读英文原文',
+        'read_en': '阅读英文原文', 'in_en': '（英文）', 'kept': '此部分随每次发布而更新，因此以英文显示。',
         'peer': [r'同行评审', r'同行评议', r'同行审查'],
     },
     'ja': {
@@ -62,7 +63,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>翻訳。</b>この文章はAIで英語から翻訳され、別のAIモデルによるレビューと、すべての数値が原文と一致するかの'
                   '自動チェックを経ています。正式な版は英語版です。相違がある場合は英語版が優先されます。図表、データ、コードは英語です。'),
-        'read_en': '英語の原文を読む',
+        'read_en': '英語の原文を読む', 'in_en': '（英語）', 'kept': 'この部分は公開のたびに更新されるため、英語で表示しています。',
         'peer': [r'査読', r'ピア・?レビュー', r'同僚評価'],
     },
     'ko': {
@@ -70,9 +71,101 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>번역문.</b> 이 글은 AI로 영어에서 번역되었으며, 두 번째 AI 모델의 검토와 모든 숫자가 원문과 일치하는지에 대한 '
                   '자동 확인을 거쳤습니다. 공식 버전은 영어판이며, 차이가 있으면 영어판이 우선합니다. 차트, 데이터, 코드는 영어로 되어 있습니다.'),
-        'read_en': '영어 원문 읽기',
+        'read_en': '영어 원문 읽기', 'in_en': '(영어)', 'kept': '이 부분은 발행할 때마다 바뀌므로 영어로 표시합니다.',
         'peer': [r'동료\s?심사', r'동료\s?평가', r'동료\s?검토', r'피어\s?리뷰'],
     },
+    # Founder, Dec 16, 2026: five more languages. Turkish, Vietnamese, Indonesian and German write numbers like Brazilian
+    # Portuguese (decimal comma, thousands point); Hindi like English, with international grouping (1,234,567, never
+    # lakh/crore grouping) and Latin digits. Vietnamese dates write the month as a number (ngày 9 tháng 12 năm 2026).
+    'tr': {
+        'dir': 'tr', 'html_lang': 'tr', 'og_locale': 'tr_TR', 'name': 'Türkçe', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Çeviri.</b> Bu metin yapay zekâ ile İngilizceden çevrildi, ikinci bir yapay zekâ modeli tarafından '
+                  'incelendi ve her sayının orijinalle aynı olduğu otomatik olarak denetlendi. Resmî sürüm İngilizce '
+                  'olandır: bir fark varsa İngilizce geçerlidir. Grafikler, veriler ve kod İngilizcedir.'),
+        'read_en': 'İngilizce orijinali okuyun', 'in_en': '(İngilizce)', 'kept': 'Bu bölüm her yayında değişir ve İngilizce gösterilir.',
+        'peer': [r'hakem değerlendirme', r'hakemli', r'akran değerlendirme', r'akran incelemesi', r'eş değerlendirme'],
+    },
+    'vi': {
+        'dir': 'vi', 'html_lang': 'vi', 'og_locale': 'vi_VN', 'name': 'Tiếng Việt', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': True,
+        'label': ('<b>Bản dịch.</b> Văn bản này được dịch từ tiếng Anh bằng AI, được một mô hình AI thứ hai rà soát và được '
+                  'kiểm tra tự động để mọi con số đều khớp với bản gốc. Bản tiếng Anh là bản chính thức: nếu có khác biệt, '
+                  'bản tiếng Anh được ưu tiên. Biểu đồ, dữ liệu và mã nguồn bằng tiếng Anh.'),
+        'read_en': 'Đọc bản gốc tiếng Anh', 'in_en': '(tiếng Anh)', 'kept': 'Phần này thay đổi theo mỗi lần xuất bản nên được hiển thị bằng tiếng Anh.',
+        'peer': [r'bình duyệt', r'phản biện đồng cấp', r'đánh giá đồng cấp', r'thẩm định đồng cấp'],
+    },
+    'hi': {
+        'dir': 'hi', 'html_lang': 'hi', 'og_locale': 'hi_IN', 'name': 'हिन्दी', 'decimal': '.', 'group': ',',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>अनुवाद।</b> यह पाठ AI की मदद से अंग्रेज़ी से अनुवाद किया गया है, एक दूसरे AI मॉडल ने इसकी समीक्षा की है, '
+                  'और स्वचालित जाँच से पक्का किया गया है कि हर संख्या मूल पाठ से मेल खाती है। आधिकारिक संस्करण अंग्रेज़ी वाला है: '
+                  'कोई अंतर हो तो अंग्रेज़ी संस्करण मान्य होगा। चार्ट, डेटा और कोड अंग्रेज़ी में हैं।'),
+        'read_en': 'मूल अंग्रेज़ी पाठ पढ़ें', 'in_en': '(अंग्रेज़ी में)', 'kept': 'यह हिस्सा हर प्रकाशन के साथ बदलता है, इसलिए अंग्रेज़ी में दिखाया गया है।',
+        'peer': [r'सहकर्मी\s?समीक्षा', r'समकक्ष\s?समीक्षा', r'पीयर\s?रिव्यू', r'peer[- ]?review'],
+    },
+    'id': {
+        'dir': 'id', 'html_lang': 'id', 'og_locale': 'id_ID', 'name': 'Bahasa Indonesia', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Terjemahan.</b> Teks ini diterjemahkan dari bahasa Inggris dengan AI, ditinjau oleh model AI kedua, dan '
+                  'diperiksa secara otomatis agar setiap angka sama dengan aslinya. Versi resmi adalah versi bahasa Inggris: '
+                  'jika ada perbedaan, yang berlaku adalah versi bahasa Inggris. Grafik, data, dan kode dalam bahasa Inggris.'),
+        'read_en': 'Baca versi asli bahasa Inggris', 'in_en': '(bahasa Inggris)', 'kept': 'Bagian ini berubah setiap kali ada publikasi dan ditampilkan dalam bahasa Inggris.',
+        'peer': [r'tinjauan sejawat', r'telaah sejawat', r'ditinjau (?:oleh )?(?:rekan )?sejawat', r'mitra bestari', r'peer[- ]?review'],
+    },
+    'de': {
+        'dir': 'de', 'html_lang': 'de', 'og_locale': 'de_DE', 'name': 'Deutsch', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Übersetzung.</b> Dieser Text wurde mit KI aus dem Englischen übersetzt, von einem zweiten KI-Modell '
+                  'geprüft und automatisch darauf kontrolliert, dass jede Zahl mit dem Original übereinstimmt. Maßgeblich '
+                  'ist die englische Fassung: Bei Abweichungen gilt das Englische. Grafiken, Daten und Code sind auf Englisch.'),
+        'read_en': 'Das englische Original lesen', 'in_en': '(auf Englisch)', 'kept': 'Dieser Teil ändert sich mit jeder Veröffentlichung und wird auf Englisch angezeigt.',
+        'peer': [r'peer[- ]?review', r'begutachtet', r'Begutachtung', r'Fachgutachten'],
+    },
+}
+# The language notice on English pages (build.py writes it into /lang.js; founder, Dec 16, 2026: a reader should never
+# feel they have left their language). Shown only to a reader whose language is one of ours: one they read our pages in
+# (remembered in their own browser), else their browser's language. A page live in that language: a link to our reviewed
+# translation. Any other page: a one-click machine translation, labelled as not reviewed by us, pointing back to the
+# English original. Never an automatic redirect, never a language switch in the header. gt: Google Translate's code.
+NOTICE = {
+    'es': {'gt': 'es', 'has': 'Esta página está disponible en español.', 'read': 'Leer en español',
+           'none': 'Esta página todavía no está disponible en español.', 'mt': 'Traducir al español',
+           'mt_note': 'Traducción automática de Google, no revisada por The Economic Node. El original en inglés es la versión oficial.',
+           'close': 'Cerrar'},
+    'pt-BR': {'gt': 'pt', 'has': 'Esta página está disponível em português.', 'read': 'Ler em português',
+              'none': 'Esta página ainda não está disponível em português.', 'mt': 'Traduzir para o português',
+              'mt_note': 'Tradução automática do Google, não revisada pelo The Economic Node. O original em inglês é a versão oficial.',
+              'close': 'Fechar'},
+    'zh-Hans': {'gt': 'zh-CN', 'has': '本页有中文版本。', 'read': '阅读中文版',
+                'none': '本页尚无中文版本。', 'mt': '机器翻译成中文',
+                'mt_note': '由 Google 机器翻译，未经 The Economic Node 审阅。以英文原文为准。', 'close': '关闭'},
+    'ja': {'gt': 'ja', 'has': 'このページには日本語版があります。', 'read': '日本語版を読む',
+           'none': 'このページはまだ日本語に翻訳されていません。', 'mt': '日本語に機械翻訳する',
+           'mt_note': 'Google による機械翻訳で、The Economic Node はレビューしていません。正式な版は英語の原文です。', 'close': '閉じる'},
+    'ko': {'gt': 'ko', 'has': '이 페이지는 한국어로도 볼 수 있습니다.', 'read': '한국어로 읽기',
+           'none': '이 페이지는 아직 한국어로 번역되지 않았습니다.', 'mt': '한국어로 기계 번역하기',
+           'mt_note': 'Google 기계 번역이며 The Economic Node가 검토하지 않았습니다. 공식 버전은 영어 원문입니다.', 'close': '닫기'},
+    'tr': {'gt': 'tr', 'has': 'Bu sayfanın Türkçesi var.', 'read': 'Türkçe okuyun',
+           'none': 'Bu sayfa henüz Türkçeye çevrilmedi.', 'mt': 'Türkçeye makine çevirisi',
+           'mt_note': 'Google makine çevirisidir, The Economic Node tarafından incelenmemiştir. Resmî sürüm İngilizce orijinaldir.',
+           'close': 'Kapat'},
+    'vi': {'gt': 'vi', 'has': 'Trang này có bản tiếng Việt.', 'read': 'Đọc bằng tiếng Việt',
+           'none': 'Trang này chưa có bản tiếng Việt.', 'mt': 'Dịch máy sang tiếng Việt',
+           'mt_note': 'Bản dịch máy của Google, chưa được The Economic Node rà soát. Bản gốc tiếng Anh là bản chính thức.',
+           'close': 'Đóng'},
+    'hi': {'gt': 'hi', 'has': 'यह पेज हिन्दी में भी उपलब्ध है।', 'read': 'हिन्दी में पढ़ें',
+           'none': 'यह पेज अभी हिन्दी में उपलब्ध नहीं है।', 'mt': 'हिन्दी में मशीन अनुवाद करें',
+           'mt_note': 'Google का मशीन अनुवाद, जिसकी The Economic Node ने समीक्षा नहीं की है। आधिकारिक संस्करण मूल अंग्रेज़ी पाठ है।',
+           'close': 'बंद करें'},
+    'id': {'gt': 'id', 'has': 'Halaman ini tersedia dalam bahasa Indonesia.', 'read': 'Baca dalam bahasa Indonesia',
+           'none': 'Halaman ini belum tersedia dalam bahasa Indonesia.', 'mt': 'Terjemahkan otomatis ke bahasa Indonesia',
+           'mt_note': 'Terjemahan mesin oleh Google, tidak ditinjau oleh The Economic Node. Versi resmi adalah naskah asli bahasa Inggris.',
+           'close': 'Tutup'},
+    'de': {'gt': 'de', 'has': 'Diese Seite gibt es auch auf Deutsch.', 'read': 'Auf Deutsch lesen',
+           'none': 'Diese Seite ist noch nicht auf Deutsch verfügbar.', 'mt': 'Maschinell ins Deutsche übersetzen',
+           'mt_note': 'Maschinelle Übersetzung von Google, nicht von The Economic Node geprüft. Maßgeblich ist das englische Original.',
+           'close': 'Schließen'},
 }
 MONTHS = {m: i for i, m in enumerate('January February March April May June July August September October November December'.split(), 1)}
 EN_PEER = r'peer[- ]review'
@@ -88,6 +181,64 @@ ATTRS = ('alt', 'title', 'aria-label')
 # blocks this tool injects (<!--tr-->), and English-only blocks build.py marks (<!--en-only-->, e.g. the reader-support
 # box, whose payment pages are English): removed before extracting and from translated pages
 MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
+# Parts of a page that change with every publication (a count of studies, a list generated from the records) would take
+# its translations offline after each release until the next review. build.py marks them <!--tr-keep-->...<!--/tr-keep-->:
+# they are left out of the text that is translated and reviewed, and appear on the translated page as they are on the
+# English page, marked lang="en". <!--tr-keep:list--> marks a list of our pages (the research register): an item whose page
+# is live in the reader's language shows that translation's own reviewed title and description, linked to it; any other
+# item stays in English, labelled as such. So a new publication never takes these pages offline, and an edit to their
+# fixed text still makes them stale, like any page.
+KEEP = re.compile(r'<!--tr-keep(:list)?-->(.*?)<!--/tr-keep-->', re.S)
+KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
+# Site pages translated besides studies and methods notes (founder, Dec 16, 2026). Contact, the media kit, Terms,
+# Privacy and the methods page stay in English.
+SITE_PAGES = ('/research/', '/about/', '/subscribe/')
+
+def strip_keep(doc):
+    """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
+    n = iter(range(10 ** 6))
+    return KEEP.sub(lambda m: f'<div data-tr-keep="{next(n)}"></div>', doc)
+
+def fill_keep(doc, full, lang, live):
+    """Puts the kept blocks of the English page (full) back into its translation (doc). live: {english path: (title,
+    description)} of the pages live in lang."""
+    L = LANGS[lang]; blocks = KEEP.findall(full)
+    def item(m):
+        attrs, inner = m.group(1), m.group(2)
+        a = re.search(r'<a class="pt" href="([^"#?]+)[^"]*">.*?</a>', inner, re.S)
+        if not a: return m.group(0)
+        if a.group(1) in live:
+            t, d = live[a.group(1)]
+            thumb = re.search(r'<a class="thumb"[^>]*>.*?</a>', inner, re.S)
+            thumb = thumb.group(0).replace('<img ', '<img lang="en" ', 1) if thumb else ''
+            return (f'<li{attrs} lang="{L["html_lang"]}">{thumb}<div><a class="pt" href="{tr_path(a.group(1), lang)}">{t}</a>'
+                    + (f'<p class="rsum">{d}</p>' if d else '') + '</div></li>')
+        return (f'<li{attrs}>' + inner[:a.end()] + f' <span class="muted" lang="{L["html_lang"]}">{L["in_en"]}</span>'
+                + inner[a.end():] + '</li>')
+    def slot(m):
+        i = int(m.group(1))
+        if i >= len(blocks): return ''
+        kind, body = blocks[i]
+        if kind: return '<div lang="en">' + re.sub(r'<li\b([^>]*)>(.*?)</li>', item, body, flags=re.S) + '</div>'
+        return f'<div class="tr-kept"><p class="muted" lang="{L["html_lang"]}">{L["kept"]}</p><div lang="en">{body}</div></div>'
+    return KEEP_SLOT.sub(slot, doc)
+
+def localize_links(doc, lang, live):
+    """Links on a translated page to our pages that are live in the same language go to those translations (the logo
+    to the language's landing page). Links marked hreflang (the link to the English original) are left alone. Links to
+    our pages that are not live in the language are marked hreflang="en"."""
+    def tag(m):
+        t = m.group(0)
+        if 'hreflang=' in t: return t
+        h = re.search(r'href="(/[^"#?]*)([^"]*)"', t)
+        if not h: return t
+        if h.group(1) in live: return t[:h.start()] + f'href="{tr_path(h.group(1), lang)}{h.group(2)}"' + t[h.end():]
+        # a page of ours that is not live in this language: say so to the browser (hreflang), and lang.js offers the
+        # reader a machine translation there; files (data, feeds) are not pages
+        dirs = tuple('/' + L['dir'] + '/' for L in LANGS.values())
+        if h.group(1).endswith('/') and not h.group(1).startswith(dirs): return t[:-1] + ' hreflang="en">'
+        return t
+    return re.sub(r'<a\b[^>]*>', tag, doc)
 
 def sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
 
@@ -159,7 +310,46 @@ def extract(doc):
     return head + segs
 
 def key_of(path): return path.strip('/')
-def tr_path(path, lang): return '/' + LANGS[lang]['dir'] + '/' + key_of(path) + '/'
+
+# ---------- language landing pages ----------
+# Founder, Dec 15, 2026: each language gets a landing page (/es/, /pt/, /zh/, /ja/, /ko/) instead of a translation of the
+# English homepage, which changes too often to keep reviewed. Its fixed text is translations/_home/source.html (an
+# English source like any page: translated, checked and reviewed the same way, under the key '_home'); the list of
+# that language's live pages is filled in at build time from their own reviewed titles and descriptions, so it needs
+# no review and never goes stale. The English homepage, not this source, is the page the landing pages stand in for.
+HOME = '/_home/'
+HOME_SRC = os.path.join(TDIR, '_home', 'source.html')
+GROUPS = (('research', '/research/'), ('methods', '/methods/'))
+
+def home_doc(dist):
+    """The English source of the landing pages: the built homepage's shell (head, header, footer) with its own title,
+    description and <main> replaced by translations/_home/source.html. None if the homepage is not built."""
+    f = os.path.join(dist, 'index.html')
+    if not os.path.isfile(f) or not os.path.isfile(HOME_SRC): return None
+    doc, src = open(f, encoding='utf-8').read(), open(HOME_SRC, encoding='utf-8').read()
+    meta = json.loads(re.match(r'<!--(.*?)-->', src, re.S).group(1)); body = src[src.index('-->') + 3:].strip()
+    doc = MARK.sub('', doc)
+    doc = re.sub(r'\n?<meta name="ten:translate-(?:title|description)" content="[^"]*">', '', doc)
+    doc = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(meta["title"], quote=False)}</title>', doc, count=1, flags=re.S)
+    doc = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(meta['description']) + m.group(2), doc, count=1)
+    return re.sub(r'(<main id="main">).*(</main>)', lambda m: m.group(1) + '\n' + body + '\n' + m.group(2), doc, count=1, flags=re.S)
+
+def source_doc(dist, path):
+    """The built English text that a translation of path is made from, or None if it is not published."""
+    if path == HOME: return home_doc(dist)
+    f = dist_file(dist, path)
+    return strip_keep(open(f, encoding='utf-8').read()) if os.path.isfile(f) else None
+
+def fill_home(doc, lang, live):
+    """Puts the list of a language's live pages ({english path: (title, description)}) into its landing page; a group
+    with no live page is left out with its heading."""
+    for g, prefix in GROUPS:
+        items = ''.join(f'<li><a class="pt" href="{tr_path(p, lang)}">{t}</a>' + (f'<br><small>{d}</small>' if d else '') + '</li>'
+                        for p, (t, d) in sorted(live.items()) if p.startswith(prefix) and p not in SITE_PAGES)
+        pat = re.compile(r'<section class="tr-group" data-group="' + g + r'">.*?</section>\n?', re.S)
+        doc = pat.sub((lambda m: m.group(0).replace(f'<!--tr-pages:{g}-->', f'<ul class="pubs">{items}</ul>')) if items else '', doc)
+    return doc
+def tr_path(path, lang): return '/' + LANGS[lang]['dir'] + '/' + ('' if path in (HOME, '/') else key_of(path) + '/')
 def tfile(path, lang): return os.path.join(TDIR, key_of(path), lang + '.json')
 def rfile(path, lang): return os.path.join(TDIR, key_of(path), f'review-{lang}.json')
 
@@ -247,6 +437,7 @@ def check_pairs(segs, trs, lang):
         if tr is None: errs.append(f'[{i}] not translated (or the English changed): {plain(s["en"])[:70]}'); continue
         ne, _ = _numbers(s['en'], 'en', months=LANGS[lang]['months']); nt, bad = _numbers(tr, lang, s['en'])
         errs += [f'[{i}] {b}' for b in bad]
+        if re.search(r'(?![0-9])\d', tr): errs.append(f'[{i}] write digits as 0-9 (no native or full-width digits), as the English does')
         if ne != nt: errs.append(f'[{i}] numbers differ: English {ne}, translation {nt}')
         if s['kind'] == 'text':
             te, ce = _inline(s['en']); tt, ct = _inline(tr)
@@ -335,7 +526,8 @@ def hreflang_block(base, en_path, langs):
 def assemble(doc, path, lang, trs, segs, base, langs):
     """The translated page: the English page with every segment replaced, then marked as a translation."""
     L = LANGS[lang]; doc = MARK.sub('', doc)
-    en_url, url = base + path, base + tr_path(path, lang)
+    en_path = '/' if path == HOME else path   # a landing page stands in for the English homepage
+    en_url, url = base + en_path, base + tr_path(path, lang)
     title = desc = None
     body = [(s, tr) for s, tr in zip(segs, trs) if s['start'] is not None]
     for s, tr in zip(segs, trs):
@@ -352,6 +544,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
         return f'{m.group(1)}="{urljoin(path, v)}"'
     doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
     doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
+    doc = re.sub(r'(<meta name="citation_language" content=")[^"]*(")', lambda m: m.group(1) + L['html_lang'].split('-')[0] + m.group(2), doc, count=1)
     doc = re.sub(r'<title>.*?</title>', f'<title>{_title_tag(title, lang)}</title>', doc, count=1, flags=re.S)
     for attr, val in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc),
                       ('name="twitter:title"', title), ('name="twitter:description"', desc),
@@ -361,9 +554,9 @@ def assemble(doc, path, lang, trs, segs, base, langs):
         doc = doc.replace('</head>', f'<meta property="og:locale" content="{L["og_locale"]}">\n</head>', 1)
     doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc, count=1)
     doc = _ld(doc, en_url, url, L['html_lang'], title, desc)
-    doc = doc.replace('</head>', hreflang_block(base, path, langs) + '</head>', 1)
-    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]} '
-             f'<a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.</p></aside><!--/tr-->\n')
+    doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
+    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]}'
+             + (f' <a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME else '') + '</p></aside><!--/tr-->\n')
     m = re.search(r'</h1>\n?', doc)
     return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
 
@@ -379,14 +572,17 @@ def dist_file(dist, path):
     return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
 
 def build_translations(dist, base, log=print):
-    """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready'.
-    Returns {translated url: date} for the sitemap."""
-    urls = {}
-    for path in pages_with_translations():
-        src = dist_file(dist, path)
-        if not os.path.isfile(src):
+    """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready':
+    studies and methods notes first, then the site pages (whose lists show the translations now live), then each
+    language's landing page (if its text is ready and the language has a live page). Last, links between live
+    translations in one language are pointed at each other. Returns {translated url: date} for the sitemap."""
+    urls, live, written = {}, {lang: {} for lang in LANGS}, {lang: [] for lang in LANGS}
+    paths = [p for p in pages_with_translations() if p != HOME]
+    for path in [p for p in paths if p not in SITE_PAGES] + [p for p in paths if p in SITE_PAGES]:
+        f = dist_file(dist, path)
+        if not os.path.isfile(f):
             log(f'Translation skipped: {path} is not a published English page'); continue
-        doc = open(src, encoding='utf-8').read()
+        full = open(f, encoding='utf-8').read(); doc = strip_keep(full)
         ready = []
         for lang in LANGS:
             st, details = status(path, doc, lang)
@@ -398,7 +594,35 @@ def build_translations(dist, base, log=print):
             trs, _ = match(segs, load(tfile(path, lang)))
             out = dist_file(dist, tr_path(path, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(assemble(doc, path, lang, trs, segs, base, ready))
+            open(out, 'w', encoding='utf-8').write(fill_keep(assemble(doc, path, lang, trs, segs, base, ready), full, lang, live[lang]))
+            written[lang].append(out)
             urls[base + tr_path(path, lang)] = (load(rfile(path, lang)) or {}).get('date')
-        open(src, 'w', encoding='utf-8').write(mark_english(doc, path, base, ready))
+            head = {s['kind']: tr for s, tr in zip(segs, trs) if s['kind'] in ('title', 'description')}
+            live[lang][path] = (head.get('title', path), head.get('description', ''))
+        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, ready))
+    doc = home_doc(dist)
+    ready = []
+    if doc is not None:
+        for lang in LANGS:
+            st, details = status(HOME, doc, lang)
+            if st == 'ready' and live[lang]: ready.append(lang)
+            elif st == 'ready': log(f'Landing page not published: {tr_path(HOME, lang)} has no live translated page yet')
+            elif st != 'missing': log(f'Landing page not published: {tr_path(HOME, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
+        segs = extract(doc)
+        for lang in ready:
+            trs, _ = match(segs, load(tfile(HOME, lang)))
+            out = dist_file(dist, tr_path(HOME, lang))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, ready), lang, live[lang]))
+            written[lang].append(out)
+            urls[base + tr_path(HOME, lang)] = max((urls.get(base + tr_path(p, lang)) or '' for p in live[lang]), default='') or None
+        if ready:
+            f = os.path.join(dist, 'index.html')
+            english = open(f, encoding='utf-8').read()   # read before opening for writing, which empties the file
+            open(f, 'w', encoding='utf-8').write(mark_english(english, '/', base, ready))
+    for lang in LANGS:
+        targets = set(live[lang]) | ({'/'} if lang in ready else set())
+        for out in written[lang]:
+            page = open(out, encoding='utf-8').read()
+            open(out, 'w', encoding='utf-8').write(localize_links(page, lang, targets))
     return urls

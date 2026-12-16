@@ -83,6 +83,8 @@ class PodcastTests(unittest.TestCase):
                 return 200, url, '', {}
             if url.endswith('a.mp3'):
                 return 200, url, '', {'Content-Length': audio_len}
+            if 'itunes.apple.com/lookup' in url:
+                return 200, url, json.dumps({'results': [{'wrapperType': 'podcastEpisode', 'trackName': t} for t in spotify_titles]}), {}
             if 'open.spotify.com/embed/show/' in url:
                 return 200, url, f'<script id="__NEXT_DATA__" type="application/json">{nd}</script>', {}
             return 404, url, '', {}
