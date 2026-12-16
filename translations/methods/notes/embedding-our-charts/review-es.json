@@ -1,60 +1,52 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "es",
- "translation_sha256": "1651066033da1fd3291b709364d947b173a62abc1d862898df6aab05f011280e",
+ "translation_sha256": "afc4944665cebac80725f40670839cffb765bde85276ea8d6bae0e5e0a44461f",
  "source_sha256": "5d4bfb85b83eb8563a83d862cd516fb7a27399c72813436e1c4bb14d9f192903",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24926,
- "tokens_in": 6247,
- "tokens_out": 3061,
- "cost_usd": 0.0216,
+ "bytes_sent": 24972,
+ "tokens_in": 6254,
+ "tokens_out": 2258,
+ "cost_usd": 0.0175,
  "usage": {
-  "prompt_tokens": 6247,
-  "completion_tokens": 3061,
-  "total_tokens": 9308,
+  "prompt_tokens": 6254,
+  "completion_tokens": 2258,
+  "total_tokens": 8512,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2648,
+   "reasoning_tokens": 1961,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The main chart’s finding must not read as a decline in the size of the amounts, and the instructions should preserve the scope of SVG resizing and identify which data the separate notes cover.",
+ "verdict": "Only after the fixes below. Segment 32 specifies a measure of decline that the English leaves unstated and changes the scope of the study’s caveat about how prices are set.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Se puede ampliar a cualquier tamaño” covers enlargement only. “It scales to any size” also covers reduction without blurring.",
-   "fix": "Se puede ampliar o reducir a cualquier tamaño sin perder nitidez."
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Son cada vez menos frecuentes” makes the finding specifically about declining frequency. “Bitcoin-round amounts falling” does not specify whether the decline is in frequency, count, share, or another measure.",
+   "fix": "Su gráfico principal muestra un descenso para los importes redondos en bitcoin"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 32,
-   "problem": "“Un descenso en los importes redondos en bitcoin” can read as a decrease in the monetary size of the amounts. The finding is that bitcoin-round amounts occur less often, not that the amounts themselves are smaller.",
-   "fix": "El gráfico principal del estudio muestra que disminuye la frecuencia de los importes redondos en bitcoin"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“Trabajar con los propios datos” can mean working with the reader’s own data. “Working with the data itself” refers to working directly with the study’s data.",
-   "fix": "y trabajar directamente con los datos del estudio"
+   "problem": "“Tengan precios en dólares, ni en bitcoin” can refer to prices being displayed or quoted in those currencies. The English caveat is about whether prices are set in either currency, not whether a converted price is shown.",
+   "fix": "«Ningún resultado de este estudio muestra que los precios de los bienes o servicios se fijen en dólares o en bitcoin»"
   }
  ],
  "could_not_verify": [
-  "The chart and the study’s measure definition were not supplied, so I could not verify whether the decline in segment 32 is in the count or the share of outputs. The proposed wording does not specify either.",
-  "The live interface labels, the SVG credit band, and the HTML and Markdown examples referenced in the text were not supplied."
+  "The exact measure behind the decline in segment 32: the chart and its data were not supplied."
  ],
  "responses": {}
 }
