@@ -1,0 +1,90 @@
+"""Tests for the Substack copy of the weekly digest (tools/distribute/substack_mirror.py)."""
+import datetime as dt, json, os, sys, tempfile, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import substack_mirror as M  # noqa: E402
+
+DIGEST = ('Subject: The Economic Node this week: 1 new publication\n\nIntro.\n\n'
+          '![A chart](https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/outputs/trend.svg)\n\n'
+          '![No card](https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/outputs/nope.svg)\n\nEnd.')
+
+
+class FakeApi:
+    def __init__(self): self.posts = []
+    def create_draft_from_markdown(self, **kw):
+        self.posts.append(kw); return {'draft': {'id': 1}, 'publish': {'canonical_url': 'https://x.substack.com/p/a'}}
+
+
+class Mirror(unittest.TestCase):
+    def test_prepare_swaps_svg_for_png_card_and_keeps_text(self):
+        title, md = M.prepare(DIGEST)
+        self.assertEqual(title, 'The Economic Node this week: 1 new publication')
+        self.assertIn('/research/does-anyone-price-in-bitcoin/cards/trend.png', md)
+        self.assertNotIn('.svg', md)
+        self.assertIn('Intro.', md); self.assertIn('End.', md)
+
+    def test_only_new_digests_from_switch_on_day_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'digest'))
+            for day in ('2026-12-14', '2026-12-21'):
+                open(os.path.join(d, 'digest', f'{day}.md'), 'w').write(DIGEST)
+            env = {'SUBSTACK_ENABLED': 'true', 'SUBSTACK_COOKIE': 'abc', 'SUBSTACK_PUBLICATION_URL': 'https://x.substack.com'}
+            old = {k: os.environ.get(k) for k in env}; os.environ.update(env)
+            try:
+                api = FakeApi()
+                M.main(['--state', d], api=api, today=dt.date(2026, 12, 21))
+                self.assertEqual(len(api.posts), 1)                  # 2026-12-14 predates the switch-on day
+                M.main(['--state', d], api=api, today=dt.date(2026, 12, 22))
+                self.assertEqual(len(api.posts), 1)                  # never twice
+                rec = json.load(open(os.path.join(d, 'digest', 'substack.json')))
+                self.assertEqual(rec['_start'], '2026-12-21')
+            finally:
+                for k, v in old.items():
+                    os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+    def test_backfill_one_a_day_oldest_first_then_digest_not_duplicated(self):
+        pubs = [{'id': f'study:s{i}:v1', 'kind': 'study', 'title': f'Study {i}', 'date': f'2026-12-1{i}',
+                 'url': f'https://theeconomicnode.com/research/s{i}/', 'question': 'Q?', 'finding': 'F.',
+                 'version': 1, 'chart': None} for i in (2, 1)]
+        api, rec = FakeApi(), {}
+        self.assertEqual(M.backfill_one('.', rec, api, False, dt.date(2026, 12, 16), pubs=sorted(pubs, key=lambda x: x['date'])), 'study:s1:v1')
+        self.assertEqual(len(api.posts), 1)
+        self.assertEqual(api.posts[0]['title'], 'Study 1')
+        self.assertNotIn('subscribed', api.posts[0]['markdown'])
+        M.backfill_one('.', rec, api, False, dt.date(2026, 12, 17), pubs=pubs)
+        self.assertIsNone(M.backfill_one('.', rec, api, False, dt.date(2026, 12, 18), pubs=pubs))
+        self.assertEqual(len(api.posts), 2)
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'digest'))
+            open(os.path.join(d, 'digest', '2026-12-21.md'), 'w').write(DIGEST)
+            json.dump({'study:s1:v1': {'date': '2026-12-21'}}, open(os.path.join(d, 'digest', 'sent.json'), 'w'))
+            json.dump(dict(rec, _start='2026-12-16'), open(os.path.join(d, 'digest', 'substack.json'), 'w'))
+            env = {'SUBSTACK_ENABLED': 'true', 'SUBSTACK_COOKIE': 'abc', 'SUBSTACK_PUBLICATION_URL': 'https://x.substack.com'}
+            old = {k: os.environ.get(k) for k in env}; os.environ.update(env)
+            try:
+                M.main(['--state', d], api=api, today=dt.date(2026, 12, 21))
+                self.assertEqual(len(api.posts), 2)                  # its only study was already posted
+            finally:
+                for k, v in old.items():
+                    os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+    def test_retry_only_on_cloudflare_check(self):
+        calls = []
+        def flaky():
+            calls.append(1)
+            if len(calls) < 3:
+                raise RuntimeError('APIError(code=403): <title>Just a moment...</title>')
+            return 'ok'
+        self.assertEqual(M.retry(flaky, waits=(1, 1, 1), sleep=lambda s: None), 'ok')
+        def broken():
+            raise RuntimeError('APIError(code=401): not signed in')
+        with self.assertRaises(RuntimeError):
+            M.retry(broken, waits=(1,), sleep=lambda s: None)
+
+    def test_off_by_default(self):
+        os.environ.pop('SUBSTACK_ENABLED', None)
+        self.assertEqual(M.main(['--state', tempfile.gettempdir()]), 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -2,6 +2,10 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
+  # Daily rebuild (founder approval, December 16, 2026): the release calendar drops past dates and a new chartbook
+  # edition appears on the 1st of each month without waiting for a merge (tools/chartbook.py).
+  schedule:
+    - cron: '23 9 * * *'
   workflow_dispatch:
     inputs:
       indexnow_all:
@@ -10,6 +14,7 @@ on:
         default: false
 permissions:
   contents: read
+  pull-requests: read
   pages: write
   id-token: write
 concurrency:
@@ -57,9 +62,14 @@ jobs:
           fi
       - name: Parquet copies of the datasets (tools/reuse.py; the build skips them without pyarrow)
         run: pip install --quiet pyarrow
+      - name: Release bookings held in open release pull requests, for the release calendar (never fails the build)
+        run: python3 tools/chartbook.py bookings "$RUNNER_TEMP/bookings.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: python3 build.py --check
         env:
           SHARED_FILE: ${{ runner.temp }}/shared.json
+          BOOKINGS_FILE: ${{ runner.temp }}/bookings.json
       - name: Reused figures must match their source study (no deploy on mismatch; tools/consistency_check.py)
         run: python3 tools/consistency_check.py
       - name: Published outputs must rebuild from their data and code (no deploy on mismatch)

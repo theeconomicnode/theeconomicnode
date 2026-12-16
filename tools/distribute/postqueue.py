@@ -362,7 +362,7 @@ def check_post(post, published=None):
     return E, W
 
 
-VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic'}
+VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror'}
 
 
 def release_asset(release, name):
@@ -701,7 +701,7 @@ def mirror_platforms(post):
     if post.kind == 'test' or not set(post.platforms or []) - {'email'}:
         return []
     if post.data.get('video'):
-        if not _vertical_video(post):
+        if not _vertical_video(post) or post.data['video'].get('mirror') is False:   # mirror = false: YouTube only
             return []
         # The Shorts (YouTube only) carry a long description: Threads takes only the captioned video, whose text fits.
         return ['tiktok', 'instagram', 'facebook'] + (['threads'] if set(post.platforms) & set(SOCIAL) else [])
