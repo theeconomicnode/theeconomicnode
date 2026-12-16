@@ -1,66 +1,68 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "30ba59f4d4de00d54e3fabc2d2c88e4b82adea0efbcc9fc958f5cf8b66ee0381",
+ "post_sha256": "6a5f2c052ca24f0051090d1c8b1965900b6798ed75401f640b6006490f705fc2",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "febd4ee2f960fef673b5702a8f430ed45f720c4574dc964034584ce076c6597a",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.065,
+ "cost_usd": 0.0718,
  "usage": {
-  "prompt_tokens": 19476,
-  "completion_tokens": 2600,
-  "total_tokens": 22076,
+  "prompt_tokens": 19475,
+  "completion_tokens": 3285,
+  "total_tokens": 22760,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1887,
+   "reasoning_tokens": 2560,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The 21% and 39% figures are supported for the stated population, and the study’s fixed-rate comparison supports the direction of the effect; the post should make clearer what fell and what remains unresolved.",
+ "verdict": "No publication blocker: the 21% and 39% figures match the study and are scoped to eligible coins existing at each quarter’s start. Make the ageing-only comparison explicitly hypothetical, retain the unresolved caveat, and check the chart credit and end date.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 3,
    "where": "Bluesky, Nostr and X part 1; claim table",
-   "problem": "“So less moves even at unchanged rates by age” (X: “so less moves even if each age is spent as often as before”) is supported as a hypothetical comparison. But “less moves” leaves the measure implicit: it is the yearly share of the value of existing coins spent, not the total amount of bitcoin moved. The study does not settle how much of the observed slowdown ageing explains.",
-   "fix": "Replace the final sentence with: “Older coins alone would explain part of the fall in the yearly spending rate for existing coins. How much of the slowdown is just older coins is unresolved.”"
+   "problem": "“So less moves even at unchanged rates by age,” X’s “so less moves even if each age is spent as often as before,” and the claim table’s “older coins means less movement” compress a modelled comparison into a general statement. The direction is supported, but the study held rates at their 2013–16 levels by age, measured spending from existing coins, and did not settle how much of the observed slowdown ageing explains. The claim table quotes the motivation for the comparison rather than its result.",
+   "fix": "Replace the closing sentence with: “For existing coins, the yearly rate would have fallen at 2013–16 rates by age. How much is ageing is open.” In the claim table, cite the page’s “First, ageing alone” comparison and “How much is just older coins? Not settled”."
   },
   {
    "id": "F2",
-   "severity": "minor",
+   "severity": "major",
    "rule": 5,
-   "where": "Bluesky and Nostr part 1, chart",
-   "problem": "The supplied chart description gives the measure and the range “2012 to 2026”, but does not name the source or say that 2026 is a partial year. The image itself was not supplied, so those details may already be visible there.",
-   "fix": "Retain the existing description and make sure the chart or its caption includes “Source: The Economic Node” and “2026 is to December 11, a partial year.”"
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "The alt text gives the chart’s units and a meaningful description, but “2012 to 2026” does not identify 2026 as a partial year, and the supplied text gives no source credit.",
+   "fix": "For any version retaining the chart, use the published credit and date note: “Source: The Economic Node.” and “2026 is to December 11, a partial year.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 1, image attachment",
-   "problem": "The supplied “Stacked area chart” alt text indicates a chart attachment for X, where the house format is text only.",
-   "fix": "Remove the chart and its alt text from X. Keep the 21% and 39% figures in the text."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Coins” is not defined for a newcomer, and “1,000 sats+” and “4+ years old” use shorthand where the source uses plain language. Defining a coin also helps distinguish its age from how long someone held bitcoin.",
+   "fix": "Use the source’s “separate pieces of bitcoin” to explain coins, and write “1,000 sats or more” and “four or more years old”."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1, terminology",
-   "problem": "“Coins of 1,000 sats+” (X: “coins of 1,000 sats or more”) leaves two terms unexplained for a newcomer: a coin here is a separate piece of bitcoin, not a whole bitcoin, and a sat is a unit of bitcoin.",
-   "fix": "Use “1,000 sats or more” rather than “1,000 sats+”. Where space permits, use the source’s short glosses: “A separate piece of bitcoin” and “a sat is a hundred-millionth of a bitcoin.”"
+   "where": "X part 1 image alt",
+   "problem": "The supplied “image alt” indicates a planned chart attachment, but the house format for X is text only.",
+   "fix": "Keep the X text and remove the image attachment and its alt text."
   }
  ],
  "could_not_verify": [
-  "Whether the chart image itself retains the source credit, the partial-year note and the published caption; only the alt text was supplied."
+  "Whether the chart artwork itself retains its source credit, units, date range and caption; only the alt text was supplied."
  ],
- "responses": {}
+ "responses": {},
+ "reused_from": "5a23dc1f7f89"
 }

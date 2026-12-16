@@ -1,66 +1,91 @@
 {
  "post": "2026-12-26-why-bitcoin-fees-weigh-more-on-small-transactions-bank-two-answers",
- "post_sha256": "fc713504f7edc74ae83b07cfe64a9d1306434aca2844dca99404292b1c695337",
+ "post_sha256": "656ba0f0e07cce2f362cf8e0c36e74ffd8ca6fd1af4d23663c4652a98185e141",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "dedeb06d2fa82d6659b50029bb04f8efc8e60f8140a7e0774db09d993d2237c4",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0227,
+ "reviewed_with": 6,
+ "cost_usd": 0.0215,
  "usage": {
-  "prompt_tokens": 22360,
-  "completion_tokens": 6861,
-  "total_tokens": 29221,
+  "prompt_tokens": 23079,
+  "completion_tokens": 8281,
+  "total_tokens": 31360,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2825,
+   "reasoning_tokens": 3558,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block as written. The two answers and the space ratios are supported, but the post does not delimit what the 72% measures or which transactions and years the comparisons cover.",
+ "verdict": "Block until the 72% figure is tied to the ten-year mean fitted relationship in the full eligible analysis. The 3.8 and 4.0 space ratios are correct, but the comparison should not read as an exact breakdown of the fee gap.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1; claim table",
-   "problem": "“Across transactions, mostly a higher bid per byte (about 72%)” and “In the trend across transactions” leave 72% unqualified. It is the fee-rate share of the equal-weighted mean of the annual fitted elasticities in the full-count series, not a share of fees or a result for any transaction population. With data-pattern matches excluded, the corresponding share is about 55%.",
-   "fix": "Specify “nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026”, then use “Averaged over the ten years, the fee rate accounts for about 72% of the elasticity”. Gloss elasticity as “the percentage rise in the fee for a 1% rise in value” and identify the series as “counting all transactions” within that population."
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "“Mostly a higher bid per byte (about 72%)” does not identify what the percentage is of, the years averaged, or the population. The chart's “all transactions” does not establish that these are the eligible transactions in the study, with data-carrying transactions retained. The 72% is not a share of fees or a result for either population indiscriminately.",
+   "fix": "Use “Averaged over the ten years, the fee rate accounts for about 72% of the elasticity.” Identify this as “the fitted relationship” on “nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026,” counting data-carrying transactions."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1; claim table",
-   "problem": "“Mostly size, 3.8 times the space (4.0 without data-carrying)” gives the space ratios but not the fee gaps they are meant to explain. It also leaves the average sounding pooled and does not distinguish this comparison from the exact split of the fitted slope. The claim table gives only the data-excluded space ratio.",
-   "fix": "Add “averaging the ten years equally (on a logarithmic scale)” and retain the source’s paired ratios: “about 4.0 times as much space and paid about 5.7 times the fee” without data-carrying transactions, and “counting all transactions: 3.8 and 6.7 times”. Add: “This is a comparison, not an exact breakdown”."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post switches populations for “3.8 times the space (4.0 without data-carrying)” but does not say that the rate result also changes when those transactions are excluded. “Mostly” becomes a much narrower result in that series.",
+   "fix": "Add “Without data-carrying transactions, the rate accounts for about 55% of the elasticity rather than 72%, and was the larger part in only 5 of 10 years.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 image alt",
-   "problem": "“2017 to 2026” does not identify the partial final year, and “elasticity (all transactions)” does not explain the unit or identify the source population.",
-   "fix": "Use “2017 to December 6, 2026”, define elasticity as “the percentage rise in the fee for a 1% rise in value”, and retain the credit: “Source: The Economic Node, nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample”."
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Mostly size: about 3.8 times the space” gives the space ratio but not the fee gap it is compared with. Next to the fitted breakdown, it can make the large–small comparison sound like a second exact breakdown.",
+   "fix": "Give both ratios: “the average transaction of $10,000 or more took about 4.0 times as much space and paid about 5.7 times the fee of the average transaction under $100 (counting all transactions: 3.8 and 6.7 times).” Add “This is a comparison, not an exact breakdown.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bid per byte” leaves out the measurement term used in the study, and the alt text introduces “elasticity” without explaining it.",
+   "fix": "Use “bid per virtual byte of block space” and gloss elasticity as “the percentage rise in the fee for a 1% rise in value.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 chart",
+   "problem": "“Stacked bar chart, 2017 to 2026” gives the takeaway but does not state the December 6 cutoff, explain the slope units, or give the chart source credit.",
+   "fix": "Retain “Each year’s elasticity split into its size part and its fee-rate part,” gloss elasticity as “the percentage rise in the fee for a 1% rise in value,” and retain the source line beginning “Source: The Economic Node” and ending “2017 to December 6, 2026 (run of December 14, 2026).”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 4,
+   "where": "Claim table",
+   "problem": "The support for “large took about 4.0 times the space” checks the data-excluded figure but leaves the posted 3.8 figure untraced and omits the averaging basis.",
+   "fix": "Include “averaging the ten years equally (on a logarithmic scale)” and the source's parenthetical “(counting all transactions: 3.8 and 6.7 times).”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
    "where": "X, part 1 image",
-   "problem": "The supplied “image alt” indicates an image in a version that should be text only.",
-   "fix": "Remove the X image and its alt text; retain the two comparisons in the post text."
+   "problem": "The supplied “image alt” indicates an attachment on a text-only channel.",
+   "fix": "Remove the attachment and its alt text; keep the distinction between the fitted relationship and the large–small comparison in the post text."
   }
  ],
  "could_not_verify": [
-  "Whether the Bluesky and Nostr chart images themselves retain the published source credit, units and caption."
+  "Whether the Bluesky and Nostr chart artwork retains the published units, source credit, partial-year context and caption."
  ],
  "responses": {}
 }

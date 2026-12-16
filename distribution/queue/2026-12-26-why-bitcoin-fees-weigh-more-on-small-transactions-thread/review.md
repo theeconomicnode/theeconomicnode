@@ -1,20 +1,18 @@
 # Outside review of 2026-12-26-why-bitcoin-fees-weigh-more-on-small-transactions-thread
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-15, about $0.02 (one call shared by 5 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.02 (one call shared by 6 posts on the same source).
 
-Block as written. The figures are supported, but part 1 makes a fitted annual relationship read like a result for individual transactions, and part 2 drops the measured population for the earlier comparison.
+Block until the opening distinguishes the annual fitted relationship from what happened to individual transactions. The thread otherwise preserves the direction of the historical fee-burden comparison and correctly calls the 2026 contrast non-causal.
 
 ## Findings
 
-- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “For nearly every eligible transaction … 100 times the value went with 1.5 to 4.3 times the fee” makes the range sound as though it describes individual transactions. It is what the annual fitted estimates imply, not a comparison between particular transactions.  
-  Fix: Use “On these estimates, a 100-fold increase in transaction value was associated with only a 1.5- to 4.3-fold increase in the fee.” Keep the population and date range as the basis of the estimates, not as a qualifier on individual transactions.
-- **F2** (critical, rule 2, Bluesky, Nostr and X, part 2): “In every year 2012–2025 transactions under $100 gave up a far larger share” starts a separate comparison without saying that it covers eligible transactions measured in version 1. Part 1's population applies to a different run and period.  
-  Fix: Introduce the comparison with “Our first version of this study measured every eligible transaction from 2012 to 2025, grouped by its dollar value”. For the 2021 comparison, retain “at least 1% of their value in fees”.
-- **F3** (major, rule 2, Bluesky, Nostr and X, parts 1–3): “The value a transaction moves” and “their value” do not say what the study counts. “Transactions, not people or purchases” is a useful caveat, but it does not explain that the recorded value can include change returned to the sender.  
-  Fix: Add to part 3: “The value we measure is the total of a transaction’s outputs, which can include change and several payments, so it is not the amount of any one payment.”
-- **F4** (major, rule 3, Bluesky, Nostr and X, part 3): “2026’s 0.32 counts all transactions” does not name the measure and can be read more broadly than the full-count series introduced earlier. The contrast is between two sets within the study, not between all Bitcoin transactions and a subset.  
-  Fix: Use “The 2026 elasticity in the main series, 0.32” and gloss elasticity as “the percentage rise in the fee for a 1% rise in value”. Keep “That is a contrast between two sets of transactions, not a measured cause.”
-- **F5** (major, rule 5, Bluesky, Nostr and X, parts 1 and 2 image alt): The descriptions beginning “Dot chart” and “Line chart” give dates and meaningful descriptions but omit source credits. In the dot-chart alt, “all eligible transactions between 0.08 and 0.32” also makes the range sound like transaction-level values rather than annual estimates.  
-  Fix: Use “each dot is one year” and “in the main series between 0.08 (2017) and 0.32 (2026)”. Retain the separate source lines: “Source: The Economic Node, nearly every eligible transaction on our own full node outside the 1-in-100 exploration sample, 2017 to December 6, 2026” and “Source: The Economic Node, main run of December 10, 2026.”
-- **F6** (minor, rule 0, X, parts 1 and 2 images): The supplied “image alt” entries indicate images in a version that should be text only.  
-  Fix: Remove the X images and their alt text; retain the findings in the thread text.
+- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “For nearly every eligible transaction … 100 times the value went with 1.5 to 4.3 times the fee” assigns a range implied by annual fitted relationships to individual transactions. Nearly every eligible transaction was the population studied, not a population for which each transaction obeyed that range.  
+  Fix: Separate the population from the result: “The test covers nearly every eligible transaction from 2017 to December 6, 2026” and “On these estimates, a 100-fold increase in transaction value was associated with a 1.5- to 4.3-fold increase in the fee.”
+- **F2** (major, rule 2, Bluesky, Nostr and X, part 2): “So small transactions bear more” does not tell readers that the 2012–2025 comparison is a separate version 1 result, and “paid at least 1%” leaves the denominator unstated in that sentence.  
+  Fix: Start with “Our first version of this study measured every eligible transaction from 2012 to 2025.” Use “In 2021, three in four small transactions paid at least 1% of their value in fees; fewer than one in a hundred large ones did.”
+- **F3** (major, rule 3, Bluesky, Nostr and X, part 3): “2026's 0.32 counts all transactions” does not say what 0.32 measures, and “all transactions” obscures that this is the main series within the eligible analysis, not literally every transaction. The earlier scope and the non-causal caveat help, but the numbers remain hard to interpret.  
+  Fix: Use “The 2026 elasticity in the main series, 0.32,” explain it as “the percentage rise in the fee for a 1% rise in value,” and say “leave data-carrying transactions out and the 2026 figure is 0.09.”
+- **F4** (major, rule 5, Bluesky and Nostr, part 1 and part 2 charts): The supplied “Dot chart” and “Line chart” descriptions contain dates and takeaways but not the published source credits. The dot chart also leaves the units of 0.08 to 0.32 implicit.  
+  Fix: Use “the percentage rise in the fee for a 1% rise in value” for the dot chart and retain its full-node source credit, including the exploration-sample exclusion. For the line chart, retain “Share of transactions paying at least 1% of their value in fees, by transaction size, 2014–2025” and “Source: The Economic Node, main run of December 10, 2026.”
+- **F5** (minor, rule 0, X, parts 1 and 2): Both parts supply an “image alt” for a text-only channel, and part 1 uses “only” where the numeric comparison already makes the point.  
+  Fix: Remove both attachments and their alt text, and delete “only.”
