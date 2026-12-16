@@ -1,7 +1,7 @@
 FROM python:3.12-slim
-RUN useradd -m -u 1000 user
+RUN useradd -u 1000 user && mkdir /app && chown user /app
 USER user
-WORKDIR /home/user/app
+WORKDIR /app
 COPY --chown=user app.py .
 EXPOSE 7860
 CMD ["python3", "-u", "app.py"]
