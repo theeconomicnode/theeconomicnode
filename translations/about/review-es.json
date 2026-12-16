@@ -1,0 +1,108 @@
+{
+ "page": "/about/",
+ "lang": "es",
+ "translation_sha256": "8670d441688c231ae4f187435b391debebcc4fe1f4755dffd61d7ec1aa73b2e7",
+ "source_sha256": "068743c4f3947706a949cf22653c3ab4476685a392585203ee39fbdaff08fa76",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 26738,
+ "tokens_in": 6071,
+ "tokens_out": 4025,
+ "cost_usd": 0.0262,
+ "usage": {
+  "prompt_tokens": 6071,
+  "completion_tokens": 4025,
+  "total_tokens": 10096,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2610,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2927,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation overstates the independence of the AI reviewers and changes the meaning of several statements about the research and its funding and services.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“Para la economía en general” can mean implications for the economy itself. The English refers to implications for economics as a field of study.",
+   "fix": "lo que podría sugerir para la ciencia económica en general"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Coordinarse con dinero” makes money the means of coordination. In “coordinate money,” money is what people coordinate.",
+   "fix": "Desde 2009, Bitcoin ha permitido a personas de todo el mundo coordinar el uso del dinero sin que nadie esté al mando"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“La mayor parte del análisis, el código, la redacción y la revisión” can be read as assigning AI most of the analysis but all of the coding, drafting and reviewing. The English applies “most” to the work across the list.",
+   "fix": "<b>Dirigida por IA, aprobada por personas</b><span>Los sistemas de IA se encargan de la mayor parte del trabajo de análisis, programación, redacción y revisión; un editor humano elige las preguntas y aprueba cada publicación.</span>"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Revisores de IA independientes” claims independence. “Separate AI reviewers” says that different AI systems perform the review, not that they are independent.",
+   "fix": "<b>Métodos comprobables</b><span>Pruebas fijadas antes de la ejecución de confirmación y luego cuestionadas por otros sistemas de IA que actúan como revisores.</span>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Resultados abiertos” narrows “Open outputs” to research results. The heading also covers the code, data, reviews and responses released with the study.",
+   "fix": "<b>Materiales de investigación abiertos</b><span>Cada estudio se publica con su código de análisis, sus datos agregados, sus revisiones y nuestras respuestas.</span>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Fuentes de datos” means data sources generally. The English says the project does not sell data feeds, a specific form of ongoing data delivery.",
+   "fix": "No vendemos paneles ni flujos de datos."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Un segundo desarrollador independiente” adds a claim of independence where “a second, separate developer” only identifies a different developer. “Revisiones de sistemas de IA” can also be read as reviews of the systems rather than reviews performed by them.",
+   "fix": "La mayor parte del trabajo de investigación (análisis, código, redacción, reproducción y revisiones) la hacen sistemas de IA, con revisiones a cargo de sistemas de IA de un segundo desarrollador, distinto del primero."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Análisis de riesgo crediticio” captures only the risk assessment part of “credit underwriting,” which also involves decisions about granting credit.",
+   "fix": "una trayectoria en ventas, operaciones y evaluación y aprobación de créditos en grandes instituciones financieras"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Becas de investigación” suggests awards to individuals. “Research grants” also covers funding awarded to projects or organizations, so the translation narrows the funding disclosure.",
+   "fix": "El proyecto acoge el apoyo sin restricciones, las subvenciones para la investigación y la financiación institucional."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Extracciones de datos a medida de sus medidas” obscures that the extracts are drawn from the project's own metrics. “Una fuente mantenida y documentada” describes a data source rather than the ongoing feed offered as an alternative to a one-off extract.",
+   "fix": "También puede preparar selecciones a medida de los datos de sus métricas para uso propio de una organización, ya sea en forma de un extracto puntual o de un flujo de datos que se mantiene y se documenta."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 33: “Early-stage investor in Bitcoin and technology companies” can mean investment in Bitcoin itself and in technology companies, or investment in Bitcoin companies and technology companies. The Spanish chooses the second reading; the English does not settle which was intended."
+ ],
+ "responses": {}
+}
