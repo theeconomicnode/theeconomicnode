@@ -14,8 +14,8 @@
   },
   {
    "kind": "text",
-   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 14, 2026</span>",
-   "tr": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">버전 1.1 · 발행: 2026년 12월 14일</span>"
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 14, 2026 · Last revised December 16, 2026</span>",
+   "tr": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">버전 1.1 · 발행: 2026년 12월 14일 · 최종 수정: 2026년 12월 16일</span>"
   },
   {
    "kind": "text",
@@ -85,12 +85,12 @@
   {
    "kind": "text",
    "en": "A bitcoin balance is held as a set of <b>coins</b>. Each one is created by a transaction and used up whole by a later one, with any change returned to the sender as a new coin. Coin sizes aren't fixed like banknotes: they come out of whatever amounts are sent, plus change. So we grouped every coin of 1,000 sats or more into eight size bands, from 1,000–10,000 sats up to 100 BTC or more. A coin never changes band, so by adding up every coin created and spent since the first block we know how much bitcoin each band held on every day.",
-   "tr": "비트코인 잔액은 <b>코인</b>들의 묶음으로 보유됩니다. 각 코인은 한 트랜잭션이 만들고 나중의 트랜잭션이 통째로 써 버리며, 잔돈은 새 코인으로 보낸 사람에게 돌아옵니다. 코인 크기는 지폐의 액면가처럼 정해져 있지 않습니다. 각 코인의 크기는 보낸 금액이나 돌려받는 잔돈에 따라 정해집니다. 그래서 1,000 sats 이상의 모든 코인을 1,000–10,000 sats부터 100 BTC 이상까지 여덟 개의 크기 구간으로 나누었습니다. 코인은 구간을 바꾸지 않으므로, 첫 블록부터 각 구간에서 만들어진 코인과 지출된 코인을 각각 집계하면 각 구간이 매일 얼마의 비트코인을 보유했는지 알 수 있습니다."
+   "tr": "비트코인 잔액은 <b>코인</b>들의 묶음으로 보유됩니다. 각 코인은 한 트랜잭션이 만들고 나중의 트랜잭션이 통째로 써 버리며, 잔돈은 새 코인으로 보낸 사람에게 돌아옵니다. 코인 크기는 지폐의 액면가처럼 정해져 있지 않습니다. 각 코인의 크기는 보낸 금액이나 돌려받는 잔돈에 따라 정해집니다. 그래서 1,000 sats 이상의 모든 코인을 1,000–10,000 sats부터 100 BTC 이상까지 여덟 개의 크기 구간으로 나누었습니다. 코인은 구간을 바꾸지 않으므로, 첫 블록부터 각 구간에서 생성된 코인의 금액을 누적해 더하고 지출된 코인의 금액을 빼면 각 구간의 일별 비트코인 보유량을 알 수 있습니다."
   },
   {
    "kind": "text",
    "en": "We measure how often each size is spent, for the amount it holds: the bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day. Researchers call this <b><dfn>turnover</dfn></b>. A turnover of 10 means the band spent ten times its average holdings in a year. It does not mean each coin moved ten times: every coin is spent only once, and many never move.",
-   "tr": "각 크기가 보유량 대비로 얼마나 자주 지출되는지를 측정합니다. 한 해 동안 한 크기 구간에서 지출된 비트코인을, 그 구간이 평균적인 하루에 보유한 비트코인으로 나눈 값입니다. 연구자들은 이를 <b><dfn>회전</dfn></b>이라고 부릅니다. 회전이 10이라면 그 구간이 한 해 동안 평균 보유량의 열 배를 지출했다는 뜻입니다. 각 코인이 열 번 움직였다는 뜻은 아닙니다. 각 코인은 한 번만 지출할 수 있고, 아예 움직이지 않는 코인도 많습니다."
+   "tr": "각 크기가 보유량 대비로 얼마나 자주 지출되는지를 측정합니다. 한 해 동안 해당 크기 구간에서 지출된 비트코인 금액을 그해 해당 구간의 일평균 비트코인 보유량으로 나눈 값입니다. 연구자들은 이를 <b><dfn>회전</dfn></b>이라고 부릅니다. 회전이 10이라면 그 구간이 한 해 동안 평균 보유량의 열 배를 지출했다는 뜻입니다. 각 코인이 열 번 움직였다는 뜻은 아닙니다. 각 코인은 한 번만 지출할 수 있고, 아예 움직이지 않는 코인도 많습니다."
   },
   {
    "kind": "text",
@@ -385,12 +385,12 @@
   {
    "kind": "text",
    "en": "Of the three periods, 2020–22 was the busiest for coins of 100 BTC or more (the single busiest years were 2022, 2016 and 2021). Very large coins being spent soon after they were created were a big part of it. Coins of 10,000 BTC or more made up 54% of all the bitcoin spent from coins of 100 BTC or more in those three years, against 5% in 2014–19. The ones that were spent had existed for 0.7 days on average, a simple average over coins, so it doesn't say how many were spent within a day. Very large coins moving quickly may resemble the internal shuffling that <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> and others describe in exchanges' and custodians' wallets. We did not test that, and the chain cannot show who moved them.",
-   "tr": "세 기간 중 2020–22년이 100 BTC 이상 코인에게 가장 활발했습니다(단일 연도로 가장 활발했던 해는 2022년, 2016년, 2021년). 생성된 뒤 얼마 지나지 않아 지출된 초대형 코인이 이 시기의 활발한 움직임에서 큰 몫을 했습니다. 이 세 해 동안 100 BTC 이상 코인에서 지출된 전체 비트코인 중 54%를 10,000 BTC 이상 코인이 차지했고, 2014–19년에는 5%였습니다. 지출된 이 초대형 코인은 생성된 뒤 지출될 때까지 평균 0.7일이 걸렸습니다. 이는 코인별 단순 평균이므로 하루 안에 지출된 코인이 몇 개였는지는 알려 주지 않습니다. 아주 큰 코인이 빨리 움직이는 것은 <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> 등이 거래소와 수탁 기관 지갑에서 설명하는 내부 이동과 비슷할 수 있습니다. 우리는 이를 검정하지 않았으며, 누가 그것을 옮겼는지는 체인이 보여 줄 수 없습니다."
+   "tr": "세 기간 중 2020–22년이 100 BTC 이상 코인에게 가장 활발했습니다(단일 연도로 가장 활발했던 해는 2022년, 2016년, 2021년). 생성된 뒤 얼마 지나지 않아 지출된 초대형 코인이 이 시기의 활발한 움직임에서 큰 몫을 했습니다. 이 세 해 동안 100 BTC 이상 코인에서 지출된 전체 비트코인 중 54%를 10,000 BTC 이상 코인이 차지했고, 2014–19년에는 5%였습니다. 지출된 이 초대형 코인은 생성된 뒤 지출될 때까지 평균 0.7일이 걸렸습니다. 이는 코인별 단순 평균이므로 하루 안에 지출된 코인이 몇 개였는지는 알려 주지 않습니다. 아주 큰 코인이 빨리 움직이는 것은 <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> 등이 설명한 거래소와 수탁 기관 지갑의 내부 이동과 비슷할 수 있습니다. 우리는 이를 검정하지 않았으며, 누가 그것을 옮겼는지는 체인이 보여 줄 수 없습니다."
   },
   {
    "kind": "text",
    "en": "The very largest coins: a burst of quick re-spending",
-   "tr": "가장 큰 코인: 빠른 재지출의 집중"
+   "tr": "초대형 코인: 빠른 재지출이 한때 급증했습니다"
   },
   {
    "kind": "text",
@@ -450,7 +450,7 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> each column is the share of all bitcoin spent from coins of 100 BTC or more that came from coins of 10,000 BTC or more. Below each column is how old those very large coins were, on average over coins, when spent.",
-   "tr": "<b>읽는 법:</b> 각 막대는 100 BTC 이상 코인에서 지출된 전체 비트코인 중 10,000 BTC 이상 코인에서 나온 비중입니다. 각 막대 아래에는 그 아주 큰 코인들이 지출될 때 평균(코인 기준) 몇 살이었는지 적었습니다."
+   "tr": "<b>읽는 법:</b> 각 막대는 100 BTC 이상 코인에서 지출된 전체 비트코인 중 10,000 BTC 이상 코인에서 나온 비중입니다. 각 막대 아래에는 해당 초대형 코인이 생성된 뒤 지출되기까지 걸린 기간을 코인별로 평균한 값이 표시됩니다."
   },
   {
    "kind": "text",
@@ -650,7 +650,7 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> each line ends at how many times a year coins of 100 BTC or more were spent in one period. The hollow dot is 2026 to December 8, annualised, a year we had not looked at when the test was fixed. The pre-set check was whether it fell to half the 2020–22 level or below.",
-   "tr": "<b>읽는 법:</b> 각 선은 한 기간에 100 BTC 이상 코인이 연간 몇 번 지출되었는지에서 끝납니다. 속이 빈 점은 2026년 12월 8일까지의 연율 환산값으로, 검정을 고정할 때 아직 보지 않았던 해입니다. 미리 정한 점검은 그것이 2020–22년 수준의 절반 이하로 떨어졌는지였습니다."
+   "tr": "<b>읽는 법:</b> 각 선은 한 기간에 100 BTC 이상 코인이 연간 몇 번 지출되었는지에서 끝납니다. 속이 빈 점은 2026년 12월 8일까지의 데이터를 연율로 환산한 값입니다. 검정을 확정할 때는 그해 데이터를 아직 살펴보지 않았습니다. 미리 정한 점검은 그것이 2020–22년 수준의 절반 이하로 떨어졌는지였습니다."
   },
   {
    "kind": "text",
@@ -670,7 +670,7 @@
   {
    "kind": "text",
    "en": "The data count <b>coins, not people</b>. We can't say who holds a size band or why it moves, and we don't try to identify anyone. The measure counts every movement of a coin, including transfers between one owner's own wallets, change and merging coins together. It is coin movement, not money changing hands between different people. A busy band can still hold many coins that never move. The bands are in bitcoin, so their dollar value changed a great deal over time: 1,000–10,000 sats was worth about half a cent to five cents in 2014 and about $1 to $10 in 2025, at the average daily closing price of each year. Coins under 1,000 sats were left out by a rule set in advance. Payments on second layers such as the Lightning Network don't appear at all. Two features of the measure push in opposite directions: coins created and spent within the same day add to spending but never to the end-of-day holdings, which raises the rate for coins that are re-spent quickly; lost or long-unmoved coins stay in holdings, which lowers it.",
-   "tr": "데이터는 <b>사람이 아니라 코인</b>을 셉니다. 누가 어떤 크기 구간을 보유하는지, 왜 그것이 움직이는지는 말할 수 없으며, 누구도 식별하려 하지 않습니다. 이 척도는 한 소유자의 자기 지갑 사이 이체, 잔돈, 코인 합치기를 포함해 코인의 모든 움직임을 셉니다. 이것은 코인의 움직임이지, 서로 다른 사람 사이에서 돈의 주인이 바뀌는 것이 아닙니다. 활발한 구간에도 한 번도 움직이지 않는 코인이 많이 있을 수 있습니다. 구간은 비트코인 단위이므로 달러 가치는 시간에 따라 크게 바뀌었습니다. 각 해의 일별 종가 평균으로 보면 1,000–10,000 sats는 2014년에 약 반 센트에서 오 센트, 2025년에 약 1달러에서 10달러였습니다. 1,000 sats 미만 코인은 미리 정한 규칙에 따라 제외했습니다. 라이트닝 네트워크 같은 세컨드 레이어의 지불은 전혀 나타나지 않습니다. 이 척도의 두 가지 특징은 반대 방향으로 작용합니다. 같은 날 만들어지고 지출된 코인은 지출액에는 포함되지만 하루가 끝날 때의 보유량에는 포함되지 않으므로, 빠르게 재지출되는 코인의 회전을 높입니다. 잃어버렸거나 오랫동안 움직이지 않은 코인은 보유량에 남아 회전을 낮춥니다."
+   "tr": "데이터는 <b>사람이 아니라 코인</b>을 셉니다. 각 크기 구간에 속하는 코인을 누가 보유하는지, 그 코인이 왜 움직이는지는 알 수 없으며, 누구도 식별하려 하지 않습니다. 이 척도는 한 소유자의 자기 지갑 사이 이체, 잔돈, 코인 합치기를 포함해 코인의 모든 움직임을 셉니다. 이것은 코인의 움직임이지, 서로 다른 사람 사이에서 돈의 주인이 바뀌는 것이 아닙니다. 활발한 구간에도 한 번도 움직이지 않는 코인이 많이 있을 수 있습니다. 구간은 비트코인 단위이므로 달러 가치는 시간에 따라 크게 바뀌었습니다. 각 해의 일별 종가 평균으로 보면 1,000–10,000 sats는 2014년에 약 반 센트에서 오 센트, 2025년에 약 1달러에서 10달러였습니다. 1,000 sats 미만 코인은 미리 정한 규칙에 따라 제외했습니다. 라이트닝 네트워크 같은 세컨드 레이어의 지불은 전혀 나타나지 않습니다. 이 척도의 두 가지 특징은 반대 방향으로 작용합니다. 같은 날 만들어지고 지출된 코인은 지출액에는 포함되지만 하루가 끝날 때의 보유량에는 포함되지 않으므로, 빠르게 재지출되는 코인의 회전을 높입니다. 잃어버렸거나 오랫동안 움직이지 않은 코인은 보유량에 남아 회전을 낮춥니다."
   },
   {
    "kind": "text",
@@ -680,7 +680,7 @@
   {
    "kind": "text",
    "en": "<b>What it suggests:</b> the link between coin size and movement changed, so Bitcoin's coin sizes are used differently now than in its first decade. <b>What else could explain it?</b> The narrowing could come from a few large operators changing how they manage wallets, from fees making small coins costlier or cheaper to move in different years, or from more bitcoin settling into middle-sized coins that are held, without any change in how often anyone spends. So could wallets' coin-selection and change defaults, batching and consolidation, and price moves that shift amounts across fixed bitcoin bands. Some of these change the spending, some the amount held, some both, and none is tested here. <b>What tells them apart:</b> our breakdown shows that the middle sizes slowed largely because more bitcoin sits in them, and the top sizes mostly because less was spent. It cannot say who did either. <b>Unresolved:</b> whether the change reflects how individual holders behave is not visible in this measure.",
-   "tr": "<b>시사하는 점:</b> 코인 크기와 움직임 사이의 관계가 바뀌었으므로, 비트코인의 코인 크기는 첫 십 년과는 다르게 쓰이고 있습니다. <b>다른 설명이 가능한가?</b> 격차가 좁혀진 것은 몇몇 대형 운영자가 지갑 관리 방식을 바꾸었기 때문일 수도 있고, 수수료 때문에 해마다 작은 코인을 옮기는 비용이 오르거나 내렸기 때문일 수도 있으며, 누구의 지출 빈도도 바뀌지 않은 채, 보유 상태로 남아 있는 중간 크기 코인에 더 많은 비트코인이 쌓였기 때문일 수도 있습니다. 지갑의 코인 선택과 잔돈 기본 설정, 일괄 처리와 통합, 그리고 금액을 고정된 비트코인 구간 사이로 옮기는 가격 변동도 마찬가지입니다. 이 중 일부는 지출을, 일부는 보유량을, 일부는 둘 다를 바꾸며, 여기서는 어느 것도 검정하지 않았습니다. <b>이들을 구분하는 것:</b> 우리의 분해는 중간 크기가 느려진 것은 주로 그 안의 비트코인이 늘었기 때문이고, 위쪽 크기는 주로 지출이 줄었기 때문임을 보여 줍니다. 누가 각각을 했는지는 알 수 없습니다. <b>미해결:</b> 이 변화가 개별 보유자의 행동을 반영하는지는 이 척도로는 보이지 않습니다."
+   "tr": "<b>시사하는 점:</b> 코인 크기와 움직임 사이의 관계가 바뀌었으므로, 비트코인의 코인 크기는 첫 십 년과는 다르게 쓰이고 있습니다. <b>다른 설명이 가능한가?</b> 격차가 좁혀진 것은 몇몇 대형 운영자가 지갑 관리 방식을 바꾸었기 때문일 수도 있고, 수수료 때문에 연도에 따라 작은 코인을 옮기는 비용이 더 높거나 더 낮았기 때문일 수도 있으며, 누구의 지출 빈도도 바뀌지 않은 채, 보유 상태로 남아 있는 중간 크기 코인에 더 많은 비트코인이 쌓였기 때문일 수도 있습니다. 지갑의 기본 코인 선택 방식과 기본 잔돈 처리 방식, 일괄 처리와 통합, 그리고 금액을 고정된 비트코인 구간 사이로 옮기는 가격 변동도 마찬가지입니다. 이 중 일부는 지출을, 일부는 보유량을, 일부는 둘 다를 바꾸며, 여기서는 어느 것도 검정하지 않았습니다. <b>이들을 구분하는 것:</b> 우리의 분해는 중간 크기가 느려진 것은 주로 그 안의 비트코인이 늘었기 때문이고, 위쪽 크기는 주로 지출이 줄었기 때문임을 보여 줍니다. 누가 각각을 했는지는 알 수 없습니다. <b>미해결:</b> 이 변화가 개별 보유자의 행동을 반영하는지는 이 척도로는 보이지 않습니다."
   },
   {
    "kind": "text",
@@ -884,8 +884,8 @@
   },
   {
    "kind": "text",
-   "en": "From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band (b1 1,000–9,999 sats … b8 100 BTC or more); each band's stock is cumulative creation minus spending from genesis. Value turnover = 365.25 × sats spent in a period ÷ the period's sum of end-of-day stock. Three tests were fixed in advance and run once. P09 (December 2026): over 2014–2025 turnover rises with size, 1.14 to 44.7 a year (Spearman ρ +1.00), and mean age at spending falls, 96 to 7–8 days, the opposite of the banknote prediction. P009b: standardising each band to the same mix of transaction kinds shrinks the b1/b8 age-at-spending ratio from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99). P009c (eras 2014–19, 2020–22, 2023–25; 2026 to December 8 held out): H1 b8/b1 turnover 39.1 (27.0–56.5), ρ 1.00, supported; H2 the fitted top-to-bottom ratio (exp of 7 × the slope of ln turnover across b1–b8) was 53.9, 38.5 and 6.5, max/min 8.3 (5.9–11.3), supported (observed end-band ratios b8/b1: 65.8, 114.5, 8.6); H3 removing coins created at 10,000 BTC or more (54% of b8 spending in 2020–22, mean age 0.7 days) cuts 2020–22 b8 turnover by at most 47% (74.4 to at least 39.3) against a 50% bar, not supported (the upper stock bound gives no finite limit; a post-run check on the daily grid gives 47.2%); H4 2026 b8 turnover 18.0 against 74.4 in 2020–22 and 16.8 in 2023–25, supported (descriptive). Intervals describe sensitivity to particular months, not sampling from a population. Turnover counts coin movement, including internal transfers and change.",
-   "tr": "두 번째 전체 스캔(블록 0~979,414)에서 만들어지고 지출된 출력의 일별 건수와 가치를 크기 구간(b1 1,000–9,999 sats … b8 100 BTC 이상)별로 집계했습니다. 각 구간의 스톡은 제네시스 이후 누적 생성에서 지출을 뺀 것입니다. 가치 회전 = 365.25 × 기간 중 지출된 sats ÷ 그 기간 하루 끝 스톡의 합. 세 가지 검정을 미리 고정하고 한 번씩 실행했습니다. P09(2026년 12월): 2014–2025년 회전은 크기에 따라 연 1.14에서 44.7로 오르고(Spearman ρ +1.00), 지출될 때의 평균 나이는 96일에서 7–8일로 떨어집니다. 지폐 예측과 반대입니다. P009b: 각 구간을 같은 트랜잭션 종류 구성으로 표준화하면 b1/b8 지출 시 나이 비율이 13.9에서 4.78로 줄어듭니다(월 단위 부트스트랩 95% 구간 3.91–5.99). P009c(시기 2014–19, 2020–22, 2023–25. 2026년 12월 8일까지는 따로 남겨 둠): H1 회전 b8/b1 39.1(27.0–56.5), ρ 1.00, 뒷받침됨. H2 추세선으로 추정한 양 끝 크기 구간의 회전 비율(b1–b8 각 구간의 회전에 ln을 취해 구한 기울기에 7을 곱한 뒤 exp를 취한 값)은 53.9, 38.5, 6.5였으며, 최대/최소는 8.3(5.9–11.3)으로 뒷받침됨(관찰된 양 끝 구간 비율 b8/b1: 65.8, 114.5, 8.6). H3 10,000 BTC 이상으로 만들어진 코인(2020–22년 b8 지출의 54%, 평균 나이 0.7일)을 빼면 2020–22년 b8 회전이 최대 47% 줄어듦(74.4에서 최소 39.3으로). 기준 50%에 대해 뒷받침되지 않음(스톡 상한으로는 유한한 한계가 나오지 않음. 실행 후 일별 격자 점검에서는 47.2%). H4 2026년 b8 회전은 18.0(2020–22년 74.4, 2023–25년 16.8과 비교). 뒷받침됨(관찰값의 서술적 비교). 구간은 특정 월에 대한 민감도를 나타낼 뿐, 모집단에서의 표본추출을 나타내지 않습니다. 회전은 내부 이체와 잔돈을 포함한 코인의 움직임을 셉니다."
+   "en": "From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band (b1 1,000–9,999 sats … b8 100 BTC or more); each band's stock is cumulative creation minus spending from genesis. Value turnover = 365.25 × sats spent in a period ÷ the period's sum of end-of-day stock. Three tests were fixed in advance and run once. P09 (December 2026): over 2014–2025 turnover rises with size, 1.14 to 44.7 a year (Spearman ρ +1.00), and mean age at spending falls, 96 to 7–8 days, the opposite of the banknote prediction. P009b: standardizing each band to the same mix of transaction kinds shrinks the b1/b8 age-at-spending ratio from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99). P009c (eras 2014–19, 2020–22, 2023–25; 2026 to December 8 held out): H1 b8/b1 turnover 39.1 (27.0–56.5), ρ 1.00, supported; H2 the fitted top-to-bottom ratio (exp of 7 × the slope of ln turnover across b1–b8) was 53.9, 38.5 and 6.5, max/min 8.3 (5.9–11.3), supported (observed end-band ratios b8/b1: 65.8, 114.5, 8.6); H3 removing coins created at 10,000 BTC or more (54% of b8 spending in 2020–22, mean age 0.7 days) cuts 2020–22 b8 turnover by at most 47% (74.4 to at least 39.3) against a 50% bar, not supported (the upper stock bound gives no finite limit; a post-run check on the daily grid gives 47.2%); H4 2026 b8 turnover 18.0 against 74.4 in 2020–22 and 16.8 in 2023–25, supported (descriptive). Intervals describe sensitivity to particular months, not sampling from a population. Turnover counts coin movement, including internal transfers and change.",
+   "tr": "두 번째 전체 스캔(블록 0~979,414)에서 만들어지고 지출된 출력의 일별 건수와 가치를 크기 구간(b1 1,000–9,999 sats … b8 100 BTC 이상)별로 집계했습니다. 각 구간의 스톡은 제네시스 이후 누적 생성에서 지출을 뺀 것입니다. 가치 회전 = 365.25 × 기간 중 지출된 sats ÷ 그 기간 하루 끝 스톡의 합. 세 가지 검정을 미리 고정하고 한 번씩 실행했습니다. P09(2026년 12월): 2014–2025년 회전은 크기에 따라 연 1.14에서 44.7로 오르고(Spearman ρ +1.00), 지출될 때의 평균 나이는 96일에서 7–8일로 떨어집니다. 지폐 예측과 반대입니다. P009b: 각 구간을 같은 트랜잭션 종류 구성으로 표준화하면 b1/b8 지출 시 나이 비율이 13.9에서 4.78로 줄어듭니다(월 단위 부트스트랩 95% 구간 3.91–5.99). P009c(시기 2014–19, 2020–22, 2023–25. 2026년 12월 8일까지는 따로 남겨 둠): H1 회전 b8/b1 39.1(27.0–56.5), ρ 1.00, 뒷받침됨. H2 추세선으로 추정한 양 끝 크기 구간의 회전 비율(b1–b8 각 구간의 회전에 ln을 취해 구한 기울기에 7을 곱한 뒤 exp를 취한 값)은 53.9, 38.5, 6.5였으며, 최댓값을 최솟값으로 나눈 비율은 8.3(5.9–11.3)이었습니다(관찰된 양 끝 구간 비율 b8/b1: 65.8, 114.5, 8.6). H2는 뒷받침되었습니다. H3 10,000 BTC 이상으로 만들어진 코인(2020–22년 b8 지출의 54%, 평균 나이 0.7일)을 빼면 2020–22년 b8 회전이 최대 47% 줄어듦(74.4에서 최소 39.3으로). 기준 50%에 대해 뒷받침되지 않음(스톡 상한으로는 유한한 한계가 나오지 않음. 실행 후 일별 격자 점검에서는 47.2%). H4 2026년 b8 회전은 18.0(2020–22년 74.4, 2023–25년 16.8과 비교). 뒷받침됨(관찰값의 서술적 비교). 구간은 특정 월에 대한 민감도를 나타낼 뿐, 모집단에서의 표본추출을 나타내지 않습니다. 회전은 내부 이체와 잔돈을 포함한 코인의 움직임을 셉니다."
   },
   {
    "kind": "text",
@@ -950,7 +950,7 @@
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Observation · <b>Supported</b></span><br>Holding the mix of transaction kinds fixed, coins of 1,000–9,999 sats were 4.78 times older when spent than coins of 100 BTC or more (95% interval 3.91–5.99; unadjusted 13.9), and 4.40 times within simple one-input sends (2.89–7.16), 2014–2025.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · 관찰 · <b>뒷받침됨</b></span><br>트랜잭션 종류 구성을 고정하면, 1,000–9,999 sats 코인은 지출될 때 100 BTC 이상 코인보다 4.78배 오래되었고(95% 구간 3.91–5.99, 미보정 13.9), 단순한 입력 하나짜리 송금 안에서는 4.40배(2.89–7.16)였습니다, 2014–2025년."
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · 관찰 · <b>뒷받침됨</b></span><br>2014–2025년 데이터를 기준으로, 트랜잭션 종류 구성을 고정했을 때 1,000–9,999 sats 코인은 지출 시점에 100 BTC 이상 코인보다 4.78배 오래되었고(95% 구간 3.91–5.99, 미보정 비율 13.9), 입력이 하나인 단순 송금만 비교했을 때는 4.40배 오래되었습니다(2.89–7.16)."
   },
   {
    "kind": "text",
@@ -1174,13 +1174,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>A labelling error in our code, corrected in a separate file:</b> for coins re-spent within a day, the upper stock bound exceeds the whole stock of coins of 100 BTC or more, which gives an impossible negative turnover; the analysis script then wrote \"supported\" for H3 and \"true\" for the secondary check. The written decision rule decides: H3 not supported, secondary check unresolved. The frozen run's output is kept unchanged; data/p009c_correction.json records the corrected machine-readable values and states that a non-positive residual stock means no finite upper turnover, not a negative one.",
+   "en": "<b>A labeling error in our code, corrected in a separate file:</b> for coins re-spent within a day, the upper stock bound exceeds the whole stock of coins of 100 BTC or more, which gives an impossible negative turnover; the analysis script then wrote \"supported\" for H3 and \"true\" for the secondary check. The written decision rule decides: H3 not supported, secondary check unresolved. The frozen run's output is kept unchanged; data/p009c_correction.json records the corrected machine-readable values and states that a non-positive residual stock means no finite upper turnover, not a negative one.",
    "tr": "<b>우리 코드의 라벨 오류, 별도 파일에서 수정:</b> 하루 안에 다시 지출되는 코인의 경우 스톡 상한이 100 BTC 이상 코인의 전체 스톡을 넘어, 불가능한 음의 회전이 나옵니다. 그러자 분석 스크립트가 H3에 \"supported\", 보조 점검에 \"true\"라고 적었습니다. 결정하는 것은 서면 판정 규칙입니다. H3 뒷받침되지 않음, 보조 점검 미해결. 동결된 실행의 출력은 바꾸지 않고 보관합니다. data/p009c_correction.json은 수정된 기계 판독용 값을 기록하며, 양수가 아닌 잔여 스톡은 음의 회전이 아니라 유한한 회전 상한이 없다는 뜻이라고 밝힙니다."
   },
   {
    "kind": "text",
-   "en": "<b>Post-run check of the bounds (outside review):</b> the original bounds count fractional days, while the 100+ BTC denominator counts end-of-day holdings. Rebuilt on the same end-of-day grid, the most favourable bound gives a cut of at most 47.2% (unchanged verdict); the other bound still gives no finite limit. For 2026, the 10,000+ BTC figures could only be aligned with the cutoff through November, so the page shows no 2026 share or age for them.",
-   "tr": "<b>실행 후 한계 점검(외부 검토):</b> 원래 한계는 하루의 소수 부분까지 세지만, 100+ BTC의 분모는 하루 끝 보유량을 셉니다. 같은 하루 끝 격자로 다시 만들면 가장 유리한 한계로도 감소는 최대 47.2%입니다(판정 불변). 다른 한계로는 여전히 유한한 한계가 나오지 않습니다. 2026년의 경우 10,000+ BTC 수치를 기준일에 맞출 수 있었던 것이 십일월까지였으므로, 페이지에는 그 코인들의 2026년 비중이나 나이를 보여 주지 않습니다."
+   "en": "<b>Post-run check of the bounds (outside review):</b> the original bounds count fractional days, while the 100+ BTC denominator counts end-of-day holdings. Rebuilt on the same end-of-day grid, the most favorable bound gives a cut of at most 47.2% (unchanged verdict); the other bound still gives no finite limit. For 2026, the 10,000+ BTC figures could only be aligned with the cutoff through November, so the page shows no 2026 share or age for them.",
+   "tr": "<b>실행 후 한계 점검(외부 검토):</b> 기존 상·하한을 계산할 때는 하루 미만의 보유 시간도 일 단위의 소수로 반영하지만, 100+ BTC 구간의 분모에는 매일 하루가 끝날 때의 보유량만 반영합니다. 같은 하루 끝 격자로 다시 만들면 가장 유리한 한계로도 감소는 최대 47.2%입니다(판정 불변). 다른 한계로는 여전히 유한한 한계가 나오지 않습니다. 2026년의 경우 10,000+ BTC 수치를 기준일에 맞출 수 있었던 것이 십일월까지였으므로, 페이지에는 그 코인들의 2026년 비중이나 나이를 보여 주지 않습니다."
   },
   {
    "kind": "text",
@@ -1190,7 +1190,7 @@
   {
    "kind": "text",
    "en": "<b>Why an earlier full-chain figure was lower (31.9 vs 44.7):</b> an exploration session first computed 100+ BTC turnover for 2014–2025 from the full-chain cohort records and got 31.9 a year. Those records date each coin's creation to the start of its 1,000-block bin, so coins created and re-spent within a bin appear to sit in the stock for up to about a week, inflating the stock and lowering turnover most for the fastest-moving coins. The daily table, which dates creation to the day, reproduces 44.70. The study uses the daily table for turnover and the cohort records only for bounds on the largest coins.",
-   "tr": "<b>이전의 체인 전체 수치가 더 낮았던 이유(31.9 대 44.7):</b> 한 탐색 세션에서 처음에 체인 전체 코호트 기록으로 2014–2025년 100+ BTC 회전을 계산해 연 31.9를 얻었습니다. 이 기록은 각 코인의 생성 날짜를 그 1,000블록 구간의 시작으로 매기므로, 한 구간 안에서 만들어지고 다시 지출된 코인이 최대 약 일주일 동안 스톡에 있는 것처럼 보입니다. 이것이 스톡을 부풀리고, 가장 빨리 움직이는 코인일수록 회전을 낮춥니다. 생성을 날짜 단위로 매기는 일별 표는 44.70을 재현합니다. 이 연구는 회전에는 일별 표를, 코호트 기록은 가장 큰 코인의 한계에만 씁니다."
+   "tr": "<b>이전의 체인 전체 수치가 더 낮았던 이유(31.9 대 44.7):</b> 한 탐색 세션에서 처음에 체인 전체 코호트 기록으로 2014–2025년 100+ BTC 회전을 계산해 연 31.9를 얻었습니다. 이 기록은 각 코인의 생성 날짜를 그 1,000블록 구간의 시작으로 매기므로, 한 구간 안에서 만들어지고 다시 지출된 코인이 최대 약 일주일 동안 스톡에 있는 것처럼 보입니다. 이것이 스톡을 부풀리고, 가장 빨리 움직이는 코인일수록 회전을 낮춥니다. 생성을 날짜 단위로 매기는 일별 표는 44.70을 재현합니다. 이 연구는 회전 계산에 일별 표를 사용하고, 코호트 기록은 초대형 코인 보유량의 상·하한을 산정하는 데만 사용합니다."
   },
   {
    "kind": "text",
@@ -1200,7 +1200,7 @@
   {
    "kind": "text",
    "en": "<b>Breakdown of the change, 2016 to 2025 (descriptive, not a test):</b> change in ln turnover split into change in spending and change in stock. 0.001–0.01 BTC: stock +357%; 0.01–0.1 BTC: spending −50%, stock +223%; 0.1–1 BTC: −68%, +173%; 1–10 BTC: −71%, +60% (72% of the fall from spending); 10–100 BTC: −66%, +5% (95%); 100+ BTC: −81%, +23% (89%).",
-   "tr": "<b>2016년에서 2025년으로의 변화 분해(기술적, 검정이 아님):</b> ln 회전의 변화를 지출의 변화와 스톡의 변화로 나눈 것. 0.001–0.01 BTC: 스톡 +357%. 0.01–0.1 BTC: 지출 −50%, 스톡 +223%. 0.1–1 BTC: −68%, +173%. 1–10 BTC: −71%, +60%(감소의 72%가 지출에서). 10–100 BTC: −66%, +5%(95%). 100+ BTC: −81%, +23%(89%)."
+   "tr": "<b>2016년에서 2025년으로의 변화 분해(관찰값을 기술한 것이며, 검정이 아님):</b> ln 회전의 변화를 지출의 변화와 스톡의 변화로 나눈 것. 0.001–0.01 BTC: 스톡 +357%. 0.01–0.1 BTC: 지출 −50%, 스톡 +223%. 0.1–1 BTC: −68%, +173%. 1–10 BTC: −71%, +60%(감소의 72%가 지출에서). 10–100 BTC: −66%, +5%(95%). 100+ BTC: −81%, +23%(89%)."
   },
   {
    "kind": "text",
@@ -1210,7 +1210,7 @@
   {
    "kind": "text",
    "en": "<b>Coin:</b> a spendable transaction output of 1,000 sats or more, from any transaction including coinbase. OP_RETURN data outputs (script type nulldata, whatever amount they carry) and zero-value outputs are not counted. Three early coinbase outputs that can never be spent, the genesis output and two duplicated 2010 coinbase outputs (150 BTC in all), stay in the 10–100 BTC band's stock, where they are 0.003% of it and change no result. <b>Band:</b> by amount in sats: b1 1,000–9,999; b2 10,000–99,999; b3 0.001–0.01 BTC; b4 0.01–0.1; b5 0.1–1; b6 1–10; b7 10–100; b8 100 BTC or more. <b>Stock:</b> for each band and UTC day, cumulative coins and sats created minus spent. <b>Value turnover V:</b> total sats spent from the band in 2014–2025 divided by 12, over the mean of the band's twelve yearly average daily stocks (a ratio of means, so not the simple average of the yearly ratios in the table below: for b8, 44.70 against 44.57; for b1, 1.14 against 1.03). <b>Mean age at spending A:</b> summed age in blocks of spent coins divided by coins spent, over 2014–2025, divided by 144 blocks per day. <b>Count turnover (exploratory):</b> the same ratio of means with numbers of coins instead of sats.",
-   "tr": "<b>코인:</b> 코인베이스를 포함한 모든 트랜잭션의, 1,000 sats 이상의 지출 가능한 트랜잭션 출력. OP_RETURN 데이터 출력(스크립트 유형 nulldata, 담긴 금액과 상관없이)과 가치가 영(zero)인 출력은 세지 않습니다. 결코 지출할 수 없는 초기 코인베이스 출력 세 개, 즉 제네시스 출력과 중복된 2010년 코인베이스 출력 두 개(합계 150 BTC)는 10–100 BTC 구간의 스톡에 남아 있으며, 그 스톡의 0.003%로 어떤 결과도 바꾸지 않습니다. <b>구간:</b> sats 단위 금액 기준: b1 1,000–9,999, b2 10,000–99,999, b3 0.001–0.01 BTC, b4 0.01–0.1, b5 0.1–1, b6 1–10, b7 10–100, b8 100 BTC 이상. <b>스톡:</b> 각 구간과 UTC 날짜별로 누적 생성된 코인과 sats에서 지출된 것을 뺀 값. <b>가치 회전 V:</b> 2014–2025년에 그 구간에서 지출된 sats 합계를 12로 나눈 값을, 그 구간의 열두 개 연평균 일별 스톡의 평균으로 나눈 것(평균의 비율이므로 아래 표의 연도별 비율의 단순 평균과 같지 않음: b8은 44.70 대 44.57, b1은 1.14 대 1.03). <b>지출될 때의 평균 나이 A:</b> 2014–2025년에 지출된 코인의 블록 단위 나이 합계를 지출된 코인 수로 나누고, 다시 하루 144블록으로 나눈 값. <b>건수 회전(탐색적):</b> sats 대신 코인 개수를 쓴 같은 평균의 비율."
+   "tr": "<b>코인:</b> 코인베이스를 포함한 모든 트랜잭션의, 1,000 sats 이상의 지출 가능한 트랜잭션 출력. OP_RETURN 데이터 출력(script 유형 nulldata, 담긴 금액과 상관없이)과 가치가 영(zero)인 출력은 세지 않습니다. 결코 지출할 수 없는 초기 코인베이스 출력 세 개, 즉 제네시스 출력과 중복된 2010년 코인베이스 출력 두 개(합계 150 BTC)는 10–100 BTC 구간의 스톡에 남아 있으며, 그 스톡의 0.003%로 어떤 결과도 바꾸지 않습니다. <b>구간:</b> sats 단위 금액 기준: b1 1,000–9,999, b2 10,000–99,999, b3 0.001–0.01 BTC, b4 0.01–0.1, b5 0.1–1, b6 1–10, b7 10–100, b8 100 BTC 이상. <b>스톡:</b> 각 구간과 UTC 날짜별로 누적 생성된 코인과 sats에서 지출된 것을 뺀 값. <b>가치 회전 V:</b> 2014–2025년에 그 구간에서 지출된 sats 합계를 12로 나눈 값을, 그 구간의 열두 개 연평균 일별 스톡의 평균으로 나눈 것(평균의 비율이므로 아래 표의 연도별 비율의 단순 평균과 같지 않음: b8은 44.70 대 44.57, b1은 1.14 대 1.03). <b>지출될 때의 평균 나이 A:</b> 2014–2025년에 지출된 코인의 블록 단위 나이 합계를 지출된 코인 수로 나누고, 다시 하루 144블록으로 나눈 값. <b>건수 회전(탐색적):</b> sats 대신 코인 수를 사용해 같은 방식으로 계산한 두 평균의 비율."
   },
   {
    "kind": "text",
@@ -1384,8 +1384,8 @@
   },
   {
    "kind": "text",
-   "en": "Frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin on December 12, 2026 while the run was still collecting, before its output was opened; run once on December 12, 2026 (19:08 UTC) on every non-coinbase transaction outside the 1-in-100 exploration sample, blocks 276,000–931,000, months 2014-01 to 2025-12 (1,251,096,310 transactions). Measure: value-weighted mean age at spending (days) by size band, standardised to the pooled 2014–2025 mix of transaction kinds (simple one-input, simple, multi-input, batch, consolidation, inscription, other). R = band b1 (1,000–9,999 sats) ÷ band b8 (100 BTC or more). Uncertainty: month block bootstrap, 1,000 resamples. Meaningful effect fixed in advance: a factor of 2.",
-   "tr": "확인 데이터를 모으기 전에 커밋(내부 기록)으로 동결했고, 실행이 아직 데이터를 모으는 동안, 출력을 열기 전인 2026년 12월 12일에 비트코인에 타임스탬프를 찍었습니다. 2026년 12월 12일(19:08 UTC)에 한 번 실행했으며, 대상은 100건 중 1건을 뽑은 탐색 표본 밖의 코인베이스가 아닌 모든 트랜잭션, 블록 276,000–931,000, 2014-01부터 2025-12까지의 월(트랜잭션 1,251,096,310건)입니다. 척도: 크기 구간별 가치 가중 지출 시 평균 나이(일)를 2014–2025년 전체를 합친 트랜잭션 종류 구성(단순 입력 하나, 단순, 다중 입력, 일괄, 통합, 인스크립션, 기타)으로 표준화한 값. R = b1 구간(1,000–9,999 sats) ÷ b8 구간(100 BTC 이상). 불확실성: 월 블록 부트스트랩, 재표본 1,000회. 미리 정한 의미 있는 효과: 2배."
+   "en": "Frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin on December 12, 2026 while the run was still collecting, before its output was opened; run once on December 12, 2026 (19:08 UTC) on every non-coinbase transaction outside the 1-in-100 exploration sample, blocks 276,000–931,000, months 2014-01 to 2025-12 (1,251,096,310 transactions). Measure: value-weighted mean age at spending (days) by size band, standardized to the pooled 2014–2025 mix of transaction kinds (simple one-input, simple, multi-input, batch, consolidation, inscription, other). R = band b1 (1,000–9,999 sats) ÷ band b8 (100 BTC or more). Uncertainty: month block bootstrap, 1,000 resamples. Meaningful effect fixed in advance: a factor of 2.",
+   "tr": "확인 데이터를 모으기 전에 커밋(내부 기록)으로 동결했고, 실행이 아직 데이터를 모으는 동안, 출력을 열기 전인 2026년 12월 12일에 비트코인에 타임스탬프를 찍었습니다. 2026년 12월 12일(19:08 UTC)에 한 번 실행했으며, 대상은 100건 중 1건을 뽑은 탐색 표본 밖의 코인베이스가 아닌 모든 트랜잭션, 블록 276,000–931,000, 2014-01부터 2025-12까지의 월(트랜잭션 1,251,096,310건)입니다. 척도: 크기 구간별 가치 가중 지출 시 평균 나이(일)를 2014–2025년 전체를 합친 트랜잭션 종류 구성(입력이 하나인 단순 트랜잭션, 단순, 다중 입력, 일괄, 통합, 인스크립션, 기타)으로 표준화한 값. R = b1 구간(1,000–9,999 sats) ÷ b8 구간(100 BTC 이상). 불확실성: 월 블록 부트스트랩, 재표본 1,000회. 미리 정한 의미 있는 효과: 2배."
   },
   {
    "kind": "text",
@@ -1404,7 +1404,7 @@
   },
   {
    "kind": "text",
-   "en": "H1: standardised R lower 95% bound ≥ 2 and Spearman ρ ≤ −0.7 across b1–b8",
+   "en": "H1: standardized R lower 95% bound ≥ 2 and Spearman ρ ≤ −0.7 across b1–b8",
    "tr": "H1: 표준화한 R의 95% 하한 ≥ 2이고 b1–b8에 걸친 Spearman ρ ≤ −0.7"
   },
   {
@@ -1449,7 +1449,7 @@
   },
   {
    "kind": "text",
-   "en": "Outcome class fixed in advance: <b>gradient survives construction</b>. Unadjusted R = 13.9. Standardised mean age at spending, b1 to b8: 33.7, 17.8, 13.6, 13.4, 12.2, 9.4, 8.2, 7.1 days. Within simple one-input sends in 2023–2025, R = 0.78. This is the spent side only; turnover (flow ÷ stock), the study's main measure, is not recomputed here. Transactions, not people.",
+   "en": "Outcome class fixed in advance: <b>gradient survives construction</b>. Unadjusted R = 13.9. Standardized mean age at spending, b1 to b8: 33.7, 17.8, 13.6, 13.4, 12.2, 9.4, 8.2, 7.1 days. Within simple one-input sends in 2023–2025, R = 0.78. This is the spent side only; turnover (flow ÷ stock), the study's main measure, is not recomputed here. Transactions, not people.",
    "tr": "미리 정한 결과 분류: <b>구성 방식을 보정해도 기울기가 유지됨</b>. 미보정 R = 13.9. 표준화한 지출 시 평균 나이, b1부터 b8까지: 33.7, 17.8, 13.6, 13.4, 12.2, 9.4, 8.2, 7.1일. 2023–2025년 단순한 입력 하나짜리 송금 안에서는 R = 0.78. 이것은 지출 쪽만 본 것이며, 이 연구의 주요 척도인 회전(흐름 ÷ 스톡)은 여기서 다시 계산하지 않습니다. 사람이 아니라 트랜잭션입니다."
   },
   {
@@ -1701,6 +1701,26 @@
    "kind": "text",
    "en": "No. Wording of the page top only; no number or finding changed.",
    "tr": "아니요. 페이지 상단의 표현만 바뀌었으며, 숫자나 발견은 바뀌지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "December 16, 2026",
+   "tr": "2026년 12월 16일"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "편집상 수정"
+  },
+  {
+   "kind": "text",
+   "en": "Citations corrected: arXiv 1712.10287 is by Reginald D. Smith, titled &quot;Bitcoin Average Dormancy: A Measure of Turnover and Trading Activity&quot; (we had listed &quot;Smith, C.&quot; and a descriptive title); the IMF Finance &amp; Development piece is &quot;The Boom in Benjamins&quot; by Melinda Weir (June 2019), not &quot;What makes the US $100 bill so popular&quot;. Links and use unchanged. <span class=\"muted\">Why: Accuracy: author and title checked against arXiv and the IMF page.</span>",
+   "tr": "인용 정정: arXiv 1712.10287의 저자는 Reginald D. Smith이고 제목은 &quot;Bitcoin Average Dormancy: A Measure of Turnover and Trading Activity&quot;입니다(이전에는 &quot;Smith, C.&quot;와 설명식 제목을 적었습니다). IMF Finance &amp; Development의 글은 Melinda Weir의 &quot;The Boom in Benjamins&quot;(2019년 6월)이며, &quot;What makes the US $100 bill so popular&quot;가 아닙니다. 링크와 사용 방식은 바뀌지 않았습니다. <span class=\"muted\">이유: 정확성. 저자와 제목을 arXiv와 IMF 페이지에서 확인했습니다.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Reference list wording only; no number, finding or chart changed.",
+   "tr": "아니요. 참고 문헌 목록의 표현만 바뀌었으며, 숫자, 발견, 차트는 바뀌지 않았습니다."
   },
   {
    "kind": "text",
