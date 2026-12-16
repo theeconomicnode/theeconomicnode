@@ -258,7 +258,7 @@ RI_CSS = ('<style>.ri-sec{margin:28px 0;padding-top:8px;border-top:1px solid var
           '.ri-item{margin:18px 0}.ri-cite{margin:0 0 4px}.ri-badge{display:inline-block;font-size:.8em;padding:1px 8px;border-radius:9px;margin:2px 0 6px}'
           '.ri-read{background:#e6f2ea;color:#1d5a32}.ri-listed{background:#eee;color:#555}@media (prefers-color-scheme:dark){.ri-read{background:#1d3a28;color:#cfe8d6}'
           '.ri-listed{background:#333;color:#ccc}}.ri-note{margin:0 0 0 2px;font-size:.95em}.ri-note dt{font-weight:600;margin-top:4px}'
-          '.ri-note dd{margin:0 0 2px 0}.ri-why,.ri-used,.ri-topics{font-size:.9em;margin:2px 0;color:var(--muted,#666)}'
+          '.ri-note dd{margin:0 0 2px 0}.ri-why,.ri-used,.ri-topics{font-size:.9em;margin:2px 0;color:var(--ink2,#5f5f5f)}'
           '.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{border:1px solid var(--rule,#ccc);border-radius:14px;padding:2px 10px;'
           'text-decoration:none;font-size:.9em}.chip.on{font-weight:600}</style>')
 # ?topic=<id> shows only that topic's entries (as /charts/ does); without JavaScript everything stays visible.

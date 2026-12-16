@@ -1537,7 +1537,7 @@ def corrections_body():
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
            'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
            'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
-           '.clink{font-family:var(--sans);font-size:var(--t-small);margin:0 0 8px}ul.corrections{list-style:none;padding:0;margin:0 0 12px}'
+           '.clink{font-family:var(--sans);font-size:var(--t-small);margin:0 0 8px}.clink a{display:inline-block;padding:3px 0}ul.corrections{list-style:none;padding:0;margin:0 0 12px}'
            'ul.corrections li{margin:0;padding:10px 0;border-top:1px dashed var(--line)}ul.corrections li p{margin:4px 0 0}'
            '.cmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}.ctype{text-transform:none}.caff{color:var(--acc)}'
            '.ctotal{margin:16px 0 8px}</style>'
@@ -1765,6 +1765,8 @@ def open_questions_register(pub):
             status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'open'
             lis.append(f'<li><a href="/research/{s["slug"]}/#q-{e(q["id"])}">{e(q["text"])}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
         for c in study_json(s['slug']).get('connections') or []:
+            # Only connections the study page shows (to another published study), so every link has its anchor
+            if not any(x.get('published') and _match(c.get('study'), x) and x['slug'] != s['slug'] for x in REG['studies']): continue
             later = addressed_by(s['slug'], c.get('id'))
             status = ('further studied in ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)) if later else 'untested connection'
             lis.append(f'<li><a href="/research/{s["slug"]}/#c-{e(c.get("id") or "")}">{e(c.get("question") or "")}</a> <span class="muted">From {e(s["title"])} · {status}</span></li>')
@@ -1896,7 +1898,7 @@ def chart_pages():
         credit = f'Source: The Economic Node, "{st["title"]}" ({period}). CC BY 4.0'
         stem = CORPUS.chart_stem(c['file'])
         csv_name = os.path.splitext(c['file'])[0] + '.csv'
-        data = f'{study}outputs/{csv_name}' if os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', csv_name)) else f'{study}#data'
+        data = f'{study}outputs/{csv_name}' if os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', csv_name)) else f'{study}materials/#data'
         size = None if generated else png_size(src)
         CHART_IMAGES.append((src, os.path.join('charts', 'img', img_name)))
         IMAGE_SITEMAP[b + url] = [b + img]
@@ -2105,7 +2107,7 @@ def releases_page():
             'study is published, so no result is announced before its test has run, and a question can still end in a null result.</p>',
             f'<h2 id="published">Published research <span class="muted">({len(pub)})</span></h2>',
             '<ul class="pipe-pub">' + ''.join(f'<li><a href="/research/{x["slug"]}/">{e(x["title"])}</a> <span class="muted">· {CHARTBOOK.long_date(x["date"])}</span></li>' for x in pub) + '</ul>'
-            '<p>Every study with its data, methods and DOI is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
+            '<p>Every study with its data and methods is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
             f'<h2 id="upcoming">Coming next</h2>',
             f'<p>Finished, approved studies with their release day. New studies go live on Mondays, Tuesdays, Thursdays and Saturdays, at {CHARTBOOK.TZ_NOTE}; '
             'a date can still move if a last check finds something to fix.</p>']
@@ -2132,7 +2134,7 @@ def releases_page():
             CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
 
 PIPE_CSS = ('<style>.pipe-list,.pipe-pub{list-style:none;padding:0}.pipe-list li{padding:9px 0;border-bottom:1px solid var(--line,#d0d7de)}'
-            '.pipe-pub li{margin:6px 0}.pipe-stage{display:inline-block;min-width:11em;font-size:var(--t-small);font-weight:600;color:var(--btc,#c2571a)}'
+            '.pipe-pub li{margin:6px 0}.pipe-stage{display:inline-block;min-width:11em;font-size:var(--t-small);font-weight:600;color:var(--ink2,#5f5f5f)}'
             '.rel-list h3{font-size:1.15em;margin:4px 0}.pipe-key{margin:24px 0}.pipe-key dt{font-weight:600;margin-top:8px}.pipe-key dd{margin:0}</style>')
 
 def write_release_feeds():
@@ -2279,7 +2281,7 @@ def media_kit_body():
                    + f'<p><b>The finding.</b> {e(finding)}</p>'
                    + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
                    + f'<p class="mk-acts"><a href="{url}">Read the study</a><a href="{url}press.md">Reuse package</a>'
-                   f'<a href="/data/{e(s["slug"])}/facts.json">Facts file</a><a href="{url}#data">Data</a></p>')
+                   f'<a href="/data/{e(s["slug"])}/facts.json">Facts file</a><a href="{url}materials/#data">Data</a></p>')
         if sc:
             out.append('<ul class="mk-charts">' + ''.join(
                 f'<li><a href="{e(c["embedSvg"])}"><img src="{e(c["image"])}" alt="{e(c.get("alt", ""))}" loading="lazy"></a>'
@@ -2393,7 +2395,7 @@ def study_head(entry, sj, files, head_doc=''):
     csvs = sorted(f for f in files if f.startswith('data/') and f.endswith('.csv'))
     dataset = {'@type': 'Dataset', '@id': url + '#dataset', 'name': f'Data for "{sj["title"]}"',
                'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
-               'url': url + '#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
+               'url': url + 'materials/#data', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'isAccessibleForFree': True,
                'creator': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'}, 'datePublished': sj['date'], 'version': str(sj.get('version', '')),
                'keywords': [k for k in dict.fromkeys(['Bitcoin', 'empirical Bitcoin economics', entry.get('territory', '')] + list(sj.get('keywords') or [])) if k],
                'subjectOf': {'@id': url + '#article'},
@@ -2595,6 +2597,23 @@ def serve_versions():
                 d = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', d)
                 d = d.replace('"contactType":"research enquiries"', '"contactType":"research inquiries"')  # site metadata, not kept text (US spelling sitewide, founder Dec 15, 2026)
                 open(g, 'w', encoding='utf-8').write(d.replace('</head>', '<meta name="robots" content="noindex"></head>', 1))
+            # A kept copy links its own version's data archive, which the current build no longer writes: rebuild it
+            # from the kept files (the version's CSVs, data README and CITATION.cff), so the download keeps working.
+            kept_page = open(os.path.join(dest, 'index.html'), encoding='utf-8').read()
+            for zurl in sorted(set(re.findall(re.escape(S['base_url']) + r'(/data/[^"#?]+\.zip)', kept_page))):
+                zpath = os.path.join(DIST, zurl.strip('/'))
+                if os.path.exists(zpath): continue
+                import zipfile
+                os.makedirs(os.path.dirname(zpath), exist_ok=True)
+                ddir = os.path.join(folder, 'data')
+                with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
+                    for csv in sorted(glob.glob(os.path.join(ddir, '**', '*.csv'), recursive=True)):
+                        z.write(csv, os.path.relpath(csv, ddir).replace(os.sep, '/'))
+                    for extra, name in ((os.path.join(ddir, 'README.md'), 'README.md'), (os.path.join(folder, 'CITATION.cff'), 'CITATION.cff')):
+                        if os.path.isfile(extra): z.write(extra, name)
+                    z.writestr('LICENSE.txt', f'The data files in this archive are released under CC0 1.0 '
+                               f'(https://creativecommons.org/publicdomain/zero/1.0/).\nSource study: {S["base_url"]}/research/{s["slug"]}/v{v}/\n'
+                               f'Version: {v} (superseded by {cur}; current version: {S["base_url"]}/research/{s["slug"]}/)\n')
             # A kept copy can link a podcast episode that was live in the build it was taken from but is not in this one
             # (episodes go live only from published releases): keep the words, drop the dead link.
             for g in glob.glob(os.path.join(dest, '**', '*.html'), recursive=True):
@@ -2621,13 +2640,15 @@ def finish_study_pages():
     the headings ("Methods and full results", "Research materials, code and data") already say what each holds.
     (2) The English page's date line is generated from the record: any hand-written "Last reassessed <date>" is replaced
     by "Last revised <date>", the latest change in the study's changelog after its publication day, or dropped when
-    there is none."""
+    there is none. (3) The footer is replaced by the current site footer."""
     label = re.compile(r'(<summary class="layer-h">)\s*<span class="label">[^<]*</span>')
     for s in REG['studies']:
         if not s.get('published'): continue
         sj = study_json(s['slug'])
         for f in glob.glob(os.path.join(DIST, '**', 'research', s['slug'], 'index.html'), recursive=True):
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
+            # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
+            new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
@@ -2925,7 +2946,7 @@ def build():
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
-             f'Data: {S["base_url"]}/research/{s["slug"]}/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
+             f'Data: {S["base_url"]}/research/{s["slug"]}/materials/#data. Code: {S["base_url"]}/research/{s["slug"]}/code/rebuild.py. '
              f'Protocol: {S["base_url"]}/research/{s["slug"]}/protocol/protocol.md. '
              f'Reuse package (finding, what it does not show, data, credit): {S["base_url"]}/research/{s["slug"]}/press.md.' for s in pub] or ['- None published yet.']
     llms += ['', '## Data API', f'Static, versioned JSON, CSV and Parquet endpoints for every published dataset, each with a Frictionless datapackage.json describing every column and copy-paste Python, R and DuckDB examples, CC0, no key: {S["base_url"]}/data/index.json. In Python: pip install theeconomicnode, then theeconomicnode.load("<study slug>") (https://pypi.org/project/theeconomicnode/)',

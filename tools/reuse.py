@@ -47,7 +47,7 @@ def citation_files(root, site, entry, dest):
     key = f'economicnode{entry["id"]}v{version.replace(".", "")}'
     abstract = sj.get('short_answer') or entry.get('summary') or ''
     kw = [k for k in sj.get('keywords') or []]
-    data_url = f'{url}#data'
+    data_url = f'{url}materials/#data'
     bib = [f'@techreport{{{key},',
            '  author = {{The Economic Node}},',
            f'  title = {{{{{_bib_escape(entry["title"])}}}}},',
@@ -229,7 +229,7 @@ def charts_index(root, site, reg, embed_charts, chart_stem):
                 'caption': c.get('caption'), 'alt': c.get('alt'),
                 'image': f'{url}outputs/{c["file"]}', 'embedSvg': f'{url}embed/{stem}.svg', 'embedHtml': f'{url}embed/{stem}-embed.txt',
                 'figure': f'{url}#{c["figure"]}' if c.get('figure') else None,
-                'data': f'{url}outputs/{csv_name}' if has_csv else f'{url}#data',
+                'data': f'{url}outputs/{csv_name}' if has_csv else f'{url}materials/#data',
                 'credit': f'Source: The Economic Node, "{s["title"]}" ({sj.get("period") or s.get("date")}). CC BY 4.0',
                 'license': CCBY, 'reusePackage': f'{url}press.md', 'doesNotShow': sj.get('does_not_show')}.items() if v}
             )
