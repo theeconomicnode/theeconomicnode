@@ -104,8 +104,17 @@ def system_prompt():
     return s
 
 
+# Re-review trigger (founder, Dec 16, 2026: optimise API cost and productivity). The reviewer always receives the
+# current brief and voice guide in full; this number only decides whether posts that ALREADY have a review of their
+# current text are reviewed again. Bump it when a brief or voice-guide change could change a verdict on existing posts
+# (a new or changed rule, severity rule or standard). Leave it for wording, typos, layout, or rules for a format that no
+# queued post uses. Each bump re-reviews every changed post on open pull requests (about $4-5 in Dec 2026).
+RULES_VERSION = 1
+RULES_SHAS = {1: 'e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc'}   # full-brief hash in use when versions began
+
+
 def brief_sha():
-    return hashlib.sha256(system_prompt().encode()).hexdigest()
+    return RULES_SHAS.get(RULES_VERSION) or hashlib.sha256(f'post-review-rules-v{RULES_VERSION}'.encode()).hexdigest()
 
 
 def todo(posts):
@@ -204,7 +213,7 @@ def main(argv):
     TR_MODEL[0] = TR.MODEL
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     system = system_prompt()
-    brief_sha = hashlib.sha256(system.encode()).hexdigest()
+    bsha = brief_sha()
     posts, _ = q.load_all()
     work = todo(posts)
     if a.changed_since:
@@ -214,7 +223,7 @@ def main(argv):
         changed = {f.split('/')[2] for f in out if f.count('/') >= 3}
         work = [p for p in work if p.id in changed]
     if not a.dry_run:
-        work = [p for p in work if not reuse_review(p, brief_sha)]
+        work = [p for p in work if not reuse_review(p, bsha)]
     if not work:
         print('Nothing to review: every post has a review of its current text.')
         return 0
@@ -260,7 +269,7 @@ def main(argv):
                 if p.id not in per:
                     print(f'No review returned for {p.id}; the next run reviews it again.')
                     continue
-                write(p, per[p.id], brief_sha, bool(src), cost / len(batch), len(batch), u)
+                write(p, per[p.id], bsha, bool(src), cost / len(batch), len(batch), u)
     if len(work) > a.max:
         print(f'{len(work) - a.max} more waiting for the next run.')
     return 0
