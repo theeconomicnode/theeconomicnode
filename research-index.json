@@ -1,12 +1,76 @@
 {
- "_note": "Bitcoin economics research index (founder decision, December 16, 2026). Outside papers and reports on Bitcoin's economics, with strict credit: authors, title, year and a link to the original. A plain note (what it found, method and data, how solid the evidence is) is written ONLY for a source TEN has read in full, as recorded in a published study's prior_work or in this entry's `read` field (literature standard, December 13, 2026); every other entry is listed without any assessment and is never judged from its abstract. Notes describe the evidence, its quality and its limits: no truth scores, no verdicts on claims. People are named only as authors of cited research; reports by companies and other organizations are credited to the organization. Upkeep is automatic: build.py adds every published study's prior_work (and its literature_search.not_included) to the page and fails if one has no entry here; sources found in the private prior-research checks arrive as listed-only entries in research-index-checks.json, written by the research repository's export. `exclude` holds study citations that are not research (news) or that have no verified link yet, with the reason. `datasets` is a short list of outside datasets, not a metrics catalog.",
+ "_note": "Bitcoin economics research index (founder decisions, December 16, 2026). Outside papers and reports on Bitcoin's economics, with strict credit: authors, title, year and a link to the original. EVERY entry in `sources` has been read in full and has a plain note (what it found, method, data, how solid the evidence is) plus a reading record: a published study's prior_work read in full, or this entry's `read` {how, date} (founder: none 'Listed, not assessed'; the build fails otherwise). A work whose full text could not be read goes in `not_included` with its reason: credited, never assessed, never judged from its abstract. Notes describe the evidence, its quality and its limits: no truth scores, no verdicts on claims. People are named only as authors of cited research; reports by companies and other organizations are credited to the organization. `topics` are the nine areas of the page; `scope` gives, per area, what it covers and the questions not covered yet (the coverage map shows thin areas as gaps rather than filling them with weak papers). Upkeep: build.py fails if a published study's prior_work or literature_search.not_included citation matches no entry, not_included row or exclude row; sources from the private prior-research checks (research-index-checks.json, written by the research repository's export) are a reading queue and appear only once read in full and added here. `related_studies` (slugs, most relevant first) names our study closest to a work our studies do not cite; the page shows the first that is published, or \"Not yet studied by TEN\". `exclude` holds study citations that are not research (news) or that have no verified link yet, with the reason. `datasets` is a short list of outside datasets, not a metrics catalog.",
  "topics": {
-  "money": "Money and unit of account",
-  "holding": "Holding and spending",
-  "fees": "Fees and block space",
-  "mining": "Mining and security",
-  "markets": "Holders, markets and intermediaries",
-  "methods": "Data and methods"
+  "money": "Money and monetary systems",
+  "holding": "Holding, ownership and spending",
+  "payments": "Payments and settlement, including Lightning",
+  "fees": "Fees, block space and congestion",
+  "mining": "Mining, energy and security",
+  "markets": "Markets, liquidity and intermediation",
+  "institutions": "Institutions, regulation and adoption",
+  "activity": "Economic activity and wider effects",
+  "methods": "Data, measurement and methods"
+ },
+ "scope": {
+  "money": {
+   "covers": "Bitcoin as a unit of account, medium of exchange and store of value; theories of its price as money.",
+   "gaps": [
+    "currency substitution and dollarization outside El Salvador",
+    "demand for bitcoin as a savings asset in high-inflation countries"
+   ]
+  },
+  "holding": {
+   "covers": "Unspent coins, coin age and dormancy, velocity, the size distribution of holdings and investor behaviour.",
+   "gaps": [
+    "the distribution of bitcoin wealth across people rather than addresses"
+   ]
+  },
+  "payments": {
+   "covers": "On-chain payments, the Lightning Network, payment channels and remittances.",
+   "gaps": [
+    "measured Lightning payment volumes and routing revenue (only simulations so far)",
+    "merchant acceptance after 2015",
+    "the cost of bitcoin remittances measured end to end"
+   ]
+  },
+  "fees": {
+   "covers": "Fee markets, demand for block space, confirmation times and fee estimation.",
+   "gaps": []
+  },
+  "mining": {
+   "covers": "Mining incentives and costs, the security budget, electricity markets and where mining happens.",
+   "gaps": [
+    "mining-pool competition and concentration as an industry",
+    "mining's grid effects measured outside Texas and New York"
+   ]
+  },
+  "markets": {
+   "covers": "Exchanges, price formation, intermediaries and market efficiency.",
+   "gaps": [
+    "futures and options: price discovery, basis and funding rates (two key papers could not be read)",
+    "spot bitcoin ETFs and custody",
+    "exchange competition and market power"
+   ]
+  },
+  "institutions": {
+   "covers": "Government adoption, regulation and international standards.",
+   "gaps": [
+    "taxation and its effect on use",
+    "bitcoin-backed lending, collateral and liquidations",
+    "institutional adoption by companies and funds"
+   ]
+  },
+  "activity": {
+   "covers": "Effects on households, local economies and cross-border money flows.",
+   "gaps": [
+    "business use of bitcoin in ordinary trade",
+    "capital controls and flight measured beyond one peer-to-peer exchange"
+   ]
+  },
+  "methods": {
+   "covers": "Measuring on-chain activity, address clustering, datasets and statistical methods.",
+   "gaps": []
+  }
  },
  "sources": [
   {
@@ -319,24 +383,6 @@
    }
   },
   {
-   "id": "kitagawa-1955-decomposition",
-   "authors": [
-    "Evelyn M. Kitagawa"
-   ],
-   "title": "Components of a Difference Between Two Rates",
-   "year": 1955,
-   "venue": "Journal of the American Statistical Association 50(272), 1168–1194",
-   "kind": "journal article",
-   "url": "https://doi.org/10.1080/01621459.1955.10501299",
-   "aliases": [
-    "Kitagawa (1955), Components of a difference between two rates"
-   ],
-   "topics": [
-    "methods"
-   ],
-   "listed_reason": "Method source only: we use its published decomposition formula; the full text was not read."
-  },
-  {
    "id": "glassnode-2024-time-is-money",
    "authors": [
     "Glassnode"
@@ -460,64 +506,6 @@
    ]
   },
   {
-   "id": "athey-2016-pricing-adoption",
-   "authors": [
-    "Susan Athey",
-    "Iva Parashkevov",
-    "Vishnu Sarukkai",
-    "Jing Xia"
-   ],
-   "title": "Bitcoin Pricing, Adoption, and Usage: Theory and Evidence",
-   "year": 2016,
-   "venue": "Stanford GSB Working Paper 3469",
-   "kind": "working paper",
-   "url": "https://www.gsb.stanford.edu/faculty-research/working-papers/bitcoin-pricing-adoption-usage-theory-evidence",
-   "aliases": [
-    "Athey, Parashkevov, Sarukkai and Xia, \"Bitcoin pricing, adoption, and usage: theory and evidence\" (2016)"
-   ],
-   "topics": [
-    "money",
-    "markets"
-   ]
-  },
-  {
-   "id": "ron-shamir-2013-graph",
-   "authors": [
-    "Dorit Ron",
-    "Adi Shamir"
-   ],
-   "title": "Quantitative Analysis of the Full Bitcoin Transaction Graph",
-   "year": 2013,
-   "venue": "Financial Cryptography and Data Security 2013",
-   "kind": "conference paper",
-   "url": "https://eprint.iacr.org/2012/584",
-   "aliases": [
-    "Ron and Shamir, \"Quantitative analysis of the full Bitcoin transaction graph\" (2013)"
-   ],
-   "topics": [
-    "holding"
-   ]
-  },
-  {
-   "id": "baur-hong-lee-2018-medium",
-   "authors": [
-    "Dirk G. Baur",
-    "KiHoon Hong",
-    "Adrian D. Lee"
-   ],
-   "title": "Bitcoin: Medium of exchange or speculative assets?",
-   "year": 2018,
-   "venue": "Journal of International Financial Markets, Institutions and Money 54, 177–189",
-   "kind": "journal article",
-   "url": "https://ideas.repec.org/a/eee/intfin/v54y2018icp177-189.html",
-   "aliases": [
-    "Baur, Hong and Lee, \"Bitcoin: medium of exchange or speculative assets?\" (2018)"
-   ],
-   "topics": [
-    "money"
-   ]
-  },
-  {
    "id": "schar-thurkauf-yermack-2026-unruly",
    "authors": [
     "Fabian Schär",
@@ -532,7 +520,21 @@
    "topics": [
     "mining",
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Bigger fee differences between consecutive blocks go with more block races (two miners competing for the same height): a one-standard-deviation larger difference raises race probability by about 22% of its 0.069% base rate, and the next block arrives more slowly in the first 30 seconds. The effects are small today; the authors project that as the block subsidy shrinks, attack incentives bind far more often.",
+    "method": "A model of a miner choosing between extending the chain and re-mining the previous block; linear probability and survival (Cox) models of races and block arrival times, with placebo and robustness tests.",
+    "data": "420,103 blocks, April 2017 to February 2025 (heights 463,500 to 883,602), with transaction data from Chainalysis, the authors' node, public block-arrival times and stale-block records; 284 races.",
+    "evidence": "Races are a lower bound because stale-block records are incomplete; the fee differential may respond to miners' choices; some results weaken under winsorizing; the post-2024 sample is short. The long-run projection assumes fees do not change with the subsidy. A working paper; one author discloses relevant relationships."
+   },
+   "read": {
+    "how": "Full text (NBER working paper 35443, July 2026), read through the conclusion; the technical appendix was only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "ccaf-2026-funding-future",
@@ -549,7 +551,20 @@
    "topics": [
     "mining",
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "The block subsidy has fallen 93.75% across four halvings, and fees were 0.67% of miner revenue in the 90 days to 4 October 2026, with daily fee changes 11.7 times as volatile as price. The predicted fee-era instabilities have not been observed on Bitcoin so far; three pools made 60.8% of blocks in 30 days. Scenario arithmetic puts the subsidy near 12 billion USD a year now, halving each four years at constant prices.",
+    "method": "Synthesis of academic research, on-chain and market data, mining-cost estimates and a 2025 industry survey, with scenario calculations and a proposed security-budget indicator.",
+    "data": "Market and on-chain data to 4 October 2026 (Coin Metrics, Glassnode, mempool.space, CBECI); some series from 2010.",
+    "evidence": "The scenarios are stated as not forecasts; cost estimates rest on assumed electricity prices and proxies; block-timing tests have limited power; pool tags may overstate independence. The link between Lightning use and lower congestion is an association."
+   },
+   "read": {
+    "how": "Main text (CCAF report, October 2026), read through Part IV; Part V and the appendix did not load in our copy.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "carlsten-2016-instability",
@@ -566,7 +581,21 @@
    "url": "https://www.cs.princeton.edu/~arvindn/publications/mining_CCS.pdf",
    "topics": [
     "mining"
-   ]
+   ],
+   "related_studies": [
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Without a block subsidy, rewards vary so much from block to block that miners gain by forking a block rich in fees ('undercutting'); in equilibrium miners leave fees unclaimed and a backlog grows, and the strategy pays even when about two-thirds of miners behave by default. Selfish mining also pays slightly more. The authors suggest a permanent block reward may be worth its inflation cost.",
+    "method": "Game-theoretic analysis with an equilibrium proof and a mining simulator in which miners learn strategies through no-regret algorithms.",
+    "data": "Simulation (for example 200 miners, 10,000 blocks per game) plus fee data from the 1,000 blocks before 11 July 2016.",
+    "evidence": "Fees are assumed to arrive at a constant rate and blocks to have room for all transactions; pools, latency and electricity costs are left out or simplified, so the authors do not claim exact predictions."
+   },
+   "read": {
+    "how": "Full text (extended version of the ACM CCS 2016 paper), read through the main sections and lessons; the last appendices were only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "galaxy-2026-great-awakenings",
@@ -580,7 +609,21 @@
    "url": "https://www.galaxy.com/insights/research/charts-of-the-week-bitcoins-great-awakenings",
    "topics": [
     "holding"
-   ]
+   ],
+   "related_studies": [
+    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+    "small-bitcoin-coins-are-spent-more-often"
+   ],
+   "note": {
+    "finding": "Large amounts of bitcoin dormant for a year or more moved on-chain in 2024 and 2025, matched only by 2017; the article describes this as a distribution by long-term holders that appears mostly done, with 2026 on pace for less than half of 2025's volume.",
+    "method": "Charts of yearly and monthly movements of coins dormant for at least a year; no formal method described.",
+    "data": "On-chain data, about 2017 to mid-2026; source not named; coin counts given only in charts.",
+    "evidence": "Movement is not the same as selling, as the article notes; the link to price tops is a heuristic, not tested. Galaxy and the author disclose a financial interest in bitcoin."
+   },
+   "read": {
+    "how": "Full text (Galaxy Research web article, 17 July 2026), read in full; it is short and chart-led.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "mempool-2025-utxo-report",
@@ -595,7 +638,21 @@
    "topics": [
     "holding",
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "when-fees-rise-bitcoin-clean-ups-get-smaller",
+    "small-bitcoin-coins-are-spent-more-often"
+   ],
+   "note": {
+    "finding": "Of 173.2 million unspent outputs at block 892,385, 49.1% hold under 1,000 sats; outputs linked to inscriptions are 29.6% of the set but hold about 415 BTC in total; taproot outputs are 34.2% of the count but 0.75% of the value; 112,109 old Counterparty outputs remain.",
+    "method": "Script-type classification of one unspent-output snapshot, with inscription and Counterparty outputs identified from witness patterns, matched transaction ids and embedded tags.",
+    "data": "One snapshot at block 892,385 (14 April 2025).",
+    "evidence": "A single snapshot; the report says it is being re-run to fix a misclassification of short scripts; inscription matching covered only part of a reference list; spendability of the Counterparty outputs was not checked."
+   },
+   "read": {
+    "how": "Full text (mempool research web report, May 2025, updated July 2025), read in full.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "ulrich-2026-overhang",
@@ -612,25 +669,17 @@
    ],
    "topics": [
     "markets"
-   ]
-  },
-  {
-   "id": "karau-moench-2025-mining-shocks",
-   "authors": [
-    "Søren Karau",
-    "Emanuel Moench"
    ],
-   "title": "Mining Shocks, Blockchain Security, and the Value of Bitcoin",
-   "year": 2025,
-   "venue": "CEPR Discussion Paper 20141",
-   "kind": "working paper",
-   "url": "https://cepr.org/publications/DP20141",
-   "urls": [
-    "https://ideas.repec.org/p/cpr/ceprdp/20141.html"
-   ],
-   "topics": [
-    "mining"
-   ]
+   "note": {
+    "finding": "Estimates that a patient over-the-counter sale of the roughly 1.15 million BTC attributed to Bitcoin's creator would lower the price by about 5% to 25%, with a central range of 10% to 12%. It argues that 16 years of dormancy fit best with the coins staying unspent or being burned.",
+    "method": "Conceptual analysis: a three-scenario partial-equilibrium price-impact model with assumed demand elasticities (0.3 to 1.5), anchored on past large sales, plus a qualitative ranking of possible holder behaviour.",
+    "data": "The Patoshi attribution from earlier public analysis, supply figures as of April 2026, a lost-coin estimate of about 3.7 million BTC, and past government and exchange sales (German 2024 sales, Mt. Gox, Silk Road auctions).",
+    "evidence": "The author calls the paper conceptual, not empirical: the elasticity range is a heuristic, the anchoring sales are few and mixed with other market moves, and the model is static. The ranking of holder behaviour is ordinal, not a probability."
+   },
+   "read": {
+    "how": "Full text (arXiv 2604.27694v1, April 2026), read to the end including the appendix.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "majumder-2026-hashprice",
@@ -643,8 +692,19 @@
    "kind": "preprint",
    "url": "https://arxiv.org/abs/2606.00587",
    "topics": [
-    "mining"
-   ]
+    "mining",
+    "activity"
+   ],
+   "note": {
+    "finding": "Large flexible loads in Texas, used as a proxy for Bitcoin miners, cut electricity use when power prices or near-peak risk rise, and cut less when mining revenue per unit of hashrate (hashprice) is high. The preferred price elasticity is about -0.3, near -0.5 at low hashprice and close to zero at high hashprice.",
+    "method": "Panel regressions with load-zone and calendar fixed effects; instrumental-variable estimation (wind generation and the bitcoin price as instruments) of a reduced translog model; a matched sample as the preferred specification.",
+    "data": "Confidential hourly ERCOT large-flexible-load data for three Texas load zones (2021 to 2022), hourly ERCOT prices and forecasts, daily hashprice and bitcoin price, and weather data.",
+    "evidence": "The load data are zone totals and may include flexible loads that are not miners; coverage differs by zone and is short. Estimates vary by specification (about -0.12 on the full sample against -0.30 matched), and the device-breakeven explanation is an interpretation, not observed. Scripts on restricted data cannot be rerun from public material."
+   },
+   "read": {
+    "how": "Full text (arXiv 2606.00587, 2026), read through the discussion, methods and declarations.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "aronoff-2026-fee-model",
@@ -660,7 +720,21 @@
    "url": "https://arxiv.org/abs/2604.17183",
    "topics": [
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Within each half-hour, fees are lower where paying for higher priority cuts waiting time more steeply (coefficient -0.046). Replace-by-fee transactions pay about 93% more; each 10-point rise in block-space use goes with about 2.5% higher fees. The model explains differences between transactions at the same time, not the overall fee level.",
+    "method": "Two stages: a random forest predicts waiting time from fee-rate rank and mempool state to get a local delay slope; then fee rates are regressed on that slope and controls with epoch fixed effects, framed as a priority-pricing model after Huberman et al. (2021).",
+    "data": "11.1 million confirmed transactions in 1,988 half-hour windows from a Bitcoin Core node, 3 August to 9 October 2025, with weights checked against mempool.space.",
+    "evidence": "About ten weeks in a fairly calm period; the delay slope is flat in about 80% of windows, so identification rests on the other 20%. The key coefficient moves with the window and the first-stage model, and out-of-sample fit is modest (R-squared about 0.15 to 0.30)."
+   },
+   "read": {
+    "how": "Full text (arXiv 2604.17183, April 2026), read through the conclusion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "candia-2023-crypto-bro",
@@ -676,8 +750,19 @@
    "kind": "working paper",
    "url": "https://www.nber.org/papers/w31284",
    "topics": [
+    "activity",
     "holding"
-   ]
+   ],
+   "note": {
+    "finding": "Crypto ownership among surveyed US households rose from about 3% in 2021 to 11% in 2022 and about 12% by end-2023; owners are younger, more often male, higher-income and more libertarian. Expected crypto returns explain ownership better than all demographics together; most non-owners give no crypto return forecast. Bitcoin price moves feed into durable-goods spending in proportion to crypto's portfolio share. Telling people about past bitcoin returns raised desired crypto holdings in a randomized test.",
+    "method": "Quarterly survey questions in a large household panel, ownership and spending regressions, and a randomized information experiment.",
+    "data": "Nielsen Homescan panel surveys, 15,000 to 25,000 respondents per wave, crypto questions from 2021Q3; spending regressions on 2018 to 2020 waves.",
+    "evidence": "Self-reported survey data with high non-response on crypto return questions; outside the randomized test the results are associations. The text and a table note disagree on the years pooled for the spending regressions."
+   },
+   "read": {
+    "how": "Full text (IZA discussion paper 16335, July 2023; also NBER w31284), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "aiello-2023-crypto-wealth",
@@ -696,8 +781,19 @@
    "kind": "working paper",
    "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2023/07/2023-ccaf-conference-paper-8-aiello-baker-balyuk-di-maggio-johnson-kotter-williams.pdf",
    "topics": [
+    "activity",
     "holding"
-   ]
+   ],
+   "note": {
+    "finding": "Households spend about 21 cents of each dollar of unrealized crypto gains, mostly on discretionary items (about 51 cents for cash-constrained households, about 4 cents for the largest gainers). After large crypto withdrawals, households raise housing spending; counties with more crypto wealth saw faster house-price growth (about 40 cents of house value per dollar of per-capita gains).",
+    "method": "Crypto wealth reconstructed from bank transfers to and from exchanges and daily bitcoin returns; household regressions, event studies around withdrawals, county difference-in-differences and instrumental variables.",
+    "data": "Anonymized bank and card transactions from a financial aggregator (about 60 million users, 2010 to 2022; 100,652 household accounts in the main sample) and Zillow house-price data.",
+    "evidence": "Holdings are inferred, not observed (deposits assumed to buy bitcoin, starting wealth zero), private-wallet holders are likely missed, the sample is not random and has no demographics, and parallel trends cannot be tested. Preliminary version."
+   },
+   "read": {
+    "how": "Full text (preliminary version, March 2023, CCAF conference paper), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "baquero-menezes-2026-utxo-tails",
@@ -716,7 +812,20 @@
    "topics": [
     "holding",
     "methods"
-   ]
+   ],
+   "related_studies": [
+    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
+   ],
+   "note": {
+    "finding": "At eight block heights from 2012 to 2025 the values of unspent outputs are heavy-tailed but a pure power law is rejected at every height; lognormal, stretched-exponential and cutoff power-law fits do better, and the fitted exponent changes with the cutoff. Outputs of 10 to 10,000 BTC hold 70% to 82% of supply at every height.",
+    "method": "Clauset-Shalizi-Newman power-law testing adapted for discrete values and resampling by transaction (2,500 replicates), held-out comparison with alternative distributions, and several robustness checks; the protocol was frozen before the run.",
+    "data": "Exact unspent-output sets rebuilt from the chain at eight heights from 200,000 (2012) to 900,000 (2025), sampled by transaction.",
+    "evidence": "The unit is the output, not the holder, so it says nothing directly about wealth concentration. The snapshots share surviving outputs and are not independent; the alternatives fit better but are not shown to be adequate, and only four families were tested."
+   },
+   "read": {
+    "how": "Full text (arXiv 2609.35395, September 2026), read through the conclusion and references; the appendix on protocol amendments was only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "baquero-menezes-2026-deceleration",
@@ -736,25 +845,20 @@
    "aliases": [
     "Baquero and Menezes (2026), arXiv 2611.13962"
    ],
-   "urls": []
-  },
-  {
-   "id": "schumacher-2016-microtransactions",
-   "authors": [
-    "Max Schumacher"
+   "urls": [],
+   "related_studies": [
+    "has-this-bear-market-broken-bitcoins-power-law"
    ],
-   "title": "Microtransactions in Bitcoin – how expensive are they really?",
-   "year": 2016,
-   "venue": "B.Sc. thesis, Goethe University Frankfurt",
-   "kind": "thesis",
-   "url": "https://www.researchgate.net/publication/304247385_Microtransactions_in_Bitcoin_-_how_expensive_are_they_really",
-   "topics": [
-    "fees"
-   ],
-   "aliases": [
-    "Schumacher (2016), Microtransactions in Bitcoin: how expensive are they really? (B.Sc. thesis, Frankfurt)"
-   ],
-   "urls": []
+   "note": {
+    "finding": "A pre-registered test rejects constant price growth in favour of a power-law (log-age) trend under the declared noise models, but the rejection does not survive allowing more persistent noise; a Gompertz curve with a ceiling fits about as well, so the data do not single out the power law. Registered 2030 medians range from about 85,000 to 1,000,000 USD by model.",
+    "method": "A test on six low-frequency averages of the detrended log price, with critical values simulated over 1,216 declared noise models; the procedure was fixed, validated and hashed before one run, and forecasts were registered on OSF.",
+    "data": "820 weekly bitcoin closing prices, January 2011 to September 2026 (Mt. Gox to 2012, Bitstamp from 2013).",
+    "evidence": "The authors had studied the same record before, so this is a pre-registered reanalysis rather than a fresh test. Power at the published exponent is about 26%; the result depends on how much noise persistence is allowed, and the forecast intervals are, by the authors' account, probably too narrow."
+   },
+   "read": {
+    "how": "Full text (arXiv 2611.13962, 2026), read through the discussion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "moser-bohme-2015-fees",
@@ -777,7 +881,22 @@
    "urls": [
     "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2530843",
     "https://doi.org/10.1007/978-3-662-48051-9_2"
-   ]
+   ],
+   "related_studies": [
+    "why-bitcoin-fees-weigh-more-on-small-transactions",
+    "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Fees per block rose from about 0.1 BTC in 2012 to 0.25 BTC in mid-2013 and fell back in 2014, staying under 0.1% of value moved. Fee levels shifted mainly with wallet defaults and large services rather than through a market. Paying a fee shortened confirmation (median about 1,339 seconds with no fee against 600 seconds at 0.0005 BTC), and transactions whose outputs were spent quickly paid fees more often.",
+    "method": "Full parse of the chain into a graph database, weekly aggregates with smoothing splines, and homogeneous subsets for latency and holding-time comparisons; pool attribution checked against coinbase tags.",
+    "data": "55.5 million transactions, January 2011 to December 2014; latency and holding-time subsets June 2012 to May 2013.",
+    "evidence": "Descriptive: links to specific software releases or services are plausible explanations, not tested; off-chain agreements are invisible; timestamps come from unsynchronized clocks; the authors say pool data before April 2012 cannot be relied on."
+   },
+   "read": {
+    "how": "Full text (2nd Workshop on Bitcoin Research, 2015), read through the concluding remarks.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "benedetti-2020-fees",
@@ -798,7 +917,21 @@
    "url": "https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/",
    "topics": [
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "why-bitcoin-fees-weigh-more-on-small-transactions",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Block rewards were over 90% of miner revenue; throughput stayed at 2 to 5 transactions a second from 2017 to 2019. Fees track transaction size (correlation about 0.64), barely value, and rise with mempool congestion. Over 90% of 2017-2019 payments would have paid no more than 2.4% of their amount in fees; simple greedy block-building beat most real miners' fee totals.",
+    "method": "Full-node chain data with first-seen times to reconstruct the mempool, change heuristics, and block construction modelled as a knapsack problem compared with real blocks.",
+    "data": "Bitcoin chain and network observations January 2017 to about October 2019, with earlier revenue context.",
+    "evidence": "The mempool comes from one node's view, miners' real algorithms are unknown, the optimization treats a multi-period problem as static (favouring the benchmark), and the authors call the work exploratory."
+   },
+   "read": {
+    "how": "Full text (Bank of Italy applied research team web report, 2020 version), read in full.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "schatzmann-haslhofer-2023-disposition",
@@ -817,7 +950,17 @@
    "topics": [
     "holding",
     "markets"
-   ]
+   ],
+   "note": {
+    "finding": "Bitcoin investors sell winners more readily than losers (the disposition effect) over 2013 to 2021 as a whole (t about -8.6 on the standard measure), with evidence in 11 of 18 indicators. The effect is not steady over time: it is clearest from 2017, and mostly absent or reversed from 2013 to 2016.",
+    "method": "Transfers from non-exchange entities to known exchange addresses are treated as sales and classed as gains or losses against an hourly reference price or technical-indicator rules; counts compared with t-tests. Entities clustered with the multi-input heuristic.",
+    "data": "The full Bitcoin chain to 24 November 2021, hourly prices from Kaiko and CryptoSheets, exchange labels from walletexplorer.com.",
+    "evidence": "Counts sales, not amounts; trades inside exchanges are invisible; clustering accuracy and exchange-label coverage are unchecked; the measure is adapted from stock studies, so magnitudes are not directly comparable."
+   },
+   "read": {
+    "how": "Full text of the arXiv version (2010.12415v2, July 2023) of the Digital Finance article, read through the conclusions.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "polasik-2015-price-fluctuations",
@@ -834,8 +977,22 @@
    "kind": "conference paper",
    "url": "https://www.ecb.europa.eu/press/conferences/shared/pdf/retpaym_150604/polasik_paper.pdf",
    "topics": [
-    "money"
-   ]
+    "money",
+    "payments"
+   ],
+   "related_studies": [
+    "does-anyone-price-in-bitcoin"
+   ],
+   "note": {
+    "finding": "Monthly bitcoin returns rise with media attention (a 1% rise in newspaper articles goes with 31 to 36 basis points more return; Google searches 53 to 62) and with article tone; currency and macro variables have little effect. Among 108 surveyed online sellers accepting bitcoin, it made up 31% of sales on average, more in start-ups, poorer countries and those with larger shadow economies.",
+    "method": "Return regressions with instrumental variables on attention, tone and transaction counts; OLS and Tobit regressions on a survey of online vendors.",
+    "data": "CoinDesk prices from April 2011 to early 2014; a vendor survey fielded April 2013 (108 usable responses from 35 countries).",
+    "evidence": "Associations, with possible simultaneity in the return models; the vendor survey has a low response rate and covers legal, English-language sellers found through forums; tone is measured with a finance word list applied to general news."
+   },
+   "read": {
+    "how": "Full text (paper presented at the ECB retail payments conference, June 2015), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "nakamoto-2008-whitepaper",
@@ -849,7 +1006,17 @@
    "url": "https://bitcoin.org/bitcoin.pdf",
    "topics": [
     "money"
-   ]
+   ],
+   "note": {
+    "finding": "Describes a payment system without a trusted third party: transactions are timestamped into a proof-of-work chain, the longest chain is the valid history, and new coins and later fees pay the nodes that extend it. An attacker with 10% of computing power has under 0.1% chance of catching up after 5 blocks; at 30% it takes 24 blocks.",
+    "method": "Design description with a probability model of an attacker's race (gambler's ruin with a Poisson approximation) and a storage estimate for block headers (about 4.2 MB a year).",
+    "data": "No empirical data; analytical results and numerical tables.",
+    "evidence": "A design paper, not an empirical study: security assumes honest nodes hold most computing power; the incentive argument that following the rules pays better than attacking is asserted, not modelled; privacy depends on fresh keys, and multi-input transactions reveal common ownership."
+   },
+   "read": {
+    "how": "Full text (bitcoin.org PDF, 2008), read through the conclusion and references.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "bohme-2015-economics-technology",
@@ -865,8 +1032,19 @@
    "kind": "journal article",
    "url": "https://doi.org/10.1257/jep.29.2.213",
    "topics": [
-    "money"
-   ]
+    "money",
+    "institutions"
+   ],
+   "note": {
+    "finding": "A review for economists of how Bitcoin works and is used as of March 2015. It finds that, despite a design meant to avoid central control, activity has concentrated in intermediaries (exchanges, wallets, mining pools: Mt. Gox handled over 80% of trading in 2012 before losing about 754,000 bitcoins); early use was dominated by illicit markets; most bitcoins are held rather than spent; and regulation works mainly through intermediaries.",
+    "method": "Review and synthesis of the literature with the authors' own calculations from public market and network data.",
+    "data": "Public market and network data mostly to March 2015 (exchange data from January 2012); Silk Road figures 2011 to 2013.",
+    "evidence": "A review, not a new test; figures are tied to early 2015; several estimates are bounds (node counts, power use); much of the cited research was then unreviewed; the outlook section is speculative, as the authors say."
+   },
+   "read": {
+    "how": "Full text (Journal of Economic Perspectives 29(2), 2015, open access), read through the concluding section.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "schilling-uhlig-2019-simple",
@@ -884,7 +1062,17 @@
    ],
    "topics": [
     "money"
-   ]
+   ],
+   "note": {
+    "finding": "In a model where bitcoin and dollars are both used for purchases and the central bank keeps the dollar price of goods stable, the bitcoin price in dollars has no predictable drift (a martingale) when both are used, and under the paper's conditions no one hoards bitcoin. The price is capped by mean output over the bitcoin stock and tends to fall or rise over time depending on how it co-moves with marginal utility.",
+    "method": "Theory: a stochastic endowment model with two monies, costly proof-of-work production and a price-stabilizing central bank, with constructed numerical examples.",
+    "data": "No data; exchange prices shown only as motivation.",
+    "evidence": "Results depend on strong assumptions (symmetric equilibria, limits on consumption swings, instant mining, costless dollars); no empirical test. We read the working paper, not the journal version. One author discloses consulting for central banks."
+   },
+   "read": {
+    "how": "Full text of the NBER working paper version (w24483, April 2018) of the published article, read through the conclusion and appendix.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "biais-2023-equilibrium",
@@ -903,7 +1091,17 @@
    "topics": [
     "money",
     "markets"
-   ]
+   ],
+   "note": {
+    "finding": "Bitcoin's value is the stream of transaction benefits it gives, which depends on its own future prices, so there are many equilibria and prices can swing with no change in fundamentals. Calibrated to 2010-2018, changes in measured fundamentals explain about 5% of weekly return variance, the rest being such self-fulfilling swings; the required transaction benefit (about 8% a week after 2015) is one the authors call admittedly high.",
+    "method": "Overlapping-generations model with bitcoin, fiat money and a safe asset, calibrated with hand-collected indices of market-access, benefit and hack events.",
+    "data": "Daily Kaiko prices July 2010 to December 2018 (432 weekly observations), miner fees from BlockSci, about 135 hand-collected events.",
+    "evidence": "A calibration, not a statistical test (the authors claim no significance); assumes risk neutrality and simple crash beliefs; incomplete event indices would overstate the share of non-fundamental volatility. We read the working-paper version."
+   },
+   "read": {
+    "how": "Full text of the February 2022 working-paper version (TSE 973) of the Journal of Finance article, read through the conclusion; the proofs appendix was only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "hinzen-john-saleh-2022-adoption",
@@ -918,9 +1116,22 @@
    "kind": "journal article",
    "url": "https://doi.org/10.1016/j.jfineco.2022.01.003",
    "topics": [
-    "fees",
-    "money"
-   ]
+    "payments",
+    "fees"
+   ],
+   "related_studies": [
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Argues that limited adoption is an equilibrium feature of proof-of-work payments: more demand raises fees, which draws more validators; a bigger network means longer delays and more forks, which slows confirmation until only the most patient users remain. Larger or faster blocks do not fix it; a permissioned design with stake-weighted voting can.",
+    "method": "Game-theoretic model in continuous time with free validator entry, fee choice by users with different delay costs, and forks driven by network delay.",
+    "data": "No data; purely analytical, with no calibration.",
+    "evidence": "Theory only: one transaction per block, no block subsidy or validator misbehaviour, and no analysis of permissionless alternatives such as proof-of-stake. We read the working-paper version, not the journal article."
+   },
+   "read": {
+    "how": "Full text of the September 2019 working-paper version ('Bitcoin's Fatal Flaw: The Limited Adoption Problem') of the published article, read through the conclusion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "pagnotta-2022-decentralizing",
@@ -935,40 +1146,17 @@
    "topics": [
     "mining",
     "money"
-   ]
-  },
-  {
-   "id": "halaburda-2022-microeconomics",
-   "authors": [
-    "Hanna Halaburda",
-    "Guillaume Haeringer",
-    "Joshua Gans",
-    "Neil Gandal"
    ],
-   "title": "The Microeconomics of Cryptocurrencies",
-   "year": 2022,
-   "venue": "Journal of Economic Literature",
-   "kind": "journal article",
-   "url": "https://doi.org/10.1257/jel.20201593",
-   "topics": [
-    "money"
-   ]
-  },
-  {
-   "id": "huberman-2021-monopoly",
-   "authors": [
-    "Gur Huberman",
-    "Jacob D. Leshno",
-    "Ciamac Moallemi"
-   ],
-   "title": "Monopoly without a Monopolist: An Economic Analysis of the Bitcoin Payment System",
-   "year": 2021,
-   "venue": "Review of Economic Studies",
-   "kind": "journal article",
-   "url": "https://doi.org/10.1093/restud/rdab014",
-   "topics": [
-    "fees"
-   ]
+   "note": {
+    "finding": "Bitcoin's security is an economic outcome: users' valuation and miners' investment reinforce each other, giving several equilibria ranked by price and security, plus a zero-value one if an attacker can get half the computing power. Price reacts more to demand shocks than a token with outside security; supply growth that maximizes value differs from the one that maximizes security; block rewards were about 99% of the security budget from 2010 to 2020.",
+    "method": "Theoretical model of money search with a sabotage attacker, solved analytically, with a calibration in an internet appendix.",
+    "data": "Daily price and hashrate August 2010 to January 2020 for motivation and calibration.",
+    "evidence": "Fees are left out (the author says not without loss of generality); the attacker is stylised; analysis covers only equilibria without congestion; what keeps security high after issuance ends is left open."
+   },
+   "read": {
+    "how": "Full text (Review of Financial Studies accepted version, 2021, Imperial College repository), read through the conclusion; the proofs appendix was only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "easley-2019-mining-markets",
@@ -991,7 +1179,21 @@
    ],
    "urls": [
     "https://www.hec.ca/finance/Fichier/Ohara2017.pdf"
-   ]
+   ],
+   "related_studies": [
+    "small-dollar-on-chain-activity-lagged-after-two-fee-surges",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "As block rewards decline, fees are needed to keep mining viable; in the model, fees appear once transaction arrivals rise enough, moving from zero-fee to fee-paying equilibria. In the data, longer waiting times go with fewer zero-fee transactions and, in 2016-2017, higher fees (a one-standard-deviation longer wait, about 8% higher mean fees). Higher fees draw miners but difficulty adjusts, so total miner pay does not rise.",
+    "method": "Game-theoretic model of miner entry and user fee choice with queueing results; two-stage least squares regressions with waiting time instrumented.",
+    "data": "Chain data from the authors' node to April 2017 plus Blockchain.info mempool and waiting-time series and CoinDesk prices; daily samples December 2011 to April 2017 and April 2016 to April 2017.",
+    "evidence": "Waiting times and fees are censored (transactions never mined are missing); volume is hard to measure; the model assumes identical miners and transactions and one fee level. We read the working-paper version."
+   },
+   "read": {
+    "how": "Full text of the September 2017 working-paper version of the Journal of Financial Economics article, read through the conclusions.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "prat-walter-2021-mining",
@@ -1006,7 +1208,17 @@
    "url": "https://doi.org/10.1086/714445",
    "topics": [
     "mining"
-   ]
+   ],
+   "note": {
+    "finding": "A model in which miners invest irreversibly in hashpower as the bitcoin price moves randomly, with free entry capping their payoffs, predicts the path of total hashrate from the exchange rate alone; once calibrated, its predictions stay close to observed hashrate for several years out of sample in the ASIC era. It misses around halvings and extreme price swings.",
+    "method": "Continuous-time industry equilibrium model with irreversible investment; two parameters calibrated to observed hashrate; out-of-sample checks.",
+    "data": "Daily exchange rate and hashrate, April 2011 to January 2013 (GPU era) and October 2014 to March 2017 (ASIC era).",
+    "evidence": "Ignores halvings and assumes investment can never be reversed, so it cannot produce hashrate falls; returns have fatter tails than assumed; electricity prices are fixed; only two parameters are identified. We read the working-paper version."
+   },
+   "read": {
+    "how": "Full text of the January 2018 working-paper version (CESifo 6865) of the Journal of Political Economy article, read through the conclusion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "budish-2018-limits",
@@ -1020,7 +1232,17 @@
    "url": "https://www.nber.org/papers/w24717",
    "topics": [
     "mining"
-   ]
+   ],
+   "note": {
+    "finding": "In equilibrium, payments to miners equal the cost of mining, and security requires that the cost of an attack exceed what it gains; so the recurring payments to miners must be large relative to the one-off value of attacking. With a one-hour wait, miner payments would need to be about 30% of the largest transaction value; an attack aimed at sabotage cost roughly 1.5 to 2 billion USD in early 2018.",
+    "method": "Economic model joining free-entry mining with an incentive-compatibility condition for majority attacks; simulated attacks across attacker power and waiting times; magnitudes from market data.",
+    "data": "March 2018 market data (futures open interest, bitcoin and gold prices, hashrate) and retail ASIC prices.",
+    "evidence": "A working paper. The sabotage value is hard to measure and proxied; some attack-cost estimates leave out electricity; consumer ASIC prices may overstate large buyers' costs. The argument concerns open proof-of-work chains, not databases with trusted parties."
+   },
+   "read": {
+    "how": "Full text (NBER working paper 24717, June 2018), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "auer-2019-doomsday",
@@ -1035,7 +1257,20 @@
    "topics": [
     "mining",
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Defines 'economic finality' as the point where a double-spend no longer pays, and argues that fees alone cannot buy it: each user pays privately for security that all share, so users free-ride. For finality within about an hour, mining income would need to be about 8.3% of the value transacted; with no block reward, the paper's example implies waits of up to about 50,000 blocks. Lightning may help but concentrates capacity.",
+    "method": "Theoretical model of attacker costs and gains and a fee-setting game, with back-of-envelope calculations.",
+    "data": "Illustrative market and network data to late 2018 (fees August 2010 to October 2018, a January 2019 Lightning snapshot, mid-2018 hardware costs).",
+    "evidence": "Results rest on stylised assumptions (hash power rentable at a set price, difficulty adjusting instantly, a basic attack) and current technology; the author notes a more profitable multi-block attack exists and that other equilibria are possible."
+   },
+   "read": {
+    "how": "Full text (Dallas Fed Globalization Institute working paper 355, February 2019; also BIS working paper 765), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "kristoufek-2015-drivers",
@@ -1049,7 +1284,17 @@
    "url": "https://doi.org/10.1371/journal.pone.0123923",
    "topics": [
     "markets"
-   ]
+   ],
+   "note": {
+    "finding": "Over September 2011 to February 2014, the bitcoin price co-moves in the long run with trade use, hashrate and difficulty (price leading), and with Google and Wikipedia search interest, which amplifies rises and falls. No lasting link to financial stress or gold. The author describes bitcoin as having traits of both a standard financial asset and a speculative one.",
+    "method": "Wavelet coherence and phase analysis with significance tests and partial coherence to control for common factors.",
+    "data": "Daily series from CoinDesk, Blockchain.info, BitcoinCharts, Google Trends, Wikipedia page views, the Cleveland Fed financial stress index and gold prices, September 2011 to February 2014.",
+    "evidence": "Associations across time scales, not causal effects; many estimates for the late-2013 bubble fall outside the reliable zone; search series are proxies for interest; one author and one sample period ending early 2014."
+   },
+   "read": {
+    "how": "Full text (PLOS ONE 10(4) e0123923, 2015, open access), read through the discussion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "ciaian-2016-price-formation",
@@ -1065,7 +1310,17 @@
    "url": "https://doi.org/10.1080/00036846.2015.1109038",
    "topics": [
     "markets"
-   ]
+   ],
+   "note": {
+    "finding": "From 2009 to 2014, demand and supply variables (addresses, coin days destroyed, supply) and measures of investor attention (Wikipedia views, forum activity) have significant long-run effects on the bitcoin price, while macro-financial variables (Dow Jones, exchange rate, oil) mostly do not once those are included.",
+    "method": "Unit-root and Johansen cointegration tests and vector error-correction models across alternative specifications.",
+    "data": "Daily data 2009 to 2014: price, coins mined, transactions, addresses, coin days destroyed (quandl), Wikipedia views, bitcointalk activity, ECB exchange rates, oil and Dow Jones.",
+    "evidence": "Several variables are highly correlated, so results are shown across swapped specifications; some signs run against expectations (transactions negative); macro results depend on specification; attention measures are hard to interpret. We read the preprint, not the journal version."
+   },
+   "read": {
+    "how": "Full text of the 2014 arXiv version (1405.4498) of the published article, read through the conclusions.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "bis-2018-beyond-hype",
@@ -1078,8 +1333,19 @@
    "kind": "central-bank report",
    "url": "https://www.bis.org/publ/arpdf/ar2018e5.htm",
    "topics": [
+    "institutions",
     "money"
-   ]
+   ],
+   "note": {
+    "finding": "Argues that cryptocurrencies are a poor substitute for institutional money: supply fixed by protocol makes value unstable, settlement is only probabilistically final, and the system scales poorly (ledger growth about 50 GB a year; mining electricity comparable to a mid-sized country). Distributed ledgers may help in niches such as cross-border payments. Calls for regulating intermediaries and applying anti-money-laundering rules.",
+    "method": "Conceptual and historical analysis against the functions of money, with a back-of-envelope ledger-growth calculation and a theoretical box on consensus.",
+    "data": "Market and network data as of early to mid 2018 and selected events (2013 fork, Dai launch).",
+    "evidence": "A policy institution's argument rather than an empirical test; figures are tied to 2018; the ledger-growth calculation assumes optimistic conditions; the chapter itself says several claims about distributed-ledger value remain to be tested."
+   },
+   "read": {
+    "how": "Full text (BIS Annual Economic Report 2018, chapter V, June 2018), read in full.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "baquero-menezes-2026-weak-structure",
@@ -1098,7 +1364,20 @@
    "topics": [
     "markets",
     "methods"
-   ]
+   ],
+   "related_studies": [
+    "has-this-bear-market-broken-bitcoins-power-law"
+   ],
+   "note": {
+    "finding": "The power-law fit of price on age is tight (exponent about 5.6, R-squared 0.96) but its structure is weak: the exponent swings with how age is measured, distribution tests reject a power law in most cases, and wave-like sigmoid fits beat it in sample. Out of sample, the plain power law has the lowest error at 12 to 24 months while the best in-sample fit is among the worst.",
+    "method": "Clauset-Shalizi-Newman tests, shift and residual diagnostics, multi-sigmoid and spline alternatives, a stability bootstrap across nine series, Granger causality tests, and walk-forward forecasts compared with Diebold-Mariano tests.",
+    "data": "Daily bitcoin closing prices (CoinDesk) August 2010 to March 2026, on-chain series from the authors' own node, and comparison series (stock indices, gold, Ethereum, a lithium ETF).",
+    "evidence": "Only 11 yearly forecast cutoffs, so several long-horizon comparisons are marginal (p about 0.04 to 0.06); several diagnostics cannot tell the power law from the alternatives; the on-chain data come from one node; no mechanism is proposed."
+   },
+   "read": {
+    "how": "Main text (arXiv 2605.21316, May 2026), read through the forecasting results in section 8; the short closing synthesis and summary did not load in our copy.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "goren-spiegelman-2019-mind-mining",
@@ -1116,7 +1395,20 @@
    ],
    "topics": [
     "mining"
-   ]
+   ],
+   "related_studies": [
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+   ],
+   "note": {
+    "finding": "Shows in a model that a miner can earn more by mining only in alternate difficulty periods (or with part of its power) when its share of hashpower x and fixed-cost share y satisfy x(1-x) > y: with fixed costs at 10% of total costs, about 12% of hashpower is enough. Such strategies lower the hashpower an attacker needs.",
+    "method": "A deterministic model of difficulty periods with closed-form profit expressions and numerical illustrations; equilibrium entry assumed.",
+    "data": "No chain data; Bitcoin's parameters (2,016-block periods, 12.5 BTC subsidy) and 2018 context figures.",
+    "evidence": "Theory only. It ignores the cap on difficulty changes, assumes constant power within a period and a single coin, and the results depend on the assumed cost structure."
+   },
+   "read": {
+    "how": "Full text (arXiv 1902.03899, 2019), read through the discussion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "kim-seo-2026-mining-gap",
@@ -1137,7 +1429,20 @@
    ],
    "topics": [
     "mining"
-   ]
+   ],
+   "related_studies": [
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+   ],
+   "note": {
+    "finding": "In a game between miners, it can pay to leave capacity idle early in each block (a 'mining gap') when fees have not yet built up, and such gaps can make the difficulty adjustment unstable. Calibrated to 2022-2023, Bitcoin mostly sits in the region with a gap and no stable steady state; avoiding the gap would need fees above about 112,500 USD per block.",
+    "method": "Continuous-time differential game among miners solved with optimal-control methods, stability analysis of difficulty adjustment, simulations and a Bitcoin calibration.",
+    "data": "Bitcoin block times, hashrate, fee data and a published mining-cost estimate, January 2022 to December 2023; seven equal miners assumed.",
+    "evidence": "Fees are taken as given with no user bidding game; propagation delays and price changes are left out; the difficulty rule is simplified (no adjustment bounds); results depend on cost conversions, as the authors note."
+   },
+   "read": {
+    "how": "Full text of the arXiv version (2606.03153) of the Quantitative Finance article, read through the concluding remarks and proofs.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "kilic-akar-2026-capital-costs",
@@ -1155,7 +1460,20 @@
    ],
    "topics": [
     "mining"
-   ]
+   ],
+   "related_studies": [
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+   ],
+   "note": {
+    "finding": "Models the 'mining gap' (time early in a block when fees do not yet cover miners' operating cost). Capital costs keep equilibrium hashpower finite and the gap from filling the block interval. With 2026 estimates there is no gap; under illustrative scenarios a gap forms between 2044 and 2064, earlier with cheap hardware and later with high capital cost.",
+    "method": "Queueing model of a two-tier fee backlog, threshold mining activation, difficulty adjustment as a fixed-point map, and a free-entry zero-profit condition, with numerical scenarios along the halving schedule.",
+    "data": "Bitcoin blocks at heights 957,600 to 969,695 (July to October 2026) for fee parameters; cost inputs from published industry and academic estimates; projections to 2070.",
+    "evidence": "The authors call the scenarios illustrative, not forecasts, and the results an optimistic limit: forks, large pools, cost differences between miners and strategic fee bidding are left out, and the security measures are proxies, not attack probabilities."
+   },
+   "read": {
+    "how": "Full text (arXiv 2610.22451, October 2026), read through the discussion and conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "moser-narayanan-2022-clustering",
@@ -1174,7 +1492,21 @@
    "topics": [
     "methods",
     "money"
-   ]
+   ],
+   "related_studies": [
+    "which-currencies-do-bitcoin-amounts-round-to",
+    "does-anyone-price-in-bitcoin"
+   ],
+   "note": {
+    "finding": "Builds ground truth for change outputs from later address reuse and trains a random forest that finds about 82% of change outputs at a 0.06% false-positive rate, against 39% for a vote of simple heuristics. A constrained merging rule avoids the giant 'supercluster' that naive merging creates; refined clustering raises measured darknet-to-exchange volume by 13.8% and lowers a published velocity estimate by about 12%.",
+    "method": "Change-output ground truth from address reuse, 26 change heuristics, random-forest classification, constrained union-find clustering, and validation on ransomware payments and tagged-entity transactions.",
+    "data": "The Bitcoin blockchain to June 2021 (height 689,256); 35 million ground-truth transactions; 310 million two-output transactions classified.",
+    "evidence": "Ground truth cannot be checked off-chain and may over-represent entities that reuse addresses; CoinJoin and PayJoin can break the multi-input assumption; only two-output transactions are covered. The authors call it a first step."
+   },
+   "read": {
+    "how": "Full text (arXiv 2107.05749), read through the conclusion and appendices.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "nershi-2025-standards",
@@ -1190,8 +1522,23 @@
     "Nershi (2025), Political Science Research and Methods"
    ],
    "topics": [
+    "institutions",
     "markets"
-   ]
+   ],
+   "related_studies": [
+    "which-currencies-do-bitcoin-amounts-round-to",
+    "does-anyone-price-in-bitcoin"
+   ],
+   "note": {
+    "finding": "Trades at exchanges that screen customers only above a 1,000 USD or EUR threshold bunch just below it (bitcoin-to-yen about eight times the expected level), while exchanges that screen everyone show no such bunching. After the British Virgin Islands introduced screening, bunching below the threshold rose (bitcoin-to-dollar about three times).",
+    "method": "Bunching estimation borrowed from tax research (polynomial counterfactual, bootstrap errors) and a difference-in-differences around the British Virgin Islands rule change, with placebo thresholds.",
+    "data": "Bitcoin and Ethereum trades against fiat currencies pulled from exchange APIs, 1 July to 3 September 2020.",
+    "evidence": "Bunching is a statistical pattern, not evidence of individual wrongdoing; a two-month 2020 window; the paper gives different exchange counts in different places; placebo thresholds are a judgement call."
+   },
+   "read": {
+    "how": "Main text (Political Science Research and Methods, 2025, open access), read through the results and into the discussion; the conclusion did not load in our copy.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "von-luckner-2023-capital-flows",
@@ -1209,9 +1556,24 @@
     "von Luckner, Reinhart and Rogoff (2021), NBER w29337, LocalBitcoins trades in 135 currencies"
    ],
    "topics": [
-    "markets",
-    "money"
-   ]
+    "activity",
+    "institutions",
+    "payments"
+   ],
+   "related_studies": [
+    "which-currencies-do-bitcoin-amounts-round-to",
+    "does-anyone-price-in-bitcoin"
+   ],
+   "note": {
+    "finding": "At least 7.4% of 45.5 million LocalBitcoins trades are matched buy-sell pairs that use bitcoin as a vehicle to move money between currencies (about 3.8% of volume after correcting for chance matches); about 17% of these cross borders. Russia and China show mostly same-currency pairs; Argentina's market grew with its 2019 capital controls.",
+    "method": "Pairs of trades with identical bitcoin amounts (to eight decimals) within a time window (five hours baseline), with a chance-match null model, false-discovery correction and window robustness checks.",
+    "data": "LocalBitcoins API: 45,528,193 trades in 135 currencies, March 2017 to July 2021.",
+    "evidence": "A lower bound: legs on other platforms, split or fee-adjusted amounts and slow settlements are missed; one peer-to-peer exchange only; a working paper."
+   },
+   "read": {
+    "how": "Full text (NBER working paper 29337, October 2021), read through the conclusion and appendix.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "basu-2019-fee-market",
@@ -1231,7 +1593,21 @@
    ],
    "topics": [
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Argues that Bitcoin's pay-your-bid fee auction is unstable and proposes that every transaction in a block pays the lowest included fee, with miner revenue averaged over recent blocks. Re-pricing December 2017 blocks under that rule gives about 272.5 million USD in user savings and miner fee income about 7.4 times less variable.",
+    "method": "Auction theory with proofs, simulations of miner manipulation, and a counterfactual re-pricing of actual blocks.",
+    "data": "Bitcoin transaction fee bids in December 2017 (Ethereum for comparison).",
+    "evidence": "The savings are counterfactual: actual bids were made under the existing rule and behaviour under the new rule is unknown. Results rely on many users with similar values and one transaction each; manipulation is reduced, not removed."
+   },
+   "read": {
+    "how": "Full text (arXiv 1901.06830, December 2018 version), read through the conclusion and appendix.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "gundlach-2024-confirmation",
@@ -1251,7 +1627,21 @@
    ],
    "topics": [
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Models confirmation time as the time for a queueing (Cramér-Lundberg) process to first reach zero; the model matches average observed confirmation times reasonably, less well at low fees. In 70 test periods its fee choice was the cheapest sufficient fee in 46% of cases against 11% for a data-driven method, which overpaid in 84% of cases but was late less often (4% against 21%).",
+    "method": "Batch-service queueing theory with fluid and diffusion limits and an inverse-Gaussian approximation; parameters estimated from mempool data; out-of-sample fee-selection tests.",
+    "data": "Mempool data recorded from a node, December 2018 to December 2020; 70 test periods of about 42 hours.",
+    "evidence": "Assumes fixed block sizes and that miners take the highest fees first; the approximation needs high arrival rates; the model tends to underestimate waiting at low fees, which the authors attribute to an unmodelled mechanism."
+   },
+   "read": {
+    "how": "Full text (arXiv 2402.17474, February 2024), read through the conclusion; the technical appendices were only partly reached.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "zhang-2024-fee-estimation",
@@ -1272,7 +1662,21 @@
    ],
    "topics": [
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "A neural-network fee estimator using recent block features, the mempool and transaction features beats Bitcoin Core's estimator and two published methods on error in most of six test windows; retraining every block works best.",
+    "method": "LSTM and attention models for feature extraction with a fully connected prediction layer, compared on RMSE and MAPE with three baseline estimators.",
+    "data": "Six windows of 225 consecutive blocks around heights 621,000 to 622,000 (early 2020), about 400,000 training transactions each.",
+    "evidence": "Six short windows from one period, point estimates without confidence intervals, and no limitations section; in one window a plain LSTM edges out the preferred model, so the text's claim that it wins everywhere is stronger than its own table."
+   },
+   "read": {
+    "how": "Full text (arXiv 2405.15293), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "galaxy-2025-fees",
@@ -1289,7 +1693,21 @@
    ],
    "topics": [
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "Median daily fees fell more than 80% from April 2024 to August 2025; about 15% of blocks were 'free' (1 sat/vB or less on average) and at times nearly half were not full. OP_RETURN transactions fell from 40% to 60% of daily transactions at the Runes peak to about 20%. The author suggests ETFs and other chains may have taken activity off Bitcoin.",
+    "method": "Block-level fee statistics, share of non-full blocks, OP_RETURN parsing and unspent outputs by script type, from Galaxy's own node.",
+    "data": "Bitcoin chain data to 11 to 12 August 2025, with fee charts from January 2023.",
+    "evidence": "A point-in-time snapshot; the explanations (ETFs, other chains) are offered as possibilities, not measured; Galaxy states the third-party information was not independently verified."
+   },
+   "read": {
+    "how": "Full text (Galaxy Research web article, 20 August 2025), read in full.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "perez-sola-2019-dust",
@@ -1310,24 +1728,21 @@
    "topics": [
     "fees",
     "holding"
-   ]
-  },
-  {
-   "id": "baumol-1952-transactions-demand",
-   "authors": [
-    "William J. Baumol"
    ],
-   "title": "The Transactions Demand for Cash: An Inventory Theoretic Approach",
-   "year": 1952,
-   "venue": "Quarterly Journal of Economics 66(4)",
-   "kind": "journal article",
-   "url": "https://doi.org/10.2307/1882104",
-   "aliases": [
-    "Baumol (1952) and Tobin (1956), inventory models of transactions demand for cash"
+   "related_studies": [
+    "when-fees-rise-bitcoin-clean-ups-get-smaller",
+    "small-bitcoin-coins-are-spent-more-often"
    ],
-   "topics": [
-    "money"
-   ]
+   "note": {
+    "finding": "At 100 sat/byte, roughly 35% to 45% of Bitcoin and Bitcoin Cash unspent outputs, and 67% of Litecoin's, cost more to spend than they hold, yet together they are about 0.01% of Bitcoin's supply. In Bitcoin the unprofitable share generally rose from block 100,000 to 500,000.",
+    "method": "An open-source tool that decodes chainstate snapshots, with spend-cost estimates from input sizes (a lower bound and a chain-derived estimate) across fee rates from 0 to 349 sat/byte.",
+    "data": "Unspent-output snapshots of 6 February 2018 for Bitcoin, Bitcoin Cash and Litecoin, plus nine Bitcoin snapshots from block 100,000 to 500,000.",
+    "evidence": "Static snapshots; input sizes for some script types are estimated from averages and can differ widely; the fee rate is a range, not observed; wallet behaviour is inferred, not observed."
+   },
+   "read": {
+    "how": "Full text (Royal Society Open Science 6: 180817, 2019, open access), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "ramezan-2023-coin-selection",
@@ -1347,7 +1762,20 @@
    "topics": [
     "fees",
     "methods"
-   ]
+   ],
+   "related_studies": [
+    "when-fees-rise-bitcoin-clean-ups-get-smaller"
+   ],
+   "note": {
+    "finding": "Reviews wallet coin-selection algorithms and scores them on fees, privacy, number of coins held, confirmation time and value range. In simulation, highest-value-first leaves a wallet with 10 to 20 times more coins, mostly dust; knapsack spreads input counts (some over 100 inputs); greedy and lowest-value-first keep wallets small. No algorithm meets every objective.",
+    "method": "Conceptual review plus a wallet simulation of 10,000 rounds per algorithm with identical deposits and payments.",
+    "data": "Synthetic deposits and payments (normal or Poisson); no chain data.",
+    "evidence": "Only two synthetic distributions and one deposit-to-payment ratio; input counts and pool size stand in for fees rather than fees themselves; some algorithms are described from secondary sources because they were never formally published."
+   },
+   "read": {
+    "how": "Full text (arXiv 2311.01113, 2023), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "divakaruni-zimmerman-2022-lightning",
@@ -1368,19 +1796,532 @@
     "Divakaruni and Zimmerman, Ride the Lightning (CEMLA conference version)"
    ],
    "topics": [
+    "payments",
     "fees"
-   ]
+   ],
+   "related_studies": [
+    "small-dollar-on-chain-activity-lagged-after-two-fee-surges",
+    "when-bitcoin-blocks-come-slower-fees-rise"
+   ],
+   "note": {
+    "finding": "More Lightning channels go with fewer pending transactions in the mempool (log coefficient about -0.25), and more Lightning capacity with lower mempool fees (about -0.20, weaker once controls are added) and a larger share of low-fee transactions. Centralization of the network shows no clear link to congestion. Extrapolated to 2017, the end-of-sample network would have meant 93% fewer pending transactions.",
+    "method": "Time-series (ARIMA) regressions on daily first differences, with controls for SegWit use, volatility, price changes and mining intensity.",
+    "data": "Daily data, January 2017 to September 2019: mempool from one public node, public Lightning channels and capacity, Coin Metrics prices, SegWit usage.",
+    "evidence": "Associations, and the authors note causality is unclear (high fees may drive Lightning use); only public channels and no Lightning payment counts; one node's mempool; the sample ends in 2019; the counterfactual is an extrapolation."
+   },
+   "read": {
+    "how": "Full text (Federal Reserve Bank of Cleveland working paper 22-19, June 2022), read through the conclusion and appendix.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "carotti-2023-lightning-behaviour",
+   "authors": [
+    "Andrea Carotti",
+    "Cosimo Sguanci",
+    "Anastasios Sidiropoulos"
+   ],
+   "title": "Rational Economic Behaviours in the Bitcoin Lightning Network",
+   "year": 2023,
+   "venue": "arXiv preprint 2312.16496",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2312.16496",
+   "topics": [
+    "payments"
+   ],
+   "note": {
+    "finding": "In simulated payments over a January 2023 snapshot of the Lightning Network (over 14,000 nodes, about 70,900 channels), the largest hubs earn more routing fees per unit of locked liquidity than smaller nodes, and the gap grows when routing favours large channels: a rich-get-richer pattern. Copying the channels of higher-earning nodes generally raised revenue for large nodes.",
+    "method": "Discrete-event simulation of routing over the 1,000 highest-capacity nodes with simulated payments, testing channel-copying and fee or peer changes over repeated rounds.",
+    "data": "One public network snapshot (19 January 2023); payment traffic is simulated because Lightning does not publish it.",
+    "evidence": "Simulation only: traffic, balances, rebalancing and channel costs are assumed or left out, and failed payments are dropped, so the results show what the model implies, not observed earnings."
+   },
+   "read": {
+    "how": "Full text (arXiv 2312.16496), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "menati-2022-mining-flexibility",
+   "authors": [
+    "Ali Menati",
+    "Kiyeob Lee",
+    "Le Xie"
+   ],
+   "title": "Modeling and Analysis of Utilizing Cryptocurrency Mining for Demand Flexibility in Electric Energy Systems: A Synthetic Texas Grid Case Study",
+   "year": 2022,
+   "venue": "arXiv preprint 2207.02428",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2207.02428",
+   "topics": [
+    "mining",
+    "activity"
+   ],
+   "note": {
+    "finding": "On a synthetic Texas grid, adding large mining loads raises average power prices and their swings, very unevenly by location: 840 MW at one site lifts the average price by about 3 USD/MWh and the afternoon peak by about 6.5, while a weaker site cannot host even 100 MW on most days. Miners that sell demand response earn about 50,000 to 100,000 USD per MW a year from reserve programs.",
+    "method": "Unit commitment and economic dispatch on a 2,000-bus synthetic grid with mining added as fixed load at three chosen sites, and a profit comparison of demand-response options with simulated price noise.",
+    "data": "Synthetic ERCOT grid with 2020 load and generation profiles, one summer (61 days); price noise from ERCOT 2019-2021.",
+    "evidence": "A model, not observed miner behaviour: loads are fixed and uniform, sites were chosen arbitrarily, the market is simplified, and the authors call the results preliminary; the paper's own counts of days without a solution are inconsistent in places."
+   },
+   "read": {
+    "how": "Full text (arXiv 2207.02428v2, December 2022), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "bartolucci-2020-percolation",
+   "authors": [
+    "Silvia Bartolucci",
+    "Fabio Caccioli",
+    "Pierpaolo Vivo"
+   ],
+   "title": "A percolation model for the emergence of the Bitcoin Lightning Network",
+   "year": 2020,
+   "venue": "Scientific Reports 10, 4488",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1038/s41598-020-61137-5",
+   "topics": [
+    "payments"
+   ],
+   "note": {
+    "finding": "Treats the growth of Lightning as percolation: a connected network that most users can reach appears only when enough users have high 'fitness' (wealth times activity) relative to the cost of opening a channel versus paying on-chain. Higher Lightning-to-on-chain fee ratios need more transaction volume to sustain the network; more average wealth enlarges it.",
+    "method": "Analytical percolation theory with generating functions, checked by simulating networks of 50,000 nodes.",
+    "data": "No empirical data fitted; illustrative fee and size figures from public Lightning and blockchain statistics.",
+    "evidence": "A stylised theoretical model: nodes and wealth are fixed, and the authors defer calibration to real data until the network matures."
+   },
+   "read": {
+    "how": "Full text (Scientific Reports, 2020, open access), read through the discussion and appendices.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "sun-2022-spatial-mining",
+   "authors": [
+    "Wei Sun",
+    "Haitao Jin",
+    "Fengjun Jin",
+    "Lingming Kong",
+    "Yihao Peng",
+    "Zhengjun Dai"
+   ],
+   "title": "Spatial analysis of global Bitcoin mining",
+   "year": 2022,
+   "venue": "Scientific Reports 12, 10694",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1038/s41598-022-14987-0",
+   "topics": [
+    "mining"
+   ],
+   "note": {
+    "finding": "Mining was found at 6,062 locations in 139 countries and regions from June 2018 to May 2019, but 18 grid cells held 61.8% of the hashrate. Hashrate clusters strongly in space and goes with local energy capacity (fossil slightly more than renewable); monthly swings follow price, season and regulation.",
+    "method": "Locations of miners connected to two large pools, geocoded and aggregated on a hexagonal grid; spatial statistics (Moran's I, hot spots) and clustering, joined to a global power-plant database.",
+    "data": "42,820 anonymised, geocoded monthly records from BTC.com and AntPool, June 2018 to May 2019; World Resources Institute power-plant data.",
+    "evidence": "Two pools may over-represent large miners; VPNs and cloud services can misplace locations; the period ends before China's 2021 ban moved mining elsewhere, as the authors note."
+   },
+   "read": {
+    "how": "Full text (Scientific Reports, 2022, open access, via PubMed Central), read through the discussion, methods and limitations.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "dasaklis-malamas-2023-lightning-review",
+   "authors": [
+    "Thomas K. Dasaklis",
+    "Vangelis Malamas"
+   ],
+   "title": "A Review of the Lightning Network's Evolution: Unraveling Its Present State and the Emergence of Disruptive Digital Business Models",
+   "year": 2023,
+   "venue": "Journal of Theoretical and Applied Electronic Commerce Research 18(3), 1338-1364",
+   "kind": "journal article",
+   "url": "https://doi.org/10.3390/jtaer18030068",
+   "topics": [
+    "payments"
+   ],
+   "note": {
+    "finding": "Reviews 64 papers and 3 reports on Lightning to April 2023, when the network had almost 5,600 BTC of capacity, about 18,000 nodes and 80,000 channels. Research centres on security and privacy (22 papers) and network structure (19); few papers study uses. Business models grouped as micropayments, remittances, machine-to-machine payments, exchanges and service providers; open issues are liquidity, routing fees, centralization, privacy and regulation.",
+    "method": "Semi-systematic narrative review of Scopus and web sources with thematic coding; no quality assessment of the papers.",
+    "data": "Scopus search February to April 2023; network statistics as of April 2023.",
+    "evidence": "A descriptive review, not new evidence: papers were not quality-rated, the search used titles in one database, and two remittance-cost figures in the text disagree (6.3% and 6.4%)."
+   },
+   "read": {
+    "how": "Main text (open access, 2023), read through the discussion; the short concluding section did not load in our copy.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "benetton-2023-cryptomining-town",
+   "authors": [
+    "Matteo Benetton",
+    "Giovanni Compiani",
+    "Adair Morse"
+   ],
+   "title": "When Cryptomining Comes to Town: High Electricity-use Spillovers to the Local Economy",
+   "year": 2023,
+   "venue": "NBER Working Paper 31312",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w31312",
+   "topics": [
+    "mining",
+    "activity"
+   ],
+   "note": {
+    "finding": "In upstate New York, crypto-mining demand raised local electricity prices, costing households about 204 million USD a year (about 88 USD each) and small businesses about 92 million USD (about 168 USD each); local tax gains of about 40 million USD offset only a small part. In Chinese cities with mining, GDP fell about 8%, fixed investment about 19% and wages about 10% after 2016.",
+    "method": "Instrumental variables with the bitcoin price as an instrument for local electricity prices (household elasticity about -0.07, small business -0.18); difference-in-differences for providers, taxes and Chinese cities.",
+    "data": "Monthly town-level electricity use and prices in upstate New York with hand-collected mining sites (15 communities), town tax and utility data; annual yearbooks for 218 inland Chinese city-areas, 2011 to 2017.",
+    "evidence": "The instrument assumes the bitcoin price affects local electricity demand only through miners (household wealth effects are argued to be small); tax gains are an upper bound; the China results are effects on mining cities, may not generalize, and GDP may be understated because mining income is booked elsewhere. A working paper."
+   },
+   "read": {
+    "how": "Main text (NBER working paper 31312, June 2023), read through the New York and China results; the closing summary section did not load in our copy.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "corbet-lucey-yarovaya-2021-energy",
+   "authors": [
+    "Shaen Corbet",
+    "Brian Lucey",
+    "Larisa Yarovaya"
+   ],
+   "title": "Bitcoin-energy markets interrelationships - New evidence",
+   "year": 2021,
+   "venue": "Resources Policy 70, 101916",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1016/j.resourpol.2020.101916",
+   "urls": [
+    "https://eprints.soton.ac.uk/444849/"
+   ],
+   "topics": [
+    "mining",
+    "markets"
+   ],
+   "note": {
+    "finding": "Bitcoin returns show small positive correlations with Chinese electricity companies (about 0.05), Russian energy companies (about 0.07) and utility ETFs (about 0.09), and a small negative one with carbon credits (about -0.06); none with green energy ETFs. Correlations peaked around the late-2017 price surge. The authors read this as mining energy demand feeding into utility pricing.",
+    "method": "Dynamic conditional correlation (DCC-GARCH) models of daily returns, with robustness checks using hashrate, difficulty, addresses and block size.",
+    "data": "Daily Bitfinex bitcoin prices and Thomson Reuters series for utilities, ETFs and EU carbon credits, to May 2019 (about 3,000 observations).",
+    "evidence": "Correlations are small and do not show a channel from mining to utility prices; the 'Russian electricity companies' are oil and gas firms; the authors call their perspective narrow. We read the version submitted to the journal (November 2020)."
+   },
+   "read": {
+    "how": "Full text of the preprint submitted to Resources Policy (November 2020, University of Southampton repository), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "almeida-goncalves-2024-microstructure-review",
+   "authors": [
+    "José Almeida",
+    "Tiago Cruz Gonçalves"
+   ],
+   "title": "Cryptocurrency market microstructure: a systematic literature review",
+   "year": 2024,
+   "venue": "Annals of Operations Research 332, 1035-1068",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1007/s10479-023-05627-5",
+   "topics": [
+    "markets",
+    "methods"
+   ],
+   "note": {
+    "finding": "Reviews 138 journal articles on cryptocurrency market microstructure from 2009 to 2021. Evidence on market efficiency is mixed and changes over time; liquidity falls after bad news and rises after good; bitcoin prices cluster at round numbers; studies report diversification and hedging properties; simple equal-weight portfolios often did better than optimized ones.",
+    "method": "Systematic review with bibliometric analysis and bibliographic-coupling clusters, limited to English-language journals on the 2021 ABS list.",
+    "data": "Web of Science, January 2009 to November 2021; 138 articles.",
+    "evidence": "A map of published work, not new evidence; one database and a journal-ranking filter shape what is included, as the authors note; findings are summarized rather than re-tested."
+   },
+   "read": {
+    "how": "Full text (Annals of Operations Research, open access), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "boos-grigera-2025-two-legal-tenders",
+   "authors": [
+    "Tobias Boos",
+    "Juan Grigera"
+   ],
+   "title": "Two legal tenders, no currency. El Salvador's bitcoin adoption between world money and international money",
+   "year": 2025,
+   "venue": "Progress in Economic Geography 3(2), 100045",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1016/j.peg.2025.100045",
+   "topics": [
+    "institutions",
+    "money",
+    "payments"
+   ],
+   "note": {
+    "finding": "El Salvador's 2021 bitcoin legal-tender law was a low-cost gamble for an already dollarized economy: direct costs of at least 203 million USD (about 0.6% of GDP), bitcoin carried about 1.3% of remittances from September 2021 to September 2024, credit ratings fell and no clear investment gain appears. Legal-tender status was revoked in January 2025 as a condition of an IMF agreement.",
+    "method": "Mixed methods: macroeconomic data, analysis of laws and official documents, and expert interviews, read against theories of world and international money.",
+    "data": "El Salvador from the 1990s to 2024, focused on 2021 to 2025; central bank remittance data.",
+    "evidence": "Government motives and bitcoin holdings are not officially documented, so some figures are inferred or minimum estimates; the period is short and overlaps COVID-19; parts rest on secondary studies and interviews, as the authors note."
+   },
+   "read": {
+    "how": "Full text (Progress in Economic Geography, 2025, open access), read through the conclusion.",
+    "date": "2026-12-16"
+   }
+  },
+  {
+   "id": "howard-2023-remittances",
+   "authors": [
+    "Seamus A. Howard"
+   ],
+   "title": "Remittances and Global Development",
+   "year": 2023,
+   "venue": "Georgetown Immigration Law Journal 37, 321-343",
+   "kind": "journal article",
+   "url": "https://www.law.georgetown.edu/immigration-law-journal/wp-content/uploads/sites/19/2024/03/GT-GILJ230004.pdf",
+   "topics": [
+    "payments",
+    "institutions"
+   ],
+   "note": {
+    "finding": "Argues that high transfer costs (6.01% on average to send 200 USD in mid-2022, against a 3% UN target) are the main remittance problem and that cryptocurrency is unlikely to solve it soon, because of technical barriers, the cost of converting back to local money and price swings. In El Salvador, about 1.6% of remittances went via bitcoin and about 20% of surveyed households kept using the government wallet after its sign-up bonus.",
+    "method": "Legal and policy review drawing on World Bank, IMF and academic sources and press reports.",
+    "data": "Secondary sources, mostly 2018 to 2022; no original data.",
+    "evidence": "A policy argument built on cited figures, several from news reports; stablecoins are left out; no new measurement."
+   },
+   "read": {
+    "how": "Full text (Georgetown Immigration Law Journal, 2023), read through the conclusion.",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "hicks-2025-value-dependent-confirmation",
-   "authors": ["Ethan Hicks", "Joseph Oglio", "Mikhail Nesterenko", "Gokarna Sharma"],
+   "authors": [
+    "Ethan Hicks",
+    "Joseph Oglio",
+    "Mikhail Nesterenko",
+    "Gokarna Sharma"
+   ],
    "title": "When Can You Trust Bitcoin? Value-Dependent Block Confirmation to Determine Transaction Finality",
    "year": 2025,
    "venue": "arXiv 2511.15421",
    "kind": "preprint",
    "url": "https://arxiv.org/abs/2511.15421",
-   "aliases": ["Hicks, Oglio, Nesterenko and Sharma (2025), When can you trust Bitcoin? Value-dependent block confirmation to determine transaction finality, arXiv 2511.15421"],
-   "topics": ["mining"]
+   "aliases": [
+    "Hicks, Oglio, Nesterenko and Sharma (2025), When can you trust Bitcoin? Value-dependent block confirmation to determine transaction finality, arXiv 2511.15421"
+   ],
+   "topics": [
+    "mining"
+   ]
+  }
+ ],
+ "not_included": [
+  {
+   "id": "kitagawa-1955-decomposition",
+   "authors": [
+    "Evelyn M. Kitagawa"
+   ],
+   "title": "Components of a Difference Between Two Rates",
+   "year": 1955,
+   "venue": "Journal of the American Statistical Association 50(272), 1168–1194",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1080/01621459.1955.10501299",
+   "aliases": [
+    "Kitagawa (1955), Components of a difference between two rates"
+   ],
+   "topics": [
+    "methods"
+   ],
+   "reason": "Full text behind a paywall."
+  },
+  {
+   "id": "athey-2016-pricing-adoption",
+   "authors": [
+    "Susan Athey",
+    "Iva Parashkevov",
+    "Vishnu Sarukkai",
+    "Jing Xia"
+   ],
+   "title": "Bitcoin Pricing, Adoption, and Usage: Theory and Evidence",
+   "year": 2016,
+   "venue": "Stanford GSB Working Paper 3469",
+   "kind": "working paper",
+   "url": "https://www.gsb.stanford.edu/faculty-research/working-papers/bitcoin-pricing-adoption-usage-theory-evidence",
+   "aliases": [
+    "Athey, Parashkevov, Sarukkai and Xia, \"Bitcoin pricing, adoption, and usage: theory and evidence\" (2016)"
+   ],
+   "topics": [
+    "money",
+    "markets"
+   ],
+   "reason": "Full text could not be retrieved (download page only)."
+  },
+  {
+   "id": "ron-shamir-2013-graph",
+   "authors": [
+    "Dorit Ron",
+    "Adi Shamir"
+   ],
+   "title": "Quantitative Analysis of the Full Bitcoin Transaction Graph",
+   "year": 2013,
+   "venue": "Financial Cryptography and Data Security 2013",
+   "kind": "conference paper",
+   "url": "https://eprint.iacr.org/2012/584",
+   "aliases": [
+    "Ron and Shamir, \"Quantitative analysis of the full Bitcoin transaction graph\" (2013)"
+   ],
+   "topics": [
+    "holding"
+   ],
+   "reason": "Full text could not be retrieved."
+  },
+  {
+   "id": "baur-hong-lee-2018-medium",
+   "authors": [
+    "Dirk G. Baur",
+    "KiHoon Hong",
+    "Adrian D. Lee"
+   ],
+   "title": "Bitcoin: Medium of exchange or speculative assets?",
+   "year": 2018,
+   "venue": "Journal of International Financial Markets, Institutions and Money 54, 177–189",
+   "kind": "journal article",
+   "url": "https://ideas.repec.org/a/eee/intfin/v54y2018icp177-189.html",
+   "aliases": [
+    "Baur, Hong and Lee, \"Bitcoin: medium of exchange or speculative assets?\" (2018)"
+   ],
+   "topics": [
+    "money"
+   ],
+   "reason": "Full text behind a paywall; no open version found."
+  },
+  {
+   "id": "karau-moench-2025-mining-shocks",
+   "authors": [
+    "Søren Karau",
+    "Emanuel Moench"
+   ],
+   "title": "Mining Shocks, Blockchain Security, and the Value of Bitcoin",
+   "year": 2025,
+   "venue": "CEPR Discussion Paper 20141",
+   "kind": "working paper",
+   "url": "https://cepr.org/publications/DP20141",
+   "urls": [
+    "https://ideas.repec.org/p/cpr/ceprdp/20141.html"
+   ],
+   "topics": [
+    "mining"
+   ],
+   "reason": "Full text not openly available (discussion paper for members)."
+  },
+  {
+   "id": "schumacher-2016-microtransactions",
+   "authors": [
+    "Max Schumacher"
+   ],
+   "title": "Microtransactions in Bitcoin – how expensive are they really?",
+   "year": 2016,
+   "venue": "B.Sc. thesis, Goethe University Frankfurt",
+   "kind": "thesis",
+   "url": "https://www.researchgate.net/publication/304247385_Microtransactions_in_Bitcoin_-_how_expensive_are_they_really",
+   "urls": [],
+   "aliases": [
+    "Schumacher (2016), Microtransactions in Bitcoin: how expensive are they really? (B.Sc. thesis, Frankfurt)"
+   ],
+   "topics": [
+    "fees"
+   ],
+   "reason": "Full text could not be retrieved; no open version found."
+  },
+  {
+   "id": "halaburda-2022-microeconomics",
+   "authors": [
+    "Hanna Halaburda",
+    "Guillaume Haeringer",
+    "Joshua Gans",
+    "Neil Gandal"
+   ],
+   "title": "The Microeconomics of Cryptocurrencies",
+   "year": 2022,
+   "venue": "Journal of Economic Literature",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1257/jel.20201593",
+   "topics": [
+    "money"
+   ],
+   "reason": "Open full text exists, but our copy could not be loaded to the end."
+  },
+  {
+   "id": "huberman-2021-monopoly",
+   "authors": [
+    "Gur Huberman",
+    "Jacob D. Leshno",
+    "Ciamac Moallemi"
+   ],
+   "title": "Monopoly without a Monopolist: An Economic Analysis of the Bitcoin Payment System",
+   "year": 2021,
+   "venue": "Review of Economic Studies",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1093/restud/rdab014",
+   "topics": [
+    "fees"
+   ],
+   "reason": "Full text could not be retrieved."
+  },
+  {
+   "id": "baumol-1952-transactions-demand",
+   "authors": [
+    "William J. Baumol"
+   ],
+   "title": "The Transactions Demand for Cash: An Inventory Theoretic Approach",
+   "year": 1952,
+   "venue": "Quarterly Journal of Economics 66(4)",
+   "kind": "journal article",
+   "url": "https://doi.org/10.2307/1882104",
+   "aliases": [
+    "Baumol (1952) and Tobin (1956), inventory models of transactions demand for cash"
+   ],
+   "topics": [
+    "money"
+   ],
+   "reason": "Full text behind a paywall."
+  },
+  {
+   "id": "aleti-mizrach-2021-futures",
+   "authors": [
+    "Saketh Aleti",
+    "Bruce Mizrach"
+   ],
+   "title": "Bitcoin spot and futures market microstructure",
+   "year": 2021,
+   "venue": "Journal of Futures Markets 41(2), 194-225",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1002/fut.22163",
+   "topics": [
+    "markets"
+   ],
+   "reason": "Full text could not be retrieved; no open version found."
+  },
+  {
+   "id": "augustin-rubtsov-shin-2023-futures",
+   "authors": [
+    "Patrick Augustin",
+    "Alexey Rubtsov",
+    "Donghwa Shin"
+   ],
+   "title": "The Impact of Derivatives on Spot Markets: Evidence from the Introduction of Bitcoin Futures Contracts",
+   "year": 2023,
+   "venue": "Management Science 69(11), 6752-6776",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1287/mnsc.2023.4900",
+   "topics": [
+    "markets"
+   ],
+   "reason": "Full text could not be retrieved; the open working-paper copies did not load for us."
+  },
+  {
+   "id": "boos-grigera-2023-el-salvador",
+   "authors": [
+    "Tobias Boos",
+    "Juan Grigera"
+   ],
+   "title": "The political economy of Bitcoin as legal tender in El Salvador: Temporary bandages to permanent wounds?",
+   "year": 2023,
+   "venue": "Working paper (EconStor)",
+   "kind": "working paper",
+   "url": "https://www.econstor.eu/handle/10419/283832",
+   "topics": [
+    "institutions"
+   ],
+   "reason": "Full text could not be retrieved; the repository copy did not load for us. The authors' 2025 journal article is in the index."
   }
  ],
  "exclude": [
