@@ -28,7 +28,7 @@ class Mirror(unittest.TestCase):
         self.assertNotIn('.svg', md)
         self.assertIn('Intro.', md); self.assertIn('End.', md)
 
-    def test_only_new_digests_from_switch_on_day_once(self):
+    def test_digests_not_copied_when_each_study_is_posted(self):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'digest'))
             for day in ('2026-12-14', '2026-12-21'):
@@ -38,9 +38,9 @@ class Mirror(unittest.TestCase):
             try:
                 api = FakeApi()
                 M.main(['--state', d], api=api, today=dt.date(2026, 12, 21))
-                self.assertEqual(len(api.posts), 1)                  # 2026-12-14 predates the switch-on day
+                self.assertEqual(len(api.posts), 0)                  # each study has its own post: digests not copied
                 M.main(['--state', d], api=api, today=dt.date(2026, 12, 22))
-                self.assertEqual(len(api.posts), 1)                  # never twice
+                self.assertEqual(len(api.posts), 0)
                 rec = json.load(open(os.path.join(d, 'digest', 'substack.json')))
                 self.assertEqual(rec['_start'], '2026-12-21')
             finally:

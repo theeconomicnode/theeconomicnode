@@ -11,8 +11,9 @@ owned-channels list, and "Automate with a login cookie" on the Substack card).
 
 Backfill (founder, December 16, 2026: "post previous published starting today once a day until we are caught up"):
 each published study goes up once as its own post, oldest first, one a day, in the digest's own item layout (digest.py
-compose, so the same plain fields and nothing reworded). Record: substack.json "backfill". When every item of a later
-weekly digest is already on Substack this way, that digest is not copied again (no duplicate posts).
+compose, so the same plain fields and nothing reworded). Record: substack.json "backfill". This is the normal schedule
+from then on: each newly published study gets its own post (emailed to Substack subscribers when published after the
+Substack started), at most one a day, so the weekly digest is no longer copied (POST_EACH_STUDY).
 
 Substack has no official publishing API, so this uses the unofficial `python-substack` library (pinned in the digest
 workflow) signed in with the publication's browser session cookie. It can stop working if Substack changes its site
@@ -100,9 +101,10 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
         if dry:
             print(f'Would post to Substack: {it["title"]}\n\n{md}\n')
             return it['id']
-        # Earlier studies go to the Substack site only, not as emails: Buttondown readers already had them.
+        # Studies published before the Substack started (rec "_start") go to the site only: Buttondown readers already
+        # had them. A study published since then is also emailed to Substack subscribers.
         res = publish(api, it['title'], md, it.get('question') or "Understanding Bitcoin's economy, one finding at a time.",
-                      send=False)
+                      send=it['date'] >= rec.get('_start', '9999'))
         post = (res or {}).get('publish') or {}
         done[it['id']] = {'posted': today.isoformat(),
                           'url': post.get('canonical_url') or post.get('slug') or str(((res or {}).get('draft') or {}).get('id'))}
@@ -113,6 +115,7 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
 
 
 BLOCKED_DAYS = 7
+POST_EACH_STUDY = True
 WAITS = (30, 90, 180, 300)     # seconds between tries when Cloudflare's bot check answers instead of Substack
 
 
@@ -232,11 +235,12 @@ def main(argv=None, api=None, today=None):
         api = connect(cookie, pub)
     for f in todo:
         day = os.path.basename(f)[:10]
-        ids = digest_items(a.state, day)
-        if ids and all(i in rec.get('backfill', {}) for i in ids):
-            print(f'The {day} digest only holds studies already on Substack: not copied again.')
+        # Founder, Dec 16, 2026: every published study gets its own Substack post, one a day (--backfill), so the weekly
+        # digest is not copied too: it would repeat those posts.
+        if POST_EACH_STUDY:
+            print(f'The {day} digest is not copied: each study gets its own Substack post.')
             if not a.dry_run:
-                rec[day] = {'posted': today.isoformat(), 'skipped': 'every item already posted'}
+                rec[day] = {'posted': today.isoformat(), 'skipped': 'each study has its own post'}
                 json.dump(rec, open(path, 'w'), indent=2)
             continue
         title, md = prepare(open(f, encoding='utf-8').read())
