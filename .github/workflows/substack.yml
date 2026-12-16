@@ -1,0 +1,67 @@
+name: "Distribution: Substack backfill"
+# One earlier study a day on Substack, oldest first, until every published study is there (founder, December 16, 2026).
+# Weekly digests are copied by distribution-digest.yml. Code: tools/distribute/substack_mirror.py; setup: SETUP section 22.
+on:
+  schedule:
+    - cron: '17 15 * * *'     # daily 15:17 UTC (10:17 AM New York), after the morning release slot
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'What to run'
+        type: choice
+        options: [backfill, check]
+        default: backfill
+      dry_run:
+        description: 'Dry run: post nothing'
+        type: boolean
+        default: false
+permissions:
+  contents: write            # the record on the distribution-log branch
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  substack:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: distribution
+    env:
+      TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || 'backfill' }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+      SUBSTACK_ENABLED: ${{ vars.SUBSTACK_ENABLED }}
+      SUBSTACK_PUBLICATION_URL: ${{ vars.SUBSTACK_PUBLICATION_URL }}
+      SUBSTACK_COOKIE: ${{ secrets.SUBSTACK_COOKIE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt python-substack==0.11.0
+      - name: Check the Substack sign-in
+        if: env.TASK == 'check'
+        run: python3 tools/distribute/substack_mirror.py --check
+      - name: Load records
+        if: env.TASK == 'backfill'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --quiet origin distribution-log
+          git worktree add --quiet --detach state FETCH_HEAD
+      - name: Post the next earlier study
+        if: env.TASK == 'backfill'
+        run: python3 tools/distribute/substack_mirror.py --state state --backfill $DRY
+      - name: Save the record
+        if: always() && env.TASK == 'backfill' && env.DRY == ''
+        run: |
+          [ -d state ] || exit 0
+          cd state
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Substack backfill: run ${{ github.run_id }}"
+          saved=no
+          for i in 1 2 3 4 5; do
+            if git push --quiet origin HEAD:distribution-log; then saved=yes; break; fi
+            sleep $((i * 5)); git pull --quiet --rebase origin distribution-log || git rebase --abort
+          done
+          if [ "$saved" != yes ]; then echo "::error::could not save the records to distribution-log"; exit 1; fi
