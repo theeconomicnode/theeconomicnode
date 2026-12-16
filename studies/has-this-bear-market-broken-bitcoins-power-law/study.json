@@ -5,26 +5,26 @@
  "title": "Has this bear market broken Bitcoin's power law?",
  "version": "1",
  "date": "2026-12-17",
- "reader_question": "With bitcoin's price far below the \"power law\" line, has this bear market broken it?",
- "question": "Scored as published in 2019 and only on 2020-01-01 to 2026-12-08, does the bitcoin power-law model forecast better than simple benchmarks fixed at end-2019, and does the price stay inside its pre-2020 band?",
- "short_answer": "Unresolved. Since 2020 the 2019 formula has guessed better on average than \"no change\" a year or more ahead, but not clearly, and did worse six months ahead. The price stayed in its usual range on 92% of days, but 40 of the 41 days from Oct 29 to Dec 8, 2026 were below it.",
- "finding_sentence": "Since 2020, the popular 2019 formula that prices bitcoin by its age has not clearly predicted better than assuming no change, so whether it has broken is unresolved.",
+ "reader_question": "With bitcoin's price far below the \"power law\" line, has this bear market broken it, and is the economic engine behind the line still running?",
+ "question": "Do the two links of the power law's proposed mechanism (addresses growing as a power of time, price as a power of addresses) still hold separately since 2020, and, scored as published in 2019 on 2020-01-01 to 2026-12-08, does the 2019 line forecast better than simple benchmarks and stay inside its pre-2020 band?",
+ "short_answer": "The engine stalled; the line is unresolved. Addresses holding bitcoin grew roughly as time cubed until about 2019, then slowed sharply, while realized price ran about three times above what the address count implies. The 2019 line forecast better than \"no change\" on average a year or more ahead, but not clearly, and the price fell to 0.22 times it on December 5, 2026.",
+ "finding_sentence": "The engine behind bitcoin's best-known price formula, ever more addresses holding bitcoin, stalled around 2020, yet value recorded on the chain kept rising; whether the formula has broken is unresolved.",
  "does_not_show": "None of this says where the price goes next.",
- "why_it_matters": "The economic question is whether Bitcoin's value has kept growing at the steady pace this growth law assumes.",
- "for_you": "If you see the power law quoted as a forecast or its line as a floor, the record since 2019 is a better rough guide than \"no change\" on average, with wide misses, and \"law\" names a type of formula, not a guarantee.",
+ "why_it_matters": "A price formula is worth testing only for the economics behind it: if the power law's engine has stopped, a return to the line would need some other explanation.",
+ "for_you": "If you see the power law quoted as a forecast or its line as a floor: its engine, more addresses holding bitcoin, has stalled on the chain, and the price can sit far below the line for months. It is not a trading signal.",
  "discovery": {
-  "number": "78%",
-  "sentence": "The price spent 92% of days from 2020 to December 8, 2026 inside the band, close to the 90% before, but every day outside it was below and 78% of days were under the line, so it did not sit around the line as before."
+  "number": "57 million",
+  "sentence": "By November 2026 there were 57 million addresses holding bitcoin, against 107 million on the adoption line of Santostasi and Perrenod (2026)."
  },
  "surprise": {
   "text": "The formula's best stretch and its worst came back to back. One-year forecasts made during 2023 and 2024 missed by a factor of only 1.27 and 1.22, against 2.25 and 1.53 for \"no change\". The 11 scorable forecasts made during 2025 missed by 2.38, against 1.42 for \"no change\".",
   "chart": "errors.svg"
  },
- "counterargument": "A rising line can beat \"no change\" in a mostly rising market, and 2020 to 2024 had two large rallies, a possible explanation we did not test.",
+ "counterargument": "Addresses undercount owners: if ownership moved behind funds and exchanges, the number of owners may still be growing as the theory says, out of sight of the chain. By the holders' own filings, ten US spot funds and Strategy paid at most about a fifth of the value above the address-implied level (under a third with a generous allowance for other holders), and the gap grew fastest in 2021, when they bought little; their buying may still have lifted prices for other coins.",
  "finding_type": "consistent (qualified)",
  "outcome": "Consistent with the published model (frozen rule); edge over naive not statistically clear; below band at window end; separate structural-stability test: could not tell (insufficient power)",
- "unit": "daily USD close relative to the 2019 power-law line (log10 residual); absolute log10 forecast error at 12 and 24 months",
- "population": "bitcoin daily closing prices, 2010-08-16 to 2026-12-08 (benchmarks and band from data before 2020)",
+ "unit": "month-end counts of addresses holding bitcoin, realized price, price and hash rate (Bitview), for the mechanism checks; daily USD close relative to the 2019 power-law line (log10 residual) and absolute log10 forecast error at 12 and 24 months, for the price-line test",
+ "population": "addresses holding bitcoin and bitcoin prices, 2010 to November 2026 (mechanism checks); bitcoin daily closing prices, 2010-08-16 to 2026-12-08 (price-line test; benchmarks and band from data before 2020)",
  "period": "scored 2020-01-01 to 2026-12-08",
  "claim_type": "descriptive",
  "territory": "Monetary structure",
@@ -87,6 +87,10 @@
   }
  ],
  "limitations": [
+  "Mechanism checks are exploratory: chosen after the data were seen, on an outside record of the chain (Bitview), not yet rebuilt from our own node and not part of any research outcome.",
+  "Addresses are not people: one person can hold many addresses and one custodian can hold coins for millions, so a stall in addresses does not show that fewer people own bitcoin; the chain cannot show ownership of coins held by custodians.",
+  "The custody ceiling uses the holders' own SEC filings for ten US spot funds and Strategy Inc (2019-2026, quarter or year ends); Strategy's 2020-22 cost is carrying value plus cumulative impairment; other holders enter only as a generous allowance. It bounds what their coins add to realized value directly, not how their buying moved prices.",
+  "Realized price is built from market prices, so its growth is not independent evidence of network value.",
   "Retrospective out-of-sample evaluation: the formula's numbers were fixed in 2019, but our protocol was frozen in December 2026, after the scored years had happened and their prices were public, before the scoring was run.",
   "Seven years of overlapping month-end forecasts hold far less independent evidence than the 71 and 59 origins suggest (about six and two and a half non-overlapping windows); intervals are wide and are for each comparison separately; the one two-year edge whose interval excludes zero (over the four-year growth rule) rests on about two and a half independent periods.",
   "In exploratory window checks, scored to the end of 2025 the one-year edge over \"no change\" was larger than chance would plausibly produce; scored to the end of 2024, or to December 2026, it was not.",
@@ -128,16 +132,41 @@
   {
    "name": "Kraken XBT/USD daily high and low (one-day cross-check)",
    "url": "https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-"
+  },
+  {
+   "name": "SEC filings of ten US spot bitcoin funds and Strategy Inc (holdings and cost basis; one link per row in data/custodians/holdings.csv)",
+   "url": "https://www.sec.gov/edgar/search/"
   }
  ],
  "keywords": [
-  "power law",
+  "Metcalfe's law",
+  "addresses",
   "bitcoin price model",
   "forecast evaluation",
   "log-log regression",
+  "mechanism",
+  "network adoption",
+  "power law",
+  "realized price",
   "support line"
  ],
  "prior_work": [
+  {
+   "citation": "Santostasi and Perrenod (2026), A Mechanistic Derivation of the Bitcoin Price Power Law: Network Adoption Dynamics and Generalised Metcalfe Scaling, Zenodo preprint v2",
+   "status": "read",
+   "how": "full text (preprint PDF, Zenodo record 19387099; the journal version in Nonlinear Science 8, 100172 was not available to us and is not cited)",
+   "note": "States the mechanism as addresses ∝ t^3.046 times price ∝ N^1.838; five falsification conditions incl. F2 (rolling adoption exponent well below 3). Full-sample fits only.",
+   "relation": "qualifies",
+   "comparison": "We reproduce both exponents on another address series, show the product match is near-arithmetic, and find the adoption link below their own F2 bound since 2020."
+  },
+  {
+   "citation": "Santostasi (2024), The Bitcoin Power Law Theory, Medium",
+   "status": "read",
+   "how": "full public post",
+   "note": "Loop: users ∝ t^3, price ∝ users^2, hash rate ∝ price^2 (t^12); scarcity plays no role.",
+   "relation": "qualifies",
+   "comparison": "Over the full record hash rate ∝ t^11.2 and price ∝ H^0.49, close to the essay; since 2021 hash-rate growth slowed and a joint hash-and-address fit runs below realized price."
+  },
   {
    "citation": "Burger (2019), Bitcoin's natural long-term power-law corridor of growth",
    "status": "read",
@@ -188,6 +217,21 @@
   }
  ],
  "mentions": [
+  {
+   "name": "Santostasi and Perrenod (2026)",
+   "text": [
+    "Santostasi and Perrenod (2026)",
+    "a 2026 paper with Stephen Perrenod"
+   ],
+   "url": "https://doi.org/10.5281/zenodo.19387099"
+  },
+  {
+   "name": "Santostasi (2024)",
+   "text": [
+    "a 2024 essay"
+   ],
+   "url": "https://giovannisantostasi.medium.com/the-bitcoin-power-law-theory-962dfaf99ee9"
+  },
   {
    "name": "Burger and Santostasi (2024), on the origin of the power law",
    "text": [
@@ -276,9 +320,35 @@
     "Bitcoin Observatory"
    ],
    "url": "https://btcpowerlaw.nl/research/formal-verification/"
+  },
+  {
+   "name": "Grayscale Bitcoin Trust (Form 10-Q, September 30, 2026)",
+   "text": [
+    "Grayscale Bitcoin Trust"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/0001588489/000158848926000007/gbtc-20260930.htm"
+  },
+  {
+   "name": "Strategy Inc (Form 10-Q, September 30, 2026)",
+   "text": [
+    "Strategy"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000105044626000060/mstr-20260930.htm"
   }
  ],
  "charts": [
+  {
+   "file": "addresses.svg",
+   "figure": "chart-addresses",
+   "caption": "Addresses holding bitcoin followed the 2026 paper's adoption line until about 2021, then fell behind: 57 million in November 2026 against 107 million on the line.",
+   "alt": "Line chart, log scale, 2012 to November 2026: month-end count of addresses holding bitcoin against the adoption line of Santostasi and Perrenod (2026); the count runs above the line in 2016-19, meets it around 2021 and ends at 57 million against 107 million."
+  },
+  {
+   "file": "realized.svg",
+   "figure": "chart-realized",
+   "caption": "Realized price as a multiple of the level the address count implies, on a link fitted to 2010-19: 0.3 to 1.7 times before 2020, about 3 times in 2025-26.",
+   "alt": "Line chart, log scale, 2015 to November 2026: realized price divided by the level implied by address count; it moves between 0.3 and 1.7 before 2020, rises to 2.7 at end-2021 and 3.5 in November 2025, and ends at 3.1."
+  },
   {
    "file": "multiple.svg",
    "figure": "chart-multiple",
@@ -308,11 +378,15 @@
   "question": "How Bitcoin functions as money",
   "mechanism": [
    "long-run price trend",
-   "model claims and their testing"
+   "model claims and their testing",
+   "network adoption",
+   "network value (Metcalfe-type) scaling"
   ],
   "measurement": [
+   "addresses holding bitcoin",
    "out-of-sample forecast error",
-   "price relative to a fitted line"
+   "price relative to a fitted line",
+   "realized price"
   ]
  },
  "measures": [
@@ -329,23 +403,73 @@
    }
   },
   {
-   "id": "on-chain-power-law",
-   "text": "Do on-chain measures of use track the same power-law curve as price?",
+   "id": "custody-buying-price-effect",
+   "text": "Did buying by funds and companies lift the prices at which other coins changed hands, and by how much?",
    "origin": {
-    "type": "literature",
-    "note": "Power-law claims are made about price; the model's proponents tie it to adoption."
+    "type": "unexpected_finding",
+    "note": "By their own filings, funds and Strategy paid for at most about a fifth of the value above the address-implied level; the indirect price effect was not tested."
    }
   },
   {
-   "id": "slope-users-off-chain",
-   "text": "Did part of the slope's user base move off-chain? On-chain holders explain the price slope until 2017 but only about half of it since; the gap jumped when US spot ETFs launched in 2024.",
+   "id": "adoption-link-owners",
+   "text": "Does the adoption link hold when owners are counted rather than addresses, for example by grouping addresses that spend together?",
    "origin": {
-    "type": "literature",
-    "note": "Exploratory section G after Santostasi's checks: what is the slope made of?"
+    "type": "unexpected_finding",
+    "note": "Addresses stalled from about 2020; addresses are not people."
    }
   }
  ],
  "findings": [
+  {
+   "id": "M1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "On Bitview month-end data, addresses holding bitcoin grew as a power of time near 3 to 2018 (local three-year slopes 3.0-4.7) and then slowed (1.5-2.2 in 2019-24, 0.65 in 2024-26); at 2026-11-30 there were 57.2M against 107.5M on the line of Santostasi and Perrenod (2026).",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "exploratory/mechanism.py (after seeing the data)"
+   }
+  },
+  {
+   "id": "M2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Realized price ran above the level implied by address count on a link fitted to 2010-19 (0.30-1.70 times in 2015-19; 3.09 times at 2026-11-30, peak 3.54 in November 2025).",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "exploratory/mechanism.py (after seeing the data)"
+   }
+  },
+  {
+   "id": "M3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Growth exponents in log time, 2012-19 vs 2020-26: addresses 3.36 vs 1.44, recorded value per address 3.05 vs 3.25, realized cap 6.41 vs 4.69 (about three quarters of its old rate); value per address did not speed up to replace the slower address growth. Against a users-squared link, about half or a little more (55-61%) of the lost growth was made up; as users times value per user, 11-23%.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "exploratory/hidden_exponent.py (after seeing the data)"
+   }
+  },
+  {
+   "id": "M4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "By their own SEC filings, ten US spot bitcoin funds and Strategy Inc held 2.12M BTC (10.6% of supply) on 2026-09-30 at a cost basis of $154.3bn: at most 21% of the $733.9bn by which realized cap exceeded the address-implied level (31% with an allowance of 0.6M BTC at $126,000 for other holders). In 2021 the excess rose $243.8bn while these holders added coins costing $4.4bn. Cost basis bounds their direct contribution only, not any effect of their buying on prices.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "exploratory/custodians.py (external data: holders' SEC filings, after seeing the chain data)"
+   }
+  },
+  {
+   "id": "I1",
+   "kind": "interpretation",
+   "status": "qualified",
+   "text": "The exponent match in Santostasi and Perrenod (2026) is close to arithmetic when price and addresses are each near-linear in log time (5.63/3.03 = 1.86 vs fitted 1.83), so it cannot by itself confirm the mechanism.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "exploratory/mechanism.py"
+   }
+  },
   {
    "id": "F1",
    "kind": "observation",
@@ -384,16 +508,6 @@
    "basis": {
     "evidence": "exploratory",
     "test": "checks added after the main run"
-   }
-  },
-  {
-   "id": "I1",
-   "kind": "interpretation",
-   "status": "unresolved",
-   "text": "Whether late 2026 is a temporary dip or a lasting break from the line cannot be decided with this record.",
-   "basis": {
-    "evidence": "interpretive",
-    "test": "none"
    }
   },
   {
@@ -437,7 +551,7 @@
    }
   }
  ],
- "what_it_adds": "This study evaluates the Bitcoin power-law price line using its published 2019 parameters, comparing its subsequent forecasts against simple benchmarks fixed at each forecast date. This differs from the Bitcoin Observatory's out-of-sample evaluation, which refits the line on historical data before testing it on later prices.",
+ "what_it_adds": "This study tests the economic engine proposed for the Bitcoin power law, not only its price line. It checks the two links in Santostasi and Perrenod (2026) separately over time and finds that address growth stalled from about 2020 while recorded value kept rising. It also scores the 2019 line as published against simple forecasts made at each forecast date, unlike the test by the Bitcoin Observatory, which refits the line first.",
  "changelog": [
   {
    "date": "2026-12-17",
@@ -466,8 +580,74 @@
   }
  ],
  "depends_on": [],
- "search_description": "Has Bitcoin's power law broken? Price history can't yet tell: fair forecasts, a fall not unusual for the line, and too little power to detect a break.",
+ "search_description": "Has Bitcoin's power law broken? Its engine, ever more addresses holding bitcoin, stalled around 2020; the price line itself is unresolved.",
  "robustness": [
+  {
+   "finding": "M1",
+   "alternative": "Measurement: addresses holding at least 0.01 BTC instead of all funded addresses",
+   "result": "holds",
+   "note": "Local three-year slope 3.0-4.0 to 2018, 0.15-0.17 in 2023-26: the stall is sharper."
+  },
+  {
+   "finding": "M1",
+   "alternative": "Measurement: active addresses (sending or receiving per block) instead of funded addresses",
+   "result": "holds",
+   "note": "Local slope negative since 2022-24."
+  },
+  {
+   "finding": "M1",
+   "alternative": "Window: two- and four-year windows instead of three",
+   "result": "holds",
+   "note": "Four-year slopes 3.0-4.0 to 2019, 0.93 in 2023-26; two-year 0.48-0.89 in 2024-26."
+  },
+  {
+   "finding": "M1",
+   "alternative": "Time origin shifted by up to a year",
+   "result": "weakens",
+   "note": "Full-window adoption slope ranges 2.46-3.52 with the origin; the post-2020 slowdown in local slopes is unaffected."
+  },
+  {
+   "finding": "M2",
+   "alternative": "Link fitted to 2010-17 instead of 2010-19",
+   "result": "holds",
+   "note": "Realized ÷ implied 4.18 at 2026-11-30 (3.09 with the 2010-19 link)."
+  },
+  {
+   "finding": "M2",
+   "alternative": "Market price instead of realized price",
+   "result": "weakens",
+   "note": "Market price ÷ implied 2.6 at 2026-11-30 after 4.8 at end-2024; it swings with the cycle."
+  },
+  {
+   "finding": "M2",
+   "alternative": "Hash rate and addresses together (2011-19 fit) instead of addresses alone",
+   "result": "holds",
+   "note": "Realized price 1.5-3.8 times above the joint fit since 2020; 3.6 at 2026-11-30."
+  },
+  {
+   "finding": "M3",
+   "alternative": "Start and end years of the two periods (2013-19, 2012-20; 2020-24, 2020-25, 2021-26)",
+   "result": "holds",
+   "note": "Value per address 2.4-3.1 before and 2.3-3.3 after; realized cap 5.8-6.4 before, 3.5-4.9 after."
+  },
+  {
+   "finding": "M3",
+   "alternative": "Holders with at least 0.01 BTC instead of all funded addresses; breakpoint 2018 instead of 2020",
+   "result": "holds",
+   "note": "Holders 2.84-3.07 before vs 1.11-1.25 after; realized cap per holder 3.18-3.36 before vs 3.36-3.58 after; realized cap at 73-77% of its old exponent."
+  },
+  {
+   "finding": "M3",
+   "alternative": "Balance-weighted effective count of holding addresses instead of the raw count",
+   "result": "not tested",
+   "note": "Computed (exploratory/weighted_participation.py) but it shows no steady growth and is dominated by a few very large addresses, so it cannot carry a growth law; reported, not used."
+  },
+  {
+   "finding": "I1",
+   "alternative": "Our own address series (Bitview) instead of Blockchain.com's",
+   "result": "holds",
+   "note": "3.03 x 1.83 vs 5.63, the same near-identity."
+  },
   {
    "finding": "F1",
    "alternative": "Measurement: day count started on 2009-01-01 instead of the genesis day 2009-01-03",
@@ -533,6 +713,24 @@
    "alternative": "Any alternative explanation",
    "result": "not tested",
    "note": "Why the no-change forecast improved after 2019 was not tested."
+  },
+  {
+   "finding": "M4",
+   "alternative": "Holders not covered by the filings table (other listed companies, non-US funds, one small US fund)",
+   "result": "holds",
+   "note": "Adding 0.6M BTC bought at $126,000, above any monthly close, raises the ceiling from 21% to 31% of the excess on 2026-09-30."
+  },
+  {
+   "finding": "M4",
+   "alternative": "Year-end dates instead of 2026-09-30",
+   "result": "holds",
+   "note": "Covered cost basis was 4-18% of the excess at year ends 2020-25 (14.0%, 3.8%, 6.3%, 8.8%, 16.9%, 17.6%)."
+  },
+  {
+   "finding": "M4",
+   "alternative": "Indirect effect: custodian buying lifting the prices at which other coins changed hands",
+   "result": "not tested",
+   "note": "The chain cannot separate this; the ceiling covers only the coins the holders bought."
   }
  ],
  "freshness": {
@@ -561,5 +759,5 @@
    }
   ]
  },
- "search_title": "Is Bitcoin's power law broken? What the price data shows"
+ "search_title": "Is Bitcoin's power law broken? Testing its engine"
 }

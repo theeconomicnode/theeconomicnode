@@ -9,7 +9,7 @@
   "publication_type": "workingpaper",
   "publication_date": "2026-12-17",
   "version": "1",
-  "description": "<p><b>Study 160, version 1.</b> Scored as published in 2019 and only on 2020-01-01 to 2026-12-08, does the bitcoin power-law model forecast better than simple benchmarks fixed at end-2019, and does the price stay inside its pre-2020 band?</p><p>Unresolved. Since 2020 the 2019 formula has guessed better on average than \"no change\" a year or more ahead, but not clearly, and did worse six months ahead. The price stayed in its usual range on 92% of days, but 40 of the 41 days from Oct 29 to Dec 8, 2026 were below it.</p><p>What this evidence cannot tell us:</p><ul><li>Retrospective out-of-sample evaluation: the formula's numbers were fixed in 2019, but our protocol was frozen in December 2026, after the scored years had happened and their prices were public, before the scoring was run.</li><li>Seven years of overlapping month-end forecasts hold far less independent evidence than the 71 and 59 origins suggest (about six and two and a half non-overlapping windows); intervals are wide and are for each comparison separately; the one two-year edge whose interval excludes zero (over the four-year growth rule) rests on about two and a half independent periods.</li><li>In exploratory window checks, scored to the end of 2025 the one-year edge over \"no change\" was larger than chance would plausibly produce; scored to the end of 2024, or to December 2026, it was not.</li><li>The band reaches further above the line (5×) than below it (0.42×), so moves out of the band need less distance downward.</li><li>The test does not look for a structural break or judge the latest stretch on its own.</li><li>Only the 2019 parameters are tested, not later versions of the model.</li><li>Prices are daily USD closes from exchanges; early prices come from thin markets and the record starts on 2010-08-16. Another price source could move the band, scores and record low a little.</li><li>Nothing here says where the price goes next, and none of it is investment advice.</li><li>Five further checks (distance from the line, slope and record low, stationarity tests with simulated critical values, earlier discounts, volatility) were added after the main run and are exploratory; code and tables in exploratory/.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/</p>",
+  "description": "<p><b>Study 160, version 1.</b> Do the two links of the power law's proposed mechanism (addresses growing as a power of time, price as a power of addresses) still hold separately since 2020, and, scored as published in 2019 on 2020-01-01 to 2026-12-08, does the 2019 line forecast better than simple benchmarks and stay inside its pre-2020 band?</p><p>The engine stalled; the line is unresolved. Addresses holding bitcoin grew roughly as time cubed until about 2019, then slowed sharply, while realized price ran about three times above what the address count implies. The 2019 line forecast better than \"no change\" on average a year or more ahead, but not clearly, and the price fell to 0.22 times it on December 5, 2026.</p><p>What this evidence cannot tell us:</p><ul><li>Mechanism checks are exploratory: chosen after the data were seen, on an outside record of the chain (Bitview), not yet rebuilt from our own node and not part of any research outcome.</li><li>Addresses are not people: one person can hold many addresses and one custodian can hold coins for millions, so a stall in addresses does not show that fewer people own bitcoin; the chain cannot show ownership of coins held by custodians.</li><li>The custody ceiling uses the holders' own SEC filings for ten US spot funds and Strategy Inc (2019-2026, quarter or year ends); Strategy's 2020-22 cost is carrying value plus cumulative impairment; other holders enter only as a generous allowance. It bounds what their coins add to realized value directly, not how their buying moved prices.</li><li>Realized price is built from market prices, so its growth is not independent evidence of network value.</li><li>Retrospective out-of-sample evaluation: the formula's numbers were fixed in 2019, but our protocol was frozen in December 2026, after the scored years had happened and their prices were public, before the scoring was run.</li><li>Seven years of overlapping month-end forecasts hold far less independent evidence than the 71 and 59 origins suggest (about six and two and a half non-overlapping windows); intervals are wide and are for each comparison separately; the one two-year edge whose interval excludes zero (over the four-year growth rule) rests on about two and a half independent periods.</li><li>In exploratory window checks, scored to the end of 2025 the one-year edge over \"no change\" was larger than chance would plausibly produce; scored to the end of 2024, or to December 2026, it was not.</li><li>The band reaches further above the line (5×) than below it (0.42×), so moves out of the band need less distance downward.</li><li>The test does not look for a structural break or judge the latest stretch on its own.</li><li>Only the 2019 parameters are tested, not later versions of the model.</li><li>Prices are daily USD closes from exchanges; early prices come from thin markets and the record starts on 2010-08-16. Another price source could move the band, scores and record low a little.</li><li>Nothing here says where the price goes next, and none of it is investment advice.</li><li>Five further checks (distance from the line, slope and record low, stationarity tests with simulated critical values, earlier discounts, volatility) were added after the main run and are exploratory; code and tables in exploratory/.</li></ul><p>Full study, data, code, frozen protocol with its timestamp proof, and reviews: https://theeconomicnode.com/research/has-this-bear-market-broken-bitcoins-power-law/</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -18,10 +18,15 @@
     "empirical economics",
     "Monetary structure",
     "descriptive claim",
-    "power law",
+    "Metcalfe's law",
+    "addresses",
     "bitcoin price model",
     "forecast evaluation",
     "log-log regression",
+    "mechanism",
+    "network adoption",
+    "power law",
+    "realized price",
     "support line"
   ],
   "related_identifiers": [
@@ -60,6 +65,11 @@
     },
     {
       "identifier": "https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.sec.gov/edgar/search/",
       "relation": "isDerivedFrom",
       "resource_type": "dataset"
     },

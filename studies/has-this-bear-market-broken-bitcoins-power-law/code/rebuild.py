@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of the study of Bitcoin's power law (#160).
+"""Rebuild every published table and chart of the Claim check on Bitcoin's power law (#160).
 
     python3 code/rebuild.py [<output folder>]          (reads data/price_close.json, update end as published)
     python3 code/rebuild.py --price <price_close.json> [--update-end YYYY-MM-DD] [<output folder>]
@@ -317,6 +317,18 @@ def main(argv):
         f.write(horizons_svg(h160))
     with open(os.path.join(out, 'before_after.svg'), 'w') as f:
         f.write(before_after_svg(h160))
+    # Exploratory mechanism charts (chosen after the data were seen; see exploratory/README.md)
+    ex = os.path.join(HERE, '..', 'exploratory')
+    sys.path.insert(0, ex)
+    import mechanism as MX, mechanism_svg as MS
+    mj = os.path.join(out, 'mechanism.json')
+    MX.main(['mechanism.py', os.path.join(HERE, '..', 'data', 'mechanism', 'bitview_month1.csv'), mj,
+             os.path.join(HERE, '..', 'data', 'mechanism', 'bitview_month3_address_count_by_balance.csv')])
+    M = json.load(open(mj)); os.remove(mj)
+    with open(os.path.join(out, 'addresses.svg'), 'w') as f:
+        f.write(MS.addresses_svg(M))
+    with open(os.path.join(out, 'realized.svg'), 'w') as f:
+        f.write(MS.realized_svg(M))
     print('outcome (confirmatory run):', conf['primary']['outcome'])
     if upd:
         print('update through', end, ':', f"{100 * upd['primary']['share_days_inside_band']:.1f}% of days in band")

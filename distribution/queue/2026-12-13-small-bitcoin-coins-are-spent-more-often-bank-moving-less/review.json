@@ -1,101 +1,82 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less",
- "post_sha256": "34848acd91a07f6a14551daee8e19b6286502cd3b76272a76181ef886e4bbcbb",
+ "post_sha256": "9bb052b31cd16cbc2de89be9eb312384d6d1af82044a63b12133e1f4f534c8b7",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "febd4ee2f960fef673b5702a8f430ed45f720c4574dc964034584ce076c6597a",
+ "date": "2026-12-13",
+ "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0729,
+ "reviewed_with": 3,
+ "cost_usd": 0.0307,
  "usage": {
-  "prompt_tokens": 19360,
-  "completion_tokens": 3418,
-  "total_tokens": 22778,
+  "prompt_tokens": 16940,
+  "completion_tokens": 5818,
+  "total_tokens": 22758,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2037,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2082,
+   "reasoning_tokens": 3228,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the Bluesky and Nostr versions: their opening implies a record low that the study did not establish. X frames that premise as something readers may see elsewhere, and the ageing conclusion is supported on all three platforms, but X needs a text-only version.",
+ "verdict": "No publication blocker. The post preserves the unresolved ageing result, but Bluesky and Nostr should distinguish the all-time-low hook from what the study measured, and all versions should put the evidence in the post text.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
+   "severity": "major",
+   "rule": 3,
    "where": "Bluesky and Nostr, part 1 opening",
-   "problem": "“Bitcoin moves less than ever?” followed by “that is part of the story” makes an all-time low sound like an observed result. The study compares spending from eligible existing coins in 2016–17 and 2023–25; it explicitly does not test the broader velocity measure discussed on the page.",
-   "fix": "Replace the opening question with “Is bitcoin spent less because coins got older?”"
+   "problem": "“Bitcoin moves less than ever?” can sound like the study tested an all-time low for all bitcoin movement. It tested a narrower measure and compared 2016–17 with 2023–25. X already frames the broader statement as something the reader might encounter elsewhere.",
+   "fix": "Open with “Less spending, or older coins?” and “We ask a narrower question about the bitcoin that already exists.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1 body",
-   "problem": "“That is part of the story, but not settled as most of it” preserves the unresolved result, but the body gives neither the size and dates of the observed fall nor the estimate behind the interpretation. The figures are available only in the image alt text.",
-   "fix": "Put the evidence before the interpretation: “Bitcoin spent each year from existing coins, as a share of those coins: 0.99 in 2016–17 and 0.63 in 2023–25.” Keep the 1,000-sat minimum and quarter-start scope, then use “Older coins alone would explain about half of the slowdown, but the range runs from 39% to 96%.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1 opening",
+   "problem": "“Bitcoin moves less than ever? Ask if the coins just got older” uses a dramatic rhetorical hook where the study's economic question would be clearer.",
+   "fix": "Use “Is bitcoin spent less because coins got older?”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 body",
-   "problem": "The wording “Bitcoin moves” or “bitcoin is moving” does not say that this is coin movement, not evidence of payments or how long people held bitcoin. The post does not claim either, but the distinction would prevent a common reading of the slowdown.",
-   "fix": "Add “Moves between one owner's own wallets count as spending.”"
+   "rule": 3,
+   "where": "All platforms, part 1 text",
+   "problem": "“That is part of the story, but not settled as most of it” preserves uncertainty, but gives the interpretation before the measured comparison and leaves the ageing estimate and its range out of the text. It also leaves unstated that ageing alone is a comparison at fixed spending rates by age.",
+   "fix": "Give the measured decline first: “In 2016–17, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together (0.99 times). In 2023–25 it was about two thirds (0.63 times).” Then use “Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 chart and alt text",
-   "problem": "“Actual value velocity of existing coins” does not tell readers what 0.99 and 0.63 measure. The supplied alt text also lacks a source credit, does not say that 2026 is partial, and calls the two comparisons “ageing-only” and “fixed-age-mix” without identifying their 2013–16 reference. The numbers themselves match the published study.",
-   "fix": "Use the published caption and unit: “Older coins explain part of the slowdown. Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026.” Add “2026 is to December 11, a partial year” and “Source: The Economic Node. Existing coins only; coins, not people.” Describe the comparisons as “what older coins would have produced if coins of each age had been spent as often as in 2013–16” and “the 2013–16 mix of coin ages kept, with spending at each age allowed to change.”"
+   "rule": 2,
+   "where": "All platforms, part 1 text",
+   "problem": "“The coins just got older” can be read as people holding bitcoin for longer. The post limits the population to existing coins but does not distinguish coin age from anyone's holding time.",
+   "fix": "Add “A coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.”"
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 9,
-   "where": "X, part 1 image alt",
-   "problem": "The “Three lines, 2012 to 2026” alt text indicates a chart attachment, but X is text only under the house rule.",
-   "fix": "Remove the image and alt text. Carry the finding in the post itself: “Bitcoin spent each year from existing coins, as a share of those coins: 0.99 in 2016–17 and 0.63 in 2023–25.”"
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 chart alt",
+   "problem": "“Actual value velocity” gives the figures without explaining their units. The alt has the date range and describes the lines, but does not name the source or say that 2026 is a partial year. “Fixed-age-mix” also does not say which age mix was fixed.",
+   "fix": "Use “Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026.” Add “Source: The Economic Node. Existing coins only; coins, not people” and “2026 to December 9, a partial year.” Describe the fixed mix as “the 2013–16 mix of coin ages kept, with spending at each age allowed to change.”"
   },
   {
    "id": "F6",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and Nostr, part 1 body",
-   "problem": "Both versions repeat the same wording, beginning “Bitcoin moves less than ever? Ask if the coins just got older.”",
-   "fix": "Give Nostr a distinct lead from the study: “Over the same years the coins got older: coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.” Keep the eligible population and the unresolved conclusion."
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1 body",
-   "problem": "“1,000 sats+” is shorthand, and all three versions leave “sats” unexplained for newcomers.",
-   "fix": "Use “1,000 sats or more” and the study’s gloss, “a sat is a hundred-millionth of a bitcoin.”"
-  },
-  {
-   "id": "F8",
-   "severity": "note",
-   "rule": 4,
-   "where": "Claim table",
-   "problem": "The entry “Older coins are part of the slowdown for existing bitcoin, not settled as most of it” supports the interpretation but does not document the plotted figures or the 1,000-sat minimum. Both are verifiable in the source.",
-   "fix": "Add references to “Value velocity by window (exact quarter starts)” for the plotted figures and “Definitions and rules” for the coin minimum."
+   "where": "X, part 1 image alt",
+   "problem": "“Three lines, 2012 to 2026” is supplied as image alt for a text-only X version.",
+   "fix": "Keep the X version text only and put “0.99 times” in 2016–17 and “0.63 times” in 2023–25 in the post text, with the measure identified."
   }
  ],
  "could_not_verify": [
-  "An all-time low in bitcoin movement, as implied by “Bitcoin moves less than ever?” on Bluesky and Nostr.",
-  "Whether the attached chart itself displays its source, units and caption; only the alt text was supplied."
+  "Whether the rendered chart itself retains the source, units and caption; only its alt text was supplied."
  ],
- "responses": {},
- "reused_from": "7ad23d2feb61"
+ "responses": {}
 }

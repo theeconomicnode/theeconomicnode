@@ -3,36 +3,35 @@
  "post_sha256": "4e6326d60b10baf90a64c705064c24bc0df9621970b230f044ffc65f2366e5dc",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
- "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "date": "2026-12-11",
+ "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0245,
- "usage": {
-  "prompt_tokens": 24975,
-  "completion_tokens": 7247,
-  "total_tokens": 32222,
-  "prompt_tokens_details": {
-   "cached_tokens": 2104,
-   "cache_write_tokens": 0,
-   "audio_tokens": 0
-  },
-  "completion_tokens_details": {
-   "reasoning_tokens": 3976,
-   "audio_tokens": 0,
-   "accepted_prediction_tokens": 0,
-   "rejected_prediction_tokens": 0
-  }
- },
- "verdict": "No publication blocker. The examples support the post's point that a round amount cannot establish a price; the only house-signature gap is the absence of a measured finding.",
+ "cost_usd": 0.0448,
+ "verdict": "No publication blocker. The $50 example supports the study’s distinction between amounts and prices, but the posts should make clear that the dollar value is calculated, not recorded on the chain.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 opening",
+   "problem": "“A round $50 on the chain” can read as if the ledger records an exact dollar amount. The study values outputs at the day’s closing price and uses a band around the round dollar figure. This is a precision issue, not a scope error: $50 is an example, not a reported statistic.",
+   "fix": "Describe the example as an output “within 1% of a round dollar figure at that day’s price”, using $50 as the round figure."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "Bluesky and Nostr repeat the full “A round $50 on the chain” passage verbatim. X repeats the same example and list, adding a sentence about off-chain evidence.",
+   "fix": "Keep the $50 example on one platform. On Nostr, lead with “Outputs, not payments” and “We count coins created by transactions, and change outputs are included.” On X, lead with the need for “evidence from off the chain, such as merchant price lists and wallet defaults.”"
+  },
+  {
+   "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“A round $50 on the chain” is a useful illustration, not a measured result. The post gives neither an observed share nor the population and period to which it applies.",
-   "fix": "Keep the $50 example as the caveat and add the 2025 finding for outputs of 1,000 sats or more worth under $100 in simple transactions: “3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A round $50” is an illustration, not a measured finding. The posts explain the limitation on its own but omit the house signature’s measured result with its population and period.",
+   "fix": "Use the approved observation “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance)”, then retain the caveat that “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
   }
  ],
  "could_not_verify": [],
