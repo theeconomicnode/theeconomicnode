@@ -2054,7 +2054,7 @@ def releases_page():
             f'<li><p class="rel-date">{CHARTBOOK.long_date(r["date"])} <span class="muted">({r["date"].strftime("%A")})</span></p>'
             f'<h2>{e(r["title"])}</h2>' + (f'<p>{e(r["question"])}</p>' if r['question'] else '') + '</li>' for r in rel) + '</ul>')
     else:
-        body.append('<p class="note">No release is booked right now. The next one appears here as soon as it is approved.</p>')
+        body.append('<p class="note">Approved studies appear here with their release dates as soon as they are booked.</p>')
     body.append('<p>Add these dates to your calendar app with our <a href="/releases/calendar.ics">calendar file</a>, follow them in a '
                 'feed reader with the <a href="/releases/feed.xml">release feed</a>, or <a href="/subscribe/">get each new study by email</a>. '
                 'Everything already published is in the <a href="/research/">research register</a> and the <a href="/chartbook/">chartbook</a>.</p>')
