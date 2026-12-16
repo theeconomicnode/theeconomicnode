@@ -5,12 +5,12 @@
   {
    "kind": "title",
    "en": "When bitcoin blocks come slower, fees rise",
-   "tr": "ビットコインのブロックが遅れると手数料は上がる"
+   "tr": "ビットコインのブロックの生成ペースが落ちると、手数料は上がります"
   },
   {
    "kind": "description",
    "en": "Between 2016 and 2024, Bitcoin fee rates rose when blocks arrived more slowly and fell when they arrived faster, most at the cheap end. Fullness and pool concentration: unresolved.",
-   "tr": "2016〜2024年、ビットコインの手数料率はブロックの到着が遅いと上がり、速いと下がりました。安い側ほど大きく動きます。満杯度とプール集中度の影響は未解決です。"
+   "tr": "2016〜2024年、手数料率はブロックの生成ペースが遅いと上がり、速いと下がりました。変化が最大だったのは手数料率が低い側です。満杯度とプール集中度は未決着です。"
   },
   {
    "kind": "text",
@@ -20,7 +20,7 @@
   {
    "kind": "text",
    "en": "When bitcoin blocks come slower, fees rise",
-   "tr": "ビットコインのブロックが遅れると手数料は上がる"
+   "tr": "ビットコインのブロックの生成ペースが落ちると、手数料は上がります"
   },
   {
    "kind": "attr",
@@ -35,7 +35,7 @@
   {
    "kind": "text",
    "en": "<b>From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.</b>",
-   "tr": "<b>2016年から2024年にかけて、ビットコインの手数料率は、ブロックがいつもより遅く来たときに上がり、速く来たときに下がりました。最も大きく動いたのは最も安いトランザクションです。</b>"
+   "tr": "<b>2016年から2024年にかけて、ビットコインの手数料率は、ブロックの生成ペースが通常より遅いときに上がり、速いときに下がりました。手数料率の変化が最も大きかったのは、手数料率が最も低いトランザクションでした。</b>"
   },
   {
    "kind": "attr",
@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "<b>Cheapest transactions moved most:</b> about 79% higher at the cheap end of the market (<dfn>95% interval</dfn>: 46% to 104%) and about 16% higher at the dear end (<dfn>95% interval</dfn>: 8% to 24%).",
-   "tr": "<b>最も安いトランザクションが最も大きく動いた：</b>市場の安い側では約 79% 高く（<dfn>95% 区間</dfn>：46% から 104%）、高い側では約 16% 高くなりました（<dfn>95% 区間</dfn>：8% から 24%）。"
+   "tr": "<b>手数料率が最も低いトランザクションで変化が最大：</b>市場の安い側では手数料率が約 79% 高く（<dfn>95% 区間</dfn>：46% から 104%）、高い側では約 16% 高くなりました（<dfn>95% 区間</dfn>：8% から 24%）。"
   },
   {
    "kind": "text",
@@ -64,7 +64,7 @@
   },
   {
    "kind": "text",
-   "en": "<b>Behaviour, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.",
+   "en": "<b>Behavior, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.",
    "tr": "<b>行動であって意図ではない：</b>この研究は、どのマイナーの意図についても何も言えず、個々のプールがブロックスペースを出し惜しみしている可能性も否定しません。"
   },
   {
@@ -75,7 +75,7 @@
   {
    "kind": "attr",
    "en": "Layers of this study",
-   "tr": "この研究の層"
+   "tr": "この研究の構成"
   },
   {
    "kind": "text",
@@ -90,7 +90,7 @@
   {
    "kind": "text",
    "en": "To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.",
-   "tr": "ビットコインを送るには、ブロックの中のスペースに入札します。各ブロックに入る量には限りがあり、マイナーは主に、使うスペースに対して最も高い手数料を払うトランザクションを取り込みます。これが<b>手数料率</b>です（ブロックスペース 一単位あたりの sats で測ります。一 sat は一ビットコインの一億分の一です）。つまり手数料率は価格であり、次のブロックに入りたい人がどれだけいるか、そしてそれらのブロックがどれだけのスペースを提供するかで決まります。"
+   "tr": "ビットコインを送るには、ブロックの中のスペースに入札します。各ブロックに収められるデータ量には限りがあり、マイナーは主に、使うブロックスペース一単位あたりの手数料が最も高いトランザクションを取り込みます。この単位あたりの手数料が<b>手数料率</b>です（ブロックスペース一単位あたりの sats で測ります。一 sat は一ビットコインの一億分の一です）。つまり手数料率は価格であり、次のブロックに入りたい人がどれだけいるか、そしてそれらのブロックがどれだけのスペースを提供するかで決まります。"
   },
   {
    "kind": "text",
@@ -135,12 +135,12 @@
   {
    "kind": "text",
    "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
-   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。数えているのはブロックと手数料率であって、人ではありません。"
+   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。統計の対象はブロックと手数料率であり、人ではありません。"
   },
   {
    "kind": "text",
    "en": "When blocks come slower, fees rise",
-   "tr": "ブロックが遅れると手数料は上がる"
+   "tr": "ブロックの生成ペースが落ちると、手数料は上がります"
   },
   {
    "kind": "text",
@@ -150,7 +150,7 @@
   {
    "kind": "text",
    "en": "The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping any one year from 2016 to 2024 still leaves a strong relationship.",
-   "tr": "答えは明確です。2016年から2024年にかけて、ブロックが 10% 遅く来たとき、典型的な（中央値の）手数料率は約 36% 高く、範囲は 21% から 46% でした。ブロックが速く来たときには、手数料は下がる傾向がありました。この範囲は、推定値が歴史の特定の区間にどれだけ左右されるかを表しています。2016年から2024年のどの一年を除いても、強い関係が残ります。"
+   "tr": "答えは明確です。2016年から2024年にかけて、一日あたりのブロック数が 10% 少ないとき、典型的な（中央値の）手数料率は約 36% 高く、範囲は 21% から 46% でした。ブロックが速く来たときには、手数料は下がる傾向がありました。この範囲は、推定値が歴史の特定の区間にどれだけ左右されるかを表しています。2016年から2024年のどの一年を除いても、強い関係が残ります。"
   },
   {
    "kind": "text",
@@ -225,12 +225,12 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> each dot is one pair of consecutive periods. Left to right, blocks came faster than in the period before; up, the median fee rate rose. Dots lean from top left to bottom right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.",
-   "tr": "<b>読み方：</b>各点は連続する期間の一つのペアです。右へ行くほど、ブロックが前の期間より速く来たことを、上へ行くほど、中央値の手数料率が上がったことを示します。点は左上から右下へ傾いています。ブロックが遅いときほど手数料は高かったということです。線は、ビットコイン価格を考慮したうえで当てはめた関係です。"
+   "tr": "<b>読み方：</b>各点は連続する期間の一つのペアです。右へ行くほど、ブロックが前の期間より速く来たことを、上へ行くほど、中央値の手数料率が上がったことを示します。点の分布は左上から右下に伸びています。前の期間よりブロックの生成ペースが落ちたペアほど、手数料が上がる傾向が見られました。線は、ビットコイン価格を考慮したうえで当てはめた関係です。"
   },
   {
    "kind": "text",
    "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
-   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。数えているのはブロックと手数料率であって、人ではありません。"
+   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。統計の対象はブロックと手数料率であり、人ではありません。"
   },
   {
    "kind": "text",
@@ -240,7 +240,7 @@
   {
    "kind": "text",
    "en": "The cheapest transactions moved most",
-   "tr": "最も安いトランザクションが最も大きく動いた"
+   "tr": "手数料率の変化が最も大きかったのは、手数料率が最も低いトランザクションでした"
   },
   {
    "kind": "text",
@@ -250,7 +250,7 @@
   {
    "kind": "text",
    "en": "The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in every way we ran the test.",
-   "tr": "安い側ははるかに大きく動きました。ブロックが 10% 遅いとき、安い側の手数料は約 79% 高く（範囲 46% から 104%）、中央では約 36%、高い側では約 16% 高くなりました（範囲 8% から 24%）。安い側と高い側の差は、検定をどのような方法で行っても保たれました。"
+   "tr": "安い側ははるかに大きく動きました。一日あたりのブロック数が 10% 少ないとき、安い側の手数料は約 79% 高く（範囲 46% から 104%）、中央では約 36%、高い側では約 16% 高くなりました（範囲 8% から 24%）。安い側と高い側の差は、実際に行ったどの検定でも保たれました。"
   },
   {
    "kind": "text",
@@ -305,12 +305,12 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> each dot is the estimated change in the fee rate when blocks come 1% faster, with its range. Further left means a stronger response. The cheapest tenth of fee rates responds most; the dearest tenth least.",
-   "tr": "<b>読み方：</b>各点は、ブロックが 1% 速く来たときの手数料率の推定変化と、その範囲です。左にあるほど反応が強いことを意味します。手数料率の最も安い十分の一が最も強く反応し、最も高い十分の一が最も弱く反応します。"
+   "tr": "<b>読み方：</b>各点は、一日あたりのブロック数が 1% 増えたときの手数料率の推定変化を示し、それぞれに推定値の範囲が付いています。左にあるほど反応が強いことを意味します。手数料率の最も安い十分の一が最も強く反応し、最も高い十分の一が最も弱く反応します。"
   },
   {
    "kind": "text",
    "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
-   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。数えているのはブロックと手数料率であって、人ではありません。"
+   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。統計の対象はブロックと手数料率であり、人ではありません。"
   },
   {
    "kind": "text",
@@ -330,12 +330,12 @@
   {
    "kind": "text",
    "en": "<b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a \"full\" block reverses its direction, so we do not report a direction here: <b>not established</b>.",
-   "tr": "<b>満杯のブロックは効果を強めるか？</b>手数料が上がるのが単にスペース不足のためなら、ブロックがすでに満杯のときほど効果は強いはずです。データはこれを立証しませんでした。推定値の不確実性が大きすぎて、まったく差がない可能性を否定できず、「満杯」のブロックの定義を少し変えるだけで向きが逆転します。そのため、ここでは向きを報告しません：<b>立証されず</b>。"
+   "tr": "<b>満杯のブロックは効果を強めるか？</b>手数料が上がるのが単にスペース不足のためなら、ブロックがすでに満杯のときほど効果は強いはずです。データからは、効果が強まるとは確認できませんでした。推定値の不確実性が大きすぎて、まったく差がない可能性を否定できず、「満杯」のブロックの定義を少し変えるだけで向きが逆転します。そのため、ここでは効果が強まるか弱まるかを報告しません。<b>確認できず</b>。"
   },
   {
    "kind": "text",
    "en": "<b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration rose over the years along with other changes, such as the low fees of 2023–24. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.",
-   "tr": "<b>少数のプールがブロックの大半を見つけるとき、効果は強まるか？</b>マイナーが手数料を上げるためにスペースを出し惜しみするなら、少数の大きなマイニングプールがブロックの大半を見つけているときのほうがやりやすいはずです。したがって、マイニングがより集中しているときほど効果は強いはずです。どのプールが見つけたかを示さないブロックもあるため、集中度は二通りに測りました。ラベルのない各ブロックを別々のマイナーとして数える方法と、それらすべてを一つとして数える方法です。どちらでも、推定値は制限の予測とは逆の向きになりました。マイニングがより集中しているとき、反応はむしろ弱かったのです。ただし一つ目の測り方では範囲が広く、より強い反応も含まれます。また集中度は、2023–24年の低い手数料など、ほかの変化と並んで年々上がってきました。検定を実行する前に定めたルールによれば、全体としての答えは<b>未解決</b>です。"
+   "tr": "<b>少数のプールがブロックの大半を見つけるとき、効果は強まるか？</b>マイナーが手数料を上げるためにスペースを出し惜しみするなら、少数の大きなマイニングプールがブロックの大半を見つけているときのほうがやりやすいはずです。したがって、マイニングがより集中しているときほど効果は強いはずです。どのプールが見つけたかを示さないブロックもあるため、集中度は二通りに測りました。ラベルのない各ブロックを別々のマイナーとして数える方法と、それらすべてを一つとして数える方法です。どちらの測り方でも、推定値はスペース制限の仮説が予測する方向とは逆で、マイニングの集中度が高いとき、反応はどちらかといえば弱い方向でした。ただし、一つ目の測り方では推定値の範囲が広く、反応が強まる可能性も含まれます。また、集中度は、2023–24年の手数料が低かったことなど、ほかの変化と並行して、年を追うなかで上昇しました。検定を実行する前に定めたルールによれば、全体としての答えは<b>未解決</b>です。"
   },
   {
    "kind": "text",
@@ -410,12 +410,12 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.",
-   "tr": "<b>読み方：</b>各点は、通常の手数料の反応がどれだけ変わるかと、その範囲です。ゼロより左は反応が強いことを、右は弱いことを意味します。−25% から +25% の網掛け帯は、小さすぎて重要でないと判断した大きさです。満杯度については、範囲がゼロをまたぐので未決着です。集中度については、二つの測り方が一致することをルールが求めていました。高い測り方は完全にゼロより右にあります（反応が弱い、つまり制限の予測とは逆）が、低い測り方はゼロをまたぐので、この問いも未決着のままです。"
+   "tr": "<b>読み方：</b>各点は、通常の手数料の反応がどれだけ変わるかと、その範囲です。ゼロより左は反応が強いことを、右は弱いことを意味します。−25% から +25% の網掛け帯は、小さすぎて重要でないと判断した大きさです。満杯度については、範囲がゼロをまたぐので未決着です。集中度については、二つの測り方が一致することをルールが求めていました。上限シナリオの区間は全体がゼロより右にあります（反応が弱まる方向で、スペース制限の仮説の予測とは逆です）が、下限シナリオの区間はゼロをまたぐため、この問いも未決着のままです。"
   },
   {
    "kind": "text",
    "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
-   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。数えているのはブロックと手数料率であって、人ではありません。"
+   "tr": "出典：The Economic Node、自前のフルノードによるブロックごとの統計。2016–2024年の難易度期間（条件を満たすペアのみ）。統計の対象はブロックと手数料率であり、人ではありません。"
   },
   {
    "kind": "text",
@@ -425,12 +425,12 @@
   {
    "kind": "text",
    "en": "After 2024: a fee floor",
-   "tr": "2024年以降：手数料の下限"
+   "tr": "2024年より後：手数料の下限"
   },
   {
    "kind": "text",
    "en": "In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.",
-   "tr": "2025年と2026年には、市場の中央の手数料はほとんどの場合、ウォレットが一般的に払う最低水準にとどまりました。価格がこの下限に張り付いていたため、中央値の手数料はブロックのペースに対してはっきりした反応を示しませんでした（26 ペアの期間。1% の変化あたり約 0% の反応）。推定値は不確実で（おおよそ −1 から +1）、26 ペアのうち 24 ペアは 2025年のものです。これは、手数料が反応できなかったことも、下限が平坦な結果を生んだことも示していません。これらの年は別の記述として報告し、どちらの方向の証拠としても数えません。"
+   "tr": "2025年と2026年には、市場の中央の手数料はほとんどの場合、ウォレットが一般的に払う最低水準にとどまりました。価格がその下限に張り付いていたこの時期、手数料の中央値には、ブロックの生成ペースに対する明確な反応は見られませんでした（期間のペアは 26 組、生成ペースの 1% の変化あたりの反応は約 0%）。推定値は不確実で（おおよそ −1 から +1）、26 ペアのうち 24 ペアは 2025年のものです。これは、手数料が反応できなかったことも、下限が平坦な結果を生んだことも示していません。これらの年は別の記述として報告し、どちらの方向の証拠としても数えません。"
   },
   {
    "kind": "text",
@@ -450,7 +450,7 @@
   {
    "kind": "text",
    "en": "<b>Why might the results look this way?</b> When blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.",
-   "tr": "<b>なぜ結果はこう見えるのか？</b>ブロックが不足すると、入札者はより少ないスペースを奪い合い、価格が上がります。最も大きく上がるのは、それまで最も少なく払っていた人たちです。"
+   "tr": "<b>どのような仕組みで、このような結果が生じ得るのでしょうか？</b>ブロックの供給が少ないと、入札者は限られたスペースを取り合い、価格が上がります。上昇幅が最も大きいのは、それまでの支払額が最も少なかった入札者です。"
   },
   {
    "kind": "text",
@@ -460,7 +460,7 @@
   {
    "kind": "text",
    "en": "<b>What evidence would tell them apart?</b> Whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved; allowing for the passage of time, a sensitivity check, pointed the other way from restriction. <b>Still unresolved:</b> whether any miner restricted space, and why.",
-   "tr": "<b>どんな証拠があれば見分けられるか？</b>トランザクションが待っているのにブロックが一部空のまま残されているときに手数料が上がるかどうか（この研究では検定していません）、そして効果がプールの集中度とともに強まるかどうかです。集中度の検定は未解決でした。感度チェックとして時間の経過を考慮すると、結果は制限とは逆の向きを指しました。<b>未解決のまま：</b>スペースを制限したマイナーがいたのかどうか、そしてその理由。"
+   "tr": "<b>どんな証拠があれば見分けられるか？</b>トランザクションが待っているのにブロックが一部空のまま残されているときに手数料が上がるかどうか（この研究では検定していません）、そして効果がプールの集中度とともに強まるかどうかです。集中度については、検定から結論は出ませんでした。時間の経過を考慮した感度分析では、推定結果はスペース制限の仮説が予測する方向とは逆を示しました。<b>未解決のまま：</b>スペースを制限したマイナーがいたのかどうか、そしてその理由。"
   },
   {
    "kind": "text",
@@ -480,12 +480,12 @@
   {
    "kind": "text",
    "en": "We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.",
-   "tr": "私たちは、難易度調整の間のブロック生産の自然な変動を使って、ブロックの供給の変化に手数料率がどう反応するかを測ろうとしました。関係は九年間を通じて強く安定していました。初期の探索は満杯度と集中度について答えを示唆していましたが、最終的な検定はどちらも立証しませんでした。"
+   "tr": "私たちは、難易度調整の間のブロック生産の自然な変動を使って、ブロックの供給の変化に手数料率がどう反応するかを測ろうとしました。関係は九年間を通じて強く安定していました。初期の探索では満杯度と集中度について答えが示唆されましたが、最終的な検定では、どちらの答えも確認できませんでした。"
   },
   {
    "kind": "text",
    "en": "<b>What this study adds:</b> <a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
-   "tr": "<b>この研究が加えるもの：</b><a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin（2018）</a>は、2017年の二つの出来事をもとに、ブロック生産の減速を使ってブロックスペースへの需要が価格にどう反応するかを推定しました。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar と Parlour</a> は、マイナーが手数料を上げるためにスペースを出し惜しみし得ると論じています。この研究は、2016年から2024年までの二週間のすべての期間について、手数料市場の三つの点で供給と手数料の関係を測り、容量制限の運用上の予測の一つ（プールの集中度が高いほど反応が強い）を二つの割り当てシナリオの下で検定しました。その結果、この問いは未解決のままとなりました。"
+   "tr": "<b>この研究が加えるもの：</b><a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin（2018）</a>は、2017年の二つの出来事をもとに、ブロック生産の減速を使ってブロックスペースへの需要が価格にどう反応するかを推定しました。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar と Parlour</a> は、マイナーが手数料を上げるためにスペースを出し惜しみし得ると論じています。この研究は、2016年から2024年までの二週間のすべての期間について、手数料市場の三つの点で供給と手数料の関係を測り、容量制限の仮説から導かれる検証可能な予測の一つ（プールの集中度が高いときに反応が強まること）を、二つの割り当てシナリオのもとで検定しました。その結果、この問いは未解決のままとなりました。"
   },
   {
    "kind": "text",
@@ -515,7 +515,7 @@
   {
    "kind": "text",
    "en": "If you send bitcoin when blocks have been coming slowly, expect to pay more, especially if you usually pay the minimum. It says nothing about what any miner intends, and it isn't a view on bitcoin as an investment.",
-   "tr": "ブロックの到着が遅くなっているときにビットコインを送るなら、特にいつも最低額を払っている場合は、より多く払うことを覚悟してください。この研究はどのマイナーの意図についても何も語らず、投資としてのビットコインに対する見解でもありません。"
+   "tr": "ブロックの生成ペースが遅い状態が続いているときにビットコインを送ると、ふだん最低水準の手数料を払っている場合は特に、手数料が高くなると見込まれます。この研究はどのマイナーの意図についても何も語らず、投資としてのビットコインに対する見解でもありません。"
   },
   {
    "kind": "text",
@@ -530,7 +530,7 @@
   {
    "kind": "text",
    "en": "The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.",
-   "tr": "トランザクションが使うブロックスペース 一単位あたりに提示する手数料で、単位は仮想バイトあたりの sats です。手数料率が同じなら、大きなトランザクションほど合計で多く払います。"
+   "tr": "トランザクションが使うブロックスペース 一単位あたりに提示する手数料で、単位は仮想バイトあたりの sats です。手数料率が同じなら、使うブロックスペースが大きいトランザクションほど、手数料の総額は高くなります。"
   },
   {
    "kind": "text",
@@ -550,7 +550,7 @@
   {
    "kind": "text",
    "en": "No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.",
-   "tr": "いいえ。していないことを示しているわけでもありません。マイニングが集中しているとき制限によって手数料がより敏感になるという予測の検定は未解決で、ここには誰の意図を測るものもありません。"
+   "tr": "いいえ。していないことを示しているわけでもありません。マイニングが集中していると、スペース制限によって手数料がブロック供給の変化により強く反応する、という予測を検定しましたが、結論は出ませんでした。ここでは誰の意図も測っていません。"
   },
   {
    "kind": "text",
@@ -580,7 +580,7 @@
   {
    "kind": "text",
    "en": "The test was fixed before it was run and will not be changed. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.",
-   "tr": "検定は実行前に定められており、変更しません。2027年の期間での検定は、専用の実行スクリプトと、それらの期間を見る前に定めたルールを用いて、日付入りの新しいバージョンとして公開し、このバージョンも残します。"
+   "tr": "検定は実行前に定められており、変更しません。2027年の検定には、その年の期間データを見る前に用意する専用の実行スクリプトと、同じくデータを見る前に定めるルールを使います。検定結果は日付入りの新しいバージョンとして公開し、このバージョンも残します。"
   },
   {
    "kind": "attr",
@@ -655,7 +655,7 @@
   {
    "kind": "text",
    "en": "From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.",
-   "tr": "高さ 979,892 までのすべてのブロックのブロックごとの統計（getblockstats の手数料率パーセンタイル。Bitcoin Core がブロックウェイトに対して、coinbase を除いて求めるもの。ブロックウェイト。coinbase タグ）から、2,016 ブロックの完全な難易度期間を作ります。供給 = 2,015 個の間隔 ÷ タイムスタンプの期間（日数）（一日あたりブロック数）。手数料率 q = 期間内の各ブロックの第 q パーセンタイル手数料率の中央値（q = 10, 50, 90）。連続する期間について、Δlog 手数料<sub>q</sub> = a + b·Δlog(ブロック/日) + c·(BTC 価格の対数リターン) を OLS で推定、2016–2024年（241 ペア）。プロトコル P020 は、同じデータでの三回の探索セッションの後に凍結した同一歴史の分析で、四つの仮説と判定ルールを定めています。区間は循環移動ブロック・ブートストラップ（ブロックあたり 8 ペア、再標本化 2,000 回、パーセンタイル法）。結果：H1 中央値の傾き -2.89（95%：-3.62 から -1.82。基準：上限 &lt; −0.5）：<b>支持</b>。H1b p10 − p90 の傾き -4.10（-5.11 から -2.53）：<b>支持</b>。H2 満杯度による差の |傾き| に対する割合 -49%（-144% から +14%）：<b>未解決</b>。H3 HHI の四分位範囲にわたる集中度の交互作用、|傾き| に対する割合：下限 +44%（-13% から +148%）、未解決。上限 +28%（+12% から +199%）、逆方向。全体として<b>未解決</b>。2025–26年（手数料の下限、記述的、26 ペア）：中央値の傾き +0.00。"
+   "tr": "ブロック高 979,892 までの全ブロックについて、ブロックごとの統計（getblockstats の手数料率パーセンタイル。Bitcoin Core が coinbase を除外し、ブロックウェイトを基準に算出します。ほかに、ブロックウェイトと coinbase タグ）から、2,016 ブロックで構成される完全な難易度期間を作ります。供給 = 2,015 個の間隔 ÷ タイムスタンプの期間（日数）（一日あたりブロック数）。手数料率 q = 期間内の各ブロックの第 q パーセンタイル手数料率の中央値（q = 10, 50, 90）。連続する期間について、Δlog 手数料<sub>q</sub> = a + b·Δlog(ブロック/日) + c·(BTC 価格の対数リターン) を OLS で推定、2016–2024年（241 ペア）。プロトコル P020 は、同じデータを使った三回の探索セッションの後に凍結されたもので、そのデータを再び使う分析について、四つの仮説とその判定ルールを定めています。区間は循環移動ブロック・ブートストラップ（ブロックあたり 8 ペア、再標本化 2,000 回、パーセンタイル法）。結果：H1 中央値の傾き -2.89（95%：-3.62 から -1.82。基準：上限 &lt; −0.5）：<b>支持</b>。H1b p10 − p90 の傾き -4.10（-5.11 から -2.53）：<b>支持</b>。H2 満杯度による差の |傾き| に対する割合 -49%（-144% から +14%）：<b>未解決</b>。H3 HHI の四分位範囲にわたる集中度の交互作用を |傾き| に対する割合で示すと、下限シナリオでは +44%（-13% から +148%）で未解決。上限シナリオでは +28%（+12% から +199%）で予測とは逆方向。全体として<b>未解決</b>。2025–26年（手数料の下限、記述的、26 ペア）：中央値の傾き +0.00。"
   },
   {
    "kind": "text",
@@ -665,7 +665,7 @@
   {
    "kind": "text",
    "en": "<span class=\"label\">Research outcome</span> <b>Mixed: the relationship between block supply and fee rates is supported, as is the finding that the response is stronger at the cheap end of the fee market. Whether block fullness or mining-pool concentration changes that response remains unresolved.</b> One frozen same-history analysis (P020), not blind and not held-out confirmation: every block had been examined in exploration. Under the reading rule fixed in advance (H3 unresolved: narrow to the relationship and fullness; H2 and H1b qualify it), the fullness sentence is dropped because H2 is not supported, and the conclusion is the relationship, qualified by the supported, pre-specified cheap-end result (H1b). Fullness is not reported as a finding.",
-   "tr": "<span class=\"label\">研究結果</span> <b>混合：ブロックの供給と手数料率の関係は支持され、反応が手数料市場の安い側で強いという知見も支持されました。ブロックの満杯度やマイニングプールの集中度がその反応を変えるかどうかは未解決のままです。</b>凍結した同一歴史の分析一つ（P020）であり、ブラインドではなく、まだ使っていないデータを取っておいて行う確認でもありません。すべてのブロックは探索の中で調べられていました。事前に定めた読み方のルール（H3 が未解決の場合：関係と満杯度に絞る。H2 と H1b がそれを限定する）に従い、H2 が支持されなかったため満杯度についての文は削除し、結論は、事前に定め支持された安い側の結果（H1b）で限定した関係とします。満杯度は知見として報告しません。"
+   "tr": "<span class=\"label\">研究結果</span> <b>混合：ブロックの供給と手数料率の関係は支持され、反応が手数料市場の安い側で強いという知見も支持されました。ブロックの満杯度やマイニングプールの集中度がその反応を変えるかどうかは未解決のままです。</b>すでに探索したデータを再び使った、凍結済みの分析（P020）一つに基づく結果です。ブラインドではなく、まだ使っていないデータを取っておいて行う確認でもありません。すべてのブロックは探索の中で調べられていました。事前に定めた読み方のルール（H3 が未解決の場合：関係と満杯度に絞る。H2 と H1b がそれを限定する）に従い、H2 が支持されなかったため満杯度についての文は削除し、結論は、事前に定め支持された安い側の結果（H1b）で限定した関係とします。満杯度は知見として報告しません。"
   },
   {
    "kind": "text",
@@ -680,7 +680,7 @@
   {
    "kind": "text",
    "en": "<b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.",
-   "tr": "<b>ブラインドではなく、取っておいたデータでもない：</b>H1、H1b、満杯度による区分、二つの集中度の交互作用の点推定値は、同じブロックでの探索セッション 3 ですでに見ていました。実行で新しく得られたのは、ブートストラップ区間、固定した満杯度の区分、安い側から高い側を引いた差と相対的な満杯度の区間、そして感度分析です。これらはすでに探索したデータに対する事前に定めたチェックであり、まだ使っていないデータを取っておいて行う確認ではありません。唯一の標本外の検定は、計画中の 2027年のチェックです。その単年用の実行スクリプト、条件を満たす最小標本、読み方のルールは、2027年のどの期間を調べるよりも前に、バージョン管理、テスト、タイムスタンプを済ませます。凍結したスクリプトは、書かれたままでは一年の期間を実行できません。"
+   "tr": "<b>ブラインドではなく、取っておいたデータでもない：</b>H1、H1b、満杯度による区分、二つの集中度の交互作用の点推定値は、同じブロックでの探索セッション 3 ですでに見ていました。今回の実行で新たに得られたのは、ブートストラップ区間、固定した満杯度による区分、安い側と高い側の傾きの差（安い側から高い側を引いた値）の区間、満杯度による傾きの差を基準の傾きに対する割合で表した区間、そして感度分析です。これらはすでに探索したデータに対する事前に定めたチェックであり、まだ使っていないデータを取っておいて行う確認ではありません。唯一の標本外の検定は、計画中の 2027年のチェックです。単年用の実行スクリプト、分析に必要な適格ペアの最小数、解釈ルールについては、2027年のどの期間のデータも調べる前に、バージョン管理とテストを行い、タイムスタンプを付けます。凍結したスクリプトは、書かれたままでは一年の期間を実行できません。"
   },
   {
    "kind": "text",
@@ -695,7 +695,7 @@
   {
    "kind": "text",
    "en": "<b>What the cheap-end contrast means:</b> H1b compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.",
-   "tr": "<b>安い側の対比の意味：</b>H1b は同じ対数尺度、同じペアで p10 と p90 を比べるので、比例的な傾きは比較できます。低い水準での大きな割合が、sat/vB や手数料総額での大きな変化を意味するとは限りません。誰も入札額を変えなくても、手数料の低いトランザクションが承認済みブロックから外れればブロックの p10 は上がり得るので、入札と選別のどちらも考えられるメカニズムです。"
+   "tr": "<b>安い側の対比の意味：</b>H1b は同じ対数尺度、同じペアで p10 と p90 を比べるので、比例的な傾きは比較できます。基準となる手数料率が低ければ、変化率が大きくても、sat/vB や手数料総額で見た変化が大きいとは限りません。誰も入札額を変えなくても、手数料率の低いトランザクションが承認されたブロックに取り込まれなくなるだけで、ブロックの p10 は上がり得ます。したがって、入札額の変化と、取り込まれるトランザクションの選別は、どちらも考えられる仕組みです。"
   },
   {
    "kind": "text",
@@ -705,12 +705,12 @@
   {
    "kind": "text",
    "en": "<b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes. None of these is tested here.",
-   "tr": "<b>検定していない別の説明：</b>ウォレットの手数料の既定値と価格の付け直し、取引所のバッチ処理とサービス需要、手数料の引き上げ（fee-bumping）とパッケージの選択、そして SegWit のようなプロトコルの変更は、承認された手数料率の構成や一つのブロックに入る量を変え得ます。その一部は主に安い側に作用します。満杯度そのものも需要に連動します。二つ目の期間のビットコイン価格のリターンは、トランザクション需要、ボラティリティ、局面の変化を制御しません。これらはいずれもここでは検定していません。"
+   "tr": "<b>検定していない別の説明：</b>ウォレットの手数料の既定値と価格の付け直し、取引所のバッチ処理とサービス需要、手数料の引き上げ（fee-bumping）とパッケージの選択、そして SegWit のようなプロトコルの変更は、承認されたトランザクションの手数料率の分布や、一つのブロックに収められる量を変え得ます。その一部は主に安い側に作用します。満杯度そのものも需要に連動します。二つ目の期間のビットコイン価格リターンをモデルに入れても、トランザクション需要、ボラティリティ、局面の変化の影響を調整したことにはなりません。これらはいずれもここでは検定していません。"
   },
   {
    "kind": "text",
    "en": "<b>How to read the intervals:</b> they show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.",
-   "tr": "<b>区間の読み方：</b>区間は、推定値が歴史の特定の区間（約 16 週のブロック）にどれだけ左右されるかを示します。条件を満たすすべての期間を含んでいるので、母集団の標本抽出による区間ではありません。また再標本化は、同じ歴史を探索した後にモデルや基準を選んだことを補正しません。2,000 回の再標本化（とブロック長および満杯度の変種）を再現した監査では、未定義やランク落ちの抽出は見つからなかったので、プロトコルの 2.5% 未定義抽出ルールは発動せず、どの区分も変わりません。"
+   "tr": "<b>区間の読み方：</b>区間は、推定値が特定の時期のデータ（再標本化では約 16 週分をひとまとまりとして扱います）にどれだけ左右されるかを示します。条件を満たすすべての期間を含んでいるので、母集団の標本抽出による区間ではありません。また再標本化は、同じ歴史を探索した後にモデルや基準を選んだことを補正しません。2,000 回の再標本化と、再標本化のブロック長や満杯度の定義を変えた分析を再現した監査では、未定義やランク落ちの抽出は見つからなかったので、プロトコルの 2.5% 未定義抽出ルールは発動せず、どの区分も変わりません。"
   },
   {
    "kind": "text",
@@ -730,7 +730,7 @@
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observation · <b>Supported</b></span><br>In 2016–2024, the median block fee rate moved -2.89 log points per log point of blocks per day between consecutive difficulty periods (-3.62 to -1.82), controlling for the price return.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · 観察 · <b>支持</b></span><br>2016–2024年、連続する難易度期間の間で、一日あたりブロック数の対数ポイントあたり、ブロックの中央値の手数料率は -2.89 対数ポイント動きました（-3.62 から -1.82）。価格リターンを制御しています。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · 観察 · <b>支持</b></span><br>2016–2024年、連続する難易度期間の間で、一日あたりのブロック数の変化の対数ポイントあたり、手数料率の中央値は -2.89 対数ポイント変化しました（-3.62 から -1.82、価格リターンの影響を調整済み）。"
   },
   {
    "kind": "text",
@@ -745,7 +745,7 @@
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-N2\">N2</a> · Classification · <b>Unresolved</b></span><br>Change in slope over the concentration interquartile range, share of slope: lower bound +44% (-13% to +148%), upper bound +28% (+12% to +199%, opposite to the restriction prediction); overall unresolved under the rule fixed in advance.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">N2</a> · 分類 · <b>未解決</b></span><br>集中度の四分位範囲にわたる傾きの変化、傾きに対する割合：下限 +44%（-13% から +148%）、上限 +28%（+12% から +199%、制限の予測とは逆）。事前に定めたルールにより、全体として未解決。"
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">N2</a> · 分類 · <b>未解決</b></span><br>集中度の四分位範囲にわたる傾きの変化を傾きに対する割合で示すと、下限シナリオでは +44%（-13% から +148%）、上限シナリオでは +28%（+12% から +199%、スペース制限の予測とは逆方向）です。事前に定めたルールにより、全体として未解決。"
   },
   {
    "kind": "text",
@@ -785,7 +785,7 @@
   {
    "kind": "text",
    "en": "H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0",
-   "tr": "H1b：p10 での傾きから p90 での傾きを引いたもの。上限 &lt; 0 なら支持、下限 &gt; 0 なら反証"
+   "tr": "H1b：p10 での傾きから p90 での傾きを引いたもの。上限 &lt; 0 なら支持、下限 &gt; 0 なら予測と矛盾"
   },
   {
    "kind": "text",
@@ -800,7 +800,7 @@
   {
    "kind": "text",
    "en": "H2: slope(fuller) − slope(slacker) as a share of |median slope|, split at the window median full-block share (≥ 3,998,000 WU). Supported if upper bound ≤ −25%; other classes in the protocol",
-   "tr": "H2：傾き（より満杯）− 傾き（より空き）の |中央値の傾き| に対する割合。期間内の満杯ブロック比率の中央値（≥ 3,998,000 WU）で区分。上限 ≤ −25% なら支持。ほかの区分はプロトコルを参照"
+   "tr": "H2：傾き（満杯ブロック比率が高い期間群）− 傾き（満杯ブロック比率が低い期間群）を、手数料率の中央値について推定した傾きの絶対値に対する割合で示します。満杯ブロック（ウェイト ≥ 3,998,000 WU）の比率について、検定対象期間全体の中央値で区分します。上限 ≤ −25% なら支持。ほかの区分はプロトコルを参照"
   },
   {
    "kind": "text",
@@ -815,12 +815,12 @@
   {
    "kind": "text",
    "en": "H3: change in slope over the HHI interquartile range, share of |slope|, each concentration bound (negative = the restriction prediction). Five mutually exclusive classes per bound; overall \"consistent\" only if both are material restriction direction, \"not supported\" only if both are opposite or no material interaction; otherwise unresolved",
-   "tr": "H3：HHI の四分位範囲にわたる傾きの変化の |傾き| に対する割合、集中度の各境界について（負 = 制限の予測）。境界ごとに五つの互いに排他的な区分。両方が実質的に制限の向きの場合にのみ全体として「整合」、両方が逆向きか実質的な交互作用なしの場合にのみ「不支持」、それ以外は未解決"
+   "tr": "H3：HHI の四分位範囲にわたる傾きの変化の |傾き| に対する割合、集中度の各境界について（負 = 制限の予測）。集中度の下限・上限シナリオそれぞれに、互いに排他的な五つの判定区分があります。両シナリオで交互作用が実質的な大きさに達し、かつスペース制限の予測と同じ方向にある場合に限り、全体として「整合」とします。両シナリオの判定が「予測とは逆方向」または「実質的な交互作用なし」に該当する場合に限り「不支持」とし、それ以外は未解決とします"
   },
   {
    "kind": "text",
    "en": "Lower bound +44% (-13% to +148%): unresolved. Upper bound +28% (+12% to +199%): opposite direction",
-   "tr": "下限 +44%（-13% から +148%）：未解決。上限 +28%（+12% から +199%）：逆方向"
+   "tr": "下限シナリオ：+44%（-13% から +148%）、未解決。上限シナリオ：+28%（+12% から +199%）、予測とは逆方向"
   },
   {
    "kind": "text",
@@ -840,22 +840,22 @@
   {
    "kind": "text",
    "en": "<b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.",
-   "tr": "<b>HC1 正規区間：</b>中央値の傾き -3.56 から -2.22。満杯度による差 -2.82 から 0.01（絶対値）。集中度 -6% から +93%（下限）、+9% から +47%（上限）。集中度の範囲は傾きの分母を固定として扱っています。"
+   "tr": "<b>HC1 正規区間：</b>手数料率の中央値について推定した傾きは -3.56 から -2.22。満杯度による傾きの差は -2.82 から 0.01（割合に換算する前の値）。集中度は下限シナリオで -6% から +93%、上限シナリオで +9% から +47%。集中度の区間は、割合の分母に使う傾きを固定して求めています。"
   },
   {
    "kind": "text",
    "en": "<b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class \"no material difference\". The sign reverses against the primary definition; this does not show that there is no difference.",
-   "tr": "<b>3,990,000 WU での満杯度：</b>+31%（-16% から +114%）、区分は「実質的な差なし」。主要な定義に対して符号が逆転します。これは差がないことを示すものではありません。"
+   "tr": "<b>満杯ブロックの判定基準を 3,990,000 WU とした場合：</b>+31%（-16% から +114%）、区分は「実質的な差なし」。主要な定義に対して符号が逆転します。これは差がないことを示すものではありません。"
   },
   {
    "kind": "text",
-   "en": "<b>Era-adjusted concentration</b> (adds supply × centred year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.",
-   "tr": "<b>時期で調整した集中度</b>（集中度は時間とともに上がるので、供給 × 中心化した年を加えたもの）：下限 +102%（+16% から +293%）、上限 +31%（+8% から +198%）。どちらの区間もゼロより上にあり、制限の予測とは逆の向きです。感度分析なので、凍結した区分は変わりません。"
+   "en": "<b>Era-adjusted concentration</b> (adds supply × centered year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.",
+   "tr": "<b>時期で調整した集中度</b>（集中度は時間とともに上がるので、供給 × 中心化した年を加えたもの）：下限シナリオでは +102%（+16% から +293%）、上限シナリオでは +31%（+8% から +198%）。どちらの区間もゼロより上にあり、制限の予測とは逆の向きです。感度分析なので、凍結した区分は変わりません。"
   },
   {
    "kind": "text",
    "en": "<b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.",
-   "tr": "<b>一年ずつ除外（2016–2024年）：</b>中央値の傾き -2.41 から -3.11。安い側 − 高い側 -3.55 から -4.41。満杯度の割合 -29% から -68%。集中度（両方の境界）+17% から +119%。"
+   "tr": "<b>一年ずつ除外（2016–2024年）：</b>中央値の傾き -2.41 から -3.11。安い側 − 高い側 -3.55 から -4.41。満杯度による傾きの差を基準の傾きに対する割合で示すと -29% から -68%。集中度による傾きの変化の割合は、下限・上限の両シナリオで +17% から +119%。"
   },
   {
    "kind": "text",
@@ -875,7 +875,7 @@
   {
    "kind": "text",
    "en": "<b>Fee rate:</b> getblockstats fee-rate percentiles (Bitcoin Core: fee rate at the 10th, 50th and 90th percentile of the block's weight, coinbase excluded, sat/vB); blocks with fewer than two transactions are dropped; the period value is the median over its blocks. It is not a percentile of all transactions pooled across the period, and not what any user paid. The estimates are regression results (statistical estimates), not counts.",
-   "tr": "<b>手数料率：</b>getblockstats の手数料率パーセンタイル（Bitcoin Core：ブロックウェイトの第 10、50、90 パーセンタイルでの手数料率。coinbase を除く。sat/vB）。トランザクションが二つ未満のブロックは除外します。期間の値はそのブロック群の中央値です。期間全体のトランザクションをまとめたパーセンタイルではなく、誰かが払った額でもありません。推定値は回帰の結果（統計的推定）であり、件数ではありません。"
+   "tr": "<b>手数料率：</b>getblockstats の手数料率パーセンタイル（Bitcoin Core が各ブロック内で coinbase を除外し、累積ブロックウェイトの第 10、50、90 パーセンタイルに対応する手数料率を算出。単位は sat/vB）。トランザクションが二つ未満のブロックは除外します。期間の値はそのブロック群の中央値です。期間全体のトランザクションをまとめたパーセンタイルではなく、誰かが払った額でもありません。推定値は回帰の結果（統計的推定）であり、件数ではありません。"
   },
   {
    "kind": "text",
@@ -885,12 +885,12 @@
   {
    "kind": "text",
    "en": "<b>Full-block share:</b> share of a period's blocks with weight ≥ 3,998,000 WU; the fuller/slacker split is fixed at the window median (0.095).",
-   "tr": "<b>満杯ブロック比率：</b>期間内のブロックのうち、ウェイトが ≥ 3,998,000 WU のものの割合。より満杯とより空きの区分は、期間全体の中央値（0.095）に固定しています。"
+   "tr": "<b>満杯ブロック比率：</b>期間内のブロックのうち、ウェイトが ≥ 3,998,000 WU のものの割合。満杯ブロック比率が高い期間群と低い期間群を分ける基準は、検定対象期間全体での、難易度期間ごとの満杯ブロック比率の中央値（0.095）に固定しています。"
   },
   {
    "kind": "text",
    "en": "<b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.",
-   "tr": "<b>集中度：</b>期間内のブロックを割り当てたプールごとに集計したハーフィンダール指数。プール自身が書き込む coinbase タグを、手数料の結果を見る前にコミットしたプール一覧と照合しています。下限：タグのない、または一致しない各ブロックを別々のマイナーとする。上限：それらすべてを一つの別のマイナーとする。これらは条件付きの割り当てシナリオであって、真の集中度の境界ではありません。タグのないブロックを既知の最大プールに割り当てれば、より高い数字になります。また、どちらも誤ったタグや共通の支配下にあるプールは扱いません。プール名は公開しません。"
+   "tr": "<b>集中度：</b>期間内のブロックを割り当てたプールごとに集計したハーフィンダール指数。プール自身が書き込む coinbase タグを、手数料に関する結果が出る前にコミットしたプール一覧と照合しています。下限：タグのない、または一致しない各ブロックを別々のマイナーとする。上限：それらすべてを一つの別のマイナーとする。これらは条件付きの割り当てシナリオであって、真の集中度の境界ではありません。タグのないブロックを既知の最大プールに割り当てれば、より高い数字になります。また、どちらも誤ったタグや共通の支配下にあるプールは扱いません。プール名は公開しません。"
   },
   {
    "kind": "text",
@@ -905,12 +905,12 @@
   {
    "kind": "text",
    "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from roughly week-long episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 (equivalent to an elasticity of about 0.35) is steeper than that range, measured over every difficulty period of nine years rather than two episodes, and with the cheap and dear ends measured separately. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and \"excess fees\" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.",
-   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin（2018）</a>は、2017年八月と11月のブロック生成率の低下を自然実験として使い、約一週間の出来事から、ビットコインのトランザクション需要の弾力性を約 0.4–0.7 と推定しました。逆向きに読めば、容量の 1% の変化あたり約 1.4–2.5% の手数料の反応です。私たちの中央値の傾き 2.9（約 0.35 の弾力性に相当）はその範囲より急で、二つの出来事ではなく九年間のすべての難易度期間で測り、安い側と高い側を別々に測っています。<a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown、Chiu、Koeppl（カナダ銀行、2022）</a>は、2016–2021年について日次の手数料率を混雑、価格、SegWit の普及に対して推定し、実効ブロックサイズが 1% 大きいと手数料が約 7.7% 低いことを見いだしました。これは容量の長期的な変化であって、私たちが使うブロック到着の短期的な揺れではなく、手数料の尺度も異なります（KB あたり USD）。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar と Parlour</a> は、トランザクションが待っているのにブロックが一部空のまま残されること、優先順位の違反、プールの集中度とともに上がる手数料の開きと「過剰な手数料」を示し、マイナーが低手数料のトランザクションを遅らせるモデルを立てています。ただし、手数料がブロックの供給にどう反応するかは推定していません。私たちは彼らのメカニズムの予測の一つ、供給と手数料の反応が集中度とともに強まるという予測を検定し、その検定は未解決でした。これは供給と手数料の関係の最初の推定ではありません。"
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin（2018）</a>は、2017年八月と11月にそれぞれおよそ一週間続いたブロック生成ペースの低下を自然実験として使い、ビットコインのトランザクション需要の弾力性を約 0.4–0.7 と推定しました。逆向きに読めば、容量の 1% の変化あたり約 1.4–2.5% の手数料の反応です。私たちの中央値の傾き 2.9（約 0.35 の弾力性に相当）はその範囲より急で、二つの出来事ではなく九年間のすべての難易度期間で測り、安い側と高い側を別々に測っています。<a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown、Chiu、Koeppl（カナダ銀行、2022）</a>は、2016–2021年について日次の手数料率を混雑、価格、SegWit の普及に対して推定し、実効ブロックサイズが 1% 大きいと手数料が約 7.7% 低いことを見いだしました。これは容量の長期的な変化であって、私たちが使うブロック到着の短期的な揺れではなく、手数料の尺度も異なります（KB あたり USD）。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar と Parlour</a> は、トランザクションが待っているのにブロックが一部空のまま残されること、優先順位の違反、プールの集中度とともに上がる手数料の開きと「過剰な手数料」を示し、マイナーが低手数料のトランザクションを遅らせるモデルを立てています。ただし、手数料がブロックの供給にどう反応するかは推定していません。私たちは、彼らのメカニズムから導かれる予測の一つ、すなわち、集中度が高いとブロック供給の変化に対する手数料の反応が強まるという予測を検定しましたが、結論は出ませんでした。これは供給と手数料の関係の最初の推定ではありません。"
   },
   {
    "kind": "text",
    "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
-   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin（2018）</a>は、2017年の二つの出来事をもとに、ブロック生産の減速を使ってブロックスペースへの需要が価格にどう反応するかを推定しました。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar と Parlour</a> は、マイナーが手数料を上げるためにスペースを出し惜しみし得ると論じています。この研究は、2016年から2024年までの二週間のすべての期間について、手数料市場の三つの点で供給と手数料の関係を測り、容量制限の運用上の予測の一つ（プールの集中度が高いほど反応が強い）を二つの割り当てシナリオの下で検定しました。その結果、この問いは未解決のままとなりました。"
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin（2018）</a>は、2017年の二つの出来事をもとに、ブロック生産の減速を使ってブロックスペースへの需要が価格にどう反応するかを推定しました。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar と Parlour</a> は、マイナーが手数料を上げるためにスペースを出し惜しみし得ると論じています。この研究は、2016年から2024年までの二週間のすべての期間について、手数料市場の三つの点で供給と手数料の関係を測り、容量制限の仮説から導かれる検証可能な予測の一つ（プールの集中度が高いときに反応が強まること）を、二つの割り当てシナリオのもとで検定しました。その結果、この問いは未解決のままとなりました。"
   },
   {
    "kind": "text",
@@ -1005,7 +1005,7 @@
   {
    "kind": "text",
    "en": "<b>Data (CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a> (one row per difficulty period: blocks per day, full-block shares, both concentration bounds, price return, fee percentiles), the frozen output and the series behind every chart.",
-   "tr": "<b>データ（CC0）：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">期間の表</a>（難易度期間ごとに一行：一日あたりブロック数、満杯ブロック比率、集中度の二つの境界、価格リターン、手数料パーセンタイル）、凍結した出力、そして各グラフのもとになった系列。"
+   "tr": "<b>データ（CC0）：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">期間の表</a>（難易度期間ごとに一行：一日あたりブロック数、満杯ブロック比率、集中度の下限・上限シナリオそれぞれの値、価格リターン、手数料パーセンタイル）、凍結した出力、そして各グラフのもとになった系列。"
   },
   {
    "kind": "text",
