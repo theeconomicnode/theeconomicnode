@@ -1,66 +1,74 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-day-by-day",
- "post_sha256": "10c6f9c3810ce535de0982ddf07527292349120312f8b57de8bd70377f71b515",
+ "post_sha256": "8852b9a3d253c7c89af6a5f378b94855f3f2bd32edcca2af50c2a24dc5e173da",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0197,
+ "reviewed_with": 5,
+ "cost_usd": 0.0203,
  "usage": {
-  "prompt_tokens": 18720,
-  "completion_tokens": 8060,
-  "total_tokens": 26780,
+  "prompt_tokens": 17774,
+  "completion_tokens": 6596,
+  "total_tokens": 24370,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4144,
+   "reasoning_tokens": 3476,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the post makes clear that the 1.5% bound describes a profile averaged across 235 tested periods, not a bound on individual days or periods.",
+ "verdict": "The day-by-day figures match the published chart. The Bluesky and Nostr conclusions need to be limited to what the network-wide average can show; the X conclusion needs to distinguish the descriptive profile from the formal test.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 and claim table",
-   "problem": "“A Bitcoin difficulty period is nearly flat” and “every day sits within about 1.5%” present a pooled result as a property of an individual period. The alt text supplies the average, but the post text and claim table do not.",
-   "fix": "State that the two-week profile is “averaged over the 235 tested periods (every other period, December 2009 to November 2026)” before giving the 1.5% bound."
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“No sign of a pause before the reset” drops the distinction between an economically meaningful network-wide slowdown and an isolated or smaller pause. The pooled profile cannot tell whether an individual miner or pool paused.",
+   "fix": "Replace with “No meaningful slowdown before the reset.” Add “It sees only the network as a whole, so offsetting behaviour would not show.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“No sign of a collective pause before the reset” does not distinguish the descriptive profile from the formal test. The chart fits a trend through all 14 days, including the last day; it is not itself a test for coordination.",
-   "fix": "Use “This profile is descriptive and measures something different from the test.” For the interpretation, use “The results provide evidence against economically meaningful, systematic coordination around the difficulty clock.”"
+   "where": "X part 1",
+   "problem": "“No sign of a collective pause before the reset” follows directly from the nearly flat profile. The profile is descriptive: its last day helps fit its own trend. The study's formal result uses a different comparison and a threshold set in advance.",
+   "fix": "Use “Seen day by day, the two-week profile is nearly flat” for the observation. If retaining the test conclusion, add that “the whole range stays below the 5% that would matter.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 chart description",
-   "problem": "The supplied chart description gives percentages and the sample count, but no source or date range. “A dashed line marks 5% slower” does not explain that the line is the formal test's benchmark, not a cutoff for this descriptive chart.",
-   "fix": "Retain “Source: The Economic Node” and “December 2009 to November 2026” with the chart. Use “The dashed line at 5% is the test's bar, shown only for scale.”"
+   "where": "Bluesky and Nostr image alt; X image alt if the image is retained",
+   "problem": "“Averaged over 235 periods” gives the sample size but not the chart's source or date range. “A dashed line marks 5% slower” does not explain that the formal test's threshold is shown on this descriptive chart only for scale.",
+   "fix": "Add “Source: The Economic Node” and “every other period, December 2009 to November 2026.” Use “The dashed line at 5% is the test's bar, shown only for scale.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 image",
-   "problem": "An image is listed for the text-only X version.",
-   "fix": "Omit the X image and give the averaged result in the post text."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“A Bitcoin difficulty period is nearly flat” does not say what is flat. The finding concerns how long blocks took, not difficulty itself.",
+   "fix": "Use the source's wording about “how much slower or faster blocks came on each day of the two-week period than the period's own trend.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X image alt",
+   "problem": "The supplied “Line chart” alt text indicates an image is queued for a text-only X version.",
+   "fix": "Remove the image and its alt text from X; keep the published day-by-day finding in the text."
   }
  ],
  "could_not_verify": [
-  "Whether the attached chart itself carries the published source, date range and caption."
+  "Whether the rendered chart itself retains its published source, units, date range and caption. The supplied material shows the post text and alt text, not the image."
  ],
  "responses": {}
 }

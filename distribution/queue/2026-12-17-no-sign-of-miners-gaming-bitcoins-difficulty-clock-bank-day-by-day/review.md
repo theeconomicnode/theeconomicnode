@@ -1,16 +1,18 @@
 # Outside review of 2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-day-by-day
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-15, about $0.02 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.02 (one call shared by 5 posts on the same source).
 
-Block publication until the post makes clear that the 1.5% bound describes a profile averaged across 235 tested periods, not a bound on individual days or periods.
+The day-by-day figures match the published chart. The Bluesky and Nostr conclusions need to be limited to what the network-wide average can show; the X conclusion needs to distinguish the descriptive profile from the formal test.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1 and claim table): “A Bitcoin difficulty period is nearly flat” and “every day sits within about 1.5%” present a pooled result as a property of an individual period. The alt text supplies the average, but the post text and claim table do not.  
-  Fix: State that the two-week profile is “averaged over the 235 tested periods (every other period, December 2009 to November 2026)” before giving the 1.5% bound.
-- **F2** (major, rule 3, Bluesky, Nostr and X, part 1): “No sign of a collective pause before the reset” does not distinguish the descriptive profile from the formal test. The chart fits a trend through all 14 days, including the last day; it is not itself a test for coordination.  
-  Fix: Use “This profile is descriptive and measures something different from the test.” For the interpretation, use “The results provide evidence against economically meaningful, systematic coordination around the difficulty clock.”
-- **F3** (major, rule 5, Bluesky, Nostr and X, part 1 chart description): The supplied chart description gives percentages and the sample count, but no source or date range. “A dashed line marks 5% slower” does not explain that the line is the formal test's benchmark, not a cutoff for this descriptive chart.  
-  Fix: Retain “Source: The Economic Node” and “December 2009 to November 2026” with the chart. Use “The dashed line at 5% is the test's bar, shown only for scale.”
-- **F4** (minor, rule 0, X, part 1 image): An image is listed for the text-only X version.  
-  Fix: Omit the X image and give the averaged result in the post text.
+- **F1** (critical, rule 2, Bluesky and Nostr part 1): “No sign of a pause before the reset” drops the distinction between an economically meaningful network-wide slowdown and an isolated or smaller pause. The pooled profile cannot tell whether an individual miner or pool paused.  
+  Fix: Replace with “No meaningful slowdown before the reset.” Add “It sees only the network as a whole, so offsetting behaviour would not show.”
+- **F2** (major, rule 3, X part 1): “No sign of a collective pause before the reset” follows directly from the nearly flat profile. The profile is descriptive: its last day helps fit its own trend. The study's formal result uses a different comparison and a threshold set in advance.  
+  Fix: Use “Seen day by day, the two-week profile is nearly flat” for the observation. If retaining the test conclusion, add that “the whole range stays below the 5% that would matter.”
+- **F3** (major, rule 5, Bluesky and Nostr image alt; X image alt if the image is retained): “Averaged over 235 periods” gives the sample size but not the chart's source or date range. “A dashed line marks 5% slower” does not explain that the formal test's threshold is shown on this descriptive chart only for scale.  
+  Fix: Add “Source: The Economic Node” and “every other period, December 2009 to November 2026.” Use “The dashed line at 5% is the test's bar, shown only for scale.”
+- **F4** (minor, rule 0, Bluesky, Nostr and X part 1): “A Bitcoin difficulty period is nearly flat” does not say what is flat. The finding concerns how long blocks took, not difficulty itself.  
+  Fix: Use the source's wording about “how much slower or faster blocks came on each day of the two-week period than the period's own trend.”
+- **F5** (minor, rule 0, X image alt): The supplied “Line chart” alt text indicates an image is queued for a text-only X version.  
+  Fix: Remove the image and its alt text from X; keep the published day-by-day finding in the text.

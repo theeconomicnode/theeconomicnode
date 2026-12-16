@@ -1,75 +1,67 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-video",
- "post_sha256": "984b838a53eed10f79b0bed037c18efe8ca712536b2e7f9573f25ccae545c2cf",
+ "post_sha256": "332a9b73dfb4a853cd3bd83e7536877afacda738730ec0677d9f9af7a0434bd8",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0197,
+ "reviewed_with": 5,
+ "cost_usd": 0.0203,
  "usage": {
-  "prompt_tokens": 18720,
-  "completion_tokens": 8060,
-  "total_tokens": 26780,
+  "prompt_tokens": 17774,
+  "completion_tokens": 6596,
+  "total_tokens": 24370,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4144,
+   "reasoning_tokens": 3476,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication: the standalone descriptions turn a bounded no-evidence finding into an unqualified statement of absence and do not identify the confirmation sample. The video title and the finding quoted on the title card are supported.",
+ "verdict": "The platform copy preserves the published no-evidence finding and the limit on seeing offsetting behaviour. Add the tested population and a quantified result, and repair the truncated chart descriptions before release.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, X and YouTube, part 1 and claim table",
-   "problem": "“No economically meaningful, systematic coordination” copies the short-answer field, but as a standalone statement it asserts absence. The tests provide evidence against specified network-wide average effects; they cannot rule out isolated or offsetting behaviour.",
-   "fix": "Use the title card's “We find no evidence of economically meaningful, systematic coordination around Bitcoin's difficulty adjustment clock” and retain “It sees only the network as a whole, so offsetting behaviour would not show.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X part 1; YouTube description",
+   "problem": "“Blocks did not meaningfully slow before resets, nor were timestamps meaningfully pushed” does not tell readers the period covered or that these are pooled results from the confirmation half. “It sees only the whole network” addresses offsetting behaviour but leaves smaller effects and isolated manipulation implicit.",
+   "fix": "Add the published scope, “235 two-week periods (every other period from December 2009 to late November 2026),” and use “It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1 and claim table",
-   "problem": "“The last day before a reset was 1.6% slower” and “the last timestamp 74 s later” give the two pooled confirmation estimates as unqualified results for a Bitcoin reset. Neither the tested half nor the fact that these are averages is stated.",
-   "fix": "Identify “235 two-week periods (every other period from December 2009 to late November 2026)” and state that the estimates are averages over those periods."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X part 1; YouTube description",
+   "problem": "The descriptions repeat the qualitative finding without a measured figure. “It sees” also has no clear antecedent in the standalone text.",
+   "fix": "Use the published numerical result, “blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.” Name “this study” in the caveat."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, X and YouTube, part 1; video threshold chart description",
-   "problem": "“74 s later than expected” does not explain what was estimated, and “last timestamp pushed” in the chart description can sound like a measured clock change. The positive estimate was not replicated in the exploration half.",
-   "fix": "Use “the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been” and “The small timestamp shift need not be a clock change at all.” Describe it as “a small, sub-threshold shift, not replicated.”"
+   "rule": 5,
+   "where": "Video alt and chart captions",
+   "problem": "“Then 3 charts from the study, each with its published caption” is followed by one full chart description and a second that cuts off at “A”. The third chart is not described, and the supplied chart text does not give the full dates, source credits and published takeaways. In particular, the era chart needs to say that its columns describe the tested half and were not separate tests.",
+   "fix": "Restore all three published chart alts and captions, with “Source: The Economic Node,” the chart units and date ranges. Restore “The dashed line at 5% is the test's bar, shown only for scale” for the day-by-day chart and “The eras were described in advance but not tested separately” for the era chart."
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 5,
-   "where": "Video alt text and chart claims",
-   "problem": "The alt text says there are “3 charts from the study, each with its published caption” but cuts off at “A” in the second chart. The supplied description does not complete the phase chart, describe the era chart or give chart sources and sample dates. “Every era sits far below the 600 seconds” also needs its chart context: descriptive timestamp averages from the tested half, not separate tests.",
-   "fix": "Complete the phase description with “The dashed line at 5% is the test's bar, shown only for scale.” Restore the published era-chart description and “The eras were described in advance but not tested separately.” Retain each chart's published caption, units, tested date range and “Source: The Economic Node.”"
-  },
-  {
-   "id": "F5",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube, description sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the standard promise line into another line rather than preserving it as written.",
-   "fix": "Use “Understanding Bitcoin's economy, one finding at a time.” as its own sentence."
+   "rule": 3,
+   "where": "Video alt, threshold chart description",
+   "problem": "“Last timestamp pushed +74 s” is the published test label, but in the running alt text it can sound like a measured act of manipulation. The study measures a timing contrast that can move without any clock change.",
+   "fix": "Use “the final block's timestamp was, on average, 74 seconds later than expected (95% interval: 18–132 seconds)” and “not evidence of coordinated manipulation.”"
   }
  ],
  "could_not_verify": [
-  "Whether the actual video uses an AI-generated voice that reads the on-screen text, or whether all three charts appear with their published captions and source details.",
-  "Whether “CC BY 4.0” is the licence for the video. The supplied study specifies CC0 for the data and MIT for the code, but does not specify the video's licence."
+  "Whether the video contains all three charts with their published captions, sources, units and date ranges, or whether the truncation affects only the supplied alt text.",
+  "Whether the AI narration matches the on-screen words, the captions cover the full video, or the video is licensed CC BY 4.0."
  ],
  "responses": {}
 }
