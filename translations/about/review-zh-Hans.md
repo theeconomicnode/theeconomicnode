@@ -1,39 +1,24 @@
 # Translation review: /zh/about/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `8a171748a773278ada658c4fe8b3dd6d1dc61782908d5f5aea3baa62e49a8e44`; 6026 tokens in, 5208 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `29f9b1250bca149e384b23e384f0cc2d6b9b509a28580b6503854bd5a01c8515`; 6046 tokens in, 4032 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation changes an evidentiary limitation, the description of AI review, and parts of the founder’s experience and conflict-of-interest disclosures. It also obscures the timing of the confirming run and the distinction between a data source and an ongoing data feed.
+Only after the fixes below. The translation needs to distinguish having no one in charge from having no one take the lead, and demonstrating a capability from merely showing it. It also needs to clarify the project's research contribution, the founder's professional experience, and the scope of the products the project does not sell.
 
 ## Findings
 
-- **F1** (critical, segment 7): “还需要来自其他货币体系的哪些证据” makes the third category a list of evidence still needed. The English makes it a category of claims that cannot be made without evidence from other monetary systems.  
-  Proposed fix: 以及哪些说法必须有来自其他货币体系的证据支持，才能提出。
-- **F2** (major, segment 9): “用货币进行协调” makes money the means of coordination. In this clause, the English says people can coordinate monetary activity without anyone in charge.  
-  Proposed fix: 自2009年以来，比特币让世界各地的人们能够在无人主导的情况下协调货币活动
-- **F3** (major, segment 10): “组织货币” reads as organizing the currency itself, rather than arranging how money is handled alongside saving and spending.  
-  Proposed fix: 人们如何储蓄、支出和安排资金
-- **F4** (critical, segment 15): “确认运行之前” can be read as before checking that something is running, rather than before the analysis run used for confirmation. “独立的 AI 审查者” also asserts independence where the English says only that the reviewers are separate.  
-  Proposed fix: <b>可核查的方法</b><span>检验在用于确认的分析运行开始前确定，随后由另外的 AI 审查者对这些检验提出质疑。</span>
-- **F5** (critical, segment 18): “已证明的” implies proof. In this account of project progress, “what has been demonstrated” means what has been shown in practice.  
-  Proposed fix: 我们区分哪些已有设计、哪些已经建成，以及哪些已经在实践中展示。
-- **F6** (major, segment 21): “数据源” means a source of data, not an ongoing data feed. The distinction matters because segment 36 describes a maintained feed offered as a separate service.  
-  Proposed fix: 我们不出售仪表板或数据馈送服务。
-- **F7** (critical, segment 24): “另一家独立开发商” adds a claim that the developer is independent and implies a commercial developer. The English says the reviewing systems come from a second, distinct developer.  
-  Proposed fix: 审查则由另一开发方的 AI 系统完成。
-- **F8** (critical, segment 27): “在其确认运行之前” does not clearly identify the event that the protocol must precede: the analysis run used for confirmation, not a check that the analysis ran.  
-  Proposed fix: 每项研究的方案都在用于确认的分析运行开始前确定，并与研究一同发布。
-- **F9** (critical, segment 33): “十年以上” includes exactly ten years; “more than ten years” excludes it.  
-  Proposed fix: 拥有超过十年的链上研究经验
-- **F10** (critical, segment 34): “比特币相关公司的投资” can mean investments made by those companies. The disclosure says the founder has investments in them.  
-  Proposed fix: 创始人持有比特币，也在比特币相关公司有投资。
-- **F11** (critical, segment 34): “在委托工作开始前” makes the start of work the disclosure deadline. The English says before the engagement, which may begin before work starts.  
-  Proposed fix: 并在委托开始前向客户披露。
-- **F12** (major, segment 36): “一次性提取” names the extraction process rather than the data delivered, and “经维护和记录的数据源” replaces a maintained feed with a data source and does not clearly say that the feed comes with documentation.  
-  Proposed fix: 它还可以按机构需要提供本项目的指标数据，供该机构自用：既可以提供一次性提取的数据，也可以提供持续维护且附有说明文档的数据馈送。
+- **F1** (major, segment 9): “无人主导” can mean that no one takes the lead or plays a dominant role. “No one in charge” is about the absence of anyone with governing authority, not the absence of leadership or influence.  
+  Proposed fix: Replace “在无人主导的情况下协调货币活动” with “在没有任何人掌管的情况下协调货币活动”.
+- **F2** (critical, segment 18): “已在实践中展示的” can mean something has merely been shown or presented. In the distinction between design, construction and demonstration, the last category is what has been shown to work.  
+  Proposed fix: Replace “已有设计的、已经建成的和已在实践中展示的” with “已有设计的、已经建成的和已经证实能做到的”.
+- **F3** (major, segment 21): “我们的贡献在于经济问题” can read as a reference to economic problems. “The economic question” means the research question the project poses.  
+  Proposed fix: Replace “我们的贡献在于经济问题和证据标准。” with “我们的贡献在于所提出的经济学问题和所采用的证据标准。”
+- **F4** (major, segment 33): “信贷审批” can imply responsibility for approving loans. “Credit underwriting” describes assessing credit risk and reviewing applications; it does not necessarily imply final approval authority.  
+  Proposed fix: Replace “曾在大型金融机构从事销售、运营和信贷审批工作” with “曾在大型金融机构从事销售、运营以及信贷风险评估与审核工作”.
+- **F5** (major, segment 35): “交易所” names a type of institution, so “交易所产品” can be read as products offered by exchanges. The English lists exchange as a product category, alongside finance, custody and analytics.  
+  Proposed fix: Replace “不出售其所研究的金融、交易所、托管或分析产品” with “不出售其所研究的金融类、交易类、托管类或分析类产品”.
 
 ## Could not verify
 
-- Segment 27: The English does not make clear whether “verify one” refers to a timestamp, its proof, or a protocol. The translation leaves the object unspecified.
-- Segment 33: “Bitcoin and technology companies” can mean Bitcoin itself plus technology companies, or companies in the Bitcoin and technology sectors. The translation takes the first reading.
+Nothing listed.
