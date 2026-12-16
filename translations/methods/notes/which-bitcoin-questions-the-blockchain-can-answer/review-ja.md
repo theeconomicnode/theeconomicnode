@@ -1,29 +1,27 @@
 # Translation review: /ja/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `366c9dd9215cce8e281234d093c9233a1c7f3fec2698d083507c33b21ab1d9f7`; 9482 tokens in, 5051 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `ef6672572131f666391fc6382286e5c47957a0dccf9197ce8438b04cda8f7ee9`; 9548 tokens in, 5359 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve what was measured, which limits have actually been demonstrated, and what information the blockchain does not record.
+Only after the fixes below. The translation needs to make clear that the blockchain is the source of evidence, preserve the distinction between what a node sees and what the chain records, and state more precisely how unresolved questions are handled.
 
 ## Findings
 
-- **F1** (critical, segment 5): 「最も確かめられていない」 can describe how poorly the phrase has been substantiated. The English instead says that it is among the phrases that are checked least often.  
-  Proposed fix: 「オンチェーンデータが示している」は、ビットコインについての文章で最もよく使われる言い回しの一つであると同時に、その裏付けが確かめられることが最も少ない言い回しの一つでもあります。
-- **F2** (major, segment 5): After 「分類します」, 「これを観測可能性の境界と呼んでいます」 can name the act of classifying rather than the four kinds of limit taken together.  
-  Proposed fix: 研究を設計する前に、私たちはその問いを四種類の限界のいずれかに分類します。この四種類の限界をまとめて「観測可能性の境界」と呼んでいます。
-- **F3** (major, segment 25): 「最後の例」 points to the single last example, whereas the English refers to the examples in the closing section.  
-  Proposed fix: 四種類の限界は互いに排他的ではありません。末尾に挙げる例が示すように、一つの問いが同時に複数の限界に当たることがあります。
-- **F4** (critical, segment 40): 「2025年の最も平穏な日」 and 「最も変動の大きい日」 can be read as one day each. The percentages refer to groups of days at opposite ends of the price-volatility range.  
-  Proposed fix: 2025年のうち価格変動が最も小さい日を集めたグループでは、少額の出力のうちドル換算で切りのよい金額だったものの割合は5.5%でした（偶然の分を差し引いた値）。価格変動が最も大きい日を集めたグループでは、1.2%でした。
-- **F5** (critical, segment 40): 「ビットコインで切りのよい金額の割合」 leaves it unclear whether the share is of outputs or of monetary value. The English is still referring to a share of outputs.  
-  Proposed fix: 変動の大きい日には、ビットコイン建てで金額が切りのよい出力の割合も上がっていたからです。
-- **F6** (critical, segment 43): 「データで示せる限界もあります」 says that some limits can be shown. The English says that some have actually been demonstrated with data, in contrast to those that are only suspected.  
-  Proposed fix: データによって実際に示された限界もあります。
-- **F7** (major, segment 47): 「チェーンには国がありません」 can sound like a statement about the network having no national affiliation. The point is that the blockchain records no country information.  
-  Proposed fix: チェーンには国を示す情報が記録されていません。
-- **F8** (major, segment 48): 「その前の競り合いには保存された mempool のデータが必要」 reads as if the bidding itself requires archived data. The data is needed to examine the earlier bidding after the fact.  
-  Proposed fix: それに先立つ手数料の入札状況を後から調べるには、別途保存された mempool のデータが必要です（三つ目の種類）。
+- **F1** (major, segment 1): 「ブロックチェーンで答えられる」 can read as using the blockchain as a tool to answer a question. The title asks whether the answer can be derived from its record.  
+  Proposed fix: ビットコインに関する問いにブロックチェーンから答えられるかを確かめる
+- **F2** (major, segment 29): 「上場企業」 narrows “public company” to exchange-listed companies. The English does not make exchange listing a condition of the example.  
+  Proposed fix: たとえば、株式を公開している企業が自ら行う開示から、その企業が何を保有しているかがわかることがあります。
+- **F3** (major, segment 37): 「一時的でローカルな見え方」 obscures what is local: the mempool reflects the pending transactions that the particular node knows about, not a different way of viewing a shared record.  
+  Proposed fix: 各ノードの mempool が示すのは、そのノードが把握している未承認のトランザクションの一時点の状況であり、過去の完全な記録ではありません。
+- **F4** (major, segment 41): 「どんな測定があれば」 omits that the measurement must improve, and 「問いを開いたままにします」 does not clearly convey that the authors withhold a conclusion.  
+  Proposed fix: 私たちの対応：結果は不確かさを添えて報告し、どのように測定を改善すれば問いに決着をつけられるかを述べます。データが裏付けられない答えを断定せず、結論は保留します。
+- **F5** (major, segment 48): 「パニックは意図です」 reads as an assertion that panic is itself an intention. The English is classifying the claim about why users acted as a question about intent, rather than something observable on the chain.  
+  Proposed fix: 「パニックになった」という部分は、利用者の意図に関する主張です（一つ目の種類）。
+- **F6** (major, segment 52): 「限界の種類と私たちの使い方」 leaves unclear what the authors use and can be read as explaining how they use the note. “Them” refers to the kinds of limit.  
+  Proposed fix: このノートは、限界の種類と、私たちがその分類をどう使うかを説明するものです。
+- **F7** (major, segment 65): 「ビットコインの問いがブロックチェーンから答えられる」 puts the question in the grammatical position of the thing answering. The bracketed title should ask whether an answer to the question can be drawn from the blockchain and match the page heading.  
+  Proposed fix: [ビットコインに関する問いにブロックチェーンから答えられるかを確かめる]
 
 ## Could not verify
 

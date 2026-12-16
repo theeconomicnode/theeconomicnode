@@ -1,80 +1,57 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "pt-BR",
- "translation_sha256": "b32aeb44ac7d9289b4b8a605e13bdc7302493c6fc7b894aa6b79ae0febdde167",
+ "translation_sha256": "12d04d91625aa785cc896fd6fc60176263980e8fe5d7286240036a3584def9e4",
  "source_sha256": "a9a8746fd747e0d43fe73cc7d7bd397251a7c4083d956551f44626f86e356832",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 34457,
- "tokens_in": 8212,
- "tokens_out": 3401,
- "cost_usd": 0.0252,
+ "bytes_sent": 34496,
+ "tokens_in": 8219,
+ "tokens_out": 3480,
+ "cost_usd": 0.0256,
  "usage": {
-  "prompt_tokens": 8212,
-  "completion_tokens": 3401,
-  "total_tokens": 11613,
+  "prompt_tokens": 8219,
+  "completion_tokens": 3480,
+  "total_tokens": 11699,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2690,
+   "reasoning_tokens": 3029,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publicável como tradução identificada somente após as correções abaixo. A descrição omite parte do escopo da nota, e algumas formulações alteram distinções entre o que está registrado, o que pode ser medido e o que depende de inferência.",
+ "verdict": "Only after the fixes below. The description changes when the framework is used and obscures which claims it applies to. Two examples also need correction: one blurs the distinction between an observed coin movement and what its owner did, and the other narrows the kind of outside evidence the English names.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Tem resposta na blockchain” pode dar a entender que a resposta está registrada ali. O inglês pergunta se é possível chegar à resposta usando os dados da blockchain.",
-   "fix": "Verifique se é possível responder a uma pergunta sobre Bitcoin com dados da blockchain"
+   "segment": 2,
+   "problem": "\"Quatro tipos de limite\" names the categories but drops the description of them as a map. \"Ao planejar um estudo\" moves its use from before study design to during it. \"Afirmações na cadeia\" can mean statements recorded on the blockchain, rather than claims based on blockchain data, and drops the explicit scope of \"any.\"",
+   "fix": "Um mapa em quatro partes que mostra o que o registro público do Bitcoin permite ou não responder, como usamos esse mapa antes de planejar um estudo e como aplicá-lo a qualquer afirmação baseada em dados da blockchain."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“O que o registro público do Bitcoin pode responder” omite o que ele não permite responder. “Qualquer afirmação” perde a restrição a afirmações baseadas em dados da blockchain, e “o usamos” e “aplicá-lo” remetem ao registro público em vez de ao mapa.",
-   "fix": "Um mapa em quatro partes do que o registro público do Bitcoin permite ou não responder, de como usamos esse mapa antes de planejar um estudo e de como aplicá-lo a qualquer afirmação baseada em dados da blockchain."
+   "severity": "major",
+   "segment": 46,
+   "problem": "\"Se os donos delas estão vendendo, ou se as mantiveram por muito tempo, é o primeiro tipo de limite\" can be read as a condition. The English says the limit is that the blockchain cannot tell us whether either thing happened.",
+   "fix": "Saber se os donos dessas moedas estão vendendo ou se as mantiveram por muito tempo esbarra no primeiro tipo de limite:"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“Alguns desses limites passam despercebidos” afirma que eles de fato passam despercebidos. O inglês diz apenas que é fácil não percebê-los.",
-   "fix": "Alguns desses limites podem passar despercebidos com facilidade porque uma medida obtida da blockchain parece responder às perguntas sujeitas a esses limites."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 38,
-   "problem": "“Aproximação” pode designar uma estimativa imprecisa da própria grandeza. O rótulo “proxy”, aqui, designa uma medida indireta usada para inferir outra coisa.",
-   "fix": "<b>proxy</b> (uma medida indireta usada para inferir comportamentos)"
-  },
-  {
-   "id": "F5",
    "severity": "major",
    "segment": 47,
-   "problem": "“Pesquisas” pode ser entendido como estudos em geral. “Surveys” identifica um tipo específico de fonte: levantamentos feitos com respondentes.",
-   "fix": "fontes externas, como pesquisas por questionário ou volumes de negociação"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 49,
-   "problem": "“A maioria dos pagamentos pequenos agora tem preço em dólares” pode ser lido como uma afirmação sobre o preço do próprio pagamento ou sobre sua expressão em dólares. A alegação citada é que os valores dos pagamentos são definidos em dólares.",
-   "fix": "<b>\"Os valores da maioria dos pagamentos pequenos agora são definidos em dólares.\"</b>"
+   "problem": "\"Pesquisas de opinião\" narrows \"surveys\" to opinion polls. The English also allows surveys that ask people to report their Bitcoin use rather than give an opinion.",
+   "fix": "fontes externas, como levantamentos ou volumes de negociação, podem acrescentar evidências"
   }
  ],
- "could_not_verify": [
-  "Não foi possível verificar nos segmentos fornecidos se “O que não mostra” é o título usado na versão em português da seção dos estudos citada no segmento 30."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

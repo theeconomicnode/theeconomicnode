@@ -1,23 +1,21 @@
 # Translation review: /zh/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `6d2b2e32fd0c8852bd1a0b14e12f0149faae06fe4e1bc34c7a19796b4b0e1a0f`; 8315 tokens in, 2756 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `ec3e3a510009739a3323ce64313f977ea40b9468746f329ba1123e0de6d1883a`; 8318 tokens in, 4796 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation narrows the stated use of the framework, obscures two rules for using outside evidence, and blurs distinctions about what the data establishes and what counts as a round amount.
+Only after the fixes below. The translation changes the scope of the claims covered by the method and of the authors’ disclosure about whom they never link to on-chain activity. Two passages also obscure how the note explains and labels its limitations.
 
 ## Findings
 
-- **F1** (major, segment 2): “判断任何链上说法涉及哪些局限” narrows “apply it to any on-chain claim” to identifying limitations. The framework also covers what the record can establish.  
-  Proposed fix: 一张四类划分图：比特币的公开记录能回答什么、不能回答什么，我们如何在设计研究之前使用这套分类，以及如何把它应用于任何有关链上数据的说法。
-- **F2** (critical, segment 29): “上市公司” narrows “public company” to exchange-listed companies, while “私人公司” can mean privately owned companies rather than all non-public companies. The latter reading narrows the stated rule against linking outside evidence to particular on-chain activity.  
-  Proposed fix: 外部证据有时可以补充这一点。例如，一家公众公司自行披露的信息可以告诉我们它持有什么。但要把这类证据与特定的链上活动联系起来，需要独立的证据支持，而且这种关联未必能建立。对于个人或非公众公司，我们从不建立这种关联。
-- **F3** (major, segment 38): “实质性推进一个关于比特币的问题” obscures the condition for using outside data: it must make a material contribution toward answering the question, not merely help bring the question forward.  
-  Proposed fix: 只有在外部数据能为回答某个比特币问题提供实质性帮助时，我们才使用它
-- **F4** (critical, segment 43): “用数据展示” can mean illustrating a limitation with data rather than establishing that it exists. That weakens the paragraph’s distinction between demonstrated and suspected limitations.  
-  Proposed fix: 一项局限可以通过论证提出，也可以用数据证实。我们区分这两种情况。有些局限可以用数据证实，例如在已知正确答案的合成数据上应用该测量方法，或将样本与完整的区块链进行比较。
-- **F5** (major, segment 49): “按美元计为整额” can be read as meaning any whole-dollar amount. The English refers to round dollar amounts, the same measurement category called “圆整金额” in segment 40.  
-  Proposed fix: 按美元计为圆整金额的输出可以借助外部价格来测量（第三类）
+- **F1** (major, segment 2): “任何有关链上数据的说法” means any claim about on-chain data. The English also covers claims that invoke on-chain data as evidence for something else, such as what people are doing.  
+  Proposed fix: 以及如何用这套分类判断任何声称以链上数据为依据的说法。
+- **F2** (major, segment 28): In “某个链上指标看起来能回答它们”, “它们” points to “有些局限”, making it sound as if the metric answers the limitations themselves. The point is that the metric appears to answer questions that those limitations put out of reach.  
+  Proposed fix: 有些局限很容易被忽略，因为链上指标看似能回答受这些局限约束的问题。
+- **F3** (critical, segment 29): “个人或私人公司” changes the scope of the prohibition. “个人” drops the qualifier “private”, while “私人公司” can be read as a privately owned company rather than a non-public company. The relevant distinction is public versus non-public company status, not state versus private ownership.  
+  Proposed fix: 外部证据有时可以补充这一点。例如，一家公众公司自身披露的信息可以告诉我们它持有什么。但要把这类证据与特定的链上活动联系起来，需要独立的证据支持，而且这种关联未必能建立。对于以私人身份行事的个人或非公众公司，我们从不做这种关联。
+- **F4** (major, segment 30): The section label “它没有表明什么” can read as “it didn't show anything”, rather than naming the specific things the study does not show.  
+  Proposed fix: 在研究的“本研究未能说明的内容”一节说明这一局限
 
 ## Could not verify
 
