@@ -70,7 +70,7 @@ def tag_chartbook(dist, eid):
     """Puts the PDF link in place of the edition's <!-- chartbook-pdf:<id> --> marker on every chartbook page."""
     from chartbook import pdf_name
     link = f'<a class="cbtn" href="/chartbook/{eid}/{pdf_name(eid)}" download>Download this edition as a PDF</a> ·'
-    for f in [os.path.join(dist, 'chartbook', 'index.html')] + [p for _, p, _ in chartbooks(dist)]:
+    for f in [os.path.join(dist, 'charts', 'index.html')] + [p for _, p, _ in chartbooks(dist)]:
         if os.path.isfile(f):
             doc = open(f, encoding='utf-8').read()
             if f'<!-- chartbook-pdf:{eid} -->' in doc:

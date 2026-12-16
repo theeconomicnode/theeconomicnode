@@ -65,6 +65,11 @@ class Releases(unittest.TestCase):
             self.assertIn('SUMMARY:New study: Next\\, with\; commas', cal)
             self.assertTrue(all(len(l.encode()) <= 75 for l in cal.split('\r\n')))
             self.assertIn('<item>', CB.rss(rel, 'https://x.org', 'N', dt.date(2026, 12, 17)))
+            extra = [{'slug': 'pr', 'title': 'From a PR', 'date': '2026-12-19', 'status': 'scheduled', 'reader_question': 'RQ?'},
+                     {'slug': 'next', 'title': 'Dup', 'date': '2026-12-30', 'status': 'scheduled'}]
+            rel = CB.releases(root, dt.date(2026, 12, 17), extra)
+            self.assertEqual([r['slug'] for r in rel], ['today', 'pr', 'next'])   # main wins for a slug it books
+            self.assertEqual(rel[1]['question'], 'RQ?')
 
 
 if __name__ == '__main__':
