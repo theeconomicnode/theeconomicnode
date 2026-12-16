@@ -110,6 +110,16 @@ def list_items(bs, list_uri):
             return items
 
 
+def unpublish(bs, pk, list_uri):
+    """Take a published pack, its list and the list's items down (a pack that no longer meets its own rules)."""
+    for it in list_items(bs, list_uri):
+        bs.call('post', 'com.atproto.repo.deleteRecord', json={'repo': bs.did, 'collection': 'app.bsky.graph.listitem',
+                                                                'rkey': it['uri'].rsplit('/', 1)[1]})
+    for col in ('app.bsky.graph.starterpack', 'app.bsky.graph.list'):
+        bs.call('post', 'com.atproto.repo.deleteRecord', json={'repo': bs.did, 'collection': col, 'rkey': pk['rkey']})
+    print('starter pack taken down (deleting a record that does not exist is a no-op)')
+
+
 def publish(args, cfg):
     pk = cfg['pack']; feed = FEED.load_config()['feed']
     bs = FEED.Bluesky()
@@ -117,10 +127,12 @@ def publish(args, cfg):
     for h in missing:
         print(f'skipped (does not resolve): {h}')
     members = [bs.did] + [p['did'] for p in found if p['did'] != bs.did]
+    list_uri = f'at://{bs.did}/app.bsky.graph.list/{pk["rkey"]}'
     if len(members) - 1 < int(pk.get('min_accounts', 7)):
         print(f'only {len(members) - 1} listed organisations resolve; the pack needs {pk.get("min_accounts", 7)}: not published')
+        if not args.dry_run:
+            unpublish(bs, pk, list_uri)
         return
-    list_uri = f'at://{bs.did}/app.bsky.graph.list/{pk["rkey"]}'
     feed_uri = f'at://{bs.did}/app.bsky.feed.generator/{feed["rkey"]}'
     if args.dry_run:
         print(f'would publish {len(members)} accounts (ours included) with feed {feed_uri}'); return
