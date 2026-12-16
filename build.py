@@ -1946,6 +1946,19 @@ def chart_pages_check():
             print(f'WARNING: {where}: no search title in content/chart-titles.json (using the start of its caption)')
     return bad
 
+def feed_did_json():
+    """/.well-known/did.json for the Bluesky custom feed (founder approval, Dec 16, 2026): when the feed's DID is
+    did:web on our own domain, Bluesky reads here where the feed is served (a Hugging Face Space;
+    tools/distribute/bsky_feed.py). Moving the server only changes this file, never the feed."""
+    cfg_f = os.path.join(ROOT, 'distribution', 'bluesky-feed.toml')
+    if not os.path.isfile(cfg_f): return ''
+    import tomllib
+    f = tomllib.load(open(cfg_f, 'rb')).get('feed') or {}
+    host = S['base_url'].split('://', 1)[-1].strip('/')
+    if f.get('did') != f'did:web:{host}' or not str(f.get('endpoint', '')).startswith('https://'): return ''
+    return json.dumps({'@context': ['https://www.w3.org/ns/did/v1'], 'id': f['did'],
+                       'service': [{'id': '#bsky_fg', 'type': 'BskyFeedGenerator', 'serviceEndpoint': f['endpoint']}]}, indent=1) + '\n'
+
 def media_kit_body():
     """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
     our research. Generated entirely from the published record (studies.json, each study.json, the facts files and the
@@ -2562,6 +2575,9 @@ def build():
     if (nj := nostr_json()):
         os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
         open(os.path.join(DIST, '.well-known', 'nostr.json'), 'w').write(nj)
+    if (dj := feed_did_json()):  # identity of the Bluesky feed "Bitcoin Economics" (distribution/bluesky-feed.toml)
+        os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
+        open(os.path.join(DIST, '.well-known', 'did.json'), 'w').write(dj)
     if S.get('indexnow_key'):  # IndexNow ownership file (tools/indexnow.py); the key is public by design
         open(os.path.join(DIST, S['indexnow_key'] + '.txt'), 'w').write(S['indexnow_key'])
     # Spanish and Portuguese versions (tools/translate): only those that pass the number check and the outside review

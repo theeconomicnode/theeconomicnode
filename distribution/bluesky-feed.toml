@@ -1,0 +1,50 @@
+# Bluesky custom feed "Bitcoin Economics" (founder approval, December 16, 2026; tools/distribute/bsky_feed.py).
+# An automatic feed of recent Bluesky posts, by anyone, about Bitcoin as an economic system: money, payments, fees,
+# saving, adoption and research. No hand curation, no replies, no outreach: the feed only lists public posts that
+# match the rules below. Bitcoin-only; price talk, trading, altcoins and promotions are left out.
+#
+# How it runs: the "Bluesky feed" workflow builds the post list every 30 minutes and saves it on the `bsky-feed`
+# branch; a small server (a free Hugging Face Space, code in tools/distribute/bsky_feed_space/) answers Bluesky's
+# requests from that list. Our site serves the feed's identity file /.well-known/did.json, so the server can move
+# without the feed changing.
+
+[feed]
+rkey = "bitcoin-econ"                       # the feed's record name on our Bluesky account (never change)
+name = "Bitcoin Economics"                  # at most 24 characters
+description = "Posts about Bitcoin as an economic system: money, payments, fees, saving, adoption and research. No price talk, trading or altcoins. Automatic, by The Economic Node (theeconomicnode.com)."
+did = "did:web:theeconomicnode.com"         # served as /.well-known/did.json by build.py
+space = "theeconomicnode/bitcoin-economics-feed"                       # Hugging Face Space that serves the feed
+endpoint = "https://theeconomicnode-bitcoin-economics-feed.hf.space"   # that Space's address (the did.json service)
+source = "https://raw.githubusercontent.com/theeconomicnode/theeconomicnode/bsky-feed/feed.json"
+hours = 72                                  # how far back posts are kept
+max_posts = 150
+per_author = 2                              # at most this many posts by one account at a time
+
+[rules]
+# Bluesky searches run each time (latest posts first).
+queries = ["bitcoin economics", "bitcoin economy", "bitcoin monetary", "bitcoin money", "bitcoin inflation",
+           "bitcoin fees", "bitcoin payments", "bitcoin adoption", "bitcoin savings", "bitcoin research",
+           "bitcoin study", "bitcoin paper", "bitcoin data", "bitcoin on-chain", "bitcoin velocity",
+           "bitcoin unit of account", "bitcoin medium of exchange", "bitcoin store of value", "lightning network payments",
+           "bitcoin remittances", "bitcoin central bank", "sats economy", "theeconomicnode.com"]
+# Terms match whole words, case ignored, plurals included; a trailing * matches any ending ("econom*" = economy,
+# economics, economist...). A post must name Bitcoin AND an economic subject, and none of the exclusions.
+bitcoin_terms = ["bitcoin*", "btc", "sats", "satoshis", "lightning network", "on-chain", "onchain", "utxo*", "mempool"]
+economic_terms = ["econom*", "monetar*", "money", "inflation*", "deflation*", "fee", "payment", "pay", "paid", "price level",
+                  "unit of account", "medium of exchange", "store of value", "saving", "velocity", "remittance",
+                  "adoption", "merchant", "wage", "salary", "central bank", "interest rate", "fiscal", "currenc*",
+                  "research*", "paper", "study", "studies", "data", "evidence", "survey", "incentive", "market structure",
+                  "mining revenue", "block space", "blockspace", "lending", "credit", "spending", "hodl*", "dormant"]
+# Any of these leaves a post out: trading, price calls, promotions, scams, other coins.
+exclude_terms = ["giveaway", "airdrop", "pump*", "100x", "10x", "presale", "pre-sale", "signal group", "signals", "buy now",
+                 "promo code", "referral", "ref code", "casino", "bet", "betting", "to the moon", "price prediction",
+                 "price target", "price analysis", "technical analysis", "support level", "resistance level", "breakout",
+                 "long position", "short position", "leverage*", "liquidat*", "bull run", "bear market", "ath",
+                 "all-time high", "memecoin", "meme coin", "altcoin", "ethereum", "eth", "solana", "xrp", "doge*",
+                 "bnb", "token sale", "nft", "trading bot", "copy trading", "dm me", "whatsapp", "telegram", "crypto signals"]
+# Moderation labels (on the post or its author) that leave a post out.
+exclude_labels = ["porn", "sexual", "nudity", "graphic-media", "gore", "spam", "!hide", "!warn", "impersonation", "scam"]
+# Links that mark a post as pointing at research (ranked a little higher).
+research_links = ["arxiv.org", "ssrn.com", "nber.org", "doi.org", "theeconomicnode.com", "bis.org", "imf.org",
+                  "federalreserve.gov", "ecb.europa.eu", "zenodo.org", ".pdf"]
+min_engagement = 1          # likes + reposts + quotes + replies needed (research links and our own posts exempt)
