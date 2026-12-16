@@ -52,3 +52,21 @@ If the English page is corrected later, its translations go offline automaticall
 
 - **Upgrade at about 1,000 visits a month.** When a language's pages reach roughly 1,000 visits a month (GoatCounter), its translations move to a stronger translation model and get a native-speaker review once a quarter, on top of the rule above.
 - **Traffic check in mid-March 2027.** Per-language traffic is reviewed about three months after launch; a language that is barely read is dropped (its pages come down; English stays authoritative).
+
+## Keeping readers in their language (founder, Dec 16, 2026)
+
+A reader should never feel they have left their language. `build.py` (`add_lang_support`) writes `/lang.js` from
+`tools/translate/lang.js`, with each language's notice text (`NOTICE` in `translation.py`) and the pages live in it:
+
+- **Translated pages** point their links at pages live in the same language (`localize_links`, at build); links to our
+  pages that are not are marked `hreflang="en"`. Visiting a translated page remembers its language in the reader's own
+  browser (localStorage, no cookie).
+- **English pages**, for a reader with a remembered language: links to pages live in that language open in it.
+- **A discreet notice** on English pages, in the reader's language (remembered, else the browser's language when it is
+  one of ours and comes before English): a link to our reviewed translation when the page has one; otherwise
+  "not yet available" with a one-click Google machine translation, labelled as not reviewed by us, with the English
+  original as the official version. On Google's translated copy, a label says so and links back to the original. The ×
+  hides the notice for that language for good. Never an automatic redirect, and no language switch in the header.
+- **Counts**: GoatCounter events `lang/<dir>/untranslated/<path>` (and `#machine` when used) show which untranslated
+  pages readers in each language reach, as a guide to what to translate next.
+- `build.py --check` (`lang_check`) requires `lang.js`, the visit counter and the right `<html lang>` on every site page.

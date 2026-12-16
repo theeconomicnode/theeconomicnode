@@ -273,7 +273,11 @@ class TestSitePages(Base):
         self.assertIn('<a href="/ja/about/">About</a>', out); self.assertIn('href="/ja/research/a/#q1"', out)
         self.assertIn('<a href="/ja/">Home</a>', out)
         self.assertIn('<a href="/about/" hreflang="en" lang="en">English</a>', out)    # the link to the original stays
-        self.assertIn('<a class="pt" href="/research/b/">', out)                         # not live in ja: English
+        self.assertIn('<a class="pt" href="/research/b/" hreflang="en">', out)           # not live in ja: English, marked so
+        self.assertNotIn('/ja/about/" hreflang', out)
+        # a link already pointing at a translation (a live register item) is not marked English
+        self.assertIn('<a href="/ja/research/a/">x</a>', T.localize_links('<a href="/ja/research/a/">x</a>', 'ja', set()))
+        self.assertIn('<a href="/feed.xml">f</a>', T.localize_links('<a href="/feed.xml">f</a>', 'ja', set()))
 
     def test_home_landing_page_keeps_english_homepage(self):
         # regression: the English homepage was emptied when it was opened for writing before being read
