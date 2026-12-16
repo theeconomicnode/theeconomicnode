@@ -1,101 +1,92 @@
 {
  "post": "2026-12-22-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-video",
- "post_sha256": "81fb3880323f4174f74ec581ba4728cde95fe50c3d1e98466a55283f0be00b6f",
+ "post_sha256": "8799ddaaf74fed873085474d19989c1571a695f79591e17d2b0978df51e4b156",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "0c6a2adee4678191781f0ba00df997b215b8ed238f60dc32050c8a28c0ab2a97",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0194,
+ "reviewed_with": 8,
+ "cost_usd": 0.017,
  "usage": {
-  "prompt_tokens": 24677,
-  "completion_tokens": 8620,
-  "total_tokens": 33297,
+  "prompt_tokens": 25307,
+  "completion_tokens": 8569,
+  "total_tokens": 33876,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3392,
+   "reasoning_tokens": 3016,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block as written. The figures are in the source, but the short answer and title-card finding omit material limits on the comparisons, and the fee-total sentence does not identify the measured numerator. The supplied video alt is also incomplete.",
+ "verdict": "Block until the three results in the descriptions and the comparisons in the video alt are properly scoped. Restore the cut-off chart description and check the captions in the finished video.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, X and YouTube part 1; video title-card finding and ratio-chart alt",
-   "problem": "“Fees far above the day's typical rate were 2.32 times as common” and the title card's “about twice as common” do not delimit the population. The ratio compares shares of eligible confirmed transactions, excluding transactions flagged by the inscription rule and the exploration sample, not all Bitcoin transactions or fees.",
-   "fix": "Lead with “the share of transactions paying far above the day's typical rate” and state that only confirmed transactions were seen and that “transactions that record inscriptions” and the “1-in-100 sample” were left out."
+   "where": "Bluesky, X and YouTube part 1; video alt; claim table",
+   "problem": "“Fees far above the day's typical rate were 2.32 times as common” and the equivalent “about twice as common” on the title card read as results for all fees. The comparison uses spread-scaled outliers among eligible confirmed transactions, not the discovery sample or transactions caught by the inscription rule.",
+   "fix": "Use “Spread-scaled outliers … were 2.32 times as common on calm days as on spike days, 2022 to December 6, 2026” and specify “non-inscription, non-coinbase transactions” “outside the 1-in-100 discovery sample”."
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, X and YouTube part 1; video title-card finding and ratio-chart alt",
-   "problem": "“Legacy P2PKH sends paid them 1.99 times as often as native SegWit sends” and “older address types paid them twice as often” generalise beyond the measured comparison. The ratio is for one input and one or two outputs, with first-input P2PKH compared specifically with P2WPKH, not all native SegWit sends or all older address types.",
-   "fix": "Use “transactions that spend one coin and create one or two outputs” and identify “the script type of the transaction's first input: P2PKH (legacy pay-to-public-key-hash) or P2WPKH (native SegWit)”."
+   "where": "Bluesky, X and YouTube part 1; video alt title card and dot chart; claim table",
+   "problem": "“Legacy P2PKH sends paid them 1.99 times as often as native SegWit sends” and “older address types paid them twice as often” expand the result beyond one-input transactions with one or two outputs, and beyond the specific P2PKH/P2WPKH comparison. “Paid them” also treats the two outlier rules as if they were the same.",
+   "fix": "Specify “one-input transactions with one or two outputs” from “P2PKH” and “P2WPKH”. Add “The two comparisons use slightly different yardsticks for ‘far above’”."
   },
   {
    "id": "F3",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, X and YouTube part 1",
-   "problem": "“Calm-day fees came to about $107 million above the typical rate” reads as the excess across all fees on calm days. It is the above-benchmark portion of eligible far-above-typical fees only.",
-   "fix": "Use “on quiet days these fees came to about $106.6 million above the typical rate” with “these fees” referring to eligible “far-above-typical fees”; specify “all fees on all days (inscriptions included)” for the 5% denominator."
+   "where": "Bluesky, X and YouTube part 1; claim table",
+   "problem": "“Calm-day fees came to about $107 million above the typical rate, 5% of all fees” leaves out which fees contribute to the numerator and what the benchmark does not show. The figure is only the portion above the typical-rate benchmark from far-above-typical fees, not a finding about all calm-day fees or what senders could have saved.",
+   "fix": "Specify “dollars paid above the day's typical rate by far-above-typical fees on quiet days”, against “all fees on all days (inscriptions included)”. Add “That is a benchmark, not a saving anyone was offered.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, X and YouTube part 1; video title-card finding",
-   "problem": "The opening findings give “calm days” or “quiet days” without the study period or the relative definition. Quiet does not mean cheap in absolute terms or establish that blocks had spare room.",
-   "fix": "Add “2022 to December 6, 2026” and “Here, quiet means fees were low compared with the month before.”"
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“Calm days” is undefined. The page classifies days relative to the previous month; it does not establish that these days were cheap by an absolute standard.",
+   "fix": "Add “Here, quiet means fees were low compared with the month before.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, X and YouTube part 1",
-   "problem": "The dollar finding is followed by no caveat about what the benchmark means. Readers are not told that the lower rate was not shown to buy the same confirmation speed.",
-   "fix": "Add “That is a benchmark, not a saving anyone was offered” before the study link where there is one."
+   "rule": 5,
+   "where": "Video alt and chart captions",
+   "problem": "The alt promises “3 charts from the study, each with its published caption” but ends at “32.5% of quiet-day m”. It omits the third chart's full measure and second bar, the study source for the charts, and the periods for the dot and bar charts.",
+   "fix": "Restore “Quiet-day money paid above the typical rate, 2022 to December 6, 2026: share in fees with a fixed-looking mark, and share in the 20 most repeated fees”, with “4.1%” for the pairs fixed from the discovery sample. Retain each published caption, “Source: The Economic Node”, the exact date range and “Prices: daily USD close (Bitview)” for the dollar chart."
   },
   {
    "id": "F6",
    "severity": "major",
-   "rule": 5,
-   "where": "Video alt, ratio and dollar charts",
-   "problem": "The alt says the charts have their “published caption” but supplies abbreviated chart descriptions. It omits the ratio chart's date range and explanation of the different outlier rules, the chart source credits, and the dollar chart's price credit and all-days denominator.",
-   "fix": "Restore the published captions and “Source: The Economic Node” for both charts. Add “2022 to December 6, 2026” and “The two comparisons use slightly different yardsticks for ‘far above’” for the ratios, and “Prices: daily USD close (Bitview)” and “every fee paid in the year, on all days, including inscriptions” for the dollar chart."
+   "rule": 3,
+   "where": "Video alt, fee-marks chart; claim table",
+   "problem": "The chart description stops at the percentage and the claim table stops at “one of those marks”. Neither carries the distinction between a fixed-looking mark and a fee caused by a fixed setting.",
+   "fix": "Add “That is the share carrying a mark, not the share caused by fixed settings: ordinary fee estimates are often rounded and can leave the same marks”."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt, fee-pattern chart",
-   "problem": "The description cuts off at “32.5% of quiet-day m”. It leaves the denominator incomplete and omits the second bar, source and date range. “Whole sat-per-byte rates” also loses the virtual-size unit and the near-match tolerance.",
-   "fix": "Restore the full chart description, including “2022 to December 6, 2026”, “Source: The Economic Node”, “an exact multiple of 1,000 sats”, “a fee within 2 sats of a whole number times the vsize” and “the 20 fee-and-size combinations that repeated most often in our exploratory sample”."
-  },
-  {
-   "id": "F8",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, study-link sentence and sign-off",
-   "problem": "“With its frozen protocol, data, code and reviews” foregrounds process in a finding description. The sign-off embeds “understanding Bitcoin's economy, one finding at a time” instead of giving the unchanged promise line.",
-   "fix": "Keep “The full study” and its link. Set the promise as its own line: “Understanding Bitcoin's economy, one finding at a time.”"
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“Legacy P2PKH” and “native SegWit” introduce technical labels without explaining what makes them relevant to the comparison.",
+   "fix": "Introduce “the oldest common kind of address” and “a newer kind”, then give P2PKH and P2WPKH in parentheses."
   }
  ],
  "could_not_verify": [
-  "Whether the audio uses an AI-generated voice, matches the on-screen words, or includes qualifications not in the supplied alt.",
-  "Whether the actual video shows all three charts with their published captions, credits, units and dates.",
-  "Whether CC BY 4.0 applies to the video; the source specifies CC0 for data and MIT for code, not a video licence.",
-  "Whether the subscribe URL provides “New findings by email”; the study source does not document it."
+  "Whether an AI-generated voice reads the on-screen words and whether the finished video displays all three charts with their published captions, units, dates and sources.",
+  "Whether CC BY 4.0 applies to the video or description; the source specifies CC0 for data and MIT for code."
  ],
  "responses": {}
 }

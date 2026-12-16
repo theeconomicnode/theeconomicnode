@@ -1,110 +1,94 @@
 {
  "post": "2026-12-22-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-narrated",
- "post_sha256": "48edd2ec1af555db38110b007c29115518eac5bce8a971e01f8a2631f0c07332",
+ "post_sha256": "28d03a81587e0a50f1256dc3639ea34019b602955a762f72a3da44acc1890a6c",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "0c6a2adee4678191781f0ba00df997b215b8ed238f60dc32050c8a28c0ab2a97",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0877,
+ "reviewed_with": 8,
+ "cost_usd": 0.017,
  "usage": {
-  "prompt_tokens": 19199,
-  "completion_tokens": 4931,
-  "total_tokens": 24130,
+  "prompt_tokens": 25307,
+  "completion_tokens": 8569,
+  "total_tokens": 33876,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3269,
+   "reasoning_tokens": 3016,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the YouTube description restores the populations and fee thresholds behind the two ratios and makes clear what the $107 million measures. The figures match the study's short answer, but that wording is too broad on its own.",
+ "verdict": "Block the description until all three results are scoped. Confirm the human-approval claim and the narration and licensing details before release.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "YouTube part 1, opening paragraph and claim table",
-   "problem": "“Fees far above the day's typical rate were 2.32 times as common” reads as a result for Bitcoin fees generally. It is a ratio of transaction shares among confirmed non-coinbase transactions, excluding the 1-in-100 discovery sample and transactions excluded by the study's approximate inscription rule.",
-   "fix": "The share of confirmed non-coinbase transactions paying far above the day's typical rate was 2.32 times as high on quiet days as on fee-spike days, 2022 to December 6, 2026. We left out transactions that record inscriptions, using a technical rule that approximates them, and a 1-in-100 sample we had used to explore the question first."
+   "where": "YouTube opening paragraph; claim table",
+   "problem": "“Fees far above the day's typical rate were 2.32 times as common” reads as a result for all fees. It is the spread-scaled result for eligible confirmed transactions, excluding the discovery sample and transactions caught by the inscription rule.",
+   "fix": "Use “Spread-scaled outliers … were 2.32 times as common on calm days as on spike days, 2022 to December 6, 2026” and specify “non-inscription, non-coinbase transactions” “outside the 1-in-100 discovery sample”."
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "YouTube part 1, opening paragraph and claim table",
-   "problem": "“Legacy P2PKH sends paid them 1.99 times as often as native SegWit sends” applies the ratio to all such sends. The estimate is for transactions with one input and one or two outputs, classified by the first input's address type, and the newer comparison group is specifically P2WPKH. The gap reverses for consolidations.",
-   "fix": "On quiet days, looking only at transactions that spend one coin and create one or two outputs, far-above-typical fees were 1.99 times as common for the older first-input address type (P2PKH) as for the newer type (P2WPKH)."
+   "where": "YouTube opening paragraph; claim table",
+   "problem": "“Legacy P2PKH sends paid them 1.99 times as often as native SegWit sends” omits the one-input, one-or-two-output restriction and names a broader comparison group than P2WPKH. “Paid them” also implies the same outlier rule as in the 2.32 comparison, which used a different cutoff.",
+   "fix": "Specify “one-input transactions with one or two outputs” from “P2PKH” and “P2WPKH”. Add “The two comparisons use slightly different yardsticks for ‘far above’”."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "rule": 1,
-   "where": "YouTube part 1, opening paragraph and claim table",
-   "problem": "“Paid them” implies that the 1.99 and 2.32 ratios count fees using the same threshold. The day comparison adjusts for how spread out fees were each day; the address comparison uses a different threshold.",
-   "fix": "Replace “paid them” with “paid a far-above-typical fee”. Add: “The two comparisons use slightly different yardsticks for ‘far above’: the quiet-versus-spike comparison allows for how spread out each day's fees were, and the address comparison uses a fixed ten-times rule.”"
+   "rule": 2,
+   "where": "YouTube opening paragraph; claim table",
+   "problem": "“Calm-day fees came to about $107 million above the typical rate, 5% of all fees” does not restrict the numerator to far-above-typical fees or distinguish the benchmark from an available saving. The rounded figure itself is supported.",
+   "fix": "Specify “dollars paid above the day's typical rate by far-above-typical fees on quiet days”, against “all fees on all days (inscriptions included)”. Add “That is a benchmark, not a saving anyone was offered.”"
   },
   {
    "id": "F4",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "YouTube part 1, opening paragraph and claim table",
-   "problem": "“Calm-day fees came to about $107 million above the typical rate, 5% of all fees” makes the amount sound like the difference across all calm-day fees. It sums only the portion above the benchmark for qualifying far-above-typical fees on calm days. The 5% denominator covers fees on all days, including inscriptions, not just calm days.",
-   "fix": "From 2022 to December 6, 2026, far-above-typical fees on quiet days came to about $107 million above what the day's typical rate would have charged for transactions of the same size. That was about 5% of all fees on all days, including inscriptions. The 1-in-100 exploration sample is left out of both."
+   "where": "YouTube opening paragraph",
+   "problem": "“Calm days” is undefined in the description. The classification is relative to the previous month, not an absolute fee level or evidence that blocks had room.",
+   "fix": "Add “Here, quiet means fees were low compared with the month before.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1, opening paragraph",
-   "problem": "“Calm days” is undefined. The label describes fees relative to the previous month; it does not establish that fees were low in absolute terms or that blocks had spare room.",
-   "fix": "“Quiet” here means quiet compared with the previous month, not cheap by any absolute standard, and not proof that blocks had room to spare."
+   "rule": 5,
+   "where": "Video alt and key chart",
+   "problem": "“The study's key chart” identifies the visual but does not describe its ratio units, date range, caption or source. The actual chart is not supplied for inspection.",
+   "fix": "Retain “How many times as common a far-above-typical fee is in one group as in another, 2022 to December 6, 2026” and “Source: The Economic Node”, with the published key-chart caption."
   },
   {
    "id": "F6",
    "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1, after the dollar figure",
-   "problem": "“About $107 million above the typical rate” gives the benchmark difference without saying what it cannot show. The standalone description leaves readers to infer whether a lower fee would have confirmed just as quickly.",
-   "fix": "That is a benchmark, not an available saving: the chain cannot show that paying the typical rate would have got each transaction confirmed as quickly."
+   "rule": 10,
+   "where": "YouTube narration disclosure",
+   "problem": "“Every word is the published text, approved by a human editor” cannot be established from the source. The supplied page is marked “draft for the founder's preview” and lists founder approval as pending. That does not establish whether a separate human editor approved the narration.",
+   "fix": "Confirm approval and check the narration against the final page before retaining the claim. Until then, name the source sections: “The finding in one sentence”, “In 30 seconds” and “What it means”."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video alt text and key-chart card",
-   "problem": "“The study's key chart” does not tell an alt-text reader what the chart measures or give its source or period. The supplied text does not show whether the video card itself retains that information.",
-   "fix": "Use the page's chart caption and source on the card and in its accessible description: “How many times as common a far-above-typical fee is in one group as in another, 2022 to December 6, 2026. Each dot compares the share of transactions in two groups; 1 means equally common. Source: The Economic Node.” Retain the chart's 95% intervals and its explanation of the two yardsticks."
-  },
-  {
-   "id": "F8",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, opening paragraph and narration disclosure",
-   "problem": "The description moves from “5% of all fees” straight to how the narration was made. It skips the study's economic interpretation and the caveat before the production details.",
-   "fix": "Before the narration disclosure and study link, add: “The pattern fits a simple mechanism: a fee that does not follow the market looks ordinary when space is dear and far above typical when space is cheap. The chain records fees, not reasons.”"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube part 1, narration and publication disclosure",
-   "problem": "“Its published page” and “approved by a human editor” need a release check. The supplied page is marked “draft for the founder's preview” and lists founder approval as pending; the changelog says “First published” but also makes release contingent on that approval.",
-   "fix": "Confirm “Founder approval to publish” and that the study is live at the linked URL before the video goes public. Retain “approved by a human editor” only if that approval is confirmed separately."
+   "where": "YouTube narration disclosure",
+   "problem": "The paragraph starting “The study's summary, read by an AI-generated voice” gives more production and approval detail than the finding needs. The AI-voice disclosure itself is useful.",
+   "fix": "Keep the AI-voice disclosure brief and name the source sections: “The finding in one sentence”, “In 30 seconds” and “What it means”."
   }
  ],
  "could_not_verify": [
-  "The narration's use of Phonon, the model's open-source status, and the claim that the narration reproduces the published text word for word except for the opening and closing.",
-  "The video runtime, chapter timestamps, cards, subtitles of every sentence, and whether the on-screen chart retains its source, units, date range and caption.",
-  "The narration's human-editor approval and the study's final publication status at the scheduled release.",
-  "Whether the podcast contains the full study with its limits and evidence.",
-  "The video's CC BY 4.0 licence and the email subscription offer at the stated URL."
+  "The use of Phonon or its open-source status.",
+  "The verbatim narration, human editorial approval, subtitles, chapter timings, 2:54 runtime and chart treatment in the finished video.",
+  "Whether the podcast contains the full study, with its limits and evidence.",
+  "Whether CC BY 4.0 applies to the video or description; the source specifies CC0 for data and MIT for code."
  ],
  "responses": {}
 }
