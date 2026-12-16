@@ -413,7 +413,7 @@ The report also groups by hour and weekday automatically.
 
 **What results may change:** posting times, cadence within the limits above, formats, openers, chart use, link position, which platforms get which formats. **What results may not change:** topics, which studies get distributed, findings, claim wording, or the order of research. Engagement can break ties between ready posts, nothing more.
 
-**Monthly.** The monthly portfolio review includes a short distribution summary: visits to study pages by platform, the best and worst three posts by visits, the state of any experiment, and any proposed playbook change.
+**Monthly.** The monthly portfolio review includes a short distribution summary: visits to study pages by platform, the best and worst three posts by visits, the state of any experiment, and any proposed playbook change. It opens with **one reach number: newsletter subscribers** (founder decision, December 15, 2026, competitor map): the active Buttondown count at the end of the month from the readers report (`tools/monitor/readers.py`, "Email subscribers", existing `BUTTONDOWN_API_KEY`), written as one line, "Newsletter subscribers: N (last month M, change +/-K)", with M from last month's review. It is the first line of the review's message to the founder. One number, tracked monthly, to see whether the weekly deposits are adding up; no dashboard and no other reach figure beside it.
 
 ## 14. Discoverability beyond the feeds
 
