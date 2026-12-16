@@ -1,9 +1,9 @@
 # Daily audit, 2026-12-16
 
-**Result: 11 problem(s)** (run 2026-12-16T04:52Z)
+**Result: 11 problem(s)** (run 2026-12-16T10:55Z)
 
 ## Workflows failing on main: problem
-- Open escalation for 0 day(s): "Failing: Monitor: weekly site health and indexing" (issue 311, https://github.com/theeconomicnode/theeconomicnode/issues/311)
+- Open escalation for 1 day(s): "Failing: Monitor: weekly site health and indexing" (issue 311, https://github.com/theeconomicnode/theeconomicnode/issues/311)
 
 ## Scheduled workflows: problem
 - "Monitor: weekly site health and indexing": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/49470464681)
