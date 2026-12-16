@@ -8,7 +8,7 @@
  "reader_question": "Do Bitcoin miners slow down or bend the clock to make mining easier after each difficulty reset?",
  "question": "Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
  "short_answer": "No economically meaningful, systematic coordination: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).",
- "finding_sentence": "We find no evidence of economically meaningful, systematic coordination around Bitcoin's difficulty adjustment clock: blocks did not meaningfully slow before resets, nor were timestamps meaningfully pushed.",
+ "finding_sentence": "We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.",
  "does_not_show": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show.",
  "why_it_matters": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
  "for_you": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.",
@@ -245,7 +245,7 @@
  "open_questions": [
   {
    "id": "difficulty-clock-pools",
-   "text": "Do individual mining pools time their blocks or timestamps differently around the difficulty reset, in ways the network-wide average hides?",
+   "text": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
    "origin": {
     "type": "measurement_limit",
     "note": "PF19 sees the network as a whole; offsetting behaviour by pools cannot be seen."

@@ -173,13 +173,13 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>We find no evidence of economically meaningful, systematic coordination around Bitcoin's difficulty adjustment clock: blocks did not meaningfully slow before resets, nor were timestamps meaningfully pushed.</b></p>
+<p><b>We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.</li>
+<li><b>No meaningful slowdown before the reset:</b> the <dfn>difficulty clock</dfn> is Bitcoin's rule that resets how hard mining is every 2,016 blocks, about two weeks. Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.</li>
 <li><b>No meaningful clock-pushing:</b> the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.</li>
 <li><b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.</li>
 <li><b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.</li>
@@ -320,7 +320,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </figure>
 
 <h2>What the timestamp test did find</h2>
-<p>The timestamp test did identify a small positive displacement. The final block's timestamp was, on average, 74 seconds later than expected (95% interval: 18–132 seconds). This is statistically distinguishable from zero, but substantially below the 600-second threshold set in advance for an economically meaningful effect: 12.3% of it. It is a measurable secondary observation, not evidence of coordinated manipulation.</p>
+<p>The timestamp test did find a small shift. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance, but it is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.</p>
 <p>By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. The eras are block-height ranges that match those years approximately; their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.</p>
 
 <figure class="fig" id="chart-eras">
@@ -381,7 +381,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p><b>What it suggests:</b> on average, the network's blocks did not slow or get dated later around the reset by anything close to the amounts we set as meaningful. <b>What else could explain it:</b> the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive. <b>What would tell them apart:</b> pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes; that could locate offsetting behaviour the network-wide average hides, though not prove intent. <b>Unresolved:</b> whether some miners act and others offset them; this study sees the network as a whole.</p>
 
 <h2>What it means</h2>
-<p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause. The results provide evidence against economically meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation or effects below the thresholds we set in advance.</p>
+<p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause. The results provide evidence against economically meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation or effects below the bars we set in advance.</p>
 
 <h2>What we can't tell</h2>
 <p>It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show. Block times are random, so computing power is inferred from them, not observed, and price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel. The ranges treat each period as independent; if neighbouring periods move together, the true uncertainty is somewhat wider.</p>
@@ -390,7 +390,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause; here the question was whether miners shape the timing themselves. We found no meaningful sign that they do, on average. The open questions are about who might act when the average hides it.</p>
 <div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
 <!-- next-questions -->
-<ul><li>Do individual mining pools time their blocks or timestamps differently around the difficulty reset, in ways the network-wide average hides?</li><li>What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?</li></ul>
+<ul><li>Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?</li><li>What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?</li></ul>
 <!-- /next-questions --></div>
 
 <h2>What this means for you</h2>
