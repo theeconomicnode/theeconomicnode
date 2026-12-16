@@ -42,6 +42,42 @@ def check_standalone(post):
     return out
 
 
+# Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
+# longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
+GRADE_GUIDE = 8.0
+
+
+def _syllables(w):
+    w = re.sub(r'[^a-z]', '', w.lower())
+    if len(w) <= 3:
+        return 1 if w else 0
+    w = re.sub(r'^y', '', re.sub(r'(?:[^laeiouy]es|ed|[^laeiouy]e)$', '', w))
+    return max(1, len(re.findall(r'[aeiouy]{1,2}', w)))
+
+
+def reading_grade(text):
+    text = re.sub(r'https?://\S+|#\w+', '', text)
+    sents = [s for s in re.split(r'(?<=[.!?])\s+|\n{2,}', text) if re.search(r'[A-Za-z]', s)]
+    words = re.findall(r"[A-Za-z][A-Za-z'’-]*|\d[\d,.%]*", text)
+    if not words:
+        return 0.0
+    syl = sum(_syllables(w) if w[0].isalpha() else 2 for w in words)
+    return 0.39 * len(words) / max(1, len(sents)) + 11.8 * syl / len(words) - 15.59
+
+
+def warn_grade(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < PLAIN_FROM:
+        return []
+    texts = {pl: ' '.join(p.get('text', '') for p in post.parts(pl)) for pl in post.platforms}
+    if not texts:
+        return []
+    pl, text = max(texts.items(), key=lambda kv: len(kv[1]))
+    g = reading_grade(text)
+    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide; shorter sentences and plainer '
+            'words help'] if g > GRADE_GUIDE else []
+
+
 def check_plain(post):
     when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
     if when is None or when < PLAIN_FROM:
@@ -84,6 +120,7 @@ def main(argv):
     for post in posts:
         E, W = q.check_post(post, published)
         E += check_plain(post) + check_standalone(post)
+        W += warn_grade(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
