@@ -228,6 +228,30 @@ class Zenodo(unittest.TestCase):
 
 
 
+class DoiCheck(unittest.TestCase):
+    """release_check 28: a live study carries a DOI once the grace days are over."""
+    def setUp(self):
+        import datetime, release_check
+        self.f, self.today = release_check.doi_status, datetime.date(2026, 12, 16)
+
+    def reg(self, **row):
+        return {'studies': [dict({'id': '20', 'published': True, 'date': '2026-12-10', 'doi': None}, **row)]}
+
+    def test_unpublished_passes(self):
+        self.assertEqual(self.f({'id': '20'}, {'studies': []}, self.today)[0], 'PASS')
+
+    def test_live_without_doi_fails_after_grace(self):
+        self.assertEqual(self.f({'id': '20'}, self.reg(), self.today)[0], 'FAIL')
+
+    def test_just_published_warns(self):
+        self.assertEqual(self.f({'id': '20'}, self.reg(date='2026-12-15'), self.today)[0], 'WARN')
+
+    def test_matching_doi_passes_and_mismatch_fails(self):
+        d = '10.5281/zenodo.1'
+        self.assertEqual(self.f({'id': '20', 'doi': d}, self.reg(doi=d), self.today)[0], 'PASS')
+        self.assertEqual(self.f({'id': '20', 'doi': d}, self.reg(), self.today)[0], 'FAIL')
+
+
 class Layer1Wording(unittest.TestCase):
     """release_check 15: no process or audit wording in layer 1."""
     def setUp(self):
