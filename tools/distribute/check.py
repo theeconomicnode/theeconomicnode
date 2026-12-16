@@ -60,7 +60,8 @@ def main(argv):
                     for img in part.get('images', []):
                         if platform != 'x':
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
-    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published):
+    import retract
+    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
         print(f'ERROR {e}')
         bad = True
     print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')
