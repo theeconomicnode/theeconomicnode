@@ -1,68 +1,78 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "zh-Hans",
- "translation_sha256": "a21828427659bd33797ee2d3d5956f33b7e0224f4eba282f1a2acf9bc8d6194d",
+ "translation_sha256": "1f6356d854cf7d03a5342281bcac192e44acf424be9f3407ca45c14c723bf505",
  "source_sha256": "816b6552027f66a245403d4a0fbd14f9718c7e6374077eac68be48019138df17",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26123,
+ "bytes_sent": 26128,
  "tokens_in": 6571,
- "tokens_out": 4701,
- "cost_usd": 0.0301,
+ "tokens_out": 5273,
+ "cost_usd": 0.0329,
  "usage": {
   "prompt_tokens": 6571,
-  "completion_tokens": 4701,
-  "total_tokens": 11272,
+  "completion_tokens": 5273,
+  "total_tokens": 11844,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4024,
+   "reasoning_tokens": 4476,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make clear that the study tests for changes between periods, avoid narrowing the meaning of a failed test, and preserve the stated scope of the note. Confirm the scope of “about” before publishing the fitted ratios.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish statistical evidence from proof that an effect is real, tie the non-detection rule to the preset effect size, and make clear what the worked example measures and what the editor judges.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“这在三个时期……中是否发生了变化” can be read as asking whether spending speed changed within the periods. The English asks whether it changed across the three periods.",
-   "fix": "以及这一花费速度在三个时期（2014–19、2020–22 和 2023–25 年）之间是否发生了变化。"
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“统计上真实的结果” can be read as a result whose truth has been established. Here “statistically real” means the statistical evidence supports the existence of an effect, not that the test proves it is real.",
+   "fix": "为什么仅有统计证据支持效应存在还不够：我们的研究如何在查看数据之前，确定有意义的最小效应，并明确检验能够检出什么。"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 19,
-   "problem": "“约为 54，2020–22 年为 38，2023–25 年为 6.5” explicitly limits the approximation to 54. In the English, “about” can govern the whole series. If that is the intended reading, the translation presents the last two fitted ratios with more precision than the source does.",
-   "fix": "If “about” applies to all three ratios, use “最大与最小金额档之间的拟合周转比值，在 2014–19 年、2020–22 年和 2023–25 年分别约为 54、38 和 6.5。” If it applies only to 54, retain the current placement of “约”."
+   "segment": 10,
+   "problem": "“一个结果必须不只是统计上真实” repeats the implication that the effect has been established as real. The contrast is between evidence that an effect exists and whether it is large enough to matter.",
+   "fix": "这就把问题的重点从“效应存在吗？”转为“效应是否大到有实际意义？”。仅有统计证据支持效应存在还不够。"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“没有检出达到门槛的效应” gives “a failure” a specific meaning: not detecting an effect that met the threshold. The English does not specify that this is the only kind of unsuccessful test result that would have been informative.",
-   "fix": "因此，即使当时的检验未得到肯定结果，这样的结果也本可提供信息。"
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“无法发现有意义的效应” can be read as an inability to detect any meaningful effect. “Cannot detect the meaningful effect” refers to the preset minimum: the rule applies even if the test can detect larger effects.",
+   "fix": "如果检验无法检出预先设定的最小有经济意义的效应，那么没有检出效应就不能被解读为效应不存在的证据。"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 29,
-   "problem": "“如何评判一个效应是否大到具有经济意义” narrows “how the size of an effect is judged” to a yes-or-no decision about economic meaningfulness. The English describes the note’s scope more broadly.",
-   "fix": "本说明解释如何评判效应的大小。"
+   "segment": 15,
+   "problem": "“事先固定这些数字的重要性，与事先固定检验的理由相同” equates the importance of one practice with the reason for the other. The English says the two practices have the same rationale.",
+   "fix": "事先确定这两个数字和事先确定检验，理由是一样的（<a href=\"/methods/notes/why-we-timestamp-protocols/\">我们为什么为所用的检验加盖时间戳</a>）："
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“大额比特币流动更快” can be read as saying that large transfers move faster. The cited title refers to individual coins holding larger amounts of bitcoin, and the study measures how quickly the bitcoin in those coins is spent.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [金额较大的币周转更快，但差距已经缩小]"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“它是否改变了已知的东西” can suggest that the result changes the underlying facts. The editor is judging whether it changes what is known about the subject.",
+   "fix": "它是否改变了我们对这一问题已有的认识？"
   }
  ],
- "could_not_verify": [
-  "Segment 19: whether the authors intend “about” to qualify all three fitted ratios or only 54.",
-  "Segment 24: whether “a failure” denotes a particular protocol outcome or an unsuccessful test more generally.",
-  "Segments 10 and 15: whether “how our methods work” and “why we timestamp our tests” are descriptive link labels or formal page titles subject to the bilingual citation rule."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

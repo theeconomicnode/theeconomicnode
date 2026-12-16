@@ -1,68 +1,64 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "pt-BR",
- "translation_sha256": "9eb3a64c141b66c0c7cb4e47429af69e53e6bec4061715072ed317b5664a1825",
+ "translation_sha256": "b012d1d4eb178777454b06b56e916c98f1dac9a85fceafac9d3912b0a36017e3",
  "source_sha256": "816b6552027f66a245403d4a0fbd14f9718c7e6374077eac68be48019138df17",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26776,
- "tokens_in": 6477,
- "tokens_out": 2815,
- "cost_usd": 0.0206,
+ "bytes_sent": 26856,
+ "tokens_in": 6494,
+ "tokens_out": 3949,
+ "cost_usd": 0.0262,
  "usage": {
-  "prompt_tokens": 6477,
-  "completion_tokens": 2815,
-  "total_tokens": 9292,
+  "prompt_tokens": 6494,
+  "completion_tokens": 3949,
+  "total_tokens": 10443,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2258,
+   "reasoning_tokens": 3435,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make clear that 8,3 is a ratio, that the turnover test required a reduction of at least half, and that it was the proposed reduction—not the test itself—that lacked support. The description should also retain the reference to the project's studies.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the scope of the advance commitments, identify what the fitted ratios measure, and keep the reporting status of a test distinct from an interpretation of its result.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Como fixamos” leaves out “our studies,” which specifies where the advance choices are made.",
-   "fix": "Por que um resultado estatisticamente real não basta: como, em nossos estudos, fixamos, antes de ver os dados, o menor efeito que importa e o que o teste consegue detectar."
+   "problem": "“como fixamos” drops “our studies.” The English attributes these advance commitments specifically to the studies, rather than to the project’s work in general.",
+   "fix": "Por que um resultado estatisticamente real não basta: como nossos estudos fixam, antes de ver os dados, o menor efeito que importa e o que o teste consegue detectar."
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 19,
-   "problem": "“A diferença foi de 8,3” can be read as a subtraction. The value 8,3 and its interval describe the ratio of the highest period's fitted ratio to the lowest period's fitted ratio.",
-   "fix": "A razão entre esses dois valores foi de 8,3, com intervalo de 5,9 a 11,3."
+   "problem": "“A razão ajustada entre o maior e o menor tamanho de moeda” reads as a ratio of the coin sizes themselves. The figures compare fitted turnover for the largest and smallest coin sizes.",
+   "fix": "A razão ajustada de rotatividade entre as moedas de maior e de menor tamanho foi de cerca de 54 em 2014–19, 38 em 2020–22 e 6,5 em 2023–25."
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 20,
-   "problem": "“Reduziria pelo menos à metade” can be read as leaving at least half of the original turnover. The English requires the reduction itself to be at least half.",
-   "fix": "Um segundo teste perguntava se retirar as maiores moedas de todas (as criadas com 10.000 BTC ou mais) reduziria em pelo menos metade a rotatividade das moedas de 100+ BTC em 2020–22."
+   "problem": "“registra-se que o teste não sustentou a hipótese” paraphrases the interpretation but drops “not supported” as the reported status of the test.",
+   "fix": "Por isso, o teste recebe a classificação de “não sustentado”."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 20,
-   "problem": "“O teste é relatado como não sustentado” can make it sound as though the test itself lacks justification. The result did not support the proposed reduction of at least half.",
-   "fix": "É um efeito grande e próximo do limiar, mas o limiar era de 50%. Por isso, registra-se que o teste não sustentou a hipótese de uma redução de pelo menos metade."
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“não detectar o efeito” narrows “a failure” to not detecting the effect at all. A test can fail to meet its criterion even when it detects an effect.",
+   "fix": "Seu protocolo observa que os efeitos vistos na exploração (razões de rotatividade entre tamanhos de moeda de cerca de 8 a mais de 100) superam em muito um fator de 2, de modo que um insucesso no teste teria sido informativo."
   }
  ],
- "could_not_verify": [
-  "Segment 24: The English does not specify whether “a failure” means non-detection, as “não detectar o efeito” assumes, or failure to meet the test criterion."
- ],
- "responses": {
-  "F1": "rejected: adding \"nossos estudos\" pushes the description past the 160-character search limit (165); \"fixamos\" already says it is our own practice, and the body says it is done in each study."
- }
+ "could_not_verify": [],
+ "responses": {}
 }
