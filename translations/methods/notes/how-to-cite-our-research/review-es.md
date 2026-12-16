@@ -1,18 +1,16 @@
 # Translation review: /es/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `4095069f144759facf4bb70a8d99fb4b36f365cbe3c309579fca179278ba23fd`; 7421 tokens in, 3865 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `f9c30620af3815cb7f62dc2ec2130e9c6da60065d77f5a42d61e91a2deb58755`; 7396 tokens in, 2962 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation makes the planned Zenodo deposit sound definite and adds an explanation of change that can mislead readers about what a transaction output represents.
+Only after the fix below. The translation is otherwise faithful enough to publish as a labelled translation.
 
 ## Findings
 
-- **F1** (critical, segment 29): “Nuestros estudios se depositarán” states that the deposit will happen, whereas “Our studies are to be deposited” describes the plan. The next sentence makes clear that automated deposits have not yet been enabled.  
-  Proposed fix: Está previsto depositar nuestros estudios en <a href="https://zenodo.org/">Zenodo</a>, un repositorio de investigación abierto gestionado por el CERN.
-- **F2** (major, segment 34): “(fondos que vuelven al remitente)” adds an explanation absent from the English and can make change sound like a separate return transfer. The source only says that the outputs counted include change and batched transfers.  
-  Proposed fix: Nuestras medidas cuentan salidas de transacción, que incluyen las salidas de cambio y las transferencias agrupadas.
+- **F1** (critical, segment 23): “Resultado contrastado” can imply a verified or corroborated result. The English says “tested result,” which does not imply that the result was supported by the test.  
+  Proposed fix: Replace “como si fuera un resultado contrastado” with “como si fuera un resultado sometido a prueba”.
 
 ## Could not verify
 
-- The BibTeX examples introduced in segments 15 and 19 and the Python snippet and its output referenced in segments 25 and 26 were not included.
+- The citation entries introduced in segments 15 and 19 and the Python example and its output introduced in segments 25–26 were not included in the supplied material.

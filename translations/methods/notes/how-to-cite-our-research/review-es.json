@@ -1,52 +1,45 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "es",
- "translation_sha256": "4095069f144759facf4bb70a8d99fb4b36f365cbe3c309579fca179278ba23fd",
- "source_sha256": "0d87d7a1ea4aaae844571f341a2b7392de23ac49c05d964388ce71ec9d3a753c",
- "round": 2,
+ "translation_sha256": "f9c30620af3815cb7f62dc2ec2130e9c6da60065d77f5a42d61e91a2deb58755",
+ "source_sha256": "4741ea2e450787c902d8a610525c23b248e33ae55adff18f283e44bd86244a3d",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 30031,
- "tokens_in": 7421,
- "tokens_out": 3865,
- "cost_usd": 0.0267,
+ "bytes_sent": 30008,
+ "tokens_in": 7396,
+ "tokens_out": 2962,
+ "cost_usd": 0.0222,
  "usage": {
-  "prompt_tokens": 7421,
-  "completion_tokens": 3865,
-  "total_tokens": 11286,
+  "prompt_tokens": 7396,
+  "completion_tokens": 2962,
+  "total_tokens": 10358,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3517,
+   "reasoning_tokens": 2756,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation makes the planned Zenodo deposit sound definite and adds an explanation of change that can mislead readers about what a transaction output represents.",
+ "verdict": "Only after the fix below. The translation is otherwise faithful enough to publish as a labelled translation.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 29,
-   "problem": "“Nuestros estudios se depositarán” states that the deposit will happen, whereas “Our studies are to be deposited” describes the plan. The next sentence makes clear that automated deposits have not yet been enabled.",
-   "fix": "Está previsto depositar nuestros estudios en <a href=\"https://zenodo.org/\">Zenodo</a>, un repositorio de investigación abierto gestionado por el CERN."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“(fondos que vuelven al remitente)” adds an explanation absent from the English and can make change sound like a separate return transfer. The source only says that the outputs counted include change and batched transfers.",
-   "fix": "Nuestras medidas cuentan salidas de transacción, que incluyen las salidas de cambio y las transferencias agrupadas."
+   "segment": 23,
+   "problem": "“Resultado contrastado” can imply a verified or corroborated result. The English says “tested result,” which does not imply that the result was supported by the test.",
+   "fix": "Replace “como si fuera un resultado contrastado” with “como si fuera un resultado sometido a prueba”."
   }
  ],
  "could_not_verify": [
-  "The BibTeX examples introduced in segments 15 and 19 and the Python snippet and its output referenced in segments 25 and 26 were not included."
+  "The citation entries introduced in segments 15 and 19 and the Python example and its output introduced in segments 25–26 were not included in the supplied material."
  ],
  "responses": {}
 }
