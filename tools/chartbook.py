@@ -39,7 +39,7 @@ def today():
 
 def long_date(d):
     d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d))
-    return f'{d.day} {MONTHS[d.month - 1]} {d.year}'
+    return f'{MONTHS[d.month - 1]} {d.day}, {d.year}'  # US date style, as on every other page
 
 
 def month_label(mid):
