@@ -21,6 +21,8 @@ Looks for what actually happened to the published work, and writes <state>/monit
   - readers by channel, under the five six-month priorities, and the footprint reported at 8 studies (readers.py):
     GoatCounter visitors by channel (GOATCOUNTER_API_TOKEN; without it, the public counter's totals) and Buttondown
     subscribers (BUTTONDOWN_API_KEY)
+  - web and social mentions (mentions_month): the month's sum of the weekly mention check (mentions.py), counts only;
+    where each mention is stays in the private research repository
   - moat indicators (moat): timestamped protocols, versioned evidence, years of consistent series, cross-study
     relations, retests, citations and reuse, documented corrections. Indicators, not targets.
 Uncredited reuse on GitHub gets one standard, polite attribution request per repository, opened as an issue from the
@@ -218,6 +220,33 @@ def run(studies, since, state, get=http, env=os.environ):
     with open(path, 'w') as f:
         json.dump(st, f, indent=2)
     return R
+
+
+def mentions_month(state, since, until):
+    """Counts from the weekly mention check (mentions.py) for runs dated in [since, until]. Report lines."""
+    rows = []
+    for p in sorted(glob.glob(os.path.join(state, 'monitor', 'mentions', '*.json'))):
+        day = os.path.basename(p)[:-5]
+        if since <= day <= until:
+            with open(p, encoding='utf-8') as f:
+                rows.append(json.load(f))
+    L = ['## Web and social mentions (weekly check, counts only)', '']
+    if not rows:
+        return L + ['No weekly mention check ran in this window.', '']
+    per = {}
+    for r in rows:
+        for src, c in r.get('sources', {}).items():
+            agg = per.setdefault(src, {'new': 0, 'unlinked': 0, 'linked': 0, 'unknown': 0, 'failed runs': 0})
+            if 'error' in c or 'skipped' in c:
+                agg['failed runs'] += 1
+            for k in ('new', 'unlinked', 'linked', 'unknown'):
+                agg[k] += c.get(k, 0)
+    L.append(f'{len(rows)} weekly run(s); {sum(r.get("new", 0) for r in rows)} new mention(s), '
+             f'{sum(r.get("unlinked", 0) for r in rows)} without a link to us, {sum(r.get("notable", 0) for r in rows)} notable. '
+             'Recorded, not chased: no one is asked for a link. Where each one is stays in the private research repository.')
+    L.append('')
+    L += [f'- {src}: ' + ', '.join(f'{k} {v}' for k, v in agg.items()) for src, agg in sorted(per.items())]
+    return L + ['']
 
 
 def citation_trend(studies, state, month, get=http):
@@ -443,6 +472,7 @@ def main(argv):
     until = (dt.date.fromisoformat(a.since).replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
     rtext = readers.run(a.since, min(until, dt.date.today()).isoformat(), R)
     text += '\n' + rtext
+    text += '\n' + '\n'.join(mentions_month(a.state, a.since, min(until, dt.date.today()).isoformat()))
     text += '\n' + '\n'.join(moat(ROOT, json.load(open(os.path.join(ROOT, 'studies.json'))), R))
     text += '\n' + '\n'.join(outside_use(ROOT, R))
     text += '\n' + '\n'.join(citation_trend(studies, a.state, month))

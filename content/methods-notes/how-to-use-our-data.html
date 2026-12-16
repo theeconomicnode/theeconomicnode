@@ -68,6 +68,15 @@ cat(sprintf("dollars, net of chance: %.1f%%\n", 100 * (sum(d$usd_near) - sum(d$u
 cat(sprintf("10,000-sat multiples:   %.1f%%\n", 100 * sum(b10k) / n))
 cat(sprintf("1,000-sat multiples:    %.1f%%\n", 100 * (sum(b10k) + sum(d$btc_round_1000)) / n))</code></pre>
 <p>It prints the same 3.9%, 2.0% and 5.6%.</p>
+<h3>Python, with our package</h3>
+<p>If you use Python often, our small open-source package <a href="https://pypi.org/project/theeconomicnode/">theeconomicnode</a> fetches any study's tables from these same addresses, so you don't need to copy URLs:</p>
+<pre><code>pip install theeconomicnode
+
+import theeconomicnode as ten
+ten.studies()                                  # every published study with data
+df = ten.load("does-anyone-price-in-bitcoin")  # the table above (a pandas DataFrame if pandas is installed)
+print(ten.cite("does-anyone-price-in-bitcoin"))</code></pre>
+<p>The rules above still apply: the package loads the published table and does no calculation of its own.</p>
 <p>If you prefer a notebook, the study's full reproduction is also published as a <a href="https://jupyter.org/">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.</p>
 
 <h2>Take it further</h2>
