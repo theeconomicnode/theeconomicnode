@@ -140,7 +140,17 @@ def publish(api, title, md, subtitle, send):
     """Create the post as a draft and publish it, the way the Substack editor does (prepublish, then publish). A draft
     with the same title left by an earlier run that failed at publishing is reused, so a retry never makes a second
     draft (Dec 16, 2026: the first PC run made a draft, then publishing was refused)."""
-    drafts = retry(lambda: api.get_drafts(limit=50)) or []
+    # The editor lists drafts 25 at a time from offset 0; limit=50 was refused ("400 Invalid value", Dec 16, 2026).
+    # The lookup only prevents a duplicate draft, so a refused lookup never stops the post.
+    drafts = []
+    for kw in ({'offset': 0, 'limit': 25}, {'offset': 0}, {}):
+        try:
+            drafts = retry(lambda: api.get_drafts(**kw)) or []
+            break
+        except Exception as e:      # noqa: BLE001
+            if challenged(e):
+                raise
+            print(f'Draft list refused with {kw or "no arguments"} ({str(e)[:80]}); trying another way.')
     old = next((d for d in drafts if (d.get('draft_title') or d.get('title')) == title), None)
     if old:
         draft_id = old['id']
@@ -148,7 +158,12 @@ def publish(api, title, md, subtitle, send):
     else:
         res = retry(lambda: api.create_draft_from_markdown(title=title, markdown=md, subtitle=subtitle, publish=False))
         draft_id = (res.get('draft') or {}).get('id')
-    retry(lambda: api.prepublish_draft(draft_id))
+    try:
+        retry(lambda: api.prepublish_draft(draft_id))      # the editor's pre-publish check; publishing works without it
+    except Exception as e:      # noqa: BLE001
+        if challenged(e):
+            raise
+        print(f'Pre-publish check refused ({str(e)[:80]}); publishing anyway.')
     return {'draft': {'id': draft_id}, 'publish': retry(lambda: api.publish_draft(draft_id, send=send))}
 
 
