@@ -127,7 +127,8 @@ class Mirror(unittest.TestCase):
         pid = 'study:does-anyone-price-in-bitcoin:v1.0'
         sends, calls = [], []
         class Api(FakeApi):
-            def get_published_posts(self, **kw): return [{'id': 7, 'slug': 'does-anyone-price-in-bitcoin'}]
+            def get_published_posts(self, **kw):     # python-substack 0.11.0 returns Substack's raw JSON object
+                return {'posts': [{'id': 7, 'slug': 'does-anyone-price-in-bitcoin', 'title': 'x'}], 'total': 1}
             def update_draft_from_markdown(self, i, md, **kw): calls.append(i); return {}
             def publish_draft(self, i, send=True): sends.append(send); return super().publish_draft(i, send)
         with tempfile.TemporaryDirectory() as d:
@@ -146,6 +147,13 @@ class Mirror(unittest.TestCase):
             finally:
                 for k, v in old.items():
                     os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+    def test_as_list_shapes(self):
+        p = {'id': 1}
+        for resp in ([p], {'posts': [p], 'total': 1}, json.dumps({'posts': [p]}), {'posts': [p, 'junk']}):
+            self.assertEqual(M.as_list(resp), [p])
+        for resp in (None, {}, 'not json', {'error': 'x'}):
+            self.assertEqual(M.as_list(resp), [])
 
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)
