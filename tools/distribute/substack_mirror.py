@@ -11,8 +11,9 @@ owned-channels list, and "Automate with a login cookie" on the Substack card).
 
 Backfill (founder, December 16, 2026: "post previous published starting today once a day until we are caught up"):
 each published study goes up once as its own post, oldest first, one a day, in the digest's own item layout (digest.py
-compose, so the same plain fields and nothing reworded). Record: substack.json "backfill". When every item of a later
-weekly digest is already on Substack this way, that digest is not copied again (no duplicate posts).
+compose, so the same plain fields and nothing reworded). Record: substack.json "backfill". This is the normal schedule
+from then on: each newly published study gets its own post (emailed to Substack subscribers when published after the
+Substack started), at most one a day, so the weekly digest is no longer copied (POST_EACH_STUDY).
 
 Substack has no official publishing API, so this uses the unofficial `python-substack` library (pinned in the digest
 workflow) signed in with the publication's browser session cookie. It can stop working if Substack changes its site
@@ -80,31 +81,95 @@ def digest_items(state, day):
     return [k for k, v in sent.items() if (v or {}).get('date') == day]
 
 
+FORMAT = 'article'      # founder, Dec 16, 2026: the full article (layer 1) with its charts, not a teaser
+
+
+def body_for(it):
+    """The Substack post body for a study: its full article (substack_article.py), else the digest item as a fallback."""
+    import digest
+    slug = os.path.basename(it.get('file') or '') or it['url'].rstrip('/').rsplit('/', 1)[-1]
+    try:
+        import substack_article
+        return substack_article.article_markdown(slug)
+    except (OSError, ValueError) as e:
+        print(f'No article for {slug} ({e}); posting the short version.')
+    _, body = digest.compose([it], dt.date.fromisoformat(it['date']))
+    body = body.split('\n---\n\nEverything we publish')[0]     # the email footer is about the newsletter
+    body = body.replace("This week's new publication from The Economic Node. Each item links to the full page.\n\n", '')
+    body = body.replace(f'---\n\n## [{it["title"]}]({it["url"]})\n\n', '')    # Substack shows the title itself
+    body = re.sub(r'\*(?:New|Updated) study, ', '*Published ', body)
+    _, md = prepare('Subject: x\n\n' + body)
+    return md.replace(CLOSING, BACKFILL_CLOSING)
+
+
+def as_list(resp):
+    """python-substack 0.11.0 hands back Substack's raw JSON: get_published_posts gives {"posts": [...], ...}, not a list.
+    Accept either shape (and a JSON string) and keep only the post objects."""
+    if isinstance(resp, str):
+        try:
+            resp = json.loads(resp)
+        except ValueError:
+            return []
+    if isinstance(resp, dict):
+        resp = next((resp[k] for k in ('posts', 'drafts', 'items', 'results') if isinstance(resp.get(k), list)), [])
+    return [x for x in (resp or []) if isinstance(x, dict)]
+
+
+def refresh_old(rec, api, pubs, dry):
+    """Once per post: replace an earlier short post with the full article (site only, no email). A failure is recorded
+    and tried again on later runs, three times at most; it never stops the day's new post."""
+    done = rec.get('backfill', {})
+    for it in pubs:
+        r = done.get(it['id'])
+        if not r or r.get('format') == FORMAT or r.get('refresh_tries', 0) >= 3:
+            continue
+        md = body_for(it)
+        if dry:
+            print(f'Would replace the short post with the full article: {it["title"]}'); continue
+        try:
+            pid = r.get('id')
+            if not pid:
+                posts = as_list(retry(lambda: api.get_published_posts(offset=0, limit=25)))
+                hit = next((x for x in posts if x.get('slug') == r.get('url') or x.get('title') == it['title']), None)
+                pid = hit and hit.get('id')
+            if not pid:
+                raise ValueError('published post not found')
+            retry(lambda: api.update_draft_from_markdown(pid, md, subtitle=it.get('question') or '',
+                                                         allow_image_replacement=True, force=True))
+            retry(lambda: api.publish_draft(pid, send=False))
+            r.update({'format': FORMAT, 'id': pid})
+            r.pop('refresh_error', None)
+            print(f'Replaced the short post with the full article: {it["title"]}')
+        except Exception as e:      # noqa: BLE001
+            if challenged(e):
+                raise
+            r['refresh_tries'] = r.get('refresh_tries', 0) + 1
+            r['refresh_error'] = str(e)[:200]
+            print(f'Could not replace the short post for {it["title"]}: {str(e)[:120]}')
+
+
 def backfill_one(state, rec, api, dry, today, pubs=None):
     """Post the oldest published study not yet on Substack. Returns its id, or None when caught up."""
     import digest
     done = rec.setdefault('backfill', {})
+    pubs = pubs if pubs is not None else digest.publications()
+    refresh_old(rec, api, pubs, dry)
     if any(v.get('posted') == today.isoformat() for v in done.values()):
         print('An earlier study already went to Substack today: one a day.')
         return None
-    for it in (pubs if pubs is not None else digest.publications()):
+    for it in pubs:
         if it['kind'] != 'study' or it['id'] in done:
             continue
-        _, body = digest.compose([it], dt.date.fromisoformat(it['date']))
-        body = body.split('\n---\n\nEverything we publish')[0]     # the email footer is about the newsletter
-        body = body.replace("This week's new publication from The Economic Node. Each item links to the full page.\n\n", '')
-        body = body.replace(f'---\n\n## [{it["title"]}]({it["url"]})\n\n', '')    # Substack shows the title itself
-        body = re.sub(r'\*(?:New|Updated) study, ', '*Published ', body)
-        _, md = prepare('Subject: x\n\n' + body)
-        md = md.replace(CLOSING, BACKFILL_CLOSING)
+        md = body_for(it)
         if dry:
             print(f'Would post to Substack: {it["title"]}\n\n{md}\n')
             return it['id']
-        res = retry(lambda: api.create_draft_from_markdown(
-            title=it['title'], markdown=md, publish=True, send=True,
-            subtitle=it.get('question') or "Understanding Bitcoin's economy, one finding at a time."))
+        # Studies published before the Substack started (rec "_start") go to the site only: Buttondown readers already
+        # had them. A study published since then is also emailed to Substack subscribers.
+        res = publish(api, it['title'], md, it.get('question') or "Understanding Bitcoin's economy, one finding at a time.",
+                      send=it['date'] >= rec.get('_start', '9999'))
         post = (res or {}).get('publish') or {}
-        done[it['id']] = {'posted': today.isoformat(),
+        done[it['id']] = {'posted': today.isoformat(), 'format': FORMAT, 'id': ((res or {}).get('draft') or {}).get('id'),
                           'url': post.get('canonical_url') or post.get('slug') or str(((res or {}).get('draft') or {}).get('id'))}
         print(f'Posted {it["title"]} to Substack: {done[it["id"]]["url"]}')
         return it['id']
@@ -113,6 +178,7 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
 
 
 BLOCKED_DAYS = 7
+POST_EACH_STUDY = True
 WAITS = (30, 90, 180, 300)     # seconds between tries when Cloudflare's bot check answers instead of Substack
 
 
@@ -136,6 +202,37 @@ def retry(fn, waits=WAITS, sleep=None):
                 raise
 
 
+def publish(api, title, md, subtitle, send):
+    """Create the post as a draft and publish it, the way the Substack editor does (prepublish, then publish). A draft
+    with the same title left by an earlier run that failed at publishing is reused, so a retry never makes a second
+    draft (Dec 16, 2026: the first PC run made a draft, then publishing was refused)."""
+    # The editor lists drafts 25 at a time from offset 0; limit=50 was refused ("400 Invalid value", Dec 16, 2026).
+    # The lookup only prevents a duplicate draft, so a refused lookup never stops the post.
+    drafts = []
+    for kw in ({'offset': 0, 'limit': 25}, {'offset': 0}, {}):
+        try:
+            drafts = as_list(retry(lambda: api.get_drafts(**kw)))
+            break
+        except Exception as e:      # noqa: BLE001
+            if challenged(e):
+                raise
+            print(f'Draft list refused with {kw or "no arguments"} ({str(e)[:80]}); trying another way.')
+    old = next((d for d in drafts if (d.get('draft_title') or d.get('title')) == title), None)
+    if old:
+        draft_id = old['id']
+        print(f'Reusing the draft left by an earlier run: {title}')
+    else:
+        res = retry(lambda: api.create_draft_from_markdown(title=title, markdown=md, subtitle=subtitle, publish=False))
+        draft_id = (res.get('draft') or {}).get('id')
+    try:
+        retry(lambda: api.prepublish_draft(draft_id))      # the editor's pre-publish check; publishing works without it
+    except Exception as e:      # noqa: BLE001
+        if challenged(e):
+            raise
+        print(f'Pre-publish check refused ({str(e)[:80]}); publishing anyway.')
+    return {'draft': {'id': draft_id}, 'publish': retry(lambda: api.publish_draft(draft_id, send=send))}
+
+
 def connect(cookie, pub):
     import substack
     if '=' not in cookie:
@@ -149,6 +246,8 @@ def main(argv=None, api=None, today=None):
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--backfill', action='store_true')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--refresh-only', action='store_true',
+                    help='only replace earlier short posts with the full article (no new post, no email)')
     a = ap.parse_args(argv)
     today = today or dt.datetime.now(dt.timezone.utc).date()
     on = os.environ.get('SUBSTACK_ENABLED', '').strip().lower() == 'true'
@@ -167,6 +266,16 @@ def main(argv=None, api=None, today=None):
     if not a.state:
         ap.error('--state is required')
     path, rec, todo = due(a.state, today)
+    if a.refresh_only:
+        import digest
+        if api is None and not a.dry_run:
+            api = connect(cookie, pub)
+        refresh_old(rec, api, digest.publications(), a.dry_run)
+        if not a.dry_run:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            json.dump(rec, open(path, 'w'), indent=2)
+        left = [k for k, v in rec.get('backfill', {}).items() if v.get('format') != FORMAT]
+        return 1 if left else 0
     if a.backfill:
         try:
             if api is None and not a.dry_run:
@@ -201,20 +310,19 @@ def main(argv=None, api=None, today=None):
         api = connect(cookie, pub)
     for f in todo:
         day = os.path.basename(f)[:10]
-        ids = digest_items(a.state, day)
-        if ids and all(i in rec.get('backfill', {}) for i in ids):
-            print(f'The {day} digest only holds studies already on Substack: not copied again.')
+        # Founder, Dec 16, 2026: every published study gets its own Substack post, one a day (--backfill), so the weekly
+        # digest is not copied too: it would repeat those posts.
+        if POST_EACH_STUDY:
+            print(f'The {day} digest is not copied: each study gets its own Substack post.')
             if not a.dry_run:
-                rec[day] = {'posted': today.isoformat(), 'skipped': 'every item already posted'}
+                rec[day] = {'posted': today.isoformat(), 'skipped': 'each study has its own post'}
                 json.dump(rec, open(path, 'w'), indent=2)
             continue
         title, md = prepare(open(f, encoding='utf-8').read())
         if a.dry_run:
             print(f'Would post to Substack: {title}\n\n{md}\n')
             continue
-        res = api.create_draft_from_markdown(title=title, markdown=md,
-                                             subtitle="Understanding Bitcoin's economy, one finding at a time.",
-                                             publish=True, send=True)
+        res = publish(api, title, md, "Understanding Bitcoin's economy, one finding at a time.", send=True)
         post = (res or {}).get('publish') or {}
         url = post.get('canonical_url') or post.get('slug') or str((res.get('draft') or {}).get('id'))
         rec[os.path.basename(f)[:10]] = {'posted': today.isoformat(), 'url': url}
