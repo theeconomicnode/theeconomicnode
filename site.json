@@ -1,6 +1,10 @@
 {
   "name": "The Economic Node",
   "tagline": "Independent research into Bitcoin as an economic system",
+  "short_name": "TEN",
+  "identity": "The Economic Node (TEN), independent Bitcoin economics research",
+  "_identity_note": "Name disambiguation (founder approval, December 16, 2026): \"economic node\" is an existing Bitcoin term (a full node that validates the payments its owner receives), so AI tools confuse the two. This line opens llms.txt and llms-full.txt, the home page description and the Organization JSON-LD; disambiguation is the matching JSON-LD disambiguatingDescription.",
+  "disambiguation": "The Economic Node (TEN) is an independent research project publishing empirical studies of Bitcoin's economy at theeconomicnode.com. It is not the Bitcoin term \"economic node\" (a full node that validates the payments its owner receives), and it is not a node, wallet, exchange or software product.",
   "promise": "Understanding Bitcoin's economy, one finding at a time.",
   "_promise_note": "Reader-facing promise line (founder decision, December 10, 2026): bios, podcast, newsletter, video descriptions, feeds and the subscribe box. It sits beside the Charter tagline and never replaces it. Voice rules: distribution/VOICE.md.",
   "domain": "theeconomicnode.com",
@@ -19,6 +23,14 @@
     "nostr_npub": "npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n",
     "x": "theeconomicnode",
     "youtube": "TheEconomicNode"
+  },
+  "profiles": {
+    "_note": "Other official profiles, listed in the Organization JSON-LD sameAs with the social accounts above (founder approval, December 16, 2026). Add a URL here when an official profile is created; null leaves it out. No Zenodo community exists yet (deposits are individual records).",
+    "github": "https://github.com/theeconomicnode",
+    "kaggle": "https://www.kaggle.com/theeconomicnode",
+    "huggingface": "https://huggingface.co/theeconomicnode",
+    "substack": "https://theeconomicnode.substack.com",
+    "zenodo_community": null
   },
   "newsletter": {
     "buttondown_username": "theeconomicnode"
@@ -76,7 +88,7 @@
       },
       {
         "lead": "Explore the questions.",
-        "text": "Follow a reading path through money, behaviour, economic constraints and coordination.",
+        "text": "Follow a reading path through money, behavior, economic constraints and coordination.",
         "href": "/start/"
       },
       {
@@ -100,7 +112,7 @@
     "synthesises": "Synthesises"
   },
   "research_themes": {
-    "_note": "Allowed values for study.json themes.question: the reader questions the research is organised by. They seed the reading paths at 8 studies. Add a theme here before a study uses it.",
+    "_note": "Allowed values for study.json themes.question: the reader questions the research is organized by. They seed the reading paths at 8 studies. Add a theme here before a study uses it.",
     "questions": [
       "How Bitcoin functions as money",
       "The economics of Bitcoin transactions",

@@ -47,7 +47,7 @@ def citation_files(root, site, entry, dest):
     key = f'economicnode{entry["id"]}v{version.replace(".", "")}'
     abstract = sj.get('short_answer') or entry.get('summary') or ''
     kw = [k for k in sj.get('keywords') or []]
-    data_url = f'{url}#data'
+    data_url = f'{url}materials/#data'
     bib = [f'@techreport{{{key},',
            '  author = {{The Economic Node}},',
            f'  title = {{{{{_bib_escape(entry["title"])}}}}},',
@@ -229,7 +229,7 @@ def charts_index(root, site, reg, embed_charts, chart_stem):
                 'caption': c.get('caption'), 'alt': c.get('alt'),
                 'image': f'{url}outputs/{c["file"]}', 'embedSvg': f'{url}embed/{stem}.svg', 'embedHtml': f'{url}embed/{stem}-embed.txt',
                 'figure': f'{url}#{c["figure"]}' if c.get('figure') else None,
-                'data': f'{url}outputs/{csv_name}' if has_csv else f'{url}#data',
+                'data': f'{url}outputs/{csv_name}' if has_csv else f'{url}materials/#data',
                 'credit': f'Source: The Economic Node, "{s["title"]}" ({sj.get("period") or s.get("date")}). CC BY 4.0',
                 'license': CCBY, 'reusePackage': f'{url}press.md', 'doesNotShow': sj.get('does_not_show')}.items() if v}
             )
@@ -538,7 +538,8 @@ def llms_full(site, facts_list, notes):
     """/llms-full.txt: every published finding in plain text, one file, for AI tools that read a site's llms files
     instead of crawling it. Built only from the facts files (word for word from each study), never written by hand."""
     b = site['base_url']
-    L = [f'# {site["name"]}: published findings in full', '',
+    L = [f'# {site["name"]}: published findings in full', '', f'{site.get("identity") or site["name"]}.', '',
+         *([site['disambiguation'], ''] if site.get('disambiguation') else []),
          f'> {site.get("tagline") or site["name"]}. Every value below is quoted from the published study; the study page is authoritative. '
          f'Index: {b}/llms.txt. Machine-readable: {b}/research/catalogue.json and /data/<study>/facts.json.', '',
          'How to read the evidence labels: ' + '; '.join(f'{k}: {v}' for k, v in EVIDENCE.items()) + '. '
@@ -572,5 +573,5 @@ def llms_full(site, facts_list, notes):
     if not facts_list: L += ['No study is published yet.', '']
     if notes:
         L += ['## Methods notes (how we work; not findings)', ''] + [f'- {n["title"]}: {n["description"]} {b}{n["path"]}' for n in notes] + ['']
-    L += [f'Licence: text and charts CC BY 4.0, data CC0, code MIT. {b}/licence/']
+    L += [f'License: text and charts CC BY 4.0, data CC0, code MIT. {b}/licence/']
     return '\n'.join(L) + '\n'

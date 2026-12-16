@@ -362,7 +362,7 @@ def check_post(post, published=None):
     return E, W
 
 
-VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic'}
+VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror'}
 
 
 def release_asset(release, name):
@@ -650,7 +650,7 @@ MIRROR_LIMITS = {'tiktok': 2200, 'instagram': 2200, 'threads': 500, 'facebook': 
 HASHTAG = '#Bitcoin'
 NO_HASHTAG = ('x', 'email')
 # Links (founder, Dec 15, 2026: links must be clickable everywhere they can be). Instagram and TikTok captions can't
-# hold a clickable link: there the study's address becomes its short link (theeconomicnode.com/s/<id>), and on
+# hold a clickable link: there the study's address becomes its short link (theeconomicnode.com/s/<code>), and on
 # Instagram "(link in bio)", since the profile links the site. TikTok shows a bio link only at 1,000 followers.
 SHORT_LINK_PLATFORMS = ('instagram', 'tiktok')
 
@@ -672,11 +672,13 @@ def short_links(text, platform):
         mm = re.match(re.escape(SITE) + r'/research/([^/?#]+)/?(?:[?#]\S*)?$', m.group(0))
         if not mm:
             return m.group(0)
-        try:
-            sid = str(json.load(open(os.path.join(ROOT, 'studies', mm.group(1), 'study.json'), encoding='utf-8'))['id'])
-        except (OSError, ValueError, KeyError):
+        import sys as _sys
+        _sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import shortlink  # letters only, never an internal study number (founder, Dec 16, 2026)
+        code = shortlink.code(mm.group(1))
+        if not code:
             return m.group(0)
-        short = SITE.split('://', 1)[1] + '/s/' + (sid.lstrip('0') or '0')
+        short = SITE.split('://', 1)[1] + '/s/' + code
         return short + (' (link in bio)' if platform == 'instagram' else '')
     return URL_RE.sub(sub, text)
 AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'
@@ -701,7 +703,7 @@ def mirror_platforms(post):
     if post.kind == 'test' or not set(post.platforms or []) - {'email'}:
         return []
     if post.data.get('video'):
-        if not _vertical_video(post):
+        if not _vertical_video(post) or post.data['video'].get('mirror') is False:   # mirror = false: YouTube only
             return []
         # The Shorts (YouTube only) carry a long description: Threads takes only the captioned video, whose text fits.
         return ['tiktok', 'instagram', 'facebook'] + (['threads'] if set(post.platforms) & set(SOCIAL) else [])

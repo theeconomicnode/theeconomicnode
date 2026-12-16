@@ -1,6 +1,6 @@
 # Translation glossary
 
-Fixed terms for every translation: Spanish (es), Brazilian Portuguese (pt-BR), Simplified Chinese (zh-Hans), Japanese (ja) and Korean (ko). Translators follow it; the outside reviewer receives it and flags departures. Add a term here (in the same pull request) before using a new translation for it.
+Fixed terms for every translation: Spanish (es), Brazilian Portuguese (pt-BR), Simplified Chinese (zh-Hans), Japanese (ja) and Korean (ko) in the tables below, and Turkish (tr), Vietnamese (vi), Hindi (hi), Indonesian (id) and German (de) in the last section. Translators follow it; the outside reviewer receives it and flags departures. Add a term here (in the same pull request) before using a new translation for it.
 
 ## Terms that must never be conflated
 
@@ -67,3 +67,51 @@ The name "The Economic Node", file names, code, test names (T1 to T6), dataset c
 - Chinese, Japanese, Korean: as in English (1,234,567; 3.2%). Never convert to 万/億/만 units.
 - Dates: "9 de diciembre de 2026" / "9 de dezembro de 2026" / 2026年12月9日 / 2026年12月9日 / 2026년 12월 9일. Every number written in digits in the English stays in digits.
 - Register: Japanese です・ます; Korean 합니다; Chinese neutral written Simplified Chinese.
+
+## Turkish, Vietnamese, Hindi, Indonesian, German (added Dec 16, 2026)
+
+The same terms as the tables above, for the five languages added later. A term added above later also gets its row here.
+
+| English | Türkçe | Tiếng Việt | हिन्दी | Bahasa Indonesia | Deutsch |
+|---|---|---|---|---|---|
+| output (transaction output) | çıktı | đầu ra (output) | आउटपुट | output | Output |
+| transaction | işlem | giao dịch | लेनदेन | transaksi | Transaktion |
+| payment | ödeme | thanh toán | भुगतान | pembayaran | Zahlung |
+| entity | aktör | thực thể | इकाई | entitas | Akteur |
+| fee | ücret | phí | शुल्क | biaya | Gebühr |
+| amount | tutar | số tiền | राशि | jumlah | Betrag |
+| study | çalışma | nghiên cứu | अध्ययन | studi | Studie |
+| methods note | yöntem notu | ghi chú phương pháp | पद्धति नोट | catatan metode | Methodennotiz |
+| finding | bulgu | phát hiện | निष्कर्ष | temuan | Befund (a point raised by a review: Anmerkung) |
+| candidate observation | aday gözlem | quan sát ứng viên | संभावित अवलोकन | observasi kandidat | Kandidatenbeobachtung |
+| confirmed / narrower / null / inconclusive | doğrulandı / daha dar / sıfır sonuç (null) / sonuçsuz | đã xác nhận / hẹp hơn / kết quả rỗng (null) / chưa kết luận được | पुष्ट / अधिक सीमित / शून्य परिणाम (null) / अनिर्णायक | terkonfirmasi / lebih sempit / nihil (null) / tidak konklusif | bestätigt / enger / Nullergebnis / nicht eindeutig |
+| pre-specified check (on previously explored data) | önceden belirlenmiş kontrol (daha önce incelenmiş veriler üzerinde) | kiểm tra định trước (trên dữ liệu đã khám phá) | पूर्व-निर्धारित जाँच (पहले से खोजे गए डेटा पर) | pemeriksaan yang ditetapkan sebelumnya (pada data yang sudah dieksplorasi) | vorab festgelegte Prüfung (an bereits untersuchten Daten) |
+| held-out confirmation | ayrılmış verilerle doğrulama | xác nhận bằng dữ liệu giữ lại | अलग रखे गए डेटा से पुष्टि | konfirmasi dengan data yang disisihkan | Bestätigung mit zurückgehaltenen Daten |
+| held / did not hold (a prediction) | tuttu / tutmadı | đứng vững / không đứng vững | सही निकली / सही नहीं निकली | terbukti / tidak terbukti | hat sich bestätigt / hat sich nicht bestätigt |
+| confirmation protocol | doğrulama protokolü | giao thức xác nhận | पुष्टि प्रोटोकॉल | protokol konfirmasi | Bestätigungsprotokoll |
+| frozen (protocol) | donduruldu | đóng băng | फ़्रीज़ किया गया | dibekukan | eingefroren |
+| amendment | değişiklik | sửa đổi | संशोधन | amandemen | Änderung |
+| pre-registration | ön kayıt | đăng ký trước | पूर्व-पंजीकरण | pra-registrasi | Präregistrierung |
+| exploration data / confirming data | keşif verisi / doğrulama verisi | dữ liệu khám phá / dữ liệu xác nhận | अन्वेषण डेटा / पुष्टि डेटा | data eksplorasi / data konfirmasi | Explorationsdaten / Bestätigungsdaten |
+| research register | araştırma kaydı | sổ đăng ký nghiên cứu | शोध रजिस्टर | daftar riset | Forschungsregister |
+| limitation | sınırlılık | hạn chế | सीमा | keterbatasan | Einschränkung |
+| outside AI review | harici yapay zekâ incelemesi | rà soát AI bên ngoài | बाहरी AI समीक्षा | tinjauan AI eksternal | externe KI-Prüfung |
+| red team | kırmızı takım (red team) | đội đỏ (red team) | रेड टीम | tim merah (red team) | Red Team |
+| challenge (to our research) | itiraz | ý kiến phản bác | आपत्ति | sanggahan | Einspruch |
+| percentage point | yüzde puan | điểm phần trăm | प्रतिशत अंक | poin persentase | Prozentpunkt |
+| block / block height | blok / blok yüksekliği | khối / chiều cao khối | ब्लॉक / ब्लॉक ऊँचाई | blok / tinggi blok | Block / Blockhöhe |
+| blockchain | blokzincir | chuỗi khối (blockchain) | ब्लॉकचेन | blockchain | Blockchain |
+| ledger | defter | sổ cái | बहीखाता | buku besar | Hauptbuch |
+| full node | tam düğüm | nút đầy đủ (full node) | फुल नोड | full node | Full Node |
+| wallet | cüzdan | ví | वॉलेट | dompet | Wallet |
+| sats, BTC, satoshi; UTXO, Taproot, SegWit, script | unchanged | unchanged | unchanged | unchanged | unchanged |
+| timestamp (noun) / to timestamp | zaman damgası / zaman damgası vurmak | dấu thời gian / đóng dấu thời gian | टाइमस्टैम्प / टाइमस्टैम्प लगाना | cap waktu / memberi cap waktu | Zeitstempel / mit einem Zeitstempel versehen |
+| hash | hash | hash (mã băm) | हैश | hash | Hash |
+| proof file | kanıt dosyası | tệp bằng chứng | प्रमाण फ़ाइल | berkas bukti | Nachweisdatei |
+| Merkle tree | Merkle ağacı | cây Merkle | मर्कल ट्री | pohon Merkle | Merkle-Baum |
+
+Never translate "AI review" or "review" as peer review (hakem değerlendirmesi / akran değerlendirmesi, bình duyệt / phản biện đồng cấp, सहकर्मी समीक्षा, tinjauan sejawat, Peer-Review / Begutachtung). Use those words only where the English says "peer review".
+
+- Numbers: Turkish, Vietnamese, Indonesian and German use a decimal comma and a thousands point (1.234.567; 3,2). Hindi writes numbers as in English, with international grouping (1,234,567, never 12,34,567) and Latin digits 0-9, never Devanagari digits; large counts as digits plus मिलियन/बिलियन, never लाख/करोड़. Four-digit years ungrouped (2026).
+- Dates: "9 Aralık 2026" / "ngày 9 tháng 12 năm 2026" / "9 दिसंबर 2026" / "9 Desember 2026" / "9. Dezember 2026".
+- Register: Turkish formal (siz, -dir where natural); Vietnamese neutral written style; Hindi plain standard Hindi (common English technical loanwords such as ब्लॉकचेन, वॉलेट are fine); Indonesian formal baku; German Sie-form, sachlich.
