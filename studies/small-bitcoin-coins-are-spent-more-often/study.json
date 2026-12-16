@@ -7,7 +7,7 @@
  "date": "2026-12-13",
  "reader_question": "Is bitcoin spent less because people hold it longer, or because the coins got older?",
  "question": "For Bitcoin's existing stock of outputs at each quarter start, how much of the fall in value-weighted spending velocity between 2016–17 and 2023–25 does the changing age mix predict at 2013–16 age-specific rates, does velocity at a fixed age mix fall materially, and are outputs of a given age spent more often by count, concentrated in outputs under 0.01 BTC?",
- "short_answer": "Small coins, yes: of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16, about one extra spend a year per five or six. Spending from existing bitcoin slowed; how much is ageing is open.",
+ "short_answer": "Small coins, yes: of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16, about one extra spend a year per five or six. Spending from existing bitcoin slowed; how much is aging is open.",
  "finding_sentence": "Small bitcoin coins are spent more often than same-age coins used to be, while bitcoin overall is spent less, and how much of that is just older coins is unresolved.",
  "does_not_show": "Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.",
  "why_it_matters": "Any claim about holding habits from how often bitcoin moves needs to account for older coins first.",
@@ -21,7 +21,7 @@
   "chart": "spec.svg"
  },
  "counterargument": "The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster.",
- "finding_type": "supported (small-output count contrast); unresolved (ageing share and fixed-mix fall of value velocity)",
+ "finding_type": "supported (small-output count contrast); unresolved (aging share and fixed-mix fall of value velocity)",
  "outcome": "P016c on exact quarter-start data (correction record, frozen code unchanged): H1 unresolved, H2 unresolved, H3 supported, narrowly (condition (a) lower bound 0.052 against 0.05; 0.042, unresolved, with four-quarter bootstrap blocks). Loader-corrected companion (2009 spends deducted, v2.1): H1 0.542, H2 0.815, no verdict changed. First run on bin-start dating (kept): H1, H2, H3 supported.",
  "unit": "transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
  "population": "every output created from block 0 to 979,718 (December 11, 2026), stock rebuilt from genesis at each quarter start with creation bins split exactly at quarter starts; outputs created during a quarter excluded from that quarter",
@@ -97,8 +97,8 @@
  "limitations": [
   "This is about coins, not people: coin movement includes transfers between one owner's own wallets, change and consolidation, and a coin's age is not how long anyone held bitcoin.",
   "The measure covers only coins existing at each quarter start; anything created and spent within a quarter is left out, so it is not all bitcoin movement.",
-  "Ageing's share of the value fall (0.54, 0.39–0.96) and the fixed-mix fall (0.82, 0.68–0.99) are unresolved: their ranges across particular quarters cross the bars set before the run.",
-  "The ageing share depends on how coins are grouped by age (53–60%, 47–51% or 37–43% of the fall); these are specification ranges, not the uncertainty of the main estimate.",
+  "Aging's share of the value fall (0.54, 0.39–0.96) and the fixed-mix fall (0.82, 0.68–0.99) are unresolved: their ranges across particular quarters cross the bars set before the run.",
+  "The aging share depends on how coins are grouped by age (53–60%, 47–51% or 37–43% of the fall); these are specification ranges, not the uncertainty of the main estimate.",
   "Not a blind confirmation: the main yearly figures were seen in exploration before the thresholds were set.",
   "The small-coin contrast is a count-based residual against 2013–16 rates by age; it does not identify its cause (wallet handling, fee conditions or what kinds of small coins are created).",
   "Intervals come from resampling quarters within each window; they show dependence on particular quarters, not population sampling uncertainty.",
@@ -149,7 +149,7 @@
  "keywords": [
   "velocity of money",
   "UTXO age",
-  "age standardisation",
+  "age standardization",
   "Kitagawa decomposition",
   "coin size",
   "store of value"
@@ -164,7 +164,7 @@
    "data": "Method paper: demographic rates",
    "period": "n/a",
    "finding": "Splits a difference between two crude rates into a composition effect and a rate effect.",
-   "comparison": "We apply the same decomposition (ageing alone, fixed age mix, residual) to spending velocity by coin age; method credit only."
+   "comparison": "We apply the same decomposition (aging alone, fixed age mix, residual) to spending velocity by coin age; method credit only."
   },
   {
    "citation": "Glassnode (Schröck 2024), Time is Money",
@@ -192,12 +192,12 @@
    "citation": "Unchained (Bansal), The Geology of Lost Coins",
    "status": "read",
    "how": "full text",
-   "note": "The ageing stock by age band; descriptive.",
+   "note": "The aging stock by age band; descriptive.",
    "url": "https://www.unchained.com/blog/geology-of-lost-coins",
    "data": "Unspent outputs by age band, normalised by supply",
    "period": "2009–2026",
-   "finding": "Describes the ageing stock of coins as strata and estimates lost coins.",
-   "comparison": "Descriptive view of the ageing we measure; we add the comparison of coins of the same age across eras."
+   "finding": "Describes the aging stock of coins as strata and estimates lost coins.",
+   "comparison": "Descriptive view of the aging we measure; we add the comparison of coins of the same age across eras."
   },
   {
    "citation": "Llanos (2026), Open Bitcoin Metrics, arXiv 2607.03124",
@@ -327,7 +327,7 @@
   "mechanism": [
    "velocity of money",
    "store of value versus means of payment",
-   "stock ageing"
+   "stock aging"
   ],
   "measurement": [
    "age-standardised spending velocity",
@@ -353,7 +353,7 @@
    "text": "Did spending shift within a coin's first year, from its first weeks to its later months?",
    "origin": {
     "type": "measurement_limit",
-    "note": "The ageing share moves from 53–60% to 37–43% with the age grouping of the first year."
+    "note": "The aging share moves from 53–60% to 37–43% with the age grouping of the first year."
    }
   },
   {
@@ -390,7 +390,7 @@
    "id": "N1",
    "kind": "classification",
    "status": "unresolved",
-   "text": "Ageing alone predicts 0.54 (0.39–0.96) of the 2016–17 to 2023–25 fall in value velocity; the bar (lower bound at least 0.5) is not met and not contradicted; at or above half in 12 of 27 specifications.",
+   "text": "Aging alone predicts 0.54 (0.39–0.96) of the 2016–17 to 2023–25 fall in value velocity; the bar (lower bound at least 0.5) is not met and not contradicted; at or above half in 12 of 27 specifications.",
    "basis": {
     "evidence": "confirmatory",
     "test": "P016c H1"
@@ -410,7 +410,7 @@
    "id": "I1",
    "kind": "interpretation",
    "status": "supported",
-   "text": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved the ageing share from 0.74 (supported) to 0.54 (unresolved): the economic reading of the value result depends on this measurement choice.",
+   "text": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved the aging share from 0.74 (supported) to 0.54 (unresolved): the economic reading of the value result depends on this measurement choice.",
    "basis": {
     "evidence": "interpretive",
     "test": "P016c run on bin-start and on exact quarter-start data (correction record)"
@@ -426,7 +426,7 @@
    "text": "First published, as version 2: built on exact quarter-start data after an outside review found the first run's bin-start dating put some newly created coins into quarter-start stocks. Version 1 (first run) was never published; its output is kept in the materials.",
    "why": "Correction before publication, approved by the founder.",
    "affects_conclusion": true,
-   "affects": "Ageing share 0.74 supported -> 0.54 unresolved; fixed-mix ratio 0.85 supported -> 0.82 unresolved; small-coin result unchanged in direction (gap +0.29 -> +0.22, supported)."
+   "affects": "Aging share 0.74 supported -> 0.54 unresolved; fixed-mix ratio 0.85 supported -> 0.82 unresolved; small-coin result unchanged in direction (gap +0.29 -> +0.22, supported)."
   },
   {
    "date": "2026-12-13",
@@ -440,7 +440,7 @@
    "date": "2026-12-13",
    "version": "2",
    "type": "editorial",
-   "text": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now labelled a pre-specified check on previously explored data, not a held-out confirmation; the page says the thresholds were set after rough estimates had been seen and that the protocol's Bitcoin timestamp was made after the run; the audit trail shows that version 2's corrected data and rerun have not yet had a methods review; internal file paths are marked as not public; the two editorial reviews of version 2 are listed with the reviews. The first entry of this log is now marked as a change made before first publication.",
+   "text": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now labeled a pre-specified check on previously explored data, not a held-out confirmation; the page says the thresholds were set after rough estimates had been seen and that the protocol's Bitcoin timestamp was made after the run; the audit trail shows that version 2's corrected data and rerun have not yet had a methods review; internal file paths are marked as not public; the two editorial reviews of version 2 are listed with the reviews. The first entry of this log is now marked as a change made before first publication.",
    "why": "Accuracy and disclosure: credibility audit C1, H2, H3, M4, M5 and referee audit R1, R2 (December 13, 2026), approved by the founder.",
    "affects_conclusion": false,
    "affects": "No number, test, verdict or conclusion changed."
@@ -502,7 +502,7 @@
   }
  ],
  "depends_on": [],
- "search_description": "Is bitcoin spent less because coins got older? Small coins are spent more often than same-age coins were; how much of the slowdown is ageing is unresolved.",
+ "search_description": "Is bitcoin spent less because coins got older? Small coins are spent more often than same-age coins were; how much of the slowdown is aging is unresolved.",
  "literature_search": {
   "date": "2026-12-13",
   "where": [

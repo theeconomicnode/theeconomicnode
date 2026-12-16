@@ -40,6 +40,7 @@ import argparse, datetime as dt, html, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.dirname(HERE))
 import postqueue as q  # noqa: E402
 
 SITE = q.SITE
@@ -313,9 +314,10 @@ STRIP_H = 64   # the link strip under every chart posted to social media
 
 
 def short_url(study_dir):
-    """theeconomicnode.com/s/<id>: the short address (a redirect page built by build.py short_links()) of the study."""
-    st = json.load(open(os.path.join(study_dir, 'study.json'), encoding='utf-8'))
-    return SITE_HOST + f'/s/{str(st.get("id", "")).lstrip("0") or "0"}'
+    """theeconomicnode.com/s/<code>: the short address (a redirect page built by build.py short_links()) of the study;
+    letters only, never an internal study number (tools/shortlink.py, founder Dec 16, 2026)."""
+    import shortlink
+    return SITE_HOST + f'/s/{shortlink.code(os.path.basename(os.path.normpath(study_dir)))}'
 
 
 def link_strip(study_dir):
