@@ -1,0 +1,64 @@
+# Bluesky custom feed "Bitcoin Economics" (founder approval, December 16, 2026; tools/distribute/bsky_feed.py).
+# An automatic feed of recent Bluesky posts, by anyone, about Bitcoin as an economic system: money, payments, fees,
+# saving, adoption and research. No hand curation, no replies, no outreach: the feed only lists public posts that
+# match the rules below. Bitcoin-only; price talk, trading, altcoins and promotions are left out.
+#
+# How it runs: the "Bluesky feed" workflow builds the post list every 30 minutes and saves it on the `bsky-feed`
+# branch; a small server (a Cloudflare Worker on the free plan, code in tools/distribute/bsky_feed_worker/) answers
+# Bluesky's requests from that list. Our site serves the feed's identity file /.well-known/did.json, so the server can move
+# without the feed changing.
+
+[feed]
+rkey = "bitcoin-econ"                       # the feed's record name on our Bluesky account (never change)
+name = "Bitcoin Economics"                  # at most 24 characters
+description = "Posts about Bitcoin as an economic system: money, payments, fees, saving, adoption and research. No price talk, trading or altcoins. Automatic, by The Economic Node (theeconomicnode.com)."
+did = "did:web:theeconomicnode.com"         # served as /.well-known/did.json by build.py
+# The Worker's address (https://bitcoin-economics-feed.<account>.workers.dev), set once it is first deployed; until
+# then the site writes no did.json and the feed is not registered.
+endpoint = "https://bitcoin-economics-feed.theeconomicnode.workers.dev"
+source = "https://raw.githubusercontent.com/theeconomicnode/theeconomicnode/bsky-feed/feed.json"
+hours = 72                                  # how far back posts are kept
+max_posts = 150
+per_author = 2                              # at most this many posts by one account at a time
+
+[rules]
+# Bluesky searches run each time (latest posts first).
+queries = ["bitcoin economics", "bitcoin economy", "bitcoin monetary", "bitcoin money", "bitcoin inflation",
+           "bitcoin fees", "bitcoin payments", "bitcoin adoption", "bitcoin savings", "bitcoin research",
+           "bitcoin study", "bitcoin paper", "bitcoin data", "bitcoin on-chain", "bitcoin velocity",
+           "bitcoin unit of account", "bitcoin medium of exchange", "bitcoin store of value", "lightning network payments",
+           "bitcoin remittances", "bitcoin central bank", "sats economy", "theeconomicnode.com"]
+# Terms match whole words, case ignored, plurals included; a trailing * matches any ending ("econom*" = economy,
+# economics, economist...). A post's OWN TEXT must name Bitcoin; it, or the article it links, must name a core economic
+# subject; and nothing in it may match an exclusion. The first review (Dec 16) showed that loose terms such as "money",
+# "inflation" or "data" fill the feed with price news, so only subjects about how Bitcoin works as an economy count.
+bitcoin_terms = ["bitcoin*", "sats", "satoshis", "lightning network", "utxo*", "mempool"]
+economic_terms = ["econom*", "monetar*", "unit of account", "medium of exchange", "store of value", "velocity",
+                  "transaction fee", "fee market", "fee rate", "block space", "blockspace", "block reward", "block subsidy",
+                  "halving", "remittance", "merchant", "wage", "salary", "salaries", "spending", "saving", "savers",
+                  "circular economy", "payment adoption", "everyday payments", "hodl*", "dormant", "coin age", "on-chain data",
+                  "onchain data", "research*", "working paper", "paper", "study", "studies", "evidence", "survey",
+                  "incentive", "game theory", "mining economics", "hashprice", "miner revenue", "security budget",
+                  "monetary policy", "money supply", "sound money", "hard money", "gresham", "austrian"]
+# Any of these leaves a post out: price and market news, trading, promotions, scams, other coins, politics gossip.
+exclude_terms = ["price*", "rally", "rallies", "sell-off", "selloff", "selling pressure", "slides", "slipped", "plunge*",
+                 "crash*", "dip", "dips", "surge*", "soar*", "tumble*", "bull*", "bear*", "ath", "all-time high",
+                 "moving average", "fear & greed", "fear and greed", "etf", "etfs", "etp", "futures", "options", "stocks",
+                 "stock market", "s&p", "nasdaq", "nvda", "portfolio", "investor*", "investing", "invest", "positioning",
+                 "trader*", "trading", "trades", "tradingbot", "algotrading", "signals", "signal group", "pump*", "100x", "10x",
+                 "giveaway", "airdrop", "presale", "pre-sale", "buy now", "buy the dip", "on sale", "promo code", "referral",
+                 "ref code", "casino", "bet", "betting", "gambl*", "to the moon", "leverage*", "liquidat*", "long position",
+                 "short position", "memecoin", "meme coin", "altcoin*", "ethereum", "eth", "solana", "xrp", "doge*", "bnb",
+                 "zcash", "tron", "kaspa", "token sale", "nft", "copy trading", "dm me", "whatsapp", "telegram", "premium",
+                 "new intelligence", "breaking", "trump", "saylor", "escort", "dating", "provider", "onlyfans", "$btc",
+                 "paper loss*", "unrealized", "unrealised", "yield curve", "recession", "cycle peak", "four-year cycle"]
+# A post with more than this many hashtags is treated as promotion.
+max_hashtags = 3
+# Link hosts that mark promotion or content farms.
+exclude_links = ["blogspot.com", "linktr.ee", "t.me/", "bit.ly", "discretedelights"]
+# Moderation labels (on the post or its author) that leave a post out.
+exclude_labels = ["porn", "sexual", "nudity", "graphic-media", "gore", "spam", "!hide", "!warn", "impersonation", "scam"]
+# Links that mark a post as pointing at research (ranked a little higher).
+research_links = ["arxiv.org", "ssrn.com", "nber.org", "doi.org", "theeconomicnode.com", "bis.org", "imf.org",
+                  "federalreserve.gov", "ecb.europa.eu", "zenodo.org", ".pdf"]
+min_engagement = 2          # likes + reposts + quotes + replies needed (research links and our own posts exempt)

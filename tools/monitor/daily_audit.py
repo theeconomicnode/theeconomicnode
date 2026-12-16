@@ -15,6 +15,11 @@ Checks:
                    version; a missing one re-requests the archive workflow (--dispatch)
   6. freshness     each published study has a study.json "freshness" block, so the weekly check covers it
   7. translations  no published page is held back with blocked translations
+  9. dois          every published study has a Zenodo DOI once 2 days have passed since publication (release check 28;
+                   founder decision Dec 15, 2026: a DOI on every release); a missing one means the deposit workflow
+                   missed it: dispatch distribution-zenodo.yml with dry_run false
+  8. mentions      the weekly mention check (mentions.py) found something notable in the last day: a news article,
+                   a Hacker News story or a post with real reach. Not a fault; listed so the founder hears of it.
 
   python3 tools/monitor/daily_audit.py --out report.md --json report.json [--dispatch]
 
@@ -82,6 +87,15 @@ def gh(path, token, method='GET', body=None):
     with urllib.request.urlopen(req, timeout=60) as r:
         raw = r.read()
         return json.loads(raw) if raw else {}
+
+
+def check_mentions(token, now):
+    out = []
+    for i in gh('issues?state=open&labels=notable-mention&per_page=10', token):
+        if now - dt.datetime.fromisoformat(i['created_at'].replace('Z', '+00:00')) <= dt.timedelta(hours=26):
+            out.append(f'Not a fault, for the founder\'s information: {(i.get("body") or i["title"]).strip()} '
+                       f'(issue {i["number"]})')
+    return out
 
 
 def check_escalations(token, now):
@@ -179,6 +193,20 @@ def check_freshness():
             for s, sj in published_studies() if not sj.get('freshness')]
 
 
+def check_dois(today=None):
+    today = today or dt.date.today()
+    out = []
+    for s, sj in published_studies():
+        try:
+            age = (today - dt.date.fromisoformat(str(s.get('date')))).days
+        except ValueError:
+            age = 99
+        if not (s.get('doi') and sj.get('doi')) and age > 2:
+            out.append(f'"{s["title"]}" has been live {age} days with no DOI: dispatch distribution-zenodo.yml '
+                       '(dry_run false) and merge its DOI pull request')
+    return out
+
+
 def check_translations():
     try:
         r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'translate', 'translate.py'), 'todo'],
@@ -192,7 +220,9 @@ def check_translations():
 
 SECTIONS = [('escalations', 'Workflows failing on main'), ('schedules', 'Scheduled workflows'),
             ('posts', 'Posts and releases, next 7 days'), ('archives', 'Independent archive copies'),
-            ('freshness', 'Weekly freshness coverage'), ('translations', 'Translations')]
+            ('freshness', 'Weekly freshness coverage'), ('dois', 'DOIs on published studies'),
+            ('translations', 'Translations'),
+            ('mentions', 'Notable mentions (weekly mention check)')]
 
 
 def run(now=None, dispatch=False):
@@ -204,7 +234,9 @@ def run(now=None, dispatch=False):
                     ('posts', lambda: check_posts(now)),
                     ('archives', lambda: check_archives(token, dispatch)),
                     ('freshness', check_freshness),
-                    ('translations', check_translations)):
+                    ('dois', check_dois),
+                    ('translations', check_translations),
+                    ('mentions', lambda: check_mentions(token, now) if token else None)):
         try:
             v = fn()
             res[key] = {'status': 'skipped (no GitHub token)'} if v is None else {'status': 'problem' if v else 'ok', 'items': v}
