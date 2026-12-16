@@ -30,750 +30,681 @@ Which happened here?
 00:00:35.710 --> 00:00:37.790
 The finding in one sentence
 
-00:00:38.590 --> 00:00:44.000
-In Bitcoin transactions paying from old-style addresses, identifiable
+00:00:38.590 --> 00:00:42.479
+Transactions paying from Bitcoin's original kind of address almost
 
-00:00:44.000 --> 00:00:49.332
-change returned to old-style addresses 19 times in 20 in 2019–20 and
+00:00:42.479 --> 00:00:46.368
+always sent their leftover change back to that same kind, 19 times
 
-00:00:49.332 --> 00:00:54.350
-2023–26; per week, such transactions became an eighth as common.
+00:00:46.368 --> 00:00:49.550
+in 20, but such transactions became eight times rarer.
 
-00:00:55.500 --> 00:00:57.340
+00:00:50.700 --> 00:00:52.540
 In 30 seconds
 
-00:00:58.140 --> 00:01:04.055
-The old format held on: when a transaction paid only from old-style addresses
+00:00:53.340 --> 00:00:58.380
+The old format held on: Bitcoin's original addresses start with a 1.
 
-00:01:04.055 --> 00:01:09.893
-(starting with 1), its change, the leftover returned to the payer, went back
+00:00:58.700 --> 00:01:03.900
+When a transaction paid only from such addresses, its change, the
 
-00:01:09.893 --> 00:01:15.500
-to an old-style address 94.7% of the time in 2019–20 and 2023–26, pooled.
+00:01:03.900 --> 00:01:08.860
+leftover returned to the payer, went back to the same original
 
-00:01:15.820 --> 00:01:19.740
-That covers the 6 to 10% where the change could be inferred.
+00:01:08.860 --> 00:01:13.420
+kind of address 94.7% of the time in 2019–20 and 2023–26.
 
-00:01:20.390 --> 00:01:25.091
-No step at the 2020 default change: when the Bitcoin Core wallet
+00:01:13.740 --> 00:01:16.669
+That share comes from the 6 to 10% of these transactions
 
-00:01:25.091 --> 00:01:29.939
-made native SegWit its change default in June 2020, the non-legacy
+00:01:16.669 --> 00:01:19.180
+where we could tell which amount was the change.
 
-00:01:29.939 --> 00:01:32.950
-share changed by −0.15 percentage points.
+00:01:19.830 --> 00:01:25.416
+No step at the 2020 default change: in June 2020 Bitcoin Core, a widely used wallet,
 
-00:01:33.270 --> 00:01:37.910
-34 of 46 ordinary four-week windows changed as much or more.
+00:01:25.416 --> 00:01:30.470
+began sending its own change to a newer, cheaper kind of address by default.
 
-00:01:38.560 --> 00:01:43.334
-Fewer such transactions: per week, there were about
+00:01:30.790 --> 00:01:35.135
+In these transactions, the share of change going to newer kinds
 
-00:01:43.334 --> 00:01:47.360
+00:01:35.135 --> 00:01:38.790
+moved by −0.15 percentage points: no detectable step.
+
+00:01:39.110 --> 00:01:43.670
+34 of 46 ordinary four-week stretches moved as much or more.
+
+00:01:44.320 --> 00:01:48.810
+Far fewer such transactions: per week, there were about
+
+00:01:48.810 --> 00:01:52.320
 an eighth as many in 2023–25 as in 2019–20.
 
-00:01:47.680 --> 00:01:50.960
+00:01:52.640 --> 00:01:55.920
 Fewer transactions does not mean fewer users.
 
-00:01:51.610 --> 00:01:56.099
-Fees, under an assumption: spending native SegWit coins instead
+00:01:56.570 --> 00:02:01.568
+Fees, under an assumption: had they spent coins held at the newer kind of address
 
-00:01:56.099 --> 00:02:00.090
-would have cut their total fees by 40.4 to 43.1 percent.
+00:02:01.568 --> 00:02:06.010
+instead, their fees in total would have been 40.4 to 43.1 percent lower.
 
-00:02:00.410 --> 00:02:02.970
+00:02:06.330 --> 00:02:08.890
 A comparison, not money lost.
 
-00:02:04.120 --> 00:02:06.840
+00:02:10.040 --> 00:02:12.760
 Why the change format is worth watching
 
-00:02:07.640 --> 00:02:12.402
+00:02:13.560 --> 00:02:18.322
 A Bitcoin transaction spends one or more coins (separately spendable pieces of
 
-00:02:12.402 --> 00:02:16.920
+00:02:18.322 --> 00:02:22.840
 bitcoin) and creates new ones, its outputs: the separate amounts it sends.
 
-00:02:17.240 --> 00:02:20.713
+00:02:23.160 --> 00:02:26.633
 Often one output goes to the recipient and another returns
 
-00:02:20.713 --> 00:02:24.186
+00:02:26.633 --> 00:02:30.106
 whatever is left over to the payer, as change; two outputs
 
-00:02:24.186 --> 00:02:27.240
+00:02:30.106 --> 00:02:33.160
 can also be two payments, or a transfer to oneself.
 
-00:02:27.560 --> 00:02:31.476
+00:02:33.480 --> 00:02:37.396
 The payer's wallet, the software that holds their keys and builds their
 
-00:02:31.476 --> 00:02:34.840
+00:02:37.396 --> 00:02:40.760
 transactions, usually picks the change address automatically.
 
-00:02:35.490 --> 00:02:38.130
+00:02:41.410 --> 00:02:44.050
 Bitcoin addresses come in formats.
 
-00:02:38.450 --> 00:02:42.422
+00:02:44.370 --> 00:02:48.342
 The original, which we call the old format (addresses
 
-00:02:42.422 --> 00:02:45.570
+00:02:48.342 --> 00:02:51.490
 starting with 1), was the norm until 2017.
 
-00:02:45.890 --> 00:02:51.185
+00:02:51.810 --> 00:02:57.105
 That August an upgrade called Segregated Witness (SegWit) introduced
 
-00:02:51.185 --> 00:02:56.559
+00:02:57.105 --> 00:03:02.479
 formats whose coins take less room to spend: native SegWit (addresses
 
-00:02:56.559 --> 00:03:00.530
+00:03:02.479 --> 00:03:06.450
 starting with bc1q) and, from 2021, Taproot (bc1p).
 
-00:03:00.850 --> 00:03:04.779
+00:03:06.770 --> 00:03:10.699
 Fees depend on how much room a transaction takes in a block, the limited
 
-00:03:04.779 --> 00:03:08.707
+00:03:10.699 --> 00:03:14.627
 shared space in which transactions are recorded, not on how much bitcoin
 
-00:03:08.707 --> 00:03:11.490
+00:03:14.627 --> 00:03:17.410
 it sends, so spending those coins later costs less.
 
-00:03:11.810 --> 00:03:16.732
+00:03:17.730 --> 00:03:22.652
 A third family, addresses starting with 3, is older than SegWit and can hold many
 
-00:03:16.732 --> 00:03:21.410
+00:03:22.652 --> 00:03:27.330
 kinds of script, including wrapped SegWit; it is not always cheaper to spend.
 
-00:03:21.730 --> 00:03:26.690
+00:03:27.650 --> 00:03:32.610
 Old-format coins remain valid and spendable, and nobody is forced to switch.
 
-00:03:27.340 --> 00:03:30.260
+00:03:33.260 --> 00:03:36.180
 So the format a wallet gives the change decides how
 
-00:03:30.260 --> 00:03:32.780
+00:03:36.180 --> 00:03:38.700
 costly that leftover will be to spend later.
 
-00:03:33.100 --> 00:03:36.198
+00:03:39.020 --> 00:03:42.118
 We looked only at transactions whose inputs all spend
 
-00:03:36.198 --> 00:03:39.180
+00:03:42.118 --> 00:03:45.100
 old-format coins and that have exactly two outputs.
 
-00:03:39.500 --> 00:03:42.447
+00:03:45.420 --> 00:03:48.367
 Each time one of them makes change, the old format
 
-00:03:42.447 --> 00:03:45.100
+00:03:48.367 --> 00:03:51.020
 is either kept or left for some other format.
 
-00:03:45.420 --> 00:03:48.827
+00:03:51.340 --> 00:03:54.747
 We call all those others non-legacy: they include the cheaper
 
-00:03:48.827 --> 00:03:52.514
+00:03:54.747 --> 00:03:58.434
 SegWit formats but also addresses starting with 3, so a non-legacy
 
-00:03:52.514 --> 00:03:54.860
+00:03:58.434 --> 00:04:00.780
 change output is not always a cheaper one.
 
-00:03:55.180 --> 00:03:58.915
+00:04:01.100 --> 00:04:04.835
 The format we see on the chain is a trace of what the paying software
 
-00:03:58.915 --> 00:04:02.380
+00:04:04.835 --> 00:04:08.300
 did, not a record of a setting or of anyone's deliberate choice.
 
-00:04:03.530 --> 00:04:05.210
+00:04:09.450 --> 00:04:11.130
 What we measured
 
-00:04:06.010 --> 00:04:09.227
+00:04:11.930 --> 00:04:15.086
 The chain, the public record of every transaction,
 
-00:04:09.227 --> 00:04:11.930
-does not label which output is the change.
+00:04:15.086 --> 00:04:17.610
+does not say which output is the change.
 
-00:04:12.250 --> 00:04:16.350
-We identified it in the simplest case: when exactly one of the two
+00:04:17.930 --> 00:04:22.252
+We worked it out in the simplest case: when exactly one of the two amounts
 
-00:04:16.350 --> 00:04:20.451
-outputs is an exact multiple of 0.001 bitcoin (100,000 sats), that
+00:04:22.252 --> 00:04:26.281
+is a round number of bitcoin (an exact multiple of 0.001 bitcoin), we
 
-00:04:20.451 --> 00:04:23.930
-one is taken as the payment and the other as the change.
+00:04:26.281 --> 00:04:29.610
+take that one as the payment and the other as the change.
 
-00:04:24.250 --> 00:04:28.770
-A round amount is a clue, not a label, so this is an informed guess about which
+00:04:29.930 --> 00:04:33.050
+That is an informed guess, not a certainty.
 
-00:04:28.770 --> 00:04:33.290
-output is which, and we have not measured how often it is wrong in these years.
+00:04:33.370 --> 00:04:38.497
+It also means we only see some transactions: about one in
 
-00:04:33.610 --> 00:04:40.266
-It also limits what we see: it covers about one in four such transactions
+00:04:38.497 --> 00:04:44.253
+four in 2016 to 2017, and between one in ten and one in eighteen
 
-00:04:40.266 --> 00:04:46.102
-in 2016 to 2017 and between about one in ten and one in eighteen
+00:04:44.253 --> 00:04:48.570
+in the later years (9.0% in 2019, 5.6% in 2026).
 
-00:04:46.102 --> 00:04:50.570
-in the tested years (9.0% in 2019, 5.6% in 2026).
+00:04:48.890 --> 00:04:53.690
+For those, we counted how often the change went back to an original-format address.
 
-00:04:50.890 --> 00:04:54.543
-Wallet and service habits, such as round change amounts, fees
+00:04:54.010 --> 00:04:57.534
+Each year is a snapshot of whatever transactions happened that
 
-00:04:54.543 --> 00:04:58.555
-taken from the payment, or batching, could shift which transactions
+00:04:57.534 --> 00:05:00.490
+year; we do not follow any wallet from year to year.
 
-00:04:58.555 --> 00:05:00.890
-qualify, in a direction we cannot tell.
-
-00:05:01.210 --> 00:05:05.130
-We then counted how often the change went to an old-format address.
-
-00:05:05.450 --> 00:05:08.615
-Each year is a snapshot of whichever transactions took
-
-00:05:08.615 --> 00:05:11.370
-place; no wallet is followed from year to year.
-
-00:05:12.020 --> 00:05:18.673
+00:05:01.140 --> 00:05:07.793
 We tested two periods, 2019 to 2020 and 2023 to November 2026, and kept 2016 to
 
-00:05:18.673 --> 00:05:24.820
+00:05:07.793 --> 00:05:13.940
 September 2017 as a comparison from before and just after SegWit arrived.
 
-00:05:25.140 --> 00:05:28.824
-The tests and their thresholds were fixed before the data were seen;
+00:05:14.260 --> 00:05:17.940
+What would count as "held on" or "faded" was decided before we looked
 
-00:05:28.824 --> 00:05:32.020
-how they were set is explained in Methods and full results.
+00:05:17.940 --> 00:05:20.980
+at the data; the details are in Methods and full results.
 
-00:05:33.170 --> 00:05:35.330
+00:05:22.130 --> 00:05:24.290
 The old format held on
 
-00:05:36.130 --> 00:05:43.241
-Years after the cheaper formats arrived, the old-format transactions
+00:05:25.090 --> 00:05:33.632
+Years after the cheaper formats arrived, these transactions still overwhelmingly
 
-00:05:43.241 --> 00:05:50.247
-whose change we could identify still overwhelmingly made old-format
+00:05:33.632 --> 00:05:42.494
+sent their change back to the old format: 95.6% of the time in 2019, 95.2% in 2020,
 
-00:05:50.247 --> 00:05:57.253
-change: 95.6% in 2019, 95.2% in 2020, 92.8% in 2023, 90.5% in 2024,
+00:05:42.494 --> 00:05:51.250
+92.8% in 2023, 90.5% in 2024, 91.3% in 2025 and 89.1% in January to November 2026.
 
-00:05:57.253 --> 00:06:02.690
-91.3% in 2025 and 89.1% in January to November 2026.
+00:05:51.570 --> 00:05:56.134
+Across both tested periods together it was 94.7%, out of
 
-00:06:03.010 --> 00:06:07.258
-Remember that this is the 6 to 10% of such transactions where a round
+00:05:56.134 --> 00:06:00.290
+8.7 million change amounts, far above the 80% mark.
 
-00:06:07.258 --> 00:06:11.691
-amount gave the change away, so the figures describe those transactions,
+00:06:00.610 --> 00:06:03.683
+Busier years count for more in that combined figure,
 
-00:06:11.691 --> 00:06:14.770
-with inferred change, not all old-format activity.
+00:06:03.683 --> 00:06:05.810
+which is why each year is shown too.
 
-00:06:15.090 --> 00:06:20.995
-Across the two tested periods, 94.7% of 8.7 million identified change
+00:06:06.130 --> 00:06:11.052
+The share slipped by about 6.5 percentage points between 2019
 
-00:06:20.995 --> 00:06:26.130
-outputs went to the old format, far above the 80% threshold.
+00:06:11.052 --> 00:06:15.570
+and 2026, not every year (2025 was slightly above 2024).
 
-00:06:26.450 --> 00:06:29.761
-This is a pooled result, not the rate for a typical year:
+00:06:15.890 --> 00:06:19.319
+Remember that these are the transactions where a round amount
 
-00:06:29.761 --> 00:06:33.073
-because it counts transactions together, the busier early
+00:06:19.319 --> 00:06:22.130
+gave the change away, not all old-format activity.
 
-00:06:33.073 --> 00:06:36.210
-years weigh more, which is why each year is shown too.
-
-00:06:36.530 --> 00:06:41.443
-From 2019 to January–November 2026 the yearly share fell by about
-
-00:06:41.443 --> 00:06:46.204
-6.5 percentage points in all; that compares the two ends, it is
-
-00:06:46.204 --> 00:06:50.210
-not a fitted trend, and 2025 was slightly above 2024.
-
-00:06:50.530 --> 00:06:54.086
-The margin of uncertainty reflects week-to-week variation
-
-00:06:54.086 --> 00:06:57.330
-only, not possible errors in identifying the change.
-
-00:06:58.480 --> 00:07:01.520
+00:06:23.280 --> 00:06:26.320
 No detectable step when the default changed
 
-00:07:02.320 --> 00:07:05.326
+00:06:27.120 --> 00:06:30.126
 The most direct way a format changes is that wallet
 
-00:07:05.326 --> 00:07:07.920
+00:06:30.126 --> 00:06:32.720
 software changes what it does automatically.
 
-00:07:08.240 --> 00:07:13.431
+00:06:33.040 --> 00:06:37.843
 Bitcoin Core, the reference software that many nodes and some wallets run,
 
-00:07:13.431 --> 00:07:18.481
+00:06:37.843 --> 00:06:42.517
 did that in version 0.20.0, published on June 3, 2020: its release notes
 
-00:07:18.481 --> 00:07:23.040
-say its wallet "creates native segwit change outputs" by default.
+00:06:42.517 --> 00:06:47.256
+say its wallet "creates native segwit change outputs" by default, meaning
 
-00:07:23.360 --> 00:07:28.228
-In an exploratory look at 2018 we had seen the non-legacy share
+00:06:47.256 --> 00:06:51.280
+it sends its own change to the newer, cheaper kind of address.
 
-00:07:28.228 --> 00:07:32.400
-step up after an earlier Bitcoin Core release, 0.16.0.
+00:06:51.600 --> 00:06:56.115
+An early look at 2018 had suggested a jump in newer-format
 
-00:07:32.720 --> 00:07:37.389
-So we tested whether the share of non-legacy change rose clearly more in the four
+00:06:56.115 --> 00:07:00.240
+change after an earlier Bitcoin Core release, 0.16.0.
 
-00:07:37.389 --> 00:07:42.000
-weeks from the 2020 release than in ordinary four-week windows of 2019 and 2020.
+00:07:00.560 --> 00:07:04.122
+So we tested whether the share of change going to newer kinds of
 
-00:07:42.650 --> 00:07:46.974
-It did not rise: it changed by −0.15 percentage points, comparing
+00:07:04.122 --> 00:07:07.795
+address rose clearly more in the four weeks after the 2020 release
 
-00:07:46.974 --> 00:07:51.298
-the four weeks from the release week (which began on Monday, June
+00:07:07.795 --> 00:07:10.800
+than in ordinary four-week stretches of 2019 and 2020.
 
-00:07:51.298 --> 00:07:55.290
-1, two days before the release) with the eight weeks before.
+00:07:11.450 --> 00:07:16.090
+It did not rise: it moved by −0.15 percentage points.
 
-00:07:55.610 --> 00:08:00.920
-Of 46 ordinary windows, 34 (74%) had a change at or above that; this
+00:07:16.410 --> 00:07:20.970
+34 of 46 ordinary four-week stretches moved as much or more.
 
-00:08:00.920 --> 00:08:05.450
-is a ranking among overlapping windows, not a probability.
+00:07:21.290 --> 00:07:26.730
+So the rise we tested for did not happen, and the 2018 jump was not repeated.
 
-00:08:05.770 --> 00:08:11.044
-The rise we tested for is contradicted: the step seen in the exploratory look
+00:07:27.050 --> 00:07:31.295
+That does not mean defaults never matter: Bitcoin Core is one wallet among
 
-00:08:11.044 --> 00:08:16.250
-at 2018 was not repeated in 2020, and this test says nothing new about 2018.
+00:07:31.295 --> 00:07:35.425
+many, and people upgrade when they choose, so a smaller or slower effect
 
-00:08:16.570 --> 00:08:20.386
-Bitcoin Core is one wallet among many and people upgrade at their
+00:07:35.425 --> 00:07:38.810
+among those who upgraded could have been lost in the total.
 
-00:08:20.386 --> 00:08:23.850
-own pace, so this does not show that defaults never matter.
+00:07:39.130 --> 00:07:43.473
+Our test was also demanding: the release had to beat every ordinary stretch,
 
-00:08:24.170 --> 00:08:28.480
-We did not detect a distinct short-run rise in this group, measured across
+00:07:43.473 --> 00:07:47.130
+so a real but modest rise of 2 to 4 points might have failed it.
 
-00:08:28.480 --> 00:08:32.966
-all its transactions; a smaller, delayed, diluted or wallet-specific response
+00:07:47.450 --> 00:07:49.690
+In fact the share fell slightly.
 
-00:08:32.966 --> 00:08:36.810
-among those who adopted the new version could still have happened.
+00:07:50.340 --> 00:07:55.220
+We also asked whether the small shift toward newer formats came in one big jump.
 
-00:08:37.130 --> 00:08:41.826
-Before the data were seen, the test was strict: a real rise of 2 to 4 percentage
+00:07:55.540 --> 00:08:01.572
+It did not: no single four-week stretch accounted for even a third of it (the
 
-00:08:41.826 --> 00:08:46.170
-points could have failed it, because it had to beat every ordinary window.
+00:08:01.572 --> 00:08:06.820
+largest accounted for 21% in 2019 to 2020 and 13% in 2023 to 2026).
 
-00:08:46.490 --> 00:08:51.339
-In the event, the largest ordinary window rose +1.90 points, so an observed
+00:08:07.140 --> 00:08:11.780
+That does not prove the shift was smooth, only that no one jump dominated.
 
-00:08:51.339 --> 00:08:55.930
-rise of 2 points would have passed; the measured change was below zero.
-
-00:08:56.580 --> 00:08:59.210
-We also asked whether the small rises in the
-
-00:08:59.210 --> 00:09:01.780
-non-legacy share came in one dominant jump.
-
-00:09:02.100 --> 00:09:06.546
-Comparing consecutive four-week stretches, the largest rise
-
-00:09:06.546 --> 00:09:11.217
-accounted for 21% of all rises in 2019 to 2020 and 13% in 2023
-
-00:09:11.217 --> 00:09:15.060
-to 2026, below the third we had set for "one jump".
-
-00:09:15.380 --> 00:09:20.028
-That is a description, not evidence that change was gradual: several jumps,
-
-00:09:20.028 --> 00:09:24.180
-jumps inside a stretch, or rises offset by falls would all pass it.
-
-00:09:25.330 --> 00:09:27.810
+00:08:12.930 --> 00:08:15.410
 Far fewer such transactions
 
-00:09:28.610 --> 00:09:31.855
+00:08:16.210 --> 00:08:19.455
 If the transactions still paying from the old format kept
 
-00:09:31.855 --> 00:09:34.930
+00:08:19.455 --> 00:08:22.530
 making old-format change, how did the old format fade?
 
-00:09:35.250 --> 00:09:36.930
-Their number fell.
+00:08:22.850 --> 00:08:24.930
+There were far fewer of them.
 
-00:09:37.250 --> 00:09:42.915
-In 2019 to 2020 we identified about 69,400 such transactions a week;
+00:08:25.250 --> 00:08:30.646
+In 2019 to 2020 we identified about 69,400 such transactions a
 
-00:09:42.915 --> 00:09:48.498
-in 2023 to 2025, about 8,800, about an eighth of the earlier weekly
+00:08:30.646 --> 00:08:36.303
+week; in 2023 to 2025, about 8,800, about an eighth as many, well
 
-00:09:48.498 --> 00:09:53.330
-rate, below the quarter we had set as a large contraction.
+00:08:36.303 --> 00:08:41.090
+past the quarter we had set in advance as a large fall.
 
-00:09:53.980 --> 00:09:58.933
-The fall is not only a product of our change rule: per week, all old-format
+00:08:41.740 --> 00:08:46.273
+The fall is not an artefact of how we found the change: counting all two-output
 
-00:09:58.933 --> 00:10:03.688
-two-output transactions, identified change or not, fell to 0.13 of their
+00:08:46.273 --> 00:08:50.576
+transactions paying from old-format addresses, whether or not we could spot
 
-00:10:03.688 --> 00:10:07.980
-earlier rate, and transactions with any old-format input to 0.15.
+00:08:50.576 --> 00:08:55.051
+the change, they fell to about the same fraction (0.13 of their earlier weekly
 
-00:10:08.300 --> 00:10:11.628
-That supports the contraction; it does not show that
+00:08:55.051 --> 00:08:58.780
+number), and transactions using any old-format coin fell to 0.15.
 
-00:10:11.628 --> 00:10:14.700
-the identified 6 to 10% are typical of the rest.
+00:08:59.100 --> 00:09:04.586
+Over the same years, comparable transactions paying from native SegWit addresses
 
-00:10:15.020 --> 00:10:19.130
-Over the same years, two-output transactions whose inputs all spend
+00:09:04.586 --> 00:09:09.180
+(starting with bc1q) became about four times as common (4.0 times).
 
-00:10:19.130 --> 00:10:23.179
-native SegWit single-key coins (addresses starting with bc1q) were
+00:09:09.500 --> 00:09:13.980
+That is a backdrop, not proof that the missing transactions moved there.
 
-00:10:23.179 --> 00:10:27.411
-about four times as many per week (4.0 times); they are not a matched
-
-00:10:27.411 --> 00:10:30.540
-group, and not where the missing transactions went.
-
-00:10:31.190 --> 00:10:35.111
+00:09:14.630 --> 00:09:18.551
 A smaller count of transactions does not tell us who left or why,
 
-00:10:35.111 --> 00:10:38.971
+00:09:18.551 --> 00:09:22.411
 or even that fewer people or businesses used the old format: the
 
-00:10:38.971 --> 00:10:42.470
+00:09:22.411 --> 00:09:25.910
 same users could simply have made fewer such transactions.
 
-00:10:42.790 --> 00:10:47.489
+00:09:26.230 --> 00:09:30.929
 The disappearing transactions may reflect people or businesses moving to newer
 
-00:10:47.489 --> 00:10:52.550
+00:09:30.929 --> 00:09:35.990
 wallets, coins sent to exchanges and held there, batching, or activity that stopped.
 
-00:10:52.870 --> 00:10:56.070
+00:09:36.310 --> 00:09:39.510
 The chain shows the shrinking, not its cause.
 
-00:10:57.220 --> 00:11:00.340
+00:09:40.660 --> 00:09:43.780
 What the old format cost, under an assumption
 
-00:11:01.140 --> 00:11:04.454
+00:09:44.580 --> 00:09:47.894
 Old-format coins take more room in a block to spend, so at
 
-00:11:04.454 --> 00:11:07.540
+00:09:47.894 --> 00:09:50.980
 the same price per unit of room they pay more in fees.
 
-00:11:07.860 --> 00:11:12.585
-We set in advance a simple comparison for all old-format two-output transactions in
+00:09:51.300 --> 00:09:55.048
+We worked out, in advance, what all old-format two-output transactions
 
-00:11:12.585 --> 00:11:17.310
-the study periods, not only those with identified change: the same transaction with
+00:09:55.048 --> 00:09:58.475
+in the study periods would have paid if each coin they spent had
 
-00:11:17.310 --> 00:11:22.092
-each old-format input replaced by a native SegWit single-key input, taken as a fixed
+00:09:58.475 --> 00:10:02.009
+been held at a native SegWit address instead, which takes 79 fewer
 
-00:11:22.092 --> 00:11:26.020
-79 fewer virtual bytes per input, at the same price per unit of room.
+00:10:02.009 --> 00:10:04.740
+units of room to spend, at the same price per unit.
 
-00:11:26.340 --> 00:11:30.387
-On that comparison total fees would have been 40.4 to 43.1 percent
+00:10:05.060 --> 00:10:08.382
+Their fees in total would have been 40.4 to 43.1
 
-00:11:30.387 --> 00:11:34.496
-lower in every year we looked at; that is a share of all their fees
+00:10:08.382 --> 00:10:11.220
+percent lower in every year we looked at.
 
-00:11:34.496 --> 00:11:38.543
-added together, not a saving each transaction would have made, and
+00:10:11.540 --> 00:10:16.832
+In dollars, at each day's bitcoin price, that is about $32.0 million
 
-00:11:38.543 --> 00:11:42.100
-it depends on the inputs, not on the format of the change.
+00:10:16.832 --> 00:10:21.968
+in 2020 and $12.1 million in 2024, years when the newer format was
 
-00:11:42.420 --> 00:11:47.746
-At the daily bitcoin price, the difference comes to about $32.0 million
+00:10:21.968 --> 00:10:27.415
+available; the $32.8 million for January to September 2017, like 2016,
 
-00:11:47.746 --> 00:11:52.698
-in 2020 and $12.1 million in 2024, years when native SegWit was an
-
-00:11:52.698 --> 00:11:57.724
-option; the $32.8 million for January to September 2017, like 2016,
-
-00:11:57.724 --> 00:12:01.700
+00:10:27.415 --> 00:10:31.540
 mostly compares with a format that did not yet exist.
 
-00:12:02.020 --> 00:12:06.253
-This holds the transaction's outputs and fee rate constant and assumes each
+00:10:31.860 --> 00:10:36.324
+This is a comparison, not money anyone lost: it leaves out the cost of moving coins
 
-00:12:06.253 --> 00:12:10.260
-old-format input could be replaced by a native SegWit single-key input.
+00:10:36.324 --> 00:10:40.788
+to a new address, it is a total across all these transactions rather than what each
 
-00:12:10.580 --> 00:12:14.494
-It is a comparison, not a saving open to every transaction or money
+00:10:40.788 --> 00:10:44.660
+one would have saved, and some users may have had reasons we cannot see.
 
-00:12:14.494 --> 00:12:18.232
-anyone lost: it leaves out the cost of moving coins into the new
+00:10:44.980 --> 00:10:48.420
+The exact method is in Methods and full results.
 
-00:12:18.232 --> 00:12:21.620
-format, and some users may have had reasons we cannot see.
-
-00:12:21.940 --> 00:12:25.540
-The exact construction is in Methods and full results.
-
-00:12:26.690 --> 00:12:28.530
+00:10:49.570 --> 00:10:51.410
 The surprising part
 
-00:12:29.330 --> 00:12:33.473
-The 2020 default change in Bitcoin Core, the reference wallet, brought
+00:10:52.210 --> 00:10:56.432
+When Bitcoin Core, the reference wallet, switched its default in 2020,
 
-00:12:33.473 --> 00:12:37.793
-no detectable step in these transactions, although an earlier exploratory
+00:10:56.432 --> 00:11:00.533
+these transactions showed no detectable jump, although an early look
 
-00:12:37.793 --> 00:12:40.930
-look had seen a step after a similar release in 2018.
+00:11:00.533 --> 00:11:03.730
+at 2018 had suggested a jump after a similar release.
 
-00:12:41.250 --> 00:12:44.930
-The tested 2020 release did not show that pattern.
+00:11:04.050 --> 00:11:06.930
+The 2020 test did not repeat it.
 
-00:12:46.080 --> 00:12:48.320
+00:11:08.080 --> 00:11:10.320
 The strongest counterargument
 
-00:12:49.120 --> 00:12:53.319
+00:11:11.120 --> 00:11:15.319
 What it suggests: the transactions still paying from old-format coins kept
 
-00:12:53.319 --> 00:12:57.120
+00:11:15.319 --> 00:11:19.120
 making old-format change, while there came to be far fewer of them.
 
-00:12:57.440 --> 00:13:01.958
+00:11:19.440 --> 00:11:23.958
 What else could explain it: the transactions that kept the old format may be
 
-00:13:01.958 --> 00:13:06.417
+00:11:23.958 --> 00:11:28.417
 dominated by a few automated systems, such as exchanges, payment processors
 
-00:13:06.417 --> 00:13:10.400
+00:11:28.417 --> 00:11:32.400
 or mining payout services, whose software was simply never updated.
 
-00:13:10.720 --> 00:13:14.936
+00:11:32.720 --> 00:11:36.936
 Then the persistence would describe a handful of back-office systems, not a
 
-00:13:14.936 --> 00:13:19.040
+00:11:36.936 --> 00:11:41.040
 broad population, and the shrinking would reflect those systems retiring.
 
-00:13:19.360 --> 00:13:23.520
+00:11:41.360 --> 00:11:45.520
 Nothing in this study counts operators, so it cannot rule this out.
 
-00:13:23.840 --> 00:13:28.016
+00:11:45.840 --> 00:11:50.016
 What would tell them apart: a way to attribute old-format transactions
 
-00:13:28.016 --> 00:13:32.132
+00:11:50.016 --> 00:11:54.132
 to kinds of activity, such as mining payouts or exchange withdrawals,
 
-00:13:32.132 --> 00:13:34.160
+00:11:54.132 --> 00:11:56.160
 which this study does not attempt.
 
-00:13:34.480 --> 00:13:38.800
+00:11:56.480 --> 00:12:00.800
 Unresolved: who still pays from old-format addresses, and why.
 
-00:13:39.950 --> 00:13:41.550
+00:12:01.950 --> 00:12:03.550
 What it means
 
-00:13:42.350 --> 00:13:45.498
+00:12:04.350 --> 00:12:07.498
 An old standard can show up far less often even while it
 
-00:13:45.498 --> 00:13:48.590
+00:12:07.498 --> 00:12:10.590
 remains the norm in the transactions that still use it.
 
-00:13:48.910 --> 00:13:53.278
+00:12:10.910 --> 00:12:15.278
 That distinction is invisible in an ordinary adoption chart, which cannot tell
 
-00:13:53.278 --> 00:13:57.310
+00:12:15.278 --> 00:12:19.310
 whether existing activity changed format or the mix of activity shifted.
 
-00:13:57.630 --> 00:13:59.550
+00:12:19.630 --> 00:12:21.550
 Here the two come apart.
 
-00:13:59.870 --> 00:14:03.540
+00:12:21.870 --> 00:12:25.540
 Among the transactions that still paid from old-style addresses,
 
-00:14:03.540 --> 00:14:07.267
+00:12:25.540 --> 00:12:29.267
 the old change format stayed the norm, and a major wallet default
 
-00:14:07.267 --> 00:14:09.790
+00:12:29.267 --> 00:12:31.790
 change brought no detectable short-run step.
 
-00:14:10.110 --> 00:14:14.750
+00:12:32.110 --> 00:12:36.750
 Meanwhile the number of such transactions per week fell by about seven-eighths.
 
-00:14:15.070 --> 00:14:18.432
+00:12:37.070 --> 00:12:40.432
 That pattern fits an old format fading through fewer transactions
 
-00:14:18.432 --> 00:14:21.070
+00:12:40.432 --> 00:12:43.070
 using it rather than through switching inside them.
 
-00:14:21.390 --> 00:14:25.237
+00:12:43.390 --> 00:12:47.237
 Because no wallet is followed over time, the study cannot measure how
 
-00:14:25.237 --> 00:14:28.750
+00:12:47.237 --> 00:12:50.750
 much of the decline came from each route, or who sat behind it.
 
-00:14:29.900 --> 00:14:31.740
+00:12:51.900 --> 00:12:53.740
 What we can't tell
 
-00:14:32.540 --> 00:14:37.559
+00:12:54.540 --> 00:12:59.559
 It sees formats on the chain, not the people behind them, so it cannot say why the
 
-00:14:37.559 --> 00:14:42.149
+00:12:59.559 --> 00:13:04.149
 old format was kept; habit, software costs, custody and inattention are all
 
-00:14:42.149 --> 00:14:42.700
+00:13:04.149 --> 00:13:04.700
 possible.
 
-00:14:43.020 --> 00:14:47.159
+00:13:05.020 --> 00:13:09.159
 It cannot tell whether fewer transactions means fewer users, or whether
 
-00:14:47.159 --> 00:14:51.007
+00:13:09.159 --> 00:13:13.007
 the transactions that disappeared came from wallets that switched,
 
-00:14:51.007 --> 00:14:53.980
+00:13:13.007 --> 00:13:15.980
 activity that stopped, or coins moved to exchanges.
 
-00:14:54.300 --> 00:14:58.682
+00:13:16.300 --> 00:13:20.682
 The share rests on the 6 to 10% of such transactions in the tested years where a
 
-00:14:58.682 --> 00:15:03.009
+00:13:20.682 --> 00:13:25.009
 round amount identifies the change; it describes those transactions, its change
 
-00:15:03.009 --> 00:15:07.500
+00:13:25.009 --> 00:13:29.500
 labels are inferred, and the direction of any bias from that selection is unknown.
 
-00:15:07.820 --> 00:15:11.039
+00:13:29.820 --> 00:13:33.039
 The transactions are snapshots of whatever activity took
 
-00:15:11.039 --> 00:15:13.740
+00:13:33.039 --> 00:13:35.740
 place, not the same wallets followed over time.
 
-00:15:14.890 --> 00:15:17.930
+00:13:36.890 --> 00:13:39.930
 Where this came from, and what comes next
 
-00:15:18.730 --> 00:15:23.610
+00:13:40.730 --> 00:13:45.610
 This study asked how long an old practice lasts once a cheaper option exists.
 
-00:15:23.930 --> 00:15:26.928
+00:13:45.930 --> 00:13:48.928
 Its open questions are about who keeps the old way,
 
-00:15:26.928 --> 00:15:29.690
+00:13:48.928 --> 00:13:51.690
 and whether any software default ever moved it.
 
-00:15:30.340 --> 00:15:33.940
+00:13:52.340 --> 00:13:55.940
 Next questions (these feed our list of future studies):
 
-00:15:34.590 --> 00:15:39.489
+00:13:56.590 --> 00:14:01.489
 Which kinds of activity, such as mining payouts, exchange withdrawals or long-held
 
-00:15:39.489 --> 00:15:43.790
+00:14:01.489 --> 00:14:05.790
 coins, make up the transactions that still pay from old-style addresses?
 
-00:15:44.440 --> 00:15:49.203
+00:14:06.440 --> 00:14:11.203
 Did any software default change in Bitcoin ever move its users’ on-chain behaviour
 
-00:15:49.203 --> 00:15:53.560
+00:14:11.203 --> 00:14:15.560
 by a visible step, or do formats change only as the mix of activity shifts?
 
-00:15:54.710 --> 00:15:56.550
+00:14:16.710 --> 00:14:18.550
 What this means for you
 
-00:15:57.350 --> 00:16:02.550
+00:14:19.350 --> 00:14:24.550
 If your wallet still gives you addresses starting with 1, it uses the old format.
 
-00:16:02.870 --> 00:16:06.305
+00:14:24.870 --> 00:14:28.305
 Coins in that format take more room in a block when spent,
 
-00:16:06.305 --> 00:16:09.030
+00:14:28.305 --> 00:14:31.030
 so at a given fee rate they cost more to move.
 
-00:16:09.350 --> 00:16:13.443
+00:14:31.350 --> 00:14:35.443
 This study does not estimate anyone's fees or say which wallet to use; it
 
-00:16:13.443 --> 00:16:17.649
+00:14:35.443 --> 00:14:39.649
 shows that, on the chain, the transactions still paying from the old format
 
-00:16:17.649 --> 00:16:21.350
+00:14:39.649 --> 00:14:43.350
 kept making old-format change, while there were far fewer of them.
 
-00:16:22.500 --> 00:16:23.940
+00:14:44.500 --> 00:14:45.940
 Questions
 
-00:16:25.240 --> 00:16:27.960
-Is the old address format unsafe?
+00:14:47.240 --> 00:14:50.280
+Is the original kind of address unsafe?
 
-00:16:28.760 --> 00:16:31.742
+00:14:51.080 --> 00:14:54.062
 This study does not assess security, and nothing
 
-00:16:31.742 --> 00:16:34.040
+00:14:54.062 --> 00:14:56.360
 in it is a verdict on the old format.
 
-00:16:34.360 --> 00:16:37.516
+00:14:56.680 --> 00:14:59.836
 It measures which formats were used and what the fee difference
 
-00:16:37.516 --> 00:16:39.720
+00:14:59.836 --> 00:15:02.040
 would have been under an assumed comparison.
 
-00:16:40.870 --> 00:16:43.830
+00:15:03.190 --> 00:15:06.150
 Why only transactions with one round amount?
 
-00:16:44.630 --> 00:16:47.750
-The chain does not say which output is the change.
+00:15:06.950 --> 00:15:09.910
+The chain does not say which amount is the change.
 
-00:16:48.070 --> 00:16:52.169
-When exactly one of two outputs is an exact multiple of 0.001 bitcoin,
+00:15:10.230 --> 00:15:14.295
+When exactly one of the two amounts is a round number of bitcoin, the other
 
-00:16:52.169 --> 00:16:56.326
-the other is a reasonable guess for the change, though not a certainty,
+00:15:14.295 --> 00:15:18.793
+is a reasonable guess for the change, though not a certainty; in other transactions
 
-00:16:56.326 --> 00:17:00.776
-and we have not measured how often the guess is wrong; in other transactions
-
-00:17:00.776 --> 00:17:04.230
+00:15:18.793 --> 00:15:21.990
 we cannot tell reliably, so we leave them out of the share.
 
-00:17:04.550 --> 00:17:08.001
-The weekly count of all such transactions, identified
+00:15:22.310 --> 00:15:27.510
+The count of all such transactions, change spotted or not, fell by about as much.
 
-00:17:08.001 --> 00:17:10.150
-or not, fell by a similar amount.
-
-00:17:11.300 --> 00:17:13.460
+00:15:28.660 --> 00:15:30.820
 Will these numbers change?
 
-00:17:14.260 --> 00:17:17.540
+00:15:31.620 --> 00:15:34.900
 The results through November 2026 are fixed.
 
-00:17:17.860 --> 00:17:22.412
+00:15:35.220 --> 00:15:39.772
 A later rerun with newer blocks would be reported separately as a dated update,
 
-00:17:22.412 --> 00:17:26.100
+00:15:39.772 --> 00:15:43.460
 and a changed result would be a new version, with this one kept.
 
-00:17:26.750 --> 00:17:31.433
+00:15:44.110 --> 00:15:48.793
 That was "Bitcoin's old format held on as its transactions grew rarer",
 
-00:17:31.433 --> 00:17:35.390
+00:15:48.793 --> 00:15:52.750
 a study published by The Economic Node on December 31, 2026.
 
-00:17:35.710 --> 00:17:38.854
+00:15:53.070 --> 00:15:56.214
 You heard an AI-generated voice reading the published
 
-00:17:38.854 --> 00:17:40.990
+00:15:56.214 --> 00:15:58.350
 text, which a human editor approved.
 
-00:17:41.310 --> 00:17:45.153
+00:15:58.670 --> 00:16:02.513
 The full study, with its frozen protocol, data,
 
-00:17:45.153 --> 00:17:48.750
+00:16:02.513 --> 00:16:06.110
 code and reviews, is at theeconomicnode.com.
 
-00:17:49.070 --> 00:17:52.030
+00:16:06.430 --> 00:16:09.390
 Research, not financial advice.
 

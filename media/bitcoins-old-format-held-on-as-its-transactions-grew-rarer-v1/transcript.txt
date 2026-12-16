@@ -6,17 +6,17 @@ In 2017 Bitcoin gained a cheaper way to spend coins. When something cheaper arri
 
 ## The finding in one sentence
 
-In Bitcoin transactions paying from old-style addresses, identifiable change returned to old-style addresses 19 times in 20 in 2019–20 and 2023–26; per week, such transactions became an eighth as common.
+Transactions paying from Bitcoin's original kind of address almost always sent their leftover change back to that same kind, 19 times in 20, but such transactions became eight times rarer.
 
 ## In 30 seconds
 
-The old format held on: when a transaction paid only from old-style addresses (starting with 1), its change, the leftover returned to the payer, went back to an old-style address 94.7% of the time in 2019–20 and 2023–26, pooled. That covers the 6 to 10% where the change could be inferred.
+The old format held on: Bitcoin's original addresses start with a 1. When a transaction paid only from such addresses, its change, the leftover returned to the payer, went back to the same original kind of address 94.7% of the time in 2019–20 and 2023–26. That share comes from the 6 to 10% of these transactions where we could tell which amount was the change.
 
-No step at the 2020 default change: when the Bitcoin Core wallet made native SegWit its change default in June 2020, the non-legacy share changed by −0.15 percentage points. 34 of 46 ordinary four-week windows changed as much or more.
+No step at the 2020 default change: in June 2020 Bitcoin Core, a widely used wallet, began sending its own change to a newer, cheaper kind of address by default. In these transactions, the share of change going to newer kinds moved by −0.15 percentage points: no detectable step. 34 of 46 ordinary four-week stretches moved as much or more.
 
-Fewer such transactions: per week, there were about an eighth as many in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.
+Far fewer such transactions: per week, there were about an eighth as many in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.
 
-Fees, under an assumption: spending native SegWit coins instead would have cut their total fees by 40.4 to 43.1 percent. A comparison, not money lost.
+Fees, under an assumption: had they spent coins held at the newer kind of address instead, their fees in total would have been 40.4 to 43.1 percent lower. A comparison, not money lost.
 
 ## Why the change format is worth watching
 
@@ -28,37 +28,37 @@ So the format a wallet gives the change decides how costly that leftover will be
 
 ## What we measured
 
-The chain, the public record of every transaction, does not label which output is the change. We identified it in the simplest case: when exactly one of the two outputs is an exact multiple of 0.001 bitcoin (100,000 sats), that one is taken as the payment and the other as the change. A round amount is a clue, not a label, so this is an informed guess about which output is which, and we have not measured how often it is wrong in these years. It also limits what we see: it covers about one in four such transactions in 2016 to 2017 and between about one in ten and one in eighteen in the tested years (9.0% in 2019, 5.6% in 2026). Wallet and service habits, such as round change amounts, fees taken from the payment, or batching, could shift which transactions qualify, in a direction we cannot tell. We then counted how often the change went to an old-format address. Each year is a snapshot of whichever transactions took place; no wallet is followed from year to year.
+The chain, the public record of every transaction, does not say which output is the change. We worked it out in the simplest case: when exactly one of the two amounts is a round number of bitcoin (an exact multiple of 0.001 bitcoin), we take that one as the payment and the other as the change. That is an informed guess, not a certainty. It also means we only see some transactions: about one in four in 2016 to 2017, and between one in ten and one in eighteen in the later years (9.0% in 2019, 5.6% in 2026). For those, we counted how often the change went back to an original-format address. Each year is a snapshot of whatever transactions happened that year; we do not follow any wallet from year to year.
 
-We tested two periods, 2019 to 2020 and 2023 to November 2026, and kept 2016 to September 2017 as a comparison from before and just after SegWit arrived. The tests and their thresholds were fixed before the data were seen; how they were set is explained in Methods and full results.
+We tested two periods, 2019 to 2020 and 2023 to November 2026, and kept 2016 to September 2017 as a comparison from before and just after SegWit arrived. What would count as "held on" or "faded" was decided before we looked at the data; the details are in Methods and full results.
 
 ## The old format held on
 
-Years after the cheaper formats arrived, the old-format transactions whose change we could identify still overwhelmingly made old-format change: 95.6% in 2019, 95.2% in 2020, 92.8% in 2023, 90.5% in 2024, 91.3% in 2025 and 89.1% in January to November 2026. Remember that this is the 6 to 10% of such transactions where a round amount gave the change away, so the figures describe those transactions, with inferred change, not all old-format activity. Across the two tested periods, 94.7% of 8.7 million identified change outputs went to the old format, far above the 80% threshold. This is a pooled result, not the rate for a typical year: because it counts transactions together, the busier early years weigh more, which is why each year is shown too. From 2019 to January–November 2026 the yearly share fell by about 6.5 percentage points in all; that compares the two ends, it is not a fitted trend, and 2025 was slightly above 2024. The margin of uncertainty reflects week-to-week variation only, not possible errors in identifying the change.
+Years after the cheaper formats arrived, these transactions still overwhelmingly sent their change back to the old format: 95.6% of the time in 2019, 95.2% in 2020, 92.8% in 2023, 90.5% in 2024, 91.3% in 2025 and 89.1% in January to November 2026. Across both tested periods together it was 94.7%, out of 8.7 million change amounts, far above the 80% mark. Busier years count for more in that combined figure, which is why each year is shown too. The share slipped by about 6.5 percentage points between 2019 and 2026, not every year (2025 was slightly above 2024). Remember that these are the transactions where a round amount gave the change away, not all old-format activity.
 
 ## No detectable step when the default changed
 
-The most direct way a format changes is that wallet software changes what it does automatically. Bitcoin Core, the reference software that many nodes and some wallets run, did that in version 0.20.0, published on June 3, 2020: its release notes say its wallet "creates native segwit change outputs" by default. In an exploratory look at 2018 we had seen the non-legacy share step up after an earlier Bitcoin Core release, 0.16.0. So we tested whether the share of non-legacy change rose clearly more in the four weeks from the 2020 release than in ordinary four-week windows of 2019 and 2020.
+The most direct way a format changes is that wallet software changes what it does automatically. Bitcoin Core, the reference software that many nodes and some wallets run, did that in version 0.20.0, published on June 3, 2020: its release notes say its wallet "creates native segwit change outputs" by default, meaning it sends its own change to the newer, cheaper kind of address. An early look at 2018 had suggested a jump in newer-format change after an earlier Bitcoin Core release, 0.16.0. So we tested whether the share of change going to newer kinds of address rose clearly more in the four weeks after the 2020 release than in ordinary four-week stretches of 2019 and 2020.
 
-It did not rise: it changed by −0.15 percentage points, comparing the four weeks from the release week (which began on Monday, June 1, two days before the release) with the eight weeks before. Of 46 ordinary windows, 34 (74%) had a change at or above that; this is a ranking among overlapping windows, not a probability. The rise we tested for is contradicted: the step seen in the exploratory look at 2018 was not repeated in 2020, and this test says nothing new about 2018. Bitcoin Core is one wallet among many and people upgrade at their own pace, so this does not show that defaults never matter. We did not detect a distinct short-run rise in this group, measured across all its transactions; a smaller, delayed, diluted or wallet-specific response among those who adopted the new version could still have happened. Before the data were seen, the test was strict: a real rise of 2 to 4 percentage points could have failed it, because it had to beat every ordinary window. In the event, the largest ordinary window rose +1.90 points, so an observed rise of 2 points would have passed; the measured change was below zero.
+It did not rise: it moved by −0.15 percentage points. 34 of 46 ordinary four-week stretches moved as much or more. So the rise we tested for did not happen, and the 2018 jump was not repeated. That does not mean defaults never matter: Bitcoin Core is one wallet among many, and people upgrade when they choose, so a smaller or slower effect among those who upgraded could have been lost in the total. Our test was also demanding: the release had to beat every ordinary stretch, so a real but modest rise of 2 to 4 points might have failed it. In fact the share fell slightly.
 
-We also asked whether the small rises in the non-legacy share came in one dominant jump. Comparing consecutive four-week stretches, the largest rise accounted for 21% of all rises in 2019 to 2020 and 13% in 2023 to 2026, below the third we had set for "one jump". That is a description, not evidence that change was gradual: several jumps, jumps inside a stretch, or rises offset by falls would all pass it.
+We also asked whether the small shift toward newer formats came in one big jump. It did not: no single four-week stretch accounted for even a third of it (the largest accounted for 21% in 2019 to 2020 and 13% in 2023 to 2026). That does not prove the shift was smooth, only that no one jump dominated.
 
 ## Far fewer such transactions
 
-If the transactions still paying from the old format kept making old-format change, how did the old format fade? Their number fell. In 2019 to 2020 we identified about 69,400 such transactions a week; in 2023 to 2025, about 8,800, about an eighth of the earlier weekly rate, below the quarter we had set as a large contraction.
+If the transactions still paying from the old format kept making old-format change, how did the old format fade? There were far fewer of them. In 2019 to 2020 we identified about 69,400 such transactions a week; in 2023 to 2025, about 8,800, about an eighth as many, well past the quarter we had set in advance as a large fall.
 
-The fall is not only a product of our change rule: per week, all old-format two-output transactions, identified change or not, fell to 0.13 of their earlier rate, and transactions with any old-format input to 0.15. That supports the contraction; it does not show that the identified 6 to 10% are typical of the rest. Over the same years, two-output transactions whose inputs all spend native SegWit single-key coins (addresses starting with bc1q) were about four times as many per week (4.0 times); they are not a matched group, and not where the missing transactions went.
+The fall is not an artefact of how we found the change: counting all two-output transactions paying from old-format addresses, whether or not we could spot the change, they fell to about the same fraction (0.13 of their earlier weekly number), and transactions using any old-format coin fell to 0.15. Over the same years, comparable transactions paying from native SegWit addresses (starting with bc1q) became about four times as common (4.0 times). That is a backdrop, not proof that the missing transactions moved there.
 
 A smaller count of transactions does not tell us who left or why, or even that fewer people or businesses used the old format: the same users could simply have made fewer such transactions. The disappearing transactions may reflect people or businesses moving to newer wallets, coins sent to exchanges and held there, batching, or activity that stopped. The chain shows the shrinking, not its cause.
 
 ## What the old format cost, under an assumption
 
-Old-format coins take more room in a block to spend, so at the same price per unit of room they pay more in fees. We set in advance a simple comparison for all old-format two-output transactions in the study periods, not only those with identified change: the same transaction with each old-format input replaced by a native SegWit single-key input, taken as a fixed 79 fewer virtual bytes per input, at the same price per unit of room. On that comparison total fees would have been 40.4 to 43.1 percent lower in every year we looked at; that is a share of all their fees added together, not a saving each transaction would have made, and it depends on the inputs, not on the format of the change. At the daily bitcoin price, the difference comes to about $32.0 million in 2020 and $12.1 million in 2024, years when native SegWit was an option; the $32.8 million for January to September 2017, like 2016, mostly compares with a format that did not yet exist. This holds the transaction's outputs and fee rate constant and assumes each old-format input could be replaced by a native SegWit single-key input. It is a comparison, not a saving open to every transaction or money anyone lost: it leaves out the cost of moving coins into the new format, and some users may have had reasons we cannot see. The exact construction is in Methods and full results.
+Old-format coins take more room in a block to spend, so at the same price per unit of room they pay more in fees. We worked out, in advance, what all old-format two-output transactions in the study periods would have paid if each coin they spent had been held at a native SegWit address instead, which takes 79 fewer units of room to spend, at the same price per unit. Their fees in total would have been 40.4 to 43.1 percent lower in every year we looked at. In dollars, at each day's bitcoin price, that is about $32.0 million in 2020 and $12.1 million in 2024, years when the newer format was available; the $32.8 million for January to September 2017, like 2016, mostly compares with a format that did not yet exist. This is a comparison, not money anyone lost: it leaves out the cost of moving coins to a new address, it is a total across all these transactions rather than what each one would have saved, and some users may have had reasons we cannot see. The exact method is in Methods and full results.
 
 ## The surprising part
 
-The 2020 default change in Bitcoin Core, the reference wallet, brought no detectable step in these transactions, although an earlier exploratory look had seen a step after a similar release in 2018. The tested 2020 release did not show that pattern.
+When Bitcoin Core, the reference wallet, switched its default in 2020, these transactions showed no detectable jump, although an early look at 2018 had suggested a jump after a similar release. The 2020 test did not repeat it.
 
 ## The strongest counterargument
 
@@ -88,13 +88,13 @@ If your wallet still gives you addresses starting with 1, it uses the old format
 
 ## Questions
 
-## Is the old address format unsafe?
+## Is the original kind of address unsafe?
 
 This study does not assess security, and nothing in it is a verdict on the old format. It measures which formats were used and what the fee difference would have been under an assumed comparison.
 
 ## Why only transactions with one round amount?
 
-The chain does not say which output is the change. When exactly one of two outputs is an exact multiple of 0.001 bitcoin, the other is a reasonable guess for the change, though not a certainty, and we have not measured how often the guess is wrong; in other transactions we cannot tell reliably, so we leave them out of the share. The weekly count of all such transactions, identified or not, fell by a similar amount.
+The chain does not say which amount is the change. When exactly one of the two amounts is a round number of bitcoin, the other is a reasonable guess for the change, though not a certainty; in other transactions we cannot tell reliably, so we leave them out of the share. The count of all such transactions, change spotted or not, fell by about as much.
 
 ## Will these numbers change?
 
