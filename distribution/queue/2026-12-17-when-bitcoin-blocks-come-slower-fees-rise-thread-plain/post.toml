@@ -1,0 +1,53 @@
+# Plain, standalone replacement for 2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-thread (founder, Dec 16, 2026: the original was too technical or answered a question the reader never saw; it is deleted from every platform).
+id = "2026-12-17-when-bitcoin-blocks-come-slower-fees-rise-thread-plain"
+kind = "study"
+scheduled = 2026-12-17T16:30:00Z
+platforms = ["bluesky", "nostr", "x"]
+source = "https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"
+
+[labels]
+format = "thread"
+hook = "finding"
+angle = "finding"
+link_position = "last"
+visual = "chart"
+
+[[claims]]
+claim = """From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions."""
+support = """study.json finding_sentence (on the page): 'From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.'"""
+
+[[claims]]
+claim = """Bitcoin aims for 144 blocks a day; 10% slower blocks went with a typical fee rate about 36% higher, allowing for price moves; cheapest about 79%, priciest about 16%; fullness and concentration not settled; behaviour not intentions"""
+support = """Page, 'In 30 seconds': 'Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves.' 'Cheapest transactions moved most: about 79% higher at the cheap end of the market ... and about 16% higher at the dear end.' 'Two open questions: whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.' 'Behaviour, not intentions: this cannot say what any miner intended.'"""
+
+[[parts]]
+text = """Bitcoin aims for 144 blocks a day, but the pace drifts as mining power joins or leaves.
+
+From 2016 to 2024, when blocks came 10% slower, the typical fee per unit of block space was about 36% higher, even allowing for bitcoin's price. When blocks came faster, fees fell."""
+[[parts.images]]
+file = "scatter.png"
+alt = """Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9."""
+url = "https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/cards/scatter.png"
+
+[[parts]]
+text = """The cheapest transactions were hit hardest: about 79% higher fees when blocks came 10% slower, against about 16% for the priciest."""
+
+[[parts]]
+text = """We could not tell whether full blocks or a few big mining pools make this stronger. It shows how fees moved, not what miners intended.
+
+https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
+
+[[variants.x.parts]]
+text = """Bitcoin aims for 144 blocks a day, but the pace drifts as mining power joins or leaves.
+
+From 2016 to 2024, when blocks came 10% slower, the typical fee per unit of block space was about 36% higher, even allowing for bitcoin's price. When blocks came faster, fees fell."""
+[[variants.x.parts.images]]
+file = "scatter.png"
+alt = """Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9."""
+url = "https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/cards/scatter.png"
+
+[[variants.x.parts]]
+text = """The cheapest transactions were hit hardest: about 79% higher fees when blocks came 10% slower, against about 16% for the priciest."""
+
+[[variants.x.parts]]
+text = """We could not tell whether full blocks or a few big mining pools make this stronger. It shows how fees moved, not what any miner intended."""

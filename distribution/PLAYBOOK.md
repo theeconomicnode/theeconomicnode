@@ -142,6 +142,8 @@ Permanent constraints on every post, video description, Short and email:
 ## 7c. Audience and Language Standard (founder decision, December 10, 2026)
 
 Applies to every study and article page, adopted word for word. Posts derived from a study keep its voice.
+**Deleting a post that went out (founder, December 16, 2026).** List it in `distribution/retract.toml` with the reason; the merge approves it, and `distribution-retract.yml` deletes it from Bluesky, X and Nostr (`tools/distribute/retract.py`). YouTube, Instagram, TikTok and Threads can't be deleted from here (upload-only token; Buffer deletes only its own copy): the record marks them "by hand" and the founder gets one list. A replacement is a new post id (`<date>-<slug>-<kind>-plain`); the old sent record stays, so the old text is never sent again.
+
 **Social posts too (founder, December 16, 2026).** Every post, Short and video description meets the same reading standard as the whole of layer 1: a reader who knows only what bitcoin is can repeat it to a friend. Jargon is said plainly or explained in brackets right where it appears ("outputs" → amounts; "median fee rate" → typical fee per unit of block space; "difficulty adjustment" → mining difficulty resets about every two weeks). `check.py` fails any post scheduled from December 17, 2026 that uses a term from `tools/plain_words.py` without a bracketed explanation straight after it. A Short whose spoken page sentences fail is held in `distribution/held/` until the page has plain sentences to read.
 
 Full text:
