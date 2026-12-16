@@ -23,6 +23,7 @@ Judge the post as a standalone piece. A short post does not need to reproduce ev
 
 Severity (founder decision, December 10, 2026):
 - critical (blocks publication): a false claim; a materially misleading statement; an incorrect figure; scope expansion, meaning a statistic presented as applying to a wider population or scope than the study measured (for example a figure for simple transactions presented as true of all transactions); an unsupported causal claim; or an omitted qualification that changes the meaning. A missing caveat that changes a finding's scope or population is critical, never major.
+- also critical (founder, December 16, 2026: every post must stand alone, in plain language): a post, or a thread's first part, that opens by answering a question the reader never sees ("Yes, strongly: ...", "Small coins, yes: ..."); and a term a reader who knows only what bitcoin is could not follow, used without a plain explanation where it appears (for example outputs, median, fee rate, net of chance, difficulty adjustment, interval, cohort, coinbase). The fix gives the plain wording; it may go beyond the source's words for the explanation, never for the figures.
 - major (a warning, does not block): useful context, precision or qualification that would improve the post but whose omission does not materially misrepresent the finding; rule 10 flags for human attention.
 - minor (advisory): style, clarity, phrasing and presentation; rules 6 to 8.
 - note.

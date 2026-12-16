@@ -8,7 +8,7 @@ check.py: checks every post in distribution/queue/ against the playbook's rules 
 Runs on every pull request that touches the queue (.github/workflows/distribution-check.yml). Standard library only.
 Passing this check does not approve a post: the founder's merge does.
 """
-import datetime as dt, os, sys
+import datetime as dt, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
@@ -21,6 +21,25 @@ import plain_words as pw
 # Posts scheduled before the rule were already sent and are not checked.
 PLAIN_FROM = dt.datetime(2026, 12, 17, tzinfo=dt.timezone.utc)
 PLAIN_RE = getattr(pw, 'PAGE_TOP_RE', pw.PLAIN_TOP_RE)
+
+
+# Founder, Dec 16, 2026: every post stands on its own. A post (or a thread's first part) never opens by answering a
+# question the reader can't see ("Yes, strongly: ...", "Small coins, yes: ...", "Partly: ..."), the page's short answer.
+ANSWER_OPENER = re.compile(r"^\s*(?:(?:yes|no|partly|mostly|not really|not clearly|somewhat|largely|only partly)\b[^.?!\n]{0,25}?[,:;.]"
+                           r"|[^.?!\n]{0,40}?,\s*(?:yes|no)\s*[:;,])", re.I)
+
+
+def check_standalone(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < PLAIN_FROM:
+        return []
+    out = []
+    for platform in post.platforms:
+        parts = post.parts(platform)
+        if parts and ANSWER_OPENER.match(parts[0].get('text', '')):
+            out.append(f'standalone: the {platform} text opens by answering a question the reader never sees '
+                       f'("{parts[0]["text"][:40]}..."); open with the plain finding, or ask the question first')
+    return out
 
 
 def check_plain(post):
@@ -64,7 +83,7 @@ def main(argv):
         print(f'ERROR {e}')
     for post in posts:
         E, W = q.check_post(post, published)
-        E += check_plain(post)
+        E += check_plain(post) + check_standalone(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
