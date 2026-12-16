@@ -104,6 +104,25 @@ class Mirror(unittest.TestCase):
         self.assertEqual(len(api.posts), 1)
         self.assertIn(out['draft']['id'], api.published)
 
+    def test_full_article_and_refresh_of_short_post(self):
+        pubs = [p for p in __import__('digest').publications() if p['id'].startswith('study:does-anyone-price-in-bitcoin')]
+        md = M.body_for(pubs[0])
+        self.assertIn('## In 30 seconds', md)
+        self.assertIn('/cards/trend.png', md)
+        self.assertIn('Evidence, data and method are on the site', md)
+        self.assertNotIn('<', md.replace('<-', ''))
+        calls = []
+        class Api(FakeApi):
+            def update_draft_from_markdown(self, pid, md, **kw): calls.append(('update', pid)); return {}
+        api = Api()
+        rec = {'backfill': {pubs[0]['id']: {'posted': '2026-12-16', 'url': 'x', 'id': 42}}}
+        M.refresh_old(rec, api, pubs, False)
+        self.assertEqual(calls, [('update', 42)])
+        self.assertEqual(api.published, [42])
+        self.assertEqual(rec['backfill'][pubs[0]['id']]['format'], M.FORMAT)
+        M.refresh_old(rec, api, pubs, False)                   # once only
+        self.assertEqual(len(calls), 1)
+
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)
         self.assertEqual(M.main(['--state', tempfile.gettempdir()]), 0)
