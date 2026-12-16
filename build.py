@@ -1898,25 +1898,58 @@ def chart_pages():
         pages.append(({'title': title, 'seo_title': seo, 'path': url, 'nav': 'research', 'description': desc, 'image': img if not generated else S['og_image'],
                        'image_alt': alt[:420], 'image_width': size[0] if size else 1200, 'image_height': size[1] if size else 630,
                        'ld_extra': [obj], 'chart_page': True}, body))
-        cards.append((st, url, img, title, alt, size))
+        cards.append((st, url, img, title, alt, size, CORPUS.chart_stem(c['file']) == CORPUS.chart_stem((sj.get('key_chart') or {}).get('file') or '')))
     if entries:
-        grid = ''.join(f'<li><a href="{u}"><img src="{i}" alt="{e(a)}" loading="lazy"' + (f' width="{z[0]}" height="{z[1]}"' if z else '')
-                       + f'><span>{e(t)}</span></a><p class="muted">From <a href="/research/{st["slug"]}/">{e(st["title"])}</a></p></li>'
-                       for st, u, i, t, a, z in cards)
-        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, each on its own page with its '
-                'caption, what it doesn\'t show, its data and how to reuse it.</p>'
+        # Organised the way Our World in Data organises its charts (founder, Dec 16, 2026): grouped by topic (the research
+        # territories, the same topics as the research page filter), one key chart per study in each topic with the rest
+        # behind "More from this study", and a topic filter (/charts/?topic=<territory>). Every chart keeps its own page.
+        def card(st, u, i, t, a, z, key):
+            return (f'<li><a href="{u}"><img src="{i}" alt="{e(a)}" loading="lazy"' + (f' width="{z[0]}" height="{z[1]}"' if z else '')
+                    + f'><span>{e(t)}</span></a></li>')
+        pub = sorted((s for s in REG['studies'] if s.get('published')), key=lambda s: s.get('date') or '', reverse=True)
+        sections, chips = [], []
+        for name, _ in TERRITORIES:
+            studies = [s for s in pub if s.get('territory') == name and any(c[0]['slug'] == s['slug'] for c in cards)]
+            if not studies: continue
+            tid = territory_id(name)
+            n = sum(1 for c in cards if c[0].get('territory') == name)
+            chips.append(f'<a href="/charts/?topic={tid}#{tid}" data-chip="{tid}">{e(name)} <span class="muted">({n})</span></a>')
+            blocks = []
+            for st in studies:
+                mine = [c for c in cards if c[0]['slug'] == st['slug']]
+                mine.sort(key=lambda c: not c[6])          # the study's key chart first
+                first, rest = mine[0], mine[1:]
+                more = (f'<details class="chart-more"><summary>More from this study ({len(rest)})</summary>'
+                        f'<ul class="chart-grid">{"".join(card(*c) for c in rest)}</ul></details>') if rest else ''
+                blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
+                              f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
+            sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}"><h2>{e(name)}</h2>{"".join(blocks)}</section>')
+        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
+                'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
                 'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
-                f'<ul class="chart-grid">{grid}</ul>')
+                f'<nav class="chart-topics" aria-label="Topics">{"".join(chips)}</nav><p class="chart-note" hidden></p>'
+                + ''.join(sections) + CHART_FILTER_JS)
         pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
-                       'description': 'Charts from our Bitcoin economics studies, free to republish under CC BY 4.0, each with its caption, limits, data and credit.'},
+                       'description': 'Charts from our Bitcoin economics studies by topic, free to republish under CC BY 4.0, each with its caption, limits, data and credit.'},
                       CHART_CSS + body))
     return pages
+
+# /charts/?topic=<territory>: show that topic only, with a line to show all (as the research page's filter does).
+CHART_FILTER_JS = ('<script>(function(){var t=new URLSearchParams(location.search).get("topic");if(!t)return;'
+                   'var sec=document.querySelectorAll("section.chart-topic"),hit=null;sec.forEach(function(x){if(x.dataset.topic===t)hit=x});'
+                   'if(!hit)return;sec.forEach(function(x){x.hidden=x!==hit});var p=document.querySelector(".chart-note");p.innerHTML="";'
+                   'p.append("Showing charts on "+hit.querySelector("h2").textContent+". ");var a=document.createElement("a");a.href="/charts/";'
+                   'a.textContent="Show all topics";a.onclick=function(ev){ev.preventDefault();sec.forEach(function(x){x.hidden=false});p.hidden=true;'
+                   'history.replaceState(null,"","/charts/")};p.append(a);p.hidden=false})()</script>')
 
 CHART_CSS = ('<style>.chart-page{margin:16px 0}.chart-page img{width:100%;height:auto;border:1px solid var(--rule,#ddd);background:#fff}'
              '.chart-page figcaption{margin-top:8px}.chart-grid{list-style:none;padding:0;display:grid;gap:20px;'
              'grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.chart-grid img{width:100%;height:auto;border:1px solid var(--rule,#ddd);'
-             'background:#fff}.chart-grid a span{display:block;margin-top:6px;font-weight:600}</style>')
+             'background:#fff}.chart-grid a span{display:block;margin-top:6px;font-weight:600}'
+             '.chart-topics{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0}.chart-topic{margin-top:28px}'
+             '.chart-study{margin:14px 0 22px}.chart-study h3{margin-bottom:8px}.chart-key{grid-template-columns:minmax(0,560px)}'
+             '.chart-more>summary{cursor:pointer;margin:6px 0}</style>')
 
 def copy_chart_images():
     """Copies each chart page's image under its descriptive name; run after the study folders (and their embed SVGs) exist."""
