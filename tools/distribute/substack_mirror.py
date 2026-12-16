@@ -102,6 +102,19 @@ def body_for(it):
     return md.replace(CLOSING, BACKFILL_CLOSING)
 
 
+def as_list(resp):
+    """python-substack 0.11.0 hands back Substack's raw JSON: get_published_posts gives {"posts": [...], ...}, not a list.
+    Accept either shape (and a JSON string) and keep only the post objects."""
+    if isinstance(resp, str):
+        try:
+            resp = json.loads(resp)
+        except ValueError:
+            return []
+    if isinstance(resp, dict):
+        resp = next((resp[k] for k in ('posts', 'drafts', 'items', 'results') if isinstance(resp.get(k), list)), [])
+    return [x for x in (resp or []) if isinstance(x, dict)]
+
+
 def refresh_old(rec, api, pubs, dry):
     """Once per post: replace an earlier short post with the full article (site only, no email). A failure is recorded
     and tried again on later runs, three times at most; it never stops the day's new post."""
@@ -116,7 +129,7 @@ def refresh_old(rec, api, pubs, dry):
         try:
             pid = r.get('id')
             if not pid:
-                posts = retry(lambda: api.get_published_posts(offset=0, limit=25)) or []
+                posts = as_list(retry(lambda: api.get_published_posts(offset=0, limit=25)))
                 hit = next((x for x in posts if x.get('slug') == r.get('url') or x.get('title') == it['title']), None)
                 pid = hit and hit.get('id')
             if not pid:
@@ -198,7 +211,7 @@ def publish(api, title, md, subtitle, send):
     drafts = []
     for kw in ({'offset': 0, 'limit': 25}, {'offset': 0}, {}):
         try:
-            drafts = retry(lambda: api.get_drafts(**kw)) or []
+            drafts = as_list(retry(lambda: api.get_drafts(**kw)))
             break
         except Exception as e:      # noqa: BLE001
             if challenged(e):
@@ -233,6 +246,8 @@ def main(argv=None, api=None, today=None):
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--backfill', action='store_true')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--refresh-only', action='store_true',
+                    help='only replace earlier short posts with the full article (no new post, no email)')
     a = ap.parse_args(argv)
     today = today or dt.datetime.now(dt.timezone.utc).date()
     on = os.environ.get('SUBSTACK_ENABLED', '').strip().lower() == 'true'
@@ -251,6 +266,16 @@ def main(argv=None, api=None, today=None):
     if not a.state:
         ap.error('--state is required')
     path, rec, todo = due(a.state, today)
+    if a.refresh_only:
+        import digest
+        if api is None and not a.dry_run:
+            api = connect(cookie, pub)
+        refresh_old(rec, api, digest.publications(), a.dry_run)
+        if not a.dry_run:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            json.dump(rec, open(path, 'w'), indent=2)
+        left = [k for k, v in rec.get('backfill', {}).items() if v.get('format') != FORMAT]
+        return 1 if left else 0
     if a.backfill:
         try:
             if api is None and not a.dry_run:
