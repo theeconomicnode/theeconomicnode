@@ -33,7 +33,8 @@ VERDICT = re.compile(r'\b(debunk\w*|proves?|proven|disproves?|true claim|false c
                      r'rating of \d|score of \d|verdict|wrong|correct(ly)? (shows|finds)|reliable source|unreliable)\b', re.I)
 # Organisations credited as authors (reports by companies and institutions are credited to the organisation).
 ORGS = {'Glassnode', 'Unchained', 'Coin Metrics', 'BitMEX Research', 'Galaxy Research', 'mempool research',
-        'Bank for International Settlements', 'International Monetary Fund, Finance & Development'}
+        'Bank for International Settlements', 'International Monetary Fund, Finance & Development',
+        'Board of Governors of the Federal Reserve System'}
 # How a study responds to a work it read (study.json prior_work[].relation; founder, Dec 16, 2026): shown on the index
 # beside the study's own comparison. Describes how our result relates to theirs; never a verdict on their claim.
 RELATIONS = {'agrees': 'Our result is consistent with it', 'replicates': 'We repeat its measurement on new data',
