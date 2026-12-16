@@ -481,6 +481,8 @@ That's all. An agent then deploys the Worker, records its address in `distributi
 
 Each Monday's digest is also posted to a Substack publication, so Substack's recommendations can show it to new readers. Substack has no official way to post automatically, so the copy signs in with your browser's Substack login cookie (founder choice, December 16, 2026). If Substack ever signs that cookie out, the Monday run fails, the daily audit tells you, and you repeat steps 3 and 4.
 
+Earlier studies are posted too, one a day, oldest first, until Substack holds every published study (workflow substack.yml, founder December 16, 2026); a digest whose studies are all already there is not copied again. The same workflow's `check` task confirms the cookie works.
+
 1. Go to https://substack.com and sign up with the research mailbox (research@mail.theeconomicnode.com). Name: "The Economic Node", never a personal name.
 2. Create a publication: name **The Economic Node**, address `theeconomicnode` (so it is theeconomicnode.substack.com, or the closest one available). Description: "Understanding Bitcoin's economy, one finding at a time." Skip importing subscribers and skip paid plans.
 3. On a computer, while signed in to Substack in Chrome, Edge or Firefox: press F12 → **Application** tab (Firefox: **Storage**) → **Cookies** → `https://substack.com` → click `substack.sid` and copy its **Value**.
