@@ -84,6 +84,9 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
     """Post the oldest published study not yet on Substack. Returns its id, or None when caught up."""
     import digest
     done = rec.setdefault('backfill', {})
+    if any(v.get('posted') == today.isoformat() for v in done.values()):
+        print('An earlier study already went to Substack today: one a day.')
+        return None
     for it in (pubs if pubs is not None else digest.publications()):
         if it['kind'] != 'study' or it['id'] in done:
             continue
