@@ -10,9 +10,14 @@ DIGEST = ('Subject: The Economic Node this week: 1 new publication\n\nIntro.\n\n
 
 
 class FakeApi:
-    def __init__(self): self.posts = []
+    def __init__(self): self.posts = []; self.drafts = []; self.published = []
+    def get_drafts(self, **kw): return [d for d in self.drafts if d['id'] not in self.published]
     def create_draft_from_markdown(self, **kw):
-        self.posts.append(kw); return {'draft': {'id': 1}, 'publish': {'canonical_url': 'https://x.substack.com/p/a'}}
+        self.posts.append(kw); d = {'id': len(self.drafts) + 1, 'draft_title': kw['title']}; self.drafts.append(d)
+        return {'draft': d}
+    def prepublish_draft(self, i): return {}
+    def publish_draft(self, i, send=True):
+        self.published.append(i); return {'canonical_url': f'https://x.substack.com/p/{i}', 'send': send}
 
 
 class Mirror(unittest.TestCase):
@@ -80,6 +85,14 @@ class Mirror(unittest.TestCase):
             raise RuntimeError('APIError(code=401): not signed in')
         with self.assertRaises(RuntimeError):
             M.retry(broken, waits=(1,), sleep=lambda s: None)
+
+    def test_failed_publish_reuses_the_draft(self):
+        api = FakeApi()
+        api.drafts.append({'id': 7, 'draft_title': 'Study 1'})          # left by a run whose publish was refused
+        out = M.publish(api, 'Study 1', 'md', 'sub', send=False)
+        self.assertEqual(out['draft']['id'], 7)
+        self.assertEqual(api.posts, [])
+        self.assertFalse(out['publish']['send'])
 
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)
