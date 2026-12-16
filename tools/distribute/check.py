@@ -12,6 +12,33 @@ import datetime as dt, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import plain_words as pw
+
+# Founder, December 16, 2026: every social post meets the reading standard (a reader who knows only what bitcoin is can
+# repeat it; any jargon is explained where it appears). Same term list as the page top (tools/plain_words.py). A term is
+# allowed when an explanation in brackets follows it straight away, e.g. "fee rate (the fee per unit of block space)".
+# Posts scheduled before the rule were already sent and are not checked.
+PLAIN_FROM = dt.datetime(2026, 12, 17, tzinfo=dt.timezone.utc)
+PLAIN_RE = getattr(pw, 'PAGE_TOP_RE', pw.PLAIN_TOP_RE)
+
+
+def check_plain(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < PLAIN_FROM:
+        return []
+    out, seen = [], set()
+    for platform in post.platforms:
+        for part in post.parts(platform):
+            text = part.get('text', '')
+            for m in PLAIN_RE.finditer(text):
+                term = m.group(0).lower()
+                if text[m.end():m.end() + 2] == ' (' or term in seen:
+                    continue
+                seen.add(term)
+                out.append(f'plain language: "{m.group(0)}" ({platform}) is jargon a newcomer can\'t read; say it plainly '
+                           'or explain it in brackets right after it (PLAYBOOK 7c, founder rule Dec 16, 2026)')
+    return out
 
 
 def check_narrated(posts, published):
@@ -37,6 +64,7 @@ def main(argv):
         print(f'ERROR {e}')
     for post in posts:
         E, W = q.check_post(post, published)
+        E += check_plain(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
