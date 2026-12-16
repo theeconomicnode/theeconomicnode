@@ -50,6 +50,14 @@ Materials open without an account: build.py hosts every package file on the site
 
 Founder rule, December 12, 2026 (after study #1 read as charts first, then a wall of text): layer 1 carries about one chart per 450 words of article text, counted from the top to the "Questions" section. Under 900 words, 2 charts; 900 to 1,400 words, 3; over 1,400 words, 4. No run of more than about 500 words goes without a chart, so the second half of the article gets charts too. Put each chart beside the paragraph it illustrates, not in a block of charts. Every chart shows a result from the study's own published data (its `outputs/`, written by `rebuild.py`), carries a sentence from the page as its caption and earns its place; no decorative charts and no new analysis to fill a slot. If the study's results can't honestly fill the count, use fewer charts and say why in the pull request. The release check warns ("chart rhythm"). Study #1 (about 1,900 words, 4 charts) is the reference.
 
+### One chart style (founder rule, December 16, 2026)
+
+A reader should know a chart is ours at a glance, as with Our World in Data. The form changes with the comparison (next rule); the style never does. Every chart, on the page, in `outputs/*.svg`, in embeds, chart pages and cards, uses the house style the published studies already share:
+- **Type:** Inter (`font-family="Inter, system-ui, sans-serif"`); the title is a plain statement of what the chart shows, with axis labels and units, the period, and the sizes in "Charts on phones" below.
+- **Colours:** published files use white `#ffffff`, ink `#1f2328`, muted text `#59636e`, gridlines `#d0d7de`, first series bitcoin orange `#c2571a`, second series blue `#2f6fb3` (lighter orange `#e08a55` for a third related series). Page charts use the same roles through the site's variables (`var(--btc)`, `var(--usd)`, `var(--ink)`, `var(--ink3)`, `var(--line)`), so dark mode follows the device. The same series keeps the same colour across a study's charts; no other palettes, gradients or decoration.
+- **Layout:** a light grid, no chart border, no 3D, no dual axes, a legend above the plot (or direct labels at the line ends on wide screens), and a footer line saying what the units are (for example "Blocks and fee rates, not people.") and "Source: The Economic Node."
+- **Code:** each study's chart script defines these in one `THEMES` dict (`file` and `page`), as in the published studies' `code/`. A new study copies that dict rather than inventing one.
+
 ### Vary the chart form (founder rule, December 12, 2026)
 
 Study pages had become runs of horizontal bar charts. Pick the form that fits each comparison, and vary it within a page and across studies, while keeping the house style professional, readable on a phone and correct in light and dark mode:
