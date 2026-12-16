@@ -1,0 +1,56 @@
+{
+ "post": "2026-12-17-has-this-bear-market-broken-bitcoins-power-law-discovery",
+ "post_sha256": "bd99cbdf3965e0d740abaceb263781842ab17c69e78789e93dc0473ac4768089",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0383,
+ "usage": {
+  "prompt_tokens": 27314,
+  "completion_tokens": 6026,
+  "total_tokens": 33340,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3671,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures and dates match the study. No publication blocker, but the post needs to identify the line and band and explain why a downward exit is easier than an upward one.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
+   "problem": "“The price”, “the band”, “the 90% before” and “the line” rely on context from the study. The standalone text does not identify bitcoin’s price, the published 2019 formula or the period used to set the band. The band is the study’s own range, not Burger’s corridor.",
+   "fix": "Name bitcoin’s price and the 2019 power-law line. Add: “The band is our own range around it, from 0.42 to 5 times the line, which held 90% of daily prices from 2010 to 2019.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
+   "problem": "“Every day outside it was below” is correct, but the lower edge is closer to the line than the upper edge. The no-prediction caveat does not explain that the exit count is not a comparison of equal-distance departures.",
+   "fix": "Add: “The band reaches further above the line than below, and its lower edge is not a floor.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
+   "problem": "The headline “78%” makes readers wait for the denominator and the finding, both buried in a long sentence.",
+   "fix": "Lead with the finding: “The price was under the formula’s line on 78% of days” from 2020 to December 8, 2026."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
