@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Chartbook', '/chartbook/'), ('Upcoming releases', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Media kit', '/media-kit/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
@@ -46,6 +46,7 @@ import repec as REPEC  # noqa: E402
 import reuse as REUSE  # noqa: E402
 import ai_context as AICTX  # noqa: E402
 import sign as SIGN  # noqa: E402
+import chartbook as CHARTBOOK  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -1930,7 +1931,8 @@ def chart_pages():
         body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
                 'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
-                'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
+                'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us. '
+                '<a href="/chartbook/">The monthly chartbook</a> puts the key chart from each study on one page, with a PDF.</p>'
                 f'<nav class="chart-topics" aria-label="Topics">{"".join(chips)}</nav><p class="chart-note" hidden></p>'
                 + ''.join(sections) + CHART_FILTER_JS)
         pages.append(({'title': 'Charts', 'path': '/charts/', 'nav': 'research', 'seo_title': f'Bitcoin economics charts, free to use | {S["name"]}',
@@ -1953,6 +1955,120 @@ CHART_CSS = ('<style>.chart-page{margin:16px 0}.chart-page img{width:100%;height
              '.chart-topics{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0}.chart-topic{margin-top:28px}'
              '.chart-study{margin:14px 0 22px}.chart-study h3{margin-bottom:8px}.chart-key{grid-template-columns:minmax(0,560px)}'
              '.chart-more>summary{cursor:pointer;margin:6px 0}</style>')
+
+# ---------- monthly chartbook and release calendar (founder approval, December 16, 2026; tools/chartbook.py) ----------
+# The chartbook: the key chart of every published study on one page, one edition a month (issued on the 1st, covering
+# studies published up to the day before), each chart as its study published it, with its date, version and data
+# period; tools/study_pdf.py prints each edition as a PDF. The release calendar: approved, booked releases from
+# distribution/releases.toml, with an iCalendar file and an RSS feed. Both come from the published record only.
+
+CHARTBOOK_CSS = ('<style>.cb-stamp{border-left:3px solid var(--btc,#c2571a);padding:4px 0 4px 12px;margin:14px 0}'
+                 '.cb-item{margin:18px 0 34px;break-inside:avoid;page-break-inside:avoid}.cb-item h3{margin:0 0 4px}'
+                 '.cb-q{margin:0 0 8px;color:var(--ink3,#59636e)}.cb-item figure{margin:10px 0}.cb-item img{width:100%;max-width:760px;height:auto;'
+                 'border:1px solid var(--line,#d0d7de);background:#fff}.cb-item figcaption{margin-top:6px}.cb-meta{font-size:var(--t-small)}'
+                 '.cb-new{font-size:var(--t-small);font-weight:600;color:var(--btc,#c2571a);margin-left:6px}.cb-topic{margin-top:30px}'
+                 '.rel-list{list-style:none;padding:0}.rel-list li{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--line,#d0d7de)}'
+                 '.rel-date{font-weight:600}.rel-list h2{font-size:1.25em;margin:4px 0}'
+                 '@media print{.cb-item img{max-width:150mm}.cb-topic{margin-top:12px}}</style>')
+
+def chartbook_body(ed, eds, home):
+    e = html.escape
+    first = ed is eds[-1]
+    pdf = f'/chartbook/{ed["id"]}/{CHARTBOOK.pdf_name(ed["id"])}'
+    new = [i for i in ed['items'] if i['new']] if not first else []
+    out = [f'<h1>The Economic Node chartbook</h1>',
+           '<p class="lede">What our research has found about Bitcoin\'s economy so far, in one chart per study.</p>',
+           '<p>Bitcoin\'s ledger is public, so how people actually hold, spend and price bitcoin, and what they pay to use it, can be '
+           'measured directly. Each of our studies asks one economic question of that record. This chartbook gathers, from every '
+           'published study, the chart that best shows its answer, with what the chart doesn\'t show.</p>',
+           f'<p class="cb-stamp"><b>{e(ed["label"])} edition.</b> Issued {CHARTBOOK.long_date(ed["issued"])}; covers studies published '
+           f'through {CHARTBOOK.long_date(ed["cutoff"])}. A new edition comes out on the 1st of each month.</p>',
+           '<p>Each chart is shown as its study published it, in the version current on that day: charts here never update '
+           'themselves with newer data. Under each one: when its study was published, the version, and the period its data covers.</p>',
+           f'<p><!-- chartbook-pdf:{ed["id"]} -->'
+           + (' <a href="/chartbook/">Latest edition</a> · ' if not home and ed is not eds[0] else ' ')
+           + '<a href="/charts/">Every chart</a> · <a href="/research/">All research</a> · <a href="/subscribe/">Get new studies by email</a></p>']
+    if new:
+        out.append('<p><b>New in this edition:</b> ' + '; '.join(f'<a href="{i["url"]}">{e(i["title"])}</a>' for i in new) + '.</p>')
+    for name, _ in TERRITORIES:
+        items = [i for i in ed['items'] if i['territory'] == name]
+        if not items: continue
+        out.append(f'<section class="cb-topic" id="{territory_id(name)}"><h2>{e(name)}</h2>')
+        for i in items:
+            later = (f' A newer version has since been published: <a href="/research/{i["slug"]}/">read the current study</a>.'
+                     if i['superseded'] else '')
+            out.append(f'<article class="cb-item"><h3><a href="{i["url"]}">{e(i["title"])}</a>'
+                       + ('<span class="cb-new">New</span>' if i['new'] and not first else '') + '</h3>'
+                       + (f'<p class="cb-q">{e(i["question"])}</p>' if i['question'] else '')
+                       + (f'<p><b>What we found.</b> {e(i["finding"])}</p>' if i['finding'] else '')
+                       + f'<figure><img src="{i["img"]}" alt="{e(i["alt"])}" loading="lazy">'
+                       + (f'<figcaption>{e(i["caption"])}</figcaption>' if i['caption'] else '') + '</figure>'
+                       + (f'<p><b>What it doesn\'t show.</b> {e(i["limits"])}</p>' if i['limits'] else '')
+                       + f'<p class="cb-meta muted">Published {CHARTBOOK.long_date(i["published"])} · version {e(i["version"])}'
+                       + (f' · Data: {e(i["period"])}' if i['period'] else '')
+                       + (f' · <a href="{i["chart_page"]}">Use this chart</a>' if not i['superseded'] else '') + f'.{later}</p></article>')
+        out.append('</section>')
+    out.append(f'<p>Free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study.</p>')
+    if len(eds) > 1 and home:
+        out.append('<h2>Earlier editions</h2><ul>' + ''.join(
+            f'<li><a href="/chartbook/{x["id"]}/">{e(x["label"])}</a> ({len(x["items"])} chart{"s" if len(x["items"]) != 1 else ""})</li>'
+            for x in eds[1:]) + '</ul>')
+    return CHARTBOOK_CSS + ''.join(out)
+
+def chartbook_pages():
+    eds = CHARTBOOK.editions(ROOT, REG)
+    if not eds: return []
+    desc = 'The key chart from every Bitcoin economics study we have published, in one page and a PDF, with a new edition each month.'
+    pages = [({'title': 'Chartbook', 'path': '/chartbook/', 'nav': 'research', 'date': eds[0]['issued'].isoformat(),
+               'seo_title': f'Bitcoin economics chartbook, {eds[0]["label"]} | {S["name"]}', 'description': desc},
+              chartbook_body(eds[0], eds, True))]
+    for ed in eds:
+        # The newest edition is also the /chartbook/ page, so its own address stays out of search until it is archived.
+        pages.append(({'title': f'Chartbook, {ed["label"]} edition', 'path': f'/chartbook/{ed["id"]}/', 'nav': 'research',
+                       'date': ed['issued'].isoformat(), 'noindex': ed is eds[0],
+                       'seo_title': f'Bitcoin economics chartbook, {ed["label"]} | {S["name"]}', 'description': desc},
+                      chartbook_body(ed, eds, False)))
+    return pages
+
+def chartbook_check():
+    """Every chartbook edition page shows an existing image, with alt text, for every chart it lists."""
+    bad = []
+    for ed in CHARTBOOK.editions(ROOT, REG):
+        f = os.path.join(DIST, 'chartbook', ed['id'], 'index.html')
+        if not os.path.isfile(f): bad.append(f'chartbook/{ed["id"]}: not built'); continue
+        doc = open(f, encoding='utf-8').read()
+        for i in ed['items']:
+            if not os.path.isfile(os.path.join(DIST, i['img'].lstrip('/'))): bad.append(f'chartbook/{ed["id"]}: image {i["img"]} missing')
+            if not re.search(r'<img src="' + re.escape(i['img']) + r'" alt="[^"]{20,}"', doc): bad.append(f'chartbook/{ed["id"]}: {i["slug"]} chart lacks alt text')
+    return bad
+
+def releases_page():
+    e = html.escape; rel = CHARTBOOK.releases(ROOT)
+    body = ['<h1>Upcoming releases</h1>',
+            '<p class="lede">New studies of Bitcoin\'s economy that are finished, approved and booked, with the day each goes out.</p>',
+            f'<p>New studies go live on Mondays, Tuesdays, Thursdays and Saturdays, at {CHARTBOOK.TZ_NOTE}. A study appears here only '
+            'once it is finished and approved; work in progress is never announced. A date can still move if a last check finds '
+            'something to fix.</p>']
+    if rel:
+        body.append('<ul class="rel-list">' + ''.join(
+            f'<li><p class="rel-date">{CHARTBOOK.long_date(r["date"])} <span class="muted">({r["date"].strftime("%A")})</span></p>'
+            f'<h2>{e(r["title"])}</h2>' + (f'<p>{e(r["question"])}</p>' if r['question'] else '') + '</li>' for r in rel) + '</ul>')
+    else:
+        body.append('<p class="note">No release is booked right now. The next one appears here as soon as it is approved.</p>')
+    body.append('<p>Add these dates to your calendar app with our <a href="/releases/calendar.ics">calendar file</a>, follow them in a '
+                'feed reader with the <a href="/releases/feed.xml">release feed</a>, or <a href="/subscribe/">get each new study by email</a>. '
+                'Everything already published is in the <a href="/research/">research register</a> and the <a href="/chartbook/">chartbook</a>.</p>')
+    return ({'title': 'Upcoming releases', 'path': '/releases/', 'nav': 'research',
+             'seo_title': f'Upcoming Bitcoin economics studies | {S["name"]}',
+             'description': 'Approved studies of Bitcoin\'s economy booked for release, with their dates, as a page, a calendar file and a feed.'},
+            CHARTBOOK_CSS + ''.join(body))
+
+def write_release_feeds():
+    rel = CHARTBOOK.releases(ROOT); now = CHARTBOOK.today()
+    d = os.path.join(DIST, 'releases'); os.makedirs(d, exist_ok=True)
+    stamp = now.strftime('%Y%m%dT000000Z')
+    open(os.path.join(d, 'calendar.ics'), 'w', encoding='utf-8', newline='').write(CHARTBOOK.ics(rel, S['base_url'], S['domain'], S['name'], stamp))
+    open(os.path.join(d, 'feed.xml'), 'w', encoding='utf-8').write(CHARTBOOK.rss(rel, S['base_url'], S['name'], now))
 
 def data_page():
     """(meta, body) for /data/: every published dataset in one place for teachers and students (founder, December 16,
@@ -2581,6 +2697,8 @@ def build():
                    'description': 'For journalists and writers: our key Bitcoin economics findings with their qualifications, charts free to use, how to credit and cite us, and media contact.'},
                   media_kit_body()))
     pages += chart_pages()
+    pages += chartbook_pages()
+    pages.append(releases_page())
     pages.append(data_page())
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
@@ -2631,6 +2749,7 @@ def build():
     open(os.path.join(DIST, 'CNAME'), 'w').write(S['domain'] + '\n')
     open(os.path.join(DIST, '.nojekyll'), 'w').close()
     open(os.path.join(DIST, 'feed.xml'), 'w', encoding='utf-8').write(feed())
+    write_release_feeds()
     short_links()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -2714,6 +2833,8 @@ def build():
             f'- [Contact]({S["base_url"]}/contact/): research, collaboration and media inquiries',
             f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
             f'- [Charts]({S["base_url"]}/charts/): every chart from our studies on its own page, with caption, limits, data and credit (CC BY 4.0)',
+            f'- [Chartbook]({S["base_url"]}/chartbook/): the key chart of every published study on one page and in a PDF, one dated edition a month',
+            f'- [Upcoming releases]({S["base_url"]}/releases/): approved studies booked for release, with dates; calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
@@ -2992,6 +3113,7 @@ def check():
     bad += latest_check()
     bad += dataset_check()
     bad += chart_pages_check()
+    bad += chartbook_check()
     bad += measures_errors()
     bad += external_errors()
     bad += conversion_check()
