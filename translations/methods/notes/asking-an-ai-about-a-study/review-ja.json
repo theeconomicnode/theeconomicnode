@@ -1,73 +1,52 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "ja",
- "translation_sha256": "19105fb9d18d51262f4010a9d003a092a9c1b29b10ac09fd98719868526d8dac",
- "source_sha256": "027eaa8451fe59e14bac971fade70fa23ad6ce1e381412e00b8e7292166c4fa4",
- "round": 2,
+ "translation_sha256": "2cf74cc58466d4b9f3b16ddd07bf554a645b89ef4f6303a000b6c529a5f95806",
+ "source_sha256": "73aa2bfda42472139e3895dde5c6e0c428e0c29de62923439e489686cd2febf0",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 32671,
- "tokens_in": 8368,
- "tokens_out": 3582,
- "cost_usd": 0.0263,
+ "bytes_sent": 32881,
+ "tokens_in": 8416,
+ "tokens_out": 3291,
+ "cost_usd": 0.0249,
  "usage": {
-  "prompt_tokens": 8368,
-  "completion_tokens": 3582,
-  "total_tokens": 11950,
+  "prompt_tokens": 8416,
+  "completion_tokens": 3291,
+  "total_tokens": 11707,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2937,
+   "reasoning_tokens": 2885,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation turns the briefing’s purpose into an assurance, blurs the distinction between what a study tested and what it explored, and makes one answer-checking instruction easy to misread.",
+ "verdict": "Only after the fixes below. The translation obscures what makes the first method portable and narrows the check for finding IDs.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "「付いているので、会話は私たちが実際に見いだしたことに忠実なまま進みます」 reads as an assurance that the conversation will stay faithful. The English explains why the briefing is provided, not what it guarantees.",
-   "fix": "会話が私たちの実際の知見に沿うよう、各研究にはアシスタント向けの短い説明資料が付いています。"
+   "severity": "major",
+   "segment": 24,
+   "problem": "「最も持ち運びやすい方法」 suggests physical portability. Here, “most portable” means the method works across assistants and computing environments, including with local models that cannot browse.",
+   "fix": "最も幅広い環境で使えるのは、次の方法です。無料のツールでローカル実行する、ウェブ閲覧機能のないオープンウェイトモデルも含め、どのアシスタントでも使えます。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 7,
-   "problem": "「結果の種類も持たず」 does not clearly convey that the note is not assigned a result type, a separate point from its reporting no result.",
-   "fix": "結果は報告せず、結果タイプも付与されず、研究としても数えられません。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 12,
-   "problem": "「研究では調べていないこと」 means something the study did not investigate. “Something the study didn't test” also allows for questions the study explored without testing.",
-   "fix": "別の年、別の金額の支払い、別の数え方など、研究では検証していないことを探すよう頼んでみてください。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 28,
-   "problem": "「英語で約1,800語」 adds a claim about the file’s language. The English gives an approximate word count for the study #1 file without specifying its language.",
-   "fix": "研究#1のファイルは約1,800語で、現在のどのモデルでも扱える大きさです。"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
    "segment": 42,
-   "problem": "「すべての知見が ID 付きで引用されているか」 can be read as requiring the answer to cite every finding in the study. The check is whether each finding the answer cites is identified by its ID.",
-   "fix": "<b>回答で引用した知見は、すべて ID で示されているか。</b>"
+   "problem": "「回答で引用した知見」 limits the check to findings already cited or quoted. The English calls for an ID for every finding mentioned in the answer, including findings only paraphrased.",
+   "fix": "<b>回答で述べられた知見すべてに ID が示されているか。</b>ID をたどってページ（たとえば <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">#finding-F1</a>）に行き、表現を比べてください。"
   }
  ],
  "could_not_verify": [
-  "The Python script and example answer referred to in segments 43–45 were not supplied, so their presentation and the stated output could not be checked against them."
+  "The prompt introduced in segment 30, the Python script introduced in segment 43, and the example answer referred to in segments 44–45 were not supplied. Their preservation in the translation could not be checked."
  ],
  "responses": {}
 }

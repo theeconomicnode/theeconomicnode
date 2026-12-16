@@ -1,24 +1,18 @@
 # Translation review: /ja/methods/notes/asking-an-ai-about-a-study/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `19105fb9d18d51262f4010a9d003a092a9c1b29b10ac09fd98719868526d8dac`; 8368 tokens in, 3582 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `2cf74cc58466d4b9f3b16ddd07bf554a645b89ef4f6303a000b6c529a5f95806`; 8416 tokens in, 3291 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation turns the briefing’s purpose into an assurance, blurs the distinction between what a study tested and what it explored, and makes one answer-checking instruction easy to misread.
+Only after the fixes below. The translation obscures what makes the first method portable and narrows the check for finding IDs.
 
 ## Findings
 
-- **F1** (critical, segment 5): 「付いているので、会話は私たちが実際に見いだしたことに忠実なまま進みます」 reads as an assurance that the conversation will stay faithful. The English explains why the briefing is provided, not what it guarantees.  
-  Proposed fix: 会話が私たちの実際の知見に沿うよう、各研究にはアシスタント向けの短い説明資料が付いています。
-- **F2** (major, segment 7): 「結果の種類も持たず」 does not clearly convey that the note is not assigned a result type, a separate point from its reporting no result.  
-  Proposed fix: 結果は報告せず、結果タイプも付与されず、研究としても数えられません。
-- **F3** (major, segment 12): 「研究では調べていないこと」 means something the study did not investigate. “Something the study didn't test” also allows for questions the study explored without testing.  
-  Proposed fix: 別の年、別の金額の支払い、別の数え方など、研究では検証していないことを探すよう頼んでみてください。
-- **F4** (major, segment 28): 「英語で約1,800語」 adds a claim about the file’s language. The English gives an approximate word count for the study #1 file without specifying its language.  
-  Proposed fix: 研究#1のファイルは約1,800語で、現在のどのモデルでも扱える大きさです。
-- **F5** (major, segment 42): 「すべての知見が ID 付きで引用されているか」 can be read as requiring the answer to cite every finding in the study. The check is whether each finding the answer cites is identified by its ID.  
-  Proposed fix: <b>回答で引用した知見は、すべて ID で示されているか。</b>
+- **F1** (major, segment 24): 「最も持ち運びやすい方法」 suggests physical portability. Here, “most portable” means the method works across assistants and computing environments, including with local models that cannot browse.  
+  Proposed fix: 最も幅広い環境で使えるのは、次の方法です。無料のツールでローカル実行する、ウェブ閲覧機能のないオープンウェイトモデルも含め、どのアシスタントでも使えます。
+- **F2** (major, segment 42): 「回答で引用した知見」 limits the check to findings already cited or quoted. The English calls for an ID for every finding mentioned in the answer, including findings only paraphrased.  
+  Proposed fix: <b>回答で述べられた知見すべてに ID が示されているか。</b>ID をたどってページ（たとえば <a href="/research/does-anyone-price-in-bitcoin/#finding-F1">#finding-F1</a>）に行き、表現を比べてください。
 
 ## Could not verify
 
-- The Python script and example answer referred to in segments 43–45 were not supplied, so their presentation and the stated output could not be checked against them.
+- The prompt introduced in segment 30, the Python script introduced in segment 43, and the example answer referred to in segments 44–45 were not supplied. Their preservation in the translation could not be checked.

@@ -1,52 +1,52 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "c7dcf70ab7680efd289680780be9c5b0d2d5ed5b2e78f93101a87dbb2b470e77",
- "source_sha256": "027eaa8451fe59e14bac971fade70fa23ad6ce1e381412e00b8e7292166c4fa4",
- "round": 2,
+ "translation_sha256": "3d53192ce402af26c431e8cae715d7a7c9b01397afa3f08dab20f3cb671e69f3",
+ "source_sha256": "73aa2bfda42472139e3895dde5c6e0c428e0c29de62923439e489686cd2febf0",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 30192,
- "tokens_in": 7486,
- "tokens_out": 2056,
- "cost_usd": 0.0178,
+ "bytes_sent": 30401,
+ "tokens_in": 7531,
+ "tokens_out": 1983,
+ "cost_usd": 0.0174,
  "usage": {
-  "prompt_tokens": 7486,
-  "completion_tokens": 2056,
-  "total_tokens": 9542,
+  "prompt_tokens": 7531,
+  "completion_tokens": 1983,
+  "total_tokens": 9514,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1743,
+   "reasoning_tokens": 1666,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish the study’s reference document from the prompt and make clear that the assistant must give a finding’s identifier whenever it presents that finding.",
+ "verdict": "Only after the fixes below. The page description should distinguish readers’ own discoveries from the study’s published findings, and the local-use instructions should make clear what cannot browse the web.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 14,
-   "problem": "“O estudo e seu roteiro” makes the briefing sound like a script or set of steps to follow. The prompt points to a separate reference document, called “documento de referência” in segments 5 and 15.",
-   "fix": "O prompt direciona o assistente para o estudo e seu documento de referência, pede um resumo curto em linguagem simples e depois deixa você conduzir."
+   "segment": 2,
+   "problem": "“Busque descobertas” omits “your own.” In the standalone description, it can read as an invitation to look up discoveries reported by the study rather than to make discoveries through your own exploration.",
+   "fix": "Replace “busque descobertas” with “busque suas próprias descobertas”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Ao citá-lo” can be read as requiring the identifier only when the assistant explicitly cites a finding. “When stating it” requires the identifier whenever the assistant presents the finding, including in a paraphrase.",
-   "fix": "informar o identificador de cada achado ao apresentá-lo"
+   "segment": 24,
+   "problem": "In “ferramentas gratuitas, que não conseguem navegar na web,” the relative clause reads as describing the free tools rather than the locally run models. The distinction matters because this option is for use even with assistants that cannot browse.",
+   "fix": "A opção mais portátil funciona com qualquer assistente, inclusive com modelos de pesos abertos executados localmente com ferramentas gratuitas (esses modelos não conseguem navegar na web):"
   }
  ],
  "could_not_verify": [
-  "The Python script and example answer referenced in segments 43–45 are not included in the supplied material, so their preservation in the translation could not be checked."
+  "The Python script and the example answer referenced in segments 43–45 were not supplied, so their treatment in the translation could not be checked."
  ],
  "responses": {}
 }
