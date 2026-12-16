@@ -1,66 +1,75 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-year-after-year",
- "post_sha256": "62347afa07ccfa0b0facfbf809847062f163c4b9dc29a96684c58bd980cb021c",
+ "post_sha256": "1d1eb6dd2ab9b7c2ffb0f9181301b89e46c7c8df482b416a848c2afaf9a1b2f0",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "946c2c1ba928d30e60aaccd801e08b299d8b46e891cc1bfe6cb9627616c44b65",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0175,
+ "reviewed_with": 4,
+ "cost_usd": 0.0251,
  "usage": {
-  "prompt_tokens": 24300,
-  "completion_tokens": 7378,
-  "total_tokens": 31678,
+  "prompt_tokens": 22174,
+  "completion_tokens": 5623,
+  "total_tokens": 27797,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3591,
+   "reasoning_tokens": 3190,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The yearly rankings match the full results; the main improvements are to explain what counts as spending and retain the chart credit.",
+ "verdict": "The annual rankings and figures are supported. Clarify what counts as spending and align the heatmap's timing description with the article.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Quietest” and “busiest” are rankings by bitcoin spent relative to holdings, not by payments or how often individual coins move. The denominator is present, but none of the versions tells readers that spending includes own-wallet transfers.",
-   "fix": "Add “Coins, not people; transfers between one owner's wallets count.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Spending for the amount held” and “how often each coin size was spent” point to the right measure, but the post does not say that the quietest and busiest rankings include internal movement and change. They are not rankings of payment activity.",
+   "fix": "Add “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, heatmap alt",
-   "problem": "“Heatmap of turnover per year for eight coin sizes” retains the period, unit and reading cue, but the supplied chart text omits the published source credit.",
-   "fix": "Retain “Source: The Economic Node” with the heatmap."
+   "rule": 10,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“From 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly” repeats the approved metadata alt, but the article highlights that contrast after 2022. Reconcile the two descriptions before publication so the alt does not suggest that both changes began in 2020.",
+   "fix": "Use the article's timing: “The darkest cells, the busiest years, sit in the largest sizes up to 2022. After that, the middle columns fade and the left-hand columns darken slightly.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "“Measured by spending for the amount held, the smallest band measured” repeats “measured” and introduces “sats” without explaining the unit.",
-   "fix": "Use “In every year from 2014 to 2025 the smallest coins were the quietest,” then identify the band and add “A sat is a hundred-millionth of a bitcoin.”"
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“Heatmap of turnover per year for eight coin sizes” gives the units and date range, and the alt describes how to read the shading, but it does not identify the chart source.",
+   "fix": "Add “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 and image attachment",
-   "problem": "“The smallest bitcoin coins we tested” does not name the band, and the supplied “Heatmap” alt indicates an image in the text-only X version.",
-   "fix": "Name “1,000–10,000 sats” in the text and drop the image and its alt from the X version."
+   "where": "Bluesky and Nostr part 1; X part 1",
+   "problem": "Bluesky and Nostr give “1,000–10,000 sats” without explaining sats; X gives “the smallest bitcoin coins we tested” without the band size. The methods give the precise bounds.",
+   "fix": "Specify “1,000–9,999 sats” and add “a sat is a hundred-millionth of a bitcoin.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X image alt",
+   "problem": "The “Heatmap” alt is supplied for X, which is text only under the house format.",
+   "fix": "If the heatmap is attached, remove it from X and keep the finding and caveat in the text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered heatmap retains its source credit."
+  "Whether the rendered heatmap itself carries the published source, units, date range and caption, or whether it is actually attached on X."
  ],
  "responses": {}
 }

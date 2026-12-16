@@ -1,74 +1,83 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-check-2026",
- "post_sha256": "a493b90b7eef9a1b51d5df36e391e3fc1bbebf4bf486e1beca9337fe80d9107a",
+ "post_sha256": "221c1a401c11a85402fc9bf23f44efe942b993bd7d5e193feb89c0de1939d396",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "946c2c1ba928d30e60aaccd801e08b299d8b46e891cc1bfe6cb9627616c44b65",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0175,
+ "reviewed_with": 4,
+ "cost_usd": 0.0251,
  "usage": {
-  "prompt_tokens": 24300,
-  "completion_tokens": 7378,
-  "total_tokens": 31678,
+  "prompt_tokens": 22174,
+  "completion_tokens": 5623,
+  "total_tokens": 27797,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3591,
+   "reasoning_tokens": 3190,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The rates and the persistence caveat match the study, but the post should state what the advance check tested and make clear that the partial-year rate was annualised.",
+ "verdict": "Hold publication until the post makes clear that the 2026 figure is an annualised rate through 8 December, not a year's observed spending. The figures and the caveat about persistence are supported.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“2026 check, set in advance” and “set one check in advance” do not say what counted as passing. X's reference to whether “the pattern has persisted” also leaves room to read the check as covering all eight sizes. The numbers themselves are correctly limited to the 100 BTC or more band.",
-   "fix": "Add: “The pre-set check was whether it fell to half the 2020–22 level or below.” Use “This checks one band's level, not the whole pattern across sizes” before the persistence caveat."
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "“Had a year's spending equal to about 18 times what they held” reads as an observed year's spending total. The 18 is a rate annualised from data through 8 December, relative to average holdings. The final sentence acknowledges the incomplete year but does not explain the rate.",
+   "fix": "Use “In 2026 to December 8, coins of 100 BTC or more turned over 18 times a year, close to 2023–25 (17) and far below 2020–22 (74).” Add “annualised” to the 2026 figure in the copy and claim table."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 and image alt",
-   "problem": "“18 times a year” and “18.0 in 2026 to December 8” give the right rate and cutoff but leave readers to infer that the partial year was annualised. The public copy also does not explain that “spent” includes coin movement within one owner's wallets.",
-   "fix": "Use “2026 to December 8, annualised” for the rate and add “Coins, not people; transfers between one owner's wallets count.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Check, set in advance” and “set one check in advance” do not say what was checked. The persistence caveat is sound, but the check was whether one band's rate stayed at or below half its 2020–22 level, not a fresh test of the pattern across sizes.",
+   "fix": "Add “This checks one band's level, not the whole pattern across sizes.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, lollipop chart alt",
-   "problem": "“Lollipop chart of turnover per year” identifies the unit and periods, but the supplied chart text does not carry the published source credit.",
-   "fix": "Retain “Source: The Economic Node” with the chart."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Spending” is not distinguished from payment activity. The text describes a coin band, not holders, but readers are not told that turnover counts transfers to the same owner.",
+   "fix": "Add “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“2026 check, set in advance” and “We kept 2026 aside” lead with the research process rather than what the check found.",
-   "fix": "Lead with “No observed return by December 8, 2026” and put the advance check after the rates."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "The alt gives the periods and rates, but “18.0 in 2026 to December 8” does not explicitly identify the partial-year point as annualised, and the alt does not credit the chart source.",
+   "fix": "Use “2026 to December 8, annualised” and add “Source: The Economic Node. Coins, not people.”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 image attachment",
-   "problem": "The supplied “Lollipop chart” alt indicates an image in the X version, which is text only under the house format.",
-   "fix": "Keep the finding in the X text and drop the image and its alt from that version."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“2026 check, set in advance” and “We kept 2026 aside” lead with procedure rather than the finding.",
+   "fix": "Lead with “2026 looks like 2023–25, not 2020–22.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X image alt",
+   "problem": "The “Lollipop chart” alt is supplied for X, which is text only under the house format.",
+   "fix": "If the chart is attached, remove it from X and keep the finding and caveat in the text."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered lollipop chart retains its source credit and labels the partial-year rate as annualised."
+  "Whether the rendered chart itself carries the published source, units, date range and caption, or whether it is actually attached on X."
  ],
  "responses": {}
 }
