@@ -3072,7 +3072,7 @@ def latest_check():
         bad.append(f'index.html: "Latest publication" is not the newest study (published {newest})')
     return bad
 
-INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#\d+|研究\s?#\d|연구\s?#\d|第\d+项研究')
+INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#?\d{1,3}\b(?![\d,.])|研究\s?#\d|연구\s?#\d|第\d+项研究')
 
 def internal_number_check():
     """Study numbers such as "#9" are internal only (founder, Dec 14, 2026): no reader-facing page may say "study #9".
@@ -3084,6 +3084,25 @@ def internal_number_check():
         m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', open(f, encoding='utf-8').read()))
         if m: bad.append(f'{rel}: internal study number "{m.group(0)}" on a reader-facing page (use the study title)')
     return bad
+
+def anchor_check():
+    """Every link to a section of one of our pages (/path/#id, or #id on the same page) lands on an element with that id
+    (site audit, Dec 16, 2026: 31 "Data" links pointed at a #data that study pages no longer had)."""
+    ids, bad = {}, []
+    def page_ids(path):
+        if path not in ids:
+            f = os.path.join(DIST, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(DIST, path.strip('/'))
+            ids[path] = set(re.findall(r'\bid="([^"]+)"', open(f, encoding='utf-8').read())) if os.path.isfile(f) else None
+        return ids[path]
+    base = re.escape(S['base_url'])
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        rel = '/' + os.path.relpath(f, DIST).replace(os.sep, '/')
+        here = rel[:-len('index.html')] if rel.endswith('/index.html') else rel
+        doc = open(f, encoding='utf-8').read()
+        for path, frag in re.findall(r'href="(?:' + base + r')?(/[^"#?]*)?(?:\?[^"#]*)?#([^"]+)"', doc):
+            got = page_ids(path or here)
+            if got is not None and html.unescape(frag) not in got: bad.append(f'{rel.lstrip("/")} -> {path or here}#{frag}: no such section')
+    return sorted(set(bad))
 
 def media_kit_check():
     """The media kit is generated, so tools/consistency_check.py (which reads content/) never sees it: check its quoted
@@ -3211,6 +3230,7 @@ def check():
     bad += podcast_check()
     bad += embed_check()
     bad += internal_number_check()
+    bad += anchor_check()
     bad += media_kit_check()
     bad += latest_check()
     bad += dataset_check()
