@@ -1,0 +1,36 @@
+# From the content bank distribution/bank/unusually-high-bitcoin-fees-are-most-common-on-quiet-days.toml (secondary-finding, essential, initial). PLAYBOOK.md section 7d.
+id = "2026-12-22-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-bank-older-address-types"
+kind = "study"
+scheduled = 2027-01-03T14:50:00Z
+platforms = ["bluesky", "nostr", "x"]
+source = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/"
+
+[labels]
+format = "single"
+hook = "finding"
+angle = "secondary"
+slot = "follow-up"
+visual = "chart"
+link_position = "last"
+
+[[claims]]
+claim = """Quiet days: one-coin txs from the oldest common address kind paid such fees about twice as often as a newer kind; rising-fee days cannot tell them apart; address type is a clue, not software"""
+support = """Page, 'In 30 seconds': 'Older address types: on quiet days, one-coin transactions from the oldest common kind of address paid such fees about twice as often as those from a newer kind. On rising-fee days the data cannot tell them apart.' Page: 'An address type is a clue to how old a set-up is, not to which software or company is behind it.'"""
+
+[[parts]]
+text = """On quiet days, one-coin Bitcoin transactions from the oldest common kind of address paid far-above-typical fees about twice as often as a newer kind. On rising-fee days the data cannot tell them apart.
+
+https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/"""
+[[parts.images]]
+file = "address-by-year.png"
+alt = """Line chart of the older-to-newer address-type ratio of far-above-typical fees on quiet days, one-coin sends: 2022 1.42, 2023 1.33, 2024 5.14, 2025 1.15, 2026 to December 6 2.72. A dashed line marks 1, no difference."""
+url = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/cards/address-by-year.png"
+
+[[variants.x.parts]]
+text = """On quiet days, one-coin Bitcoin transactions from the oldest common kind of address paid far-above-typical fees about twice as often as a newer kind.
+
+On rising-fee days the data cannot tell them apart. Address type is a clue to a set-up's age, not to the software behind it."""
+[[variants.x.parts.images]]
+file = "address-by-year.png"
+alt = """Line chart of the older-to-newer address-type ratio of far-above-typical fees on quiet days, one-coin sends: 2022 1.42, 2023 1.33, 2024 5.14, 2025 1.15, 2026 to December 6 2.72. A dashed line marks 1, no difference."""
+url = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/cards/address-by-year.png"
