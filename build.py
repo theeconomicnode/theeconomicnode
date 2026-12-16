@@ -2084,7 +2084,6 @@ PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question w
                    ('Confirmation', 'The locked test is running on data it has not seen.'),
                    ('Writing up', 'The result is in and the study page is being written and checked.'),
                    ('Final review', 'Outside review and final checks before release.'),
-                   ('Paused', 'Waiting on data or on another study first.'),
                    ('Approved', 'Accepted for investigation; work has not started.')]
 
 def pipeline_entries():
@@ -2096,7 +2095,7 @@ def releases_page():
     active investigations and the approved pipeline. In-progress studies show their question and stage only, from
     distribution/pipeline.json (exported from the private pipeline record); never findings, estimates, charts or dates."""
     e = html.escape; rel = CHARTBOOK.releases(ROOT); pipe = pipeline_entries()
-    active = [p for p in pipe if p.get('section') == 'active']; approved = [p for p in pipe if p.get('section') == 'approved']
+    active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']; approved = [p for p in pipe if p.get('section') == 'approved']
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
     def qlist(items):
         return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
