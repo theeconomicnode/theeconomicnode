@@ -1,5 +1,6 @@
 """
-translation.py: Translations of published pages (Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean) (studies and methods notes).
+translation.py: Translations of published pages (studies, methods notes and some site pages) into Spanish, Brazilian Portuguese,
+Simplified Chinese, Japanese, Korean, Turkish, Vietnamese, Hindi, Indonesian and German.
 
 How it works (details in translations/README.md):
   1. The English page is built as usual. Its readable text is split into segments: each run of text between block
@@ -72,6 +73,54 @@ LANGS = {
                   '자동 확인을 거쳤습니다. 공식 버전은 영어판이며, 차이가 있으면 영어판이 우선합니다. 차트, 데이터, 코드는 영어로 되어 있습니다.'),
         'read_en': '영어 원문 읽기', 'in_en': '(영어)', 'kept': '이 부분은 발행할 때마다 바뀌므로 영어로 표시합니다.',
         'peer': [r'동료\s?심사', r'동료\s?평가', r'동료\s?검토', r'피어\s?리뷰'],
+    },
+    # Founder, Dec 16, 2026: five more languages. Turkish, Vietnamese, Indonesian and German write numbers like Brazilian
+    # Portuguese (decimal comma, thousands point); Hindi like English, with international grouping (1,234,567, never
+    # lakh/crore grouping) and Latin digits. Vietnamese dates write the month as a number (ngày 9 tháng 12 năm 2026).
+    'tr': {
+        'dir': 'tr', 'html_lang': 'tr', 'og_locale': 'tr_TR', 'name': 'Türkçe', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Çeviri.</b> Bu metin yapay zekâ ile İngilizceden çevrildi, ikinci bir yapay zekâ modeli tarafından '
+                  'incelendi ve her sayının orijinalle aynı olduğu otomatik olarak denetlendi. Resmî sürüm İngilizce '
+                  'olandır: bir fark varsa İngilizce geçerlidir. Grafikler, veriler ve kod İngilizcedir.'),
+        'read_en': 'İngilizce orijinali okuyun', 'in_en': '(İngilizce)', 'kept': 'Bu bölüm her yayında değişir ve İngilizce gösterilir.',
+        'peer': [r'hakem değerlendirme', r'hakemli', r'akran değerlendirme', r'akran incelemesi', r'eş değerlendirme'],
+    },
+    'vi': {
+        'dir': 'vi', 'html_lang': 'vi', 'og_locale': 'vi_VN', 'name': 'Tiếng Việt', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': True,
+        'label': ('<b>Bản dịch.</b> Văn bản này được dịch từ tiếng Anh bằng AI, được một mô hình AI thứ hai rà soát và được '
+                  'kiểm tra tự động để mọi con số đều khớp với bản gốc. Bản tiếng Anh là bản chính thức: nếu có khác biệt, '
+                  'bản tiếng Anh được ưu tiên. Biểu đồ, dữ liệu và mã nguồn bằng tiếng Anh.'),
+        'read_en': 'Đọc bản gốc tiếng Anh', 'in_en': '(tiếng Anh)', 'kept': 'Phần này thay đổi theo mỗi lần xuất bản nên được hiển thị bằng tiếng Anh.',
+        'peer': [r'bình duyệt', r'phản biện đồng cấp', r'đánh giá đồng cấp', r'thẩm định đồng cấp'],
+    },
+    'hi': {
+        'dir': 'hi', 'html_lang': 'hi', 'og_locale': 'hi_IN', 'name': 'हिन्दी', 'decimal': '.', 'group': ',',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>अनुवाद।</b> यह पाठ AI की मदद से अंग्रेज़ी से अनुवाद किया गया है, एक दूसरे AI मॉडल ने इसकी समीक्षा की है, '
+                  'और स्वचालित जाँच से पक्का किया गया है कि हर संख्या मूल पाठ से मेल खाती है। आधिकारिक संस्करण अंग्रेज़ी वाला है: '
+                  'कोई अंतर हो तो अंग्रेज़ी संस्करण मान्य होगा। चार्ट, डेटा और कोड अंग्रेज़ी में हैं।'),
+        'read_en': 'मूल अंग्रेज़ी पाठ पढ़ें', 'in_en': '(अंग्रेज़ी में)', 'kept': 'यह हिस्सा हर प्रकाशन के साथ बदलता है, इसलिए अंग्रेज़ी में दिखाया गया है।',
+        'peer': [r'सहकर्मी\s?समीक्षा', r'समकक्ष\s?समीक्षा', r'पीयर\s?रिव्यू', r'peer[- ]?review'],
+    },
+    'id': {
+        'dir': 'id', 'html_lang': 'id', 'og_locale': 'id_ID', 'name': 'Bahasa Indonesia', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Terjemahan.</b> Teks ini diterjemahkan dari bahasa Inggris dengan AI, ditinjau oleh model AI kedua, dan '
+                  'diperiksa secara otomatis agar setiap angka sama dengan aslinya. Versi resmi adalah versi bahasa Inggris: '
+                  'jika ada perbedaan, yang berlaku adalah versi bahasa Inggris. Grafik, data, dan kode dalam bahasa Inggris.'),
+        'read_en': 'Baca versi asli bahasa Inggris', 'in_en': '(bahasa Inggris)', 'kept': 'Bagian ini berubah setiap kali ada publikasi dan ditampilkan dalam bahasa Inggris.',
+        'peer': [r'tinjauan sejawat', r'telaah sejawat', r'ditinjau (?:oleh )?(?:rekan )?sejawat', r'mitra bestari', r'peer[- ]?review'],
+    },
+    'de': {
+        'dir': 'de', 'html_lang': 'de', 'og_locale': 'de_DE', 'name': 'Deutsch', 'decimal': ',', 'group': '.',
+        'title': (10, 62), 'desc': (50, 160), 'months': False,
+        'label': ('<b>Übersetzung.</b> Dieser Text wurde mit KI aus dem Englischen übersetzt, von einem zweiten KI-Modell '
+                  'geprüft und automatisch darauf kontrolliert, dass jede Zahl mit dem Original übereinstimmt. Maßgeblich '
+                  'ist die englische Fassung: Bei Abweichungen gilt das Englische. Grafiken, Daten und Code sind auf Englisch.'),
+        'read_en': 'Das englische Original lesen', 'in_en': '(auf Englisch)', 'kept': 'Dieser Teil ändert sich mit jeder Veröffentlichung und wird auf Englisch angezeigt.',
+        'peer': [r'peer[- ]?review', r'begutachtet', r'Begutachtung', r'Fachgutachten'],
     },
 }
 # The language notice on English pages (build.py writes it into /lang.js; founder, Dec 16, 2026: a reader should never
@@ -368,6 +417,7 @@ def check_pairs(segs, trs, lang):
         if tr is None: errs.append(f'[{i}] not translated (or the English changed): {plain(s["en"])[:70]}'); continue
         ne, _ = _numbers(s['en'], 'en', months=LANGS[lang]['months']); nt, bad = _numbers(tr, lang, s['en'])
         errs += [f'[{i}] {b}' for b in bad]
+        if re.search(r'(?![0-9])\d', tr): errs.append(f'[{i}] write digits as 0-9 (no native or full-width digits), as the English does')
         if ne != nt: errs.append(f'[{i}] numbers differ: English {ne}, translation {nt}')
         if s['kind'] == 'text':
             te, ce = _inline(s['en']); tt, ct = _inline(tr)

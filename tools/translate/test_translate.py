@@ -302,5 +302,24 @@ class TestSitePages(Base):
         self.assertIn('English homepage text.', open(os.path.join(dist, 'index.html')).read())
         self.assertTrue(os.path.isfile(os.path.join(dist, 'es', 'index.html')))
 
+class AddedLanguages(unittest.TestCase):
+    """Turkish, Vietnamese, Hindi, Indonesian and German (founder, Dec 16, 2026)."""
+    def test_number_styles(self):
+        for lang in ('tr', 'vi', 'id', 'de'):
+            self.assertEqual(T._numbers('1.234.567 ve 3,2', lang), (['1234567', '3.2'], []), lang)
+        self.assertEqual(T._numbers('1,234,567 और 3.2', 'hi'), (['1234567', '3.2'], []))
+    def test_native_digits_refused(self):
+        seg = [{'kind': 'text', 'en': 'In 2025, 12 outputs.'}]
+        self.assertEqual(T.check_pairs(seg, ['2025 में, 12 आउटपुट।'], 'hi'), [])
+        self.assertTrue(any('0-9' in e for e in T.check_pairs(seg, ['२०२५ में, १२ आउटपुट।'], 'hi')))
+    def test_vietnamese_dates_count_months(self):
+        seg = [{'kind': 'text', 'en': 'On December 9, 2026.'}]
+        self.assertEqual(T.check_pairs(seg, ['Vào ngày 9 tháng 12 năm 2026.'], 'vi'), [])
+    def test_peer_review_refused(self):
+        seg = [{'kind': 'text', 'en': 'A second AI model reviewed it.'}]
+        for lang, tr in (('de', 'Es wurde begutachtet.'), ('tr', 'Hakemli bir inceleme.'), ('id', 'Melalui tinjauan sejawat.'),
+                         ('vi', 'Đã qua bình duyệt.'), ('hi', 'सहकर्मी समीक्षा हुई।')):
+            self.assertTrue(any('peer review' in e for e in T.check_pairs(seg, [tr], lang)), lang)
+
 if __name__ == '__main__':
     unittest.main()
