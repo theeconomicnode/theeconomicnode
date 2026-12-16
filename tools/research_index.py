@@ -95,7 +95,8 @@ def merged(root=ROOT):
                 continue
             if not any(c['slug'] == slug for c in e['cited_by']): e['cited_by'].append({'slug': slug, 'title': title})
             if p.get('status') == 'read' and FULL.match(p.get('how') or ''):
-                e['reads'].append({'slug': slug, 'title': title, 'how': p['how']})
+                e['reads'].append({'slug': slug, 'title': title, 'how': p['how'],
+                                   **{k: p[k] for k in ('finding', 'data', 'period') if p.get(k)}})
         for x in (sj.get('literature_search') or {}).get('not_included') or []:
             if not match(entries, x.get('citation')) and (x.get('citation') or '').strip() not in excl:
                 problems.append(f'{slug}: literature_search.not_included "{x.get("citation")}" has no research-index.json entry or exclude row')
@@ -104,6 +105,12 @@ def merged(root=ROOT):
 
 def assessed(e):
     return bool(e.get('note')) and bool(e.get('reads') or (e.get('read') or {}).get('how'))
+
+
+def read_only(e):
+    """Read in full by a published study but with no written note yet: the page shows the study's own reading record
+    (finding, data, period) and says the evidence assessment is not written yet."""
+    return not assessed(e) and bool(e.get('reads'))
 
 
 def check_text(text):
@@ -164,6 +171,12 @@ def record(e, base):
         r['note'] = {f: e['note'][f] for f in NOTE_FIELDS}
         r['how_read'] = ([{'study': f'{base}/research/{x["slug"]}/', 'how': x['how']} for x in e['reads']]
                          or [{'how': e['read']['how'], 'date': e['read'].get('date', '')}])
+    elif read_only(e):
+        r['status'] = 'read_in_full'
+        x = next((x for x in e['reads'] if x.get('finding')), e['reads'][0])
+        r['note'] = {'finding': x.get('finding', ''), 'data': ' · '.join(v for v in (x.get('data'), x.get('period')) if v),
+                     'evidence': 'Not yet written.'}
+        r['how_read'] = [{'study': f'{base}/research/{y["slug"]}/', 'how': y['how']} for y in e['reads']]
     elif e.get('listed_reason'):
         r['why_not_assessed'] = e['listed_reason']
     if e.get('cited_by'):
@@ -202,7 +215,7 @@ def ld(S, root=ROOT):
 def body(S, root=ROOT):
     e_ = html.escape
     entries, datasets, topics, _ = merged(root)
-    read = [x for x in entries if assessed(x)]
+    read = [x for x in entries if assessed(x) or read_only(x)]
     def item(x):
         h = (f'<li class="ri-item" id="{e_(x["id"])}" data-topics="{e_(" ".join(x.get("topics") or []))}">'
              f'<p class="ri-cite">{e_(credit(x))}. <a href="{e_(x["url"])}"><cite>{e_(x["title"])}</cite></a>'
@@ -218,6 +231,15 @@ def body(S, root=ROOT):
                   f'<dt>Data</dt><dd>{e_(n["data"])}</dd>'
                   f'<dt>How solid the evidence is</dt><dd>{e_(n["evidence"])}</dd>'
                   f'<dt>How we read it</dt><dd>{how}</dd></dl>')
+        elif read_only(x):
+            y = next((y for y in x['reads'] if y.get('finding')), x['reads'][0])
+            how = '; '.join(f'For <a href="/research/{r["slug"]}/">{e_(r["title"])}</a>: {e_(r["how"])}' for r in x['reads'])
+            dp = ' · '.join(v for v in (y.get('data'), y.get('period')) if v)
+            h += ('<p class="ri-badge ri-read">Read in full</p><dl class="ri-note">'
+                  + (f'<dt>What it found</dt><dd>{e_(y["finding"])}</dd>' if y.get('finding') else '')
+                  + (f'<dt>Data</dt><dd>{e_(dp)}</dd>' if dp else '')
+                  + '<dt>How solid the evidence is</dt><dd>Our assessment is not written yet.</dd>'
+                  f'<dt>How we read it</dt><dd>{how}</dd></dl>')
         else:
             why = e_(x['listed_reason']) if x.get('listed_reason') else \
                 'We have not read this in full, so we say nothing about its findings or its evidence.'
@@ -230,7 +252,7 @@ def body(S, root=ROOT):
     chips = ''.join(f'<a class="chip" href="?topic={k}" data-topic="{k}">{e_(v)}</a>' for k, v in topics.items())
     secs = ''
     for k, v in topics.items():
-        xs = sorted((x for x in _sort(entries) if (x.get('topics') or ['methods'])[0] == k), key=lambda x: not assessed(x))  # read in full first
+        xs = sorted((x for x in _sort(entries) if (x.get('topics') or ['methods'])[0] == k), key=lambda x: not (assessed(x) or read_only(x)))  # read in full first
         if xs: secs += f'<section class="ri-sec" id="{k}"><h2>{e_(v)}</h2><ol class="ri-list">' + ''.join(item(x) for x in xs) + '</ol></section>'
     ds = ''.join(f'<li class="ri-item" id="data-{e_(x["id"])}"><p class="ri-cite"><a href="{e_(x["url"])}">{e_(x["name"])}</a>, {e_(x["publisher"])}.</p>'
                  f'<dl class="ri-note"><dt>What it measures</dt><dd>{e_(x["measures"])}</dd>'
@@ -245,8 +267,10 @@ def body(S, root=ROOT):
             'anyone\'s claims as true or false. The list grows as each of our studies checks the earlier research on its question; it is not '
             'a complete review of the literature. Missing something? <a href="/contact/">Tell us</a>.</p>'
             '<p class="ri-links">For programs and AI tools: <a href="/research-index.json">research-index.json</a> (CC BY 4.0 for our notes). '
-            'See also our <a href="/research/">own studies</a> and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome '
-            'Bitcoin Economics</a> reading list.</p>'
+            'See also our <a href="/research/">own studies</a>.</p>'
+            # Awesome Bitcoin Economics link removed Dec 16, 2026: the repository is private (404 for readers). Put it back
+            # ('and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome Bitcoin Economics</a>
+            # reading list') once it is public.
             f'<nav class="chips" aria-label="Topics">{chips}<a class="chip" href="#data-sources">Data sources</a></nav>'
             + secs +
             '<section class="ri-sec" id="data-sources"><h2>Data sources</h2><p>Outside datasets we use or have assessed for Bitcoin economics: '
@@ -281,7 +305,11 @@ def llms_section(S, root=ROOT):
     for e in _sort(entries):
         out.append(f'## {credit(e)}. {e["title"]}. {e.get("venue", "")}'.rstrip('. ') + '.')
         out.append(f'Link: {e["url"]}')
-        if assessed(e):
+        if read_only(e):
+            y = next((y for y in e['reads'] if y.get('finding')), e['reads'][0])
+            out += ['Status: read in full by The Economic Node; evidence assessment not written yet.'] + \
+                   ([f'What it found: {y["finding"]}'] if y.get('finding') else [])
+        elif assessed(e):
             n = e['note']
             out += [f'Status: read in full by The Economic Node.', f'What it found: {n["finding"]}', f'Method: {n["method"]}',
                     f'Data: {n["data"]}', f'How solid the evidence is: {n["evidence"]}']
