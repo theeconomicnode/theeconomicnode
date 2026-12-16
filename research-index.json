@@ -1,0 +1,1512 @@
+{
+ "_note": "Bitcoin economics research index (founder decision, December 16, 2026). Outside papers and reports on Bitcoin's economics, with strict credit: authors, title, year and a link to the original. A plain note (what it found, method and data, how solid the evidence is) is written ONLY for a source TEN has read in full, as recorded in a published study's prior_work or in this entry's `read` field (literature standard, December 13, 2026); every other entry is listed without any assessment and is never judged from its abstract. Notes describe the evidence, its quality and its limits: no truth scores, no verdicts on claims. People are named only as authors of cited research; reports by companies and other organizations are credited to the organization. Upkeep is automatic: build.py adds every published study's prior_work (and its literature_search.not_included) to the page and fails if one has no entry here; sources found in the private prior-research checks arrive as listed-only entries in research-index-checks.json, written by the research repository's export. `exclude` holds study citations that are not research (news) or that have no verified link yet, with the reason. `datasets` is a short list of outside datasets, not a metrics catalog.",
+ "topics": {
+  "money": "Money and unit of account",
+  "holding": "Holding and spending",
+  "fees": "Fees and block space",
+  "mining": "Mining and security",
+  "markets": "Holders, markets and intermediaries",
+  "methods": "Data and methods"
+ },
+ "sources": [
+  {
+   "id": "delgado-segura-2018-utxo",
+   "authors": [
+    "Sergi Delgado-Segura",
+    "Cristina Pérez-Solà",
+    "Guillermo Navarro-Arribas",
+    "Jordi Herrera-Joancomartí"
+   ],
+   "title": "Analysis of the Bitcoin UTXO set",
+   "year": 2018,
+   "venue": "Financial Cryptography and Data Security 2018 workshops (BITCOIN)",
+   "kind": "conference paper",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf",
+   "urls": [
+    "https://deic.uab.cat/~gnavarro/files/papers/2019.financial-crypto.pdf"
+   ],
+   "aliases": [
+    "Delgado-Segura et al. (2018), Analysis of the Bitcoin UTXO set",
+    "Delgado-Segura, Pérez-Solà, Navarro-Arribas and Herrera-Joancomartí (2017), Analysis of the Bitcoin UTXO set, IACR ePrint 2017/1095"
+   ],
+   "topics": [
+    "holding"
+   ],
+   "note": {
+    "finding": "One snapshot of the unspent set (block 491,868, October 2017): 98.46% of unspent outputs hold under 1 BTC, half are older than January 2017, and dust holds negligible value. It states that the average time before an output is spent is hard to determine.",
+    "method": "Descriptive count of the whole unspent-output set at one block, by size, age and script type.",
+    "data": "The full Bitcoin unspent-output set at block 491,868 (October 2017).",
+    "evidence": "A complete count, so no sampling error, but a single snapshot: it cannot show turnover or change over time."
+   }
+  },
+  {
+   "id": "smith-2017-dormancy",
+   "authors": [
+    "Reginald D. Smith"
+   ],
+   "title": "Bitcoin Average Dormancy: A Measure of Turnover and Trading Activity",
+   "year": 2017,
+   "venue": "arXiv 1712.10287",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/1712.10287",
+   "aliases": [
+    "Smith (2017), arXiv 1712.10287",
+    "Smith (2017), Bitcoin average dormancy"
+   ],
+   "topics": [
+    "holding"
+   ],
+   "note": {
+    "finding": "Value-weighted average dormancy has been at least 20 days since 2012, a turnover of about 3.5 times a year.",
+    "method": "Dormancy (coin-days destroyed per coin moved) computed from the whole chain, as an aggregate.",
+    "data": "Bitcoin transactions to November 2017.",
+    "evidence": "An aggregate from the full chain; it does not break turnover down by output size or by who moves the coins, so it cannot say what drives it."
+   }
+  },
+  {
+   "id": "liu-zhang-zhao-2022-cohort",
+   "authors": [
+    "Yulin Liu",
+    "Luyao Zhang",
+    "Yinhong Zhao"
+   ],
+   "title": "Deciphering Bitcoin Blockchain Data by Cohort Analysis",
+   "year": 2022,
+   "venue": "Scientific Data 9, 136 (preprint arXiv 2103.00173, 2021)",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1038/s41597-022-01254-0",
+   "urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/",
+    "https://www.nature.com/articles/s41597-022-01254-0",
+    "https://arxiv.org/abs/2103.00173"
+   ],
+   "aliases": [
+    "Liu, Zhang and Zhao (2021), arXiv 2103.00173",
+    "Liu, Zhang and Zhao (2022), Scientific Data 9:136"
+   ],
+   "topics": [
+    "holding",
+    "methods"
+   ],
+   "note": {
+    "finding": "Publishes birth, death and lifespan tables for cohorts of outputs from 2009 to February 2021, the age distribution of unspent outputs and a 30-day velocity definition; 80% of spent outputs lived less than a day. No split by value.",
+    "method": "Cohort analysis of output creation and spending, released as open tables.",
+    "data": "The full Bitcoin chain, 2009 to February 2021.",
+    "evidence": "A data paper: the tables are open and reproducible, and it makes descriptive rather than causal claims. Coins are outputs, not owners."
+   }
+  },
+  {
+   "id": "campajola-2022-microvelocity",
+   "authors": [
+    "Carlo Campajola",
+    "Marco D'Errico",
+    "Claudio J. Tessone"
+   ],
+   "title": "MicroVelocity: rethinking the Velocity of Money for digital currencies",
+   "year": 2022,
+   "venue": "arXiv 2201.13416",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2201.13416",
+   "aliases": [
+    "Campajola, D'Errico and Tessone (2022), arXiv 2201.13416"
+   ],
+   "topics": [
+    "holding",
+    "markets"
+   ],
+   "note": {
+    "finding": "On four other UTXO chains (Litecoin, Dogecoin, Monacoin, Feathercoin), velocity is concentrated in a few agents, the rank correlation between an agent's velocity and wealth is above 0.6, and the fastest agents look like intermediaries.",
+    "method": "Agent-level velocity after grouping addresses into estimated agents by wallet clustering.",
+    "data": "Full transaction histories of Litecoin, Dogecoin, Monacoin and Feathercoin.",
+    "evidence": "Rests on clustering heuristics that can merge or split real owners, and it studies other chains, not Bitcoin."
+   }
+  },
+  {
+   "id": "zamora-perez-2021-banknotes",
+   "authors": [
+    "Alejandro Zamora-Pérez"
+   ],
+   "title": "The paradox of banknotes: understanding the demand for cash beyond transactional use",
+   "year": 2021,
+   "venue": "ECB Economic Bulletin 2/2021",
+   "kind": "central-bank article",
+   "url": "https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html",
+   "aliases": [
+    "Zamora-Pérez (2021), ECB Economic Bulletin"
+   ],
+   "topics": [
+    "money"
+   ],
+   "note": {
+    "finding": "Low euro denominations are mainly used for payments (86–89% expected to return to the central bank); about 30% of €50 notes never return; about 80% of the value of euro banknotes was not used for domestic payments in 2019.",
+    "method": "Central-bank estimates from issuance and return data.",
+    "data": "Euro banknote issuance and returns, to 2019.",
+    "evidence": "Official estimates, but hoarded and foreign-held cash can only be estimated indirectly. Relevant to Bitcoin as a comparison, not as evidence about Bitcoin."
+   }
+  },
+  {
+   "id": "imf-2019-benjamins",
+   "authors": [
+    "International Monetary Fund, Finance & Development"
+   ],
+   "title": "The Boom in Benjamins",
+   "year": 2019,
+   "venue": "Finance & Development, June 2019",
+   "kind": "magazine article",
+   "url": "https://www.imf.org/en/publications/fandd/issues/2019/06/what-makes-the-us-100-bill-so-popular-currency",
+   "aliases": [
+    "IMF F&D (2019), The Boom in Benjamins",
+    "IMF F&D (2019), the $100 bill"
+   ],
+   "topics": [
+    "money"
+   ],
+   "note": {
+    "finding": "Nearly 80% of US $100 bills are held abroad, reflecting demand for a safe store of value.",
+    "method": "Summary of official estimates.",
+    "data": "Official estimates of US currency held abroad.",
+    "evidence": "A short magazine piece reporting other estimates, not original research; a comparison for Bitcoin, not evidence about it."
+   }
+  },
+  {
+   "id": "coinmetrics-2022-onchain-volume",
+   "authors": [
+    "Coin Metrics"
+   ],
+   "title": "On-Chain Volume: A Deep Dive into Coin Metrics' Transfer Value Heuristics",
+   "year": 2022,
+   "venue": "Coin Metrics report",
+   "kind": "industry report",
+   "url": "https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf",
+   "aliases": [
+    "Coin Metrics (2022), On-chain volume heuristics"
+   ],
+   "topics": [
+    "methods"
+   ],
+   "note": {
+    "finding": "Change outputs and coins moved between a holder's own addresses inflate raw on-chain transfer value; describes the heuristics used to remove them, including treating outputs spent very soon as likely change.",
+    "method": "Methodology report on transfer-value adjustments.",
+    "data": "Bitcoin transactions, with a data snapshot of March 2022.",
+    "evidence": "Explains a data vendor's own adjustments; the heuristics are judgment calls with no ground truth to test them against."
+   }
+  },
+  {
+   "id": "llanos-2026-obm",
+   "authors": [
+    "Diego R. Llanos"
+   ],
+   "title": "Open Bitcoin Metrics: Verifiable Full-Node-Derived Bitcoin Time Series for Economic Research",
+   "year": 2026,
+   "venue": "arXiv 2607.03124",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2607.03124",
+   "urls": [
+    "https://arxiv.org/pdf/2607.03124"
+   ],
+   "aliases": [
+    "Llanos (2026), arXiv 2607.03124",
+    "Llanos (2026), Open Bitcoin Metrics, arXiv 2607.03124"
+   ],
+   "topics": [
+    "methods"
+   ],
+   "note": {
+    "finding": "Describes open time series computed from a full node for 2009–2026, including coin-days destroyed, dormancy, liveliness and spent value by age band. It reports no economic findings about the period.",
+    "method": "Data infrastructure: series computed reproducibly from a full node, with code.",
+    "data": "The full Bitcoin chain, 2009–2026.",
+    "evidence": "A data paper: the series can be rebuilt from a full node, and there are no economic claims to weigh. Its value depends on the definitions chosen for each series."
+   }
+  },
+  {
+   "id": "bitmex-2020-precision",
+   "authors": [
+    "BitMEX Research"
+   ],
+   "title": "Growth in the level of precision of Bitcoin spending",
+   "year": 2020,
+   "venue": "BitMEX Research blog, January 27, 2020 (republished at farside.co.uk)",
+   "kind": "industry report",
+   "url": "https://farside.co.uk/bitcoin-transaction-output-value-precision/",
+   "aliases": [
+    "BitMEX Research (2020), Growth in the level of precision of Bitcoin spending"
+   ],
+   "topics": [
+    "money"
+   ],
+   "note": {
+    "finding": "Amounts written to the full satoshi rose from about 40% of outputs (2012) to over 70%; whole-bitcoin amounts fell from about 10% to about 0.6% of outputs. It calls bitcoin's unit-of-account status \"still somewhat of a fantasy\".",
+    "method": "Count of the decimal precision of every non-zero output.",
+    "data": "About 1.28 billion non-zero Bitcoin outputs, to block 613,999 (2009 to January 2020).",
+    "evidence": "A complete count with no sampling. It measures precision in bitcoin only, so it cannot show whether amounts are round in dollars or another currency."
+   }
+  },
+  {
+   "id": "schnoering-2024-clustering",
+   "authors": [
+    "Hugo Schnoering",
+    "Pierre Porthaux",
+    "Michalis Vazirgiannis"
+   ],
+   "title": "Assessing the Efficacy of Heuristic-Based Address Clustering for Bitcoin",
+   "year": 2024,
+   "venue": "arXiv 2403.00523",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2403.00523",
+   "aliases": [
+    "Schnoering, Porthaux and Vazirgiannis (2024), arXiv 2403.00523",
+    "Kappos et al. (2024), arXiv 2403.00523"
+   ],
+   "topics": [
+    "methods"
+   ],
+   "note": {
+    "finding": "Rates how accurate common address-clustering heuristics are. One rule treats the output that is round on a dollar-scaled satoshi grid as the payment.",
+    "method": "Evaluation of clustering heuristics on Bitcoin transaction data.",
+    "data": "Bitcoin transaction data used to test address-clustering rules.",
+    "evidence": "A methods paper. Its dollar-rounding rule assumes that people think in dollars; it does not measure how often amounts are round in dollars."
+   }
+  },
+  {
+   "id": "yermack-2013-real-currency",
+   "authors": [
+    "David Yermack"
+   ],
+   "title": "Is Bitcoin a Real Currency? An Economic Appraisal",
+   "year": 2013,
+   "venue": "NBER Working Paper 19747 (revised 2014)",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w19747",
+   "aliases": [
+    "Yermack, D. (2013), \"Is Bitcoin a real currency? An economic appraisal\", NBER Working Paper 19747 (version revised in 2014)"
+   ],
+   "topics": [
+    "money"
+   ],
+   "note": {
+    "finding": "Retail prices in bitcoin needed four or more decimal places; quotes on five exchanges a few minutes apart differed by almost 7%; bitcoin's 2013 volatility was 142% a year against 7–12% for major currencies. It concludes bitcoin behaved more like a speculative investment than a currency.",
+    "method": "Appraisal against the textbook functions of money, from prices and volatility.",
+    "data": "Exchange prices (Mt. Gox, Bitstamp), currency and gold prices, retail price examples, July 2010 to March 2014.",
+    "evidence": "Covers an early, much smaller market and argues from prices; it does not look at amounts on the chain."
+   }
+  },
+  {
+   "id": "makarov-schoar-2021-blockchain",
+   "authors": [
+    "Igor Makarov",
+    "Antoinette Schoar"
+   ],
+   "title": "Blockchain Analysis of the Bitcoin Market",
+   "year": 2021,
+   "venue": "NBER Working Paper 29396",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w29396",
+   "urls": [
+    "https://mitsloan.mit.edu/cfi/blockchain-analysis-bitcoin-market"
+   ],
+   "aliases": [
+    "Makarov, I. and Schoar, A. (2021), \"Blockchain analysis of the Bitcoin market\", NBER Working Paper 29396",
+    "Makarov and Schoar (2021), Blockchain analysis of the Bitcoin market, NBER Working Paper 29396"
+   ],
+   "topics": [
+    "markets"
+   ],
+   "note": {
+    "finding": "About 90% of on-chain volume is not tied to economically meaningful transactions; about 75% of the real volume is linked to exchanges or similar intermediaries; illegal use, scams and gambling are under 3% of volume. At the end of 2020 intermediaries held about 5.5 million BTC and individuals about 8.5 million.",
+    "method": "Address clustering with labels for 1,043 known entities, then classification of flows between them.",
+    "data": "The full Bitcoin chain; volume from early 2015 to May 2021, holdings at end-2020.",
+    "evidence": "Large and careful, but it rests on clustering and entity labels: unlabelled activity is classified by heuristics, and the figures stop in 2021."
+   }
+  },
+  {
+   "id": "kitagawa-1955-decomposition",
+   "authors": [
+    "Evelyn M. Kitagawa"
+   ],
+   "title": "Components of a Difference Between Two Rates",
+   "year": 1955,
+   "venue": "Journal of the American Statistical Association 50(272), 1168–1194",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1080/01621459.1955.10501299",
+   "aliases": [
+    "Kitagawa (1955), Components of a difference between two rates"
+   ],
+   "topics": [
+    "methods"
+   ],
+   "listed_reason": "Method source only: we use its published decomposition formula; the full text was not read."
+  },
+  {
+   "id": "glassnode-2024-time-is-money",
+   "authors": [
+    "Glassnode"
+   ],
+   "title": "Time is Money: How Coin Age Shapes Bitcoin's Spending Patterns",
+   "year": 2024,
+   "venue": "Glassnode Insights, December 17, 2024",
+   "kind": "industry report",
+   "url": "https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/",
+   "aliases": [
+    "Glassnode (Schröck 2024), Time is Money"
+   ],
+   "topics": [
+    "holding"
+   ],
+   "note": {
+    "finding": "The daily chance that a coin is spent falls steeply with its age, roughly as a power law; coins three to four years old are spent slightly more often than the law predicts.",
+    "method": "Daily spending probability by output age, with a curve fitted to it.",
+    "data": "Bitcoin outputs, 2015 to November 2024.",
+    "evidence": "A descriptive fit on full chain data. It does not separate the number of coins from their value, compare eras, or explain why the curve has this shape."
+   }
+  },
+  {
+   "id": "unchained-geology-lost-coins",
+   "authors": [
+    "Unchained"
+   ],
+   "title": "The Geology of Lost Coins",
+   "year": 2018,
+   "venue": "Unchained blog (2018, updated 2026)",
+   "kind": "industry report",
+   "url": "https://www.unchained.com/blog/geology-of-lost-coins",
+   "aliases": [
+    "Unchained (Bansal), The Geology of Lost Coins"
+   ],
+   "topics": [
+    "holding"
+   ],
+   "note": {
+    "finding": "Describes the aging stock of coins as layers of strata by age band and estimates how many coins are lost.",
+    "method": "Unspent outputs by age band, normalised by supply.",
+    "data": "Bitcoin unspent outputs, 2009–2026.",
+    "evidence": "Descriptive. The lost-coin estimate depends on assumptions about which old coins are lost rather than held, which the chain cannot tell apart."
+   }
+  },
+  {
+   "id": "buterin-2018-elasticity",
+   "authors": [
+    "Vitalik Buterin"
+   ],
+   "title": "Estimating cryptocurrency transaction demand elasticity from natural experiments",
+   "year": 2018,
+   "venue": "Ethereum Research forum (with a 2020 addendum)",
+   "kind": "research post",
+   "url": "https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330",
+   "aliases": [
+    "Buterin (2018), Estimating cryptocurrency transaction demand elasticity from natural experiments (ethresear.ch, with 2020 addendum)"
+   ],
+   "topics": [
+    "fees"
+   ],
+   "note": {
+    "finding": "Bitcoin transaction demand elasticity of about 0.4–0.7 (change in log capacity over change in log fee, for average and marginal fees), short-run.",
+    "method": "Natural experiment: unplanned drops in the Bitcoin block rate treated as supply shocks.",
+    "data": "Bitcoin block-rate drops of August 22–26 and November 11–12, 2017; Ethereum gas-limit and block-time changes in the addendum.",
+    "evidence": "A clear design, but only two week-long episodes, so the estimate is short-run and its range is wide."
+   }
+  },
+  {
+   "id": "brown-chiu-koeppl-2022-fees",
+   "authors": [
+    "Colin Brown",
+    "Jonathan Chiu",
+    "Thorsten V. Koeppl"
+   ],
+   "title": "What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability",
+   "year": 2022,
+   "venue": "Bank of Canada Staff Working Paper 2022-2",
+   "kind": "working paper",
+   "url": "https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/",
+   "aliases": [
+    "Brown, Chiu and Koeppl (2022), What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability, Bank of Canada Staff Working Paper 2022-2"
+   ],
+   "topics": [
+    "fees"
+   ],
+   "note": {
+    "finding": "Fees rise with congestion and with the bitcoin price; each 1% of SegWit adoption cuts fee rates by more than 3%; fees fall about 7.7% per 1% more effective block size; the revenue-maximising block size is about 0.6 MB.",
+    "method": "Two-stage least squares, using SegWit adoption as a shift in effective capacity.",
+    "data": "Daily block data, January 2016 to March 2021 (appendix 2014–2021), fees in US dollars per kilobyte.",
+    "evidence": "An instrumental-variable design on several years of data; the results depend on SegWit adoption being a valid instrument for capacity. In the copy we read, the figures survived only as axis labels."
+   }
+  },
+  {
+   "id": "lehar-parlour-2025-market-power",
+   "authors": [
+    "Andreas Lehar",
+    "Christine A. Parlour"
+   ],
+   "title": "Market Power and the Bitcoin Protocol",
+   "year": 2025,
+   "venue": "Working paper, version of July 18, 2025",
+   "kind": "working paper",
+   "url": "https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf",
+   "aliases": [
+    "Lehar and Parlour (2025), Market Power and the Bitcoin Protocol (working paper, version of July 18, 2025)",
+    "Lehar and Parlour (2025), Market Power and the Bitcoin Protocol"
+   ],
+   "topics": [
+    "fees",
+    "mining"
+   ],
+   "note": {
+    "finding": "Blocks are often left partly empty while the mempool could fill them, and transactions are not always included in fee order; blocks after long gaps are full only when mining is concentrated; fee spreads and excess fees rise with concentration; fees rose after the 2021 Xinjiang mining shutdown. It gives no estimate of the fee response to block supply.",
+    "method": "Block fullness, inclusion order and fees related to daily mining concentration (HHI from coinbase signatures).",
+    "data": "Every block to 809,160 (September 2023) and mempool snapshots from December 2016.",
+    "evidence": "A working paper. The copy available to us is cut off in appendix B, so the appendices on weight measurement, mempool data and fee determinants were not read and are not assessed here."
+   },
+   "urls": [
+    "https://www.aeaweb.org/conference/2026/preliminary/1956"
+   ]
+  },
+  {
+   "id": "athey-2016-pricing-adoption",
+   "authors": [
+    "Susan Athey",
+    "Iva Parashkevov",
+    "Vishnu Sarukkai",
+    "Jing Xia"
+   ],
+   "title": "Bitcoin Pricing, Adoption, and Usage: Theory and Evidence",
+   "year": 2016,
+   "venue": "Stanford GSB Working Paper 3469",
+   "kind": "working paper",
+   "url": "https://www.gsb.stanford.edu/faculty-research/working-papers/bitcoin-pricing-adoption-usage-theory-evidence",
+   "aliases": [
+    "Athey, Parashkevov, Sarukkai and Xia, \"Bitcoin pricing, adoption, and usage: theory and evidence\" (2016)"
+   ],
+   "topics": [
+    "money",
+    "markets"
+   ]
+  },
+  {
+   "id": "ron-shamir-2013-graph",
+   "authors": [
+    "Dorit Ron",
+    "Adi Shamir"
+   ],
+   "title": "Quantitative Analysis of the Full Bitcoin Transaction Graph",
+   "year": 2013,
+   "venue": "Financial Cryptography and Data Security 2013",
+   "kind": "conference paper",
+   "url": "https://eprint.iacr.org/2012/584",
+   "aliases": [
+    "Ron and Shamir, \"Quantitative analysis of the full Bitcoin transaction graph\" (2013)"
+   ],
+   "topics": [
+    "holding"
+   ]
+  },
+  {
+   "id": "baur-hong-lee-2018-medium",
+   "authors": [
+    "Dirk G. Baur",
+    "KiHoon Hong",
+    "Adrian D. Lee"
+   ],
+   "title": "Bitcoin: Medium of exchange or speculative assets?",
+   "year": 2018,
+   "venue": "Journal of International Financial Markets, Institutions and Money 54, 177–189",
+   "kind": "journal article",
+   "url": "https://ideas.repec.org/a/eee/intfin/v54y2018icp177-189.html",
+   "aliases": [
+    "Baur, Hong and Lee, \"Bitcoin: medium of exchange or speculative assets?\" (2018)"
+   ],
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "schar-thurkauf-yermack-2026-unruly",
+   "authors": [
+    "Fabian Schär",
+    "Dario Thürkauf",
+    "David Yermack"
+   ],
+   "title": "Unruly by Design: Fee Volatility and Strategic Attacks in Bitcoin Mining",
+   "year": 2026,
+   "venue": "NBER Working Paper 35443",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w35443",
+   "topics": [
+    "mining",
+    "fees"
+   ]
+  },
+  {
+   "id": "ccaf-2026-funding-future",
+   "authors": [
+    "Wenbin Wu",
+    "Alexander Neumueller",
+    "Colin Wang"
+   ],
+   "title": "Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades",
+   "year": 2026,
+   "venue": "Cambridge Centre for Alternative Finance report",
+   "kind": "research report",
+   "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf",
+   "topics": [
+    "mining",
+    "fees"
+   ]
+  },
+  {
+   "id": "carlsten-2016-instability",
+   "authors": [
+    "Miles Carlsten",
+    "Harry Kalodner",
+    "S. Matthew Weinberg",
+    "Arvind Narayanan"
+   ],
+   "title": "On the Instability of Bitcoin Without the Block Reward",
+   "year": 2016,
+   "venue": "ACM Conference on Computer and Communications Security (CCS) 2016",
+   "kind": "conference paper",
+   "url": "https://www.cs.princeton.edu/~arvindn/publications/mining_CCS.pdf",
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "galaxy-2026-great-awakenings",
+   "authors": [
+    "Galaxy Research"
+   ],
+   "title": "Charts of the Week: Bitcoin's Great Awakenings",
+   "year": 2026,
+   "venue": "Galaxy Research, July 17, 2026",
+   "kind": "industry report",
+   "url": "https://www.galaxy.com/insights/research/charts-of-the-week-bitcoins-great-awakenings",
+   "topics": [
+    "holding"
+   ]
+  },
+  {
+   "id": "mempool-2025-utxo-report",
+   "authors": [
+    "mempool research"
+   ],
+   "title": "UTXO Set Report",
+   "year": 2025,
+   "venue": "mempool research, May 18, 2025",
+   "kind": "industry report",
+   "url": "https://research.mempool.space/utxo-set-report/",
+   "topics": [
+    "holding",
+    "fees"
+   ]
+  },
+  {
+   "id": "ulrich-2026-overhang",
+   "authors": [
+    "Karl T. Ulrich"
+   ],
+   "title": "The Satoshi Overhang: Why the Bear Case is Bounded",
+   "year": 2026,
+   "venue": "arXiv 2604.27694",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2604.27694",
+   "urls": [
+    "https://arxiv.org/html/2604.27694v1"
+   ],
+   "topics": [
+    "markets"
+   ]
+  },
+  {
+   "id": "karau-moench-2025-mining-shocks",
+   "authors": [
+    "Søren Karau",
+    "Emanuel Moench"
+   ],
+   "title": "Mining Shocks, Blockchain Security, and the Value of Bitcoin",
+   "year": 2025,
+   "venue": "CEPR Discussion Paper 20141",
+   "kind": "working paper",
+   "url": "https://cepr.org/publications/DP20141",
+   "urls": [
+    "https://ideas.repec.org/p/cpr/ceprdp/20141.html"
+   ],
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "majumder-2026-hashprice",
+   "authors": [
+    "Subir Majumder"
+   ],
+   "title": "Hashprice moderates the electricity demand response of Bitcoin miners",
+   "year": 2026,
+   "venue": "arXiv 2606.00587",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2606.00587",
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "aronoff-2026-fee-model",
+   "authors": [
+    "Daniel Aronoff",
+    "Kristian Praizner",
+    "Armin Sabouri"
+   ],
+   "title": "A Model and Estimation of the Bitcoin Transaction Fee",
+   "year": 2026,
+   "venue": "arXiv 2604.17183",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2604.17183",
+   "topics": [
+    "fees"
+   ]
+  },
+  {
+   "id": "candia-2023-crypto-bro",
+   "authors": [
+    "Bernardo Candia",
+    "Olivier Coibion",
+    "Yuriy Gorodnichenko",
+    "Michael Weber"
+   ],
+   "title": "Do You Even Crypto, Bro? Cryptocurrencies in Household Finance",
+   "year": 2023,
+   "venue": "NBER Working Paper 31284",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w31284",
+   "topics": [
+    "holding"
+   ]
+  },
+  {
+   "id": "aiello-2023-crypto-wealth",
+   "authors": [
+    "Darren Aiello",
+    "Scott R. Baker",
+    "Tetyana Balyuk",
+    "Marco Di Maggio",
+    "Mark J. Johnson",
+    "Jason Kotter",
+    "Emily Williams"
+   ],
+   "title": "The Effects of Cryptocurrency Wealth on Household Consumption and Investment",
+   "year": 2023,
+   "venue": "Cambridge Centre for Alternative Finance conference paper, March 2023",
+   "kind": "working paper",
+   "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2023/07/2023-ccaf-conference-paper-8-aiello-baker-balyuk-di-maggio-johnson-kotter-williams.pdf",
+   "topics": [
+    "holding"
+   ]
+  },
+  {
+   "id": "baquero-menezes-2026-utxo-tails",
+   "authors": [
+    "Carlos Baquero",
+    "Raquel Menezes"
+   ],
+   "title": "Bitcoin UTXO Values Are Heavy-Tailed but Not Power-Law Distributed: A Clauset–Shalizi–Newman Test across Eight Snapshots",
+   "year": 2026,
+   "venue": "arXiv 2609.35395",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2609.35395",
+   "urls": [
+    "https://arxiv.org/pdf/2609.35395"
+   ],
+   "topics": [
+    "holding",
+    "methods"
+   ]
+  },
+  {
+   "id": "baquero-menezes-2026-deceleration",
+   "authors": [
+    "Carlos Baquero",
+    "Raquel Menezes"
+   ],
+   "title": "Deceleration without identification: testing a power-law trend in Bitcoin prices under persistent noise",
+   "year": 2026,
+   "venue": "arXiv 2611.13962",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2611.13962",
+   "topics": [
+    "markets",
+    "methods"
+   ],
+   "aliases": [
+    "Baquero and Menezes (2026), arXiv 2611.13962"
+   ],
+   "urls": []
+  },
+  {
+   "id": "schumacher-2016-microtransactions",
+   "authors": [
+    "Max Schumacher"
+   ],
+   "title": "Microtransactions in Bitcoin – how expensive are they really?",
+   "year": 2016,
+   "venue": "B.Sc. thesis, Goethe University Frankfurt",
+   "kind": "thesis",
+   "url": "https://www.researchgate.net/publication/304247385_Microtransactions_in_Bitcoin_-_how_expensive_are_they_really",
+   "topics": [
+    "fees"
+   ],
+   "aliases": [
+    "Schumacher (2016), Microtransactions in Bitcoin: how expensive are they really? (B.Sc. thesis, Frankfurt)"
+   ],
+   "urls": []
+  },
+  {
+   "id": "moser-bohme-2015-fees",
+   "authors": [
+    "Malte Möser",
+    "Rainer Böhme"
+   ],
+   "title": "Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees",
+   "year": 2015,
+   "venue": "Financial Cryptography and Data Security 2015 workshops",
+   "kind": "conference paper",
+   "url": "https://maltemoeser.de/paper/transaction-fees.pdf",
+   "topics": [
+    "fees"
+   ],
+   "aliases": [
+    "Möser and Böhme (2015), Trends, tips, tolls: a longitudinal study of Bitcoin transaction fees, Financial Cryptography workshops (LNCS 8977)",
+    "Möser and Böhme (2015), Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees"
+   ],
+   "urls": [
+    "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2530843",
+    "https://doi.org/10.1007/978-3-662-48051-9_2"
+   ]
+  },
+  {
+   "id": "benedetti-2020-fees",
+   "authors": [
+    "Marco Benedetti",
+    "Gennaro Catapano",
+    "Francesco De Sclavis",
+    "Roberto Favaroni",
+    "Giuseppe Galano",
+    "Andrea Gentili",
+    "Davide Magnanimi",
+    "Marco Mori"
+   ],
+   "title": "Fees, the Bitcoin way",
+   "year": 2020,
+   "venue": "Banca d'Italia applied research team",
+   "kind": "central-bank article",
+   "url": "https://bancaditalia.gitlab.io/applied-research-team/block-and-fees/",
+   "topics": [
+    "fees"
+   ]
+  },
+  {
+   "id": "schatzmann-haslhofer-2023-disposition",
+   "authors": [
+    "Jürgen E. Schatzmann",
+    "Bernhard Haslhofer"
+   ],
+   "title": "Exploring investor behavior in Bitcoin: a study of the disposition effect",
+   "year": 2023,
+   "venue": "Journal article (doi 10.1007/s42521-023-00086-w); preprint arXiv 2010.12415",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1007/s42521-023-00086-w",
+   "urls": [
+    "https://arxiv.org/abs/2010.12415"
+   ],
+   "topics": [
+    "holding",
+    "markets"
+   ]
+  },
+  {
+   "id": "polasik-2015-price-fluctuations",
+   "authors": [
+    "Michal Polasik",
+    "Anna Piotrowska",
+    "Tomasz Piotr Wisniewski",
+    "Radoslaw Kotkowski",
+    "Geoffrey Lightfoot"
+   ],
+   "title": "Price Fluctuations and the Use of Bitcoin: An Empirical Inquiry",
+   "year": 2015,
+   "venue": "Paper presented at an ECB retail payments conference, June 2015",
+   "kind": "conference paper",
+   "url": "https://www.ecb.europa.eu/press/conferences/shared/pdf/retpaym_150604/polasik_paper.pdf",
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "nakamoto-2008-whitepaper",
+   "authors": [
+    "Satoshi Nakamoto"
+   ],
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "year": 2008,
+   "venue": "White paper",
+   "kind": "white paper",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "bohme-2015-economics-technology",
+   "authors": [
+    "Rainer Böhme",
+    "Nicolas Christin",
+    "Benjamin Edelman",
+    "Tyler Moore"
+   ],
+   "title": "Bitcoin: Economics, Technology, and Governance",
+   "year": 2015,
+   "venue": "Journal of Economic Perspectives 29(2)",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1257/jep.29.2.213",
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "schilling-uhlig-2019-simple",
+   "authors": [
+    "Linda Schilling",
+    "Harald Uhlig"
+   ],
+   "title": "Some Simple Bitcoin Economics",
+   "year": 2019,
+   "venue": "Journal of Monetary Economics",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1016/j.jmoneco.2019.07.002",
+   "urls": [
+    "https://www.nber.org/papers/w24483"
+   ],
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "biais-2023-equilibrium",
+   "authors": [
+    "Bruno Biais",
+    "Christophe Bisière",
+    "Matthieu Bouvard",
+    "Catherine Casamatta",
+    "Albert J. Menkveld"
+   ],
+   "title": "Equilibrium Bitcoin Pricing",
+   "year": 2023,
+   "venue": "Journal of Finance",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1111/jofi.13206",
+   "topics": [
+    "money",
+    "markets"
+   ]
+  },
+  {
+   "id": "hinzen-john-saleh-2022-adoption",
+   "authors": [
+    "Franz J. Hinzen",
+    "Kose John",
+    "Fahad Saleh"
+   ],
+   "title": "Bitcoin's Limited Adoption Problem",
+   "year": 2022,
+   "venue": "Journal of Financial Economics",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1016/j.jfineco.2022.01.003",
+   "topics": [
+    "fees",
+    "money"
+   ]
+  },
+  {
+   "id": "pagnotta-2022-decentralizing",
+   "authors": [
+    "Emiliano S. Pagnotta"
+   ],
+   "title": "Decentralizing Money: Bitcoin Prices and Blockchain Security",
+   "year": 2022,
+   "venue": "Review of Financial Studies",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1093/rfs/hhaa149",
+   "topics": [
+    "mining",
+    "money"
+   ]
+  },
+  {
+   "id": "halaburda-2022-microeconomics",
+   "authors": [
+    "Hanna Halaburda",
+    "Guillaume Haeringer",
+    "Joshua Gans",
+    "Neil Gandal"
+   ],
+   "title": "The Microeconomics of Cryptocurrencies",
+   "year": 2022,
+   "venue": "Journal of Economic Literature",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1257/jel.20201593",
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "huberman-2021-monopoly",
+   "authors": [
+    "Gur Huberman",
+    "Jacob D. Leshno",
+    "Ciamac Moallemi"
+   ],
+   "title": "Monopoly without a Monopolist: An Economic Analysis of the Bitcoin Payment System",
+   "year": 2021,
+   "venue": "Review of Economic Studies",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1093/restud/rdab014",
+   "topics": [
+    "fees"
+   ]
+  },
+  {
+   "id": "easley-2019-mining-markets",
+   "authors": [
+    "David Easley",
+    "Maureen O'Hara",
+    "Soumya Basu"
+   ],
+   "title": "From Mining to Markets: The Evolution of Bitcoin Transaction Fees",
+   "year": 2019,
+   "venue": "Journal of Financial Economics",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1016/j.jfineco.2019.03.004",
+   "topics": [
+    "fees"
+   ],
+   "aliases": [
+    "Easley, O'Hara and Basu (2019), From mining to markets: the evolution of bitcoin transaction fees, Journal of Financial Economics",
+    "Easley, O'Hara and Basu (2019), From mining to markets: the evolution of bitcoin transaction fees, Journal of Financial Economics 134(1), 91-109"
+   ],
+   "urls": [
+    "https://www.hec.ca/finance/Fichier/Ohara2017.pdf"
+   ]
+  },
+  {
+   "id": "prat-walter-2021-mining",
+   "authors": [
+    "Julien Prat",
+    "Benjamin Walter"
+   ],
+   "title": "An Equilibrium Model of the Market for Bitcoin Mining",
+   "year": 2021,
+   "venue": "Journal of Political Economy",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1086/714445",
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "budish-2018-limits",
+   "authors": [
+    "Eric Budish"
+   ],
+   "title": "The Economic Limits of Bitcoin and the Blockchain",
+   "year": 2018,
+   "venue": "NBER Working Paper 24717",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w24717",
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "auer-2019-doomsday",
+   "authors": [
+    "Raphael Auer"
+   ],
+   "title": "Beyond the Doomsday Economics of \"Proof-of-Work\" in Cryptocurrencies",
+   "year": 2019,
+   "venue": "BIS Working Paper 765",
+   "kind": "working paper",
+   "url": "https://www.bis.org/publ/work765.htm",
+   "topics": [
+    "mining",
+    "fees"
+   ]
+  },
+  {
+   "id": "kristoufek-2015-drivers",
+   "authors": [
+    "Ladislav Kristoufek"
+   ],
+   "title": "What Are the Main Drivers of the Bitcoin Price? Evidence from Wavelet Coherence Analysis",
+   "year": 2015,
+   "venue": "PLOS ONE",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1371/journal.pone.0123923",
+   "topics": [
+    "markets"
+   ]
+  },
+  {
+   "id": "ciaian-2016-price-formation",
+   "authors": [
+    "Pavel Ciaian",
+    "Miroslava Rajcaniova",
+    "d'Artis Kancs"
+   ],
+   "title": "The economics of BitCoin price formation",
+   "year": 2016,
+   "venue": "Applied Economics",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1080/00036846.2015.1109038",
+   "topics": [
+    "markets"
+   ]
+  },
+  {
+   "id": "bis-2018-beyond-hype",
+   "authors": [
+    "Bank for International Settlements"
+   ],
+   "title": "Cryptocurrencies: looking beyond the hype",
+   "year": 2018,
+   "venue": "BIS Annual Economic Report 2018, chapter V",
+   "kind": "central-bank report",
+   "url": "https://www.bis.org/publ/arpdf/ar2018e5.htm",
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "baquero-menezes-2026-weak-structure",
+   "authors": [
+    "Carlos Baquero",
+    "Raquel Menezes"
+   ],
+   "title": "Bitcoin's Power Law: Weak Structure, Strong Forecasts",
+   "year": 2026,
+   "venue": "arXiv 2605.21316",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2605.21316",
+   "aliases": [
+    "Baquero and Menezes (2026), arXiv 2605.21316"
+   ],
+   "topics": [
+    "markets",
+    "methods"
+   ]
+  },
+  {
+   "id": "goren-spiegelman-2019-mind-mining",
+   "authors": [
+    "Guy Goren",
+    "Alexander Spiegelman"
+   ],
+   "title": "Mind the Mining",
+   "year": 2019,
+   "venue": "arXiv 1902.03899",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/1902.03899",
+   "aliases": [
+    "Goren and Spiegelman (2019), Mind the Mining, arXiv 1902.03899"
+   ],
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "kim-seo-2026-mining-gap",
+   "authors": [
+    "Kyoung-Kuk Kim",
+    "Donghwa Seo"
+   ],
+   "title": "Mind the Gap in the Mining Game",
+   "year": 2026,
+   "venue": "Quantitative Finance 26(2), 213–233 (arXiv 2606.03153)",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1080/14697688.2025.2583378",
+   "urls": [
+    "https://arxiv.org/abs/2606.03153"
+   ],
+   "aliases": [
+    "Kim and Seo (2026), Mind the Gap in the Mining Game, Quantitative Finance 26(2), 213–233 (arXiv 2606.03153)"
+   ],
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "kilic-akar-2026-capital-costs",
+   "authors": [
+    "Hasan Selçuk Kılıç",
+    "Nail Akar"
+   ],
+   "title": "Capital Costs Protect the Network: Mining Gap Dynamics in Proof-of-Work Blockchains Under a Stochastic Mempool",
+   "year": 2026,
+   "venue": "arXiv 2610.22451",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2610.22451",
+   "aliases": [
+    "Kılıç and Akar (2026), Capital Costs Protect the Network: Mining Gap Dynamics in Proof-of-Work Blockchains Under a Stochastic Mempool, arXiv 2610.22451"
+   ],
+   "topics": [
+    "mining"
+   ]
+  },
+  {
+   "id": "moser-narayanan-2022-clustering",
+   "authors": [
+    "Malte Möser",
+    "Arvind Narayanan"
+   ],
+   "title": "Resurrecting Address Clustering in Bitcoin",
+   "year": 2022,
+   "venue": "arXiv 2107.05749",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2107.05749",
+   "aliases": [
+    "Möser and Narayanan (2022), arXiv 2107.05749"
+   ],
+   "topics": [
+    "methods",
+    "money"
+   ]
+  },
+  {
+   "id": "nershi-2025-standards",
+   "authors": [
+    "Karen Nershi"
+   ],
+   "title": "How strong are international standards in practice? Evidence from cryptocurrency transactions",
+   "year": 2025,
+   "venue": "Political Science Research and Methods",
+   "kind": "journal article",
+   "url": "https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE",
+   "aliases": [
+    "Nershi (2025), Political Science Research and Methods"
+   ],
+   "topics": [
+    "markets"
+   ]
+  },
+  {
+   "id": "von-luckner-2023-capital-flows",
+   "authors": [
+    "Clemens Graf von Luckner",
+    "Carmen M. Reinhart",
+    "Kenneth Rogoff"
+   ],
+   "title": "Decrypting New Age International Capital Flows",
+   "year": 2021,
+   "venue": "NBER Working Paper 29337 (later in the Journal of Monetary Economics)",
+   "kind": "working paper",
+   "url": "https://www.nber.org/papers/w29337",
+   "aliases": [
+    "von Luckner, Reinhart and Rogoff (2021), NBER w29337, LocalBitcoins trades in 135 currencies"
+   ],
+   "topics": [
+    "markets",
+    "money"
+   ]
+  },
+  {
+   "id": "basu-2019-fee-market",
+   "authors": [
+    "Soumya Basu",
+    "David Easley",
+    "Maureen O'Hara",
+    "Emin Gün Sirer"
+   ],
+   "title": "Towards a Functional Fee Market for Cryptocurrencies",
+   "year": 2019,
+   "venue": "arXiv 1901.06830",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/1901.06830",
+   "aliases": [
+    "Basu, Easley, O'Hara and Sirer (2019), Towards a functional fee market for cryptocurrencies, arXiv 1901.06830"
+   ],
+   "topics": [
+    "fees"
+   ]
+  },
+  {
+   "id": "gundlach-2024-confirmation",
+   "authors": [
+    "Rowel Gündlach",
+    "Ivo V. Stoepker",
+    "Stella Kapodistria",
+    "Jacques A. C. Resing"
+   ],
+   "title": "A Holistic Approach for Bitcoin Confirmation Times & Optimal Fee Selection",
+   "year": 2024,
+   "venue": "arXiv 2402.17474",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2402.17474",
+   "aliases": [
+    "Gündlach, Stoepker, Kapodistria and Resing (2024), A holistic approach for Bitcoin confirmation times and optimal fee selection, arXiv 2402.17474"
+   ],
+   "topics": [
+    "fees"
+   ]
+  },
+  {
+   "id": "zhang-2024-fee-estimation",
+   "authors": [
+    "Limeng Zhang",
+    "Rui Zhou",
+    "Qing Liu",
+    "Chengfei Liu",
+    "M. Ali Babar"
+   ],
+   "title": "Transaction Fee Estimation in the Bitcoin System",
+   "year": 2024,
+   "venue": "arXiv 2405.15293",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2405.15293",
+   "aliases": [
+    "Zhang, Zhou, Liu, Liu and Babar (2024), Transaction fee estimation in the Bitcoin system, arXiv 2405.15293"
+   ],
+   "topics": [
+    "fees"
+   ]
+  },
+  {
+   "id": "galaxy-2025-fees",
+   "authors": [
+    "Galaxy Research"
+   ],
+   "title": "Where Did All the Fees Go? Analyzing Bitcoin's Onchain Activity and UTXO Set",
+   "year": 2025,
+   "venue": "Galaxy Research, August 20, 2025",
+   "kind": "industry report",
+   "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo",
+   "aliases": [
+    "Galaxy Research (Owens, 2025), Where did all the fees go? Analyzing Bitcoin's onchain activity and UTXO set"
+   ],
+   "topics": [
+    "fees"
+   ]
+  },
+  {
+   "id": "perez-sola-2019-dust",
+   "authors": [
+    "Cristina Pérez-Solà",
+    "Sergi Delgado-Segura",
+    "Guillermo Navarro-Arribas",
+    "Jordi Herrera-Joancomartí"
+   ],
+   "title": "Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies",
+   "year": 2019,
+   "venue": "Royal Society Open Science 6, 180817",
+   "kind": "journal article",
+   "url": "https://doi.org/10.1098/rsos.180817",
+   "aliases": [
+    "Pérez-Solà, Delgado-Segura, Navarro-Arribas and Herrera-Joancomartí (2019), Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies, Royal Society Open Science 6, 180817"
+   ],
+   "topics": [
+    "fees",
+    "holding"
+   ]
+  },
+  {
+   "id": "baumol-1952-transactions-demand",
+   "authors": [
+    "William J. Baumol"
+   ],
+   "title": "The Transactions Demand for Cash: An Inventory Theoretic Approach",
+   "year": 1952,
+   "venue": "Quarterly Journal of Economics 66(4)",
+   "kind": "journal article",
+   "url": "https://doi.org/10.2307/1882104",
+   "aliases": [
+    "Baumol (1952) and Tobin (1956), inventory models of transactions demand for cash"
+   ],
+   "topics": [
+    "money"
+   ]
+  },
+  {
+   "id": "ramezan-2023-coin-selection",
+   "authors": [
+    "Gholamreza Ramezan",
+    "Manvir Schneider",
+    "Mel McCann"
+   ],
+   "title": "A Survey on Coin Selection Algorithms in UTXO-based Blockchains",
+   "year": 2023,
+   "venue": "arXiv 2311.01113",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2311.01113",
+   "aliases": [
+    "A Survey on Coin Selection Algorithms in UTXO-based Blockchains (2023), arXiv 2311.01113"
+   ],
+   "topics": [
+    "fees",
+    "methods"
+   ]
+  },
+  {
+   "id": "divakaruni-zimmerman-2022-lightning",
+   "authors": [
+    "Anantha Divakaruni",
+    "Peter Zimmerman"
+   ],
+   "title": "The Lightning Network: Turning Bitcoin into Money",
+   "year": 2022,
+   "venue": "Federal Reserve Bank of Cleveland Working Paper 22-19",
+   "kind": "working paper",
+   "url": "https://doi.org/10.26509/frbc-wp-202219",
+   "urls": [
+    "https://www.clevelandfed.org/publications/working-paper/wp-2219-the-lightning-network-turning-bitcoin-into-money"
+   ],
+   "aliases": [
+    "Divakaruni and Zimmerman (2022), The Lightning Network: turning bitcoin into money, Federal Reserve Bank of Cleveland Working Paper 22-19 (earlier circulated as \"Ride the Lightning\")",
+    "Divakaruni and Zimmerman, Ride the Lightning (CEMLA conference version)"
+   ],
+   "topics": [
+    "fees"
+   ]
+  }
+ ],
+ "exclude": [
+  {
+   "alias": "CryptoSlate (2024), Bitcoin velocity hits 12-year low",
+   "reason": "News article cited as an example of a popular reading, not research."
+  },
+  {
+   "alias": "\"The round-dollar signature: round-number clustering in stablecoin transfer amounts\", Applied Economics Letters (2026)",
+   "reason": "Authors and a link not yet verified; stablecoins, not Bitcoin."
+  },
+  {
+   "alias": "Aguila, \"Could cryptocurrencies become monetary units of account?\" (2025)",
+   "reason": "Full title, authors and a link not yet verified."
+  },
+  {
+   "alias": "Burger (2019), Bitcoin's natural long-term power-law corridor of growth",
+   "reason": "Blog, newsletter or website post by an individual: credited on the study page; the index lists papers and reports and names people only as authors of cited research."
+  },
+  {
+   "alias": "Stolte (2022), Bitcoin's power-law corridor debunked",
+   "reason": "Blog, newsletter or website post by an individual: credited on the study page; the index lists papers and reports and names people only as authors of cited research."
+  },
+  {
+   "alias": "Burger and Santostasi (2024), reply",
+   "reason": "Blog, newsletter or website post by an individual: credited on the study page; the index lists papers and reports and names people only as authors of cited research."
+  },
+  {
+   "alias": "Perrenod (2024), When HyperBitcoin? 2051",
+   "reason": "Blog, newsletter or website post by an individual: credited on the study page; the index lists papers and reports and names people only as authors of cited research."
+  },
+  {
+   "alias": "Perrenod (2026), Bitcoin's Not-so-Hidden Structure",
+   "reason": "Blog, newsletter or website post by an individual: credited on the study page; the index lists papers and reports and names people only as authors of cited research."
+  },
+  {
+   "alias": "Bitcoin Observatory (2026, updated December 1, 2026), formal verification of the power law",
+   "reason": "Blog, newsletter or website post by an individual: credited on the study page; the index lists papers and reports and names people only as authors of cited research."
+  },
+  {
+   "alias": "Poinsot and Corallo (2025), BIP 54: Consensus Cleanup",
+   "reason": "Protocol specification (Bitcoin Improvement Proposal), not economics research."
+  },
+  {
+   "alias": "The round-dollar signature, Applied Economics Letters (2026)",
+   "reason": "Authors or a direct link to the paper not yet verified, so it cannot be credited in full. Stablecoins, not Bitcoin."
+  },
+  {
+   "alias": "Our study #1, Does anyone price in bitcoin? (2026)",
+   "reason": "Our own study, listed in the research register, not in the index of outside work."
+  },
+  {
+   "alias": "Urquhart (2017) and related exchange price-clustering work",
+   "reason": "A group of works rather than one citable work."
+  },
+  {
+   "alias": "Industry guidance on consolidating when fees are low",
+   "reason": "General advice, not a citable work."
+  },
+  {
+   "alias": "Empirical cost analysis of sub-dollar digital payments (ScienceDirect, 2026)",
+   "reason": "Authors or a direct link to the paper not yet verified, so it cannot be credited in full."
+  },
+  {
+   "alias": "Wang and Chen (2025), How cryptocurrency prices affect transaction fees: Bitcoin as an example, ICIS 2025 Proceedings",
+   "reason": "Authors or a direct link to the paper not yet verified, so it cannot be credited in full."
+  },
+  {
+   "alias": "Bitcoin Ordinals: determinants and impact on total transaction fees (2024), Research in International Business and Finance",
+   "reason": "Authors or a direct link to the paper not yet verified, so it cannot be credited in full."
+  },
+  {
+   "alias": "Shang et al. (2023), Need for speed, but how much does it cost? Journal of Operations Management",
+   "reason": "Authors or a direct link to the paper not yet verified, so it cannot be credited in full."
+  }
+ ],
+ "datasets": [
+  {
+   "id": "bitview",
+   "name": "Bitview",
+   "publisher": "Bitview (open-source Bitcoin Research Kit)",
+   "url": "https://bitview.space",
+   "measures": "About 33,500 daily and per-block series computed from a Bitcoin full node: supply and holders by coin age, amount and type, realized and unrealized value, fees, mining, transactions and the unspent-output set; cost-basis distributions; a daily bitcoin price in US dollars.",
+   "coverage": "From the start of the chain (the price from 2010).",
+   "licence": "Series CC BY 4.0 (credit Bitview); code MIT.",
+   "licence_url": "https://bitview.space/terms/",
+   "limits": "One open-source pipeline's definitions. Its US-dollar price after about block 340,000 comes from an on-chain price signal built from round-dollar outputs, so dollar series made with it are circular for any study of round dollar amounts. Transaction first-seen times and block audits cover recent periods only."
+  },
+  {
+   "id": "kraken-trades",
+   "name": "Kraken historical trade data (XBT/USD)",
+   "publisher": "Kraken (exchange)",
+   "url": "https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-",
+   "measures": "Every public trade on Kraken's bitcoin–US dollar market: time, price and size.",
+   "coverage": "From the start of the pair on Kraken.",
+   "licence": "Kraken's terms of use; we publish only results derived from it, never the file itself.",
+   "limits": "One exchange's prices, not the whole market; early years are thin."
+  },
+  {
+   "id": "open-bitcoin-metrics",
+   "name": "Open Bitcoin Metrics",
+   "publisher": "Open Bitcoin Metrics project (Llanos, 2026)",
+   "url": "https://arxiv.org/abs/2607.03124",
+   "measures": "Open daily series computed from a full node, including fees, issuance, coin-days destroyed, dormancy, liveliness and spent value by age band.",
+   "coverage": "2009–2026.",
+   "licence": "Data CC BY; code MIT.",
+   "limits": "A fixed set of standard series with the project's own definitions. Built the same way as our data (from a full node), so it is an independent check on computation, not on the underlying ledger."
+  },
+  {
+   "id": "lnresearch-topology",
+   "name": "Lightning Network gossip archive (lnresearch/topology)",
+   "publisher": "lnresearch",
+   "url": "https://doi.org/10.5281/zenodo.4088530",
+   "measures": "Raw signed Lightning gossip messages: public channel openings, closings, capacities and fee policies.",
+   "coverage": "Early 2018 to September 2023 (raw messages from August 2019; older parts reconstructed).",
+   "licence": "MIT; cite the Zenodo DOI.",
+   "limits": "Public channels only; best effort, with no completeness guarantee. Private channels and payments themselves are not visible."
+  },
+  {
+   "id": "amboss-ln-gossip",
+   "name": "Amboss ln-gossip channel events",
+   "publisher": "Amboss",
+   "url": "https://huggingface.co/datasets/Amboss-Tech/ln-gossip",
+   "measures": "About 693,000 Lightning channel events: openings and closings, capacity, fee policy on both sides, block height and the average fee rate of the block.",
+   "coverage": "June 2022 to October 2024.",
+   "licence": "CC BY 4.0 (credit Amboss); code MIT.",
+   "limits": "Public channels only. It contains node identifiers, which we never publish."
+  },
+  {
+   "id": "cbeci",
+   "name": "Cambridge Bitcoin Electricity Consumption Index",
+   "publisher": "Cambridge Centre for Alternative Finance",
+   "url": "https://ccaf.io/cbnsi/cbeci",
+   "measures": "Estimated electricity use of Bitcoin mining, with lower and upper bounds.",
+   "coverage": "From 2010, updated continuously.",
+   "licence": "CC BY-NC-SA 4.0 (non-commercial); we would publish derived results only.",
+   "limits": "A model estimate that depends on assumptions about the hardware in use and its efficiency, not a measurement of power drawn."
+  }
+ ]
+}
