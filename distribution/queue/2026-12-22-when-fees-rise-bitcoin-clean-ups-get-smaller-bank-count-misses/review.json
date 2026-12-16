@@ -1,0 +1,40 @@
+{
+ "post": "2026-12-22-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-count-misses",
+ "post_sha256": "54d485daf30f132b8d424ffc0a5282db5ade62f2f0fe3a140348a1093c35f5d5",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0145,
+ "usage": {
+  "prompt_tokens": 21632,
+  "completion_tokens": 8767,
+  "total_tokens": 30399,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4294,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker. The count-versus-space distinction is supported, but the post should distinguish that implication from the study's measured result.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“A count can stay flat while their use of block space falls” correctly describes a possibility, not an observed flat count or a measured fall in block-space use. But “part of the change when fees rise” leaves the reader to infer what the study actually found.",
+   "fix": "Lead with “Since 2020, a doubling of daily fee rates has been associated with merges of many bitcoin coins gathering about 10% fewer coins each; whether merges became rarer stayed unsettled.” Then keep the count-versus-space sentence as the implication."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

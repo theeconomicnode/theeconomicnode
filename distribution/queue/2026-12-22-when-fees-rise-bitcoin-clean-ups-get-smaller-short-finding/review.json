@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-22-when-fees-rise-bitcoin-clean-ups-get-smaller-short-finding",
+ "post_sha256": "e296744857e964f061b25d4f6aac46d93b4231bf4235e94ddfa4631dce2b3e22",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0145,
+ "usage": {
+  "prompt_tokens": 21632,
+  "completion_tokens": 8767,
+  "total_tokens": 30399,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4294,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for an outcome-label correction. The short answer preserves the association and the unresolved frequency finding, but the result line does not distinguish the three tests.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1 result line; claim table",
+   "problem": "“Result: Confirmed.” follows a question covering frequency, size and small-coin composition. The metadata label is real, but as an unqualified answer to that question it implies broader confirmation than the study reports. Only the size test was supported.",
+   "fix": "Replace the result line with “H1 inconclusive; H2 supported; H3 not supported.” For a plain-language account of the third result, use “Small coins: the test that merges leave out more of the smallest coins when fees are high fell short of its bar. That is not evidence that they don't.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1 opening question",
+   "problem": "“Three or more inputs, one output” identifies the strict merge shape but leaves unclear whether a data-only output counts towards the one-output limit.",
+   "fix": "Use “three or more coins in and a single coin out (not counting data-only outputs).”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt",
+   "problem": "“The study's key chart” is not a meaningful description of the chart behind the subtitles. The alt does not convey the chart's measures, units, period or source.",
+   "fix": "Add the published key-chart caption and alt text, with “Source: The Economic Node”, “the day's fee rate doubles” and “January 1, 2015 to December 13, 2026.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 opening question",
+   "problem": "“How do the daily number of Bitcoin coin merges … and the number of coins per merge respond” leads with the protocol wording rather than the economic question a newcomer can follow.",
+   "fix": "Lead with “When Bitcoin fees rise, do people tidy up their coins less often, or tidy up less at a time?”"
+  }
+ ],
+ "could_not_verify": [
+  "The voice model used and its open-source status, human approval of the narration, the 43-second runtime, and what appears in the subtitles, rendered chart and end card.",
+  "Whether CC BY 4.0 applies to this Short."
+ ],
+ "responses": {}
+}

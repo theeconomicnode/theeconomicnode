@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-22-when-fees-rise-bitcoin-clean-ups-get-smaller-video",
+ "post_sha256": "7774d6a78883553bf4380f263dbc389a2345827f7c7d6ffa2bc304816b27eaab",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0145,
+ "usage": {
+  "prompt_tokens": 21632,
+  "completion_tokens": 8767,
+  "total_tokens": 30399,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4294,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a correction to the platform text and completion of the video alt. The title-card finding and the visible chart figures are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1; claim table",
+   "problem": "“Coins per merge fell about 10% per doubling of fees” does not say that the exposure is the daily fee rate or that the result applies to strict merges. It can be read as a drop caused by paying twice the fees, across merges generally. The on-screen finding states the association correctly, but the platform text should be accurate on its own.",
+   "fix": "Use the title card's “a doubling of daily fee rates has been associated with” wording and specify “strict merges” in the platform text. Keep the approved era estimates of −10.2% and −9.3%."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "“The merge count changed little” omits that the changes were estimates. The next clause correctly says that the frequency test was inconclusive.",
+   "fix": "Use “their estimated number changed little, but 2015 to 2019 was too uncertain, so the frequency test was inconclusive.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, third chart",
+   "problem": "The alt ends mid-word at “Dot-and-interval chart of the change i”, leaving out the third chart's measure, units, dates and values.",
+   "fix": "Restore the full published `smallcoins.svg` alt and add “Small coins: the test fell short.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt, first and second charts",
+   "problem": "“Dot-and-interval chart by era” and “Range bars by era” reproduce the values, but the accessible descriptions do not give a source credit, identify the intervals as 95%, explain that the space share is measured in virtual bytes, or state the final era's cutoff.",
+   "fix": "Add “Source: The Economic Node”, “95% interval”, “space used by transactions (in virtual bytes)” and “January 1, 2015 to December 13, 2026.” For the first chart, label the 2015–19 coins-per-merge estimate “reported only.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the AI narration matches the on-screen text and whether the rendered charts retain their published captions, sources, units and date ranges.",
+  "Whether CC BY 4.0 applies to this video."
+ ],
+ "responses": {}
+}
