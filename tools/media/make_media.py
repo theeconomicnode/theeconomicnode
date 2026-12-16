@@ -161,34 +161,65 @@ def frames(src, marks, blocks, total, key_chart=False):
         sj = json.load(open(os.path.join(ROOT, src['study_dir'], 'study.json'), encoding='utf-8'))
         charts = [c for c in sj.get('charts', []) if c.get('file') and c.get('caption')]
     title = next(t for _, k, t in marks if k == 'title')
-    out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
+
+    def chart_card(img, caption='', small=''):
+        # Founder, Dec 16, 2026: the chart filled a third of the frame. The study's chart (drawn for phones, near square)
+        # now takes the full height above the subtitles, with its published caption (or the section) large beside it.
+        cap = (f'<div style="position:absolute;left:1330px;right:100px;top:140px;bottom:250px;display:flex;flex-direction:column;'
+               f'justify-content:center;border-left:8px solid {BTC_BRAND};padding-left:36px">'
+               + (f'<div style="font:500 26px/1.2 {SANS};color:{INK3};margin-bottom:18px">{html.escape(small)}</div>' if small else '')
+               + f'<div style="font:600 {54 if len(caption) <= 60 else 46}px/1.18 {SERIF};color:{INK};letter-spacing:-.01em;'
+               f'text-wrap:balance">{html.escape(caption)}</div></div>') if caption else ''
+        return shell(W, H, f'''{rule}{top}{foot}
+<div style="position:absolute;left:100px;width:{1180 if caption else 1720}px;top:140px;bottom:250px;display:flex;align-items:center;justify-content:center">
+<img src="file://{img}" style="display:block;max-width:100%;max-height:100%;height:100%;width:auto;object-fit:contain;border:1px solid {LINE};border-radius:12px;background:#fff"></div>{cap}''')
+
+    # The page-top video keeps the study's key chart in view (founder, Dec 16, 2026): on the title card, and from the
+    # first sentence after "In 30 seconds" on, beside each section heading.
+    kc_img, kc_from = None, None
+    if key_chart and charts:
+        kfile = (sj.get('key_chart') or {}).get('file')
+        kc = next((c for c in charts if c['file'] == kfile), charts[0])
+        img = os.path.join(ROOT, src['study_dir'], 'outputs', kc['file'])
+        if os.path.isfile(img):
+            kc_img = img
+            h30 = next((i for i, m in enumerate(marks) if m[1] == 'heading' and m[2].lower() == 'in 30 seconds'), None)
+            kc_from = next((m[0] for m in marks[h30 + 1:] if m[1] == 'para'), None) if h30 is not None else None
+    if kc_img:
+        out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
+<div style="position:absolute;left:100px;width:760px;top:140px;bottom:250px;display:flex;flex-direction:column;justify-content:center">
+ <div style="font:600 28px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(label)}</div>
+ <div style="margin-top:26px;font:600 {64 if len(title) <= 60 else 54}px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>
+ <div style="margin-top:36px;font:400 28px/1.4 {SANS};color:{INK2}">Read by an AI-generated voice from the published text</div>
+</div>
+<div style="position:absolute;left:920px;right:100px;top:140px;bottom:250px;display:flex;align-items:center;justify-content:center">
+<img src="file://{kc_img}" style="display:block;max-width:100%;max-height:100%;height:100%;width:auto;object-fit:contain;border:1px solid {LINE};border-radius:12px"></div>'''))]
+    else:
+        out = [(0.0, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}
 <div style="position:absolute;left:120px;right:220px;top:300px">
  <div style="font:600 30px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(label)}</div>
  <div style="margin-top:30px;font:600 84px/1.1 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(title)}</div>
  <div style="margin-top:44px;font:400 32px/1.4 {SANS};color:{INK2}">Read by an AI-generated voice from the published text</div>
 </div>'''))]
     for i, (t, _, text) in enumerate(heads, 1):
+        if kc_img and kc_from is not None and t >= kc_from:
+            out.append((t, chart_card(kc_img, text, f'Section {i} of {len(heads)}')))
+            continue
         out.append((t, shell(W, H, f'''{rule}{top}{foot}
 <div style="position:absolute;left:120px;right:220px;top:330px">
  <div style="font:500 28px/1 {SANS};color:{INK3}">Section {i} of {len(heads)}</div>
  <div style="margin-top:26px;font:600 76px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(text)}</div>
 </div>''')))
-    def chart_card(img):
-        return shell(W, H, f'''{rule}{top}{foot}
-<img src="file://{img}" style="position:absolute;left:50%;top:150px;transform:translateX(-50%);max-width:1500px;max-height:620px;border:1px solid {LINE};border-radius:12px">''')
     shown = 0
     for c in charts:
         hit = next((t for t, k, text in marks if k == 'para' and c['caption'] in text), None)
         img = os.path.join(ROOT, src['study_dir'], 'outputs', c['file'])
         if hit is None or not os.path.isfile(img):
             continue
-        out.append((hit, chart_card(img))); shown += 1
-    if key_chart and not shown and charts:
-        img = os.path.join(ROOT, src['study_dir'], 'outputs', charts[0]['file'])
-        h30 = next((i for i, m in enumerate(marks) if m[1] == 'heading' and m[2].lower() == 'in 30 seconds'), None)
-        hit = next((m[0] for m in marks[h30 + 1:] if m[1] == 'para'), None) if h30 is not None else None
-        if hit is not None and os.path.isfile(img):
-            out.append((hit, chart_card(img)))
+        out.append((hit, chart_card(img, c['caption']))); shown += 1
+    if kc_img and not shown and kc_from is not None:
+        kc = next((c for c in charts if os.path.join(ROOT, src['study_dir'], 'outputs', c['file']) == kc_img), charts[0])
+        out.append((kc_from, chart_card(kc_img, kc['caption'])))
     t_out = next(t for t, k, _ in marks if k == 'outro')
     url = (S['base_url'] + src['path']).replace('https://', '')
     out.append((t_out, shell(W, H, f'''<div style="position:absolute;inset:0;background:{SOFT}"></div>{rule}{top}

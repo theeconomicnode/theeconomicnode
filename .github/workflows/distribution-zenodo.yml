@@ -1,7 +1,7 @@
 name: "Distribution: Zenodo deposits (DOIs)"
 # Deposits each published study on Zenodo and writes its DOI back in a pull request
-# (tools/distribute/zenodo_deposit.py; RUNBOOK.md "Publish a study", step 8). Off until ZENODO_ENABLED is "true" and
-# the secret ZENODO_TOKEN is set (distribution/SETUP.md section 17). Deposit records live on distribution-log, so a
+# (tools/distribute/zenodo_deposit.py; RUNBOOK.md "Publish a study", step 8). Off until ZENODO_ENABLED (a variable of
+# the distribution environment) is "true" and the secret ZENODO_TOKEN is set (distribution/SETUP.md section 17). Deposit records live on distribution-log, so a
 # study is never deposited twice. Runs on each change to the register, daily as a retry, and by hand.
 on:
   push:
@@ -24,7 +24,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deposit:
-    if: github.ref == 'refs/heads/main' && (vars.ZENODO_ENABLED == 'true' || github.event_name == 'workflow_dispatch')
+    # Only the branch here. ZENODO_ENABLED is a variable of the `distribution` environment, and a job-level `if` is
+    # evaluated before the environment loads, so `vars.ZENODO_ENABLED` read here was always empty: every push and
+    # scheduled run was skipped and study #20 got no DOI (Dec 15, 2026). zenodo_deposit.py checks ZENODO_ENABLED itself.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: distribution
     steps:
@@ -55,6 +58,18 @@ jobs:
             python3 tools/distribute/zenodo_deposit.py deposit --state state --dry-run
           else
             python3 tools/distribute/zenodo_deposit.py deposit --state state
+          fi
+      - name: Bring retitled records in step
+        env:
+          ZENODO_ENABLED: ${{ vars.ZENODO_ENABLED }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_URL: ${{ vars.ZENODO_URL }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/zenodo_deposit.py sync --dry-run
+          else
+            python3 tools/distribute/zenodo_deposit.py sync
           fi
       - name: Save the deposit records
         if: always()
