@@ -123,6 +123,38 @@ class Mirror(unittest.TestCase):
         M.refresh_old(rec, api, pubs, False)                   # once only
         self.assertEqual(len(calls), 1)
 
+    def test_refresh_only_updates_in_place_without_new_post_or_email(self):
+        pid = 'study:does-anyone-price-in-bitcoin:v1.0'
+        sends, calls = [], []
+        class Api(FakeApi):
+            def get_published_posts(self, **kw):     # python-substack 0.11.0 returns Substack's raw JSON object
+                return {'posts': [{'id': 7, 'slug': 'does-anyone-price-in-bitcoin', 'title': 'x'}], 'total': 1}
+            def update_draft_from_markdown(self, i, md, **kw): calls.append(i); return {}
+            def publish_draft(self, i, send=True): sends.append(send); return super().publish_draft(i, send)
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'digest'))
+            json.dump({'_start': '2026-12-16', 'backfill': {pid: {'posted': '2026-12-16', 'url': 'does-anyone-price-in-bitcoin'}}},
+                      open(os.path.join(d, 'digest', 'substack.json'), 'w'))
+            env = {'SUBSTACK_ENABLED': 'true', 'SUBSTACK_COOKIE': 'abc', 'SUBSTACK_PUBLICATION_URL': 'https://x.substack.com'}
+            old = {k: os.environ.get(k) for k in env}; os.environ.update(env)
+            try:
+                api = Api()
+                self.assertEqual(M.main(['--state', d, '--refresh-only'], api=api, today=dt.date(2026, 12, 16)), 0)
+                self.assertEqual((calls, sends, api.posts), ([7], [False], []))   # in place, no email, nothing new
+                rec = json.load(open(os.path.join(d, 'digest', 'substack.json')))
+                self.assertEqual(rec['backfill'][pid]['format'], M.FORMAT)
+                self.assertEqual(len(rec['backfill']), 1)
+            finally:
+                for k, v in old.items():
+                    os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+    def test_as_list_shapes(self):
+        p = {'id': 1}
+        for resp in ([p], {'posts': [p], 'total': 1}, json.dumps({'posts': [p]}), {'posts': [p, 'junk']}):
+            self.assertEqual(M.as_list(resp), [p])
+        for resp in (None, {}, 'not json', {'error': 'x'}):
+            self.assertEqual(M.as_list(resp), [])
+
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)
         self.assertEqual(M.main(['--state', tempfile.gettempdir()]), 0)
