@@ -1,18 +1,20 @@
 # Translation review: /ko/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `ab86c43184f639d68ffbcf62a90a224522c69c997d0336b70f6157c80730d6cc`; 6828 tokens in, 3049 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `ae113b3fd58ff102e297d6d7d981299ea28866f77e012cb349917b42ee9f59b2`; 6838 tokens in, 3431 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. Two passages could lead readers to misapply the instructions: one for importing data into a spreadsheet and one for changing query filters.
+Only after the fixes below. The translation preserves the reported findings and numerical references, but it should clarify what readers can investigate with the data and exactly which payments the table cannot observe.
 
 ## Findings
 
-- **F1** (major, segment 29): “스프레드시트용 한 줄 불러오기 방법” can read as instructions for importing a single row. “One-line imports” means the import instruction takes one line, not that the imported data is limited to one row.  
-  Proposed fix: README에는 스프레드시트에서 한 줄로 데이터를 불러오는 방법도 나와 있습니다.
-- **F2** (major, segment 31): “<code>size</code>를 <code>large</code>로 바꾸면” and “<code>shape</code>를 <code>batch</code>로 바꾸면” read as instructions to replace the column names. The English uses shorthand for changing the filter values while keeping the column names.  
-  Proposed fix: <code>size</code> 필터의 값을 <code>large</code>로 바꾸면 대액 출력에서 반대 패턴을 볼 수 있습니다(발견 F4). <code>shape</code> 필터의 값을 <code>batch</code>로 바꾸면 일괄 처리된 트랜잭션이 어떻게 다른지 볼 수 있습니다(그것이 왜 중요한지는 <a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a> [트랜잭션이 지불이 아닐 때]에서 설명합니다).
+- **F1** (major, segment 2): “자신만의 질문을 시험해 볼 수 있습니다” reads as testing the questions themselves. The English invites readers to use the data to investigate questions of their own.  
+  Proposed fix: 데이터를 내려받고, 발표된 발견을 몇 줄로 재현하고, 자신이 궁금한 점도 이 데이터로 살펴볼 수 있습니다.
+- **F2** (major, segment 5): “자신만의 질문을 시험해 보고 싶으신가요?” asks whether readers want to test a question, rather than investigate a question they chose themselves.  
+  Proposed fix: 연구의 근거가 된 수치를 직접 살펴보거나, 자신이 궁금한 점을 데이터로 알아보고 싶으신가요?
+- **F3** (major, segment 34): “Lightning이나 수탁 지불은 볼 수 없습니다” can be read as excluding Lightning as a whole. In the English, “payments” applies to both Lightning and custodial services. The closing “그것을 바탕으로” also leaves it unclear that the limitations apply to anything built from the data.  
+  Proposed fix: <b>데이터를 재사용할 때도 같은 한계가 적용됩니다.</b> 이 표는 거스름돈 출력을 포함해 출력 건수를 세고, 일별 종가로 각 출력의 가치를 환산합니다. 이 표로는 Lightning을 통한 지불이나 수탁 서비스를 통한 지불을 관측할 수 없습니다. 연구의 "보여 주지 않는 것" 섹션에 명시된 모든 한계는 이 데이터로 만드는 모든 것에 적용됩니다.
 
 ## Could not verify
 
-- The code examples and README contents were not supplied, so the exact query and spreadsheet import syntax could not be checked.
+- The Python, DuckDB SQL, and R code blocks were not included, so I could not check that they were preserved unchanged.

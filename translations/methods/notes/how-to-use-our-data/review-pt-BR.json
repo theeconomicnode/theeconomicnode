@@ -1,59 +1,53 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "pt-BR",
- "translation_sha256": "9ca70256c5c3779fd3c0a89bb7e19f856fb72df07de38f614961bbc12f35862a",
+ "translation_sha256": "c7a29f730a9051638f9a1ee0da47db92d4d9ddf02bc9ac9d23bee192a6a6276c",
  "source_sha256": "2e7c73e1d31493bf2b215d94580dafcc261c4442c2781a08ba7f92481ee9e90b",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25389,
- "tokens_in": 6538,
- "tokens_out": 2275,
- "cost_usd": 0.0179,
+ "bytes_sent": 25416,
+ "tokens_in": 6544,
+ "tokens_out": 2737,
+ "cost_usd": 0.0202,
  "usage": {
-  "prompt_tokens": 6538,
-  "completion_tokens": 2275,
-  "total_tokens": 8813,
+  "prompt_tokens": 6544,
+  "completion_tokens": 2737,
+  "total_tokens": 9281,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1842,
+   "reasoning_tokens": 2316,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publicar como tradução identificada somente após as correções abaixo. Nos segmentos 2 e 5, a tradução sugere que o leitor deve testar as próprias perguntas, em vez de investigá-las com os dados. O segmento 5 também não deixa explícito que o uso dos dados é gratuito.",
+ "verdict": "Somente após as correções abaixo. A tradução precisa deixar claro quando a versão dos dados se torna imutável e que a correção pelo acaso se aplica à proporção medida, não aos valores individuais.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Teste suas próprias perguntas” sugere avaliar as perguntas em si. O inglês convida o leitor a usar os dados para investigar questões que ele próprio formular.",
-   "fix": "e use os dados para investigar questões que você mesmo formular."
+   "segment": 15,
+   "problem": "Em «ficam fixos na publicação», «na publicação» pode indicar onde os dados ficam fixos, não quando. O original estabelece que o conteúdo da versão fica fixo no momento em que ela é publicada.",
+   "fix": "Os dados em <code>/v1/</code> ficam fixos a partir do momento em que são publicados."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Testar uma pergunta sua” sugere testar a pergunta em si, em vez de investigá-la com os dados.",
-   "fix": "Quer ver você mesmo os números por trás de um estudo ou usar os dados para investigar uma questão que você mesmo formulou?"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Livres para qualquer finalidade” transmite a permissão de uso, mas não explicita que os dados podem ser usados sem pagar, como indica “free to use for any purpose”.",
-   "fix": "Todo estudo que publicamos vem acompanhado dos dados em que se baseia, que podem ser usados gratuitamente para qualquer finalidade."
+   "segment": 19,
+   "problem": "«No arredondamento em dólares, desconta-se o efeito do acaso» pode dar a entender que o desconto faz parte de uma operação de arredondar os valores. O desconto é aplicado à proporção medida, pois alguns valores ficam perto de um valor redondo por acaso.",
+   "fix": "A proporção de saídas com valores próximos de um valor redondo em dólares é ajustada para descontar o efeito do acaso: a proporção líquida é <code>(usd_near − usd_bg / 2) / n</code>, porque alguns valores ficam perto de um valor redondo em dólares por acaso."
   }
  ],
  "could_not_verify": [
-  "Os exemplos de código não foram fornecidos. Sem eles, não foi possível confirmar se “round to 10,000 sats” no segmento 22 inclui todos os múltiplos de 10.000 sats, como diz a tradução, ou apenas as saídas cuja maior unidade redonda é 10.000 sats. O segmento 18 distingue essas duas contagens."
+  "Os blocos de código dos exemplos não constam dos segmentos fornecidos, por isso não foi possível verificar se foram mantidos sem alterações.",
+  "Sem a tradução do estudo citado, não foi possível conferir se «O que não mostra», no segmento 34, coincide com o título da seção nessa tradução."
  ],
  "responses": {}
 }
