@@ -281,6 +281,7 @@ Avatars, banners and post templates live in `static/brand/` and are made by `too
 
 - **Charts** come only from a published study's own figures or its published data, unchanged in substance. Make them with `tools/cards/card.py` (1200×675 PNG, under 950 KB; see `tools/cards/README.md`), with the title as a plain statement, axis labels with units, the period, and a source line: "The Economic Node · theeconomicnode.com/research/<slug> · CC BY 4.0".
 - No chart that the study doesn't contain; no cropped axes that exaggerate; no dual axes; no colour as the only carrier of meaning.
+- **One chart style** (founder rule, December 16, 2026): cards, chart pages and embeds keep the house style of the study charts (type, colours, layout, source line), set out in `tools/STUDY-PACKAGE.md` "One chart style". The chart form still varies with the comparison ("Vary the chart form"); the style does not.
 - **Alt text** is required on every image (the check needs at least 40 characters, at most 1,000). Write it for someone who will never see the chart:
   1. What it is: chart type and subject, for example "Line chart of <measure>, <first year> to <last year>."
   2. The axes and units.
