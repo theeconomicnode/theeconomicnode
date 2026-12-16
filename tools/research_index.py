@@ -245,8 +245,10 @@ def body(S, root=ROOT):
             'anyone\'s claims as true or false. The list grows as each of our studies checks the earlier research on its question; it is not '
             'a complete review of the literature. Missing something? <a href="/contact/">Tell us</a>.</p>'
             '<p class="ri-links">For programs and AI tools: <a href="/research-index.json">research-index.json</a> (CC BY 4.0 for our notes). '
-            'See also our <a href="/research/">own studies</a> and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome '
-            'Bitcoin Economics</a> reading list.</p>'
+            'See also our <a href="/research/">own studies</a>.</p>'
+            # Awesome Bitcoin Economics link removed Dec 16, 2026: the repository is private (404 for readers). Put it back
+            # ('and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome Bitcoin Economics</a>
+            # reading list') once it is public.
             f'<nav class="chips" aria-label="Topics">{chips}<a class="chip" href="#data-sources">Data sources</a></nav>'
             + secs +
             '<section class="ri-sec" id="data-sources"><h2>Data sources</h2><p>Outside datasets we use or have assessed for Bitcoin economics: '
