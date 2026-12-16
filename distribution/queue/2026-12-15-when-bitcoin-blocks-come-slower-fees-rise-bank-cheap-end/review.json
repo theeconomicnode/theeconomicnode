@@ -1,0 +1,74 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-cheap-end",
+ "post_sha256": "7882deca09773745475dd25455be745444bde2b6a3cb89a10afbd3425bb512e9",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0194,
+ "usage": {
+  "prompt_tokens": 18053,
+  "completion_tokens": 8015,
+  "total_tokens": 26068,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The cheap- and dear-end estimates match the study. No publication blocker, but the X version should distinguish the measured fee-rate pattern from a possible explanation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 3,
+   "where": "X part 1, interpretation",
+   "problem": "“The cheapest lose out first when space is short” reads as a result of the test. The study measured fee rates inside blocks; it did not establish why the cheap end moved most.",
+   "fix": "Replace the final two sentences with “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1, estimate",
+   "problem": "“10% slower” leaves the measure of pace implicit, and the post does not say that the estimates allow for bitcoin price moves.",
+   "fix": "Add “(10% fewer a day)” after “10% slower” and “allowing for bitcoin price moves” after the comparison."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 4,
+   "where": "Bluesky and Nostr part 1, dear-end estimate",
+   "problem": "“For the dearest tenth, 16%” drops the approximation used for the published estimate.",
+   "fix": "Use “about 16% higher.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 chart and alt text",
+   "problem": "“Dot chart with 95% intervals” gives the units and estimates, but the supplied chart text omits the source and does not carry the date range with the chart.",
+   "fix": "Retain the published caption “The cheap end of the fee market moves most,” the range “2016–2024,” and “Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "The “Dot chart” alt text indicates an image attachment in a text-only X version.",
+   "fix": "Remove the image and its alt text from X."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered chart retains the published caption, source, units and date range."
+ ],
+ "responses": {}
+}

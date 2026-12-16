@@ -33,7 +33,7 @@ MAX_ATTEMPTS = 3
 # posted there too). They don't expire: an older post that was never mirrored is sent later, oldest first. To keep a
 # new account from posting a backlog in one burst, each mirror gets at most one send per run and MIRROR_GAP_HOURS
 # between sends.
-MIRROR_GAP_HOURS = 3
+MIRROR_GAP_HOURS = 1   # founder, Dec 16, 2026: restorations of deleted posts were too slow at 3 h; 1 h still avoids bursts
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
@@ -242,7 +242,8 @@ def main(argv):
                 sent = P.PUBLISHERS[p](post, parts)
                 state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent],
                                        'ids': [x['id'] for x in sent], 'labels': post.labels,
-                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind})
+                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
+                                       **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
                 log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
             except P.Partial as e:
                 state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
