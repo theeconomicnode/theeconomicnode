@@ -321,7 +321,7 @@ def body(S, root=ROOT):
     rows = ''.join(f'<tr><th scope="row"><a href="#{c["topic"]}">{e_(c["name"])}</a></th><td>{c["works"]}</td><td>{c["with_our_study"]}</td>'
                    f'<td><span class="ri-lv ri-lv-{c["level"].replace(" ", "-")}">{LEVELS[c["level"]]}</span></td></tr>' for c in cov)
     scope = ('<section class="ri-scope" id="coverage"><h2>What the index covers</h2>'
-             '<p>Works we have read in full, by area. A thin area means we have read little there so far, not that little research exists. '
+             '<p>Works we have read in full, by area; a work can count in more than one area. A thin area means we have read little there so far, not that little research exists. '
              'Each section names the questions we have not covered yet.</p>'
              '<table><thead><tr><th scope="col">Area</th><th scope="col">Works</th><th scope="col">With our study</th><th scope="col">Coverage</th></tr></thead>'
              f'<tbody>{rows}</tbody></table></section>')
