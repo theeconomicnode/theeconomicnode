@@ -1,0 +1,50 @@
+{
+ "page": "/subscribe/",
+ "lang": "pt-BR",
+ "translation_sha256": "8349cbb532bbc02cce69c86fc856d7edd1841eb1e4529b28d207c651e001ecd7",
+ "source_sha256": "57a101ce4ae144ce40783351d2c965f12f7cc301c5279b5c25294f560986a880",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 15159,
+ "tokens_in": 3888,
+ "tokens_out": 673,
+ "cost_usd": 0.0073,
+ "usage": {
+  "prompt_tokens": 3888,
+  "completion_tokens": 673,
+  "total_tokens": 4561,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 460,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation weakens the condition for publishing a study and makes it unclear whether the feed or the feed reader lists the publications.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“Passa por suas verificações” means the study undergoes its checks. The English says it must pass them before publication.",
+   "fix": "Publicamos quando um estudo é aprovado nas verificações, não de acordo com um cronograma."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In “Ele lista”, the nearest antecedent of “Ele” is “leitor de feeds”, but the English is describing what the feed itself lists.",
+   "fix": "O feed lista todos os estudos, notas metodológicas e correções publicados."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

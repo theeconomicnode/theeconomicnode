@@ -1,0 +1,64 @@
+{
+ "page": "/subscribe/",
+ "lang": "ja",
+ "translation_sha256": "a656ac4f226a3d2d630cbfbec45e61ccdc7a1b1f0bfc565d2e349930a3ffda43",
+ "source_sha256": "57a101ce4ae144ce40783351d2c965f12f7cc301c5279b5c25294f560986a880",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 15528,
+ "tokens_in": 4002,
+ "tokens_out": 1715,
+ "cost_usd": 0.0126,
+ "usage": {
+  "prompt_tokens": 4002,
+  "completion_tokens": 1715,
+  "total_tokens": 5717,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1221,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation weakens the promise of complete coverage, makes it less clear that correction notices are separate from the weekly email, and narrows or blurs two disclosures.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「新しい研究や訂正を」 omits “each,” so the Japanese does not explicitly promise that every new study and correction will be available by email or RSS.",
+   "fix": "新たに公開する研究や訂正は、すべてメールまたは RSS でお受け取りいただけます。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "「メールは週に一通、新しい公開がある週だけ」 can be read as a limit on all emails, including correction notices. The English limits the regular email to weeks with a new publication and promises a separate notice for any correction.",
+   "fix": "新しい公開物がある週に限り、週に一通メールをお送りします。訂正がある場合は、これとは別に、その都度お知らせします。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 17,
+   "problem": "「公開されたテキストに基づいて」 can describe a reading of an adaptation based on the published text. The English says the AI-generated voice reads the published text itself.",
+   "fix": "公開物ごとに、公開された本文を AI 生成の音声で読み上げます。<a href=\"/podcast/\">ポッドキャストについて</a>。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "「価格の見通し」 means price outlooks or forecasts. “Price views” is broader: the English rules out sharing any views on prices, not just forecasts.",
+   "fix": "公開済みの研究のみを共有し、価格についての見解や売買シグナルは一切発信しません。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
