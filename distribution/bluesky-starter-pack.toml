@@ -9,20 +9,19 @@
 # repository and are added here by hand, after checking each one is an organisation.
 
 [pack]
-rkey = "bitcoin-econ"          # record names of the pack and its list on our account (never change)
+rkey = "3n4qnufwc2222"         # record key (a TID, which Bluesky requires for lists and packs) of the pack and its list (never change)
 name = "Bitcoin Economics"
-description = "Organisations publishing research and data on Bitcoin, money and monetary economics, plus our Bitcoin Economics feed. Made by The Economic Node (theeconomicnode.com)."
+description = "Organisations publishing research and data on Bitcoin as an economic system, plus our Bitcoin Economics feed. Made by The Economic Node (theeconomicnode.com)."
 min_accounts = 7               # the pack is not published with fewer
 
 # Bluesky handles, one per organisation. A handle that no longer resolves is skipped and reported.
+# Founder, December 16, 2026: Bitcoin economics organisations ONLY, not general economics. The first pack (11 general
+# economics bodies: ECB, Fed, NBER, CEPR, ...) was taken down for that reason. A Bitcoin candidate search the same day
+# (task starter-candidates, private list) found too few Bitcoin research or data ORGANISATIONS on Bluesky to reach
+# min_accounts; most Bitcoin accounts there are individuals, promoters or market news. Not on Bluesky: mempool.space,
+# bitcoinpolicy.org, ccaf.io (checked Dec 16). With fewer than min_accounts, publish takes the pack down
+# and keeps it down; rerun starter-candidates later and add organisations here as they appear.
 accounts = [
-  # Bitcoin data and research
-  "mempool.space", "bitcoinpolicy.org", "ccaf.io",
-  # Monetary economics, central-bank and international research
-  "bis.org", "imf.org", "ecb.europa.eu", "stlouisfed.org", "federalreserve.gov", "bankofengland.co.uk",
-  # Economics research institutes and journals
-  "nber.org", "cepr.org", "aeajournals.bsky.social", "niesrorg.bsky.social", "inet-complexity.bsky.social",
-  "cagewarwick.bsky.social", "piie.com", "brookings.edu",
-  # Open data
-  "ourworldindata.org",
+  "bitcoinresearchkit.org",       # Bitcoin Research Kit: open Bitcoin data
+  "bitcoindevs.bsky.social",      # Bitcoin Dev Project: open-source education
 ]

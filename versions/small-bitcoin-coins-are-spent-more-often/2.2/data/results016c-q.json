@@ -1,0 +1,329 @@
+{
+ "protocol": "P016c",
+ "B": 2000,
+ "seed": 16,
+ "block_quarters": 2,
+ "primary_value": {
+  "point": {
+   "early": {
+    "A": 0.9871816082346241,
+    "M": 0.7930745107585715,
+    "F": 1.0645444583796642,
+    "R": 0.1941070974760526
+   },
+   "late": {
+    "A": 0.6280272017172239,
+    "M": 0.5994081951193581,
+    "F": 0.8709015334386317,
+    "R": 0.02861900659786583
+   },
+   "decline_actual": 0.35915440651740016,
+   "decline_ageing_only": 0.19366631563921344,
+   "share_accounted": 0.5392285661120819,
+   "fixed_mix_ratio": 0.8180978507597748,
+   "mid": {
+    "A": 0.7324043581851111,
+    "M": 0.7027004943489832,
+    "F": 0.8970908689792273,
+    "R": 0.029703863836127904
+   },
+   "fixed_mix_ratio_vs_2020_22": 0.9708063737507487
+  },
+  "ci95": {
+   "share_accounted": [
+    0.3863698105327319,
+    0.9565851912559388
+   ],
+   "fixed_mix_ratio": [
+    0.6750562748429262,
+    0.9919383824219963
+   ],
+   "fixed_mix_ratio_vs_2020_22": [
+    0.8366373124711933,
+    1.116450488747532
+   ],
+   "late.R": [
+    -0.06765799137011096,
+    0.12347548434994245
+   ],
+   "decline_actual": [
+    0.16461082940291138,
+    0.591727675912601
+   ]
+  }
+ },
+ "H1": {
+  "rule": "share of the early->late fall in value velocity predicted by ageing alone; lower 95% bound >= 0.5",
+  "point": 0.5392285661120819,
+  "ci95": [
+   0.3863698105327319,
+   0.9565851912559388
+  ],
+  "resamples_with_no_fall": 0,
+  "outcome": "unresolved"
+ },
+ "H2": {
+  "rule": "fixed-mix value velocity, late / early; no material fall if lower 95% bound >= 0.75; material fall if upper bound < 0.75",
+  "point": 0.8180978507597748,
+  "ci95": [
+   0.6750562748429262,
+   0.9919383824219963
+  ],
+  "outcome": "unresolved",
+  "reported_vs_2020_22": {
+   "point": 0.9708063737507487,
+   "ci95": [
+    0.8366373124711933,
+    1.116450488747532
+   ]
+  }
+ },
+ "sensitivity": {
+  "specs": [
+   {
+    "bands": "primary6",
+    "min_size": "dec>=3",
+    "base": "2013-16",
+    "share_accounted": 0.5392285661120819,
+    "fixed_mix_ratio": 0.8180978507597748
+   },
+   {
+    "bands": "primary6",
+    "min_size": "dec>=3",
+    "base": "2012-15",
+    "share_accounted": 0.5334203840046886,
+    "fixed_mix_ratio": 0.8131688228799264
+   },
+   {
+    "bands": "primary6",
+    "min_size": "dec>=3",
+    "base": "2014-17",
+    "share_accounted": 0.5962723977714197,
+    "fixed_mix_ratio": 0.822306587818778
+   },
+   {
+    "bands": "primary6",
+    "min_size": "dec>=4",
+    "base": "2013-16",
+    "share_accounted": 0.5392080996490072,
+    "fixed_mix_ratio": 0.8180889873832543
+   },
+   {
+    "bands": "primary6",
+    "min_size": "dec>=4",
+    "base": "2012-15",
+    "share_accounted": 0.5333996391943934,
+    "fixed_mix_ratio": 0.8131592799138039
+   },
+   {
+    "bands": "primary6",
+    "min_size": "dec>=4",
+    "base": "2014-17",
+    "share_accounted": 0.5962531612706325,
+    "fixed_mix_ratio": 0.822298631251736
+   },
+   {
+    "bands": "primary6",
+    "min_size": "all",
+    "base": "2013-16",
+    "share_accounted": 0.5392119444204697,
+    "fixed_mix_ratio": 0.8180854069765838
+   },
+   {
+    "bands": "primary6",
+    "min_size": "all",
+    "base": "2012-15",
+    "share_accounted": 0.5334042456034156,
+    "fixed_mix_ratio": 0.8131562009636806
+   },
+   {
+    "bands": "primary6",
+    "min_size": "all",
+    "base": "2014-17",
+    "share_accounted": 0.5962552261838805,
+    "fixed_mix_ratio": 0.8222942744512092
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "dec>=3",
+    "base": "2013-16",
+    "share_accounted": 0.3772438130790274,
+    "fixed_mix_ratio": 0.763982685959893
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "dec>=3",
+    "base": "2012-15",
+    "share_accounted": 0.3672903428496139,
+    "fixed_mix_ratio": 0.7575953679246693
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "dec>=3",
+    "base": "2014-17",
+    "share_accounted": 0.42712658637020257,
+    "fixed_mix_ratio": 0.7691655968101226
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "dec>=4",
+    "base": "2013-16",
+    "share_accounted": 0.3772151775254589,
+    "fixed_mix_ratio": 0.763972736639536
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "dec>=4",
+    "base": "2012-15",
+    "share_accounted": 0.36726087178192673,
+    "fixed_mix_ratio": 0.7575848432485537
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "dec>=4",
+    "base": "2014-17",
+    "share_accounted": 0.4270988551007892,
+    "fixed_mix_ratio": 0.769156241801487
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "all",
+    "base": "2013-16",
+    "share_accounted": 0.37722523226781013,
+    "fixed_mix_ratio": 0.7639697154792349
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "all",
+    "base": "2012-15",
+    "share_accounted": 0.36727240430506436,
+    "fixed_mix_ratio": 0.7575823023289714
+   },
+   {
+    "bands": "coarse5",
+    "min_size": "all",
+    "base": "2014-17",
+    "share_accounted": 0.4271070323432167,
+    "fixed_mix_ratio": 0.7691526288591926
+   },
+   {
+    "bands": "alt6",
+    "min_size": "dec>=3",
+    "base": "2013-16",
+    "share_accounted": 0.47556686197731807,
+    "fixed_mix_ratio": 0.7866799860980285
+   },
+   {
+    "bands": "alt6",
+    "min_size": "dec>=3",
+    "base": "2012-15",
+    "share_accounted": 0.4730074456719051,
+    "fixed_mix_ratio": 0.7833829743243569
+   },
+   {
+    "bands": "alt6",
+    "min_size": "dec>=3",
+    "base": "2014-17",
+    "share_accounted": 0.5148663029242843,
+    "fixed_mix_ratio": 0.7912530184571782
+   },
+   {
+    "bands": "alt6",
+    "min_size": "dec>=4",
+    "base": "2013-16",
+    "share_accounted": 0.4755431894173707,
+    "fixed_mix_ratio": 0.7866695832400784
+   },
+   {
+    "bands": "alt6",
+    "min_size": "dec>=4",
+    "base": "2012-15",
+    "share_accounted": 0.4729830627681478,
+    "fixed_mix_ratio": 0.7833722795830254
+   },
+   {
+    "bands": "alt6",
+    "min_size": "dec>=4",
+    "base": "2014-17",
+    "share_accounted": 0.5148438571369655,
+    "fixed_mix_ratio": 0.7912431688311073
+   },
+   {
+    "bands": "alt6",
+    "min_size": "all",
+    "base": "2013-16",
+    "share_accounted": 0.47555009669592646,
+    "fixed_mix_ratio": 0.7866678604081789
+   },
+   {
+    "bands": "alt6",
+    "min_size": "all",
+    "base": "2012-15",
+    "share_accounted": 0.4729910617258298,
+    "fixed_mix_ratio": 0.7833706454925056
+   },
+   {
+    "bands": "alt6",
+    "min_size": "all",
+    "base": "2014-17",
+    "share_accounted": 0.5148489971138355,
+    "fixed_mix_ratio": 0.7912408771065699
+   }
+  ],
+  "H1_share_ge_0.5": "12/27",
+  "H2_ratio_ge_0.75": "27/27",
+  "H1_robust": false,
+  "H2_robust": true,
+  "early_2015_17": 0.7165534846794758
+ },
+ "H3": {
+  "rule": "(a) count residual 2023-25 >= 0.05; (b) small-coin (<0.01 BTC) residual exceeds the larger of the 0.01-1 BTC and 1+ BTC residuals by >= 0.05 (gap bootstrapped on aligned resamples). Supported: both lower bounds clear 0.05. Not supported: either upper bound below 0.05. Otherwise unresolved.",
+  "count_late_R": 0.12801297089031274,
+  "ci95": [
+   0.052335088638449635,
+   0.21300501838612465
+  ],
+  "by_size": {
+   "small": {
+    "late_R": 0.17808961253026867,
+    "ci95": [
+     0.0992801133812264,
+     0.2774601119997686
+    ]
+   },
+   "mid": {
+    "late_R": -0.043535758531453146,
+    "ci95": [
+     -0.13478787867602351,
+     0.04401937423583663
+    ]
+   },
+   "large": {
+    "late_R": -0.06564339969834078,
+    "ci95": [
+     -0.16381478623545623,
+     0.025981775839812437
+    ]
+   }
+  },
+  "small_gap": 0.2216253710617218,
+  "small_gap_ci95": [
+   0.13505383915730518,
+   0.32722312365366346
+  ],
+  "conditions": {
+   "a": "pass",
+   "b": "pass"
+  },
+  "outcome": "supported"
+ },
+ "y2026_descriptive": {
+  "value": {
+   "A": 0.6644139322702145,
+   "M": 0.6284052393035702,
+   "F": 0.9201112925219989,
+   "R": 0.03600869296664444
+  },
+  "note": "seen in exploration (session 5); partial Q4; not a held-out test"
+ }
+}
