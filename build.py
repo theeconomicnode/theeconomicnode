@@ -1948,7 +1948,7 @@ def chart_pages_check():
 
 def feed_did_json():
     """/.well-known/did.json for the Bluesky custom feed (founder approval, Dec 16, 2026): when the feed's DID is
-    did:web on our own domain, Bluesky reads here where the feed is served (a Hugging Face Space;
+    did:web on our own domain, Bluesky reads here where the feed is served (a Cloudflare Worker;
     tools/distribute/bsky_feed.py). Moving the server only changes this file, never the feed."""
     cfg_f = os.path.join(ROOT, 'distribution', 'bluesky-feed.toml')
     if not os.path.isfile(cfg_f): return ''
