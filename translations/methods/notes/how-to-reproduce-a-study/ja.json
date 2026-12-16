@@ -60,7 +60,7 @@
   {
    "kind": "text",
    "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
-   "tr": "<b>追試：</b>別の誰かが自分のコードでブロックチェーンからデータを作り直し、同じ答えを得ること。これは最も強力な確認であり、外部の研究者にしかできないものです。追試を私たちに送る方法は<a href=\"/challenge/\">異議申し立てページ</a>に書いてあります。"
+   "tr": "<b>追試：</b>別の誰かが自分のコードでブロックチェーンからデータを作り直し、同じ答えを得ること。これは最も強力な確認であり、外部の研究者にしかできないものです。追試の報告を私たちに送る方法は<a href=\"/challenge/\">異議申し立てページ</a>に書いてあります。"
   },
   {
    "kind": "text",
@@ -105,7 +105,7 @@
   {
    "kind": "text",
    "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
-   "tr": "一行目の長い数字は、日次テーブルの SHA-256 の指紋です。研究は同じ値を <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> の <code>provenance.data_sha256</code> に記録しており、検定コードと使用した外部の価格ファイルの指紋、そして走査したブロックの範囲（0から979,414まで）も併せて記録しています。指紋が一致すれば、SHA-256 が実用上保証する範囲で、検定に使ったものと同じテーブルを持っていることになります。テーブルに記録された件数の値のどれか一つでも変わっていれば、指紋はまったく違うものになります。"
+   "tr": "一行目の長い数字は、日次テーブルの SHA-256 の指紋です。研究は同じ値を <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> の <code>provenance.data_sha256</code> に記録しており、検定コードの指紋、使用した外部の価格ファイルの指紋、そして走査したブロックの範囲（0から979,414まで）も併せて記録しています。指紋が一致すれば、SHA-256 が実用上保証する範囲で、検定に使ったものと同じテーブルを持っていることになります。テーブルに記録された件数の値のどれか一つでも変わっていれば、指紋はまったく違うものになります。"
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
-   "tr": "これは読者のための選択肢というだけではありません。自動チェックが、再構築スクリプトを持つすべての研究を再構築します。どの研究も、公開する前に再構築スクリプトを備えていなければなりません。このチェックはネットワークなしの新しいフォルダーで実行され、研究やそれを作るツールへの変更が提案されるたびに、サイトを更新する前に毎回、そして何も変わっていなくても毎週月曜日に実行されます。出力フォルダー全体を双方向で比較し、ファイルの欠落、余分なファイル、変更が一つでもあれば失敗します。失敗するとサイトは更新されず、週次の実行が失敗すれば日次の監査で指摘されるので、再構築できなくなった公開グラフは一週間以内に見つかります。自動チェックはデータの指紋を再計算しません。それは上の手順の役割です。"
+   "tr": "これは読者のための選択肢というだけではありません。自動チェックが、再構築スクリプトを持つすべての研究を再構築します。どの研究も、公開する前に再構築スクリプトを備えていなければなりません。このチェックはネットワーク接続のない環境で、新しいフォルダーを使って実行され、研究やそれを作るツールへの変更が提案されるたびに、サイトを更新する前に毎回、そして何も変わっていなくても毎週月曜日に実行されます。出力フォルダー全体を双方向で比較し、ファイルの欠落、余分なファイル、変更が一つでもあれば失敗します。失敗するとサイトは更新されず、週次の実行が失敗すれば日次の監査で指摘されるので、再構築できなくなった公開グラフは一週間以内に見つかります。自動チェックはデータの指紋を再計算しません。それは上の手順の役割です。"
   },
   {
    "kind": "text",
