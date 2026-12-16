@@ -188,6 +188,17 @@ def build(args, cfg):
     if failed and len(failed) == len(cfg['rules']['queries']):
         sys.exit('every search failed: ' + failed[0])
     uris = select(posts, cfg, now, bs.did)
+    if args.review:  # private quality review: excerpts of what is in and what was left out (research repo only)
+        rules, by_uri = Rules(cfg), {p['uri']: p for p in posts if p.get('uri')}
+        with open(args.review, 'w', encoding='utf-8') as fh:
+            fh.write(f'# Bluesky feed review ({now:%Y-%m-%d %H:%M} UTC)\n\nPrivate. In the feed, in rank order, then a sample left out.\n\n## In the feed\n\n')
+            for u in uris:
+                t = ' '.join(post_text(by_uri[u]).split())[:220].replace('|', '/')
+                fh.write(f'- {engagement(by_uri[u])} | {t}\n')
+            fh.write('\n## Left out (sample)\n\n')
+            for p in list(by_uri.values())[:150]:
+                if p['uri'] not in uris:
+                    fh.write(f'- {keep(p, rules, bs.did)[1]} | {" ".join(post_text(p).split())[:160].replace("|", "/")}\n')
     out = {'feed': [{'post': u} for u in uris], 'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
            'feed_uri': f'at://{bs.did}/app.bsky.feed.generator/{cfg["feed"]["rkey"]}', 'did': cfg['feed']['did']}
     print(f'{len(posts)} posts searched, {len(uris)} in the feed' + (f'; {len(failed)} searches failed' if failed else ''))
@@ -233,6 +244,7 @@ def main(argv=None):
     ap.add_argument('action', choices=['build', 'register', 'health'])
     ap.add_argument('--out', default='feed.json')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--review', default=None, help='build: also write a private review of the selection to this file')
     ap.add_argument('--config', default=CONFIG)
     args = ap.parse_args(argv)
     cfg = load_config(args.config)

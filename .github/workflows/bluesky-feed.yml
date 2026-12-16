@@ -13,7 +13,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [build, worker, register, health, starter-candidates, starter-check, starter-publish]
+        options: [build, feed-review, worker, register, health, starter-candidates, starter-check, starter-publish]
         default: build
       dry_run:
         description: 'Dry run: change nothing'
@@ -69,6 +69,20 @@ jobs:
       - name: Register the feed on our Bluesky account
         if: env.TASK == 'register'
         run: python3 tools/distribute/bsky_feed.py register $DRY
+      - name: Feed review (private research repo only)
+        if: env.TASK == 'feed-review'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: |
+          tools/distribute/research_checkout.sh private follows
+          python3 tools/distribute/bsky_feed.py build --dry-run --review private/follows/feed-review.md
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add follows/feed-review.md
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Bluesky feed review, run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break; sleep $((i * 5)); done
       - name: Starter pack candidates (private research repo only)
         if: env.TASK == 'starter-candidates'
         env:
