@@ -1,0 +1,40 @@
+# Responses to outside editorial review study-20-e1 (December 13, 2026; page version 4)
+
+AI review, not peer review. The reviewer read the first preview (version 1), before the founder's own reviews of versions 1, 2 and 3. Most points were already handled in those rounds. The founder's rule for this pass: targeted wording changes, no wholesale rewrite; the methods layer stays technical. Links: the reviewer saw a text extraction without links; the page links every named source and record (release check 16).
+
+| # | Finding | Response in version 4 |
+|---|---|---|
+| 1 | Question and finding at the top | Done in version 2: "The finding in one sentence" is one dated sentence with the cheap-end contrast. The two unresolved tests sit in "In 30 seconds" and the article, not in the finding. The finding speaks of fee rates, not total fees. |
+| 2 | First-use terms | Blocks, fee rates (price per unit of room) and the bidding mechanism are explained where first used in the article. "In 30 seconds" now labels every range as a 95% interval and adds a plain note that it describes how much the estimate depends on stretches of history, not a spread of individual fees and not a 95% chance. Other terms kept where the article defines them; no general Bitcoin explainer added (founder's reading-level standard). |
+| 3 | "10% slower" and "matching amount" | "10% slower" now says "10% fewer a day", which is what the study measures. "Fees fell by a matching amount" is replaced with "fees tended to fall". |
+| 4 | Causal reading | Done in versions 2 and 3: "natural experiment", "by accident", "nobody sets" and the willingness-to-wait sentence are removed. The page says supply variation may not be fully independent of demand and that the result describes observed market behaviour. |
+| 5 | Cheap end as people | "Borne most by those paying least" is replaced with "the largest percentage rise was at the cheap end of the market". Competition stays a plausible explanation, with restriction as the alternative. |
+| 6 | Test machinery in the article | Done in version 2: the fullness figures and direction are out of the article (founder: fullness is not a finding); the decision rule and slopes are in layer 2. The limit on individual pools is stated once at the comparison and once in the summary. |
+| 7 | Fee floor and advice | The 2025-26 period is described as a separate, descriptive period, and the floor appears only as a next question. There is no practical advice section in version 4. |
+| 8 | "Fixed before it was run" | Done in version 2: the article says before the two questions that the main estimates had been seen during exploration on the same blocks; the timing of the internal freeze and the later Bitcoin timestamp is in layers 2 and 3. 2027 is described as a planned test on new data. |
+| 9 | Priority and literature | No "first" claim. Each source is described by what was read; the unavailable Lehar and Parlour appendices are recorded as not relied on. No "TO CONFIRM" notes remain. |
+| 10 | Tracing to inputs | The technical summary gives the percentile construction, the price series and the complete-period rule; the code, period table and rebuild script are in the materials. F1 and F2 are labelled fitted estimates. |
+| 11 | Rendering | Checked by the site build and the live check; navigation and tables render normally on the page (the review copy was a text extraction). |
+| 12-13 | Links | Every named source, licence and record is linked inline; release check 16 passes. |
+
+# Responses to outside methods review study-20-r1 (December 13, 2026; page version 4)
+
+AI review, not peer review. The reviewer read the version 1 page with the frozen code, results and period table. No finding was rated critical. Several points were already fixed in versions 2 and 3 after the founder's reviews. No frozen result, class or finding sentence changes. The audit for finding 9 is in research repo gates/study-20/r1-audit/ (internal record; the result is summarised on the page).
+
+| # | Finding | Response in version 4 |
+|---|---|---|
+| 1 | Reading rule | P020's rule says H2 and H1b qualify the conclusion, and an unresolved H3 narrows it to the relationship and fullness. H2 is not supported, so the fullness sentence is dropped; H1b (supported, pre-specified) stays as a qualification. Layer 2 now spells this out. P020 is unchanged. |
+| 2 | What H2/H3 test | The counterargument now separates the untested question (fees rising while blocks are partly empty with transactions waiting), the concentration test (unresolved) and the era adjustment (a sensitivity). "What this adds" now calls concentration one operational prediction of restriction, not a direct test of a model. |
+| 3 | Percentage symmetry | Already fixed: "fees tended to fall" replaces "by a matching amount". Leave-one-year ranges are in layer 2. |
+| 4 | 2025-26 | The page now gives the uncertainty (about −1 to +1), says 24 of 26 pairs are from 2025, and removes the claim that a price floor explains the flat result. These years stay a separate description. |
+| 5 | Causal language | Already fixed in versions 2 and 3: no "natural experiment", "nobody sets", willingness-to-wait or practical advice. The page describes a historical association, allowing for price moves. |
+| 6 | Cheap end | "Borne most by those paying least" is removed. Layer 2 states that H1b compares p10 with p90, that larger percentages at a lower base are not larger fees, and that selection (low-fee transactions dropping out) can raise p10 with no one rebidding. |
+| 7 | Measure | The fee measure is now described exactly: Bitcoin Core's getblockstats percentiles are taken over block weight with the coinbase excluded; the period value is a median of block percentiles, not a pooled percentile, and not what anyone paid. Layer 1 says "the fee rate paid for the cheapest tenth of each block's space". Estimates are labelled regression results. |
+| 8 | Alternatives | Added as untested alternatives in layer 2: wallet defaults and repricing, batching and service demand, fee-bumping and package selection, SegWit and other protocol changes; fullness tracks demand; the price return does not control for demand or volatility. |
+| 9 | Bootstrap validity | Audit: replaying all 2,000 resamples for the primary run, block lengths 4 and 16, and the alternative fullness cut found 0 non-finite statistics and 0 rank-deficient designs. 241 pairs clear the 150-pair stop rule. No class changes; the frozen code is not edited. |
+| 10 | 2027 runner | The page no longer implies the frozen script runs 2027 as is. The single-year runner, minimum sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined. |
+| 11 | Pair timing, ties, HC1 | Layer 2 now says the second period's return and covariates are used, median ties go to the slacker group, and the HC1 concentration ranges treat the slope denominator as fixed. Period construction is validated in the collection code (2,016 heights per period); the published table is what the rebuild check reproduces. |
+| 12 | Coverage wording | "Every block 2016–2024" is replaced: chart sources now say per-block statistics and eligible difficulty-period pairs; intervals say "every eligible period". |
+| 13 | Comparability | Layer 2 explains the scales: H2 and H3 are shares of the median slope; the two H3 figures use different interquartile ranges and are not two ends of one effect; H2's rule is one-sided. |
+| 14 | Concentration scenarios, bootstrap limits | The two concentration measures are now called conditional assignment scenarios, with what they do not handle. The interval note says resampling does not correct for choosing the model after exploration. |
+| 15 | Priority, literature, chronology | "First used" is removed. The literature table already records that Lehar and Parlour's appendices C-E were unavailable and not relied on. The non-blind disclosure and the post-run Bitcoin timestamp are stated in the article and layers 2 and 3. Publication status is set at release. |

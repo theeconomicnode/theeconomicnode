@@ -106,6 +106,18 @@ def _check(r):
 
 # ---- Bluesky ------------------------------------------------------------------------------------------------------
 
+def bluesky_hashtag(text, facets):
+    """Adds #Bitcoin (founder, Dec 15, 2026) with its tag facet: on the line of a community tag if there is one."""
+    if q.HASHTAG.lower() in text.lower():
+        return text, facets
+    new = text + (' ' if facets and text.rstrip().split('\n')[-1].startswith('#') else '\n\n') + q.HASHTAG
+    if q.text_length('bluesky', new) > q.LIMITS['bluesky']:
+        return text, facets
+    start = len(new.encode()) - len(q.HASHTAG.encode())
+    return new, facets + [{'index': {'byteStart': start, 'byteEnd': len(new.encode())},
+                           'features': [{'$type': 'app.bsky.richtext.facet#tag', 'tag': q.HASHTAG[1:]}]}]
+
+
 def bluesky(post, parts):
     import requests
     service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
@@ -130,6 +142,7 @@ def bluesky(post, parts):
         text, tag_facets = part.get('text', ''), []
         if not prev:                  # community feed tag on the first post only (communities.py)
             text, tag_facets = C.bluesky_tag(post, text)
+            text, tag_facets = bluesky_hashtag(text, tag_facets)
         rec = {'$type': 'app.bsky.feed.post', 'text': text, 'langs': ['en'],
                'createdAt': dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')}
         if f := facets(text) + tag_facets:
@@ -343,6 +356,8 @@ def nostr(post, parts):
     def send(part, prev):
         nonlocal root
         text = tag_text(part.get('text', ''), 'nostr', post.id)
+        if not prev:
+            text = q.with_hashtag(text, 'nostr')
         tags = []
         for img in part.get('images', []):
             mime, w, h = q.image_info(post.image_path(img))
@@ -558,7 +573,7 @@ def youtube(post, parts):
         'refresh_token': _env('YOUTUBE_REFRESH_TOKEN'), 'grant_type': 'refresh_token'})).json()['access_token']
     vid = post.data['video']
     path = os.path.join(post.dir, vid['file'])
-    desc = tag_text(parts[0].get('text', ''), 'youtube', post.id)
+    desc = q.with_hashtag(tag_text(parts[0].get('text', ''), 'youtube', post.id), 'youtube')
     meta = {'snippet': {'title': vid['title'], 'description': desc, 'tags': ['bitcoin', 'economics', 'research'],
                         'categoryId': '27', 'defaultLanguage': 'en'},     # 27 = Education
             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False,
@@ -571,7 +586,31 @@ def youtube(post, parts):
     with open(path, 'rb') as f:
         res = _check(requests.put(start.headers['Location'], data=f, timeout=600,
                                   headers={**h, 'Content-Type': 'video/mp4'})).json()
-    return [{'url': f'https://www.youtube.com/watch?v={res["id"]}', 'id': res['id']}]
+    out = {'url': f'https://www.youtube.com/watch?v={res["id"]}', 'id': res['id']}
+    out['thumbnail'] = youtube_thumbnail(tok, res['id'], post.dir, vid, post.data.get('source'))
+    return [out]
+
+
+def youtube_thumbnail(tok, video_id, post_dir, vid, source):
+    """Sets the study's chart as the video's thumbnail (founder, Dec 15, 2026: never a text frame). thumbnails.set works
+    with the youtube.upload scope once the channel may use custom thumbnails (phone-verified). The video is already up,
+    so a failure here is reported in the log and the record, never raised: raising would upload the video again."""
+    import requests, tempfile
+    import thumbnail as T
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            img = T.for_post(post_dir, vid, source, os.path.join(td, 'thumb.png'))
+            if not img:
+                print(f'  youtube {video_id}: no chart found for a thumbnail')
+                return 'no chart'
+            with open(img, 'rb') as f:
+                _check(requests.post('https://www.googleapis.com/upload/youtube/v3/thumbnails/set',
+                                     params={'videoId': video_id}, data=f.read(), timeout=TIMEOUT,
+                                     headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'image/png'}))
+        return 'chart'
+    except Exception as e:      # noqa: BLE001 (see docstring)
+        print(f'  youtube {video_id}: thumbnail not set: {str(e)[:300]}')
+        return f'failed: {str(e)[:200]}'
 
 
 # ---- Email (Buttondown) -------------------------------------------------------------------------------------------
@@ -686,12 +725,17 @@ def buffer_upload(path):
     raise RuntimeError(f'Buffer still processing {name} after the time allowed')
 
 
-def _buffer_assets(post, part, with_video):
+def _buffer_assets(post, part, with_video, platform=None):
     if with_video:
         return [{'video': {'id': buffer_upload(os.path.join(post.dir, post.data['video']['file']))}}]
+    import tempfile, thumbnail as T
     out = []
-    for img in part.get('images', [])[:4]:
-        entry = {'id': buffer_upload(post.image_path(img))}
+    for i, img in enumerate(part.get('images', [])[:4]):
+        path = post.image_path(img)
+        if platform == 'instagram':      # a 4:5 card in the model reel's layout: label, title, the study's chart, link
+            path = T.portrait(path, os.path.join(tempfile.mkdtemp(), os.path.splitext(os.path.basename(path))[0] + '-4x5.png'),
+                              source=post.source, link=q.short_links(post.source or '', 'tiktok') if post.source else None)
+        entry = {'id': buffer_upload(path)}
         if img.get('alt'):
             entry['metadata'] = {'altText': img['alt'][:1000]}
         out.append({'image': entry})
@@ -704,12 +748,34 @@ def buffer_create(platform, text, assets=None, metadata=None):
         inp['assets'] = assets
     if metadata:
         inp['metadata'] = metadata
-    res = buffer_gql('mutation($input: CreatePostInput!) { createPost(input: $input) { __typename '
-                     '... on PostActionSuccess { post { id } } ... on MutationError { message } } }', {'input': inp})['createPost']
+    q_ = ('mutation($input: CreatePostInput!) { createPost(input: $input) { __typename '
+          '... on PostActionSuccess { post { id } } ... on MutationError { message } } }')
+    try:
+        res = buffer_gql(q_, {'input': inp})['createPost']
+    except RuntimeError as e:
+        # The AI-generated flag (isAiGenerated in the platform's metadata) is new in Buffer's API; if this account or
+        # schema refuses it, post without it: the caption still discloses the AI voice (AI_LINE).
+        if 'isAiGenerated' not in str(e) or not _drop_ai_flag(inp):
+            raise
+        print(f'  {platform}: Buffer refused isAiGenerated ({str(e)[:200]}); posted with the caption disclosure only')
+        res = buffer_gql(q_, {'input': inp})['createPost']
     if 'post' not in res:
         raise RuntimeError(f'Buffer refused the {platform} post: {res.get("message") or res}')
     pid = res['post']['id']
     return {'url': f'https://publish.buffer.com/post/{pid}', 'id': pid}
+
+
+# Caption disclosure on mirrored videos with an AI voice (founder, Dec 15, 2026, after a TikTok notice): every narrated
+# video says so in its caption as well as through the platform's AI-generated label (isAiGenerated) where Buffer has one.
+AI_LINE = 'Narrated by an AI-generated voice reading the published text.'
+
+
+def _drop_ai_flag(inp):
+    dropped = False
+    for v in (inp.get('metadata') or {}).values():
+        if isinstance(v, dict) and v.pop('isAiGenerated', None) is not None:
+            dropped = True
+    return dropped
 
 
 def _mirror(platform):
@@ -728,10 +794,16 @@ def _mirror(platform):
             return [buffer_create(platform, thread[0]['text'], metadata={'threads': {'thread': thread}})]
         part = parts[0]
         meta = None
+        ai = video and bool(post.data['video'].get('synthetic'))
         if platform == 'instagram':
             meta = {'instagram': {'type': 'reel' if video else 'post', 'shouldShareToFeed': True}}
-        return [buffer_create(platform, tag_text(part.get('text', ''), platform, post.id),
-                              _buffer_assets(post, part, video), meta)]
+        if ai and platform in ('instagram', 'tiktok'):
+            meta = meta or {}
+            meta.setdefault(platform, {})['isAiGenerated'] = True
+        text = tag_text(part.get('text', ''), platform, post.id)
+        if ai and 'AI-generated voice' not in text:     # mirror_parts normally adds q.AI_VOICE_NOTE already
+            text = f'{text}\n\n{AI_LINE}'
+        return [buffer_create(platform, text, _buffer_assets(post, part, video, platform), meta)]
     send.__name__ = platform
     return send
 

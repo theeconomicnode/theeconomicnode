@@ -95,7 +95,7 @@ def catalogue(root, site, reg, notes):
                         else 'A methodological explanation, not an empirical finding.')}
               for m in notes]
     return {'@context': 'https://schema.org', '@type': 'DataCatalog', '@id': b + '/research/catalogue.json',
-            'name': f'{site["name"]}: research catalogue', 'description': site['tagline'] + '. Every published study, research '
+            'name': f'{site["name"]}: research catalog', 'description': site['tagline'] + '. Every published study, research '
             'note and methods note, with its question, answer, measure, limitations, data, code, protocol and links between studies.',
             'url': b + '/research/', 'publisher': {'@type': 'Organization', 'name': site['name'], 'url': b + '/'},
             'license': 'https://creativecommons.org/licenses/by/4.0/', 'inLanguage': 'en',
@@ -313,8 +313,17 @@ def embeds(root, site, entry, dest):
         line2 = f'({sj.get("period") or entry.get("date")}). CC BY 4.0'
         link = url.replace('https://', '') + ' · data, methods and limitations'
         if len(link) * 0.56 * 18 > w - 48: link = url.replace('https://', '')
-        band = 128
+        # The essential qualification travels with the chart (coordinator check, Dec 15, 2026): the study's
+        # "does not show" line, wrapped under the credit, so an embed never shows the chart without it.
+        caveat = sj.get('does_not_show') or (sj.get('limitations') or [''])[0]
+        cfs = 14 if w >= 600 else 12
+        cav = _wrap_px('What this does not show: ' + caveat, cfs, w - 48) if caveat else []
+        band = 128 + (len(cav) * (cfs + 6) + 10 if cav else 0)
         fs = lambda text, top: max(9, min(top, int((w - 48) / (len(text) * 0.56))))
+        cy = h + 92
+        cav_svg = ''.join(f'<text x="24" y="{cy + i * (cfs + 6)}" font-family="Inter,Arial,sans-serif" font-size="{cfs}" fill="#4a4a4a">{e(l)}</text>'
+                          for i, l in enumerate(cav))
+        ly = h + 104 + (len(cav) * (cfs + 6) + 10 if cav else 0)
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h + band}" '
                f'viewBox="0 0 {w} {h + band}" role="img" aria-label="{e(c.get("alt", ""))}"><title>{e(c.get("caption", ""))}</title>'
                f'<desc>{e(c.get("alt", ""))} {e(credit)}. {url}</desc><rect width="100%" height="100%" fill="#fff"/>'
@@ -322,7 +331,8 @@ def embeds(root, site, entry, dest):
                f'<rect y="{h}" width="{w}" height="{band}" fill="#f6f5f2"/><rect y="{h}" width="{w}" height="3" fill="#f7931a"/>'
                f'<text x="24" y="{h + 38}" font-family="Inter,Arial,sans-serif" font-size="{fs(line1, 20)}" font-weight="600" fill="#191919">{e(line1)}</text>'
                f'<text x="24" y="{h + 68}" font-family="Inter,Arial,sans-serif" font-size="{fs(line2, 17)}" fill="#191919">{e(line2)}</text>'
-               f'<text x="24" y="{h + 104}" font-family="Inter,Arial,sans-serif" font-size="{fs(link, 18)}" fill="#1f5fae">{e(link)}</text></svg>\n')
+               + cav_svg +
+               f'<text x="24" y="{ly}" font-family="Inter,Arial,sans-serif" font-size="{fs(link, 18)}" fill="#1f5fae">{e(link)}</text></svg>\n')
         open(os.path.join(dest, 'embed', f'{stem}.svg'), 'w', encoding='utf-8').write(svg)
         img = f'{url}embed/{stem}.svg'
         png = f'{url}outputs/{c["file"]}' if mime == 'image/png' else ''
@@ -331,7 +341,8 @@ def embeds(root, site, entry, dest):
         snippet = (f'<figure style="margin:0;max-width:{w}px"><a href="{url}"><img src="{img}" '
                    f'alt="{e(c.get("alt", ""))}" width="{w}" height="{h + band}" style="max-width:100%;height:auto" loading="lazy"></a>'
                    f'<figcaption>{e(c.get("caption", ""))} Source: <a href="{url}">The Economic Node, &quot;{e(entry["title"])}&quot;</a>'
-                   f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>')
+                   f' ({e(sj.get("period") or "")}), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
+                   + (f' What this does not show: {e(caveat)}' if caveat else '') + '</figcaption></figure>')
         open(os.path.join(dest, 'embed', f'{stem}-embed.txt'), 'w', encoding='utf-8').write(snippet + '\n')
         blocks.append(stem)
         if c.get('figure'):
@@ -346,6 +357,18 @@ def embeds(root, site, entry, dest):
                 f'The <a href="{url}press.md">reuse package</a> has the finding, what it does not show, data and credit.</p></details><!--/tr-->\n')
     # No central section at the end of the page (founder decision, December 10, 2026): each chart's own control has it all.
     return '', inline
+
+
+def _wrap_px(text, size, width):
+    """Wrap text into lines that fit width pixels at font size (Inter, about 0.56 em per character)."""
+    per = max(20, int(width / (size * 0.52)))
+    words, lines, cur = str(text).split(), [], ''
+    for wd in words:
+        if cur and len(cur) + 1 + len(wd) > per:
+            lines.append(cur); cur = wd
+        else:
+            cur = f'{cur} {wd}'.strip()
+    return lines + ([cur] if cur else [])
 
 
 def _fit(text, char_px, w):
