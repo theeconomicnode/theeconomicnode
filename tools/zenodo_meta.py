@@ -21,7 +21,9 @@ The standard (also in tools/STUDY-PACKAGE.md):
                  isVersionOf       concept_doi (all versions of this study)
                  isNewVersionOf    the DOI of the version listed in supersedes
                  references        earlier studies of ours named in related, once they have a DOI
-                 cites             each entry in references that has a doi or arxiv id
+                 cites             each entry in references: its DOI (an arXiv id as its arXiv DOI, 10.48550/arXiv.<id>;
+                                   an NBER working paper URL as its NBER DOI, 10.3386/w<n>), otherwise its URL, so
+                                   citation indexes (DataCite, OpenAlex) can connect the record to what it cites
                  isDerivedFrom     each external dataset in sources that has a doi or url
                  isCompiledBy      the code at the exact commit in the public repository (provenance.repo_commit)
                  isSupplementedBy  the study's dataset (data API datapackage.json) and its Hugging Face and Kaggle mirrors
@@ -46,12 +48,34 @@ def _doi_url(doi):
     return doi if doi.startswith('http') else f'https://doi.org/{doi}'
 
 
+NBER_PAPER = re.compile(r'^https?://(?:www\.)?nber\.org/papers/(w\d+)/?$', re.I)
+
+
+def ref_doi(ref):
+    """The DOI of a reference: its own, else one its identifier fixes by rule (arXiv's DataCite DOI, an NBER working
+    paper's DOI), else None. Only rules that hold for every identifier of that form; never a lookup or a guess."""
+    if ref.get('doi'): return ref['doi']
+    if ref.get('arxiv'): return f'10.48550/arXiv.{ref["arxiv"]}'
+    m = NBER_PAPER.match(ref.get('url') or '')
+    return f'10.3386/{m.group(1)}' if m else None
+
+
 def _ref_text(ref):
     t = ref['citation'].rstrip('.')
-    if ref.get('doi'): t += f'. https://doi.org/{ref["doi"]}'
-    elif ref.get('arxiv'): t += f'. arXiv:{ref["arxiv"]}'
+    doi = ref_doi(ref)
+    if ref.get('arxiv'): t += f'. arXiv:{ref["arxiv"]}'
+    if doi: t += f'. https://doi.org/{doi}'
     elif ref.get('url'): t += f'. {ref["url"]}'
     return t
+
+
+def related_study_ids(sj):
+    """Ids of our studies named in study.json related (entries are {"study": id, ...}; a bare id is accepted too)."""
+    out = []
+    for r in sj.get('related') or []:
+        rid = r.get('study') if isinstance(r, dict) else r
+        if rid is not None: out.append(str(rid))
+    return out
 
 
 def zenodo(sj):
@@ -62,13 +86,14 @@ def zenodo(sj):
         doi = prev.get('doi') if isinstance(prev, dict) else None
         if doi: rel.append(_rid(_doi_url(doi), 'isNewVersionOf', 'publication-workingpaper'))
     ours = {str(s['id']): s for s in REG['studies']}
-    for rid in sj.get('related') or []:
-        other = ours.get(str(rid))
+    for rid in related_study_ids(sj):
+        other = ours.get(rid)
         if other and other.get('doi') and other.get('date') and other['date'] < sj['date']:
             rel.append(_rid(_doi_url(other['doi']), 'references', 'publication-workingpaper'))
     for ref in sj.get('references') or []:
-        if ref.get('doi'): rel.append(_rid(_doi_url(ref['doi']), 'cites'))
-        elif ref.get('arxiv'): rel.append(_rid(f'arXiv:{ref["arxiv"]}', 'cites', scheme='arxiv'))
+        doi = ref_doi(ref)
+        if doi: rel.append(_rid(_doi_url(doi), 'cites'))
+        elif ref.get('url'): rel.append(_rid(ref['url'], 'cites', scheme='url'))
     for src in sj.get('sources') or []:
         ident = _doi_url(src['doi']) if src.get('doi') else src.get('url')
         if ident: rel.append(_rid(ident, 'isDerivedFrom', 'dataset'))
