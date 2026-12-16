@@ -17,10 +17,12 @@ S = json.load(open(os.path.join(ROOT, 'site.json')))
 REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
-# Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research programme', '/releases/'), ('Data', '/data/'), ('Research index', '/research-index/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
-          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
-          ('Connect', [('Contact', '/contact/'), ('Media kit', '/media-kit/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+# Footer columns: (heading, [(label, href)]). Social accounts and the podcast are appended to Follow from site.json.
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research programme', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+          ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
+          ('Follow', [('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+# Shorter footer (founder, Dec 16, 2026): licence, privacy, terms and file verification sit on the bottom legal line.
+FOOTER_LEGAL = [('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Verify our files', '/verify/')]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -213,16 +215,17 @@ def footer():
     cols = []
     for head, links in FOOTER:
         items = ''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in links)
-        if head == 'Connect' and EPISODES:
+        if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
-        if head == 'Connect' and social:
+        if head == 'Follow' and social:
             items += f'<li class="social">{" · ".join(social)}</li>'
         cols.append(f'<div><p class="fh">{head}</p><ul>{items}</ul></div>')
     return f'''<footer><div class="in">
 <div class="fid"><a class="brand" href="/">The Economic <span>Node</span></a><p>{S['tagline']}.</p>{support_button()}</div>
 <nav class="fcols" aria-label="Site">{"".join(cols)}</nav>
 <div class="flegal"><p>Research, not financial advice. <a href="/independence/">Independence policy</a></p>
-<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])} <a href="/licence/">Licence details</a></p></div>
+<p>© {dt.date.today().year} {S['name']}. {html.escape(S['licence_text'])}</p>
+<p class="flinks">{" · ".join(f'<a href="{h}">{t}</a>' for t, h in FOOTER_LEGAL)}</p></div>
 </div></footer>'''
 
 SOCIAL = [('bluesky', 'Bluesky', 'https://bsky.app/profile/{}'), ('mastodon', 'Mastodon', '{}'),
@@ -1769,6 +1772,8 @@ def register_body():
            '<p class="lede">The authoritative index of everything we publish, including null and narrower results. Each study\'s '
            'own page carries its current version, and corrections are listed below.</p>',
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
+           '<!--en-only--><p>Earlier research by others on these questions, with full credit and plain notes: the '
+           '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
            '<h2 id="findings">Studies</h2>']
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
