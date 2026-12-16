@@ -1,83 +1,91 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-check-2026",
- "post_sha256": "221c1a401c11a85402fc9bf23f44efe942b993bd7d5e193feb89c0de1939d396",
+ "post_sha256": "3527d71047fc3a9287c4c5ebae845e2b9b2f2ce5a38671e59756daa1285a7650",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "946c2c1ba928d30e60aaccd801e08b299d8b46e891cc1bfe6cb9627616c44b65",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0251,
+ "reviewed_with": 3,
+ "cost_usd": 0.0328,
  "usage": {
-  "prompt_tokens": 22174,
-  "completion_tokens": 5623,
-  "total_tokens": 27797,
+  "prompt_tokens": 21091,
+  "completion_tokens": 5634,
+  "total_tokens": 26725,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
+   "cached_tokens": 2235,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3190,
+   "reasoning_tokens": 2908,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication until the post makes clear that the 2026 figure is an annualised rate through 8 December, not a year's observed spending. The figures and the caveat about persistence are supported.",
+ "verdict": "Hold publication. The figures match the study, but the copy must explain what a coin is here and make clear that the figures measure bitcoin moved by the group, not repeat spending of individual coins or payments between people.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; claim table",
-   "problem": "“Had a year's spending equal to about 18 times what they held” reads as an observed year's spending total. The 18 is a rate annualised from data through 8 December, relative to average holdings. The final sentence acknowledges the incomplete year but does not explain the rate.",
-   "fix": "Use “In 2026 to December 8, coins of 100 BTC or more turned over 18 times a year, close to 2023–25 (17) and far below 2020–22 (74).” Add “annualised” to the 2026 figure in the copy and claim table."
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 and image alt",
+   "problem": "“Coins of 100 BTC or more” assumes the reader knows that BTC means bitcoin and that a coin here is a separate piece of bitcoin, not a unit worth one bitcoin.",
+   "fix": "Use “pieces of 100 bitcoin or more” and explain at first use: “Each piece is created by one transaction and used up whole by a later one.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Check, set in advance” and “set one check in advance” do not say what was checked. The persistence caveat is sound, but the check was whether one band's rate stayed at or below half its 2020–22 level, not a fresh test of the pattern across sizes.",
-   "fix": "Add “This checks one band's level, not the whole pattern across sizes.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; claim table",
+   "problem": "“Coins … were spent at a yearly pace of about 18 times their average holdings” leaves ordinary payments as the natural reading of “spent”. The claim table’s “coins spent about 18 times a year” also reads as a count of how often individual coins move. The study measures the amount of bitcoin moved relative to the amount the group held, including transfers between one owner’s own wallets.",
+   "fix": "Say “The amount of bitcoin spent from these pieces, including transfers between one owner’s own wallets, ran at a yearly pace of about 18 times the group’s average daily holdings.” Use the same measure in the claim table."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 2,
+   "rule": 3,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Spending” is not distinguished from payment activity. The text describes a coin band, not holders, but readers are not told that turnover counts transfers to the same owner.",
-   "fix": "Add “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
+   "problem": "“One part-year can't show it lasts” and “the pattern has persisted” leave it unclear whether the check concerns the largest coins or the gap across all sizes. The figures support a descriptive comparison for one group.",
+   "fix": "Say “The rate was close to 2023–25 and far below 2020–22. This checks one size, not the whole pattern across sizes; one incomplete year cannot establish that the pattern has persisted.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 5,
+   "severity": "critical",
+   "rule": 0,
    "where": "Bluesky, Nostr and X image alt",
-   "problem": "The alt gives the periods and rates, but “18.0 in 2026 to December 8” does not explicitly identify the partial-year point as annualised, and the alt does not credit the chart source.",
-   "fix": "Use “2026 to December 8, annualised” and add “Source: The Economic Node. Coins, not people.”"
+   "problem": "“Turnover per year” does not tell a newcomer what the four numbers mean. The alt also does not say explicitly that 18.0 is a yearly pace calculated from part of 2026.",
+   "fix": "Describe the unit as “the amount of bitcoin spent per year compared with the amount the group held on an average day”. Say that 18.0 is the yearly pace based on 2026 data to December 8."
   },
   {
    "id": "F5",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“2026 check, set in advance” and “We kept 2026 aside” lead with procedure rather than the finding.",
-   "fix": "Lead with “2026 looks like 2023–25, not 2020–22.”"
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X chart and image alt",
+   "problem": "The alt lists the four values and periods but does not name the source or give the comparison that makes the chart useful. The chart itself was not supplied, so its source line and caption cannot be checked.",
+   "fix": "Retain “Source: The Economic Node” and the caption’s comparison: 2026 to December 8 was close to 2023–25 and far below 2020–22. Keep the four periods and the yearly unit."
   },
   {
    "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "X image alt",
-   "problem": "The “Lollipop chart” alt is supplied for X, which is text only under the house format.",
-   "fix": "If the chart is attached, remove it from X and keep the finding and caveat in the text."
+   "where": "Bluesky, Nostr and X part 1 openings",
+   "problem": "“2026 check, set in advance” and “We kept 2026 aside” lead with research procedure rather than what happened to the spending rate.",
+   "fix": "Lead with how close the 2026 rate was to 2023–25 and how far below 2020–22 it was. Put the advance check after the comparison if retained."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image",
+   "problem": "The supplied image alt indicates a chart attachment, but the house format for X is text only.",
+   "fix": "Keep the comparison in the text and omit the chart attachment on X."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart itself carries the published source, units, date range and caption, or whether it is actually attached on X."
+  "Whether the posted chart itself retains the source, units, date ranges and caption; only the image alt was supplied."
  ],
  "responses": {}
 }

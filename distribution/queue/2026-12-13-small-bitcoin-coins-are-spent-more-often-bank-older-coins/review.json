@@ -1,75 +1,73 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "ac88cfebc91efc260b3d4442b44bad7ada6ab84354239556a6ad883def0b037a",
+ "post_sha256": "499ff1470a5e85047b4d7327812b7cee10278ed7d84945e47b05d571fd81b582",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0436,
+ "reviewed_with": 3,
+ "cost_usd": 0.0372,
  "usage": {
-  "prompt_tokens": 22220,
-  "completion_tokens": 4276,
-  "total_tokens": 26496,
+  "prompt_tokens": 23479,
+  "completion_tokens": 6458,
+  "total_tokens": 29937,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2235,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2781,
+   "reasoning_tokens": 3522,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The 21% and 39% figures are supported. Revise before publication: the last sentence makes a counterfactual about the yearly share spent from existing coins sound like a finding about how much bitcoin moves overall.",
+ "verdict": "Block publication until the post explains what it counts and distinguishes the observed shift in coin ages from the estimate of what ageing alone would do. The 21% and 39% figures are supported.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1; claim table",
-   "problem": "“So less moves even if each age moves as before” (X: “even if each age is spent as often as before”) drops the measure and the reference period. The comparison predicts a fall in the yearly share spent from eligible existing coins at fixed 2013–16 rates by age, not a fall in the total amount of bitcoin moved.",
-   "fix": "Replace the clause with: “Bitcoin spent each year from existing coins, as a share of those coins, would have fallen if coins of each age had kept being spent as often as in 2013–16.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 and image alt text",
+   "problem": "“Coins of 1,000 sats+” and “coins of 1,000 sats or more” leave both the study's counting unit and the size cutoff unexplained. Here a coin is a separate piece of bitcoin, not a whole bitcoin or someone's balance.",
+   "fix": "At first use, explain that a coin is a separate piece of bitcoin and that a sat is a hundred-millionth of a bitcoin. Use “at the start of each three-month period” for “at each quarter's start.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Old coins rarely move, so less moves” gives one explanation without saying that the study could not settle how much of the observed slowdown it explains. The post does not claim that aging explains most or all of it, but the distinction is worth making explicit.",
-   "fix": "Add: “How much is just older coins? Not settled.”"
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“So a smaller share is spent yearly even at 2013–16 rates by age” blurs the observed slowdown with a hypothetical comparison. It also leaves unclear whether the share is of the number of coins or of the bitcoin they contain.",
+   "fix": "Say: “If coins of each age had kept being spent as often as in 2013–16, the older mix alone would have lowered the share of their bitcoin spent each year.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "The alt text gives the measure and the takeaway, but “2012 to 2026” does not identify 2026 as partial, and the supplied chart description omits the source credit.",
-   "fix": "Add: “2026 is to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.”"
+   "rule": 3,
+   "where": "X part 1",
+   "problem": "“Even if each age keeps its 2013–16 rate” makes the comparison hypothetical, but “a smaller share is spent each year” leaves the denominator unstated and can sound like a year-by-year decline.",
+   "fix": "Say that under that comparison, “the yearly rate would have fallen,” and specify that it is the share of bitcoin in those coins, not the share of coins by count."
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X, part 1 image alt",
-   "problem": "“Stacked area chart” indicates a chart attachment is planned for a text-only X post.",
-   "fix": "Remove the chart attachment and its alt text from X; keep the figures in part 1."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr image alt text",
+   "problem": "“Stacked area chart … 2012 to 2026” gives the range, units and main takeaway, but the supplied text omits the chart's source and does not say 2026 is a partial year.",
+   "fix": "Retain the chart caption “The coins got older” and add “Source: The Economic Node. 2026 is to December 11, a partial year.”"
   },
   {
    "id": "F5",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Coins” and “1,000 sats” are not explained on first use. A newcomer may read “coin” as one whole bitcoin rather than a separate piece of any eligible size.",
-   "fix": "Use the source’s glosses: “a separate piece of bitcoin” and “a sat is a hundred-millionth of a bitcoin.”"
+   "rule": 9,
+   "where": "X part 1 image",
+   "problem": "The supplied “Stacked area chart” alt text indicates an image in the text-only X version.",
+   "fix": "Omit the image on X and keep the 21% and 39% comparison in the text."
   }
  ],
- "could_not_verify": [
-  "Whether the chart artwork itself retains the source credit, units, date range and caption; only the alt text was supplied."
- ],
+ "could_not_verify": [],
  "responses": {}
 }

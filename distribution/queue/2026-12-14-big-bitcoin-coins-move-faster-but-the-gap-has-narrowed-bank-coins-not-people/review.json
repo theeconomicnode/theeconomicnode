@@ -1,55 +1,63 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-coins-not-people",
- "post_sha256": "3ee3ad0def3ca2c425c49cc28c60598e4d463b7a4c0fd76961d7b073cf79666c",
+ "post_sha256": "56dbc3ff6e2cda400f56ba65c12b84033f9474aee030c79e3cafbffddb28ba74",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "946c2c1ba928d30e60aaccd801e08b299d8b46e891cc1bfe6cb9627616c44b65",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0251,
+ "reviewed_with": 3,
+ "cost_usd": 0.0328,
  "usage": {
-  "prompt_tokens": 22174,
-  "completion_tokens": 5623,
-  "total_tokens": 27797,
+  "prompt_tokens": 21091,
+  "completion_tokens": 5634,
+  "total_tokens": 26725,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
+   "cached_tokens": 2235,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3190,
+   "reasoning_tokens": 2908,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Bluesky and Nostr state the relevant exclusions. Hold the X version until it makes clear that the measure counts on-chain coin movement and does not include second-layer payments.",
+ "verdict": "Hold publication. The limitations come from the study, but the post opens without establishing what was measured and uses unexplained Bitcoin terms.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "X part 1",
-   "problem": "“It counts all coin movement” is unqualified as to where movement is observed. X names the size cutoff but does not say that the measure is on-chain or that second-layer payments do not appear. In standalone copy, this overstates coverage.",
-   "fix": "Add “Payments on second layers such as the Lightning Network don't appear at all.”"
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1 openings",
+   "problem": "“Can't tell:” answers a question the reader has not seen. X’s “What this measure can't tell” likewise refers to a measure the post has not introduced.",
+   "fix": "Open with “The study measures how much bitcoin moves from coins of different sizes, not who holds them or why they move.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 8,
+   "severity": "critical",
+   "rule": 0,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Can't tell” and “What this measure can't tell” start with the limitations of an unnamed measure. A reader has to infer what counts as a coin and what the study measured.",
-   "fix": "Start with “A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet or comes back as change.”"
+   "problem": "“Coin size”, “1,000 sats” and “Lightning payments” are not explained. X also uses “blockchain” and “merged coins” without saying what they mean.",
+   "fix": "Define a coin as “a separate piece of bitcoin created by one transaction and used up whole by a later one” and a sat as “a hundred-millionth of a bitcoin”. Say “Bitcoin’s public transaction record”, “combining several pieces into one” and “payments made outside that record, such as through the Lightning Network, do not appear”."
   },
   {
    "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Counts all coin movement” states a broader scope than intended. The next sentence gives the exclusions, but the reader has to walk back “all”.",
+   "fix": "Say “The measure counts movements recorded on Bitcoin’s public transaction record for coins of 1,000 sats or more, including transfers between one owner’s own wallets and bitcoin returned to the sender as change.”"
+  },
+  {
+   "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“1,000 sats” is an unexplained cutoff and the only number. The post gives the caveat but no measured finding with a period and population.",
-   "fix": "Anchor the caveat with “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often, for the amount held, as bitcoin in coins of 1,000–10,000 sats (a sat is a hundred-millionth of a bitcoin).”"
+   "problem": "“Coins under 1,000 sats were left out” gives a cutoff, not a finding. The limitation is useful on its own, but there is no result with a period to show the reader what that limitation qualifies.",
+   "fix": "Anchor the caveat to one result: “Over 2014–2025, bitcoin in coins of 100 bitcoin or more was spent about 39 times as often, for the amount held, as bitcoin in coins of 1,000–10,000 sats.” Then explain that this counts coin movement, not people paying one another."
   }
  ],
  "could_not_verify": [],

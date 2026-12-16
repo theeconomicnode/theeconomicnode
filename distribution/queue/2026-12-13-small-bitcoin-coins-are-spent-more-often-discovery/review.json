@@ -1,75 +1,81 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "79680e0fc933fc5df294ee943c1ef5b5fce64127952c030a92eb07f91a09035d",
+ "post_sha256": "f0e43152086e5c9dfe407019ba64e981611850544650ca6f7f2b0268c290560e",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0436,
+ "reviewed_with": 3,
+ "cost_usd": 0.0372,
  "usage": {
-  "prompt_tokens": 22220,
-  "completion_tokens": 4276,
-  "total_tokens": 26496,
+  "prompt_tokens": 23479,
+  "completion_tokens": 6458,
+  "total_tokens": 29937,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2235,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2781,
+   "reasoning_tokens": 3522,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The age-matched comparison and the “one extra spend” estimate are supported, and part 2 gives the quarter-start restriction. Revise before publication: the main text replaces the published range with rounded bounds and gives it a probability reading the study does not support.",
+ "verdict": "Block publication until each first part states which coins were counted and explains the study's terms. The estimate and range are supported, but the headline can be mistaken for the fraction of coins spent.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Likely between one in ten and one in four” substitutes one in four (+0.25 per coin per year) for the published upper bound of +0.28. “Likely” also obscures what the range measures: how the estimate changes depending on which quarters are included.",
-   "fix": "Use “+0.18 a year per coin, with a range of +0.10 to +0.28; the estimate changes depending on which quarters are included in the comparison.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Bitcoin coins from 1,000 sats to under 0.01 BTC were spent more often” reads as applying to all coins of that size. The first part's text leaves the population limit to part 2, even though coins created after the start of a period were excluded from that period's measure.",
+   "fix": "Put “of coins that already existed at the start of each three-month period” in the sentence that gives the result. Keep the study link in part 2 on Bluesky and Nostr."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Coins from 1,000 sats to under 0.01 BTC” gives the size limits but not the quarter-start population in the sentence with the finding. Part 2 supplies that restriction, so the complete post does not omit it; putting it with the figure would keep the scope clear when part 1 is seen on its own.",
-   "fix": "Use “of coins existing at a quarter’s start (1,000 sats or more), those under 0.01 BTC” in the finding sentence."
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt text",
+   "problem": "“1,000 sats to under 0.01 BTC” uses unexplained shorthand, and “spent more often” can sound as if the same coin was spent repeatedly or as if the result counts payments.",
+   "fix": "Write “0.01 bitcoin,” explain that a sat is a hundred-millionth of a bitcoin, and introduce coins as separate pieces of bitcoin, each spent only once. Clarify that moving bitcoin between one's own wallets counts as spending here."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What this does not show” gives the population limit but not how narrowly the formal test passed. The descriptive comparison is supported; the qualification would help readers avoid treating it as firmly established.",
-   "fix": "Add: “The small-coin result passed the test we set, but narrowly, and it is not firmly established.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card headline as described in alt text",
+   "problem": "On its own, “1 in 5 or 6” looks like the share of small coins spent. The body gives a different measure: the extra spends compared with the earlier period, for coins of the same age.",
+   "fix": "Replace the bare number with “About one extra spend a year for every five or six small coins.” Keep the same-age comparison immediately below it."
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt, source credit",
-   "problem": "“Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed, v2” uses an earlier headline and an imprecise version label for the current study. The URL is correct.",
-   "fix": "Use “Small coins move more, while bitcoin as a whole moves less, version 2.3” and keep the study URL."
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card",
+   "problem": "The “+0.10 to +0.28” range describes the small-coin estimate. It does not tell readers that the study's full small-coin test passed narrowly and would have been unresolved under another way of grouping the three-month periods.",
+   "fix": "Keep the numerical result and add the study's qualification: “This passed the test we set, but only narrowly.”"
   },
   {
    "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr card source line in alt text",
+   "problem": "“Small bitcoin coins are spent more often, while spending from existing bitcoin has slowed, v2” is an older title and version label. The URL is correct, but the current study citation uses a different title and version 2.3.",
+   "fix": "Retain the URL and cite “The Economic Node · Small coins move more, while bitcoin as a whole moves less · Study, version 2.3.”"
+  },
+  {
+   "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Small coins” and “1,000 sats” leave two key terms unexplained for newcomers.",
-   "fix": "Use the source’s glosses: “a separate piece of bitcoin” and “a sat is a hundred-millionth of a bitcoin.”"
+   "where": "Bluesky and Nostr card alt text",
+   "problem": "“Ours follows only the coins” has no clear antecedent on the card; on the study page it answers a question comparing two measures.",
+   "fix": "Use the wording already in part 2: “The study follows only the coins that exist at the start of each three-month period and leaves out coins created during it.”"
   }
  ],
- "could_not_verify": [
-  "Whether the discovery card artwork matches the supplied alt text; the artwork was not supplied."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
