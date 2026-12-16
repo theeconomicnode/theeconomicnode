@@ -75,7 +75,7 @@
   {
    "kind": "text",
    "en": "<b>The address never changes its contents.</b> Data at <code>/v1/</code> is fixed at publication. If a study is corrected or extended, the new data gets a new path (<code>/v2/</code>), so code pointing at version 1 keeps returning the numbers it was written for. Changes are announced in the data change feed (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>).",
-   "tr": "<b>O conteúdo do endereço nunca muda.</b> Os dados em <code>/v1/</code> ficam fixos na publicação. Se um estudo for corrigido ou ampliado, os novos dados recebem um novo caminho (<code>/v2/</code>), de modo que o código que aponta para a versão 1 continua retornando os números para os quais foi escrito. As mudanças são anunciadas no feed de alterações de dados (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>)."
+   "tr": "<b>O conteúdo do endereço nunca muda.</b> Os dados em <code>/v1/</code> ficam fixos a partir do momento em que são publicados. Se um estudo for corrigido ou ampliado, os novos dados recebem um novo caminho (<code>/v2/</code>), de modo que o código que aponta para a versão 1 continua retornando os números para os quais foi escrito. As mudanças são anunciadas no feed de alterações de dados (<a href=\"/data/feed.xml\">Atom</a>, <a href=\"/data/feed.json\">JSON</a>)."
   },
   {
    "kind": "text",
@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "Dollar rounding is corrected for chance: the net share is <code>(usd_near − usd_bg / 2) / n</code>, because some amounts land near a round dollar figure by accident.",
-   "tr": "No arredondamento em dólares, desconta-se o efeito do acaso: a participação líquida é <code>(usd_near − usd_bg / 2) / n</code>, porque alguns valores caem perto de um valor redondo em dólares por acaso."
+   "tr": "A participação de saídas com valores próximos de um valor redondo em dólares é ajustada para descontar o efeito do acaso: a participação líquida é <code>(usd_near − usd_bg / 2) / n</code>, porque alguns valores caem perto de um valor redondo em dólares por acaso."
   },
   {
    "kind": "text",
@@ -141,6 +141,21 @@
    "kind": "text",
    "en": "It prints the same 3.9%, 2.0% and 5.6%.",
    "tr": "Imprime os mesmos 3,9%, 2,0% e 5,6%."
+  },
+  {
+   "kind": "text",
+   "en": "Python, with our package",
+   "tr": "Python, com o nosso pacote"
+  },
+  {
+   "kind": "text",
+   "en": "If you use Python often, our small open-source package <a href=\"https://pypi.org/project/theeconomicnode/\">theeconomicnode</a> fetches any study's tables from these same addresses, so you don't need to copy URLs:",
+   "tr": "Se você usa Python com frequência, nosso pequeno pacote de código aberto <a href=\"https://pypi.org/project/theeconomicnode/\">theeconomicnode</a> busca as tabelas de qualquer estudo nesses mesmos endereços, então você não precisa copiar URLs:"
+  },
+  {
+   "kind": "text",
+   "en": "The rules above still apply: the package loads the published table and does no calculation of its own.",
+   "tr": "As regras acima continuam valendo: o pacote carrega a tabela publicada e não faz nenhum cálculo próprio."
   },
   {
    "kind": "text",
@@ -219,7 +234,7 @@
   },
   {
    "kind": "text",
-   "en": "Licence",
+   "en": "License",
    "tr": "Licença"
   },
   {
