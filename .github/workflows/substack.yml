@@ -24,7 +24,7 @@ jobs:
   substack:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment: distribution
     env:
       TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || 'backfill' }}

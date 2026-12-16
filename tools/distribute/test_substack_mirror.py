@@ -68,6 +68,19 @@ class Mirror(unittest.TestCase):
                 for k, v in old.items():
                     os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
 
+    def test_retry_only_on_cloudflare_check(self):
+        calls = []
+        def flaky():
+            calls.append(1)
+            if len(calls) < 3:
+                raise RuntimeError('APIError(code=403): <title>Just a moment...</title>')
+            return 'ok'
+        self.assertEqual(M.retry(flaky, waits=(1, 1, 1), sleep=lambda s: None), 'ok')
+        def broken():
+            raise RuntimeError('APIError(code=401): not signed in')
+        with self.assertRaises(RuntimeError):
+            M.retry(broken, waits=(1,), sleep=lambda s: None)
+
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)
         self.assertEqual(M.main(['--state', tempfile.gettempdir()]), 0)
