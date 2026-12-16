@@ -1,0 +1,102 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-narrated",
+ "post_sha256": "e66bd842d8d45cf7b52d7837b03eb9dd3e9e0dd0486c8148885e6dd3df3f1625",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-15",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0598,
+ "usage": {
+  "prompt_tokens": 14326,
+  "completion_tokens": 3114,
+  "total_tokens": 17440,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1938,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The description reports the published finding, keeps the 2016–2024 window and both unresolved results, and links to the original study. No critical research-claim errors found; check the chart and production claims against the final video before release.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, opening",
+   "problem": "“Yes, strongly” answers a question the description has not asked. It works below the study’s reader question but is abrupt as a standalone opening.",
+   "fix": "Drop “Yes, strongly:” and lead with the finding."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, opening estimate",
+   "problem": "“When blocks came 10% slower, the median fee rate was about 36% higher (2016–2024)” matches the published short answer. The comparison would be clearer if readers knew that ‘slower’ means fewer blocks per day and that the estimate allows for bitcoin price moves.",
+   "fix": "Add “(10% fewer a day)” after “10% slower” and “allowing for bitcoin price moves” after the estimate."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, cheap-end comparison and caveat",
+   "problem": "“Most at the cheap end” does not say that the comparison is in percentage terms, and “fullness or pool concentration” uses shorthand without explaining it.",
+   "fix": "Use “the largest percentage rise was at the cheap end of the market” and “whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "YouTube part 1, opening caveat",
+   "problem": "“Whether fullness or pool concentration changes that response was not settled” accurately reports the two results but leaves out why they matter: the observed pattern cannot distinguish ordinary competition from deliberate restriction.",
+   "fix": "Add “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video chart and video alt",
+   "problem": "“The study’s key chart” does not describe what the chart shows. Without the video frame, it is also not possible to check that the chart retains its source, units, date range and caption.",
+   "fix": "Use the published chart description in the alt: “Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: when blocks came faster the median fee rate fell, and when they came slower it rose.” Check that the frame retains the original axis labels and units, the caption “Faster blocks, cheaper fees”, the 2016–2024 range and the published source line."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1, narration disclosure",
+   "problem": "“Every word is the published text, approved by a human editor” makes two promises the packet does not establish for the video. The changelog records founder approval for the study, while the page’s audit trail still lists founder approval to publish as pending; neither verifies the final narration.",
+   "fix": "Check the final transcript against “The finding in one sentence”, “In 30 seconds” and “What it means”, and confirm the approval before retaining the sentence. Otherwise, omit the unverified assurance."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1, licence notice",
+   "problem": "“CC BY 4.0” is a reuse claim the source does not substantiate for the narration or video. The source specifies CC0 for data and MIT for code, which do not establish the video’s licence.",
+   "fix": "Remove “CC BY 4.0” unless the video licence is confirmed."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin’s economy, one finding at a time” folds the promise line into the byline and changes its opening capitalisation.",
+   "fix": "Use the promise line as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "Use of Phonon and whether the model is open source.",
+  "Whether the narration reproduces the stated sections word for word apart from the opening and closing, and whether the narrated text had human editorial sign-off.",
+  "Whether the full study is available in the podcast.",
+  "The chapter timestamps, 2:49 runtime, title and section cards, chart as displayed, and sentence-by-sentence subtitles.",
+  "Whether CC BY 4.0 applies to the video."
+ ],
+ "responses": {}
+}

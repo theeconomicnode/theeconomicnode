@@ -92,6 +92,10 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      finding_sentence, why_it_matters, does_not_show) are plain: no technical term or process wording from the page-top
      list (tools/plain_words.py), no result label, no sentence over 35 words (tools/distribute/digest.py
      study_email_errors). FAIL otherwise, so the Monday digest never carries protocol language.
+ 28. DOI (founder decision, Dec 15, 2026: "keep a DOI on every release"): a study that is live (published in
+     studies.json) carries a Zenodo DOI in study.json and studies.json. The DOI is minted after publication by
+     distribution-zenodo.yml, so a study published in the last DOI_GRACE_DAYS days WARNs; after that a missing DOI
+     FAILs (the deposit workflow missed it: dispatch it, RUNBOOK "Publish a study" step 8). Not yet published = PASS.
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -560,6 +564,32 @@ def robustness_errors(meta):
     old = ROBUSTNESS_BEFORE_RULE.get(str(meta.get('id')))
     return errs, bool(old) and _vt(meta.get('version')) <= _vt(old)
 
+DOI_GRACE_DAYS = 2  # the deposit runs on the push that publishes and daily as a retry; 2 days covers a failed day
+
+
+def doi_status(meta, reg=None, today=None):
+    """Check 28. Returns (level, message)."""
+    if reg is None:
+        rp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'studies.json')
+        reg = json.load(open(rp, encoding='utf-8')) if os.path.isfile(rp) else {'studies': []}
+    row = next((s for s in reg.get('studies', []) if str(s.get('id')) == str(meta.get('id'))), None)
+    if not row or not row.get('published'):
+        return 'PASS', 'DOI: not published yet (Zenodo mints it after publication)'
+    doi = meta.get('doi') or ''
+    if doi and row.get('doi') == doi:
+        return 'PASS', f'DOI: {doi}'
+    if doi:
+        return 'FAIL', f'DOI: study.json has {doi} but studies.json has {row.get("doi")!r}; run zenodo_deposit.py apply'
+    try:
+        age = ((today or dt.date.today()) - dt.date.fromisoformat(str(row.get('date') or meta.get('date')))).days
+    except ValueError:
+        age = DOI_GRACE_DAYS + 1
+    if age <= DOI_GRACE_DAYS:
+        return 'WARN', f'DOI: published {age} day(s) ago, no DOI yet (distribution-zenodo.yml mints it)'
+    return 'FAIL', (f'DOI: live for {age} days with no DOI; dispatch distribution-zenodo.yml with dry_run false and '
+                    'merge its DOI pull request (RUNBOOK "Publish a study" step 8)')
+
+
 def main(d):
     res = []
     def out(level, msg): res.append((level, msg))
@@ -692,6 +722,7 @@ def main(d):
     cx = [p for p in consistency_check.check() if slug in p]
     out('FAIL' if cx else 'PASS', 'cross-study consistency' + (': ' + '; '.join(cx[:5]) if cx else
         ': every reused figure matches its source study'))
+    out(*doi_status(meta))
     for lvl, msg in res: print(f'{lvl:4}  {msg}')
     fails = sum(1 for l, _ in res if l == 'FAIL')
     print(f'\nRELEASE CHECK {"PASSED" if not fails else "FAILED"} ({fails} failure(s), {sum(1 for l, _ in res if l == "WARN")} warning(s))')

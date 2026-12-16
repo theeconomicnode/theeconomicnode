@@ -12,8 +12,9 @@ visual = "chart"
 
 [video]
 file = "video.mp4"
+synthetic = true
 title = """When bitcoin blocks come slower, fees rise"""
-alt = """Captioned video, no sound. Title card "When bitcoin blocks come slower, fees rise", then 3 charts from the study, each with its published caption: Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day. Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9. Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day: cheapest tenth -5.5%, median -2.9%, dearest tenth -1.4%."""
+alt = """Narrated captioned video: an AI-generated voice reads the words on screen. Title card "When bitcoin blocks come slower, fees rise" with the finding "From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.", then 3 charts from the study, each with its published caption: Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day. Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024: change in blocks per day across, change in the median fee rate up; points slope down, fitted slope -2.9. Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day: cheapest tenth -5.5%, median -2.9%, dearest tenth -1.4%."""
 
 [[claims]]
 claim = """Yes, strongly: when blocks came 10% slower, the median fee rate was about 36% higher (2016–2024), most at the cheap end. Whether fullness or pool concentration changes that response was not settled."""
@@ -31,10 +32,15 @@ support = """study.json charts caption: 'Faster blocks, cheaper fees'"""
 claim = """The cheap end of the fee market moves most"""
 support = """study.json charts caption: 'The cheap end of the fee market moves most'"""
 
-[[parts]]
-text = """Yes, strongly: when blocks came 10% slower, the median fee rate was about 36% higher (2016–2024), most at the cheap end. Whether fullness or pool concentration changes that response was not settled.
+[[claims]]
+claim = """From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions."""
+support = """study.json finding_sentence: 'From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.'"""
 
-https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
+[[parts]]
+text = """Yes, strongly: when blocks came 10% slower, the median fee rate was about 36% higher (2016–2024), most at the cheap end. Whether fullness or pool concentration changes that response was not settled."""
+
+[[parts]]
+text = """The full study, with its data, methods and limitations: https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
 
 [[variants.x.parts]]
 text = """Yes, strongly: when blocks came 10% slower, the median fee rate was about 36% higher (2016–2024), most at the cheap end. Whether fullness or pool concentration changes that response was not settled."""

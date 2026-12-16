@@ -645,9 +645,40 @@ def check_review(post):
 # The long narrated 16:9 video stays YouTube only. Test posts, email-only posts and articles are never mirrored.
 MIRRORS = ('tiktok', 'instagram', 'threads', 'facebook')
 MIRROR_LIMITS = {'tiktok': 2200, 'instagram': 2200, 'threads': 500, 'facebook': 10000}
-# No hashtags in post text on any platform (founder, Dec 14, 2026: "too cluttery"). Nostr topics stay in event tags,
-# which readers don't see in the text (communities.py).
-MIRROR_TAGS = {}
+# Hashtags (founder, Dec 15, 2026, replacing Dec 14's "no hashtags"): one #Bitcoin at the end of the first post on every
+# platform except X (and email), for discovery. Added at send time (with_hashtag), only where it still fits.
+HASHTAG = '#Bitcoin'
+NO_HASHTAG = ('x', 'email')
+# Links (founder, Dec 15, 2026: links must be clickable everywhere they can be). Instagram and TikTok captions can't
+# hold a clickable link: there the study's address becomes its short link (theeconomicnode.com/s/<id>), and on
+# Instagram "(link in bio)", since the profile links the site. TikTok shows a bio link only at 1,000 followers.
+SHORT_LINK_PLATFORMS = ('instagram', 'tiktok')
+
+
+def with_hashtag(text, platform, limit=None):
+    if platform in NO_HASHTAG or HASHTAG.lower() in text.lower():
+        return text
+    new = text.rstrip() + '\n\n' + HASHTAG
+    lim = limit or LIMITS.get(platform) or MIRROR_LIMITS.get(platform)
+    return new if not lim or text_length(platform, new) <= lim else text
+
+
+def short_links(text, platform):
+    """Study URLs as short links where captions can't link (Instagram, TikTok); other URLs stay as they are."""
+    if platform not in SHORT_LINK_PLATFORMS:
+        return text
+
+    def sub(m):
+        mm = re.match(re.escape(SITE) + r'/research/([^/?#]+)/?(?:[?#]\S*)?$', m.group(0))
+        if not mm:
+            return m.group(0)
+        try:
+            sid = str(json.load(open(os.path.join(ROOT, 'studies', mm.group(1), 'study.json'), encoding='utf-8'))['id'])
+        except (OSError, ValueError, KeyError):
+            return m.group(0)
+        short = SITE.split('://', 1)[1] + '/s/' + (sid.lstrip('0') or '0')
+        return short + (' (link in bio)' if platform == 'instagram' else '')
+    return URL_RE.sub(sub, text)
 AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'
 
 
@@ -682,16 +713,18 @@ def mirror_platforms(post):
 
 def mirror_parts(post, platform):
     """Parts for a mirrored platform. Threads keeps the thread; the others get one post whose text is the parts joined,
-    with every image (at most 4). No hashtags; a synthetic voice is always disclosed."""
+    with every image (at most 4). One #Bitcoin; study links short on Instagram/TikTok; a synthetic voice is always disclosed."""
     base = [dict(p) for p in _base_parts(post)]
     vid = post.data.get('video') or {}
     if platform == 'threads':
+        if base:
+            base[0]['text'] = with_hashtag(base[0].get('text', ''), platform)
         return base
     text = '\n\n'.join(p.get('text', '').strip() for p in base if p.get('text', '').strip())
+    text = short_links(text, platform)
     if vid.get('synthetic') and 'AI-generated voice' not in text:
         text += '\n\n' + AI_VOICE_NOTE
-    if MIRROR_TAGS.get(platform):
-        text += '\n\n' + MIRROR_TAGS[platform]
+    text = with_hashtag(text, platform)
     imgs = [img for p in base for img in p.get('images', [])][:MAX_IMAGES]
     return [{'text': text, **({'images': imgs} if imgs and not vid else {})}]
 
