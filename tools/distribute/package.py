@@ -365,6 +365,16 @@ def claim_lines(cl):
     return out
 
 
+def lead(st):
+    """How a YouTube description opens (founder, Dec 16, 2026: the bare short answer, "Yes, strongly: ...", gave no
+    context): the reader's question, the short answer (scoped, as approved), and what the study does not show (outside
+    review, Dec 16: the one-sentence finding alone dropped scope that changes its meaning)."""
+    out = ([st['reader_question']] if st.get('reader_question') else []) + [st['short_answer']]
+    if st.get('does_not_show'):
+        out.append(f'What it does not show: {st["does_not_show"]}')
+    return '\n\n'.join(out)
+
+
 def narrated_video_text(M, ep, st, entry, url):
     """Description, title and alt text of a study's narrated YouTube video. Since Dec 13, 2026 the video reads only the
     page top (episode.json "video"); the podcast has the whole article."""
@@ -381,10 +391,11 @@ def narrated_video_text(M, ep, st, entry, url):
         what = ('The full study, read by an AI-generated voice from its published text (Phonon, an open-source text-to-speech '
                 'model). Apart from the opening and closing that say so, every word is the published text, approved by a human '
                 'editor. Tables and code are left out; the page is the authoritative version.')
-    desc = (f'{st["short_answer"]}\n\n{what}\n\nThe study, its frozen protocol, data, code and reviews: {url}\n\n'
+    desc = (f'{lead(st)}\n\n{what}\n\nThe study, its frozen protocol, data, code and reviews: {url}\n\n'
             + (f'Chapters\n{chap}\n\n' if len(chs) >= 3 else '') + q.SIGNOFF)
-    title = f'{entry["title"]} (narrated summary)' if top else f'{entry["title"]} (narrated study)'
-    title = title if len(title) <= 100 else entry['title'][:100]
+    # The title is the study's own (founder, Dec 16, 2026: no "(narrated summary)"); the AI voice is disclosed in the
+    # description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
+    title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
     dur = M.clock(v.get('duration_s', ep['duration_s']))
     alt = (f'Narrated video, {dur} long. An AI-generated voice reads the top of the study "{entry["title"]}" (its finding, '
            'summary and what it means) over a title card, one card per section and the study\'s key chart, with subtitles of '
@@ -587,7 +598,7 @@ def main(argv):
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
                ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
-        desc = (f'{st["short_answer"]}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n' + q.SIGNOFF)
+        desc = (f'{lead(st)}\n\nThe full study, with its frozen protocol, data, code and reviews: {url}\n\n' + q.SIGNOFF)
         # Founder, Dec 14, 2026: the video post carries the finding; a second post under it links the full study (a reply on
         # Bluesky and Threads; TikTok and Instagram join the parts, so the link lands in the caption). X keeps its house
         # rule: no link (a link post costs about 13 times as much and reaches fewer people).

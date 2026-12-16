@@ -1,0 +1,10 @@
+# Cloudflare Worker for the Bluesky feed "Bitcoin Economics" (tools/distribute/bsky_feed.py; free plan).
+# Deployed by .github/workflows/bluesky-feed.yml (task "worker") with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name = "bitcoin-economics-feed"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+FEED_SOURCE = "https://raw.githubusercontent.com/theeconomicnode/theeconomicnode/bsky-feed/feed.json"
+FEED_DID = "did:web:theeconomicnode.com"

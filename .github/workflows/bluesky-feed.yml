@@ -1,0 +1,106 @@
+name: "Distribution: Bluesky feed and starter pack"
+# The Bluesky custom feed "Bitcoin Economics" and the starter pack (founder approval, December 16, 2026;
+# tools/distribute/bsky_feed.py, tools/distribute/bsky_starter.py, distribution/bluesky-feed.toml).
+# Every 30 minutes: rebuild the feed's post list from public Bluesky posts and save it on the `bsky-feed` branch (one
+# commit, replaced each time), then ask the serving Cloudflare Worker for a page (health check).
+# Nothing is posted, followed, messaged or replied to. One-off tasks run by hand: register the feed record, create or
+# deploy the Worker (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, distribution/SETUP.md section 21), find starter-pack candidates (saved only to the private research repo), check or publish the pack.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'What to run'
+        type: choice
+        options: [build, feed-review, worker, register, health, starter-candidates, starter-check, starter-publish]
+        default: build
+      dry_run:
+        description: 'Dry run: change nothing'
+        type: boolean
+        default: false
+permissions:
+  contents: write            # the post list on the bsky-feed branch
+concurrency:
+  group: bluesky-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: distribution
+    env:
+      TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || 'build' }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+      BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+      BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+      BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - run: python3 -m unittest tools/distribute/test_bsky_feed.py
+      - name: Build the feed's post list
+        if: env.TASK == 'build'
+        run: |
+          python3 tools/distribute/bsky_feed.py build --out "$RUNNER_TEMP/feed.json" $DRY
+          [ -n "$DRY" ] && exit 0
+          cd "$RUNNER_TEMP" && rm -rf out && mkdir out && cp feed.json out/ && cd out
+          printf '# Bluesky feed post list\n\nWritten every 30 minutes by .github/workflows/bluesky-feed.yml. Replaced each run.\n' > README.md
+          git init --quiet -b bsky-feed
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit --quiet -m "Bluesky feed post list, run ${{ github.run_id }}"
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:bsky-feed
+      - name: Served feed answers (health check)
+        if: env.TASK == 'build' || env.TASK == 'health'
+        continue-on-error: ${{ env.TASK == 'build' }}
+        run: python3 tools/distribute/bsky_feed.py health
+      - name: Deploy the Worker that serves the feed
+        if: env.TASK == 'worker' && env.DRY == ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: tools/distribute/bsky_feed_worker
+      - name: Register the feed on our Bluesky account
+        if: env.TASK == 'register'
+        run: python3 tools/distribute/bsky_feed.py register $DRY
+      - name: Feed review (private research repo only)
+        if: env.TASK == 'feed-review'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: |
+          tools/distribute/research_checkout.sh private follows
+          python3 tools/distribute/bsky_feed.py build --dry-run --review private/follows/feed-review.md
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add follows/feed-review.md
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Bluesky feed review, run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break; sleep $((i * 5)); done
+      - name: Starter pack candidates (private research repo only)
+        if: env.TASK == 'starter-candidates'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: |
+          tools/distribute/research_checkout.sh private follows
+          python3 tools/distribute/bsky_starter.py candidates --store private/follows
+          [ -n "$DRY" ] && exit 0
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add follows/starter-pack-candidates.md
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Starter pack candidates, run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break; sleep $((i * 5)); done
+      - name: Check the starter pack's accounts
+        if: env.TASK == 'starter-check'
+        run: python3 tools/distribute/bsky_starter.py check
+      - name: Publish the starter pack
+        if: env.TASK == 'starter-publish'
+        run: python3 tools/distribute/bsky_starter.py publish $DRY
