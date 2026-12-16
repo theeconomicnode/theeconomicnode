@@ -112,6 +112,7 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
     return None
 
 
+BLOCKED_DAYS = 7
 WAITS = (30, 90, 180, 300)     # seconds between tries when Cloudflare's bot check answers instead of Substack
 
 
@@ -167,9 +168,25 @@ def main(argv=None, api=None, today=None):
         ap.error('--state is required')
     path, rec, todo = due(a.state, today)
     if a.backfill:
-        if api is None and not a.dry_run:
-            api = connect(cookie, pub)
-        backfill_one(a.state, rec, api, a.dry_run, today)
+        try:
+            if api is None and not a.dry_run:
+                api = connect(cookie, pub)
+            backfill_one(a.state, rec, api, a.dry_run, today)
+            rec.pop('_blocked_since', None)
+        except Exception as e:      # noqa: BLE001
+            if not challenged(e):
+                raise
+            # Substack's Cloudflare bot check turned GitHub's server away all morning: wait for tomorrow's run rather
+            # than alarm the daily audit, and only fail (so the audit reports it) after BLOCKED_DAYS days in a row.
+            since = rec.setdefault('_blocked_since', today.isoformat())
+            days = (today - dt.date.fromisoformat(since)).days + 1
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            json.dump(rec, open(path, 'w'), indent=2)
+            if days >= BLOCKED_DAYS:
+                print(f'::error::Substack has turned the post away with its bot check for {days} days in a row.')
+                return 1
+            print(f'::warning::Substack turned the post away with its bot check (day {days}); trying again tomorrow.')
+            return 0
         if not a.dry_run:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             json.dump(rec, open(path, 'w'), indent=2)
