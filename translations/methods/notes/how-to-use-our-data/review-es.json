@@ -1,81 +1,52 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "es",
- "translation_sha256": "fcf48240d263d171010a9d7958d23b39425691ae3f292ea5142becf60fd8a8d3",
- "source_sha256": "8e8cc277c8868f8d04d1834e6561c428705e126e247a442401e0216efa48ed6e",
+ "translation_sha256": "9e9c7194cc767f46bd842ff7bf5dc8768228ae527dc93d00771910c19c10abba",
+ "source_sha256": "2e7c73e1d31493bf2b215d94580dafcc261c4442c2781a08ba7f92481ee9e90b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25459,
- "tokens_in": 6544,
- "tokens_out": 2995,
- "cost_usd": 0.0215,
+ "bytes_sent": 25721,
+ "tokens_in": 6602,
+ "tokens_out": 2322,
+ "cost_usd": 0.0182,
  "usage": {
-  "prompt_tokens": 6544,
-  "completion_tokens": 2995,
-  "total_tokens": 9539,
+  "prompt_tokens": 6602,
+  "completion_tokens": 2322,
+  "total_tokens": 8924,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2302,
+   "reasoning_tokens": 1983,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas. La traducción debe conservar la distinción entre los datos utilizados y el respaldo de un hallazgo, identificar sin ambigüedad las transacciones por lotes y no añadir al criterio del primer año una condición de adelantamiento.",
+ "verdict": "Solo después de aplicar las correcciones indicadas. La descripción debe dejar claro que el ejercicio reproduce un hallazgo ya publicado, y la nota no debe atribuirle al protocolo un criterio que el original no especifica.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "«Pruebe sus preguntas» suena a poner a prueba las preguntas mismas, no a usar los datos para investigar preguntas que el lector se plantee.",
-   "fix": "y busque respuestas a sus propias preguntas."
+   "problem": "«Reconstruya un hallazgo» omite «published». El ejercicio consiste en reproducir un hallazgo ya publicado, no en obtener uno nuevo.",
+   "fix": "Examine por su cuenta las cifras en las que se basa un estudio sobre Bitcoin: descargue sus datos, reconstruya un hallazgo publicado en pocas líneas y explore preguntas que usted mismo se plantee."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "«Probar una pregunta propia» suena a evaluar la pregunta, en vez de investigarla con los datos.",
-   "fix": "¿Quiere examinar usted mismo las cifras de un estudio o buscar respuesta a una pregunta que usted se plantee?"
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "«Los datos que lo respaldan» afirma que los datos avalan el estudio. El inglés solo identifica los datos en los que se basa.",
-   "fix": "Cada estudio que publicamos incluye los datos en los que se basa, que se pueden usar libremente para cualquier fin."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 29,
-   "problem": "«Instrucciones de una sola línea» puede leerse como indicaciones escritas sobre cómo importar los datos. El inglés dice que el README ofrece importaciones que se realizan en una sola línea.",
-   "fix": "El README también incluye ejemplos que importan los datos en hojas de cálculo con una sola línea."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 31,
-   "problem": "«Transacciones que agrupan salidas» sustituye la categoría de transacciones por lotes por una descripción más amplia que también puede abarcar transacciones con una salida de pago y otra de cambio.",
-   "fix": "las transacciones por lotes"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
    "segment": 33,
-   "problem": "«El año en que los dólares pasan por primera vez a la cabeza» sugiere un adelantamiento respecto de un año anterior. «The year in which dollars first lead» identifica el primer año en que se observa la ventaja, sin exigir una transición observada.",
-   "fix": "la regla para determinar el primer año en que la proporción de salidas redondas en dólares supera a la de salidas redondas en sats"
+   "problem": "«El primer año en que la proporción de salidas redondas en dólares supera a la de salidas redondas en sats» añade una comparación específica que «the year in which dollars first lead» no define. El original remite al protocolo sin precisar aquí qué proporciones se comparan.",
+   "fix": "Las reglas de decisión del propio estudio, como la que determina el primer año en que los dólares toman la delantera, figuran en su protocolo."
   }
  ],
  "could_not_verify": [
-  "Los bloques de código de los ejemplos de Python, DuckDB SQL y R no se incluyeron, por lo que no se pudo verificar que se conservaran sin cambios.",
-  "No se incluyó la traducción del estudio citado, por lo que no se pudo comprobar si el título de sección «Lo que no muestra» coincide con el que se usa allí."
+  "Los ejemplos completos de código mencionados en la nota no forman parte de los segmentos entregados."
  ],
  "responses": {}
 }

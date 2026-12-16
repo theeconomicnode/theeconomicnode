@@ -1,74 +1,59 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "zh-Hans",
- "translation_sha256": "0cbc82241c1804012ed4e330d0ce59b209056413c59fc639b448029b93f34507",
- "source_sha256": "8e8cc277c8868f8d04d1834e6561c428705e126e247a442401e0216efa48ed6e",
+ "translation_sha256": "90efb6f51cdf7f7bffcb828db05b9ba2946d28afa0d4f9349fd6013c17c17bfb",
+ "source_sha256": "2e7c73e1d31493bf2b215d94580dafcc261c4442c2781a08ba7f92481ee9e90b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24563,
- "tokens_in": 6495,
- "tokens_out": 2614,
- "cost_usd": 0.0196,
+ "bytes_sent": 24836,
+ "tokens_in": 6558,
+ "tokens_out": 3332,
+ "cost_usd": 0.0232,
  "usage": {
-  "prompt_tokens": 6495,
-  "completion_tokens": 2614,
-  "total_tokens": 9109,
+  "prompt_tokens": 6558,
+  "completion_tokens": 3332,
+  "total_tokens": 9890,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2009,
+   "reasoning_tokens": 2926,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The reported percentages and their denominators are preserved, but several passages need clearer wording about how to explore the data and which analyses inherit the study’s limitations.",
+ "verdict": "Only after the fixes below. The translation should preserve what the dollar-rounding measure counts, make clear that the visibility limitation concerns two types of payments, and align the citation heading with the guidance that follows.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“尝试你自己的问题” reads like a literal instruction to try a question, rather than to investigate a question of your own using the data.",
-   "fix": "并用这些数据探究自己提出的问题。"
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“按美元计为整额” reads as exact round-dollar amounts. In context, F1 reports the chance-adjusted share of outputs near a round dollar amount, as defined in segment 19.",
+   "fix": "按美元计接近整额的比例为3.9%（扣除偶然因素后）"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“尝试一个你自己的问题” has the same problem as segment 2: it does not idiomatically convey investigating a question of your own.",
-   "fix": "想亲自查看一项研究背后的数字，或者用这些数据探究自己提出的问题吗？"
+   "segment": 34,
+   "problem": "“看不到 Lightning 或托管支付” can be read as referring to Lightning as a whole and, separately, to custodial payments. The limitation concerns Lightning payments and custodial payments.",
+   "fix": "无法观测 Lightning 支付或托管支付"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 17,
-   "problem": "“美元规模类别” does not clearly say what is being classified. The labels group outputs by the dollar value of each output, not by transaction size.",
-   "fix": "Replace “美元规模类别” with “输出金额的美元档位”."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“新的切分方式” can sound like a new split into exploration and confirmation datasets, whereas “a new cut” means examining the data under a new grouping or selection. “确认性运行” also obscures that the tests were fixed before the confirmatory analysis was run.",
-   "fix": "<b>按新条件分析数据属于探索性分析。</b>研究所用的检验在进行确认分析之前就已确定。"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 34,
-   "problem": "In “基于它构建的任何内容”, “它” can refer to the study or the section just named. The limitation applies to anything built from the data, not just work based on that section or the study’s interpretation.",
-   "fix": "该研究中“它没有表明什么”一节列出的每一项局限，都适用于你用这些数据做的任何分析或制作的其他内容。"
+   "segment": 35,
+   "problem": "“引用你构建的成果” tells readers how to cite their own work. The English heading is ambiguous in isolation, but segment 36 explains how to cite the dataset in work that uses it.",
+   "fix": "使用这些数据时如何引用"
   }
  ],
  "could_not_verify": [
-  "The runnable examples and the dataset README were not supplied, so their output and the form of the one-line spreadsheet imports could not be checked.",
-  "The study’s translated “What it doesn’t show” heading was not supplied, so the exact cross-reference wording could not be checked."
+  "The translated study was not supplied, so I could not verify whether “它没有表明什么” in segment 34 matches the section heading readers will see there."
  ],
  "responses": {}
 }

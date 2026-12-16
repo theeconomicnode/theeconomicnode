@@ -1,46 +1,59 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "pt-BR",
- "translation_sha256": "130a34dc4629745f8ee019511af4a9047c81ea2f1ae972aeab84bb646d035cc6",
- "source_sha256": "8e8cc277c8868f8d04d1834e6561c428705e126e247a442401e0216efa48ed6e",
+ "translation_sha256": "9ca70256c5c3779fd3c0a89bb7e19f856fb72df07de38f614961bbc12f35862a",
+ "source_sha256": "2e7c73e1d31493bf2b215d94580dafcc261c4442c2781a08ba7f92481ee9e90b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25185,
- "tokens_in": 6495,
- "tokens_out": 1795,
- "cost_usd": 0.0155,
+ "bytes_sent": 25389,
+ "tokens_in": 6538,
+ "tokens_out": 2275,
+ "cost_usd": 0.0179,
  "usage": {
-  "prompt_tokens": 6495,
-  "completion_tokens": 1795,
-  "total_tokens": 8290,
+  "prompt_tokens": 6538,
+  "completion_tokens": 2275,
+  "total_tokens": 8813,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1569,
+   "reasoning_tokens": 1842,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The wording of F1 should make clear that dollar roundness refers to the amounts of the outputs, not to the outputs themselves.",
+ "verdict": "Publicar como tradução identificada somente após as correções abaixo. Nos segmentos 2 e 5, a tradução sugere que o leitor deve testar as próprias perguntas, em vez de investigá-las com os dados. O segmento 5 também não deixa explícito que o uso dos dados é gratuito.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 22,
-   "problem": "The literal wording “3,9% eram redondas em dólares” makes “redondas” describe the outputs themselves. In Brazilian Portuguese, the finding is clearer if roundness explicitly describes their dollar amounts.",
-   "fix": "3,9% tinham valores redondos em dólares (descontado o efeito do acaso)"
+   "segment": 2,
+   "problem": "“Teste suas próprias perguntas” sugere avaliar as perguntas em si. O inglês convida o leitor a usar os dados para investigar questões que ele próprio formular.",
+   "fix": "e use os dados para investigar questões que você mesmo formular."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Testar uma pergunta sua” sugere testar a pergunta em si, em vez de investigá-la com os dados.",
+   "fix": "Quer ver você mesmo os números por trás de um estudo ou usar os dados para investigar uma questão que você mesmo formulou?"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Livres para qualquer finalidade” transmite a permissão de uso, mas não explicita que os dados podem ser usados sem pagar, como indica “free to use for any purpose”.",
+   "fix": "Todo estudo que publicamos vem acompanhado dos dados em que se baseia, que podem ser usados gratuitamente para qualquer finalidade."
   }
  ],
  "could_not_verify": [
-  "The example code blocks were not provided, so their preservation could not be checked.",
-  "The Portuguese version of study #1 was not provided, so the section heading cited as “O que não mostra” could not be checked against it."
+  "Os exemplos de código não foram fornecidos. Sem eles, não foi possível confirmar se “round to 10,000 sats” no segmento 22 inclui todos os múltiplos de 10.000 sats, como diz a tradução, ou apenas as saídas cuja maior unidade redonda é 10.000 sats. O segmento 18 distingue essas duas contagens."
  ],
  "responses": {}
 }

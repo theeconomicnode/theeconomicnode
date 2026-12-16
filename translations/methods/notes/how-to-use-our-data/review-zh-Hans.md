@@ -1,25 +1,20 @@
 # Translation review: /zh/methods/notes/how-to-use-our-data/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `0cbc82241c1804012ed4e330d0ce59b209056413c59fc639b448029b93f34507`; 6495 tokens in, 2614 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `90efb6f51cdf7f7bffcb828db05b9ba2946d28afa0d4f9349fd6013c17c17bfb`; 6558 tokens in, 3332 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The reported percentages and their denominators are preserved, but several passages need clearer wording about how to explore the data and which analyses inherit the study’s limitations.
+Only after the fixes below. The translation should preserve what the dollar-rounding measure counts, make clear that the visibility limitation concerns two types of payments, and align the citation heading with the guidance that follows.
 
 ## Findings
 
-- **F1** (major, segment 2): “尝试你自己的问题” reads like a literal instruction to try a question, rather than to investigate a question of your own using the data.  
-  Proposed fix: 并用这些数据探究自己提出的问题。
-- **F2** (major, segment 5): “尝试一个你自己的问题” has the same problem as segment 2: it does not idiomatically convey investigating a question of your own.  
-  Proposed fix: 想亲自查看一项研究背后的数字，或者用这些数据探究自己提出的问题吗？
-- **F3** (major, segment 17): “美元规模类别” does not clearly say what is being classified. The labels group outputs by the dollar value of each output, not by transaction size.  
-  Proposed fix: Replace “美元规模类别” with “输出金额的美元档位”.
-- **F4** (major, segment 33): “新的切分方式” can sound like a new split into exploration and confirmation datasets, whereas “a new cut” means examining the data under a new grouping or selection. “确认性运行” also obscures that the tests were fixed before the confirmatory analysis was run.  
-  Proposed fix: <b>按新条件分析数据属于探索性分析。</b>研究所用的检验在进行确认分析之前就已确定。
-- **F5** (major, segment 34): In “基于它构建的任何内容”, “它” can refer to the study or the section just named. The limitation applies to anything built from the data, not just work based on that section or the study’s interpretation.  
-  Proposed fix: 该研究中“它没有表明什么”一节列出的每一项局限，都适用于你用这些数据做的任何分析或制作的其他内容。
+- **F1** (critical, segment 22): “按美元计为整额” reads as exact round-dollar amounts. In context, F1 reports the chance-adjusted share of outputs near a round dollar amount, as defined in segment 19.  
+  Proposed fix: 按美元计接近整额的比例为3.9%（扣除偶然因素后）
+- **F2** (major, segment 34): “看不到 Lightning 或托管支付” can be read as referring to Lightning as a whole and, separately, to custodial payments. The limitation concerns Lightning payments and custodial payments.  
+  Proposed fix: 无法观测 Lightning 支付或托管支付
+- **F3** (major, segment 35): “引用你构建的成果” tells readers how to cite their own work. The English heading is ambiguous in isolation, but segment 36 explains how to cite the dataset in work that uses it.  
+  Proposed fix: 使用这些数据时如何引用
 
 ## Could not verify
 
-- The runnable examples and the dataset README were not supplied, so their output and the form of the one-line spreadsheet imports could not be checked.
-- The study’s translated “What it doesn’t show” heading was not supplied, so the exact cross-reference wording could not be checked.
+- The translated study was not supplied, so I could not verify whether “它没有表明什么” in segment 34 matches the section heading readers will see there.
