@@ -1,164 +1,53 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "ko",
- "translation_sha256": "8a8858b4965a71ee93ef7d85c255e3557bc5ffea1652dc82192f797960f2516a",
- "source_sha256": "278dbffb992c48b6750e00a86a976f28fa8d918fdad38e999357245a3c28f432",
+ "translation_sha256": "c0d1e66f2fe43de02298a5c7ccd2c04e7a6e4e67d5a593f044a086caee8c400b",
+ "source_sha256": "816b6552027f66a245403d4a0fbd14f9718c7e6374077eac68be48019138df17",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 27323,
- "tokens_in": 6749,
- "tokens_out": 7051,
- "cost_usd": 0.042,
+ "bytes_sent": 28088,
+ "tokens_in": 6892,
+ "tokens_out": 3997,
+ "cost_usd": 0.0269,
  "usage": {
-  "prompt_tokens": 6749,
-  "completion_tokens": 7051,
-  "total_tokens": 13800,
+  "prompt_tokens": 6892,
+  "completion_tokens": 3997,
+  "total_tokens": 10889,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4851,
+   "reasoning_tokens": 3547,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean needs corrections to the effect thresholds, what the reported ratios compare, and what can be concluded when a test does not support a claim.",
+ "verdict": "Only after the fixes below. The description should distinguish setting the minimum meaningful effect from specifying what the test can detect, and the worked example should make clear that the test did not support the claim it evaluated, not that the test itself lacked support.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“검정이 찾아낼 수 있는 것을 고정합니다” sounds as though the studies set what the test can detect, rather than state its detection capability in advance. The description also drops the promise to explain how this is done.",
-   "fix": "통계적으로 실재하는 결과만으로는 부족한 이유: 우리 연구에서 데이터를 보기 전에 의미 있는 최소 효과를 어떻게 정하고 검정으로 무엇을 검출할 수 있는지를 어떻게 명시하는지 설명합니다."
+   "problem": "“검정이 찾아낼 수 있는 것을 고정합니다” can read as setting what the test is capable of detecting, rather than specifying that capability in advance. The description also drops “how,” turning an explanation of the procedure into a statement that it is followed.",
+   "fix": "통계적으로 실재하는 결과만으로는 부족한 이유: 데이터를 보기 전에 우리 연구에서 의미 있는 최소 효과를 어떻게 정하고, 검정으로 무엇을 검출할 수 있는지를 어떻게 명시하는지 설명합니다."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 10,
-   "problem": "“우리가 이해하는 것을 실질적으로 넓히거나, 우리가 이해하지 못하는 것을 실질적으로 밝혀야” narrows improving understanding to expanding it and can imply resolving an unknown. The English also counts establishing what remains unknown.",
-   "fix": "우리의 이해를 실질적으로 개선하거나, 우리가 아직 무엇을 알지 못하는지를 실질적으로 밝혀야 합니다."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "“독자가 그 행동을 설명하는 방식이 바뀌지 않을” predicts how readers describe the behavior. The threshold concerns whether the evidence should change that description.",
-   "fix": "이 기준보다 효과가 작으면, 통계적 근거가 얼마나 강하든 그 결과는 독자가 해당 행동을 어떻게 설명해야 하는지를 바꾸지 못합니다."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 14,
-   "problem": "“검정하는 각 결과” can be read as results already obtained rather than outcomes being tested. In the list of ways to state detection capability, “한계” can mean a limitation rather than a numerical bound.",
-   "fix": "이 설계로 검정 대상인 각 결과에 대해 무엇을 검출할 수 있는지를 뜻합니다. 검출 능력은 설계와 검정 대상에 따라 달라지므로, 연구 간에 비교할 수 있는 하나의 기준값이 아니라 검정마다 알맞은 형태(구간, 상한이나 하한, 이미 관찰된 효과의 크기)로 밝힙니다."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“실제 예” says the example is real rather than showing how the method is applied. “회전” does not clearly name the economic measure of turnover.",
-   "fix": "적용 사례: 코인 크기와 회전율"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 17,
-   "problem": "The link gives only the translated title, contrary to the glossary rule for citations to the project's own pages. “큰 비트코인 코인일수록” also implies that speed increases with each increase in size, whereas the title only says that big coins move faster.",
-   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed [비트코인에서 큰 코인은 더 빨리 움직이지만, 격차는 줄었습니다]</a>"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“기간별 검정” suggests a separate test for each period. The English refers to one test that compares periods.",
-   "fix": "기간 간 비교 검정에서는 코인 크기에 따른 격차와 기간 간 변화 모두에 대해 의미 있는 효과를 <b>2배</b>로 정했습니다."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“독자가 코인 크기에 따른 행동을 설명하는 방식이 바뀌지 않는다” predicts what readers will do. The protocol's reason is that smaller differences would not warrant changing the description.",
-   "fix": "그보다 작은 차이는 독자가 코인 크기에 따른 행동을 어떻게 설명해야 하는지를 바꾸지 못한다는 것입니다."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“가장 큰 코인 크기와 가장 작은 코인 크기 사이의 적합 비율” makes the figures sound like ratios of coin sizes or model fit. They are fitted ratios comparing spending speeds across the two size groups.",
-   "fix": "가장 큰 코인과 가장 작은 코인의 지출 속도를 비교한 모형 추정 비율은 2014–19년에 약 54, 2020–22년에 38, 2023–25년에 6.5였습니다."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“가장 높은 기간과 가장 낮은 기간” does not say what is highest or lowest, and “차이는 8.3” reads as an additive difference. The test compares the periods with the highest and lowest fitted ratios by a multiplicative factor.",
-   "fix": "검정에서는 추정 비율이 가장 높은 기간과 가장 낮은 기간 사이에 적어도 2배의 격차가 있는지를 구간의 하한으로 판단했습니다. 두 기간을 비교한 배율은 8.3이었고, 그 구간은 5.9에서 11.3이었습니다."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
    "segment": 20,
-   "problem": "“적어도 절반으로 줄어드는지” can mean that at least half remains. The criterion is a reduction of at least half in the turnover rate of 100+ BTC coins during the stated period.",
-   "fix": "두 번째 검정에서는 가장 큰 코인들(생성 당시 크기가 10,000 BTC 이상인 코인)을 제외하면 100+ BTC 코인의 2020–22년 회전율이 절반 이상 감소하는지를 확인했습니다. 회전율은 최대 47.2% 감소했습니다."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 20,
-   "problem": "“이 검정은 뒷받침되지 않음으로 보고합니다” can mean that the test itself lacks support. The label classifies the result of the test.",
-   "fix": "기준은 50%였으므로 검정 결과는 “뒷받침되지 않음”으로 보고합니다."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“영 결과” omits the glossary's “(null)” and can be mistaken for a measured zero, precisely the interpretation the rule warns against.",
-   "fix": "영(null) 결과"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“크기 비율이 대략 8에서 100 이상” can refer to ratios of coin sizes themselves. It also changes “over 100” to a comparison that includes 100.",
-   "fix": "코인 크기별 지출 속도를 비교한 비율이 약 8배에서 100배를 넘는 수준까지"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“실패했더라도” can mean that the test failed to run. Here the point is that failing to find a qualifying effect would itself have been informative.",
-   "fix": "검정에서 기준을 충족하는 효과를 확인하지 못했더라도 그 결과는 판단에 도움이 되었을 것이라고 적고 있습니다."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“스톡은 정확하지 않고 한계로만 묶여” suggests an inaccurate quantity subject to general limitations. The quantity is known only within numerical bounds. “한계로 인한 미해결” likewise obscures the pre-specified outcome: the bounds do not settle the result.",
-   "fix": "<b>상한과 하한.</b> 어떤 양은 일정한 범위 안에서만 알 수 있습니다. 연구 #9에서는 가장 큰 코인이 얼마나 남아 있는지 정확히 알 수 없고 상한과 하한만 알려져 있으므로, 그 범위에 근거해 검정 결과를 판정했습니다. 프로토콜에는 “상한과 하한만으로는 판정 불가”를 가능한 결과로 미리 명시했습니다. 결과가 하한과 상한 사이에 놓이면 판정 불가로 보고하며, 억지로 판정을 내리지 않습니다."
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 27,
-   "problem": "“하나를 통과했다고 다른 것을 통과한 것은 결코 아닙니다” can be read as saying the criteria cannot be met together. The English says that meeting one does not establish that the others are met.",
-   "fix": "한 기준을 충족했다고 해서 다른 기준도 충족했다고 볼 수는 없습니다."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 27,
-   "problem": "“발행할 만큼 유익하지 않음” can mean the study is not beneficial enough to publish. The English outcome concerns whether the result adds enough information.",
-   "fix": "“발행할 만큼 충분한 정보를 주지 않음”도 정당한 결과입니다."
+   "problem": "“이 검정은 뒷받침되지 않음으로 보고합니다” makes the test itself sound unsupported. “Not supported” is the reported result for the claim that turnover fell by at least half.",
+   "fix": "큰 효과이고 기준에 가깝지만, 기준은 50%였으므로 이 검정의 결과는 ‘뒷받침되지 않음’으로 보고합니다."
   }
  ],
  "could_not_verify": [
-  "The supplied text does not define the exact fitted measure behind the ratios in segments 19 and 24 or specify the precise condition meant by “a failure” in segment 24."
+  "In segments 19 and 24, the English ratio phrases do not explicitly name the measured quantity. The surrounding example supports the Korean reading of these as spending-speed ratios across coin sizes, but the underlying study and protocol were not supplied to confirm it.",
+  "In segment 24, “a failure” does not state exactly what would have failed. The Korean interprets it as failure to confirm an effect that meets the threshold."
  ],
  "responses": {}
 }

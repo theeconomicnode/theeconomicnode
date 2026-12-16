@@ -1,26 +1,22 @@
 # Translation review: /pt/methods/notes/when-is-a-result-economically-meaningful/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-14; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `f68455032eaa93869faba76b7f8e4e5105291de2635c2dc17ddfc1a03ee592a0`; 6403 tokens in, 3442 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `9eb3a64c141b66c0c7cb4e47429af69e53e6bec4061715072ed317b5664a1825`; 6477 tokens in, 2815 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description omits that the thresholds are set before the data are seen, and several passages need to clarify what is being compared or what a test failed to detect.
+Only after the fixes below. The translation should make clear that 8,3 is a ratio, that the turnover test required a reduction of at least half, and that it was the proposed reduction—not the test itself—that lacked support. The description should also retain the reference to the project's studies.
 
 ## Findings
 
-- **F1** (critical, segment 2): The translation ends at “o que o teste consegue detectar” and omits “before seeing the data.” That timing applies to both quantities.  
-  Proposed fix: Por que um resultado estatisticamente real não basta: como definimos em nossos estudos, antes de ver os dados, o menor efeito que importa e o que o teste consegue detectar.
-- **F2** (major, segment 15): “Carimbamos nossos testes” can suggest stamping or approving the tests. It does not make clear that the stamp records time, as “timestamp” does.  
-  Proposed fix: <a href="/methods/notes/why-we-timestamp-protocols/">por que aplicamos um carimbo de tempo aos nossos testes</a>
-- **F3** (major, segment 17): “Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu” replaces the cited study’s English title. The glossary requires the English title followed by its translation in square brackets.  
-  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed [Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu]</a>
-- **F4** (major, segment 17): “Seu teste por período” suggests a test run separately for each period. The passage describes one test that compares periods.  
-  Proposed fix: O teste de comparação entre períodos fixou o efeito relevante em <b>um fator de 2</b> para a diferença por tamanho e para a mudança entre períodos.
-- **F5** (major, segment 19): “O período mais alto e o mais baixo” leaves it unclear what is higher or lower. The comparison is between the periods with the highest and lowest fitted ratios, not between the periods themselves.  
-  Proposed fix: O teste avaliou se a razão ajustada do período com o maior valor era pelo menos 2 vezes a do período com o menor valor, tomando como referência o limite inferior do intervalo.
-- **F6** (major, segment 24): “Uma falha teria sido informativa” can read as a failure of the test procedure. In this discussion of detection, “a failure” refers to the test not finding the effect.  
-  Proposed fix: Seu protocolo observa que os efeitos vistos na exploração (razões por tamanho de cerca de 8 a mais de 100) superam em muito um fator de 2, de modo que não detectar o efeito teria sido informativo.
+- **F1** (major, segment 2): “Como fixamos” leaves out “our studies,” which specifies where the advance choices are made.  
+  Proposed fix: Por que um resultado estatisticamente real não basta: como, em nossos estudos, fixamos, antes de ver os dados, o menor efeito que importa e o que o teste consegue detectar.
+- **F2** (critical, segment 19): “A diferença foi de 8,3” can be read as a subtraction. The value 8,3 and its interval describe the ratio of the highest period's fitted ratio to the lowest period's fitted ratio.  
+  Proposed fix: A razão entre esses dois valores foi de 8,3, com intervalo de 5,9 a 11,3.
+- **F3** (critical, segment 20): “Reduziria pelo menos à metade” can be read as leaving at least half of the original turnover. The English requires the reduction itself to be at least half.  
+  Proposed fix: Um segundo teste perguntava se retirar as maiores moedas de todas (as criadas com 10.000 BTC ou mais) reduziria em pelo menos metade a rotatividade das moedas de 100+ BTC em 2020–22.
+- **F4** (major, segment 20): “O teste é relatado como não sustentado” can make it sound as though the test itself lacks justification. The result did not support the proposed reduction of at least half.  
+  Proposed fix: É um efeito grande e próximo do limiar, mas o limiar era de 50%. Por isso, registra-se que o teste não sustentou a hipótese de uma redução de pelo menos metade.
 
 ## Could not verify
 
-Nothing listed.
+- Segment 24: The English does not specify whether “a failure” means non-detection, as “não detectar o efeito” assumes, or failure to meet the test criterion.
