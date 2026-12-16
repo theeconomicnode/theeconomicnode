@@ -240,5 +240,62 @@ class TestReviewRecord(Base):
         review.write_review('/research/t/', 'es', t, res, 'b' * 64, 1)
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
 
+SITE = ('<html lang="en-GB"><head><title>Research register | The Economic Node</title></head><body><main id="main">'
+        '<h1>Research register</h1><p>Fixed text.</p>'
+        '<!--tr-keep:list--><ul class="register"><li data-topic="m"><a class="thumb" href="/research/a/"><img src="x.png" alt="Chart"></a>'
+        '<div><a class="pt" href="/research/a/">Study A</a><p class="rsum">Finding A.</p></div></li>'
+        '<li data-topic="m"><div><a class="pt" href="/research/b/">Study B</a><p class="rsum">Finding B.</p></div></li></ul><!--/tr-keep-->'
+        '<p>More fixed text.</p><!--tr-keep--><p>Four studies have been published.</p><!--/tr-keep-->'
+        '<p><a href="/about/">About</a> <a href="/research/a/#q1">A question</a> <a href="/">Home</a> '
+        '<a href="/about/" hreflang="en" lang="en">English</a></p></main></body></html>')
+
+class TestSitePages(Base):
+    def test_kept_blocks_are_not_segments(self):
+        en = [s['en'] for s in T.extract(T.strip_keep(SITE))]
+        self.assertIn('Fixed text.', en); self.assertIn('More fixed text.', en)
+        self.assertFalse(any('Study A' in x or 'Four studies' in x or 'Finding' in x for x in en))
+        # a new publication changes only kept blocks, so the text to translate (and its review) stays the same
+        more = SITE.replace('Four studies', 'Five studies').replace('</ul><!--/tr-keep-->', '<li><a class="pt" href="/research/c/">C</a></li></ul><!--/tr-keep-->')
+        self.assertEqual([s['en'] for s in T.extract(T.strip_keep(more))], en)
+
+    def test_fill_keep_lists_live_translations(self):
+        out = T.fill_keep(T.strip_keep(SITE), SITE, 'es', {'/research/a/': ('Estudio A', 'Hallazgo A.')})
+        self.assertNotIn('data-tr-keep', out)
+        self.assertIn('<li data-topic="m" lang="es"><a class="thumb" href="/research/a/"><img lang="en" src="x.png"', out)
+        self.assertIn('<a class="pt" href="/es/research/a/">Estudio A</a><p class="rsum">Hallazgo A.</p>', out)
+        self.assertNotIn('Study A', out)
+        self.assertIn('<a class="pt" href="/research/b/">Study B</a> <span class="muted" lang="es">(en inglés)</span>', out)
+        self.assertIn('<div lang="en"><p>Four studies have been published.</p></div>', out)
+
+    def test_localize_links(self):
+        out = T.localize_links(SITE, 'ja', {'/about/', '/research/a/', '/'})
+        self.assertIn('<a href="/ja/about/">About</a>', out); self.assertIn('href="/ja/research/a/#q1"', out)
+        self.assertIn('<a href="/ja/">Home</a>', out)
+        self.assertIn('<a href="/about/" hreflang="en" lang="en">English</a>', out)    # the link to the original stays
+        self.assertIn('<a class="pt" href="/research/b/">', out)                         # not live in ja: English
+
+    def test_home_landing_page_keeps_english_homepage(self):
+        # regression: the English homepage was emptied when it was opened for writing before being read
+        dist = os.path.join(self.tmp.name, 'dist'); os.makedirs(dist)
+        home = ('<html lang="en-GB"><head><title>Home | The Economic Node</title><meta name="description" content="d"></head>'
+                '<body><main id="main"><h1>Home</h1><p>English homepage text.</p></main></body></html>')
+        open(os.path.join(dist, 'index.html'), 'w').write(home)
+        os.makedirs(os.path.join(T.TDIR, '_home'))
+        src_saved = T.HOME_SRC; T.HOME_SRC = os.path.join(T.TDIR, '_home', 'source.html')
+        try:
+            open(T.HOME_SRC, 'w').write('<!--{"title":"Landing title","description":"Landing description text."}-->\n<h1>Landing</h1>')
+            f, _ = T.prepare(T.HOME, T.home_doc(dist), 'es'); t = T.load(f)
+            for s, x in zip(t['segments'], ['Título de la portada', 'Descripción de la portada de este sitio de investigación, para pruebas.', 'Portada']): s['tr'] = x
+            json.dump(t, open(f, 'w'), ensure_ascii=False)
+            json.dump({'translation_sha256': T.tr_hash(t), 'findings': []}, open(T.rfile(T.HOME, 'es'), 'w'))
+            self.fill('es', ES)
+            os.makedirs(os.path.join(dist, 'research', 't')); open(os.path.join(dist, 'research', 't', 'index.html'), 'w').write(PAGE)
+            json.dump({'translation_sha256': T.tr_hash(T.load(T.tfile('/research/t/', 'es'))), 'findings': []}, open(T.rfile('/research/t/', 'es'), 'w'))
+            T.build_translations(dist, 'https://example.org', log=print)
+        finally:
+            T.HOME_SRC = src_saved
+        self.assertIn('English homepage text.', open(os.path.join(dist, 'index.html')).read())
+        self.assertTrue(os.path.isfile(os.path.join(dist, 'es', 'index.html')))
+
 if __name__ == '__main__':
     unittest.main()

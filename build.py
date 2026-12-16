@@ -345,8 +345,8 @@ def trust_record():
               f'({"from one AI developer" if dev == 1 else f"from {_n(dev)} AI developers"})' if r['ai_reviews'] else 'no AI review')
         rv += (f' and {_n(r["human_reviews"])} by an outside human expert' if r['human_reviews'] else ', none yet by an outside human expert')
         out.append(f'<li>{link}: {stamp}; {held}; {rv}.</li>')
-    return ('<ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
-            'timestamp record</a> and each study\'s list of reviews each time the site is built.</p>') if out else ''
+    return ('<!--tr-keep--><ul class="trust-record">' + ''.join(out) + '</ul><p class="muted">Generated from our <a href="/methods/timestamps/">'
+            'timestamp record</a> and each study\'s list of reviews each time the site is built.</p><!--/tr-keep-->') if out else ''
 
 def not_yet_in_place():
     """About, "Where things stand": what is not yet in place, derived from the records where it can be (timestamps,
@@ -578,8 +578,8 @@ def notes_list():
     for key, label in NOTE_SERIES:
         group = [m for m in NOTES if (m.get('series') == 'use') == (key == 'use')]
         if group:
-            out.append(f'<h3 id="notes-{key}">{label}</h3><ul class="pubs">' + ''.join(
-                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul>')
+            out.append(f'<h3 id="notes-{key}">{label}</h3><!--tr-keep:list--><ul class="pubs">' + ''.join(
+                pub_item('methods-note', m['path'], m['title'], m['date'], m['description']) for m in group) + '</ul><!--/tr-keep-->')
     return ''.join(out)
 
 def pub_item(kind, href, title, date, summary):
@@ -1768,8 +1768,10 @@ def register_body():
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
            '<h2 id="findings">Studies</h2>']
     if pub:
-        out.append(TOPIC_FILTER_NOTE + '<ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul>' + TOPIC_FILTER_JS)
-        out.append(open_questions_register(pub))
+        # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
+        out.append(TOPIC_FILTER_NOTE + '<!--tr-keep:list--><ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul><!--/tr-keep-->' + TOPIC_FILTER_JS)
+        oq = open_questions_register(pub)  # links into the English studies' question lists: English page only
+        out.append(f'<!--en-only-->{oq}<!--/en-only-->' if oq else '')
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
@@ -1786,7 +1788,7 @@ def register_body():
                '<p>Methods notes are not held to this list. They explain procedures rather than report findings, are checked against public sources and approved before release, and include a protocol, data or code only where the note itself says so.</p>')
     out.append('<h2 id="corrections">Corrections and revisions</h2>')
     if REG['corrections']:
-        out.append('<ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul>'
+        out.append('<!--tr-keep--><ul>' + ''.join(f'<li>{html.escape(c["date"])}: {html.escape(c["text"])}</li>' for c in REG['corrections']) + '</ul><!--/tr-keep-->'
                    '<p>Every correction and revision, with its reason, is on the <a href="/corrections/">corrections page</a>.</p>')
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '

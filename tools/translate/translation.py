@@ -37,7 +37,7 @@ LANGS = {
         'label': ('<b>Traducción.</b> Este texto fue traducido del inglés con IA, revisado por un segundo modelo de IA '
                   'y comprobado automáticamente para que cada cifra coincida con el original. La versión en inglés es la '
                   'oficial: si difieren, prevalece el inglés. Los gráficos, los datos y el código están en inglés.'),
-        'read_en': 'Leer el original en inglés',
+        'read_en': 'Leer el original en inglés', 'in_en': '(en inglés)',
         'peer': [r'revisi[oó]n(?:es)? (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'arbitraje por pares'],
     },
     'pt-BR': {
@@ -46,7 +46,7 @@ LANGS = {
         'label': ('<b>Tradução.</b> Este texto foi traduzido do inglês com IA, revisado por um segundo modelo de IA e '
                   'conferido automaticamente para que cada número coincida com o original. A versão em inglês é a '
                   'oficial: em caso de divergência, vale o inglês. Gráficos, dados e código estão em inglês.'),
-        'read_en': 'Ler o original em inglês',
+        'read_en': 'Ler o original em inglês', 'in_en': '(em inglês)',
         'peer': [r'revis[aã]o (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'avalia[cç][aã]o (?:por|entre) pares'],
     },
     'zh-Hans': {
@@ -54,7 +54,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>译文。</b>本文由人工智能从英文翻译，经第二个人工智能模型审查，并经自动核对，确保每个数字与原文一致。'
                   '英文版本为正式版本：如有出入，以英文为准。图表、数据和代码为英文。'),
-        'read_en': '阅读英文原文',
+        'read_en': '阅读英文原文', 'in_en': '（英文）',
         'peer': [r'同行评审', r'同行评议', r'同行审查'],
     },
     'ja': {
@@ -62,7 +62,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>翻訳。</b>この文章はAIで英語から翻訳され、別のAIモデルによるレビューと、すべての数値が原文と一致するかの'
                   '自動チェックを経ています。正式な版は英語版です。相違がある場合は英語版が優先されます。図表、データ、コードは英語です。'),
-        'read_en': '英語の原文を読む',
+        'read_en': '英語の原文を読む', 'in_en': '（英語）',
         'peer': [r'査読', r'ピア・?レビュー', r'同僚評価'],
     },
     'ko': {
@@ -70,7 +70,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>번역문.</b> 이 글은 AI로 영어에서 번역되었으며, 두 번째 AI 모델의 검토와 모든 숫자가 원문과 일치하는지에 대한 '
                   '자동 확인을 거쳤습니다. 공식 버전은 영어판이며, 차이가 있으면 영어판이 우선합니다. 차트, 데이터, 코드는 영어로 되어 있습니다.'),
-        'read_en': '영어 원문 읽기',
+        'read_en': '영어 원문 읽기', 'in_en': '(영어)',
         'peer': [r'동료\s?심사', r'동료\s?평가', r'동료\s?검토', r'피어\s?리뷰'],
     },
 }
@@ -88,6 +88,56 @@ ATTRS = ('alt', 'title', 'aria-label')
 # blocks this tool injects (<!--tr-->), and English-only blocks build.py marks (<!--en-only-->, e.g. the reader-support
 # box, whose payment pages are English): removed before extracting and from translated pages
 MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
+# Parts of a page that change with every publication (a count of studies, a list generated from the records) would take
+# its translations offline after each release until the next review. build.py marks them <!--tr-keep-->...<!--/tr-keep-->:
+# they are left out of the text that is translated and reviewed, and appear on the translated page as they are on the
+# English page, marked lang="en". <!--tr-keep:list--> marks a list of our pages (the research register): an item whose page
+# is live in the reader's language shows that translation's own reviewed title and description, linked to it; any other
+# item stays in English, labelled as such. So a new publication never takes these pages offline, and an edit to their
+# fixed text still makes them stale, like any page.
+KEEP = re.compile(r'<!--tr-keep(:list)?-->(.*?)<!--/tr-keep-->', re.S)
+KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
+# Site pages translated besides studies and methods notes (founder, Dec 16, 2026). Contact, the media kit, Terms,
+# Privacy and the methods page stay in English.
+SITE_PAGES = ('/research/', '/about/', '/subscribe/')
+
+def strip_keep(doc):
+    """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
+    n = iter(range(10 ** 6))
+    return KEEP.sub(lambda m: f'<div data-tr-keep="{next(n)}"></div>', doc)
+
+def fill_keep(doc, full, lang, live):
+    """Puts the kept blocks of the English page (full) back into its translation (doc). live: {english path: (title,
+    description)} of the pages live in lang."""
+    L = LANGS[lang]; blocks = KEEP.findall(full)
+    def item(m):
+        attrs, inner = m.group(1), m.group(2)
+        a = re.search(r'<a class="pt" href="([^"#?]+)[^"]*">.*?</a>', inner, re.S)
+        if not a: return m.group(0)
+        if a.group(1) in live:
+            t, d = live[a.group(1)]
+            thumb = re.search(r'<a class="thumb"[^>]*>.*?</a>', inner, re.S)
+            thumb = thumb.group(0).replace('<img ', '<img lang="en" ', 1) if thumb else ''
+            return (f'<li{attrs} lang="{L["html_lang"]}">{thumb}<div><a class="pt" href="{tr_path(a.group(1), lang)}">{t}</a>'
+                    + (f'<p class="rsum">{d}</p>' if d else '') + '</div></li>')
+        return (f'<li{attrs}>' + inner[:a.end()] + f' <span class="muted" lang="{L["html_lang"]}">{L["in_en"]}</span>'
+                + inner[a.end():] + '</li>')
+    def slot(m):
+        i = int(m.group(1))
+        if i >= len(blocks): return ''
+        kind, body = blocks[i]
+        if kind: body = re.sub(r'<li\b([^>]*)>(.*?)</li>', item, body, flags=re.S)
+        return f'<div lang="en">{body}</div>'
+    return KEEP_SLOT.sub(slot, doc)
+
+def localize_links(doc, lang, live):
+    """Links on a translated page to our pages that are live in the same language go to those translations (the logo
+    to the language's landing page). Links marked hreflang (the link to the English original) are left alone."""
+    def tag(m):
+        t = m.group(0)
+        if 'hreflang=' in t: return t
+        return re.sub(r'href="(/[^"#?]*)([^"]*)"', lambda h: f'href="{tr_path(h.group(1), lang)}{h.group(2)}"' if h.group(1) in live else h.group(0), t, count=1)
+    return re.sub(r'<a\b[^>]*>', tag, doc)
 
 def sha(s): return hashlib.sha256(s.encode('utf-8')).hexdigest()
 
@@ -159,7 +209,46 @@ def extract(doc):
     return head + segs
 
 def key_of(path): return path.strip('/')
-def tr_path(path, lang): return '/' + LANGS[lang]['dir'] + '/' + key_of(path) + '/'
+
+# ---------- language landing pages ----------
+# Founder, Dec 15, 2026: each language gets a landing page (/es/, /pt/, /zh/, /ja/, /ko/) instead of a translation of the
+# English homepage, which changes too often to keep reviewed. Its fixed text is translations/_home/source.html (an
+# English source like any page: translated, checked and reviewed the same way, under the key '_home'); the list of
+# that language's live pages is filled in at build time from their own reviewed titles and descriptions, so it needs
+# no review and never goes stale. The English homepage, not this source, is the page the landing pages stand in for.
+HOME = '/_home/'
+HOME_SRC = os.path.join(TDIR, '_home', 'source.html')
+GROUPS = (('research', '/research/'), ('methods', '/methods/'))
+
+def home_doc(dist):
+    """The English source of the landing pages: the built homepage's shell (head, header, footer) with its own title,
+    description and <main> replaced by translations/_home/source.html. None if the homepage is not built."""
+    f = os.path.join(dist, 'index.html')
+    if not os.path.isfile(f) or not os.path.isfile(HOME_SRC): return None
+    doc, src = open(f, encoding='utf-8').read(), open(HOME_SRC, encoding='utf-8').read()
+    meta = json.loads(re.match(r'<!--(.*?)-->', src, re.S).group(1)); body = src[src.index('-->') + 3:].strip()
+    doc = MARK.sub('', doc)
+    doc = re.sub(r'\n?<meta name="ten:translate-(?:title|description)" content="[^"]*">', '', doc)
+    doc = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(meta["title"], quote=False)}</title>', doc, count=1, flags=re.S)
+    doc = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(meta['description']) + m.group(2), doc, count=1)
+    return re.sub(r'(<main id="main">).*(</main>)', lambda m: m.group(1) + '\n' + body + '\n' + m.group(2), doc, count=1, flags=re.S)
+
+def source_doc(dist, path):
+    """The built English text that a translation of path is made from, or None if it is not published."""
+    if path == HOME: return home_doc(dist)
+    f = dist_file(dist, path)
+    return strip_keep(open(f, encoding='utf-8').read()) if os.path.isfile(f) else None
+
+def fill_home(doc, lang, live):
+    """Puts the list of a language's live pages ({english path: (title, description)}) into its landing page; a group
+    with no live page is left out with its heading."""
+    for g, prefix in GROUPS:
+        items = ''.join(f'<li><a class="pt" href="{tr_path(p, lang)}">{t}</a>' + (f'<br><small>{d}</small>' if d else '') + '</li>'
+                        for p, (t, d) in sorted(live.items()) if p.startswith(prefix) and p not in SITE_PAGES)
+        pat = re.compile(r'<section class="tr-group" data-group="' + g + r'">.*?</section>\n?', re.S)
+        doc = pat.sub((lambda m: m.group(0).replace(f'<!--tr-pages:{g}-->', f'<ul class="pubs">{items}</ul>')) if items else '', doc)
+    return doc
+def tr_path(path, lang): return '/' + LANGS[lang]['dir'] + '/' + ('' if path in (HOME, '/') else key_of(path) + '/')
 def tfile(path, lang): return os.path.join(TDIR, key_of(path), lang + '.json')
 def rfile(path, lang): return os.path.join(TDIR, key_of(path), f'review-{lang}.json')
 
@@ -335,7 +424,8 @@ def hreflang_block(base, en_path, langs):
 def assemble(doc, path, lang, trs, segs, base, langs):
     """The translated page: the English page with every segment replaced, then marked as a translation."""
     L = LANGS[lang]; doc = MARK.sub('', doc)
-    en_url, url = base + path, base + tr_path(path, lang)
+    en_path = '/' if path == HOME else path   # a landing page stands in for the English homepage
+    en_url, url = base + en_path, base + tr_path(path, lang)
     title = desc = None
     body = [(s, tr) for s, tr in zip(segs, trs) if s['start'] is not None]
     for s, tr in zip(segs, trs):
@@ -361,9 +451,9 @@ def assemble(doc, path, lang, trs, segs, base, langs):
         doc = doc.replace('</head>', f'<meta property="og:locale" content="{L["og_locale"]}">\n</head>', 1)
     doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc, count=1)
     doc = _ld(doc, en_url, url, L['html_lang'], title, desc)
-    doc = doc.replace('</head>', hreflang_block(base, path, langs) + '</head>', 1)
-    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]} '
-             f'<a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.</p></aside><!--/tr-->\n')
+    doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
+    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]}'
+             + (f' <a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME else '') + '</p></aside><!--/tr-->\n')
     m = re.search(r'</h1>\n?', doc)
     return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
 
@@ -379,14 +469,17 @@ def dist_file(dist, path):
     return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
 
 def build_translations(dist, base, log=print):
-    """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready'.
-    Returns {translated url: date} for the sitemap."""
-    urls = {}
-    for path in pages_with_translations():
-        src = dist_file(dist, path)
-        if not os.path.isfile(src):
+    """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready':
+    studies and methods notes first, then the site pages (whose lists show the translations now live), then each
+    language's landing page (if its text is ready and the language has a live page). Last, links between live
+    translations in one language are pointed at each other. Returns {translated url: date} for the sitemap."""
+    urls, live, written = {}, {lang: {} for lang in LANGS}, {lang: [] for lang in LANGS}
+    paths = [p for p in pages_with_translations() if p != HOME]
+    for path in [p for p in paths if p not in SITE_PAGES] + [p for p in paths if p in SITE_PAGES]:
+        f = dist_file(dist, path)
+        if not os.path.isfile(f):
             log(f'Translation skipped: {path} is not a published English page'); continue
-        doc = open(src, encoding='utf-8').read()
+        full = open(f, encoding='utf-8').read(); doc = strip_keep(full)
         ready = []
         for lang in LANGS:
             st, details = status(path, doc, lang)
@@ -398,7 +491,35 @@ def build_translations(dist, base, log=print):
             trs, _ = match(segs, load(tfile(path, lang)))
             out = dist_file(dist, tr_path(path, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(assemble(doc, path, lang, trs, segs, base, ready))
+            open(out, 'w', encoding='utf-8').write(fill_keep(assemble(doc, path, lang, trs, segs, base, ready), full, lang, live[lang]))
+            written[lang].append(out)
             urls[base + tr_path(path, lang)] = (load(rfile(path, lang)) or {}).get('date')
-        open(src, 'w', encoding='utf-8').write(mark_english(doc, path, base, ready))
+            head = {s['kind']: tr for s, tr in zip(segs, trs) if s['kind'] in ('title', 'description')}
+            live[lang][path] = (head.get('title', path), head.get('description', ''))
+        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, ready))
+    doc = home_doc(dist)
+    ready = []
+    if doc is not None:
+        for lang in LANGS:
+            st, details = status(HOME, doc, lang)
+            if st == 'ready' and live[lang]: ready.append(lang)
+            elif st == 'ready': log(f'Landing page not published: {tr_path(HOME, lang)} has no live translated page yet')
+            elif st != 'missing': log(f'Landing page not published: {tr_path(HOME, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
+        segs = extract(doc)
+        for lang in ready:
+            trs, _ = match(segs, load(tfile(HOME, lang)))
+            out = dist_file(dist, tr_path(HOME, lang))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, ready), lang, live[lang]))
+            written[lang].append(out)
+            urls[base + tr_path(HOME, lang)] = max((urls.get(base + tr_path(p, lang)) or '' for p in live[lang]), default='') or None
+        if ready:
+            f = os.path.join(dist, 'index.html')
+            english = open(f, encoding='utf-8').read()   # read before opening for writing, which empties the file
+            open(f, 'w', encoding='utf-8').write(mark_english(english, '/', base, ready))
+    for lang in LANGS:
+        targets = set(live[lang]) | ({'/'} if lang in ready else set())
+        for out in written[lang]:
+            page = open(out, encoding='utf-8').read()
+            open(out, 'w', encoding='utf-8').write(localize_links(page, lang, targets))
     return urls
