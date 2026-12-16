@@ -98,11 +98,29 @@ def social_urls():
     urls = [u.format(soc[k]) for k, _, u in SOCIAL if soc.get(k)]
     return urls + ([S['repo_url']] if S.get('repo_url') else [])
 
+def official_profiles():
+    """Every official profile for the Organization JSON-LD sameAs: social accounts, the GitHub repository, then the
+    other profiles in site.json "profiles" and the podcast directory listings (founder approval, December 16, 2026)."""
+    prof = [u for k, u in (S.get('profiles') or {}).items() if not k.startswith('_') and u]
+    pod = [(S.get('podcast') or {}).get(k) for k in ('apple_url', 'spotify_url')]
+    out = []
+    for u in social_urls() + prof + [u for u in pod if u]:
+        if u not in out: out.append(u)
+    return out
+
 def org_ld():
     b = S['base_url']
-    org = {'@type': 'Organization', '@id': b + '/#org', 'name': S['name'], 'url': b + '/', 'description': S['tagline'] + '.',
+    # Name disambiguation (founder approval, December 16, 2026): "economic node" is also a Bitcoin term, so the
+    # organisation carries its short name, the identity line and an explicit "not the Bitcoin term" description.
+    org = {'@type': 'Organization', '@id': b + '/#org', 'name': S['name'], 'url': b + '/',
+           'description': f'{S.get("identity") or S["name"]}: empirical studies of Bitcoin as an economic system.',
            'logo': {'@type': 'ImageObject', 'url': b + '/brand/avatar.png', 'width': 1000, 'height': 1000},
-           'sameAs': social_urls()}
+           'sameAs': official_profiles(),
+           'knowsAbout': ['Bitcoin economics', 'Monetary economics', 'Blockchain data analysis', 'Transaction fees', 'Empirical economics']}
+    if S.get('short_name'):
+        org['alternateName'] = [S['short_name'], f'{S["name"]} ({S["short_name"]})']
+    if S.get('disambiguation'):
+        org['disambiguatingDescription'] = S['disambiguation']
     if S.get('promise'):
         org['slogan'] = S['promise']
     if S.get('contact_email'):
@@ -113,8 +131,10 @@ def page_ld(meta, url, title):
     """JSON-LD per page type: the organisation and website on every page, then the page itself (AboutPage, ContactPage,
     CollectionPage for the register, TechArticle for a methods note, else WebPage) and its breadcrumb trail."""
     b = S['base_url']
-    graph = [org_ld(), {'@type': 'WebSite', '@id': b + '/#website', 'name': S['name'], 'url': b + '/', 'inLanguage': 'en-GB',
-                        'description': S['tagline'] + '.', 'publisher': {'@id': b + '/#org'}}]
+    site = {'@type': 'WebSite', '@id': b + '/#website', 'name': S['name'], 'url': b + '/', 'inLanguage': 'en-GB',
+            'description': f'{S.get("identity") or S["name"]}: empirical studies of Bitcoin as an economic system.', 'publisher': {'@id': b + '/#org'}}
+    if S.get('short_name'): site['alternateName'] = S['short_name']
+    graph = [org_ld(), site]
     pg = {'@type': PAGE_TYPES.get(meta['path'], 'WebPage'), '@id': url + '#page', 'url': url, 'name': title,
           'description': meta['description'], 'inLanguage': 'en-GB', 'isPartOf': {'@id': b + '/#website'},
           'publisher': {'@id': b + '/#org'}}
@@ -2882,7 +2902,8 @@ def build():
                   + ''.join(f'<image:image><image:loc>{i}</image:loc></image:image>' for i in IMAGE_SITEMAP.get(u, [])) + '</url>\n'
                   for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]
-    llms = [f'# {S["name"]}', '', f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
+    llms = [f'# {S["name"]}', '', f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
+            f'> {S["tagline"]}. Empirical Bitcoin economics: aggregate measurements from the public Bitcoin ledger, '
             'read from our own full node, published with the data and code to reproduce them. Not market signals, not investment advice.', '',
             'Two publication types: studies (original empirical findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',
@@ -2961,7 +2982,7 @@ def lang_check():
     return bad
 
 AI_CRAWLERS = ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
-               'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User')
+               'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User')
 
 def seo_check(files):
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'translate'))
