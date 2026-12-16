@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
-   "tr": "「オンチェーンデータが示している」は、ビットコインについての文章で最もよく使われ、最も確かめられていない言い回しの一つです。ビットコインの公開記録から本当に答えられる問いもあれば、答えられるように見えるだけの問いもあります。研究を設計する前に、私たちはその問いを四種類の限界のいずれかに分類します。これを観測可能性の境界と呼んでいます。このノートでは、公開済みの研究からの例とともに四つを示し、あなたがどんな主張も同じように分類できるようにします。"
+   "tr": "「オンチェーンデータが示している」は、ビットコインについての文章で最もよく使われる言い回しの一つであると同時に、その裏付けが確かめられることが最も少ない言い回しの一つでもあります。ビットコインの公開記録から本当に答えられる問いもあれば、答えられるように見えるだけの問いもあります。研究を設計する前に、私たちはその問いを四種類の限界のいずれかに分類します。この四種類の限界をまとめて「観測可能性の境界」と呼んでいます。このノートでは、公開済みの研究からの例とともに四つを示し、あなたがどんな主張も同じように分類できるようにします。"
   },
   {
    "kind": "attr",
@@ -125,7 +125,7 @@
   {
    "kind": "text",
    "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
-   "tr": "一つ目の種類は、チェーンのデータにとっての壁です。残りの三つは埋められる隙間です。四つは互いに排他的ではなく、最後の例が示すように、一つの問いが同時にいくつもの限界に当たることがあります。問いがどの限界に当たるかを知ることで、それを研究するか、設計し直すか、脇に置くかが決まります。"
+   "tr": "一つ目の種類は、チェーンのデータにとっての壁です。残りの三つは埋められる隙間です。四つは互いに排他的ではなく、末尾に挙げる例が示すように、一つの問いが同時にいくつもの限界に当たることがあります。問いがどの限界に当たるかを知ることで、それを研究するか、設計し直すか、脇に置くかが決まります。"
   },
   {
    "kind": "text",
@@ -200,7 +200,7 @@
   {
    "kind": "text",
    "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
-   "tr": "答えがデータの中にあっても、測る道具が粗すぎることがあります。<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]は各出力をその日の終値に対応させるため、日中に価格が大きく動くと、ドルで切りのよい金額として入力された支払いを見落とすことがあります。2025年の最も平穏な日には、小額の出力の 5.5% がドルで切りがよい金額でした（偶然の分を差し引いた値）。最も変動の大きい日には 1.2% でした。この差の一部は検出漏れで、一部は異なる活動によるものです。変動の大きい日にはビットコインで切りのよい金額の割合も上がっていたからです。日次の価格では、この二つを完全には切り分けられません。一時間ごと、あるいはブロックごとの価格があれば、この二つを切り分けられる可能性があります。"
+   "tr": "答えがデータの中にあっても、測る道具が粗すぎることがあります。<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]は各出力をその日の終値に対応させるため、日中に価格が大きく動くと、ドルで切りのよい金額として入力された支払いを見落とすことがあります。2025年のうち価格変動が最も小さい日々には、小額の出力の 5.5% がドルで切りがよい金額でした（偶然の分を差し引いた値）。最も変動の大きい日には 1.2% でした。この差の一部は検出漏れで、一部は異なる活動によるものです。変動の大きい日にはビットコインで切りのよい金額の出力の割合も上がっていたからです。日次の価格では、この二つを完全には切り分けられません。一時間ごと、あるいはブロックごとの価格があれば、この二つを切り分けられる可能性があります。"
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
-   "tr": "限界の存在について論拠を示すことと、実証することは別です。私たちは両者を区別します。データで示せる限界もあります。たとえば、真の答えがわかっている合成データに指標を適用したり、サンプルをチェーン全体と比較したりして示します。一方、データの作られ方から、存在が推測されるにとどまる限界もあります。そのような推測は、指標を信頼する前に検証する理由にはなりますが、問いを取り下げる理由にはなりません。私たちは、直面した限界とその種類、実証されたのか推測にとどまるのかを内部記録に随時記し、新しい研究を設計する前に必ずその記録を読みます。"
+   "tr": "限界の存在について論拠を示すことと、実証することは別です。私たちは両者を区別します。データによって実際に示された限界もあります。たとえば、真の答えがわかっている合成データに指標を適用したり、サンプルをチェーン全体と比較したりして示します。一方、データの作られ方から、存在が推測されるにとどまる限界もあります。そのような推測は、指標を信頼する前に検証する理由にはなりますが、問いを取り下げる理由にはなりません。私たちは、直面した限界とその種類、実証されたのか推測にとどまるのかを内部記録に随時記し、新しい研究を設計する前に必ずその記録を読みます。"
   },
   {
    "kind": "text",
@@ -235,12 +235,12 @@
   {
    "kind": "text",
    "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
-   "tr": "<b>「ある国でビットコインの利用が増えている。」</b>チェーンには国がありません。これは一つ目の種類です。調査や取引高などの外部の情報源が証拠を補うことはありますが、それを特定のチェーンの記録と結び付けるには独立した裏付けが必要で、できないことも多くあります。"
+   "tr": "<b>「ある国でビットコインの利用が増えている。」</b>チェーンには国を示す情報が記録されていません。これは一つ目の種類です。調査や取引高などの外部の情報源が証拠を補うことはありますが、それを特定のチェーンの記録と結び付けるには独立した裏付けが必要で、できないことも多くあります。"
   },
   {
    "kind": "text",
    "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
-   "tr": "<b>「利用者がパニックになり、次のブロックに入るために払いすぎた。」</b>支払われた手数料はチェーン上にあります。その前の競り合いには保存された mempool のデータが必要で（三つ目の種類）、パニックは意図です（一つ目）。"
+   "tr": "<b>「利用者がパニックになり、次のブロックに入るために払いすぎた。」</b>支払われた手数料はチェーン上にあります。それに先立つ手数料の競り合いを後から調べるには、保存された mempool のデータが必要で（三つ目の種類）、パニックは意図です（一つ目）。"
   },
   {
    "kind": "text",
