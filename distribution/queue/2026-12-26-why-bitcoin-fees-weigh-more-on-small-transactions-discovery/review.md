@@ -1,4 +1,4 @@
-# Outside review of 2026-12-17-why-bitcoin-fees-weigh-more-on-small-transactions-discovery
+# Outside review of 2026-12-26-why-bitcoin-fees-weigh-more-on-small-transactions-discovery
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-14, about $0.02 (one call shared by 6 posts on the same source).
 
