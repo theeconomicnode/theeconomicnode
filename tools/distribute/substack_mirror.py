@@ -233,6 +233,8 @@ def main(argv=None, api=None, today=None):
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--backfill', action='store_true')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--refresh-only', action='store_true',
+                    help='only replace earlier short posts with the full article (no new post, no email)')
     a = ap.parse_args(argv)
     today = today or dt.datetime.now(dt.timezone.utc).date()
     on = os.environ.get('SUBSTACK_ENABLED', '').strip().lower() == 'true'
@@ -251,6 +253,16 @@ def main(argv=None, api=None, today=None):
     if not a.state:
         ap.error('--state is required')
     path, rec, todo = due(a.state, today)
+    if a.refresh_only:
+        import digest
+        if api is None and not a.dry_run:
+            api = connect(cookie, pub)
+        refresh_old(rec, api, digest.publications(), a.dry_run)
+        if not a.dry_run:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            json.dump(rec, open(path, 'w'), indent=2)
+        left = [k for k, v in rec.get('backfill', {}).items() if v.get('format') != FORMAT]
+        return 1 if left else 0
     if a.backfill:
         try:
             if api is None and not a.dry_run:
