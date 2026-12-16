@@ -2,8 +2,8 @@ name: "Distribution: Substack backfill"
 # One earlier study a day on Substack, oldest first, until every published study is there (founder, December 16, 2026).
 # Weekly digests are copied by distribution-digest.yml. Code: tools/distribute/substack_mirror.py; setup: SETUP section 22.
 on:
-  schedule:
-    - cron: '17 15 * * *'     # daily 15:17 UTC (10:17 AM New York), after the morning release slot
+  # No schedule (Dec 16, 2026): Substack's Cloudflare bot check turns GitHub's servers away, so the daily post runs on
+  # the founder's PC (research repo pc/substack-run.sh, timer econ-substack). Manual runs only, e.g. task check.
   workflow_dispatch:
     inputs:
       task:
