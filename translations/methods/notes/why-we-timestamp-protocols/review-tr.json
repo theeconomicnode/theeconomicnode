@@ -1,0 +1,101 @@
+{
+ "page": "/methods/notes/why-we-timestamp-protocols/",
+ "lang": "tr",
+ "translation_sha256": "03f5585cabb8be66ec54b91a6558400f903258327cdb154f6fdf26c609e971b6",
+ "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37727,
+ "tokens_in": 9462,
+ "tokens_out": 4197,
+ "cost_usd": 0.0304,
+ "usage": {
+  "prompt_tokens": 9462,
+  "completion_tokens": 4197,
+  "total_tokens": 13659,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2928,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes what the timestamp evidence establishes, makes the December 13 disclosure read as though it covers only protocols frozen that day, and turns a statistic about reporting significant results into a claim about obtaining them.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Tekrarların yalnızca %36'sı anlamlı sonuç verdi” says that 36% of the replications yielded significant results. In the English, “did” refers back to “had reported significant results”: both percentages describe what the studies reported.",
+   "fix": "Önde gelen dergilerde yayımlanan 100 çalışma tekrarlandığında, özgün çalışmaların %97'si istatistiksel olarak anlamlı sonuçlar bildirmişti; tekrarlama çalışmalarının ise yalnızca %36'sı bu tür sonuçlar bildirdi [3, 4]."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Aynı anda birden fazla test çalıştırmanın düzeltmesi” makes it sound as though running several tests is itself being corrected. The English refers to an adjustment applied because several tests are run.",
+   "fix": "testler, eşikler ve birden fazla test birlikte yürütüldüğünde uygulanan düzeltme;"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“En geç o blok zamanında” can be read as a bound based on the clock time recorded in the block header. The English identifies the block itself as the bound and does not specify a clock time.",
+   "fix": "<b>Doğrulama.</b> Protokole ve kanıtına sahip olan herkes, Bitcoin'in blok başlıklarını kullanarak dosyanın en geç o blok oluşturulduğunda var olduğunu kontrol edebilir. Ne bize ne de takvim sunucularına güvenmek gerekir."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Belirli bir zamanda” means “at a certain time” and loses the upper bound in “by a certain time.” In the next sentence, the future form “var olamayacaksa” also obscures the retrospective condition: whether the results could already have existed before that time.",
+   "fix": "Belgenin tam olarak bu hâliyle en geç belirli bir zamanda var olduğunu kanıtlar. Çalışmanın sonuçlarının o zamandan önce var olması mümkün değilse, testler sonuçlardan önce sabitlenmiş demektir."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Sıfır, daha dar ve sonuçsuz sonuçları” drops the fixed label “sıfır sonuç (null).” The bare “sıfır” can be read as a count of results rather than as a result type covered by the publication commitment.",
+   "fix": "Buna karşı savunmamız, “sıfır sonuç (null)”, “daha dar” ve “sonuçsuz” olarak sınıflandırılan sonuçları <a href=\"/research/\">araştırma kaydında</a> yayımlama ve her çalışmanın protokolünü çalışmayla birlikte yayımlama taahhüdümüzdür."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Kendi başına zaman damgası vuruldu” can suggest that the timestamping happened unaided. The English says that the separate amendment file received its own timestamp.",
+   "fix": "Bir protokol şimdiden bir değişiklik gerektirdi; bu değişiklik ayrı bir dosya olarak yazıldı ve yine hiçbir doğrulama sonucu incelenmeden önce bu dosyaya ayrı bir zaman damgası vuruldu."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Bitcoin'e karşı kontrol edebilir” is a literal rendering of “check against Bitcoin” that can sound adversarial in Turkish. Bitcoin's records are the reference used for verification.",
+   "fix": "böylece herkes bunları Bitcoin blokzincirindeki kayıtlarla karşılaştırarak doğrulayabilir."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Protokolün yalnızca o sonraki tarihte var olduğunu” makes “only” qualify the date, suggesting that the protocol existed only on that date. In the English, “only” limits what the proof shows, and “by” sets an upper bound without ruling out earlier existence.",
+   "fix": "Bu kanıtın gösterdiği tek şey, protokolün en geç zaman damgasının sonradan vurulduğu tarihte var olduğudur."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“13 Aralık'ta dondurduğumuz her protokolü” reads as “every protocol we froze on December 13.” In the English, December 13 is when all protocols frozen up to that point were added to the public ledger, not when they were frozen.",
+   "fix": "Dondurduğumuz tüm protokolleri 13 Aralık'ta, gerçek tarihleriyle ve zaman damgasının çalıştırmadan önce mi sonra mı vurulduğu bilgisiyle birlikte herkese açık protokol defterimize ekledik; hiçbir tarih değiştirilmedi."
+  }
+ ],
+ "could_not_verify": [
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included, so their preservation in the translation could not be checked."
+ ],
+ "responses": {}
+}

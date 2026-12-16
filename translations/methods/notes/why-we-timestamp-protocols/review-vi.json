@@ -1,0 +1,172 @@
+{
+ "page": "/methods/notes/why-we-timestamp-protocols/",
+ "lang": "vi",
+ "translation_sha256": "6870eae7781f24361a1e9707866e54384513ba23b1f141c0c4bfae763d4ddeaf",
+ "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 40343,
+ "tokens_in": 9512,
+ "tokens_out": 7664,
+ "cost_usd": 0.0478,
+ "usage": {
+  "prompt_tokens": 9512,
+  "completion_tokens": 7664,
+  "total_tokens": 17176,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5652,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve the time bound established by a Bitcoin timestamp, make clear that the confirming runs used previously explored data, and state explicitly that analyses affected by changes after results are seen are relabelled exploratory.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Đóng dấu thời gian kiểm định” does not clearly say that the tests are what the authors timestamp, and the title drops “we.”",
+   "fix": "Vì sao chúng tôi đóng dấu thời gian cho các kiểm định trước khi xem kết quả"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Đóng dấu thời gian trên Bitcoin” leaves the object of timestamping unstated, and “thiếu sót ở đâu” does not clearly attribute the shortcomings to the authors.",
+   "fix": "Vì sao chúng tôi ghi lại các kiểm định của mỗi nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc này chứng minh được gì và chúng tôi còn thiếu sót ở những điểm nào."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Một quy luật” upgrades an observed pattern to a rule or regularity. The English does not establish that the pattern reflects any underlying rule.",
+   "fix": "Một mẫu hình tìm thấy trong dữ liệu hầu như luôn có thể được giải thích sau khi đã quan sát thấy nó."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Kích thước đầu ra” suggests data size rather than the amount in an output. The English “output size” does not specify which measure is intended.",
+   "fix": "If it means amount, use “theo số tiền của mỗi đầu ra (output)”; if it means data size, use “theo kích thước dữ liệu của mỗi đầu ra (output)”."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Một quy luật” makes the apparent pattern sound like an underlying rule, although the paragraph explicitly allows that it may be noise.",
+   "fix": "… chọn khoảng thời gian, ngưỡng hay nhóm so sánh khiến mẫu hình có vẻ mạnh nhất."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "In “trước khi tuyển bệnh nhân từ năm 2005,” the date can be read as referring to patient enrolment. Since 2005 refers to how long the journals have imposed the requirement.",
+   "fix": "… và kể từ năm 2005, các tạp chí y khoa hàng đầu đã yêu cầu phải đăng ký thử nghiệm trước khi bắt đầu tuyển bệnh nhân [2]."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Chỉ 36% lần lặp lại có kết quả như vậy” says the replications obtained significant results. The English says they reported significant results, using the same measure for originals and replications.",
+   "fix": "97% số nghiên cứu gốc đã báo cáo kết quả có ý nghĩa thống kê, nhưng chỉ 36% số nghiên cứu lặp lại báo cáo kết quả như vậy [3, 4]."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Giao thức cố định” can read as “a fixed protocol.” The English introduces the items that the protocol itself sets.",
+   "fix": "Mỗi nghiên cứu có một giao thức xác nhận. Giao thức này ấn định:"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Dữ liệu chính xác” can mean accurate data, rather than exactly which data are used. “Khoảng khối” also leaves the intended range of blocks unclear.",
+   "fix": "dữ liệu cụ thể sẽ dùng: dải khối, những gì được tính là một quan sát và những gì bị loại trừ;"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Dữ liệu chúng tôi đã khám phá” can mean data the authors discovered. The limitation is that the authors had already examined these same data during exploration.",
+   "fix": "Trong các nghiên cứu của chúng tôi cho đến nay, lần chạy xác nhận dùng dữ liệu mà chúng tôi đã khảo sát trong giai đoạn khám phá. Vì vậy, đây là một kiểm tra định trước chứ không phải xác nhận bằng dữ liệu giữ lại, và mỗi nghiên cứu đều nêu rõ điều này."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Không muộn hơn khối đó” compares a time directly with a block and leaves the time bound awkwardly implicit.",
+   "fix": "… rằng tệp đã tồn tại chậm nhất là khi khối đó được tạo."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Đã tồn tại vào một thời điểm nhất định” states existence at a particular time rather than expressing the upper bound in “existed by a certain time.” “Chính xác tài liệu này” also leaves the reference to its exact contents unclear.",
+   "fix": "Dấu thời gian chứng minh rằng tài liệu với đúng nội dung này đã tồn tại chậm nhất vào một thời điểm nhất định."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Cố định tài liệu, không cố định hành vi” can sound as though the timestamp prevents changes to the document but does not constrain conduct. The limitation is evidentiary: the timestamp says nothing about what the authors did.",
+   "fix": "Dấu thời gian xác nhận phiên bản tài liệu đã tồn tại, chứ không xác nhận chúng tôi đã làm gì."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Cho kết quả như ý” casts the hypothetical selection in terms of a personally desired outcome. The English says only that someone could release the protocol that worked.",
+   "fix": "Ai đó có thể đóng dấu thời gian cho nhiều giao thức và chỉ công bố giao thức có kết quả đáp ứng tiêu chí đã đặt ra."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Kết quả rỗng” without the glossary's “(null)” can be read as missing or empty results rather than the result category the authors commit to publishing.",
+   "fix": "… cam kết công bố các kết quả rỗng (null), hẹp hơn và chưa kết luận được trong <a href=\"/research/\">sổ đăng ký nghiên cứu</a> …"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Dán nhãn lại là khám phá” can mean labelling the analysis a discovery. The English says it loses its confirming status and is relabelled as exploratory analysis.",
+   "fix": "Mọi thay đổi được thực hiện sau khi đã xem kết quả đều được ghi lại, và phần phân tích chịu ảnh hưởng được gắn lại nhãn là phân tích khám phá."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Các kiểm định mà nó phải vượt qua” can make passing the tests sound like a requirement for a result to be published. The English refers to the tests against which the published result was to be assessed.",
+   "fix": "… hay đối chiếu một kết quả đã công bố với các kiểm định đặt ra để xem kết quả đó có đạt yêu cầu hay không."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Đã tồn tại vào ngày muộn hơn ấy” says the protocol existed on that later date, rather than preserving the upper bound in “existed by that later date.” The proof does not establish how much earlier the protocol existed.",
+   "fix": "Bằng chứng đó chỉ cho thấy giao thức đã tồn tại chậm nhất vào ngày muộn hơn đó."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Tháng Giêng” can be understood as the first lunar month. This reference dates the bulletin to the Gregorian months January–February 2000.",
+   "fix": "tháng 1–tháng 2 năm 2000"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 9: The supplied text does not establish whether “output size” means the amount in an output or its size in bytes.",
+  "Segments 24–25: The two OpenTimestamps commands are referenced but not supplied, so their command text could not be checked."
+ ],
+ "responses": {}
+}
