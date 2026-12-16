@@ -1,48 +1,55 @@
 {
  "page": "/_home/",
  "lang": "zh-Hans",
- "translation_sha256": "72c64b51ca55db1bf709040140da990558041e6596c86a430173c95f76ca0a07",
- "source_sha256": "ca399858cd338e51d638c130bd079a4571812a92dea34a28becc05693809ca2a",
+ "translation_sha256": "88f65f7dec4ff58944e8bddf666ad3e380626c7e4b96e8249030ce0fe3946199",
+ "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 12754,
- "tokens_in": 3101,
- "tokens_out": 2071,
- "cost_usd": 0.0135,
+ "bytes_sent": 13345,
+ "tokens_in": 3228,
+ "tokens_out": 1303,
+ "cost_usd": 0.0097,
  "usage": {
-  "prompt_tokens": 3101,
-  "completion_tokens": 2071,
-  "total_tokens": 5172,
+  "prompt_tokens": 3228,
+  "completion_tokens": 1303,
+  "total_tokens": 4531,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1799,
+   "reasoning_tokens": 983,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description and project introduction both add a claim of factual certainty that the English does not make.",
+ "verdict": "Only after the fixes below. The translation should preserve the distinction between economics and the economy, and make clear that the About page explains how the project's independence is protected.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“哪些事实” (‘what facts’) explicitly labels what the blockchain reveals as facts. The English “what the public blockchain reveals” leaves that characterization open.",
-   "fix": "Replace the clause after the colon with “公开区块链揭示了哪些与货币、人类行为和经济有关的信息。”"
+   "problem": "“与货币、人类行为和经济有关的信息” renders “economics” as “经济,” which readers are likely to understand as the economy or economic activity rather than economics as a field of inquiry.",
+   "fix": "与货币、人类行为和经济学有关的信息"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 4,
-   "problem": "“探究它揭示了……哪些事实” frames the research as identifying facts revealed by the record. The English says the project investigates what the record reveals, without assigning factual status to the results in advance.",
-   "fix": "Replace the final sentence with “我们利用这份记录开展原创实证研究，探究它揭示了哪些与货币、人类行为和经济有关的信息。”"
+   "problem": "“与货币、人类行为和经济有关的信息” again uses “经济” for “economics,” shifting the stated scope from economics as a field of inquiry to the economy or economic activity.",
+   "fix": "与货币、人类行为和经济学有关的信息"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“介绍我们是谁以及如何保护我们的独立性” can read as explaining how to protect the project's independence, or how the team protects it itself. The English describes how that independence is protected without specifying an actor.",
+   "fix": "介绍我们是谁，以及我们的独立性如何得到保障"
   }
  ],
  "could_not_verify": [],

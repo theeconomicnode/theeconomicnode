@@ -1,35 +1,45 @@
 {
  "page": "/_home/",
  "lang": "es",
- "translation_sha256": "46413b617d1b06d520cfa053b425662b9ea144e23846141a165f72d973660352",
- "source_sha256": "ca399858cd338e51d638c130bd079a4571812a92dea34a28becc05693809ca2a",
+ "translation_sha256": "1c0a6add618cbd155de05c07e7050c1ce6da56178d3fafc0491d74b574f6ae11",
+ "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 12997,
- "tokens_in": 3092,
- "tokens_out": 754,
- "cost_usd": 0.0069,
+ "bytes_sent": 13632,
+ "tokens_in": 3228,
+ "tokens_out": 666,
+ "cost_usd": 0.0066,
  "usage": {
-  "prompt_tokens": 3092,
-  "completion_tokens": 754,
-  "total_tokens": 3846,
+  "prompt_tokens": 3228,
+  "completion_tokens": 666,
+  "total_tokens": 3894,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2546,
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 701,
+   "reasoning_tokens": 512,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The translation is faithful enough to publish as a labelled translation.",
- "findings": [],
- "could_not_verify": [],
+ "verdict": "Only after the fix below. The description needs the glossary’s first-use term for “blockchain.”",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“La blockchain pública” uses the English loanword at first mention instead of the required “cadena de bloques,” leaving readers unfamiliar with “blockchain” without the Spanish term in the description.",
+   "fix": "Replace “la blockchain pública” with “la cadena de bloques pública”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the description appears on the rendered page or only as metadata."
+ ],
  "responses": {}
 }

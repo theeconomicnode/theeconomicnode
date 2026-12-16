@@ -1,48 +1,48 @@
 {
  "page": "/_home/",
  "lang": "ja",
- "translation_sha256": "77b98a20c6c0e0fec9cb101fd7ddd9df0ffcb1c7c08c53e0c7e07daa9b57d8fb",
- "source_sha256": "ca399858cd338e51d638c130bd079a4571812a92dea34a28becc05693809ca2a",
+ "translation_sha256": "3caf5f537266c16c1e345f6e37cb9cfc177e551b28b91053f4cba833fc772bd3",
+ "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 13145,
- "tokens_in": 3195,
- "tokens_out": 592,
- "cost_usd": 0.0062,
+ "bytes_sent": 13906,
+ "tokens_in": 3371,
+ "tokens_out": 1199,
+ "cost_usd": 0.0094,
  "usage": {
-  "prompt_tokens": 3195,
-  "completion_tokens": 592,
-  "total_tokens": 3787,
+  "prompt_tokens": 3371,
+  "completion_tokens": 1199,
+  "total_tokens": 4570,
   "prompt_tokens_details": {
    "cached_tokens": 2546,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 335,
+   "reasoning_tokens": 927,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title reads as research on the Bitcoin economy rather than economics research on Bitcoin, and the introductory paragraph uses a term that can be mistaken for trades rather than blockchain transactions.",
+ "verdict": "Only after the fixes below. Segment 10 should leave open who protects the project’s independence and make clear that the English fallback applies separately to each linked page.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "「ビットコイン経済の研究」 reads as “research on the Bitcoin economy.” The English title identifies economics as the field of research.",
-   "fix": "ビットコインの経済学的研究"
+   "segment": 10,
+   "problem": "「どのように独立性を守っているか」 makes the project the actor protecting its own independence. “How our independence is protected” does not specify who provides that protection.",
+   "fix": "独立性がどのように守られているか"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 4,
-   "problem": "「オンチェーン取引」 departs from the fixed term 「トランザクション」 and can be read as referring to trades. The English refers to on-chain transactions, whether or not they represent trades.",
-   "fix": "ビットコインの公開ブロックチェーンには、2009年までさかのぼるオンチェーンのトランザクションの検証可能な記録があります。"
+   "segment": 10,
+   "problem": "「これらのページがまだこの言語で読めない場合、リンク先は英語版になります」 can be read as applying to the pages collectively. “One of these pages” and “its link” make the condition and fallback specific to each page.",
+   "fix": "これらのうち、まだこの言語で読めないページについては、リンクを開くとそのページの英語版が表示されます。"
   }
  ],
  "could_not_verify": [],

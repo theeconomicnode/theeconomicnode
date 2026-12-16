@@ -1,15 +1,16 @@
 # Translation review: /es/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `46413b617d1b06d520cfa053b425662b9ea144e23846141a165f72d973660352`; 3092 tokens in, 754 out; about $0.01.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `1c0a6add618cbd155de05c07e7050c1ce6da56178d3fafc0491d74b574f6ae11`; 3228 tokens in, 666 out; about $0.01.
 
 ## Verdict
 
-Yes. The translation is faithful enough to publish as a labelled translation.
+Only after the fix below. The description needs the glossary’s first-use term for “blockchain.”
 
 ## Findings
 
-None.
+- **F1** (major, segment 2): “La blockchain pública” uses the English loanword at first mention instead of the required “cadena de bloques,” leaving readers unfamiliar with “blockchain” without the Spanish term in the description.  
+  Proposed fix: Replace “la blockchain pública” with “la cadena de bloques pública”.
 
 ## Could not verify
 
-Nothing listed.
+- Whether the description appears on the rendered page or only as metadata.
