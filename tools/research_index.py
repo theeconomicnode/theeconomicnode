@@ -150,6 +150,9 @@ def errors(root=ROOT):
                 if not e['note'].get(f): out.append(f'{tag}: note.{f} missing')
                 w = check_text(e['note'].get(f))
                 if w: out.append(f'{tag}: note.{f} uses verdict wording "{w}": describe the evidence, never judge the claim')
+    for e in entries:
+        for sl in e.get('related_studies') or []:
+            if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', str(sl)): out.append(f'{e.get("id")}: related_studies entry {sl!r} is not a study slug')
     for c in (c for e in entries for c in e.get('cited_by') or []):
         if c.get('relation') and c['relation'] not in RELATIONS:
             out.append(f'{c["slug"]}: prior_work relation {c["relation"]!r} must be one of {", ".join(RELATIONS)}')
@@ -224,92 +227,124 @@ def ld(S, root=ROOT):
     return [{'@type': 'ItemList', '@id': f'{b}/research-index/#works', 'name': 'Bitcoin economics research index', 'itemListElement': items}]
 
 
+# Type filter groups on the page (founder, Dec 16, 2026: organised like Our World in Data, filterable and searchable).
+TYPES = {'journal': 'Journal or conference paper', 'working': 'Working paper or preprint', 'report': 'Report or article'}
+TYPE_OF = {'journal article': 'journal', 'conference paper': 'journal', 'working paper': 'working', 'preprint': 'working',
+           'thesis': 'working'}
+
+
+def our_studies(e, root=ROOT):
+    """[(slug, title)] of our published studies most relevant to a work: those that cite it, else the first published
+    study in its curated `related_studies` (slugs). Unpublished studies are never shown."""
+    pub = {slug: title for slug, title, _ in published(root)}
+    out = [(c['slug'], c['title']) for c in e.get('cited_by') or [] if c['slug'] in pub]
+    if not out:
+        out = [(sl, pub[sl]) for sl in e.get('related_studies') or [] if sl in pub][:1]
+    return out
+
+
 def body(S, root=ROOT):
     e_ = html.escape
     entries, datasets, topics, _ = merged(root)
     read = [x for x in entries if assessed(x) or read_only(x)]
+    def how_read(x):
+        return '; '.join(f'For <a href="/research/{r["slug"]}/">{e_(r["title"])}</a>: {e_(r["how"])}' for r in x['reads']) \
+            or e_((x.get('read') or {}).get('how', ''))
     def item(x):
-        h = (f'<li class="ri-item" id="{e_(x["id"])}" data-topics="{e_(" ".join(x.get("topics") or []))}">'
+        ours = our_studies(x, root); isread = assessed(x) or read_only(x)
+        typ = TYPE_OF.get(x.get('kind'), 'report')
+        text = ' '.join([credit(x), x['title'], x.get('venue', ''), (x.get('note') or {}).get('finding', '')] + [t for _, t in ours]).lower()
+        h = (f'<li class="ri-item" id="{e_(x["id"])}" data-topics="{e_(" ".join(x.get("topics") or []))}" data-type="{typ}" '
+             f'data-read="{int(isread)}" data-ours="{int(bool(ours))}" data-text="{e_(text)}">'
              f'<p class="ri-cite">{e_(credit(x))}. <a href="{e_(x["url"])}"><cite>{e_(x["title"])}</cite></a>'
-             + (f'. {e_(x["venue"])}' if x.get('venue') else '') + '.</p>')
-        tl = ' · '.join(e_(topics[t]) for t in x.get('topics') or [] if t in topics)
+             + (f'. {e_(x["venue"])}' if x.get('venue') else '') + '.</p><p class="ri-meta">'
+             + ('<span class="ri-badge ri-read">Read in full</span>' if isread else '<span class="ri-badge ri-listed">Listed, not assessed</span>')
+             + (' <span class="ri-ours">Our study: ' + ', '.join(f'<a href="/research/{sl}/">{e_(t)}</a>' for sl, t in ours) + '</span>'
+                if ours else ' <span class="ri-ours ri-none">Not yet studied by TEN</span>') + '</p>')
+        more = ''
         if assessed(x):
             n = x['note']
-            how = '; '.join(f'For <a href="/research/{r["slug"]}/">{e_(r["title"])}</a>: {e_(r["how"])}' for r in x['reads']) \
-                or e_(x['read']['how'])
-            h += ('<p class="ri-badge ri-read">Read in full</p><dl class="ri-note">'
-                  f'<dt>What it found</dt><dd>{e_(n["finding"])}</dd>'
-                  f'<dt>Method</dt><dd>{e_(n["method"])}</dd>'
-                  f'<dt>Data</dt><dd>{e_(n["data"])}</dd>'
-                  f'<dt>How solid the evidence is</dt><dd>{e_(n["evidence"])}</dd>'
-                  f'<dt>How we read it</dt><dd>{how}</dd></dl>')
+            more += (f'<dl class="ri-note"><dt>What it found</dt><dd>{e_(n["finding"])}</dd><dt>Method</dt><dd>{e_(n["method"])}</dd>'
+                     f'<dt>Data</dt><dd>{e_(n["data"])}</dd><dt>How solid the evidence is</dt><dd>{e_(n["evidence"])}</dd>'
+                     f'<dt>How we read it</dt><dd>{how_read(x)}</dd></dl>')
         elif read_only(x):
             y = next((y for y in x['reads'] if y.get('finding')), x['reads'][0])
-            how = '; '.join(f'For <a href="/research/{r["slug"]}/">{e_(r["title"])}</a>: {e_(r["how"])}' for r in x['reads'])
             dp = ' · '.join(v for v in (y.get('data'), y.get('period')) if v)
-            h += ('<p class="ri-badge ri-read">Read in full</p><dl class="ri-note">'
-                  + (f'<dt>What it found</dt><dd>{e_(y["finding"])}</dd>' if y.get('finding') else '')
-                  + (f'<dt>Data</dt><dd>{e_(dp)}</dd>' if dp else '')
-                  + '<dt>How solid the evidence is</dt><dd>Our assessment is not written yet.</dd>'
-                  f'<dt>How we read it</dt><dd>{how}</dd></dl>')
-        else:
-            why = e_(x['listed_reason']) if x.get('listed_reason') else \
-                'We have not read this in full, so we say nothing about its findings or its evidence.'
-            h += f'<p class="ri-badge ri-listed">Listed, not assessed</p><p class="ri-why">{why}</p>'
-            if x.get('cited_by'):
-                h += ('<p class="ri-used">Credited in our studies: ' + ', '.join(f'<a href="/research/{c["slug"]}/">{e_(c["title"])}</a>'
-                      for c in x['cited_by']) + '.</p>')
+            more += ('<dl class="ri-note">' + (f'<dt>What it found</dt><dd>{e_(y["finding"])}</dd>' if y.get('finding') else '')
+                     + (f'<dt>Data</dt><dd>{e_(dp)}</dd>' if dp else '')
+                     + f'<dt>How solid the evidence is</dt><dd>Our assessment is not written yet.</dd><dt>How we read it</dt><dd>{how_read(x)}</dd></dl>')
         resp = [c for c in x.get('cited_by') or [] if c.get('relation') or c.get('comparison')]
         if resp:
-            h += ('<div class="ri-resp"><p class="ri-resp-h">How our studies respond</p><ul>' + ''.join(
+            more += ('<div class="ri-resp"><p class="ri-resp-h">How our studies respond</p><ul>' + ''.join(
                 f'<li><a href="/research/{c["slug"]}/">{e_(c["title"])}</a>'
                 + (f' <span class="ri-rel">{e_(RELATIONS.get(c["relation"], c["relation"]))}</span>' if c.get('relation') else '')
                 + (f': {e_(c["comparison"])}' if c.get('comparison') else '') + '</li>' for c in resp) + '</ul></div>')
-        if tl: h += f'<p class="ri-topics">{tl}</p>'
+        if x.get('listed_reason'): more += f'<p class="ri-why">{e_(x["listed_reason"])}</p>'
+        if more: h += f'<details class="ri-more"><summary>{"Our notes" if isread else "More"}</summary>{more}</details>'
         return h + '</li>'
-    chips = ''.join(f'<a class="chip" href="?topic={k}" data-topic="{k}">{e_(v)}</a>' for k, v in topics.items())
     secs = ''
     for k, v in topics.items():
-        xs = sorted((x for x in _sort(entries) if (x.get('topics') or ['methods'])[0] == k), key=lambda x: not (assessed(x) or read_only(x)))  # read in full first
-        if xs: secs += f'<section class="ri-sec" id="{k}"><h2>{e_(v)}</h2><ol class="ri-list">' + ''.join(item(x) for x in xs) + '</ol></section>'
-    ds = ''.join(f'<li class="ri-item" id="data-{e_(x["id"])}"><p class="ri-cite"><a href="{e_(x["url"])}">{e_(x["name"])}</a>, {e_(x["publisher"])}.</p>'
-                 f'<dl class="ri-note"><dt>What it measures</dt><dd>{e_(x["measures"])}</dd>'
+        xs = sorted((x for x in _sort(entries) if (x.get('topics') or ['methods'])[0] == k), key=lambda x: not (assessed(x) or read_only(x)))
+        if xs: secs += (f'<section class="ri-sec" id="{k}"><h2>{e_(v)} <small class="ri-n">{len(xs)}</small></h2>'
+                        f'<ol class="ri-list">' + ''.join(item(x) for x in xs) + '</ol></section>')
+    ds = ''.join(f'<li class="ri-item ri-ds" id="data-{e_(x["id"])}"><p class="ri-cite"><a href="{e_(x["url"])}">{e_(x["name"])}</a>, {e_(x["publisher"])}.</p>'
+                 f'<p class="ri-meta">{e_(x["measures"])}</p><details class="ri-more"><summary>License and limits</summary><dl class="ri-note">'
                  + (f'<dt>Coverage</dt><dd>{e_(x["coverage"])}</dd>' if x.get('coverage') else '')
-                 + f'<dt>License</dt><dd>{e_(x["licence"])}</dd><dt>Limits</dt><dd>{e_(x["limits"])}</dd></dl></li>' for x in datasets)
+                 + f'<dt>License</dt><dd>{e_(x["licence"])}</dd><dt>Limits</dt><dd>{e_(x["limits"])}</dd></dl></details></li>' for x in datasets)
+    topt = ''.join(f'<option value="{k}">{e_(v)}</option>' for k, v in topics.items())
+    yopt = ''.join(f'<option value="{k}">{e_(v)}</option>' for k, v in TYPES.items())
+    filt = ('<form class="ri-filter" role="search" hidden onsubmit="return false">'
+            '<label class="ri-q"><span>Search</span><input type="search" id="ri-q" placeholder="Author, title or subject" autocomplete="off"></label>'
+            f'<label><span>Topic</span><select id="ri-topic"><option value="">All topics</option>{topt}</select></label>'
+            f'<label><span>Type</span><select id="ri-type"><option value="">All types</option>{yopt}</select></label>'
+            '<label class="ri-cb"><input type="checkbox" id="ri-read"> Read in full</label>'
+            '<label class="ri-cb"><input type="checkbox" id="ri-ours"> With our study</label>'
+            '<p class="ri-count" id="ri-count" aria-live="polite"></p></form>')
     return (RI_CSS + '<h1>Bitcoin economics research index</h1>'
-            '<p class="lede">Serious papers and reports on Bitcoin as an economic system, with full credit to their authors and a '
-            'link to every original. Where we have read a work in full, a plain note says what it found, how, from what data, '
-            'and how solid the evidence is.</p>'
-            f'<p>{len(entries)} works, {len(read)} of them read in full. Works we have not read in full are listed without any assessment: '
-            'we never judge research from its abstract. The notes describe evidence and its limits; they do not score '
-            'anyone\'s claims as true or false. Under each work our studies cite, we say how our result relates to it. The list grows as each of our studies checks the earlier research on its question; it is not '
-            'a complete review of the literature. Missing something? <a href="/contact/">Tell us</a>.</p>'
-            '<p class="ri-links">For programs and AI tools: <a href="/research-index.json">research-index.json</a> (CC BY 4.0 for our notes). '
-            'See also our <a href="/research/">own studies</a> and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome '
-            'Bitcoin Economics</a> reading list.</p>'
-            f'<nav class="chips" aria-label="Topics">{chips}<a class="chip" href="#data-sources">Data sources</a></nav>'
-            + secs +
+            '<p class="lede">Papers and reports on Bitcoin as an economic system, credited to their authors and linked to the original. '
+            'Each one shows our most relevant study, if we have one.</p>'
+            f'<p>{len(entries)} works, {len(read)} read in full. Where we have read a work in full, "Our notes" says what it found, how, '
+            'from what data and how solid the evidence is, and how our result relates to it. Works we have not read in full are listed without any '
+            'assessment: we never judge research from its abstract, and we never score anyone\'s claims as true or false. The list grows as each of our '
+            'studies checks the earlier research on its question; it is not a complete review of the literature. Missing something? '
+            '<a href="/contact/">Tell us</a>.</p>'
+            + filt + secs +
             '<section class="ri-sec" id="data-sources"><h2>Data sources</h2><p>Outside datasets we use or have assessed for Bitcoin economics: '
             'what each measures, its license and its limits. This is not a catalog of metrics.</p>'
-            f'<ol class="ri-list">{ds}</ol></section>' + RI_JS)
+            f'<ol class="ri-list">{ds}</ol></section>'
+            '<p class="ri-links">For programs and AI tools: <a href="/research-index.json">research-index.json</a> (CC BY 4.0 for our notes). '
+            'See also our <a href="/research/">own studies</a> and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome '
+            'Bitcoin Economics</a> reading list.</p>' + RI_JS)
 
 
-RI_CSS = ('<style>.ri-sec{margin:28px 0;padding-top:8px;border-top:1px solid var(--rule,#ddd)}.ri-list{list-style:none;padding:0}'
-          '.ri-item{margin:18px 0}.ri-cite{margin:0 0 4px}.ri-badge{display:inline-block;font-size:.8em;padding:1px 8px;border-radius:9px;margin:2px 0 6px}'
+RI_CSS = ('<style>.ri-sec{margin:28px 0;padding-top:8px;border-top:1px solid var(--rule,#ddd)}.ri-list{list-style:none;padding:0;margin:0}'
+          '.ri-n{font-size:.55em;font-weight:400;color:var(--ink2,#5f5f5f);vertical-align:middle}'
+          '.ri-item{margin:0;padding:12px 0;border-bottom:1px solid var(--rule,#eee)}.ri-cite{margin:0 0 4px}.ri-meta{margin:0;font-size:.9em;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}'
+          '.ri-badge{display:inline-block;font-size:.85em;padding:1px 8px;border-radius:9px}'
           '.ri-read{background:#e6f2ea;color:#1d5a32}.ri-listed{background:#eee;color:#555}@media (prefers-color-scheme:dark){.ri-read{background:#1d3a28;color:#cfe8d6}'
-          '.ri-listed{background:#333;color:#ccc}}.ri-note{margin:0 0 0 2px;font-size:.95em}.ri-note dt{font-weight:600;margin-top:4px}'
-          '.ri-note dd{margin:0 0 2px 0}.ri-why,.ri-used,.ri-topics{font-size:.9em;margin:2px 0;color:var(--ink2,#5f5f5f)}'
-          '.ri-resp{font-size:.93em;margin:6px 0 2px;padding:6px 10px;border-left:3px solid var(--rule,#ccc)}.ri-resp ul{margin:2px 0;padding-left:18px}'
+          '.ri-listed{background:#333;color:#ccc}}.ri-none{color:var(--ink2,#5f5f5f)}.ri-more{margin-top:4px;font-size:.95em}.ri-more>summary{cursor:pointer;font-size:.9em}'
+          '.ri-note{margin:4px 0 0 2px}.ri-note dt{font-weight:600;margin-top:4px}.ri-note dd{margin:0 0 2px 0}.ri-why{font-size:.9em;margin:4px 0;color:var(--ink2,#5f5f5f)}'
+          '.ri-resp{font-size:.95em;margin:8px 0 2px;padding:6px 10px;border-left:3px solid var(--rule,#ccc)}.ri-resp ul{margin:2px 0;padding-left:18px}'
           '.ri-resp-h{font-weight:600;margin:0}.ri-rel{font-style:italic}'
-          '.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{border:1px solid var(--rule,#ccc);border-radius:14px;padding:2px 10px;'
-          'text-decoration:none;font-size:.9em}.chip.on{font-weight:600}</style>')
-# ?topic=<id> shows only that topic's entries (as /charts/ does); without JavaScript everything stays visible.
-RI_JS = ('<script>(function(){var t=new URLSearchParams(location.search).get("topic");if(!t)return;'
-         'document.querySelectorAll(".ri-sec").forEach(function(s){if(s.id!=="data-sources"){var n=0;s.querySelectorAll(".ri-item").forEach(function(i){'
-         'var on=(" "+i.dataset.topics+" ").indexOf(" "+t+" ")>=0;i.hidden=!on;if(on)n++;});s.hidden=!n;}});'
-         'var c=document.querySelector(\'.chip[data-topic="\'+t+\'"]\');if(c)c.classList.add("on");'
-         'document.querySelectorAll(".ri-item[data-topics]").forEach(function(i){if(!i.hidden){var s=i.closest(".ri-sec");s.hidden=false;}});'
-         '})();</script>')
+          '.ri-filter{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:18px 0 4px;padding:12px;border:1px solid var(--rule,#ddd);border-radius:8px}'
+          '.ri-filter label{display:flex;flex-direction:column;font-size:.85em;gap:3px}.ri-filter .ri-q{flex:1 1 100%}'
+          '.ri-filter input[type=search],.ri-filter select{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid var(--rule,#bbb);border-radius:6px;background:transparent;color:inherit}'
+          '.ri-filter select option{color:#111}.ri-filter .ri-cb{flex-direction:row;align-items:center;gap:6px;font-size:.95em}'
+          '.ri-count{flex:1 1 100%;margin:0;font-size:.85em;color:var(--ink2,#5f5f5f)}.ri-links{font-size:.9em;margin-top:28px}</style>')
+# Search and filters, all on the page (no server). ?topic=<id> and ?q=<text> preset them; without JavaScript everything shows.
+RI_JS = ('<script>(function(){var f=document.querySelector(".ri-filter");if(!f)return;f.hidden=false;'
+         'var q=document.getElementById("ri-q"),tp=document.getElementById("ri-topic"),ty=document.getElementById("ri-type"),'
+         'rd=document.getElementById("ri-read"),ou=document.getElementById("ri-ours"),ct=document.getElementById("ri-count"),'
+         'items=[].slice.call(document.querySelectorAll(".ri-item[data-text]")),u=new URLSearchParams(location.search);'
+         'if(u.get("topic"))tp.value=u.get("topic");if(u.get("q"))q.value=u.get("q");'
+         'function run(){var w=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0;'
+         'items.forEach(function(i){var on=(!tp.value||(" "+i.dataset.topics+" ").indexOf(" "+tp.value+" ")>=0)&&(!ty.value||i.dataset.type===ty.value)'
+         '&&(!rd.checked||i.dataset.read==="1")&&(!ou.checked||i.dataset.ours==="1")&&w.every(function(x){return i.dataset.text.indexOf(x)>=0});'
+         'i.hidden=!on;if(on)n++;});'
+         'document.querySelectorAll(".ri-sec").forEach(function(s){if(s.id==="data-sources")return;var k=s.querySelectorAll(".ri-item[data-text]:not([hidden])").length;'
+         's.hidden=!k;var c=s.querySelector(".ri-n");if(c)c.textContent=k;});'
+         'var all=n===items.length;ct.textContent=all?items.length+" works":n+" of "+items.length+" works"+(n?"":". Try fewer words or another topic.");}'
+         '[q,tp,ty,rd,ou].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});run();})();</script>')
 
 
 def llms_section(S, root=ROOT):
