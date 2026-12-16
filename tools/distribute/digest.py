@@ -162,6 +162,7 @@ def compose(items, today):
                 L += [f"**What it doesn't show.** {it['limitation']}", '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
     L += ['---', '', f'Everything we publish is listed in the research register: {SITE}/research/. '
+          f'Our key charts, one per study, in a monthly chartbook: {SITE}/charts/#chartbook. '
           'Text and charts CC BY 4.0. Research, not financial advice.', '',
           f'You get this because you subscribed at {SITE}/subscribe/. One email a week, only in weeks with something new.']
     return subject, '\n'.join(L) + '\n'
