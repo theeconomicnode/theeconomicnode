@@ -320,7 +320,7 @@ def layer1_glossary_errors(page):
         for m in PAGE_TOP_RE.finditer(txt):
             k = _term_key(m.group(0))
             before, after = txt[max(0, m.start() - 2):m.start()], txt[m.end():m.end() + 14]
-            if k not in glossed and (before.endswith('(') or re.match(r'\s*\)|"?\s*(?:\(|,\s+(?:a|an|the|which|meaning|that is)\b|\s+(?:is|are|means)\b|:)', after)):
+            if k not in glossed and (before.endswith('(') or re.search(r'(?i)\(\s*technically\b[^()]*$', txt[max(0, m.start() - 60):m.start()]) or re.match(r'\s*\)|"?\s*(?:\(|,\s+(?:a|an|the|which|meaning|that is)\b|\s+(?:is|are|means)\b|:)', after)):
                 glossed.add(k)   # explained in words on the spot: "typical (median)", "velocity, a measure of ...", "(Technically, ...)"
                 continue
             if k not in glossed:
