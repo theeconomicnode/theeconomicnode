@@ -94,14 +94,16 @@ def check(args, cfg):
 
 
 def list_items(bs, list_uri):
+    """The list's items, read from our own repository (the app view can lag behind a list that was just created)."""
     items, cursor = [], None
     while True:
-        params = {'list': list_uri, 'limit': 100}
+        params = {'repo': bs.did, 'collection': 'app.bsky.graph.listitem', 'limit': 100}
         if cursor: params['cursor'] = cursor
-        res = bs.call('get', 'app.bsky.graph.getList', params=params)
-        items += res.get('items', [])
+        res = bs.call('get', 'com.atproto.repo.listRecords', params=params)
+        items += [{'subject': {'did': r['value']['subject']}, 'uri': r['uri']}
+                  for r in res.get('records', []) if r.get('value', {}).get('list') == list_uri]
         cursor = res.get('cursor')
-        if not cursor or not res.get('items'):
+        if not cursor or not res.get('records'):
             return items
 
 
