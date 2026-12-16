@@ -1,4 +1,4 @@
-# Outside review of 2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-shared-gain
+# Outside review of 2026-12-19-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-shared-gain
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.02 (one call shared by 5 posts on the same source).
 
