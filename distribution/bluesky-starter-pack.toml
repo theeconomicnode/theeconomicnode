@@ -11,15 +11,16 @@
 [pack]
 rkey = "bitcoin-econ"          # record names of the pack and its list on our account (never change)
 name = "Bitcoin Economics"
-description = "Organisations publishing research and data on Bitcoin, money and monetary economics, plus our Bitcoin Economics feed. Made by The Economic Node (theeconomicnode.com)."
+description = "Organisations publishing research and data on money and monetary economics, plus our Bitcoin Economics feed. Made by The Economic Node (theeconomicnode.com)."
 min_accounts = 7               # the pack is not published with fewer
 
 # Bluesky handles, one per organisation. A handle that no longer resolves is skipped and reported.
+# Checked December 16, 2026 (task starter-check): not on Bluesky, so left out until they are: mempool.space,
+# bitcoinpolicy.org, ccaf.io, bis.org, imf.org, stlouisfed.org, bankofengland.co.uk. No Bitcoin-specific research
+# organisation was found on Bluesky; add one here when it appears.
 accounts = [
-  # Bitcoin data and research
-  "mempool.space", "bitcoinpolicy.org", "ccaf.io",
-  # Monetary economics, central-bank and international research
-  "bis.org", "imf.org", "ecb.europa.eu", "stlouisfed.org", "federalreserve.gov", "bankofengland.co.uk",
+  # Monetary economics and central-bank research
+  "ecb.europa.eu", "federalreserve.gov",
   # Economics research institutes and journals
   "nber.org", "cepr.org", "aeajournals.bsky.social", "niesrorg.bsky.social", "inet-complexity.bsky.social",
   "cagewarwick.bsky.social", "piie.com", "brookings.edu",
