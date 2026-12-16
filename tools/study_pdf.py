@@ -11,7 +11,8 @@ PDF of the full text. For each built study page (dist/research/<slug>/index.html
      collapsed layer opened, navigation, footer, audio and video hidden, links shown as text;
   2. checks the result is a real PDF, then saves it as dist/research/<slug>/<slug>.pdf;
   3. only then adds <meta name="citation_pdf_url"> to the page and a "PDF" button next to the BibTeX button.
-A page whose PDF fails keeps no PDF tag, so Scholar is never pointed at a missing file. The PDF is the page itself:
+A page whose PDF fails keeps no PDF tag, so Scholar is never pointed at a missing file.
+It also prints each monthly chartbook edition (dist/chartbook/<YYYY-MM>/) and links the PDF from the chartbook pages. The PDF is the page itself:
 no text is written for it, so it cannot say anything the published page does not.
 Standard library only; Chrome is found as tools/cards/card.py finds it (CHROME=/path overrides).
 """
@@ -54,6 +55,26 @@ def tag_page(doc, slug, base_url):
                  doc, count=1)
     doc = re.sub(r'(cite\.bib" download>BibTeX</a>)', lambda m: m.group(1) + f' <a class="cbtn" href="{slug}.pdf">PDF</a>', doc, count=1)
     return doc
+
+
+def chartbooks(dist):
+    """Each monthly chartbook edition (build.py, tools/chartbook.py): dist/chartbook/<YYYY-MM>/index.html."""
+    base = os.path.join(dist, 'chartbook')
+    for eid in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        page = os.path.join(base, eid, 'index.html')
+        if re.fullmatch(r'\d{4}-\d{2}', eid) and os.path.isfile(page):
+            yield eid, page, open(page, encoding='utf-8').read()
+
+
+def tag_chartbook(dist, eid):
+    """Puts the PDF link in place of the edition's <!-- chartbook-pdf:<id> --> marker on every chartbook page."""
+    from chartbook import pdf_name
+    link = f'<a class="cbtn" href="/chartbook/{eid}/{pdf_name(eid)}" download>Download this edition as a PDF</a> ·'
+    for f in [os.path.join(dist, 'chartbook', 'index.html')] + [p for _, p, _ in chartbooks(dist)]:
+        if os.path.isfile(f):
+            doc = open(f, encoding='utf-8').read()
+            if f'<!-- chartbook-pdf:{eid} -->' in doc:
+                open(f, 'w', encoding='utf-8').write(doc.replace(f'<!-- chartbook-pdf:{eid} -->', link))
 
 
 def is_pdf(path):
@@ -107,6 +128,28 @@ def main(argv):
                 if os.path.exists(out):
                     os.remove(out)
                 print(f'study_pdf: {slug} FAILED ({type(e).__name__}: {str(e)[:200]}); page keeps no PDF tag')
+            finally:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
+        # The monthly chartbook: one PDF per edition; the page links it only once it exists.
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        from chartbook import pdf_name
+        for eid, page, doc in list(chartbooks(a.dist)):
+            tmp = os.path.join(os.path.dirname(page), '__print.html')
+            out = os.path.join(os.path.dirname(page), pdf_name(eid))
+            try:
+                open(tmp, 'w', encoding='utf-8').write(print_copy(doc))
+                render(chrome, f'http://127.0.0.1:{srv.server_port}/chartbook/{eid}/__print.html', out)
+                if not is_pdf(out):
+                    raise RuntimeError('output is not a PDF or is too small')
+                tag_chartbook(a.dist, eid)
+                made += 1
+                print(f'study_pdf: chartbook {eid} ({os.path.getsize(out) // 1024} KB)')
+            except Exception as e:
+                failed += 1
+                if os.path.exists(out):
+                    os.remove(out)
+                print(f'study_pdf: chartbook {eid} FAILED ({type(e).__name__}: {str(e)[:200]}); page keeps no PDF link')
             finally:
                 if os.path.exists(tmp):
                     os.remove(tmp)

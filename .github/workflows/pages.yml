@@ -2,6 +2,10 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
+  # Daily rebuild (founder approval, December 16, 2026): the release calendar drops past dates and a new chartbook
+  # edition appears on the 1st of each month without waiting for a merge (tools/chartbook.py).
+  schedule:
+    - cron: '23 9 * * *'
   workflow_dispatch:
     inputs:
       indexnow_all:
