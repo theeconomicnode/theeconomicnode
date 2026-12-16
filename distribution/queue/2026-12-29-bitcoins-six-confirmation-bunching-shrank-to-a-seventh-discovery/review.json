@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-29-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
+ "post_sha256": "c1e653ade249ef4fa31a3c89dc5f7c619ba2a4c6a355b505d409b1febd276cd5",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "73bebb97b087fc7dcfe104b13fe3ea02f8985d0e6ea229a6bc372dd4d0148d70",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0154,
+ "usage": {
+  "prompt_tokens": 22160,
+  "completion_tokens": 9451,
+  "total_tokens": 31611,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3387,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The figures are published, but the standalone post does not say what 0.14 compares, which baseline it comes from, or when the value-band comparison was made.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr discovery-card alt",
+   "problem": "“0.14” followed by “The pattern did not shrink in one step” never identifies the pattern or explains the ratio. It is the size of the six-to-seven-block spending pattern in 2022 to 2025 relative to 2015 to 2018 on the deciding baseline, not a share of spenders or coins. The second baseline gives 0.01, so the amount remaining is not robust to that choice.",
+   "fix": "Lead with “Extra coin spends at six confirmations, clearly bunched in 2015 to 2018, shrank to about a seventh of that size by 2022 to 2025 on the measure set in advance.” Label 0.14 as that ratio and add “On the second baseline, also fixed in advance, it was close to nothing (0.01).”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr discovery-card alt",
+   "problem": "“The largest coins showed 15.5 points less of it than mid-size coins” follows a series running past 2022 without restricting the comparison to 2015 to 2018. The estimate is for two specific output-value bands in those four years pooled.",
+   "fix": "Use “Coins of 1 BTC or more showed 15.5 points less six-block bunching than 100,000 to 10 million sat coins, 2015 to 2018” and specify “taken together”."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr discovery-card alt",
+   "problem": "“Under 4 from 2023” has no endpoint in either the copy or the card. The tested years end in 2025; the study does not establish that the level continued beyond its observations through November 2026.",
+   "fix": "Use “from 2023 to 2025 between +1.8 and +3.3”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr discovery-card alt",
+   "problem": "“Went from 21 to 30 points in 2015 to 2018” can read as a rise between the endpoints, rather than the range of annual estimates.",
+   "fix": "Use “From 2015 to 2018 the bunching stood out every year”, followed by “21 to 30 percentage points”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered discovery card matches its supplied alt text."
+ ],
+ "responses": {}
+}

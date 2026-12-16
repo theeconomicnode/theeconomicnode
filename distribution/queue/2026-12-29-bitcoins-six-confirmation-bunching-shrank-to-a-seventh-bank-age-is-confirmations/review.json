@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-29-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-age-is-confirmations",
+ "post_sha256": "b816840989dac913e6043d5f925ae1cd86ac195b577b26db3dc059738836d2bc",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "73bebb97b087fc7dcfe104b13fe3ea02f8985d0e6ea229a6bc372dd4d0148d70",
+ "source_sent": true,
+ "reviewed_with": 9,
+ "cost_usd": 0.0154,
+ "usage": {
+  "prompt_tokens": 22160,
+  "completion_tokens": 9451,
+  "total_tokens": 31611,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3387,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The example is supported. Bluesky and Nostr should specify when the coin had six confirmations, as X already does.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Spent in block 800,006, it had six confirmations” leaves it unclear whether block 800,006 is included. Six is the count just before that block.",
+   "fix": "Add “just before the spending block” after “six confirmations”."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Created in block 800,000 and spent in block 800,006” is a useful worked example, but it is not a finding from the study. As a standalone methods post, it explains how to count confirmations without saying what that count helped the study find.",
+   "fix": "If this is a finding post, add: “Extra coin spends at six confirmations, clearly bunched in 2015 to 2018, shrank to about a seventh of that size by 2022 to 2025 on the measure set in advance.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
