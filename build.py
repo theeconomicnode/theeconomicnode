@@ -18,7 +18,7 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
 # Footer columns: (heading, [(label, href)]). Social accounts and the feed are appended to Connect from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Licence', '/licence/'), ('Verify our files', '/verify/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]),
           ('Connect', [('Contact', '/contact/'), ('Media kit', '/media-kit/'), ('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
@@ -136,6 +136,7 @@ def page_ld(meta, url, title):
                       'image': b + meta.get('image', S['og_image']), 'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
                       'isPartOf': {'@id': url + '#page'}})
     graph.insert(2, pg)
+    graph += meta.get('ld_list') or []    # e.g. /data/'s list of datasets
     for n in meta.get('ld_extra') or []:  # e.g. a chart page's ImageObject (chart_pages)
         graph.append(n); pg['primaryImageOfPage'] = {'@id': n['@id']}
     return {'@context': 'https://schema.org', '@graph': graph}
@@ -1953,6 +1954,65 @@ CHART_CSS = ('<style>.chart-page{margin:16px 0}.chart-page img{width:100%;height
              '.chart-study{margin:14px 0 22px}.chart-study h3{margin-bottom:8px}.chart-key{grid-template-columns:minmax(0,560px)}'
              '.chart-more>summary{cursor:pointer;margin:6px 0}</style>')
 
+def data_page():
+    """(meta, body) for /data/: every published dataset in one place for teachers and students (founder, December 16,
+    2026: our CC0 datasets as ready-made examples for economics courses). Only published files and study.json fields."""
+    e = html.escape; b = S['base_url']
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'distribute'))
+    from datasets import mirror_slug
+    secs, items = [], []
+    for st in sorted((x for x in REG['studies'] if x.get('published') and (x.get('kind') or 'study') == 'study'),
+                     key=lambda x: x.get('date') or '', reverse=True):
+        slug = st['slug']; sj = json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8'))
+        csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
+        if not csvs:
+            continue
+        files = []
+        for f in csvs:
+            with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
+                n = sum(1 for _ in fh) - 1
+            cols = measured_variables(slug, [f'data/{f}'])
+            table = ''.join(f'<tr><td><code>{e(c["name"])}</code></td><td>{e(c.get("description", ""))}</td></tr>' for c in cols)
+            files.append(f'<li><a href="/research/{slug}/data/{f}"><code>{e(f)}</code></a>, {n:,} rows, {len(cols)} columns'
+                         f'<details><summary>Columns</summary><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead>'
+                         f'<tbody>{table}</tbody></table></details></li>')
+        oq = [q['text'] for q in (sj.get('open_questions') or []) if q.get('text')][:2]
+        ms = mirror_slug(slug); first = csvs[0]
+        api = str(sj.get('version') or st.get('version') or '1').split('.')[0] or '1'   # as tools/corpus.py
+        secs.append(
+            f'<section class="data-set" id="{slug}"><h2><a href="/research/{slug}/">{e(st["title"])}</a></h2>'
+            f'<p><strong>The question.</strong> {e(sj.get("reader_question") or "")}</p>'
+            + (f'<p><strong>What is measured.</strong> {e(sj["unit"])}</p>' if sj.get('unit') else '')
+            + (f'<p><strong>Period.</strong> {e(sj["period"])}</p>' if sj.get('period') else '')
+            + f'<ul>{"".join(files)}</ul>'
+            + (('<p><strong>Open questions from the study</strong>, for students to take further:</p><ul>'
+                + ''.join(f'<li>{e(q)}</li>' for q in oq) + '</ul>') if oq else '')
+            + f'<p class="data-links">Also on <a href="https://www.kaggle.com/datasets/theeconomicnode/{ms}">Kaggle</a> (with a notebook that '
+              f'reproduces the study\'s charts) and <a href="https://huggingface.co/datasets/theeconomicnode/{ms}">Hugging Face</a>. '
+              f'Column notes: <a href="/research/{slug}/data/README.md">data README</a>. All files: '
+              f'<a href="/data/{slug}/v{api}/index.json">data API</a>.</p>'
+            + f'<pre><code>pip install theeconomicnode\nimport theeconomicnode\ndf = theeconomicnode.load("{slug}")</code></pre>'
+            + f'<pre><code>df &lt;- read.csv("{b}/research/{slug}/data/{first}")</code></pre></section>')
+        items.append((f'{b}/research/{slug}/#dataset', st['title']))
+    body = ('<h1>Data for teaching and research</h1><p class="lede">The data behind every published study, ready to load in a class '
+            'or a project. Each dataset answers one plain economic question about Bitcoin, with every column explained.</p>'
+            '<p>All of it is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use it in lectures, assignments, '
+            'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
+            'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
+            '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
+            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>.</p>'
+            + ''.join(secs))
+    ld = [{'@type': 'ItemList', '@id': f'{b}/data/#datasets', 'name': 'Datasets for teaching and research',
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}]
+    return ({'title': 'Data', 'path': '/data/', 'nav': 'research', 'ld_list': ld,
+             'seo_title': f'Bitcoin economics datasets for teaching | {S["name"]}',
+             'description': 'Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.'},
+            DATA_CSS + body)
+
+DATA_CSS = ('<style>.data-set{margin:28px 0;padding-top:8px;border-top:1px solid var(--rule,#ddd)}.data-set table{font-size:.9em;margin:8px 0}'
+            '.data-set td,.data-set th{padding:4px 8px;vertical-align:top;text-align:left}.data-set pre{overflow-x:auto;font-size:.85em}'
+            '.data-set details>summary{cursor:pointer}</style>')
+
 def copy_chart_images():
     """Copies each chart page's image under its descriptive name; run after the study folders (and their embed SVGs) exist."""
     for src, rel in CHART_IMAGES:
@@ -2520,6 +2580,7 @@ def build():
                    'description': 'For journalists and writers: our key Bitcoin economics findings with their qualifications, charts free to use, how to credit and cite us, and media contact.'},
                   media_kit_body()))
     pages += chart_pages()
+    pages.append(data_page())
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
