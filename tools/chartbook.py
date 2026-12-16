@@ -29,7 +29,7 @@ import datetime as dt, json, os, re, sys, tomllib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST = ('2026-12', dt.date(2026, 12, 16))   # the first edition: month, issue (and cut-off) day
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-TZ_NOTE = '9 to 10 AM New York time'
+TZ_NOTE = '9 to 10 AM Eastern Time (ET)'
 
 
 def today():
