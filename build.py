@@ -2035,7 +2035,7 @@ def media_kit_body():
             'about money, behaviour and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
             'with what they can and cannot rule out, and every correction is listed.</p>',
             '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the qualifications '
-            'that change its reading kept in view. A human editor chooses the research questions and approves every publication before release.</p>',
+            'that change its reading kept in view. Our Founder and Research Director chooses the research questions and approves every publication before release.</p>',
             '<p><b>Checkable underneath.</b> Each study\'s test is fixed in writing before it is run (our <a href="/methods/timestamps/">timestamp record</a> '
             'shows when), and the aggregate '
             'data and analysis code needed to recalculate every result are published. We are not market signals, not conventional on-chain '
