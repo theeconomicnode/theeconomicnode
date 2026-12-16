@@ -5,6 +5,14 @@ owned-channels list, and "Automate with a login cookie" on the Substack card).
 
   python3 tools/distribute/substack_mirror.py --state <dir>             post each digest not yet copied
   python3 tools/distribute/substack_mirror.py --state <dir> --dry-run   show what would be posted
+  python3 tools/distribute/substack_mirror.py --state <dir> --backfill  post ONE earlier study (oldest first) not yet
+                                                                         on Substack (daily Action substack.yml)
+  python3 tools/distribute/substack_mirror.py --check                   sign in and confirm the cookie works
+
+Backfill (founder, December 16, 2026: "post previous published starting today once a day until we are caught up"):
+each published study goes up once as its own post, oldest first, one a day, in the digest's own item layout (digest.py
+compose, so the same plain fields and nothing reworded). Record: substack.json "backfill". When every item of a later
+weekly digest is already on Substack this way, that digest is not copied again (no duplicate posts).
 
 Substack has no official publishing API, so this uses the unofficial `python-substack` library (pinned in the digest
 workflow) signed in with the publication's browser session cookie. It can stop working if Substack changes its site
@@ -20,10 +28,15 @@ https://theeconomicnode.substack.com), SUBSTACK_COOKIE (secret: the browser's su
 """
 import argparse, datetime as dt, glob, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://theeconomicnode.com'
 CLOSING = ('\n\n---\n\n*This is a copy of the weekly digest from [The Economic Node](https://theeconomicnode.com/), '
            'independent research into Bitcoin as an economic system. Every study, with its data and method, is on the site.*\n')
+
+BACKFILL_CLOSING = ('\n\n---\n\n*From [The Economic Node](https://theeconomicnode.com/), independent research into Bitcoin as an '
+                    'economic system. The full study, with its data and method, is on the site.*\n')
 
 
 def png_for(url):
@@ -60,10 +73,55 @@ def due(state, today):
     return path, dict(rec, _start=start), todo
 
 
+def digest_items(state, day):
+    """Ids of the publications that went out in the digest sent on `day` (digest/sent.json)."""
+    p = os.path.join(state, 'digest', 'sent.json')
+    sent = json.load(open(p)) if os.path.isfile(p) else {}
+    return [k for k, v in sent.items() if (v or {}).get('date') == day]
+
+
+def backfill_one(state, rec, api, dry, today, pubs=None):
+    """Post the oldest published study not yet on Substack. Returns its id, or None when caught up."""
+    import digest
+    done = rec.setdefault('backfill', {})
+    for it in (pubs if pubs is not None else digest.publications()):
+        if it['kind'] != 'study' or it['id'] in done:
+            continue
+        _, body = digest.compose([it], dt.date.fromisoformat(it['date']))
+        body = body.split('\n---\n\nEverything we publish')[0]     # the email footer is about the newsletter
+        body = body.replace("This week's new publication from The Economic Node. Each item links to the full page.\n\n", '')
+        body = body.replace(f'---\n\n## [{it["title"]}]({it["url"]})\n\n', '')    # Substack shows the title itself
+        body = re.sub(r'\*(?:New|Updated) study, ', '*Published ', body)
+        _, md = prepare('Subject: x\n\n' + body)
+        md = md.replace(CLOSING, BACKFILL_CLOSING)
+        if dry:
+            print(f'Would post to Substack: {it["title"]}\n\n{md}\n')
+            return it['id']
+        res = api.create_draft_from_markdown(title=it['title'], markdown=md,
+                                             subtitle=it.get('question') or "Understanding Bitcoin's economy, one finding at a time.",
+                                             publish=True, send=True)
+        post = (res or {}).get('publish') or {}
+        done[it['id']] = {'posted': today.isoformat(),
+                          'url': post.get('canonical_url') or post.get('slug') or str(((res or {}).get('draft') or {}).get('id'))}
+        print(f'Posted {it["title"]} to Substack: {done[it["id"]]["url"]}')
+        return it['id']
+    print('Substack is caught up: every published study is there.')
+    return None
+
+
+def connect(cookie, pub):
+    import substack
+    if '=' not in cookie:
+        cookie = f'substack.sid={cookie}'
+    return substack.Api(cookies_string=cookie, publication_url=pub)
+
+
 def main(argv=None, api=None, today=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--state', required=True)
+    ap.add_argument('--state')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--backfill', action='store_true')
+    ap.add_argument('--check', action='store_true')
     a = ap.parse_args(argv)
     today = today or dt.datetime.now(dt.timezone.utc).date()
     on = os.environ.get('SUBSTACK_ENABLED', '').strip().lower() == 'true'
@@ -74,7 +132,22 @@ def main(argv=None, api=None, today=None):
     if not (cookie and pub):
         print('::error::SUBSTACK_COOKIE or SUBSTACK_PUBLICATION_URL is missing (distribution/SETUP.md section 22).')
         return 1
+    if a.check:
+        api = api or connect(cookie, pub)
+        uid = api.get_user_id()
+        print(f'Substack sign-in works (user id {uid}); publication {pub}.')
+        return 0 if uid else 1
+    if not a.state:
+        ap.error('--state is required')
     path, rec, todo = due(a.state, today)
+    if a.backfill:
+        if api is None and not a.dry_run:
+            api = connect(cookie, pub)
+        backfill_one(a.state, rec, api, a.dry_run, today)
+        if not a.dry_run:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            json.dump(rec, open(path, 'w'), indent=2)
+        return 0
     if not todo:
         print('No digest to copy to Substack.')
         if not a.dry_run:
@@ -82,11 +155,16 @@ def main(argv=None, api=None, today=None):
             json.dump(rec, open(path, 'w'), indent=2)
         return 0
     if api is None and not a.dry_run:
-        import substack
-        if '=' not in cookie:
-            cookie = f'substack.sid={cookie}'
-        api = substack.Api(cookies_string=cookie, publication_url=pub)
+        api = connect(cookie, pub)
     for f in todo:
+        day = os.path.basename(f)[:10]
+        ids = digest_items(a.state, day)
+        if ids and all(i in rec.get('backfill', {}) for i in ids):
+            print(f'The {day} digest only holds studies already on Substack: not copied again.')
+            if not a.dry_run:
+                rec[day] = {'posted': today.isoformat(), 'skipped': 'every item already posted'}
+                json.dump(rec, open(path, 'w'), indent=2)
+            continue
         title, md = prepare(open(f, encoding='utf-8').read())
         if a.dry_run:
             print(f'Would post to Substack: {title}\n\n{md}\n')

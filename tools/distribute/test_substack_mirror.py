@@ -42,6 +42,32 @@ class Mirror(unittest.TestCase):
                 for k, v in old.items():
                     os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
 
+    def test_backfill_one_a_day_oldest_first_then_digest_not_duplicated(self):
+        pubs = [{'id': f'study:s{i}:v1', 'kind': 'study', 'title': f'Study {i}', 'date': f'2026-12-1{i}',
+                 'url': f'https://theeconomicnode.com/research/s{i}/', 'question': 'Q?', 'finding': 'F.',
+                 'version': 1, 'chart': None} for i in (2, 1)]
+        api, rec = FakeApi(), {}
+        self.assertEqual(M.backfill_one('.', rec, api, False, dt.date(2026, 12, 16), pubs=sorted(pubs, key=lambda x: x['date'])), 'study:s1:v1')
+        self.assertEqual(len(api.posts), 1)
+        self.assertEqual(api.posts[0]['title'], 'Study 1')
+        self.assertNotIn('subscribed', api.posts[0]['markdown'])
+        M.backfill_one('.', rec, api, False, dt.date(2026, 12, 17), pubs=pubs)
+        self.assertIsNone(M.backfill_one('.', rec, api, False, dt.date(2026, 12, 18), pubs=pubs))
+        self.assertEqual(len(api.posts), 2)
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'digest'))
+            open(os.path.join(d, 'digest', '2026-12-21.md'), 'w').write(DIGEST)
+            json.dump({'study:s1:v1': {'date': '2026-12-21'}}, open(os.path.join(d, 'digest', 'sent.json'), 'w'))
+            json.dump(dict(rec, _start='2026-12-16'), open(os.path.join(d, 'digest', 'substack.json'), 'w'))
+            env = {'SUBSTACK_ENABLED': 'true', 'SUBSTACK_COOKIE': 'abc', 'SUBSTACK_PUBLICATION_URL': 'https://x.substack.com'}
+            old = {k: os.environ.get(k) for k in env}; os.environ.update(env)
+            try:
+                M.main(['--state', d], api=api, today=dt.date(2026, 12, 21))
+                self.assertEqual(len(api.posts), 2)                  # its only study was already posted
+            finally:
+                for k, v in old.items():
+                    os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
     def test_off_by_default(self):
         os.environ.pop('SUBSTACK_ENABLED', None)
         self.assertEqual(M.main(['--state', tempfile.gettempdir()]), 0)
