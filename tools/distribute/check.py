@@ -14,6 +14,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
 
 
+def check_narrated(posts, published):
+    """Every published study whose narration has a video needs its narrated YouTube post (package.py step 4). #16, #9 and
+    #20 were packaged without it (Dec 2026) and their videos never reached YouTube."""
+    media = os.path.join(q.ROOT, 'media')
+    have = {p.id for p in posts if p.id.endswith('-narrated')}
+    out = []
+    for slug in sorted(published):
+        eps = [d for d in os.listdir(media) if d.startswith(slug + '-v')] if os.path.isdir(media) else []
+        if eps and not any(i.endswith(f'-{slug}-narrated') for i in have):
+            out.append(f'{slug}: its narrated video (media/{eps[-1]}/) has no YouTube post; run tools/distribute/package.py '
+                       'without --no-media, or queue <date>-<slug>-narrated')
+    return out
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -46,7 +60,7 @@ def main(argv):
                     for img in part.get('images', []):
                         if platform != 'x':
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
-    for e in q.check_slots(posts) + q.check_releases():
+    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published):
         print(f'ERROR {e}')
         bad = True
     print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')

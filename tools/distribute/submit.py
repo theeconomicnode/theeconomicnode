@@ -78,8 +78,10 @@ def check_sub(s, targets, published):
         if s['file'] not in t.get('files', []):
             E.append(f'file {s["file"]} is not an allowed file for {s["target"]}')
     m = re.match(re.escape(q.SITE) + r'/research/([^/]+)/$', s['source'])
-    if not m:
-        E.append(f'source must be a study page, {q.SITE}/research/<slug>/')
+    if s['source'] == q.SITE + '/':
+        pass                            # the website itself (founder, Dec 15, 2026: list the site, not single studies)
+    elif not m:
+        E.append(f'source must be the site ({q.SITE}/) or a study page, {q.SITE}/research/<slug>/')
     elif m.group(1) not in published:
         E.append(f'study "{m.group(1)}" is not published; submissions only ever point to published work')
     if s['source'] not in s['entry']:
@@ -133,7 +135,7 @@ def open_pr(s):
     f = chk(requests.get(f'{api}/repos/{s["target"]}/contents/{s["file"]}', headers=h, params={'ref': base}, timeout=30))
     content = base64.b64decode(f['content']).decode('utf-8')
     if s['source'] in content:
-        raise RuntimeError('the list already links to this study; nothing to do')
+        raise RuntimeError('the list already links to this page; nothing to do')
     new = insert_entry(content, s['anchor'], s['entry'])
     head_sha = chk(requests.get(f'{api}/repos/{fork_name}/git/ref/heads/{base}', headers=h, timeout=30))['object']['sha']
     branch = f'add-{s["id"]}'
