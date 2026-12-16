@@ -477,6 +477,18 @@ The Bluesky feed "Bitcoin Economics" needs a tiny always-on server, which GitHub
 
 That's all. An agent then deploys the Worker, records its address in `distribution/bluesky-feed.toml` and registers the feed.
 
+## 22. Substack: a copy of the weekly digest (10 minutes, once; approved December 16, 2026)
+
+Each Monday's digest is also posted to a Substack publication, so Substack's recommendations can show it to new readers. Substack has no official way to post automatically, so the copy signs in with your browser's Substack login cookie (founder choice, December 16, 2026). If Substack ever signs that cookie out, the Monday run fails, the daily audit tells you, and you repeat steps 3 and 4.
+
+1. Go to https://substack.com and sign up with the research mailbox (research@mail.theeconomicnode.com). Name: "The Economic Node", never a personal name.
+2. Create a publication: name **The Economic Node**, address `theeconomicnode` (so it is theeconomicnode.substack.com, or the closest one available). Description: "Understanding Bitcoin's economy, one finding at a time." Skip importing subscribers and skip paid plans.
+3. On a computer, while signed in to Substack in Chrome, Edge or Firefox: press F12 → **Application** tab (Firefox: **Storage**) → **Cookies** → `https://substack.com` → click `substack.sid` and copy its **Value**.
+4. GitHub: **Settings → Environments → distribution → Add environment secret**: name `SUBSTACK_COOKIE`, value the copied text. Save.
+5. GitHub: **Settings → Secrets and variables → Actions → Variables**, twice: `SUBSTACK_PUBLICATION_URL` = your publication's address (for example `https://theeconomicnode.substack.com`), and `SUBSTACK_ENABLED` = `true`.
+
+That's all. The next Monday digest is copied to Substack after the email goes out; earlier digests are not back-posted.
+
 ## What happens afterwards
 
 Nothing routine needs you (PLAYBOOK.md, section 0). Each study's distribution package rides in the pull request that publishes the study, so your publication merge approves both. Every Monday a metrics run, a site-health check and an indexing check write their reports and the weekly digest email goes out if there was a new publication; every day the podcast feed is checked; on the 2nd of each month the impact and discovery reports follow (all on the `distribution-log` branch). Posts go out at their scheduled times. If a post fails, GitHub emails you about the failed run, and the record on `distribution-log` says what happened.
