@@ -17,9 +17,11 @@ import bsky_feed as FEED  # noqa: E402
 
 ROOT = FEED.ROOT
 CONFIG = os.path.join(ROOT, 'distribution', 'bluesky-starter-pack.toml')
-QUERIES = ['bitcoin research', 'bitcoin economics', 'bitcoin data', 'bitcoin policy institute', 'monetary economics',
-           'economics research', 'central bank research', 'economic research institute', 'economic history',
-           'payments research', 'statistics office', 'economics journal']
+# Founder, December 16, 2026: Bitcoin economics only, not general economics. Every candidate must name Bitcoin.
+QUERIES = ['bitcoin research', 'bitcoin economics', 'bitcoin data', 'bitcoin policy', 'bitcoin institute',
+           'bitcoin foundation', 'bitcoin developers', 'bitcoin education', 'bitcoin analytics', 'bitcoin mining research',
+           'lightning network', 'bitcoin open source', 'bitcoin journal', 'bitcoin magazine', 'bitcoin conference',
+           'bitcoin podcast', 'satoshi', 'sats', 'mempool', 'bitcoin nonprofit']
 ORG_HINTS = ('institute', 'centre', 'center', 'research', 'journal', 'bank', 'university', 'foundation', 'official',
              'statistics', 'data', 'lab', 'review', 'press', 'society', 'association', 'council', 'school', 'department',
              'program', 'programme', 'initiative', 'project', 'we ', 'our ')
@@ -35,9 +37,10 @@ def now():
 
 
 def looks_like_org(p):
-    """A weak first filter only: a person still decides from the bio. True when the name or bio reads as an organisation."""
-    text = f'{p.get("displayName", "")} {p.get("description", "")}'.lower()
-    return any(h in text for h in ORG_HINTS)
+    """A weak first filter only: a person still decides from the bio. True when the name or bio names Bitcoin and reads
+    as an organisation."""
+    text = f'{p.get("handle", "")} {p.get("displayName", "")} {p.get("description", "")}'.lower()
+    return any(h in text for h in ORG_HINTS) and any(b in text for b in ('bitcoin', 'btc', 'lightning', 'sats', 'satoshi'))
 
 
 def candidates(args, cfg):
