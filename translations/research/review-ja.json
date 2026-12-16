@@ -1,0 +1,71 @@
+{
+ "page": "/research/",
+ "lang": "ja",
+ "translation_sha256": "31e77651996ebd5ee9bb43dff0b639aab98fa25060e299945654a8e2f7b839d2",
+ "source_sha256": "d8b392a833ba958273b4321d5ecd03eef9c944d569aecd3f1aea79dd131553f7",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 16921,
+ "tokens_in": 4213,
+ "tokens_out": 1888,
+ "cost_usd": 0.0137,
+ "usage": {
+  "prompt_tokens": 4213,
+  "completion_tokens": 1888,
+  "total_tokens": 6101,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1373,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation narrows the scope of Bitcoin use, leaves the status of held-out data unclear, omits the statement that DOIs are forthcoming, and obscures two requirements for methods notes.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「変化する用途」 limits “changing use” to changes in what Bitcoin is used for. The English also covers changes in how it is used.",
+   "fix": "Replace 「変化する用途」 with 「利用の変化」."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "「取っておいたデータ」 says the data were set aside but does not make clear that they had not previously been used. That distinction is what the result type reports.",
+   "fix": "Replace 「取っておいたデータ」 with 「それまで使わずに取っておいたデータ」."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "「DOI はまだ付与されていません」 reports only that DOIs have not yet been assigned. “DOIs are still to come” also says they are forthcoming.",
+   "fix": "DOI は今後付与されます。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 23,
+   "problem": "「この一覧の対象外」 can be read as saying that methods notes are excluded from the register. The English says they are not required to meet the preceding study checklist.",
+   "fix": "方法ノートには、上記の研究の掲載基準は適用されません。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "「そのノート自体に明記されている場合」 leaves unclear what must be stated. The English requires the note itself to state that it includes the protocol, data or code in question.",
+   "fix": "プロトコル、データ、コードを含むのは、その旨がノート自体に明記されている場合に限ります。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
