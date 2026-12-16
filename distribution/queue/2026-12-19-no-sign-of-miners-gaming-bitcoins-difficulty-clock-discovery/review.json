@@ -1,54 +1,47 @@
 {
  "post": "2026-12-19-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "88e6f980799e778d8c1999136d5edc85880348d6d822beecfc91978d38d36113",
+ "post_sha256": "e519ebfe053ba3cb89b6f5b34fb861523de13b6837106c279aa482eddcbd8ac9",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a93413d648e121eb4f357d6c5cac2019c31c3cff8eb3e9057262ac9bf011b9bf",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0203,
+ "reviewed_with": 7,
+ "cost_usd": 0.0179,
  "usage": {
-  "prompt_tokens": 17774,
-  "completion_tokens": 6596,
-  "total_tokens": 24370,
+  "prompt_tokens": 19262,
+  "completion_tokens": 8654,
+  "total_tokens": 27916,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3476,
+   "reasoning_tokens": 4530,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures and network-wide caveat match the study. The post would stand on its own more clearly if it named the shared incentive, dated the sample through its endpoint and identified the two halves.",
+ "verdict": "The headline figure, both estimates and the caveat match the approved source. The post needs a clearer standalone explanation of what resets and what the percentages measure.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt",
-   "problem": "“Across 470 periods since December 2009” gives the start and sample size but leaves the end date open. The study covers a fixed historical sample.",
-   "fix": "Give the published span: “December 30, 2009 to December 12, 2026.”"
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt text",
+   "problem": "“Within 2%”, “The temptation is shared” and “before the reset” do not identify Bitcoin's mining difficulty or tell a reader what was timed. The source attribution on the card does not supply that explanation in the post itself.",
+   "fix": "Set up the result with “Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine” and “A slower or later-dated end to the period would make mining easier afterwards.” Name the measured quantity as how much slower or faster “blocks came”."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 3,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt",
-   "problem": "“−0.8% in one, +1.6% in the other” reports the right values but treats the halves as interchangeable. The first was explored; only the second was the confirmation test.",
-   "fix": "Label the figures “Exploration −0.8%; Confirmation +1.6%.”"
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt",
-   "problem": "“The temptation is shared” assumes the reader already knows what miners are tempted to do and why.",
-   "fix": "Introduce it with “Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it.”"
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt text",
+   "problem": "“Since December 2009” does not give the fixed end of the series. “−0.8% in one, +1.6% in the other” reports both averages correctly but leaves readers unable to distinguish the exploratory half from the formal test.",
+   "fix": "Use “December 30, 2009 to December 12, 2026”. Label −0.8% “Exploration” and +1.6% “Confirmation” as in the published results."
   }
  ],
  "could_not_verify": [],

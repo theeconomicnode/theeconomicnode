@@ -1,20 +1,16 @@
 # Outside review of 2026-12-19-no-sign-of-miners-gaming-bitcoins-difficulty-clock-thread
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-15, about $0.02 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-16, about $0.02 (one call shared by 7 posts on the same source).
 
-The thread reports the two estimates and preserves the main no-evidence conclusion. The warnings are about the exact reset cadence, the confirmation sample, what smaller effects can be ruled out, and the chart context.
+The two estimates and benchmarks are supported. Correct the claim that smaller effects are invisible; the thread itself reports a measurable effect below one of the benchmarks.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “Every two weeks Bitcoin resets” makes the reset sound calendar-based. Two weeks is the approximate time it takes to reach a block-count boundary.  
-  Fix: Use “Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine.”
-- **F2** (major, rule 2, Bluesky, Nostr and X, part 1): “Across 235 periods, the last day came about 1.6% slower than trend” gives the count but not the dates or the selection of every other period. It also leaves implicit that the percentage refers to how slowly blocks came.  
-  Fix: Use “Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend.”
-- **F3** (major, rule 10, Bluesky, Nostr and X, part 2 and threshold chart alt text): “Measurable” is supported in the tested half, and the text correctly says it is not evidence of coordination. But “last timestamp pushed” in the alt text can sound like an observed clock change, and the exploration estimate is given without saying the positive shift was not replicated.  
-  Fix: Use “last-timestamp shift” in the chart description. For context, use “The small timestamp shift need not be a clock change at all” and “a small, sub-threshold shift, not replicated.”
-- **F4** (major, rule 2, Bluesky, Nostr and X, part 3 and claim table): “Can't see … effects smaller than the bars we set” suggests the study cannot detect any sub-threshold effect, even though part 2 reports a measurable one. The study cannot rule those effects out.  
-  Fix: Use “It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show.”
-- **F5** (major, rule 5, Bluesky, Nostr and X, part 1 threshold chart description): The description lists estimates and a 100% line but gives no source or dates. It puts raw percentages and seconds next to a normalised scale without explaining that each estimate is compared only with its own benchmark.  
-  Fix: Retain “Source: The Economic Node”, “December 2009 to December 2026” and “each dot is an average over 235 two-week periods; the line is its 95% interval.” Add “The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.”
-- **F6** (minor, rule 0, X, part 1 image): An image is listed for the text-only X version.  
-  Fix: Omit the X image and retain the findings and qualifications in the text.
+- **F1** (critical, rule 2, Bluesky, Nostr and X part 3): “It can't see ... effects smaller than the bars we set” and X's “What it can't see ... effects smaller than the bars” confuse what the study cannot rule out with what it can measure. The 74-second shift in part 2 is measurable even though it is below the 600-second bar.  
+  Fix: Replace the caveat with “It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show.”
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1): “Every two weeks Bitcoin resets” turns the usual duration into a calendar rule. “Across 235 periods” gives the count but does not identify the confirmation half or its dates; “the last day came ... slower” also leaves out that it was the blocks whose timing was compared.  
+  Fix: Use “Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine” and “across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend.”
+- **F3** (major, rule 5, Bluesky, Nostr and X part 1 chart and alt text): The alt text gives the approved estimates and units, but “A dashed line marks 100%” is the end of the supplied chart description: the source, sample dates and published takeaway caption are not included. “Last timestamp pushed +74 s” is also less careful on its own than part 2, which identifies an estimate rather than an observed act.  
+  Fix: Retain “Source: The Economic Node”, the confirmation and exploration period ranges, and “Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.” Label the estimate “Last-timestamp shift (s)”.
+- **F4** (minor, rule 0, X part 1 image alt): The supplied “Dot-and-interval chart” alt text indicates a chart attachment, which would depart from the text-only X format.  
+  Fix: Keep the chart off X and retain the estimates and bars in the thread text.

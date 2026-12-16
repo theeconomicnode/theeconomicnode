@@ -1,67 +1,69 @@
 {
  "post": "2026-12-19-no-sign-of-miners-gaming-bitcoins-difficulty-clock-video",
- "post_sha256": "332a9b73dfb4a853cd3bd83e7536877afacda738730ec0677d9f9af7a0434bd8",
+ "post_sha256": "2132be953c987a432e64e79e762458e90aceab4be3e8b6ce557471f9e83ab370",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a93413d648e121eb4f357d6c5cac2019c31c3cff8eb3e9057262ac9bf011b9bf",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0203,
+ "reviewed_with": 7,
+ "cost_usd": 0.0179,
  "usage": {
-  "prompt_tokens": 17774,
-  "completion_tokens": 6596,
-  "total_tokens": 24370,
+  "prompt_tokens": 19262,
+  "completion_tokens": 8654,
+  "total_tokens": 27916,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3476,
+   "reasoning_tokens": 4530,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The platform copy preserves the published no-evidence finding and the limit on seeing offsetting behaviour. Add the tested population and a quantified result, and repair the truncated chart descriptions before release.",
+ "verdict": "The central finding is supported and the copy retains the network-wide limitation. Repair the truncated video alt text, restore the chart context and confirm the study link will be live at release.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky and X part 1; YouTube description",
-   "problem": "“Blocks did not meaningfully slow before resets, nor were timestamps meaningfully pushed” does not tell readers the period covered or that these are pooled results from the confirmation half. “It sees only the whole network” addresses offsetting behaviour but leaves smaller effects and isolated manipulation implicit.",
-   "fix": "Add the published scope, “235 two-week periods (every other period from December 2009 to late November 2026),” and use “It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.”"
+   "rule": 10,
+   "where": "Release schedule; Bluesky part 2 and YouTube part 1 study link",
+   "problem": "The post is scheduled for December 18, 2026, but “The full study” links to a page whose first published version is dated December 19, 2026. The destination is correct; the supplied source does not establish that it will be public at the scheduled time.",
+   "fix": "Confirm the study URL is public at release, or schedule the post for the study's publication date, December 19, 2026."
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and X part 1; YouTube description",
-   "problem": "The descriptions repeat the qualitative finding without a measured figure. “It sees” also has no clear antecedent in the standalone text.",
-   "fix": "Use the published numerical result, “blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.” Name “this study” in the caveat."
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt and on-screen charts",
+   "problem": "The alt promises “3 charts from the study, each with its published caption”, but supplies chart descriptions rather than the published takeaway captions, ends mid-sentence at “day 14 +1.4%. A”, and never describes the era chart. The first two descriptions give units but not the chart attribution or sampling date ranges.",
+   "fix": "Restore the complete descriptions and captions for all three published charts, including “Source: The Economic Node”, the published period ranges and units, and the era chart's “A dashed line marks 600 seconds.” For the phase chart retain “The dashed line at 5% is the test's bar, shown only for scale.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Video alt and chart captions",
-   "problem": "“Then 3 charts from the study, each with its published caption” is followed by one full chart description and a second that cuts off at “A”. The third chart is not described, and the supplied chart text does not give the full dates, source credits and published takeaways. In particular, the era chart needs to say that its columns describe the tested half and were not separate tests.",
-   "fix": "Restore all three published chart alts and captions, with “Source: The Economic Node,” the chart units and date ranges. Restore “The dashed line at 5% is the test's bar, shown only for scale” for the day-by-day chart and “The eras were described in advance but not tested separately” for the era chart."
+   "rule": 2,
+   "where": "Bluesky, X and YouTube part 1; video title card as described in the alt",
+   "problem": "“Blocks did not meaningfully slow before resets, nor were timestamps meaningfully pushed” is supported by the preceding “no evidence” qualification. The following caveat names offsetting behaviour but does not explicitly say the result still allows isolated manipulation or sub-threshold effects; the quoted title card carries no caveat at all.",
+   "fix": "Add “It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.” Retain “It sees only the network as a whole, so offsetting behaviour would not show.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 3,
-   "where": "Video alt, threshold chart description",
-   "problem": "“Last timestamp pushed +74 s” is the published test label, but in the running alt text it can sound like a measured act of manipulation. The study measures a timing contrast that can move without any clock change.",
-   "fix": "Use “the final block's timestamp was, on average, 74 seconds later than expected (95% interval: 18–132 seconds)” and “not evidence of coordinated manipulation.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, X and YouTube part 1",
+   "problem": "The standalone copy gives the qualitative result but no figure, sample size or period. Those details should not depend on watching the video or opening the study.",
+   "fix": "Add “across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend” and “We had set 5% in advance as the smallest slowdown that would matter.”"
   }
  ],
  "could_not_verify": [
-  "Whether the video contains all three charts with their published captions, sources, units and date ranges, or whether the truncation affects only the supplied alt text.",
-  "Whether the AI narration matches the on-screen words, the captions cover the full video, or the video is licensed CC BY 4.0."
+  "Whether the study URL will be public on December 18, 2026.",
+  "Whether the actual video uses an AI-generated voice, reads the words on screen, is captioned and displays all three charts with their complete published captions, source, units and dates.",
+  "The video's CC BY 4.0 licence; the supplied source states the study data and code licences, not the video licence."
  ],
  "responses": {}
 }

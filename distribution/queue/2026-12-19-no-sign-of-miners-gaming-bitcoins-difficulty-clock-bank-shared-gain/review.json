@@ -1,54 +1,55 @@
 {
  "post": "2026-12-19-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-shared-gain",
- "post_sha256": "2be63005a380e69a96d9ddf3ed42326bb47ac7834592eb32ab2ff0a5ab2d9ef5",
+ "post_sha256": "b26e33b21839208d8b1abc572fe07d9e94cfad050d1f539667ff72484bbb0a1e",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-16",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a93413d648e121eb4f357d6c5cac2019c31c3cff8eb3e9057262ac9bf011b9bf",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0203,
+ "reviewed_with": 7,
+ "cost_usd": 0.0179,
  "usage": {
-  "prompt_tokens": 17774,
-  "completion_tokens": 6596,
-  "total_tokens": 24370,
+  "prompt_tokens": 19262,
+  "completion_tokens": 8654,
+  "total_tokens": 27916,
   "prompt_tokens_details": {
    "cached_tokens": 2104,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3476,
+   "reasoning_tokens": 4530,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The private-cost, shared-benefit mechanism is supported. Clarify what makes the next period easier and retain the study's exception for a sufficiently large miner.",
+ "verdict": "The shared benefit and private cost are supported as an explanation of the incentive. Keep the source's exception for a large miner and distinguish the incentive from what the study observed.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“A slower end to a period makes the next one easier” can be read as saying a slower ending guarantees a difficulty drop at the reset. The study describes a lower next difficulty than there otherwise would be, all else equal; the rule reads the timestamps for the period.",
-   "fix": "Use “A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks.”"
+   "problem": "“A collective-action problem” and “A classic collective-action problem” leave out the source's explicit qualification. Private costs and shared gains do not mean a sufficiently large miner could not profit alone.",
+   "fix": "Use “In one model a large enough miner can still come out ahead acting alone; for everyone else it is what economists call a collective-action problem.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
+   "rule": 3,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“A collective-action problem” applies the label without the study's exception. Bearing the cost alone does not imply that acting alone cannot pay.",
-   "fix": "Use “In one model a large enough miner can still come out ahead acting alone; for everyone else it is what economists call a collective-action problem.”"
+   "problem": "“A slower end to a period makes the next one easier” is a comparison with what would happen without the slowdown, not a guarantee that the next difficulty falls below the current one. The post also leaves the reader without the study's distinction between the incentive and observed behaviour.",
+   "fix": "Use “all else equal, would lower the next difficulty” for the mechanism. Close with “This study measured what happened on average, not whether it would pay.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Whoever switches off pays alone” leaves the cost abstract, and the post gives the incentive without a measured finding.",
-   "fix": "Name the cost as “the blocks a miner gives up by switching off.” To connect the mechanism to the evidence, add the published last-day result: “across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.”"
+   "problem": "“Pays alone” does not name the cost, and the post explains the incentive without carrying an observed finding.",
+   "fix": "Name “the blocks a miner gives up by switching off” and add “across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend.”"
   }
  ],
  "could_not_verify": [],
