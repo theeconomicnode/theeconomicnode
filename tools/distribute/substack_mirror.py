@@ -100,9 +100,9 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
         if dry:
             print(f'Would post to Substack: {it["title"]}\n\n{md}\n')
             return it['id']
-        res = api.create_draft_from_markdown(title=it['title'], markdown=md,
-                                             subtitle=it.get('question') or "Understanding Bitcoin's economy, one finding at a time.",
-                                             publish=True, send=True)
+        res = retry(lambda: api.create_draft_from_markdown(
+            title=it['title'], markdown=md, publish=True, send=True,
+            subtitle=it.get('question') or "Understanding Bitcoin's economy, one finding at a time."))
         post = (res or {}).get('publish') or {}
         done[it['id']] = {'posted': today.isoformat(),
                           'url': post.get('canonical_url') or post.get('slug') or str(((res or {}).get('draft') or {}).get('id'))}
@@ -112,11 +112,34 @@ def backfill_one(state, rec, api, dry, today, pubs=None):
     return None
 
 
+WAITS = (30, 90, 180, 300)     # seconds between tries when Cloudflare's bot check answers instead of Substack
+
+
+def challenged(err):
+    """True when the request was stopped by Cloudflare's "Just a moment..." check, so it never reached Substack and
+    trying again cannot post anything twice."""
+    return 'Just a moment' in str(err) or 'challenge-platform' in str(err)
+
+
+def retry(fn, waits=WAITS, sleep=None):
+    import time
+    sleep = sleep or time.sleep
+    for i, w in enumerate((0,) + tuple(waits)):
+        if w:
+            print(f'Cloudflare check on Substack; trying again in {w} s ({i}/{len(waits)}).')
+            sleep(w)
+        try:
+            return fn()
+        except Exception as e:      # noqa: BLE001 (the library raises its own and requests' errors)
+            if not challenged(e) or i == len(waits):
+                raise
+
+
 def connect(cookie, pub):
     import substack
     if '=' not in cookie:
         cookie = f'substack.sid={cookie}'
-    return substack.Api(cookies_string=cookie, publication_url=pub)
+    return retry(lambda: substack.Api(cookies_string=cookie, publication_url=pub))
 
 
 def main(argv=None, api=None, today=None):
@@ -137,7 +160,7 @@ def main(argv=None, api=None, today=None):
         return 1
     if a.check:
         api = api or connect(cookie, pub)
-        uid = api.get_user_id()
+        uid = retry(api.get_user_id)
         print(f'Substack sign-in works (user id {uid}); publication {pub}.')
         return 0 if uid else 1
     if not a.state:
