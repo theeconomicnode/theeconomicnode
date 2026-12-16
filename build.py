@@ -18,11 +18,11 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
 # Footer columns: (heading, [(label, href)]). Social accounts and the podcast are appended to Follow from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research programme', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research program', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
           ('Follow', [('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
-# Shorter footer (founder, Dec 16, 2026): licence, privacy, terms and file verification sit on the bottom legal line.
-FOOTER_LEGAL = [('Licence', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Verify our files', '/verify/')]
+# Shorter footer (founder, Dec 16, 2026): license, privacy, terms and file verification sit on the bottom legal line.
+FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Verify our files', '/verify/')]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
 # old stylesheet. The query changes whenever the stylesheet does.
 CSS_V = hashlib.sha256(open(os.path.join(ROOT, 'static', 'style.css'), 'rb').read()).hexdigest()[:10]
@@ -49,6 +49,7 @@ import reuse as REUSE  # noqa: E402
 import ai_context as AICTX  # noqa: E402
 import sign as SIGN  # noqa: E402
 import chartbook as CHARTBOOK  # noqa: E402
+import shortlink as SHORT  # noqa: E402
 import research_index as RINDEX  # noqa: E402
 EPISODES = []  # filled by build()
 
@@ -111,7 +112,7 @@ def official_profiles():
 def org_ld():
     b = S['base_url']
     # Name disambiguation (founder approval, December 16, 2026): "economic node" is also a Bitcoin term, so the
-    # organisation carries its short name, the identity line and an explicit "not the Bitcoin term" description.
+    # organization carries its short name, the identity line and an explicit "not the Bitcoin term" description.
     org = {'@type': 'Organization', '@id': b + '/#org', 'name': S['name'], 'url': b + '/',
            'description': f'{S.get("identity") or S["name"]}: empirical studies of Bitcoin as an economic system.',
            'logo': {'@type': 'ImageObject', 'url': b + '/brand/avatar.png', 'width': 1000, 'height': 1000},
@@ -128,7 +129,7 @@ def org_ld():
     return org
 
 def page_ld(meta, url, title):
-    """JSON-LD per page type: the organisation and website on every page, then the page itself (AboutPage, ContactPage,
+    """JSON-LD per page type: the organization and website on every page, then the page itself (AboutPage, ContactPage,
     CollectionPage for the register, TechArticle for a methods note, else WebPage) and its breadcrumb trail."""
     b = S['base_url']
     site = {'@type': 'WebSite', '@id': b + '/#website', 'name': S['name'], 'url': b + '/', 'inLanguage': 'en-GB',
@@ -229,7 +230,7 @@ def page(meta, body):
 '''
 
 def footer():
-    """Quiet footer: identity, three link groups, then a not-advice line and the licence on a restrained bottom line."""
+    """Quiet footer: identity, three link groups, then a not-advice line and the license on a restrained bottom line."""
     soc = S.get('social') or {}
     social = [f'<a rel="me" href="{html.escape(u.format(soc[k]))}">{t}</a>' for k, t, u in SOCIAL if soc.get(k)]
     cols = []
@@ -404,13 +405,19 @@ def home_signup():
 # The five research territories (Charter). Each homepage card links to the register showing that territory's studies,
 # once at least one is published; until then it is a plain description, not a card that looks clickable but is not.
 TERRITORIES = [('Monetary structure', 'What Bitcoin money is actually made of, and what it can do.'),
-               ('Human economic behaviour', 'How people save, spend, price and plan, as recorded on the ledger.'),
+               ('Human economic behavior', 'How people save, spend, price and plan, as recorded on the ledger.'),
                ('Economic constraints', 'Costs, limits and trade-offs built into the system.'),
                ('Emergence and coordination', 'Order that arises without a central authority.'),
                ('Monetary evolution', 'Transitions, shocks, layers and regimes over time.')]
 
 def territory_id(name):
-    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+    # The topic address keeps its first spelling (/research/?topic=human-economic-behaviour) so shared links still work
+    # after the US-spelling switch (founder, Dec 16, 2026).
+    return re.sub(r'[^a-z0-9]+', '-', name.lower().replace('behavior', 'behaviour')).strip('-')
+
+def territory_name(name):
+    """A study's territory as shown on the site, in US spelling (signed study.json files keep their recorded text)."""
+    return (name or '').replace('behaviour', 'behavior')
 
 def territories_html():
     e = html.escape
@@ -446,7 +453,7 @@ def suggest_box(slug, title):
 # ---- reader support -----------------------------------------------------------------------------------------------
 # One persistent "Support the research" button (footer of every page, end of every study's article), never a popup on
 # page load (founder design, December 11, 2026). It opens a small dialog with three separate payment rails, each with
-# its own hosted checkout: card (Stripe Payment Links, monthly emphasised, one-time kept), bitcoin on-chain (hosted
+# its own hosted checkout: card (Stripe Payment Links, monthly emphasized, one-time kept), bitcoin on-chain (hosted
 # BTCPay checkout, a fresh address per payment) and Lightning. An option appears only once its URL is set in
 # site.json "support"; with none set there is no button, dialog or /support/ page, so nothing broken ever shows.
 # Without JavaScript the button is a plain link to /support/, which shows the same options.
@@ -638,7 +645,7 @@ def note_page(meta, body):
              f'<dt>Type</dt><dd>{badge("methods-note")} {note_type(meta)}</dd>'
              f'<dt>Published</dt><dd>{long_date(meta["date"])}</dd>{upd}'
              f'<dt>Publisher</dt><dd>{html.escape(S["name"])}</dd>'
-             f'<dt>Licence</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
+             f'<dt>License</dt><dd>Text <a href="{LICENCE_URL}">CC BY 4.0</a>; code in the note MIT. <a href="/licence/">Details</a></dd>'
              f'<dt>Index</dt><dd>Listed in the <a href="/research/#methods-notes">research register</a> with every publication</dd>'
              f'<dt>Cite as</dt><dd>{html.escape(S["name"])} ({year}). {html.escape(meta["title"])}. Methods note. {url}</dd>'
              f'</dl></section>\n')
@@ -849,7 +856,7 @@ def latest_publication():
              for s in REG['studies'] if s.get('published') and s.get('date')]
     if not items:
         return ('<aside class="status" aria-label="Status"><p class="label">Pre-publication</p>'
-                '<p class="head">Research programme underway</p><p>Our first studies are in confirmation testing. Each will be '
+                '<p class="head">Research program underway</p><p>Our first studies are in confirmation testing. Each will be '
                 'published with its methods, limitations and supporting materials, once it has passed technical review and '
                 'independent challenge. Nothing is published to fill a calendar.</p></aside>')
     items.sort(key=lambda x: x[0], reverse=True)
@@ -883,7 +890,7 @@ def register_item(s):
     # One form for every entry (website audit, founder decision Dec 13, 2026): the register's one-sentence summary,
     # the same finding sentence the study page leads with; the key chart's caption stays with the chart.
     caption = s.get('summary') or kc.get('caption') or ''
-    # Territory only (founder, Dec 13, 2026): the outcome class and version/date stay in study.json, the catalogue,
+    # Territory only (founder, Dec 13, 2026): the outcome class and version/date stay in study.json, the catalog,
     # facts and llms files and the study's own page, but are not shown in the register listing.
     meta = e(s['territory'])
     sj = study_json(s['slug']); th = sj.get('themes') or {}
@@ -956,7 +963,7 @@ MATERIAL_GROUPS = [('data', 'Data', 'Aggregate data (CC0 1.0). Column notes are 
                    ('outputs', 'Outputs', 'Every published table and chart, exactly as the rebuild script writes them.'),
                    ('protocol', 'Protocol', 'The confirmation protocol and its amendment, each with its OpenTimestamps proof.'),
                    ('reviews', 'Reviews', 'Every review, unedited, and our response to every finding.'),
-                   ('', 'Citation and licence', 'Citation files, deposit metadata and the licence.')]
+                   ('', 'Citation and license', 'Citation files, deposit metadata and the license.')]
 
 EXTRACTION = os.path.join(ROOT, 'extraction')
 
@@ -1809,7 +1816,7 @@ def register_body():
                '<p>How we work, and how to use what we publish. Methods notes explain our tools and procedures; they are not findings and are listed apart from them.</p>' + notes_list())
     out.append('<h2 id="standard">What each study includes</h2><p>The standard every empirical publication, study, must meet before it is listed here.</p><ul class="includes">'
                '<li><b>The question and a short answer,</b> with the result type, which says whether the test used data already explored or held-out data.</li>'
-               '<li><b>Version and stable address.</b> Each version is dated and logged, and earlier versions stay online at their own addresses, unchanged; DOIs are still to come.</li>'
+               '<li><b>Version and stable address.</b> Each version is dated and logged, and earlier versions stay online at their own addresses, unchanged; each study also has a permanent DOI.</li>'
                '<li><b>The method and its frozen protocol.</b> The tests and pass/fail rules, with the evidence of when they were fixed: a Bitcoin timestamp made before the run where we have one, otherwise our internal record, and the study says which.</li>'
                '<li><b>What the evidence cannot tell us:</b> definitions, limitations and what a result does not show.</li>'
                '<li><b>Data and code.</b> Aggregate datasets and the code that rebuilds every chart and table.</li>'
@@ -1837,8 +1844,8 @@ MEDIA_KIT_CSS = ('<style>.mk-study{margin:0 0 30px;padding:0 0 22px;border-botto
 # ---------- chart pages for image search (founder approval, December 16, 2026: idea 6 of the owned-channels list) ----------
 # Study pages draw their charts as inline SVG, which image search does not index. Each reusable chart therefore also
 # gets its own page, /charts/<study-slug>-<chart>/, with the chart as an ordinary image under a descriptive file name,
-# its caption, alt text, "what it doesn't show" line, credit and licence, and schema.org ImageObject markup with the
-# licence fields Google Images reads ("Licensable"). Generated from the published record only; nothing is written for it.
+# its caption, alt text, "what it doesn't show" line, credit and license, and schema.org ImageObject markup with the
+# license fields Google Images reads ("Licensable"). Generated from the published record only; nothing is written for it.
 
 CHART_TITLES = (json.load(open(os.path.join(ROOT, 'content', 'chart-titles.json'), encoding='utf-8'))
                 if os.path.isfile(os.path.join(ROOT, 'content', 'chart-titles.json')) else {})
@@ -1932,7 +1939,7 @@ def chart_pages():
                        'ld_extra': [obj], 'chart_page': True}, body))
         cards.append((st, url, img, title, alt, size, CORPUS.chart_stem(c['file']) == CORPUS.chart_stem((sj.get('key_chart') or {}).get('file') or '')))
     if entries:
-        # Organised the way Our World in Data organises its charts (founder, Dec 16, 2026): grouped by topic (the research
+        # Organized the way Our World in Data organizes its charts (founder, Dec 16, 2026): grouped by topic (the research
         # territories, the same topics as the research page filter), one key chart per study in each topic with the rest
         # behind "More from this study", and a topic filter (/charts/?topic=<territory>). Every chart keeps its own page.
         def card(st, u, i, t, a, z, key):
@@ -2093,7 +2100,7 @@ def pipeline_entries():
     return json.load(open(f, encoding='utf-8')).get('studies', []) if os.path.isfile(f) else []
 
 def releases_page():
-    """/releases/, the research programme (founder, December 16, 2026): published research, booked releases with dates,
+    """/releases/, the research program (founder, December 16, 2026): published research, booked releases with dates,
     active investigations and the approved pipeline. In-progress studies show their question and stage only, from
     distribution/pipeline.json (exported from the private pipeline record); never findings, estimates, charts or dates."""
     e = html.escape; rel = CHARTBOOK.releases(ROOT); pipe = pipeline_entries()
@@ -2101,13 +2108,13 @@ def releases_page():
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
     def qlist(items):
         return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
-    body = ['<h1>Research programme</h1>',
+    body = ['<h1>Research program</h1>',
             '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
             '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
             'study is published, so no result is announced before its test has run, and a question can still end in a null result.</p>',
             f'<h2 id="published">Published research <span class="muted">({len(pub)})</span></h2>',
             '<ul class="pipe-pub">' + ''.join(f'<li><a href="/research/{x["slug"]}/">{e(x["title"])}</a> <span class="muted">· {CHARTBOOK.long_date(x["date"])}</span></li>' for x in pub) + '</ul>'
-            '<p>Every study with its data and methods is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
+            '<p>Every study with its data, methods and DOI is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
             f'<h2 id="upcoming">Coming next</h2>',
             f'<p>Finished, approved studies with their release day. New studies go live on Mondays, Tuesdays, Thursdays and Saturdays, at {CHARTBOOK.TZ_NOTE}; '
             'a date can still move if a last check finds something to fix.</p>']
@@ -2128,8 +2135,8 @@ def releases_page():
     body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
                 + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
-    return ({'title': 'Research programme', 'path': '/releases/', 'nav': 'research',
-             'seo_title': f'Bitcoin economics research programme | {S["name"]}',
+    return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
+             'seo_title': f'Bitcoin economics research program | {S["name"]}',
              'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
             CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
 
@@ -2212,7 +2219,7 @@ def copy_chart_images():
 
 def chart_pages_check():
     """Every reusable chart of a published study has a chart page whose image exists, carries alt text and ImageObject
-    markup with the licence fields, and the /charts/ index lists it."""
+    markup with the license fields, and the /charts/ index lists it."""
     bad = []
     idx = os.path.join(DIST, 'charts', 'index.html')
     listing = open(idx, encoding='utf-8').read() if os.path.isfile(idx) else ''
@@ -2225,7 +2232,7 @@ def chart_pages_check():
         objs = [n for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)
                 for n in (json.loads(blob).get('@graph') or [json.loads(blob)]) if n.get('@type') == 'ImageObject']
         if not objs or not all(objs[0].get(k) for k in ('contentUrl', 'license', 'acquireLicensePage', 'creditText', 'creator')):
-            bad.append(f'{where}: ImageObject markup missing or lacks licence fields')
+            bad.append(f'{where}: ImageObject markup missing or lacks license fields')
         if f'href="/charts/{slug}/"' not in listing: bad.append(f'{where}: not listed on /charts/')
         if not CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])):
             print(f'WARNING: {where}: no search title in content/chart-titles.json (using the start of its caption)')
@@ -2304,20 +2311,20 @@ def media_kit_body():
             '<div class="note">Source: The Economic Node, "Study title", theeconomicnode.com, CC BY 4.0.</div>',
             '<p>For academic or formal citation, each study above has its citation in APA and Chicago styles, with BibTeX and RIS files; '
             'once a study has a DOI, cite the DOI. Text and charts are licensed CC BY 4.0, datasets CC0 1.0 and code MIT: see our '
-            '<a href="/licence/">licence page</a>. Please don\'t imply that we endorse your use of our work.</p>',
+            '<a href="/licence/">license page</a>. Please don\'t imply that we endorse your use of our work.</p>',
             '<p>If you think a finding is wrong, please use <a href="/challenge/">challenge our research</a>, so the response is published. '
             'Every correction is listed on the <a href="/corrections/">corrections page</a>.</p>',
             '<h2 id="about">Who we are</h2>',
             # Order of claims (founder decision, Dec 15, 2026, competitor map): no product to sell first, then the dated
             # cross-era record with its nulls, then writing for general readers; fixed-in-advance methods are the proof
             # underneath, not the lead (others now freeze protocols too). PLAYBOOK section 13, "Describing TEN".
-            '<p>The Economic Node practises empirical Bitcoin economics: the study of Bitcoin as a monetary and economic system through its '
-            'observable history, structure and behaviour.</p>',
+            '<p>The Economic Node practices empirical Bitcoin economics: the study of Bitcoin as a monetary and economic system through its '
+            'observable history, structure and behavior.</p>',
             '<p><b>Nothing to sell.</b> The Economic Node does not sell the financial, exchange, custody or analytics products it investigates, '
             'and it has no token. The project is self-funded and editorially independent: see our <a href="/independence/">independence policy</a> '
             'and <a href="/about/">About</a> page.</p>',
             '<p><b>A dated record across Bitcoin\'s history.</b> We read the public Bitcoin ledger from our own full node and publish what it shows '
-            'about money, behaviour and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
+            'about money, behavior and economic systems, in aggregate, compared across market eras. Results that found nothing are reported too, '
             'with what they can and cannot rule out, and every correction is listed.</p>',
             '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the qualifications '
             'that change its reading kept in view. Our Founder and Research Director chooses the research questions and approves every publication before release.</p>',
@@ -2411,7 +2418,7 @@ def study_head(entry, sj, files, head_doc=''):
     if (cov := iso_coverage(entry['slug'], csvs, sj.get('period'))) or sj.get('period'): dataset['temporalCoverage'] = cov or sj['period']
     if (mv := measured_variables(entry['slug'], csvs)) or sj.get('unit'): dataset['variableMeasured'] = mv or sj['unit']
     dataset['measurementTechnique'] = 'Aggregates computed from the public Bitcoin blockchain with our own full node, by a method fixed in advance in a published protocol (see the study\'s methods)'
-    dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalogue', 'url': f'{b}/research/'}
+    dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalog', 'url': f'{b}/research/'}
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
            'abstract': sj.get('short_answer', ''), 'description': sj.get('short_answer', ''), 'datePublished': sj['date'],
            'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
@@ -2434,7 +2441,7 @@ def study_head(entry, sj, files, head_doc=''):
 # Which rendered research-materials pages search engines may index (decided page type by page type, founder Dec 11,
 # 2026; SEARCH-METADATA.md). Indexed: pages a researcher could search for on their own (the protocol, the data guide,
 # the red-team review and our responses to reviews). Not indexed (still public, linked and in the materials list):
-# supporting artefacts (amendments, raw test output, AI review rounds, artefact checks, the licence file, which
+# supporting artefacts (amendments, raw test output, AI review rounds, artefact checks, the license file, which
 # /licence/ covers). A study can override any file in study.json "materials_index": {"reviews/x.md": true}.
 MATERIAL_RULES = [  # (path pattern, readable label, indexed)
     (r'protocol/protocol\.md$', 'Pre-registered protocol', True),
@@ -2445,7 +2452,7 @@ MATERIAL_RULES = [  # (path pattern, readable label, indexed)
     (r'reviews/openai-round(\d+)[^/]*\.md$', 'Outside AI review, round {0}', False),
     (r'reviews/artefact-review[^/]*\.md$', 'Artefact check', False),
     (r'outputs/[^/]*\.md$', 'Test results', False),
-    (r'LICENSE\.md$', 'Licence', False),
+    (r'LICENSE\.md$', 'License', False),
 ]
 
 def material_label(f, policy=None):
@@ -2726,22 +2733,22 @@ def compact_top_translated():
                    + '</details></div>' + TOPBAR_CSS + '\n')
             open(f, 'w', encoding='utf-8').write(doc[:m.end()] + bar + doc[m.end():])
 
-def short_path(sj):
-    """The short address printed on every chart image posted to social media: /s/<study id>/ (tools/distribute/package.py)."""
-    return f'/s/{str(sj.get("id", "")).lstrip("0") or "0"}/'
+def short_path(slug):
+    """The short address printed on every chart image posted to social media: /s/<code>/ (tools/shortlink.py; letters
+    only, never an internal study number, founder Dec 16, 2026)."""
+    return f'/s/{SHORT.code(slug)}/'
 
 def short_links():
-    """Redirect pages /s/<id>/ -> the study page, so a screenshot of any of our charts leads back to its study."""
-    for s in REG['studies']:
-        sj_f = os.path.join(ROOT, 'studies', s['slug'], 'study.json')
-        if not (s.get('published') and os.path.isfile(sj_f)): continue
-        sj = json.load(open(sj_f, encoding='utf-8'))
-        if not sj.get('id'): continue
+    """Redirect pages /s/<code>/ -> the study page, so a screenshot of any of our charts leads back to its study; the
+    numeric links used before Dec 16, 2026 keep redirecting."""
+    pages = [(short_path(s['slug']), s) for s in REG['studies'] if s.get('published')]
+    pages += [(f'/s/{n}/', s) for n, slug in SHORT.LEGACY.items() for s in REG['studies'] if s['slug'] == slug and s.get('published')]
+    for path, s in pages:
         to = f'{S["base_url"]}/research/{s["slug"]}/'; e = html.escape(to)
-        dest = os.path.join(DIST, short_path(sj).strip('/'), 'index.html')
+        dest = os.path.join(DIST, path.strip('/'), 'index.html')
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, 'w', encoding='utf-8').write(
-            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(sj.get("title", "Study"))}</title>'
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(s.get("title", "Study"))}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
             f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
 
@@ -2764,7 +2771,7 @@ def build():
             meta.setdefault('og_type', 'article'); body = note_page(meta, body)
         pages.append((meta, subs(body)))
     pages.append(({'title': 'Research register', 'seo_title': f'Bitcoin economics studies and findings | {S["name"]}',
-                   'description': "Browse empirical studies of Bitcoin's monetary structure, economic behaviour, transaction costs and changing use, with findings, data and code.",
+                   'description': "Browse empirical studies of Bitcoin's monetary structure, economic behavior, transaction costs and changing use, with findings, data and code.",
                    'path': '/research/', 'nav': 'research'}, register_body()))
     if EPISODES:
         pages.append(({'title': 'Podcast', 'seo_title': f'Bitcoin research podcast | {S["name"]}',
@@ -2856,7 +2863,7 @@ def build():
     write_release_feeds()
     chartbook_redirect()
     short_links()
-    # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalogue and JSON Feed.
+    # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
@@ -2941,14 +2948,14 @@ def build():
             f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
             f'- [Charts]({S["base_url"]}/charts/): every chart from our studies on its own page, with caption, limits, data and credit (CC BY 4.0)',
             f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
-            f'- [Research programme]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
+            f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Bitcoin economics research index]({S["base_url"]}/research-index/): outside papers and reports on Bitcoin economics with authors, title, year and link; plain notes (finding, method, data, how solid the evidence is) only for work read in full; JSON {S["base_url"]}/research-index.json',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
             f'- [JSON Feed]({S["base_url"]}/feed.json): the same, plus new datasets, new versions and data-through updates, with structured metadata',
             f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file',
-            f'- [Research catalogue]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
+            f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']
@@ -2965,7 +2972,7 @@ def build():
     llms += [f'- [{m["title"]}]({S["base_url"]}{m["path"]}): {m["description"]}' for m in NOTES] or ['- None published yet.']
     llms += ['', '## Citing', 'Cite the study title, version and DOI shown on each study page. Measurements are aggregates of transaction outputs; '
              'see each study for what they can and cannot show.', '',
-             '## Licence', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
+             '## License', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
     open(os.path.join(DIST, 'llms.txt'), 'w').write('\n'.join(llms) + '\n')
     print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
 
@@ -3153,7 +3160,7 @@ DATASET_REQUIRED = ('name', 'description', 'url', 'license', 'creator', 'datePub
                     'temporalCoverage', 'variableMeasured')
 
 def dataset_check():
-    """Every published study's Dataset markup carries what Google Dataset Search and other dataset catalogues read:
+    """Every published study's Dataset markup carries what Google Dataset Search and other dataset catalogs read:
     the fields in DATASET_REQUIRED, a description of 50 to 5,000 characters, a DOI identifier once the study has one,
     and a download for every CSV in its data/ folder that resolves in the built site."""
     bad = []
@@ -3238,6 +3245,7 @@ def check():
     bad += embed_check()
     bad += internal_number_check()
     bad += anchor_check()
+    bad += SHORT.problems(REG)
     bad += media_kit_check()
     bad += latest_check()
     bad += dataset_check()

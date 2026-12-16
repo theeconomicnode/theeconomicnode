@@ -54,6 +54,18 @@ class Fixture(unittest.TestCase):
         self.assertNotIn('note', es['c']); self.assertFalse(RI.assessed(es['c']))
 
 
+class Responses(Fixture):
+    def test_relation_shown_and_checked(self):
+        self.sj['prior_work'][0].update(relation='extends', comparison='We add 2021-2026.'); self.write()
+        self.assertEqual(RI.errors(self.d), [])
+        S = {'base_url': 'https://x', 'name': 'TEN'}
+        self.assertIn('We extend it', RI.body(S, self.d))
+        r = [x for x in RI.json_index(S, self.d)['sources'] if x['id'] == 'a'][0]
+        self.assertEqual(r['our_responses'][0]['relation'], 'extends')
+        self.sj['prior_work'][0]['relation'] = 'debunks'; self.write()
+        self.assertTrue(any('relation' in x for x in RI.errors(self.d)))
+
+
 class Live(unittest.TestCase):
     def test_repository_index_passes(self):
         self.assertEqual(RI.errors(ROOT), [])
