@@ -265,7 +265,8 @@ class TestSitePages(Base):
         self.assertIn('<a class="pt" href="/es/research/a/">Estudio A</a><p class="rsum">Hallazgo A.</p>', out)
         self.assertNotIn('Study A', out)
         self.assertIn('<a class="pt" href="/research/b/">Study B</a> <span class="muted" lang="es">(en inglés)</span>', out)
-        self.assertIn('<div lang="en"><p>Four studies have been published.</p></div>', out)
+        self.assertIn('<div lang="en"><p>Four studies have been published.</p></div></div>', out)
+        self.assertIn('<p class="muted" lang="es">Esta parte cambia con cada publicación y se muestra en inglés.</p>', out)
 
     def test_localize_links(self):
         out = T.localize_links(SITE, 'ja', {'/about/', '/research/a/', '/'})

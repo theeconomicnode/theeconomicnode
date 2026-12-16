@@ -37,7 +37,7 @@ LANGS = {
         'label': ('<b>Traducción.</b> Este texto fue traducido del inglés con IA, revisado por un segundo modelo de IA '
                   'y comprobado automáticamente para que cada cifra coincida con el original. La versión en inglés es la '
                   'oficial: si difieren, prevalece el inglés. Los gráficos, los datos y el código están en inglés.'),
-        'read_en': 'Leer el original en inglés', 'in_en': '(en inglés)',
+        'read_en': 'Leer el original en inglés', 'in_en': '(en inglés)', 'kept': 'Esta parte cambia con cada publicación y se muestra en inglés.',
         'peer': [r'revisi[oó]n(?:es)? (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'arbitraje por pares'],
     },
     'pt-BR': {
@@ -46,7 +46,7 @@ LANGS = {
         'label': ('<b>Tradução.</b> Este texto foi traduzido do inglês com IA, revisado por um segundo modelo de IA e '
                   'conferido automaticamente para que cada número coincida com o original. A versão em inglês é a '
                   'oficial: em caso de divergência, vale o inglês. Gráficos, dados e código estão em inglês.'),
-        'read_en': 'Ler o original em inglês', 'in_en': '(em inglês)',
+        'read_en': 'Ler o original em inglês', 'in_en': '(em inglês)', 'kept': 'Esta parte muda a cada publicação e aparece em inglês.',
         'peer': [r'revis[aã]o (?:por|entre|de) pares', r'revisad[oa]s? por pares', r'avalia[cç][aã]o (?:por|entre) pares'],
     },
     'zh-Hans': {
@@ -54,7 +54,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>译文。</b>本文由人工智能从英文翻译，经第二个人工智能模型审查，并经自动核对，确保每个数字与原文一致。'
                   '英文版本为正式版本：如有出入，以英文为准。图表、数据和代码为英文。'),
-        'read_en': '阅读英文原文', 'in_en': '（英文）',
+        'read_en': '阅读英文原文', 'in_en': '（英文）', 'kept': '此部分随每次发布而更新，因此以英文显示。',
         'peer': [r'同行评审', r'同行评议', r'同行审查'],
     },
     'ja': {
@@ -62,7 +62,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>翻訳。</b>この文章はAIで英語から翻訳され、別のAIモデルによるレビューと、すべての数値が原文と一致するかの'
                   '自動チェックを経ています。正式な版は英語版です。相違がある場合は英語版が優先されます。図表、データ、コードは英語です。'),
-        'read_en': '英語の原文を読む', 'in_en': '（英語）',
+        'read_en': '英語の原文を読む', 'in_en': '（英語）', 'kept': 'この部分は公開のたびに更新されるため、英語で表示しています。',
         'peer': [r'査読', r'ピア・?レビュー', r'同僚評価'],
     },
     'ko': {
@@ -70,7 +70,7 @@ LANGS = {
         'title': (5, 40), 'desc': (25, 110), 'months': True,
         'label': ('<b>번역문.</b> 이 글은 AI로 영어에서 번역되었으며, 두 번째 AI 모델의 검토와 모든 숫자가 원문과 일치하는지에 대한 '
                   '자동 확인을 거쳤습니다. 공식 버전은 영어판이며, 차이가 있으면 영어판이 우선합니다. 차트, 데이터, 코드는 영어로 되어 있습니다.'),
-        'read_en': '영어 원문 읽기', 'in_en': '(영어)',
+        'read_en': '영어 원문 읽기', 'in_en': '(영어)', 'kept': '이 부분은 발행할 때마다 바뀌므로 영어로 표시합니다.',
         'peer': [r'동료\s?심사', r'동료\s?평가', r'동료\s?검토', r'피어\s?리뷰'],
     },
 }
@@ -126,8 +126,8 @@ def fill_keep(doc, full, lang, live):
         i = int(m.group(1))
         if i >= len(blocks): return ''
         kind, body = blocks[i]
-        if kind: body = re.sub(r'<li\b([^>]*)>(.*?)</li>', item, body, flags=re.S)
-        return f'<div lang="en">{body}</div>'
+        if kind: return '<div lang="en">' + re.sub(r'<li\b([^>]*)>(.*?)</li>', item, body, flags=re.S) + '</div>'
+        return f'<div class="tr-kept"><p class="muted" lang="{L["html_lang"]}">{L["kept"]}</p><div lang="en">{body}</div></div>'
     return KEEP_SLOT.sub(slot, doc)
 
 def localize_links(doc, lang, live):
