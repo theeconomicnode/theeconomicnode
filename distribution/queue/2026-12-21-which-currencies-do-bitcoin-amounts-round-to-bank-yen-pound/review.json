@@ -1,0 +1,66 @@
+{
+ "post": "2026-12-21-which-currencies-do-bitcoin-amounts-round-to-bank-yen-pound",
+ "post_sha256": "dc8a5fafb7ecc1dff0fec90abef6c155c76074c0ae04d426fc9384735c047868",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.016,
+ "usage": {
+  "prompt_tokens": 23267,
+  "completion_tokens": 6558,
+  "total_tokens": 29825,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3218,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publishable with warnings. The ranking and non-detection are supported; date the ranking, preserve the distinction between the two measures, and complete the chart context.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Are the third and fourth most traded currencies in the world” leaves the ranking undated and unattributed. “Yet” sets up a contrast without explaining that trading volume is not a benchmark tested by the study.",
+   "fix": "Add “(Bank for International Settlements, 2025)” and “Trading volume and rounding in Bitcoin amounts measure different things, so the comparison is context, not a test.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Neither left a detectable round-number pattern” correctly states non-detection, but does not tell readers that the check can miss small patterns and does not cover exchange trades off the chain.",
+   "fix": "Add “though small ones can be missed”. Keep “in any period or size we tested”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“Dot chart of four currencies' round-amount excess, each with 16 placebo dots” omits the size range, date range and source. The placebo endpoints lack explicit units, and the description does not explain what the small dots represent.",
+   "fix": "Add “under $10,000, 2023 to November 2026” and “Source: The Economic Node.” Give the ranges with percentages at both ends, as in the published table, and describe the small dots as “made-up exchange rates”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image",
+   "problem": "The supplied “Dot chart” image alt indicates an image for a text-only X version.",
+   "fix": "Keep the text finding on X and omit the chart."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered dot chart itself retains the size range, date range, units, source credit and published caption."
+ ],
+ "responses": {}
+}

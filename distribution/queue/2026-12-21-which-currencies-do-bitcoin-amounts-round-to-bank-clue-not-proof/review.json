@@ -1,0 +1,48 @@
+{
+ "post": "2026-12-21-which-currencies-do-bitcoin-amounts-round-to-bank-clue-not-proof",
+ "post_sha256": "7c4cc88ec722ab2fc704767a195c77c3fd2aa41bb16bd7f39a74e751e50333e2",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.016,
+ "usage": {
+  "prompt_tokens": 23267,
+  "completion_tokens": 6558,
+  "total_tokens": 29825,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3218,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publishable. The caveat is accurate; the post would stand better on its own if it named the Bitcoin finding it qualifies.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“Round dollar amounts are a clue” does not say these are amounts recorded on Bitcoin. The reader has to infer the subject from the link.",
+   "fix": "Introduce the caveat with the study's finding about “Bitcoin amounts under $10,000” that are “round in US dollars beyond chance”."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A clue to the unit an amount was set in, not proof” gives the interpretation but not the measured finding behind it.",
+   "fix": "Lead with “Under $10,000, 2020 to November 2026, the round-dollar excess was 2.72 percentage points of outputs”, then keep the caveat."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

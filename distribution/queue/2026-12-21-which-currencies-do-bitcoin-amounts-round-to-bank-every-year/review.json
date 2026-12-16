@@ -1,0 +1,58 @@
+{
+ "post": "2026-12-21-which-currencies-do-bitcoin-amounts-round-to-bank-every-year",
+ "post_sha256": "61f3b3706aea6bb01f4ea7c3d61ad4711314cda718519bdf3616e6bc22699bad",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-14",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 7,
+ "cost_usd": 0.016,
+ "usage": {
+  "prompt_tokens": 23267,
+  "completion_tokens": 6558,
+  "total_tokens": 29825,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3218,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication. The annual range is supported, but a positive excess in every measured year does not establish that it was not fading.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Not new or fading” turns a finding about persistence into a finding about trend. The study reports a positive excess each year, with a dip in 2024; it does not establish that the pattern was not fading.",
+   "fix": "Use “The dollar pattern held in every year” and keep the measured range and period."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“2020 to 2026” does not identify the partial final year in the chart description, and the supplied chart copy has no source credit. The post body does give the November endpoint.",
+   "fix": "Add “2026 runs to November 30” and “Source: The Economic Node.” Retain “Euro 2020 to 2022 drawn hollow: not interpretable.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1 image",
+   "problem": "The supplied “Line chart by year” image alt indicates an image for a text-only X version.",
+   "fix": "Keep the text finding on X and omit the chart."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered chart itself includes the study source credit and labels the final year as ending on November 30."
+ ],
+ "responses": {}
+}
