@@ -1,0 +1,78 @@
+{
+ "post": "2026-12-19-has-this-bear-market-broken-bitcoins-power-law-narrated",
+ "post_sha256": "38be94f7249761fb7dfbb70443325c4f7c3b62d91531a0dd267b59ca7d8e8dc4",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0458,
+ "usage": {
+  "prompt_tokens": 25426,
+  "completion_tokens": 4078,
+  "total_tokens": 29504,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2603,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The description reproduces the approved short answer, preserves the unresolved result and links to the study. No research claim blocks publication; clarify the comparison in the description and verify the video-specific details separately.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, opening paragraph",
+   "problem": "“A year or more ahead” does not give the longest horizon tested or explain why the apparent advantage at the longest horizons carries so little weight. “But not clearly” keeps the conclusion qualified.",
+   "fix": "Use “one, two, three and four years” and add: “Long horizons rest on only one or two separate periods of market history.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, opening paragraph",
+   "problem": "“The price stayed in its usual range on 92% of days” leaves the denominator's end date implicit and does not explain that the study fixed the range using pre-2020 prices.",
+   "fix": "State “from 2020 to December 8, 2026” and describe it as “the range that held 90% of days before 2020.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, key chart",
+   "problem": "“The study's key chart” names the asset by role but gives no measure, units, date range or source. The supplied text does not show whether the chart card retains them.",
+   "fix": "Use the study's key-chart alt text beginning “Line chart of bitcoin's month-end price divided by the 2019 power-law line, log scale, 2010 to December 2026” and retain the chart's caption and “Formula: Burger (2019), parameters as published. Price: daily USD close (Bitview). Source: The Economic Node.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, description order",
+   "problem": "The paragraph beginning “The study's summary, read by an AI-generated voice” comes between the short answer and the study link.",
+   "fix": "Move the study link directly below the short answer, before the narration details."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“CC BY 4.0.” reads as a licence for the video. The source identifies that licence for the Bitview daily price file, not for the narrated video.",
+   "fix": "Remove “CC BY 4.0.” unless a human editor verifies that it applies to the video."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the video uses Phonon and whether that text-to-speech model is open-source.",
+  "Whether every word between the opening and closing matches the published page and whether a human editor approved the narration. The source records approval to publish the study.",
+  "Whether the full study is available in the podcast.",
+  "The video's 4:22 runtime, chapter timestamps, section cards, key-chart display and sentence-by-sentence subtitles.",
+  "Whether CC BY 4.0 applies to the narrated video."
+ ],
+ "responses": {}
+}
