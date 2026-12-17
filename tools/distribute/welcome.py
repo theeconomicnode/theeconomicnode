@@ -9,13 +9,25 @@ it; the text is pasted into Buttondown's welcome email setting.
 
   python3 tools/distribute/welcome.py check                  wording checks (exit 1 on a failure)
   python3 tools/distribute/welcome.py preview <out.html>     an HTML preview for the founder
+  python3 tools/distribute/welcome.py send --state <dir> [--dry-run]       send to new subscribers (the Action, every 30 min)
+  python3 tools/distribute/welcome.py probe --state <dir> --to <address>   send once to one subscribed address (a test)
+
+How it is sent (December 17, 2026): Buttondown's own welcome email is on, but its text can only be changed on the paid
+Standard plan. So we send ours through the free API: the email is created once as an "imported" email (final, so
+Buttondown lets it be sent to one subscriber, and an import never mails the list), then sent to each new subscriber
+with POST /v1/subscribers/{id}/emails/{email_id}. On its first run the sender records every existing subscriber as
+already welcomed, so nobody who subscribed before it was switched on gets it. Only subscribers who confirmed (type
+"regular") within the last WINDOW_DAYS days are considered.
+State on the distribution-log branch: <state>/welcome/email.json (the Buttondown email id and a hash of the text it
+was made from; a changed text makes a new one) and <state>/welcome/sent.json (subscriber id -> date and how).
+Switch: WELCOME_ENABLED = "true" (and DISTRIBUTION_ENABLED, BUTTONDOWN_API_KEY); otherwise a dry run.
 
 Checks: the main link goes to Start here (/reading-paths/); no link to the research explorer until it launches; the
 playbook's wording rules (postqueue.FORBIDDEN, no addresses or ids; a phrase inside a plain denial such as "we won't
 send price predictions" passes); never "founder" or a personal name; no chain wording
 between studies (the reading-path rule).
 """
-import argparse, html, os, re, sys
+import argparse, datetime as dt, hashlib, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -83,11 +95,130 @@ Sent once, right after someone confirms their subscription. Buttondown adds its 
     return out
 
 
+API = 'https://api.buttondown.com/v1'
+WINDOW_DAYS = 7
+
+
+def _h():
+    return {'Authorization': f'Token {os.environ["BUTTONDOWN_API_KEY"].strip()}', 'X-API-Version': '2026-04-01'}
+
+
+def _req(method, url, **kw):
+    import requests
+    r = requests.request(method, url, headers=_h(), timeout=30, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError(f'HTTP {r.status_code} from {method} {url.split("?")[0]}: {r.text[:400]}')
+    return r.json() if r.text.strip() else {}
+
+
+def subscribers(since):
+    """Confirmed subscribers created on or after `since` (a date), as dicts with id, email_address, creation_date."""
+    page, out = 1, []
+    while page < 200:
+        r = _req('GET', f'{API}/subscribers', params={'type': 'regular', 'date__start': since.isoformat(), 'page': page})
+        rows = r.get('results') or []
+        out += rows
+        if not rows or not r.get('next'):
+            return out
+        page += 1
+    return out
+
+
+def _digest(subject, body):
+    return hashlib.sha256((subject + '\n' + body).encode()).hexdigest()[:16]
+
+
+def ensure_email(state, make=None):
+    """The Buttondown email id for the current text, creating it (status "imported": final, never mailed) when the
+    text changed or none exists. Returns (id, created)."""
+    subject, body = load()
+    path = os.path.join(state, 'welcome', 'email.json')
+    rec = json.load(open(path)) if os.path.isfile(path) else {}
+    if rec.get('hash') == _digest(subject, body) and rec.get('id'):
+        return rec['id'], False
+    make = make or (lambda s, b: _req('POST', f'{API}/emails', json={'subject': s, 'body': b, 'status': 'imported'}))
+    r = make(subject, body)
+    if r.get('status') not in (None, 'imported'):
+        raise RuntimeError(f'Buttondown made the welcome email with status {r.get("status")!r}, not "imported": stopping')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump({'id': r['id'], 'hash': _digest(subject, body), 'created': dt.date.today().isoformat()}, open(path, 'w'), indent=2)
+    return r['id'], True
+
+
+def send_to(sub_id, email_id):
+    _req('POST', f'{API}/subscribers/{sub_id}/emails/{email_id}')
+
+
+def run(state, dry, today=None, list_subs=None, send=None, make=None):
+    """Welcome every confirmed subscriber not yet recorded. The first run only records who is already there."""
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    list_subs, send = list_subs or subscribers, send or send_to
+    path = os.path.join(state, 'welcome', 'sent.json')
+    first = not os.path.isfile(path)
+    sent = {} if first else json.load(open(path))
+    since = dt.date(2000, 1, 1) if first else today - dt.timedelta(days=WINDOW_DAYS)
+    new = [s for s in list_subs(since) if s['id'] not in sent]
+    if first:
+        for s in new:
+            sent[s['id']] = {'date': today.isoformat(), 'how': 'baseline: subscribed before the welcome email'}
+        print(f'First run: recorded {len(new)} existing subscriber(s) as already welcomed; nobody was emailed.')
+    elif not new:
+        print('No new subscribers to welcome.')
+        return 0
+    elif dry:
+        print(f'Dry run: would welcome {len(new)} new subscriber(s).')
+        return 0
+    else:
+        email_id, _ = ensure_email(state, make)
+        for s in new:
+            send(s['id'], email_id)
+            sent[s['id']] = {'date': today.isoformat(), 'how': 'welcome email', 'email': email_id}
+        print(f'Welcomed {len(new)} new subscriber(s).')
+    if dry and first:
+        print('(dry run: the baseline is not saved)')
+        return 0
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(sent, open(path, 'w'), indent=2, sort_keys=True)
+    return 0
+
+
+def probe(state, to):
+    """Send the welcome email once to one subscribed address, to test the route end to end."""
+    matches = [s for s in subscribers(dt.date(2000, 1, 1)) if s.get('email_address', '').lower() == to.lower()]
+    if not matches:
+        print(f'{to} is not a confirmed subscriber: nothing sent.')
+        return 1
+    email_id, created = ensure_email(state)
+    print(f'Welcome email id {email_id} ({"created now" if created else "already existed"}).')
+    send_to(matches[0]['id'], email_id)
+    print(f'Sent the welcome email to {to} only.')
+    return 0
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['check', 'preview'])
+    ap.add_argument('cmd', choices=['check', 'preview', 'send', 'probe'])
     ap.add_argument('out', nargs='?')
+    ap.add_argument('--state')
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--to')
     a = ap.parse_args(argv)
+    if a.cmd in ('send', 'probe'):
+        if not a.state:
+            ap.error('--state is required')
+        errs = check()
+        if errs:
+            print('Refused, the welcome email fails its checks:\n  ' + '\n  '.join(errs))
+            return 1
+        if not os.environ.get('BUTTONDOWN_API_KEY', '').strip():
+            print('BUTTONDOWN_API_KEY is missing: nothing done.')
+            return 0 if a.cmd == 'send' else 1
+        if a.cmd == 'probe':
+            if not a.to:
+                ap.error('probe needs --to')
+            return probe(a.state, a.to)
+        on = all(os.environ.get(v, '').strip().lower() == 'true' for v in ('DISTRIBUTION_ENABLED', 'WELCOME_ENABLED'))
+        return run(a.state, a.dry_run or not on)
     if a.cmd == 'check':
         errs = check()
         print('\n'.join(f'FAIL  {e}' for e in errs) or 'OK  the welcome email passes')
