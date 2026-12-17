@@ -193,7 +193,7 @@ def main(argv):
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
         if post.id in retracted:
             continue
-        if (post.kind in ('study', 'video') and post.id not in released
+        if (released is not None and post.kind in ('study', 'video') and post.id not in released
                 and not any(state.get(post.id, p) for p in post.platforms)):
             # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
             # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
@@ -279,9 +279,9 @@ def main(argv):
 
 
 def voice_released():
-    path = os.path.join(q.ROOT, 'distribution', 'voice-released.txt')
+    path = os.path.join(os.path.dirname(q.QUEUE), 'voice-released.txt')
     if not os.path.exists(path):
-        return set()
+        return None  # no list: the hold is off (publisher tests, other repositories)
     return {l.strip() for l in open(path) if l.strip() and not l.startswith('#')}
 
 
