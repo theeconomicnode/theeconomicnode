@@ -1,27 +1,20 @@
 # Translation review: /zh/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `8f393e168b101e92cf23c01fa0ec70b65ee64e6cbb8969724982a02d77a5dbab`; 7316 tokens in, 5873 out; about $0.04.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ce546b10e43de33f14bbfdcb6b74b0d116234f73e2dda6fe47f0bb4fe39f3b23`; 8890 tokens in, 3445 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the definitions of finding types and statuses, avoid implying an unspecified dollar-rounding rule, and distinguish transaction outputs from the transfers they belong to.
+Only after the fixes below. The translation should make clear how the citation-file addresses are formed, how dataset versions relate to study versions, and what the “contradicted” status means.
 
 ## Findings
 
-- **F1** (major, segment 20): “对版本1的引用始终有效” can read as a guarantee that the link will always work. “Stays true” is about the citation remaining accurate because the versioned data do not change.  
-  Proposed fix: 因此，对版本1的引用仍能准确指明所用的数据版本。
-- **F2** (critical, segment 23): “没有预先设计确认检验” narrows “without a prior confirmation design” to whether the test itself was designed in advance. The English treats the timing of test design as a separate disclosure and uses the broader confirmation design to define an exploratory finding.  
-  Proposed fix: 对于<b>探索性</b>发现，研究者在注意到或考察这些发现之前，并没有预先制定用于确认这些发现的研究设计。
-- **F3** (critical, segment 24): “有证据与之相矛盾” says that some conflicting evidence exists. “Contradicted” is the current assessment of the finding, not merely a statement that conflicting evidence exists.  
-  Proposed fix: 发现的<b>状态</b>（得到支持、有所限定、与证据相矛盾等）与研究的版本不同。
-- **F4** (critical, segment 32): “按美元计为整额” can be read as requiring a whole-dollar amount. The English specifies the two satoshi step sizes but does not specify a dollar step size here.  
-  Proposed fix: 该研究发现，小额输出的金额按美元衡量时呈现整额特征的比例，高于金额为 10,000 sats 整数倍的比例，但并不高于金额为 1,000 sats 整数倍的比例。
-- **F5** (major, segment 34): “其中包括找零和批量转账” can be read as counting batched transfers themselves. The counted units are transaction outputs, including outputs in batched transfers.  
-  Proposed fix: 我们的指标统计的是交易输出，其中包括找零输出和批量转账中的输出。
-- **F6** (major, segment 36): “嵌入附带署名的图表” narrows the chart's credit to an author name. The English says to keep the chart's attribution attached when embedding it.  
-  Proposed fix: 下载和分析数据、嵌入图表并保留随图附带的出处说明，以及就某项研究询问 AI 助手，各有专门的说明。
+- **F1** (major, segment 15): “放在研究页面所在的目录下，地址分别为” describes a directory location but leaves out the practical point that the file URLs follow a predictable pattern for each study.  
+  Proposed fix: 这两个文件都与研究页面放在一起，网址遵循固定格式，分别为 <code>/research/&lt;study&gt;/cite.bib</code> 和 <code>/research/&lt;study&gt;/cite.ris</code>。
+- **F2** (major, segment 20): “数据集的版本与研究的版本一致” can be read as saying the version identifiers are identical. The English says dataset versions follow study versions, not that the identifiers must match.  
+  Proposed fix: 数据集的版本与研究版本相对应：
+- **F3** (major, segment 24): “与证据相矛盾” can be read as a judgment about the evidence as a whole. “Contradicted” is a status that can be assigned when a later study contradicts the finding.  
+  Proposed fix: 发现的<b>状态</b>（得到支持、有所限定、受到反驳等）与研究的版本不同。
 
 ## Could not verify
 
-- The referenced BibTeX entries, five-line Python example, and sample output were not included in the supplied segments, so those blocks could not be compared.
-- The supplied segments do not specify the exact dollar-rounding rule used in the cited study.
+- The BibTeX examples referred to in segments 15 and 19 and the Python example and its output referred to in segments 25–26 were not supplied.

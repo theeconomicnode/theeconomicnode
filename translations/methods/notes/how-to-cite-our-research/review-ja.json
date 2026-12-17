@@ -1,66 +1,45 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "ja",
- "translation_sha256": "535652df5e16750e10cdabc31510b25b8918f4a96e37af0e96bc4aae115efe4e",
- "source_sha256": "4741ea2e450787c902d8a610525c23b248e33ae55adff18f283e44bd86244a3d",
- "round": 2,
+ "translation_sha256": "aeb58b6ef9a9e2db5fa9753a4e21b79a4949d5eac35da13a2c9978d6ee98be97",
+ "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 32190,
- "tokens_in": 8139,
- "tokens_out": 2917,
- "cost_usd": 0.0227,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 39127,
+ "tokens_in": 9708,
+ "tokens_out": 3031,
+ "cost_usd": 0.0249,
  "usage": {
-  "prompt_tokens": 8139,
-  "completion_tokens": 2917,
-  "total_tokens": 11056,
+  "prompt_tokens": 9708,
+  "completion_tokens": 3031,
+  "total_tokens": 12739,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2373,
+   "reasoning_tokens": 2775,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation overstates BibTeX compatibility and blurs distinctions about when data were examined, what a finding’s status means, and how transfers are batched.",
+ "verdict": "Only after the fix below. The explanation of versioning needs to make clear that each version preserves how its findings were originally stated, even if their current status later changes.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "「ほとんどの文献管理ソフト」 suggests nearly all reference software, which is stronger than “most reference software.”",
-   "fix": "<b>BibTeX</b>（<code>cite.bib</code>）：LaTeX と大半の文献管理ソフト向け。"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "「関連データの確認前」 can mean before the data were checked or verified. The separate disclosure is about whether the test was designed before the relevant data were examined at all.",
-   "fix": "関連データを調べる前にその検証を設計したかどうかは、別に記載しています。"
-  },
-  {
-   "id": "F3",
    "severity": "major",
    "segment": 24,
-   "problem": "The status label 「矛盾」 can suggest that the finding is internally inconsistent. “Contradicted” means that later evidence goes against the finding.",
-   "fix": "知見の<b>状態</b>（支持された、留保が付いた、反する結果が得られた、など）は、研究のバージョンとは別のものです。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 34,
-   "problem": "「バッチによる送金」 can be read as transfers carried out by a batch job. “Batched transfers” refers to transfers grouped in the same transaction, a distinction that matters when explaining what the output count measures.",
-   "fix": "私たちの指標が数えているのはトランザクションの出力であり、お釣りや、同じトランザクションにまとめられた送金も含まれます。"
+   "problem": "「最初に述べた知見」 can be read as identifying which findings were stated first. The English “its findings as first stated” says that the original formulation of each finding is preserved in that version.",
+   "fix": "バージョンごとに、公開された報告書の内容は固定されます。数値も知見も、そのバージョンの公開時の記載のまま変わりません。"
   }
  ],
  "could_not_verify": [
-  "The example citation entries introduced in segments 15 and 19, and the Python snippet and its output introduced in segments 25 and 26, were not included."
+  "The citation entries introduced in segments 15 and 19, and the Python example and its output introduced in segments 25–26, were not included in the supplied material."
  ],
  "responses": {}
 }

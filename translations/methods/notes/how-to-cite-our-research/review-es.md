@@ -1,15 +1,16 @@
 # Translation review: /es/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `d0947f1f5cb166b0ca649da5c025a691dda9fb65265d12252a95e2a2f0c9e2c8`; 7398 tokens in, 2473 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `0e3bb9169231ed881adf29522745bcaabdd0322c5feffe70c1d1083f5846a072`; 8950 tokens in, 2027 out; about $0.02.
 
 ## Verdict
 
-Sí. La traducción puede publicarse identificada como tal. No se detectaron problemas críticos ni mayores en los segmentos proporcionados.
+Only after the fix below. The guidance on when to cite the all-versions DOI should distinguish the study as an ongoing work from the collection of its versions.
 
 ## Findings
 
-None.
+- **F1** (major, segment 29): «Al estudio en su conjunto, a lo largo de sus sucesivas versiones» can imply that the all-versions DOI is only for references that cover the study’s entire version history. The English says to use it when referring to the study as an ongoing work rather than to a specific version.  
+  Proposed fix: Use el DOI de todas las versiones solo cuando se refiera al estudio como un trabajo en curso, no a una versión específica.
 
 ## Could not verify
 
-- No se incluyeron las entradas bibliográficas anunciadas en los segmentos 15 y 19 ni el fragmento de Python y su salida anunciados en los segmentos 25 y 26.
+- The BibTeX example introduced in segment 15 and the Python snippet and its output introduced in segments 25–26 were not included in the supplied segments.

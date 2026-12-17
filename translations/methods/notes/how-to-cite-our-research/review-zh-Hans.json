@@ -1,83 +1,59 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "zh-Hans",
- "translation_sha256": "8f393e168b101e92cf23c01fa0ec70b65ee64e6cbb8969724982a02d77a5dbab",
- "source_sha256": "4741ea2e450787c902d8a610525c23b248e33ae55adff18f283e44bd86244a3d",
- "round": 2,
+ "translation_sha256": "ce546b10e43de33f14bbfdcb6b74b0d116234f73e2dda6fe47f0bb4fe39f3b23",
+ "source_sha256": "d0dccc6f672d3a4cb4644bc0366197f07042d64b71649aa8723bf2e4123ad861",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 28867,
- "tokens_in": 7316,
- "tokens_out": 5873,
- "cost_usd": 0.0367,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 35852,
+ "tokens_in": 8890,
+ "tokens_out": 3445,
+ "cost_usd": 0.0261,
  "usage": {
-  "prompt_tokens": 7316,
-  "completion_tokens": 5873,
-  "total_tokens": 13189,
+  "prompt_tokens": 8890,
+  "completion_tokens": 3445,
+  "total_tokens": 12335,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5072,
+   "reasoning_tokens": 3011,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the definitions of finding types and statuses, avoid implying an unspecified dollar-rounding rule, and distinguish transaction outputs from the transfers they belong to.",
+ "verdict": "Only after the fixes below. The translation should make clear how the citation-file addresses are formed, how dataset versions relate to study versions, and what the “contradicted” status means.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 20,
-   "problem": "“对版本1的引用始终有效” can read as a guarantee that the link will always work. “Stays true” is about the citation remaining accurate because the versioned data do not change.",
-   "fix": "因此，对版本1的引用仍能准确指明所用的数据版本。"
+   "segment": 15,
+   "problem": "“放在研究页面所在的目录下，地址分别为” describes a directory location but leaves out the practical point that the file URLs follow a predictable pattern for each study.",
+   "fix": "这两个文件都与研究页面放在一起，网址遵循固定格式，分别为 <code>/research/&lt;study&gt;/cite.bib</code> 和 <code>/research/&lt;study&gt;/cite.ris</code>。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "“没有预先设计确认检验” narrows “without a prior confirmation design” to whether the test itself was designed in advance. The English treats the timing of test design as a separate disclosure and uses the broader confirmation design to define an exploratory finding.",
-   "fix": "对于<b>探索性</b>发现，研究者在注意到或考察这些发现之前，并没有预先制定用于确认这些发现的研究设计。"
+   "severity": "major",
+   "segment": 20,
+   "problem": "“数据集的版本与研究的版本一致” can be read as saying the version identifiers are identical. The English says dataset versions follow study versions, not that the identifiers must match.",
+   "fix": "数据集的版本与研究版本相对应："
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 24,
-   "problem": "“有证据与之相矛盾” says that some conflicting evidence exists. “Contradicted” is the current assessment of the finding, not merely a statement that conflicting evidence exists.",
-   "fix": "发现的<b>状态</b>（得到支持、有所限定、与证据相矛盾等）与研究的版本不同。"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“按美元计为整额” can be read as requiring a whole-dollar amount. The English specifies the two satoshi step sizes but does not specify a dollar step size here.",
-   "fix": "该研究发现，小额输出的金额按美元衡量时呈现整额特征的比例，高于金额为 10,000 sats 整数倍的比例，但并不高于金额为 1,000 sats 整数倍的比例。"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 34,
-   "problem": "“其中包括找零和批量转账” can be read as counting batched transfers themselves. The counted units are transaction outputs, including outputs in batched transfers.",
-   "fix": "我们的指标统计的是交易输出，其中包括找零输出和批量转账中的输出。"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“嵌入附带署名的图表” narrows the chart's credit to an author name. The English says to keep the chart's attribution attached when embedding it.",
-   "fix": "下载和分析数据、嵌入图表并保留随图附带的出处说明，以及就某项研究询问 AI 助手，各有专门的说明。"
+   "problem": "“与证据相矛盾” can be read as a judgment about the evidence as a whole. “Contradicted” is a status that can be assigned when a later study contradicts the finding.",
+   "fix": "发现的<b>状态</b>（得到支持、有所限定、受到反驳等）与研究的版本不同。"
   }
  ],
  "could_not_verify": [
-  "The referenced BibTeX entries, five-line Python example, and sample output were not included in the supplied segments, so those blocks could not be compared.",
-  "The supplied segments do not specify the exact dollar-rounding rule used in the cited study."
+  "The BibTeX examples referred to in segments 15 and 19 and the Python example and its output referred to in segments 25–26 were not supplied."
  ],
- "responses": {
-  "F4": "rejected: 按美元计为整额 is the site-wide rendering of 'round in dollars', used word for word in the study this sentence quotes and in every other page; changing it here alone would make the quote differ from the study."
- }
+ "responses": {}
 }
