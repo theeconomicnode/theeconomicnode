@@ -1,66 +1,45 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "ja",
- "translation_sha256": "4a8d105260ce0ebd1f86fd065000449c0d7589dfbf69f9794e7f7e90b977aa9f",
- "source_sha256": "8c2da90d2737375b7a2a733acb84d2bf7d292e41ce4ef11503a032aca84adda9",
- "round": 2,
+ "translation_sha256": "7247ae22cf067b933aae1e6e4f6a65b8a4957c93083e32178181a1535c460bb4",
+ "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 29356,
- "tokens_in": 7399,
- "tokens_out": 4351,
- "cost_usd": 0.0292,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36290,
+ "tokens_in": 8972,
+ "tokens_out": 3031,
+ "cost_usd": 0.0241,
  "usage": {
-  "prompt_tokens": 7399,
-  "completion_tokens": 4351,
-  "total_tokens": 11750,
+  "prompt_tokens": 8972,
+  "completion_tokens": 3031,
+  "total_tokens": 12003,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3637,
+   "reasoning_tokens": 2783,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should make clear that the record starts with Bitcoin’s first-ever block, that inputs spend earlier outputs, that fees are calculated from amounts rather than counts, and that the mempool is the node’s set of transactions awaiting confirmation.",
+ "verdict": "Only after the fix below. The translation preserves the numerical result but weakens what the study says it verified before running its tests.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 9,
-   "problem": "「2009 年の最初のブロック」 can mean the first block of 2009. The English identifies Bitcoin’s first-ever block as the starting point and dates it to 2009.",
-   "fix": "フルノードは、ビットコインで最初に作られたブロック（2009年）から、すべてのブロックをダウンロードし、その中のすべてのトランザクションをプロトコルのルールに照らして検証します。"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 10,
-   "problem": "「入力として使う」 does not make clear that the transaction spends the earlier outputs, rather than merely referencing them as inputs.",
-   "fix": "そのトランザクションが入力として消費する過去の出力（アウトプット）と、新たに作る出力、およびそれぞれの正確な金額（satoshi 単位）。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 13,
-   "problem": "「入力から出力を引いた」 can be read as subtracting the number of outputs from the number of inputs. The fee is the difference between their total amounts.",
-   "fix": "その手数料（入力の合計額から出力の合計額を引いたもの）と、そのサイズ。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 17,
-   "problem": "「自身の mempool 内のトランザクション」 assumes readers already know what a mempool is. The English introduces it as the node’s set of transactions waiting to be confirmed. 「過去の承認待ちの列」 also obscures that the missing record is the past state of that queue.",
-   "fix": "<b>未承認のトランザクション。</b>ノードは、承認待ちのトランザクションの集まり（そのノードの mempool）を、承認待ちの間しか観察できず、その履歴は残しません。過去の承認待ちの状態も、置き換えられたトランザクションや一度も承認されなかったトランザクションで提示された手数料も、ブロックチェーンには記録されていません。"
+   "segment": 14,
+   "problem": "「発行量と照合しました」 says that the reconstructed stock was checked against issuance. The English says the check verified that they matched, with the degree of agreement quantified in the next sentence as 99.9996%.",
+   "fix": "どの検定も実行する前に、再構成したストックがプロトコルによるビットコインの発行量とほぼ一致することを確認しました。"
   }
  ],
  "could_not_verify": [
-  "Segment 35: The English does not make clear whether “it” in “the machine it runs on” refers to the full node or to the data extraction process."
+  "Segment 35: The English does not establish whether “the machine it runs on” refers to the machine running the full node or the machine running the data-extraction process."
  ],
  "responses": {}
 }

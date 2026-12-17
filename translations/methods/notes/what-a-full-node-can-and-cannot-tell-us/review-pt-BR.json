@@ -1,53 +1,52 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "pt-BR",
- "translation_sha256": "9c69e7ed3d8132336199c2feb8b5beb7f25b218f5b9a5969ab8bbec9a803d4c5",
- "source_sha256": "8c2da90d2737375b7a2a733acb84d2bf7d292e41ce4ef11503a032aca84adda9",
- "round": 2,
+ "translation_sha256": "6666be467a7a0804f08f92e68941bb2376d56bacc6f2cca536ba648540e1436a",
+ "source_sha256": "a82fea542fa6ab6b73a4ac68a9e8446f58e9cc6166eeed3ae721616545a693d0",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26581,
- "tokens_in": 6521,
- "tokens_out": 3166,
- "cost_usd": 0.0224,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33455,
+ "tokens_in": 8074,
+ "tokens_out": 2775,
+ "cost_usd": 0.0219,
  "usage": {
-  "prompt_tokens": 6521,
-  "completion_tokens": 3166,
-  "total_tokens": 9687,
+  "prompt_tokens": 8074,
+  "completion_tokens": 2775,
+  "total_tokens": 10849,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2819,
+   "reasoning_tokens": 2469,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title should preserve the distinction between Bitcoin’s own records and other data about Bitcoin, and the description should make clear that the studies label types of evidence, not individual pieces of evidence.",
+ "verdict": "Only after the fixes below. The description must preserve the limit on what a full node can observe, and the payments section should not narrow the meaning of batching.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 1,
-   "problem": "“Os registros do Bitcoin” omits “own,” which limits the title’s scope to records produced by Bitcoin itself. Segment 4 preserves that distinction.",
-   "fix": "O que os próprios registros do Bitcoin podem e não podem nos dizer"
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“O que nunca observa” says what the node never observes, but the English says what it can never observe. The translation drops the distinction between what does not happen and what the node cannot do.",
+   "fix": "o que ele nunca pode observar"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Rotulam cada evidência” says the studies label each piece of evidence. The English says they label “each kind of evidence.”",
-   "fix": "e como nossos estudos rotulam cada tipo de evidência."
+   "segment": 20,
+   "problem": "“Agrupamento de pagamentos em uma única transação” specifies that the items being batched are payments. The English says only “batching” and does not make that classification in a paragraph that distinguishes payments from outputs.",
+   "fix": "agrupamento em uma única transação"
   }
  ],
  "could_not_verify": [
-  "Segment 26: The material does not establish whether “how our methods work” is the title of the linked page, which would require retaining the English and adding a bracketed translation, or simply descriptive link text.",
-  "Segment 35: The final “it” in “the machine it runs on” could refer to the full node or the data extraction process. “Em que ela roda” selects the extraction process; the English does not settle the referent."
+  "In segment 35, the English “the machine it runs on” could refer to the machine running the full node or the machine running the data extraction. The Portuguese “a máquina em que ela roda” selects the data extraction; the English does not settle that choice."
  ],
  "responses": {}
 }
