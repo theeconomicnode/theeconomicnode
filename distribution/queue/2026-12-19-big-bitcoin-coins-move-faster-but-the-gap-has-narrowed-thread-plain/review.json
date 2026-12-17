@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
- "post_sha256": "e97f131b0e92b80826183e1808342818b1baa50d0de059079ab1d5db4d376742",
+ "post_sha256": "e740757f08181f2b0a53feccde05cae86dc44905c9b9df35391782e0ebb7bb5e",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,60 +8,60 @@
  "source_sha256": "0987076e2d2d3a053a6a07176402eb36557486a2e08435b0ebe7a4e47da643a4",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0432,
+ "cost_usd": 0.0477,
  "usage": {
-  "prompt_tokens": 21674,
-  "completion_tokens": 4301,
-  "total_tokens": 25975,
+  "prompt_tokens": 21685,
+  "completion_tokens": 5204,
+  "total_tokens": 26889,
   "prompt_tokens_details": {
    "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2420,
+   "reasoning_tokens": 3481,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise the opener before publication: it makes a finding about the amount of bitcoin spent by each size group sound like a finding about how often individual coins are spent. The three estimates and the own-wallet caveat are supported.",
+ "verdict": "No publication blocker in the supplied thread text. The figures are supported and the thread keeps the distinction between coins and people; make the difference between the line and the plotted dots clearer, and check the chart credit.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Big bitcoin coins ... are spent far more often than small ones, for the amount they hold” puts the frequency on the coins themselves. As a standalone opener, it does not make clear that the study compares the amount of bitcoin spent with the amount held by each size group. A separate coin is used up once, not spent repeatedly.",
-   "fix": "Use the study's value-based wording: “Bitcoin in large coins (separate pieces of bitcoin) is spent far more often, for the amount held, than bitcoin in small coins, but the gap has narrowed.”"
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“The line puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” correctly reports the line through all 8 sizes. Next to the dot plot, readers could take those numbers for a direct comparison of the two end groups, which gives a different ordering of the first two periods. The text also leaves “largest” and “smallest” undefined.",
+   "fix": "Name the end groups as 100 BTC or more and 1,000–10,000 sats. Keep the line-based figures and add: “Comparing only the smallest and largest bands gives about 66, 115 and 9 times: the two earlier periods swap order, but either way 2023–25 is far smaller.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“The line puts the gap between the largest and smallest at about 54 times ...” gives the supported estimates, but leaves the unit and the two size groups implicit. The adjacent dot plot shows the measured rates, not the estimates from the line; directly comparing the two end groups gives a different order for the first two periods.",
-   "fix": "Say that the line through all 8 sizes estimates how many times as often bitcoin in coins of 100 BTC or more was spent, for the amount held, as bitcoin in coins of 1,000–10,000 sats. Keep the three published estimates and their periods."
+   "rule": 5,
+   "where": "Bluesky and Nostr part 2 chart",
+   "problem": "The supplied description, “Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25,” retains the units, periods and main pattern, but does not name the source. A study link in part 3 does not establish that the credit travels with the chart.",
+   "fix": "Retain the published chart credit: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 chart",
-   "problem": "The supplied description starts “Dot plot of turnover per year by coin size” and gives the periods and yearly units, but it does not show whether the posted image retains the study's source credit and visible caption.",
-   "fix": "Keep the published caption with the image, including “How many times a year each coin size was spent, for the amount held, in three periods” and “Source: The Economic Node.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 2 image alt",
+   "problem": "The “Dot plot of turnover per year” alt text is listed for X, whose version should be text only.",
+   "fix": "If the chart is attached on X, remove it and its alt text; keep the finding in part 2 as text."
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 9,
-   "where": "X part 2 image alt",
-   "problem": "“Dot plot of turnover per year by coin size” is supplied as image alt for the X version, which is text-only by house rule.",
-   "fix": "Omit the image and its alt from X. Keep the three estimates and their periods in the text."
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 3",
+   "problem": "“This is about coins, not people” gives the right caveat, but the thread goes from evidence straight to the caveat without saying what the finding means for reading coin sizes.",
+   "fix": "Before the caveat, add: “Coin size alone can't be used to tell working balances from savings.”"
   }
  ],
  "could_not_verify": [
-  "Whether the Bluesky and Nostr chart images retain the visible source credit, units, date ranges and published caption."
+  "Whether the attached dot plot visibly retains the study's source credit and caption; only the alt text was supplied."
  ],
  "responses": {}
 }
