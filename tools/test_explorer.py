@@ -6,8 +6,11 @@ import explorer as X
 S = {'research_themes': {'questions': ['How Bitcoin functions as money']}, 'research_relations': {'provides_context': 'Provides context'}}
 
 
-def repo(studies):
+def repo(studies, assigned=None):
     d = tempfile.mkdtemp()
+    json.dump({'themes': [{'name': 'Velocity of money', 'question': 'How Bitcoin functions as money', 'about': ''}],
+               'studies': {s: 'Velocity of money' for s in studies} if assigned is None else assigned},
+              open(os.path.join(d, 'explorer-themes.json'), 'w'))
     for slug, th in studies.items():
         os.makedirs(os.path.join(d, 'studies', slug))
         json.dump({'title': slug.upper(), 'themes': th, 'finding_sentence': 'It found X.', 'date': '2026-12-1' + slug[-1]},
@@ -40,6 +43,14 @@ class Explorer(unittest.TestCase):
         self.assertEqual(len(errs), 2)
         edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'}]
         self.assertEqual(X.data(self.d, S, {'nodes': NODES, 'edges': edges})['links'], [])  # b2 is not on the map
+
+    def test_theme_registry_is_enforced(self):
+        shutil.rmtree(self.d); self.d = repo({'a1': TH, 'b2': TH}, {'a1': 'Velocity of money', 'c3': 'Made-up theme'})
+        errs = X.check(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertTrue(any('b2 has no theme in explorer-themes.json' in e for e in errs))
+        self.assertTrue(any("c3 is given the theme 'Made-up theme'" in e for e in errs))
+        d = X.data(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertEqual([(s['id'], s['idea']) for s in d['studies']], [('a1', 'Velocity of money')])
 
     def test_page_waits_for_twenty_studies(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
