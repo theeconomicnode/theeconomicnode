@@ -185,7 +185,13 @@ def main(argv):
     ok &= publish_profile(state, dry, enabled)
 
     last_mirror = mirror_last_sent(state)
+    # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
+    # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
+    import retract
+    retracted = {e['id'] for e in retract.entries() if e.get('id')}
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
+        if post.id in retracted:
+            continue
         E, _ = q.check_post(post, published)
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
