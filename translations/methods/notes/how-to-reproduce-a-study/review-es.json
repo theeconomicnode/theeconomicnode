@@ -1,47 +1,37 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "es",
- "translation_sha256": "963dcfd18b588419f0cb71d2876e9d84be104c1323b326ec93b9d42031abf7a2",
- "source_sha256": "f3493b4ce4896fb1bc0bc5af1e8520ef3818894fc181fd30ec3bd49c208f536b",
+ "translation_sha256": "80160874f4e1076be46605111c06209c9b4344bd9aabf66d9474d72d53b1d599",
+ "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25885,
- "tokens_in": 6248,
- "tokens_out": 2192,
- "cost_usd": 0.0172,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32757,
+ "tokens_in": 7800,
+ "tokens_out": 1856,
+ "cost_usd": 0.0171,
  "usage": {
-  "prompt_tokens": 6248,
-  "completion_tokens": 2192,
-  "total_tokens": 8440,
+  "prompt_tokens": 7800,
+  "completion_tokens": 1856,
+  "total_tokens": 9656,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1973,
+   "reasoning_tokens": 1751,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de la corrección indicada. La descripción debe dejar claro que la comparación es entre los resultados reconstruidos y los publicados.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "«Y compararlos» se puede leer como una indicación de comparar las tablas y los gráficos entre sí. El original se refiere a cotejar cada tabla y gráfico reconstruidos con su versión publicada.",
-   "fix": "No tiene por qué fiarse de nuestras cifras: cómo reconstruir cada tabla y gráfico de un estudio sobre Bitcoin a partir de los datos y el código publicados y cotejar cada uno con su versión publicada."
-  }
- ],
+ "verdict": "Yes. The supplied Spanish segments are faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
+ "findings": [],
  "could_not_verify": [
-  "No se incluyeron el bloque de código anunciado en el segmento 17 ni el ejemplo de salida anunciado en el segmento 18."
+  "The script and example terminal output introduced in segments 17 and 18 were not included, so they could not be compared."
  ],
- "responses": {
-  "F1": "rejected: the proposed wording makes the description 189 characters, past the 160-character search limit; the body text says each table and chart is compared with its published version."
- }
+ "responses": {}
 }

@@ -1,45 +1,45 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "8dc3a3c4c374f71e5467199b3d264beac0d76cc65ac754b9c3b582c343cbca26",
- "source_sha256": "f3493b4ce4896fb1bc0bc5af1e8520ef3818894fc181fd30ec3bd49c208f536b",
- "round": 2,
+ "translation_sha256": "9ecb9f347b591d5cbd073ee9fe273bac10b88219d0fdbb3ab43b4d695e9afe3d",
+ "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25811,
- "tokens_in": 6232,
- "tokens_out": 1557,
- "cost_usd": 0.014,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32687,
+ "tokens_in": 7785,
+ "tokens_out": 2372,
+ "cost_usd": 0.0196,
  "usage": {
-  "prompt_tokens": 6232,
-  "completion_tokens": 1557,
-  "total_tokens": 7789,
+  "prompt_tokens": 7785,
+  "completion_tokens": 2372,
+  "total_tokens": 10157,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1349,
+   "reasoning_tokens": 2165,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The description turns the reader’s option to verify the results into an instruction.",
+ "verdict": "Only after the fix below. The translation should preserve the English qualification on what a matching SHA-256 fingerprint establishes.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“Não aceite nossos números sem verificar” tells readers not to accept the numbers without checking. “You don't have to take our numbers on trust” says they can check for themselves, not that they should.",
-   "fix": "Você não precisa aceitar nossos números sem verificá-los: veja como reconstruir cada tabela e cada gráfico de um estudo sobre Bitcoin a partir dos dados e do código publicados com o estudo e comparar os resultados."
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Com a garantia prática oferecida pelo SHA-256” can be read as a guarantee that the tables are identical. The English limits that claim to the degree of confidence SHA-256 provides in practice.",
+   "fix": "Se a sua impressão digital coincidir com a registrada, você tem a mesma tabela usada nos testes, com o grau de confiança que o SHA-256 oferece na prática."
   }
  ],
  "could_not_verify": [
-  "The script and terminal output referred to in segments 17–19 were not included, so those blocks could not be compared."
+  "The script and sample output introduced in segments 17–18 were not supplied for comparison."
  ],
  "responses": {}
 }

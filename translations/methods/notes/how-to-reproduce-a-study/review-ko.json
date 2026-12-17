@@ -1,48 +1,46 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ko",
- "translation_sha256": "00135f0f115c171df9058191083fff008f51f3c8b505542db80a4a97c086c1b1",
- "source_sha256": "f3493b4ce4896fb1bc0bc5af1e8520ef3818894fc181fd30ec3bd49c208f536b",
+ "translation_sha256": "c8f1b6e64c6a035a707eb1518e0b4524bbbc2e4afef6fbfd0a6d0860a73e1acf",
+ "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26598,
- "tokens_in": 6472,
- "tokens_out": 1951,
- "cost_usd": 0.0162,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33470,
+ "tokens_in": 8024,
+ "tokens_out": 1659,
+ "cost_usd": 0.0163,
  "usage": {
-  "prompt_tokens": 6472,
-  "completion_tokens": 1951,
-  "total_tokens": 8423,
+  "prompt_tokens": 8024,
+  "completion_tokens": 1659,
+  "total_tokens": 9683,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1745,
+   "reasoning_tokens": 1454,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation changes the label readers are told to look for when locating the study materials.",
+ "verdict": "Only after the fix below. The translation is faithful except for the navigation reference in segment 15, which calls “layer 3” “Part 3.”",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 15,
-   "problem": "“해당 연구 페이지의 3부에” renders “under layer 3” as “in Part 3,” which directs readers to look for a different section label.",
-   "fix": "각 연구의 자료는 해당 연구 페이지의 레이어 3에 공개됩니다."
+   "problem": "“3부” means “Part 3,” not “layer 3.” A reader looking for the study materials could look for the wrong heading.",
+   "fix": "각 연구의 자료는 해당 연구 페이지의 레이어 3 아래에 공개됩니다."
   }
  ],
  "could_not_verify": [
-  "The exact Korean label for “layer 3” on the study page was not supplied.",
-  "The script and sample terminal output introduced in segments 17–18 were not included, so their preservation could not be checked."
+  "The study page’s exact Korean label for “layer 3” was not provided.",
+  "The script and sample output introduced in segments 17–18 were not included, so their translation and formatting could not be checked."
  ],
- "responses": {
-  "F1": "rejected: study pages in Korean label their layers 1부, 2부 and 3부, so \"3부\" points readers to the section label they will actually see."
- }
+ "responses": {}
 }

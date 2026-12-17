@@ -1,59 +1,37 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ja",
- "translation_sha256": "684da3ebd23306f424578b42a6fa3bd9a939e0715a6e6e9946261f05cd327abe",
- "source_sha256": "f3493b4ce4896fb1bc0bc5af1e8520ef3818894fc181fd30ec3bd49c208f536b",
- "round": 2,
+ "translation_sha256": "4498ac442d551cb6e9aba6d7ab994ec14a1b4ab5bf97d167ffe828e6e1b11f0b",
+ "source_sha256": "23fb65405823107f62ff8b2206363bfa31980cfc67db6f8ada322bebd4005822",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 27382,
- "tokens_in": 6842,
- "tokens_out": 3586,
- "cost_usd": 0.0248,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34317,
+ "tokens_in": 8412,
+ "tokens_out": 1276,
+ "cost_usd": 0.0148,
  "usage": {
-  "prompt_tokens": 6842,
-  "completion_tokens": 3586,
-  "total_tokens": 10428,
+  "prompt_tokens": 8412,
+  "completion_tokens": 1276,
+  "total_tokens": 9688,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3105,
+   "reasoning_tokens": 1180,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The opening wording should preserve the distinction between relying on trust and accepting something gullibly, and the file-comparison explanation should make clear that the SVG detail applies to the charts, not to all outputs.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "「鵜呑みにする」has a pejorative connotation of accepting something gullibly. “Take our numbers on trust” refers to accepting the numbers without independent verification, without judging the reader.",
-   "fix": "私たちの数字を、裏付けを確かめずに信じる必要はありません。"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "「鵜呑みにする」again adds a suggestion of gullibility to the neutral statement that readers need not rely on trust.",
-   "fix": "私たちの数字を、裏付けを確かめずに信じる必要はありません。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 19,
-   "problem": "「検定結果、すべての表、すべてのグラフが、各 SVG の最後の一バイトまで一致する」makes the SVG qualifier apply to all three categories, which can suggest that the test results and tables are also SVG files. The English says all twelve files match byte for byte, including each SVG.",
-   "fix": "十二個のファイルがバイト単位で一致するということは、検定結果、すべての表、すべてのグラフが一致し、各 SVG ファイルも最後の一バイトまで一致するということです。"
-  }
- ],
+ "verdict": "Yes. The supplied Japanese is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
+ "findings": [],
  "could_not_verify": [
-  "The script introduced in segment 17 and the printed output introduced in segment 18 were not supplied, so their preservation in the translation could not be checked."
+  "The script and sample output introduced in segments 17–18 were not included, so those blocks could not be checked."
  ],
  "responses": {}
 }
