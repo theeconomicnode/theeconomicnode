@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.">
-<title>No sign of miners gaming Bitcoin's difficulty clock</title>
+<title>Bitcoin's mining reset tempts miners. No sign they act on it</title>
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
@@ -166,20 +166,20 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 17, 2026</span></p>
-<h1>No sign of miners gaming Bitcoin's difficulty clock</h1>
+<h1>Bitcoin's mining reset tempts miners. No sign they act on it</h1>
 
 <div id="article">
-<p class="lede">Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine, based on how long those blocks took according to the times miners write into them. A slower or later-dated end to the period would make mining easier afterwards. Do miners do it?</p>
+<p class="lede">Bitcoin miners compete to add each block and collect its reward. About every two weeks, Bitcoin makes that work easier or harder, based on how long the last two weeks took. So if blocks came slowly before a reset, mining would get easier for everyone afterwards. Miners could cause that by switching machines off, or by writing a later time into the last block. Switching off has a catch: the miner who does it gives up its chances at a reward, while every miner shares the easier mining that follows.</p>
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.</b></p>
+<p><b>Across 235 two-week periods since 2009, we found no sign that miners did it together: blocks did not meaningfully slow before resets, and recorded times were barely pushed.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>No meaningful slowdown before the reset:</b> the <dfn>difficulty clock</dfn> is Bitcoin's rule that resets how hard mining is every 2,016 blocks, about two weeks. Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.</li>
+<li><b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.</li>
 <li><b>No meaningful clock-pushing:</b> the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.</li>
 <li><b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.</li>
 <li><b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.</li>
@@ -188,14 +188,18 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
-<h2>Bitcoin's difficulty clock</h2>
-<p>Miners compete to add the next block to Bitcoin's chain by doing computer work, and the winner collects the block's reward. Many miners work together in mining pools, which share the work and the rewards. To keep blocks coming about every ten minutes however much computing power (the total work the network does each second) joins, Bitcoin resets the difficulty of that work every 2,016 blocks, roughly every two weeks. The rule is simple: if the last 2,016 blocks took less than two weeks, the work gets harder; if more, easier. The clock it reads is the timestamps miners write into their own blocks, not the time the network actually saw them arrive.</p>
-<p>That creates a temptation. If miners collectively slowed down near the end of a period, by switching some machines off, the period would run long and the next one would be easier: for the next two weeks each unit of work would find slightly more blocks. But most of the gain goes to everyone while the cost, the blocks a miner gives up by switching off, falls on whoever does it. In one model a large enough miner can still come out ahead acting alone; for everyone else it is what economists call a collective-action problem: everyone would like the shared benefit, nobody wants to pay for it. Bitcoin's miners are competing businesses, and nothing in the system organises them. Do they coordinate anyway?</p>
+<h2>Why miners might be tempted</h2>
+<p>Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.</p>
+<p>Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.</p>
+<p>That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.</p>
+<p>The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.</p>
+<p>The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?</p>
 
-<h2>Two levers, two tests</h2>
-<p>We tested the two ways miners could lean on the clock. The first is slowing down: if many miners eased off before the reset, the last day of a period would take longer than the days before it. The second is cheaper: the last block's timestamp is what the reset reads, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off. Taken to the extreme by miners with most of the computing power, this is the "time-warp" attack: keep the dates low through a period, date only its last block far ahead of those low dates, and drive the difficulty down period after period. A proposed rule change, the <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved; it does not test whether a time-warp attack by a majority of computing power is possible.</p>
-<p>Before looking at the test data we chose, for each lever, a benchmark for the smallest effect that would matter: a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen), and a timestamp pushed 600 seconds forward on average, the normal time between two blocks. We then ran each test once.</p>
-
+<h2>Two ways to lean on the clock</h2>
+<p>Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.</p>
+<p>The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.</p>
+<p>Pushed to the extreme by miners with most of the computing power, this second lever becomes the "time-warp" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.</p>
+<p>Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.</p>
 <figure class="fig" id="chart-thresholds">
 <p class="ctitle">Both tests land well short of the bar</p>
 <p class="csub">Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters</p>
@@ -252,8 +256,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </figure>
 
 <h2>No meaningful slowdown before the reset</h2>
-<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend (chart below). For the test itself, on the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first the figure was −0.8%.</p>
-
+<p>Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.</p>
+<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.</p>
 <figure class="fig" id="chart-phase">
 <p class="ctitle">No meaningful slowdown before the reset</p>
 <p class="csub">How much slower or faster blocks came on each day of the two-week period than the period's own trend, averaged over the 235 tested periods (every other period, December 2009 to November 2026)</p>
@@ -319,10 +323,9 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
 </figure>
 
-<h2>What the timestamp test did find</h2>
-<p>The timestamp test did find a small shift. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance, but it is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.</p>
-<p>By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. The eras are block-height ranges that match those years approximately; their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.</p>
-
+<h2>A small push in the clock</h2>
+<p>The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.</p>
+<p>By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.</p>
 <figure class="fig" id="chart-eras">
 <p class="ctitle">The timestamp shift by era, against the bar</p>
 <p class="csub">Average forward shift of each period's last timestamp, in seconds, by era, against the 600 seconds we set in advance as the smallest push that would matter</p>
@@ -375,26 +378,37 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </figure>
 
 <h2>The surprising part</h2>
-<p>The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).</p>
+<p>The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).</p>
 
 <h2>The strongest counterargument</h2>
-<p><b>What it suggests:</b> on average, the network's blocks did not slow or get dated later around the reset by anything close to the amounts we set as meaningful. <b>What else could explain it:</b> the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive. <b>What would tell them apart:</b> pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes; that could locate offsetting behaviour the network-wide average hides, though not prove intent. <b>Unresolved:</b> whether some miners act and others offset them; this study sees the network as a whole.</p>
+<p>An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So "no sign on average" is not the same as "nobody did it".</p>
+<p>The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.</p>
+<p>A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.</p>
+<p>What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.</p>
 
 <h2>What it means</h2>
-<p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause. The results provide evidence against economically meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation or effects below the bars we set in advance.</p>
+<p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.</p>
+<p>The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.</p>
 
 <h2>What we can't tell</h2>
-<p>It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show. Block times are random, so computing power is inferred from them, not observed, and price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel. The ranges treat each period as independent; if neighbouring periods move together, the true uncertainty is somewhat wider.</p>
+<p>It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.</p>
+<ul>
+<li><b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.</li>
+<li><b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.</li>
+<li><b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.</li>
+<li><b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.</li>
+</ul>
 
 <h2>Where this came from, and what comes next</h2>
-<p>This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause; here the question was whether miners shape the timing themselves. We found no meaningful sign that they do, on average. The open questions are about who might act when the average hides it.</p>
+<p>This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.</p>
+<p>That leaves the more interesting question: who might act when the average hides it?</p>
 <div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
 <!-- next-questions -->
 <ul><li>Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?</li><li>What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?</li></ul>
 <!-- /next-questions --></div>
 
 <h2>What this means for you</h2>
-<p>If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.</p>
+<p>If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.</p>
 
 <h2>Questions</h2>
 <div class="qa"><h3>Would slowing down actually pay?</h3><p>Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.</p></div>
@@ -475,7 +489,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Reviews:</b> <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews">every review, unedited, with our responses</a>.</li>
 </ul>
 <div class="cite note"><b>How to cite</b>
-<pre>The Economic Node (2026). No sign of miners gaming Bitcoin's difficulty clock: tests of slowing and timestamp pushing at Bitcoin's difficulty resets, December 2009 to December 2026. Study, version 1.0. https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/</pre></div>
+<pre>The Economic Node (2026). Bitcoin's mining reset tempts miners. No sign they act on it: tests of slowing and timestamp pushing at Bitcoin's difficulty resets, December 2009 to December 2026. Study, version 1.0. https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/</pre></div>
 </section>
 </details>
 </main>
