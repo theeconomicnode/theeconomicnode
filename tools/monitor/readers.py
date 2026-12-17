@@ -111,8 +111,13 @@ def goatcounter(code, token, since, until, get=http):
         offset += len(rows)
     pages = get(f'{base}/stats/hits?' + urllib.parse.urlencode({**q, 'limit': 100}), h)
     total = get(f'{base}/stats/total?' + urllib.parse.urlencode(q), h)
+    try:   # countries only (GoatCounter keeps no finer location); a failure here never loses the rest of the month
+        loc = get(f'{base}/stats/locations?' + urllib.parse.urlencode({**q, 'limit': 100}), h)
+        countries = [(x.get('name') or x.get('id') or 'unknown', int(x.get('count') or 0)) for x in loc.get('stats') or []]
+    except Exception:
+        countries = None
     return {'refs': refs, 'pages': [(x.get('path'), int(x.get('count') or 0)) for x in pages.get('hits') or []],
-            'total': int(total.get('total') or 0)}
+            'total': int(total.get('total') or 0), 'countries': countries}
 
 
 def goatcounter_public(code, since, until, paths, get=None):
@@ -205,6 +210,36 @@ def buttondown(key, since, until, get=http):
     return {'new': new, 'new_pages': new_pages, 'active': active, 'unsubscribed': unsub, 'returning': returning, 'clicked': clicked}
 
 
+def emails(key, since, until, get=http):
+    """Per-email results for emails sent in the window, from Buttondown's own analytics (aggregates only):
+    [{'date', 'recipients', 'deliveries', 'opens', 'clicks', 'unsubscriptions'}]. Buttondown overwrites each
+    subscriber's last open and click date, so these are the numbers that cannot be rebuilt later."""
+    h = {'Authorization': f'Token {key}'}
+    out, page = [], 1
+    while page < 50:
+        r = get('https://api.buttondown.com/v1/emails?' + urllib.parse.urlencode({'status': 'sent', 'page': page}), h)
+        rows = r.get('results') or []
+        for e in rows:
+            day = (e.get('publish_date') or e.get('creation_date') or '')[:10]
+            if not (since <= day <= until) or not e.get('id'):
+                continue
+            a = get(f'https://api.buttondown.com/v1/emails/{urllib.parse.quote(str(e["id"]))}/analytics', h)
+            out.append({'date': day, **{k: int(a.get(k) or 0) for k in
+                                        ('recipients', 'deliveries', 'opens', 'clicks', 'unsubscriptions')}})
+        if not rows or not r.get('next'):
+            break
+        page += 1
+    return sorted(out, key=lambda x: x['date'])
+
+
+def email_rates(mails):
+    """Totals over the month's emails: opens and clicks as a share of deliveries."""
+    d = sum(m['deliveries'] for m in mails)
+    o, c = sum(m['opens'] for m in mails), sum(m['clicks'] for m in mails)
+    return {'emails': len(mails), 'deliveries': d, 'opens': o, 'clicks': c,
+            'open_rate': round(o / d, 4) if d else None, 'click_rate': round(c / d, 4) if d else None}
+
+
 # ---- The report -----------------------------------------------------------------------------------------------------
 
 def pct(a, b):
@@ -232,7 +267,7 @@ def footprint(gc, bd, impact):
     return F
 
 
-def report(gc, bd, impact, repo, month, errors=()):
+def report(gc, bd, impact, repo, month, errors=(), mails=None):
     """Markdown lines. gc/bd are None when not connected; impact is impact.run()'s result; repo holds counts read from
     the repository (published, relations, corrections, protocols, challenges)."""
     impact = impact or {}
@@ -258,6 +293,9 @@ def report(gc, bd, impact, repo, month, errors=()):
     elif gc:
         d = ch.get('Direct (typed, bookmarked or unknown)', {}).get('visitors', 0)
         L += [f'- Visitors this month: {tot}', f'- Direct visits (typed, bookmarked or unknown): {d} ({pct(d, tot)})']
+        if gc.get('countries'):
+            top = sorted(gc['countries'], key=lambda x: -x[1])[:10]
+            L += ['- Top countries: ' + ', '.join(f'{c} {n} ({pct(n, tot)})' for c, n in top)]
     else:
         L += [f'- {gc_note}']
     L += [f'- Mentions of theeconomicnode.com without a DOI citation: {len(impact.get("mentions", []))}',
@@ -297,6 +335,11 @@ def report(gc, bd, impact, repo, month, errors=()):
             L += [f'- Email: {bd["active"]} active subscribers; {sum(bd["new"].values())} new and {bd["unsubscribed"]} '
                   f'unsubscribed this month; returning email readers (opened or clicked this month): '
                   f'{bd["returning"]}, of whom {bd["clicked"]} clicked through']
+        if mails is not None:
+            er = email_rates(mails)
+            L += [f'- Emails sent this month: {er["emails"]}; delivered {er["deliveries"]}, opened {er["opens"]} '
+                  f'({pct(er["opens"], er["deliveries"])}), clicked {er["clicks"]} ({pct(er["clicks"], er["deliveries"])}), '
+                  'as Buttondown counts them (opens are approximate: some mail apps block or pre-load images)']
     for n in (gc_note, ch_note, bd_note):
         if n:
             L.append(f'- {n}')
@@ -351,7 +394,28 @@ def repo_counts(root=ROOT):
             'corrections': len(reg.get('corrections') or []) + fixes}
 
 
-def run(since, until, impact=None, env=os.environ, get=http, root=ROOT):
+def snapshot(gc, bd, mails, impact, repo, since, until, errors=()):
+    """The month's audience record as data (founder, December 16, 2026: kept monthly from now on because it cannot be
+    rebuilt later). Aggregates only: no addresses, no visitor identity. None means the source was not connected."""
+    public = bool(gc and gc.get('public'))
+    ch = by_channel(gc['refs'], gc['total']) if gc and not public else {}
+    return {
+        'month': since[:7], 'window': [since, until], 'schema': 1,
+        'footprint': footprint(gc, bd, impact if impact else None),
+        'readers': None if not gc else {
+            'visitors': gc['total'], 'source': 'public counter' if public else 'api',
+            'channels': {c: v for c, v in sorted(ch.items())} or None,
+            'top_pages': sorted(gc['pages'], key=lambda x: -x[1])[:25],
+            'countries': None if public else gc.get('countries')},
+        'email': None if not bd else {
+            'active': bd['active'], 'new': sum(bd['new'].values()), 'new_by_channel': bd['new'],
+            'unsubscribed': bd['unsubscribed'], 'returning': bd['returning'], 'clicked': bd['clicked'],
+            'sends': mails, 'totals': email_rates(mails) if mails is not None else None},
+        'downloads': {'zenodo': sum(int(r[2] or 0) for r in (impact or {}).get('stats', []))} if impact else None,
+        'repo': repo, 'errors': list(errors)}
+
+
+def run(since, until, impact=None, env=os.environ, get=http, root=ROOT, json_out=None):
     site = json.load(open(os.path.join(root, 'site.json'), encoding='utf-8'))
     errors, gc, bd = [], None, None
     code, tok = site.get('goatcounter'), env.get('GOATCOUNTER_API_TOKEN', '').strip()
@@ -371,8 +435,20 @@ def run(since, until, impact=None, env=os.environ, get=http, root=ROOT):
             bd = buttondown(key, since, until, get)
         except Exception as e:
             errors.append(f'Buttondown: {type(e).__name__}: {e}')
-    month = since[:7]
-    return '\n'.join(report(gc, bd, impact, repo_counts(root), month, errors)) + '\n'
+        try:
+            mails = emails(key, since, until, get)
+        except Exception as e:
+            mails = None
+            errors.append(f'Buttondown email analytics: {type(e).__name__}: {e}')
+    else:
+        mails = None
+    month, repo = since[:7], repo_counts(root)
+    if json_out:
+        os.makedirs(os.path.dirname(json_out), exist_ok=True)
+        with open(json_out, 'w', encoding='utf-8') as f:
+            json.dump(snapshot(gc, bd, mails, impact, repo, since, until, errors), f, indent=1, sort_keys=True)
+            f.write('\n')
+    return '\n'.join(report(gc, bd, impact, repo, month, errors, mails)) + '\n'
 
 
 def main(argv):

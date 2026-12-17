@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-cheap-end",
+ "post_sha256": "723c73ccb7c21c6b90282c5667c6f24c3414dd69474d6db556e53b5a7b1843e0",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "1d1aa022ae30aef09cc79d8b66b2c7b87f14b9cfd9e8259c6fef08c85d1dd1ae",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0219,
+ "usage": {
+  "prompt_tokens": 18358,
+  "completion_tokens": 9487,
+  "total_tokens": 27845,
+  "prompt_tokens_details": {
+   "cached_tokens": 2235,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3617,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the text and chart alt explain the terms a newcomer needs. The 79% and 16% figures are supported, and the post does not claim that miners withheld space.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Blocks came 10% slower” and “each block's space” assume the reader knows that a block is a batch of Bitcoin transactions with limited room. “Mining” is also left unexplained when the post introduces the people who can hold back that room.",
+   "fix": "Say that blocks are batches of Bitcoin transactions with limited room, and that miners add those batches. Use “10% fewer blocks a day” and “the fee per unit of room used”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Competition fits; so would miners holding back space” gives two possible explanations but leaves the study's conclusion implicit: its tests did not distinguish between them.",
+   "fix": "Use “Ordinary competition for room fits the pattern. So would miners holding back room for transactions. The tests couldn’t tell them apart.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "“95% intervals”, “fee-rate response” and “median” are not explained. The alt also leaves “cheapest tenth” and “dearest tenth” sounding like shares of transactions rather than shares of block space.",
+   "fix": "Say “From 2016 to 2024, 1% more blocks a day went with lower fees per unit of room: about 5.5% lower at the cheapest tenth of room used, 2.9% lower in the middle and 1.4% lower at the dearest tenth. The ranges show how the estimates vary when different stretches of those years are used.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr part 1 chart",
+   "problem": "The supplied chart text, “Dot chart with 95% intervals of the fee-rate response to 1% more blocks per day”, gives the comparison and units but omits the source and date range. It does not establish that the distributed chart retains the published caption.",
+   "fix": "Keep “The cheap end of the fee market moves most”, the percentage change per 1% more blocks a day, 2016–2024, and the source credit to The Economic Node’s own per-block data on or with the chart."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image",
+   "problem": "The X version includes an image alt entry, but the house X version is text only.",
+   "fix": "Remove the chart and its alt from X."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the distributed chart itself displays the original caption, date range, units and source credit."
+ ],
+ "responses": {}
+}

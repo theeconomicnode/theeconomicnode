@@ -1,0 +1,79 @@
+{
+ "post": "2026-12-17-when-bitcoin-blocks-come-slower-fees-rise-narrated-v3",
+ "post_sha256": "43a9827658c365ec92dc4fb0fa04897b43377241487d90c9e2210deecce25164",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0644,
+ "usage": {
+  "prompt_tokens": 14563,
+  "completion_tokens": 3526,
+  "total_tokens": 18089,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2605,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No blocking factual error in the supplied wording: the description limits the finding to 2016–2024 and defines fees per unit of block space. State directly that the tests could not distinguish ordinary competition from deliberate restriction, add the published estimate to the description, and check the chart in the rendered video.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 3,
+   "where": "YouTube part 1, opening question and caveat",
+   "problem": "The question asks whether the result is “just competition for space”, but the caveat only says the study “cannot show that mining pools never hold back space”. That is accurate, but it does not directly answer the question: the tests could not distinguish the two explanations.",
+   "fix": "Add: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, finding paragraph",
+   "problem": "“Rose when blocks came more slowly than usual and fell when they came faster” gives the direction and period, but the standalone description leaves out the size of the measured relationship.",
+   "fix": "Add: “When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher, allowing for bitcoin price moves.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt text, chart description",
+   "problem": "“Over the study’s key chart, shown large” describes the layout but not what the chart measures or shows. The alt text also does not establish whether the rendered chart retains its source, units, date range and caption.",
+   "fix": "Add the published chart description: “Faster blocks, cheaper fees. Change from one two-week period to the next, 241 pairs, 2016–2024. Left to right, blocks came faster than in the period before; up, the median fee rate rose. Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only).” Check that the rendered chart retains its axis units and caption."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, narration disclosure and study link",
+   "problem": "The paragraph beginning “The study’s summary, read by an AI-generated voice” puts production details between the caveat and the study link.",
+   "fix": "Move “The full study, with its data and methods” and its link immediately after the caveat. Keep the narration disclosure below the link."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin’s economy, one finding at a time” folds the fixed promise line into a longer sentence.",
+   "fix": "Use the promise line as a standalone sentence: “Understanding Bitcoin’s economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the narration uses Phonon, whether the model is open source, and whether the narration matches the published text word for word apart from the opening and closing.",
+  "Whether a human editor approved the narrated wording. The study changelog records approval of the study, not approval of the video.",
+  "The 2:50 runtime, chapter timestamps, subtitle completeness, and the chart, caption and labels as they appear in the rendered video.",
+  "Whether the podcast carries the full study, with its limits and evidence.",
+  "Whether CC BY 4.0 applies to the video. The source specifies CC0 for the data and MIT for the code, but does not state a video licence."
+ ],
+ "responses": {}
+}
