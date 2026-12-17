@@ -26,6 +26,19 @@ class WelcomeTest(unittest.TestCase):
         self.assertTrue(any('founder' in e for e in w.check(s, b + '\nOur founder reads every reply.\n')))
 
 
+    def test_explorer_link_only_when_live(self):
+        orig = w.explorer_live
+        try:
+            w.explorer_live = lambda root=None: False
+            self.assertNotIn('/research/explore/', w.load()[1])
+            w.explorer_live = lambda root=None: True
+            s, b = w.load()
+            self.assertIn(w.EXPLORE_LINE, b)
+            self.assertLess(b.index(w.START), b.index(w.EXPLORE_LINE))
+            self.assertEqual(w.check(s, b), [])
+        finally:
+            w.explorer_live = orig
+
     def test_first_run_is_baseline_only(self):
         with tempfile.TemporaryDirectory() as d:
             calls = []
