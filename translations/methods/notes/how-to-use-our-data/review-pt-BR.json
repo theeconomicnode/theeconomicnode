@@ -1,53 +1,37 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "pt-BR",
- "translation_sha256": "c7a29f730a9051638f9a1ee0da47db92d4d9ddf02bc9ac9d23bee192a6a6276c",
- "source_sha256": "2e7c73e1d31493bf2b215d94580dafcc261c4442c2781a08ba7f92481ee9e90b",
- "round": 2,
+ "translation_sha256": "a6adbb21b0cf0ef46ee7108e955599df386adbad0433009b2d46dd96639e0402",
+ "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25416,
- "tokens_in": 6544,
- "tokens_out": 2737,
- "cost_usd": 0.0202,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33169,
+ "tokens_in": 8302,
+ "tokens_out": 883,
+ "cost_usd": 0.0127,
  "usage": {
-  "prompt_tokens": 6544,
-  "completion_tokens": 2737,
-  "total_tokens": 9281,
+  "prompt_tokens": 8302,
+  "completion_tokens": 883,
+  "total_tokens": 9185,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2316,
+   "reasoning_tokens": 783,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Somente após as correções abaixo. A tradução precisa deixar claro quando a versão dos dados se torna imutável e que a correção pelo acaso se aplica à proporção medida, não aos valores individuais.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 15,
-   "problem": "Em «ficam fixos na publicação», «na publicação» pode indicar onde os dados ficam fixos, não quando. O original estabelece que o conteúdo da versão fica fixo no momento em que ela é publicada.",
-   "fix": "Os dados em <code>/v1/</code> ficam fixos a partir do momento em que são publicados."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 19,
-   "problem": "«No arredondamento em dólares, desconta-se o efeito do acaso» pode dar a entender que o desconto faz parte de uma operação de arredondar os valores. O desconto é aplicado à proporção medida, pois alguns valores ficam perto de um valor redondo por acaso.",
-   "fix": "A proporção de saídas com valores próximos de um valor redondo em dólares é ajustada para descontar o efeito do acaso: a proporção líquida é <code>(usd_near − usd_bg / 2) / n</code>, porque alguns valores ficam perto de um valor redondo em dólares por acaso."
-  }
- ],
+ "verdict": "Yes. The translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found in the supplied segments.",
+ "findings": [],
  "could_not_verify": [
-  "Os blocos de código dos exemplos não constam dos segmentos fornecidos, por isso não foi possível verificar se foram mantidos sem alterações.",
-  "Sem a tradução do estudo citado, não foi possível conferir se «O que não mostra», no segmento 34, coincide com o título da seção nessa tradução."
+  "The full code examples and the contents of linked pages and files were not supplied. Only the provided text, link targets, and inline code could be compared."
  ],
  "responses": {}
 }

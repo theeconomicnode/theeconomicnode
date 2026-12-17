@@ -1,59 +1,53 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "ja",
- "translation_sha256": "19fee3c7656457210191c8ae451fae1312bbe818a2aa27d1ef1bfd079f60c1c1",
- "source_sha256": "2e7c73e1d31493bf2b215d94580dafcc261c4442c2781a08ba7f92481ee9e90b",
- "round": 2,
+ "translation_sha256": "8b34ab9617dff30bddd6f2935dfc39d111e981559819dcd12b628560b8f3dfba",
+ "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 27066,
- "tokens_in": 7121,
- "tokens_out": 2575,
- "cost_usd": 0.02,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34873,
+ "tokens_in": 8908,
+ "tokens_out": 2912,
+ "cost_usd": 0.0235,
  "usage": {
-  "prompt_tokens": 7121,
-  "completion_tokens": 2575,
-  "total_tokens": 9696,
+  "prompt_tokens": 8908,
+  "completion_tokens": 2912,
+  "total_tokens": 11820,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2109,
+   "reasoning_tokens": 2536,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation misstates what the published notebook contains, leaves the reporting rule for exploratory comparisons ambiguous, and narrows when readers are invited to report a discrepancy.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish the absence of a result-type label from the absence of a reported result, and to make clear that the counting rule uses exact divisibility rather than rounding the amounts.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 29,
-   "problem": "「研究全体の再現手順を収めた」 describes a notebook containing instructions for reproducing the study. The English says the notebook is the published full reproduction itself.",
-   "fix": "ノートブックのほうがよければ、研究全体の再現版も <a href=\"https://jupyter.org/\">Jupyter</a> ノートブックとして公開しています。リンクはデータセットの README にあります。"
+   "segment": 7,
+   "problem": "「結果の種類も持たず」 reads as though the note has no kinds of results. The English makes a separate point: the note is not assigned a result type.",
+   "fix": "結果は報告せず、結果の種類を示すラベルも付かず、研究としても数えられません。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 33,
-   "problem": "「確認された知見ではなく、そのように記述すべきです」 leaves it unclear whether readers must label the comparison a fresh observation or merely say it is not confirmed. The English explicitly requires describing it as a fresh observation.",
-   "fix": "データを見た後で選んだ比較は、確認された知見ではなく、新たな観察です。記述する際も、新たな観察として扱うべきです。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 36,
-   "problem": "「公表された結果」 adds a publication requirement to the invitation to report a discrepancy. The English says “a result,” without that restriction.",
-   "fix": "データに問題を見つけた場合や、ある結果を再現しようとして異なる答えが出た場合は、<a href=\"/challenge/\">お知らせください</a>。"
+   "segment": 18,
+   "problem": "「その最大の切りのよい単位で」 does not clearly say how the unit is chosen. A reader could take it as an instruction to round the amount rather than to count the output in the largest denomination of which its amount is already an exact multiple.",
+   "fix": "各出力は、その金額がちょうど整数倍になる単位のうち、最も大きい単位に対応する列に一度だけ計上されます。"
   }
  ],
  "could_not_verify": [
-  "The Python, DuckDB SQL, and R code blocks were not supplied, so their preservation could not be checked."
+  "The example code blocks were not supplied, so their preservation could not be checked.",
+  "The study's Japanese text was not supplied, so I could not check whether 「示していないこと」 in segment 37 matches the heading it refers to."
  ],
  "responses": {}
 }

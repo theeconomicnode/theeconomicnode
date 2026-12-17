@@ -1,54 +1,53 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "zh-Hans",
- "translation_sha256": "d7cff316bee746bfeeb797deae17488992975b5b9f20c7250fe6ae9e2a1f2cfb",
- "source_sha256": "2e7c73e1d31493bf2b215d94580dafcc261c4442c2781a08ba7f92481ee9e90b",
- "round": 2,
+ "translation_sha256": "e09adfb4a952bc72addfd780d1f2dab22313f97f461798685fa2d9ef4f3d2cf5",
+ "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24857,
- "tokens_in": 6561,
- "tokens_out": 2610,
- "cost_usd": 0.0196,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32495,
+ "tokens_in": 8305,
+ "tokens_out": 2149,
+ "cost_usd": 0.019,
  "usage": {
-  "prompt_tokens": 6561,
-  "completion_tokens": 2610,
-  "total_tokens": 9171,
+  "prompt_tokens": 8305,
+  "completion_tokens": 2149,
+  "total_tokens": 10454,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2291,
+   "reasoning_tokens": 1841,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The wording of F1 can be read as counting exact round-dollar amounts, and the translated heading for the limitations section can be read as saying the study shows little or nothing.",
+ "verdict": "Only after the fixes below. The translation should make clear that the table is organized by day and that the coverage limitation concerns payments made through custodial services.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "“按美元计为整额” reads as saying the amounts were exactly round in dollars. In context, F1 uses the share near a round dollar amount, adjusted for chance as explained in segment 19.",
-   "fix": "按美元计，接近整额的输出占3.9%（扣除偶然因素后）"
+   "severity": "major",
+   "segment": 10,
+   "problem": "“每日表格” can read as a table issued or updated daily. Here “daily” describes the granularity of the data, not the publication schedule.",
+   "fix": "Replace “即每日表格” with “即按日汇总的数据表”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 34,
-   "problem": "“它没有表明什么” can read as “it doesn't show much” or “it doesn't show anything,” rather than naming the section that explains what the study does not show.",
-   "fix": "该研究在“未能说明的内容”一节中列出的每一项局限，都适用于基于这些数据得出的任何成果。"
+   "segment": 37,
+   "problem": "“托管支付” can be read as escrow payments. The English limitation concerns payments made through custodial services, not just payments involving escrow.",
+   "fix": "Replace “无法观测 Lightning 支付或托管支付” with “无法观测 Lightning 支付或通过托管服务完成的支付”."
   }
  ],
  "could_not_verify": [
-  "Whether the referenced study already uses a Chinese heading for “What it doesn't show”; that section was not supplied."
+  "The executable examples are not included in the supplied segments, so their preservation could not be checked.",
+  "The referenced study’s Chinese text was not supplied, so the exact heading corresponding to “What it doesn’t show” in segment 37 could not be checked."
  ],
- "responses": {
-  "F1": "rejected: this sentence quotes finding F1 word for word, and 按美元计为整额（扣除偶然因素后） is its reviewed wording on the study page; the next paragraph explains the near-round share and the chance correction."
- }
+ "responses": {}
 }
