@@ -2,23 +2,23 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.09.
 
-Revise before publication. The 2025 figures and the chart summary match the study, but all three versions leave transaction change unexplained and describe a broader set of pieces than the study counted.
+Block pending edits. The figures match the study, but the thread overstates which data-carrying entries were excluded and leaves its price measure unexplained.
 
 ## Findings
 
-- **F1** (critical, rule 0, Bluesky, Nostr and X, part 1): “This counts change too” uses a Bitcoin term without explaining it where it first appears. The caveat matters because these pieces are counted alongside amounts sent to someone else, not separated as payments.  
-  Fix: Say “We also count change: leftover bitcoin a transaction sends back to the sender.”
-- **F2** (critical, rule 2, Bluesky, Nostr and X, part 2): “We counted pieces of bitcoin that transactions create, each 1,000 sats or more and under $100” reads as the definition of the measured group. It gives the transaction-shape exclusion but leaves out the study’s exclusions for mining reward transactions and unspendable data entries.  
-  Fix: Add “We also left out pieces created in mining reward transactions and entries marked to carry data rather than be spent.”
-- **F3** (major, rule 2, Bluesky, Nostr and X, parts 2 and 3): “Under $100” does not say when the pieces were valued. “At each day’s closing price” appears only with the rounding figures, although that price also determines which pieces qualify as under $100.  
-  Fix: In part 2, say “worth under $100 using the bitcoin price at the end of that day.”
-- **F4** (major, rule 2, Bluesky, Nostr and X, part 3): “3.9% were within 1% of a round dollar figure” sounds like a direct count until the subtraction is mentioned. “Round to 10,000 sats” and “to 1,000 sats” do not make clear that the bitcoin amounts had to be exact multiples, not amounts rounded to the nearest step.  
-  Fix: Say “In 2025, an estimated 3.9% were round in dollars: we counted amounts within 1% of a round dollar figure and subtracted the share expected by chance. Exact multiples of 10,000 sats made up 2.0%; exact multiples of 1,000 sats made up 5.6%.”
-- **F5** (major, rule 2, Bluesky, Nostr and X, part 1): “Can’t see Lightning” is broader than the study’s limitation: individual Lightning payments are not visible on the blockchain, but the transactions that fund or settle them are.  
-  Fix: Say “The blockchain doesn’t show individual Lightning payments.”
-- **F6** (major, rule 10, Bluesky, Nostr and X, part 1 framing and part 2 chart): The question “Is bitcoin becoming the money people count in?” frames the chart as a clue about behaviour, but “can’t see … what anything is priced in” only addresses pricing. As bitcoin’s price rose, the 10,000-sat test also became harder for small amounts to pass. The study does not know how much of the decline this explains.  
-  Fix: Add “As bitcoin’s price rose, more small amounts fell below 10,000 sats and couldn’t pass that test. We don’t know how much of the fall this explains, or which money people count in.”
-- **F7** (minor, rule 0, Bluesky, Nostr and X, thread order): Part 1 gives the caveat before the evidence, while part 3 ends with “2.0% were round to 10,000 sats, 5.6% to 1,000 sats” and leaves the reader to work out why reporting both measures matters.  
-  Fix: After the figures, state “Dollars led at 10,000 sats, but not at 1,000 sats.” Put the pricing caveat after that takeaway and before the study link where one is used.
-- **F8** (minor, rule 0, X, part 2 image): The “Line chart” attachment is outside the house’s text-only format for X.  
-  Fix: Remove the image from X. Keep the figures in the thread text.
+- **F1** (critical, rule 2, Bluesky, Nostr and X, part 2): “Entries that carry data” says the study excluded all such entries. It excluded entries set aside to record data rather than send bitcoin, but could not separate small pieces of bitcoin carrying inscriptions from the rest of the count.  
+  Fix: Replace “entries that carry data” with “entries that record data instead of sending bitcoin”.
+- **F2** (critical, rule 0, Bluesky, Nostr and X, parts 2–3): “At each day's closing price” leaves a financial term unexplained. It also appears only beside the rounding result, although the same price determines which pieces are “under $100”.  
+  Fix: In part 2, say “worth under $100 at the end of the day”. In part 3, say “using bitcoin's dollar price at the end of each day”.
+- **F3** (major, rule 2, Bluesky, Nostr and X, part 3): “A round dollar figure” does not say that the study used a specific set of figures, and “round to 10,000 sats, 5.6% to 1,000 sats” can sound as though amounts were rounded to the nearest step. The bitcoin counts require exact multiples.  
+  Fix: Say “within 1% of one of the round dollar figures we tested, such as $50” and “2.0% were exact multiples of 10,000 sats and 5.6% were exact multiples of 1,000 sats”. Keep the subtraction for chance.
+- **F4** (major, rule 2, Bluesky, Nostr and X, part 1): “Can't see Lightning or prices” is too broad. The blockchain can show transactions that fund or settle Lightning payments, but not the individual payments. The study uses bitcoin prices; what it cannot see is what goods or services are priced in.  
+  Fix: Say “Individual Lightning payments aren't visible on the blockchain. Round amounts don't show what goods or services are priced in.”
+- **F5** (major, rule 10, Bluesky, Nostr and X, part 1 and part 2 chart): The opening asks whether bitcoin is becoming “the money people count in”, and the chart describes the 10,000-sat share falling “from about 31% to under 1%”. Flag for human approval: the fixed 10,000-sat step became harder for small amounts to meet as bitcoin's price rose, so part of the decline may reflect the test rather than a change in behaviour.  
+  Fix: Add: “Amounts below 10,000 sats can't pass that test. As bitcoin's price rose, more small amounts fell below that step. We can't tell how much of the decline this explains.”
+- **F6** (minor, rule 5, Bluesky, Nostr and X, part 2 image alt): “Source: The Economic Node, own full node” identifies the blockchain data but drops the chart's published run attribution and does not identify the price data behind the dollar line.  
+  Fix: Use “Source: The Economic Node, main run of December 10, 2026. Daily US dollar closing prices from Bitview.”
+- **F7** (minor, rule 0, Bluesky, Nostr and X, thread order): After the question, the thread goes from “We looked at one clue” to the caveat and then to eligibility filters. The reader does not get the measured answer until part 3.  
+  Fix: Put the 2025 comparison, with its population and both sat measures, after the opening question. Follow it with the caveat, then keep the study link last where applicable.
+- **F8** (minor, rule 0, X, part 2 image): The supplied “part 2 image alt” indicates a chart attachment, but X versions are text only.  
+  Fix: Remove the X chart attachment and its alt text.

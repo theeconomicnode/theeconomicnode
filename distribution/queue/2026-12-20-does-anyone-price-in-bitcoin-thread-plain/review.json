@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "60056d4c28cfa9a5df021e8a4dc06cca174cb9ca8f375dce55a160761a5ebe99",
+ "post_sha256": "efe551ced4aa33bfba24443ab25f7fed67ad04cb0570384fd59b64b5afcbb943",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,93 +8,93 @@
  "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0901,
+ "cost_usd": 0.0874,
  "usage": {
-  "prompt_tokens": 23563,
-  "completion_tokens": 4297,
-  "total_tokens": 27860,
+  "prompt_tokens": 23617,
+  "completion_tokens": 4014,
+  "total_tokens": 27631,
   "prompt_tokens_details": {
    "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3072,
+   "reasoning_tokens": 2843,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise before publication. The 2025 figures and the chart summary match the study, but all three versions leave transaction change unexplained and describe a broader set of pieces than the study counted.",
+ "verdict": "Block pending edits. The figures match the study, but the thread overstates which data-carrying entries were excluded and leaves its price measure unexplained.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“This counts change too” uses a Bitcoin term without explaining it where it first appears. The caveat matters because these pieces are counted alongside amounts sent to someone else, not separated as payments.",
-   "fix": "Say “We also count change: leftover bitcoin a transaction sends back to the sender.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Entries that carry data” says the study excluded all such entries. It excluded entries set aside to record data rather than send bitcoin, but could not separate small pieces of bitcoin carrying inscriptions from the rest of the count.",
+   "fix": "Replace “entries that carry data” with “entries that record data instead of sending bitcoin”."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“We counted pieces of bitcoin that transactions create, each 1,000 sats or more and under $100” reads as the definition of the measured group. It gives the transaction-shape exclusion but leaves out the study’s exclusions for mining reward transactions and unspendable data entries.",
-   "fix": "Add “We also left out pieces created in mining reward transactions and entries marked to carry data rather than be spent.”"
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, parts 2–3",
+   "problem": "“At each day's closing price” leaves a financial term unexplained. It also appears only beside the rounding result, although the same price determines which pieces are “under $100”.",
+   "fix": "In part 2, say “worth under $100 at the end of the day”. In part 3, say “using bitcoin's dollar price at the end of each day”."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 2 and 3",
-   "problem": "“Under $100” does not say when the pieces were valued. “At each day’s closing price” appears only with the rounding figures, although that price also determines which pieces qualify as under $100.",
-   "fix": "In part 2, say “worth under $100 using the bitcoin price at the end of that day.”"
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“A round dollar figure” does not say that the study used a specific set of figures, and “round to 10,000 sats, 5.6% to 1,000 sats” can sound as though amounts were rounded to the nearest step. The bitcoin counts require exact multiples.",
+   "fix": "Say “within 1% of one of the round dollar figures we tested, such as $50” and “2.0% were exact multiples of 10,000 sats and 5.6% were exact multiples of 1,000 sats”. Keep the subtraction for chance."
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“3.9% were within 1% of a round dollar figure” sounds like a direct count until the subtraction is mentioned. “Round to 10,000 sats” and “to 1,000 sats” do not make clear that the bitcoin amounts had to be exact multiples, not amounts rounded to the nearest step.",
-   "fix": "Say “In 2025, an estimated 3.9% were round in dollars: we counted amounts within 1% of a round dollar figure and subtracted the share expected by chance. Exact multiples of 10,000 sats made up 2.0%; exact multiples of 1,000 sats made up 5.6%.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Can't see Lightning or prices” is too broad. The blockchain can show transactions that fund or settle Lightning payments, but not the individual payments. The study uses bitcoin prices; what it cannot see is what goods or services are priced in.",
+   "fix": "Say “Individual Lightning payments aren't visible on the blockchain. Round amounts don't show what goods or services are priced in.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Can’t see Lightning” is broader than the study’s limitation: individual Lightning payments are not visible on the blockchain, but the transactions that fund or settle them are.",
-   "fix": "Say “The blockchain doesn’t show individual Lightning payments.”"
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1 and part 2 chart",
+   "problem": "The opening asks whether bitcoin is becoming “the money people count in”, and the chart describes the 10,000-sat share falling “from about 31% to under 1%”. Flag for human approval: the fixed 10,000-sat step became harder for small amounts to meet as bitcoin's price rose, so part of the decline may reflect the test rather than a change in behaviour.",
+   "fix": "Add: “Amounts below 10,000 sats can't pass that test. As bitcoin's price rose, more small amounts fell below that step. We can't tell how much of the decline this explains.”"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1 framing and part 2 chart",
-   "problem": "The question “Is bitcoin becoming the money people count in?” frames the chart as a clue about behaviour, but “can’t see … what anything is priced in” only addresses pricing. As bitcoin’s price rose, the 10,000-sat test also became harder for small amounts to pass. The study does not know how much of the decline this explains.",
-   "fix": "Add “As bitcoin’s price rose, more small amounts fell below 10,000 sats and couldn’t pass that test. We don’t know how much of the fall this explains, or which money people count in.”"
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 2 image alt",
+   "problem": "“Source: The Economic Node, own full node” identifies the blockchain data but drops the chart's published run attribution and does not identify the price data behind the dollar line.",
+   "fix": "Use “Source: The Economic Node, main run of December 10, 2026. Daily US dollar closing prices from Bitview.”"
   },
   {
    "id": "F7",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, thread order",
-   "problem": "Part 1 gives the caveat before the evidence, while part 3 ends with “2.0% were round to 10,000 sats, 5.6% to 1,000 sats” and leaves the reader to work out why reporting both measures matters.",
-   "fix": "After the figures, state “Dollars led at 10,000 sats, but not at 1,000 sats.” Put the pricing caveat after that takeaway and before the study link where one is used."
+   "problem": "After the question, the thread goes from “We looked at one clue” to the caveat and then to eligibility filters. The reader does not get the measured answer until part 3.",
+   "fix": "Put the 2025 comparison, with its population and both sat measures, after the opening question. Follow it with the caveat, then keep the study link last where applicable."
   },
   {
    "id": "F8",
    "severity": "minor",
    "rule": 0,
    "where": "X, part 2 image",
-   "problem": "The “Line chart” attachment is outside the house’s text-only format for X.",
-   "fix": "Remove the image from X. Keep the figures in the thread text."
+   "problem": "The supplied “part 2 image alt” indicates a chart attachment, but X versions are text only.",
+   "fix": "Remove the X chart attachment and its alt text."
   }
  ],
  "could_not_verify": [
-  "The rendered chart was not supplied, so its visible source, units, date range and caption could not be checked. The supplied alt text matches the published chart description.",
-  "The claim table attributes its evidence to a “Launch thread (reviewed)”. That thread and its review status are not in the source supplied; the underlying figures and limitations are supported by the published study."
+  "Whether the images themselves retain the chart's source, units, dates and caption; only alt text was supplied.",
+  "Whether the separately cited “Launch thread (reviewed)” was reviewed. The published study independently supports the numerical claims."
  ],
  "responses": {}
 }
