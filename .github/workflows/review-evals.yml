@@ -1,0 +1,113 @@
+name: "Reviewer evals: test a model swap or reviewer-prompt change"
+# Founder decision, Dec 17, 2026: easy, repetitive checks may run on cheaper models; a model swap, an effort change or a
+# reviewer-prompt change is kept only if the fixed eval set of real past cases (private research repo, evals/reviewers/)
+# scores at least as well as the current setup. tools/review_evals.py holds the scores and the pass rule.
+# Run it on main with `ref` = the pull request branch that changes tools/review_models.json, brief-posts.md, VOICE.md or
+# brief-translation.md. With `stamp` on, the result is written into that branch's tools/review_models.json (the cheapest
+# passing model becomes the job's model), which turns its routing check green. Results and a log line go to the research
+# repo, evals/reviewers/results/. One run decides: never rerun a failed candidate unchanged.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'posts, translations or both'
+        type: choice
+        options: [posts, translations, both]
+        default: both
+      ref:
+        description: 'branch whose prompts and routing are tested (main = a reference run)'
+        type: string
+        default: main
+      models:
+        description: 'comma-separated candidate models (empty: the branch routing''s model)'
+        type: string
+        default: ''
+      effort:
+        description: 'reasoning effort for candidates (empty: the branch routing''s)'
+        type: string
+        default: ''
+      stamp:
+        description: 'record the result in the branch''s tools/review_models.json'
+        type: boolean
+        default: true
+      set:
+        description: 'eval set version'
+        type: string
+        default: v1
+      resume:
+        description: 'pending-*.json in evals/reviewers/results from a run that timed out (collect only)'
+        type: string
+        default: ''
+permissions:
+  contents: write
+  statuses: write   # a commit made with GITHUB_TOKEN starts no workflow, so the routing check's result is posted as a status
+concurrency:
+  group: review-evals
+  cancel-in-progress: false
+jobs:
+  eval:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Candidate checkout
+        run: |
+          if [ "${{ inputs.ref }}" = "main" ]; then cp -r . "$RUNNER_TEMP/cand"; else
+            git fetch -q origin "${{ inputs.ref }}" && git worktree add -q "$RUNNER_TEMP/cand" "origin/${{ inputs.ref }}"
+            git -C "$RUNNER_TEMP/cand" checkout -q -B "${{ inputs.ref }}"
+          fi
+      - name: Load the eval set from the private research repo
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: tools/distribute/research_checkout.sh private evals
+      - name: Run the evals
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
+        run: |
+          args=(--set "private/evals/reviewers/${{ inputs.set }}" --job "${{ inputs.job }}" --candidate-root "$RUNNER_TEMP/cand"
+                --ref "${{ inputs.ref }}" --out private/evals/reviewers/results)
+          [ -n "${{ inputs.models }}" ] && args+=(--models "${{ inputs.models }}")
+          [ -n "${{ inputs.effort }}" ] && args+=(--effort "${{ inputs.effort }}")
+          [ -n "${{ inputs.resume }}" ] && args+=(--resume "private/evals/reviewers/results/${{ inputs.resume }}")
+          if [ "${{ inputs.stamp }}" = "true" ] && [ "${{ inputs.ref }}" != "main" ]; then args+=(--stamp); fi
+          set +e; python3 tools/review_evals.py "${args[@]}" | tee "$RUNNER_TEMP/eval.log"; rc=${PIPESTATUS[0]}; set -e
+          { echo '```'; tail -40 "$RUNNER_TEMP/eval.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "rc=$rc" >> "$GITHUB_ENV"
+      - name: Save results to the research repo
+        if: always()
+        run: |
+          [ -d private/.git ] || exit 0
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add evals/reviewers/results
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Reviewer evals: run ${{ github.run_id }} (${{ inputs.job }}, ${{ inputs.ref }})"
+            for i in 1 2 3 4; do
+              git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi
+      - name: Record the result on the branch
+        if: inputs.stamp && inputs.ref != 'main'
+        run: |
+          cd "$RUNNER_TEMP/cand"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tools/review_models.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Reviewer eval result (run ${{ github.run_id }})"
+            git push -q origin "HEAD:${{ inputs.ref }}"
+            if python3 tools/review_models.py check; then st=success; else st=failure; fi
+            GH_TOKEN=${{ github.token }} gh api "repos/${{ github.repository }}/statuses/$(git rev-parse HEAD)" \
+              -f state=$st -f context='Review routing check (eval)' -f description="tools/review_models.py check after eval run ${{ github.run_id }}" >/dev/null
+          fi
+      - name: Verdict
+        run: exit "${rc:-1}"

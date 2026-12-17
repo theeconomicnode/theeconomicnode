@@ -411,5 +411,27 @@ class PostReviewBatchTests(unittest.TestCase):
                 self.assertNotIn(('POST', '/chat/completions'), calls)
 
 
+class JustInTimeReviewTests(unittest.TestCase):
+    """Founder, Dec 17, 2026: posts are reviewed within a week of their slot; reviews of posts on main live in
+    distribution/reviews/<id>/ and count like the post folder's own; a due post is never sent unreviewed."""
+    def test_review_in_reviews_dir_counts_and_window(self):
+        with tempfile.TemporaryDirectory() as root:
+            queue = os.path.join(root, 'queue'); d = os.path.join(queue, 'p'); os.makedirs(d)
+            far = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=20)).strftime('%Y-%m-%dT%H:%M:%SZ')
+            open(os.path.join(d, 'post.toml'), 'w').write(
+                f'id = "p"\nkind = "study"\nscheduled = {far}\nplatforms = ["bluesky"]\n'
+                'source = "https://theeconomicnode.com/research/s/"\n\n[[claims]]\nclaim = "c"\nsupport = "s"\n\n[[parts]]\ntext = "t"\n')
+            post = q.load_all(queue)[0][0]
+            self.assertFalse(q.in_review_window(post))
+            with mock.patch.object(q, 'REVIEWS', os.path.join(root, 'reviews')):
+                self.assertIsNone(q.current_review(post)[1])
+                rd = os.path.join(root, 'reviews', 'p'); os.makedirs(rd)
+                sha = hashlib.sha256(open(post.path, 'rb').read()).hexdigest()
+                json.dump({'post_sha256': sha, 'findings': [{'id': 'F1', 'severity': 'critical', 'problem': 'x'}]},
+                          open(os.path.join(rd, 'review.json'), 'w'))
+                self.assertIsNotNone(q.current_review(post)[1])
+                self.assertTrue(any('outside review F1' in e for e in q.check_review(post)[0]))
+
+
 if __name__ == '__main__':
     unittest.main()
