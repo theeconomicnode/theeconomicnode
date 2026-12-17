@@ -51,7 +51,8 @@ import sign as SIGN  # noqa: E402
 import chartbook as CHARTBOOK  # noqa: E402
 import shortlink as SHORT  # noqa: E402
 import research_index as RINDEX  # noqa: E402
-import reading_paths as RPATHS  # noqa: E402
+import reading_paths as RPATHS
+import explorer as EXPLORER  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
 EPISODES = []  # filled by build()
 
@@ -223,7 +224,7 @@ def page(meta, body):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="/">The Economic <span>Node</span></a><nav aria-label="Main">{nav}</nav></div></header>
-<main id="main">
+<main id="main"{' class="wide"' if meta.get('wide') else ''}>
 {body}
 </main>
 {footer()}{support_snippet(meta['path'] != '/support/')}
@@ -2842,6 +2843,15 @@ def build():
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
                   RINDEX.body(S, ROOT)))
+    # Explore the research: the drill-down map of how our studies connect (founder decision, December 17, 2026;
+    # tools/explorer.py). Only published studies, stated links and untested questions; never topic similarity.
+    # Launches at about 20 published studies (EXPLORER.LAUNCH_AT); until then it is built only for a local preview.
+    if EXPLORER.live(sum(1 for x in REG['studies'] if x.get('published'))):
+        pages.append(({'title': 'Explore the research', 'path': '/research/explore/', 'nav': 'research', 'wide': True,
+                       'noindex': os.environ.get('TEN_EXPLORER_PREVIEW') == '1',
+                       'seo_title': f'Explore how our Bitcoin studies connect | {S["name"]}',
+                       'description': 'An interactive map of our Bitcoin studies by big question and theme, with the links each study states and the open questions it raises.'},
+                      EXPLORER.body(ROOT, S, relations_graph())))
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
     # study that the research program page does not.
@@ -3318,6 +3328,7 @@ def check():
     bad += measures_errors()
     bad += external_errors()
     bad += ['research index: ' + x for x in RINDEX.errors(ROOT)]
+    bad += EXPLORER.check(ROOT, S, relations_graph())
     bad += ['reading paths: ' + x for x in RPATHS.check(ROOT, S.get('research_themes', {}).get('questions', []))]
     bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
     gm = GLOSSARY.missing(ROOT, REG['studies'])
