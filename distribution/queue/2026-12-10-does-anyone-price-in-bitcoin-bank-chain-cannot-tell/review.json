@@ -1,37 +1,63 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-chain-cannot-tell",
- "post_sha256": "4e6326d60b10baf90a64c705064c24bc0df9621970b230f044ffc65f2366e5dc",
+ "post_sha256": "f776dbc906db597f235d473b7a59818c7a98de928ce582c42fcab96773fa4e61",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-11",
- "brief_sha256": "cfaf8dff2759219a3bfe1fb3602979fb17312ab1015bab223f1ba88d6e35cd92",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "beafedf665449fe54c21a5ba5075860a6a86881dec07b1189c9c9bf372fae7bb",
  "source_sent": true,
- "cost_usd": 0.0448,
- "verdict": "No publication blocker. The $50 example supports the study’s distinction between amounts and prices, but the posts should make clear that the dollar value is calculated, not recorded on the chain.",
+ "reviewed_with": 1,
+ "cost_usd": 0.0706,
+ "usage": {
+  "prompt_tokens": 22786,
+  "completion_tokens": 2506,
+  "total_tokens": 25292,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1957,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The study supports the distinction between round amounts and prices. Publication is blocked until all three versions explain what ‘change’ means and Bluesky and Nostr replace ‘off-chain’ with plain language.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“A round $50 on the chain” can read as if the ledger records an exact dollar amount. The study values outputs at the day’s closing price and uses a band around the round dollar figure. This is a precision issue, not a scope error: $50 is an example, not a reported statistic.",
-   "fix": "Describe the example as an output “within 1% of a round dollar figure at that day’s price”, using $50 as the round figure."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "‘A round $50 on Bitcoin’s chain’ can sound as though the blockchain records dollars. The study values bitcoin amounts in dollars at the day’s closing price.",
+   "fix": "Replace the opening with ‘A bitcoin amount worth about $50 at the day’s closing price doesn’t show that anything is priced at $50.’"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 7,
+   "severity": "critical",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "Bluesky and Nostr repeat the full “A round $50 on the chain” passage verbatim. X repeats the same example and list, adding a sentence about off-chain evidence.",
-   "fix": "Keep the $50 example on one platform. On Nostr, lead with “Outputs, not payments” and “We count coins created by transactions, and change outputs are included.” On X, lead with the need for “evidence from off the chain, such as merchant price lists and wallet defaults.”"
+   "problem": "‘Or change’ uses a Bitcoin-specific meaning without explaining what happens to the money.",
+   "fix": "Replace ‘or change’ with ‘or bitcoin sent back to the sender as change’."
   },
   {
    "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "‘Prices need off-chain evidence’ leaves ‘off-chain’ unexplained and gives no example of the evidence a reader should look for.",
+   "fix": "Use ‘To tell how goods or services are priced, we’d need evidence such as merchant price lists.’"
+  },
+  {
+   "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A round $50” is an illustration, not a measured finding. The posts explain the limitation on its own but omit the house signature’s measured result with its population and period.",
-   "fix": "Use the approved observation “Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance)”, then retain the caveat that “No result here shows that goods or services are priced in dollars, or in bitcoin.”"
+   "problem": "‘A round $50’ is a hypothetical example, not a measured result. The post explains the limitation but omits the observed number called for by the house signature.",
+   "fix": "Add the study’s 2025 result: an estimated 3.9% of bitcoin amounts under $100 in transactions that create one or two separate amounts were near a round dollar figure, after subtracting the share expected by chance. Specify that transactions that just combine funds were excluded."
   }
  ],
  "could_not_verify": [],
