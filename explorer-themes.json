@@ -1,0 +1,37 @@
+{
+  "_note": "Public explorer themes (founder decision, December 17, 2026: an editorially maintained taxonomy, not automatic labels). Each theme sits under one big question from site.json research_themes. Every study gets ONE primary theme, chosen when it is approved and written here in the pull request that publishes it (never earlier: a study's slug states its finding); the release check (30) and build.py --check refuse a published study without one. Add a theme only when a genuinely distinct research area emerges, and keep themes broad enough for future studies. These are the public themes only: internal pipeline tags (study.json themes.mechanism, research ranking tags) can stay as granular as they need to be.",
+  "themes": [
+    {
+      "name": "Velocity of money",
+      "question": "How Bitcoin functions as money",
+      "about": "How often bitcoin is spent, by coin size and age."
+    },
+    {
+      "name": "Unit of account",
+      "question": "How Bitcoin functions as money",
+      "about": "Which currency people think in when they set bitcoin amounts."
+    },
+    {
+      "name": "Fees and block space",
+      "question": "The economics of Bitcoin transactions",
+      "about": "What block space costs, who pays it and how fees respond to supply."
+    },
+    {
+      "name": "Habits and conventions",
+      "question": "The economics of Bitcoin transactions",
+      "about": "Rules of thumb and old formats, and how long they last."
+    },
+    {
+      "name": "Mining and the difficulty rule",
+      "question": "Understanding what the blockchain reveals",
+      "about": "How miners behave around the protocol's difficulty adjustment."
+    }
+  ],
+  "studies": {
+    "small-bitcoin-coins-are-spent-more-often": "Velocity of money",
+    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": "Velocity of money",
+    "does-anyone-price-in-bitcoin": "Unit of account",
+    "when-bitcoin-blocks-come-slower-fees-rise": "Fees and block space",
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock": "Mining and the difficulty rule"
+  }
+}
