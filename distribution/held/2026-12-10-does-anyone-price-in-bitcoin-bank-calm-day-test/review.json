@@ -1,0 +1,91 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test",
+ "post_sha256": "592b58a1e84fcf04abe34832516635e4cdbe23500d4efa87894912aef53393af",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "2d9b7492a662b2d0a01784c3b3baec36ab81ef3e6c7c4c6eae304b97fe92a920",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.038,
+ "usage": {
+  "prompt_tokens": 25030,
+  "completion_tokens": 6388,
+  "total_tokens": 31418,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3301,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the post names the counted outputs and limits the dollar lead to the 10,000-sat comparison. The 2025 volatility-band figures are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“More are round in dollars than round in bitcoin (like 0.0001 BTC)” makes 10,000 sats sound like an example rather than the cutoff that determines the result. The dollar share does not exceed the 1,000-sat share.",
+   "fix": "Use “the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Small bitcoin amounts (under $100, simple transactions)” leaves the denominator open to all amounts under $100. The figures count eligible transaction outputs of at least 1,000 sats, not all amounts or payments. The minimum appears in the alt text but not in the standalone copy.",
+   "fix": "Use “outputs of 1,000 sats or more” and retain “under $100” and “in simple transactions” in the post text."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "“Calm-price days” is undefined, and “Data to early Dec 2026” does not distinguish the all-days cutoff from the calm-day cutoff. The chart’s under-2% band is the calmest band, not the main calm-day definition.",
+   "fix": "Specify “daily range within about 3%” and “2026 figures are partial: to December 9 (to December 8 for calm days).”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 3,
+   "where": "X part 1",
+   "problem": "“Calm and wild days carry different activity” is supported by the change in bitcoin rounding, but the text gives only the dollar figures. Those figures alone cannot separate differences in detection from differences in activity.",
+   "fix": "Use “The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%” and “it can't separate detection from changes in the mix of activity.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "Claim table, first claim",
+   "problem": "“At 1,000 sats bitcoin still leads” follows a claim about both all days and calm days, so it can be read as applying to both. The cited 1,000-sat results are for all days; the supplied calm-day comparison is with 10,000-sat multiples.",
+   "fix": "Specify “on all days” for “at 1,000 sats bitcoin still leads.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The two versions repeat “Small bitcoin amounts … That held on calm-price days too” verbatim.",
+   "fix": "Give one version the chart’s finding: “On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image alt",
+   "problem": "“Bar chart for 2025” is listed as X image alt. If the chart is intended as an X attachment, it conflicts with the text-only format.",
+   "fix": "Keep the chart on Bluesky and Nostr and use the published figures in the X text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the 1,000-sat share exceeds the net dollar share on calm days specifically; the supplied calm-day results compare dollars with 10,000-sat multiples."
+ ],
+ "responses": {}
+}

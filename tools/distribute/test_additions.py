@@ -371,5 +371,45 @@ class ReviewGateTests(unittest.TestCase):
                 self.assertFalse(any('outside review' in e for e in q.check_post(post, {'s'})[0]))
 
 
+class PostReviewBatchTests(unittest.TestCase):
+    """Founder, Dec 17, 2026: nightly post reviews go through the Batch API (same model, effort and input; half price)."""
+    def test_submit_then_collect_writes_review_at_batch_rate(self):
+        import review_posts as RP
+        sys.path.insert(0, os.path.join(HERE, '..', 'translate'))
+        import review as TR
+        with tempfile.TemporaryDirectory() as root:
+            queue = os.path.join(root, 'queue'); d = os.path.join(queue, 'p'); os.makedirs(d)
+            open(os.path.join(d, 'post.toml'), 'w').write(
+                'id = "p"\nkind = "study"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["bluesky"]\n'
+                'source = "https://theeconomicnode.com/research/s/"\n\n[[claims]]\nclaim = "c"\nsupport = "s"\n\n[[parts]]\ntext = "t"\n')
+            calls = []
+            out = {'verdict': 'ok', 'findings': [{'severity': 'minor', 'rule': 1, 'problem': 'x', 'fix': 'y'}]}
+            line = json.dumps({'custom_id': 'p0', 'response': {'status_code': 200, 'body': {
+                'usage': {'prompt_tokens': 1_000_000, 'completion_tokens': 0},
+                'choices': [{'message': {'content': json.dumps(out)}}]}}})
+            def api(key, method, path, body=None, headers=None, raw=False):
+                calls.append((method, path))
+                if path == '/files': return {'id': 'file-1'}
+                if path == '/batches': return {'id': 'batch_1'}
+                if path == '/batches/batch_1': return {'status': 'completed', 'output_file_id': 'file-2'}
+                if path == '/files/file-2/content': return line.encode()
+                raise AssertionError(path)
+            orig = q.load_all
+            with mock.patch.object(q, 'QUEUE', queue), mock.patch.object(RP, 'STATE', os.path.join(queue, '_review_batch.json')), \
+                 mock.patch.object(q, 'load_all', lambda queue=queue: orig(queue)), \
+                 mock.patch.object(RP, 'source_text', lambda p: 'source'), mock.patch.object(RP, 'reuse_review', lambda p, b: False), \
+                 mock.patch.object(TR, 'api', api), mock.patch.dict(os.environ, {'OPENAI_API_KEY': 'k'}):
+                RP.main(['--batch'])
+                self.assertTrue(os.path.isfile(RP.STATE))
+                self.assertFalse(os.path.isfile(os.path.join(d, 'review.json')))
+                self.assertNotIn(('POST', '/chat/completions'), calls)
+                RP.main([])   # a synchronous run collects first and pays nothing more
+                self.assertFalse(os.path.isfile(RP.STATE))
+                rec = json.load(open(os.path.join(d, 'review.json')))
+                self.assertEqual(rec['cost_usd'], TR.PRICE[0])   # batch rate, not twice it
+                self.assertEqual(len(rec['findings']), 1)
+                self.assertNotIn(('POST', '/chat/completions'), calls)
+
+
 if __name__ == '__main__':
     unittest.main()
