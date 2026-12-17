@@ -1,30 +1,22 @@
 # Translation review: /ja/about/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `4593e8e52de825e10941c32615018f9dc3b9ef68a34c0c07201b0784f1a5b171`; 8371 tokens in, 5788 out; about $0.04.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `cbbff62965645f276b1a4993392e1cbef53ed8585311c036baf3944fba3e5a05`; 8410 tokens in, 4042 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The Japanese needs to preserve what readers can verify, distinguish what the project is not from what it does not do, and match the English commitments on disclosure timing and editorial independence.
+Only after the fixes below. The translation needs to preserve the scope of the evidence, the distinction between AI drafting and human approval, and the project-wide scope of the exclusions.
 
 ## Findings
 
-- **F1** (major, segment 10): 「中央の権威がルールを定めないとき」 can read as a situation in which an existing central authority refrains from setting the rules. The English describes a system in which no central authority sets them.  
-  Proposed fix: 「中央の権威がルールを定めないとき」を「ルールを定める中央機関がない状況で」に変更します。
-- **F2** (major, segment 15): 「確認できる方法」 can mean methods for checking something rather than methods that can themselves be checked. 「検証は…固定され」 also obscures that the tests themselves are fixed before the confirming run.  
-  Proposed fix: <b>検証可能な方法</b><span>テストの内容は確認のための実行前に固定し、その後、別の AI レビュアーが批判的に検討します。</span>
-- **F3** (major, segment 19): 「私たちが行わないこと」 introduces activities the project does not undertake. “What we are not” instead distinguishes the research from market signals, conventional on-chain analytics, and investment advice.  
-  Proposed fix: 私たちの研究と区別すべきもの
-- **F4** (major, segment 27): 「実行前に固定された検証」 refers to verification in general rather than to the specific tests fixed before the run.  
-  Proposed fix: <b>実行前に固定したテスト</b>
-- **F5** (major, segment 27): 「検証方法」 leaves the object of verification unstated. In context, “verify one” refers to verifying an individual protocol timestamp, not to checking the study in general.  
-  Proposed fix: 個々のタイムスタンプの検証方法は、<a href="/methods/">私たちの方法</a>で説明しています。
-- **F6** (critical, segment 34): 「業務を引き受ける前」 specifically promises disclosure before accepting an assignment. “Before an engagement” does not specify acceptance as the cutoff.  
-  Proposed fix: 研究に関連する利害関係は、その研究のページで読者に開示し、業務に先立ってクライアントにも開示します。
-- **F7** (critical, segment 35): 「決定権を持つことは決してありません」 rules out formal decision-making authority, but it does not rule out funders or clients controlling methods, findings, or publication in practice. The English rules out control itself.  
-  Proposed fix: 資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、方法、知見、公開が資金提供者やクライアントの意向で決まることは一切ありません。
-- **F8** (major, segment 36): 「指標の特注データ」 does not make clear that the offer is a tailored selection of data from the project's own measures, rather than bespoke measures. 「維持・文書化されたフィード」 also obscures the distinction between a one-off extract and a feed that is kept up over time.  
-  Proposed fix: また、組織が自ら利用できるよう、The Economic Node の指標データから要望に応じた範囲を選び、一回限りの抽出データ、または継続的に維持管理され、文書化されたデータフィードとして用意することもできます。
+- **F1** (major, segment 7): 「ビットコインの証拠」 can read as evidence for Bitcoin rather than evidence drawn from Bitcoin. 「経済学全般」 also suggests relevance to economics as a whole, whereas “more widely” leaves the reach of the possible implications open.  
+  Proposed fix: 各研究では、ビットコインから得られた証拠によって確かに言えること、その証拠が経済学のより広い範囲にどのような示唆を与えうるか、そして、他の通貨システムからの証拠がなければ主張できないことを区別します。
+- **F2** (major, segment 14): 「執筆」 describes writing generally rather than drafting, and 「すべての公開を承認します」 makes the act of release, rather than each individual publication, the object of human approval.  
+  Proposed fix: <b>AI 主導、人間が承認</b><span>分析、コードの作成、原稿の下書き、レビューの大部分は AI システムが担い、人間の編集者が問いを選び、公開物を一つひとつ承認します。</span>
+- **F3** (major, segment 19): 「私たちの研究と区別すべきもの」 frames the exclusions as distinctions from the research alone. “What we are not” applies to the project itself, not just its research.  
+  Proposed fix: 私たちが行わないこと
+- **F4** (major, segment 24): 「執筆」 attributes writing generally to AI in the accountability disclosure, whereas the English identifies the narrower task of drafting.  
+  Proposed fix: （分析、コードの作成、原稿の下書き、再現、レビュー）
 
 ## Could not verify
 
-- Segment 33: “an early-stage investor in Bitcoin and technology companies” can refer to investing in bitcoin itself and in technology companies, or to investing in Bitcoin companies and technology companies. The Japanese takes the first reading; the supplied text does not establish which was intended.
+- Segment 33: “an early-stage investor in Bitcoin and technology companies” can mean bitcoin itself and technology companies, or Bitcoin companies and technology companies. 「ビットコインやテクノロジー企業への」 follows the former reading; the supplied text does not settle which was intended.

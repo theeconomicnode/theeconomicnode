@@ -1,18 +1,16 @@
 # Translation review: /es/about/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `55b6be6ad62b00240c650534c99ecae027c7027786417b38e28277e115ab8f76`; 7669 tokens in, 3033 out; about $0.02.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f6641d80d3b467d9f942e9bf16bda0a21c31c9ed3f8ac661144c820cb5b95801`; 7672 tokens in, 2430 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. Clarify what readers can verify in segment 25 and confirm the scope of the founder’s investment experience before finalizing segment 33.
+Only after the issue below is resolved. The Spanish commits to a company-only reading of the founder’s investment experience that the English does not settle.
 
 ## Findings
 
-- **F1** (major, segment 25): “Cómo comprobarnos” is an unnatural calque that can sound like an invitation to verify the project's identity. The heading introduces ways to check its claims about how it works.  
-  Proposed fix: Cómo comprobar lo que afirmamos
-- **F2** (major, segment 33): “En empresas de Bitcoin y de tecnología” makes both investments company investments. The English “in Bitcoin and technology companies” can also refer to investing in Bitcoin itself and in technology companies. Those readings describe different experience.  
-  Proposed fix: If the author means Bitcoin itself, use “y experiencia como inversor en etapas tempranas en Bitcoin y en empresas tecnológicas”. If the author means Bitcoin companies and technology companies, retain the current wording.
+- **F1** (major, segment 33): “En empresas de Bitcoin y de tecnología” limits the founder’s early-stage investment experience to companies. “In Bitcoin and technology companies” can also mean direct investment in Bitcoin alongside investment in technology companies. Segment 34 describes current holdings, not which investments were made at an early stage.  
+  Proposed fix: Confirm the intended meaning. If Bitcoin itself is a separate investment, use “y experiencia como inversor en etapas tempranas en Bitcoin y en empresas tecnológicas.” If the English refers only to two categories of companies, retain the current wording.
 
 ## Could not verify
 
-- Segment 33: The supplied text does not establish whether “Bitcoin” refers to bitcoin itself or to Bitcoin companies. Segment 34 discloses current holdings of both kinds but does not resolve which early-stage investment experience segment 33 describes.
+- Whether “Bitcoin” in segment 33 refers to Bitcoin itself or modifies “companies.”

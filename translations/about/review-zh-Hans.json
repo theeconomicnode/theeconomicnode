@@ -1,60 +1,52 @@
 {
  "page": "/about/",
  "lang": "zh-Hans",
- "translation_sha256": "f5a701d01c41f2ee519ec5ef745a496a79760e1d8b86a13129393c747ab947eb",
+ "translation_sha256": "d83a827b9b03106b8e6797132bb97e24583e02aecd421990663c78e51f57659a",
  "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 32072,
- "tokens_in": 7612,
- "tokens_out": 3916,
- "cost_usd": 0.0272,
+ "bytes_sent": 32114,
+ "tokens_in": 7619,
+ "tokens_out": 5166,
+ "cost_usd": 0.0334,
  "usage": {
-  "prompt_tokens": 7612,
-  "completion_tokens": 3916,
-  "total_tokens": 11528,
+  "prompt_tokens": 7619,
+  "completion_tokens": 5166,
+  "total_tokens": 12785,
   "prompt_tokens_details": {
    "cached_tokens": 4162,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3395,
+   "reasoning_tokens": 4820,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish what has actually been demonstrated from what has merely been shown to be feasible, and preserve the scope of the project's product and data offerings. The investment wording in segment 33 also needs author clarification before publication.",
+ "verdict": "Only after the fixes below. The translation should distinguish market-trading indicators from metrics about blockchain transactions and should not narrow the independence disclosure to products offered by exchanges.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“已经证实能做到的” means that feasibility has been established. “What has been demonstrated” refers to what the project has actually shown, not just what it has shown it can do.",
-   "fix": "我们把三件事分开：已有设计的、已经建成的，以及已经通过实际结果展示的。"
+   "severity": "major",
+   "segment": 20,
+   "problem": "“交易指标” can mean metrics about blockchain transactions. The English rules out publishing indicators for market trading, not publishing transaction metrics.",
+   "fix": "我们不预测价格，也不发布供市场买卖决策参考的指标。"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 35,
-   "problem": "“交易类” broadens “exchange products” to trading-related products generally, expanding the scope of the no-sales statement.",
-   "fix": "The Economic Node 不出售其所研究的金融产品、交易所产品、托管产品或分析产品。"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“按机构需要提供本项目的指标数据” can mean supplying existing data on request. “Prepare custom data cuts” says the project can tailor the extract itself.",
-   "fix": "它还可以按机构的需求从本项目的指标数据中选取并整理数据，供该机构自用：既可一次性提供提取的数据，也可提供持续维护且附有说明文档的数据馈送。"
+   "problem": "“交易所产品” implies products offered by an exchange. “Exchange products” identifies what the products are for, not who offers them. The translation can therefore make the no-sales disclosure read more narrowly than the English.",
+   "fix": "The Economic Node 不出售其所研究的金融、资产交易或兑换、托管及分析类产品。"
   }
  ],
  "could_not_verify": [
-  "Segment 27: In “how to verify one,” the English does not explicitly say whether “one” refers to a timestamp, a proof, or a protocol.",
-  "Segment 33: “An early-stage investor in Bitcoin and technology companies” can refer either to direct investment in Bitcoin alongside investment in technology companies, or to investment in Bitcoin companies and technology companies. “投资比特币和科技公司” chooses the first reading; if the authors intend the second, use “曾作为早期投资者投资比特币相关公司和科技公司”."
+  "Segment 33: “an early-stage investor in Bitcoin and technology companies” can mean an investor in Bitcoin itself and in technology companies, as the translation says, or an investor in Bitcoin companies and technology companies. The supplied text does not establish which reading is intended."
  ],
  "responses": {}
 }
