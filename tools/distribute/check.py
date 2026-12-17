@@ -44,7 +44,7 @@ def check_standalone(post):
 
 # Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
 # longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
-GRADE_GUIDE = 8.0
+GRADE_GUIDE = 6.0   # founder, Dec 17, 2026: social posts simpler than pages (guide, warning only)
 
 
 def _syllables(w):
@@ -74,7 +74,7 @@ def warn_grade(post):
         return []
     pl, text = max(texts.items(), key=lambda kv: len(kv[1]))
     g = reading_grade(text)
-    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide; shorter sentences and plainer '
+    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide for social posts; shorter sentences and plainer '
             'words help'] if g > GRADE_GUIDE else []
 
 
@@ -117,6 +117,12 @@ def main(argv):
     ids, bad = set(), bool(errors)
     for e in errors:
         print(f'ERROR {e}')
+    if os.path.isfile(os.path.join(q.QUEUE, '_review_batch.json')):
+        # a paid nightly batch of post reviews: merging before it is collected would lose it (the collector reads open
+        # pull requests only)
+        print('ERROR a post review batch is pending (distribution/queue/_review_batch.json); the review workflow collects it '
+              'within the hour. Merge after that.')
+        bad = True
     for post in posts:
         E, W = q.check_post(post, published)
         E += check_plain(post) + check_standalone(post)

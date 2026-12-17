@@ -9,7 +9,7 @@ Inputs: site.json (settings), content/*.html (page bodies with a JSON header com
 studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS, preview images).
 A page header may set image, image_alt, image_width, image_height and og_type to override the site's preview card.
 """
-import datetime as dt, glob, hashlib, html, json, os, re, shutil, sys
+import collections, datetime as dt, glob, hashlib, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -1294,6 +1294,25 @@ def measures_body():
                    + ('<p>Used in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in users) + '</p>' if users else ''))
     return ''.join(out)
 
+def measures_json():
+    """/methods/measures/measures.json: the measures that published studies use, as data (for the MCP research server
+    and other tools). Measures used only by unpublished studies are left out until a study using them is published."""
+    out = []
+    for m in MEASURES['measures']:
+        users = measure_users(m['id'])
+        if not users: continue
+        intro = next((x for x in REG['studies'] if x['slug'] == m.get('introduced_by') and x.get('published')), None)
+        out.append({'id': m['id'], 'name': m['name'], 'unit': m.get('unit'), 'url': f'{S["base_url"]}/methods/measures/#{m["id"]}',
+                    'current': {k: v for k, v in m['versions'][-1].items() if k not in ('sha256', 'spec_sha256')},
+                    'earlier': [{k: v for k, v in x.items() if k not in ('sha256', 'spec_sha256')} for x in m['versions'][:-1]],
+                    'coverage': m.get('coverage'), 'limitations': m.get('limitations'), 'sensitivities': m.get('sensitivities') or [],
+                    'alternatives': m.get('alternatives') or [],
+                    'introducedBy': {'title': intro['title'], 'url': f'{S["base_url"]}/research/{intro["slug"]}/'} if intro else None,
+                    'usedBy': [{'title': x['title'], 'url': f'{S["base_url"]}/research/{x["slug"]}/'} for x in users]})
+    return {'name': f'{S["name"]}: measures', 'url': f'{S["base_url"]}/methods/measures/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
+            'note': 'Shared measure definitions used by published studies. A changed definition is a new dated version; earlier versions stay listed.',
+            'measures': out}
+
 MEASURE_FIELDS = (('formula', 'Formula'), ('denominator', 'Denominator'), ('coverage', 'Coverage'), ('limitations', 'Limitations'))
 
 def measure_details(m, cur):
@@ -1895,6 +1914,11 @@ def chart_pages():
     """(meta, body) for each chart page and for the /charts/ index; records the images to copy and the sitemap entries."""
     e = html.escape; b = S['base_url']; pages = []; cards = []
     entries = chart_entries()
+    # Each chart page lists the other charts of its study and carries the study's question and finding, so no chart page
+    # is a near-empty template that Google treats as thin or orphaned (indexing audit, December 17, 2026).
+    siblings = collections.defaultdict(list)
+    for st, sj, c, slug, *_ in entries:
+        siblings[st['slug']].append((slug, CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']))
     for st, sj, c, slug, img_name, src, generated in entries:
         url = f'/charts/{slug}/'; img = f'/charts/img/{img_name}'; study = f'/research/{st["slug"]}/'
         title = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
@@ -1925,7 +1949,15 @@ def chart_pages():
                 + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
                 + f'<p>From <a href="{study}">{e(st["title"])}</a>' + (f', version {e(version)}' if version else '')
                 + (f'. <a href="{e(study + "#" + c["figure"])}">See this chart in the study</a>' if c.get('figure') else '') + '.</p>'
-                f'<h2>Use this chart</h2>'
+                + (f'<p><b>In words.</b> {e(alt)}</p>' if c.get('alt') and alt.strip() != cap.strip() else '')
+                + ((f'<h2>The study behind this chart</h2>'
+                    + (f'<p><b>{e(sj["reader_question"])}</b></p>' if sj.get('reader_question') else '')
+                    + (f'<p>{e(sj["finding_sentence"])} <a href="{study}">Read the study</a>.</p>' if sj.get('finding_sentence') else ''))
+                   if sj.get('reader_question') or sj.get('finding_sentence') else '')
+                + (('<h2>More charts from this study</h2><ul>'
+                    + ''.join(f'<li><a href="/charts/{o}/">{e(t)}</a></li>' for o, t in siblings[st['slug']] if o != slug) + '</ul>')
+                   if len(siblings[st['slug']]) > 1 else '')
+                + f'<h2>Use this chart</h2>'
                 f'<p>Free to republish, in print or online, under <a href="{LICENCE_URL}">CC BY 4.0</a>. Keep the credit and link the study:</p>'
                 f'<div class="note">{e(credit)}</div>'
                 f'<p class="mk-acts"><a href="{img}" download>Download image (credit included)</a> · '
@@ -2198,7 +2230,8 @@ def data_page():
             'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
             '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
-            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>.</p>'
+            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
+            '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
             + ''.join(secs))
     ld = [{'@type': 'ItemList', '@id': f'{b}/data/#datasets', 'name': 'Datasets for teaching and research',
            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}]
@@ -2862,6 +2895,8 @@ def build():
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
+    if MEASURES['measures']:
+        json.dump(measures_json(), open(os.path.join(DIST, 'methods', 'measures', 'measures.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     all_facts = []
     for s in REG['studies']:  # facts files (tools/reuse.py), for assistants, journalists and fact-checkers
         if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
@@ -2951,6 +2986,7 @@ def build():
             f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
+            f'- [MCP research server]({S["base_url"]}/ai/): read-only Model Context Protocol server, https://ten-research-mcp.theeconomicnode.workers.dev/mcp (Streamable HTTP, no key): search studies, findings with evidence labels and limits, measure definitions, datasets and rows, citations, and the research index',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '
@@ -2993,6 +3029,21 @@ def add_lang_support():
         if 'src="/lang.js' in head: continue
         if 'gc.zgo.at/count.js' not in head: head += analytics().lstrip('\n') + '\n'
         open(f, 'w', encoding='utf-8').write(head + tag + '\n</head>' + rest)
+
+def version_date_check():
+    """A study page's header date ("Version 1 · December 17, 2026") must match its studies.json date. Mistake log
+    2026-12-18 #2: a release moved from Dec 19 to Dec 17 and the page header kept the old date (fixed by hand in #449)."""
+    bad = []
+    for s in REG['studies']:
+        p = os.path.join(ROOT, 'studies', s['slug'], 'index.html')
+        if not s.get('date') or not os.path.isfile(p): continue
+        m = re.search(r'class="kicker">.*?Version [\d.]+ · (?:Published )?([A-Z][a-z]+ \d{1,2}, \d{4})', open(p, encoding='utf-8').read())
+        if not m: continue
+        try: d = dt.datetime.strptime(m.group(1), '%B %d, %Y').date().isoformat()
+        except ValueError: bad.append(f"study {s['slug']}: header date {m.group(1)!r} is not a date"); continue
+        if d != s['date']: bad.append(f"study {s['slug']}: page header says {m.group(1)}, studies.json says {s['date']}")
+    return bad
+
 
 def lang_check():
     """Every site page carries lang.js and the visit counter; every translated page says its own language."""
@@ -3219,7 +3270,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
@@ -3251,6 +3302,7 @@ def check():
     bad += conversion_check()
     bad += support_check()
     bad += lang_check()
+    bad += version_date_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))

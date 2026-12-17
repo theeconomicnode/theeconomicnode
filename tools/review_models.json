@@ -1,0 +1,17 @@
+{
+ "_about": "Which OpenAI model each outside-review job uses (founder, Dec 17, 2026: route easy, repetitive checks to cheaper models; keep the strongest model on research and writing; a switch or a reviewer-prompt change is kept only if the fixed eval set scores at least as well). Change a model or a prompt only through tools/review_models.py and the review-evals.yml workflow, which records the eval result here. Research reviews (tools/review/review.py on the founder's PC) are not routed: they stay on the strongest model.",
+ "jobs": {
+  "posts": {
+   "what": "outside review of social posts against the published page and the editorial rules (tools/distribute/review_posts.py)",
+   "model": "gpt-6.2-sol",
+   "effort": "high",
+   "eval": null
+  },
+  "translations": {
+   "what": "outside review of each translation against the English (tools/translate/review.py)",
+   "model": "gpt-6.2-sol",
+   "effort": "high",
+   "eval": null
+  }
+ }
+}
