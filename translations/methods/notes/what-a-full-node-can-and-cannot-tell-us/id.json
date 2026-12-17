@@ -1,0 +1,246 @@
+{
+ "lang": "id",
+ "source": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
+   "tr": "Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin"
+  },
+  {
+   "kind": "description",
+   "en": "What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.",
+   "tr": "Apa yang dicatat full node Bitcoin secara persis, apa yang hanya bisa disimpulkan, apa yang tak pernah bisa diamati, dan cara kami melabeli tiap jenis bukti."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> <span class=\"muted\">14 Desember 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What Bitcoin's own records can and can't tell us",
+   "tr": "Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin"
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "Setiap studi kami berawal dari data yang dibaca dari full node Bitcoin milik kami sendiri: salinan lengkap blockchain yang diperiksa berdasarkan aturan Bitcoin. Hasilnya adalah catatan sebuah ekonomi yang luar biasa lengkap. Catatan itu juga luar biasa sempit. Catatan ini menguraikan apa yang dicatat node secara persis, apa yang hanya bisa disimpulkan darinya, dan apa yang tak pernah bisa dilihatnya."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Jenis publikasi"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Catatan metode: penjelasan metodologis, bukan temuan empiris.</b> Catatan ini menjelaskan cara kami bekerja. Ia tidak melaporkan hasil apa pun, tidak memiliki jenis hasil, dan tidak dihitung sebagai studi."
+  },
+  {
+   "kind": "text",
+   "en": "What the node records exactly",
+   "tr": "Apa yang dicatat node secara persis"
+  },
+  {
+   "kind": "text",
+   "en": "A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:",
+   "tr": "Sebuah full node mengunduh setiap blok sejak blok pertama pada 2009 dan memeriksa setiap transaksi di dalamnya terhadap aturan protokol. Tidak ada yang disampel dan tidak ada yang diperkirakan. Untuk setiap transaksi, node mengetahui:"
+  },
+  {
+   "kind": "text",
+   "en": "which earlier outputs it spends (its inputs) and which new outputs it creates, with their exact amounts in satoshis;",
+   "tr": "output sebelumnya yang mana yang dibelanjakannya (input-nya) dan output baru yang mana yang dibuatnya, beserta jumlah persisnya dalam satoshi;"
+  },
+  {
+   "kind": "text",
+   "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
+   "tr": "jenis syarat pembelanjaan yang dibawa tiap output (jenis script-nya), dan karena itu output mana yang merupakan pembawa data, bukan sejumlah bitcoin;"
+  },
+  {
+   "kind": "text",
+   "en": "the block it was confirmed in, and from that its order relative to every other transaction;",
+   "tr": "blok tempat transaksi itu dikonfirmasi, dan dari situ urutannya terhadap setiap transaksi lain;"
+  },
+  {
+   "kind": "text",
+   "en": "its fee, which is simply inputs minus outputs, and its size.",
+   "tr": "biayanya, yang tak lain adalah input dikurangi output, dan ukurannya."
+  },
+  {
+   "kind": "text",
+   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
+   "tr": "Dari sini, sebagian besaran dapat dibangun ulang secara persis. Yang paling jelas adalah persediaan koin: setiap output yang pernah dibuat, dikurangi setiap output yang pernah dibelanjakan, menghasilkan seluruh kumpulan koin yang belum dibelanjakan pada blok mana pun, lengkap dengan usia dan ukuran masing-masing. Studi kami <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Koin bitcoin besar bergerak lebih cepat, tetapi selisihnya menyempit] melakukan persis hal ini. Sebelum pengujian apa pun dijalankan, studi itu memeriksa bahwa persediaan hasil bangun ulang cocok dengan bitcoin yang diterbitkan protokol, dan pada blok 979.414 hasilnya mencapai 99,9996% dari bitcoin yang diterbitkan. Pemeriksaan seperti ini hanya mungkin karena catatannya lengkap."
+  },
+  {
+   "kind": "text",
+   "en": "What it records only roughly",
+   "tr": "Apa yang dicatat hanya secara kasar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighboring day.",
+   "tr": "<b>Waktu.</b> Setiap blok membawa cap waktu yang ditetapkan oleh penambang yang menemukannya. Aturan Bitcoin menjaganya dalam batas tertentu (lebih lambat daripada median sebelas blok sebelumnya, dan tidak lebih dari dua jam di depan waktu jaringan), tetapi tidak persis. Pola harian umumnya dapat dipakai, tetapi cap waktu tidak cukup presisi untuk mendukung klaim tentang waktu yang persis. Aktivitas di dekat batas hari juga bisa dimasukkan ke hari di sebelahnya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
+   "tr": "<b>Transaksi belum terkonfirmasi.</b> Sebuah node hanya melihat transaksi yang menunggu konfirmasi (mempool-nya) selama transaksi itu menunggu, dan tidak menyimpan riwayatnya. Antrean masa lalu serta tawaran biaya yang diganti atau tidak pernah terkonfirmasi tidak ada di blockchain."
+  },
+  {
+   "kind": "text",
+   "en": "What can only be inferred",
+   "tr": "Apa yang hanya bisa disimpulkan"
+  },
+  {
+   "kind": "text",
+   "en": "The chain records coins and spending conditions, not owners. Anything about who holds or moves bitcoin has to be inferred, and every inference is an assumption that can fail:",
+   "tr": "Rantai mencatat koin dan syarat pembelanjaan, bukan pemilik. Segala hal tentang siapa yang memegang atau memindahkan bitcoin harus disimpulkan, dan setiap kesimpulan adalah asumsi yang bisa keliru:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
+   "tr": "<b>Pembayaran.</b> Output bukanlah pembayaran. Kembalian, pengelompokan (batching), konsolidasi, dan transfer antar-dompet milik sendiri semuanya menghasilkan output yang tidak membayar siapa pun (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">ketika transaksi bukan pembayaran</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
+   "tr": "<b>Kepemilikan.</b> Kaidah praktis dapat mengelompokkan koin yang kemungkinan dikendalikan bersama, tetapi itu hanya dugaan, perangkat lunak dompet berusaha menggagalkannya, dan akurasinya berubah seiring waktu. Studi kami menggambarkan koin dan transaksi, tidak pernah orang, dan kami tidak berusaha mengidentifikasi siapa pun."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>Penyimpanan.</b> Usia sebuah koin saat dibelanjakan itu persis. Berapa lama seseorang menyimpan bitcoin bukan hal yang sama: sebuah koin bisa dipindahkan antar-dompet milik sendiri sehingga usianya diatur ulang, tanpa ada yang menjual."
+  },
+  {
+   "kind": "text",
+   "en": "Where a study uses a measure of this kind, it is labeled a <b>proxy</b>: an indirect measure used to infer an economic behavior, kept apart from what was observed directly.",
+   "tr": "Jika sebuah studi memakai ukuran semacam ini, ukuran itu dilabeli sebagai <b>proksi</b>: ukuran tidak langsung yang dipakai untuk menyimpulkan perilaku ekonomi, dan dipisahkan dari apa yang diamati secara langsung."
+  },
+  {
+   "kind": "text",
+   "en": "What needs evidence from outside the chain",
+   "tr": "Apa yang membutuhkan bukti dari luar rantai"
+  },
+  {
+   "kind": "text",
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "Sebagian pertanyaan sama sekali tidak bisa dijawab dari node. Rantai tidak memuat harga: untuk mengetahui apakah sebuah jumlah bulat dalam dolar, studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang memasang harga dalam bitcoin?] menilai setiap output dengan harga penutupan harian dari sumber luar. Harga itu adalah <b>dataset eksternal</b>, dan studi tersebut menyatakannya, termasuk batasan yang dibawanya: penutupan harian melewatkan beberapa jumlah yang bulat dalam dolar pada hari-hari ketika harga bergerak banyak."
+  },
+  {
+   "kind": "text",
+   "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
+   "tr": "Studi kami melabeli setiap klaim penting menurut dasarnya: <b>data node</b>, <b>proksi</b>, atau <b>dataset eksternal</b> (<a href=\"/methods/\">cara metode kami bekerja</a>). Catatan ini tidak pernah menyajikan proksi atau hasil dari luar sebagai sesuatu yang diamati secara langsung."
+  },
+  {
+   "kind": "text",
+   "en": "What it can never see",
+   "tr": "Apa yang tak pernah bisa dilihatnya"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
+   "tr": "<b>Pembayaran di luar rantai.</b> Pembayaran lewat Lightning atau di dalam akun kustodian, seperti bursa, hanya terlihat melalui transaksi yang mendanai atau menyelesaikannya. Pergeseran pembayaran kecil ke luar rantai tampak, di rantai, seperti penurunan pembayaran kecil."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Purpose and intent.</b> Why someone sent a transaction, what was bought, or whether a price was set in dollars or in bitcoin.",
+   "tr": "<b>Tujuan dan niat.</b> Mengapa seseorang mengirim transaksi, apa yang dibeli, atau apakah harga ditetapkan dalam dolar atau dalam bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>People.</b> How many users there are, who they are, or where they live.",
+   "tr": "<b>Orang.</b> Berapa banyak pengguna, siapa mereka, atau di mana mereka tinggal."
+  },
+  {
+   "kind": "text",
+   "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
+   "tr": "Ini adalah batas data, bukan kekurangan usaha, sehingga kami menyatakannya, bukan memperkirakan di sekitarnya. Bagian \"Apa yang tidak ditunjukkannya\" pada setiap studi menyebutkan batas yang penting bagi hasilnya."
+  },
+  {
+   "kind": "text",
+   "en": "What we publish from the node",
+   "tr": "Apa yang kami publikasikan dari node"
+  },
+  {
+   "kind": "text",
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "Rilis data kami hanya berupa agregat: hitungan dan jumlah per hari, kelas ukuran, atau bentuk transaksi. Rilis itu tidak memuat alamat, pengenal transaksi, ataupun jumlah individual. Tabel harian <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang memasang harga dalam bitcoin?], misalnya, memiliki satu baris per hari UTC, bentuk transaksi, dan kelas ukuran dolar, dan <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>-nya menjelaskan setiap kolom. Siapa pun yang memiliki full node sendiri dapat membangun ulang agregat yang sama dari blok yang sama, itulah sebabnya kami memberikan rentang blok, bukan hanya tanggal."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Apa yang tidak dicakup catatan ini"
+  },
+  {
+   "kind": "text",
+   "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
+   "tr": "Catatan ini menggambarkan jenis bukti yang diberikan sebuah full node. Ia tidak menjelaskan secara rinci cara kerja ekstraksi data kami, dan tidak pernah menjelaskan mesin tempat ekstraksi itu berjalan."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Tentang catatan ini"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Jenis"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> Penjelasan metodologis, bukan temuan empiris"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Diterbitkan"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "14 Desember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Penerbit"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Lisensi"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Teks <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini MIT. <a href=\"/licence/\">Rincian</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Indeks"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Tercantum di <a href=\"/research/#methods-notes\">daftar riset</a> bersama setiap publikasi"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Kutip sebagai"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Apa yang bisa dan tidak bisa dikatakan catatan Bitcoin]. Catatan metode. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+  }
+ ]
+}
