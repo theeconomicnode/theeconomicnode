@@ -1,0 +1,126 @@
+{
+ "post": "2026-12-20-does-anyone-price-in-bitcoin-video-plain",
+ "post_sha256": "e5ef849854f769c6b97d5a46f249c3566ea6b663681bd4ee8a495bb55ebd2767",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0874,
+ "usage": {
+  "prompt_tokens": 23222,
+  "completion_tokens": 4091,
+  "total_tokens": 27313,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2439,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until the three platform versions explain what was counted and how the dollar estimate was adjusted. The 2025 comparison and all three percentages are supported, and the post correctly says that rounding does not show what anything is priced in.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky part 1, X part 1 and YouTube description",
+   "problem": "“Small pieces of bitcoin” and “in simple transactions” give the size limits but do not tell readers what a piece is or what makes a transaction simple. The study counts pieces that transactions create on the blockchain, including change, not whole transactions or payments.",
+   "fix": "At first mention, say “pieces of bitcoin that transactions create, including change”. Explain “simple transactions” as those that create one or two pieces, excluding transactions that combine three or more pieces into one."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1, X part 1 and YouTube description",
+   "problem": "“After subtracting chance” does not explain what was subtracted or make clear that the adjustment applies only to the dollar share. “They were not more often round in dollars than round to 1,000 sats” then leaves the adjustment unstated, even though the unadjusted dollar share was higher than the 1,000-sat share.",
+   "fix": "Say “For dollars, we counted amounts close to a round dollar figure, then subtracted the share expected to look round by chance.” Use “the adjusted dollar share” in both comparisons."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky part 1, X part 1 and YouTube description",
+   "problem": "“Round to 10,000 sats” and “round to 1,000 sats” can read as instructions to round the amounts. The study counted amounts that were already exact multiples. Amounts below 10,000 sats cannot pass the 10,000-sat test, which matters when comparing small amounts.",
+   "fix": "Use “exact multiples of 10,000 sats” and “exact multiples of 1,000 sats”. If explaining the comparison, add “Amounts below 10,000 sats can't pass that test.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X threads and YouTube description",
+   "problem": "“More often” and “not more often” give the ordering but not the measured shares. The figures are in the claim table and video alt text, not in the platform copy.",
+   "fix": "Include the published shares: 3.9% round in dollars after the adjustment, 2.0% exact multiples of 10,000 sats and 5.6% exact multiples of 1,000 sats."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube description, study link",
+   "problem": "“The test rules we set in advance” leaves the timing unclear. The rules were set before the second scan's results were opened, but the first scan had already explored the same blockchain.",
+   "fix": "Keep the study link and shorten the lead-in to “The full study, with its methods, data, code and reviews.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 2,
+   "where": "Video title card as quoted in the alt text",
+   "problem": "“Round dollar amounts are now more common than round 10,000-sat amounts” has the right comparison, but leaves its date implicit and makes viewers wait for the next chart to see that the lead does not hold at 1,000 sats.",
+   "fix": "Replace “now” with “in 2025” to match the following chart, and add “The adjusted dollar share does not exceed the share that are exact multiples of 1,000 sats.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, 2025 bar chart",
+   "problem": "“2 charts from the study” does not give the bar chart's source credit. The bar chart description does retain the year, population and percentage units.",
+   "fix": "Include the published credit with the chart and in its description: “Source: The Economic Node, main run. Calendar year 2025.”"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, trend chart",
+   "problem": "“A line chart, 2014 to 2026, of round bitcoin amounts fading” drops the population, the percentage units, the dollar series, the source credit and the fact that 2026 stops on December 9.",
+   "fix": "Describe it as the percentage of outputs under $100 in simple transactions that are round by each measure, by year, 2014–2026. Say that the 10,000- and 1,000-sat shares fell and identify the adjusted dollar series. Retain “Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9).”"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube description, sign-off",
+   "problem": "“CC BY 4.0” does not say what it covers. The source specifies CC0 for its data and MIT for its code, and says the price series are not the project's to relicense. It does not establish a licence for the video.",
+   "fix": "Remove “CC BY 4.0” unless a human verifies the video licence. If verified, state explicitly that it applies to the video."
+  },
+  {
+   "id": "F10",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 2",
+   "problem": "“The full study, with its data, methods and limits.” is a dangling fragment after the caveat.",
+   "fix": "Delete the fragment. Keep the X version text only."
+  },
+  {
+   "id": "F11",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description, caveat and sign-off",
+   "problem": "“These numbers describe how amounts are written, not what anything is priced in” and “Round amounts do not show what goods or services are priced in” repeat the same caveat. “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the standard promise line into the byline.",
+   "fix": "Keep one caveat: “No result here shows that goods or services are priced in dollars, or in bitcoin.” Set the promise line on its own: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered video retains the published chart credits, units, date ranges and captions.",
+  "Whether the video uses an AI-generated voice, is captioned and reads the on-screen words as described.",
+  "Whether CC BY 4.0 applies to the video.",
+  "Whether the subscription URL offers new findings by email."
+ ],
+ "responses": {}
+}
