@@ -1,73 +1,78 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "es",
- "translation_sha256": "8e6db262987684a7c96916e6654dce41f4e9ddd08f6bbea4e67dcfcc37fa60cb",
- "source_sha256": "a9a8746fd747e0d43fe73cc7d7bd397251a7c4083d956551f44626f86e356832",
- "round": 2,
+ "translation_sha256": "947103afa3e1853799e285bd6d58eb1bbefcae10c2f5e4a1dbb484d141ea277a",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 34417,
- "tokens_in": 8219,
- "tokens_out": 3210,
- "cost_usd": 0.0243,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 41288,
+ "tokens_in": 9770,
+ "tokens_out": 3308,
+ "cost_usd": 0.0263,
  "usage": {
-  "prompt_tokens": 8219,
-  "completion_tokens": 3210,
-  "total_tokens": 11429,
+  "prompt_tokens": 9770,
+  "completion_tokens": 3308,
+  "total_tokens": 13078,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2614,
+   "reasoning_tokens": 2618,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation blurs what the title asks readers to check, changes when the classification is used, and introduces ambiguities about a disclosure limit and two measurement terms.",
+ "verdict": "Only after the fixes below. The title and description should frame the blockchain as a source of evidence and preserve the distinction between what can and cannot be answered from it. The disclosure about external price data also needs an unambiguous reference.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "«Si la cadena puede responder una pregunta de Bitcoin» makes the chain the thing answering the question and omits the glossary term «cadena de bloques» at first use. The English asks whether the blockchain can serve as the source of an answer to a question about Bitcoin.",
+   "problem": "“La cadena puede responder una pregunta de Bitcoin” makes the chain the thing answering the question, rather than the source from which a question about Bitcoin can be answered. It also replaces the glossary term “cadena de bloques” with “cadena” in the title.",
    "fix": "Compruebe si una pregunta sobre Bitcoin se puede responder a partir de la cadena de bloques"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "«Cuatro tipos de límite» does not explicitly present the four categories as a map to apply. «Al diseñar» changes «before designing» to «while designing», and «a afirmaciones» drops both «any» and the restriction to on-chain claims.",
-   "fix": "Un mapa en cuatro categorías de lo que el registro público de Bitcoin permite y no permite responder, de cómo usamos ese mapa antes de diseñar un estudio y de cómo aplicarlo a cualquier afirmación sobre lo que muestran los datos en cadena."
+   "problem": "“Qué responde o no” describes what the record does or does not answer, not what can or cannot be answered from it. The distinction is the scope of the note.",
+   "fix": "Mapa en cuatro partes: qué se puede y qué no se puede responder a partir del registro público de Bitcoin, cómo lo usamos antes de diseñar un estudio y cómo aplicar el mapa a cualquier afirmación basada en datos de la cadena."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 29,
-   "problem": "«Empresas que no cotizan en bolsa» makes stock-exchange listing the criterion for the exclusion. Not being listed on an exchange is not the same as being privately held.",
-   "fix": "Pero vincular esa evidencia con actividad concreta en la cadena requiere respaldo independiente, puede no ser posible y nunca se hace en el caso de particulares ni de empresas de capital cerrado."
+   "segment": 36,
+   "problem": "After “el máximo y el mínimo de cada día”, “Ambos” can be read as referring only to those two values. The disclosure covers both sets of price data: the daily closing prices and the daily highs and lows.",
+   "fix": "En la página se identifican como datos externos tanto los precios de cierre como los máximos y mínimos diarios, y se indican sus limitaciones."
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 38,
-   "problem": "The label «aproximación» can be read as a rough estimate. «Proxy» labels an indirect indicator used to infer behavior, not the precision of an estimate.",
-   "fix": "<b>indicador indirecto</b> (una medida que se usa para inferir comportamientos)"
+   "problem": "“Hacen avanzar de forma sustancial una pregunta” obscures the criterion for using outside data: the data must materially help answer the question, not move the question itself forward.",
+   "fix": "usar datos externos solo cuando ayudan de manera sustancial a avanzar en la respuesta a una pregunta sobre Bitcoin"
   },
   {
    "id": "F5",
    "severity": "major",
    "segment": 40,
-   "problem": "«Asigna a cada salida el precio de cierre del día» can be read as making the closing price the value of each output. The English pairs each output with that price as a reference.",
-   "fix": "vincula cada salida con el precio de cierre del día"
+   "problem": "“Un pago escrito como un importe redondo en dólares” can be read as a payment described in writing. The English refers to the amount entered when making the payment, which the detection method can miss.",
+   "fix": "así que un pago cuyo importe se introdujo como una cifra redonda en dólares puede pasar desapercibido cuando el precio varía mucho a lo largo del día."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Un límite puede argumentarse” does not clearly say what is being argued. The distinction is between making a reasoned case that a limit exists and demonstrating that it exists.",
+   "fix": "La existencia de un límite puede sustentarse con argumentos o demostrarse."
   }
  ],
  "could_not_verify": [],
- "responses": {
-  "F1": "rejected: the proposed title is 90 characters, over the 62-character search limit; the page heading already carries the full wording, and the title keeps 'la cadena' to fit."
- }
+ "responses": {}
 }

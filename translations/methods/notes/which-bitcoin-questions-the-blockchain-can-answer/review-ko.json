@@ -1,48 +1,48 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "ko",
- "translation_sha256": "d21362722845f4a30734515a249e3e7b23b19ae2cafca541f2ef14f9195d2de6",
- "source_sha256": "a9a8746fd747e0d43fe73cc7d7bd397251a7c4083d956551f44626f86e356832",
- "round": 2,
+ "translation_sha256": "9adc498b3f8a04a3af5de7fc1a7a9d8aafa52733eab4464ea0bc335d4df37472",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 36343,
- "tokens_in": 8903,
- "tokens_out": 4396,
- "cost_usd": 0.0309,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 43201,
+ "tokens_in": 10454,
+ "tokens_out": 4006,
+ "cost_usd": 0.0305,
  "usage": {
-  "prompt_tokens": 8903,
-  "completion_tokens": 4396,
-  "total_tokens": 13299,
+  "prompt_tokens": 10454,
+  "completion_tokens": 4006,
+  "total_tokens": 14460,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4060,
+   "reasoning_tokens": 3694,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Two passages need to state the limits of the data more precisely: what a transaction reveals about a change of ownership, and how long a node’s mempool view lasts.",
+ "verdict": "Only after the fixes below.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 27,
-   "problem": "“무엇이 한쪽에서 다른 쪽으로 넘어갔는지” can be read as what moved on-chain. “What changed hands” refers to what actually changed ownership, not merely what moved in the transaction.",
-   "fix": "누가, 왜, 어디에서 보냈는지, 또는 실제로 무엇의 소유권이 넘어갔는지는 기록하지 않습니다."
+   "segment": 5,
+   "problem": "In “분류하며, 이를 관측 가능성 경계라고 부릅니다,” “이를” can refer to the act of classifying questions. The English names the four kinds of limit collectively, not the classification process.",
+   "fix": "연구를 설계하기 전에 우리는 연구 질문을 네 가지 한계 유형 중 하나로 분류합니다. 이 네 가지 한계 유형을 통틀어 ‘관측 가능성 경계’라고 부릅니다."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 37,
-   "problem": "“그 노드가 현재 파악하고 있는 대기 트랜잭션만 보여 줄 뿐” conveys that the view is current and specific to the node, but does not explicitly retain the limitation that the view itself is temporary.",
-   "fix": "한 노드의 mempool은 그 노드에 보이는 대기 트랜잭션의 일시적인 목록일 뿐, 완전한 과거 기록은 아닙니다."
+   "segment": 27,
+   "problem": "“무엇의 소유권이 넘어갔는지” narrows “what changed hands” to transfers of ownership. The English limitation is broader: the record does not say what actually passed between the parties, whether or not ownership changed.",
+   "fix": "누가, 왜, 어디에서 보냈는지, 또는 당사자 사이에 실제로 무엇이 오갔는지는 기록하지 않습니다."
   }
  ],
  "could_not_verify": [],
