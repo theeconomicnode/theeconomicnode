@@ -61,15 +61,20 @@ def main():
         lines.append(R.request_line(f'current2:{lang}', system, user))
         english, short = split_bundle(doc, lang)
         lines.append(shared_request(f'shared:{lang}', system, english, short))
+    saved = os.path.join(HERE, 'batch_id.txt')   # a batch already paid for: fetch it, never send again
+    if os.path.isfile(saved):
+        batch = {'id': open(saved).read().strip()}
+        lines = []
     b = uuid.uuid4().hex
     body = (f'--{b}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\nbatch\r\n'
             f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="cache.jsonl"\r\nContent-Type: application/jsonl\r\n\r\n'
             ).encode() + '\n'.join(lines).encode() + f'\r\n--{b}--\r\n'.encode()
-    up = R.api(key, 'POST', '/files', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
-    batch = R.api(key, 'POST', '/batches', json.dumps({'input_file_id': up['id'], 'endpoint': '/v1/chat/completions',
-                                                       'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
+    if lines:
+      up = R.api(key, 'POST', '/files', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
+      batch = R.api(key, 'POST', '/batches', json.dumps({'input_file_id': up['id'], 'endpoint': '/v1/chat/completions',
+                                                         'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
     print('batch', batch['id'], flush=True)
-    for _ in range(170):   # up to about 85 minutes
+    for _ in range(185):   # up to about 92 minutes
         time.sleep(30)
         st = R.api(key, 'GET', f'/batches/{batch["id"]}')
         print(st['status'], st.get('request_counts'), flush=True)
