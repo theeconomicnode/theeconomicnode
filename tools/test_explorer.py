@@ -1,0 +1,67 @@
+"""Tests for tools/explorer.py: which links the research explorer may draw, and when the page is built."""
+import json, os, shutil, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import explorer as X
+
+S = {'research_themes': {'questions': ['How Bitcoin functions as money']}, 'research_relations': {'provides_context': 'Provides context'}}
+
+
+def repo(studies, assigned=None):
+    d = tempfile.mkdtemp()
+    json.dump({'themes': [{'name': 'Velocity of money', 'question': 'How Bitcoin functions as money', 'about': ''}],
+               'studies': {s: 'Velocity of money' for s in studies} if assigned is None else assigned},
+              open(os.path.join(d, 'explorer-themes.json'), 'w'))
+    for slug, th in studies.items():
+        os.makedirs(os.path.join(d, 'studies', slug))
+        json.dump({'title': slug.upper(), 'themes': th, 'finding_sentence': 'It found X.', 'date': '2026-12-1' + slug[-1]},
+                  open(os.path.join(d, 'studies', slug, 'study.json'), 'w'))
+    return d
+
+
+TH = {'question': 'How Bitcoin functions as money', 'mechanism': ['velocity of money']}
+NODES = [{'id': 'a1', 'title': 'A', 'url': '/research/a1/'}, {'id': 'b2', 'title': 'B', 'url': '/research/b2/'}]
+
+
+class Explorer(unittest.TestCase):
+    def setUp(self): self.d = repo({'a1': TH, 'b2': TH})
+    def tearDown(self): shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_only_stated_and_untested_links_between_published_studies(self):
+        edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'},
+                 {'source': 'a1', 'target': 'b2', 'type': 'possible_connection', 'status': 'untested', 'explanation': 'Is it the same change?'},
+                 {'source': 'a1', 'target': '8', 'type': 'provides_context', 'status': 'pending', 'explanation': 'Not out yet.'},
+                 {'source': 'a1', 'target': 'b2', 'type': 'part_of_theme', 'status': 'substantiated', 'explanation': 'Same topic.'},
+                 {'source': 'b2', 'target': 'a1', 'type': 'provides_context', 'status': 'substantiated', 'explanation': ''}]
+        d = X.data(self.d, S, {'nodes': NODES, 'edges': edges})
+        self.assertEqual([(l['kind'], l['label']) for l in d['links']], [('stated', 'Provides context'), ('open', 'Possible connection')])
+        errs = X.check(self.d, S, {'nodes': NODES, 'edges': edges})
+        self.assertTrue(any('part_of_theme' in e for e in errs)); self.assertTrue(any('no explanation' in e for e in errs))
+
+    def test_study_without_theme_is_refused(self):
+        shutil.rmtree(self.d); self.d = repo({'a1': TH, 'b2': {'question': 'Something else', 'mechanism': []}})
+        errs = X.check(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertEqual(len(errs), 2)
+        edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'}]
+        self.assertEqual(X.data(self.d, S, {'nodes': NODES, 'edges': edges})['links'], [])  # b2 is not on the map
+
+    def test_theme_registry_is_enforced(self):
+        shutil.rmtree(self.d); self.d = repo({'a1': TH, 'b2': TH}, {'a1': 'Velocity of money', 'c3': 'Made-up theme'})
+        errs = X.check(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertTrue(any('b2 has no theme in explorer-themes.json' in e for e in errs))
+        self.assertTrue(any("c3 is given the theme 'Made-up theme'" in e for e in errs))
+        d = X.data(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertEqual([(s['id'], s['idea']) for s in d['studies']], [('a1', 'Velocity of money')])
+
+    def test_page_waits_for_twenty_studies(self):
+        os.environ.pop('TEN_EXPLORER_PREVIEW', None)
+        self.assertFalse(X.live(5)); self.assertTrue(X.live(20))
+        os.environ['TEN_EXPLORER_PREVIEW'] = '1'
+        try: self.assertTrue(X.live(5))
+        finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
+        page = X.body(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertIn('Link stated in a published study (solid)', page); self.assertNotIn('Tested link', page)
+        self.assertIn('<a href="/research/a1/">A1</a>', page)
+
+
+if __name__ == '__main__':
+    unittest.main()
