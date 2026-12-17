@@ -51,6 +51,8 @@ import sign as SIGN  # noqa: E402
 import chartbook as CHARTBOOK  # noqa: E402
 import shortlink as SHORT  # noqa: E402
 import research_index as RINDEX  # noqa: E402
+import reading_paths as RPATHS  # noqa: E402
+import glossary as GLOSSARY  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -1283,7 +1285,8 @@ def measures_body():
     """/methods/measures/: one public list of the measures our studies use, with stable ids and versioned definitions."""
     e = html.escape
     out = ['<h1>Measures</h1><p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
-           'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>']
+           'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>'
+           '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
     for m in MEASURES['measures']:
         users = measure_users(m['id'])
         vers = m['versions']; cur = vers[-1]
@@ -1802,7 +1805,8 @@ def register_body():
            '<p class="lede">The authoritative index of everything we publish, including null and narrower results. Each study\'s '
            'own page carries its current version, and corrections are listed below.</p>',
            '<dl class="cats">' + ''.join(f'<div><dt>{badge(k)}</dt><dd>{html.escape(d)}</dd></div>' for k, (_, d) in CATS.items()) + '</dl>',
-           '<!--en-only--><p>Earlier research by others on these questions, with full credit and plain notes: the '
+           '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
+           '<a href="/glossary/">TEN operational definitions</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
            '<h2 id="findings">Studies</h2>']
     if pub:
@@ -2818,6 +2822,19 @@ def build():
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
                   RINDEX.body(S, ROOT)))
+    # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
+    # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
+    # study that the research program page does not.
+    pages.append(({'title': 'Reading paths', 'path': '/reading-paths/', 'nav': 'research',
+                   'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
+                   'seo_title': f'Bitcoin research reading paths | {S["name"]}',
+                   'description': 'Start with a question about Bitcoin as money. Each reading path is a short list of our studies that bear on it, with what each found and what it does not show.'},
+                  RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT))))
+    pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
+                   'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
+                   'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
+                   'description': 'What our Bitcoin measures and key words mean, in plain language, exactly how we count them, their limits and how to cite each one.'},
+                  GLOSSARY.body(S, ROOT, REG['studies'])))
     if MEASURES['measures']:
         pages.append(({'title': 'Measures', 'nav': 'methods', 'path': '/methods/measures/',
                        'seo_title': f'Bitcoin research measures and definitions | {S["name"]}',
@@ -2957,6 +2974,8 @@ def build():
             f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
             f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Bitcoin economics research index]({S["base_url"]}/research-index/): outside papers and reports on Bitcoin economics with authors, title, year and link; plain notes (finding, method, data, how solid the evidence is) only for work read in full; JSON {S["base_url"]}/research-index.json',
+            f'- [Reading paths]({S["base_url"]}/reading-paths/): reader questions, each with a short list of our studies that bear on it; an editorial reading order, not a chain of proven steps',
+            f'- [TEN operational definitions]({S["base_url"]}/glossary/): plain-language definitions of our measures and key words, how we count them, their limits and a citation for each',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
             f'- [Get new research]({S["base_url"]}/subscribe/): email, RSS feed and social accounts',
             f'- [Atom feed]({S["base_url"]}/feed.xml): every new study, methods note and correction',
@@ -3276,6 +3295,10 @@ def check():
     bad += measures_errors()
     bad += external_errors()
     bad += ['research index: ' + x for x in RINDEX.errors(ROOT)]
+    bad += ['reading paths: ' + x for x in RPATHS.check(ROOT, S.get('research_themes', {}).get('questions', []))]
+    bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
+    gm = GLOSSARY.missing(ROOT, REG['studies'])
+    if gm: print('Measures of published studies with no glossary entry (add one to glossary.json):\n  ' + '\n  '.join(gm))
     bad += conversion_check()
     bad += support_check()
     bad += lang_check()
