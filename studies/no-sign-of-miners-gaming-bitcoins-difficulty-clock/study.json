@@ -2,25 +2,25 @@
  "id": "F19",
  "slug": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
  "kind": "study",
- "title": "No sign of miners gaming Bitcoin's difficulty clock",
+ "title": "Bitcoin's mining reset tempts miners. No sign they act on it",
  "version": "1.0",
  "date": "2026-12-17",
  "reader_question": "Do Bitcoin miners slow down or bend the clock to make mining easier after each difficulty reset?",
  "question": "Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
  "short_answer": "No economically meaningful, systematic coordination: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).",
- "finding_sentence": "We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.",
- "does_not_show": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show.",
+ "finding_sentence": "Across 235 two-week periods since 2009, we found no sign that miners did it together: blocks did not meaningfully slow before resets, and recorded times were barely pushed.",
+ "does_not_show": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
  "why_it_matters": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
- "for_you": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.",
+ "for_you": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.",
  "discovery": {
   "number": "Within 2%",
   "sentence": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other)."
  },
  "surprise": {
-  "text": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+  "text": "The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
   "chart": "phase.svg"
  },
- "counterargument": "the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive.",
+ "counterargument": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small.",
  "finding_type": "confirmed",
  "outcome": "H1 ruled out; H2 ruled out",
  "unit": "difficulty periods (2,016 blocks); block header times",
@@ -380,6 +380,15 @@
    "why": "First release, after the outside AI reviews.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
+  },
+  {
+   "date": "2026-12-17",
+   "version": "1.0",
+   "type": "editorial",
+   "text": "The article was rewritten in the house voice: a new opening that explains the incentive, a plainer headline, sections that lead with their main point, and limits explained with what each means for the reader.",
+   "why": "Voice and writing guide (founder, December 17, 2026): question first, then the answer, then how we know.",
+   "affects_conclusion": false,
+   "affects": "Article wording only; no number, test, finding or conclusion changed."
   }
  ],
  "search_title": "Do Bitcoin miners game the difficulty adjustment?",
