@@ -1,22 +1,24 @@
 # Outside review of 2026-12-20-does-anyone-price-in-bitcoin-thread-plain
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.08.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.09.
 
-Hold for a rewrite of the opening: each first part gives 3.9% without saying it measures amounts near round dollar figures. The figures are supported, and the thread correctly distinguishes pieces of bitcoin from payments and rounding from pricing.
+No publication blocker. The 2025 figures match the study, the comparison goes both ways depending on how bitcoin rounding is counted, and the thread makes clear that it measures amounts recorded on the blockchain, not prices or payments.
 
 ## Findings
 
-- **F1** (critical, rule 8, Bluesky, Nostr and X, part 1): “The dollar share was 3.9%” does not say what the percentage measures. A reader could take it to mean the share of amounts set in dollars. Part 3 explains the rounding test, but the first part must make sense on its own.  
-  Fix: Say “the estimated share near a round dollar amount was 3.9%, after subtracting the share we’d expect to land that close by chance.”
-- **F2** (major, rule 2, Bluesky, Nostr and X, parts 1 and 3): Part 1 says “worth under $100”, but part 3 mentions the closing price only for the rounding test. The study also used that price to decide which pieces fell under $100.  
-  Fix: Say “worth under $100 at the day’s closing bitcoin price” in part 1.
-- **F3** (major, rule 3, Bluesky, Nostr and X, part 3): “The dollar share counts amounts within 1%” describes the initial count, not the reported estimate. Part 1 mentions the subtraction, but part 3 should make the contrast with the direct bitcoin counts explicit.  
-  Fix: Say “For dollars, we start with the share within 1% of the study’s round dollar figures, then subtract the share expected that close by chance. The bitcoin shares are direct counts, with nothing subtracted.”
-- **F4** (major, rule 2, Bluesky, Nostr and X, parts 2–3): “Pieces below 10,000 sats can't pass the 10,000-sat test” gives the limitation on the bitcoin side. The thread explains the use of “each day's closing bitcoin price” but not that this can miss dollar rounding when the price moves during the day.  
-  Fix: Add “Using the closing price can miss amounts chosen in round dollars when bitcoin’s price moves during the day.”
-- **F5** (minor, rule 0, Bluesky, Nostr and X, part 2): “2.0% divided evenly by 10,000 sats and 5.6% by 1,000 sats” gives both figures but leaves readers to work out the main result: which measure leads depends on how round a bitcoin amount has to be.  
-  Fix: After the figures, say “Dollars lead at 10,000 sats, but bitcoin leads at 1,000 sats.”
-- **F6** (minor, rule 7, Bluesky, Nostr and X, full threads): All three versions use the same six-part thread, starting “Among pieces of bitcoin worth under $100” and ending with the sat definition. The only variation is the study link on Bluesky and Nostr.  
-  Fix: Vary the emphasis across versions using the same published evidence: lead one with the 2025 comparison and another with how the result changes between the 10,000-sat and 1,000-sat tests.
-- **F7** (note, rule 2, Claim table): “Lightning not visible” is broader than the study’s caveat. Part 5 of the public copy already makes the distinction correctly.  
-  Fix: Use “Individual Lightning payments aren’t visible on the blockchain; the transactions that fund or settle them are.”
+- **F1** (minor, rule 0, Bluesky, Nostr and X, part 1): The opening packs the size limits, transaction shape and result into one sentence. In particular, “transactions making 1 or 2 pieces (not combining 3+ into 1)” makes the reader work to distinguish the pieces a transaction combines from the pieces it creates.  
+  Fix: Split the opening into two sentences. Say “transactions that created 1 or 2 pieces, excluding those that combined 3 or more pieces into 1”, and keep the 2025 period, size limits and chance adjustment.
+- **F2** (minor, rule 0, Bluesky, Nostr and X, part 2): “Dollars lead at 10,000 sats, but bitcoin leads at 1,000 sats” can sound as though the comparison is between pieces of those two sizes. The preceding sentence gives the right figures, but the summary could name what is being compared.  
+  Fix: Write “The round-dollar estimate is higher than the share at exact multiples of 10,000 sats, but lower than the share at multiples of 1,000 sats.”
+- **F3** (major, rule 2, Bluesky, Nostr and X, part 3): “Within 1% of the study's round dollar figures, then subtract the chance share” does not show how narrow the dollar test is or how the expected share was estimated. Those details help readers compare it with the direct counts of sat multiples.  
+  Fix: Add “The dollar test does not count $30, $40 or $75 as round. We estimate the share expected by chance from amounts 3% to 5% away from the round figures, and subtract half the share in those bands.”
+- **F4** (major, rule 2, Bluesky, Nostr and X, parts 2–3): The contrast between “Dollars lead” and “bitcoin leads” does not say that the same piece can count in both measures. The shares are not a split into dollar and bitcoin groups.  
+  Fix: Add “A piece can count in both units: at a bitcoin price of $100,000, 10,000 sats is $10.”
+- **F5** (minor, rule 0, Bluesky, Nostr and X, parts 4–5): “We couldn't separate other data, like images on the blockchain” is imprecise about what could not be separated. The study could not identify the pieces of bitcoin carrying that data in its counts.  
+  Fix: Write “We couldn't separate other pieces carrying data, such as images written into Bitcoin.”
+- **F6** (major, rule 2, Bluesky, Nostr and X, part 5): “Individual Lightning payments aren't visible on the blockchain” is correct but names just one of the two gaps in what the study can see. Payments inside accounts held by an exchange or similar service are also not visible one by one.  
+  Fix: Write “Individual payments over Lightning or inside accounts held by an exchange or similar service aren't visible on the blockchain; the transactions that fund or settle them are.”
+- **F7** (minor, rule 8, X, part 6): “A sat is a hundred-millionth of a bitcoin” adds no standalone value as a closing instalment for the assumed audience. The preceding part already ends on the study's key limit.  
+  Fix: End the X thread at part 5.
+- **F8** (note, rule 2, Claim table): “Lightning not visible” is broader than both the published source and the public thread, which distinguish individual payments from the transactions that fund or settle them.  
+  Fix: Say “Individual Lightning payments aren't visible on the blockchain; the transactions that fund or settle them are.” Cite the published T2 and T3 results and the “What we can't tell” section for the row.
