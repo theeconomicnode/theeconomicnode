@@ -135,14 +135,14 @@ def _step_html(x):
             + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
 
 
-def body(S, root, reg, booked_list):
+def body(S, root, reg, booked_list, explore_card=''):
     """The /reading-paths/ page: every path in full, grouped by big question, plus the script that adds search,
     filters and "Show more" for when there are many."""
     e = html.escape
     vis = visible(root, reg, booked_list)
     groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
     out = ['<div class="rp">', '<p class="kicker-top">Reading paths</p>', '<h1>Start with a question</h1>',
-           '<p class="lede">Pick the question you care about. Each path is a short list of our studies that bear on it.</p>',
+           '<p class="lede">The Economic Node studies Bitcoin as an economy: its use as money, the cost of using it, and how the system holds together. Choose a question below to explore the relevant studies, what they found, and what they cannot show.</p>',
            '<div class="note"><b>How to read a path.</b> The numbers are an editorial reading order, chosen to be easy to '
            'follow. They are not a chain of proven steps. Each study stands on its own, and none depends on another.</div>']
     if not vis:
@@ -164,6 +164,7 @@ def body(S, root, reg, booked_list):
                        '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
         out.append('</section>')
     out.append('<p class="none" id="rp-empty">No path matches. Try a shorter word, or <a href="/contact/">tell us what you would like to ask</a>.</p>')
+    out.append(explore_card)  # shared with the research register; empty before the explorer launches
     out.append('<div class="gap"><h2>Not answered yet</h2><p>A path only lists what we have published. Where a question needs more '
                'evidence, we say so instead of stretching a study to fit. A path grows when a new study is published.</p>'
                '<p style="margin-bottom:0">Missing a question? <a href="/contact/">Tell us what you would like to ask.</a></p></div>')
