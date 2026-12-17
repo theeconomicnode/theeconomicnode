@@ -333,11 +333,28 @@ def check(env=os.environ, get=_get, post=_post):
         return False, L
 
 
+def inspect_now(env=os.environ):
+    """Every URL of the LIVE sitemap through the URL Inspection API: the indexing section of the monthly report, on demand."""
+    if not configured(env):
+        print('Not set up: no Search Console access.'); return 1
+    tok = access(env)
+    prop = find_property(tok, env)
+    with urllib.request.urlopen(urllib.request.Request(S['base_url'] + '/sitemap.xml', headers={'User-Agent': 'TheEconomicNode-search/1.0'}), timeout=60) as r:
+        urls = re.findall(r'<loc>([^<]+)</loc>', r.read().decode('utf-8', 'replace'))
+    text = indexing_section(sitemap_status(prop, tok), inspect(urls, prop, tok), len(urls))
+    print(text)
+    if env.get('GITHUB_STEP_SUMMARY'):
+        open(env['GITHUB_STEP_SUMMARY'], 'a').write(text)
+    return 0
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--since')
     ap.add_argument('--until')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--inspect', action='store_true', help='inspect every URL in the live sitemap now and print the pages '
+                    'Google has not indexed, by reason (read-only; for a Search Console indexing report between monthly runs)')
     ap.add_argument('--dist', default=os.path.join(ROOT, 'dist'))
     a = ap.parse_args(argv)
     if a.check:
@@ -346,6 +363,8 @@ def main(argv):
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('## Search Console check\n\n' + '\n'.join(f'- {x}' for x in lines) + '\n')
         return 0 if ok else 1
+    if a.inspect:
+        return inspect_now()
     if not (a.since and a.until):
         ap.error('--since and --until are needed unless --check')
     print(run(a.since, a.until, a.dist))
