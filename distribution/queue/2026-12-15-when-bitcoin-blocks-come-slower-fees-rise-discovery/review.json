@@ -1,55 +1,47 @@
 {
  "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
- "post_sha256": "3f129aec667230f1a7084abc0b9e7207aa6ee8ecb1e8e2a4e9d5f50e3d5f77e8",
+ "post_sha256": "f8912e7fca0524ac04d29d8733c9cf3ed23970c312eab13e5019f3487d72d739",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
  "source_sent": true,
  "reviewed_with": 4,
- "cost_usd": 0.0255,
+ "cost_usd": 0.0237,
  "usage": {
-  "prompt_tokens": 17474,
-  "completion_tokens": 6698,
-  "total_tokens": 24172,
+  "prompt_tokens": 17479,
+  "completion_tokens": 6004,
+  "total_tokens": 23483,
   "prompt_tokens_details": {
    "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3729,
+   "reasoning_tokens": 3433,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold: the opening number does not identify what it measures, and the uncertainty range needs to be explained in plain language. The figures and the caveat about individual pools agree with the source.",
+ "verdict": "Publication is blocked by the description of the 21% to 46% range. The figures themselves and the caveat about individual mining pools are supported.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "The first line is “+36%” on its own. It does not say what was 36% higher; that information comes in the next paragraph.",
-   "fix": "Delete the standalone “+36%” and open with “From 2016 to 2024, when bitcoin blocks came 10% slower, the typical fee per unit of block space was about 36% higher.”"
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1 and claim table",
+   "problem": "“Estimates across our checks ranged from 21% to 46%” misidentifies the range. It describes how much the main estimate depends on particular stretches of history, not the lowest and highest estimates across separate checks. The claim table supports the figures, not that explanation.",
+   "fix": "Use: “The 21% to 46% range shows how much the estimate depends on particular stretches of history.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Estimate range: 21% to 46%” gives the endpoints without explaining what the range means.",
-   "fix": "Write “The estimate ranged from 21% to 46% higher when we repeated the comparison using different mixes of stretches from those years.”"
-  },
-  {
-   "id": "F3",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“When bitcoin blocks came 10% slower” gives the right estimate but leaves out the basis of comparison: blocks per day from one roughly two-week period to the next, allowing for changes in bitcoin’s price.",
-   "fix": "Write “From 2016 to 2024, when 10% fewer blocks came per day than in the previous two-week period, the typical fee per unit of block space was about 36% higher, allowing for bitcoin price moves.”"
+   "problem": "“When bitcoin blocks came 10% slower” leaves the comparison implicit. The estimate compares blocks per day from one roughly two-week period to the next, allowing for bitcoin price moves.",
+   "fix": "Use: “From 2016 to 2024, when there were 10% fewer blocks per day than in the previous two-week period, the typical fee per unit of block space was about 36% higher, allowing for bitcoin price moves.”"
   }
  ],
  "could_not_verify": [],
