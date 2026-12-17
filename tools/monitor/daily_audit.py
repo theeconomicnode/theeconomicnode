@@ -137,6 +137,18 @@ def check_posts(now, days=7):
             out.append(f'{d:%a %b %d}: no social post and no release queued')
         elif social and not any('x' in p.platforms for p in social) and d not in reserved:
             out.append(f'{d:%a %b %d}: no X post (other platforms only)')
+    for p in posts:   # just-in-time outside review (founder, Dec 17, 2026): a due post is never sent unreviewed
+        if not q.needs_review(p) or not isinstance(p.scheduled, dt.datetime) or p.scheduled.date() > now.date() + dt.timedelta(days=days - 1):
+            continue
+        if p.scheduled.date() < now.date():
+            continue
+        f, rec = q.current_review(p)
+        if rec is None and p.scheduled.date() <= now.date() + dt.timedelta(days=1):
+            out.append(f'{p.id}: due {p.scheduled:%a %b %d} with no outside review of its current text (dispatch '
+                       'distribution-review.yml, or wait for the nightly run)')
+        elif rec is not None and q.check_review(p)[0]:
+            out.append(f'{p.id}: due {p.scheduled:%a %b %d} but blocked by a critical outside-review finding '
+                       f'({os.path.relpath(f, q.ROOT)}): fix the post in a pull request, or answer the finding there')
     for r in releases:
         d = r.get('date')
         d = d if isinstance(d, dt.date) else dt.date.fromisoformat(str(d))

@@ -1,0 +1,128 @@
+# Content bank for F19 (PLAYBOOK.md section 7d). Launch thread: the finding against the pre-set bars (threshold chart),
+# then the one measurable effect (74 s, an eighth of the bar, not evidence of coordinated manipulation), then what the
+# study cannot see. Founder Dec 15, 2026: central line "no evidence of economically meaningful, systematic
+# coordination"; never "miners don't use the timestamp lever"; 2022-26 era figure descriptive only, no recent change.
+slug = "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+
+[announcement]
+[[announcement.part]]
+chart = "thresholds.svg"
+text = """Every two weeks Bitcoin resets how hard it is to mine. Slowing down before the reset would make mining easier after it.
+
+Across 235 periods, the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter."""
+x_text = """Every two weeks Bitcoin resets how hard it is to mine. Slowing down before the reset would make mining easier after it.
+
+Do miners do it? Across 235 periods, the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter."""
+[[announcement.part]]
+text = """The reset reads the times miners write into blocks. The period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been: about an eighth of the 600 seconds that would matter. Measurable, but not evidence of coordinated manipulation."""
+x_text = """The reset reads the times miners write into blocks.
+
+The final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been: about an eighth of the 600 seconds that would matter. Measurable, not evidence of coordinated manipulation."""
+[[announcement.part]]
+text = """No evidence of economically meaningful, systematic coordination around the difficulty clock. It can't see what individual miners or pools did, or effects smaller than the bars we set.
+
+https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+x_text = """So: no evidence of economically meaningful, systematic coordination around Bitcoin's difficulty clock.
+
+What it can't see: what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set in advance."""
+[[announcement.claims]]
+claim = "Last day about 1.6% slower than trend across 235 periods; 5% set in advance as smallest meaningful"
+support = "Page 'In 30 seconds': 'across 235 two-week periods ... blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.'"
+[[announcement.claims]]
+claim = "Final timestamp 74 s later than estimated counterfactual, about an eighth of 600 s; not evidence of coordinated manipulation"
+support = "Page 'In 30 seconds': 'the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.'"
+[[announcement.claims]]
+claim = "No evidence of economically meaningful systematic coordination; cannot see individual miners/pools, isolated manipulation or smaller effects"
+support = "Finding sentence and 'What it can't see: what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.'"
+
+[[post]]
+id = "shared-gain"
+type = "implication"
+priority = "essential"
+status = "initial"
+text = """Bitcoin's difficulty rule creates a shared temptation: a slower end to a period makes the next one easier. But whoever switches off pays alone, and most of the gain goes to others. A collective-action problem.
+
+https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+x_text = """Bitcoin's difficulty rule creates a shared temptation: a slower end to a period makes the next one easier for every miner.
+
+But whoever switches machines off pays alone, and most of the gain goes to everyone else. A classic collective-action problem."""
+[[post.claims]]
+claim = "Slower end makes next period easier; cost falls on whoever switches off; most gain goes to everyone; collective-action problem"
+support = "Page 'Bitcoin's difficulty clock': 'most of the gain goes to everyone while the cost, the blocks a miner gives up by switching off, falls on whoever does it ... what economists call a collective-action problem'."
+
+[[post]]
+id = "day-by-day"
+type = "secondary-finding"
+priority = "essential"
+status = "initial"
+chart = "phase.svg"
+text = """Day by day, a Bitcoin difficulty period is nearly flat: every day sits within about 1.5% of the period's own trend, the last day included. No sign of a collective pause before the reset.
+
+https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+x_text = """Day by day, a two-week Bitcoin difficulty period is nearly flat.
+
+Every day sits within about 1.5% of the period's own trend, the last day included. No sign of a collective pause before the reset."""
+[[post.claims]]
+claim = "Every day within about 1.5% of trend, last day included"
+support = "Page: 'every day sits within about 1.5% of the period's trend (chart below)' and phase chart note '(+1.4%)'."
+
+[[post]]
+id = "time-warp"
+type = "method"
+priority = "high"
+status = "initial"
+text = """Bitcoin lets a miner date a block up to two hours ahead. The proposed time-warp fix (BIP 54) targets a majority attack. Our study measures how the network actually behaved, not whether that attack is possible.
+
+https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+x_text = """Bitcoin lets a miner date a block up to two hours ahead. The proposed time-warp fix (BIP 54) targets miners with most of the computing power.
+
+Our study measures something else: how the network has actually behaved, not whether that attack is possible."""
+[[post.claims]]
+claim = "Two-hour allowance; BIP 54 aimed at majority attack; study measures actual behaviour, not attack possibility"
+support = "Page 'Two levers, two tests': 'Bitcoin's rules let a miner date a block up to two hours ahead' and 'This study measures how the network has actually behaved; it does not test whether a time-warp attack by a majority of computing power is possible.'"
+
+[[post]]
+id = "eras"
+type = "historical-change"
+priority = "high"
+status = "reserve"
+chart = "eras.svg"
+text = """By era, the last-timestamp shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021, about 131 in 2022 to 2026. All far below 600. Descriptive: the explored half had −12 for the last era.
+
+https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+x_text = """By era, the last-timestamp shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021, about 131 in 2022 to 2026.
+
+All far below 600. Descriptive only: in the half we explored first, 2022 to 2026 was −12, so no recent change is established."""
+[[post.claims]]
+claim = "Era means 35/73/32/131 s; all far below 600; descriptive; exploration half 2022-26 -12 s, no recent change"
+support = "Page: 'By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026 ... their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.'"
+
+[[post]]
+id = "averages-hide"
+type = "limitation"
+priority = "optional"
+status = "reserve"
+text = """An average can hide offsetting behaviour: if some miners slowed while others sped up, or a few pools pushed timestamps while most did not, the figures would stay small. Our test sees the network as a whole.
+
+https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+x_text = """A network-wide average can hide offsetting behaviour.
+
+If some Bitcoin miners slowed while others sped up, or a few pools pushed timestamps while most did not, the figures would stay small. Our test sees the network as a whole."""
+[[post.claims]]
+claim = "Averages can hide offsetting behaviour by some miners or pools; study sees network as a whole"
+support = "Page counterargument: 'the average can hide offsetting behaviour: if some miners slowed while others ... sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small' and 'this study sees the network as a whole'."
+
+[[post]]
+id = "small-shift"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """Open question: why does the last timestamp of a Bitcoin difficulty period land slightly later? A longer gap into the last block, a shorter one out, or pool conventions could do it, with no clock change at all.
+
+https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+x_text = """An open question from our study: what makes the last timestamp of a Bitcoin difficulty period land slightly later?
+
+A longer gap into the last block, a shorter one out of it, or mining software and pool conventions could each do it, with no clock change at all."""
+[[post.claims]]
+claim = "Possible sources of the shift: gap lengths, mining software or pool conventions; no clock change needed"
+support = "Page counterargument: 'a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either' and next question on the source of the shift."

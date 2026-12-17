@@ -1,0 +1,385 @@
+#!/usr/bin/env python3
+"""
+review_evals.py: runs the fixed reviewer eval set (founder, Dec 17, 2026) and decides whether a cheaper model, a
+different reasoning effort or a changed reviewer prompt may replace the current setup of an outside-review job.
+
+The set lives in the private research repository, evals/reviewers/<version>/ (built once from real past cases by its
+tools/evals/build_reviewer_evals.py; README there). Runs in .github/workflows/review-evals.yml; by hand:
+
+  OPENAI_API_KEY=... python3 tools/review_evals.py --set <research>/evals/reviewers/v1 --job posts \\
+      --candidate-root <checkout of the branch to test> [--models gpt-6-luna,gpt-6.1-terra] --out <research>/evals/reviewers/results
+  python3 tools/review_evals.py --set ... --job both --dry-run      cost estimate only, nothing sent
+
+Arms: "baseline" = this checkout's routing (tools/review_models.json) and prompts, i.e. main; one candidate arm per
+--models entry (or, without --models, the candidate checkout's own routing), each with the candidate checkout's prompts.
+All arms go in one Batch API job (half price) on the same cases, so they share conditions.
+
+Scores (fixed Dec 17, 2026, before any run):
+  posts         recall = share of "block" cases (posts that were really rewritten or held after a critical finding) that
+                the arm blocks (any critical finding); false blocks = share of "pass" cases it blocks
+  translations  recall = mean over cases of the share of gold segments (fixed after a critical/major finding) that the
+                arm flags critical or major (within 2 segments, as reviewers misnumber by a few); false alarms = critical
+                or major flags on clean segments (never flagged, never changed) per clean segment
+  both          unusable = requests with no parseable answer (or a post missing from the answer)
+PASS (candidate vs baseline in the same run): recall >= baseline recall, false-block / false-alarm rate <= baseline's
+plus 0.10 (posts) or 0.02 (translations), unusable <= baseline's. "The score holds or rises"; any drop in recall fails.
+One run decides; a rerun of a failed candidate needs a new reason (a changed prompt or model), never luck.
+"""
+import argparse, datetime as dt, json, os, sys, time, uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'translate'))
+import review_models as RM   # noqa: E402
+import review as TR          # noqa: E402  the translation review's OpenAI helpers (api, request_line)
+
+MULTI = ('This request holds several posts that draw on the same published source. Review each post on its own, exactly '
+         'as the brief says, as if it were the only post. Answer with JSON only: {"posts": [{"post": "<post id>", "verdict": ..., '
+         '"findings": [...], "could_not_verify": [...]}, ...]}, one entry per post, each with the fields the brief asks for.')
+TOL = 2
+SLACK = {'posts': 0.10, 'translations': 0.02}
+
+
+def read_jsonl(p):
+    with open(p, encoding='utf-8') as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+def system_prompt(job, root):
+    if job == 'posts':
+        s = open(os.path.join(root, 'tools/distribute/brief-posts.md'), encoding='utf-8').read()
+        v = os.path.join(root, 'distribution/VOICE.md')
+        if os.path.isfile(v):
+            s += '\n\n===== HOUSE VOICE GUIDE (distribution/VOICE.md) =====\n' + open(v, encoding='utf-8').read()
+        return s
+    return (open(os.path.join(root, 'tools/translate/brief-translation.md'), encoding='utf-8').read()
+            + '\n\n===== GLOSSARY =====\n' + open(os.path.join(root, 'translations/GLOSSARY.md'), encoding='utf-8').read())
+
+
+def requests_for(job, setdir):
+    """[(request key, user message, [case ids])]"""
+    if job == 'posts':
+        cases = read_jsonl(os.path.join(setdir, 'posts', 'cases.jsonl'))
+        by = {}
+        for c in cases:
+            by.setdefault(c['source'], []).append(c)
+        out = []
+        for src, cs in sorted(by.items()):
+            text = open(os.path.join(setdir, 'posts', 'sources', src + '.txt'), encoding='utf-8').read()
+            for i in range(0, len(cs), 4):   # production shares one call among the posts on one source
+                g = cs[i:i + 4]
+                user = (MULTI + '\n\n' + '\n\n'.join(f'===== POST {c["post"]} =====\n{c["post_text"]}' for c in g) + '\n\n' + text)
+                out.append((f'posts-{src}-{i}', user, [c['id'] for c in g]))
+        return cases, out
+    cases = read_jsonl(os.path.join(setdir, 'translations', 'cases.jsonl'))
+    return cases, [(c['id'], c['user'], [c['id']]) for c in cases]
+
+
+def est_tokens(s):
+    return int(len(s.encode()) / 3.2)
+
+
+def plan(args):
+    roots = {'baseline': ROOT}
+    arms = []
+    jobs = ['posts', 'translations'] if args.job == 'both' else [args.job]
+    for job in jobs:
+        base = RM.route(job)
+        arms.append({'job': job, 'arm': 'baseline', 'model': base['model'], 'effort': base.get('effort') or 'high', 'root': ROOT,
+                     'prompt_sha256': RM.prompt_sha(job, ROOT)})
+        cand_root = os.path.abspath(args.candidate_root or ROOT)
+        roots['candidate'] = cand_root
+        cr = json.load(open(os.path.join(cand_root, 'tools', 'review_models.json'), encoding='utf-8'))['jobs'][job]
+        models = [m for m in (args.models or '').split(',') if m] or [cr['model']]
+        for m in models:
+            effort = args.effort or cr.get('effort') or 'high'
+            arms.append({'job': job, 'arm': f'candidate:{m}:{effort}', 'model': m, 'effort': effort, 'root': cand_root,
+                         'prompt_sha256': RM.prompt_sha(job, cand_root)})
+    return arms
+
+
+def build(args, arms):
+    lines, items, est = {}, [], 0.0   # lines per model: the Batch API takes one model per batch
+    for a in arms:
+        system = system_prompt(a['job'], a['root'])
+        _, reqs = requests_for(a['job'], args.set)
+        pin, pout = RM.price(a['model'])
+        for key, user, ids in reqs:
+            cid = f'r{len(items)}'   # plain ids; the item keeps arm, job and cases
+            lines.setdefault(a['model'], []).append(TR.request_line(cid, system, user, effort=a['effort'], model=a['model']))
+            items.append({'id': cid, 'job': a['job'], 'arm': a['arm'], 'cases': ids})
+            out_tok = 1500 * len(ids) if a['job'] == 'posts' else 4000
+            est += (est_tokens(system) + est_tokens(user)) / 1e6 * pin + out_tok / 1e6 * pout
+    return lines, items, est
+
+
+def submit(key, lines):
+    b = uuid.uuid4().hex
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\nbatch\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="evals.jsonl"\r\nContent-Type: application/jsonl\r\n\r\n'
+            ).encode() + '\n'.join(lines).encode() + f'\r\n--{b}--\r\n'.encode()
+    up = TR.api(key, 'POST', '/files', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
+    res = TR.api(key, 'POST', '/batches', json.dumps({'input_file_id': up['id'], 'endpoint': '/v1/chat/completions',
+                                                      'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
+    return res['id']
+
+
+def wait(key, batches, minutes):
+    """Polls every batch until all are done; returns {batch id: batch} or None on timeout."""
+    end, done = time.time() + minutes * 60, {}
+    while True:
+        for bid in batches:
+            if bid in done:
+                continue
+            b = TR.api(key, 'GET', f'/batches/{bid}')
+            print(f'{time.strftime("%H:%M:%S")} batch {bid}: {b["status"]} {b.get("request_counts")}', flush=True)
+            if b['status'] not in ('validating', 'in_progress', 'finalizing'):
+                done[bid] = b
+                if b.get('errors'):
+                    print(f'Batch {bid} errors: {json.dumps(b["errors"])[:800]}')
+        if len(done) == len(batches):
+            return done
+        if time.time() > end:
+            return None
+        time.sleep(60)
+
+
+def parse(msg):
+    try:
+        return json.loads(msg)
+    except (ValueError, TypeError):
+        return None
+
+
+def flagged_segments(out):
+    s = set()
+    for f in (out or {}).get('findings') or []:
+        if str(f.get('severity', '')).lower() in ('critical', 'major'):
+            try:
+                s.add(int(f.get('segment')))
+            except (TypeError, ValueError):
+                pass
+    return s
+
+
+def score(arms, items, results, setdir):
+    cases = {}
+    for job in {a['job'] for a in arms}:
+        cases.update({c['id']: c for c in requests_for(job, setdir)[0]})
+    per = {a['arm'] + '|' + a['job']: {'job': a['job'], 'arm': a['arm'], 'model': a['model'], 'effort': a['effort'],
+                                      'prompt_sha256': a['prompt_sha256'], 'cases': {}, 'unusable': 0, 'cost_usd': 0.0}
+           for a in arms}
+    for it in items:
+        r = per[it['arm'] + '|' + it['job']]
+        res = results.get(it['id'])
+        body = (res or {}).get('response', {}).get('body') if (res or {}).get('response', {}).get('status_code') == 200 else None
+        out = parse(body['choices'][0]['message']['content']) if body else None
+        if not body and len(r.setdefault('errors', [])) < 3:   # e.g. a model that refuses an option: say why
+            r['errors'].append(json.dumps((res or {}).get('error') or (res or {}).get('response', {}).get('body') or 'no result')[:300])
+        if body:
+            u = body.get('usage', {})
+            pin, pout = RM.price(r['model'])
+            r['cost_usd'] += u.get('prompt_tokens', 0) / 1e6 * pin + u.get('completion_tokens', 0) / 1e6 * pout
+        if it['job'] == 'posts':
+            per_post = {}
+            if isinstance(out, dict):
+                per_post = {str(x.get('post')): x for x in out.get('posts') or [] if isinstance(x, dict)}
+                if not per_post and len(it['cases']) == 1 and 'findings' in out:
+                    per_post = {cases[it['cases'][0]]['post']: out}
+            for cid in it['cases']:
+                x = per_post.get(cases[cid]['post'])
+                if x is None:
+                    r['unusable'] += 1
+                    r['cases'][cid] = {'label': cases[cid]['label'], 'blocked': None}
+                    continue
+                crit = [f.get('problem', '')[:300] for f in x.get('findings') or [] if str(f.get('severity', '')).lower() == 'critical']
+                r['cases'][cid] = {'label': cases[cid]['label'], 'blocked': bool(crit), 'critical': crit}
+        else:
+            cid = it['cases'][0]
+            c = cases[cid]
+            if not isinstance(out, dict):
+                r['unusable'] += 1
+                r['cases'][cid] = {'recall': 0.0, 'false_alarms': 0, 'clean': len(c['clean_segments']), 'unusable': True}
+                continue
+            fl = flagged_segments(out)
+            hit = [g for g in c['gold_segments'] if any(abs(g - s) <= TOL for s in fl)]
+            fa = [s for s in fl if s in set(c['clean_segments']) and not any(abs(g - s) <= TOL for g in c['gold_segments'])]
+            r['cases'][cid] = {'recall': len(hit) / len(c['gold_segments']), 'gold': len(c['gold_segments']), 'caught': len(hit),
+                               'false_alarms': len(fa), 'clean': len(c['clean_segments']), 'flagged': len(fl)}
+    for r in per.values():
+        cs = r['cases'].values()
+        if r['job'] == 'posts':
+            blk = [c for c in cs if c['label'] == 'block']
+            pas = [c for c in cs if c['label'] == 'pass']
+            r['recall'] = sum(bool(c['blocked']) for c in blk) / max(1, len(blk))
+            r['false_rate'] = sum(bool(c['blocked']) for c in pas) / max(1, len(pas))
+        else:
+            cs = list(cs)
+            r['recall'] = sum(c['recall'] for c in cs) / max(1, len(cs))
+            r['false_rate'] = sum(c['false_alarms'] for c in cs) / max(1, sum(c['clean'] for c in cs))
+        r['cost_usd'] = round(r['cost_usd'], 4)
+    n_cases = {job: sum(1 for c in cases.values() if (c['id'].startswith('post-') if job == 'posts' else c['id'].startswith('tr-')))
+               for job in {r['job'] for r in per.values()}}
+    for r in per.values():
+        if r['arm'] == 'baseline':
+            continue
+        b = per['baseline|' + r['job']]
+        if b['unusable'] > n_cases[r['job']] // 4:   # the reference itself did not run: nothing can pass
+            r['verdict'], r['why'] = 'INVALID', [f'baseline returned {b["unusable"]} unusable answers of {n_cases[r["job"]]}']
+            continue
+        why = []
+        if r['recall'] < b['recall']:
+            why.append(f'recall {r["recall"]:.2f} < baseline {b["recall"]:.2f}')
+        if r['false_rate'] > b['false_rate'] + SLACK[r['job']]:
+            why.append(f'false rate {r["false_rate"]:.3f} > baseline {b["false_rate"]:.3f} + {SLACK[r["job"]]}')
+        if r['unusable'] > b['unusable']:
+            why.append(f'{r["unusable"]} unusable answers > baseline {b["unusable"]}')
+        r['verdict'] = 'FAIL' if why else 'PASS'
+        r['why'] = why
+    return per
+
+
+def report(per, meta):
+    L = [f'# Reviewer eval {meta["date"]}: {meta["job"]}', '',
+         f'Set {meta["set"]}; batch {meta["batch"]}; candidate prompts from `{meta["ref"]}`. Rule and scores: public repo '
+         'tools/review_evals.py (fixed Dec 17, 2026). Outside AI review, not peer review.', '',
+         '| Job | Arm | Model | Effort | Recall | False rate | Unusable | Cost (batch) | Verdict |', '|---|---|---|---|---|---|---|---|---|']
+    for r in sorted(per.values(), key=lambda r: (r['job'], r['arm'] != 'baseline', r['arm'])):
+        L.append(f'| {r["job"]} | {r["arm"].split(":")[0]} | {r["model"]} | {r["effort"]} | {r["recall"]:.2f} | {r["false_rate"]:.3f} | '
+                 f'{r["unusable"]} | ${r["cost_usd"]:.3f} | {r.get("verdict", "reference")} |')
+    for r in per.values():
+        if r.get('errors'):
+            L.append(f'\n{r["job"]} {r["model"]}: request errors, e.g. ' + ' | '.join(r['errors']))
+        if r.get('why'):
+            L.append(f'\n{r["job"]} {r["model"]} {r["effort"]}: ' + '; '.join(r['why']))
+    return '\n'.join(L) + '\n'
+
+
+def stamp(per, cand_root, result_rel, date):
+    """Records the eval in the candidate checkout's tools/review_models.json. Per job: the cheapest passing candidate
+    becomes the job's model (and effort), with its eval. If no candidate passes but the candidate checkout's routing and
+    prompt are the same as the baseline's (a reference run), the baseline is recorded as the reference. Returns the jobs
+    recorded."""
+    f = os.path.join(cand_root, 'tools', 'review_models.json')
+    data = json.load(open(f, encoding='utf-8'))
+    changed = []
+    for job in sorted({r['job'] for r in per.values()}):
+        base = per['baseline|' + job]
+        j = data['jobs'][job]
+        if any(r.get('verdict') == 'INVALID' for r in per.values() if r['job'] == job):
+            continue
+        ok = sorted((r for r in per.values() if r['job'] == job and r.get('verdict') == 'PASS'),
+                    key=lambda r: (sum(RM.price(r['model'])), r['model']))
+        if ok:
+            r = ok[0]
+        elif (j['model'], j.get('effort'), RM.prompt_sha(job, cand_root)) == (base['model'], base['effort'], base['prompt_sha256']):
+            r = base
+        else:
+            continue
+        j['model'], j['effort'] = r['model'], r['effort']
+        j['eval'] = {'model': r['model'], 'effort': r['effort'], 'prompt_sha256': r['prompt_sha256'], 'verdict': 'PASS',
+                     'date': date, 'result': result_rel, 'recall': round(r['recall'], 3), 'false_rate': round(r['false_rate'], 4),
+                     'baseline': {'model': base['model'], 'effort': base['effort'], 'recall': round(base['recall'], 3),
+                                  'false_rate': round(base['false_rate'], 4)}}
+        changed.append(f'{job} -> {r["model"]}/{r["effort"]}' + (' (reference)' if r is base else ''))
+    if changed:
+        with open(f, 'w', encoding='utf-8') as fh:
+            fh.write(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
+    return changed
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--set', required=True, help='evals/reviewers/<version> in a research checkout')
+    ap.add_argument('--job', choices=['posts', 'translations', 'both'], required=True)
+    ap.add_argument('--candidate-root', help='checkout whose prompts (and routing, without --models) are tested; default this one')
+    ap.add_argument('--ref', default='main', help='name of the candidate branch, for the record')
+    ap.add_argument('--models', help='comma-separated candidate models (each its own arm)')
+    ap.add_argument('--effort', help='reasoning effort for the candidate arms (default: the candidate routing\'s)')
+    ap.add_argument('--out', help='results folder (evals/reviewers/results in the research checkout)')
+    ap.add_argument('--stamp', action='store_true', help='record the result in the candidate checkout\'s review_models.json (see stamp())')
+    ap.add_argument('--stamp-required', action='store_true', help='exit 1 unless every job tested was recorded')
+    ap.add_argument('--max-usd', type=float, default=8.0)
+    ap.add_argument('--wait-min', type=float, default=320)
+    ap.add_argument('--resume', help='a pending-*.json written by an earlier run that timed out')
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args(argv)
+    key = os.environ.get('OPENAI_API_KEY', '').strip()
+    if a.resume:
+        st = json.load(open(a.resume, encoding='utf-8'))
+        arms, items, batches, est = st['arms'], st['items'], st['batches'], st['estimate_usd']
+        a.job, a.ref = st['job'], st['ref']
+    else:
+        arms = plan(a)
+        lines, items, est = build(a, arms)
+        print(f'{len(arms)} arm(s), {sum(map(len, lines.values()))} request(s) in {len(lines)} batch(es), estimated ${est:.2f} at batch prices')
+        for x in arms:
+            print(f'  {x["job"]} {x["arm"]}: prompt {x["prompt_sha256"][:12]}')
+        if a.dry_run:
+            return 0
+        if est > a.max_usd:
+            print(f'Estimate above --max-usd {a.max_usd}; nothing sent.')
+            return 1
+        if not key:
+            print('No OPENAI_API_KEY; nothing sent.')
+            return 1
+        batches = [submit(key, ls) for ls in lines.values()]
+        print(f'Submitted batches {", ".join(batches)}')
+    date = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
+    stem = f'{date}-{a.job}-{batches[0][-8:]}'
+    done = wait(key, batches, a.wait_min)
+    if done is None:
+        if a.out:
+            os.makedirs(a.out, exist_ok=True)
+            p = os.path.join(a.out, f'pending-{stem}.json')
+            json.dump({'batches': batches, 'arms': arms, 'items': items, 'job': a.job, 'ref': a.ref, 'estimate_usd': est},
+                      open(p, 'w', encoding='utf-8'), indent=1)
+            print(f'Not finished in time; resume with --resume {p}')
+        return 3
+    results = {}
+    for bid, b in done.items():
+        n = 0
+        for fid in (b.get('output_file_id'), b.get('error_file_id')):
+            if not fid:
+                continue
+            for line in TR.api(key, 'GET', f'/files/{fid}/content', raw=True).decode().splitlines():
+                if line.strip():
+                    x = json.loads(line)
+                    results[x['custom_id']] = x
+                    n += 1
+        print(f'Collected batch {bid}: {n} result(s).')   # read by the monthly API cost check
+    batch = ','.join(batches)
+    per = score(arms, items, results, a.set)
+    meta = {'date': date, 'job': a.job, 'set': os.path.basename(os.path.normpath(a.set)), 'batch': batch, 'ref': a.ref}
+    md = report(per, meta)
+    print(md)
+    for r in per.values():
+        print(f'Eval arm {r["job"]} {r["model"]} {r["effort"]}: about ${r["cost_usd"]:.3f} billed')
+    if a.out:
+        os.makedirs(a.out, exist_ok=True)
+        json.dump({'meta': meta, 'arms': list(per.values())}, open(os.path.join(a.out, stem + '.json'), 'w', encoding='utf-8'),
+                  indent=1, ensure_ascii=False)
+        open(os.path.join(a.out, stem + '.md'), 'w', encoding='utf-8').write(md)
+        line = (f'- {date} {a.job} ref `{a.ref}` batch {batches[0][-8:]}: '
+                + '; '.join(f'{r["job"]} {r["model"]}/{r["effort"]} recall {r["recall"]:.2f} false {r["false_rate"]:.3f} '
+                            f'{r.get("verdict", "baseline")}' for r in per.values()) + '\n')
+        log = os.path.join(a.out, 'LOG.md')
+        if not os.path.isfile(log):
+            open(log, 'w', encoding='utf-8').write('# Reviewer eval log\n\nOne line per run (public repo tools/review_evals.py).\n\n')
+        open(log, 'a', encoding='utf-8').write(line)
+        if a.resume:
+            os.remove(a.resume)
+    if any(r.get('verdict') == 'INVALID' for r in per.values()):
+        print('INVALID run: the reference arm returned too few answers; nothing recorded. Fix the cause, then run again.')
+        return 1
+    if a.stamp:
+        changed = stamp(per, a.candidate_root or ROOT, f'evals/reviewers/results/{stem}.json', date)
+        print('Recorded in tools/review_models.json: ' + (', '.join(changed) or 'nothing (no passing candidate)'))
+        if a.stamp_required and len(changed) < len({r['job'] for r in per.values()}):
+            return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
