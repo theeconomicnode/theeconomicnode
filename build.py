@@ -1828,6 +1828,9 @@ def register_body():
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            '<a href="/glossary/">TEN operational definitions</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
+           # the explorer goes live by itself at EXPLORER.LAUNCH_AT published studies (founder, December 17, 2026)
+           *(['<!--en-only--><p>See how our studies connect, by question and theme, in the '
+              '<a href="/research/explore/">research explorer</a>.</p><!--/en-only-->'] if EXPLORER.live(len(pub)) else []),
            '<h2 id="findings">Studies</h2>']
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
