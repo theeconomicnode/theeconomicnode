@@ -8,10 +8,16 @@ name: "Distribution: outside review of posts"
 #   after the last edit) when a pull request must merge before the next nightly run, e.g. a same-day bank fill or a
 #   release-day post. PLAYBOOK.md section 7b.
 # - Pull request pushes send nothing to OpenAI; distribution-check.yml still runs the free checks on every push.
+# Founder decision, Dec 17, 2026 (cost): the nightly run sends its reviews through OpenAI's Batch API (same model,
+# reasoning effort, brief and input; half the price). It submits one batch per pull request, waits up to 90 minutes in
+# the same run to collect them, and an hourly run collects anything later. A manual run still reviews synchronously
+# (an urgent pull request never waits), after collecting any finished batch, and never re-sends text that is already in
+# a pending batch. distribution/check.py refuses a merge while a batch is pending (it would be paid and never collected).
 # Commits made with GITHUB_TOKEN do not start new runs, so it cannot loop.
 on:
   schedule:
-    - cron: '7 4 * * *'
+    - cron: '7 4 * * *'     # nightly: submit batches, collect them
+    - cron: '41 * * * *'    # hourly: collect only (free)
   workflow_dispatch:
     inputs:
       branch:
@@ -22,7 +28,7 @@ permissions:
   contents: write
   pull-requests: read
 concurrency:
-  group: distribution-review-${{ inputs.branch || 'nightly' }}
+  group: distribution-review-${{ inputs.branch || (github.event.schedule == '41 * * * *' && 'collect' || 'nightly') }}
   cancel-in-progress: false
 jobs:
   review:
@@ -39,24 +45,44 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.branch }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && 'sync' || (github.event.schedule == '41 * * * *' && 'collect' || 'batch') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Mode: $MODE (batch = nightly Batch API, collect = hourly, sync = manual run)"
           fail=0
-          for pr in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
-                      --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | "\(.head.ref)|\(.base.ref)"'); do
-            br=${pr%%|*}; base=${pr##*|}
-            if [ -n "$ONLY" ] && [ "$br" != "$ONLY" ]; then continue; fi
-            git fetch -q origin "$br" "$base" && git checkout -q -B "$br" "origin/$br"
-            if git diff --quiet "origin/$base...HEAD" -- distribution/queue tools/distribute/brief-posts.md; then continue; fi
-            echo "::group::$br"
-            if python3 tools/distribute/review_posts.py --max 12 --changed-since "origin/$base"; then :; else fail=1; fi
-            git add distribution/queue
-            if ! git diff --cached --quiet; then
-              git commit -q -m "Outside review of posts against the published source and the editorial rules"
-              for i in 1 2 3; do git push -q origin "HEAD:$br" && break; sleep $((i * 5)); git pull -q --rebase origin "$br"; done
-            fi
-            python3 tools/distribute/check.py || true
-            echo "::endgroup::"
-          done
+          prs=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
+                --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | "\(.head.ref)|\(.base.ref)"')
+          one_pass() {   # $1: arguments for review_posts.py; only branches with a pending batch when $2 = pending
+            for pr in $prs; do
+              br=${pr%%|*}; base=${pr##*|}
+              if [ -n "$ONLY" ] && [ "$br" != "$ONLY" ]; then continue; fi
+              git fetch -q origin "$br" "$base" && git checkout -q -B "$br" "origin/$br"
+              if [ "$2" = pending ] && [ ! -f distribution/queue/_review_batch.json ]; then continue; fi
+              if git diff --quiet "origin/$base...HEAD" -- distribution/queue tools/distribute/brief-posts.md; then continue; fi
+              echo "::group::$br"
+              if python3 tools/distribute/review_posts.py --max 12 --changed-since "origin/$base" $1; then :; else fail=1; fi
+              git add distribution/queue
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Outside review of posts against the published source and the editorial rules"
+                for i in 1 2 3; do git push -q origin "HEAD:$br" && break; sleep $((i * 5)); git pull -q --rebase origin "$br"; done
+              fi
+              python3 tools/distribute/check.py || true
+              echo "::endgroup::"
+            done
+          }
+          case "$MODE" in
+            sync) one_pass "" all ;;
+            collect) one_pass --collect pending ;;
+            batch)
+              one_pass --batch all
+              # batches usually finish within minutes: collect them here, up to 90 minutes; the hourly run takes the rest
+              for n in $(seq 1 18); do
+                left=0
+                for pr in $prs; do git fetch -q origin "${pr%%|*}" && git cat-file -e "FETCH_HEAD:distribution/queue/_review_batch.json" 2>/dev/null && left=1; done
+                [ "$left" = 0 ] && break
+                sleep 300
+                one_pass --collect pending
+              done ;;
+          esac
           exit $fail
