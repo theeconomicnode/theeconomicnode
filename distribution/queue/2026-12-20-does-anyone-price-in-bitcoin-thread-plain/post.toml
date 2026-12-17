@@ -16,30 +16,34 @@ visual = "chart"
 claim = """3.9% round in dollars net of chance, 2.0% multiples of 10,000 sats, 5.6% multiples of 1,000 sats, 2025, outputs of 1,000 sats or more under $100 in simple transactions; change included; Lightning not visible; not prices"""
 support = """Launch thread (reviewed): 'Outputs of 1,000 sats or more, worth under $100, in simple transactions, 2025: 3.9% were round in dollars (net of chance) and 2.0% were multiples of 10,000 sats. Count 1,000-sat amounts too and bitcoin reaches 5.6%.' 'we count outputs, not payments, and change is included'; 'No result here shows that goods or services are priced in dollars, or in bitcoin.'"""
 
-[[parts]]
-text = """In 2025, among pieces of bitcoin worth under $100 on the blockchain, round dollar amounts were more common than round 10,000-sat amounts, but less common than round 1,000-sat amounts, after subtracting chance. We can't see Lightning or prices."""
+
 
 [[parts]]
-text = """We counted pieces of 1,000 sats or more, in transactions making 1 or 2 pieces. Change (leftover bitcoin sent back to the sender) counts. We left out mining reward transactions and entries marked to record data. We couldn't separate other data, like images on the blockchain."""
-[[parts.images]]
-file = "trend.png"
-alt = """Line chart, 2014 to 2026 (2026 partial, to December 9), of outputs of 1,000 sats or more worth under $100 in simple transactions. The share that are multiples of 10,000 sats falls from about 31% to under 1%, and multiples of 1,000 sats from about 37% to 2.5%. The share round in dollars, net of chance, stays between about 2% and 5%, and is above the 10,000-sat line in 2025 and 2026. Source: The Economic Node, own full node."""
-url = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/cards/trend.png"
+text = """In 2025, amounts near a round dollar figure were more common than amounts that divide evenly by 10,000 sats, but not than amounts that divide evenly by 1,000 sats. For dollars, we subtracted the share expected by chance. The bitcoin shares are direct counts."""
 
 [[parts]]
-text = """In 2025, at each day's closing price, 3.9% were within 1% of a round dollar figure (the estimate after subtracting chance). 2.0% were round to 10,000 sats and 5.6% to 1,000 sats.
+text = """We counted pieces of bitcoin worth under $100 and at least 1,000 sats, created by transactions making 1 or 2 new pieces. We left out transactions that combined 3 or more pieces into 1."""
 
-https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+[[parts]]
+text = """We also left out mining reward transactions and entries marked to record data. We couldn't separate other data, like images on the blockchain. Change (leftover bitcoin sent back to the sender) counts. We can't see Lightning or prices."""
 
-[[variants.x.parts]]
-text = """In 2025, among pieces of bitcoin worth under $100 on the blockchain, round dollar amounts were more common than round 10,000-sat amounts, but less common than round 1,000-sat amounts, after subtracting chance. We can't see Lightning or prices."""
+[[parts]]
+text = """Using bitcoin's dollar price at the end of each day, we counted amounts within 1% of the study's round dollar figures. After subtracting the share expected there by chance, the 2025 estimate was 3.9%. Exact multiples: 2.0% for 10,000 sats and 5.6% for 1,000 sats."""
 
-[[variants.x.parts]]
-text = """We counted pieces of 1,000 sats or more, in transactions making 1 or 2 pieces. Change (leftover bitcoin sent back to the sender) counts. We left out mining reward transactions and entries marked to record data. We couldn't separate other data, like images on the blockchain."""
-[[variants.x.parts.images]]
-file = "trend.png"
-alt = """Line chart, 2014 to 2026 (2026 partial, to December 9), of outputs of 1,000 sats or more worth under $100 in simple transactions. The share that are multiples of 10,000 sats falls from about 31% to under 1%, and multiples of 1,000 sats from about 37% to 2.5%. The share round in dollars, net of chance, stays between about 2% and 5%, and is above the 10,000-sat line in 2025 and 2026. Source: The Economic Node, own full node."""
-url = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/cards/trend.png"
+[[parts]]
+text = """A sat is a hundred-millionth of a bitcoin. The full study, with its data, methods and limits: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
 
 [[variants.x.parts]]
-text = """In 2025, at each day's closing price, 3.9% were within 1% of a round dollar figure (the estimate after subtracting chance). 2.0% were round to 10,000 sats and 5.6% to 1,000 sats."""
+text = """In 2025, amounts near a round dollar figure were more common than amounts that divide evenly by 10,000 sats, but not than amounts that divide evenly by 1,000 sats. For dollars, we subtracted the share expected by chance. The bitcoin shares are direct counts."""
+
+[[variants.x.parts]]
+text = """We counted pieces of bitcoin worth under $100 and at least 1,000 sats, created by transactions making 1 or 2 new pieces. We left out transactions that combined 3 or more pieces into 1."""
+
+[[variants.x.parts]]
+text = """We also left out mining reward transactions and entries marked to record data. We couldn't separate other data, like images on the blockchain. Change (leftover bitcoin sent back to the sender) counts. We can't see Lightning or prices."""
+
+[[variants.x.parts]]
+text = """Using bitcoin's dollar price at the end of each day, we counted amounts within 1% of the study's round dollar figures. After subtracting the share expected there by chance, the 2025 estimate was 3.9%. Exact multiples: 2.0% for 10,000 sats and 5.6% for 1,000 sats."""
+
+[[variants.x.parts]]
+text = """A sat is a hundred-millionth of a bitcoin."""
