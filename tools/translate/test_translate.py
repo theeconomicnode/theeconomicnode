@@ -304,6 +304,11 @@ class TestSitePages(Base):
         self.assertIn('<div lang="en"><p>Four studies have been published.</p></div></div>', out)
         self.assertIn('<p class="muted" lang="es">Esta parte cambia con cada publicación y se muestra en inglés.</p>', out)
 
+    def test_fill_keep_inline_stays_in_place(self):
+        page = '<ol><li>Uno</li><!--tr-keep:inline--><li class="soon">Booked for May 1</li><!--/tr-keep--></ol><!--tr-keep:inline--><p class="meta">2 studies</p><!--/tr-keep-->'
+        out = T.fill_keep(T.strip_keep(page), page, 'es', {})
+        self.assertEqual(out, '<ol><li>Uno</li><li lang="en" class="soon">Booked for May 1</li></ol><p lang="en" class="meta">2 studies</p>')
+
     def test_localize_links(self):
         out = T.localize_links(SITE, 'ja', {'/about/', '/research/a/', '/'})
         self.assertIn('<a href="/ja/about/">About</a>', out); self.assertIn('href="/ja/research/a/#q1"', out)
