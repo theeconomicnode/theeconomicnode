@@ -32,7 +32,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/ux"
           echo "## Lighthouse (mobile emulation, lab data; one run each, so scores vary by a few points)" >> "$RUNNER_TEMP/live-ux.md"
-          for u in https://theeconomicnode.com/ https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/; do
+          for u in https://theeconomicnode.com/ https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/ https://theeconomicnode.com/glossary/; do
             npx lighthouse "$u" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh.json || continue
             node -e 'const r=require("./lh.json"),c=r.categories,a=r.audits;console.log(`- ${r.finalDisplayedUrl}: performance ${Math.round(c.performance.score*100)}, accessibility ${Math.round(c.accessibility.score*100)}, best practices ${Math.round(c["best-practices"].score*100)}, SEO ${Math.round(c.seo.score*100)}; LCP ${a["largest-contentful-paint"].displayValue}, CLS ${a["cumulative-layout-shift"].displayValue}, TBT ${a["total-blocking-time"].displayValue}`)' >> "$RUNNER_TEMP/live-ux.md"
           done
