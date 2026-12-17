@@ -210,6 +210,12 @@ def main(argv):
             pending = [p for p in pending if p in q.MIRRORS]
             if not pending:
                 continue
+        if q.needs_review(post) and q.current_review(post)[1] is None:
+            # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
+            log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
+                '(or dispatch distribution-review.yml)')
+            ok = False
+            continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
