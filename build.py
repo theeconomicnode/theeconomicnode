@@ -1294,6 +1294,25 @@ def measures_body():
                    + ('<p>Used in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in users) + '</p>' if users else ''))
     return ''.join(out)
 
+def measures_json():
+    """/methods/measures/measures.json: the measures that published studies use, as data (for the MCP research server
+    and other tools). Measures used only by unpublished studies are left out until a study using them is published."""
+    out = []
+    for m in MEASURES['measures']:
+        users = measure_users(m['id'])
+        if not users: continue
+        intro = next((x for x in REG['studies'] if x['slug'] == m.get('introduced_by') and x.get('published')), None)
+        out.append({'id': m['id'], 'name': m['name'], 'unit': m.get('unit'), 'url': f'{S["base_url"]}/methods/measures/#{m["id"]}',
+                    'current': {k: v for k, v in m['versions'][-1].items() if k not in ('sha256', 'spec_sha256')},
+                    'earlier': [{k: v for k, v in x.items() if k not in ('sha256', 'spec_sha256')} for x in m['versions'][:-1]],
+                    'coverage': m.get('coverage'), 'limitations': m.get('limitations'), 'sensitivities': m.get('sensitivities') or [],
+                    'alternatives': m.get('alternatives') or [],
+                    'introducedBy': {'title': intro['title'], 'url': f'{S["base_url"]}/research/{intro["slug"]}/'} if intro else None,
+                    'usedBy': [{'title': x['title'], 'url': f'{S["base_url"]}/research/{x["slug"]}/'} for x in users]})
+    return {'name': f'{S["name"]}: measures', 'url': f'{S["base_url"]}/methods/measures/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
+            'note': 'Shared measure definitions used by published studies. A changed definition is a new dated version; earlier versions stay listed.',
+            'measures': out}
+
 MEASURE_FIELDS = (('formula', 'Formula'), ('denominator', 'Denominator'), ('coverage', 'Coverage'), ('limitations', 'Limitations'))
 
 def measure_details(m, cur):
@@ -2875,6 +2894,8 @@ def build():
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
+    if MEASURES['measures']:
+        json.dump(measures_json(), open(os.path.join(DIST, 'methods', 'measures', 'measures.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     all_facts = []
     for s in REG['studies']:  # facts files (tools/reuse.py), for assistants, journalists and fact-checkers
         if s.get('published') and os.path.isdir(os.path.join(ROOT, 'studies', s['slug'])):
@@ -3247,7 +3268,7 @@ def check():
         for href in re.findall(r'href="(/[^"#?]*)', open(f, encoding='utf-8').read()):
             t = os.path.join(DIST, href.strip('/'))
             if not (os.path.isfile(t) or os.path.isfile(os.path.join(t, 'index.html'))): bad.append(f'{os.path.relpath(f, DIST)} -> {href}')
-    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
+    for need in ('index.html', '404.html', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'feed.json', 'research/catalogue.json', 'research/relations.json', 'data/index.json', 'data/charts.json', 'methods/measures/measures.json', 'research-index.json', 'llms.txt', 'llms-full.txt', 'style.css', S['og_image'].lstrip('/')):
         if not os.path.exists(os.path.join(DIST, need)): bad.append('missing ' + need)
     for f in files:
         if not f.endswith('.html'): continue
