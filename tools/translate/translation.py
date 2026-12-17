@@ -188,11 +188,13 @@ MARK = re.compile(r'<!--(tr|en-only)-->.*?<!--/\1-->\n?', re.S)
 # is live in the reader's language shows that translation's own reviewed title and description, linked to it; any other
 # item stays in English, labelled as such. So a new publication never takes these pages offline, and an edit to their
 # fixed text still makes them stale, like any page.
-KEEP = re.compile(r'<!--tr-keep(:list)?-->(.*?)<!--/tr-keep-->', re.S)
+# <!--tr-keep:inline--> marks a short part inside a list or a card (a booked step, a count line): it goes back exactly
+# where it was, its first element marked lang="en", with no "kept in English" note, so lists stay valid HTML.
+KEEP = re.compile(r'<!--tr-keep(:list|:inline)?-->(.*?)<!--/tr-keep-->', re.S)
 KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
 # Site pages translated besides studies and methods notes (founder, Dec 16, 2026). Contact, the media kit, Terms,
 # Privacy and the methods page stay in English.
-SITE_PAGES = ('/research/', '/about/', '/subscribe/')
+SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/')
 
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
@@ -219,6 +221,7 @@ def fill_keep(doc, full, lang, live):
         i = int(m.group(1))
         if i >= len(blocks): return ''
         kind, body = blocks[i]
+        if kind == ':inline': return re.sub(r'^(\s*<[a-zA-Z][a-zA-Z0-9]*)', r'\1 lang="en"', body, count=1)
         if kind: return '<div lang="en">' + re.sub(r'<li\b([^>]*)>(.*?)</li>', item, body, flags=re.S) + '</div>'
         return f'<div class="tr-kept"><p class="muted" lang="{L["html_lang"]}">{L["kept"]}</p><div lang="en">{body}</div></div>'
     return KEEP_SLOT.sub(slot, doc)
