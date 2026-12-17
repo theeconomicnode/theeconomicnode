@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
- "post_sha256": "d72db45dc85cf98aacc5ffb9c3fb208e98fac912ecad32356e6f79c0d115407c",
+ "post_sha256": "6b663c655273933c25f3b3f269eddcc4d22be3d46ff3feabd8b8003847035c09",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,109 +8,76 @@
  "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0899,
+ "cost_usd": 0.0769,
  "usage": {
-  "prompt_tokens": 23614,
-  "completion_tokens": 4265,
-  "total_tokens": 27879,
+  "prompt_tokens": 23439,
+  "completion_tokens": 3004,
+  "total_tokens": 26443,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2633,
+   "reasoning_tokens": 1939,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication on all three platforms. The opening gives the comparison a wider scope than the study measured, and Part 3 presents the adjusted 3.9% estimate as if it were the share actually within 1% of a round dollar figure.",
+ "verdict": "Block publication until the first part identifies which bitcoin amounts were counted. The three figures are supported, but the opening makes the comparison sound broader than the study and initially describes the dollar estimate as if it were a direct count.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "Part 1 says the comparison is among all “pieces of bitcoin worth under $100 on the blockchain”. The finding is for pieces of at least 1,000 sats created in a specific group of transactions. Part 2 adds the minimum and the one-or-two-piece rule, but still includes transactions that combine three or more pieces into one, which the study excluded.",
-   "fix": "Put the scope in Part 1: “We counted pieces of bitcoin worth under $100 and at least 1,000 sats, created by transactions making 1 or 2 new pieces. We left out transactions that combined 3 or more pieces into 1.” Keep the other exclusions in Part 2."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“In 2025, amounts near a round dollar figure were more common” does not say which amounts were measured. The comparison is for separate pieces of bitcoin on the blockchain worth under $100 and at least 1,000 sats, in transactions that made 1 or 2 pieces and did not combine 3 or more into 1. Giving that scope in part 2 leaves the opening broader than the finding when read on its own.",
+   "fix": "Move the population from part 2 into the opening comparison: “Among pieces of bitcoin worth under $100 and at least 1,000 sats, created by transactions making 1 or 2 pieces and not combining 3 or more into 1…”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, parts 1 and 3",
-   "problem": "“Round 10,000-sat amounts”, “round 1,000-sat amounts” and “round to 10,000 sats” do not explain the study's rule. A reader could take these to mean amounts rounded to the nearest step rather than amounts that already divide evenly by it.",
-   "fix": "In Part 1, say “amounts that divide evenly by 10,000 sats” and “amounts that divide evenly by 1,000 sats”. Use “exact multiples” for the figures in Part 3."
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, parts 1 and 4",
+   "problem": "“Amounts near a round dollar figure were more common … but not than” reads as a comparison of direct counts until the next sentence qualifies it. The unadjusted dollar share was 7.452%, above both bitcoin shares; the 3.9% estimate after subtracting the share expected by chance falls between them.",
+   "fix": "Put the adjustment inside the comparison: “After subtracting the share expected by chance, the dollar estimate was 3.9%. Of the same pieces, 2.0% divided evenly by 10,000 sats and 5.6% by 1,000 sats.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“After subtracting chance” neither explains what was subtracted nor makes clear that the adjustment applies only to the dollar share. The two bitcoin shares in the comparison are unadjusted.",
-   "fix": "Attach the explanation to the dollar share: “For dollars, we subtracted the share we’d expect to land near a round figure by chance. The bitcoin shares are direct counts.”"
+   "where": "Bluesky, Nostr and X, parts 2–3",
+   "problem": "“Change … counts” is accurate, but it leaves implicit that the study counts pieces, not payments, and cannot separate change from the other pieces. A transaction making 1 or 2 pieces can also be a withdrawal or a move between someone's own accounts.",
+   "fix": "Say: “We count pieces of bitcoin created by transactions, not payments. Change (leftover bitcoin sent back to the sender) is included, and we can't separate it.”"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "rule": 4,
+   "severity": "major",
+   "rule": 2,
    "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“3.9% were within 1% of a round dollar figure” states the raw test result, even though the parenthesis calls it an estimate after subtraction. The raw share was 7.452%; 3.9% is the reported adjusted estimate.",
-   "fix": "Say “Using bitcoin’s dollar price at the end of each day, we counted amounts within 1% of the study’s round dollar figures. After subtracting the share expected there by chance, the 2025 estimate was 3.9%.”"
+   "problem": "“We can't see Lightning or prices” is too broad. The study cannot see individual Lightning payments, but it can see the transactions that fund or settle them. It uses bitcoin's dollar price; what it does not observe is what anyone charges for goods or services.",
+   "fix": "Say: “Individual Lightning payments aren't visible on the blockchain; the transactions that fund or settle them are. The amounts don't show whether goods or services are priced in dollars or bitcoin.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“We can't see Lightning or prices” blurs two different limits. The study uses bitcoin market prices, but cannot tell what goods or services cost. It cannot see individual Lightning payments, though funding and settlement transactions can appear on the chain.",
-   "fix": "Say “We can’t see individual Lightning payments or tell what goods or services are priced in.”"
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 4",
+   "problem": "“Exact multiples: 2.0% for 10,000 sats and 5.6% for 1,000 sats” reports both levels, but leaves out a limitation that matters to the comparison: counted pieces below 10,000 sats cannot pass that test at all. The study cannot say how much that affects the result.",
+   "fix": "Add: “Pieces below 10,000 sats can't pass the 10,000-sat test. We don't know how much that affects the comparison.”"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 2 chart and accompanying text",
-   "problem": "Flag for human approval: the long-run fall “from about 31% to under 1%” is supported, but the thread does not say that some of the fall may come from the test itself. As bitcoin’s dollar price rose, more small amounts became too small to be exact multiples of 10,000 sats. The study did not establish how much this explains.",
-   "fix": "Add to the chart caption: “As bitcoin’s price rose, more small amounts fell below 10,000 sats and could not pass that test. The study can’t say how much of the decline this explains.”"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 2 image alt and chart caption",
-   "problem": "The alt text retains the units, date range and trend, but “Source: The Economic Node, own full node” drops the published chart’s run attribution. The chart explanation also drops the stretched scale and the warning that data such as images may inflate the 2023 bitcoin shares. Part 2 mentions images but does not explain their effect on the chart.",
-   "fix": "Use “Source: The Economic Node, main run of December 10, 2026.” Keep the chart’s reading notes in the caption: the scale stretches small numbers, the early years include dice-gambling and spam, and pieces carrying data such as images may inflate the 2023 bitcoin shares."
-  },
-  {
-   "id": "F8",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, thread order",
-   "problem": "The exclusions in “We counted pieces of 1,000 sats or more” and “We left out mining reward transactions” come before the numerical evidence in Part 3. The reader has to get through the methods before seeing the size of the difference.",
-   "fix": "Keep the population and pricing caveat in the opening. Put the 3.9%, 2.0% and 5.6% comparison before the detailed exclusions, and keep the study link last where links are allowed."
-  },
-  {
-   "id": "F9",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X, all parts",
-   "problem": "All three versions repeat the same thread beginning “In 2025, among pieces of bitcoin worth under $100”, with only the link omitted on X.",
-   "fix": "Give one version a distinct, supported lead, such as the 2025 comparison at both bitcoin steps, while keeping the same population and caveat."
-  },
-  {
-   "id": "F10",
-   "severity": "minor",
-   "rule": 9,
-   "where": "X, part 2 image",
-   "problem": "The “Line chart, 2014 to 2026” alt entry indicates a planned image on X, where the house version is text only.",
-   "fix": "Omit the chart attachment and its alt text on X; retain the supported comparison in the thread text."
+   "where": "Bluesky, Nostr and X, parts 2–4",
+   "problem": "The thread puts the exclusions beginning “We also left out” and the pricing caveat before the figures beginning “Using bitcoin's dollar price.” This buries the evidence behind the methods.",
+   "fix": "Give the three figures with the opening observation or immediately after it. Follow with the limits, then keep the study link last on Bluesky and Nostr."
   }
  ],
  "could_not_verify": [
-  "The chart image was not supplied, so its visible source line, units, dates and caption cannot be checked.",
-  "The claim table’s “Launch thread (reviewed)” is not part of the supplied published source. The underlying numerical claims and caveats are verifiable in the study itself."
+  "The claim table attributes exact quotations and review status to a “Launch thread (reviewed)” that was not supplied. The study itself supports the figures, population and caveats."
  ],
  "responses": {}
 }
