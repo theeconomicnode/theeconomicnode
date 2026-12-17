@@ -20,7 +20,11 @@ already welcomed, so nobody who subscribed before it was switched on gets it. On
 "regular") within the last WINDOW_DAYS days are considered.
 State on the distribution-log branch: <state>/welcome/email.json (the Buttondown email id and a hash of the text it
 was made from; a changed text makes a new one) and <state>/welcome/sent.json (subscriber id -> date and how).
-Switch: WELCOME_ENABLED = "true" (and DISTRIBUTION_ENABLED, BUTTONDOWN_API_KEY); otherwise a dry run.
+Switch: site.json newsletter.welcome_email = true (a file, since agents cannot set GitHub variables; founder yes,
+December 17, 2026; DISTRIBUTION_ENABLED and BUTTONDOWN_API_KEY are needed too); otherwise a dry run.
+Explorer link (founder, December 17, 2026): once the research explorer is live (tools/explorer.py live(), the same gate
+as the page, 20 published studies), load() adds EXPLORE_LINE under the reading-paths button. The text changes, so a new
+welcome email is made by itself.
 
 Checks: the main link goes to Start here (/reading-paths/); no link to the research explorer until it launches; the
 playbook's wording rules (postqueue.FORBIDDEN, no addresses or ids; a phrase inside a plain denial such as "we won't
@@ -34,10 +38,17 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..'))
 import postqueue as q  # noqa: E402
 import reading_paths as rp  # noqa: E402
+import explorer as EXPLORER  # noqa: E402
 from digest import check_text  # noqa: E402
 
 EMAIL = os.path.join(q.ROOT, 'distribution', 'welcome-email.md')
 START = f'{q.SITE}/reading-paths/'
+EXPLORE_LINE = f'[Explore our findings visually]({q.SITE}/research/explore/)'
+
+
+def explorer_live(root=None):
+    reg = json.load(open(os.path.join(root or q.ROOT, 'studies.json'), encoding='utf-8'))
+    return EXPLORER.live(sum(1 for x in reg['studies'] if x.get('published')))
 
 
 def load(path=EMAIL):
@@ -46,7 +57,11 @@ def load(path=EMAIL):
     first, _, body = text.partition('\n')
     if not first.startswith('Subject: '):
         raise ValueError('distribution/welcome-email.md must start with "Subject: "')
-    return first[len('Subject: '):].strip(), body.strip() + '\n'
+    body = body.strip() + '\n'
+    if explorer_live():
+        button = f'[**Explore the reading paths**]({START})'
+        body = body.replace(button, f'{button}\n\n{EXPLORE_LINE}', 1)
+    return first[len('Subject: '):].strip(), body
 
 
 def check(subject=None, body=None):
@@ -59,7 +74,8 @@ def check(subject=None, body=None):
     links = re.findall(r'\]\(([^)]+)\)', body)
     if START not in links:
         E.append(f'the email must link to Start here ({START})')
-    E += [f'links to the research explorer before it launches: {u}' for u in links if '/explore' in u or '/map/' in u]
+    if not explorer_live():
+        E += [f'links to the research explorer before it launches: {u}' for u in links if '/explore' in u or '/map/' in u]
     if re.search(r'\bfounder\b', subject + body, re.I):
         E.append('public copy never says "founder" (use "a human editor" if needed)')
     E += [f'chain wording "{m.group(0)}" (reading-path rule)' for m in rp.CHAIN.finditer(body)]
@@ -220,7 +236,9 @@ def main(argv):
             if not a.to:
                 ap.error('probe needs --to')
             return probe(a.state, a.to)
-        on = all(os.environ.get(v, '').strip().lower() == 'true' for v in ('DISTRIBUTION_ENABLED', 'WELCOME_ENABLED'))
+        site = json.load(open(os.path.join(q.ROOT, 'site.json'), encoding='utf-8'))
+        on = (os.environ.get('DISTRIBUTION_ENABLED', '').strip().lower() == 'true'
+              and (site.get('newsletter') or {}).get('welcome_email') is True)
         return run(a.state, a.dry_run or not on)
     if a.cmd == 'check':
         errs = check()
