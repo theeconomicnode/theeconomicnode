@@ -1,0 +1,246 @@
+{
+ "lang": "vi",
+ "source": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "What Bitcoin&#x27;s own records can and can&#x27;t tell us",
+   "tr": "Hồ sơ của Bitcoin cho ta biết và không cho ta biết điều gì"
+  },
+  {
+   "kind": "description",
+   "en": "What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.",
+   "tr": "Full node Bitcoin ghi chính xác điều gì, điều gì chỉ suy ra được, điều gì không bao giờ thấy được, và cách chúng tôi gắn nhãn từng loại bằng chứng."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 14, 2026</span>",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> <span class=\"muted\">ngày 14 tháng 12 năm 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "What Bitcoin's own records can and can't tell us",
+   "tr": "Hồ sơ của Bitcoin cho ta biết và không cho ta biết điều gì"
+  },
+  {
+   "kind": "text",
+   "en": "Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.",
+   "tr": "Mỗi nghiên cứu của chúng tôi đều bắt đầu từ dữ liệu đọc từ full node Bitcoin của chính chúng tôi: một bản sao đầy đủ của blockchain, được kiểm tra theo các quy tắc của Bitcoin. Điều đó cho ta một bản ghi về một nền kinh tế đầy đủ khác thường. Nó cũng hẹp khác thường. Ghi chú này trình bày những gì node ghi lại chính xác, những gì chỉ có thể suy ra từ nó, và những gì nó không bao giờ nhìn thấy."
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": "Loại ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": "<b>Ghi chú phương pháp: một lời giải thích về phương pháp, không phải một phát hiện thực nghiệm.</b> Ghi chú này giải thích cách chúng tôi làm việc. Nó không báo cáo kết quả nào, không mang loại kết quả nào và không được tính là một nghiên cứu."
+  },
+  {
+   "kind": "text",
+   "en": "What the node records exactly",
+   "tr": "Những gì node ghi lại chính xác"
+  },
+  {
+   "kind": "text",
+   "en": "A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:",
+   "tr": "Một full node tải xuống mọi khối kể từ khối đầu tiên năm 2009 và kiểm tra mọi giao dịch trong đó theo các quy tắc của giao thức. Không có gì được lấy mẫu và không có gì được ước tính. Với mỗi giao dịch, node biết:"
+  },
+  {
+   "kind": "text",
+   "en": "which earlier outputs it spends (its inputs) and which new outputs it creates, with their exact amounts in satoshis;",
+   "tr": "nó chi tiêu những output trước đó nào (các input của nó) và tạo ra những output mới nào, cùng số tiền chính xác tính bằng satoshi;"
+  },
+  {
+   "kind": "text",
+   "en": "the type of spending condition each output carries (its script type), and therefore which outputs are data carriers rather than amounts of bitcoin;",
+   "tr": "loại điều kiện chi tiêu mà mỗi output mang (loại script của nó), và do đó output nào là phương tiện chứa dữ liệu chứ không phải một lượng bitcoin;"
+  },
+  {
+   "kind": "text",
+   "en": "the block it was confirmed in, and from that its order relative to every other transaction;",
+   "tr": "khối mà nó được xác nhận, và từ đó là thứ tự của nó so với mọi giao dịch khác;"
+  },
+  {
+   "kind": "text",
+   "en": "its fee, which is simply inputs minus outputs, and its size.",
+   "tr": "phí của nó, đơn giản là input trừ output, và kích thước của nó."
+  },
+  {
+   "kind": "text",
+   "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
+   "tr": "Từ những dữ liệu này, một số đại lượng có thể được dựng lại chính xác. Rõ nhất là lượng coin hiện có: mọi output từng được tạo ra, trừ mọi output đã được chi tiêu, cho ra toàn bộ tập coin chưa chi tiêu tại bất kỳ khối nào, kèm theo độ tuổi và quy mô của từng coin. Nghiên cứu <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Các coin bitcoin lớn di chuyển nhanh hơn, nhưng khoảng cách đã thu hẹp] của chúng tôi làm đúng như vậy. Trước khi chạy bất kỳ kiểm định nào, nghiên cứu đã kiểm tra rằng lượng coin dựng lại khớp với số bitcoin mà giao thức đã phát hành, và tại khối 979.414 nó đạt 99,9996% số bitcoin đã phát hành. Một phép kiểm tra như vậy chỉ khả thi vì bản ghi đầy đủ."
+  },
+  {
+   "kind": "text",
+   "en": "What it records only roughly",
+   "tr": "Những gì nó chỉ ghi lại một cách gần đúng"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Time.</b> Each block carries a timestamp set by the miner who found it. Bitcoin's rules keep it within limits (later than the median of the previous eleven blocks, and no more than two hours ahead of the network's time), but not exact. Daily patterns are generally usable, but timestamps are not precise enough to support claims about exact times. Activity near a day boundary can also be assigned to the neighboring day.",
+   "tr": "<b>Thời gian.</b> Mỗi khối mang một dấu thời gian do thợ đào tìm ra khối đó đặt. Các quy tắc của Bitcoin giữ nó trong những giới hạn nhất định (muộn hơn trung vị của mười một khối trước đó, và không quá hai giờ so với thời gian của mạng), nhưng không chính xác. Các mẫu hình theo ngày nhìn chung dùng được, nhưng dấu thời gian không đủ chính xác để hỗ trợ các nhận định về thời điểm chính xác. Hoạt động gần ranh giới giữa hai ngày cũng có thể bị gán vào ngày lân cận."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Unconfirmed transactions.</b> A node sees transactions waiting to be confirmed (its mempool) only while they wait, and keeps no history of them. Past queues and fee bids that were replaced or never confirmed are not in the blockchain.",
+   "tr": "<b>Giao dịch chưa xác nhận.</b> Một node chỉ thấy các giao dịch đang chờ xác nhận (mempool của nó) trong lúc chúng chờ, và không lưu lịch sử của chúng. Các hàng đợi trong quá khứ và những mức phí đặt giá đã bị thay thế hoặc chưa bao giờ được xác nhận không nằm trong blockchain."
+  },
+  {
+   "kind": "text",
+   "en": "What can only be inferred",
+   "tr": "Những gì chỉ có thể suy ra"
+  },
+  {
+   "kind": "text",
+   "en": "The chain records coins and spending conditions, not owners. Anything about who holds or moves bitcoin has to be inferred, and every inference is an assumption that can fail:",
+   "tr": "Chuỗi ghi lại coin và điều kiện chi tiêu, không ghi chủ sở hữu. Mọi điều về việc ai nắm giữ hay di chuyển bitcoin đều phải được suy ra, và mỗi suy luận là một giả định có thể sai:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a>).",
+   "tr": "<b>Thanh toán.</b> Một output không phải là một khoản thanh toán. Tiền thối, gộp lô, hợp nhất và chuyển giữa các ví của chính mình đều tạo ra những output không trả cho ai (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">khi một giao dịch không phải là thanh toán</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.",
+   "tr": "<b>Quyền sở hữu.</b> Các quy tắc kinh nghiệm có thể nhóm những coin có khả năng được kiểm soát cùng nhau, nhưng đó chỉ là phỏng đoán, phần mềm ví cố làm chúng vô hiệu, và độ chính xác của chúng thay đổi theo thời gian. Các nghiên cứu của chúng tôi mô tả coin và giao dịch, không bao giờ mô tả con người, và chúng tôi không cố xác định danh tính bất kỳ ai."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
+   "tr": "<b>Nắm giữ.</b> Độ tuổi của một coin khi nó được chi tiêu là chính xác. Việc ai đó nắm giữ bitcoin bao lâu thì không phải là cùng một thứ: một coin có thể được chuyển giữa các ví của chính người đó, làm độ tuổi của nó đặt lại, mà không ai bán gì cả."
+  },
+  {
+   "kind": "text",
+   "en": "Where a study uses a measure of this kind, it is labeled a <b>proxy</b>: an indirect measure used to infer an economic behavior, kept apart from what was observed directly.",
+   "tr": "Khi một nghiên cứu dùng một thước đo kiểu này, nó được gắn nhãn là <b>biến đại diện (proxy)</b>: một thước đo gián tiếp dùng để suy ra một hành vi kinh tế, được tách riêng khỏi những gì được quan sát trực tiếp."
+  },
+  {
+   "kind": "text",
+   "en": "What needs evidence from outside the chain",
+   "tr": "Những gì cần bằng chứng từ bên ngoài chuỗi"
+  },
+  {
+   "kind": "text",
+   "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
+   "tr": "Một số câu hỏi không thể trả lời bằng node. Chuỗi không có giá: để biết một khoản tiền có tròn theo đô la hay không, nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?] của chúng tôi quy đổi mọi output theo giá đóng cửa hằng ngày từ một nguồn bên ngoài. Giá đó là một <b>bộ dữ liệu bên ngoài</b>, và nghiên cứu nói rõ như vậy, kể cả những giới hạn mà nó đem lại: giá đóng cửa hằng ngày bỏ sót một số khoản tròn theo đô la vào những ngày giá biến động mạnh."
+  },
+  {
+   "kind": "text",
+   "en": "Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href=\"/methods/\">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.",
+   "tr": "Các nghiên cứu của chúng tôi gắn nhãn mỗi nhận định quan trọng theo điều nó dựa vào: <b>dữ liệu node</b>, một <b>biến đại diện (proxy)</b> hoặc một <b>bộ dữ liệu bên ngoài</b> (<a href=\"/methods/\">cách các phương pháp của chúng tôi hoạt động</a>). Ghi chú này không bao giờ trình bày một biến đại diện hay một kết quả từ bên ngoài như thể đó là điều được quan sát trực tiếp."
+  },
+  {
+   "kind": "text",
+   "en": "What it can never see",
+   "tr": "Những gì nó không bao giờ nhìn thấy"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Payments off the chain.</b> Payments over Lightning or inside custodial accounts, such as exchanges, are visible only through the transactions that fund or settle them. A shift of small payments off the chain looks, on the chain, like a fall in small payments.",
+   "tr": "<b>Thanh toán ngoài chuỗi.</b> Các khoản thanh toán qua Lightning hoặc trong các tài khoản lưu ký, chẳng hạn trên sàn giao dịch, chỉ hiện ra qua những giao dịch nạp tiền hoặc tất toán cho chúng. Việc các khoản thanh toán nhỏ chuyển ra ngoài chuỗi, nhìn từ trên chuỗi, trông như sự sụt giảm của các khoản thanh toán nhỏ."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Purpose and intent.</b> Why someone sent a transaction, what was bought, or whether a price was set in dollars or in bitcoin.",
+   "tr": "<b>Mục đích và ý định.</b> Vì sao ai đó gửi một giao dịch, thứ gì đã được mua, hoặc giá được đặt bằng đô la hay bằng bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>People.</b> How many users there are, who they are, or where they live.",
+   "tr": "<b>Con người.</b> Có bao nhiêu người dùng, họ là ai, hoặc họ sống ở đâu."
+  },
+  {
+   "kind": "text",
+   "en": "These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's \"What it doesn't show\" section names the ones that matter for its result.",
+   "tr": "Đây là những giới hạn của dữ liệu, không phải thiếu sót về nỗ lực, nên chúng tôi nêu chúng ra thay vì ước tính vòng quanh. Phần \"Điều nó không cho thấy\" của mỗi nghiên cứu nêu tên những giới hạn quan trọng đối với kết quả của nghiên cứu đó."
+  },
+  {
+   "kind": "text",
+   "en": "What we publish from the node",
+   "tr": "Những gì chúng tôi công bố từ node"
+  },
+  {
+   "kind": "text",
+   "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
+   "tr": "Các bản dữ liệu chúng tôi phát hành chỉ là dữ liệu tổng hợp: số đếm và tổng theo ngày, theo nhóm kích thước hoặc theo dạng giao dịch. Chúng không chứa địa chỉ, mã định danh giao dịch hay số tiền riêng lẻ nào. Chẳng hạn, bảng theo ngày của <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?] có một dòng cho mỗi ngày UTC, dạng giao dịch và nhóm kích thước theo đô la, và <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> của nó mô tả từng cột. Bất kỳ ai có full node riêng đều có thể dựng lại cùng các số liệu tổng hợp từ cùng các khối, đó là lý do chúng tôi đưa ra dải khối chứ không chỉ ngày."
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": "Ghi chú này không đề cập điều gì"
+  },
+  {
+   "kind": "text",
+   "en": "It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.",
+   "tr": "Ghi chú mô tả các loại bằng chứng mà một full node cung cấp. Nó không mô tả chi tiết cách việc trích xuất dữ liệu của chúng tôi hoạt động, và không bao giờ mô tả chiếc máy mà nó chạy trên đó."
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": "Về ghi chú này"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Loại"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> Giải thích về phương pháp, không phải một phát hiện thực nghiệm"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Ngày xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "ngày 14 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": "Nhà xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": "The Economic Node"
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": "Giấy phép"
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": "Văn bản <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; mã trong ghi chú theo MIT. <a href=\"/licence/\">Chi tiết</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": "Chỉ mục"
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": "Được liệt kê trong <a href=\"/research/#methods-notes\">sổ đăng ký nghiên cứu</a> cùng với mọi ấn phẩm"
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": "Trích dẫn"
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "tr": "The Economic Node (2026). What Bitcoin&#x27;s own records can and can&#x27;t tell us [Hồ sơ của Bitcoin cho ta biết và không cho ta biết điều gì]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+  }
+ ]
+}
