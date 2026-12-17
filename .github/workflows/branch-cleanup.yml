@@ -1,0 +1,31 @@
+name: Branch cleanup
+# Manual only (founder-approved cleanup, Dec 17, 2026). Deletes branches whose pull request has merged and
+# nothing was pushed after; never held release branches (closed, unmerged), open pull requests or branches
+# without a pull request. Default is a dry run: dispatch with delete=true to remove them.
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: 'true to delete, anything else is a dry run'
+        default: 'false'
+      min_age_days:
+        description: 'Only branches merged at least this many days ago'
+        default: '1'
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Branch cleanup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DELETE: ${{ inputs.delete }}
+          MIN_AGE: ${{ inputs.min_age_days }}
+        run: |
+          flag=""
+          if [ "$DELETE" = "true" ]; then flag="--delete"; fi
+          python3 tools/branch_cleanup.py $flag --min-age-days "$MIN_AGE" | tee -a "$GITHUB_STEP_SUMMARY"
