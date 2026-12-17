@@ -1,24 +1,21 @@
 # Translation review: /zh/about/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `29f9b1250bca149e384b23e384f0cc2d6b9b509a28580b6503854bd5a01c8515`; 6046 tokens in, 4032 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f5a701d01c41f2ee519ec5ef745a496a79760e1d8b86a13129393c747ab947eb`; 7612 tokens in, 3916 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish having no one in charge from having no one take the lead, and demonstrating a capability from merely showing it. It also needs to clarify the project's research contribution, the founder's professional experience, and the scope of the products the project does not sell.
+Only after the fixes below. The translation should distinguish what has actually been demonstrated from what has merely been shown to be feasible, and preserve the scope of the project's product and data offerings. The investment wording in segment 33 also needs author clarification before publication.
 
 ## Findings
 
-- **F1** (major, segment 9): “无人主导” can mean that no one takes the lead or plays a dominant role. “No one in charge” is about the absence of anyone with governing authority, not the absence of leadership or influence.  
-  Proposed fix: Replace “在无人主导的情况下协调货币活动” with “在没有任何人掌管的情况下协调货币活动”.
-- **F2** (critical, segment 18): “已在实践中展示的” can mean something has merely been shown or presented. In the distinction between design, construction and demonstration, the last category is what has been shown to work.  
-  Proposed fix: Replace “已有设计的、已经建成的和已在实践中展示的” with “已有设计的、已经建成的和已经证实能做到的”.
-- **F3** (major, segment 21): “我们的贡献在于经济问题” can read as a reference to economic problems. “The economic question” means the research question the project poses.  
-  Proposed fix: Replace “我们的贡献在于经济问题和证据标准。” with “我们的贡献在于所提出的经济学问题和所采用的证据标准。”
-- **F4** (major, segment 33): “信贷审批” can imply responsibility for approving loans. “Credit underwriting” describes assessing credit risk and reviewing applications; it does not necessarily imply final approval authority.  
-  Proposed fix: Replace “曾在大型金融机构从事销售、运营和信贷审批工作” with “曾在大型金融机构从事销售、运营以及信贷风险评估与审核工作”.
-- **F5** (major, segment 35): “交易所” names a type of institution, so “交易所产品” can be read as products offered by exchanges. The English lists exchange as a product category, alongside finance, custody and analytics.  
-  Proposed fix: Replace “不出售其所研究的金融、交易所、托管或分析产品” with “不出售其所研究的金融类、交易类、托管类或分析类产品”.
+- **F1** (critical, segment 18): “已经证实能做到的” means that feasibility has been established. “What has been demonstrated” refers to what the project has actually shown, not just what it has shown it can do.  
+  Proposed fix: 我们把三件事分开：已有设计的、已经建成的，以及已经通过实际结果展示的。
+- **F2** (major, segment 35): “交易类” broadens “exchange products” to trading-related products generally, expanding the scope of the no-sales statement.  
+  Proposed fix: The Economic Node 不出售其所研究的金融产品、交易所产品、托管产品或分析产品。
+- **F3** (major, segment 36): “按机构需要提供本项目的指标数据” can mean supplying existing data on request. “Prepare custom data cuts” says the project can tailor the extract itself.  
+  Proposed fix: 它还可以按机构的需求从本项目的指标数据中选取并整理数据，供该机构自用：既可一次性提供提取的数据，也可提供持续维护且附有说明文档的数据馈送。
 
 ## Could not verify
 
-Nothing listed.
+- Segment 27: In “how to verify one,” the English does not explicitly say whether “one” refers to a timestamp, a proof, or a protocol.
+- Segment 33: “An early-stage investor in Bitcoin and technology companies” can refer either to direct investment in Bitcoin alongside investment in technology companies, or to investment in Bitcoin companies and technology companies. “投资比特币和科技公司” chooses the first reading; if the authors intend the second, use “曾作为早期投资者投资比特币相关公司和科技公司”.

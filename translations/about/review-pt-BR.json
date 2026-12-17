@@ -1,59 +1,66 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "cfa1410437c95b8147627460fe2277f8ee3f4abe8903a30257978ccb5a438c72",
- "source_sha256": "068743c4f3947706a949cf22653c3ab4476685a392585203ee39fbdaff08fa76",
- "round": 2,
+ "translation_sha256": "00373eade3cb2cab648decc34358fb7cdfed43ad901684e2715210893baaf53c",
+ "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26556,
- "tokens_in": 6078,
- "tokens_out": 3299,
- "cost_usd": 0.0226,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33439,
+ "tokens_in": 7632,
+ "tokens_out": 3461,
+ "cost_usd": 0.0249,
  "usage": {
-  "prompt_tokens": 6078,
-  "completion_tokens": 3299,
-  "total_tokens": 9377,
+  "prompt_tokens": 7632,
+  "completion_tokens": 3461,
+  "total_tokens": 11093,
   "prompt_tokens_details": {
-   "cached_tokens": 2610,
+   "cached_tokens": 4162,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2881,
+   "reasoning_tokens": 2966,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify who makes the research design decisions, what readers can verify, and what the founder’s investment experience covers.",
+ "verdict": "Only after the fixes below. The translation should identify surveys as a specific source of evidence, clarify what readers can verify, and make clear that “early-stage” describes the investments rather than the investor.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 24,
-   "problem": "“Toma as decisões de desenho que lhe são apresentadas” can mean the director is presented with decisions already made. The English says the director makes the decisions referred to them.",
-   "fix": "O Fundador e Diretor de Pesquisa também decide sobre as questões de desenho da pesquisa que lhe são submetidas."
+   "segment": 9,
+   "problem": "“Por meio de pesquisas” can mean through research or studies generally. “Surveys” identifies a specific way economists collect evidence.",
+   "fix": "os economistas o estudam por meio de levantamentos, amostras e estatísticas oficiais."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 25,
-   "problem": "“Como nos verificar” reads like an invitation to verify the project’s identity. The heading introduces ways to check the project’s claims about how it works.",
-   "fix": "Como verificar nossas afirmações"
+   "problem": "“Como nos verificar” can read as an invitation to verify the project's identity. The heading introduces ways to check its work and its claims about how it operates.",
+   "fix": "Como verificar nosso trabalho"
   },
   {
    "id": "F3",
    "severity": "major",
+   "segment": 27,
+   "problem": "In “Nossos métodos explicam como verificar um deles,” “deles” can point to “métodos,” suggesting that the instructions explain how to verify one of the methods rather than a timestamp.",
+   "fix": "<a href=\"/methods/\">Nossos métodos</a> explicam como verificar um carimbo de tempo."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
    "segment": 33,
-   "problem": "“Experiência com investimentos em estágio inicial em empresas ligadas ao Bitcoin e em empresas de tecnologia” does not clearly say the founder was an investor. It also assumes that “companies” applies to both “Bitcoin” and “technology,” ruling out the possible reading that the founder invested in Bitcoin itself.",
-   "fix": "If Bitcoin itself is meant, use “experiência como investidor em estágio inicial tanto em Bitcoin quanto em empresas de tecnologia”. If both refer to companies, use “experiência como investidor em estágio inicial em empresas ligadas ao Bitcoin e em empresas de tecnologia”."
+   "problem": "“Investidor em estágio inicial” can suggest that the founder was at an early stage as an investor. The English describes the stage at which the investments were made.",
+   "fix": "If the English means companies in both sectors: “e experiência como investidor em empresas em estágio inicial, tanto ligadas ao Bitcoin quanto do setor de tecnologia.” If it means Bitcoin itself and technology companies: “e experiência como investidor nas fases iniciais do Bitcoin e de empresas de tecnologia.”"
   }
  ],
  "could_not_verify": [
-  "Segment 33: The English alone does not establish whether “Bitcoin” refers to the asset or modifies “companies.”"
+  "Segment 33: The English does not unambiguously establish whether “Bitcoin and technology companies” means Bitcoin itself and technology companies, or Bitcoin-related companies and technology companies."
  ],
  "responses": {}
 }

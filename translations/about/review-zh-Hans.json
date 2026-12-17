@@ -1,71 +1,60 @@
 {
  "page": "/about/",
  "lang": "zh-Hans",
- "translation_sha256": "29f9b1250bca149e384b23e384f0cc2d6b9b509a28580b6503854bd5a01c8515",
- "source_sha256": "068743c4f3947706a949cf22653c3ab4476685a392585203ee39fbdaff08fa76",
- "round": 2,
+ "translation_sha256": "f5a701d01c41f2ee519ec5ef745a496a79760e1d8b86a13129393c747ab947eb",
+ "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25142,
- "tokens_in": 6046,
- "tokens_out": 4032,
- "cost_usd": 0.0262,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32072,
+ "tokens_in": 7612,
+ "tokens_out": 3916,
+ "cost_usd": 0.0272,
  "usage": {
-  "prompt_tokens": 6046,
-  "completion_tokens": 4032,
-  "total_tokens": 10078,
+  "prompt_tokens": 7612,
+  "completion_tokens": 3916,
+  "total_tokens": 11528,
   "prompt_tokens_details": {
-   "cached_tokens": 2610,
+   "cached_tokens": 4162,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3391,
+   "reasoning_tokens": 3395,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish having no one in charge from having no one take the lead, and demonstrating a capability from merely showing it. It also needs to clarify the project's research contribution, the founder's professional experience, and the scope of the products the project does not sell.",
+ "verdict": "Only after the fixes below. The translation should distinguish what has actually been demonstrated from what has merely been shown to be feasible, and preserve the scope of the project's product and data offerings. The investment wording in segment 33 also needs author clarification before publication.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 9,
-   "problem": "“无人主导” can mean that no one takes the lead or plays a dominant role. “No one in charge” is about the absence of anyone with governing authority, not the absence of leadership or influence.",
-   "fix": "Replace “在无人主导的情况下协调货币活动” with “在没有任何人掌管的情况下协调货币活动”."
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“已经证实能做到的” means that feasibility has been established. “What has been demonstrated” refers to what the project has actually shown, not just what it has shown it can do.",
+   "fix": "我们把三件事分开：已有设计的、已经建成的，以及已经通过实际结果展示的。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“已在实践中展示的” can mean something has merely been shown or presented. In the distinction between design, construction and demonstration, the last category is what has been shown to work.",
-   "fix": "Replace “已有设计的、已经建成的和已在实践中展示的” with “已有设计的、已经建成的和已经证实能做到的”."
+   "severity": "major",
+   "segment": 35,
+   "problem": "“交易类” broadens “exchange products” to trading-related products generally, expanding the scope of the no-sales statement.",
+   "fix": "The Economic Node 不出售其所研究的金融产品、交易所产品、托管产品或分析产品。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 21,
-   "problem": "“我们的贡献在于经济问题” can read as a reference to economic problems. “The economic question” means the research question the project poses.",
-   "fix": "Replace “我们的贡献在于经济问题和证据标准。” with “我们的贡献在于所提出的经济学问题和所采用的证据标准。”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“信贷审批” can imply responsibility for approving loans. “Credit underwriting” describes assessing credit risk and reviewing applications; it does not necessarily imply final approval authority.",
-   "fix": "Replace “曾在大型金融机构从事销售、运营和信贷审批工作” with “曾在大型金融机构从事销售、运营以及信贷风险评估与审核工作”."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“交易所” names a type of institution, so “交易所产品” can be read as products offered by exchanges. The English lists exchange as a product category, alongside finance, custody and analytics.",
-   "fix": "Replace “不出售其所研究的金融、交易所、托管或分析产品” with “不出售其所研究的金融类、交易类、托管类或分析类产品”."
+   "segment": 36,
+   "problem": "“按机构需要提供本项目的指标数据” can mean supplying existing data on request. “Prepare custom data cuts” says the project can tailor the extract itself.",
+   "fix": "它还可以按机构的需求从本项目的指标数据中选取并整理数据，供该机构自用：既可一次性提供提取的数据，也可提供持续维护且附有说明文档的数据馈送。"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Segment 27: In “how to verify one,” the English does not explicitly say whether “one” refers to a timestamp, a proof, or a protocol.",
+  "Segment 33: “An early-stage investor in Bitcoin and technology companies” can refer either to direct investment in Bitcoin alongside investment in technology companies, or to investment in Bitcoin companies and technology companies. “投资比特币和科技公司” chooses the first reading; if the authors intend the second, use “曾作为早期投资者投资比特币相关公司和科技公司”."
+ ],
  "responses": {}
 }

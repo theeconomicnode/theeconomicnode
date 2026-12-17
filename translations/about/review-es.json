@@ -1,68 +1,52 @@
 {
  "page": "/about/",
  "lang": "es",
- "translation_sha256": "e85dc1a0140834ab3977df07107da15d1cbd83a8d88f6c22dd8875157a917b29",
- "source_sha256": "068743c4f3947706a949cf22653c3ab4476685a392585203ee39fbdaff08fa76",
- "round": 2,
+ "translation_sha256": "55b6be6ad62b00240c650534c99ecae027c7027786417b38e28277e115ab8f76",
+ "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26859,
- "tokens_in": 6099,
- "tokens_out": 3407,
- "cost_usd": 0.0231,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33816,
+ "tokens_in": 7669,
+ "tokens_out": 3033,
+ "cost_usd": 0.0228,
  "usage": {
-  "prompt_tokens": 6099,
-  "completion_tokens": 3407,
-  "total_tokens": 9506,
+  "prompt_tokens": 7669,
+  "completion_tokens": 3033,
+  "total_tokens": 10702,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2610,
+   "cache_write_tokens": 4162,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2852,
+   "reasoning_tokens": 2695,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas y aclarar si el segmento 33 se refiere a inversiones tempranas en Bitcoin directamente o a inversiones en empresas de Bitcoin.",
+ "verdict": "Only after the fixes below. Clarify what readers can verify in segment 25 and confirm the scope of the founder’s investment experience before finalizing segment 33.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "«Funcionan hoy», aplicado en particular a los protocolos, puede afirmar que son eficaces. «Are running today» solo indica que el nodo está en funcionamiento y que los escaneos y protocolos ya se ejecutan o aplican; no dice que su eficacia se haya demostrado.",
-   "fix": "El nodo completo está en funcionamiento, los escaneos de datos se ejecutan y los protocolos congelados se aplican en la actualidad."
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Cómo comprobarnos” is an unnatural calque that can sound like an invitation to verify the project's identity. The heading introduces ways to check its claims about how it works.",
+   "fix": "Cómo comprobar lo que afirmamos"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 31,
-   "problem": "En «El DOI de un estudio aparece en su página una vez depositado», «depositado» puede leerse como referido al DOI, cuando lo que se deposita en Zenodo es el estudio.",
-   "fix": "El DOI aparece en la página del estudio una vez que el estudio se deposita en Zenodo."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
    "segment": 33,
-   "problem": "«Evaluación y aprobación de créditos» atribuye al fundador una función de aprobación. «Credit underwriting» identifica el trabajo de evaluación del riesgo para determinar si procede conceder crédito y en qué condiciones, sin precisar si el fundador tenía autoridad para aprobarlo.",
-   "fix": "Una trayectoria en ventas, operaciones y evaluación del riesgo para la concesión de créditos en grandes instituciones financieras."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 33,
-   "problem": "«En empresas de Bitcoin y de tecnología» da por hecho que «companies» se aplica tanto a «Bitcoin» como a «technology». El inglés también permite leer que el fundador invirtió directamente en Bitcoin y, por separado, en empresas tecnológicas.",
-   "fix": "Si se refiere a inversión directa en Bitcoin, usar «y experiencia como inversor temprano en Bitcoin y como inversor en empresas tecnológicas en etapas iniciales». Si ambos términos describen empresas, conservar la traducción actual."
+   "problem": "“En empresas de Bitcoin y de tecnología” makes both investments company investments. The English “in Bitcoin and technology companies” can also refer to investing in Bitcoin itself and in technology companies. Those readings describe different experience.",
+   "fix": "If the author means Bitcoin itself, use “y experiencia como inversor en etapas tempranas en Bitcoin y en empresas tecnológicas”. If the author means Bitcoin companies and technology companies, retain the current wording."
   }
  ],
  "could_not_verify": [
-  "El texto no permite determinar si «Bitcoin» en el segmento 33 designa una inversión directa o un tipo de empresa."
+  "Segment 33: The supplied text does not establish whether “Bitcoin” refers to bitcoin itself or to Bitcoin companies. Segment 34 discloses current holdings of both kinds but does not resolve which early-stage investment experience segment 33 describes."
  ],
- "responses": {
-  "F4": "rejected: 'Bitcoin and technology companies' means companies in both cases (the next paragraph speaks of investments in Bitcoin-related companies); the current wording matches."
- }
+ "responses": {}
 }

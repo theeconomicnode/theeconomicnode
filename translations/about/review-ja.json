@@ -1,87 +1,94 @@
 {
  "page": "/about/",
  "lang": "ja",
- "translation_sha256": "fc8e628bba9244eb7d6d8b2e35b4de8687f8d3727aa524ec9b842f800023d6ce",
- "source_sha256": "068743c4f3947706a949cf22653c3ab4476685a392585203ee39fbdaff08fa76",
- "round": 2,
+ "translation_sha256": "4593e8e52de825e10941c32615018f9dc3b9ef68a34c0c07201b0784f1a5b171",
+ "source_sha256": "31a7011227bd17316938f5752e5922701a859de081e2be24f297d62c2fa5f5ea",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 28054,
- "tokens_in": 6791,
- "tokens_out": 6441,
- "cost_usd": 0.039,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34999,
+ "tokens_in": 8371,
+ "tokens_out": 5788,
+ "cost_usd": 0.0373,
  "usage": {
-  "prompt_tokens": 6791,
-  "completion_tokens": 6441,
-  "total_tokens": 13232,
+  "prompt_tokens": 8371,
+  "completion_tokens": 5788,
+  "total_tokens": 14159,
   "prompt_tokens_details": {
-   "cached_tokens": 2610,
+   "cached_tokens": 4162,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5524,
+   "reasoning_tokens": 4726,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the exact scope of the AI-review and editorial-independence disclosures, and clarify what Bitcoin behaviour the project studies and which proposals it welcomes.",
+ "verdict": "Only after the fixes below. The Japanese needs to preserve what readers can verify, distinguish what the project is not from what it does not do, and match the English commitments on disclosure timing and editorial independence.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 4,
-   "problem": "「観察可能な歴史、構造、行動」 does not say whose behaviour is observed, and 「行動」 can suggest people's actions. The English refers to Bitcoin's own history, structure and behaviour as a system.",
-   "fix": "これは、ビットコインの観察可能な履歴、構造、挙動をもとに、ビットコインを通貨・経済システムとして研究するものです。"
+   "segment": 10,
+   "problem": "「中央の権威がルールを定めないとき」 can read as a situation in which an existing central authority refrains from setting the rules. The English describes a system in which no central authority sets them.",
+   "fix": "「中央の権威がルールを定めないとき」を「ルールを定める中央機関がない状況で」に変更します。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "「レビューは、別の開発元の AI システムが担当します」 assigns reviewing as a whole to the separate developer's systems. The English says that those systems perform reviews, not that they perform every review.",
-   "fix": "研究作業の大部分（分析、コード作成、原稿作成、再現、レビュー）は AI システムが行い、別の開発元の AI システムによるレビューも受けます。"
+   "severity": "major",
+   "segment": 15,
+   "problem": "「確認できる方法」 can mean methods for checking something rather than methods that can themselves be checked. 「検証は…固定され」 also obscures that the tests themselves are fixed before the confirming run.",
+   "fix": "<b>検証可能な方法</b><span>テストの内容は確認のための実行前に固定し、その後、別の AI レビュアーが批判的に検討します。</span>"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "「使用したモデルの名称が明記されています」 says the model names are stated clearly, but does not preserve the commitment to identify the exact models used. A model-family name alone could satisfy the Japanese wording.",
-   "fix": "各研究の資料には、実際に使用したモデルを正確に特定できる名称が記載されています。"
+   "severity": "major",
+   "segment": 19,
+   "problem": "「私たちが行わないこと」 introduces activities the project does not undertake. “What we are not” instead distinguishes the research from market signals, conventional on-chain analytics, and investment advice.",
+   "fix": "私たちの研究と区別すべきもの"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "「商品やサービスを販売しません」 extends the no-sale commitment from the products investigated to services generally within the scope of the investigation, even when those services are not offered as products.",
-   "fix": "The Economic Node は、金融、取引所、カストディ、分析の各分野で、自らが調査対象とする商品を販売しません。"
+   "severity": "major",
+   "segment": 27,
+   "problem": "「実行前に固定された検証」 refers to verification in general rather than to the specific tests fixed before the run.",
+   "fix": "<b>実行前に固定したテスト</b>"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "「方法、知見、公開を左右することは決してありません」 can be read as a guarantee that funders and clients never sway these matters. The English rules out their control, not every form of influence.",
-   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、方法、知見、公開に関する決定権を持つことは決してありません。"
+   "severity": "major",
+   "segment": 27,
+   "problem": "「検証方法」 leaves the object of verification unstated. In context, “verify one” refers to verifying an individual protocol timestamp, not to checking the study in general.",
+   "fix": "個々のタイムスタンプの検証方法は、<a href=\"/methods/\">私たちの方法</a>で説明しています。"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 36,
-   "problem": "「厳選した」 adds a claim of stringent selection to the neutral 'selected professional engagements.'",
-   "fix": "案件を選んで専門業務も引き受けています"
+   "severity": "critical",
+   "segment": 34,
+   "problem": "「業務を引き受ける前」 specifically promises disclosure before accepting an assignment. “Before an engagement” does not specify acceptance as the cutoff.",
+   "fix": "研究に関連する利害関係は、その研究のページで読者に開示し、業務に先立ってクライアントにも開示します。"
   },
   {
    "id": "F7",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "「決定権を持つことは決してありません」 rules out formal decision-making authority, but it does not rule out funders or clients controlling methods, findings, or publication in practice. The English rules out control itself.",
+   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、方法、知見、公開が資金提供者やクライアントの意向で決まることは一切ありません。"
+  },
+  {
+   "id": "F8",
    "severity": "major",
    "segment": 36,
-   "problem": "「その仕事に関連する提案」 most readily refers to the professional engagements just listed, narrowing the invitation. The English refers to proposals relevant to The Economic Node's work.",
-   "fix": "The Economic Node の活動に関連する提案を歓迎します。"
+   "problem": "「指標の特注データ」 does not make clear that the offer is a tailored selection of data from the project's own measures, rather than bespoke measures. 「維持・文書化されたフィード」 also obscures the distinction between a one-off extract and a feed that is kept up over time.",
+   "fix": "また、組織が自ら利用できるよう、The Economic Node の指標データから要望に応じた範囲を選び、一回限りの抽出データ、または継続的に維持管理され、文書化されたデータフィードとして用意することもできます。"
   }
  ],
  "could_not_verify": [
-  "Segment 33: 'an early-stage investor in Bitcoin and technology companies' could mean investment in Bitcoin itself and in technology companies, or investment in Bitcoin companies and technology companies. 「ビットコインやテクノロジー企業への」 favors the first reading; the intended scope cannot be verified from the supplied text."
+  "Segment 33: “an early-stage investor in Bitcoin and technology companies” can refer to investing in bitcoin itself and in technology companies, or to investing in Bitcoin companies and technology companies. The Japanese takes the first reading; the supplied text does not establish which was intended."
  ],
  "responses": {}
 }
