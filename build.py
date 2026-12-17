@@ -1497,8 +1497,12 @@ def revision_log(entry):
     rows = ''.join(f'<tr><td>{long_date(c["date"])}</td><td>{e(str(c.get("version", "")))}</td><td>{e(CHANGE_TYPE_LABEL.get(c.get("type") or "revision", (c.get("type") or "revision").capitalize()))}</td>'
                    f'<td>{e(c["text"])}' + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '') + '</td>'
                    f'<td>{"Yes" if c.get("affects_conclusion") else "No"}' + (f'. {e(c["affects"])}' if c.get('affects') else '') + '</td></tr>' for c in log)
+    un = updated_note(study_json(entry['slug']), entry.get('date'))
+    # latest finding / number / chart / interpretation / literature change, as logged material only (founder, Dec 17, 2026:
+    # not a box at the top of the page); kept in English in every language so a new one never takes a translation offline
+    latest = (f'<!--tr-keep:inline--><p class="muted"><b>Latest substantive update, {month_year(un[0])}:</b> {e(un[1])}</p><!--/tr-keep-->' if un else '')
     return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
-            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>'
+            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>' + latest +
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
@@ -1603,8 +1607,6 @@ def corrections_body():
 BUILD_CSS = ('<style id="build-parts">'
              # Site UI/UX audit (Dec 13, 2026): header Subscribe link, five header links on one row at 390px, usable tap
              # heights for the use bar, per-chart controls and footer links, and long identifiers that wrap.
-             # "Updated <Month Year>" note under a revised study's title (founder, Dec 17, 2026)
-             '.updated-note{font-family:var(--sans);font-size:var(--t-small);line-height:1.45;color:var(--ink2);background:var(--soft);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 18px}.updated-note b{color:var(--ink)}.updated-note a{white-space:nowrap}'
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
              '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
@@ -2748,12 +2750,6 @@ def finish_study_pages():
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
                 if lr and ' · Last revised ' not in new:
                     new = re.sub(r'(<p class="kicker">.*?)(</span></p>)', lambda m: m.group(1) + f' · Last revised {long_date(lr)}' + m.group(2), new, count=1, flags=re.S)
-                un = updated_note(sj, s.get('date'))
-                new = re.sub(r'<!--tr-keep:inline--><p class="updated-note">.*?<!--/tr-keep-->\n?', '', new, flags=re.S)
-                if un:
-                    # kept as it is in every language (tr-keep): a new note never takes a translation offline
-                    new = new.replace('</h1>', f'</h1>\n<!--tr-keep:inline--><p class="updated-note"><b>Updated {month_year(un[0])}:</b> {html.escape(un[1])} '
-                                      f'<a href="#revisions">What changed</a></p><!--/tr-keep-->', 1)
                 vs = superseded_versions(s['slug'])
                 if vs and 'class="earlier-versions"' not in new:
                     links = ', '.join(f'<a href="/research/{s["slug"]}/v{html.escape(v)}/">version {html.escape(v)}</a>' for v, _ in vs)
