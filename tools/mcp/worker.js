@@ -61,7 +61,7 @@ async function catalogue(env) {
 }
 
 const words = (s) => (String(s || '').toLowerCase().normalize('NFKD').match(/[a-z0-9]+/g) || [])
-  .map((w) => (w.length > 4 && w.endsWith('s') ? w.slice(0, -1) : w));
+  .map((w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w));
 const STOP = new Set('a an and are as at be by do does for from how in is it of on or that the this to was what when which who why with'.split(' '));
 
 // Simple field-weighted keyword score: enough for a corpus of tens of items, and fully explainable.
@@ -327,7 +327,7 @@ async function readRange(env, url, from, to) {
 
 async function csvHeader(env, url) {
   const key = 'header:' + url, hit = memo.get(key);
-  if (hit) return hit.value;
+  if (hit && Date.now() - hit.at < CACHE_SECONDS * 1000) return hit.value;
   const head = await readRange(env, url, 0, 16383);
   const nl = head.indexOf(10);
   if (nl < 0) throw new ToolError('The data file has no header line.');
@@ -344,6 +344,11 @@ export async function scanCsv(env, url, where, cursor, limit) {
   const bad = where.filter((_, i) => idx[i][0] < 0).map(([k]) => k);
   if (bad.length) throw new ToolError(`Unknown column(s): ${bad.join(', ')}. Columns: ${columns.join(', ')}.`);
   let pos = Math.max(end, cursor || 0), scanned = 0;
+  if (pos > end && (await readRange(env, url, pos - 1, pos - 1))[0] !== 10) {
+    throw new ToolError('cursor must be the next_cursor value from an earlier read_data call on this file.');
+  }
+  // Pre-filter on the raw line only for values a CSV writes unchanged (a quote is written doubled).
+  const plain = where.filter(([, v]) => !v.includes('"'));
   const rows = [];
   while (scanned < SCAN_BUDGET) {
     const bytes = await readRange(env, url, pos, pos + CHUNK - 1);
@@ -359,7 +364,7 @@ export async function scanCsv(env, url, where, cursor, limit) {
       if (nl < 0) nl = text.length;
       const line = text.charCodeAt(nl - 1) === 13 ? text.slice(start, nl - 1) : text.slice(start, nl);
       start = nl + 1;
-      if (!line || (where.length && !where.every(([, v]) => line.includes(v)))) continue;  // cheap pre-filter
+      if (!line || (plain.length && !plain.every(([, v]) => line.includes(v)))) continue;  // cheap pre-filter
       const cells = parseCsvLine(line);
       if (idx.some(([i, v]) => cells[i] !== v)) continue;
       rows.push(Object.fromEntries(columns.map((h, i) => [h, cells[i] ?? ''])));
@@ -492,7 +497,9 @@ export async function handleRequest(request, env = {}) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (url.pathname === '/' || url.pathname === '') {
     const site = env.SITE || 'https://theeconomicnode.com';
-    return new Response(`The Economic Node research MCP server (read-only, published research only).\n\nMCP endpoint: ${url.origin}/mcp\nHow to connect: ${site}/data/mcp/\n`,
+    return new Response(`The Economic Node research MCP server (read-only, published research only).\n\n`
+      + `Add this address as a remote MCP server (connector) in your AI tool: ${url.origin}/mcp\n`
+      + `No sign-in or key. Research: ${site}/research/  Data: ${site}/data/\n`,
       { headers: { ...CORS, 'Content-Type': 'text/plain; charset=utf-8' } });
   }
   if (url.pathname !== '/mcp' && url.pathname !== '/mcp/') return json(404, rpcError(null, -32601, 'Not found. The MCP endpoint is /mcp.'));

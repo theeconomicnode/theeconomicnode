@@ -10,7 +10,7 @@ export function siteFetch(dist, { site = 'https://theeconomicnode.com', ranges =
     if (!url.startsWith(site + '/')) return new Response('not found', { status: 404 });
     let p = path.join(dist, decodeURIComponent(new URL(url).pathname));
     if (p.endsWith('/')) p = path.join(p, 'index.html');
-    if (!p.startsWith(path.resolve(dist)) || !fs.existsSync(p)) return new Response('not found', { status: 404 });
+    if (path.relative(path.resolve(dist), p).startsWith('..') || !fs.existsSync(p)) return new Response('not found', { status: 404 });
     const bytes = fs.readFileSync(p);
     const m = /^bytes=(\d+)-(\d+)$/.exec((init && init.headers && init.headers.Range) || '');
     if (m && ranges) {  // like the live site: answer a byte range with 206 (416 past the end)

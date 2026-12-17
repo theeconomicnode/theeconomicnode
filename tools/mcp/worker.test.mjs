@@ -215,3 +215,18 @@ test('only the public site is ever read', async () => {
 test('csv parser handles quotes', () => {
   assert.deepEqual(parseCsvLine('a,"b,c","d ""e"""'), ['a', 'b,c', 'd "e"']);
 });
+
+test('review fixes: short plurals, quoted values, bad cursors', async () => {
+  const fee = (await call('search_research_index', { query: 'fee' })).structuredContent;
+  assert.ok(fee.works.length > 0);
+  const quoted = 'https://theeconomicnode.com/data/q/v1/q.csv';
+  const csv = 'label,n\nplain,1\n"5 ""round"" points",2\n';
+  const e = { ...env, fetch: async (u, i) => (u === quoted ? (() => { const b = new TextEncoder().encode(csv);
+    const m = /bytes=(\d+)-(\d+)/.exec(i.headers.Range); return new Response(b.subarray(+m[1], +m[2] + 1), { status: 206 }); })() : env.fetch(u, i)) };
+  const { scanCsv } = await import('./worker.js');
+  const r = await scanCsv(e, quoted, [['label', '5 "round" points']], 0, 10);
+  assert.equal(r.rows.length, 1);
+  const s = studies[0];
+  const bad = await call('read_data', { study: s.url, cursor: '1001' });
+  assert.equal(bad.isError, true);
+});
