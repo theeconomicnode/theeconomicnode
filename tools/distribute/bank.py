@@ -223,7 +223,14 @@ def queued_ids(slug):
 
 def sent_ids(slug, state):
     root = os.path.join(state, 'posts') if state else ''
-    return {d.rsplit('-bank-', 1)[1] for d in (os.listdir(root) if root and os.path.isdir(root) else []) if f'-{slug}-bank-' in d}
+    sent = {d.rsplit('-bank-', 1)[1] for d in (os.listdir(root) if root and os.path.isdir(root) else []) if f'-{slug}-bank-' in d}
+    return sent | held_ids(slug)
+
+
+def held_ids(slug):
+    """Bank posts moved to distribution/held/ (with a HELD.md reason) are never released again."""
+    held = os.path.join(q.ROOT, 'distribution', 'held')
+    return {d.rsplit('-bank-', 1)[1] for d in (os.listdir(held) if os.path.isdir(held) else []) if f'-{slug}-bank-' in d}
 
 
 def render_graphic(b, p, url, folder):
@@ -290,7 +297,7 @@ def queue_initial(b, after=None, extra_taken=()):
     discovery post takes launch + 2). Returns [(post id, date)]."""
     slug = b['slug']
     launch = launch_day(slug)
-    done = queued_ids(slug)
+    done = set(queued_ids(slug)) | held_ids(slug)
     todo = [p for p in b['post'] if p.get('status') == 'initial' and p.get('use') not in CARRIED and p['id'] not in done]
     todo.sort(key=lambda p: PRIORITIES.index(p['priority']))
     posts, _ = q.load_all()
