@@ -1,0 +1,321 @@
+{
+ "lang": "hi",
+ "source": "/methods/notes/asking-an-ai-about-a-study/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Chat with an AI about any of our studies",
+   "tr": ""
+  },
+  {
+   "kind": "description",
+   "en": "Have a Bitcoin study explained your way, ask questions, explore its data and look for your own discoveries with an AI, keeping answers true to the study.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Chat with an AI about any of our studies",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "You can talk any of our studies through with an AI assistant, such as ChatGPT, Claude or one on your own computer. Have it explained in your own terms, ask the questions the page didn't answer for you, dig into the data, and look for patterns of your own. Each study comes with a short briefing for your assistant, so the conversation stays true to what we actually found.",
+   "tr": ""
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What you can do",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Have it explained your way.</b> \"Explain this like I'm new to Bitcoin.\" \"Give me the version for an economist.\" \"Use an everyday example.\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ask your own questions.</b> \"Why does it matter whether amounts are round in dollars?\" \"What would change the conclusion?\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Probe the data.</b> Every study publishes its data free to use. An assistant that can run code can load it, redraw a chart for a different period, or check a number for you.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Look for your own discoveries.</b> Ask it to look for something the study didn't test, such as another year, another size of payment, or another way of counting. What you find is your own exploration, not a finding of ours. If it looks important, <a href=\"/challenge/\">tell us</a>.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Start in one click",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "On every study page, the <b>Use this study</b> bar, at the top and again after the article, has <b>Ask your AI</b>. Choose ChatGPT or Claude to open a new conversation with a starting message already written, or <b>Copy prompt</b> and paste it into any other assistant. The prompt points your assistant to the study and its briefing, asks for a short plain-language summary, and then lets you lead. Nothing is sent to us or through us. The conversation happens entirely in your assistant.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The rest of this note explains what the briefing contains, how to use it with assistants that can't open web links, and how to check an answer.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The AI context file",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a plain-text file at <code>/research/&lt;study&gt;/ai-context.md</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> it is <a href=\"/research/does-anyone-price-in-bitcoin/ai-context.md\">does-anyone-price-in-bitcoin/ai-context.md</a>. It is generated automatically from the published study only, adds nothing of its own, and contains:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules for the assistant:</b> use only published numbers; give the finding's id when stating it; keep the evidence labels apart; mark its own reasoning as its own; say so if it cannot open the file; no financial advice.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>The study in brief:</b> the question, the one-sentence finding, the research outcome, the population, period and measure, and what it does not show.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Every finding with its label,</b> for example \"F1 [confirmatory; observation; supported; test T2]\", and a link to it on the page.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>The limitations,</b> the questions the study leaves open, and a map of where each chart and table sits on the page.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The labels are the most useful part. <b>Confirmatory</b> means tested against a prediction and decision rules specified before the confirming test was run. Whether the test was designed before the relevant data was examined is stated separately. <b>Exploratory</b> means noticed or investigated without that prior confirmation design. <b>Interpretive</b> means our reading of what the results mean. An assistant that keeps these apart gives you a far more accurate picture than one that treats every sentence as equally established.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Option 1: any assistant, including one on your own computer",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The most portable way works with every assistant, including open-weight models run locally with free tools, which cannot browse the web:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Download the study's <code>ai-context.md</code>.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Attach it to the conversation, or paste its contents in.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Ask your question, and add one line: \"Answer only from this file; quote finding ids; tell me when the study doesn't say.\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Because the file travels with your question, the answer does not depend on what the model remembers, on whether it can browse, or on any service staying online. The file is about 1,800 words for that study, small enough for any current model.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Option 2: the buttons on the study page",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ask your AI</b> in the study's <b>Use this study</b> bar has three buttons: <b>Copy prompt</b>, <b>ChatGPT</b> and <b>Claude</b>. All three use the same prompt, which points the assistant to the study page and its context file and sets out the ground rules:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Copy prompt</b> works with any assistant that can open web links. The ChatGPT and Claude buttons open a new conversation with the prompt already filled in. Those prefill links are not official features of either service and may change or stop working; both buttons also copy the prompt, so if the box opens empty, paste it. Nothing is sent to us or through us: the buttons are ordinary links, and the conversation happens entirely in your assistant.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Questions that work well",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "\"Explain this study to me as if I were a small-business owner who accepts bitcoin.\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "\"Load the yearly data and show me how the 2017 numbers compare with 2025.\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "\"Which findings are confirmatory and which are interpretive?\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "\"Why doesn't the dollar-rounding result show that prices are set in dollars?\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "\"Explain finding F4 and the limitation that matters most for it.\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "\"What does the study leave open, and what data would answer it?\"",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Questions that ask the assistant to go beyond the study, such as forecasts, advice or what people \"really\" intend, are where it is most likely to fill the gap with its own guesses. The file tells it to mark those as its own; check that it does.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Check the answer",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Two quick checks catch most problems:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Every finding cited by id.</b> Follow the id to the page (for example <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">#finding-F1</a>) and compare the wording.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Every number published.</b> This short Python script, using the standard library only, lists any number in an answer that does not appear anywhere in the study's context file:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Save an answer as <code>answer.txt</code> and run <code>python3 check.py https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/ai-context.md answer.txt</code>. Given this example answer:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "it prints <code>not in the study's file: 4.5</code>. The first sentence is the study's; the second is not.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "This is a deliberately crude check. It catches some numbers that do not appear in the study file, but it cannot verify that a number is attached to the correct finding, population, period or measure. It may also flag legitimate numbers written in a different format. Treat it as a warning system, not a verification tool. Always check the finding itself.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Across all our studies",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "For questions that span several studies, <a href=\"/llms-full.txt\">llms-full.txt</a> lists every published finding with its evidence label, status, limitations and our measure definitions in one plain-text file, and each study's <code>/data/&lt;study&gt;/facts.json</code> holds the same in a structured form for software. Both work the same way as the context file: attach or link them, and ask the assistant to stay within them. These files provide a starting point for questions across studies; for a detailed question about a particular result, use that study's own context file and published page.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "An assistant's answer is the assistant's, not ours: we have not reviewed it, and the study page is always the authority. If an assistant attributes something to us that the study does not say, the study is right. If you think the study itself is wrong, <a href=\"/challenge/\">challenge it</a>.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Chat with an AI about any of our studies. Methods note. https://theeconomicnode.com/methods/notes/asking-an-ai-about-a-study/",
+   "tr": ""
+  }
+ ]
+}
