@@ -117,6 +117,12 @@ def main(argv):
     ids, bad = set(), bool(errors)
     for e in errors:
         print(f'ERROR {e}')
+    if os.path.isfile(os.path.join(q.QUEUE, '_review_batch.json')):
+        # a paid nightly batch of post reviews: merging before it is collected would lose it (the collector reads open
+        # pull requests only)
+        print('ERROR a post review batch is pending (distribution/queue/_review_batch.json); the review workflow collects it '
+              'within the hour. Merge after that.')
+        bad = True
     for post in posts:
         E, W = q.check_post(post, published)
         E += check_plain(post) + check_standalone(post)
