@@ -1,115 +1,73 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "id",
- "translation_sha256": "aafad3f917178847165177be77ff3cde5e2db0392c0686eba6b37728c9a32278",
- "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
+ "translation_sha256": "706f5bd12076c947f7afba7500253d0295462042bafbdb092ad074d1b6e1139a",
+ "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37554,
- "tokens_in": 9206,
- "tokens_out": 5226,
- "cost_usd": 0.0353,
+ "bytes_sent": 37758,
+ "tokens_in": 9248,
+ "tokens_out": 4176,
+ "cost_usd": 0.0301,
  "usage": {
-  "prompt_tokens": 9206,
-  "completion_tokens": 5226,
-  "total_tokens": 14432,
+  "prompt_tokens": 9248,
+  "completion_tokens": 4176,
+  "total_tokens": 13424,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4005,
+   "reasoning_tokens": 3646,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish participant enrollment from recruitment, state the upper bound established by a timestamp, and preserve what the project had not yet demonstrated publicly.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the distinction between what a timestamp proves, what it does not prove, and how the project documents whether it followed its procedure.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“Di mana kami masih kurang” describes an ongoing, unspecified shortcoming rather than saying where the project has fallen short of its standard. “Memberinya” can also point to the confirmation run rather than the tests.",
-   "fix": "Mengapa kami menuliskan uji untuk setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh cap waktu itu, dan dalam hal apa kami tidak memenuhi standar kami sendiri."
+   "problem": "“Di mana kami pernah gagal” turns falling short of the stated standard into a broader claim that the authors failed.",
+   "fix": "serta dalam hal apa kami tidak memenuhi standar tersebut."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 9,
-   "problem": "“Pasti” adds an explicit guarantee to “something will look surprising,” and “mudah sekali” strengthens “easy” to “very easy.”",
-   "fix": "Jika buku besar itu dibagi menurut tahun, ukuran output, jam dalam sehari, atau jenis script, akan ada sesuatu yang tampak mengejutkan. Jika uji dipilih setelah hasilnya terlihat, orang dapat dengan mudah, bahkan tanpa sengaja, memilih rentang waktu, ambang, atau kelompok pembanding yang membuat suatu pola tampak paling kuat."
+   "segment": 28,
+   "problem": "“Kami tidak mengklaimnya” can mean that the authors do not claim the three things themselves. The English says that they do not claim the timestamp proves those things.",
+   "fix": "Cap waktu tidak membuktikan tiga hal berikut, dan kami tidak mengklaim sebaliknya:"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 10,
-   "problem": "“Sebelum merekrut pasien” moves the registration deadline from patient enrollment to recruitment, which can begin earlier. The placement of “sejak 2005” also lets it modify recruitment rather than the journal requirement.",
-   "fix": "dan sejak 2005 jurnal kedokteran terkemuka mewajibkan uji klinis didaftarkan sebelum pasien didaftarkan sebagai peserta [2]."
+   "segment": 29,
+   "problem": "“Cap waktu mengunci dokumen” suggests that the timestamp prevents edits. It establishes which version existed by a given time; it does not lock the file.",
+   "fix": "Cap waktu mengaitkan versi dokumen dengan waktu tertentu, tetapi tidak membuktikan bagaimana kami bertindak."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 13,
-   "problem": "“Penjelasan-penjelasan pesaingnya” can mean explanations offered by competitors, rather than explanations that compete with one another.",
-   "fix": "pertanyaan dan hipotesis, termasuk penjelasan yang saling bersaing;"
+   "segment": 36,
+   "problem": "“Uji yang kriteria kelulusannya harus dipenuhi oleh hasil tersebut” can imply that a result must pass to be published. The English refers to the tests against which the published result was meant to be judged.",
+   "fix": "atau membandingkan hasil yang diterbitkan dengan uji yang menjadi tolok ukur untuk menentukan apakah hasil itu lulus."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 27,
-   "problem": "“Sudah ada pada waktu tertentu” can be read as proof of existence at that particular time. The English makes the time an upper bound: the exact document existed no later than then.",
-   "fix": "Cap waktu membuktikan bahwa dokumen ini, dalam bentuk yang persis sama, sudah ada paling lambat pada waktu tertentu."
-  },
-  {
-   "id": "F6",
    "severity": "major",
-   "segment": 30,
-   "problem": "“Hasil nihil” drops “(null)” from the fixed result label and can be read as an absence of results rather than a null result.",
-   "fix": "hasil nihil (null), hasil yang lebih sempit, dan hasil yang tidak konklusif"
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 36,
-   "problem": "“Belum terbukti” frames the procedure as unproven. “Not yet demonstrated” introduces a narrower disclosure: the project had not yet made a published study available for outsiders to check.",
-   "fix": "<b>Belum ditunjukkan:</b>"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Memeriksa sebuah protokol terhadap buktinya” obscures that the check is whether the protocol matches its proof. “Uji yang seharusnya dilewatinya” can mean tests the result was supposed to go through, rather than tests it was meant to pass.",
-   "fix": "belum ada studi yang diterbitkan, sehingga belum ada pihak di luar proyek yang dapat memeriksa kecocokan protokol dengan berkas buktinya atau membandingkan hasil yang diterbitkan dengan uji yang kriteria kelulusannya harus dipenuhi oleh hasil tersebut."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 38,
-   "problem": "“Memeriksanya terhadap Bitcoin” is an unclear calque of “check them against Bitcoin.” It does not clearly convey that Bitcoin provides the record used for verification.",
-   "fix": "sehingga siapa pun dapat memeriksanya dengan merujuk pada catatan di blockchain Bitcoin."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
    "segment": 39,
-   "problem": "“Sudah ada pada tanggal yang lebih belakangan tersebut” can be read as establishing existence on that date. The proof establishes only that the protocol existed no later than that later date.",
-   "fix": "Bukti itu hanya menunjukkan bahwa protokol sudah ada paling lambat pada tanggal pemberian cap waktu setelah putaran tersebut."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 42,
-   "problem": "“Mulai merekrut peserta” makes 1 Juli 2005 the cutoff for the start of recruitment. The English applies the cutoff to the start of enrollment.",
-   "fix": "Ketentuan ini berlaku untuk uji klinis yang mulai mendaftarkan peserta pada atau setelah 1 Juli 2005."
+   "problem": "“Buku besar protokol publik kami” can be read as a ledger of public protocols, without saying that the ledger itself is public.",
+   "fix": "ke buku besar publik kami yang mencatat protokol"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments."
  ],
  "responses": {}
 }

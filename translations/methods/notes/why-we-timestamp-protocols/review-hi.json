@@ -1,115 +1,66 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "hi",
- "translation_sha256": "2e9b8fb72ad01af7921899a7d2f8e51f7dc819506395d7fe8e6f25410ec2e498",
- "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
+ "translation_sha256": "3e5c6a50da886acca623ff44f1c9d33b975a72e3eba38c6a2a89fb35b01b0f99",
+ "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 48898,
- "tokens_in": 9629,
- "tokens_out": 4655,
- "cost_usd": 0.0329,
+ "bytes_sent": 49267,
+ "tokens_in": 9665,
+ "tokens_out": 3217,
+ "cost_usd": 0.0257,
  "usage": {
-  "prompt_tokens": 9629,
-  "completion_tokens": 4655,
-  "total_tokens": 14284,
+  "prompt_tokens": 9665,
+  "completion_tokens": 3217,
+  "total_tokens": 12882,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4098,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3361,
+   "reasoning_tokens": 2660,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs to distinguish when results existed from when researchers examined them, what a timestamp proves, and how the project classifies results after a protocol change.",
+ "verdict": "Only after the fixes below. The title should identify whose tests are being timestamped, and the note should distinguish looking at data too early from seeing the protocol, and not yet being able to check a proof from checking it and finding a mismatch.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 1,
-   "problem": "“नतीजों से पहले” says the timestamp comes before the results, rather than before the researchers look at them. The title also omits “our.”",
+   "problem": "“परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं” drops both “we” and “our,” making the standalone title read as a general question rather than one about the project's own practice.",
    "fix": "नतीजे देखने से पहले हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 10,
-   "problem": "“नतीजे दोहराए न जा सकने” implies that the results could not be replicated. The English says that attempts to replicate them failed, not that replication was impossible.",
-   "fix": "कई प्रकाशित नतीजे अध्ययनों को दोहराने पर फिर नहीं मिले। इसके बाद मनोविज्ञान में पूर्व-पंजीकरण को बड़े पैमाने पर अपनाया गया:"
+   "problem": "“दशकों से पहले से” blurs two separate time references: advance registration is the practice, and decades is how long that practice has existed.",
+   "fix": "क्लिनिकल ट्रायल का अग्रिम पंजीकरण दशकों से होता आया है:"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 10,
-   "problem": "“केवल 36% में ऐसे नतीजे मिले” makes 36% the share of replications that obtained significant results. In the English, “did” refers back to “reported”: both percentages refer to what the studies reported.",
-   "fix": "तो मूल अध्ययनों में से 97% ने सांख्यिकीय रूप से महत्वपूर्ण नतीजे बताए थे, लेकिन दोहराए गए अध्ययनों में से केवल 36% ने ऐसे नतीजे बताए [3, 4]।"
+   "segment": 29,
+   "problem": "“कि किसी ने पहले नहीं देखा” can be read as saying no one had previously seen the document. The limitation is that a timestamp cannot establish that nobody looked at the data too early.",
+   "fix": "<b>कि किसी ने समय से पहले डेटा नहीं देखा।</b>"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 14,
-   "problem": "“ब्लॉक की सीमा” can mean a limit on a single block, rather than the range of blocks included in the study.",
-   "fix": "सटीक डेटा: किस ब्लॉक से किस ब्लॉक तक का डेटा लिया जाएगा, किसे एक अवलोकन माना जाएगा, और किसे बाहर रखा जाएगा;"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“कई परीक्षण चलाने के लिए किया जाने वाला सुधार” sounds like a fix needed to run the tests, rather than a statistical adjustment applied because several tests are run.",
-   "fix": "परीक्षण, सीमा-मान और एक साथ कई परीक्षण चलाने पर लागू होने वाला सांख्यिकीय समायोजन;"
-  },
-  {
-   "id": "F6",
    "severity": "critical",
-   "segment": 27,
-   "problem": "“एक निश्चित समय तक मौजूद था” can mean the document remained in existence until that time. The proof establishes that it existed no later than that time, not that it remained in existence until then.",
-   "fix": "यह साबित करता है कि ठीक यही दस्तावेज़ किसी निश्चित समय पर या उससे पहले मौजूद था।"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“टाइमस्टैम्प दस्तावेज़ को तय करता है” makes it sound as though the timestamp determines the document itself. The English says it fixes the document version, not the researchers’ conduct.",
-   "fix": "टाइमस्टैम्प दस्तावेज़ के उस संस्करण को एक समय से जोड़ता है, हमारे व्यवहार को नहीं।"
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“शून्य, अधिक सीमित और अनिर्णायक नतीजे” can be read as promising to publish numerically zero results. “Null” is a named result type, which the glossary renders as “शून्य परिणाम (null).”",
-   "fix": "इसके विरुद्ध हमारा बचाव यह प्रतिबद्धता है कि हम शून्य परिणाम (null), अधिक सीमित नतीजे और अनिर्णायक नतीजे <a href=\"/research/\">शोध रजिस्टर</a> में प्रकाशित करेंगे, और हर अध्ययन का प्रोटोकॉल अध्ययन के साथ जारी करेंगे।"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“दोबारा खोजपरक (exploratory) का लेबल लगाया जाता है” can imply that an existing exploratory label is reapplied. The English requires changing the affected analysis’s classification to exploratory.",
-   "fix": "नतीजे देखे जाने के बाद किया गया कोई भी बदलाव दर्ज किया जाता है, और प्रभावित विश्लेषण का लेबल बदलकर ‘खोजपरक’ (exploratory) कर दिया जाता है।"
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "“किसी पुष्टि वाले नतीजे की जाँच से पहले” can refer to one unspecified result. The English explicitly says the amendment was written and timestamped before any confirming result was examined.",
-   "fix": "एक प्रोटोकॉल में पहले ही संशोधन करना पड़ा। संशोधन अलग फ़ाइल में लिखा गया और उस पर अलग से टाइमस्टैम्प लगाया गया। ये दोनों काम पुष्टि वाले किसी भी नतीजे की जाँच से पहले हुए।"
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“उस बाद की तारीख तक मौजूद था” can mean the protocol remained in existence until that date. The late proof establishes only that it existed no later than that date.",
-   "fix": "वह प्रमाण केवल यह दिखाता है कि प्रोटोकॉल उस बाद की तारीख को या उससे पहले मौजूद था।"
+   "segment": 36,
+   "problem": "“किसी प्रोटोकॉल को उसके प्रमाण से नहीं मिला पाया है” can imply that an outsider tried to match a protocol to its proof and failed. The English says that, because no study had been published, outsiders had not yet had the opportunity to make either check.",
+   "fix": "<b>अभी तक प्रदर्शित नहीं:</b> अभी तक कोई अध्ययन प्रकाशित नहीं हुआ है, इसलिए परियोजना से बाहर किसी को अब तक न तो किसी प्रोटोकॉल को उसके प्रमाण से मिलाकर जाँचने का मौका मिला है, न किसी प्रकाशित नतीजे की तुलना उन परीक्षणों से करने का मौका मिला है जिन्हें उसे पास करना था।"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their text and order could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation could not be checked."
  ],
  "responses": {}
 }
