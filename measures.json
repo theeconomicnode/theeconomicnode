@@ -375,6 +375,69 @@
    "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
    "sensitivities": [],
    "alternatives": []
+  },
+  {
+   "id": "merge-count-fee-elasticity",
+   "name": "Merge count fee elasticity",
+   "unit": "elasticity (per era)",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-26",
+     "definition": "Within an era, the coefficient on the log of the day's median fee rate (confirmed non-inscription transactions) in a daily regression of the log number of strict merges (three or more inputs, exactly one non-OP_RETURN output, not inscription-shaped), controlling for log transaction count, inscription share, mean block fullness, day of week and calendar month.",
+     "sha256": "7aff2d956d4fbb0439ea3bb246f8abf055396e35fa3c71c3ddc610cc82f98329",
+     "formula": "log(strict merges per day) ~ b·log(median fee rate) + controls",
+     "denominator": "strict merges per UTC day",
+     "spec_sha256": "3f47066e79150a30d344e0b0357b16a2d0f18d48b9a7656851583cd223de6d56"
+    }
+   ],
+   "introduced_by": "when-fees-rise-bitcoin-clean-ups-get-smaller",
+   "coverage": "UTC days January 1, 2015 to December 13, 2026 (blocks 336,000 to 980,170), non-coinbase transactions outside the 1-in-100 discovery sample; eras 2015-19, 2020-22, 2023 to the end.",
+   "limitations": "Association conditional on controls, not a causal price effect; shape is a stand-in for consolidation; the fee measure includes the merges themselves.",
+   "sensitivities": [],
+   "alternatives": []
+  },
+  {
+   "id": "coins-per-merge-fee-elasticity",
+   "name": "Coins per merge fee elasticity",
+   "unit": "elasticity (per era)",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-26",
+     "definition": "Within an era, the coefficient on the log of the day's median fee rate in a daily regression of the log mean number of inputs per strict merge, with the same controls as the merge count elasticity.",
+     "sha256": "61a8500dd704f706af47a2847ae20e952995b1de71fb5a0848cdba33a05da024",
+     "formula": "log(inputs per strict merge per day) ~ b·log(median fee rate) + controls",
+     "denominator": "inputs over strict merges, per UTC day",
+     "spec_sha256": "36e23a7b63fd057a2eb7ae378bf31b3291421a474dd3b8ad4a84ef0752a211ee"
+    }
+   ],
+   "introduced_by": "when-fees-rise-bitcoin-clean-ups-get-smaller",
+   "coverage": "UTC days January 1, 2015 to December 13, 2026 (blocks 336,000 to 980,170), non-coinbase transactions outside the 1-in-100 discovery sample; eras 2015-19, 2020-22, 2023 to the end.",
+   "limitations": "Counts inputs, not bytes, value or fees saved; sender mix can differ between cheap and dear days.",
+   "sensitivities": [],
+   "alternatives": []
+  },
+  {
+   "id": "merge-small-coin-share",
+   "name": "Small-coin share of merged coins",
+   "unit": "percentage points per log-fee unit",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-26",
+     "definition": "The coefficient on the log of the day's median fee rate in a daily regression of the percentage of strict-merge inputs under 10,000 sats, controlling for the log mean inputs per strict merge and the same controls as the merge count elasticity.",
+     "sha256": "87dcfb661017f243888dc48542c663b7106bbe1f0f0d4985483c22d8738f59b3",
+     "formula": "100·(strict-merge inputs < 10,000 sats)/(strict-merge inputs) ~ b·log(median fee rate) + log(inputs per merge) + controls",
+     "denominator": "strict-merge inputs per UTC day",
+     "spec_sha256": "703687d23708aa3f11eaaf5f00a10c280791bd8facc590301b5138268feb4e35"
+    }
+   ],
+   "introduced_by": "when-fees-rise-bitcoin-clean-ups-get-smaller",
+   "coverage": "UTC days January 1, 2015 to December 13, 2026 (blocks 336,000 to 980,170), non-coinbase transactions outside the 1-in-100 discovery sample; eras 2015-19, 2020-22, 2023 to the end.",
+   "limitations": "Measures included inputs only; cannot show which coins were available and left out; 10,000 sats is a fixed cut-off, not an economic dust threshold.",
+   "sensitivities": [],
+   "alternatives": []
   }
  ]
 }
