@@ -1,22 +1,20 @@
 # Outside review of 2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-thread
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.02 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.07.
 
-Block publication. The thread has the right figures, but it misstates how Bitcoin reads the clock, what each estimate compares, and what smaller effects the study can see.
+No publication blocker. The figures and main conclusion match the study, but the thread should identify the tested dates, distinguish recorded block times from arrivals, and make clear that the 74-second estimate need not reflect a clock change.
 
 ## Findings
 
-- **F1** (critical, rule 1, Bluesky, Nostr and X part 1 opening): “Every two weeks … based on how fast recent blocks came” describes a fixed calendar schedule and suggests the reset reads when blocks actually arrived. It happens every 2,016 blocks and uses the times miners write into them.  
-  Fix: Use: “Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine, based on how long those blocks took according to the times miners write into them.”
-- **F2** (major, rule 2, Bluesky, Nostr and X part 1): “Miners could gain by slowing down” leaves out that the benefit is shared and the miner who switches off gives up blocks. “We checked 235 two-week periods” is correct for the test, but omits when they were and that they were every other period.  
-  Fix: Say “If miners slowed down together before a reset, mining would get easier afterwards. We tested every other period from December 2009 to late November 2026: 235 in all.”
-- **F3** (critical, rule 4, Bluesky, Nostr and X part 2, slowdown result): “Blocks came about 1.6% slower than the period's usual pace” presents a simple comparison and does not say it is an average. The 1.6% is the average last-day difference from the pace set by the preceding days after allowing for the same difference mid-period. The descriptive chart uses a different comparison and gives about 1.4% on the last day.  
-  Fix: Use: “On the last day, blocks came about 1.6% slower on average than expected from the days before it, after allowing for the same comparison in the middle of the period.”
-- **F4** (critical, rule 2, Bluesky, Nostr and X part 2, recorded-time result): “The block times miners record were about 74 seconds late” expands the estimate to recorded block times in general and makes it sound as though lateness was measured against actual arrival. The study estimates a difference for the last block of each period and does not know its cause.  
-  Fix: Use: “On average, the period's last block was dated 74 seconds later than expected. We don't know why. We had set 600 seconds in advance as the smallest shift that would matter.”
-- **F5** (critical, rule 1, Bluesky, Nostr and X part 3): “We can't see … effects smaller than those limits” is false: the study did find a measurable 74-second shift below its 600-second cutoff. The limits are for what would matter, not what can be measured. “No sign that miners act together” also needs to stay bounded to what the network-wide average can show.  
-  Fix: Use: “The network-wide averages are evidence against miners regularly acting together enough to make a meaningful difference. They cannot rule out isolated manipulation, smaller effects, or actions by different miners that cancel out.”
-- **F6** (major, rule 5, Bluesky, Nostr and X part 1 chart and alt text): The chart description lists estimates and units but omits the source, date range and the takeaway that both tests fell short of the amounts set in advance. “A dashed line marks 100%” does not say that each measure is compared with its own cutoff.  
-  Fix: Retain the published caption and add “Source: The Economic Node. December 2009 to December 2026. The dashed line at 100% marks the smallest effect set in advance for each test. The other half was explored first, not used as a second test.”
-- **F7** (minor, rule 0, X part 1 image): The supplied dot-chart alt text indicates an image for a version that is text only by house rule.  
-  Fix: Remove the chart attachment from X and retain the figures and their limits in the thread text.
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “Across 235 periods” gives the count but not when those periods occurred or that the test used every other two-week period.  
+  Fix: Specify “235 two-week periods, every other period from December 2009 to late November 2026”.
+- **F2** (major, rule 2, Bluesky, Nostr and X, part 2): “Blocks came about 1.6% slower … (after the same check mid-period)” leaves unstated that the test used the times written into blocks, not observed arrival times. “After” also makes it sound as if the middle-of-period check merely happened first, rather than being subtracted from the last-day result.  
+  Fix: Use “By the times written into the blocks, the last day took about 1.6% longer than expected from the 5 days before it, after subtracting the same difference measured in the middle of the period.”
+- **F3** (major, rule 2, Bluesky, Nostr and X, part 2): “The last block was dated 74 seconds later than expected on average, cause unknown” matches the article’s summary, but “cause unknown” does not tell readers that the measure can rise without any change to the clock.  
+  Fix: After the 74-second estimate, add “A longer gap before the last block or a shorter gap after it could raise the estimate without a clock change.”
+- **F4** (major, rule 3, Bluesky, Nostr and X, parts 2–3): “5% would have mattered”, “600 would have mattered” and “acting together enough to matter” leave the benchmark implicit. These are the study’s thresholds, set before the test, for effects averaged across the network.  
+  Fix: Say “We set 5% and 600 seconds in advance as the smallest effects that would matter.” In part 3, tie the interpretation to those figures: “This is evidence against miners regularly acting together to produce network-wide effects that large on average.”
+- **F5** (major, rule 5, Bluesky, Nostr and X, part 1 chart): “Dot-and-interval chart, each estimate as a share of the smallest meaningful effect” matches the approved alt text and gives the chart’s units, but the supplied chart text does not show the source or date range, or give the caption’s takeaway.  
+  Fix: Keep the approved alt text. Where the chart is used, credit “The Economic Node”, give the overall range “December 2009 to December 2026”, and retain the caption “Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.”
+- **F6** (minor, rule 0, X, part 1): The supplied “image alt” indicates a chart is planned for a text-only X thread.  
+  Fix: If the chart is queued on X, remove it and its alt text. Keep the findings in the thread text.
