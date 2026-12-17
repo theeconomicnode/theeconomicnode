@@ -3007,6 +3007,21 @@ def add_lang_support():
         if 'gc.zgo.at/count.js' not in head: head += analytics().lstrip('\n') + '\n'
         open(f, 'w', encoding='utf-8').write(head + tag + '\n</head>' + rest)
 
+def version_date_check():
+    """A study page's header date ("Version 1 · December 17, 2026") must match its studies.json date. Mistake log
+    2026-12-18 #2: a release moved from Dec 19 to Dec 17 and the page header kept the old date (fixed by hand in #449)."""
+    bad = []
+    for s in REG['studies']:
+        p = os.path.join(ROOT, 'studies', s['slug'], 'index.html')
+        if not s.get('date') or not os.path.isfile(p): continue
+        m = re.search(r'class="kicker">.*?Version [\d.]+ · (?:Published )?([A-Z][a-z]+ \d{1,2}, \d{4})', open(p, encoding='utf-8').read())
+        if not m: continue
+        try: d = dt.datetime.strptime(m.group(1), '%B %d, %Y').date().isoformat()
+        except ValueError: bad.append(f"study {s['slug']}: header date {m.group(1)!r} is not a date"); continue
+        if d != s['date']: bad.append(f"study {s['slug']}: page header says {m.group(1)}, studies.json says {s['date']}")
+    return bad
+
+
 def lang_check():
     """Every site page carries lang.js and the visit counter; every translated page says its own language."""
     from translation import LANGS as TL
@@ -3264,6 +3279,7 @@ def check():
     bad += conversion_check()
     bad += support_check()
     bad += lang_check()
+    bad += version_date_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
