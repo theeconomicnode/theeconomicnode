@@ -138,3 +138,59 @@ code,kbd,samp{overflow-wrap:anywhere}
 .fcols li a{display:inline-block;padding:3px 0}
 nav.sections{margin:-6px 0 28px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:var(--t-small);line-height:1.9;color:var(--ink3)}nav.sections b{font-weight:550;color:var(--ink2);margin-right:4px}nav.sections a{text-decoration:none}
 
+
+/* Reading paths (/reading-paths/, .rp) and TEN operational definitions (/glossary/, .gl): founder decision, December 17,
+   2026; tools/reading_paths.py and tools/glossary.py. Built for dozens of paths and hundreds of entries. */
+.rp .kicker-top,.gl .kicker-top{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.rp .small,.gl .small{font-size:14px}
+.rp .tools,.gl .tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.rp .tools input,.gl .tools input{flex:1 1 240px;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rp .chips,.gl .chips{display:flex;gap:8px;margin:10px 0 0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.rp .chips button,.gl .chips button{flex:none;white-space:nowrap;font:inherit;font-size:14.5px;padding:7px 13px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.rp .chips button b,.gl .chips button b{font-weight:600;opacity:.65;margin-left:3px}
+.rp .chips button[aria-pressed=true],.gl .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rp .count,.gl .count{font-size:14px;margin:10px 0 0}
+.rp .none,.gl .none{display:none}
+.rp .more,.gl .more{display:block;font:600 14px var(--sans);color:var(--acc);background:none;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:40px;margin:8px 0 4px;cursor:pointer}
+.rp .toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.rp .toc a{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:15px;text-decoration:none;color:var(--ink)}
+.rp .toc a:hover{border-color:var(--acc);color:var(--acc)}
+.rp .pgroup{margin:34px 0 0}
+.rp .gh{font:600 var(--t-small)/1.4 var(--sans);color:var(--ink2);margin:0 0 -14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rp .path{border:1px solid var(--line);border-radius:12px;padding:20px 20px 8px;margin:28px 0;scroll-margin-top:16px}
+.rp .path h3{margin:0 0 6px;font:600 var(--t-h2)/1.25 var(--serif)}
+.rp .path .intro{color:var(--ink2);margin:0 0 6px;font-size:var(--t-small)}
+.rp .path .meta{margin:10px 0 0;font-size:14px;color:var(--ink3)}
+.rp ol.steps2{list-style:none;counter-reset:s;margin:14px 0 8px;padding:0}
+.rp ol.steps2>li{counter-increment:s;position:relative;padding:14px 0 16px 46px;border-top:1px solid var(--line)}
+.rp ol.steps2>li::before{content:counter(s);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font:600 14px/28px var(--sans);text-align:center;color:var(--ink2)}
+.rp ol.steps2 .pt{display:block;font:600 18px/1.35 var(--serif)}
+.rp ol.steps2 .why{margin:6px 0 4px;font-size:var(--t-small);color:var(--ink2)}
+.rp ol.steps2 .find{margin:6px 0 4px;font-size:16px}
+.rp ol.steps2 .lim{margin:4px 0 0;font-size:14px;color:var(--ink3)}
+.rp ol.steps2 .lim b{font-weight:600}
+.rp ol.steps2 li.soon::before{border-style:dashed;background:none}
+.rp .soon .badge{background:none;border:1px dashed var(--ink3);color:var(--ink2);padding:3px 6px 2px}
+.rp .gap{background:var(--soft);border-radius:10px;padding:14px 18px;margin:30px 0;font-size:var(--t-small)}
+.rp .gap h2{font-size:var(--t-h3);margin:0 0 6px}
+.gl .az{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:2px;overflow-x:auto;margin:12px 0 0;padding:6px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+.gl .az a,.gl .az span{flex:none;min-width:30px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;font:600 14px var(--sans);border-radius:6px;text-decoration:none}
+.gl .az span,.gl .az a.off{color:var(--ink3);opacity:.45;pointer-events:none}
+.gl .lt{font:600 22px var(--serif);margin:26px 0 0;color:var(--ink3);scroll-margin-top:56px}
+.gl .term{border-top:1px solid var(--line);padding:22px 0 8px;scroll-margin-top:56px}
+.gl .term h2{font-size:22px;margin:0 0 4px}
+.gl .term h2 a.perm{color:var(--ink3);text-decoration:none;margin-left:6px;font:500 15px var(--sans);opacity:0}
+.gl .term:hover h2 a.perm,.gl .term h2 a.perm:focus{opacity:1}
+@media (hover:none){.gl .term h2 a.perm{opacity:1}}
+.gl .term .tags{margin:0 0 8px;font-size:13.5px;color:var(--ink3)}
+.gl .term .tags a{color:inherit}
+.gl .term .plain{font-size:18px;line-height:1.5;margin:0 0 10px;font-family:var(--serif)}
+.gl .term dl{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0 0 10px}
+.gl .term dt{color:var(--ink3);font-weight:600}.gl .term dd{margin:0}
+@media (max-width:520px){.gl .term dl{grid-template-columns:1fr}.gl .term dd{margin-bottom:6px}}
+.gl .term code.f{display:block;white-space:pre-wrap;background:var(--soft);border-radius:6px;padding:6px 10px;font-size:13.5px;overflow-wrap:anywhere}
+.gl .cite{margin:8px 0 14px;font-size:14px}
+.gl .cite summary{cursor:pointer;color:var(--ink2);width:fit-content;padding:3px 0}
+.gl .cite pre{margin:8px 0 6px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gl .cite button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--acc);border-radius:8px;background:none;color:var(--acc);cursor:pointer}
+.gl .cite button:hover{background:var(--acc);color:var(--bg)}
