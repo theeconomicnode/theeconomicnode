@@ -5,267 +5,267 @@
   {
    "kind": "title",
    "en": "When a transaction is not a payment",
-   "tr": ""
+   "tr": "Ketika transaksi bukan pembayaran"
   },
   {
    "kind": "description",
    "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": ""
+   "tr": "Mengapa output on-chain bukan pembayaran: kembalian, batching, konsolidasi, transfer ke diri sendiri, dampaknya pada ukuran Bitcoin, dan cara kami menanganinya."
   },
   {
    "kind": "text",
    "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
-   "tr": ""
+   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> <span class=\"muted\">12 Desember 2026</span>"
   },
   {
    "kind": "text",
    "en": "When a transaction is not a payment",
-   "tr": ""
+   "tr": "Ketika transaksi bukan pembayaran"
   },
   {
    "kind": "text",
    "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
-   "tr": ""
+   "tr": "Rantai Bitcoin mencatat transaksi dan output, bukan pembayaran. Satu pembayaran dapat menghasilkan dua output, satu transaksi dapat membayar seratus orang, dan banyak transaksi tidak membayar siapa pun. Setiap ukuran yang dibangun dari data on-chain mewarisi kesenjangan ini, sehingga studi kami menulis \"output\" dan \"transaksi\" di tempat yang oleh pihak lain mungkin ditulis \"pembayaran\" atau \"orang\". Catatan ini menjelaskan alasannya, dengan memakai data terbitan studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Apakah ada yang memasang harga dalam bitcoin?</a>."
   },
   {
    "kind": "attr",
    "en": "Publication type",
-   "tr": ""
+   "tr": "Jenis publikasi"
   },
   {
    "kind": "text",
    "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": ""
+   "tr": "<b>Catatan metode: penjelasan metodologis, bukan temuan empiris.</b> Catatan ini menjelaskan cara kami bekerja. Ia tidak melaporkan hasil apa pun, tidak memiliki jenis hasil, dan tidak dihitung sebagai studi."
   },
   {
    "kind": "text",
    "en": "What the chain actually records",
-   "tr": ""
+   "tr": "Apa yang sebenarnya dicatat oleh rantai"
   },
   {
    "kind": "text",
    "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
-   "tr": ""
+   "tr": "Transaksi Bitcoin membelanjakan output sebelumnya (inputnya) dan membuat output baru. Setiap output adalah sejumlah bitcoin yang dikunci pada suatu syarat pembelanjaan, biasanya sebuah kunci. Hanya itu yang diketahui rantai. Rantai tidak mencatat siapa yang mengirim transaksi, siapa yang menerima setiap output, mengapa transaksi itu dikirim, atau apakah ada barang atau jasa yang berpindah tangan."
   },
   {
    "kind": "text",
    "en": "Four ordinary patterns break the link between an output and a payment:",
-   "tr": ""
+   "tr": "Empat pola yang lazim memutus hubungan antara sebuah output dan sebuah pembayaran:"
   },
   {
    "kind": "text",
    "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
-   "tr": ""
+   "tr": "<b>Kembalian.</b> Input dibelanjakan utuh. Untuk membayar 30.000 sats dari sebuah koin senilai 100.000 sats, dompet membuat dua output: 30.000 untuk penerima dan sisanya, dikurangi biaya, kembali ke dirinya sendiri. Mungkin yang dimaksudkan hanya satu pembayaran, tetapi rantai mencatat dua output dan tidak dapat menentukan yang mana, jika ada, yang mewakili pembayaran."
   },
   {
    "kind": "text",
    "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
-   "tr": ""
+   "tr": "<b>Batching.</b> Layanan yang membayar banyak pelanggan sekaligus, misalnya saat memproses penarikan, dapat menaruh puluhan atau ratusan output dalam satu transaksi untuk menghemat biaya. Satu transaksi, banyak pembayaran, dan biasanya satu output kembalian juga."
   },
   {
    "kind": "text",
    "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
-   "tr": ""
+   "tr": "<b>Konsolidasi.</b> Dompet yang menyimpan banyak koin kecil dapat menggabungkannya menjadi satu output yang lebih besar, biasanya ketika biaya rendah. Banyak input, satu output, tanpa pembayaran."
   },
   {
    "kind": "text",
    "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
-   "tr": ""
+   "tr": "<b>Transfer ke diri sendiri.</b> Memindahkan koin antar dompet milik sendiri, ke penyimpanan dingin, atau antar akun pada suatu layanan tampak sama di rantai dengan membayar orang asing."
   },
   {
    "kind": "text",
    "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
-   "tr": ""
+   "tr": "Dan sebagian pembayaran sama sekali tidak ada di rantai: pembayaran lewat Lightning atau di dalam akun kustodian hanya terlihat melalui transaksi yang mendanai atau menyelesaikannya."
   },
   {
    "kind": "text",
    "en": "Why it matters: composition moves the averages",
-   "tr": ""
+   "tr": "Mengapa ini penting: komposisi menggeser rata-rata"
   },
   {
    "kind": "text",
    "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": ""
+   "tr": "Campuran pola-pola ini tidak konstan. Tabel harian studi itu mengklasifikasikan setiap output yang memenuhi syarat (1.000 sats atau lebih, bukan output pembawa data, tidak berada dalam transaksi coinbase) menurut bentuk transaksinya: <b>sederhana</b> (satu atau dua output, bukan konsolidasi), <b>batch</b> (sepuluh output atau lebih), <b>konsolidasi</b> (satu output dari tiga input atau lebih) dan <b>lainnya</b>. Menjumlahkan tabel terbitan itu per tahun:"
   },
   {
    "kind": "text",
    "en": "Year",
-   "tr": ""
+   "tr": "Tahun"
   },
   {
    "kind": "text",
    "en": "Outputs (millions)",
-   "tr": ""
+   "tr": "Output (juta)"
   },
   {
    "kind": "text",
    "en": "Simple",
-   "tr": ""
+   "tr": "Sederhana"
   },
   {
    "kind": "text",
    "en": "Batch",
-   "tr": ""
+   "tr": "Batch"
   },
   {
    "kind": "text",
    "en": "Consolidation",
-   "tr": ""
+   "tr": "Konsolidasi"
   },
   {
    "kind": "text",
    "en": "Other",
-   "tr": ""
+   "tr": "Lainnya"
   },
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": ""
+   "tr": "Porsi output dalam transaksi berbentuk batch naik dari 16% pada 2013 menjadi 42% pada 2021, lalu turun menjadi 30% pada 2025. Ukuran apa pun yang dirata-ratakan atas semua output mencampur kelompok-kelompok ini, sehingga ukuran itu bisa berubah karena campurannya berubah, meskipun tidak ada yang berubah di dalam kelompok mana pun. Kenaikan \"output berjumlah dolar bulat\" bisa berarti lebih banyak orang memilih jumlah dalam dolar, atau sekadar lebih banyak penarikan batch dengan jumlah dalam dolar."
   },
   {
    "kind": "text",
    "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
-   "tr": ""
+   "tr": "Kelompok-kelompok itu memang berperilaku berbeda. Dalam tabel yang sama untuk 2025, di semua ukuran dolar, 4,5% output dalam transaksi sederhana adalah kelipatan tepat dari 10.000 sats, dibandingkan 3,8% dalam batch dan 2,7% dalam konsolidasi. Itulah sebabnya studi hanya menyatakan angka utamanya untuk transaksi sederhana dan melaporkan batch serta bentuk lain secara terpisah."
   },
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": ""
+   "tr": "Bentuk sebuah transaksi adalah kelas struktural, bukan label tentang untuk apa transaksi itu. Transaksi sederhana dapat membawa pembayaran, penarikan, atau transfer ke diri sendiri. Sebuah batch dapat berasal dari bursa, pemroses pembayaran, atau layanan kustodian mana pun. Bentuk mempersempit campuran. Bentuk tidak mengidentifikasi tujuan."
   },
   {
    "kind": "text",
    "en": "Why we don't just remove the change",
-   "tr": ""
+   "tr": "Mengapa kami tidak sekadar membuang kembalian"
   },
   {
    "kind": "text",
    "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
-   "tr": ""
+   "tr": "Karya analisis rantai sudah lama memakai aturan praktis untuk menebak output mana yang merupakan kembalian. Salah satu studi paling awal tentang pembayaran Bitcoin, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn dan kolega (2013)</a>, memakai aturan yang didasarkan pada alamat yang belum pernah terlihat sebelumnya. Aturan lain yang banyak dijelaskan mengasumsikan bahwa jumlah bulat adalah pembayaran dan jumlah yang janggal adalah kembalian (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
   },
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": ""
+   "tr": "Kami tidak memakai tebakan semacam itu dalam ukuran kami, karena dua alasan. Pertama, itu hanyalah tebakan: dompet modern berupaya menggagalkannya, dan tingkat kesalahannya berubah seiring waktu ketika perangkat lunak dompet berubah, yang akan menimbulkan tren tersendiri. Kedua, sebagian aturan sudah mengandaikan jawabannya. Studi yang menanyakan apakah jumlah bulat dalam bitcoin atau dalam dolar tidak dapat memakai aturan yang memilih pembayaran berdasarkan kebulatannya; aturan itulah yang akan menentukan hasilnya. Maka studi menghitung setiap output, termasuk kembalian, dan menyatakan dengan jelas bahwa kembalian dapat menggeser porsi dolar maupun porsi bitcoin dan bahwa data tidak dapat memisahkannya."
   },
   {
    "kind": "text",
    "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
-   "tr": ""
+   "tr": "Pilihan ini mengorbankan presisi. Porsi yang terukur menggambarkan output, campuran pembayaran, kembalian, dan transfer, bukan jumlah yang dimaksudkan orang untuk dibayarkan. Sebagai gantinya, ukuran itu sama pada 2013 dan 2025, dan tidak ada asumsi siapa pun yang tersembunyi di dalamnya."
   },
   {
    "kind": "text",
    "en": "How it shows up in our wording",
-   "tr": ""
+   "tr": "Bagaimana hal ini tampak dalam pilihan kata kami"
   },
   {
    "kind": "text",
    "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
-   "tr": ""
+   "tr": "Kami menulis <b>output</b> dan <b>transaksi</b>, tidak pernah \"pembayaran\" atau \"orang\", kecuali bukti melampaui apa yang ditunjukkan rantai."
   },
   {
    "kind": "text",
    "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
-   "tr": ""
+   "tr": "Angka utama menyebut populasinya, misalnya \"output senilai di bawah 100 dolar dalam transaksi sederhana\"."
   },
   {
    "kind": "text",
    "en": "Every study's \"What it doesn't show\" section states what the chain cannot observe, including change and off-chain payments where they matter.",
-   "tr": ""
+   "tr": "Bagian \"Apa yang tidak ditunjukkan\" pada setiap studi menyatakan apa yang tidak dapat diamati rantai, termasuk kembalian dan pembayaran off-chain bila relevan."
   },
   {
    "kind": "text",
    "en": "Interpretations about behavior (\"consistent with amounts chosen in dollars\") are labeled as interpretations and kept apart from what was counted.",
-   "tr": ""
+   "tr": "Interpretasi tentang perilaku (\"konsisten dengan jumlah yang dipilih dalam dolar\") diberi label sebagai interpretasi dan dipisahkan dari apa yang dihitung."
   },
   {
    "kind": "text",
    "en": "Try it yourself",
-   "tr": ""
+   "tr": "Coba sendiri"
   },
   {
    "kind": "text",
    "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
-   "tr": ""
+   "tr": "Tabel di atas berasal dari berkas data terbitan studi, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), yang menghitung output per hari UTC, bentuk transaksi, dan kelas ukuran dolar. Skrip ini hanya memakai pustaka standar Python dan mencetak porsi output tiap bentuk, serta porsi output tiap bentuk yang merupakan kelipatan tepat dari 10.000 sats:"
   },
   {
    "kind": "text",
    "en": "Run it with <code>python3 shapes.py econ_shape.csv</code>. The column meanings are in the dataset's <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>.",
-   "tr": ""
+   "tr": "Jalankan dengan <code>python3 shapes.py econ_shape.csv</code>. Arti kolom ada di <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> set data."
   },
   {
    "kind": "text",
    "en": "What this note does not cover",
-   "tr": ""
+   "tr": "Apa yang tidak dicakup catatan ini"
   },
   {
    "kind": "text",
    "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
-   "tr": ""
+   "tr": "Catatan ini menjelaskan bagaimana struktur transaksi membatasi apa yang dapat dimaknai oleh suatu ukuran on-chain. Catatan ini tidak memperkirakan berapa banyak output yang merupakan kembalian atau berapa banyak transaksi yang merupakan pembayaran; rantai tidak dapat mengatakannya, dan kami tidak mencoba menebaknya. Porsi di atas adalah agregat dari tabel terbitan studi, diberikan untuk menggambarkan poinnya, bukan temuan baru."
   },
   {
    "kind": "text",
    "en": "About this note",
-   "tr": ""
+   "tr": "Tentang catatan ini"
   },
   {
    "kind": "text",
    "en": "Type",
-   "tr": ""
+   "tr": "Jenis"
   },
   {
    "kind": "text",
    "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
-   "tr": ""
+   "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> Penjelasan metodologis, bukan temuan empiris"
   },
   {
    "kind": "text",
    "en": "Published",
-   "tr": ""
+   "tr": "Diterbitkan"
   },
   {
    "kind": "text",
    "en": "December 12, 2026",
-   "tr": ""
+   "tr": "12 Desember 2026"
   },
   {
    "kind": "text",
    "en": "Publisher",
-   "tr": ""
+   "tr": "Penerbit"
   },
   {
    "kind": "text",
    "en": "The Economic Node",
-   "tr": ""
+   "tr": "The Economic Node"
   },
   {
    "kind": "text",
    "en": "License",
-   "tr": ""
+   "tr": "Lisensi"
   },
   {
    "kind": "text",
    "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
-   "tr": ""
+   "tr": "Teks <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan MIT. <a href=\"/licence/\">Rincian</a>"
   },
   {
    "kind": "text",
    "en": "Index",
-   "tr": ""
+   "tr": "Indeks"
   },
   {
    "kind": "text",
    "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
-   "tr": ""
+   "tr": "Tercantum di <a href=\"/research/#methods-notes\">daftar riset</a> bersama setiap publikasi"
   },
   {
    "kind": "text",
    "en": "Cite as",
-   "tr": ""
+   "tr": "Kutip sebagai"
   },
   {
    "kind": "text",
    "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
-   "tr": ""
+   "tr": "The Economic Node (2026). When a transaction is not a payment [Ketika transaksi bukan pembayaran]. Catatan metode. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
   }
  ]
 }
