@@ -1,57 +1,52 @@
 {
  "page": "/_home/",
  "lang": "tr",
- "translation_sha256": "9c073ce836ee71a14d6d345df9ff6083cdbe1b5fca686bf01f5b5a54e59ddbbe",
+ "translation_sha256": "1d0fc6e377c6144ad2212198728f219ea818e2e96d74eb83dfdb9875ba840f47",
  "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 20460,
- "tokens_in": 4859,
- "tokens_out": 1797,
- "cost_usd": 0.0138,
+ "bytes_sent": 20494,
+ "tokens_in": 4869,
+ "tokens_out": 939,
+ "cost_usd": 0.0096,
  "usage": {
-  "prompt_tokens": 4859,
-  "completion_tokens": 1797,
-  "total_tokens": 6656,
+  "prompt_tokens": 4869,
+  "completion_tokens": 939,
+  "total_tokens": 5808,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4098,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1369,
+   "reasoning_tokens": 681,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Turkish should make clear that the transaction record goes back to 2009, that original empirical research is how the project investigates what the record reveals, and that translations are added only after they pass review.",
+ "verdict": "Only after the fixes below. Segment 10 replaces two English page titles with Turkish-only labels, making the destinations harder to identify when the links open the English versions.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 4,
-   "problem": "\"2009'a uzanan\" leaves the direction of the time span unclear: 2009 can read as its endpoint, whereas \"dating back to 2009\" identifies the earliest year covered.",
-   "fix": "Bitcoin'in herkese açık blokzinciri, 2009'dan bu yana gerçekleşen zincir üstü işlemlerin doğrulanabilir bir kaydını sunar."
+   "segment": 10,
+   "problem": "“Hakkımızda” replaces the cited page title “About us” instead of retaining it with the Turkish translation in square brackets.",
+   "fix": "<a href=\"/about/\">About us [Hakkımızda]</a>"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 4,
-   "problem": "In \"özgün ampirik araştırmalarla para, insan davranışı ve ekonomi hakkında neler ortaya koyduğunu\", the phrase \"özgün ampirik araştırmalarla\" can attach to \"ortaya koyduğunu\". The research is how the authors investigate; the record is what reveals the information.",
-   "fix": "Özgün ampirik araştırmalarımızda bu kaydı kullanarak kaydın para, insan davranışı ve ekonomi hakkında neler ortaya koyduğunu inceliyoruz."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 5,
-   "problem": "\"İncelemeden geçtikçe\" can mean that translations are added once they have been reviewed, regardless of the outcome. \"As they pass review\" makes successful review a condition for adding them.",
-   "fix": "Her sayfanın resmî sürümü İngilizce olandır; yeni çeviriler inceleme sonucunda onaylandıkça buraya eklenir."
+   "segment": 10,
+   "problem": "“Yeni araştırmaları alın” replaces the cited page title “Get new research” and sounds like an instruction to collect research rather than an invitation to receive updates.",
+   "fix": "<a href=\"/subscribe/\">Get new research [Yeni araştırmalardan haberdar olun]</a>"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the descriptive link labels “research register” and “how our methods work” are also the official titles of their destination pages."
+ ],
  "responses": {}
 }

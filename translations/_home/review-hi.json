@@ -1,41 +1,48 @@
 {
  "page": "/_home/",
  "lang": "hi",
- "translation_sha256": "1e07f02d91447f51f793d7c60b9319b9c7a14e7e4f839bfadbe8e406c60863b5",
+ "translation_sha256": "605428f4df8250f90fa2535612701fe542b43c3502627a0bff988eac143728bb",
  "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 22166,
- "tokens_in": 4868,
- "tokens_out": 841,
- "cost_usd": 0.0091,
+ "bytes_sent": 22185,
+ "tokens_in": 4871,
+ "tokens_out": 1345,
+ "cost_usd": 0.0116,
  "usage": {
-  "prompt_tokens": 4868,
-  "completion_tokens": 841,
-  "total_tokens": 5709,
+  "prompt_tokens": 4871,
+  "completion_tokens": 1345,
+  "total_tokens": 6216,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 697,
+   "reasoning_tokens": 1052,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The Hindi must preserve the condition that new translations are added only if they pass review.",
+ "verdict": "Only after the fixes below. The Hindi adds an explicit coverage endpoint that the English does not state and omits the English titles of two pages cited by name.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 5,
-   "problem": "“समीक्षा पूरी होने पर” means “once the review is complete,” regardless of its outcome. The English says translations are added only if they pass review.",
-   "fix": "और नए अनुवाद समीक्षा में स्वीकृत होने पर यहाँ जोड़े जाते हैं।"
+   "segment": 4,
+   "problem": "“2009 से अब तक” explicitly says the record covers transactions up to the present. “Dating back to 2009” specifies how far back the record goes without stating an endpoint.",
+   "fix": "बिटकॉइन के सार्वजनिक ब्लॉकचेन पर 2009 से ऑन-चेन लेनदेन का सत्यापन-योग्य रिकॉर्ड उपलब्ध है।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“हमारे बारे में” and “नया शोध पाएँ” replace the cited page titles “About us” and “Get new research.” The glossary requires retaining the English titles and adding the Hindi translations in square brackets.",
+   "fix": "Use <a href=\"/about/\">About us [हमारे बारे में]</a> and <a href=\"/subscribe/\">Get new research [नया शोध पाएँ]</a>."
   }
  ],
  "could_not_verify": [],
