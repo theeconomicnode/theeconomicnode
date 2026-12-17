@@ -1,67 +1,37 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "c37238bd3f0ec0ad121649ef3874498d0ff2945a609ecc28365ee01340510591",
- "source_sha256": "73aa2bfda42472139e3895dde5c6e0c428e0c29de62923439e489686cd2febf0",
- "round": 2,
+ "translation_sha256": "4bb239458f689c592ace1aa6b4c6f7838353e6b3203c1bd42b2a07ed98df0b03",
+ "source_sha256": "8777a0c0557176fcd268f1ce31aad79503ac2dcbf2a218ecd32d929fb3387cf2",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 30414,
- "tokens_in": 7533,
- "tokens_out": 3092,
- "cost_usd": 0.023,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37349,
+ "tokens_in": 9095,
+ "tokens_out": 1365,
+ "cost_usd": 0.0159,
  "usage": {
-  "prompt_tokens": 7533,
-  "completion_tokens": 3092,
-  "total_tokens": 10625,
+  "prompt_tokens": 9095,
+  "completion_tokens": 1365,
+  "total_tokens": 10460,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2490,
+   "reasoning_tokens": 1257,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation blurs who is meant to ask questions and explore the data, obscures the scope of the cross-study section, and weakens the statement that the published study takes precedence over an assistant’s answer.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 2,
-   "problem": "In “Peça a uma IA que explique […] do seu jeito, faça perguntas, explore os dados e busque suas descobertas,” the later verbs can be read as instructions to the AI rather than actions the reader takes with its help. “Suas descobertas” also leaves unclear whose discoveries they are.",
-   "fix": "Peça a uma IA que explique um estudo sobre Bitcoin do jeito que você prefere. Com a ajuda dela, faça perguntas, explore os dados e tente fazer suas próprias descobertas, mantendo as respostas fiéis ao estudo."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "In “Peça que ele explique o estudo nos termos que você preferir, faça as perguntas,” “faça” can still be read as governed by “Peça que ele,” making the assistant rather than the reader the one asking the questions.",
-   "fix": "Peça uma explicação nos termos que você preferir. Faça as perguntas que a página deixou sem resposta para você, aprofunde-se nos dados e procure padrões por conta própria."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 47,
-   "problem": "“Em todos os nossos estudos” can suggest something that occurs in each study individually. The heading introduces resources for consulting studies together.",
-   "fix": "Consultas ao conjunto dos nossos estudos"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“A página do estudo é sempre a referência” can mean it is the place to consult. “Is always the authority” explicitly says the study page takes precedence over the assistant’s answer.",
-   "fix": "A resposta de um assistente é do assistente, não nossa: não a revisamos, e o que está na página do estudo sempre prevalece sobre a resposta do assistente."
-  }
- ],
+ "verdict": "Yes. The supplied Brazilian Portuguese translation is faithful enough to publish as a labelled translation. No critical or major issues require correction.",
+ "findings": [],
  "could_not_verify": [
-  "The full prompt introduced in segment 30, the Python script introduced in segment 43, and the example answer referred to in segments 44–45 are not included in the supplied segments.",
-  "In segment 24, the English “which cannot browse the web” could refer to the locally run models or to the tools used to run them. The translation explicitly selects the models."
+  "The Python script described in segment 43 and the example answer introduced in segment 44 were not included in the supplied segments, so their preservation could not be checked."
  ],
  "responses": {}
 }

@@ -1,69 +1,60 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "zh-Hans",
- "translation_sha256": "a26d11485ec679d4a831e2cc607598e6b9ed80b6c4867e899fcd584e7c952998",
- "source_sha256": "73aa2bfda42472139e3895dde5c6e0c428e0c29de62923439e489686cd2febf0",
- "round": 2,
+ "translation_sha256": "bb7570834c732f4ba30ec66498ce489ba3bfa0881624984a4def945bd003ca3e",
+ "source_sha256": "8777a0c0557176fcd268f1ce31aad79503ac2dcbf2a218ecd32d929fb3387cf2",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 29443,
- "tokens_in": 7491,
- "tokens_out": 3673,
- "cost_usd": 0.0259,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36366,
+ "tokens_in": 9054,
+ "tokens_out": 4439,
+ "cost_usd": 0.0312,
  "usage": {
-  "prompt_tokens": 7491,
-  "completion_tokens": 3673,
-  "total_tokens": 11164,
+  "prompt_tokens": 9054,
+  "completion_tokens": 4439,
+  "total_tokens": 13493,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3178,
+   "reasoning_tokens": 4016,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation risks narrowing what counts as a round dollar amount and presents two checks on an AI answer as statements of fact.",
+ "verdict": "Only after the fixes below. The translation should distinguish round dollar amounts from whole or full amounts and make clear that the business owner accepts bitcoin as payment.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 10,
-   "problem": "“是否为整额” can be read as asking whether an amount is a whole number of dollars. The English asks whether the amount is round when expressed in dollars, not merely whether it has no cents.",
-   "fix": "\"金额以美元表示时是否圆整，为什么重要？\""
+   "problem": "“整额” can be read as a whole-dollar amount or the full amount due. The English asks whether amounts are round when expressed in dollars, without specifying a cutoff or increment.",
+   "fix": "“金额以美元表示时是否圆整，为什么重要？”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 36,
-   "problem": "“金额按美元计为整额的结果” can make the measured property sound like whole-dollar status rather than roundness in dollar terms. The question needs to distinguish that observed property from the inference that prices are set in dollars.",
-   "fix": "\"为什么关于金额以美元表示时是否圆整的结果，不能表明价格是以美元设定的？\""
+   "severity": "major",
+   "segment": 33,
+   "problem": "“接受比特币的小企业主” can describe a business owner who is simply receptive to bitcoin. The English describes one who accepts it as payment.",
+   "fix": "“请向我解释这项研究，就当我是一名接受比特币支付的小企业主。”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 42,
-   "problem": "“每项发现都以编号引用” reads as a statement that findings are already cited by ID. In context, the English gives the reader a condition to check in the assistant’s answer.",
-   "fix": "<b>核查回答引用每项发现时是否都注明了编号。</b>"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "“每个数字都已发布” reads as an assurance that every number has been published. The English asks the reader to check that condition; the script does not establish it.",
-   "fix": "<b>核查回答中的每个数字是否都已发布。</b>"
+   "segment": 36,
+   "problem": "“关于金额按美元计为整额的结果” can sound like an affirmative finding that amounts are whole dollar amounts. The English refers to a result about dollar roundness and asks why it does not establish that prices are set in dollars.",
+   "fix": "“关于金额以美元表示时是否圆整的结果，为什么不能表明价格是用美元定的？”"
   }
  ],
  "could_not_verify": [
-  "The Python script and the example answer referenced in segments 43–45 were not supplied, so their translation and the references to the example’s first and second sentences could not be checked."
+  "The supplied segments do not define the study’s exact criterion for a round dollar amount.",
+  "The Python script and sample answer referred to in segments 43–45 were not included."
  ],
- "responses": {
-  "F1": "rejected: 按美元计为整额 is the site-wide rendering of 'round in dollars', the wording of the study these example questions are about; a reader should meet the same term on the study page.",
-  "F2": "rejected: same as F1, 按美元计为整额 is the site-wide term used on the study this question refers to."
- }
+ "responses": {}
 }
