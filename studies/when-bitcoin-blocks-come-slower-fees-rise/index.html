@@ -168,11 +168,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1 · Published December 15, 2026</span></p>
 <h1>When bitcoin blocks come slower, fees rise</h1>
+<p class="lede">Few markets let us watch what happens when supply shifts. Bitcoin's does. The network aims for 144 blocks a day, but the pace drifts as miners join or switch off, so the room for transactions rises and falls. When there is less room, what happens to the price of getting in?</p>
 
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>From 2016 to 2024, bitcoin fee rates rose when blocks came more slowly than usual and fell when they came faster, most of all for the cheapest transactions.</b></p>
+<p><b>From 2016 to 2024, when blocks came 10% slower, the typical fee rate was about 36% higher, and the cheapest transactions moved most.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
@@ -932,12 +933,17 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.</p>
 
 <h2>What the blockchain can't tell us</h2>
-<p>These are <b>fee rates, not people</b>. A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why. The pace of blocks is set by mining, which also responds to the bitcoin price, so we allowed for price moves, but we cannot rule out every other influence on both. Which pool found a block comes from labels that pools write themselves, and some blocks carry none; we bound that uncertainty rather than guess. And we explored these same years before setting the final test, so it was not a blind test: the only test on data nobody has seen will come from the periods of 2027.</p>
+<ul>
+<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.</li>
+<li><b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.</li>
+<li><b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We bound that uncertainty rather than guess.</li>
+<li><b>Not a blind test.</b> We explored these same years before setting the final test. The only test on data nobody has seen will come from the periods of 2027.</li>
+</ul>
 
 <h2>The strongest counterargument</h2>
-<p><b>Why might the results look this way?</b> When blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.</p>
-<p><b>What else could produce the same results?</b> Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
-<p><b>What evidence would tell them apart?</b> Whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved; an extra check that allowed for the passage of time pointed the other way from restriction. <b>Still unresolved:</b> whether any miner restricted space, and why.</p>
+<p>The simplest reading is ordinary scarcity: when blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.</p>
+<p>But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
+<p>Telling these apart would need two kinds of evidence: whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that allowed for the passage of time pointed the other way from restriction. So the open question is whether any miner restricted space, and why.</p>
 
 <h2>What it means</h2>
 <p>Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.</p>
