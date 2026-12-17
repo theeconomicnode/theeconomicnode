@@ -26,7 +26,16 @@ import postqueue as q  # noqa: E402
 
 BRIEF = os.path.join(HERE, 'brief-posts.md')
 VOICE = os.path.join(q.ROOT, 'distribution', 'VOICE.md')
-REVIEWED_KINDS = ('study', 'note', 'correction', 'video')
+REVIEWED_KINDS = q.REVIEWED_KINDS
+OUT = [None]   # --out: write reviews to <dir>/<post id>/ (posts already on main), else into the post's folder
+
+
+def rdir(p):
+    if not OUT[0]:
+        return p.dir
+    d = os.path.join(OUT[0], p.id)
+    os.makedirs(d, exist_ok=True)
+    return d
 MAX_BYTES = 200_000
 
 
@@ -42,13 +51,13 @@ def full_text(doc):
 
 
 def call(TR, key, system, user):
-    """One synchronous chat completion with the translation review's model and key (that tool now uses the Batch API,
+    """One synchronous chat completion with this job's model (tools/review_models.json) and the translation review's key (that tool now uses the Batch API,
     which takes hours; a post review runs while the pull request waits)."""
     # The fixed brief and voice guide come first with one explicit cache breakpoint (TR.cached_messages), so only that
     # prefix is written to OpenAI's prompt cache and later calls in the run read it cheaply. If OpenAI ever rejects the
     # cache fields, the call is repeated without them.
     for cache in (True, False):
-        body = {'model': TR.MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
+        body = {'model': ROUTE['model'], 'reasoning_effort': ROUTE.get('effort') or 'high', 'response_format': {'type': 'json_object'},
                 **TR.cached_messages(system, user, cache=cache)}
         try:
             return TR.api(key, 'POST', '/chat/completions', json.dumps(body, ensure_ascii=False).encode(),
@@ -122,11 +131,9 @@ def todo(posts):
     for p in posts:
         if p.kind not in REVIEWED_KINDS or not (p.source or '').startswith(q.SITE):
             continue
-        f = os.path.join(p.dir, 'review.json')
-        if os.path.isfile(f):
-            rec = json.load(open(f))
-            if rec.get('post_sha256') == post_sha(p) and rec.get('brief_sha256') in (None, brief_sha()):
-                continue
+        _, rec = q.current_review(p)   # in the post's folder or in distribution/reviews
+        if rec is not None and rec.get('brief_sha256') in (None, brief_sha()):
+            continue
         out.append(p)
     return out
 
@@ -168,7 +175,7 @@ def reuse_review(p, brief_sha):
         if not isinstance(rec, dict) or (rec.get('post_sha256'), rec.get('brief_sha256'), rec.get('source_sha256')) != want:
             continue
         rec['reused_from'] = c[:12]   # same record otherwise, so the monthly cost check counts its cost once
-        json.dump(rec, open(os.path.join(p.dir, 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        json.dump(rec, open(os.path.join(rdir(p), 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
         write_md(p, rec, rec.get('cost_usd') or 0, rec.get('reviewed_with') or 1)
         print(f'Reused the review of {p.id} from commit {c[:12]}: same text, brief and source, no call.')
         return True
@@ -184,7 +191,7 @@ def write(p, out, brief_sha, source_sent, cost, shared, usage=None):
            'cost_usd': round(cost, 4),
            'usage': usage or {},   # raw usage of the shared call, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
-    json.dump(rec, open(os.path.join(p.dir, 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    json.dump(rec, open(os.path.join(rdir(p), 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     write_md(p, rec, cost, shared)
     blocking = sum(x['severity'] == 'critical' for x in findings)
     print(f'Reviewed {p.id}: {len(findings)} finding(s), {blocking} critical (blocking), about ${cost:.2f}')
@@ -196,10 +203,14 @@ def write_md(p, rec, cost, shared):
           f'not peer review. {rec["model"]}, {rec["date"]}, about ${cost:.2f}'
           + (f' (one call shared by {shared} posts on the same source)' if shared > 1 else '') + '.', '', rec['verdict'], '', '## Findings', '']
     md += [f'- **{x["id"]}** ({x["severity"]}, rule {x["rule"]}, {x["where"]}): {x["problem"]}  \n  Fix: {x["fix"]}' for x in findings] or ['None.']
-    open(os.path.join(p.dir, 'review.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    open(os.path.join(rdir(p), 'review.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
 
 
 TR_MODEL = ['']
+sys.path.insert(0, os.path.dirname(HERE))
+import review_models as RM   # noqa: E402  model per review job, changed only after the eval (founder, Dec 17, 2026)
+ROUTE = RM.route('posts')
+PRICE = RM.price(ROUTE['model'])   # batch USD per 1M tokens (input, output)
 
 def record(batch, msg, u, cost, bsha, source_sent):
     """Writes the reviews that one call returned (several posts on the same source share a call)."""
@@ -226,7 +237,7 @@ def record(batch, msg, u, cost, bsha, source_sent):
 # brief and input at half the synchronous price. Reviews are nightly anyway, so nothing waits longer than a few
 # minutes to an hour more; the workflow collects the results in the same run or the next hourly run. A manual run of
 # the workflow (an urgent pull request) still reviews synchronously.
-STATE = os.path.join(q.QUEUE, '_review_batch.json')
+STATE = os.path.join(q.QUEUE, '_review_batch.json')   # on a pull request branch; with --out, <out>/_batch.json on main
 
 
 def pending_posts():
@@ -242,7 +253,7 @@ def submit_batch(TR, key, system, requests, bsha):
     lines, items = [], []
     for n, (batch, user, src_sent) in enumerate(requests):
         cid = f'p{n}'
-        lines.append(TR.request_line(cid, system, user))
+        lines.append(TR.request_line(cid, system, user, effort=ROUTE.get('effort'), model=ROUTE['model']))
         items.append({'id': cid, 'source_sent': src_sent, 'posts': [{'post': p.id, 'post_sha256': post_sha(p)} for p, _ in batch]})
     b = uuid.uuid4().hex
     body = (f'--{b}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\nbatch\r\n'
@@ -289,7 +300,7 @@ def collect(TR, key):
             continue
         body = res['response']['body']
         u = body.get('usage', {})
-        cost = u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1]   # batch rate
+        cost = u.get('prompt_tokens', 0) / 1e6 * PRICE[0] + u.get('completion_tokens', 0) / 1e6 * PRICE[1]   # batch rate
         print(f'Review call for {len(it["posts"])} post(s): about ${cost:.3f} billed; usage {json.dumps(u, sort_keys=True)}')
         batch = []
         for x in it['posts']:
@@ -312,10 +323,17 @@ def main(argv):
     ap.add_argument('--changed-since', help='git ref: review only posts whose folder changed since it (the PR base)')
     ap.add_argument('--batch', action='store_true', help='send through the Batch API (nightly; half price) instead of waiting')
     ap.add_argument('--collect', action='store_true', help='only collect this branch\'s finished batch, if any')
+    ap.add_argument('--window', type=float, help='only posts scheduled within this many days (just-in-time review)')
+    ap.add_argument('--out', help='write reviews to <dir>/<post id>/ instead of the post folder (posts already on main)')
     a = ap.parse_args(argv)
+    global STATE
+    if a.out:
+        OUT[0] = os.path.abspath(a.out)
+        os.makedirs(OUT[0], exist_ok=True)
+        STATE = os.path.join(OUT[0], '_batch.json')
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'translate'))
     import review as TR   # the translation review's OpenAI call and model
-    TR_MODEL[0] = TR.MODEL
+    TR_MODEL[0] = ROUTE['model']
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     system = system_prompt()
     bsha = brief_sha()
@@ -328,6 +346,14 @@ def main(argv):
             return 0
     posts, _ = q.load_all()
     work = todo(posts)
+    if a.window is not None:
+        now = dt.datetime.now(dt.timezone.utc)
+        later = [p for p in work if isinstance(p.scheduled, dt.datetime) and p.scheduled - now > dt.timedelta(days=a.window)]
+        if later:
+            print(f'{len(later)} post(s) scheduled more than {a.window:g} days ahead: reviewed once they are within the window.')
+        # a slot more than two days past is sent or expired (publish.py); reviewing it now would buy nothing
+        past = [p for p in work if isinstance(p.scheduled, dt.datetime) and now - p.scheduled > dt.timedelta(days=2)]
+        work = [p for p in work if p not in later and p not in past]
     waiting = pending_posts()
     if waiting:   # a synchronous run never pays again for text already in a pending batch
         for p in [p for p in work if waiting.get(p.id) == post_sha(p)]:
@@ -375,7 +401,7 @@ def main(argv):
                 print(f'Review call for {ids} failed ({type(e).__name__}); the next run reviews them again.')
                 continue
             u = res.get('usage', {})
-            cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
+            cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * PRICE[0] + u.get('completion_tokens', 0) / 1e6 * PRICE[1])   # PRICE is the batch rate; synchronous is about twice
             print(f'Review call for {len(batch)} post(s): about ${cost:.3f} billed; usage {json.dumps(u, sort_keys=True)}')   # read by the monthly API cost check
             record([p for p, _ in batch], res['choices'][0]['message']['content'], u, cost, bsha, bool(src))
     if a.batch and requests:

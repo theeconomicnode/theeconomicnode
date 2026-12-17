@@ -4,7 +4,7 @@ name: Trust checks
 # (a figure that stops rebuilding, or a proof that stops verifying, is caught even when nothing changed) and on demand.
 on:
   pull_request:
-    paths: ['studies/**', 'protocol-ledger/**', 'tools/rebuild_check.py', 'tools/ledger_check.py', 'tools/zenodo_meta.py', 'tools/release_check.py', 'tools/test_trust.py', 'tools/repec.py', 'tools/test_repec.py', 'tools/reuse.py', 'tools/test_reuse.py', 'tools/study_pdf.py', 'tools/test_study_pdf.py', 'tools/ai_context.py', 'tools/test_ai_context.py', 'tools/sign.py', 'tools/test_sign.py', 'static/allowed_signers', 'tools/distribute/repro_notebook.py', 'notebooks/**', 'tools/zenodo_meta.py', 'tools/freshness/**', 'studies.json', 'site.json', 'content/**', 'versions/**', 'distribution/queue/**', 'distribution/bank/**', 'tools/consistency_check.py', 'tools/test_consistency_check.py', 'research-index.json', 'research-index-checks.json', 'tools/research_index.py', 'tools/test_research_index.py', '.github/workflows/trust-checks.yml']
+    paths: ['studies/**', 'protocol-ledger/**', 'tools/rebuild_check.py', 'tools/ledger_check.py', 'tools/zenodo_meta.py', 'tools/release_check.py', 'tools/test_trust.py', 'tools/repec.py', 'tools/test_repec.py', 'tools/reuse.py', 'tools/test_reuse.py', 'tools/study_pdf.py', 'tools/test_study_pdf.py', 'tools/ai_context.py', 'tools/test_ai_context.py', 'tools/sign.py', 'tools/test_sign.py', 'static/allowed_signers', 'tools/distribute/repro_notebook.py', 'notebooks/**', 'tools/zenodo_meta.py', 'tools/freshness/**', 'studies.json', 'site.json', 'content/**', 'versions/**', 'distribution/queue/**', 'distribution/bank/**', 'tools/consistency_check.py', 'tools/test_consistency_check.py', 'research-index.json', 'research-index-checks.json', 'tools/research_index.py', 'tools/test_research_index.py', 'reading-paths.json', 'glossary.json', 'tools/reading_paths.py', 'tools/test_reading_paths.py', 'tools/glossary.py', 'explorer-themes.json', 'tools/explorer.py', 'tools/explorer.js', 'tools/test_explorer.py', 'tools/test_glossary.py', 'measures.json', '.github/workflows/trust-checks.yml']
   push:
     branches: [main]
   schedule:
@@ -42,7 +42,7 @@ jobs:
       - name: Cross-study consistency (a figure reused from a study must match its source; founder, Dec 13, 2026)
         run: python3 -m unittest tools/test_consistency_check.py -v && python3 tools/consistency_check.py
       - name: Research index (strict credit, notes only for work read in full)
-        run: python3 -m unittest tools/test_research_index.py -v && python3 tools/research_index.py check
+        run: python3 -m unittest tools/test_research_index.py -v && python3 tools/research_index.py check && python3 -m unittest tools/test_reading_paths.py tools/test_glossary.py -v && python3 tools/reading_paths.py check && python3 tools/glossary.py check && python3 -m unittest tools/test_explorer.py -v && python3 tools/explorer.py check
       - name: Rebuild every study's outputs from its data and code, and compare byte for byte
         run: python3 tools/rebuild_check.py --install
       - name: Check each study's Zenodo metadata matches its study.json
