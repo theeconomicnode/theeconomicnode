@@ -1,11 +1,12 @@
 {
- "_note": "Bitcoin economics research index (founder decisions, December 16, 2026). Outside papers and reports on Bitcoin's economics, with strict credit: authors, title, year and a link to the original. EVERY entry in `sources` has been read in full and has a plain note (what it found, method, data, how solid the evidence is) plus a reading record: a published study's prior_work read in full, or this entry's `read` {how, date} (founder: none 'Listed, not assessed'; the build fails otherwise). A work whose full text could not be read goes in `not_included` with its reason: credited, never assessed, never judged from its abstract. Notes describe the evidence, its quality and its limits: no truth scores, no verdicts on claims. People are named only as authors of cited research; reports by companies and other organizations are credited to the organization. `topics` are the nine areas of the page; `scope` gives, per area, what it covers and the questions not covered yet (the coverage map shows thin areas as gaps rather than filling them with weak papers). Upkeep: build.py fails if a published study's prior_work or literature_search.not_included citation matches no entry, not_included row or exclude row; sources from the private prior-research checks (research-index-checks.json, written by the research repository's export) are a reading queue and appear only once read in full and added here. `related_studies` (slugs, most relevant first) names our study closest to a work our studies do not cite; the page shows the first that is published, or \"Not yet studied by TEN\". `exclude` holds study citations that are not research (news) or that have no verified link yet, with the reason. `datasets` is a short list of outside datasets, not a metrics catalog.",
+ "_note": "Bitcoin economics research index (founder decisions, December 16, 2026). Outside papers and reports on Bitcoin's economics, with strict credit: authors, title, year and a link to the original. EVERY entry in `sources` has been read in full and has a plain note (what it found, method, data, how solid the evidence is) plus a reading record: a published study's prior_work read in full, or this entry's `read` {how, date} (founder: none 'Listed, not assessed'; the build fails otherwise). A work whose full text could not be read goes in `not_included` with its reason: credited, never assessed, never judged from its abstract. Notes describe the evidence, its quality and its limits: no truth scores, no verdicts on claims. People are named only as authors of cited research; reports by companies and other organizations are credited to the organization. `topics` are the ten areas of the page (a tenth, public goods and shared infrastructure, added by founder decision December 17, 2026); `scope` gives, per area, what it covers and the questions not covered yet (the coverage map shows thin areas as gaps rather than filling them with weak papers). Upkeep: build.py fails if a published study's prior_work or literature_search.not_included citation matches no entry, not_included row or exclude row; sources from the private prior-research checks (research-index-checks.json, written by the research repository's export) are a reading queue and appear only once read in full and added here. `related_studies` (slugs, most relevant first) names our study closest to a work our studies do not cite; the page shows the first that is published, or \"Not yet studied by TEN\". `exclude` holds study citations that are not research (news) or that have no verified link yet, with the reason. `datasets` is a short list of outside datasets, not a metrics catalog.",
  "topics": {
   "money": "Money and monetary systems",
   "holding": "Holding, ownership and spending",
   "payments": "Payments and settlement, including Lightning",
   "fees": "Fees, block space and congestion",
   "mining": "Mining, energy and security",
+  "public-goods": "Public goods and shared infrastructure",
   "markets": "Markets, liquidity and intermediation",
   "institutions": "Institutions, regulation and adoption",
   "activity": "Economic activity and wider effects",
@@ -38,10 +39,18 @@
    "gaps": []
   },
   "mining": {
-   "covers": "Mining incentives and costs, the security budget, electricity markets and where mining happens.",
+   "covers": "Mining incentives and costs, how mining security is produced, electricity markets and where mining happens.",
    "gaps": [
     "mining-pool competition and concentration as an industry",
     "mining's grid effects measured outside Texas and New York"
+   ]
+  },
+  "public-goods": {
+   "covers": "How bitcoin's shared infrastructure is paid for and kept up: the security budget once new coins shrink, the cost of independent verification and of the shared record every node keeps, open-source development and how rules are governed.",
+   "gaps": [
+    "how open-source development is funded and whether funding changes the work done",
+    "the cost of independently verifying bitcoin over time",
+    "who serves the full transaction history to new nodes"
    ]
   },
   "markets": {
@@ -550,7 +559,8 @@
    "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf",
    "topics": [
     "mining",
-    "fees"
+    "fees",
+    "public-goods"
    ],
    "related_studies": [
     "when-bitcoin-blocks-come-slower-fees-rise"
@@ -580,7 +590,8 @@
    "kind": "conference paper",
    "url": "https://www.cs.princeton.edu/~arvindn/publications/mining_CCS.pdf",
    "topics": [
-    "mining"
+    "mining",
+    "public-goods"
    ],
    "related_studies": [
     "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
@@ -637,7 +648,8 @@
    "url": "https://research.mempool.space/utxo-set-report/",
    "topics": [
     "holding",
-    "fees"
+    "fees",
+    "public-goods"
    ],
    "related_studies": [
     "when-fees-rise-bitcoin-clean-ups-get-smaller",
@@ -1033,7 +1045,8 @@
    "url": "https://doi.org/10.1257/jep.29.2.213",
    "topics": [
     "money",
-    "institutions"
+    "institutions",
+    "public-goods"
    ],
    "note": {
     "finding": "A review for economists of how Bitcoin works and is used as of March 2015. It finds that, despite a design meant to avoid central control, activity has concentrated in intermediaries (exchanges, wallets, mining pools: Mt. Gox handled over 80% of trading in 2012 before losing about 754,000 bitcoins); early use was dominated by illicit markets; most bitcoins are held rather than spent; and regulation works mainly through intermediaries.",
@@ -1231,7 +1244,8 @@
    "kind": "working paper",
    "url": "https://www.nber.org/papers/w24717",
    "topics": [
-    "mining"
+    "mining",
+    "public-goods"
    ],
    "note": {
     "finding": "In equilibrium, payments to miners equal the cost of mining, and security requires that the cost of an attack exceed what it gains; so the recurring payments to miners must be large relative to the one-off value of attacking. With a one-hour wait, miner payments would need to be about 30% of the largest transaction value; an attack aimed at sabotage cost roughly 1.5 to 2 billion USD in early 2018.",
@@ -1256,7 +1270,8 @@
    "url": "https://www.bis.org/publ/work765.htm",
    "topics": [
     "mining",
-    "fees"
+    "fees",
+    "public-goods"
    ],
    "related_studies": [
     "when-bitcoin-blocks-come-slower-fees-rise"
@@ -1727,7 +1742,8 @@
    ],
    "topics": [
     "fees",
-    "holding"
+    "holding",
+    "public-goods"
    ],
    "related_studies": [
     "when-fees-rise-bitcoin-clean-ups-get-smaller",
@@ -2326,7 +2342,8 @@
    "url": "https://doi.org/10.1093/restud/rdab014",
    "topics": [
     "fees",
-    "mining"
+    "mining",
+    "public-goods"
    ],
    "note": {
     "finding": "With a fixed block size, users' fees equal the delay their transaction imposes on others, the same as priority sold in a VCG auction, and free entry of miners drives their expected profit to zero, so the number of miners equals revenue over cost. Revenue depends on congestion: when blocks are rarely full it collapses (in their example, $0.002 per ten minutes with blocks of 20,000 transactions against $1,205 at 2,000), so larger blocks cut miners' revenue while leaving users' delay costs. They suggest adjusting the block rate to load.",

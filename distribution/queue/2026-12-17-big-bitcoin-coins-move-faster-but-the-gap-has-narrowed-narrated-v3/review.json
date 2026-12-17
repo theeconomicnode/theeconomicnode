@@ -1,0 +1,79 @@
+{
+ "post": "2026-12-17-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-narrated-v3",
+ "post_sha256": "987d670d785cb7cf511fc6453d2dac60c0096cbfbdc161c3f4746a5b08a3b365",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "0987076e2d2d3a053a6a07176402eb36557486a2e08435b0ebe7a4e47da643a4",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.061,
+ "usage": {
+  "prompt_tokens": 20001,
+  "completion_tokens": 2095,
+  "total_tokens": 22096,
+  "prompt_tokens_details": {
+   "cached_tokens": 2104,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1112,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker in the supplied copy: the title and main claim match the study, and the description keeps the own-wallet caveat. Give the description the measured result and check the finished video's chart and narration before release.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube part 1, finding and caveat",
+   "problem": "“Is spent far more often, for the amount held” correctly describes the comparison, but the opening question asks how often an individual coin moves. “This is about coins, not people” does not explain that the result is for size bands, not the likelihood that any one coin will move.",
+   "fix": "Add: “This describes each band as a whole, not how likely any single coin is to be spent.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, finding paragraph",
+   "problem": "“Far more often” and “narrowed sharply since 2014–19” give the direction but not the size of the result or the end period. The description also skips what the finding means before moving to the caveat.",
+   "fix": "Use the published short answer: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent 39 times as often, for the amount held, as in 1,000–10,000-sat coins (incl. own-wallet transfers). Drawn as one line through all eight sizes, the gap fell from about 54 times in 2014–19 to 6.5 in 2023–25.” Before the caveat, add: “So coin size alone can't be used to tell working balances from savings, and an analysis that assumes a fixed relationship would mislead.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, narration disclosure",
+   "problem": "“From the top of its published page” is imprecise: “What it means” comes later in the article. The model name and production details also interrupt the move from the caveat to the study link.",
+   "fix": "Keep the AI-voice disclosure, name the sections as “The finding in one sentence”, “In 30 seconds” and “What it means”, and move the production details below the study link."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt, key chart",
+   "problem": "“The study's key chart, shown large … with … its caption” describes the layout but does not give the chart's units, periods, source or takeaway.",
+   "fix": "Add: “How many times a year each coin size was spent, for the amount held, in three periods. Measured across all eight coin sizes, the turnover gap between the largest and smallest coins was about 54 times in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25. Source: The Economic Node.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the fixed promise line into the byline instead of using it as written.",
+   "fix": "Keep the byline separate and use the promise as a standalone sentence: “Understanding Bitcoin's economy, one finding at a time.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the narration uses Phonon and whether the model used is open source.",
+  "Whether the recording is verbatim apart from its opening and closing, whether a human editor approved the narration, and whether the runtime, chapter timestamps and subtitles match the finished video.",
+  "Whether the rendered key chart retains its source, units, date range and meaningful caption on screen.",
+  "Whether the full study, including its limits and evidence, is available in the podcast.",
+  "Whether CC BY 4.0 applies to the video; the study specifies CC0 for data and MIT for code."
+ ],
+ "responses": {}
+}
