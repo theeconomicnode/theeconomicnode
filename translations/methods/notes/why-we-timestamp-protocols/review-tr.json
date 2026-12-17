@@ -1,61 +1,66 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "tr",
- "translation_sha256": "f1785d09d7efc051f5da2d01e26f13c254306c42341eb03842de380f529d87a6",
+ "translation_sha256": "182ba27ab586377321836e7ed71f4f8b7bc9809ac80acf8edd06acc4be693014",
  "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37984,
- "tokens_in": 9524,
- "tokens_out": 3752,
- "cost_usd": 0.0283,
+ "bytes_sent": 38013,
+ "tokens_in": 9531,
+ "tokens_out": 4679,
+ "cost_usd": 0.0329,
  "usage": {
-  "prompt_tokens": 9524,
-  "completion_tokens": 3752,
-  "total_tokens": 13276,
+  "prompt_tokens": 9531,
+  "completion_tokens": 4679,
+  "total_tokens": 14210,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3302,
+   "reasoning_tokens": 4082,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the distinction between looking at results and merely seeing them, and make clear that the data used for confirmation had already been examined.",
+ "verdict": "Only after the fixes below. The title and description need to state more precisely which tests are timestamped, and the publication-status passages need to distinguish verification from comparison and make clear that both proof files were released.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Testlere sonuçları görmeden” drops “our” and changes “before looking at the results” to “before seeing the results.” The English describes when the authors look at the results, not whether they have seen them at all. Segment 4 already translates the same title faithfully.",
+   "problem": "“Testlere” drops “our,” making the title sound as though it concerns tests in general. “Sonuçları görmeden” also shifts the timing from before deliberately looking at the results to before seeing them at all.",
    "fix": "Testlerimize sonuçlara bakmadan önce neden zaman damgası vuruyoruz"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 9,
-   "problem": "“Testler sonuçlar görüldükten sonra seçilirse” limits the warning to tests chosen after someone has actually seen the results. The English applies once the results are visible.",
-   "fix": "Testler sonuçlar görülebilir hâle geldikten sonra seçilirse"
+   "severity": "major",
+   "segment": 2,
+   "problem": "In “testlerini … yazıp Bitcoin'de zaman damgası vurduğumuz,” “testlerini” is the object of writing the tests down, but the wording leaves the target of the timestamp implicit. The English explicitly says that those same tests are timestamped.",
+   "fix": "Her çalışmanın testlerini doğrulama çalıştırmasından önce neden yazıya geçirdiğimiz ve bu testlere Bitcoin üzerinde neden zaman damgası vurduğumuz, bunun neyi kanıtladığı ve nerede eksik kaldığımız."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“Daha önce keşfettiğimiz verileri” says the authors previously discovered the data, not that they had already examined it. Prior examination is why this counts as a pre-specified check rather than a held-out confirmation.",
-   "fix": "Şimdiye kadarki çalışmalarımızda doğrulama için daha önce incelediğimiz verileri kullandık. Bu nedenle yapılan, ayrılmış verilerle doğrulama değil, önceden belirlenmiş bir kontroldür; her çalışma bunu belirtir."
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Bir protokolü kanıtıyla karşılaştıramadı” says outsiders could not compare a protocol with its proof. The English distinguishes checking that the protocol matches its proof from the separate task of comparing a published result with its tests.",
+   "fix": "Henüz hiçbir çalışma yayımlanmadı; bu nedenle proje dışından kimse henüz bir protokolün kanıtıyla eşleşip eşleşmediğini kontrol edemedi ya da yayımlanmış bir sonucu geçmesi gereken testlerle karşılaştıramadı."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“İki kanıt dosyasıyla” gives the count but does not explicitly say that the complete pair of proof files was published. “Both” makes that completeness clear.",
+   "fix": "doğrulama protokolü, değişikliği ve her iki kanıt dosyasıyla birlikte yayımlandı"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not supplied, so their preservation could not be checked."
+  "The two OpenTimestamps command lines referred to in segments 24–25 were not supplied, so their preservation could not be checked."
  ],
- "responses": {
-  "F1": "rejected: the fixed title would be 66 characters, over the 62-character title limit."
- }
+ "responses": {}
 }

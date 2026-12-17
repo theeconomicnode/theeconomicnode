@@ -1,73 +1,59 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "id",
- "translation_sha256": "706f5bd12076c947f7afba7500253d0295462042bafbdb092ad074d1b6e1139a",
+ "translation_sha256": "fa7155dac3c64228648a5822f21a777a72e3cc403ce345abde1059b205a49dc5",
  "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37758,
- "tokens_in": 9248,
- "tokens_out": 4176,
- "cost_usd": 0.0301,
+ "bytes_sent": 37843,
+ "tokens_in": 9262,
+ "tokens_out": 3811,
+ "cost_usd": 0.0283,
  "usage": {
-  "prompt_tokens": 9248,
-  "completion_tokens": 4176,
-  "total_tokens": 13424,
+  "prompt_tokens": 9262,
+  "completion_tokens": 3811,
+  "total_tokens": 13073,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3646,
+   "reasoning_tokens": 3346,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the distinction between what a timestamp proves, what it does not prove, and how the project documents whether it followed its procedure.",
+ "verdict": "Only after the fixes below. The translation preserves the main methodological claims and limitations, but it needs to state more clearly where the project fell short, what the verification command establishes, and what “small” means in the second study’s title.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Di mana kami pernah gagal” turns falling short of the stated standard into a broader claim that the authors failed.",
-   "fix": "serta dalam hal apa kami tidak memenuhi standar tersebut."
+   "problem": "“Menulis uji” can mean writing or designing the tests rather than documenting them in advance. “Di mana kami kurang” does not clearly convey that the project fell short in applying the procedure.",
+   "fix": "Mengapa kami mencatat uji untuk setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh cap waktu itu, serta apa saja kekurangan dalam penerapannya sejauh ini."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“Kami tidak mengklaimnya” can mean that the authors do not claim the three things themselves. The English says that they do not claim the timestamp proves those things.",
-   "fix": "Cap waktu tidak membuktikan tiga hal berikut, dan kami tidak mengklaim sebaliknya:"
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Blok Bitcoin mana yang menjadi saksinya” uses an unclear witness metaphor instead of saying that the second command identifies the block that attests to the fingerprint.",
+   "fix": "Perintah pertama menampilkan sidik jarinya; perintah kedua mengonfirmasi blok Bitcoin mana yang menjadi bukti bahwa sidik jari itu sudah ada."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Cap waktu mengunci dokumen” suggests that the timestamp prevents edits. It establishes which version existed by a given time; it does not lock the file.",
-   "fix": "Cap waktu mengaitkan versi dokumen dengan waktu tertentu, tetapi tidak membuktikan bagaimana kami bertindak."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 36,
-   "problem": "“Uji yang kriteria kelulusannya harus dipenuhi oleh hasil tersebut” can imply that a result must pass to be published. The English refers to the tests against which the published result was meant to be judged.",
-   "fix": "atau membandingkan hasil yang diterbitkan dengan uji yang menjadi tolok ukur untuk menentukan apakah hasil itu lulus."
-  },
-  {
-   "id": "F5",
    "severity": "major",
    "segment": 39,
-   "problem": "“Buku besar protokol publik kami” can be read as a ledger of public protocols, without saying that the ledger itself is public.",
-   "fix": "ke buku besar publik kami yang mencatat protokol"
+   "problem": "“Koin bitcoin kecil” can be read as referring to physically small coins rather than coins with small amounts denominated in bitcoin.",
+   "fix": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Koin dengan nominal bitcoin yang kecil lebih sering dibelanjakan]"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments."
+  "The two OpenTimestamps commands referred to in segments 24–25 were not included in the supplied material, so their literal text and preservation could not be checked."
  ],
  "responses": {}
 }

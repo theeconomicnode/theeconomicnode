@@ -1,24 +1,20 @@
 # Translation review: /id/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `706f5bd12076c947f7afba7500253d0295462042bafbdb092ad074d1b6e1139a`; 9248 tokens in, 4176 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `fa7155dac3c64228648a5822f21a777a72e3cc403ce345abde1059b205a49dc5`; 9262 tokens in, 3811 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the distinction between what a timestamp proves, what it does not prove, and how the project documents whether it followed its procedure.
+Only after the fixes below. The translation preserves the main methodological claims and limitations, but it needs to state more clearly where the project fell short, what the verification command establishes, and what “small” means in the second study’s title.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Di mana kami pernah gagal” turns falling short of the stated standard into a broader claim that the authors failed.  
-  Proposed fix: serta dalam hal apa kami tidak memenuhi standar tersebut.
-- **F2** (critical, segment 28): “Kami tidak mengklaimnya” can mean that the authors do not claim the three things themselves. The English says that they do not claim the timestamp proves those things.  
-  Proposed fix: Cap waktu tidak membuktikan tiga hal berikut, dan kami tidak mengklaim sebaliknya:
-- **F3** (critical, segment 29): “Cap waktu mengunci dokumen” suggests that the timestamp prevents edits. It establishes which version existed by a given time; it does not lock the file.  
-  Proposed fix: Cap waktu mengaitkan versi dokumen dengan waktu tertentu, tetapi tidak membuktikan bagaimana kami bertindak.
-- **F4** (major, segment 36): “Uji yang kriteria kelulusannya harus dipenuhi oleh hasil tersebut” can imply that a result must pass to be published. The English refers to the tests against which the published result was meant to be judged.  
-  Proposed fix: atau membandingkan hasil yang diterbitkan dengan uji yang menjadi tolok ukur untuk menentukan apakah hasil itu lulus.
-- **F5** (major, segment 39): “Buku besar protokol publik kami” can be read as a ledger of public protocols, without saying that the ledger itself is public.  
-  Proposed fix: ke buku besar publik kami yang mencatat protokol
+- **F1** (major, segment 2): “Menulis uji” can mean writing or designing the tests rather than documenting them in advance. “Di mana kami kurang” does not clearly convey that the project fell short in applying the procedure.  
+  Proposed fix: Mengapa kami mencatat uji untuk setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh cap waktu itu, serta apa saja kekurangan dalam penerapannya sejauh ini.
+- **F2** (major, segment 25): “Blok Bitcoin mana yang menjadi saksinya” uses an unclear witness metaphor instead of saying that the second command identifies the block that attests to the fingerprint.  
+  Proposed fix: Perintah pertama menampilkan sidik jarinya; perintah kedua mengonfirmasi blok Bitcoin mana yang menjadi bukti bahwa sidik jari itu sudah ada.
+- **F3** (major, segment 39): “Koin bitcoin kecil” can be read as referring to physically small coins rather than coins with small amounts denominated in bitcoin.  
+  Proposed fix: <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins are spent more often</a> [Koin dengan nominal bitcoin yang kecil lebih sering dibelanjakan]
 
 ## Could not verify
 
-- The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments.
+- The two OpenTimestamps commands referred to in segments 24–25 were not included in the supplied material, so their literal text and preservation could not be checked.

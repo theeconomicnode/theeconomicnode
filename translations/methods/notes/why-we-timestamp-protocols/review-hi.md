@@ -1,22 +1,22 @@
 # Translation review: /hi/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3e5c6a50da886acca623ff44f1c9d33b975a72e3eba38c6a2a89fb35b01b0f99`; 9665 tokens in, 3217 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `83d630e8a39ff7fb52ee35a499b82e5a999bc6d7be0ca4fda1ee352821158f37`; 9675 tokens in, 3561 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The title should identify whose tests are being timestamped, and the note should distinguish looking at data too early from seeing the protocol, and not yet being able to check a proof from checking it and finding a mismatch.
+Only after the fixes below. The title should identify whose practice the note describes, and the wording about confirmation results and evidence should preserve the scope of the safeguards and the limits of what was verified.
 
 ## Findings
 
-- **F1** (major, segment 1): “परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं” drops both “we” and “our,” making the standalone title read as a general question rather than one about the project's own practice.  
+- **F1** (major, segment 1): “परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं” can read as a general question about why people timestamp tests. The English explicitly says “we” and “our tests,” framing the note as an explanation of the project's own practice.  
   Proposed fix: नतीजे देखने से पहले हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं
-- **F2** (major, segment 10): “दशकों से पहले से” blurs two separate time references: advance registration is the practice, and decades is how long that practice has existed.  
-  Proposed fix: क्लिनिकल ट्रायल का अग्रिम पंजीकरण दशकों से होता आया है:
-- **F3** (critical, segment 29): “कि किसी ने पहले नहीं देखा” can be read as saying no one had previously seen the document. The limitation is that a timestamp cannot establish that nobody looked at the data too early.  
-  Proposed fix: <b>कि किसी ने समय से पहले डेटा नहीं देखा।</b>
-- **F4** (critical, segment 36): “किसी प्रोटोकॉल को उसके प्रमाण से नहीं मिला पाया है” can imply that an outsider tried to match a protocol to its proof and failed. The English says that, because no study had been published, outsiders had not yet had the opportunity to make either check.  
-  Proposed fix: <b>अभी तक प्रदर्शित नहीं:</b> अभी तक कोई अध्ययन प्रकाशित नहीं हुआ है, इसलिए परियोजना से बाहर किसी को अब तक न तो किसी प्रोटोकॉल को उसके प्रमाण से मिलाकर जाँचने का मौका मिला है, न किसी प्रकाशित नतीजे की तुलना उन परीक्षणों से करने का मौका मिला है जिन्हें उसे पास करना था।
+- **F2** (critical, segment 33): “पुष्टि वाले नतीजे” can mean results that support the hypothesis. The deadline applies before any results from the confirming run are examined, whether or not they support the hypothesis.  
+  Proposed fix: सुधार एक नया, तारीख वाला संशोधन होता है, जिसका अपना टाइमस्टैम्प होता है और जो पुष्टि के लिए किए गए रन के नतीजों की जाँच से पहले किया जाता है।
+- **F3** (critical, segment 35): “पुष्टि वाले किसी भी नतीजे” can narrow the timing claim to results that support the hypothesis. The English says that the amendment was written and timestamped before any result from the confirming run was examined.  
+  Proposed fix: ये दोनों काम पुष्टि के लिए किए गए रन के किसी भी नतीजे की जाँच से पहले हुए।
+- **F4** (major, segment 39): “किस तरह का प्रमाण” reuses the word for the Bitcoin proof earlier in the paragraph. The English switches to the broader “evidence,” which also covers an internal dated record that does not independently prove the protocol was frozen before the run.  
+  Proposed fix: हर अध्ययन बताता है कि उसके पास किस तरह का साक्ष्य है।
 
 ## Could not verify
 
-- The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation could not be checked.
+- The two OpenTimestamps commands mentioned in segments 24–25 are not included, so their preservation in the translation could not be checked.

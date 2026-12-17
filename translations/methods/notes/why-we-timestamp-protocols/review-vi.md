@@ -1,27 +1,24 @@
 # Translation review: /vi/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `bbae77eb70ec38fa0566e93226a5928e9644ef8a973c3ac16858d769f4ec838a`; 9584 tokens in, 3511 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `9d63d27d481dc4402cf62262d16bb55c56511fe23bd820febb02b6daf4952ead`; 9583 tokens in, 4702 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The Vietnamese needs to clarify what is recorded and timestamped, preserve the scope of the warning about selective publication, and avoid narrowing or adding to the English elsewhere.
+Only after the fixes below. The title and description should identify what the researchers timestamp, the limitations section should preserve the distinction between fixing a document version and verifying conduct, and the reference should give an unambiguous publication period.
 
 ## Findings
 
-- **F1** (major, segment 1): “đóng dấu thời gian kiểm định” can be read as recording when a test took place, rather than applying a timestamp to the tests themselves. The title also omits “we” and “our.”  
-  Proposed fix: Vì sao chúng tôi đóng dấu thời gian cho các kiểm định của mình trước khi xem kết quả
-- **F2** (major, segment 2): “ghi kiểm định mỗi nghiên cứu” does not clearly say that the tests for each study are written down. “đóng dấu thời gian chúng” likewise obscures what is timestamped, and “nó” has no clear antecedent.  
-  Proposed fix: Vì sao chúng tôi ghi rõ các kiểm định của từng nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc này chứng minh được gì và chúng tôi đã có những thiếu sót ở đâu.
-- **F3** (major, segment 9): “theo số tiền của mỗi đầu ra (output)” takes “output size” to mean the monetary amount. The English does not specify whether size refers to value or another measure, such as size in bytes.  
-  Proposed fix: theo độ lớn của đầu ra (output)
-- **F4** (critical, segment 30): “chỉ công bố giao thức có kết quả đáp ứng tiêu chí đã đặt ra” adds a condition about meeting preset criteria. The English warning is broader: someone could timestamp several protocols and release only the one that worked, without specifying what counted as success.  
-  Proposed fix: Ai đó có thể đóng dấu thời gian cho nhiều giao thức và chỉ công bố giao thức cho kết quả mong muốn.
-- **F5** (major, segment 34): “chưa làm được” suggests something the authors have not managed to do. “What we haven't” says only that it has not been done, not that an attempt failed or that the authors were unable to do it.  
-  Proposed fix: Những gì chúng tôi đã làm và chưa làm cho đến nay
-- **F6** (major, segment 39): “Những đồng bitcoin nhỏ” reads as coins that are small in physical size rather than coins holding a small amount of bitcoin.  
-  Proposed fix: <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins are spent more often</a> [Những đồng bitcoin có giá trị nhỏ được chi tiêu thường xuyên hơn]
+- **F1** (major, segment 1): “Vì sao đóng dấu thời gian kiểm định” drops “we” and “our” and can be read as referring to the time of testing rather than to the tests as the objects being timestamped.  
+  Proposed fix: Vì sao chúng tôi đóng dấu thời gian cho các kiểm định trước khi xem kết quả
+- **F2** (major, segment 2): “đóng dấu thời gian trên Bitcoin” leaves implicit that the tests are what get timestamped. “ta thiếu sót ở đâu” shifts from the authors’ own past shortcomings to an ambiguous or inclusive “we.”  
+  Proposed fix: Vì sao chúng tôi ghi lại các kiểm định của từng nghiên cứu trước lần chạy xác nhận và đóng dấu thời gian cho các kiểm định đó trên Bitcoin, việc đó chứng minh được gì và chúng tôi đã có những thiếu sót nào.
+- **F3** (major, segment 29): “xác nhận phiên bản tài liệu đã tồn tại” describes confirming existence but loses the point of “fixes the document”: the timestamp pins down a specific version of the document, not what the researchers did.  
+  Proposed fix: Dấu thời gian cố định phiên bản của tài liệu, chứ không xác nhận chúng tôi đã làm gì.
+- **F4** (major, segment 30): “giao thức cho kết quả mong muốn” introduces a desired outcome. “The one that worked” refers to the protocol that produced a result meeting its test criteria, without saying what result anyone wanted.  
+  Proposed fix: Ai đó có thể đóng dấu thời gian cho nhiều giao thức và chỉ công bố giao thức cho kết quả đạt tiêu chí kiểm định.
+- **F5** (major, segment 41): “tháng Giêng–tháng 2 năm 2000” can be read as starting in the first lunar month. The English gives the bulletin’s Gregorian January–February issue period.  
+  Proposed fix: tháng 1–tháng 2 năm 2000
 
 ## Could not verify
 
-- The two OpenTimestamps commands described in segments 24–25 were not included in the supplied material.
-- The supplied material does not establish whether “how our methods work” in segment 37 is the linked page’s formal title or descriptive link text.
+- The two OpenTimestamps commands referred to in segments 24–25 were not included in the supplied segments.
