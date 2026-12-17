@@ -1,0 +1,271 @@
+{
+ "lang": "id",
+ "source": "/methods/notes/when-a-transaction-is-not-a-payment/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "When a transaction is not a payment",
+   "tr": ""
+  },
+  {
+   "kind": "description",
+   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "When a transaction is not a payment",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+   "tr": ""
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What the chain actually records",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "A Bitcoin transaction spends earlier outputs (its inputs) and creates new ones. Each output is an amount of bitcoin locked to a spending condition, usually a key. That is all the chain knows. It does not record who sent the transaction, who received each output, why it was sent, or whether any goods or services changed hands.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Four ordinary patterns break the link between an output and a payment:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Batching.</b> A service paying many customers at once, for example processing withdrawals, can put dozens or hundreds of outputs in one transaction to save fees. One transaction, many payments, and usually one change output as well.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Consolidation.</b> A wallet holding many small coins can merge them into one larger output, typically when fees are low. Many inputs, one output, no payment.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Why it matters: composition moves the averages",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The mix of these patterns is not constant. That study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Outputs (millions)",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Simple",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Batch",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Consolidation",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Other",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The groups do behave differently. In the same table for 2025, across all dollar sizes, 4.5% of outputs in simple transactions were exact multiples of 10,000 sats, against 3.8% in batches and 2.7% in consolidations. That is why the study states its headline numbers for simple transactions only and reports batches and other shapes separately.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Why we don't just remove the change",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Chain-analysis work has long used rules of thumb to guess which output is the change. One of the earliest studies of Bitcoin payments, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">Meiklejohn and colleagues (2013)</a>, used one based on addresses that had never been seen before. Another widely described rule assumes that the round amount is the payment and the odd amount is the change (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>).",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "How it shows up in our wording",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Headline numbers name their population, for example \"outputs worth under $100 in simple transactions\".",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Every study's \"What it doesn't show\" section states what the chain cannot observe, including change and off-chain payments where they matter.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Interpretations about behavior (\"consistent with amounts chosen in dollars\") are labeled as interpretations and kept apart from what was counted.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Try it yourself",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The table above comes from the study's published data file, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), which counts outputs per UTC day, transaction shape and dollar size class. This script uses only Python's standard library and prints each shape's share of outputs, and the share of each shape's outputs that are exact multiples of 10,000 sats:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Run it with <code>python3 shapes.py econ_shape.csv</code>. The column meanings are in the dataset's <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The note describes how transaction structure limits what an on-chain measure can mean. It does not estimate how many outputs are change or how many transactions are payments; the chain cannot say, and we have not tried to guess. The shares above are aggregates of the study's published table, given to illustrate the point, not new findings.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). When a transaction is not a payment. Methods note. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "tr": ""
+  }
+ ]
+}
