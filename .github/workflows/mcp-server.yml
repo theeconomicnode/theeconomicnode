@@ -1,0 +1,90 @@
+name: "Tools: research MCP server"
+# The read-only MCP research server (tools/mcp/worker.js) that lets AI tools search and cite our published research
+# (founder request, December 17, 2026). It runs as a Cloudflare Worker on the free plan, on the same Cloudflare account
+# as the Bluesky feed Worker (CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in environment "distribution"). It reads
+# only the public website, keeps no state and needs no other secret.
+# On a pull request: unit tests against a fresh build of the site, plus an end-to-end check with the official MCP
+# Python SDK against a local copy. On main (when tools/mcp/ changes, or by hand): deploy, then the same end-to-end check
+# against the live server. Daily: the live check alone; a failure fails the run, so GitHub emails the owner.
+on:
+  pull_request:
+    paths: ['tools/mcp/**', '.github/workflows/mcp-server.yml', 'build.py']
+  push:
+    branches: [main]
+    paths: ['tools/mcp/**', '.github/workflows/mcp-server.yml']
+  workflow_run:              # after each site deploy: the server reads the live site, so check it against the new files
+    workflows: ['Build and deploy site']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '41 7 * * *'     # daily 07:41 UTC, live check only
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'What to run'
+        type: choice
+        options: [deploy, check]
+        default: check
+permissions:
+  contents: read
+concurrency:
+  group: mcp-server-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  MCP_URL: https://ten-research-mcp.theeconomicnode.workers.dev/mcp
+jobs:
+  test:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || inputs.task == 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install --quiet pyarrow "mcp>=2.3,<3"
+      - name: Build the site (the server's only data source)
+        run: python3 build.py > /dev/null
+      - name: Unit tests
+        run: node --test tools/mcp/worker.test.mjs
+      - name: End-to-end with the official MCP SDK, against a local copy
+        run: |
+          node tools/mcp/local_server.mjs dist 8787 &
+          sleep 2
+          python3 tools/mcp/e2e.py http://127.0.0.1:8787/mcp
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.task == 'deploy')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy the Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: tools/mcp
+
+  live:
+    needs: [deploy]
+    if: >-
+      always() && github.ref == 'refs/heads/main' && (needs.deploy.result == 'success' || github.event_name == 'schedule'
+      || inputs.task == 'check' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet "mcp>=2.3,<3"
+      - name: End-to-end with the official MCP SDK, against the live server
+        run: |
+          # retries cover a site deploy still in progress (a new data file) and the Worker's 15-minute file cache
+          for i in 1 2 3 4 5 6; do python3 tools/mcp/e2e.py "$MCP_URL" && exit 0; sleep 90; done; exit 1
