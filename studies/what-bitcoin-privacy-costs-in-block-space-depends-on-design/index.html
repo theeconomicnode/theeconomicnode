@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Per coin mixed, bitcoin transactions with privacy-associated designs used 0.55, 1.34 or 7.07 ordinary payments of block space, depending on design.">
+<title>What bitcoin privacy costs in block space depends on design</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 31, 2026</span></p>
+<h1>What bitcoin privacy costs in block space depends on design</h1>
+
+<div id="article">
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>Bitcoin transactions with privacy-associated equal-payout designs used different amounts of block space per payout at their most common amount: 0.55, 1.34 or 7.07 times an ordinary payment, depending on design.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>Room is scarce:</b> each <dfn>block</dfn> (a batch of transactions added to Bitcoin's public record about every ten minutes) has limited room, or <dfn>block space</dfn>. Fees pay for room, not for the amount moved.</li>
+<li><b>Very different costs:</b> in three transaction shapes associated with privacy tools, which pay out several equal amounts, from 2019 to 2026 each payout at a transaction's most common amount (our <dfn>mixed coin</dfn>) used 0.55, 1.34 or 7.07 times the room of an <dfn>ordinary payment</dfn> (our benchmark: the average room used that year by transactions that spend one or two coins and pay out one or two amounts, leaving out ones that store data such as images).</li>
+<li><b>Shapes, not people:</b> groups are picked out by how transactions look, not by which tool made them. The study does not measure privacy gained or what anyone paid.</li>
+<li><b>2024 is unsettled:</b> one shape's share of all transactions in 2024 was about 1.68 times its 2022 share. Our test, set in advance, needed a clear doubling. The result neither shows one nor rules one out.</li>
+</ul>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>Why privacy costs space</h2>
+<p>Bitcoin's record of transactions, the <dfn>chain</dfn>, is public. It is built from blocks, and each block has limited room. Fees are paid for the room a transaction takes, not for how much bitcoin it moves. A transaction that sends a large sum can be small, and one that sends a little can be large.</p>
+<p>A transaction spends some pieces of bitcoin and creates new ones. Here a <dfn>coin</dfn> means one such separately spendable piece, of any size, not one whole bitcoin. Anyone can see which pieces a transaction spent and which it created. A <dfn>CoinJoin</dfn> is a type of shared transaction in which multiple participants contribute coins and receive payouts, often including equal amounts. Because those payouts match, an outsider cannot pair a coin going in with a coin coming out by amount alone, though other clues may still link them. We measure this with a simple rule: in each transaction, the payouts at its single most common amount are its <dfn>mixed coins</dfn>. That is a working definition, not a verified count of coins mixed or people taking part. In the large Wasabi-2-like rounds, which pay out several standard sizes, it counts only the payouts at the most common size, not every equal-size payout, so their figure is room per payout at that one size. Some designs also hand each participant back leftover <dfn>change</dfn> (money that was not mixed), which we do not count as mixed.</p>
+<p>A CoinJoin still has to fit in a block, so it has a cost anyone can read off the chain: how much room it uses for each mixed coin.</p>
+<p>Not all CoinJoins are built the same way. Each shared transaction is called a <dfn>round</dfn>, and in some designs a <dfn>coordinator</dfn> (a server that gathers participants and assembles the round) organises it. We grouped rounds into three shapes, each named after the software that made the shape common:</p>
+<ul>
+<li><b>Whirlpool-like:</b> five coins in, five equal coins out, at a few fixed sizes (Whirlpool is described by <a href="https://arxiv.org/abs/2109.10229">Stütz and co-authors, 2022</a>).</li>
+<li><b>JoinMarket-like:</b> a handful of equal payouts, usually with up to as many extra, unequal outputs, which fits each participant getting change back (JoinMarket is described by <a href="https://academic.oup.com/cybersecurity/article/3/2/127/4057584">Möser and Böhme, 2017</a>).</li>
+<li><b>Wasabi-2-like:</b> very large rounds, often with dozens or hundreds of coins in and out, in many standard sizes (Wasabi is described by <a href="https://www.petsymposium.org/popets/2026/popets-2026-0061.pdf">Svenda and co-authors, 2026</a>).</li>
+</ul>
+<p>These are shapes on the chain, not proof of which program anyone used. Other software can make the same shapes, and some look-alike transactions were not built for privacy at all. We fixed how to sort and test them before looking at the data the test was run on (details in Layer 2).</p>
+
+<h2>Three designs, very different costs</h2>
+<p>For each design and year we took all the room its transactions used and divided it by the number of mixed coins they paid out. We divided that by the room an ordinary payment used in the same year. Then we averaged the years, giving each year weight by how many of the design's transactions it had. A result of 1 means one mixed coin took as much room as one ordinary payment.</p>
+<p>The choice of what to divide by matters. A round does more than pay out equal amounts: it can also combine many small coins, return change, and so on. Dividing all of its room by the mixed coins alone charges that other work to the mixed coins.</p>
+
+<figure class="fig" id="chart-cost">
+<p class="ctitle">Three designs, very different costs</p>
+<p class="csub">Block space per mixed coin, in ordinary payments, all active years from 2019 to 2026 combined</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 232" width="600" height="232" role="img">
+<line x1="150.0" x2="150.0" y1="14" y2="188" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="150.0" y="206" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.25</text>
+<line x1="230.0" x2="230.0" y1="14" y2="188" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="230.0" y="206" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.5</text>
+<line x1="310.1" x2="310.1" y1="14" y2="188" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4"/>
+<text x="310.1" y="206" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">1</text>
+<line x1="390.1" x2="390.1" y1="14" y2="188" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="390.1" y="206" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2</text>
+<line x1="496.0" x2="496.0" y1="14" y2="188" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="496.0" y="206" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">5</text>
+<line x1="576.0" x2="576.0" y1="14" y2="188" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="576.0" y="206" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10</text>
+<text x="314.1" y="24" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">= one ordinary payment</text>
+<text x="140" y="53.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">Whirlpool-like</text>
+<line x1="239.8" x2="243.6" y1="48.8" y2="48.8" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="241.8" cy="48.8" r="7" fill="var(--c1, #2f6fb3)"/>
+<text x="241.8" y="35.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">0.55</text>
+<text x="140" y="111.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">JoinMarket-like</text>
+<line x1="339.7" x2="347.3" y1="106.8" y2="106.8" stroke="var(--c0, #c2571a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="343.5" cy="106.8" r="7" fill="var(--c0, #c2571a)"/>
+<text x="343.5" y="93.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">1.34</text>
+<text x="140" y="169.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">Wasabi-2-like</text>
+<line x1="532.4" x2="539.3" y1="164.8" y2="164.8" stroke="var(--c2, #5b8c3a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="535.9" cy="164.8" r="7" fill="var(--c2, #5b8c3a)"/>
+<text x="535.9" y="151.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">7.07</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 264" width="420" height="264" role="img">
+<line x1="172.0" x2="172.0" y1="16" y2="214" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="172.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.25</text>
+<line x1="213.5" x2="213.5" y1="16" y2="214" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="213.5" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.5</text>
+<line x1="255.1" x2="255.1" y1="16" y2="214" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4"/>
+<text x="255.1" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">1</text>
+<line x1="296.6" x2="296.6" y1="16" y2="214" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="296.6" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2</text>
+<line x1="351.5" x2="351.5" y1="16" y2="214" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="351.5" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">5</text>
+<line x1="393.0" x2="393.0" y1="16" y2="214" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="393.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10</text>
+<text x="259.1" y="27" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">= one ordinary payment</text>
+<text x="162" y="60.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">Whirlpool-like</text>
+<line x1="218.6" x2="220.6" y1="55.6" y2="55.6" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="219.6" cy="55.6" r="8" fill="var(--c1, #2f6fb3)"/>
+<text x="219.6" y="41.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">0.55</text>
+<text x="162" y="126.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">JoinMarket-like</text>
+<line x1="270.4" x2="274.4" y1="121.6" y2="121.6" stroke="var(--c0, #c2571a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="272.4" cy="121.6" r="8" fill="var(--c0, #c2571a)"/>
+<text x="272.4" y="107.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">1.34</text>
+<text x="162" y="192.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">Wasabi-2-like</text>
+<line x1="370.4" x2="374.0" y1="187.6" y2="187.6" stroke="var(--c2, #5b8c3a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="372.2" cy="187.6" r="8" fill="var(--c2, #5b8c3a)"/>
+<text x="372.2" y="173.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">7.07</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is one design. Further right means more room per mixed coin. The line at 1 is one ordinary payment. The scale is stretched so that each step of the same proportion, such as halving or doubling, takes the same distance. Sampling uncertainty is smaller than each dot; it does not cover doubt about which transactions were really privacy rounds.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Design</th><th>Block space per coin mixed (ordinary payments)</th><th>95% interval</th></tr></thead><tbody><tr><td>Whirlpool-like</td><td>0.55</td><td>0.54 to 0.56</td></tr><tr><td>JoinMarket-like</td><td>1.34</td><td>1.29 to 1.38</td></tr><tr><td>Wasabi-2-like</td><td>7.07</td><td>6.86 to 7.28</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/cost.csv">The Economic Node, cost table</a>.</p>
+</figure>
+
+<p>The Whirlpool-like design was the most compact: about half an ordinary payment per mixed coin. Its rounds are small and regular, with five coins in and five out. The JoinMarket-like design used a little more than one ordinary payment per mixed coin. The Wasabi-2-like design used about seven.</p>
+<p>The Wasabi-2-like figure is high partly because those rounds take in many more coins than they pay out in equal amounts. That fits small coins being combined inside them, though the chain alone cannot show it. Measured per coin going in or out instead, the same rounds are compact: about 0.84 of an ordinary payment's room per coin. Which number counts as "the cost" depends on the question. We lead with room per mixed coin because it measures the block space used for each equal-value payout the transaction produces.</p>
+
+<figure class="fig" id="chart-year">
+<p class="ctitle">The gaps held year after year</p>
+<p class="csub">Block space per mixed coin, in ordinary payments, by design and year</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" width="600" height="270" role="img">
+<line x1="40" x2="480" y1="230.0" y2="230.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="34" y="234.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.25</text>
+<line x1="40" x2="480" y1="190.5" y2="190.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="34" y="194.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0.5</text>
+<line x1="40" x2="480" y1="151.1" y2="151.1" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="34" y="155.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">1</text>
+<line x1="40" x2="480" y1="111.6" y2="111.6" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="34" y="115.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2</text>
+<line x1="40" x2="480" y1="59.5" y2="59.5" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="34" y="63.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">5</text>
+<line x1="40" x2="480" y1="20.0" y2="20.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="34" y="24.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10</text>
+<text x="40.0" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2019</text>
+<text x="102.9" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2020</text>
+<text x="165.7" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2021</text>
+<text x="228.6" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2022</text>
+<text x="291.4" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2023</text>
+<text x="354.3" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024</text>
+<text x="417.1" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2025</text>
+<text x="480.0" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2026*</text>
+<polyline points="40.0,199.1 102.9,195.4 165.7,188.1 228.6,181.0 291.4,178.2 354.3,170.6" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="40.0" cy="199.1" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="102.9" cy="195.4" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="165.7" cy="188.1" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="228.6" cy="181.0" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="291.4" cy="178.2" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="354.3" cy="170.6" r="4" fill="var(--c1, #2f6fb3)"/>
+<text x="362.3" y="174.6" font-family="Inter, system-ui, sans-serif" font-size="12" fill="var(--c1, #2f6fb3)">Whirlpool-like</text>
+<polyline points="40.0,129.4 102.9,135.3 165.7,118.2 228.6,129.3 291.4,132.1 354.3,139.7 417.1,137.6 480.0,124.5" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="40.0" cy="129.4" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="102.9" cy="135.3" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="165.7" cy="118.2" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="228.6" cy="129.3" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="291.4" cy="132.1" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="354.3" cy="139.7" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="417.1" cy="137.6" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="480.0" cy="124.5" r="4" fill="var(--c0, #c2571a)"/>
+<text x="488.0" y="128.5" font-family="Inter, system-ui, sans-serif" font-size="12" fill="var(--c0, #c2571a)">JoinMarket-like</text>
+<polyline points="228.6,49.1 291.4,39.2 354.3,43.3 417.1,35.6 480.0,36.2" fill="none" stroke="var(--c2, #5b8c3a)" stroke-width="2"/>
+<circle cx="228.6" cy="49.1" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="291.4" cy="39.2" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="354.3" cy="43.3" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="417.1" cy="35.6" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="480.0" cy="36.2" r="4" fill="var(--c2, #5b8c3a)"/>
+<text x="488.0" y="40.2" font-family="Inter, system-ui, sans-serif" font-size="12" fill="var(--c2, #5b8c3a)">Wasabi-2-like</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" width="420" height="310" role="img">
+<line x1="46" x2="282" y1="264.0" y2="264.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="40" y="268.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.25</text>
+<line x1="46" x2="282" y1="218.7" y2="218.7" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="40" y="222.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0.5</text>
+<line x1="46" x2="282" y1="173.4" y2="173.4" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="40" y="177.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">1</text>
+<line x1="46" x2="282" y1="128.1" y2="128.1" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="40" y="132.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2</text>
+<line x1="46" x2="282" y1="68.3" y2="68.3" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="40" y="72.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">5</text>
+<line x1="46" x2="282" y1="23.0" y2="23.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="40" y="27.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">10</text>
+<text x="46.0" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2019</text>
+<text x="79.7" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020</text>
+<text x="113.4" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2021</text>
+<text x="147.1" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2022</text>
+<text x="180.9" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2023</text>
+<text x="214.6" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024</text>
+<text x="248.3" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2025</text>
+<text x="282.0" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2026*</text>
+<polyline points="46.0,228.5 79.7,224.3 113.4,215.9 147.1,207.7 180.9,204.6 214.6,195.8" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2"/>
+<circle cx="46.0" cy="228.5" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="79.7" cy="224.3" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="113.4" cy="215.9" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="147.1" cy="207.7" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="180.9" cy="204.6" r="4" fill="var(--c1, #2f6fb3)"/>
+<circle cx="214.6" cy="195.8" r="4" fill="var(--c1, #2f6fb3)"/>
+<text x="223.6" y="199.8" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--c1, #2f6fb3)">Whirlpool-like</text>
+<polyline points="46.0,148.6 79.7,155.3 113.4,135.7 147.1,148.4 180.9,151.7 214.6,160.4 248.3,158.0 282.0,142.9" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="46.0" cy="148.6" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="79.7" cy="155.3" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="113.4" cy="135.7" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="147.1" cy="148.4" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="180.9" cy="151.7" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="214.6" cy="160.4" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="248.3" cy="158.0" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="282.0" cy="142.9" r="4" fill="var(--c0, #c2571a)"/>
+<text x="291.0" y="146.9" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--c0, #c2571a)">JoinMarket-like</text>
+<polyline points="147.1,56.4 180.9,45.1 214.6,49.7 248.3,40.9 282.0,41.6" fill="none" stroke="var(--c2, #5b8c3a)" stroke-width="2"/>
+<circle cx="147.1" cy="56.4" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="180.9" cy="45.1" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="214.6" cy="49.7" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="248.3" cy="40.9" r="4" fill="var(--c2, #5b8c3a)"/>
+<circle cx="282.0" cy="41.6" r="4" fill="var(--c2, #5b8c3a)"/>
+<text x="291.0" y="45.6" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--c2, #5b8c3a)">Wasabi-2-like</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each line is one design, shown only in the years we set in advance for testing it (not the years the software was in use). The scale is stretched the same way as the chart above. The three lines never cross. 2026 runs to mid-December.</p>
+<p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/by_year.csv">The Economic Node, yearly table</a>.</p>
+</figure>
+
+<p>The order never changed in any year. The Whirlpool-like figure crept up from 0.43 to 0.71 ordinary payments. Its series ends in 2024, the year its main coordinator closed. The gaps between the designs were far larger than the smallest difference we had decided in advance would matter.</p>
+
+<h2>What it cost in fees</h2>
+<p>At the same fee per unit of room, a transaction that needs more room costs more. Mining fees for these transactions were small next to the amounts mixed. For the JoinMarket-like design they came to about 0.2 to 3.3 <dfn>sats</dfn> (hundred-millionths of a bitcoin) per 10,000 sats mixed, depending on the year. These are network fees for whole transactions. They are not each participant's bill, and fees paid to coordinators or to other participants are not visible this way and are not counted.</p>
+
+<h2>2024: a rise in one shape, not settled</h2>
+<p>In April 2024 US authorities charged the developers of the Whirlpool software, and its coordinator closed. About five weeks later the main Wasabi coordinator shut down too (both dates as recorded by <a href="https://www.petsymposium.org/popets/2026/popets-2026-0061.pdf">Svenda and co-authors, 2026</a>). That raised a natural question: did activity shift to other shapes? The timing gives context for the question; it does not show that either event caused the changes we see.</p>
+<p>The raw number of JoinMarket-like transactions jumped in 2024 and fell back in 2025. But 60% of the transactions with this shape that year failed our check for <dfn>inscription</dfn> data (such as images written onto the chain). The check is a rule, not proof, but it suggests many were not privacy rounds. So, before looking at the data, we fixed a stricter test. It leaves out inscription-like transactions and compares the shape's share of all remaining transactions in 2024 with its share in 2022.</p>
+
+<figure class="fig" id="chart-counts">
+<p class="ctitle">A one-year bulge in 2024</p>
+<p class="csub">JoinMarket-like transactions whose equal payouts were each above 10,000 sats, per year (thousands)</p>
+<p class="csub"><b>Raw counts include inscription-like transactions. The test below excludes them.</b></p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 256" width="600" height="256" role="img">
+<line x1="44" x2="588" y1="216.0" y2="216.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="38" y="220.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0k</text>
+<line x1="44" x2="588" y1="176.0" y2="176.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="180.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">25k</text>
+<line x1="44" x2="588" y1="136.0" y2="136.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="140.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">50k</text>
+<line x1="44" x2="588" y1="96.0" y2="96.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="100.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">75k</text>
+<line x1="44" x2="588" y1="56.0" y2="56.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="60.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100k</text>
+<line x1="44" x2="588" y1="16.0" y2="16.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="38" y="20.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">125k</text>
+<rect x="52.2" y="134.5" width="29.0" height="81.5" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="66.7" y="129.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">51</text>
+<text x="66.7" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’15</text>
+<rect x="97.5" y="122.7" width="29.0" height="93.3" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="112.0" y="117.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">58</text>
+<text x="112.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’16</text>
+<rect x="142.8" y="190.5" width="29.0" height="25.5" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="157.3" y="185.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">16</text>
+<text x="157.3" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’17</text>
+<rect x="188.2" y="199.2" width="29.0" height="16.8" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="202.7" y="194.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">10</text>
+<text x="202.7" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’18</text>
+<rect x="233.5" y="189.0" width="29.0" height="27.0" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="248.0" y="184.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">17</text>
+<text x="248.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’19</text>
+<rect x="278.8" y="192.1" width="29.0" height="23.9" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="293.3" y="187.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">15</text>
+<text x="293.3" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’20</text>
+<rect x="324.2" y="195.4" width="29.0" height="20.6" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="338.7" y="190.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">13</text>
+<text x="338.7" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’21</text>
+<rect x="369.5" y="189.9" width="29.0" height="26.1" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="384.0" y="184.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">16</text>
+<text x="384.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’22</text>
+<rect x="414.8" y="182.9" width="29.0" height="33.1" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="429.3" y="177.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">21</text>
+<text x="429.3" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’23</text>
+<rect x="460.2" y="30.5" width="29.0" height="185.5" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="474.7" y="25.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">116</text>
+<text x="474.7" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’24</text>
+<rect x="505.5" y="160.8" width="29.0" height="55.2" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="520.0" y="155.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">35</text>
+<text x="520.0" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’25</text>
+<rect x="550.8" y="188.2" width="29.0" height="27.8" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="565.3" y="183.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">17</text>
+<text x="565.3" y="234" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">’26*</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 293" width="420" height="293" role="img">
+<line x1="50" x2="407" y1="247.0" y2="247.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="44" y="251.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0k</text>
+<line x1="50" x2="407" y1="201.2" y2="201.2" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="205.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">25k</text>
+<line x1="50" x2="407" y1="155.4" y2="155.4" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="159.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">50k</text>
+<line x1="50" x2="407" y1="109.6" y2="109.6" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="113.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">75k</text>
+<line x1="50" x2="407" y1="63.8" y2="63.8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="67.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100k</text>
+<line x1="50" x2="407" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+<text x="44" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">125k</text>
+<rect x="55.4" y="153.7" width="19.0" height="93.3" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="64.9" y="148.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">51</text>
+<text x="64.9" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’15</text>
+<rect x="85.1" y="140.2" width="19.0" height="106.8" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="94.6" y="135.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">58</text>
+<text x="94.6" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’16</text>
+<rect x="114.9" y="217.8" width="19.0" height="29.2" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="124.4" y="212.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">16</text>
+<text x="124.4" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’17</text>
+<rect x="144.6" y="227.8" width="19.0" height="19.2" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="154.1" y="222.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10</text>
+<text x="154.1" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’18</text>
+<rect x="174.4" y="216.0" width="19.0" height="31.0" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="183.9" y="211.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">17</text>
+<text x="183.9" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’19</text>
+<rect x="204.1" y="219.7" width="19.0" height="27.3" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="213.6" y="214.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">15</text>
+<text x="213.6" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’20</text>
+<rect x="233.9" y="223.5" width="19.0" height="23.5" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="243.4" y="218.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">13</text>
+<text x="243.4" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’21</text>
+<rect x="263.6" y="217.1" width="19.0" height="29.9" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="273.1" y="212.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">16</text>
+<text x="273.1" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’22</text>
+<rect x="293.4" y="209.1" width="19.0" height="37.9" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="302.9" y="204.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">21</text>
+<text x="302.9" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’23</text>
+<rect x="323.1" y="34.6" width="19.0" height="212.4" fill="var(--c0, #c2571a)" rx="2"/>
+<text x="332.6" y="29.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">116</text>
+<text x="332.6" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’24</text>
+<rect x="352.9" y="183.8" width="19.0" height="63.2" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="362.4" y="178.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">35</text>
+<text x="362.4" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’25</text>
+<rect x="382.6" y="215.2" width="19.0" height="31.8" fill="var(--c1, #2f6fb3)" rx="2"/>
+<text x="392.1" y="210.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">17</text>
+<text x="392.1" y="267" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">’26*</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each column is one year's count of transactions with this shape, including inscription-like ones. The test used the two orange years, after removing those. 2026 runs to mid-December.</p>
+<p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/t1j_counts.csv">The Economic Node, count table</a>.</p>
+</figure>
+
+<p>After removing inscription-like transactions, the 2024 count falls from 115,939 to 45,815. The filtered count is the one used in the test. After that filter, the shape's 2024 share was 1.68 times its 2022 share: in 2024 it made up about 1.68 times as large a part of all transactions as in 2022. The range that sampling uncertainty allows runs from 1.3 to 2.3 times. That range sits above 1, where nothing would have changed, but excluding 1 was not our decision rule. Our test asked for a clear doubling: the lower end had to be 2 or more. The range reaches both below and above 2, so the test neither establishes a doubling nor rules one out.</p>
+
+<figure class="fig" id="chart-share">
+<p class="ctitle">The 2024 rise: above no change, not shown to double</p>
+<p class="csub">Share of JoinMarket-like transactions in 2024 as a multiple of their 2022 share</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 302" width="600" height="302" role="img">
+<text x="215.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×1</text>
+<text x="324.9" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×2</text>
+<text x="470.1" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×5</text>
+<text x="580.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×10</text>
+<line x1="279.3" x2="279.3" y1="24" y2="258" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4"/>
+<text x="276.3" y="18" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">×1.5</text>
+<line x1="324.9" x2="324.9" y1="24" y2="258" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4"/>
+<text x="327.9" y="18" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">×2: doubling</text>
+<text x="205" y="57.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="650" fill="currentColor">Tested measure</text>
+<line x1="255.9" x2="349.0" y1="53.3" y2="53.3" stroke="var(--c0, #c2571a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="296.8" cy="53.3" r="6" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="296.8" y="43.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">1.68</text>
+<text x="205" y="103.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="currentColor">Same group, 3+ in/out base</text>
+<line x1="301.3" x2="398.5" y1="99.3" y2="99.3" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="349.7" cy="99.3" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="349.7" y="89.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">2.34</text>
+<text x="205" y="149.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="currentColor">All matches, all transactions</text>
+<line x1="368.9" x2="448.7" y1="145.3" y2="145.3" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="411.0" cy="145.3" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="411.0" y="135.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">3.44</text>
+<text x="205" y="195.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="currentColor">Population B</text>
+<line x1="400.2" x2="482.4" y1="191.3" y2="191.3" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="443.9" cy="191.3" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="443.9" y="181.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">4.24</text>
+<text x="205" y="241.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="currentColor">Population B, 3+ in/out base</text>
+<line x1="417.9" x2="559.4" y1="237.3" y2="237.3" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="491.2" cy="237.3" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="491.2" y="227.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="currentColor">5.71</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 342" width="420" height="342" role="img">
+<text x="247.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×1</text>
+<text x="292.2" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×2</text>
+<text x="351.8" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×5</text>
+<text x="397.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">×10</text>
+<line x1="273.4" x2="273.4" y1="28" y2="292" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4"/>
+<text x="270.4" y="21" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×1.5</text>
+<line x1="292.2" x2="292.2" y1="28" y2="292" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4"/>
+<text x="295.2" y="21" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×2: doubling</text>
+<text x="237" y="64.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="currentColor">Tested measure</text>
+<line x1="263.8" x2="302.0" y1="60.6" y2="60.6" stroke="var(--c0, #c2571a)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+<circle cx="280.6" cy="60.6" r="6" fill="var(--c0, #c2571a)" fill-opacity="1"/>
+<text x="280.6" y="49.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">1.68</text>
+<text x="237" y="116.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="currentColor">Same group, 3+ in/out base</text>
+<line x1="282.5" x2="322.4" y1="112.6" y2="112.6" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="302.3" cy="112.6" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="302.3" y="101.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2.34</text>
+<text x="237" y="168.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="currentColor">All matches, all transactions</text>
+<line x1="310.2" x2="343.0" y1="164.6" y2="164.6" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="327.6" cy="164.6" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="327.6" y="153.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">3.44</text>
+<text x="237" y="220.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="currentColor">Population B</text>
+<line x1="323.1" x2="356.9" y1="216.6" y2="216.6" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="341.1" cy="216.6" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="341.1" y="205.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">4.24</text>
+<text x="237" y="272.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="400" fill="currentColor">Population B, 3+ in/out base</text>
+<line x1="330.4" x2="388.5" y1="268.6" y2="268.6" stroke="var(--c1, #2f6fb3)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.41250000000000003"/>
+<circle cx="360.5" cy="268.6" r="6" fill="var(--c1, #2f6fb3)" fill-opacity="0.75"/>
+<text x="360.5" y="257.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">5.71</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the orange row is the test we set in advance, with its range. A doubling needed the bar's left end at or right of the "×2" line. Layer 2 explains the other lines and the blue rows, which use other groups or other comparison bases and decide nothing.</p>
+<p class="src">Source: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/h3_sensitivities.csv">The Economic Node, share results</a>.</p>
+</figure>
+
+<p>When we changed the rules that sort transactions into shapes, the 2024 result moved a lot. The cost order either stayed the same or could no longer be tested because a group emptied (Layer 2). That is why the cost comparison is the finding, and the 2024 rise is not. A rise in a transaction shape is not, by itself, a rise in privacy use.</p>
+
+<h2>The surprising part</h2>
+<p>The most compact design was not the newest. The five-in, five-out Whirlpool-like rounds used about half the room of an ordinary payment for each mixed coin, while the large Wasabi-2-like rounds, built later, used about seven. Large rounds can do other useful work too, such as combining many small coins, and that work also takes room.</p>
+
+<h2>The strongest counterargument</h2>
+<p>Some of these transactions may not be privacy rounds at all. Exchanges and services sometimes pay out batches of equal amounts, and inscription data and small token payouts can make look-alike transactions. If many such transactions sit in a group, its figure describes them, not privacy rounds. Our rules leave out round amounts from the JoinMarket-like group and inscription-like transactions from the benchmark. When we changed the sorting rules, the cost order stayed the same wherever it could still be tested; two changes emptied the Whirlpool-like group, so the order could not be tested under them. Labelled rounds from each program would settle it, and this study does not use them.</p>
+
+<h2>What it means</h2>
+<p>Block space is a shared, scarce resource. Privacy-associated transactions use it in very different amounts depending on how they are built: more than ten times as much per mixed coin in the least compact design as in the most compact one. At a common fee rate, that difference in room becomes a proportional difference in network fees for the same number of equal payouts. It also matters for reading the chain: a jump in privacy-like transactions, as in 2024, can be inscriptions or other look-alikes, and does not by itself show more privacy use.</p>
+
+<h2>What we can't tell</h2>
+<p>It measures shapes on the chain, not people, wallets or services, and it cannot see why anyone built these transactions. It does not measure how much privacy each design gives, only the room it uses. It cannot tell whether the 2024 changes came from people moving between tools, new users, or other activity with the same shape, and it does not test any effect of the April 2024 charges or shutdowns. Coordinator and participant fees paid off the chain are not counted.</p>
+
+<h2>Where this came from, and what comes next</h2>
+<p>This study asked what privacy costs on Bitcoin, measured in the one resource every transaction must buy. Its open questions are about who pays that cost, and whether privacy rounds respond to fee pressure.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>Who pays the room cost of a large privacy round: the people mixing, or the people combining small coins inside it?</li><li>Do privacy rounds slow down or change shape when fees rise, and does that differ by design?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>If you follow privacy tools, this shows that their transaction shapes differ several-fold in the block space they use per equal payout. It does not rank tools, measure privacy, or tell you what you would pay.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Does this say which privacy tool is best?</h3><p>No. It measures how much block space each shape uses, not how much privacy it gives.</p></div>
+<div class="qa"><h3>Does this say who used these tools, or why?</h3><p>No. We count shapes on the chain, never people, wallets or services.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The results through mid-December 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Data: every non-coinbase transaction in blocks 336,000 to 980,300 (December 26, 2014 to December 15, 2026; block 980,300 is the last full block of the confirmation scan) except those in the 1-in-100 discovery sample (int(txid[-8:], 16) mod 100 = 0), read by a frozen aggregate scan from our own node (323 parts; validation: all six checks passed, discovery-sample share 1.000%). Shapes, classified by frozen rules: T1w (Whirlpool-like: 5 inputs, 5 outputs at a pool value), T1j (JoinMarket-like: k = 3 to 20 equal outputs at a non-round value, at least k inputs of at least two different input ages, up to 2k+1 outputs; three series by equal value, the tested one above 10,000 sats), T1b (Wasabi-2-like: at least 50 inputs and 50 outputs with at least 25 at standard denominations). Comparison base: base_simple, transactions with 1 to 2 inputs and 1 to 2 outputs passing the non-inscription rule (no Taproot script-path input, no 330- or 546-sat Taproot output), averaged per year. Allocation A: R(X) = Σ_y n(X,y) · vbpe(X,y) / vbpp(y) ÷ Σ_y n(X,y), where vbpe = vsize per equal output and vbpp = mean base_simple vsize; active years T1w 2019 to 2024, T1j 2019 to 2026, T1b 2022 to 2026. Intervals: month-block bootstrap within calendar years (months resampled; they reflect month-to-month variation, not classification error), 2,000 replicates, seed 48048, 95% percentile; undefined draws are dropped, and the run output does not report how many were; every statistic recomputed from the same draw. H1 supported if Uw &lt; 1.0, Lb &gt; 3.0, Uw &lt; Lj and Uj &lt; Lb; contradicted only by a reversed, separated ordering; otherwise inconclusive. H3: share = T1j above 10,000 sats passing the non-inscription rule ÷ all non-coinbase transactions passing it; statistic share 2024 ÷ share 2022; supported if lower bound ≥ 2.0, contradicted if upper bound &lt; 1.5. H4: Taproot-dominant share (plurality of inputs by count, ties to the first input's type) of H3's 2024 population; supported if lower bound ≥ 50%, contradicted if upper bound &lt; 30%. Smallest meaningful effects: 0.2 ordinary payments for cost; a doubling for H3; one half for H4.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>H1 supported; H3 inconclusive; H4 inconclusive.</b> H1: T1w 0.554 (0.54 to 0.56), T1j 1.335 (1.29 to 1.38), T1b 7.066 (6.86 to 7.28) (allocation A, pooled, 95% intervals), fully separated in the predicted order. H3: share ratio 2024 ÷ 2022 1.675 (95% interval 1.295 to 2.328); counts 16,297 of 92,122,542 (2022) and 45,815 of 154,591,651 (2024). H4: Taproot-dominant share 47% (34% to 60%); strict majority 46%, value-weighted 33%, inscription-like included 70% (reported, no decision). Reading fixed in advance (<a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/protocol/protocol.md">protocol</a>, section 8, "Propositions kept apart"): equal-output designs differ substantially in block-space cost; changes in observable privacy-associated shapes cannot automatically be read as changes in demand for privacy or migration between services. Not tested and not testable here: more JoinMarket use, migration after the April 2024 charges and shutdowns (chronology only, as recorded by <a href="https://www.petsymposium.org/popets/2026/popets-2026-0061.pdf">Svenda and co-authors, 2026</a>), a lasting shift.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Economic constraints · Study · December 26, 2014 to December 15, 2026 · Transaction shapes classified by frozen rules, outside the 1-in-100 discovery sample</p>
+<h3>Classification sensitivity (reported with the outcomes, never replacing them)</h3>
+<div class="tbl"><table><thead><tr><th>Classification change</th><th>H1</th><th>H3 (ratio)</th><th>H4 (share)</th><th>Classes changed</th></tr></thead><tbody><tr><td>Drop equal values that are multiples of 100,000 sats</td><td>inconclusive</td><td>inconclusive (1.68)</td><td>inconclusive (47%)</td><td>H1</td></tr><tr><td>Require at least two input script types</td><td>inconclusive</td><td>supported (8.94)</td><td>supported (77%)</td><td>H1, H3, H4</td></tr><tr><td>JoinMarket-like: any equal value</td><td>supported</td><td>supported (4.27)</td><td>inconclusive (48%)</td><td>H3</td></tr><tr><td>JoinMarket-like: equal value above 1,000 sats</td><td>supported</td><td>inconclusive (1.74)</td><td>inconclusive (48%)</td><td>none</td></tr></tbody></table></div>
+<ul class="notes">
+<li><b>Dropping round values (multiples of 100,000 sats)</b> empties the Whirlpool-like group, because every one of its pool sizes is such a multiple, so the three-way order cannot be tested. This is mechanical. The JoinMarket-like figure stays 1.335 and the Wasabi-2-like figure moves from 7.07 to 7.017; their order is unchanged.</li>
+<li><b>Requiring two input script types</b> also empties the Whirlpool-like group, whose inputs share one type, so again the three-way order cannot be tested. The JoinMarket-like figure falls to 1.258 and the Wasabi-2-like figure rises to 7.687; their order is unchanged. The 2024 ratio jumps to 8.9 and H3 and H4 would be supported, which implies the 2022 group shrinks far more under this rule than the 2024 group; the run output does not report the variant's counts.</li>
+<li><b>Counting any equal value (the original series)</b> brings in small token-like outputs and lifts the 2024 ratio to 4.3. Counting values above 1,000 sats gives the same decisions as the tested series (the populations differ slightly: JoinMarket-like figure 1.322).</li>
+<li>Variant fields named H3_B_D and H3_B_D33 inside the classification variants reuse the main run's denominators, so they do not describe population B for the variant's own group; they are not used anywhere on this page. The H3 sensitivities in the share chart and table below come from the main run and are valid.</li>
+</ul>
+<h3>Held-out design</h3>
+<p>Transactions whose txid falls in the 1-in-100 discovery sample were used for exploration (December 12 to 15, 2026). The classification rules, tests and decision thresholds were then frozen. The confirmation run used every other transaction (the remaining 99 in 100), which played no part in setting the rules, and ran once. This is a held-out check on the same chain and years as the exploration, not an independent replication: the reserved fraction is the share of transactions kept out of exploration, not a rate at which a prediction was right.</p>
+<h3>Definitions and how each number is built</h3>
+<p><b>Block space:</b> virtual bytes (vsize), the unit fees are paid in. <b>Ordinary payment (benchmark):</b> an operational comparison group, not a representative sample of all payments: base_simple, transactions with one or two inputs and one or two outputs passing the non-inscription rule; vbpp(y) = their total vsize in year y ÷ their number. <b>Mixed output:</b> an output at the transaction's most common output value (OP_RETURN excluded). <b>n(X,y):</b> the number of transactions of shape X in year y.</p>
+<ul>
+<li><b>Allocation A (headline):</b> within each year, vbpe(X,y) = total vsize of shape X ÷ total mixed outputs of shape X; the yearly ratio is vbpe(X,y) ÷ vbpp(y). The pooled figure averages the yearly ratios over the shape's active years, weighted by n(X,y). So the ratio is formed within each year first and then pooled, not computed from pooled totals.</li>
+<li><b>Allocation B (compactness, descriptive):</b> total vsize of shape X ÷ its total inputs plus outputs, divided by the same quantity for base_simple in that year. The "0.84" in the article is the plain average of the Wasabi-2-like yearly B values for 2022 to 2026 (yearly table, column B).</li>
+<li><b>Allocation C (descriptive):</b> the vsize of each shape-X transaction minus the mean vsize of ordinary transactions in the same year, input-count band, output-count band and input type, summed and divided by matched mixed outputs, in units of vbpp(y). Unmatched transactions are left out.</li>
+<li><b>Fees:</b> "basis points of mixed value" = total mining fees ÷ total value of the mixed outputs × 10,000. "Fee rate vs comparable" = the shape's sats per vbyte ÷ the sats per vbyte of base_wide (transactions with at least five inputs and five outputs) in the same year.</li>
+<li><b>The two 2024 populations:</b> the count chart shows all JoinMarket-like transactions with equal payouts above 10,000 sats each, inscription-like included (115,939 in 2024). The H3 test uses the same shape with inscription-like transactions removed (45,815 in 2024; 16,297 in 2022), as a share of all non-coinbase transactions passing the same rule.</li>
+<li><b>Chart sources:</b> cost chart = cost.csv (allocation A, pooled); yearly chart = by_year.csv, column A; count chart = t1j_counts.csv, column above_10000_sats; share chart = tests.csv and the run output's H3 entry plus the classification-sensitivity rows below.</li>
+</ul>
+<p><b>Share chart lines:</b> "×2" is the preset doubling (H3 supported if the whole range lies right of it); "×1.5" is the preset contradiction line (H3 contradicted only if the whole range lies left of it). It is not a cutoff for whether any rise occurred. The blue rows are the alternative classifications below; they decide nothing.</p>
+<p><b>Taproot (H4):</b> we asked whether the 2024 test population was Taproot-dominant, meaning Taproot was the most common input type by count under the study's rule (ties go to the first input's type). The share was 47% (95% interval 34% to 60%): neither above the preset 50% nor below 30%, so inconclusive.</p>
+<p><b>Mixed output, exactly:</b> the most common output value among the transaction's non-OP_RETURN outputs, counted by Python's Counter; if two values tie, the one that appears first in output order wins. A mixed output is a structural unit, not a verified mixed coin, participant or payment. For Wasabi-2-like shapes the standard-denomination rule selects transactions; allocation A still divides by the outputs at the single most common value, not by every standard-denomination output. <b>Ordinary payment:</b> the mean vsize of a structural category, not a verified payment.</p>
+<p><b>Units of A, B and C:</b> A compares vsize per mixed output with a whole benchmark transaction. B compares vsize per input or output with the benchmark's vsize per input or output, so the Wasabi-2-like 0.84 means 0.84 of a benchmark transaction's room per input or output, not 0.84 ordinary payments per coin. A rises relative to B when a transaction has many inputs and outputs per mixed output. C is excess vsize per mixed output over matched ordinary transactions; the share of each group that found a match is in by_year.csv (C_matched_share). None of the three is a causal estimate of privacy overhead. A difference in vsize becomes a proportional difference in fees only at a common fee rate; these results do not show who bore the fees.</p>
+<p><b>H4 rule, exactly:</b> a transaction is Taproot-dominant if Taproot is the most common input type by count (a plurality, not necessarily a majority); among tied types, the type of the earliest tied input in input order wins. Supported if the interval's lower end is at least 50%, contradicted if its upper end is below 30%. Monthly counts in <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/t1j_monthly_taproot.csv">t1j_monthly_taproot.csv</a> are blank where fewer than 10, not zero: in 2022 every Taproot-dominant month is blank, while the annual total implies 11 such transactions across the year.</p>
+<p><b>Dates:</b> scan heights 336,000 to 980,300 run from December 26, 2014 to December 15, 2026 (block header times), so a small December 2014 bin exists (200 JoinMarket-like matches above 10,000 sats; in the count table, not in the count chart). It lies inside the frozen height range; no year outside 2019 to 2026 enters a decision. 2026 is partial, to December 15.</p>
+<p><b>The 0.2 threshold:</b> comparisons of yearly values with 0.2 ordinary payments are descriptive; H1 was decided only on the pooled intervals.</p>
+<p><b>Not addressed:</b> wallet defaults, service batching, change handling and coin selection can change both which transactions match and how many mixed outputs they have; fee conditions can change when rounds happen and whether inputs are combined; script adoption can change vsize and Taproot shares without any move between tools. The sensitivities test only the classification changes in the table above. We do not estimate false-positive or false-negative rates for any rule, and the inscription rule can both exclude genuine script-path spends and miss inscription activity that does not trigger it. The holdout comes from the same years, so it does not resolve these.</p>
+<p><b>Unit:</b> a transaction shape, not a wallet, a service or a person. The interval for each figure reflects month-to-month sampling variation only; it does not cover classification error.</p>
+<h3>Full results by year</h3>
+<p>Every year in which each design matched at least 10 transactions; rows outside the years set in advance for testing are marked and decide nothing. Some pre-2022 Wasabi-2-like years have over 1,000 matches; they are outside the tested window because the protocol fixed that window from the software's release, not because they are small.</p>
+<div class="tbl"><table><thead><tr><th>Year</th><th>Design</th><th>Transactions</th><th>A</th><th>B</th><th>C</th><th>C match share</th><th>Mining fee (basis points of mixed value)</th><th>Fee rate vs base_wide</th><th>Tested year</th></tr></thead><tbody><tr><td>2019</td><td>Whirlpool-like</td><td>7,530</td><td>0.43</td><td>0.62</td><td>-0.23</td><td>100%</td><td>4.6</td><td>0.32</td><td>yes</td></tr><tr><td>2020</td><td>Whirlpool-like</td><td>88,290</td><td>0.46</td><td>0.67</td><td>-0.23</td><td>100%</td><td>5.0</td><td>0.32</td><td>yes</td></tr><tr><td>2021</td><td>Whirlpool-like</td><td>102,053</td><td>0.52</td><td>0.75</td><td>-0.22</td><td>100%</td><td>2.3</td><td>0.21</td><td>yes</td></tr><tr><td>2022</td><td>Whirlpool-like</td><td>169,326</td><td>0.59</td><td>0.85</td><td>-0.20</td><td>100%</td><td>1.9</td><td>0.44</td><td>yes</td></tr><tr><td>2023</td><td>Whirlpool-like</td><td>72,658</td><td>0.62</td><td>0.89</td><td>-0.09</td><td>100%</td><td>4.8</td><td>0.29</td><td>yes</td></tr><tr><td>2024</td><td>Whirlpool-like</td><td>8,207</td><td>0.71</td><td>0.85</td><td>-0.12</td><td>100%</td><td>6.8</td><td>1.28</td><td>yes</td></tr><tr><td>2014</td><td>JoinMarket-like</td><td>200</td><td>3.40</td><td>1.60</td><td>0.37</td><td>100%</td><td>2.0</td><td>0.71</td><td>no</td></tr><tr><td>2015</td><td>JoinMarket-like</td><td>50,916</td><td>2.78</td><td>1.41</td><td>-0.79</td><td>100%</td><td>1.9</td><td>1.47</td><td>no</td></tr><tr><td>2016</td><td>JoinMarket-like</td><td>58,298</td><td>1.34</td><td>1.06</td><td>-0.08</td><td>100%</td><td>1.4</td><td>1.25</td><td>no</td></tr><tr><td>2017</td><td>JoinMarket-like</td><td>15,914</td><td>1.64</td><td>1.22</td><td>-0.22</td><td>100%</td><td>2.7</td><td>0.55</td><td>no</td></tr><tr><td>2018</td><td>JoinMarket-like</td><td>10,498</td><td>1.25</td><td>0.95</td><td>-0.54</td><td>100%</td><td>0.9</td><td>0.94</td><td>no</td></tr><tr><td>2019</td><td>JoinMarket-like</td><td>16,905</td><td>1.46</td><td>0.91</td><td>-0.45</td><td>100%</td><td>0.5</td><td>0.98</td><td>yes</td></tr><tr><td>2020</td><td>JoinMarket-like</td><td>14,920</td><td>1.32</td><td>0.96</td><td>-0.20</td><td>100%</td><td>0.9</td><td>0.78</td><td>yes</td></tr><tr><td>2021</td><td>JoinMarket-like</td><td>12,853</td><td>1.78</td><td>1.04</td><td>-0.03</td><td>100%</td><td>1.2</td><td>0.59</td><td>yes</td></tr><tr><td>2022</td><td>JoinMarket-like</td><td>16,297</td><td>1.47</td><td>1.00</td><td>-0.03</td><td>100%</td><td>0.4</td><td>0.80</td><td>yes</td></tr><tr><td>2023</td><td>JoinMarket-like</td><td>20,671</td><td>1.39</td><td>1.01</td><td>-0.16</td><td>100%</td><td>3.3</td><td>1.02</td><td>yes</td></tr><tr><td>2024</td><td>JoinMarket-like</td><td>115,939</td><td>1.22</td><td>0.87</td><td>-0.06</td><td>100%</td><td>3.1</td><td>1.16</td><td>yes</td></tr><tr><td>2025</td><td>JoinMarket-like</td><td>34,525</td><td>1.27</td><td>0.91</td><td>-0.06</td><td>100%</td><td>0.5</td><td>1.02</td><td>yes</td></tr><tr><td>2026</td><td>JoinMarket-like</td><td>17,363</td><td>1.60</td><td>0.91</td><td>-0.01</td><td>100%</td><td>0.2</td><td>1.44</td><td>yes</td></tr><tr><td>2015</td><td>Wasabi-2-like</td><td>1,075</td><td>0.74</td><td>1.10</td><td>-0.16</td><td>100%</td><td>0.2</td><td>1.59</td><td>no</td></tr><tr><td>2016</td><td>Wasabi-2-like</td><td>88</td><td>1.32</td><td>1.32</td><td>0.26</td><td>100%</td><td>0.6</td><td>0.94</td><td>no</td></tr><tr><td>2017</td><td>Wasabi-2-like</td><td>1,946</td><td>0.72</td><td>0.98</td><td>0.09</td><td>4%</td><td>1.9</td><td>0.08</td><td>no</td></tr><tr><td>2018</td><td>Wasabi-2-like</td><td>179</td><td>0.86</td><td>1.20</td><td>-0.61</td><td>100%</td><td>124.8</td><td>0.58</td><td>no</td></tr><tr><td>2019</td><td>Wasabi-2-like</td><td>15</td><td>1.24</td><td>1.02</td><td>0.41</td><td>100%</td><td>0.1</td><td>0.97</td><td>no</td></tr><tr><td>2020</td><td>Wasabi-2-like</td><td>35</td><td>1.56</td><td>1.96</td><td>0.38</td><td>100%</td><td>91.3</td><td>1.79</td><td>no</td></tr><tr><td>2021</td><td>Wasabi-2-like</td><td>26</td><td>1.28</td><td>1.43</td><td>0.28</td><td>96%</td><td>25.8</td><td>0.62</td><td>no</td></tr><tr><td>2022</td><td>Wasabi-2-like</td><td>8,754</td><td>5.99</td><td>0.81</td><td>3.44</td><td>100%</td><td>1.4</td><td>0.20</td><td>yes</td></tr><tr><td>2023</td><td>Wasabi-2-like</td><td>18,070</td><td>7.14</td><td>0.87</td><td>3.21</td><td>100%</td><td>12.4</td><td>0.25</td><td>yes</td></tr><tr><td>2024</td><td>Wasabi-2-like</td><td>10,873</td><td>6.65</td><td>0.84</td><td>2.08</td><td>100%</td><td>4.8</td><td>0.57</td><td>yes</td></tr><tr><td>2025</td><td>Wasabi-2-like</td><td>10,770</td><td>7.60</td><td>0.85</td><td>4.25</td><td>100%</td><td>6.1</td><td>0.48</td><td>yes</td></tr><tr><td>2026</td><td>Wasabi-2-like</td><td>15,166</td><td>7.53</td><td>0.81</td><td>2.44</td><td>100%</td><td>2.7</td><td>0.42</td><td>yes</td></tr></tbody></table></div>
+<h3>2024 share: the tested measure and all four sensitivities</h3>
+<div class="tbl"><table><thead><tr><th>Measure</th><th>Ratio 2024 ÷ 2022</th><th>95% interval</th><th>Decides?</th></tr></thead><tbody><tr><td>Tested measure (H3)</td><td>1.675</td><td>1.295 to 2.328</td><td>yes: inconclusive</td></tr><tr><td>Tested group, 3+ in/out base</td><td>2.339</td><td>1.723 to 3.183</td><td>no</td></tr><tr><td>Population B</td><td>4.237</td><td>3.216 to 5.402</td><td>no</td></tr><tr><td>Population B, 3+ in/out base</td><td>5.712</td><td>3.596 to 8.781</td><td>no</td></tr><tr><td>All matches (look-alikes included) ÷ all transactions</td><td>3.444</td><td>2.640 to 4.367</td><td>no</td></tr></tbody></table></div>
+<p class="read">Share 2022 = 16,297 ÷ 92.1 million = 0.0177%; share 2024 = 45,815 ÷ 154.6 million = 0.0296%; ratio 1.675 (about 68% higher). Population B adds all JoinMarket-like matches above 10,000 sats, look-alikes included, to both the group and the base; "3+ in/out base" restricts the base to transactions with at least three inputs and three outputs.</p>
+<h3>The three JoinMarket-like series, by year</h3>
+<div class="tbl"><table><thead><tr><th>Year</th><th>Above 10,000 sats (tested)</th><th>Above 1,000 sats</th><th>Any equal value</th></tr></thead><tbody><tr><td>2014</td><td>200</td><td>202</td><td>212</td></tr><tr><td>2015</td><td>50,916</td><td>52,611</td><td>56,337</td></tr><tr><td>2016</td><td>58,298</td><td>75,627</td><td>75,636</td></tr><tr><td>2017</td><td>15,914</td><td>42,494</td><td>42,595</td></tr><tr><td>2018</td><td>10,498</td><td>10,608</td><td>10,665</td></tr><tr><td>2019</td><td>16,905</td><td>16,943</td><td>17,046</td></tr><tr><td>2020</td><td>14,920</td><td>15,075</td><td>15,091</td></tr><tr><td>2021</td><td>12,853</td><td>12,988</td><td>12,999</td></tr><tr><td>2022</td><td>16,297</td><td>16,552</td><td>16,569</td></tr><tr><td>2023</td><td>20,671</td><td>21,167</td><td>39,327</td></tr><tr><td>2024</td><td>115,939</td><td>121,242</td><td>273,296</td></tr><tr><td>2025</td><td>34,525</td><td>40,450</td><td>146,457</td></tr><tr><td>2026</td><td>17,363</td><td>19,091</td><td>77,946</td></tr></tbody></table></div>
+<p class="read">Monthly Taproot-dominant and other counts, 2022 to 2026, for both the inclusive and the tested group: <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/t1j_monthly_taproot.csv">t1j_monthly_taproot.csv</a>. A strict-JSON copy of the run output (undefined values written as null) is <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/outputs/results_strict.json">results_strict.json</a>.</p>
+<p class="read">A and C in ordinary payments; B per input or output relative to the benchmark (see Definitions); fees in basis points of the mixed-output value (aggregate mining fees ÷ aggregate mixed value, not a participant's bill); fee rate relative to base_wide in the same year. Descriptive; decides nothing.</p>
+<h3>What we tested, before looking</h3>
+<ul>
+<li><b>December 12 to 15, 2026:</b> exploration on the 1-in-100 discovery sample.</li>
+<li><b>December 15, 2026, 22:32 UTC:</b> <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/protocol/protocol.md">protocol</a> approved (revision 2) and frozen with the scan, validation, analysis and synthetic tests in <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/protocol/MANIFEST-P048.txt">MANIFEST-P048.txt</a>, timestamped on Bitcoin (<a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/protocol/MANIFEST-P048.txt.ots">OpenTimestamps proof</a>).</li>
+<li><b>December 17, 2026, 06:03 UTC:</b> all six <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/data/validation.json">validation checks</a> passed and the frozen analysis ran once (<a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/data/RUN.json">run record</a>).</li>
+</ul>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>Rebuild:</b> every chart and the four CSV tables are rebuilt from the published run output by a short script. No number was recomputed from the scan.</li>
+<li><b>Literature:</b> compared with earlier work below, after the run.</li>
+<li><b>Nothing else:</b> no further analysis was run on the confirmation data.</li>
+</ul>
+<h3>What this adds to earlier work</h3>
+<p>Among the work we read, none measures block space per mixed output across designs. <a href="https://academic.oup.com/cybersecurity/article/3/2/127/4057584">Möser and Böhme (2017)</a> priced JoinMarket's maker fees in 2015 to 2016 (mostly below 0.01% of the amount) and discussed mining fees without measuring them. <a href="https://arxiv.org/abs/2109.10229">Stütz and co-authors (2022)</a> counted Wasabi 1 and Whirlpool rounds to early 2022 and studied how private they really were. <a href="https://www.petsymposium.org/popets/2026/popets-2026-0061.pdf">Svenda and co-authors (2026)</a> mapped the Wasabi and Whirlpool coordinators to November 2025, including the 2024 shutdowns and the coordinators that followed. <a href="https://arxiv.org/abs/2607.00772">Hawkins, Levett and Shahandashti (2026)</a> tracked privacy-related transaction patterns to April 2025 and warned that equal-output rules also catch ordinary batches. This study adds a full-chain comparison, on transactions held back from exploration, of the room each design uses per mixed coin, in units of an ordinary payment, with the 2024 change tested in advance and reported as unsettled. Our search was not exhaustive, so we do not claim to be first.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Exploration on the 1-in-100 discovery sample</td><td>Done (December 12 to 15, 2026)</td></tr>
+<tr><td>Protocol, scan, validation and analysis code frozen in a manifest timestamped on Bitcoin before any confirmation outcome was computed</td><td>Done (December 15, 2026)</td></tr>
+<tr><td>Confirmation run, once, unchanged</td><td>Done (December 17, 2026): H1 supported, H3 and H4 inconclusive</td></tr>
+<tr><td>Rebuild of every table and chart from the published run output</td><td>Done (December 17, 2026): from the run output</td></tr>
+<tr><td>Prior work read and compared</td><td>Done after the run (December 17, 2026)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 17, 2026): methods and editorial reviews answered</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> the run output <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/data/resultsp048.json">resultsp048.json</a> exactly as the frozen analysis wrote it, its <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/data/RUN.json">run record</a> and the <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/data/validation.json">validation output</a>.</li>
+<li><b>Code (MIT):</b> the frozen analysis <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/code/studyp048.py">studyp048.py</a> with <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/code/test_p048.py">its tests</a>, the frozen scan <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/code/scan_p048.py">scan_p048.py</a> and validation <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/code/validate_p048.py">validate_p048.py</a> (published unchanged), and <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/code/rebuild.py">the rebuild script</a> for every table and chart.</li>
+<li><b>Protocol:</b> <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/protocol/protocol.md">P048</a>, frozen in <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/protocol/MANIFEST-P048.txt">MANIFEST-P048.txt</a> with its <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/protocol/MANIFEST-P048.txt.ots">OpenTimestamps proof</a>.</li>
+<li><b>Reviews:</b> <a href="/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). What bitcoin privacy costs in block space depends on design: block space used by equal-output bitcoin transaction designs, December 2014 to December 2026. Study, version 1.0. https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/</pre></div>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>

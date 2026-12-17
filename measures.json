@@ -375,6 +375,35 @@
    "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
    "sensitivities": [],
    "alternatives": []
+  },
+  {
+   "id": "privacy-design-block-space",
+   "name": "Block space per mixed output",
+   "unit": "ordinary payments",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-31",
+     "definition": "For a transaction classified into a privacy-associated shape by frozen rules: its virtual size divided by the number of its outputs at its single most common output value (OP_RETURN outputs excluded; ties go to the value appearing first), divided by the same year's mean virtual size of non-inscription transactions with one or two inputs and one or two outputs; pooled over years weighted by each year's count of the shape.",
+     "sha256": "f3a9530fc3b83cd9df7b69f8f76b84d44f3519d4398610e3b0dbedbbd3d5d2c6",
+     "formula": "R = sum_y n(X,y) * [vsize(X,y) / modal outputs(X,y)] / [vsize(base_simple,y) / n(base_simple,y)] / sum_y n(X,y)",
+     "denominator": "Mean vsize of non-inscription transactions with 1-2 inputs and 1-2 outputs in the same year",
+     "spec_sha256": "70848680f0a80d0bd5e53cc6b383084eeacc0b3cdc8b43c17d1811cf793afca8"
+    }
+   ],
+   "introduced_by": "what-bitcoin-privacy-costs-in-block-space-depends-on-design",
+   "coverage": "By year and pooled over each shape's tested years (Whirlpool-like 2019-2024, JoinMarket-like 2019-2026, Wasabi-2-like 2022-2026), every non-coinbase transaction outside the 1-in-100 discovery sample, blocks 336,000 to 980,300.",
+   "limitations": "A structural unit, not a verified mixed coin, participant or payment; charges a transaction's whole size (including consolidation and change) to its most-common-value outputs; classification error is not estimated.",
+   "sensitivities": [
+    "drop 100,000-sat round values",
+    "require two input script types",
+    "JoinMarket-like at any equal value",
+    "JoinMarket-like above 1,000 sats"
+   ],
+   "alternatives": [
+    "vsize per input or output (allocation B)",
+    "excess vsize over matched ordinary transactions (allocation C)"
+   ]
   }
  ]
 }
