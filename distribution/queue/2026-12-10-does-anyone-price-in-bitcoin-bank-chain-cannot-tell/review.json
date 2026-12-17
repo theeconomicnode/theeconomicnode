@@ -1,63 +1,55 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-chain-cannot-tell",
- "post_sha256": "f776dbc906db597f235d473b7a59818c7a98de928ce582c42fcab96773fa4e61",
+ "post_sha256": "2614a716284f5586ad46615fa51ba0f1e6a670c9b2bc369be2903c9de55e8b3d",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "beafedf665449fe54c21a5ba5075860a6a86881dec07b1189c9c9bf372fae7bb",
+ "source_sha256": "a89bb69d5b3f16d5b6511b34d47312ee00d26790241ea6fcfa754cdd0997cd7f",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0706,
+ "cost_usd": 0.07,
  "usage": {
-  "prompt_tokens": 22786,
-  "completion_tokens": 2506,
-  "total_tokens": 25292,
+  "prompt_tokens": 24881,
+  "completion_tokens": 2019,
+  "total_tokens": 26900,
   "prompt_tokens_details": {
-   "cached_tokens": 2357,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1957,
+   "reasoning_tokens": 1563,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The study supports the distinction between round amounts and prices. Publication is blocked until all three versions explain what ‘change’ means and Bluesky and Nostr replace ‘off-chain’ with plain language.",
+ "verdict": "Hold for a plain-language opening on all three platforms. The core point is supported: an amount recorded on Bitcoin’s blockchain is not enough to establish a price.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "‘A round $50 on Bitcoin’s chain’ can sound as though the blockchain records dollars. The study values bitcoin amounts in dollars at the day’s closing price.",
-   "fix": "Replace the opening with ‘A bitcoin amount worth about $50 at the day’s closing price doesn’t show that anything is priced at $50.’"
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr, and X, part 1, opening sentence",
+   "problem": "“An amount worth about $50 at the day’s closing price” uses a pricing term without explaining it and does not say what amount is being valued or whose closing price is used.",
+   "fix": "An amount on Bitcoin’s blockchain worth about $50 at bitcoin’s price at the end of the day doesn’t show that anything costs $50."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "‘Or change’ uses a Bitcoin-specific meaning without explaining what happens to the money.",
-   "fix": "Replace ‘or change’ with ‘or bitcoin sent back to the sender as change’."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr, and X, part 1, final sentence",
+   "problem": "“We’d need merchant price lists” makes one example sound like a requirement. The study says evidence from outside the blockchain is needed and gives merchant price lists as an example.",
+   "fix": "We’d need evidence from off the chain, such as merchant price lists."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "‘Prices need off-chain evidence’ leaves ‘off-chain’ unexplained and gives no example of the evidence a reader should look for.",
-   "fix": "Use ‘To tell how goods or services are priced, we’d need evidence such as merchant price lists.’"
-  },
-  {
-   "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "‘A round $50’ is a hypothetical example, not a measured result. The post explains the limitation but omits the observed number called for by the house signature.",
-   "fix": "Add the study’s 2025 result: an estimated 3.9% of bitcoin amounts under $100 in transactions that create one or two separate amounts were near a round dollar figure, after subtracting the share expected by chance. Specify that transactions that just combine funds were excluded."
+   "where": "Bluesky, Nostr, and X, part 1, second sentence",
+   "problem": "“It could be buying bitcoin … or a wallet default” blurs the difference between the recorded amount and what might explain it. “Wallet default” also leaves the reader to infer that the wallet can preset an amount.",
+   "fix": "It could come from buying bitcoin, an exchange withdrawal, a preset wallet amount, or change sent back to the sender."
   }
  ],
  "could_not_verify": [],
