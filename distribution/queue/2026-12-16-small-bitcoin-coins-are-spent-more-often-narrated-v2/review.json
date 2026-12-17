@@ -1,93 +1,96 @@
 {
  "post": "2026-12-16-small-bitcoin-coins-are-spent-more-often-narrated-v2",
- "post_sha256": "ec576d05112ad425cb41ca2db1e5236859ad6e19fc61126a1773e6aa1fec6ca5",
+ "post_sha256": "e3dbb328dec1da5f8cb58214a78759e2e8b5b2b70b86fbcf81495ffb224feae8",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "bfd096d0f1c41b6e716a9eb96d9c911da928df02bcba2c2422a22141bc2ec122",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0778,
+ "cost_usd": 0.0776,
  "usage": {
-  "prompt_tokens": 19494,
-  "completion_tokens": 3880,
-  "total_tokens": 23374,
+  "prompt_tokens": 21232,
+  "completion_tokens": 3509,
+  "total_tokens": 24741,
   "prompt_tokens_details": {
-   "cached_tokens": 2104,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2104,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2695,
+   "reasoning_tokens": 2332,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description’s core finding, figure, population and study link are supported. Nothing in the supplied copy blocks publication, but the description should carry the study’s key qualifications, and the rendered video still needs checking.",
+ "verdict": "Block publication until the YouTube description separates the small-coin count result from the fall in value spent across all eligible existing coins. The title and claim table keep the two results distinct.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Video title and YouTube part 1 opening",
-   "problem": "“Same-age coins once were” in the title and “coins of the same age used to be” in the opening leave the comparison period undefined. The next paragraph gives both periods and the quarter-start population, so the description as a whole does not expand the study’s scope.",
-   "fix": "In the title, use “in 2023–25” and “coins of the same age in 2013–16”. In the description, drop the repeated opening and start with “Of coins existing at a quarter's start (1,000 sats or more)”."
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube part 1, finding",
+   "problem": "In “while the share of those coins' bitcoin spent each year fell”, “those coins” points back to small coins, and the sentence carries over the 2013–16 same-age comparison. The study's value decline is for eligible existing coins of all sizes, without holding the age mix fixed, from 2016–17 to 2023–25.",
+   "fix": "Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times)."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 3,
-   "where": "YouTube part 1, findings paragraph",
-   "problem": "“Spending from existing bitcoin slowed” does not distinguish a fall in the share of bitcoin value spent from a fall in the number of coins spent. It also leaves out the slowdown’s comparison periods, which differ from those of the small-coin result.",
-   "fix": "Use “each year, the bitcoin spent from existing coins fell from about their whole value in 2016–17 to about two thirds in 2023–25.” Keep “how much is ageing is open.”"
+   "rule": 2,
+   "where": "YouTube part 1, opening question and caveat",
+   "problem": "“Is bitcoin spent less because people hold it longer, or because the coins got older?” is the study's question, but the description's only caveat is about which coins enter the count. It leaves unanswered what the study can say about holding habits and whether it settled how much of the slowdown comes from older coins.",
+   "fix": "A coin's age is not how long anyone held bitcoin; moves between one owner's wallets count as spending. How large that part is could not be settled: about half, with wide uncertainty."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 2,
    "where": "YouTube part 1, small-coin finding",
-   "problem": "“Were spent more often” is supported as a description of the measured contrast. The description does not say that the finding passed the study’s test only narrowly, even though the published summary said to be narrated does.",
-   "fix": "Add “This passed the test we set, but only narrowly.”"
+   "problem": "“Small ones under 0.01 BTC were spent more often” is supported as a description of the comparison, but the public description drops the study's qualification that the result passed its test only narrowly.",
+   "fix": "This passed the test we set, but only narrowly."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "YouTube part 1, ‘What it does not show’",
-   "problem": "“Ours follows only the coins that exist at the start of each three-month period” gives the sampling limit, but not the distinction between moving coins and paying people. The description itself should make clear what a spend can include.",
-   "fix": "Keep the quarter-start caveat and add “A coin's age is not how long anyone held bitcoin; moves between one owner's wallets count as spending.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1, small-coin finding",
+   "problem": "“Spent more often” gives the direction, but the other numbers in the sentence are size cutoffs and dates, not the size of the result. The approved magnitude appears in the claim table but not in the reader-facing description.",
+   "fix": "That is about one extra spend a year for every five or six coins."
   },
   {
    "id": "F5",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt text and on-screen chart",
-   "problem": "“The study's key chart, shown large” describes the layout but does not give the chart’s finding, units, date range or source. The alt text says a caption appears, but the rendered chart was not supplied, so an on-screen omission cannot be established.",
-   "fix": "In the alt text, name the chart “Small coins are spent more often than coins of the same age used to be” and give its measure: “Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026”. Retain “Source: The Economic Node. Existing coins only; coins, not people.” and the note that 2026 is a partial year in the rendered video."
+   "where": "Video alt, key chart",
+   "problem": "“The study's key chart, shown large” describes the layout but does not tell an alt-text reader what the chart shows. The alt gives no chart units, date range, source or finding. This does not establish that these are absent from the video frames.",
+   "fix": "Small coins are spent more often than coins of the same age used to be. Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026. Hollow dots: 2026 to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people."
   },
   {
    "id": "F6",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, small-coin figure",
-   "problem": "“Per five or six” leaves the denominator implicit. The figure is correct, but naming the unit avoids suggesting that an individual coin can be spent more than once.",
-   "fix": "Use “about one extra spend a year for every five or six coins.”"
+   "where": "YouTube part 1, narration disclosure and study link",
+   "problem": "The production paragraph beginning “The study's summary, read by an AI-generated voice” separates the finding and caveat from the study link. Put the link directly after the caveat, before the narration details and chapters.",
+   "fix": "https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"
   },
   {
    "id": "F7",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, ‘What it does not show’",
-   "problem": "“Ours follows” has no clear antecedent when lifted out of the study’s FAQ about velocity.",
-   "fix": "Use “Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement.”"
+   "where": "YouTube part 1, sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise line into a sentence fragment instead of using the fixed line.",
+   "fix": "Understanding Bitcoin's economy, one finding at a time."
   }
  ],
  "could_not_verify": [
-  "That the video uses Phonon, or that the named model is open source.",
-  "That the narration reads the three named sections verbatim apart from the opening and closing, or that a human editor approved the narration. The source records approval to publish the study.",
-  "The 2:41 runtime, chapter timestamps, on-screen layout and chart details, or whether every sentence is subtitled.",
-  "That the full study appears in the podcast, that the subscription link delivers new findings by email, or that the video is licensed CC BY 4.0. The source specifies CC0 for the data and MIT for the code, not a licence for the video."
+  "Whether the video uses Phonon and whether that model is open source.",
+  "Whether the narration reproduces every word of the named sections apart from the opening and closing, and whether a human editor approved the narrated text. The source records approval to publish the study.",
+  "The 2:45 runtime, chapter timings, subtitle completeness, chart placement and legibility, and retention of the chart's source, units, dates and caption in the rendered video.",
+  "Whether the full study, including its evidence and limits, is in the podcast.",
+  "Whether CC BY 4.0 applies to the video or narration. The page specifies CC0 for the data and MIT for the code.",
+  "The email subscription offer and its destination."
  ],
  "responses": {}
 }
