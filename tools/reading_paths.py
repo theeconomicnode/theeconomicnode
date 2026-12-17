@@ -135,7 +135,7 @@ def _step_html(x):
             + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
 
 
-def body(S, root, reg, booked_list):
+def body(S, root, reg, booked_list, explore_card=''):
     """The /reading-paths/ page: every path in full, grouped by big question, plus the script that adds search,
     filters and "Show more" for when there are many."""
     e = html.escape
@@ -164,6 +164,7 @@ def body(S, root, reg, booked_list):
                        '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
         out.append('</section>')
     out.append('<p class="none" id="rp-empty">No path matches. Try a shorter word, or <a href="/contact/">tell us what you would like to ask</a>.</p>')
+    out.append(explore_card)  # shared with the research register; empty before the explorer launches
     out.append('<div class="gap"><h2>Not answered yet</h2><p>A path only lists what we have published. Where a question needs more '
                'evidence, we say so instead of stretching a study to fit. A path grows when a new study is published.</p>'
                '<p style="margin-bottom:0">Missing a question? <a href="/contact/">Tell us what you would like to ask.</a></p></div>')
