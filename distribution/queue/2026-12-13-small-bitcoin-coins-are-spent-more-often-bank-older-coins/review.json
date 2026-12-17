@@ -1,66 +1,67 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-older-coins",
- "post_sha256": "383a0ee3f7fd33747857787663eee81b1cd2a3e2709e8c736ff8746e914d874c",
+ "post_sha256": "3e29864667fd4cbffecb67798f6bd7a1ad5ae49933959ef27abe586d21caf063",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "f4a6ae147d4d1d2959f1d9674902e4ea6d1f839e24ca01959af1ef0b946e9ce8",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0199,
+ "reviewed_with": 3,
+ "cost_usd": 0.037,
  "usage": {
-  "prompt_tokens": 18945,
-  "completion_tokens": 8122,
-  "total_tokens": 27067,
+  "prompt_tokens": 23423,
+  "completion_tokens": 6422,
+  "total_tokens": 29845,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2357,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3872,
+   "reasoning_tokens": 3250,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The age shares, dates and population match the study; make the last sentence explicitly counterfactual and carry over the chart attribution.",
+ "verdict": "The 21% and 39% figures match the study, and the post treats unchanged spending by age as a hypothetical comparison, not an observed cause. No finding blocks publication; clarify the comparison period and restore the chart attribution.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Old coins rarely move, so less moves even at unchanged rates by age” describes a supported comparison, but does not name the rates held fixed. The switch from the observed age shares to a modelled result is easy to miss.",
-   "fix": "Use “suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“A smaller share of these coins’ bitcoin spent each year” does not name the periods being compared. The 2013–16 dates are the reference for spending at each age, not the starting period for the fall.",
+   "fix": "Say: “If coins of each age had kept being spent as often as in 2013–16, the yearly share would still have fallen from 2016–17 to 2023–25.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X image alt",
-   "problem": "The “Stacked area chart” description gives the population, unit and year range, but does not give the source, the published figure caption or the December 9 cutoff for 2026.",
-   "fix": "Carry over “The coins got older”; “2026 is to December 9, a partial year”; and “Source: The Economic Node. Existing coins only; coins, not people.”"
+   "where": "Bluesky, Nostr and X part 1 image alt",
+   "problem": "The description gives the chart’s units and age breakdown, but “2012 to 2026” does not say that 2026 is a partial year, and the description omits the source credit.",
+   "fix": "Add: “2026 is to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 1; X image alt",
-   "problem": "“1,000 sats+” is compressed and “sats” is not glossed on any platform. The chart is also supplied for the text-only X version, where the age shares are already in the body.",
-   "fix": "Use “1,000 sats or more” and gloss the first use with “a sat is a hundred-millionth of a bitcoin”. Keep the chart off X."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“At each quarter’s start” and “4+ years old” are more compressed than the study’s plain-language wording.",
+   "fix": "Use “at the start of each three-month period” and “4 or more years old.”"
   },
   {
    "id": "F4",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "Bluesky and Nostr are identical, and X gives the same observation and explanation in nearly the same order.",
-   "fix": "Lead one version with the figure caption's subject, “Share of bitcoin held in coins of each age”, rather than repeating “Coins got older.”"
+   "rule": 0,
+   "where": "X part 1 image",
+   "problem": "The “X part 1 image alt” indicates an image attachment, but the house format for X is text only.",
+   "fix": "Keep the finding in the X text and omit the image and its alt text there."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered chart retains its published source, units, date range and caption; only its alt text was supplied."
+  "Whether the attached chart itself retains the published source credit, units, date range and caption; only the alt text was supplied."
  ],
  "responses": {}
 }
