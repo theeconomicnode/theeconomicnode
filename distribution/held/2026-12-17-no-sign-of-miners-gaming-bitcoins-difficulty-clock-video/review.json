@@ -1,0 +1,101 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-video",
+ "post_sha256": "259aa3661dc2cb839e262dbdecf7cc1aaebb88392c259688e57dd3db3cee48b3",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c1cf5cf3937f0998252705f43127917375c10fb95cba1fd0e4e6b116050967d2",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 18956,
+  "completion_tokens": 8470,
+  "total_tokens": 27426,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3780,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication. The finding needs to identify the network-wide averages without implying that miners changed the recorded times, and the title and description need plain wording.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1, X part 1, YouTube part 1 and the quoted video title card",
+   "problem": "“Blocks did not meaningfully slow before resets, and their recorded times were barely pushed” does not say these are averages over the tested periods. “Their recorded times” broadens the last-block estimate, and “pushed” can be read as an established clock change even though the cause is unknown. The YouTube caveat helps with the network-wide scope but not with the time estimate.",
+   "fix": "Use: “Across 235 tested periods, blocks on the last day came about 1.6% slower than expected on average, below the 5% we set in advance. The last block was dated 74 seconds later than expected on average. We don't know why.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky part 1, X part 1 and the quoted video title card",
+   "problem": "“No sign that miners worked together to game” the reset has no accompanying limitation in these versions. The study is evidence against a meaningful average effect, not against smaller, isolated or offsetting actions.",
+   "fix": "Add: “The network-wide averages cannot rule out isolated manipulation, smaller effects, or actions by different miners that cancel out.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Bitcoin's difficulty clock” is the study's shorthand for the rule that resets how hard it is to mine. The title does not explain it.",
+   "fix": "Use: “Do miners slow down to make Bitcoin mining easier after a reset?”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube part 1, caveat and study link",
+   "problem": "“Below the bars we set in advance” and “frozen protocol” are unexplained research shorthand. “Offsetting behaviour” does not tell a newcomer how the average can hide what miners did.",
+   "fix": "Use “effects smaller than the amounts we decided in advance would matter” and “If some miners slowed while others sped up, the network-wide average could hide both.” Replace “frozen protocol” with “test rules we set in advance.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video charts and video alt",
+   "problem": "The alt says there are “3 charts from the study, each with its published caption,” but the supplied description ends at “A dashed line” in the second chart. It does not describe the era chart, and it does not establish that all three charts display a source, date range and meaningful caption.",
+   "fix": "Complete the second chart description with the 5% line shown only for scale. Add the published era chart description and caption, including seconds and the 600-second line. Check that each displayed chart retains its published caption, units and dates, with “Source: The Economic Node.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1, X part 1, YouTube part 1 and the quoted video title card",
+   "problem": "“Did not meaningfully slow” and “barely pushed” give no study figure or date range in the supplied standalone copy. A two-week reset describes the cycle, not the dates studied.",
+   "fix": "Give the approved average, its comparison and the tested dates: “Across 235 periods from December 2009 to late November 2026, blocks on the last day came about 1.6% slower than expected on average; 5% was the smallest slowdown we had decided would matter.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” incorporates the promise line into the byline and changes its opening capitalisation instead of using it unchanged.",
+   "fix": "Keep the byline separate and use the exact promise line: “Understanding Bitcoin's economy, one finding at a time.”"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1 licence line",
+   "problem": "“CC BY 4.0” is not established for the video by the supplied source. The study lists CC0 for data and MIT for code; neither establishes the video's licence.",
+   "fix": "Remove “CC BY 4.0” unless the video licence is confirmed for publication."
+  }
+ ],
+ "could_not_verify": [
+  "The video's CC BY 4.0 licence.",
+  "Whether the rendered video contains the stated AI narration, captions and all three charts with their full labels and captions.",
+  "Whether the subscription URL offers new findings by email."
+ ],
+ "responses": {}
+}
