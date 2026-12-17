@@ -324,6 +324,24 @@ class Relations(unittest.TestCase):
         import release_check
         self.f = lambda m: release_check.relation_errors(dict(self.BASE, **m), self.SITE, self.REG)
 
+    def test_explorer_theme(self):
+        import json, shutil, tempfile
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import release_check
+        d = tempfile.mkdtemp()
+        try:
+            with open(os.path.join(d, 'explorer-themes.json'), 'w') as f:
+                json.dump({'themes': [{'name': 'Unit of account', 'question': 'How Bitcoin functions as money'}],
+                           'studies': {'a': 'Unit of account', 'b': 'Gone'}}, f)
+            g = lambda slug, q='How Bitcoin functions as money': release_check.explorer_theme_errors(
+                {'slug': slug, 'themes': {'question': q}}, d)
+            self.assertEqual(g('a'), [])
+            self.assertTrue(g('a', 'Something else'))   # theme under another big question
+            self.assertTrue(g('b'))                     # theme not in the list
+            self.assertTrue(g('c'))                     # no theme
+        finally:
+            shutil.rmtree(d)
+
     def test_measures_and_question_ids(self):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import release_check
