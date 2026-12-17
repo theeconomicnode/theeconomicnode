@@ -74,12 +74,21 @@ def main():
       batch = R.api(key, 'POST', '/batches', json.dumps({'input_file_id': up['id'], 'endpoint': '/v1/chat/completions',
                                                          'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
     print('batch', batch['id'], flush=True)
-    for _ in range(185):   # up to about 92 minutes
+    for _ in range(20):    # ten more minutes, then cancel
         time.sleep(30)
         st = R.api(key, 'GET', f'/batches/{batch["id"]}')
         print(st['status'], st.get('request_counts'), flush=True)
         if st['status'] not in ('validating', 'in_progress', 'finalizing'): break
-    if st['status'] != 'completed': sys.exit(f'batch ended as {st["status"]}')
+    if st['status'] in ('validating', 'in_progress', 'finalizing'):
+        # Dec 17: 13 of 15 done after three hours; cancel to get the finished ones (already paid) and compare the
+        # languages where all three arms returned
+        R.api(key, 'POST', f'/batches/{batch["id"]}/cancel', b'', {'Content-Type': 'application/json'})
+        for _ in range(60):
+            time.sleep(30)
+            st = R.api(key, 'GET', f'/batches/{batch["id"]}')
+            print(st['status'], st.get('request_counts'), flush=True)
+            if st['status'] not in ('cancelling', 'in_progress', 'finalizing'): break
+    if st['status'] not in ('completed', 'cancelled') or not st.get('output_file_id'): sys.exit(f'batch ended as {st["status"]}')
     res = {}
     for line in R.api(key, 'GET', f'/files/{st["output_file_id"]}/content', raw=True).decode().splitlines():
         if not line.strip(): continue
@@ -104,9 +113,11 @@ def main():
     md = ['# Translation review: English in the cached prefix (shared) vs today\'s layout', '',
           f'Study #1, {len(LANGS)} languages, {R.MODEL}, effort {R.EFFORT}, Batch API, same brief and glossary.', '',
           '| Lang | Arm | Tokens in (cached) | Tokens out | Cost (cached input at 10%) | Critical | Major |', '|---|---|---|---|---|---|---|']
+    full = [l for l in LANGS if all(l in res.get(a, {}) and 'error' not in res[a][l] for a in ARMS)]
+    md.insert(3, f'Compared: {", ".join(full)} (languages where all three arms returned).')
     tot = {a: [0.0, 0, 0] for a in ARMS}
     flagged = {a: set() for a in ARMS}; crit = set()
-    for lang in LANGS:
+    for lang in full:
         for arm in ARMS:
             r = res.get(arm, {}).get(lang)
             if not r or 'error' in r:
