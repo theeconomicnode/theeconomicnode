@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.">
+<title>No sign of miners gaming Bitcoin's difficulty clock</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 19, 2026</span></p>
+<h1>No sign of miners gaming Bitcoin's difficulty clock</h1>
+
+<div id="article">
+<p class="lede">Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine, based on how long those blocks took according to the times miners write into them. A slower or later-dated end to the period would make mining easier afterwards. Do miners do it?</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>No meaningful slowdown before the reset:</b> the <dfn>difficulty clock</dfn> is Bitcoin's rule that resets how hard mining is every 2,016 blocks, about two weeks. Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.</li>
+<li><b>No meaningful clock-pushing:</b> the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.</li>
+<li><b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.</li>
+<li><b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.</li>
+</ul>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>Bitcoin's difficulty clock</h2>
+<p>Miners compete to add the next block to Bitcoin's chain by doing computer work, and the winner collects the block's reward. Many miners work together in mining pools, which share the work and the rewards. To keep blocks coming about every ten minutes however much computing power (the total work the network does each second) joins, Bitcoin resets the difficulty of that work every 2,016 blocks, roughly every two weeks. The rule is simple: if the last 2,016 blocks took less than two weeks, the work gets harder; if more, easier. The clock it reads is the timestamps miners write into their own blocks, not the time the network actually saw them arrive.</p>
+<p>That creates a temptation. If miners collectively slowed down near the end of a period, by switching some machines off, the period would run long and the next one would be easier: for the next two weeks each unit of work would find slightly more blocks. But most of the gain goes to everyone while the cost, the blocks a miner gives up by switching off, falls on whoever does it. In one model a large enough miner can still come out ahead acting alone; for everyone else it is what economists call a collective-action problem: everyone would like the shared benefit, nobody wants to pay for it. Bitcoin's miners are competing businesses, and nothing in the system organises them. Do they coordinate anyway?</p>
+
+<h2>Two levers, two tests</h2>
+<p>We tested the two ways miners could lean on the clock. The first is slowing down: if many miners eased off before the reset, the last day of a period would take longer than the days before it. The second is cheaper: the last block's timestamp is what the reset reads, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off. Taken to the extreme by miners with most of the computing power, this is the "time-warp" attack: keep the dates low through a period, date only its last block far ahead of those low dates, and drive the difficulty down period after period. A proposed rule change, the <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved; it does not test whether a time-warp attack by a majority of computing power is possible.</p>
+<p>Before looking at the test data we chose, for each lever, a benchmark for the smallest effect that would matter: a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen), and a timestamp pushed 600 seconds forward on average, the normal time between two blocks. We then ran each test once.</p>
+
+<figure class="fig" id="chart-thresholds">
+<p class="ctitle">Both tests land well short of the bar</p>
+<p class="csub">Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" width="600" height="318" role="img">
+<line x1="78.2" x2="78.2" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="78.2" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-50%</text>
+<line x1="233.8" x2="233.8" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<text x="233.8" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0%</text>
+<line x1="389.3" x2="389.3" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="389.3" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">50%</text>
+<line x1="544.9" x2="544.9" y1="10" y2="274" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="544.9" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">100%</text>
+<text x="538.9" y="312" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100% = smallest meaningful effect</text>
+<text x="16" y="28" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)</text>
+<line x1="186.7" x2="480.0" y1="52" y2="52" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="332.5" cy="52" r="7" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="94" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)</text>
+<line x1="243.3" x2="302.2" y1="118" y2="118" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="272.0" cy="118" r="7" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="160" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)</text>
+<line x1="39.0" x2="327.3" y1="184" y2="184" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="182.6" cy="184" r="7" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+<text x="16" y="226" font-family="Inter, system-ui, sans-serif" font-size="15" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)</text>
+<line x1="180.2" x2="236.5" y1="250" y2="250" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="208.7" cy="250" r="7" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 361" width="420" height="361" role="img">
+<line x1="57.9" x2="57.9" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="57.9" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">-50%</text>
+<line x1="162.6" x2="162.6" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.9" stroke-width="1"/>
+<text x="162.6" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">0%</text>
+<line x1="267.3" x2="267.3" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="267.3" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">50%</text>
+<line x1="372.1" x2="372.1" y1="11" y2="311" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="372.1" y="334" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">100%</text>
+<text x="366.1" y="354" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">100% = smallest meaningful effect</text>
+<text x="16" y="31" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)</text>
+<line x1="130.9" x2="328.4" y1="58" y2="58" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="229.1" cy="58" r="8" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="106" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)</text>
+<line x1="169.0" x2="208.6" y1="133" y2="133" stroke="var(--c0, #c2571a)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="188.3" cy="133" r="8" fill="var(--c0, #c2571a)" stroke="none" stroke-width="2"/>
+<text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)</text>
+<line x1="31.5" x2="225.6" y1="208" y2="208" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="128.1" cy="208" r="8" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+<text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor"><tspan font-weight="650">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)</text>
+<line x1="126.5" x2="164.5" y1="283" y2="283" stroke="var(--c1, #2f6fb3)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+<circle cx="145.8" cy="283" r="8" fill="var(--c1, #2f6fb3)" stroke="none" stroke-width="2" opacity="0.7"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. A test is "ruled out" when the whole line stays left of it. The orange rows are the test; the blue rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Test</th><th>Half</th><th>Estimate</th><th>95% interval</th><th>Share of the smallest meaningful effect</th></tr></thead><tbody><tr><td>Slower last day</td><td>Confirmation</td><td>+1.6%</td><td>−0.7% to +3.9%</td><td>32%</td></tr><tr><td>Last timestamp pushed (seconds)</td><td>Confirmation</td><td>+74</td><td>+18 to +132</td><td>12%</td></tr><tr><td>Slower last day</td><td>Exploration</td><td>−0.8%</td><td>−3.0% to +1.5%</td><td>−16%</td></tr><tr><td>Last timestamp pushed (seconds)</td><td>Exploration</td><td>−48</td><td>−103 to +5</td><td>−8%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h2>No meaningful slowdown before the reset</h2>
+<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend (chart below). For the test itself, on the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first the figure was −0.8%.</p>
+
+<figure class="fig" id="chart-phase">
+<p class="ctitle">No meaningful slowdown before the reset</p>
+<p class="csub">How much slower or faster blocks came on each day of the two-week period than the period's own trend, averaged over the 235 tested periods (every other period, December 2009 to November 2026)</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" width="600" height="274" role="img">
+<line x1="46" x2="580" y1="212.5" y2="212.5" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38" y="217.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">-5%</text>
+<line x1="46" x2="580" y1="125.0" y2="125.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="38" y="130.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">0%</text>
+<line x1="46" x2="580" y1="37.5" y2="37.5" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="38" y="42.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">+5%</text>
+<text x="580" y="29.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">5% = the test&#8217;s bar, shown for scale</text>
+<polyline points="65.1,104.6 103.2,130.3 141.4,127.0 179.5,108.2 217.6,132.9 255.8,137.1 293.9,136.1 332.1,132.6 370.2,134.4 408.4,124.7 446.5,127.0 484.6,123.2 522.8,130.5 560.9,101.0" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="65.1" cy="104.6" r="4" fill="var(--c0, #c2571a)"/>
+<text x="65.1" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">Day 1</text>
+<circle cx="103.2" cy="130.3" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="141.4" cy="127.0" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="179.5" cy="108.2" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="217.6" cy="132.9" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="255.8" cy="137.1" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="293.9" cy="136.1" r="4" fill="var(--c0, #c2571a)"/>
+<text x="293.9" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">Day 7</text>
+<circle cx="332.1" cy="132.6" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="370.2" cy="134.4" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="408.4" cy="124.7" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="446.5" cy="127.0" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="484.6" cy="123.2" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="522.8" cy="130.5" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="560.9" cy="101.0" r="4" fill="var(--c0, #c2571a)"/>
+<text x="560.9" y="252" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">Day 14</text>
+<text x="552.9" y="91.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="currentColor">last day +1.4%</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 314" width="420" height="314" role="img">
+<line x1="52" x2="397" y1="243.9" y2="243.9" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="44" y="248.9" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">-5%</text>
+<line x1="52" x2="397" y1="143.5" y2="143.5" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="44" y="148.5" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">0%</text>
+<line x1="52" x2="397" y1="43.1" y2="43.1" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="44" y="48.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">+5%</text>
+<text x="397" y="34.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">5% = the test&#8217;s bar, shown for scale</text>
+<polyline points="64.3,120.0 89.0,149.5 113.6,145.8 138.2,124.3 162.9,152.5 187.5,157.4 212.2,156.2 236.8,152.3 261.5,154.3 286.1,143.1 310.8,145.8 335.4,141.5 360.0,149.8 384.7,115.9" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2"/>
+<circle cx="64.3" cy="120.0" r="4" fill="var(--c0, #c2571a)"/>
+<text x="64.3" y="289" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">Day 1</text>
+<circle cx="89.0" cy="149.5" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="113.6" cy="145.8" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="138.2" cy="124.3" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="162.9" cy="152.5" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="187.5" cy="157.4" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="212.2" cy="156.2" r="4" fill="var(--c0, #c2571a)"/>
+<text x="212.2" y="289" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">Day 7</text>
+<circle cx="236.8" cy="152.3" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="261.5" cy="154.3" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="286.1" cy="143.1" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="310.8" cy="145.8" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="335.4" cy="141.5" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="360.0" cy="149.8" r="4" fill="var(--c0, #c2571a)"/>
+<circle cx="384.7" cy="115.9" r="4" fill="var(--c0, #c2571a)"/>
+<text x="384.7" y="289" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">Day 14</text>
+<text x="376.7" y="104.9" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="650" fill="currentColor">last day +1.4%</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each dot is one day of the period: the time its 144 blocks took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would lift the last dot. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Day of period</th><th>Against trend</th></tr></thead><tbody><tr><td>1</td><td>+1.17%</td></tr><tr><td>2</td><td>−0.30%</td></tr><tr><td>3</td><td>−0.12%</td></tr><tr><td>4</td><td>+0.96%</td></tr><tr><td>5</td><td>−0.45%</td></tr><tr><td>6</td><td>−0.69%</td></tr><tr><td>7</td><td>−0.63%</td></tr><tr><td>8</td><td>−0.44%</td></tr><tr><td>9</td><td>−0.54%</td></tr><tr><td>10</td><td>+0.02%</td></tr><tr><td>11</td><td>−0.11%</td></tr><tr><td>12</td><td>+0.10%</td></tr><tr><td>13</td><td>−0.31%</td></tr><tr><td>14</td><td>+1.37%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h2>What the timestamp test did find</h2>
+<p>The timestamp test did find a small shift. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance, but it is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.</p>
+<p>By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. The eras are block-height ranges that match those years approximately; their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.</p>
+
+<figure class="fig" id="chart-eras">
+<p class="ctitle">The timestamp shift by era, against the bar</p>
+<p class="csub">Average forward shift of each period's last timestamp, in seconds, by era, against the 600 seconds we set in advance as the smallest push that would matter</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" width="600" height="284" role="img">
+<line x1="20" x2="580" y1="226" y2="226" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<line x1="20" x2="580" y1="44.2" y2="44.2" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="580" y="36.2" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">600 seconds = smallest meaningful push</text>
+<rect x="55.0" y="215.3" width="70.0" height="10.7" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="90.0" y="207.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">35 s</text>
+<text x="90.0" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">To 2012</text>
+<text x="90.0" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">48 periods</text>
+<rect x="195.0" y="203.9" width="70.0" height="22.1" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="230.0" y="195.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">73 s</text>
+<text x="230.0" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2013–17</text>
+<text x="230.0" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">69 periods</text>
+<rect x="335.0" y="216.4" width="70.0" height="9.6" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="370.0" y="208.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">32 s</text>
+<text x="370.0" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2018–21</text>
+<text x="370.0" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">49 periods</text>
+<rect x="475.0" y="186.4" width="70.0" height="39.6" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="510.0" y="178.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="currentColor">131 s</text>
+<text x="510.0" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">2022–26</text>
+<text x="510.0" y="268" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">69 periods</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 324" width="420" height="324" role="img">
+<line x1="23" x2="397" y1="258" y2="258" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<line x1="23" x2="397" y1="49.8" y2="49.8" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="397" y="41.8" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">600 seconds = smallest meaningful push</text>
+<rect x="46.4" y="245.8" width="46.8" height="12.2" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="69.8" y="237.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">35 s</text>
+<text x="69.8" y="283" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">To 2012</text>
+<text x="69.8" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">48 periods</text>
+<rect x="139.9" y="232.6" width="46.8" height="25.4" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="163.2" y="224.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">73 s</text>
+<text x="163.2" y="283" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2013–17</text>
+<text x="163.2" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">69 periods</text>
+<rect x="233.4" y="247.0" width="46.8" height="11.0" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="256.8" y="239.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">32 s</text>
+<text x="256.8" y="283" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2018–21</text>
+<text x="256.8" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">49 periods</text>
+<rect x="326.9" y="212.6" width="46.8" height="45.4" rx="3" fill="var(--c0, #c2571a)"/>
+<text x="350.2" y="204.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="currentColor">131 s</text>
+<text x="350.2" y="283" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" fill="currentColor">2022–26</text>
+<text x="350.2" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">69 periods</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras were described in advance but not tested separately, and the earlier half gave different era figures.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Era</th><th>Periods</th><th>Timestamp shift (s)</th><th>Exploration half (s)</th></tr></thead><tbody><tr><td>To 2012</td><td>48</td><td>+35</td><td>−19</td></tr><tr><td>2013–17</td><td>69</td><td>+73</td><td>−52</td></tr><tr><td>2018–21</td><td>49</td><td>+32</td><td>−120</td></tr><tr><td>2022–26</td><td>69</td><td>+131</td><td>−12</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
+</figure>
+
+<h2>The surprising part</h2>
+<p>The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).</p>
+
+<h2>The strongest counterargument</h2>
+<p><b>What it suggests:</b> on average, the network's blocks did not slow or get dated later around the reset by anything close to the amounts we set as meaningful. <b>What else could explain it:</b> the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive. <b>What would tell them apart:</b> pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes; that could locate offsetting behaviour the network-wide average hides, though not prove intent. <b>Unresolved:</b> whether some miners act and others offset them; this study sees the network as a whole.</p>
+
+<h2>What it means</h2>
+<p>Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause. The results provide evidence against economically meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation or effects below the bars we set in advance.</p>
+
+<h2>What we can't tell</h2>
+<p>It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show. Block times are random, so computing power is inferred from them, not observed, and price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel. The ranges treat each period as independent; if neighbouring periods move together, the true uncertainty is somewhat wider.</p>
+
+<h2>Where this came from, and what comes next</h2>
+<p>This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause; here the question was whether miners shape the timing themselves. We found no meaningful sign that they do, on average. The open questions are about who might act when the average hides it.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?</li><li>What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>What this means for you</h2>
+<p>If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.</p>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Would slowing down actually pay?</h3><p>Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.</p></div>
+<div class="qa"><h3>Does this mean the time-warp fix isn't needed?</h3><p>No. The fix is aimed at the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that. We looked at ordinary behaviour across Bitcoin's history and found no meaningful average push.</p></div>
+<div class="qa"><h3>Will these numbers change?</h3><p>The results through December 12, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the two tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Data: header time of every block 1 to 979,892 from our own node. Difficulty periods e = height ÷ 2,016, periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); periods 0 to 15 had difficulty at its floor and 486 was incomplete. Split before any look: odd periods 17 to 485 for exploration (235), even periods 16 to 484 for confirmation (235; blocks to 977,759, November 27, 2026, closed by block 977,760). Each period's measures also use the first block of the next period, which belongs to the other half, so the two halves share their boundary timestamps: no even-period result was computed before the freeze, but even-period data were not physically withheld. H1: per period, 14 windows of 144 block intervals; end excess = ln of the last window's duration minus a straight line fitted to windows 9 to 13 at window 14; placebo = the same for window 7 from windows 2 to 6; D1 = end excess − placebo. (Windows are numbered 1 to 14 here. The frozen protocol and code number them 0 to 13, so their "window 6 from windows 1 to 5" is this page's window 7 from windows 2 to 6, and their last window 13 is window 14. The definitions are identical.) The frozen protocol also dates <a href="https://arxiv.org/abs/2606.03153">Kim and Seo</a> to 2024; the paper appeared in 2026 (<i>Quantitative Finance</i> 26(2), 213–233). That citation slip changes no test. H2: last block h of the period, retarget ratio from the consensus rule (1,209,600 s ÷ period span, clamped to ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ ratio) ÷ 2, the forward shift of t<sub>h</sub>; D2 = S minus the same quantity (unscaled) averaged over the period's blocks 1 to h−2. S is a proxy in seconds, not a measured clock change: at a fixed ratio r, one second added to t<sub>h</sub> moves S by (1 + 1/r) ÷ 2 seconds, and r itself is computed from t<sub>h</sub>. The ratio was not checked against the difficulty targets in block headers; no confirmation period hit the ¼–4 clamp (one exploration period did). The code floors any non-positive window duration at one second; no window in either half needed it. Estimates are means over periods; 95% intervals by percentile bootstrap over periods (10,000 resamples, seed 19). Thresholds: H1 ln 1.05, H2 600 s. Results (confirmation): H1 D1 = 0.0155 (95% interval −0.0074 to 0.0386), 1.6% slower, ruled out; H2 D2 = 74 s (18 to 132 s), ruled out. Exploration: H1 −0.0080, H2 −48 s, both would read ruled out.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>H1 ruled out; H2 ruled out.</b> For each test the whole 95% interval lies below the smallest economically meaningful effect fixed and timestamped before the confirmation data were opened. The protocol reads that as evidence against the specified average effect, not merely "no effect detected", because each test could detect effects well below that size.</p>
+<p class="muted" style="font-size:var(--t-small)">Territory: Emergence and coordination · Study · Difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026) · Confirmation half: even periods</p>
+<ul class="notes">
+<li><b>Rules:</b> supported if the estimate is at least the threshold and the lower 95% bound above 0; ruled out if the upper bound is below the threshold; inconclusive otherwise.</li>
+<li><b>Detection capability</b> (2.8 standard errors, an approximate benchmark for 80% power, not an exact power figure for the decision rules): the frozen protocol states 3.2% (0.032 in logs; 3.3% when converted exactly) for H1 and 78 s for H2, computed from the exploration half's spread before the freeze. The frozen analysis also reports the same figure from the confirmation half's own spread: 3.4% (0.033 in logs) and 80 s. Both pairs are well below the thresholds; the difference is the two halves' spread, not a change of method.</li>
+<li><b>Two tests,</b> decided separately; no correction for multiple tests was declared or applied.</li>
+<li><b>Inference:</b> the bootstrap resamples periods as independent units; serial dependence between periods is not modelled.</li>
+<li><b>Units:</b> H1 is a log ratio (the page converts it to percent time: the upper bound 0.0386 is 3.94%); H2 is in seconds. The threshold chart shows each as a share of its own bar (H1 in logs), so equal shares do not mean equal economic effects.</li>
+</ul>
+<h3>Definitions</h3>
+<p><b>Difficulty period:</b> 2,016 consecutive blocks starting at a height divisible by 2,016; difficulty is reset at the first block of the next period from the time between the period's first and last block. <b>Window:</b> 144 consecutive block intervals by header time (not observed arrival time), about one day; window 14 ends at the first block of the next period, so it includes the gap into the first block mined at the new difficulty. <b>End excess:</b> how much longer (in logs) the last window took than the trend of the five windows before it. <b>Placebo:</b> the same measure in the middle of the period, where no reset is near. <b>Timestamp shift:</b> half the difference between the gap into the last block and the gap out of it (the gap out scaled to the old difficulty), so that a timestamp written later than the true time raises it.</p>
+<h3>What we tested, before looking</h3>
+<p>The question was filed on December 14, 2026 and fast-tracked. In order (all times UTC):</p>
+<ul>
+<li><b>December 14, 21:21:</b> the periods were split into odd (exploration) and even (confirmation) halves in a dated file, before any analysis.</li>
+<li><b>December 14, by 21:29:</b> exploration on the odd half only, with the draft analysis script (reported below).</li>
+<li><b>December 14, 21:37:</b> after the exploration, the protocol, the analysis script and its tests were approved and frozen, in a manifest that also lists the block table and the split file.</li>
+<li><b>December 14, 21:38:</b> the manifest's timestamp was submitted; <b>22:13:</b> attested in Bitcoin block 980,194.</li>
+<li><b>December 15, 00:24:28:</b> first run attempt on the even half, through a gate that checks the attestation first; it stopped before writing output (missing output folder).</li>
+<li><b>December 15, 00:24:38:</b> identical second attempt; the results were written and read. This is the only recorded confirmation output.</li>
+</ul>
+<h3>Full results</h3>
+<div class="tbl on"><table><thead><tr><th>Test (set in advance)</th><th>Half</th><th>Estimate</th><th>95% interval</th><th>Threshold</th><th>Detectable (80% power)</th><th>Result</th></tr></thead><tbody><tr><td>H1 last-day excess minus placebo (log)</td><td>Confirmation (even)</td><td>0.0155</td><td>−0.0074 to 0.0386</td><td>ln 1.05 = 0.0488</td><td>0.0331</td><td>ruled out</td></tr><tr><td>H2 last-timestamp shift (s)</td><td>Confirmation (even)</td><td>73.7</td><td>18.3 to 131.9</td><td>600</td><td>79.7</td><td>ruled out</td></tr><tr><td>H1</td><td>Exploration (odd)</td><td>−0.0080</td><td>−0.0305 to 0.0147</td><td>ln 1.05 = 0.0488</td><td>0.0321</td><td>ruled out (not a test)</td></tr><tr><td>H2</td><td>Exploration (odd)</td><td>−48.3</td><td>−103.3 to 5.3</td><td>600</td><td>77.9</td><td>ruled out (not a test)</td></tr></tbody></table></div>
+<h3>By era (descriptive)</h3>
+<div class="tbl on"><table><thead><tr><th>Era</th><th>Half</th><th>Periods</th><th>Last day vs trend (H1 mean)</th><th>Timestamp shift (H2 mean, s)</th><th>Last 12 blocks</th></tr></thead><tbody><tr><td>Before 2013 (CPU/GPU)</td><td>Confirmation</td><td>48</td><td>+0.83%</td><td>+35</td><td>+5.92%</td></tr><tr><td>2013-2017</td><td>Confirmation</td><td>69</td><td>−0.72%</td><td>+73</td><td>−0.72%</td></tr><tr><td>2018-2021</td><td>Confirmation</td><td>49</td><td>+5.09%</td><td>+32</td><td>−9.47%</td></tr><tr><td>2022-2026</td><td>Confirmation</td><td>69</td><td>+1.90%</td><td>+131</td><td>+1.81%</td></tr><tr><td>Before 2013 (CPU/GPU)</td><td>Exploration</td><td>48</td><td>−0.76%</td><td>−19</td><td>+0.74%</td></tr><tr><td>2013-2017</td><td>Exploration</td><td>68</td><td>−4.77%</td><td>−52</td><td>−4.36%</td></tr><tr><td>2018-2021</td><td>Exploration</td><td>50</td><td>+0.82%</td><td>−120</td><td>−2.47%</td></tr><tr><td>2022-2026</td><td>Exploration</td><td>69</td><td>+2.04%</td><td>−12</td><td>−2.60%</td></tr></tbody></table></div>
+<h3>What we checked after the run</h3>
+<ul>
+<li><b>Exploration against confirmation:</b> both halves read "ruled out" on both tests; the exploration half is not a second test. H1 moved from −0.8% to 1.6%; H2 from −48 s to 74 s. The H2 interval excludes zero in the confirmation half but not in the exploration half; excluding zero was not a frozen decision rule, so we report it as a small, sub-threshold shift, not replicated.</li>
+<li><b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (blocks 500,000 to 699,999; eras are height ranges at 225,000, 500,000 and 700,000) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result.</li>
+<li><b>Last two hours:</b> the last 12 blocks of a period came 0.6% faster than the rest of the last day, against the same measure mid-period (range −5.7% to +4.8%; descriptive). Like the last window, this includes the gap into the next period's first block.</li>
+<li><b>What else moves H2:</b> a longer gap into the last block or a shorter gap out of it raises the measure without any clock change, as would boundary changes in computing power, pool or template timing conventions, or errors in either neighbouring timestamp.</li>
+<li><b>Direction of the shift</b> (added descriptive count, not a test or a count of manipulations): D2 was positive in 129 of 235 periods and negative in the rest.</li>
+<li><b>Execution:</b> the first run attempt (00:24:28 UTC, December 15, 2026, after the attestation at 22:13 UTC on December 14) stopped before writing any output because the output folder did not exist; nothing was printed or seen. The identical second attempt, with the same frozen code, data and command, started ten seconds later and wrote the results. Both attempts are in the run log. The code is deterministic: rerunning it on the published block table reproduces the output exactly.</li>
+<li><b>Published block table:</b> the frozen analysis read a wider block table from our block-supply study; we publish its height and time columns, which are all the analysis reads, and rerunning on them gives identical results for both halves.</li>
+</ul>
+<h3>What this adds to earlier work</h3>
+<p><a href="https://arxiv.org/abs/1902.03899">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href="https://arxiv.org/abs/2606.03153">Kim and Seo</a> modelled miners who delay starting ("mining gaps") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href="https://arxiv.org/abs/2610.22451">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href="https://bips.dev/54">Consensus Cleanup proposal (BIP 54)</a> limits how far the first block of a period can be dated before the last block of the previous one, closing the time-warp attack by a majority of computing power. We tested the period boundary directly, on both levers, over every eligible reset from December 30, 2009 to December 12, 2026 (each half used for its stated role), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.</p>
+<p>Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3>Audit trail: how this was checked</h3>
+<table><tbody>
+<tr><td>Halves split before any look (odd periods explore, even periods confirm)</td><td>Done (December 14, 2026)</td></tr>
+<tr><td>Exploration on the odd half</td><td>Done (December 14, 2026)</td></tr>
+<tr><td>Protocol, analysis script and tests frozen in a manifest timestamped on Bitcoin before the confirmation half was opened</td><td>Done (December 14, 2026; attested in block 980,194)</td></tr>
+<tr><td>Confirmation run on the even half, once, unchanged</td><td>Done (December 15, 2026): H1 ruled out, H2 ruled out</td></tr>
+<tr><td>Rerun of the analysis from the published block table</td><td>Done (December 15, 2026): exact, both halves</td></tr>
+<tr><td>Rebuild of every table and chart from the published run output</td><td>Done (December 15, 2026): exact, from the run output</td></tr>
+<tr><td>Prior work read and compared</td><td>Done (December 15, 2026)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done (December 15, 2026): methods and editorial, with our responses</td></tr>
+<tr><td>Founder approval to publish</td><td>Done (December 15, 2026)</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">the files</a>: the block table (height and header time of every block, public chain data), the confirmation run output (resultsf19.json) exactly as the frozen analysis wrote it, with every period's values, and the exploration output (exploration-odd.json).</li>
+<li><b>Code (MIT):</b> the frozen analysis script <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, standard library only) and the rebuild script for every table and chart.</li>
+<li><b>Protocol:</b> <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), frozen in the manifest <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) with its <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol">OpenTimestamps proof</a>, the synthetic tests and the split file.</li>
+<li><b>Reviews:</b> <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<div class="cite note"><b>How to cite</b>
+<pre>The Economic Node (2026). No sign of miners gaming Bitcoin's difficulty clock: tests of slowing and timestamp pushing at Bitcoin's difficulty resets, December 2009 to December 2026. Study, version 1.0. https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/</pre></div>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
