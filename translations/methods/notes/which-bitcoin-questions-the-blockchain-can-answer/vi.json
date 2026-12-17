@@ -1,0 +1,331 @@
+{
+  "lang": "vi",
+  "source": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+  "segments": [
+    {
+      "kind": "title",
+      "en": "Check whether a Bitcoin question can be answered from the blockchain",
+      "tr": "Kiểm tra câu hỏi Bitcoin có thể trả lời từ blockchain không"
+    },
+    {
+      "kind": "description",
+      "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
+      "tr": "Bản đồ bốn nhóm về những gì hồ sơ công khai của Bitcoin trả lời được hay không, cách chúng tôi dùng nó và cách áp dụng cho mọi nhận định on-chain."
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 13, 2026</span>",
+      "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> <span class=\"muted\">ngày 13 tháng 12 năm 2026</span>"
+    },
+    {
+      "kind": "text",
+      "en": "Check whether a Bitcoin question can be answered from the blockchain",
+      "tr": "Kiểm tra câu hỏi Bitcoin có thể trả lời từ blockchain không"
+    },
+    {
+      "kind": "text",
+      "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+      "tr": "\"Dữ liệu on-chain cho thấy\" là một trong những cụm từ phổ biến nhất khi viết về Bitcoin, và cũng là một trong những cụm từ ít được kiểm chứng nhất. Có những câu hỏi thực sự trả lời được từ hồ sơ công khai của Bitcoin. Có những câu hỏi chỉ trông như vậy. Trước khi thiết kế một nghiên cứu, chúng tôi xếp câu hỏi của nó vào một trong bốn loại giới hạn, gọi chung là ranh giới quan sát được. Ghi chú này trình bày bốn loại đó, kèm các ví dụ từ những nghiên cứu đã công bố của chúng tôi, để bạn có thể phân loại bất kỳ nhận định nào theo cách tương tự."
+    },
+    {
+      "kind": "attr",
+      "en": "Publication type",
+      "tr": "Loại ấn phẩm"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+      "tr": "<b>Ghi chú phương pháp: một giải thích về phương pháp, không phải một phát hiện thực nghiệm.</b> Ghi chú này giải thích cách chúng tôi làm việc. Nó không báo cáo kết quả nào, không mang loại kết quả nào và không được tính là một nghiên cứu."
+    },
+    {
+      "kind": "text",
+      "en": "The four kinds of limit",
+      "tr": "Bốn loại giới hạn"
+    },
+    {
+      "kind": "text",
+      "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
+      "tr": "Blockchain là danh sách đầy đủ, công khai của mọi giao dịch Bitcoin đã được xác nhận. Nút đầy đủ (full node) là một máy tính kiểm tra các giao dịch và khối của Bitcoin theo quy tắc của mạng; một số full node, trong đó có của chúng tôi, còn giữ một bản sao đầy đủ của blockchain. Mỗi giao dịch tạo ra các <b>đầu ra (output)</b>: những khoản bitcoin, mỗi khoản bị khóa bởi một điều kiện chi tiêu, mà các giao dịch sau có thể chi tiêu (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">một đầu ra không giống một khoản thanh toán</a>). Khi một câu hỏi vượt ra ngoài hồ sơ đó, lý do thuộc một trong bốn nhóm:"
+    },
+    {
+      "kind": "text",
+      "en": "Kind of limit",
+      "tr": "Loại giới hạn"
+    },
+    {
+      "kind": "text",
+      "en": "What it means",
+      "tr": "Ý nghĩa"
+    },
+    {
+      "kind": "text",
+      "en": "Can it change?",
+      "tr": "Có thể thay đổi không?"
+    },
+    {
+      "kind": "text",
+      "en": "<b>1. Not on the chain at all</b>",
+      "tr": "<b>1. Hoàn toàn không có trên chuỗi</b>"
+    },
+    {
+      "kind": "text",
+      "en": "The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.",
+      "tr": "Thông tin chưa bao giờ được ghi vào blockchain, nên không thể khôi phục chỉ từ dữ liệu blockchain."
+    },
+    {
+      "kind": "text",
+      "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
+      "tr": "Không thể từ chuỗi. Nguồn bên ngoài có thể bổ sung bằng chứng, nhưng việc gắn nó với hoạt động on-chain cụ thể cần có căn cứ độc lập và có thể không làm được."
+    },
+    {
+      "kind": "text",
+      "en": "<b>2. On the chain, but not in our data yet</b>",
+      "tr": "<b>2. Có trên chuỗi, nhưng chưa có trong dữ liệu của chúng tôi</b>"
+    },
+    {
+      "kind": "text",
+      "en": "The answer can be rebuilt from the full record, but the data we have extracted does not hold it.",
+      "tr": "Câu trả lời có thể dựng lại từ toàn bộ hồ sơ, nhưng dữ liệu chúng tôi đã trích xuất không chứa nó."
+    },
+    {
+      "kind": "text",
+      "en": "Yes, with a new scan of the chain.",
+      "tr": "Có, bằng một lần quét chuỗi mới."
+    },
+    {
+      "kind": "text",
+      "en": "<b>3. Needs data from outside the chain</b>",
+      "tr": "<b>3. Cần dữ liệu từ bên ngoài chuỗi</b>"
+    },
+    {
+      "kind": "text",
+      "en": "The chain holds half the answer; the other half, such as a price, lives elsewhere.",
+      "tr": "Chuỗi chứa một nửa câu trả lời; nửa còn lại, chẳng hạn một mức giá, nằm ở nơi khác."
+    },
+    {
+      "kind": "text",
+      "en": "Yes, if a reliable outside source exists and its license allows the use.",
+      "tr": "Có, nếu có nguồn bên ngoài đáng tin cậy và giấy phép của nó cho phép việc sử dụng."
+    },
+    {
+      "kind": "text",
+      "en": "<b>4. Observable in principle, not measurable reliably now</b>",
+      "tr": "<b>4. Về nguyên tắc quan sát được, nhưng hiện chưa đo lường đáng tin cậy được</b>"
+    },
+    {
+      "kind": "text",
+      "en": "The answer exists in the data, but the tools available cannot separate it from measurement error.",
+      "tr": "Câu trả lời có trong dữ liệu, nhưng các công cụ hiện có không tách được nó khỏi sai số đo lường."
+    },
+    {
+      "kind": "text",
+      "en": "Yes, with better measurement.",
+      "tr": "Có, nếu đo lường tốt hơn."
+    },
+    {
+      "kind": "text",
+      "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
+      "tr": "Loại thứ nhất là một bức tường đối với dữ liệu chuỗi. Ba loại còn lại là những khoảng trống có thể được lấp. Bốn loại này không loại trừ lẫn nhau: một câu hỏi có thể gặp nhiều loại cùng lúc, như các ví dụ ở cuối cho thấy. Biết câu hỏi gặp những loại nào sẽ quyết định chúng tôi nghiên cứu nó, thiết kế lại nó hay gác nó lại."
+    },
+    {
+      "kind": "text",
+      "en": "1. Not on the chain at all",
+      "tr": "1. Hoàn toàn không có trên chuỗi"
+    },
+    {
+      "kind": "text",
+      "en": "A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.",
+      "tr": "Một giao dịch ghi lại các khoản tiền và điều kiện chi tiêu. Nó không ghi ai đã gửi, vì sao, từ đâu, hay cái gì đã đổi chủ. Vì vậy các câu hỏi về con người, quốc gia và ý định nằm ngoài hồ sơ. Có bao nhiêu người dùng Bitcoin, một khoản thanh toán đến từ quốc gia nào và vì sao một đồng coin được chuyển đi đều thuộc loại này."
+    },
+    {
+      "kind": "text",
+      "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+      "tr": "Một số giới hạn này dễ bị bỏ sót vì một thước đo trên chuỗi trông như thể trả lời được chúng. Tuổi của một đồng coin khi nó được chi tiêu là chính xác, nhưng đó không phải là thời gian ai đó đã nắm giữ bitcoin: chuyển coin giữa các ví của chính mình sẽ đặt lại tuổi về không. Nghiên cứu <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Các đồng bitcoin nhỏ được chi tiêu thường xuyên hơn] của chúng tôi đo tần suất các đồng coin hiện có được chi tiêu, và nói rõ rằng nó không nói gì về con người. Nó bổ sung một giới hạn thứ hai cùng loại: các đồng coin bị mất vẫn nằm trong số đếm và trông giống hệt những đồng coin rất cũ không bao giờ được chi tiêu, và chuỗi không có cách nào để chọn riêng chúng ra."
+    },
+    {
+      "kind": "text",
+      "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
+      "tr": "Bằng chứng bên ngoài đôi khi có thể bổ sung cho điều này. Chẳng hạn, các công bố của chính một công ty đại chúng có thể cho biết công ty đó nắm giữ gì. Nhưng việc gắn bằng chứng như vậy với hoạt động cụ thể trên chuỗi cần có căn cứ độc lập, có thể không làm được, và không bao giờ được làm đối với cá nhân hay công ty tư nhân."
+    },
+    {
+      "kind": "text",
+      "en": "What we do: state the limit in the study's \"What it doesn't show\" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.",
+      "tr": "Chúng tôi làm gì: nêu giới hạn trong phần \"Những gì nghiên cứu không cho thấy\" của nghiên cứu, và không bao giờ ước lượng vòng qua nó. Một câu hỏi chỉ có nghĩa ở phía bên kia bức tường này sẽ được thiết kế lại hoặc gác lại trước khi xem xét bất kỳ dữ liệu nào."
+    },
+    {
+      "kind": "text",
+      "en": "2. On the chain, but not in our data yet",
+      "tr": "2. Có trên chuỗi, nhưng chưa có trong dữ liệu của chúng tôi"
+    },
+    {
+      "kind": "text",
+      "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
+      "tr": "Trích xuất dữ liệu từ một full node mất thời gian, nên chúng tôi thường bắt đầu từ một bản trích nhỏ hơn: tổng theo ngày, hoặc một mẫu giao dịch. Một số câu trả lời còn nguyên sau khi thu gọn như vậy và một số thì không. Một mẫu là đủ để ước lượng một tỷ lệ, chẳng hạn tần suất các đồng coin ở một độ tuổi nhất định được chi tiêu. Nhưng nó không đủ để dựng lại toàn bộ lượng coin tại một ngày trong quá khứ, phân theo tuổi và kích thước, vì các đồng coin được tạo ra và các đồng coin được chi tiêu được lấy mẫu riêng, và chênh lệch giữa chúng quá nhiễu để tin cậy."
+    },
+    {
+      "kind": "text",
+      "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+      "tr": "Nghiên cứu đó khám phá với một mẫu 1%, rồi dựng lại toàn bộ chuỗi để đo mọi đồng coin hiện có từ 1.000 sats trở lên vào đầu mỗi quý. Nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?] của chúng tôi ghi lại một khoảng trống mà nó không thể lấp: một phép thử về các khoản bitcoin tròn, có quy mô theo độ lớn của khoản đó, cần dữ liệu mà bản trích xuất của nghiên cứu không có, nên phần này của câu hỏi vẫn chưa được kiểm tra cho đến một lần quét sau."
+    },
+    {
+      "kind": "text",
+      "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
+      "tr": "Chúng tôi làm gì: nói rõ một kết quả dựa trên bản trích xuất nào, và khi một câu hỏi cần nhiều hơn, chúng tôi lên kế hoạch cho lần quét thay vì kéo giãn dữ liệu đang có."
+    },
+    {
+      "kind": "text",
+      "en": "3. Needs data from outside the chain",
+      "tr": "3. Cần dữ liệu từ bên ngoài chuỗi"
+    },
+    {
+      "kind": "text",
+      "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+      "tr": "Chuỗi không có giá. Mọi câu hỏi về đô la đều cần một chuỗi giá từ bên ngoài. Nghiên cứu đó hỏi liệu các khoản tiền có tròn theo đô la hay không, nên nó định giá mọi đầu ra theo giá đóng cửa hằng ngày từ một nguồn bên ngoài, và phép kiểm tra những ngày yên ả dùng giá cao nhất và thấp nhất mỗi ngày từ một sàn giao dịch. Cả hai đều được gắn nhãn là dữ liệu bên ngoài trên trang, cùng với các giới hạn của chúng."
+    },
+    {
+      "kind": "text",
+      "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
+      "tr": "Việc đặt giá phí là một ví dụ khác. Các giao dịch đang chờ xác nhận nằm trong <b>mempool</b> của mỗi nút (bộ nhớ chứa các giao dịch chưa được xác nhận). Mempool của một nút là một góc nhìn tạm thời, cục bộ, không phải hồ sơ lịch sử đầy đủ. Những mức giá đã bị thay bằng mức cao hơn, và những giao dịch không bao giờ được xác nhận, không có trong blockchain, nên muốn nghiên cứu chúng sau sự việc cần có dữ liệu được lưu trữ riêng về các giao dịch từng chờ trong quá khứ."
+    },
+    {
+      "kind": "text",
+      "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).",
+      "tr": "Chúng tôi làm gì: chỉ dùng dữ liệu bên ngoài khi nó thực sự giúp trả lời một câu hỏi về Bitcoin, ghi lại nguồn và giấy phép của nó, và gắn nhãn mọi nhận định dựa trên nó là <b>bộ dữ liệu bên ngoài</b> (external dataset), bên cạnh <b>dữ liệu nút</b> (node data) và <b>proxy</b> (một thước đo gián tiếp dùng để suy ra hành vi)."
+    },
+    {
+      "kind": "text",
+      "en": "4. Observable in principle, not measurable reliably now",
+      "tr": "4. Về nguyên tắc quan sát được, nhưng hiện chưa đo lường đáng tin cậy được"
+    },
+    {
+      "kind": "text",
+      "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+      "tr": "Đôi khi câu trả lời có trong dữ liệu, nhưng công cụ đo quá thô. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?] ghép mỗi đầu ra với giá đóng cửa của ngày, nên một khoản thanh toán được nhập theo số đô la tròn có thể bị bỏ sót khi giá biến động mạnh trong ngày. Vào những ngày yên ả nhất năm 2025, 5,5% đầu ra nhỏ là tròn theo đô la (sau khi trừ yếu tố ngẫu nhiên); vào những ngày biến động nhất, là 1,2%. Một phần chênh lệch đó là do bỏ sót khi phát hiện và một phần là hoạt động khác, vì tỷ lệ tròn theo bitcoin cũng tăng vào những ngày biến động. Với giá theo ngày, không thể tách hoàn toàn hai phần; giá theo từng giờ, hoặc từng khối, thì có thể."
+    },
+    {
+      "kind": "text",
+      "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
+      "tr": "Chúng tôi làm gì: báo cáo kết quả cùng với độ bất định, nói rõ phép đo tốt hơn sẽ giải quyết điều gì, và giữ câu hỏi ở trạng thái mở thay vì tuyên bố một câu trả lời mà dữ liệu không thể chống đỡ."
+    },
+    {
+      "kind": "text",
+      "en": "Shown, or only suspected",
+      "tr": "Đã được chỉ ra, hay mới chỉ nghi ngờ"
+    },
+    {
+      "kind": "text",
+      "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
+      "tr": "Một giới hạn có thể được lập luận hoặc được chứng minh. Chúng tôi giữ sự khác biệt đó. Một số giới hạn được chỉ ra bằng dữ liệu, chẳng hạn bằng cách chạy thước đo trên dữ liệu tổng hợp mà đáp án thật đã biết, hoặc bằng cách so sánh một mẫu với toàn bộ chuỗi. Những giới hạn khác mới chỉ là nghi ngờ, dựa trên cách dữ liệu được tạo ra. Một giới hạn bị nghi ngờ là lý do để kiểm tra trước khi tin một thước đo, không phải lý do để bỏ một câu hỏi. Chúng tôi giữ một hồ sơ nội bộ liên tục về từng giới hạn đã gặp, loại của nó, và việc nó đã được chỉ ra hay mới chỉ bị nghi ngờ, và đọc nó trước khi thiết kế bất kỳ nghiên cứu mới nào."
+    },
+    {
+      "kind": "text",
+      "en": "Try it on a claim",
+      "tr": "Thử với một nhận định"
+    },
+    {
+      "kind": "text",
+      "en": "The same four questions work on anything that says \"on-chain data shows\":",
+      "tr": "Bốn câu hỏi này áp dụng được cho bất cứ điều gì nói rằng \"dữ liệu on-chain cho thấy\":"
+    },
+    {
+      "kind": "text",
+      "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
+      "tr": "<b>\"Những người nắm giữ dài hạn đang bán.\"</b> Chuỗi cho thấy các đồng coin cũ đang được chi tiêu (quan sát được). Việc chủ sở hữu của chúng có đang bán hay đã nắm giữ lâu hay không thuộc loại giới hạn thứ nhất: một đồng coin cũ có thể di chuyển giữa các ví của cùng một người mà không ai bán, và tuổi của nó không nói gì về thời gian ai đó đã sở hữu nó."
+    },
+    {
+      "kind": "text",
+      "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
+      "tr": "<b>\"Việc dùng Bitcoin đang tăng ở một quốc gia cụ thể.\"</b> Chuỗi không có quốc gia. Đây là loại thứ nhất; các nguồn bên ngoài, như khảo sát hay khối lượng giao dịch, có thể bổ sung bằng chứng, nhưng gắn chúng với các bản ghi chuỗi cụ thể cần có căn cứ độc lập và thường không làm được."
+    },
+    {
+      "kind": "text",
+      "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
+      "tr": "<b>\"Người dùng hoảng loạn và trả quá nhiều để vào khối tiếp theo.\"</b> Các khoản phí đã trả có trên chuỗi. Việc đặt giá diễn ra trước đó cần dữ liệu mempool đã lưu trữ (loại thứ ba), còn sự hoảng loạn là ý định (loại thứ nhất)."
+    },
+    {
+      "kind": "text",
+      "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
+      "tr": "<b>\"Hầu hết các khoản thanh toán nhỏ hiện được định giá bằng đô la.\"</b> Các đầu ra tròn theo đô la có thể đo được bằng giá bên ngoài (loại thứ ba), nhưng đầu ra không phải là thanh toán (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a> [Khi nào một giao dịch không phải là thanh toán]), và việc phát hiện phụ thuộc vào mức độ biết rõ giá tại thời điểm đó (loại thứ tư)."
+    },
+    {
+      "kind": "text",
+      "en": "A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.",
+      "tr": "Một nhận định vẫn có thể hữu ích khi nó vượt qua một trong các ranh giới này, miễn là nó nói rõ đã vượt qua ranh giới nào và đã giả định điều gì để đến đó."
+    },
+    {
+      "kind": "text",
+      "en": "What this note does not cover",
+      "tr": "Ghi chú này không đề cập đến những gì"
+    },
+    {
+      "kind": "text",
+      "en": "It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.",
+      "tr": "Nó mô tả các loại giới hạn và cách chúng tôi sử dụng chúng. Nó không phải danh sách đầy đủ mọi giới hạn, không báo cáo kết quả nào, và không mô tả các hệ thống mà chúng tôi chạy dữ liệu trên đó."
+    },
+    {
+      "kind": "text",
+      "en": "About this note",
+      "tr": "Về ghi chú này"
+    },
+    {
+      "kind": "text",
+      "en": "Type",
+      "tr": "Loại"
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+      "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> Giải thích về phương pháp, không phải một phát hiện thực nghiệm"
+    },
+    {
+      "kind": "text",
+      "en": "Published",
+      "tr": "Ngày công bố"
+    },
+    {
+      "kind": "text",
+      "en": "December 13, 2026",
+      "tr": "ngày 13 tháng 12 năm 2026"
+    },
+    {
+      "kind": "text",
+      "en": "Publisher",
+      "tr": "Nhà xuất bản"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node",
+      "tr": "The Economic Node"
+    },
+    {
+      "kind": "text",
+      "en": "License",
+      "tr": "Giấy phép"
+    },
+    {
+      "kind": "text",
+      "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+      "tr": "Văn bản <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; mã trong ghi chú theo MIT. <a href=\"/licence/\">Chi tiết</a>"
+    },
+    {
+      "kind": "text",
+      "en": "Index",
+      "tr": "Chỉ mục"
+    },
+    {
+      "kind": "text",
+      "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+      "tr": "Được liệt kê trong <a href=\"/research/#methods-notes\">sổ đăng ký nghiên cứu</a> cùng mọi ấn phẩm"
+    },
+    {
+      "kind": "text",
+      "en": "Cite as",
+      "tr": "Trích dẫn"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+      "tr": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Kiểm tra câu hỏi Bitcoin có thể trả lời từ blockchain không]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+    }
+  ]
+}

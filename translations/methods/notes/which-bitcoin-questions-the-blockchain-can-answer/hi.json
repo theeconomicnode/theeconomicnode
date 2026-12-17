@@ -1,0 +1,331 @@
+{
+ "lang": "hi",
+ "source": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": ""
+  },
+  {
+   "kind": "description",
+   "en": "A four-way map of what Bitcoin&#x27;s public record can and can&#x27;t answer, how we use it before designing a study, and how to apply it to any on-chain claim.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 13, 2026</span>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Check whether a Bitcoin question can be answered from the blockchain",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "\"On-chain data shows\" is one of the most common phrases in writing about Bitcoin, and one of the least checked. Some questions really can be answered from Bitcoin's public record. Others only look as if they can. Before we design a study, we sort its question into one of four kinds of limit, which we call the observability boundary. This note sets out the four, with examples from our published studies, so you can sort any claim the same way.",
+   "tr": ""
+  },
+  {
+   "kind": "attr",
+   "en": "Publication type",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The four kinds of limit",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The blockchain is the complete, public list of every Bitcoin transaction ever confirmed. A full node is a computer that checks Bitcoin's transactions and blocks against the network's rules; some full nodes, including ours, also keep a complete copy of the blockchain. Each transaction creates <b>outputs</b>: amounts of bitcoin, each locked to a spending condition, that later transactions can spend (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">an output is not the same as a payment</a>). When a question goes beyond that record, the reason falls into one of four groups:",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Kind of limit",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Can it change?",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>1. Not on the chain at all</b>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The information was never written to the blockchain, so it cannot be recovered from blockchain data alone.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Not from the chain. Outside sources may add evidence, but linking it to particular on-chain activity needs independent support and may not be possible.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>2. On the chain, but not in our data yet</b>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The answer can be rebuilt from the full record, but the data we have extracted does not hold it.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with a new scan of the chain.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>3. Needs data from outside the chain</b>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The chain holds half the answer; the other half, such as a price, lives elsewhere.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Yes, if a reliable outside source exists and its license allows the use.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>4. Observable in principle, not measurable reliably now</b>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The answer exists in the data, but the tools available cannot separate it from measurement error.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Yes, with better measurement.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The first kind is a wall for chain data. The other three are gaps that can close. The four are not mutually exclusive: one question can meet several at once, as the examples at the end show. Knowing which ones a question faces decides whether we study it, redesign it or set it aside.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "1. Not on the chain at all",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "A transaction records amounts and spending conditions. It does not record who sent it, why, from where, or what changed hands. So questions about people, countries and intentions sit outside the record. How many people use Bitcoin, which country a payment came from and why a coin moved are all of this kind.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Some of these limits are easy to miss because a chain measure looks as if it answers them. The age of a coin when it is spent is exact, but it is not how long anyone held bitcoin: moving coins between one's own wallets starts the age again at zero. Our study <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a>, measures how often existing coins are spent, and says plainly that it says nothing about people. It adds a second limit of the same kind: lost coins stay in the count and look exactly like very old coins that are never spent, and the chain gives no way to pick them out.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Outside evidence can sometimes add to this. A public company's own disclosures can tell us what it holds, for example. But linking such evidence to particular activity on the chain needs independent support, may not be possible, and is never done for private individuals or private companies.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What we do: state the limit in the study's \"What it doesn't show\" section, and never estimate around it. A question that only makes sense on the far side of this wall is redesigned or set aside before any data is examined.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "2. On the chain, but not in our data yet",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Extracting data from a full node takes time, so we often start from a smaller extract: daily totals, or a sample of transactions. Some answers survive that reduction and some do not. A sample is fine for estimating a rate, such as how often coins of a given age are spent. It is not enough to rebuild the full stock of coins at a past date, sorted by age and size, because the coins created and the coins spent are sampled separately and the gap between them is too noisy to trust.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "That study explored with a 1% sample, then rebuilt the whole chain to measure every existing coin of 1,000 sats or more at the start of each quarter. Our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, records one gap it could not close: a test of round bitcoin amounts that scales with the size of the amount needs data the study's extract does not hold, so that part of the question stays untested until a later scan.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What we do: say which extract a result rests on, and when a question needs more, plan the scan rather than stretch the data we have.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "3. Needs data from outside the chain",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The chain has no prices. Any question about dollars needs an outside price series. That study asks whether amounts are round in dollars, so it values every output at a daily closing price from an outside source, and its calm-day check uses each day's high and low from an exchange. Both are labeled as outside data on the page, with their limits.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Fee bidding is another example. Transactions waiting to be confirmed sit in each node's <b>mempool</b> (its memory pool of unconfirmed transactions). A node's mempool is a temporary, local view, not a complete historical record. Bids that were replaced by higher ones, and transactions that never confirm, are not in the blockchain, so studying them after the fact needs separately archived data on past waiting transactions.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What we do: use outside data only where it materially advances a question about Bitcoin, document its source and license, and label every claim that rests on it as an <b>external dataset</b>, next to <b>node data</b> and <b>proxy</b> (an indirect measure used to infer behavior).",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "4. Observable in principle, not measurable reliably now",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Sometimes the answer is in the data, but the measuring tool is too blunt. <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> matches each output to the day's closing price, so a payment typed as a round dollar amount can be missed when the price moves a lot within the day. On the calmest days in 2025, 5.5% of small outputs were round in dollars (net of chance); on the most volatile days, 1.2%. Part of that gap is missed detection and part is different activity, since the bitcoin-round share also rose on volatile days. With daily prices, the two cannot be fully separated; prices for each hour, or each block, could.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What we do: report the result with the uncertainty attached, say what better measurement would settle it, and keep the question open rather than declare an answer the data cannot support.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Shown, or only suspected",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "A limit can be argued or demonstrated. We keep the difference. Some limits are shown with data, for example by running the measure on synthetic data where the true answer is known, or by comparing a sample with the full chain. Others are only suspected, from how the data is made. A suspected limit is a reason to test before trusting a measure, not a reason to drop a question. We keep a running internal record of each limit we meet, its kind, and whether it was shown or suspected, and read it before designing any new study.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Try it on a claim",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The same four questions work on anything that says \"on-chain data shows\":",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Long-term holders are selling.\"</b> The chain shows old coins being spent (observable). Whether their owners are selling, or held them long, is the first kind of limit: an old coin can move between one person's own wallets without anyone selling, and its age says nothing about how long anyone owned it.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Bitcoin use is growing in a particular country.\"</b> The chain has no countries. This is the first kind; outside sources, such as surveys or trading volumes, can add evidence, but tying them to particular chain records needs independent support and is often not possible.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Users panicked and overpaid to get into the next block.\"</b> Fees paid are on the chain. The bidding that came before needs archived mempool data (the third kind), and the panic is intent (the first).",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>\"Most small payments are now priced in dollars.\"</b> Outputs that are round in dollars can be measured with outside prices (the third kind), but outputs are not payments (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">When a transaction is not a payment</a>), and detection depends on how well the price is known at that moment (the fourth).",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "A claim can still be useful when it crosses one of these lines, as long as it says which line it crossed and what it assumed to get there.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "What this note does not cover",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "It describes kinds of limit and how we use them. It is not a full list of every limit, it reports no result, and it does not describe the systems we run the data on.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "About this note",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-methods-note\">Methods note</span> Methodological explanation, not an empirical finding",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Publisher",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "License",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Index",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Cite as",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain. Methods note. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "tr": ""
+  }
+ ]
+}
