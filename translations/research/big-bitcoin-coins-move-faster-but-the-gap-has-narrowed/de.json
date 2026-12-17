@@ -1,0 +1,1791 @@
+{
+ "lang": "de",
+ "source": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Big bitcoin coins move faster, but the gap has narrowed",
+   "tr": "Große Bitcoin-Coins sind schneller, der Abstand schrumpft"
+  },
+  {
+   "kind": "description",
+   "en": "Does a bitcoin coin's size predict how often it moves? Large coins turned over far faster, 2014–2025, but the gap fell from about 54 times to 6.5 times in 2023–25.",
+   "tr": "Sagt die Coin-Größe die Bewegungshäufigkeit voraus? Große Coins schlugen 2014–2025 viel schneller um, doch der Abstand fiel von etwa 54 auf 6,5 (2023–25)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 14, 2026 · Last revised December 16, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Studie</span> <span class=\"muted\">Version 1.1 · Veröffentlicht am 14. Dezember 2026 · Zuletzt überarbeitet am 16. Dezember 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Big bitcoin coins move faster, but the gap has narrowed",
+   "tr": "Große Bitcoin-Coins bewegen sich schneller, aber der Abstand ist kleiner geworden"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Zusammenfassung"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "Der Befund in einem Satz"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bitcoin in large coins is spent far more often, for the amount held, than bitcoin in small coins, but the gap has narrowed sharply since 2014–19.</b>",
+   "tr": "<b>Bitcoin in großen Coins wird, gemessen am gehaltenen Betrag, weit häufiger ausgegeben als Bitcoin in kleinen Coins, aber der Abstand ist seit 2014–19 deutlich kleiner geworden.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Zentrale Befunde"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "In 30 Sekunden"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bigger coins are spent more often:</b> over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often, as bitcoin in coins of 1,000–10,000 sats, for the amount held. (A sat is a hundred-millionth of a bitcoin.)",
+   "tr": "<b>Größere Coins werden häufiger ausgegeben:</b> Von 2014 bis 2025 wurde Bitcoin in Coins von 100 BTC oder mehr, gemessen am gehaltenen Betrag, etwa 39-mal so häufig ausgegeben wie Bitcoin in Coins von 1.000–10.000 sats. (Ein Sat ist ein hundertmillionstel Bitcoin.)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>But the gap has narrowed:</b> drawing one line through all eight sizes, bitcoin in the largest coins was spent about 54 times as often as in the smallest in 2014–19. That fell to 38 times in 2020–22 and 6.5 times in 2023–25.",
+   "tr": "<b>Aber der Abstand ist kleiner geworden:</b> Legt man eine einzige Linie durch alle acht Größen, wurde Bitcoin in den größten Coins 2014–19 etwa 54-mal so häufig ausgegeben wie in den kleinsten. Das sank auf das 38-Fache in 2020–22 und das 6,5-Fache in 2023–25."
+  },
+  {
+   "kind": "text",
+   "en": "<b>No return so far:</b> in 2026, to December 8, coins of 100 BTC or more were spent 18 times a year. That is close to 2023–25 (17) and far below 2020–22 (74).",
+   "tr": "<b>Bisher keine Rückkehr:</b> 2026 wurden Coins von 100 BTC oder mehr bis zum 8. Dezember 18-mal pro Jahr ausgegeben. Das liegt nahe an 2023–25 (17) und weit unter 2020–22 (74)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people:</b> This is about coins, not people, and coin movement includes transfers between one owner's own wallets. The chain cannot say who holds these coins or why they move.",
+   "tr": "<b>Coins, nicht Menschen:</b> Es geht um Coins, nicht um Menschen, und die Coin-Bewegung schließt Übertragungen zwischen den eigenen Wallets eines Inhabers ein. Die Chain kann nicht sagen, wer diese Coins hält oder warum sie bewegt werden."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Ebenen dieser Studie"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Diese Studie hat drei Teile:</span><a href=\"#article\">1 · Der Artikel</a><a href=\"#evidence\">2 · Methoden und vollständige Ergebnisse</a><a href=\"#materials\">3 · Forschungsmaterialien, Code und Daten</a>"
+  },
+  {
+   "kind": "text",
+   "en": "The apparent rule: bigger coins move more",
+   "tr": "Die scheinbare Regel: Größere Coins bewegen sich mehr"
+  },
+  {
+   "kind": "text",
+   "en": "A bitcoin balance is held as a set of <b>coins</b>. Each one is created by a transaction and used up whole by a later one, with any change returned to the sender as a new coin. Coin sizes aren't fixed like banknotes: they come out of whatever amounts are sent, plus change. So we grouped every coin of 1,000 sats or more into eight size bands, from 1,000–10,000 sats up to 100 BTC or more. A coin never changes band. So by adding up every coin created and spent since the first block, we know how much bitcoin each band held on every day.",
+   "tr": "Ein Bitcoin-Guthaben besteht aus einer Menge von <b>Coins</b>. Jeder wird durch eine Transaktion erzeugt und von einer späteren Transaktion vollständig verbraucht, wobei Wechselgeld als neuer Coin an den Absender zurückgeht. Coin-Größen sind nicht fest wie Banknoten: Sie ergeben sich aus den gesendeten Beträgen plus Wechselgeld. Deshalb haben wir jeden Coin ab 1.000 sats in acht Größenbänder eingeteilt, von 1.000–10.000 sats bis 100 BTC oder mehr. Ein Coin wechselt nie das Band. Indem wir alle seit dem ersten Block erzeugten und ausgegebenen Coins aufsummieren, wissen wir daher, wie viel Bitcoin jedes Band an jedem Tag hielt."
+  },
+  {
+   "kind": "text",
+   "en": "We measure how often each size is spent, for the amount it holds. That is the bitcoin spent from a size band in a year, divided by the bitcoin the band held on an average day. Researchers call this <b><dfn>turnover</dfn></b>. A turnover of 10 means the band spent ten times its average holdings in a year. It does not mean each coin moved ten times: every coin is spent only once, and many never move.",
+   "tr": "Wir messen, wie oft jede Größe ausgegeben wird, gemessen am gehaltenen Betrag. Das ist der Bitcoin-Betrag, der in einem Jahr aus einem Größenband ausgegeben wird, geteilt durch den Bitcoin-Betrag, den das Band an einem durchschnittlichen Tag hielt. Fachleute nennen das <b><dfn>Umschlagshäufigkeit</dfn></b>. Eine Umschlagshäufigkeit von 10 bedeutet, dass das Band in einem Jahr das Zehnfache seines durchschnittlichen Bestands ausgegeben hat. Das heißt nicht, dass jeder Coin zehnmal bewegt wurde: Jeder Coin wird nur einmal ausgegeben, und viele bewegen sich nie."
+  },
+  {
+   "kind": "text",
+   "en": "Cash suggests the big coins would be the quiet ones. On this measure, they are not. That was our prediction, written down before the data were opened, and it failed: the bigger the coin, the more often it was spent. Over 2014 to 2025, bitcoin in coins of 100 BTC or more was spent about 45 times a year, for the amount held. Bitcoin in the smallest coins was spent about once a year. Over the whole period the eight bands lined up in size order, the largest spent about 39 times as often as the smallest. Age when spent fell broadly with size: coins of 10 BTC or more had existed about a week on average when spent, the smallest about three months. This describes each band as a whole, not how likely any single coin is to be spent.",
+   "tr": "Bargeld legt nahe, dass die großen Coins die ruhigen wären. Nach diesem Maß sind sie es nicht. Das war unsere Vorhersage, aufgeschrieben, bevor die Daten geöffnet wurden, und sie hat sich nicht bestätigt: Je größer der Coin, desto häufiger wurde er ausgegeben. Von 2014 bis 2025 wurde Bitcoin in Coins von 100 BTC oder mehr, gemessen am gehaltenen Betrag, etwa 45-mal pro Jahr ausgegeben. Bitcoin in den kleinsten Coins wurde etwa einmal pro Jahr ausgegeben. Über den gesamten Zeitraum ordneten sich die acht Bänder nach der Größe, der größte wurde etwa 39-mal so häufig ausgegeben wie der kleinste. Das Alter bei der Ausgabe sank mit der Größe im Großen und Ganzen: Coins ab 10 BTC existierten bei der Ausgabe im Schnitt etwa eine Woche, die kleinsten etwa drei Monate. Das beschreibt jedes Band als Ganzes, nicht die Wahrscheinlichkeit, mit der ein einzelner Coin ausgegeben wird."
+  },
+  {
+   "kind": "text",
+   "en": "A strong size gap, year after year",
+   "tr": "Ein starker Größenabstand, Jahr für Jahr"
+  },
+  {
+   "kind": "text",
+   "en": "The gap is not the result of a few unusual years. In every year from 2014 to 2025 the smallest coins were the quietest. Coins of 100 BTC or more were the busiest band in 8 of the 12 years and never lower than third. Part of the gap does come from how transactions are built. When a large payment returns large change, or a service gathers many coins into one, big coins are created and spent quickly. A separate check looked at how old coins were when spent, not how often they were spent. Giving every size the same mix of transaction kinds shrinks that age gap from about 14 times to about 5. That is still above the factor of 2 we set in advance as the smallest gap that matters. In 2023–25, within the simplest one-coin sends, small coins were no longer the older ones when spent.",
+   "tr": "Der Abstand ist nicht das Ergebnis einiger ungewöhnlicher Jahre. In jedem Jahr von 2014 bis 2025 waren die kleinsten Coins die ruhigsten. Coins von 100 BTC oder mehr waren in 8 der 12 Jahre das aktivste Band und nie schlechter als Dritter. Ein Teil des Abstands entsteht tatsächlich durch den Aufbau von Transaktionen. Wenn eine große Zahlung großes Wechselgeld zurückgibt oder ein Dienst viele Coins zu einem zusammenfasst, werden große Coins erzeugt und schnell ausgegeben. Eine gesonderte Prüfung betrachtete nicht, wie oft Coins ausgegeben wurden, sondern wie alt sie bei der Ausgabe waren. Wenn jede Größe denselben Mix an Transaktionsarten erhält, schrumpft dieser Altersabstand vom etwa 14-Fachen auf etwa das 5-Fache. Das liegt immer noch über dem Faktor 2, den wir vorab als kleinsten relevanten Abstand festgelegt haben. In 2023–25 waren kleine Coins bei den einfachsten Sendungen mit einem einzigen Coin bei der Ausgabe nicht mehr die älteren."
+  },
+  {
+   "kind": "text",
+   "en": "Year by year: the middle slowed, the gap closed",
+   "tr": "Jahr für Jahr: Die Mitte verlangsamte sich, der Abstand schloss sich"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, 2014 to 2025 and 2026 to December 8; darker cells are faster",
+   "tr": "Wie oft pro Jahr jede Coin-Größe, gemessen am gehaltenen Betrag, ausgegeben wurde, 2014 bis 2025 und 2026 bis 8. Dezember; dunklere Zellen sind schneller"
+  },
+  {
+   "kind": "attr",
+   "en": "Heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.",
+   "tr": "Heatmap der Umschlagshäufigkeit pro Jahr für acht Coin-Größen, 2014 bis 2025 plus 2026 bis 8. Dezember (auf ein Jahr hochgerechnet). Dunklere Zellen sind schneller. Coins von 100 BTC oder mehr waren in 8 der 12 vollen Jahre das aktivste Band und nie schlechter als Dritter; ab 2020 verblassen die mittleren Größen (0,01 bis 1 BTC), während die kleinsten Größen leicht dunkler werden; 100+ BTC erreicht 2022 mit 106,8 den Höchstwert und liegt ab 2023 bei 12,7 bis 19,1."
+  },
+  {
+   "kind": "text",
+   "en": "1k",
+   "tr": "1k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k",
+   "tr": "10k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "*2026 to December 8, held out until the test; annualised.",
+   "tr": "*2026 bis 8. Dezember, bis zum Test zurückgehalten; auf ein Jahr hochgerechnet."
+  },
+  {
+   "kind": "attr",
+   "en": "Heatmap of turnover per year for eight coin sizes, 2014 to 2025 plus 2026 to December 8 (annualised). Darker cells are faster. Coins of 100 BTC or more were the busiest band in 8 of the 12 full years and never lower than third; from 2020 the middle sizes (0.01 to 1 BTC) fade while the smallest sizes darken slightly; 100+ BTC peaks at 106.8 in 2022 and is 12.7 to 19.1 from 2023.",
+   "tr": "Heatmap der Umschlagshäufigkeit pro Jahr für acht Coin-Größen, 2014 bis 2025 plus 2026 bis 8. Dezember (auf ein Jahr hochgerechnet). Dunklere Zellen sind schneller. Coins von 100 BTC oder mehr waren in 8 der 12 vollen Jahre das aktivste Band und nie schlechter als Dritter; ab 2020 verblassen die mittleren Größen (0,01 bis 1 BTC), während die kleinsten Größen leicht dunkler werden; 100+ BTC erreicht 2022 mit 106,8 den Höchstwert und liegt ab 2023 bei 12,7 bis 19,1."
+  },
+  {
+   "kind": "text",
+   "en": "1k",
+   "tr": "1k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k",
+   "tr": "10k"
+  },
+  {
+   "kind": "text",
+   "en": "sats",
+   "tr": "sats"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "BTC",
+   "tr": "BTC"
+  },
+  {
+   "kind": "text",
+   "en": "*2026 to December 8, held out until the test; annualised.",
+   "tr": "*2026 bis 8. Dezember, bis zum Test zurückgehalten; auf ein Jahr hochgerechnet."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each cell is one coin size in one year. Read across a row to compare sizes in that year; read down a column to see one size over time. Each step darker means roughly the same multiple faster. The 2026 row runs to December 8 and is annualised.",
+   "tr": "<b>So lesen Sie das:</b> Jede Zelle ist eine Coin-Größe in einem Jahr. Lesen Sie eine Zeile entlang, um die Größen in diesem Jahr zu vergleichen; lesen Sie eine Spalte hinunter, um eine Größe im Zeitverlauf zu sehen. Jede dunklere Stufe bedeutet ungefähr dasselbe Vielfache an Geschwindigkeit. Die Zeile 2026 reicht bis zum 8. Dezember und ist auf ein Jahr hochgerechnet."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "Quelle: The Economic Node. Coins, nicht Menschen; Übertragungen zwischen den Wallets eines Inhabers zählen mit."
+  },
+  {
+   "kind": "text",
+   "en": "Read down the columns and the picture changes. The darkest cells, the busiest years, sit in the largest sizes up to 2022. After that, the middle columns fade and the left-hand columns darken slightly.",
+   "tr": "Liest man die Spalten hinunter, ändert sich das Bild. Die dunkelsten Zellen, die aktivsten Jahre, liegen bis 2022 in den größten Größen. Danach verblassen die mittleren Spalten, und die linken Spalten werden leicht dunkler."
+  },
+  {
+   "kind": "text",
+   "en": "The surprise: the gap has narrowed",
+   "tr": "Die Überraschung: Der Abstand ist kleiner geworden"
+  },
+  {
+   "kind": "text",
+   "en": "Split the twelve years into three periods and the size gap shrinks sharply at the end. Measured across all eight sizes, bitcoin in the largest coins was spent about 54 times as often as in the smallest in 2014–19. It was about 38 times in 2020–22 and about 6.5 times in 2023–25. Comparing only the smallest and largest bands gives about 66, 115 and 9 times: the two earlier periods swap order, but either way 2023–25 is far smaller. Even allowing for how much particular months can move these figures, the gap between the highest and lowest period stays at about 6 to 11 times. That is well above the factor of 2 we fixed in advance as meaningful.",
+   "tr": "Teilt man die zwölf Jahre in drei Zeiträume, schrumpft der Größenabstand am Ende deutlich. Über alle acht Größen gemessen wurde Bitcoin in den größten Coins 2014–19 etwa 54-mal so häufig ausgegeben wie in den kleinsten. In 2020–22 war es etwa das 38-Fache und in 2023–25 etwa das 6,5-Fache. Vergleicht man nur das kleinste und das größte Band, ergeben sich etwa das 66-, 115- und 9-Fache: Die beiden früheren Zeiträume tauschen die Reihenfolge, aber in beiden Fällen ist 2023–25 weit kleiner. Selbst wenn man berücksichtigt, wie stark einzelne Monate diese Werte verschieben können, bleibt der Abstand zwischen dem höchsten und dem niedrigsten Zeitraum bei etwa dem 6- bis 11-Fachen. Das liegt weit über dem Faktor 2, den wir vorab als bedeutsam festgelegt haben."
+  },
+  {
+   "kind": "text",
+   "en": "The size gap narrowed after 2022",
+   "tr": "Der Größenabstand wurde nach 2022 kleiner"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, in three periods",
+   "tr": "Wie oft pro Jahr jede Coin-Größe, gemessen am gehaltenen Betrag, ausgegeben wurde, in drei Zeiträumen"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25.",
+   "tr": "Punktdiagramm der Umschlagshäufigkeit pro Jahr nach Coin-Größe in drei Zeiträumen; die Punkte aller Größen liegen 2023–25 deutlich näher beieinander."
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0,001–0,01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0,01–0,1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0,1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot plot of turnover per year by coin size in three periods; the dots for all sizes sit much closer together in 2023–25.",
+   "tr": "Punktdiagramm der Umschlagshäufigkeit pro Jahr nach Coin-Größe in drei Zeiträumen; die Punkte aller Größen liegen 2023–25 deutlich näher beieinander."
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0,001–0,01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0,01–0,1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0,1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each row is one coin size; each dot shows how often it was spent in one period. Dots far apart mean that size changed a lot. Each step on the scale multiplies: 1, 3, 10, 30, 100. In 2023–25 (dark dots) the sizes sit much closer together than before.",
+   "tr": "<b>So lesen Sie das:</b> Jede Zeile ist eine Coin-Größe; jeder Punkt zeigt, wie oft sie in einem Zeitraum ausgegeben wurde. Weit auseinanderliegende Punkte bedeuten, dass sich diese Größe stark verändert hat. Jede Stufe auf der Skala vervielfacht: 1, 3, 10, 30, 100. In 2023–25 (dunkle Punkte) liegen die Größen deutlich näher beieinander als zuvor."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "Quelle: The Economic Node. Coins, nicht Menschen; Übertragungen zwischen den Wallets eines Inhabers zählen mit."
+  },
+  {
+   "kind": "text",
+   "en": "Three things happened at once. Coins from 0.01 to 1 BTC were spent a fifth to a third as often in 2023–25 as in 2014–19. The smallest coins, 1,000 to 10,000 sats, sped up from less than once a year to about twice. And the largest, 100 BTC or more, fell from 44 a year in 2014–19, and 74 in 2020–22, to 17. This is the main finding. Over 2014–2025 larger coins were spent more often. But how much more often changed a great deal, so the size gap is not a fixed feature of the system.",
+   "tr": "Drei Dinge geschahen gleichzeitig. Coins von 0,01 bis 1 BTC wurden in 2023–25 nur noch ein Fünftel bis ein Drittel so oft ausgegeben wie in 2014–19. Die kleinsten Coins, 1.000 bis 10.000 sats, wurden schneller: von weniger als einmal pro Jahr auf etwa zweimal. Und die größten, 100 BTC oder mehr, fielen von 44 pro Jahr in 2014–19 und 74 in 2020–22 auf 17. Das ist der Hauptbefund. Über 2014–2025 wurden größere Coins häufiger ausgegeben. Aber wie viel häufiger, änderte sich stark; der Größenabstand ist also kein festes Merkmal des Systems."
+  },
+  {
+   "kind": "text",
+   "en": "What happened in 2020–22",
+   "tr": "Was 2020–22 geschah"
+  },
+  {
+   "kind": "text",
+   "en": "Of the three periods, 2020–22 was the busiest for coins of 100 BTC or more (the single busiest years were 2022, 2016 and 2021). Very large coins being spent soon after they were created were a big part of it. Coins of 10,000 BTC or more made up 54% of all the bitcoin spent from coins of 100 BTC or more in those three years, against 5% in 2014–19. The ones that were spent had existed for 0.7 days on average, a simple average over coins, so it doesn't say how many were spent within a day. Very large coins moving quickly may resemble the internal shuffling that <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> and others describe in exchanges' and custodians' wallets. We did not test that, and the chain cannot show who moved them.",
+   "tr": "Von den drei Zeiträumen war 2020–22 für Coins von 100 BTC oder mehr der aktivste (die einzelnen aktivsten Jahre waren 2022, 2016 und 2021). Sehr große Coins, die bald nach ihrer Erzeugung ausgegeben wurden, trugen wesentlich dazu bei. Coins von 10.000 BTC oder mehr machten in diesen drei Jahren 54 % des gesamten Bitcoin aus, das aus Coins von 100 BTC oder mehr ausgegeben wurde, gegenüber 5 % in 2014–19. Die ausgegebenen existierten im Schnitt 0,7 Tage, ein einfacher Durchschnitt über Coins; er sagt also nicht, wie viele innerhalb eines Tages ausgegeben wurden. Sehr große Coins, die sich schnell bewegen, könnten dem internen Hin- und Herschieben ähneln, das <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> und andere in den Wallets von Börsen und Verwahrern beschreiben. Das haben wir nicht geprüft, und die Chain kann nicht zeigen, wer sie bewegt hat."
+  },
+  {
+   "kind": "text",
+   "en": "The very largest coins: a burst of quick re-spending",
+   "tr": "Die allergrößten Coins: ein Schub schneller erneuter Ausgaben"
+  },
+  {
+   "kind": "text",
+   "en": "Share of spending from coins of 100 BTC or more that came from coins of 10,000 BTC or more, with their mean age when spent",
+   "tr": "Anteil der Ausgaben aus Coins von 100 BTC oder mehr, der von Coins von 10.000 BTC oder mehr stammte, mit ihrem mittleren Alter bei der Ausgabe"
+  },
+  {
+   "kind": "attr",
+   "en": "Columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25, 22% in 2026 to December 8. Their mean age when spent: 31 days, 0.7 days, 19 days, 11 days.",
+   "tr": "Spalten: Anteil aller Ausgaben aus 100+-BTC-Coins, der von Coins von 10.000 BTC oder mehr stammte: 5 % in 2014-19, 54 % in 2020-22, 14 % in 2023-25, 22 % in 2026 bis 8. Dezember. Ihr mittleres Alter bei der Ausgabe: 31 Tage, 0,7 Tage, 19 Tage, 11 Tage."
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.7 days",
+   "tr": "0,7 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "19 days",
+   "tr": "19 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "Second row: mean age of those coins when spent (simple average over coins).",
+   "tr": "Zweite Zeile: mittleres Alter dieser Coins bei der Ausgabe (einfacher Durchschnitt über Coins)."
+  },
+  {
+   "kind": "attr",
+   "en": "Columns: share of all spending from 100+ BTC coins that came from coins of 10,000 BTC or more: 5% in 2014-19, 54% in 2020-22, 14% in 2023-25, 22% in 2026 to December 8. Their mean age when spent: 31 days, 0.7 days, 19 days, 11 days.",
+   "tr": "Spalten: Anteil aller Ausgaben aus 100+-BTC-Coins, der von Coins von 10.000 BTC oder mehr stammte: 5 % in 2014-19, 54 % in 2020-22, 14 % in 2023-25, 22 % in 2026 bis 8. Dezember. Ihr mittleres Alter bei der Ausgabe: 31 Tage, 0,7 Tage, 19 Tage, 11 Tage."
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.7 days",
+   "tr": "0,7 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "19 days",
+   "tr": "19 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "Second row: mean age of those coins when spent (simple average over coins).",
+   "tr": "Zweite Zeile: mittleres Alter dieser Coins bei der Ausgabe (einfacher Durchschnitt über Coins)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each column is the share of all bitcoin spent from coins of 100 BTC or more that came from coins of 10,000 BTC or more. Below each column is how old those very large coins were, on average over coins, when spent.",
+   "tr": "<b>So lesen Sie das:</b> Jede Spalte zeigt den Anteil an allem Bitcoin, das aus Coins von 100 BTC oder mehr ausgegeben wurde, der von Coins von 10.000 BTC oder mehr stammte. Unter jeder Spalte steht, wie alt diese sehr großen Coins bei der Ausgabe im Durchschnitt über Coins waren."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people.",
+   "tr": "Quelle: The Economic Node. Coins, nicht Menschen."
+  },
+  {
+   "kind": "text",
+   "en": "Take them out, with both their spending and the bitcoin they held. Then the spending rate for coins of 100 BTC or more in 2020–22 falls by at most 47%, from 74 to no lower than 39. We had set a cut of half or more as the bar for saying the busy period rested on them. They fall short of it. Our records can't put a floor under the cut either. Coins re-spent within hours make their own holdings hard to pin down from records dated to the week and the month. So these coins carried more than half of the spending, but the data cannot establish that they account for at least half of that period's spending rate.",
+   "tr": "Nimmt man sie heraus, mit ihren Ausgaben und dem Bitcoin, den sie hielten, fällt die Ausgaberate der Coins von 100 BTC oder mehr in 2020–22 um höchstens 47 %, von 74 auf nicht weniger als 39. Als Schwelle dafür, dass die aktive Phase auf ihnen beruhte, hatten wir einen Rückgang um die Hälfte oder mehr festgelegt. Sie bleiben darunter. Unsere Aufzeichnungen können dem Rückgang aber auch keine Untergrenze setzen. Coins, die innerhalb von Stunden erneut ausgegeben werden, lassen sich in ihrem eigenen Bestand anhand von Aufzeichnungen, die auf Woche und Monat datiert sind, schwer bestimmen. Diese Coins trugen also mehr als die Hälfte der Ausgaben, aber die Daten können nicht belegen, dass sie mindestens die Hälfte der Ausgaberate dieses Zeitraums ausmachen."
+  },
+  {
+   "kind": "text",
+   "en": "What changed afterwards",
+   "tr": "Was sich danach änderte"
+  },
+  {
+   "kind": "text",
+   "en": "After 2022 the coin sizes moved toward each other, and not only at the top.",
+   "tr": "Nach 2022 näherten sich die Coin-Größen einander an, und nicht nur oben."
+  },
+  {
+   "kind": "text",
+   "en": "Big and small coins converged",
+   "tr": "Große und kleine Coins näherten sich an"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year each coin size was spent, for the amount held, in three periods",
+   "tr": "Wie oft pro Jahr jede Coin-Größe, gemessen am gehaltenen Betrag, ausgegeben wurde, in drei Zeiträumen"
+  },
+  {
+   "kind": "attr",
+   "en": "Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.",
+   "tr": "Steigungsdiagramm der Umschlagshäufigkeit nach Coin-Größe über drei Zeiträume, logarithmische Skala. Coins von 100 BTC oder mehr gehen von 43,7 über 74,4 auf 16,8; die kleinsten Coins von 0,66 über 0,65 auf 1,95. Die Linien nähern sich 2023-25 an: Der angepasste Abstand zwischen oben und unten beträgt das 54-Fache, das 38-Fache, dann das 6,5-Fache."
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0,001–0,01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0,1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0,01–0,1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "Fitted top-to-bottom gap: 54× in 2014–19, 38× in 2020–22, 6.5× in 2023–25.",
+   "tr": "Angepasster Abstand zwischen oben und unten: 54× in 2014–19, 38× in 2020–22, 6,5× in 2023–25."
+  },
+  {
+   "kind": "attr",
+   "en": "Slope chart of turnover by coin size across three eras, log scale. Coins of 100 BTC or more go 43.7, 74.4, 16.8; the smallest coins 0.66, 0.65, 1.95. The lines converge in 2023-25: the fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times.",
+   "tr": "Steigungsdiagramm der Umschlagshäufigkeit nach Coin-Größe über drei Zeiträume, logarithmische Skala. Coins von 100 BTC oder mehr gehen von 43,7 über 74,4 auf 16,8; die kleinsten Coins von 0,66 über 0,65 auf 1,95. Die Linien nähern sich 2023-25 an: Der angepasste Abstand zwischen oben und unten beträgt das 54-Fache, das 38-Fache, dann das 6,5-Fache."
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0,001–0,01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0,1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0,01–0,1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "Fitted top-to-bottom gap: 54×, 38×, 6.5×.",
+   "tr": "Angepasster Abstand zwischen oben und unten: 54×, 38×, 6,5×."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line is one coin size; the orange line is 100 BTC or more and the blue line is 1,000–10,000 sats. Lines that come together mean the sizes behave more alike. Each step on the scale multiplies.",
+   "tr": "<b>So lesen Sie das:</b> Jede Linie ist eine Coin-Größe; die orange Linie steht für 100 BTC oder mehr, die blaue für 1.000–10.000 sats. Linien, die sich annähern, bedeuten, dass sich die Größen ähnlicher verhalten. Jede Stufe auf der Skala vervielfacht."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.",
+   "tr": "Quelle: The Economic Node. Coins, nicht Menschen; Übertragungen zwischen den Wallets eines Inhabers zählen mit."
+  },
+  {
+   "kind": "text",
+   "en": "Two different things slowed the middle and the top. We split each size's change between two single years, 2016 and 2025, into its two parts, the bitcoin spent and the bitcoin held. This is simple accounting between two chosen years, not one of our tests and not an explanation of why. For coins from 0.001 to 1 BTC, the amount held grew between about 2.7 and 4.6 times. That accounts for about half or more of their slowdown. Spending from coins of 0.01 to 1 BTC also fell. For coins of 1 BTC and up, the slowdown came mostly from less spending: 72% to 95% of the fall. The smallest coins sped up because spending from them grew faster than the amount they held. Coins were also older when spent: in 2023–25 the middle sizes were on average 39 to 45 days old when spent, against 10 to 25 days in 2014–19.",
+   "tr": "Zwei verschiedene Dinge bremsten die Mitte und die Spitze. Wir haben die Veränderung jeder Größe zwischen zwei einzelnen Jahren, 2016 und 2025, in ihre zwei Teile zerlegt: ausgegebenen Bitcoin und gehaltenen Bitcoin. Das ist einfache Buchhaltung zwischen zwei gewählten Jahren, keiner unserer Tests und keine Erklärung des Warum. Bei Coins von 0,001 bis 1 BTC wuchs der gehaltene Betrag um etwa das 2,7- bis 4,6-Fache. Das erklärt etwa die Hälfte oder mehr ihrer Verlangsamung. Auch die Ausgaben aus Coins von 0,01 bis 1 BTC gingen zurück. Bei Coins ab 1 BTC kam die Verlangsamung überwiegend von geringeren Ausgaben: 72 % bis 95 % des Rückgangs. Die kleinsten Coins wurden schneller, weil die Ausgaben aus ihnen schneller wuchsen als der Betrag, den sie hielten. Coins waren bei der Ausgabe auch älter: In 2023–25 waren die mittleren Größen bei der Ausgabe im Schnitt 39 bis 45 Tage alt, gegenüber 10 bis 25 Tagen in 2014–19."
+  },
+  {
+   "kind": "text",
+   "en": "What 2026 tells us",
+   "tr": "Was 2026 uns sagt"
+  },
+  {
+   "kind": "text",
+   "en": "We kept 2026 aside until the period test was fixed, and set one check in advance. Was the spending rate of coins of 100 BTC or more in 2026, to December 8, at most half its 2020–22 level? It was: about 18 times a year against 74, and close to the 2023–25 figure of 17. The check was easy to pass: 2023–25 was already far below the bar, so it shows no return to the busy period rather than testing the pattern afresh. The smallest coins stayed at about 2 a year, like 2023–25. This checks one band's level, not the whole pattern across sizes, and it cannot rule out a short burst within the year.",
+   "tr": "Wir haben 2026 zurückgehalten, bis der Zeitraumtest festgelegt war, und eine Prüfung vorab festgelegt. War die Ausgaberate der Coins von 100 BTC oder mehr in 2026, bis 8. Dezember, höchstens halb so hoch wie ihr Niveau von 2020–22? Das war sie: etwa 18-mal pro Jahr gegenüber 74, und nahe am Wert von 17 für 2023–25. Die Prüfung war leicht zu bestehen: 2023–25 lag schon weit unter der Schwelle, sie zeigt also, dass es keine Rückkehr zur aktiven Phase gab, statt das Muster neu zu testen. Die kleinsten Coins blieben bei etwa 2 pro Jahr, wie 2023–25. Das prüft das Niveau eines Bandes, nicht das ganze Muster über die Größen, und es kann einen kurzen Schub innerhalb des Jahres nicht ausschließen."
+  },
+  {
+   "kind": "text",
+   "en": "2026 looks like 2023–25, not 2020–22",
+   "tr": "2026 sieht aus wie 2023–25, nicht wie 2020–22"
+  },
+  {
+   "kind": "text",
+   "en": "How many times a year coins of 100 BTC or more were spent, for the amount held",
+   "tr": "Wie oft pro Jahr Coins von 100 BTC oder mehr, gemessen am gehaltenen Betrag, ausgegeben wurden"
+  },
+  {
+   "kind": "attr",
+   "en": "Lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test.",
+   "tr": "Lollipop-Diagramm der Umschlagshäufigkeit pro Jahr von Coins von 100 BTC oder mehr: 43,7 in 2014-19, 74,4 in 2020-22, 16,8 in 2023-25 und 18,0 in 2026 bis 8. Dezember, was bis zum Test zurückgehalten wurde."
+  },
+  {
+   "kind": "text",
+   "en": "2026 (held out)",
+   "tr": "2026 (zurückgehalten)"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 8, annualised; not looked at before the test.",
+   "tr": "2026 bis 8. Dezember, auf ein Jahr hochgerechnet; vor dem Test nicht angesehen."
+  },
+  {
+   "kind": "attr",
+   "en": "Lollipop chart of turnover per year of coins of 100 BTC or more: 43.7 in 2014-19, 74.4 in 2020-22, 16.8 in 2023-25 and 18.0 in 2026 to December 8, which was held out until the test.",
+   "tr": "Lollipop-Diagramm der Umschlagshäufigkeit pro Jahr von Coins von 100 BTC oder mehr: 43,7 in 2014-19, 74,4 in 2020-22, 16,8 in 2023-25 und 18,0 in 2026 bis 8. Dezember, was bis zum Test zurückgehalten wurde."
+  },
+  {
+   "kind": "text",
+   "en": "2026 (held out)",
+   "tr": "2026 (zurückgehalten)"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 8, annualised; not looked at before the test.",
+   "tr": "2026 bis 8. Dezember, auf ein Jahr hochgerechnet; vor dem Test nicht angesehen."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line ends at how many times a year coins of 100 BTC or more were spent in one period. The hollow dot is 2026 to December 8, annualised, a year we had not looked at when the test was fixed. The pre-set check was whether it fell to half the 2020–22 level or below.",
+   "tr": "<b>So lesen Sie das:</b> Jede Linie endet bei dem Wert, wie oft pro Jahr Coins von 100 BTC oder mehr in einem Zeitraum ausgegeben wurden. Der hohle Punkt ist 2026 bis 8. Dezember, auf ein Jahr hochgerechnet, ein Jahr, das wir bei der Festlegung des Tests noch nicht angesehen hatten. Die vorab festgelegte Prüfung war, ob es auf die Hälfte des Niveaus von 2020–22 oder darunter fiel."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Coins, not people.",
+   "tr": "Quelle: The Economic Node. Coins, nicht Menschen."
+  },
+  {
+   "kind": "text",
+   "en": "It is consistent with the 2023–25 pattern continuing through December 8, 2026, but one incomplete year cannot establish that the pattern has persisted.",
+   "tr": "Das ist damit vereinbar, dass sich das Muster von 2023–25 bis zum 8. Dezember 2026 fortsetzt, aber ein unvollständiges Jahr kann nicht belegen, dass das Muster Bestand hatte."
+  },
+  {
+   "kind": "text",
+   "en": "What the blockchain can't tell us",
+   "tr": "Was die Blockchain nicht sagen kann"
+  },
+  {
+   "kind": "text",
+   "en": "The data count <b>coins, not people</b>. We can't say who holds a size band or why it moves, and we don't try to identify anyone. The measure counts every movement of a coin, including transfers between one owner's own wallets, change and merging coins together. It is coin movement, not money changing hands between different people. A busy band can still hold many coins that never move. The bands are in bitcoin, so their dollar value changed a great deal over time. At each year's average daily closing price, 1,000–10,000 sats was worth about half a cent to five cents in 2014 and about $1 to $10 in 2025. Coins under 1,000 sats were left out by a rule set in advance. Payments on second layers such as the Lightning Network don't appear at all. Two features of the measure push in opposite directions. Coins created and spent within the same day add to spending but never to the end-of-day holdings, which raises the rate for coins that are re-spent quickly. Lost or long-unmoved coins stay in holdings, which lowers it.",
+   "tr": "Die Daten zählen <b>Coins, nicht Menschen</b>. Wir können nicht sagen, wer ein Größenband hält oder warum es sich bewegt, und wir versuchen nicht, jemanden zu identifizieren. Das Maß zählt jede Bewegung eines Coins, einschließlich Übertragungen zwischen den eigenen Wallets eines Inhabers, Wechselgeld und das Zusammenführen von Coins. Es ist Coin-Bewegung, nicht Geld, das zwischen verschiedenen Menschen den Besitzer wechselt. Ein aktives Band kann trotzdem viele Coins halten, die sich nie bewegen. Die Bänder sind in Bitcoin definiert, ihr Dollarwert hat sich also im Lauf der Zeit stark verändert. Zum durchschnittlichen täglichen Schlusskurs des jeweiligen Jahres war 1.000–10.000 sats 2014 etwa einen halben bis fünf Cent wert und 2025 etwa 1 bis 10 Dollar. Coins unter 1.000 sats wurden durch eine vorab festgelegte Regel ausgeschlossen. Zahlungen auf zweiten Ebenen wie dem Lightning Network erscheinen überhaupt nicht. Zwei Eigenschaften des Maßes wirken in entgegengesetzte Richtungen. Coins, die am selben Tag erzeugt und ausgegeben werden, erhöhen die Ausgaben, aber nie die Bestände am Tagesende; das hebt die Rate für Coins, die schnell erneut ausgegeben werden. Verlorene oder lange unbewegte Coins bleiben im Bestand, was die Rate senkt."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "Das stärkste Gegenargument"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it suggests:</b> the link between coin size and movement changed, so Bitcoin's coin sizes are used differently now than in its first decade. <b>What else could explain it?</b> The narrowing could come from a few large operators changing how they manage wallets. Fees could have made small coins costlier or cheaper to move in different years. Or more bitcoin could have settled into middle-sized coins that are held, without any change in how often anyone spends. So could wallets' coin-selection and change defaults, batching and consolidation (merging many small coins into one), and price moves that shift amounts across fixed bitcoin bands. Some of these change the spending, some the amount held, some both, and none is tested here. <b>What tells them apart:</b> our breakdown shows that the middle sizes slowed largely because more bitcoin sits in them, and the top sizes mostly because less was spent. It cannot say who did either. <b>Unresolved:</b> whether the change reflects how individual holders behave is not visible in this measure.",
+   "tr": "<b>Was es nahelegt:</b> Der Zusammenhang zwischen Coin-Größe und Bewegung hat sich geändert, die Coin-Größen von Bitcoin werden also heute anders genutzt als im ersten Jahrzehnt. <b>Was könnte es sonst erklären?</b> Die Annäherung könnte davon kommen, dass einige große Betreiber ihre Wallet-Verwaltung ändern. Gebühren könnten kleine Coins in verschiedenen Jahren teurer oder billiger zu bewegen gemacht haben. Oder mehr Bitcoin könnte sich in mittelgroßen Coins festgesetzt haben, die gehalten werden, ohne dass sich ändert, wie oft jemand ausgibt. Das könnten auch die Standardeinstellungen der Wallets bei Coin-Auswahl und Wechselgeld, Batching und Konsolidierung (das Zusammenführen vieler kleiner Coins zu einem) sowie Preisbewegungen, die Beträge über feste Bitcoin-Bänder verschieben. Manches ändert die Ausgaben, manches den gehaltenen Betrag, manches beides, und nichts davon wird hier getestet. <b>Was sie unterscheidet:</b> Unsere Aufschlüsselung zeigt, dass sich die mittleren Größen vor allem verlangsamten, weil mehr Bitcoin in ihnen liegt, und die oberen Größen überwiegend, weil weniger ausgegeben wurde. Wer das jeweils getan hat, kann sie nicht sagen. <b>Offen:</b> Ob die Änderung widerspiegelt, wie sich einzelne Inhaber verhalten, ist in diesem Maß nicht sichtbar."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "Was es bedeutet"
+  },
+  {
+   "kind": "text",
+   "en": "Economists split money holdings into balances kept for paying and balances kept for saving. With cash the split is partly visible in denominations. The <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">European Central Bank</a> estimated that about 80% of the value of euro banknotes in 2019 was not used for payments inside the euro area, with large notes widely held as savings. Bitcoin's coin sizes don't line up that way. Large coins are the busiest, and the strength of the link changes over time. So coin size alone can't be used to tell working balances from savings, and an analysis that assumes a fixed relationship would mislead. A related study on four other blockchains, <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico and Tessone</a>, found that estimated entities holding more coins moved them faster. That is about holders, not coin sizes; ours is the coin-size view for Bitcoin, across its history.",
+   "tr": "Ökonomen unterteilen Geldbestände in Guthaben zum Bezahlen und Guthaben zum Sparen. Beim Bargeld ist die Aufteilung teilweise an den Stückelungen erkennbar. Die <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">Europäische Zentralbank</a> schätzte, dass etwa 80 % des Werts der Euro-Banknoten 2019 nicht für Zahlungen innerhalb des Euroraums verwendet wurden, wobei große Scheine weithin als Ersparnisse gehalten werden. Die Coin-Größen von Bitcoin ordnen sich nicht so. Große Coins sind die aktivsten, und die Stärke des Zusammenhangs ändert sich im Lauf der Zeit. Die Coin-Größe allein lässt sich also nicht nutzen, um Arbeitsguthaben von Ersparnissen zu unterscheiden, und eine Analyse, die einen festen Zusammenhang annimmt, wäre irreführend. Eine verwandte Studie zu vier anderen Blockchains, <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico und Tessone</a>, fand, dass geschätzte Akteure mit mehr Coins diese schneller bewegten. Das betrifft Inhaber, nicht Coin-Größen; unsere Sicht ist die der Coin-Größen für Bitcoin über seine gesamte Geschichte."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding, and what comes next",
+   "tr": "Was sich an unserem Verständnis geändert hat und was als Nächstes kommt"
+  },
+  {
+   "kind": "text",
+   "en": "We first reported the size gap as one figure for 2014 to 2025. Looking by period showed that the gap itself moved. It was huge before 2023 and much smaller since. The busiest period for the largest coins included a burst of very large coins being spent soon after they were created.",
+   "tr": "Wir haben den Größenabstand zuerst als eine einzige Zahl für 2014 bis 2025 berichtet. Der Blick nach Zeiträumen zeigte, dass sich der Abstand selbst verschoben hat. Er war vor 2023 riesig und ist seither viel kleiner. Die aktivste Phase der größten Coins enthielt einen Schub sehr großer Coins, die bald nach ihrer Erzeugung ausgegeben wurden."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds:</b> Among the work we reviewed, we found no measurement of how often each coin size is spent, for the amount it holds, across Bitcoin's history. This study adds one for 2014–2025. It shows that the size gap narrowed sharply in 2023–25. It also bounds how much of the 2020–22 peak rests on the very largest coins.",
+   "tr": "<b>Was diese Studie ergänzt:</b> In der von uns gesichteten Literatur haben wir keine Messung gefunden, wie oft jede Coin-Größe, gemessen am gehaltenen Betrag, über die Geschichte von Bitcoin hinweg ausgegeben wird. Diese Studie liefert eine für 2014–2025. Sie zeigt, dass der Größenabstand 2023–25 deutlich kleiner wurde. Sie begrenzt auch, wie viel vom Höhepunkt 2020–22 auf den allergrößten Coins beruht."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>Nächste Fragen</b> (sie fließen in unsere Liste künftiger Studien ein):"
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "Warum setzte sich nach 2020 so viel mehr Bitcoin in Coins von 0,001 bis 1 BTC fest?"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "Wurden die kleinsten Coins nach 2022 schneller, weil die Gebührenlage ihre Bewegung zuließ, oder wegen der Art, wie sie erzeugt wurden?"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "Was das für Sie bedeutet"
+  },
+  {
+   "kind": "text",
+   "en": "When you see on-chain activity described by coin size, remember two things. Big coins moving is not the same as big holders spending, and a pattern from one period may not hold in the next. This tells you nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.",
+   "tr": "Wenn Sie On-Chain-Aktivität nach Coin-Größe beschrieben sehen, denken Sie an zwei Dinge. Dass große Coins bewegt werden, ist nicht dasselbe wie dass große Inhaber ausgeben, und ein Muster aus einem Zeitraum gilt im nächsten möglicherweise nicht. Das sagt nichts darüber, was ein bestimmter Inhaber tut, und es ist keine Einschätzung von Bitcoin als Geldanlage."
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Fragen"
+  },
+  {
+   "kind": "text",
+   "en": "What is a coin here?",
+   "tr": "Was ist hier ein Coin?"
+  },
+  {
+   "kind": "text",
+   "en": "A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one. (Technically, an \"unspent transaction output\".) A wallet balance is usually several coins.",
+   "tr": "Ein eigenständiges Stück Bitcoin: ein Betrag, der von einer Transaktion erzeugt und von einer späteren vollständig verbraucht wird. (Technisch ein „unspent transaction output“.) Ein Wallet-Guthaben besteht meist aus mehreren Coins."
+  },
+  {
+   "kind": "text",
+   "en": "Why do the periods end in 2019, 2022 and 2025?",
+   "tr": "Warum enden die Zeiträume 2019, 2022 und 2025?"
+  },
+  {
+   "kind": "text",
+   "en": "2014–19 is the earlier record, 2020–22 the peak for the largest coins and 2023–25 the years since. We chose them after a first look at yearly figures had shown the 2020–22 peak. We fixed them, with the rules for judging them, before running the period test. 2026 had not been looked at.",
+   "tr": "2014–19 ist die frühere Aufzeichnung, 2020–22 der Höhepunkt der größten Coins und 2023–25 die Jahre seither. Wir haben sie gewählt, nachdem ein erster Blick auf Jahreszahlen den Höhepunkt 2020–22 gezeigt hatte. Wir haben sie samt den Regeln zu ihrer Beurteilung festgelegt, bevor wir den Zeitraumtest ausführten. 2026 war nicht angesehen worden."
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean big holders are spending?",
+   "tr": "Heißt das, große Inhaber geben aus?"
+  },
+  {
+   "kind": "text",
+   "en": "Not necessarily. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet or comes back as change. We measure coins being used up, not people buying or selling.",
+   "tr": "Nicht unbedingt. Ein Coin zählt als ausgegeben, sobald eine Transaktion ihn verbraucht, auch wenn der Bitcoin an die eigene Wallet des Absenders geht oder als Wechselgeld zurückkommt. Wir messen, dass Coins verbraucht werden, nicht dass Menschen kaufen oder verkaufen."
+  },
+  {
+   "kind": "text",
+   "en": "Were the 10,000 BTC coins unimportant then?",
+   "tr": "Waren die Coins von 10.000 BTC damals unwichtig?"
+  },
+  {
+   "kind": "text",
+   "en": "No. They made up more than half of the bitcoin spent from coins of 100 BTC or more in 2020–22. But taking them out would lower how often that group was spent by at most 47%, short of the half we set as the bar. So the data cannot establish that the busy period rested on them.",
+   "tr": "Nein. Sie machten mehr als die Hälfte des Bitcoin aus, der in 2020–22 aus Coins von 100 BTC oder mehr ausgegeben wurde. Aber sie herauszunehmen würde die Häufigkeit, mit der diese Gruppe ausgegeben wurde, um höchstens 47 % senken, unter der Hälfte, die wir als Schwelle festgelegt haben. Die Daten können also nicht belegen, dass die aktive Phase auf ihnen beruhte."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "Identifizieren Sie jemanden?"
+  },
+  {
+   "kind": "text",
+   "en": "No. Only daily totals by size band are published. No address, transaction or holder is identified.",
+   "tr": "Nein. Veröffentlicht werden nur Tagessummen nach Größenband. Keine Adresse, Transaktion und kein Inhaber wird identifiziert."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "Werden sich diese Zahlen ändern?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The published numbers come from runs of code fixed in advance. Any revision would be published as a new, dated version, with this one kept.",
+   "tr": "Nein. Die veröffentlichten Zahlen stammen aus vorab festgelegten Code-Läufen. Jede Revision würde als neue, datierte Version veröffentlicht, wobei diese erhalten bleibt."
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "Verwandte Forschung"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "Verwandte Forschung"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Gives context to:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small coins move more, while bitcoin as a whole moves less</a>.",
+   "tr": "<b>Gibt Kontext zu:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Kleine Coins bewegen sich mehr, während sich Bitcoin insgesamt weniger bewegt</a>."
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Wie es weitergeht"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Wie es weitergeht"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Erkunden Sie die Forschung.</b> <a href=\"/research/\">Stöbern Sie im Forschungsregister in weiteren Studien und Befunden.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>Neu bei unserer Arbeitsweise?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Warum wir unsere Tests festlegen, bevor wir die Ergebnisse sehen.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>Sehen Sie, wie die Forschung funktioniert.</b> <a href=\"/methods/\">Unsere Methoden: wie jeder Befund getestet, erneut ausgeführt und geprüft wird.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Den nächsten Befund erhalten"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Den nächsten Befund erhalten"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Die Wirtschaft von Bitcoin verstehen, Befund für Befund. Neue Studien per E-Mail oder über <a href=\"/feed.xml\">RSS</a> und <a href=\"/subscribe/\">unsere anderen Kanäle</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">E-Mail-Adresse</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Abonnieren</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "Eine E-Mail pro Woche, nur in Wochen mit einer neuen Veröffentlichung, dazu ein Hinweis auf jede Korrektur. Keine Werbung, Abmeldung mit einem Klick. Wir verkaufen nie Adressen. Buttondown verarbeitet sie ausschließlich in unserem Auftrag, um Updates zu versenden."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the tests set in advance, every band, period and year, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Methoden und vollständige Ergebnisse</span><span class=\"ld\">Das Forschungsergebnis, Definitionen, die vorab festgelegten Tests, jedes Band, jeder Zeitraum und jedes Jahr und was wir geprüft haben. Für Fachleute; der Artikel oben steht für sich.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Methoden und vollständige Ergebnisse"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Methoden und vollständige Ergebnisse"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "Technische Zusammenfassung <span>Methoden und wichtigste Ergebnisse</span>"
+  },
+  {
+   "kind": "text",
+   "en": "From the second full scan (blocks 0 to 979,414), daily counts and values of outputs created and spent are tabulated by size band (b1 1,000–9,999 sats … b8 100 BTC or more); each band's stock is cumulative creation minus spending from genesis. Value turnover = 365.25 × sats spent in a period ÷ the period's sum of end-of-day stock. Three tests were fixed in advance and run once. P09 (December 2026): over 2014–2025 turnover rises with size, 1.14 to 44.7 a year (Spearman ρ +1.00), and mean age at spending falls, 96 to 7–8 days, the opposite of the banknote prediction. P009b: standardizing each band to the same mix of transaction kinds shrinks the b1/b8 age-at-spending ratio from 13.9 to 4.78 (95% month-bootstrap interval 3.91–5.99). P009c (eras 2014–19, 2020–22, 2023–25; 2026 to December 8 held out): H1 b8/b1 turnover 39.1 (27.0–56.5), ρ 1.00, supported; H2 the fitted top-to-bottom ratio (exp of 7 × the slope of ln turnover across b1–b8) was 53.9, 38.5 and 6.5, max/min 8.3 (5.9–11.3), supported (observed end-band ratios b8/b1: 65.8, 114.5, 8.6); H3 removing coins created at 10,000 BTC or more (54% of b8 spending in 2020–22, mean age 0.7 days) cuts 2020–22 b8 turnover by at most 47% (74.4 to at least 39.3) against a 50% bar, not supported (the upper stock bound gives no finite limit; a post-run check on the daily grid gives 47.2%); H4 2026 b8 turnover 18.0 against 74.4 in 2020–22 and 16.8 in 2023–25, supported (descriptive). Intervals describe sensitivity to particular months, not sampling from a population. Turnover counts coin movement, including internal transfers and change.",
+   "tr": "Aus dem zweiten vollständigen Scan (Blöcke 0 bis 979.414) werden tägliche Anzahlen und Werte erzeugter und ausgegebener Outputs nach Größenband tabelliert (b1 1.000–9.999 sats … b8 100 BTC oder mehr); der Bestand jedes Bandes ist die kumulierte Erzeugung abzüglich der Ausgaben seit Genesis. Wert-Umschlagshäufigkeit = 365,25 × in einem Zeitraum ausgegebene sats ÷ Summe der Tagesend-Bestände des Zeitraums. Drei Tests wurden vorab festgelegt und einmal ausgeführt. P09 (Dezember 2026): Über 2014–2025 steigt die Umschlagshäufigkeit mit der Größe, von 1,14 bis 44,7 pro Jahr (Spearman ρ +1,00), und das mittlere Alter bei der Ausgabe sinkt, von 96 auf 7–8 Tage, das Gegenteil der Banknoten-Vorhersage. P009b: Die Standardisierung jedes Bandes auf denselben Mix an Transaktionsarten verkleinert das Verhältnis des Alters bei der Ausgabe b1/b8 von 13,9 auf 4,78 (95-%-Monats-Bootstrap-Intervall 3,91–5,99). P009c (Zeiträume 2014–19, 2020–22, 2023–25; 2026 bis 8. Dezember zurückgehalten): H1 b8/b1-Umschlagshäufigkeit 39,1 (27,0–56,5), ρ 1,00, gestützt; H2 das angepasste Verhältnis zwischen oben und unten (exp von 7 × Steigung von ln Umschlagshäufigkeit über b1–b8) betrug 53,9, 38,5 und 6,5, max/min 8,3 (5,9–11,3), gestützt (beobachtete Verhältnisse der Endbänder b8/b1: 65,8, 114,5, 8,6); H3 das Entfernen von Coins, die mit 10.000 BTC oder mehr erzeugt wurden (54 % der b8-Ausgaben in 2020–22, mittleres Alter 0,7 Tage), senkt die b8-Umschlagshäufigkeit von 2020–22 um höchstens 47 % (74,4 auf mindestens 39,3) gegenüber einer Schwelle von 50 %, nicht gestützt (die obere Bestandsgrenze liefert keine endliche Grenze; eine Prüfung nach dem Lauf auf dem Tagesraster ergibt 47,2 %); H4 b8-Umschlagshäufigkeit 2026 18,0 gegenüber 74,4 in 2020–22 und 16,8 in 2023–25, gestützt (deskriptiv). Die Intervalle beschreiben die Empfindlichkeit gegenüber einzelnen Monaten, nicht eine Stichprobe aus einer Grundgesamtheit. Die Umschlagshäufigkeit zählt Coin-Bewegung, einschließlich interner Übertragungen und Wechselgeld."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "Was das Forschungsergebnis bedeutet"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Size gradient supported; era dependence supported; extreme-coin sensitivity not supported; 2026 consistent with 2023–25.</b> Three tests, each fixed before it was run. P09 was frozen before the scan-2 output was opened. P009c's periods were chosen after exploration had shown the 2020–22 peak, so H1 and H2 are pre-specified checks on explored data, not held-out confirmation; only H4 (2026) used data held back until the test: P09 (banknote prediction, not supported, opposite signs), P009b (construction, gradient survives) and P009c (eras: H1, H2, H4 supported; H3 not supported).",
+   "tr": "<span class=\"label\">Forschungsergebnis</span> <b>Größengefälle gestützt; Zeitabhängigkeit gestützt; Empfindlichkeit gegenüber Extrem-Coins nicht gestützt; 2026 vereinbar mit 2023–25.</b> Drei Tests, jeder vor dem Lauf festgelegt. P09 wurde eingefroren, bevor die Ausgabe von Scan 2 geöffnet wurde. Die Zeiträume von P009c wurden gewählt, nachdem die Exploration den Höhepunkt 2020–22 gezeigt hatte; H1 und H2 sind daher vorab festgelegte Prüfungen an untersuchten Daten, keine Bestätigung mit zurückgehaltenen Daten; nur H4 (2026) nutzte bis zum Test zurückgehaltene Daten: P09 (Banknoten-Vorhersage, nicht gestützt, entgegengesetzte Vorzeichen), P009b (Konstruktion, Gefälle bleibt bestehen) und P009c (Zeiträume: H1, H2, H4 gestützt; H3 nicht gestützt)."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Monetary structure · Study · Stock rebuilt from every output created and spent from block 0 to 979,414 (December 9, 2026); tests on bands of 1,000 sats or more, 2014–2025, with 2026 to December 8 held out · Data from our own full node",
+   "tr": "Gebiet: Monetäre Struktur · Studie · Bestand rekonstruiert aus jedem erzeugten und ausgegebenen Output von Block 0 bis 979.414 (9. Dezember 2026); Tests an Bändern ab 1.000 sats, 2014–2025, mit 2026 bis 8. Dezember zurückgehalten · Daten von unserem eigenen Full Node"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> month-block bootstrap intervals (3-month blocks within each period, 1,000 resamples) describe how sensitive a figure is to particular months, not population sampling uncertainty. The periods are historical stretches, not independent samples, and are reported as observed differences.",
+   "tr": "<b>So lesen Sie die Intervalle:</b> Monatsblock-Bootstrap-Intervalle (3-Monats-Blöcke innerhalb jedes Zeitraums, 1.000 Neuziehungen) beschreiben, wie empfindlich ein Wert auf einzelne Monate reagiert, nicht die Unsicherheit einer Stichprobe aus einer Grundgesamtheit. Die Zeiträume sind historische Abschnitte, keine unabhängigen Stichproben, und werden als beobachtete Unterschiede berichtet."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coin movement, not economic transfers:</b> turnover includes transfers between one owner's wallets, change outputs and consolidation.",
+   "tr": "<b>Coin-Bewegung, keine wirtschaftlichen Übertragungen:</b> Die Umschlagshäufigkeit schließt Übertragungen zwischen den Wallets eines Inhabers, Wechselgeld-Outputs und Konsolidierung ein."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Discovery and test:</b> the 2020–22 activity of coins of 10,000 BTC or more was found while exploring, before P009c was written; P009c measures its size and robustness, it did not discover it. Yearly turnover by band (2014–2025) had been seen before P009c; turnover without coins of 10,000 BTC or more, and every 2026 figure, had not.",
+   "tr": "<b>Entdeckung und Test:</b> Die Aktivität der Coins von 10.000 BTC oder mehr in 2020–22 wurde bei der Exploration gefunden, bevor P009c geschrieben wurde; P009c misst ihre Größe und Robustheit, hat sie aber nicht entdeckt. Die jährliche Umschlagshäufigkeit nach Band (2014–2025) war vor P009c gesehen worden; die Umschlagshäufigkeit ohne Coins von 10.000 BTC oder mehr und jeder Wert für 2026 nicht."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Befunde und ihr Status"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Jede wichtige Schlussfolgerung hat eine dauerhafte Kennung, damit sie zitiert und nachverfolgt werden kann. Der Typ sagt, welche Art von Aussage es ist: Eine Beobachtung zählt, was die Chain zeigt, eine Klassifikation sortiert Ergebnisse nach vorab festgelegten Regeln, ein Schluss geht mit einer statistischen Prüfung über die gezählten Daten hinaus, und eine Interpretation liest, was das Muster bedeutet. Der Status ändert sich nur, wenn spätere Belege einen Befund replizieren, einschränken oder ihm widersprechen; dieser Bericht wird nie umgeschrieben."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observation · <b>Supported</b></span><br>Value turnover 2014–2025 rose with output size, from 1.14 a year (1,000–9,999 sats) to 44.7 a year (100 BTC or more), Spearman ρ +1.00 across eight bands.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Beobachtung · <b>Gestützt</b></span><br>Die Wert-Umschlagshäufigkeit 2014–2025 stieg mit der Output-Größe, von 1,14 pro Jahr (1.000–9.999 sats) auf 44,7 pro Jahr (100 BTC oder mehr), Spearman ρ +1,00 über acht Bänder."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Observation · <b>Supported</b></span><br>Mean age at spending fell with size, from 96 days to 7–8 days for 10 BTC or more (ρ −0.98).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Beobachtung · <b>Gestützt</b></span><br>Das mittlere Alter bei der Ausgabe sank mit der Größe, von 96 Tagen auf 7–8 Tage für 10 BTC oder mehr (ρ −0,98)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Classification · <b>Supported</b></span><br>Both frozen predictions (turnover falls with size; age rises with size) are not supported.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Klassifikation · <b>Gestützt</b></span><br>Beide eingefrorenen Vorhersagen (Umschlagshäufigkeit sinkt mit der Größe; Alter steigt mit der Größe) sind nicht gestützt."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · Observation · <b>Qualified</b></span><br>In every year the smallest band had the lowest turnover and the largest band exceeded it; the order was strictly increasing only in 2016, 2017 and 2019 (exploratory).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">F3</a> · Beobachtung · <b>Mit Einschränkung</b></span><br>In jedem Jahr hatte das kleinste Band die niedrigste Umschlagshäufigkeit, und das größte Band übertraf sie; die Reihenfolge war nur 2016, 2017 und 2019 streng aufsteigend (explorativ)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Observation · <b>Supported</b></span><br>Holding the mix of transaction kinds fixed, coins of 1,000–9,999 sats were 4.78 times older when spent than coins of 100 BTC or more (95% interval 3.91–5.99; unadjusted 13.9), and 4.40 times within simple one-input sends (2.89–7.16), 2014–2025.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">F4</a> · Beobachtung · <b>Gestützt</b></span><br>Bei konstant gehaltenem Mix an Transaktionsarten waren Coins von 1.000–9.999 sats bei der Ausgabe 4,78-mal so alt wie Coins von 100 BTC oder mehr (95-%-Intervall 3,91–5,99; unbereinigt 13,9), und 4,40-mal bei einfachen Sendungen mit einem Input (2,89–7,16), 2014–2025."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F5\">F5</a> · Observation · <b>Supported</b></span><br>The construction-adjusted age gap narrowed from 9.63 times in 2014–2022 to 1.98 times in 2023–2025 (ratio 0.21, 95% interval 0.15–0.30).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F5\">F5</a> · Beobachtung · <b>Gestützt</b></span><br>Der um die Konstruktion bereinigte Altersabstand sank vom 9,63-Fachen in 2014–2022 auf das 1,98-Fache in 2023–2025 (Verhältnis 0,21, 95-%-Intervall 0,15–0,30)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretation · <b>Qualified</b></span><br>Service transfers, change, coin selection and fees are possible mechanisms. Transaction construction was tested (P009b): it explains part but not most of the age gap; holders cannot be identified.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretation · <b>Mit Einschränkung</b></span><br>Übertragungen von Diensten, Wechselgeld, Coin-Auswahl und Gebühren sind mögliche Mechanismen. Der Aufbau von Transaktionen wurde getestet (P009b): Er erklärt einen Teil, aber nicht den größten Teil des Altersabstands; Inhaber lassen sich nicht identifizieren."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Observation · <b>Supported</b></span><br>Turnover b8 ÷ b1 over 2014–2025 was 39.1 (27.0–56.5, month bootstrap), Spearman ρ 1.00 across eight bands.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">F6</a> · Beobachtung · <b>Gestützt</b></span><br>Umschlagshäufigkeit b8 ÷ b1 über 2014–2025 betrug 39,1 (27,0–56,5, Monats-Bootstrap), Spearman ρ 1,00 über acht Bänder."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F7\">F7</a> · Observation · <b>Supported</b></span><br>The fitted top-to-bottom turnover ratio was 53.9 (2014–19), 38.5 (2020–22) and 6.5 (2023–25); max ÷ min 8.3 (5.9–11.3).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F7\">F7</a> · Beobachtung · <b>Gestützt</b></span><br>Das angepasste Umschlagsverhältnis zwischen oben und unten betrug 53,9 (2014–19), 38,5 (2020–22) und 6,5 (2023–25); max ÷ min 8,3 (5,9–11,3)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F8\">F8</a> · Observation · <b>Supported</b></span><br>Coins created at 10,000 BTC or more made up 54% of 100+ BTC spent value in 2020–22 (coin-weighted mean age 0.7 days); removing them cuts 2020–22 100+ BTC turnover by at most 47% (daily-grid check 47.2%), below the 50% bar, and the data set no floor on the cut (H3 not supported).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F8\">F8</a> · Beobachtung · <b>Gestützt</b></span><br>Mit 10.000 BTC oder mehr erzeugte Coins machten 54 % des ausgegebenen Werts von 100+ BTC in 2020–22 aus (Coin-gewichtetes mittleres Alter 0,7 Tage); ihr Entfernen senkt die 100+-BTC-Umschlagshäufigkeit von 2020–22 um höchstens 47 % (Prüfung auf dem Tagesraster 47,2 %), unter der Schwelle von 50 %, und die Daten setzen dem Rückgang keine Untergrenze (H3 nicht gestützt)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F9\">F9</a> · Observation · <b>Supported</b></span><br>100+ BTC turnover in 2026 to December 8 was 18.0, against 74.4 (2020–22) and 16.8 (2023–25).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F9\">F9</a> · Beobachtung · <b>Gestützt</b></span><br>Die 100+-BTC-Umschlagshäufigkeit 2026 bis 8. Dezember betrug 18,0, gegenüber 74,4 (2020–22) und 16,8 (2023–25)."
+  },
+  {
+   "kind": "text",
+   "en": "Turnover by period (P009c)",
+   "tr": "Umschlagshäufigkeit nach Zeitraum (P009c)"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover per year; mean age at spending in days (coin-weighted).",
+   "tr": "Wert-Umschlagshäufigkeit pro Jahr; mittleres Alter bei der Ausgabe in Tagen (Coin-gewichtet)."
+  },
+  {
+   "kind": "text",
+   "en": "Coin size",
+   "tr": "Coin-Größe"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Dec 8)",
+   "tr": "2026 (bis 8. Dez.)"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending 2014–19 / 2020–22 / 2023–25",
+   "tr": "Mittleres Alter bei der Ausgabe 2014–19 / 2020–22 / 2023–25"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "181 / 136 / 60 days",
+   "tr": "181 / 136 / 60 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "101 / 55 / 44 days",
+   "tr": "101 / 55 / 44 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0,001–0,01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "25 / 28 / 39 days",
+   "tr": "25 / 28 / 39 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0,01–0,1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "16 / 23 / 42 days",
+   "tr": "16 / 23 / 42 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0,1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10 / 20 / 45 days",
+   "tr": "10 / 20 / 45 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "8 / 15 / 28 days",
+   "tr": "8 / 15 / 28 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "5 / 9 / 15 days",
+   "tr": "5 / 9 / 15 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "6 / 9 / 20 days",
+   "tr": "6 / 9 / 20 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "The period test (P009c), fixed before it was run",
+   "tr": "Der Zeitraumtest (P009c), vor dem Lauf festgelegt"
+  },
+  {
+   "kind": "text",
+   "en": "Test (fixed in advance)",
+   "tr": "Test (vorab festgelegt)"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "Ergebnis"
+  },
+  {
+   "kind": "text",
+   "en": "Verdict",
+   "tr": "Urteil"
+  },
+  {
+   "kind": "text",
+   "en": "H1 size gradient 2014–2025: lower 95% bound of turnover b8 ÷ b1 ≥ 2 and Spearman ρ ≥ 0.7",
+   "tr": "H1 Größengefälle 2014–2025: untere 95-%-Grenze der Umschlagshäufigkeit b8 ÷ b1 ≥ 2 und Spearman ρ ≥ 0,7"
+  },
+  {
+   "kind": "text",
+   "en": "39.1 (27.0–56.5); ρ 1.00 (1.00–1.00)",
+   "tr": "39,1 (27,0–56,5); ρ 1,00 (1,00–1,00)"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "Gestützt"
+  },
+  {
+   "kind": "text",
+   "en": "H2 era dependence: fitted top-to-bottom ratio (exp of 7 × slope of ln turnover across b1–b8) differs by ≥ 2 between periods (lower 95% bound of max ÷ min)",
+   "tr": "H2 Zeitabhängigkeit: angepasstes Verhältnis zwischen oben und unten (exp von 7 × Steigung von ln Umschlagshäufigkeit über b1–b8) unterscheidet sich zwischen Zeiträumen um ≥ 2 (untere 95-%-Grenze von max ÷ min)"
+  },
+  {
+   "kind": "text",
+   "en": "53.9, 38.5, 6.5; max ÷ min 8.3 (5.9–11.3); adjacent-band inversions 1, 0, 1. Observed end-band ratios (not the tested statistic): 65.8, 114.5, 8.6",
+   "tr": "53,9, 38,5, 6,5; max ÷ min 8,3 (5,9–11,3); Inversionen benachbarter Bänder 1, 0, 1. Beobachtete Verhältnisse der Endbänder (nicht die getestete Statistik): 65,8, 114,5, 8,6"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "Gestützt"
+  },
+  {
+   "kind": "text",
+   "en": "H3 extreme-coin sensitivity: removing coins created at 10,000 BTC or more cuts 2020–22 b8 turnover by ≥ 50% at the conservative stock bound; not supported if even the other bound gives &lt; 50%",
+   "tr": "H3 Empfindlichkeit gegenüber Extrem-Coins: Das Entfernen von mit 10.000 BTC oder mehr erzeugten Coins senkt die b8-Umschlagshäufigkeit 2020–22 an der konservativen Bestandsgrenze um ≥ 50 %; nicht gestützt, wenn schon die andere Grenze &lt; 50 % ergibt"
+  },
+  {
+   "kind": "text",
+   "en": "At most 47.2% (74.4 to at least 39.3); no finite lower limit on the cut",
+   "tr": "Höchstens 47,2 % (74,4 auf mindestens 39,3); keine endliche Untergrenze für den Rückgang"
+  },
+  {
+   "kind": "text",
+   "en": "Not supported",
+   "tr": "Nicht gestützt"
+  },
+  {
+   "kind": "text",
+   "en": "H4 2026 to December 8 (descriptive, out of exploration): b8 turnover ≤ half its 2020–22 level",
+   "tr": "H4 2026 bis 8. Dezember (deskriptiv, außerhalb der Exploration): b8-Umschlagshäufigkeit ≤ die Hälfte ihres Niveaus von 2020–22"
+  },
+  {
+   "kind": "text",
+   "en": "18.0 vs 74.4 (0.24); 2023–25 16.8",
+   "tr": "18,0 gegenüber 74,4 (0,24); 2023–25 16,8"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "Gestützt"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Stock of the largest coins:</b> spending by coins created at 10,000 BTC or more is exact by month; their stock is known only within bounds, because the full-chain records date creation to a 1,000-block bin and spending to a month. Share of b8 spent value from them: 5% (2014–19), 54% (2020–22), 14% (2023–25); coin-weighted mean age at spending 31, 0.7 and 19 days. The frozen output's 2026 values for these coins are not cutoff-aligned and are not used.",
+   "tr": "<b>Bestand der größten Coins:</b> Die Ausgaben von Coins, die mit 10.000 BTC oder mehr erzeugt wurden, sind monatsgenau; ihr Bestand ist nur innerhalb von Grenzen bekannt, weil die Aufzeichnungen der gesamten Chain die Erzeugung auf einen 1.000-Block-Behälter und die Ausgabe auf einen Monat datieren. Anteil am ausgegebenen b8-Wert, der von ihnen stammt: 5 % (2014–19), 54 % (2020–22), 14 % (2023–25); Coin-gewichtetes mittleres Alter bei der Ausgabe 31, 0,7 und 19 Tage. Die 2026-Werte der eingefrorenen Ausgabe für diese Coins sind nicht auf den Stichtag abgestimmt und werden nicht verwendet."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A labeling error in our code, corrected in a separate file:</b> for coins re-spent within a day, the upper stock bound exceeds the whole stock of coins of 100 BTC or more, which gives an impossible negative turnover; the analysis script then wrote \"supported\" for H3 and \"true\" for the secondary check. The written decision rule decides: H3 not supported, secondary check unresolved. The frozen run's output is kept unchanged; data/p009c_correction.json records the corrected machine-readable values and states that a non-positive residual stock means no finite upper turnover, not a negative one.",
+   "tr": "<b>Ein Kennzeichnungsfehler in unserem Code, in einer gesonderten Datei korrigiert:</b> Für Coins, die innerhalb eines Tages erneut ausgegeben werden, übersteigt die obere Bestandsgrenze den gesamten Bestand der Coins von 100 BTC oder mehr, was eine unmögliche negative Umschlagshäufigkeit ergibt; das Analyseskript schrieb daraufhin „supported“ für H3 und „true“ für die Nebenprüfung. Die schriftliche Entscheidungsregel entscheidet: H3 nicht gestützt, Nebenprüfung ungeklärt. Die Ausgabe des eingefrorenen Laufs bleibt unverändert erhalten; data/p009c_correction.json hält die korrigierten maschinenlesbaren Werte fest und stellt klar, dass ein nicht positiver Restbestand keine endliche obere Umschlagshäufigkeit bedeutet, keine negative."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Post-run check of the bounds (outside review):</b> the original bounds count fractional days, while the 100+ BTC denominator counts end-of-day holdings. Rebuilt on the same end-of-day grid, the most favorable bound gives a cut of at most 47.2% (unchanged verdict); the other bound still gives no finite limit. For 2026, the 10,000+ BTC figures could only be aligned with the cutoff through November, so the page shows no 2026 share or age for them.",
+   "tr": "<b>Prüfung der Grenzen nach dem Lauf (externe Prüfung):</b> Die ursprünglichen Grenzen zählen Bruchteile von Tagen, während der Nenner für 100+ BTC die Bestände am Tagesende zählt. Auf demselben Tagesend-Raster neu aufgebaut, ergibt die günstigste Grenze einen Rückgang von höchstens 47,2 % (Urteil unverändert); die andere Grenze liefert weiterhin keine endliche Grenze. Für 2026 konnten die Zahlen für 10.000+ BTC nur bis November auf den Stichtag abgestimmt werden, daher zeigt die Seite für sie keinen Anteil und kein Alter für 2026."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Turnover formulas:</b> P09 averages twelve yearly mean holdings equally; P009c weights holdings by calendar days. Both give 44.70 for 100+ BTC and 1.14 for the smallest band over 2014–2025. <b>Coverage:</b> daily table blocks 0–979,414 (to December 9, 2026; analysis cutoff December 8); construction check blocks 276,000–931,000 (2014–2025); 10,000+ BTC cohort records blocks 0–979,718, used through 2025 and, for the grid check, through November 2026.",
+   "tr": "<b>Formeln der Umschlagshäufigkeit:</b> P09 mittelt zwölf jährliche mittlere Bestände gleich gewichtet; P009c gewichtet die Bestände nach Kalendertagen. Beide ergeben 44,70 für 100+ BTC und 1,14 für das kleinste Band über 2014–2025. <b>Abdeckung:</b> Tagestabelle Blöcke 0–979.414 (bis 9. Dezember 2026; Analysestichtag 8. Dezember); Konstruktionsprüfung Blöcke 276.000–931.000 (2014–2025); Kohortenaufzeichnungen für 10.000+ BTC Blöcke 0–979.718, bis 2025 und, für die Rasterprüfung, bis November 2026 verwendet."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Why an earlier full-chain figure was lower (31.9 vs 44.7):</b> an exploration session first computed 100+ BTC turnover for 2014–2025 from the full-chain cohort records and got 31.9 a year. Those records date each coin's creation to the start of its 1,000-block bin, so coins created and re-spent within a bin appear to sit in the stock for up to about a week, inflating the stock and lowering turnover most for the fastest-moving coins. The daily table, which dates creation to the day, reproduces 44.70. The study uses the daily table for turnover and the cohort records only for bounds on the largest coins.",
+   "tr": "<b>Warum eine frühere Zahl aus der gesamten Chain niedriger war (31,9 gegenüber 44,7):</b> Eine Explorationssitzung berechnete die 100+-BTC-Umschlagshäufigkeit für 2014–2025 zunächst aus den Kohortenaufzeichnungen der gesamten Chain und erhielt 31,9 pro Jahr. Diese Aufzeichnungen datieren die Erzeugung jedes Coins auf den Beginn seines 1.000-Block-Behälters, sodass innerhalb eines Behälters erzeugte und erneut ausgegebene Coins scheinbar bis zu etwa eine Woche im Bestand liegen; das bläht den Bestand auf und senkt die Umschlagshäufigkeit am stärksten für die am schnellsten bewegten Coins. Die Tagestabelle, die die Erzeugung auf den Tag datiert, reproduziert 44,70. Die Studie verwendet die Tagestabelle für die Umschlagshäufigkeit und die Kohortenaufzeichnungen nur für Grenzen zu den größten Coins."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Secondary check, unresolved:</b> whether 2020–22 is still exceptional without the largest coins (ratio to 2014–19 ≤ 1.25). Without them, 2020–22 turnover is at least 39.3 against 49.4–57.0 in 2014–19, but has no finite upper bound.",
+   "tr": "<b>Nebenprüfung, ungeklärt:</b> ob 2020–22 auch ohne die größten Coins noch außergewöhnlich ist (Verhältnis zu 2014–19 ≤ 1,25). Ohne sie liegt die Umschlagshäufigkeit 2020–22 bei mindestens 39,3, gegenüber 49,4–57,0 in 2014–19, hat aber keine endliche obere Grenze."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Breakdown of the change, 2016 to 2025 (descriptive, not a test):</b> change in ln turnover split into change in spending and change in stock. 0.001–0.01 BTC: stock +357%; 0.01–0.1 BTC: spending −50%, stock +223%; 0.1–1 BTC: −68%, +173%; 1–10 BTC: −71%, +60% (72% of the fall from spending); 10–100 BTC: −66%, +5% (95%); 100+ BTC: −81%, +23% (89%).",
+   "tr": "<b>Aufschlüsselung der Veränderung, 2016 bis 2025 (deskriptiv, kein Test):</b> Veränderung von ln Umschlagshäufigkeit, aufgeteilt in Veränderung der Ausgaben und Veränderung des Bestands. 0,001–0,01 BTC: Bestand +357 %; 0,01–0,1 BTC: Ausgaben −50 %, Bestand +223 %; 0,1–1 BTC: −68 %, +173 %; 1–10 BTC: −71 %, +60 % (72 % des Rückgangs aus den Ausgaben); 10–100 BTC: −66 %, +5 % (95 %); 100+ BTC: −81 %, +23 % (89 %)."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "Definitionen"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coin:</b> a spendable transaction output of 1,000 sats or more, from any transaction including coinbase. OP_RETURN data outputs (script type nulldata, whatever amount they carry) and zero-value outputs are not counted. Three early coinbase outputs that can never be spent, the genesis output and two duplicated 2010 coinbase outputs (150 BTC in all), stay in the 10–100 BTC band's stock, where they are 0.003% of it and change no result. <b>Band:</b> by amount in sats: b1 1,000–9,999; b2 10,000–99,999; b3 0.001–0.01 BTC; b4 0.01–0.1; b5 0.1–1; b6 1–10; b7 10–100; b8 100 BTC or more. <b>Stock:</b> for each band and UTC day, cumulative coins and sats created minus spent. <b>Value turnover V:</b> total sats spent from the band in 2014–2025 divided by 12, over the mean of the band's twelve yearly average daily stocks (a ratio of means, so not the simple average of the yearly ratios in the table below: for b8, 44.70 against 44.57; for b1, 1.14 against 1.03). <b>Mean age at spending A:</b> summed age in blocks of spent coins divided by coins spent, over 2014–2025, divided by 144 blocks per day. <b>Count turnover (exploratory):</b> the same ratio of means with numbers of coins instead of sats.",
+   "tr": "<b>Coin:</b> ein ausgebbarer Transaktions-Output von 1.000 sats oder mehr, aus einer beliebigen Transaktion einschließlich Coinbase. OP_RETURN-Datenoutputs (Skripttyp nulldata, gleich welchen Betrag sie tragen) und Outputs mit dem Wert null werden nicht gezählt. Drei frühe Coinbase-Outputs, die nie ausgegeben werden können, der Genesis-Output und zwei duplizierte Coinbase-Outputs von 2010 (insgesamt 150 BTC), bleiben im Bestand des Bandes 10–100 BTC, wo sie 0,003 % davon ausmachen und kein Ergebnis ändern. <b>Band:</b> nach Betrag in sats: b1 1.000–9.999; b2 10.000–99.999; b3 0,001–0,01 BTC; b4 0,01–0,1; b5 0,1–1; b6 1–10; b7 10–100; b8 100 BTC oder mehr. <b>Bestand:</b> für jedes Band und jeden UTC-Tag die kumulierten erzeugten minus ausgegebenen Coins und sats. <b>Wert-Umschlagshäufigkeit V:</b> die gesamten aus dem Band 2014–2025 ausgegebenen sats, geteilt durch 12, im Verhältnis zum Mittelwert der zwölf jährlichen durchschnittlichen Tagesbestände des Bandes (ein Verhältnis von Mittelwerten, also nicht der einfache Durchschnitt der Jahresverhältnisse in der Tabelle unten: für b8 44,70 gegenüber 44,57; für b1 1,14 gegenüber 1,03). <b>Mittleres Alter bei der Ausgabe A:</b> summiertes Alter der ausgegebenen Coins in Blöcken, geteilt durch die Zahl der ausgegebenen Coins, über 2014–2025, geteilt durch 144 Blöcke pro Tag. <b>Anzahl-Umschlagshäufigkeit (explorativ):</b> dasselbe Verhältnis von Mittelwerten mit Coin-Anzahlen statt sats."
+  },
+  {
+   "kind": "text",
+   "en": "The original test (P09), fixed before it was run",
+   "tr": "Der ursprüngliche Test (P09), vor dem Lauf festgelegt"
+  },
+  {
+   "kind": "text",
+   "en": "T0: reconstructed stock between 99.9% and 100% of issuance at block 979,414 and no negative band-day, else stop: passed (99.9996%). H1 (turnover falls with size; supported if Spearman ρ ≤ −0.8) and H2 (age at spending rises with size; supported if ρ ≥ 0.8) were each not supported: ρ = +1.00 for turnover (1.14 to 44.7 a year) and −0.98 for age (96 to 7–8 days), the opposite of the banknote prediction. With eight bands, ρ is descriptive; no p-value is claimed.",
+   "tr": "T0: rekonstruierter Bestand zwischen 99,9 % und 100 % der Ausgabe bei Block 979.414 und kein negativer Band-Tag, sonst Abbruch: bestanden (99,9996 %). H1 (Umschlagshäufigkeit sinkt mit der Größe; gestützt, wenn Spearman ρ ≤ −0,8) und H2 (Alter bei der Ausgabe steigt mit der Größe; gestützt, wenn ρ ≥ 0,8) waren jeweils nicht gestützt: ρ = +1,00 für die Umschlagshäufigkeit (1,14 bis 44,7 pro Jahr) und −0,98 für das Alter (96 bis 7–8 Tage), das Gegenteil der Banknoten-Vorhersage. Bei acht Bändern ist ρ deskriptiv; ein p-Wert wird nicht beansprucht."
+  },
+  {
+   "kind": "text",
+   "en": "Full results by band",
+   "tr": "Vollständige Ergebnisse nach Band"
+  },
+  {
+   "kind": "text",
+   "en": "Coin size",
+   "tr": "Coin-Größe"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover per year",
+   "tr": "Wert-Umschlagshäufigkeit pro Jahr"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover per year",
+   "tr": "Anzahl-Umschlagshäufigkeit pro Jahr"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "Mittleres Alter bei der Ausgabe"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "96 days",
+   "tr": "96 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "59 days",
+   "tr": "59 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0,001–0,01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "31 days",
+   "tr": "31 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0,01–0,1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "24 days",
+   "tr": "24 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0,1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "18 days",
+   "tr": "18 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "13 days",
+   "tr": "13 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "7 days",
+   "tr": "7 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "8 days",
+   "tr": "8 Tage"
+  },
+  {
+   "kind": "text",
+   "en": "By year (value turnover)",
+   "tr": "Nach Jahr (Wert-Umschlagshäufigkeit)"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Jahr"
+  },
+  {
+   "kind": "text",
+   "en": "1k–10k sats",
+   "tr": "1k–10k sats"
+  },
+  {
+   "kind": "text",
+   "en": "10k–100k sats",
+   "tr": "10k–100k sats"
+  },
+  {
+   "kind": "text",
+   "en": "0.001–0.01 BTC",
+   "tr": "0,001–0,01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–0.1 BTC",
+   "tr": "0,01–0,1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.1–1 BTC",
+   "tr": "0,1–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1–10 BTC",
+   "tr": "1–10 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "10–100 BTC",
+   "tr": "10–100 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "100+ BTC",
+   "tr": "100+ BTC"
+  },
+  {
+   "kind": "text",
+   "en": "Construction check (P009b)",
+   "tr": "Konstruktionsprüfung (P009b)"
+  },
+  {
+   "kind": "text",
+   "en": "Frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin on December 12, 2026 while the run was still collecting, before its output was opened; run once on December 12, 2026 (19:08 UTC) on every non-coinbase transaction outside the 1-in-100 exploration sample, blocks 276,000–931,000, months 2014-01 to 2025-12 (1,251,096,310 transactions). Measure: value-weighted mean age at spending (days) by size band, standardized to the pooled 2014–2025 mix of transaction kinds (simple one-input, simple, multi-input, batch, consolidation, inscription, other). R = band b1 (1,000–9,999 sats) ÷ band b8 (100 BTC or more). Uncertainty: month block bootstrap, 1,000 resamples. Meaningful effect fixed in advance: a factor of 2.",
+   "tr": "Per Commit eingefroren (ein interner Nachweis), bevor ihre Bestätigungsdaten erhoben wurden, und am 12. Dezember 2026 auf Bitcoin mit einem Zeitstempel versehen, während der Lauf noch Daten erhob und bevor seine Ausgabe geöffnet wurde; einmal am 12. Dezember 2026 (19:08 UTC) ausgeführt an jeder Nicht-Coinbase-Transaktion außerhalb der 1-zu-100-Explorationsstichprobe, Blöcke 276.000–931.000, Monate 2014-01 bis 2025-12 (1.251.096.310 Transaktionen). Maß: wertgewichtetes mittleres Alter bei der Ausgabe (Tage) nach Größenband, standardisiert auf den gepoolten Mix der Transaktionsarten 2014–2025 (einfach mit einem Input, einfach, mit mehreren Inputs, Batch, Konsolidierung, Inscription, sonstige). R = Band b1 (1.000–9.999 sats) ÷ Band b8 (100 BTC oder mehr). Unsicherheit: Monatsblock-Bootstrap, 1.000 Neuziehungen. Vorab festgelegter bedeutsamer Effekt: ein Faktor von 2."
+  },
+  {
+   "kind": "text",
+   "en": "Test (fixed in advance)",
+   "tr": "Test (vorab festgelegt)"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "Ergebnis"
+  },
+  {
+   "kind": "text",
+   "en": "Verdict",
+   "tr": "Urteil"
+  },
+  {
+   "kind": "text",
+   "en": "H1: standardized R lower 95% bound ≥ 2 and Spearman ρ ≤ −0.7 across b1–b8",
+   "tr": "H1: standardisiertes R, untere 95-%-Grenze ≥ 2 und Spearman ρ ≤ −0,7 über b1–b8"
+  },
+  {
+   "kind": "text",
+   "en": "R = 4.78 (3.91–5.99); ρ = −1.00 (−1.00 to −0.93)",
+   "tr": "R = 4,78 (3,91–5,99); ρ = −1,00 (−1,00 bis −0,93)"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "Gestützt"
+  },
+  {
+   "kind": "text",
+   "en": "H2: R within simple one-input sends, lower 95% bound ≥ 2",
+   "tr": "H2: R bei einfachen Sendungen mit einem Input, untere 95-%-Grenze ≥ 2"
+  },
+  {
+   "kind": "text",
+   "en": "R = 4.40 (2.89–7.16)",
+   "tr": "R = 4,40 (2,89–7,16)"
+  },
+  {
+   "kind": "text",
+   "en": "Supported",
+   "tr": "Gestützt"
+  },
+  {
+   "kind": "text",
+   "en": "H3: R(2023–25) ÷ R(2014–22), upper 95% bound &lt; 0.5",
+   "tr": "H3: R(2023–25) ÷ R(2014–22), obere 95-%-Grenze &lt; 0,5"
+  },
+  {
+   "kind": "text",
+   "en": "0.21 (0.15–0.30); R 9.63 in 2014–22, 1.98 in 2023–25",
+   "tr": "0,21 (0,15–0,30); R 9,63 in 2014–22, 1,98 in 2023–25"
+  },
+  {
+   "kind": "text",
+   "en": "Supported (weakening)",
+   "tr": "Gestützt (Abschwächung)"
+  },
+  {
+   "kind": "text",
+   "en": "Outcome class fixed in advance: <b>gradient survives construction</b>. Unadjusted R = 13.9. Standardized mean age at spending, b1 to b8: 33.7, 17.8, 13.6, 13.4, 12.2, 9.4, 8.2, 7.1 days. Within simple one-input sends in 2023–2025, R = 0.78. This is the spent side only; turnover (flow ÷ stock), the study's main measure, is not recomputed here. Transactions, not people.",
+   "tr": "Vorab festgelegte Ergebnisklasse: <b>Gefälle übersteht die Konstruktion</b>. Unbereinigtes R = 13,9. Standardisiertes mittleres Alter bei der Ausgabe, b1 bis b8: 33,7, 17,8, 13,6, 13,4, 12,2, 9,4, 8,2, 7,1 Tage. Bei einfachen Sendungen mit einem Input in 2023–2025 R = 0,78. Das ist nur die Ausgabenseite; die Umschlagshäufigkeit (Fluss ÷ Bestand), das Hauptmaß der Studie, wird hier nicht neu berechnet. Transaktionen, nicht Menschen."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "Was das früheren Arbeiten hinzufügt"
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no measurement of turnover by coin size relative to each size's stock across Bitcoin's history. This study adds one for 2014–2025. It shows that the size gap narrowed sharply in 2023–25. It also bounds how much of the 2020–22 peak rests on the very largest coins.",
+   "tr": "In der von uns gesichteten Literatur haben wir keine Messung der Umschlagshäufigkeit nach Coin-Größe im Verhältnis zum Bestand jeder Größe über die Geschichte von Bitcoin gefunden. Diese Studie liefert eine für 2014–2025. Sie zeigt, dass der Größenabstand 2023–25 deutlich kleiner wurde. Sie begrenzt auch, wie viel vom Höhepunkt 2020–22 auf den allergrößten Coins beruht."
+  },
+  {
+   "kind": "text",
+   "en": "Raw on-chain spending includes operators' internal movement: <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> estimate that change outputs alone can overstate transfer value five to ten times, and treat coins re-sent within about an hour as self-churn. Commercial dashboards also show spending split by output size. This study does not claim to have discovered either. <a href=\"https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf\">Delgado-Segura and co-authors</a> described the unspent coin set at one moment; <a href=\"https://arxiv.org/abs/1712.10287\">Smith</a> measured Bitcoin's average dormancy and turnover without splitting by size; <a href=\"https://arxiv.org/abs/2103.00173\">Liu, Zhang and Zhao</a> studied lifespans by age cohort; <a href=\"https://arxiv.org/pdf/2607.03124\">Llanos</a> published open full-node series of dormancy and coin age without size bands. <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico and Tessone</a> found on four other blockchains that wealthier clustered agents have higher velocity. The banknote pattern comes from the <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">European Central Bank</a> and the <a href=\"https://www.imf.org/en/publications/fandd/issues/2019/06/what-makes-the-us-100-bill-so-popular-currency\">IMF</a>'s account of the $100 bill. A search record is not proof that nothing comparable exists; paywalled dashboards were not searched.",
+   "tr": "Rohe On-Chain-Ausgaben schließen interne Bewegungen von Betreibern ein: <a href=\"https://fs.hubspotusercontent00.net/hubfs/5264302/Coin%20Metrics%20-%20On-Chain%20Volume.pdf\">Coin Metrics</a> schätzt, dass allein Wechselgeld-Outputs den Übertragungswert um das Fünf- bis Zehnfache überzeichnen können, und behandelt Coins, die innerhalb von etwa einer Stunde erneut gesendet werden, als Eigen-Umwälzung. Kommerzielle Dashboards zeigen auch die Ausgaben aufgeteilt nach Output-Größe. Diese Studie behauptet nicht, eines von beidem entdeckt zu haben. <a href=\"https://discovery.ucl.ac.uk/id/eprint/10063357/1/utxo_analysis-v2.pdf\">Delgado-Segura und Mitautoren</a> beschrieben die Menge der nicht ausgegebenen Coins zu einem Zeitpunkt; <a href=\"https://arxiv.org/abs/1712.10287\">Smith</a> maß die durchschnittliche Ruhezeit und den Umschlag von Bitcoin ohne Aufteilung nach Größe; <a href=\"https://arxiv.org/abs/2103.00173\">Liu, Zhang und Zhao</a> untersuchten Lebensdauern nach Altersgruppen; <a href=\"https://arxiv.org/pdf/2607.03124\">Llanos</a> veröffentlichte offene Full-Node-Reihen zu Ruhezeit und Coin-Alter ohne Größenbänder. <a href=\"https://arxiv.org/abs/2201.13416\">Campajola, D'Errico und Tessone</a> fanden auf vier anderen Blockchains, dass wohlhabendere geclusterte Akteure eine höhere Umlaufgeschwindigkeit haben. Das Banknotenmuster stammt von der <a href=\"https://www.ecb.europa.eu/pub/economic-bulletin/articles/2021/html/ecb.ebart202102_03~58cc4e1b97.en.html\">Europäischen Zentralbank</a> und aus der Darstellung des 100-Dollar-Scheins durch den <a href=\"https://www.imf.org/en/publications/fandd/issues/2019/06/what-makes-the-us-100-bill-so-popular-currency\">IWF</a>. Ein Suchprotokoll ist kein Beweis dafür, dass es nichts Vergleichbares gibt; Dashboards hinter Bezahlschranken wurden nicht durchsucht."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocols and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Forschungsmaterialien, Code und Daten</span><span class=\"ld\">Die Daten, der Code, per Zeitstempel gesicherte Protokolle und jede Prüfung mit unseren Antworten sowie die Zitierweise dieser Studie.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Forschungsmaterialien, Code und Daten"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Forschungsmaterialien, Code und Daten"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "Prüfpfad: wie dies geprüft wurde"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P09 frozen with the scan-2 batch and timestamped on Bitcoin before the data were opened",
+   "tr": "Protokoll P09 mit dem Scan-2-Stapel eingefroren und auf Bitcoin mit einem Zeitstempel versehen, bevor die Daten geöffnet wurden"
+  },
+  {
+   "kind": "text",
+   "en": "Done (block 979,472, December 9, 2026, 21:51 UTC)",
+   "tr": "Erledigt (Block 979.472, 9. Dezember 2026, 21:51 UTC)"
+  },
+  {
+   "kind": "text",
+   "en": "P09 main run, once, unchanged",
+   "tr": "P09-Hauptlauf, einmal, unverändert"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): T0 passed; H1 and H2 not supported, opposite direction",
+   "tr": "Erledigt (10. Dezember 2026): T0 bestanden; H1 und H2 nicht gestützt, in entgegengesetzter Richtung"
+  },
+  {
+   "kind": "text",
+   "en": "Construction check P009b frozen by commit (an internal record) before its confirmation data were collected, and timestamped on Bitcoin while the run was still collecting, before its output was opened; run once",
+   "tr": "Konstruktionsprüfung P009b per Commit eingefroren (ein interner Nachweis), bevor ihre Bestätigungsdaten erhoben wurden, und auf Bitcoin mit einem Zeitstempel versehen, während der Lauf noch Daten erhob und bevor seine Ausgabe geöffnet wurde; einmal ausgeführt"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, 19:08 UTC): gradient survives construction",
+   "tr": "Erledigt (12. Dezember 2026, 19:08 UTC): Gefälle übersteht die Konstruktion"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration sessions with the founder (full-chain turnover, reconciliation, stock vs spending, the 2020–22 episode)",
+   "tr": "Explorationssitzungen mit dem Gründer (Umschlag der gesamten Chain, Abstimmung, Bestand gegenüber Ausgaben, die Episode 2020–22)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "Erledigt (12. Dezember 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B before the period test, final contribution check",
+   "tr": "Prüfungen früherer Forschung: Stufe A bei der Eröffnung, Stufe B vor dem Zeitraumtest, abschließende Prüfung des Beitrags"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "Erledigt (12. Dezember 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Period test P009c frozen by commit before running (Bitcoin timestamp to follow); run once",
+   "tr": "Zeitraumtest P009c vor dem Lauf per Commit eingefroren (Bitcoin-Zeitstempel folgt); einmal ausgeführt"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, 21:40 UTC): H1, H2, H4 supported; H3 not supported",
+   "tr": "Erledigt (12. Dezember 2026, 21:40 UTC): H1, H2, H4 gestützt; H3 nicht gestützt"
+  },
+  {
+   "kind": "text",
+   "en": "Correction record for P009c's machine-readable output (data/p009c_correction.json): a separate file, not a rerun and not a replacement confirmatory result. It sits alongside the untouched frozen output (data/p009c_results.json), which is published unchanged; the written decision rule decides H3",
+   "tr": "Korrekturvermerk zur maschinenlesbaren Ausgabe von P009c (data/p009c_correction.json): eine gesonderte Datei, kein neuer Lauf und kein Ersatz für ein bestätigendes Ergebnis. Sie liegt neben der unberührten eingefrorenen Ausgabe (data/p009c_results.json), die unverändert veröffentlicht ist; die schriftliche Entscheidungsregel entscheidet über H3"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026, after the run): H3 not supported, secondary check unresolved",
+   "tr": "Erledigt (12. Dezember 2026, nach dem Lauf): H3 nicht gestützt, Nebenprüfung ungeklärt"
+  },
+  {
+   "kind": "text",
+   "en": "Technical-artefact review, AI red team, outside AI review of version 1.0's methods",
+   "tr": "Prüfung der technischen Artefakte, KI-Red-Team, externe KI-Prüfung der Methoden von Version 1.0"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10–11, 2026); outside AI review of this version (December 12, 2026), every finding answered",
+   "tr": "Erledigt (10.–11. Dezember 2026); externe KI-Prüfung dieser Version (12. Dezember 2026), jeder Befund beantwortet"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "Freigabe zur Veröffentlichung durch den Gründer"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "Erledigt (12. Dezember 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#data\">the daily table by size band</a> (coins and sats created and spent, summed age of spent coins, 2009-01-03 to 2026-12-09) the frozen P009c output exactly as the run wrote it, and, as a separate file, the correction record for its H3 labels (not a rerun).",
+   "tr": "<b>Daten (CC0):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#data\">die Tagestabelle nach Größenband</a> (erzeugte und ausgegebene Coins und sats, summiertes Alter ausgegebener Coins, 2009-01-03 bis 2026-12-09), die eingefrorene P009c-Ausgabe genau so, wie der Lauf sie geschrieben hat, und, als gesonderte Datei, der Korrekturvermerk zu ihren H3-Kennzeichnungen (kein neuer Lauf)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">the frozen analysis scripts</a> and the rebuild scripts for every table and chart in <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">outputs</a>.",
+   "tr": "<b>Code (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">die eingefrorenen Analyseskripte</a> und die Skripte zum Neuaufbau jeder Tabelle und jedes Diagramms in den <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">Ausgaben</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocols:</b> P09, P009b and P009c, with their manifests and timestamp proofs, in <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#protocol\">the protocol folder</a>.",
+   "tr": "<b>Protokolle:</b> P09, P009b und P009c, mit ihren Manifesten und Zeitstempelnachweisen, im <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#protocol\">Protokollordner</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>Prüfungen:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#reviews\">jede Prüfung, unbearbeitet, mit unseren Antworten</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>So zitieren Sie</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Verwendete Maße"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Gemeinsame Definitionen, auf unserer <a href=\"/methods/measures/\">Seite zu den Maßen</a> mit jeder Studie aufgeführt, die sie verwendet."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#value-turnover-by-band\">Value turnover by output size band</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#value-turnover-by-band\">Wert-Umschlagshäufigkeit nach Output-Größenband</a> <span class=\"muted\">(Version 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#count-turnover-by-band\">Count turnover by output size band</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#count-turnover-by-band\">Anzahl-Umschlagshäufigkeit nach Output-Größenband</a> <span class=\"muted\">(Version 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#age-at-spending\">Mean age at spending</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#age-at-spending\">Mittleres Alter bei der Ausgabe</a> <span class=\"muted\">(Version 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Änderungsprotokoll"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Jede Änderung an dieser Studie nach der Veröffentlichung, mit Grund und der Angabe, ob sie die Schlussfolgerung betrifft. Alle Korrekturen in unserer Forschung sind auf der <a href=\"/corrections/\">Korrekturseite</a> aufgeführt."
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "Datum"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Version"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Typ"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "Was sich geändert hat"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "Betrifft die Schlussfolgerung?"
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "14. Dezember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revision"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: Release after frozen tests P09, P009b and P009c, exploration sessions, prior-research checks and reviews, approved by the founder.</span>",
+   "tr": "Erstveröffentlichung. <span class=\"muted\">Grund: Veröffentlichung nach den eingefrorenen Tests P09, P009b und P009c, Explorationssitzungen, Prüfungen früherer Forschung und Prüfungen, vom Gründer freigegeben.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "Nein. Nichts Früheres: erste Version."
+  },
+  {
+   "kind": "text",
+   "en": "December 14, 2026",
+   "tr": "14. Dezember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revision"
+  },
+  {
+   "kind": "text",
+   "en": "Shorter &quot;In 30 seconds&quot;: four points instead of six; the details on the middle sizes, the 2020–22 peak and the 2026 check stay in the article. <span class=\"muted\">Why: Plain-language top standard (about 120 words, no sentence over 35 words where avoidable).</span>",
+   "tr": "Kürzere &quot;In 30 Sekunden&quot;: vier Punkte statt sechs; die Einzelheiten zu den mittleren Größen, zum Höhepunkt 2020–22 und zur Prüfung 2026 bleiben im Artikel. <span class=\"muted\">Grund: Standard für den Seitenanfang in einfacher Sprache (etwa 120 Wörter, wo vermeidbar kein Satz mit mehr als 35 Wörtern).</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Wording of the page top only; no number or finding changed.",
+   "tr": "Nein. Nur der Wortlaut des Seitenanfangs; keine Zahl und kein Befund geändert."
+  },
+  {
+   "kind": "text",
+   "en": "December 16, 2026",
+   "tr": "16. Dezember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Redaktionell"
+  },
+  {
+   "kind": "text",
+   "en": "Citations corrected: arXiv 1712.10287 is by Reginald D. Smith, titled &quot;Bitcoin Average Dormancy: A Measure of Turnover and Trading Activity&quot; (we had listed &quot;Smith, C.&quot; and a descriptive title); the IMF Finance &amp; Development piece is &quot;The Boom in Benjamins&quot; by Melinda Weir (June 2019), not &quot;What makes the US $100 bill so popular&quot;. Links and use unchanged. <span class=\"muted\">Why: Accuracy: author and title checked against arXiv and the IMF page.</span>",
+   "tr": "Zitate korrigiert: arXiv 1712.10287 stammt von Reginald D. Smith und trägt den Titel &quot;Bitcoin Average Dormancy: A Measure of Turnover and Trading Activity&quot; (wir hatten &quot;Smith, C.&quot; und einen beschreibenden Titel angegeben); der Beitrag in IMF Finance &amp; Development heißt &quot;The Boom in Benjamins&quot; von Melinda Weir (Juni 2019), nicht &quot;What makes the US $100 bill so popular&quot;. Links und Verwendung unverändert. <span class=\"muted\">Grund: Genauigkeit: Autor und Titel mit arXiv und der IWF-Seite abgeglichen.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Reference list wording only; no number, finding or chart changed.",
+   "tr": "Nein. Nur der Wortlaut der Literaturliste; keine Zahl, kein Befund und kein Diagramm geändert."
+  },
+  {
+   "kind": "text",
+   "en": "December 16, 2026",
+   "tr": "16. Dezember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Redaktionell"
+  },
+  {
+   "kind": "text",
+   "en": "&quot;Consolidation&quot; is now explained where it appears in the article (merging many small coins into one). <span class=\"muted\">Why: Reading standard: every technical term in the article is explained where it first appears (founder, December 16, 2026).</span>",
+   "tr": "&quot;Konsolidierung&quot; wird jetzt dort erklärt, wo sie im Artikel vorkommt (das Zusammenführen vieler kleiner Coins zu einem). <span class=\"muted\">Grund: Lesestandard: Jeder Fachbegriff im Artikel wird an der Stelle erklärt, an der er zuerst vorkommt (Gründer, 16. Dezember 2026).</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, finding or chart changed.",
+   "tr": "Nein. Nur der Wortlaut des Artikels; keine Zahl, kein Befund und kein Diagramm geändert."
+  },
+  {
+   "kind": "text",
+   "en": "December 16, 2026",
+   "tr": "16. Dezember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Redaktionell"
+  },
+  {
+   "kind": "text",
+   "en": "Long sentences in the article split into shorter ones, aiming at about a US grade-8 reading level. <span class=\"muted\">Why: Reading level: grade 8 as a guide (founder, December 16, 2026).</span>",
+   "tr": "Lange Sätze im Artikel in kürzere aufgeteilt, mit dem Ziel eines Leseniveaus von etwa der US-Klasse 8. <span class=\"muted\">Grund: Leseniveau: Klasse 8 als Richtwert (Gründer, 16. Dezember 2026).</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, finding, caveat or chart changed.",
+   "tr": "Nein. Nur der Wortlaut des Artikels; keine Zahl, kein Befund, keine Einschränkung und kein Diagramm geändert."
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Unabhängige Kopien"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Zum Zeitpunkt der Veröffentlichung werden die Seite, ihre Daten und ihr Code in unabhängigen öffentlichen Archiven gesichert, damit sie auch dann verfügbar bleiben, wenn diese Website es nicht ist."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Diese Seite im Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.1.zip\">Der Daten-Download im Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">Das Code- und Daten-Repository bei Software Heritage</a>"
+  }
+ ]
+}
