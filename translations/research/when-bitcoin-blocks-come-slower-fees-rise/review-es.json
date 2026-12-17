@@ -1,277 +1,122 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "es",
- "translation_sha256": "b7e476380d2286c7e8a04605480e97af453297e6f1a609df70405481fab64c53",
- "source_sha256": "fe4d7055fe0b69f379f1111ac2b000653d32d07715fec7f4269feb285813b5ee",
+ "translation_sha256": "8624ea4489f4c28a69881bdc4a5864223a35a0c070eb6fd0d310ecce0bb698d1",
+ "source_sha256": "50e20a5e76953aafe19942d684399a7bcf4abf21350464d899f8d8d35214aede",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 95169,
- "tokens_in": 24343,
- "tokens_out": 8887,
- "cost_usd": 0.0688,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 103981,
+ "tokens_in": 26336,
+ "tokens_out": 7298,
+ "cost_usd": 0.0628,
  "usage": {
-  "prompt_tokens": 24343,
-  "completion_tokens": 8887,
-  "total_tokens": 33230,
+  "prompt_tokens": 26336,
+  "completion_tokens": 7298,
+  "total_tokens": 33634,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2693,
+   "cache_write_tokens": 4245,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5175,
+   "reasoning_tokens": 5863,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de las correcciones indicadas. La descripción omite dónde fue mayor la respuesta y qué tipo de concentración se estudió. Además, varios pasajes confunden las comisiones con las tasas de comisión, permiten interpretar mal las medidas de concentración o alteran el alcance de una limitación metodológica.",
+ "verdict": "Only after the fixes below. The description reports a change in fees rather than fee rates, and several passages risk misleading readers about how the study estimated the relationship or which questions remain unresolved.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "«Bloques de bitcoin más lentos» puede sugerir que cada bloque tarda más en procesarse o propagarse. El título se refiere a que los bloques llegan con menor frecuencia.",
+   "problem": "“Bloques menos frecuentes, comisiones más altas” omits Bitcoin and replaces the reported rise in fees with a comparison of fee levels.",
    "fix": "Cuando los bloques de bitcoin llegan con menor frecuencia, suben las comisiones"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "Se omite «most at the cheap end», un hallazgo sobre dónde fue mayor la variación, y «concentración» pierde la referencia a los pools de minería.",
-   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Las mayores variaciones se dieron en el extremo más barato del mercado. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
+   "problem": "“Las comisiones subieron” reports a rise in fees, not in fee rates. The description also drops Bitcoin, leaves out what is concentrated in “concentración,” and uses “llenado” for how full the blocks were rather than the process of filling them.",
+   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. El cambio fue mayor en el tramo de tasas más bajas. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "«Bloques de bitcoin más lentos» no indica que lo que cambia es la frecuencia con que llegan los bloques.",
-   "fix": "Cuando los bloques de bitcoin llegan con menor frecuencia, suben las comisiones"
+   "segment": 68,
+   "problem": "“Llenado” can make the heading sound as though the study asks how blocks are filled. The question is whether how full they are changes the fee response.",
+   "fix": "Ocupación de los bloques y concentración: ninguna de las dos preguntas está resuelta"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 11,
-   "problem": "«Las transacciones más baratas se movieron más» atribuye el cambio a las transacciones, y «un 79 % más» y «un 16 % más» dejan sin identificar la variable. Los porcentajes indican cuánto más altas fueron las tasas de comisión.",
-   "fix": "<b>Las tasas de comisión de las transacciones más baratas fueron las que más cambiaron:</b> fueron alrededor de un 79 % más altas en el extremo barato del mercado (<dfn>intervalo del 95 %</dfn>: de 46 % a 104 %) y alrededor de un 16 % más altas en el extremo caro (<dfn>intervalo del 95 %</dfn>: de 8 % a 24 %)."
+   "severity": "major",
+   "segment": 82,
+   "problem": "In “el rango cruza el cero, así que queda abierto,” the nearest subject of “queda abierto” is the range. The English says the question remains open, not that the interval is open.",
+   "fix": "En cuanto a la ocupación de los bloques, el intervalo cruza el cero, así que la pregunta sigue abierta."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 33,
-   "problem": "«Dispersión de 241 pares» puede leerse como una medida estadística de dispersión, no como la identificación del tipo de gráfico en el texto alternativo.",
-   "fix": "Gráfico de dispersión de 241 pares de periodos de dificultad consecutivos"
+   "segment": 97,
+   "problem": "“Mide la relación [...] en cada periodo de dos semanas” implies a separate estimate within each period. The study estimates the relationship using data across the periods.",
+   "fix": "Este estudio mide la relación entre la oferta y las comisiones con datos de todos los periodos de dos semanas de 2016 a 2024, en tres puntos del mercado de comisiones"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 39,
-   "problem": "«Dispersión de 241 pares» no identifica claramente la visualización como un gráfico de dispersión.",
-   "fix": "Gráfico de dispersión de 241 pares de periodos de dificultad consecutivos"
+   "segment": 131,
+   "problem": "“Interacción de la concentración sobre el rango intercuartílico del HHI” can be read as an interaction acting on the interquartile range. The range specifies how large a change in concentration the estimate represents.",
+   "fix": "H3 interacción de la concentración para un aumento del HHI igual a su rango intercuartílico, expresada como proporción de |pendiente|:"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 48,
-   "problem": "«Las transacciones más baratas se movieron más» se lee como un cambio en el movimiento de las transacciones, no en sus tasas de comisión.",
-   "fix": "Las tasas de comisión de las transacciones más baratas fueron las que más cambiaron"
+   "segment": 141,
+   "problem": "“Procesamiento por lotes” can mean generic back-office batch processing, not combining several payments in one transaction. “Aumento de comisiones” can mean market-wide fee increases rather than raising the fee offered for a pending transaction.",
+   "fix": "la agrupación de varios pagos en una sola transacción por parte de las plataformas de intercambio y la demanda de servicios, el aumento de la comisión ofrecida por una transacción pendiente y la selección de paquetes de transacciones"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "«Con bloques un 10 % más lentos» no deja claro que el 10 % corresponde al ritmo de llegada, no al tiempo de procesamiento de cada bloque.",
-   "fix": "Cuando los bloques llegaron con una frecuencia un 10 % menor,"
+   "severity": "major",
+   "segment": 149,
+   "problem": "“Cambio en la pendiente sobre el rango intercuartílico” can read as a change divided by the interquartile range. The range is the size of the change in concentration; the slope is the denominator.",
+   "fix": "Cambio en la pendiente asociado a un aumento de la concentración igual a su rango intercuartílico, expresado como proporción de la pendiente:"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 73,
-   "problem": "«Concentración (baja)» parece nombrar un grupo de periodos de baja concentración. Es el escenario de asignación que da el límite inferior de concentración.",
-   "fix": "Concentración (límite inferior)"
+   "segment": 163,
+   "problem": "“Cambio en la pendiente sobre el rango intercuartílico del HHI” leaves it unclear whether the estimate is for a change of that size or is divided by that range. The rule specifies the former and normalizes by the absolute slope.",
+   "fix": "H3: para cada límite de concentración, cambio en la pendiente asociado a un aumento del HHI igual a su rango intercuartílico, expresado como proporción de |pendiente| (un valor negativo corresponde a la dirección que predice la hipótesis de restricción)."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 74,
-   "problem": "«Concentración (alta)» parece nombrar un grupo de periodos de alta concentración. Es el escenario de asignación que da el límite superior de concentración.",
-   "fix": "Concentración (límite superior)"
+   "segment": 181,
+   "problem": "“Medida sobre cada periodo de dificultad” can suggest that the slope was estimated separately for each period. The comparison is between one estimate based on nine years of periods and earlier work based on two episodes.",
+   "fix": "estimada con datos de todos los periodos de dificultad a lo largo de nueve años, en lugar de basarse en dos episodios"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 79,
-   "problem": "«Concentración (baja)» puede confundirse con un nivel observado bajo, en vez del escenario del límite inferior.",
-   "fix": "Concentración (límite inferior)"
+   "segment": 182,
+   "problem": "“Mide la relación [...] en cada periodo de dos semanas” implies a separate estimate within each period rather than an estimate based on data across the periods.",
+   "fix": "Este estudio mide la relación entre la oferta y las comisiones con datos de todos los periodos de dos semanas de 2016 a 2024, en tres puntos del mercado de comisiones"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 80,
-   "problem": "«Concentración (alta)» puede confundirse con un nivel observado alto, en vez del escenario del límite superior.",
-   "fix": "Concentración (límite superior)"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 82,
-   "problem": "«La medida alta» y «la medida baja» pueden leerse como valores altos y bajos de concentración. Lo que queda a un lado del cero o lo cruza son los intervalos de dos escenarios de asignación distintos.",
-   "fix": "Para la concentración, nuestra regla exigía que coincidieran los resultados de ambas medidas: el intervalo del escenario del límite superior queda por completo a la derecha de cero (una respuesta más débil, lo contrario de lo que predice la hipótesis de restricción), pero el intervalo del escenario del límite inferior cruza el cero, así que esa pregunta también sigue abierta."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 84,
-   "problem": "«Un solo pool que lo hiciera no aparecería necesariamente» sugiere que el pool podría no figurar en los totales. La limitación es que su conducta podría no reflejarse en ellos.",
-   "fix": "No puede demostrar que los pools nunca retengan espacio y, si un solo pool lo hiciera, esa conducta no se reflejaría necesariamente en estos totales."
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 86,
-   "problem": "«Casi siempre» es más fuerte que «mostly»: pasa de indicar lo que ocurrió la mayor parte del tiempo a decir que hubo muy pocas excepciones.",
-   "fix": "En 2025 y 2026, las comisiones en el punto medio del mercado se mantuvieron la mayor parte del tiempo en el nivel más bajo que suelen pagar las billeteras."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 88,
-   "problem": "«No podemos descartar cualquier otra influencia» puede entenderse como que no es posible descartar ninguna. El inglés dice que no se pueden descartar todas.",
-   "fix": "pero no podemos descartar todas las demás influencias que puedan afectar a ambas variables."
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 92,
-   "problem": "«La prueba de la concentración quedó sin resolver» puede sugerir que la prueba quedó pendiente. «En sentido contrario a la restricción» tampoco distingue entre un resultado contrario a la predicción de la hipótesis y un resultado que descarte la restricción.",
-   "fix": "La prueba sobre la concentración dejó la pregunta sin resolver; un análisis de sensibilidad que tuvo en cuenta el paso del tiempo apuntó en el sentido contrario al que predice la hipótesis de restricción."
-  },
-  {
-   "id": "F18",
-   "severity": "critical",
-   "segment": 99,
-   "problem": "«Puesto a prueba en los periodos de 2027» suena a una comprobación ya realizada y no indica qué se pondrá a prueba. Es una pregunta para un estudio futuro con datos aún no examinados.",
-   "fix": "Al poner a prueba esta relación con los datos de los periodos de 2027, que nadie ha visto aún, ¿se seguirá observando que las comisiones suben cuando los bloques llegan con menor frecuencia?"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 100,
-   "problem": "«Cuando el piso de comisiones se impone» puede sugerir que alguien impone un mínimo. «When the fee floor binds» se refiere a cuando el piso limita efectivamente cuánto pueden bajar las comisiones.",
-   "fix": "Cuando el piso de comisiones limita cuánto pueden bajar las comisiones, ¿cuánto espacio de bloque queda sin usar y quién paga por encima del piso?"
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 110,
-   "problem": "«Nuestra prueba […] quedó sin resolver» puede hacer pensar que la prueba no se completó. Se completó, pero no resolvió si se cumplía la predicción.",
-   "fix": "Nuestra prueba no permitió resolver si se cumplía la predicción de que la restricción haría las comisiones más sensibles cuando la minería está concentrada, y nada de lo que hay aquí mide las intenciones de nadie."
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 112,
-   "problem": "«Casi siempre» refuerza «mostly» y, con ello, la premisa de que las comisiones tenían poco margen para responder.",
-   "fix": "Las comisiones en el punto medio del mercado se mantuvieron la mayor parte del tiempo en el piso, donde quizá tenían poco margen para responder a la oferta."
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 131,
-   "problem": "«Δlog comisión<sub>q</sub>» identifica la variable dependiente como la comisión total. La definición inmediatamente anterior establece que es la tasa de comisión del percentil q.",
-   "fix": "Δlog(tasa de comisión<sub>q</sub>) = a + b·Δlog(bloques/día) + c·(rendimiento logarítmico del precio de BTC)"
-  },
-  {
-   "id": "F23",
-   "severity": "critical",
-   "segment": 139,
-   "problem": "«Salgan de los bloques confirmados» sugiere que se retiran transacciones ya confirmadas. El mecanismo de selección consiste en que las transacciones con tasas más bajas dejen de incluirse en esos bloques, aun sin cambios en las pujas.",
-   "fix": "Que las transacciones con tasas de comisión más bajas dejen de incluirse en los bloques confirmados puede subir el p10 del bloque aunque nadie cambie su puja, así que tanto la puja como la selección son mecanismos posibles."
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 141,
-   "problem": "«Sus reajustes de precio» puede entenderse como cambios en el precio de las billeteras, y «agrupamiento de pagos» restringe «exchange batching» a pagos, algo que el original no especifica. Además, «algunos» puede referirse solo a los cambios de protocolo, cuando el alcance es la lista de alternativas.",
-   "fix": "las comisiones predeterminadas de las billeteras y el reajuste de comisiones, el procesamiento por lotes de las plataformas de intercambio y la demanda de servicios, el aumento de comisiones y la selección de paquetes, y cambios de protocolo como SegWit pueden cambiar la distribución de las tasas de comisión de las transacciones confirmadas o cuánto cabe en un bloque. Algunos de estos factores inciden sobre todo en el extremo barato."
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 142,
-   "problem": "«Variantes de longitud de bloque» puede entenderse como variantes del tamaño de los bloques de Bitcoin. Aquí se trata de la longitud de los bloques de remuestreo.",
-   "fix": "Una auditoría que repitió los 2000 remuestreos (también con las variantes de longitud de los bloques de remuestreo y de definición de bloque lleno)"
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 160,
-   "problem": "«Dividiendo en la mediana de la ventana de la proporción de bloques llenos (≥ 3 998 000 WU)» no distingue claramente el criterio para separar los periodos del umbral de peso que define un bloque lleno.",
-   "fix": "H2: pendiente(más llenos) − pendiente(menos llenos) como proporción de |pendiente de la mediana|. Los periodos se separan según si su proporción de bloques llenos supera o no la mediana de la ventana de prueba. Se consideran llenos los bloques con peso ≥ 3 998 000 WU. Respaldada si el límite superior ≤ −25 %; otras clases en el protocolo."
-  },
-  {
-   "id": "F27",
-   "severity": "critical",
-   "segment": 163,
-   "problem": "«Dirección material de restricción» no distingue el sentido de la interacción de su magnitud. «Ambos son opuestos» también puede leerse como que los dos escenarios apuntan en sentidos opuestos entre sí, en vez de en sentido contrario a la predicción.",
-   "fix": "Cinco clases mutuamente excluyentes por límite. En conjunto, «compatible» solo si ambos límites muestran una interacción de magnitud relevante en el sentido que predice la hipótesis de restricción; «no respaldada» solo si, para ambos límites, la clasificación es «dirección opuesta a la predicción» o «sin interacción material»; en otro caso, sin resolver."
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "«El denominador de la pendiente» indica que se mantiene fijo un componente del cálculo de la pendiente. Lo que se mantiene fijo es la pendiente que se usa como denominador al expresar los efectos de concentración.",
-   "fix": "los intervalos de concentración tratan como fija la pendiente que se usa como denominador."
-  },
-  {
-   "id": "F29",
-   "severity": "critical",
-   "segment": 176,
-   "problem": "«Un percentil de comisión igual a cero» puede entenderse como un percentil de las comisiones totales. El criterio de exclusión se aplica al percentil de la tasa de comisión definido en el segmento anterior.",
-   "fix": "Se descartan los pares sin rendimiento del precio o con un percentil de la tasa de comisión igual a cero."
-  },
-  {
-   "id": "F30",
-   "severity": "critical",
-   "segment": 178,
-   "problem": "«Registrada antes de ver cualquier resultado» permite que los resultados ya se hubieran producido y solo no se hubieran visto. El original sitúa el commit de la lista antes de que hubiera resultados sobre comisiones.",
-   "fix": "cotejadas con una lista de pools guardada mediante un commit antes de que se obtuviera ningún resultado sobre comisiones."
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 178,
-   "problem": "«Cada bloque […] es un minero distinto» y «todos ellos son un único minero» presentan como identidades lo que el método trata como asignaciones hipotéticas.",
-   "fix": "Límite inferior: cada bloque sin etiqueta o sin coincidencia se asigna a un minero distinto; límite superior: todos esos bloques se asignan a un único minero aparte."
-  },
-  {
-   "id": "F32",
-   "severity": "critical",
-   "segment": 179,
-   "problem": "«Poco informativo» atribuye alguna utilidad a la medida. «Uninformative» dice que no aporta información útil como medida de la oferta.",
-   "fix": "<b>Excluido de la interpretación:</b> el peso utilizado de los bloques por día como medida de la oferta (depende de la demanda, por lo que no aporta información útil sobre la oferta); se registró durante la exploración."
-  },
-  {
-   "id": "F33",
-   "severity": "major",
-   "segment": 181,
-   "problem": "«Esa prueba quedó sin resolver» puede sugerir que la prueba no se completó. El original indica que se completó sin resolver la pregunta.",
-   "fix": "y esa prueba dejó la pregunta sin resolver."
-  },
-  {
-   "id": "F34",
-   "severity": "major",
-   "segment": 201,
-   "problem": "«Percentiles de comisión» puede hacer que se busquen percentiles de comisiones totales en la tabla. La medida definida y utilizada en el estudio es el percentil de la tasa de comisión.",
-   "fix": "percentiles de la tasa de comisión"
+   "segment": 189,
+   "problem": "“Comprobaciones de investigación previa” can read as checks carried out earlier rather than checks of prior research. “Fase A al abrir” does not specify that phase A took place at the start of the study.",
+   "fix": "Revisión de trabajos previos: fase A al inicio del estudio; fase B sobre la restricción de capacidad antes de congelar el protocolo"
   }
  ],
  "could_not_verify": [
-  "No se proporcionaron los gráficos ni los materiales enlazados, por lo que la revisión se limita a los rótulos, las descripciones y los enlaces de los segmentos.",
-  "No consta si el texto del enlace del segmento 120 coincide con el título oficial de la página citada o si es solo una descripción del enlace."
+  "Segment 163: The English does not make clear whether one H3 bound classified as opposite and the other as having no material interaction would count as “not supported.” The supplied segments do not resolve that reading."
  ],
  "responses": {}
 }
