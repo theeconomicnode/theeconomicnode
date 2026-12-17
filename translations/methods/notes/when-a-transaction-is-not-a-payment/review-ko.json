@@ -1,47 +1,59 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "ko",
- "translation_sha256": "e3059832ee68afa1173cd87581200dc2b4ddb58e0599b2628b60d5d6bd4255d8",
- "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
- "round": 3,
+ "translation_sha256": "baece724f32ba1a72c74d47f7ed254d71de8e661b565bd8f73fc72197d40ba78",
+ "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 28236,
- "tokens_in": 7153,
- "tokens_out": 2598,
- "cost_usd": 0.0201,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36138,
+ "tokens_in": 8942,
+ "tokens_out": 1848,
+ "cost_usd": 0.0182,
  "usage": {
-  "prompt_tokens": 7153,
-  "completion_tokens": 2598,
-  "total_tokens": 9751,
+  "prompt_tokens": 8942,
+  "completion_tokens": 1848,
+  "total_tokens": 10790,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2368,
+   "reasoning_tokens": 1464,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation should keep the proposed explanation in segment 24 as broad as it is in the English.",
+ "verdict": "Only after the fixes below. Restore the cited study’s English title, make clear that the eligibility filter excludes outputs designed to carry data, and remove the added qualifier from the withdrawal hypothesis.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
+   "segment": 5,
+   "problem": "The citation uses only “비트코인으로 가격을 매기는 사람이 있는가?” The glossary requires citations of the project’s own pages to retain the English title followed by the Korean translation in square brackets.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [비트코인으로 가격을 매기는 사람이 있는가?]</a>"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“데이터를 담는 출력이 아니며” can be read as excluding any output that contains data. The English excludes the specific class of outputs designed to carry data.",
+   "fix": "데이터 운반용 출력이 아니며"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
    "segment": 24,
-   "problem": "\"달러 기준 금액으로 일괄 처리된 비트코인 출금\" adds \"Bitcoin\" as an explicit qualifier and can read as if the dollar amount determines how the withdrawals are batched. In the English, the withdrawals are batched, and \"dollar amounts\" describes the amounts withdrawn.",
-   "fix": "또는 단지 달러 기준 금액을 출금하는 건이 일괄 처리에 더 많이 포함됐다는 뜻일 수도 있습니다."
+   "problem": "“비트코인 출금” adds a qualifier to the alternative hypothesis. The English says only that more withdrawals of dollar amounts may have been batched.",
+   "fix": "단지 달러 기준 금액의 출금 중 일괄 처리된 건이 늘었다는 뜻일 수도 있습니다."
   }
  ],
  "could_not_verify": [
-  "The annual table rows and Python script referred to in the text were not included in the supplied segments."
+  "The table body and the Python script referenced in the note were not included, so their wording and consistency with the surrounding text could not be checked."
  ],
- "responses": {
-  "F1": "rejected: round 3 (last); nuance; 비트코인 출금 makes explicit what the English implies (withdrawals of bitcoin in dollar amounts)"
- }
+ "responses": {}
 }

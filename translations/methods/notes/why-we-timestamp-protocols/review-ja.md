@@ -1,17 +1,18 @@
 # Translation review: /ja/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `d5a64435c10cb2c37c45a6fc3a53dd3ed404516edef80024e69f41f5d2dc2dfc`; 8524 tokens in, 3337 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ae6ba80cc192c989f906d0a3809332bb7f605b59134066d6b7e4fb2db66b853e`; 10076 tokens in, 2526 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. The Japanese title of the second study should distinguish on-chain spending from general use.
+Only after the fixes below. The translation should preserve both the requirement that a result pass the designated tests and the distinction between spending coins and using them more generally.
 
 ## Findings
 
-- **F1** (major, segment 39): 「頻繁に使われる」 can mean that the coins are used more often in general. In the English study title, “spent” refers to the specific on-chain event of a coin being used as a transaction input.  
-  Proposed fix: <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins are spent more often</a> [ビットコインでは、少額のコインのほうがトランザクションの入力として使われる頻度が高い]
+- **F1** (major, segment 36): 「その結果の合否を判定するために事前に定めた検定」 describes tests used to decide whether the result passed or failed. It loses the point that these were the tests the result was meant to pass.  
+  Proposed fix: 公開された結果を、その結果が通過すべきものとされていた検定と照らし合わせたりする
+- **F2** (major, segment 39): In the bracketed study title, 「頻繁に使われる」 means “are used more often.” That is broader than “are spent more often” and can be read as a finding about general use rather than spending.  
+  Proposed fix: [ビットコインでは、少額のコインのほうが頻繁に支出される]
 
 ## Could not verify
 
-- Segment 9: The English does not specify whether “output size” means the output’s monetary value or its serialized size. The Japanese leaves that distinction open as well.
-- Segments 24–25: The two OpenTimestamps commands are referenced but are not included in the supplied segments.
+- The two OpenTimestamps commands described in segments 24–25 are not included in the supplied material, so their text and order could not be checked.

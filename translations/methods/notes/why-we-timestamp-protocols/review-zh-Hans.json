@@ -1,56 +1,52 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "zh-Hans",
- "translation_sha256": "61c686fb786c374904605d58054fa0718d2b2de234bfb2bbf26696eec4f4c53b",
- "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
- "round": 3,
+ "translation_sha256": "37e80f8f9879bb4d36a98f918ad2b64bf4b5606d673e679810ff6f4962c7cd27",
+ "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 30038,
- "tokens_in": 7621,
- "tokens_out": 3351,
- "cost_usd": 0.0244,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 36910,
+ "tokens_in": 9173,
+ "tokens_out": 2778,
+ "cost_usd": 0.0231,
  "usage": {
-  "prompt_tokens": 7621,
-  "completion_tokens": 3351,
-  "total_tokens": 10972,
+  "prompt_tokens": 9173,
+  "completion_tokens": 2778,
+  "total_tokens": 11951,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2546,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2974,
+   "reasoning_tokens": 2388,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation narrows the disclosure about what has not yet been demonstrated and can overstate how many other protocols were timestamped late.",
+ "verdict": "Only after the fixes below. The description makes the pre-run timing apply to the Bitcoin timestamp as well as to writing down the tests, and the disclosure heading obscures what had not yet been demonstrated to people outside the project.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 36,
-   "problem": "“尚未在已发表的研究中得到展示” limits “Not yet demonstrated” to what has been shown in published studies. The disclosure is that outsiders have not yet been able to perform the checks at all, not merely that the checks have not been demonstrated in a publication.",
-   "fix": "<b>尚未得到外部验证：</b>"
+   "segment": 2,
+   "problem": "“在执行确认检验之前写下每项研究的检验并在比特币上加盖时间戳” makes both actions occur before the confirming run. The English puts the timing condition on writing down the tests without explicitly extending it to the Bitcoin timestamp. That distinction matters because segment 39 discloses timestamps made after the run.",
+   "fix": "我们为什么在确认阶段的检验开始前写明每项研究的检验，又为什么在比特币上为这些检验加盖时间戳；这样做能证明什么，以及我们在哪些地方做得不够。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 39,
-   "problem": "“自12月10日以来冻结的其他几份方案” can be read as referring to the entire remaining set of protocols frozen since December 10. The English says several other protocols were timestamped late, without saying whether that was all of them.",
-   "fix": "自12月10日以来冻结的方案中，还有几份也是在各自的检验结束后才加盖时间戳的。"
+   "segment": 36,
+   "problem": "“尚未在已发表的研究中得到展示” adds a restriction to where the procedure has been shown. The point of “Not yet demonstrated” is that people outside the project had not yet been able to check the procedure, not simply that it had not been presented in a published study.",
+   "fix": "<b>尚未经项目外人员核验：</b>"
   }
  ],
  "could_not_verify": [
-  "Segment 9: The English does not specify whether “output size” means the amount of a transaction output or its serialized size. “输出大小” leaves that distinction open as well.",
-  "Segments 24–25: The two OpenTimestamps commands are referred to but not included in the supplied segments, so their preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation could not be checked."
  ],
- "responses": {
-  "F1": "rejected: round 3 of 3; reverses the fix made for the previous round's finding on this label (which asked to drop \"尚未得到外部验证\"); the paragraph that follows states exactly what outsiders could not yet check.",
-  "F2": "rejected: round 3 of 3; \"其他几份方案\" means several other protocols, matching \"Several other protocols\"; it does not say all."
- }
+ "responses": {}
 }

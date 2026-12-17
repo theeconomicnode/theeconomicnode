@@ -1,48 +1,52 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "ja",
- "translation_sha256": "d5a64435c10cb2c37c45a6fc3a53dd3ed404516edef80024e69f41f5d2dc2dfc",
- "source_sha256": "041bda2c99136e8d595842b01fc2fba999ffb8ff11e0fdaf7af91c867dcfa427",
- "round": 3,
+ "translation_sha256": "ae6ba80cc192c989f906d0a3809332bb7f605b59134066d6b7e4fb2db66b853e",
+ "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 33585,
- "tokens_in": 8524,
- "tokens_out": 3337,
- "cost_usd": 0.0252,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 40457,
+ "tokens_in": 10076,
+ "tokens_out": 2526,
+ "cost_usd": 0.0227,
  "usage": {
-  "prompt_tokens": 8524,
-  "completion_tokens": 3337,
-  "total_tokens": 11861,
+  "prompt_tokens": 10076,
+  "completion_tokens": 2526,
+  "total_tokens": 12602,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3043,
+   "reasoning_tokens": 2199,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The Japanese title of the second study should distinguish on-chain spending from general use.",
+ "verdict": "Only after the fixes below. The translation should preserve both the requirement that a result pass the designated tests and the distinction between spending coins and using them more generally.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
+   "segment": 36,
+   "problem": "「その結果の合否を判定するために事前に定めた検定」 describes tests used to decide whether the result passed or failed. It loses the point that these were the tests the result was meant to pass.",
+   "fix": "公開された結果を、その結果が通過すべきものとされていた検定と照らし合わせたりする"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
    "segment": 39,
-   "problem": "「頻繁に使われる」 can mean that the coins are used more often in general. In the English study title, “spent” refers to the specific on-chain event of a coin being used as a transaction input.",
-   "fix": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [ビットコインでは、少額のコインのほうがトランザクションの入力として使われる頻度が高い]"
+   "problem": "In the bracketed study title, 「頻繁に使われる」 means “are used more often.” That is broader than “are spent more often” and can be read as a finding about general use rather than spending.",
+   "fix": "[ビットコインでは、少額のコインのほうが頻繁に支出される]"
   }
  ],
  "could_not_verify": [
-  "Segment 9: The English does not specify whether “output size” means the output’s monetary value or its serialized size. The Japanese leaves that distinction open as well.",
-  "Segments 24–25: The two OpenTimestamps commands are referenced but are not included in the supplied segments."
+  "The two OpenTimestamps commands described in segments 24–25 are not included in the supplied material, so their text and order could not be checked."
  ],
- "responses": {
-  "F1": "rejected: round 3 of 3; the bracketed gloss is a plain-language rendering of the title; the study itself defines spending, and the round-2 fix to this gloss addressed the size-trend issue."
- }
+ "responses": {}
 }

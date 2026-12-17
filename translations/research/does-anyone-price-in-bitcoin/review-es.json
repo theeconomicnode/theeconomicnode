@@ -1,55 +1,95 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "es",
- "translation_sha256": "1a271955ea2f287958621c25826a02707e8ad286568cb49f002efffd0ea63fb0",
- "source_sha256": "7eaaaf4d72116f3755a8d1056af4809da9f171cd2efe6ad7e895c9f7c61d2e9f",
+ "translation_sha256": "fa549db69805e9dfa45e5f341684beaab1c6d4795fa47bfc3ed2fb762401831e",
+ "source_sha256": "d4cb1f9b44682c3ef0e375873b2a63054d1f6d883032cc777e754225eb12b580",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 135803,
- "tokens_in": 36135,
- "tokens_out": 6270,
- "cost_usd": 0.0675,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 146626,
+ "tokens_in": 38715,
+ "tokens_out": 7536,
+ "cost_usd": 0.0764,
  "usage": {
-  "prompt_tokens": 36135,
-  "completion_tokens": 6270,
-  "total_tokens": 42405,
+  "prompt_tokens": 38715,
+  "completion_tokens": 7536,
+  "total_tokens": 46251,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5802,
+   "reasoning_tokens": 6440,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas. La descripción debe precisar qué importes se estudian y que las predicciones se pusieron a prueba. La frase inicial debe ajustarse al límite de 30 palabras que declara el propio registro de revisiones.",
+ "verdict": "Only after the fixes below. The Spanish description omits what was measured and blurs the distinction between using predictions and testing them. The chart explanation, licensing disclosure, and revision log also need corrections before publication as a labelled translation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "«Los importes pequeños» omite que se trata de importes en bitcoin, no de importes monetarios en general. «Usamos todos los bloques desde 2010 y predicciones congeladas» tampoco dice expresamente que las predicciones se pusieron a prueba.",
-   "fix": "Los importes pequeños en bitcoin, ¿son hoy redondos en dólares o en bitcoin? Usamos todos los bloques desde 2010 para poner a prueba predicciones congeladas antes de abrir los datos."
+   "problem": "«Los importes pequeños» leaves out that these are bitcoin amounts. «Usamos […] predicciones» says the predictions were used, without saying they were tested.",
+   "fix": "¿Los importes pequeños de bitcoin son hoy redondos en dólares o en bitcoin? Examinamos todos los bloques desde 2010 y pusimos a prueba predicciones congeladas antes de abrir los datos."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 7,
-   "problem": "La frase que empieza con «Los pagos pequeños en bitcoin» tiene 35 palabras, aunque el segmento 345 afirma que se acortó a 30 palabras o menos.",
-   "fix": "<b>Hoy, los pagos pequeños en bitcoin son redondos más veces en dólares que en las principales unidades redondas de bitcoin, principalmente porque estos últimos importes son ahora mucho menos frecuentes.</b>"
+   "segment": 69,
+   "problem": "«Los dólares se adelantaron antes, en 2020–22» describes a crossover rather than a lead throughout that period. «2023–24 quedaron demasiado igualados» reads as a comparison between the two years, rather than between the two measures in each year.",
+   "fix": "En los días tranquilos, los dólares ya iban por delante en 2020–22, pero en 2023–24 las dos medidas estuvieron demasiado igualadas para determinar cuál iba por delante, así que la regla que fijamos de antemano sitúa la ventaja duradera en 2025."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 296,
+   "problem": "«No son nuestras y no podemos distribuirlas bajo otra licencia» turns a statement about lacking authority to relicense the price series into separate claims about ownership and distribution.",
+   "fix": "No tenemos derecho a otorgar una nueva licencia para las dos series de precios:"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 333,
+   "problem": "«Una revisión con formato de informe de evaluación académica» says the report looked like an academic evaluation. «Referee-style review» describes how the review was conducted, not how its report was formatted. «Auditoría en ese formato» repeats the shift.",
+   "fix": "Replace «una revisión con formato de informe de evaluación académica» with «una revisión al estilo de un evaluador académico», and «auditoría en ese formato R1, R7» with «auditoría al estilo de un evaluador académico R1, R7»."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 349,
+   "problem": "In «no de &quot;Kappos et al.&quot;, como se indicó al principio», the last clause can be read as saying that the original entry already gave the corrected attribution. The English says the original entry credited Kappos et al.",
+   "fix": "Cita corregida: arXiv 2403.00523 es de Hugo Schnoering, Pierre Porthaux y Michalis Vazirgiannis. En un principio se atribuyó a &quot;Kappos et al.&quot;."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 353,
+   "problem": "«Invierten un resultado» implies that a check produces the opposite result. «Overturn a result» also covers checks under which the original result no longer holds, without establishing the opposite.",
+   "fix": "incluidas las que debilitan un resultado o hacen que deje de sostenerse, y las que nunca se probaron."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 353,
+   "problem": "«Cada fuente leída indica ahora» can make readers think the cited works themselves were updated to discuss this study. The revision adds that comparison to this study’s discussion of each source.",
+   "fix": "Al presentar cada fuente leída, el estudio indica ahora también cómo se relaciona su resultado con esa fuente (control de publicación 29, visible en el índice de investigación)."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 354,
+   "problem": "«Resultados ya publicados […] en sus resultados» loses the distinction between results published on the page and results published in the study’s output files.",
+   "fix": "La tabla vuelve a presentar resultados ya publicados en esta página o en los archivos de resultados del estudio."
   }
  ],
  "could_not_verify": [
-  "Segmento 127: «first lead in 2025» no puede leerse literalmente como la primera ventaja, porque la misma frase registra una ventaja en 2020–22 en los días tranquilos. «La ventaja sostenida» sigue la regla descrita en el segmento 241; no se pudo verificar si el original pretendía usar «first lead» como abreviatura de esa regla."
+  "Whether the link text in segment 99 is the title of the linked methods note or descriptive text. The glossary requires the English title followed by the Spanish translation in square brackets if it is a title.",
+  "The full contents of the charts and tables, including the alternatives table mentioned in segment 353, and the contents of the linked files were not supplied."
  ],
- "responses": {
-  "F1": "rejected: repeats a finding declined in two earlier rounds; the suggested description exceeds the 160-character limit.",
-  "F2": "rejected: the 30-word rule applies to the English sentence; the Spanish keeps the same single sentence and meaning, and Spanish runs longer."
- }
+ "responses": {}
 }

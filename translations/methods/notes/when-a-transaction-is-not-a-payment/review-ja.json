@@ -1,80 +1,59 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "ja",
- "translation_sha256": "7b41549ced2a2c46e72c31964fd273a84f54fc5830b07e719c9f3ee619500a59",
- "source_sha256": "3069f149fa6fec7b331955c1f9b5554b9ceb8fcd54b6e2a255b096b9698c44dc",
- "round": 3,
+ "translation_sha256": "89261ed69231ae7e5ebe905bd9695cb46a5efec8f66af75b562c8ec8c0dc255d",
+ "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 29556,
- "tokens_in": 7536,
- "tokens_out": 4438,
- "cost_usd": 0.0297,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37485,
+ "tokens_in": 9331,
+ "tokens_out": 4108,
+ "cost_usd": 0.0299,
  "usage": {
-  "prompt_tokens": 7536,
-  "completion_tokens": 4438,
-  "total_tokens": 11974,
+  "prompt_tokens": 9331,
+  "completion_tokens": 4108,
+  "total_tokens": 13439,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3711,
+   "reasoning_tokens": 3614,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish a result-type label from a result, preserve the explanation of how transactions spend outputs, and state more precisely what the data and the structural classification cannot identify.",
+ "verdict": "Only after the fixes below. The translation must retain the cited study’s English title and distinguish filtering transactions by shape from inferring which purposes are possible.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 7,
-   "problem": "「結果の種類も持たず」 reads as another way of saying the note has no results. The English makes a separate point: the note is not assigned a result-type label.",
-   "fix": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの仕事の進め方を説明するものです。結果は報告せず、結果の種類を示すラベルも付かず、研究としても数えません。"
+   "segment": 5,
+   "problem": "The link text «ビットコイン建てで価格を付ける人はいるのか？» replaces the cited study’s English title. The glossary requires the English title followed by the Japanese translation in square brackets.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin? [ビットコイン建てで価格を付ける人はいるのか？]</a>"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 9,
-   "problem": "「以前の出力（その入力）を使い」 says the transaction uses earlier outputs, without making clear that it spends them. This distinction matters in an explanation of transaction mechanics.",
-   "fix": "ビットコインのトランザクションは、過去の出力を入力として消費し、新しい出力を作ります。"
+   "segment": 13,
+   "problem": "«一つの大きな出力» says the resulting output is large in absolute terms. The English says it is larger than the individual small coins being combined.",
+   "fix": "小さなコインを多数持つウォレットは、それらを、元の各コインよりも金額の大きい一つの出力にまとめることができます。"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 17,
-   "problem": "「パターンの組み合わせは一定ではありません」 suggests that which patterns occur together changes. Here, “the mix” refers to how common the different patterns are relative to one another.",
-   "fix": "これらのパターンの構成比は一定ではありません。"
-  },
-  {
-   "id": "F4",
    "severity": "critical",
    "segment": 26,
-   "problem": "「どのような用途のトランザクションが混在し得るかは絞れます」 says that shape can rule out some possible uses, and 「個々のトランザクションの目的までは」 limits the caveat to individual transactions. The English says only that shape narrows the mix and does not identify purpose.",
-   "fix": "形による分類で混在の幅は狭まりますが、形から目的を特定することはできません。"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "「データではそれを切り分けられない」 leaves it unclear whether 「それ」 refers to change outputs or to the shifts in the two shares. The English states that the data cannot separate change from the other outputs.",
-   "fix": "そしてデータからはお釣りの出力を他の出力と区別できないことを明記しています。"
+   "problem": "«各グループにどのような用途のトランザクションが混在し得るかは絞れます» says that classifying transactions by shape narrows the possible purposes within each group. The English says shape narrows the mix of transactions under consideration, not the set of purposes they could serve.",
+   "fix": "形で分類すると、まとめて分析するトランザクションの範囲は絞れます。ただし、トランザクションの目的は特定できません。"
   }
  ],
  "could_not_verify": [
-  "Whether the description in segment 2 is displayed on the page before segment 5, which determines where the glossary’s first-use form 出力（アウトプット） belongs.",
-  "The table’s data rows and the script body, neither of which was supplied."
+  "The table’s data rows and the Python script body were not included in the supplied segments, so those portions could not be checked."
  ],
- "responses": {
-  "F1": "rejected: round 3 (last); nuance; 結果の種類も持たず renders 'carries no result type' and is read as a separate clause",
-  "F2": "rejected: round 3 (last); 使い follows the English plain 'uses'; spending is explained in the next sentence",
-  "F3": "rejected: round 3 (last); 組み合わせ is a fair rendering of 'the mix'; the table that follows shows the shares",
-  "F4": "rejected: round 3 (last); the translation says shape narrows which uses may be mixed in each group and does not identify the purpose, which is what the English says",
-  "F5": "rejected: round 3 (last); the English has the same 'it' ('the data cannot separate it'); それ refers to the change just named"
- }
+ "responses": {}
 }

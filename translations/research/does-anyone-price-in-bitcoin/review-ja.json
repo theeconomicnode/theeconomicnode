@@ -1,79 +1,88 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "ee3726588088a1c9d934b7899a32a4e634a8de12c61f98773d521fe8b1d595e5",
- "source_sha256": "7eaaaf4d72116f3755a8d1056af4809da9f171cd2efe6ad7e895c9f7c61d2e9f",
+ "translation_sha256": "93578ca8bbbbfd395dcc7fe99a7624108890ae48f4417b9700145777d5d183c7",
+ "source_sha256": "d4cb1f9b44682c3ef0e375873b2a63054d1f6d883032cc777e754225eb12b580",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 146214,
- "tokens_in": 40911,
- "tokens_out": 10167,
- "cost_usd": 0.0917,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 157309,
+ "tokens_in": 43615,
+ "tokens_out": 9107,
+ "cost_usd": 0.0892,
  "usage": {
-  "prompt_tokens": 40911,
-  "completion_tokens": 10167,
-  "total_tokens": 51078,
+  "prompt_tokens": 43615,
+  "completion_tokens": 9107,
+  "total_tokens": 52722,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 9209,
+   "reasoning_tokens": 8069,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Japanese summary should state the current gap between the two measures without implying that dollar rounding itself became more frequent. The methods text should also preserve the distinction between a limited set of dollar targets and a limited dollar range, and retain the original qualification about what can happen on calm days.",
+ "verdict": "Only after the fixes below. The dollar-rounding rule can be misread in two places, and the wording about the main comparison and the revision history needs to be made precise before publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 7,
-   "problem": "「ドルで切りのいい金額のほうが多くなっています」 can imply that dollar-round amounts themselves became more frequent. The English reports that they are now more frequent than amounts meeting the main bitcoin measure, and attributes that lead mainly to the decline in bitcoin rounding.",
-   "fix": "<b>現在、ビットコインの少額の支払いでは、ドルで切りのいい金額の割合が、ビットコインの主な刻みで切りのいい金額の割合を上回っています。主な理由は、そうしたビットコインで切りのいい金額が以前よりずっとまれになったことです。</b>"
+   "segment": 87,
+   "problem": "「切りのいいドル額…の 1% 以内」 can mean an amount no greater than 1% of the reference figure. The English counts amounts within 1% of that figure, not amounts below 1% of it.",
+   "fix": "その日の終値で換算した金額が、切りのいいドル額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた額）から 1% 以内の範囲にある出力を数えます。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 30,
-   "problem": "「本物だがもろい証拠」 makes the contrast sound like one between authentic and possibly inauthentic evidence. The English says that the chain provides genuine evidence, but that the evidence is not robust.",
-   "fix": "人々がどの通貨を基準に金額を考えているかについて、チェーンから確かに証拠は得られますが、その証拠は頑健ではありません。"
+   "segment": 89,
+   "problem": "「見出しの数値には 10,000 sats を使い」 can read as though 10,000 sats is the value reported in the headline. It is the rounding criterion for the main comparison.",
+   "fix": "主な比較では 10,000 sats の整数倍を基準とし、1,000 sats の基準での結果も併記することを事前に決めていました。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 149,
-   "problem": "「基準額の範囲は狭く」 suggests a narrow range of dollar values. The English says that the set of eligible round-dollar targets is restricted: values such as $30, $40 and $75 do not qualify.",
-   "fix": "ドル側では切りのいい額として採用する基準額が限られており（30 ドル、40 ドル、75 ドルは数えません）、一方、10,000 sats の整数倍はすべて数えます。"
+   "segment": 143,
+   "problem": "「見出しの数値」 labels the 10,000-sat criterion as a reported number rather than the criterion used for the main comparison.",
+   "fix": "10,000 sats の整数倍（主な比較で用いる基準）、または 1,000 sats の整数倍（結果を併記する基準）"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 193,
-   "problem": "「外れるものがなくなるわけではありません」 states that misses do not disappear. In this segment, “though some still can” says that misses remain possible, without asserting that they were observed.",
-   "fix": "そうした日には、±1% の帯から外れるドルで切りのいい金額は少なくなりますが、それでも帯から外れることはあり得ます。"
+   "segment": 148,
+   "problem": "「切りのいい額の 1% 以内」 can be read as a ceiling of 1% of the reference amount, rather than a band around it. This obscures the distinction between the relative dollar test and the absolute bitcoin test.",
+   "fix": "ドルの検定は相対的です。切りのいい額から 1% 以内を対象とするため、金額の大小にかかわらず、基準の厳しさは同じです。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 265,
-   "problem": "「オンチェーンの取引量」 can be read as exchange trading volume or the number of transactions. The cited percentages refer to the value transferred on-chain: about 90% of total transferred value and about 75% of the economically meaningful portion.",
-   "fix": "オンチェーンの総移転額の約 90% は経済的に意味のあるトランザクションに結びついておらず、そうしたトランザクションに結びつく移転額の約 75% が取引所や同様の仲介業者に関連していることを見いだしました。"
+   "segment": 333,
+   "problem": "「事後の効果の大きさの説明」 can mean a statement about a later effect, rather than a statement to be made after the tests. The placement of 「（バージョン 1.1）」 also leaves the planned version unclear; segment 341 identifies it as the version originally scheduled to add the statement.",
+   "fix": "方法ページで事後に示すと約束した効果の大きさについての説明は、まだ掲載されておらず、バージョン 1.1 で追加予定だとページに記しました。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 353,
+   "problem": "「方法と詳細な結果」 does not match the section heading 「方法と全結果」 in segments 107–108, making the table harder to locate.",
+   "fix": "「方法と全結果」に「別の方法でも残る結果」の表を加えました。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 354,
+   "problem": "「このページまたはその出力」 makes the second source sound like output generated by the webpage. The English refers to the study's published analytical outputs, not transaction outputs or webpage output.",
+   "fix": "この表は、このページまたは研究の分析結果資料ですでに公開した結果をまとめ直したものです。"
   }
  ],
  "could_not_verify": [
-  "Segment 191: The supplied text explicitly defines the 10,000-sat and 1,000-sat measures, but does not establish whether “or above” refers to coarser rounding steps or to a minimum amount. The Japanese chooses the coarser-step reading."
+  "In segment 127, “first lead in 2025” cannot mean the first-ever lead, since the same sentence identifies earlier calm-day leads. The Japanese follows the sustained-lead definition given elsewhere on the page.",
+  "The linked materials and rendered charts were not supplied for comparison with the segment text."
  ],
- "responses": {
-  "F1": "rejected: the sentence compares the two explicitly (「…よりも、…のほうが多く」), matching \"more often round in dollars than in bitcoin's main round units\", and gives the main reason as the English does.",
-  "F2": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F3": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F4": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. ",
-  "F5": "rejected: segment unchanged in this round and accepted (or declined with reasons) in earlier rounds; this round re-reviewed only the new one-sentence finding. "
- }
+ "responses": {}
 }

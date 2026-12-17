@@ -1,6 +1,6 @@
 # Translation review: /ko/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `246e45e14b8708d91f20c186f669bef69ec2e7ab26406fd2e8e438b86f8b8519`; 8047 tokens in, 1995 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `8101d5c2b011c7518fc3580556974eeb365994f6a955d684d97f176bd41e59bc`; 9599 tokens in, 2461 out; about $0.02.
 
 ## Verdict
 
@@ -12,4 +12,4 @@ None.
 
 ## Could not verify
 
-- The two OpenTimestamps commands referred to in segments 24–25 were not included in the supplied material, so their preservation could not be checked.
+- The two OpenTimestamps commands introduced in segment 24 and described in segment 25 were not included, so their preservation could not be checked.

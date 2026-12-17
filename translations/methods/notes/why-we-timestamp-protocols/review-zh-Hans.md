@@ -1,19 +1,18 @@
 # Translation review: /zh/methods/notes/why-we-timestamp-protocols/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-13; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `61c686fb786c374904605d58054fa0718d2b2de234bfb2bbf26696eec4f4c53b`; 7621 tokens in, 3351 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `37e80f8f9879bb4d36a98f918ad2b64bf4b5606d673e679810ff6f4962c7cd27`; 9173 tokens in, 2778 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The translation narrows the disclosure about what has not yet been demonstrated and can overstate how many other protocols were timestamped late.
+Only after the fixes below. The description makes the pre-run timing apply to the Bitcoin timestamp as well as to writing down the tests, and the disclosure heading obscures what had not yet been demonstrated to people outside the project.
 
 ## Findings
 
-- **F1** (critical, segment 36): “尚未在已发表的研究中得到展示” limits “Not yet demonstrated” to what has been shown in published studies. The disclosure is that outsiders have not yet been able to perform the checks at all, not merely that the checks have not been demonstrated in a publication.  
-  Proposed fix: <b>尚未得到外部验证：</b>
-- **F2** (major, segment 39): “自12月10日以来冻结的其他几份方案” can be read as referring to the entire remaining set of protocols frozen since December 10. The English says several other protocols were timestamped late, without saying whether that was all of them.  
-  Proposed fix: 自12月10日以来冻结的方案中，还有几份也是在各自的检验结束后才加盖时间戳的。
+- **F1** (critical, segment 2): “在执行确认检验之前写下每项研究的检验并在比特币上加盖时间戳” makes both actions occur before the confirming run. The English puts the timing condition on writing down the tests without explicitly extending it to the Bitcoin timestamp. That distinction matters because segment 39 discloses timestamps made after the run.  
+  Proposed fix: 我们为什么在确认阶段的检验开始前写明每项研究的检验，又为什么在比特币上为这些检验加盖时间戳；这样做能证明什么，以及我们在哪些地方做得不够。
+- **F2** (major, segment 36): “尚未在已发表的研究中得到展示” adds a restriction to where the procedure has been shown. The point of “Not yet demonstrated” is that people outside the project had not yet been able to check the procedure, not simply that it had not been presented in a published study.  
+  Proposed fix: <b>尚未经项目外人员核验：</b>
 
 ## Could not verify
 
-- Segment 9: The English does not specify whether “output size” means the amount of a transaction output or its serialized size. “输出大小” leaves that distinction open as well.
-- Segments 24–25: The two OpenTimestamps commands are referred to but not included in the supplied segments, so their preservation could not be checked.
+- The two OpenTimestamps commands referred to in segments 24–25 are not included in the supplied segments, so their preservation could not be checked.
