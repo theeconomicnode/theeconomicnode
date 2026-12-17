@@ -1,0 +1,57 @@
+{
+ "page": "/_home/",
+ "lang": "tr",
+ "translation_sha256": "9c073ce836ee71a14d6d345df9ff6083cdbe1b5fca686bf01f5b5a54e59ddbbe",
+ "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 20460,
+ "tokens_in": 4859,
+ "tokens_out": 1797,
+ "cost_usd": 0.0138,
+ "usage": {
+  "prompt_tokens": 4859,
+  "completion_tokens": 1797,
+  "total_tokens": 6656,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1369,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Turkish should make clear that the transaction record goes back to 2009, that original empirical research is how the project investigates what the record reveals, and that translations are added only after they pass review.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "\"2009'a uzanan\" leaves the direction of the time span unclear: 2009 can read as its endpoint, whereas \"dating back to 2009\" identifies the earliest year covered.",
+   "fix": "Bitcoin'in herkese açık blokzinciri, 2009'dan bu yana gerçekleşen zincir üstü işlemlerin doğrulanabilir bir kaydını sunar."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "In \"özgün ampirik araştırmalarla para, insan davranışı ve ekonomi hakkında neler ortaya koyduğunu\", the phrase \"özgün ampirik araştırmalarla\" can attach to \"ortaya koyduğunu\". The research is how the authors investigate; the record is what reveals the information.",
+   "fix": "Özgün ampirik araştırmalarımızda bu kaydı kullanarak kaydın para, insan davranışı ve ekonomi hakkında neler ortaya koyduğunu inceliyoruz."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "\"İncelemeden geçtikçe\" can mean that translations are added once they have been reviewed, regardless of the outcome. \"As they pass review\" makes successful review a condition for adding them.",
+   "fix": "Her sayfanın resmî sürümü İngilizce olandır; yeni çeviriler inceleme sonucunda onaylandıkça buraya eklenir."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
