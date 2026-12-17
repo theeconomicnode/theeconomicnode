@@ -127,10 +127,12 @@ def _step_html(x):
                 f'<a class="pt" href="/research/{e(x["slug"])}/">{e(x["title"])}</a>\n'
                 f'<p class="find">{e(x["finding"])}</p><p class="why"><b>Why it is in this path:</b> {e(x["why"])}</p>'
                 + (f'<p class="lim"><b>What it doesn\'t show:</b> {e(x["limit"])}</p>' if x['limit'] else '') + '</li>')
-    return (f'<li class="soon"><span class="badge">Coming</span> <span class="muted">Booked for {long_date(x["date"])}</span>\n'
+    # Booked steps and the published count change with each release, so translations keep them in English
+    # (<!--tr-keep:inline-->, tools/translate/translation.py) instead of going offline until the next review.
+    return (f'<!--tr-keep:inline--><li class="soon"><span class="badge">Coming</span> <span class="muted">Booked for {long_date(x["date"])}</span>\n'
             f'<span class="pt">{e(x["title"])}</span>\n'
             + (f'<p class="find">{e(x["question"])}</p>' if x['question'] else '')
-            + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li>')
+            + f'<p class="why">{e(x["why"])} Dates can move, so check the <a href="/releases/">research program</a>.</p></li><!--/tr-keep-->')
 
 
 def body(S, root, reg, booked_list):
@@ -159,7 +161,7 @@ def body(S, root, reg, booked_list):
             words = ' '.join([p['question'], p['intro']] + [x['title'] for x in st]).lower()
             out.append(f'<section class="path" id="{e(p["id"])}" data-t="{e(words)}" aria-labelledby="{e(p["id"])}-h">'
                        f'<h3 id="{e(p["id"])}-h">{e(p["question"])}</h3><p class="intro">{e(p["intro"])}</p>'
-                       '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><p class="meta">{_meta(st)}</p></section>')
+                       '<ol class="steps2">' + ''.join(_step_html(x) for x in st) + f'</ol><!--tr-keep:inline--><p class="meta">{_meta(st)}</p><!--/tr-keep--></section>')
         out.append('</section>')
     out.append('<p class="none" id="rp-empty">No path matches. Try a shorter word, or <a href="/contact/">tell us what you would like to ask</a>.</p>')
     out.append('<div class="gap"><h2>Not answered yet</h2><p>A path only lists what we have published. Where a question needs more '
