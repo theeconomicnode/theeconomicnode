@@ -1,16 +1,23 @@
-# Daily audit, 2026-12-16
+# Daily audit, 2026-12-17
 
-**Result: 21 problem(s)** (run 2026-12-16T20:04Z)
+**Result: 28 problem(s)** (run 2026-12-17T11:13Z)
 
 ## Workflows failing on main: problem
+- Open escalation for 0 day(s): "Failing: Monitor: podcast feed and listings" (issue 438, https://github.com/theeconomicnode/theeconomicnode/issues/438)
 - Open escalation for 0 day(s): "Failing: Monitor: every link" (issue 399, https://github.com/theeconomicnode/theeconomicnode/issues/399)
 
 ## Scheduled workflows: problem
+- "Distribution: outside review of posts": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50036158658)
 - "Monitor: every link": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/49828413250)
+- "Monitor: podcast feed and listings": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/50019209076)
 
-## Posts and releases, next 7 days: ok
+## Posts and releases, next 7 days: problem
+- Sun Dec 20: no social post and no release queued
 
-## Independent archive copies: ok
+## Independent archive copies: problem
+- No Internet Archive copy yet: https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.2.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/
+- Re-requested the "Archive published studies" workflow
 
 ## Weekly freshness coverage: problem
 - "Does anyone price in bitcoin?" has no freshness block, so the weekly freshness check does not cover it
