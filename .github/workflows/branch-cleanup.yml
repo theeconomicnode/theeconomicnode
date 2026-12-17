@@ -16,6 +16,7 @@ permissions:
   pull-requests: read
 jobs:
   cleanup:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +26,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           DELETE: ${{ inputs.delete }}
           MIN_AGE: ${{ inputs.min_age_days }}
+        shell: bash
         run: |
           flag=""
           if [ "$DELETE" = "true" ]; then flag="--delete"; fi
