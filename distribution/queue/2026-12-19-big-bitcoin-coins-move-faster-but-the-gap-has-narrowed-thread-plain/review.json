@@ -1,67 +1,75 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
- "post_sha256": "e740757f08181f2b0a53feccde05cae86dc44905c9b9df35391782e0ebb7bb5e",
+ "post_sha256": "1cb5387a75df025d614df06b82d4425061ba319097ccee2a0516f600b8e36772",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "0987076e2d2d3a053a6a07176402eb36557486a2e08435b0ebe7a4e47da643a4",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0477,
+ "reviewed_with": 1,
+ "cost_usd": 0.0654,
  "usage": {
-  "prompt_tokens": 21685,
-  "completion_tokens": 5204,
-  "total_tokens": 26889,
+  "prompt_tokens": 20739,
+  "completion_tokens": 2391,
+  "total_tokens": 23130,
   "prompt_tokens_details": {
    "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3481,
+   "reasoning_tokens": 1559,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker in the supplied thread text. The figures are supported and the thread keeps the distinction between coins and people; make the difference between the line and the plotted dots clearer, and check the chart credit.",
+ "verdict": "Hold for a scope correction: the thread presents eight groups of coins of 1,000 sats or more as if they were all the coin sizes Bitcoin has. The three headline figures match the study’s estimates from a line drawn across those groups.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“The line puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” correctly reports the line through all 8 sizes. Next to the dot plot, readers could take those numbers for a direct comparison of the two end groups, which gives a different ordering of the first two periods. The text also leaves “largest” and “smallest” undefined.",
-   "fix": "Name the end groups as 100 BTC or more and 1,000–10,000 sats. Keep the line-based figures and add: “Comparing only the smallest and largest bands gives about 66, 115 and 9 times: the two earlier periods swap order, but either way 2023–25 is far smaller.”"
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“All 8 coin sizes” treats eight groups chosen for the study as eight actual coin sizes and leaves “the smallest” sounding like the smallest coins on Bitcoin. The study excluded coins under 1,000 sats.",
+   "fix": "Replace “all 8 coin sizes” with “the 8 size groups we studied, from 1,000–9,999 sats to 100 BTC or more”."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 chart",
-   "problem": "The supplied description, “Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25,” retains the units, periods and main pattern, but does not name the source. A study link in part 3 does not establish that the credit travels with the chart.",
-   "fix": "Retain the published chart credit: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The line put the largest at about 54 times the smallest” leaves readers to infer what was 54 times as high. The figures describe how often bitcoin was spent for the amount held, using a separate line for each period, not a direct comparison of the two groups’ observed rates.",
+   "fix": "Write: “We drew one line across the 8 groups for each period. On that line, bitcoin in the largest group was spent about 54 times as often as in the smallest, for the amount held, in 2014–19. The gap was about 38 times in 2020–22 and 6.5 times in 2023–25.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 2 image alt",
-   "problem": "The “Dot plot of turnover per year” alt text is listed for X, whose version should be text only.",
-   "fix": "If the chart is attached on X, remove it and its alt text; keep the finding in part 2 as text."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 2 chart",
+   "problem": "The supplied chart description begins “Dot plot of turnover per year by coin size” and gives the dates and a meaningful takeaway, but it does not name the source or say that the annual rates are relative to the amount held. The rendered chart was not supplied.",
+   "fix": "Retain the periods and the caption about the narrowing gap. Include the study’s unit, “How many times a year each coin size was spent, for the amount held”, and credit “Source: The Economic Node.”"
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 3",
-   "problem": "“This is about coins, not people” gives the right caveat, but the thread goes from evidence straight to the caveat without saying what the finding means for reading coin sizes.",
-   "fix": "Before the caveat, add: “Coin size alone can't be used to tell working balances from savings.”"
+   "where": "X, part 2 image",
+   "problem": "The supplied “Dot plot” alt text indicates an image in the text-only X version.",
+   "fix": "Remove the image and its alt text from X; keep the comparison in the thread text."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, before part 3",
+   "problem": "The thread moves from “It was 38 times in 2020–22 and 6.5 times in 2023–25” straight to “This is about coins, not people.” It gives the evidence and the caveat but skips the study’s economic interpretation.",
+   "fix": "Before the caveat, add: “Coin size alone can’t tell us which balances are kept for paying and which are kept for saving.”"
   }
  ],
  "could_not_verify": [
-  "Whether the attached dot plot visibly retains the study's source credit and caption; only the alt text was supplied."
+  "Whether the rendered chart retains its source credit, units, date labels and caption; only its alt text was supplied."
  ],
  "responses": {}
 }
