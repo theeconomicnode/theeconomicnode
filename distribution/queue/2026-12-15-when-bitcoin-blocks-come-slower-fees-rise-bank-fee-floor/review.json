@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-fee-floor",
+ "post_sha256": "5988746344f7090a3e13b7c417044f4dd0f095e0f91c90dd67eb9ed83a57cb6c",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0348,
+ "usage": {
+  "prompt_tokens": 15023,
+  "completion_tokens": 3963,
+  "total_tokens": 18986,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 2357,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2488,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication until all three versions distinguish the fee for a given amount of block space from the total fee a transaction pays. The period and the uncertain result are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Fees in the middle of the market” and “the typical fee” read as total transaction fees. The study measured what transactions offered per unit of block space, not what they paid in total. Bluesky and Nostr also leave the market unnamed in the text.",
+   "fix": "Use “the typical fee for each unit of space in a bitcoin block” on first mention, then “that fee rate”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“In 2025–26” is accurate, but it leaves out how heavily the comparisons come from 2025. The two years do not contribute comparable evidence.",
+   "fix": "Add “24 of the 26 comparisons were from 2025.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "“26 comparisons, 24 from 2025” gives the correct counts but does not tell a standalone reader what was compared.",
+   "fix": "Use “26 comparisons of one two-week period with the previous one; 24 were from 2025”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Showed no clear response to how fast blocks came” states the result but gives no figure for the estimated fee change. X gives the number of comparisons, not the size of the finding.",
+   "fix": "Give the published estimate: “About 0% change in the typical fee rate for each 1% change in blocks per day. The estimate is uncertain.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1, closing caveat",
+   "problem": "“Not counted as evidence either way” asks the reader to infer what question these years were set aside from.",
+   "fix": "Use “We report these years separately and do not count them as evidence for or against a link between block pace and fee rates.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
