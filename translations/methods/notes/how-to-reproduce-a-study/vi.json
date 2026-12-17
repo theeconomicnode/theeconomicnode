@@ -1,0 +1,221 @@
+{
+  "lang": "vi",
+  "source": "/methods/notes/how-to-reproduce-a-study/",
+  "segments": [
+    {
+      "kind": "title",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Tự kiểm tra kết quả của chúng tôi, trên máy tính của bạn"
+    },
+    {
+      "kind": "description",
+      "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
+      "tr": "Bạn không cần tin con số của chúng tôi một cách mù quáng: hãy dựng lại mọi bảng và biểu đồ của một nghiên cứu Bitcoin từ dữ liệu và mã đã công bố, rồi so sánh."
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+      "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> <span class=\"muted\">12 tháng 12 năm 2026</span>"
+    },
+    {
+      "kind": "text",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Tự kiểm tra kết quả của chúng tôi, trên máy tính của bạn"
+    },
+    {
+      "kind": "text",
+      "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+      "tr": "Bạn không cần tin con số của chúng tôi một cách mù quáng. Mọi bảng và biểu đồ trong các nghiên cứu của chúng tôi đều được tạo bằng mã đã công bố từ dữ liệu đã công bố, nên bạn có thể dựng lại chúng trên máy tính của mình và kiểm tra bản của bạn khớp hoàn toàn với bản của chúng tôi, từng byte một. Ghi chú này hướng dẫn từng bước, dùng nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?] của chúng tôi làm ví dụ."
+    },
+    {
+      "kind": "attr",
+      "en": "Publication type",
+      "tr": "Loại ấn phẩm"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+      "tr": "<b>Ghi chú phương pháp: hướng dẫn cách dùng lại nghiên cứu của chúng tôi, không phải một phát hiện thực nghiệm.</b> Ghi chú chỉ cách sử dụng những gì chúng tôi công bố. Nó không báo cáo kết quả nào, không mang loại kết quả nào và không được tính là một nghiên cứu."
+    },
+    {
+      "kind": "text",
+      "en": "What reproduction means here",
+      "tr": "Tái tạo ở đây nghĩa là gì"
+    },
+    {
+      "kind": "text",
+      "en": "There are three different checks, and they establish different things:",
+      "tr": "Có ba cách kiểm tra khác nhau, và mỗi cách xác lập một điều khác nhau:"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
+      "tr": "<b>Tái tạo:</b> mã đã công bố, chạy trên dữ liệu đã công bố, cho ra các bảng và biểu đồ đã công bố. Ghi chú này nói về cách kiểm tra đó. Nó cho thấy không có gì trên trang bị sửa bằng tay hay phụ thuộc vào một bước mà chúng tôi chưa công bố."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Data verification:</b> the data you downloaded is the data the tests were run on. Its fingerprint is recorded in the study.",
+      "tr": "<b>Xác minh dữ liệu:</b> dữ liệu bạn đã tải về chính là dữ liệu mà các kiểm định đã được chạy trên đó. Dấu vân tay của dữ liệu được ghi trong nghiên cứu."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
+      "tr": "<b>Tái lập (replication):</b> một người khác dựng lại dữ liệu từ blockchain bằng mã của riêng họ và thu được cùng kết quả. Đó là cách kiểm tra mạnh nhất, và chỉ một nhà nghiên cứu bên ngoài mới làm được. <a href=\"/challenge/\">Trang ý kiến phản bác</a> của chúng tôi hướng dẫn cách gửi cho chúng tôi."
+    },
+    {
+      "kind": "text",
+      "en": "What you need",
+      "tr": "Bạn cần gì"
+    },
+    {
+      "kind": "text",
+      "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+      "tr": "Python 3 và một dòng lệnh. Mã của nghiên cứu chỉ dùng thư viện chuẩn của Python, nên không cần cài gì thêm. Nghiên cứu nào cần thêm gói sẽ liệt kê chúng, kèm phiên bản chính xác, trong <code>code/requirements.txt</code>."
+    },
+    {
+      "kind": "text",
+      "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+      "tr": "Tài liệu của mỗi nghiên cứu được công bố trên trang của nghiên cứu đó, ở lớp 3: mã trong <code>code/</code>, dữ liệu trong <code>data/</code>, các kết quả đầu ra đã công bố trong <code>outputs/</code>, và giao thức cùng bằng chứng dấu thời gian trong <code>protocol/</code>."
+    },
+    {
+      "kind": "text",
+      "en": "Step by step",
+      "tr": "Từng bước"
+    },
+    {
+      "kind": "text",
+      "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+      "tr": "Tập lệnh này tải về mã, dữ liệu và mười hai kết quả đầu ra đã công bố được liệt kê trên trang tài liệu của nghiên cứu, in ra dấu vân tay của dữ liệu, dựng lại mọi kết quả đầu ra và so sánh hai thư mục. Nó dừng ở lần tải thất bại đầu tiên, nên một tệp bị thiếu hoặc không truy cập được không bao giờ có thể bị coi là khớp:"
+    },
+    {
+      "kind": "text",
+      "en": "Run against the published files, it prints:",
+      "tr": "Chạy trên các tệp đã công bố, nó in ra:"
+    },
+    {
+      "kind": "text",
+      "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
+      "tr": "Việc so sánh được thực hiện theo cả hai chiều. Một kết quả đầu ra đã công bố mà bản dựng lại không tạo ra được báo là \"Only in published\", một tệp do bản dựng lại ghi ra mà chúng tôi không công bố báo là \"Only in rebuilt\", và mọi thay đổi báo là \"Files … differ\". Mười hai tệp khớp từng byte nghĩa là các kết quả kiểm định, mọi bảng và mọi biểu đồ đều giống nhau đến từng byte cuối cùng của mỗi tệp SVG. (Trên macOS, dùng <code>shasum -a 256</code> thay cho <code>sha256sum</code>.)"
+    },
+    {
+      "kind": "text",
+      "en": "Check the fingerprint",
+      "tr": "Kiểm tra dấu vân tay"
+    },
+    {
+      "kind": "text",
+      "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
+      "tr": "Dãy số dài ở dòng đầu tiên là dấu vân tay SHA-256 của bảng theo ngày. Nghiên cứu ghi cùng giá trị đó trong <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, tại <code>provenance.data_sha256</code>, cùng với dấu vân tay của mã kiểm định, của các tệp giá bên ngoài đã dùng, và dải khối đã quét (từ 0 đến 979.414). Nếu dấu vân tay của bạn khớp, bạn có đúng bảng mà các kiểm định đã dùng, trong mức đảm bảo thực tế mà SHA-256 mang lại. Nếu chỉ một số đếm trong đó thay đổi, dấu vân tay sẽ hoàn toàn khác."
+    },
+    {
+      "kind": "text",
+      "en": "What rebuild.py does",
+      "tr": "rebuild.py làm gì"
+    },
+    {
+      "kind": "text",
+      "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
+      "tr": "Tập lệnh dựng lại chạy tập lệnh kiểm định của nghiên cứu, tức là chính đoạn mã mà giao thức đã cố định trước lần chạy xác nhận, trên bảng theo ngày, rồi vẽ các bảng và biểu đồ của trang từ kết quả. Nó chạy trong một thư mục tạm và không cần mạng. Đọc nó là cách nhanh nhất để thấy chính xác từng con số trên trang được tính ra sao. Giao thức mà nó thực hiện, và bằng chứng về thời điểm giao thức được cố định, nằm trong cùng tài liệu đó (<a href=\"/methods/notes/why-we-timestamp-protocols/\">vì sao chúng tôi đóng dấu thời gian cho các kiểm định của mình</a>)."
+    },
+    {
+      "kind": "text",
+      "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+      "tr": "Một kiểm tra trong nghiên cứu đó không thể chạy lại chỉ từ các tệp đã công bố. Kiểm tra ngày yên tĩnh cần một chuỗi giá cao nhất và thấp nhất theo ngày mà chúng tôi không có quyền phân phối lại. Kết quả đầu ra đã cố định của nó được công bố nguyên vẹn (<code>data/calm_day_results.json</code>), mã của nó được công bố (<code>code/study01_a2.py</code>), và dấu vân tay của tệp giá mà nó đã dùng được ghi lại, nên ai có chuỗi giá đó đều có thể chạy lại."
+    },
+    {
+      "kind": "text",
+      "en": "We run the same check",
+      "tr": "Chúng tôi cũng chạy chính kiểm tra này"
+    },
+    {
+      "kind": "text",
+      "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
+      "tr": "Đây không chỉ là một lựa chọn của người đọc. Một kiểm tra tự động dựng lại mọi nghiên cứu có tập lệnh dựng lại, mà nghiên cứu nào cũng phải có trước khi được công bố. Nó chạy trong một thư mục mới, không có mạng, với mọi thay đổi được đề xuất cho một nghiên cứu hoặc cho các công cụ dựng nên nó, trước mỗi lần cập nhật trang web, và vào mỗi thứ Hai kể cả khi không có gì thay đổi. Nó so sánh toàn bộ thư mục kết quả đầu ra theo cả hai chiều: bất kỳ tệp nào thiếu, thừa hay bị thay đổi đều làm kiểm tra thất bại. Một lần thất bại sẽ chặn việc cập nhật trang web, và một lần chạy hằng tuần thất bại sẽ được kiểm toán hằng ngày của chúng tôi đánh dấu, nên một biểu đồ đã công bố mà không còn dựng lại được sẽ bị phát hiện trong vòng một tuần. Kiểm tra tự động không tính lại dấu vân tay của dữ liệu; đó là việc của bước ở trên."
+    },
+    {
+      "kind": "text",
+      "en": "If your result differs",
+      "tr": "Nếu kết quả của bạn khác"
+    },
+    {
+      "kind": "text",
+      "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
+      "tr": "Trước hết hãy kiểm tra phiên bản Python của bạn và, nếu nghiên cứu có liệt kê, các phiên bản gói trong <code>requirements.txt</code>: một phiên bản thư viện khác có thể làm thay đổi cách ghi một tệp biểu đồ mà không đổi một con số nào. Nếu một con số khác, hãy <a href=\"/challenge/\">cho chúng tôi biết</a> bạn đã chạy gì và thu được gì. Một lỗi đã được xác nhận sẽ được sửa trong một phiên bản mới có ghi ngày, và phiên bản cũ vẫn còn truy cập được."
+    },
+    {
+      "kind": "text",
+      "en": "What this note does not cover",
+      "tr": "Ghi chú này không bao gồm điều gì"
+    },
+    {
+      "kind": "text",
+      "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
+      "tr": "Tái tạo một nghiên cứu cho thấy các kết quả đã công bố của nó suy ra được từ dữ liệu và mã đã công bố. Nó không cho thấy việc trích xuất dữ liệu từ blockchain là đúng, hay cách diễn giải của nghiên cứu là đúng. Những điều đó cần đến tái lập và tranh luận, và chúng tôi hoan nghênh cả hai."
+    },
+    {
+      "kind": "text",
+      "en": "About this note",
+      "tr": "Về ghi chú này"
+    },
+    {
+      "kind": "text",
+      "en": "Type",
+      "tr": "Loại"
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+      "tr": "<span class=\"badge b-methods-note\">Ghi chú phương pháp</span> Hướng dẫn cách dùng lại nghiên cứu của chúng tôi, không phải một phát hiện thực nghiệm"
+    },
+    {
+      "kind": "text",
+      "en": "Published",
+      "tr": "Ngày công bố"
+    },
+    {
+      "kind": "text",
+      "en": "December 12, 2026",
+      "tr": "12 tháng 12 năm 2026"
+    },
+    {
+      "kind": "text",
+      "en": "Publisher",
+      "tr": "Nhà xuất bản"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node",
+      "tr": "The Economic Node"
+    },
+    {
+      "kind": "text",
+      "en": "License",
+      "tr": "Giấy phép"
+    },
+    {
+      "kind": "text",
+      "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+      "tr": "Văn bản <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; mã trong ghi chú theo MIT. <a href=\"/licence/\">Chi tiết</a>"
+    },
+    {
+      "kind": "text",
+      "en": "Index",
+      "tr": "Mục lục"
+    },
+    {
+      "kind": "text",
+      "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+      "tr": "Được liệt kê trong <a href=\"/research/#methods-notes\">sổ đăng ký nghiên cứu</a> cùng với mọi ấn phẩm"
+    },
+    {
+      "kind": "text",
+      "en": "Cite as",
+      "tr": "Trích dẫn"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+    }
+  ]
+}
