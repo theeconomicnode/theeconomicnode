@@ -4,8 +4,8 @@ explorer.py: "Explore the research", the interactive map of how our studies conn
 
 Founder decisions, December 17, 2026: the design is the drill-down network (version 3 with his refinements; preview
 previews/scale-2026-12-17/network-drilldown-scale-v5.html): an overview of the big questions, then the themes of one
-question, then the studies of one theme and their links. It launches at about 20 published studies (founder, December 17, 2026, 19:07Z: "finish the site build, keep it
-unpublished, and review the real-data version around study 20"): build.py makes the page only once LAUNCH_AT studies
+question, then the studies of one theme and their links. It launches automatically at 20 published studies (founder, December 17, 2026, 19:07Z and 19:17Z: "post this page
+automatically at 20 studies"): build.py makes the page, and links it from the research register, once LAUNCH_AT studies
 are published, or for a local preview with TEN_EXPLORER_PREVIEW=1 (then marked noindex). Solid lines are called
 "Links stated in published studies", never "tested links".
 
@@ -14,7 +14,9 @@ study, and that possible connections are genuinely proposed research relationshi
 similarity"):
 
 - Nodes are published studies only, placed by study.json themes.question (a big question from site.json
-  research_themes) and the first themes.mechanism (the theme).
+  research_themes) and their theme in explorer-themes.json, the editorial theme registry (founder, December 17, 2026:
+  one primary theme per study, assigned when it is approved; new themes only for a genuinely distinct research area;
+  public themes are kept apart from the granular internal tags such as themes.mechanism).
 - A solid line is a relation a published study states in study.json "related" (with its note), a later study taking up
   another's question ("addresses"), or a declared use of another study's measure, dataset or finding. Each carries the
   study's own explanation. None is called "tested" unless a study tested it.
@@ -32,6 +34,17 @@ import html, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'explorer.js')
 NEVER = {'part_of_theme'}
+
+def registry(root):
+    """(themes {name: question}, studies {slug: theme}) from explorer-themes.json, the editorial theme registry."""
+    p = os.path.join(root, 'explorer-themes.json')
+    if not os.path.isfile(p):
+        return {}, {}
+    with open(p, encoding='utf-8') as f:
+        r = json.load(f)
+    return {t['name']: t['question'] for t in r.get('themes', [])}, dict(r.get('studies') or {})
+
+
 LAUNCH_AT = 20
 EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Uses its measure',
                 'uses_dataset': 'Uses its dataset', 'uses_finding': 'Uses its finding'}
@@ -52,15 +65,15 @@ def data(root, S, graph):
     """{themes, studies, links} for the map from relations_graph() (build.py)."""
     labels = dict(S.get('research_relations') or {}, **EXTRA_LABELS)
     themes = (S.get('research_themes') or {}).get('questions', [])
-    pub = {n['id'] for n in graph['nodes']}
+    reg_t, assigned = registry(root)
     studies = []
     for n in graph['nodes']:
         sj = _study(root, n['id'])
         th = sj.get('themes') or {}
-        if th.get('question') not in themes or not th.get('mechanism'):
+        if th.get('question') not in themes or assigned.get(n['id']) not in reg_t:
             continue
         studies.append({'id': n['id'], 'title': sj.get('title') or n['title'], 'theme': th['question'],
-                        'idea': th['mechanism'][0], 'finding': sj.get('finding_sentence', ''), 'date': sj.get('date', ''),
+                        'idea': assigned[n['id']], 'finding': sj.get('finding_sentence', ''), 'date': sj.get('date', ''),
                         'url': n['url']})
     studies.sort(key=lambda s: s['date'])
     pub = {s['id'] for s in studies}  # only studies placed on the map; a link to any other would break it
@@ -85,12 +98,23 @@ def check(root, S, graph):
     """Errors as strings: a published study with no theme, or a link the map must never draw."""
     errs = []
     themes = (S.get('research_themes') or {}).get('questions', [])
+    reg_t, assigned = registry(root)
+    for name, q in reg_t.items():
+        if q not in themes:
+            errs.append(f'explorer: theme {name!r} sits under {q!r}, which is not a big question in site.json research_themes')
+    for slug, t in assigned.items():
+        if t not in reg_t:
+            errs.append(f'explorer: {slug} is given the theme {t!r}, which is not in the explorer-themes.json list')
     for n in graph['nodes']:
         th = _study(root, n['id']).get('themes') or {}
         if th.get('question') not in themes:
             errs.append(f'explorer: {n["id"]} has no themes.question from site.json research_themes, so it has no place on the map')
-        if not th.get('mechanism'):
-            errs.append(f'explorer: {n["id"]} has no themes.mechanism, which names its theme on the map')
+        t = assigned.get(n['id'])
+        if t is None:
+            errs.append(f'explorer: {n["id"]} has no theme in explorer-themes.json: give every approved study one primary '
+                        'theme there (founder, December 17, 2026)')
+        elif reg_t.get(t) not in (None, th.get('question')):
+            errs.append(f'explorer: {n["id"]} is a study of {th.get("question")!r} but its theme {t!r} sits under {reg_t[t]!r}')
     for x in graph['edges']:
         if x['type'] in NEVER:
             errs.append(f'explorer: {x["source"]} declares "{x["type"]}" with {x["target"]}: a shared topic is shown by '
