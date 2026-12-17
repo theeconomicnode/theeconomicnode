@@ -2,19 +2,21 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.05 (one call shared by 2 posts on the same source).
 
-The title and headline finding are supported, with no publication blocker in the supplied post text. Give the written versions a dated numerical result, and verify that the video itself retains the own-wallet caveat and chart credits.
+Hold the Bluesky and X copy for a first-use explanation of “coins”. The title and YouTube finding are supported; the descriptions would benefit from a measured comparison, and the supplied video description cuts off during the third chart.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky part 1, X part 1 and YouTube description): “Bitcoin held in large coins … is spent far more often … but the gap has narrowed sharply since 2014–19” follows the published summary, but gives neither the measured size groups nor a numerical result. “Since 2014–19” also leaves the end of the comparison unstated; the 2026 check did not establish that the whole size pattern persisted.  
-  Fix: Use the published comparison: “Over 2014–2025, bitcoin in coins (separate pieces of bitcoin) of 100 BTC or more was spent about 39 times as often, for the amount held, as in coins of 1,000–10,000 sats. The gap narrowed sharply in 2023–25.” Keep the own-wallet caveat.
-- **F2** (major, rule 10, Video title card and narration): The title card quoted in the alt text says bitcoin in large coins “is spent far more often,” but the supplied video description does not establish that the on-screen text or narration explains that this is coin movement, not necessarily money changing hands. The written platform descriptions carry the caveat; check that it also travels with the video.  
-  Fix: If the caveat is absent from the video, put it beside the finding on screen and in the narration: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
-- **F3** (major, rule 5, Video charts): “3 charts from the study, each with its published caption” does not establish that the study's source credit is visible on each chart. No credit appears in the supplied chart descriptions.  
-  Fix: Retain the credit on all 3 charts: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”
-- **F4** (major, rule 5, Video alt, slope chart): “Slope chart of turnover by coin size across three eras” leaves the dates and per-year unit implicit, and the description cuts off at “The lines converg,” losing the chart's takeaway.  
-  Fix: Restore the caption and spell out the periods: “How many times a year each coin size was spent, for the amount held, in 2014–19, 2020–22 and 2023–25. Across the three periods the lines for big and small coins converge: 100 BTC or more went 43.7, 74.4, 16.8 a year; 1,000–10,000 sats 0.66, 0.65, 1.95.”
-- **F5** (minor, rule 0, YouTube description): “Spending includes moves between one owner's own wallets” is repeated in the next paragraph. The description could use that space to say what the result means before giving the caveat once.  
-  Fix: Replace the first own-wallet sentence with “Coin size alone can't be used to tell working balances from savings.” Keep the “What it does not show” paragraph.
-- **F6** (minor, rule 0, YouTube sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise into the byline and changes its capitalisation. The promise line is fixed.  
-  Fix: Set the promise on its own as “Understanding Bitcoin's economy, one finding at a time.”
+- **F1** (critical, rule 0, Bluesky and X, part 1): “The gap between big and small bitcoin coins has narrowed” uses “coins” in the study’s special sense before explaining it. The opening also does not say that the gap is in spending relative to the amount held.  
+  Fix: Replace the first two sentences with: “Bitcoin in large coins (separate pieces of bitcoin) was spent more often, for the amount held, than bitcoin in small coins, but the gap narrowed in 2023–25.” Keep the own-wallet caveat.
+- **F2** (major, rule 2, Bluesky and X, part 1): “Is still spent far more often” has no date in either version, so it can read as a claim that the full pattern has been established through 2026. The study’s 2026 check ran only to December 8 and tested one size group’s spending rate, not the whole pattern.  
+  Fix: Anchor the comparison to “over 2014–2025” and the narrowing to “2023–25”, rather than using the undated “still”.
+- **F3** (minor, rule 0, Bluesky, X and YouTube, post text): “Far more often” gives the direction of the finding, but none of the platform texts gives a measured comparison with its size groups and period.  
+  Fix: Use the published comparison: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often as bitcoin in coins of 1,000–10,000 sats, for the amount held.”
+- **F4** (minor, rule 0, YouTube, description): “Spending includes moves between one owner's own wallets” is repeated immediately in the “What it does not show” paragraph.  
+  Fix: Delete the first instance and keep “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
+- **F5** (minor, rule 0, YouTube, sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” does not preserve the promise line as a standalone sentence in its standard form.  
+  Fix: Use the promise line verbatim: “Understanding Bitcoin's economy, one finding at a time.”
+- **F6** (major, rule 5, Video, charts and alt text): The slope-chart description ends at “The lines converg”, leaving out the completed takeaway and naming neither the three date ranges nor the per-year units in that chart’s description. The supplied alt says the charts have their published captions but does not establish that each retains its source credit.  
+  Fix: Complete the slope-chart description: “How many times a year each coin size was spent, for the amount held, in 2014–19, 2020–22 and 2023–25. The lines converge in 2023–25.” Check that each chart keeps its published caption and “Source: The Economic Node.”
+- **F7** (major, rule 10, YouTube, sign-off): “CC BY 4.0.” asserts a licence the supplied source does not establish for the video. The page specifies CC0 for data and MIT for code.  
+  Fix: Remove “CC BY 4.0.” unless the video licence is verified separately.

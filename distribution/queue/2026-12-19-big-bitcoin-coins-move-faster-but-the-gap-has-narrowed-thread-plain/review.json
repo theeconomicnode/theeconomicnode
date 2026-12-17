@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-thread-plain",
- "post_sha256": "e740757f08181f2b0a53feccde05cae86dc44905c9b9df35391782e0ebb7bb5e",
+ "post_sha256": "64c372b7f364350d927ddf3ddd7e28fb739f8be9302f5b3a5cb27b2e207af548",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,60 +8,68 @@
  "source_sha256": "0987076e2d2d3a053a6a07176402eb36557486a2e08435b0ebe7a4e47da643a4",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0477,
+ "cost_usd": 0.0482,
  "usage": {
-  "prompt_tokens": 21685,
-  "completion_tokens": 5204,
-  "total_tokens": 26889,
+  "prompt_tokens": 21754,
+  "completion_tokens": 5283,
+  "total_tokens": 27037,
   "prompt_tokens_details": {
-   "cached_tokens": 2357,
+   "cached_tokens": 2414,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3481,
+   "reasoning_tokens": 3483,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker in the supplied thread text. The figures are supported and the thread keeps the distinction between coins and people; make the difference between the line and the plotted dots clearer, and check the chart credit.",
+ "verdict": "Hold for a first-use explanation of “coins”. The figures and the own-wallet caveat are supported, but the thread should make clearer that the headline ratios summarise all eight size groups rather than directly comparing the two end groups.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“The line puts the gap between the largest and smallest at about 54 times … 38 times … and 6.5 times” correctly reports the line through all 8 sizes. Next to the dot plot, readers could take those numbers for a direct comparison of the two end groups, which gives a different ordering of the first two periods. The text also leaves “largest” and “smallest” undefined.",
-   "fix": "Name the end groups as 100 BTC or more and 1,000–10,000 sats. Keep the line-based figures and add: “Comparing only the smallest and largest bands gives about 66, 115 and 9 times: the two earlier periods swap order, but either way 2023–25 is far smaller.”"
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The gap between big and small bitcoin coins has narrowed” uses “coins” in the study’s special sense before explaining it. It also leaves the reader to infer what gap narrowed until the next sentence, which repeats the finding.",
+   "fix": "Replace both sentences with: “Bitcoin in large coins (separate pieces of bitcoin) was spent more often, for the amount held, than bitcoin in small coins, but the gap narrowed in 2023–25.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 chart",
-   "problem": "The supplied description, “Dot plot of turnover per year by coin size in 2014-19, 2020-22 and 2023-25,” retains the units, periods and main pattern, but does not name the source. A study link in part 3 does not establish that the credit travels with the chart.",
-   "fix": "Retain the published chart credit: “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“The line puts the gap between the largest and smallest at about 54 times” can be read as a direct comparison of the two end groups, particularly alongside a chart that gives their actual rates. The line summarises all eight groups, and “each of the 8 sizes” does not say that coins under 1,000 sats were excluded.",
+   "fix": "Use: “We grouped coins of 1,000 sats or more into 8 sizes. Drawing one line through all 8 sizes, bitcoin in the largest coins was spent about 54 times as often, for the amount held, as in the smallest in 2014–19, 38 times in 2020–22 and 6.5 times in 2023–25.”"
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X part 2 image alt",
-   "problem": "The “Dot plot of turnover per year” alt text is listed for X, whose version should be text only.",
-   "fix": "If the chart is attached on X, remove it and its alt text; keep the finding in part 2 as text."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 2 chart",
+   "problem": "The supplied “Dot plot of turnover per year” description gives the units, periods and pattern but does not carry the study chart’s source credit. The actual image was not supplied, so its credit and caption cannot be checked.",
+   "fix": "Keep the published chart caption and the credit “Source: The Economic Node. Coins, not people; transfers between one owner's wallets count.” with the shared chart."
   },
   {
    "id": "F4",
    "severity": "minor",
+   "rule": 9,
+   "where": "X, part 2",
+   "problem": "The supplied “image alt” indicates a chart attachment, but the house format for X is text only.",
+   "fix": "Keep the figures in the text and omit the chart attachment and its alt text on X."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X part 3",
-   "problem": "“This is about coins, not people” gives the right caveat, but the thread goes from evidence straight to the caveat without saying what the finding means for reading coin sizes.",
-   "fix": "Before the caveat, add: “Coin size alone can't be used to tell working balances from savings.”"
+   "where": "Bluesky, Nostr and X, thread",
+   "problem": "“This is about coins, not people” gives the reader the limit, but the thread does not say what the changing gap means economically.",
+   "fix": "Add the study’s implication: “Coin size alone can't be used to tell working balances from savings.”"
   }
  ],
  "could_not_verify": [
-  "Whether the attached dot plot visibly retains the study's source credit and caption; only the alt text was supplied."
+  "Whether the distributed dot plot itself retains the study’s source credit, units, date range and caption."
  ],
  "responses": {}
 }
