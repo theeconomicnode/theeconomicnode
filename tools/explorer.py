@@ -64,9 +64,6 @@ def live(n_published):
 CARD_TITLE = 'Explore how our research connects'
 CARD_TEXT = ('See how published studies relate to one another, which links have been established, '
              'and which questions remain open.')
-CARD_CSS = ('<style>.xcard{margin:28px 0;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--soft);'
-            'font-family:var(--sans)}.xcard h2{font:600 1.05rem/1.3 var(--sans);margin:0 0 4px}.xcard p{margin:0 0 8px;font-size:var(--t-small);'
-            'color:var(--ink2)}.xcard a.xgo{font-weight:600}</style>')
 
 
 def card(n_published):
@@ -76,7 +73,7 @@ def card(n_published):
     wording is translated with the page that carries it."""
     if not live(n_published):
         return ''
-    return (CARD_CSS + f'<aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{e(CARD_TITLE)}</h2><p>{e(CARD_TEXT)}</p>'
+    return (f'<aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{e(CARD_TITLE)}</h2><p>{e(CARD_TEXT)}</p>'
             '<p style="margin-bottom:0"><a class="xgo" href="/research/explore/">Open the explorer</a></p></aside>')
 
 
