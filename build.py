@@ -2230,7 +2230,8 @@ def data_page():
             'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
             '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a Frictionless <code>datapackage.json</code> per study, '
-            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>.</p>'
+            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
+            '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
             + ''.join(secs))
     ld = [{'@type': 'ItemList', '@id': f'{b}/data/#datasets', 'name': 'Datasets for teaching and research',
            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(items)]}]
@@ -2985,6 +2986,7 @@ def build():
             f'- [All findings in full]({S["base_url"]}/llms-full.txt): every published finding with its evidence label (confirmatory, exploratory, interpretive), status, limitations and our measure definitions, in one plain-text file',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
+            f'- [MCP research server]({S["base_url"]}/ai/): read-only Model Context Protocol server, https://ten-research-mcp.theeconomicnode.workers.dev/mcp (Streamable HTTP, no key): search studies, findings with evidence labels and limits, measure definitions, datasets and rows, citations, and the research index',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']
     llms += [f'- {CATS[kind_of(s)][0]}: [{s["title"]}]({S["base_url"]}/research/{s["slug"]}/): {s.get("summary") or ""} '

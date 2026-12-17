@@ -1,0 +1,43 @@
+<!--{"title":"Use our research in your AI tool","description":"Connect Claude, ChatGPT or a coding assistant to our Bitcoin economics research to search studies, quote findings with their limits and cite them.","path":"/ai/","nav":"research","seo_title":"Bitcoin research for AI tools (MCP) | The Economic Node"}-->
+<h1>Use our research in your AI tool</h1>
+<p class="lede">AI assistants can look things up in our published research directly. Add one address to your assistant, and it can search our studies, quote a finding together with what it does not show, read the data behind it and cite the study.</p>
+
+<h2>The address</h2>
+<p><code>https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code></p>
+<p>It is a free, read-only connection that uses the Model Context Protocol (MCP), an open standard many AI tools support for connecting to outside sources. No account, sign-in or key is needed.</p>
+
+<h2>How to connect</h2>
+<ul>
+<li><b>Claude</b> (web and desktop): open <b>Customize</b>, then <b>Connectors</b>, choose <b>Add custom connector</b>, paste the address and choose <b>No sign-in</b> if asked. Free accounts can add one custom connector. <a href="https://claude.com/docs/connectors/custom/add-unlisted">Claude's instructions</a>.</li>
+<li><b>ChatGPT</b> (web, on plans that allow custom connections): add a custom MCP server, paste the address and choose no authentication. <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT's instructions</a>.</li>
+<li><b>Claude Code</b>: run <code>claude mcp add --transport http economic-node https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code></li>
+<li><b>Cursor, VS Code and other tools</b> that read an MCP settings file: add a server with the type <code>http</code> and the address above. For example:</li>
+</ul>
+<pre><code>{
+  "mcpServers": {
+    "economic-node": { "type": "http", "url": "https://ten-research-mcp.theeconomicnode.workers.dev/mcp" }
+  }
+}</code></pre>
+<p>Menus change often. If yours look different, search your tool's help for "custom connector" or "remote MCP server".</p>
+
+<h2>What you can ask</h2>
+<ul>
+<li>"What has The Economic Node found about Bitcoin fees? Include what each study does not show."</li>
+<li>"How do they define a calm day, and which studies use that measure?"</li>
+<li>"Show me the 2025 rows of the data behind the small-coins study."</li>
+<li>"Give me a BibTeX citation for the study on slower blocks and fees."</li>
+<li>"Which outside papers on mining have they read, and how do their studies respond?"</li>
+</ul>
+
+<h2>What it gives your assistant</h2>
+<ul>
+<li><b>Studies and findings</b>: each study's question, one-sentence finding, every individual finding with how it was tested (set in advance, or exploratory), what it does not show, and its limits.</li>
+<li><b>Measures</b>: the exact definition behind each published number, from our <a href="/methods/measures/">measures page</a>.</li>
+<li><b>Data</b>: every column of each study's <a href="/data/">open data</a> (free to reuse, CC0), and the rows themselves, 200 at a time.</li>
+<li><b>Citations</b>: plain text, BibTeX and RIS, with the DOI.</li>
+<li><b>Outside research</b>: our <a href="/research-index/">Bitcoin economics research index</a>, with notes on works we have read in full.</li>
+</ul>
+
+<h2>What it cannot do</h2>
+<p>It only shows what is already published on this site, and it changes nothing. It stores nothing you send it. An AI tool can still misread or overstate a result, so check any claim that matters against the study page it links to, and cite the study, not the assistant.</p>
+<p>If you would rather work with files, the same material is on our <a href="/data/">data page</a>, in the <a href="/research/catalogue.json">research catalog</a> and in <a href="/llms-full.txt">one plain-text file</a>.</p>
