@@ -63,6 +63,7 @@ def data(root, S, graph):
                         'idea': th['mechanism'][0], 'finding': sj.get('finding_sentence', ''), 'date': sj.get('date', ''),
                         'url': n['url']})
     studies.sort(key=lambda s: s['date'])
+    pub = {s['id'] for s in studies}  # only studies placed on the map; a link to any other would break it
     links, seen = [], set()
     for x in graph['edges']:
         if x['type'] in NEVER or x['status'] == 'pending' or not (x.get('explanation') or '').strip():

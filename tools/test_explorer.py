@@ -38,6 +38,8 @@ class Explorer(unittest.TestCase):
         shutil.rmtree(self.d); self.d = repo({'a1': TH, 'b2': {'question': 'Something else', 'mechanism': []}})
         errs = X.check(self.d, S, {'nodes': NODES, 'edges': []})
         self.assertEqual(len(errs), 2)
+        edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'}]
+        self.assertEqual(X.data(self.d, S, {'nodes': NODES, 'edges': edges})['links'], [])  # b2 is not on the map
 
     def test_page_waits_for_twenty_studies(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
