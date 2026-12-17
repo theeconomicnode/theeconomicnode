@@ -148,7 +148,7 @@ def sitemap_urls(dist):
         return []
 
 
-def indexing_section(maps, inspected, total):
+def indexing_section(maps, inspected, total, limit=20):
     """Markdown: sitemap status, then every page Google has not indexed, grouped by Google's reason."""
     L = ['### Indexing: pages Google has not indexed', '']
     if maps:
@@ -164,9 +164,9 @@ def indexing_section(maps, inspected, total):
         if verdict != 'PASS':
             by_state[state or verdict].append((u, crawl))
     for state, us in sorted(by_state.items(), key=lambda x: -len(x[1])):
-        L += [f'- {state}: {len(us)} page(s)'] + [f'  - {u}' + (f' (last crawled {c})' if c else '') for u, c in sorted(us)[:20]]
-        if len(us) > 20:
-            L.append(f'  - and {len(us) - 20} more')
+        L += [f'- {state}: {len(us)} page(s)'] + [f'  - {u}' + (f' (last crawled {c})' if c else '') for u, c in sorted(us)[:limit]]
+        if len(us) > limit:
+            L.append(f'  - and {len(us) - limit} more')
     if not by_state:
         L.append('None: every checked page is indexed.')
     L += ['', '"Discovered" or "Crawled - currently not indexed" on a page a few days old is normal; the same state two months '
@@ -341,7 +341,7 @@ def inspect_now(env=os.environ):
     prop = find_property(tok, env)
     with urllib.request.urlopen(urllib.request.Request(S['base_url'] + '/sitemap.xml', headers={'User-Agent': 'TheEconomicNode-search/1.0'}), timeout=60) as r:
         urls = re.findall(r'<loc>([^<]+)</loc>', r.read().decode('utf-8', 'replace'))
-    text = indexing_section(sitemap_status(prop, tok), inspect(urls, prop, tok), len(urls))
+    text = indexing_section(sitemap_status(prop, tok), inspect(urls, prop, tok), len(urls), limit=len(urls))  # every page, on demand
     print(text)
     if env.get('GITHUB_STEP_SUMMARY'):
         open(env['GITHUB_STEP_SUMMARY'], 'a').write(text)
