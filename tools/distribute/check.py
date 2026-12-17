@@ -101,6 +101,8 @@ def check_narrated(posts, published):
     #20 were packaged without it (Dec 2026) and their videos never reached YouTube."""
     media = os.path.join(q.ROOT, 'media')
     have = {p.id for p in posts if p.id.endswith('-narrated')}
+    held = os.path.join(q.ROOT, 'distribution', 'held')  # held on purpose (e.g. waiting for the page's new voice) still counts
+    have |= {d for d in (os.listdir(held) if os.path.isdir(held) else []) if d.endswith('-narrated')}
     out = []
     for slug in sorted(published):
         eps = [d for d in os.listdir(media) if d.startswith(slug + '-v')] if os.path.isdir(media) else []
