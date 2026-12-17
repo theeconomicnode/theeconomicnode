@@ -2749,7 +2749,8 @@ def finish_study_pages():
                 if lr and ' · Last revised ' not in new:
                     new = re.sub(r'(<p class="kicker">.*?)(</span></p>)', lambda m: m.group(1) + f' · Last revised {long_date(lr)}' + m.group(2), new, count=1, flags=re.S)
                 un = updated_note(sj, s.get('date'))
-                if un and 'class="updated-note"' not in new:
+                new = re.sub(r'<!--tr-keep:inline--><p class="updated-note">.*?<!--/tr-keep-->\n?', '', new, flags=re.S)
+                if un:
                     # kept as it is in every language (tr-keep): a new note never takes a translation offline
                     new = new.replace('</h1>', f'</h1>\n<!--tr-keep:inline--><p class="updated-note"><b>Updated {month_year(un[0])}:</b> {html.escape(un[1])} '
                                       f'<a href="#revisions">What changed</a></p><!--/tr-keep-->', 1)

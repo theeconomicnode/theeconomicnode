@@ -575,6 +575,8 @@ def relation_errors(meta, site=None, reg=None):
         u = c.get('updated')
         if u is not None:  # optional one-line "Updated" note at the top of the page (founder, Dec 17, 2026)
             if not isinstance(u, str) or not u.strip() or len(u.strip()) > 140: errs.append(f'changelog {c.get("date")}: "updated" is one plain line of at most 140 characters')
+            elif str(c.get('text', '')).lower().startswith('first published') or c.get('date') == min((x.get('date', '') for x in meta.get('changelog') or []), default=''):
+                errs.append(f'changelog {c.get("date")}: "updated" never goes on the first-publication entry or one dated the publication day (the page shows it only after that day)')
             elif c.get('type') in ('editorial', 'pre-publication'): errs.append(f'changelog {c.get("date")}: "updated" is only for a finding, number, chart, interpretation or literature change, never an editorial or pre-publication entry')
             elif SEARCH_PROCESS.search(u): errs.append(f'changelog {c.get("date")}: "updated" has process wording ({SEARCH_PROCESS.search(u).group(0)})')
     mp = os.path.join(ROOT, 'measures.json')
