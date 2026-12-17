@@ -185,7 +185,13 @@ def main(argv):
     ok &= publish_profile(state, dry, enabled)
 
     last_mirror = mirror_last_sent(state)
+    # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
+    # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
+    import retract
+    retracted = {e['id'] for e in retract.entries() if e.get('id')}
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
+        if post.id in retracted:
+            continue
         E, _ = q.check_post(post, published)
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
@@ -210,6 +216,12 @@ def main(argv):
             pending = [p for p in pending if p in q.MIRRORS]
             if not pending:
                 continue
+        if q.needs_review(post) and q.current_review(post)[1] is None:
+            # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
+            log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
+                '(or dispatch distribution-review.yml)')
+            ok = False
+            continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
