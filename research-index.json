@@ -2461,6 +2461,115 @@
     "how": "Full text of BIS Working Paper No 1087 (April 2023), read in full.",
     "date": "2026-12-16"
    }
+  },
+  {
+   "id": "moser-bohme-2017-price-of-anonymity",
+   "authors": [
+    "Malte Möser",
+    "Rainer Böhme"
+   ],
+   "title": "The price of anonymity: empirical evidence from a market for Bitcoin anonymization",
+   "year": 2017,
+   "venue": "Journal of Cybersecurity, vol. 3, no. 2",
+   "kind": "journal article",
+   "url": "https://academic.oup.com/cybersecurity/article/3/2/127/4057584",
+   "topics": [
+    "fees",
+    "markets"
+   ],
+   "note": {
+    "finding": "In JoinMarket, a market where people paid others to join their privacy transactions, most liquidity was offered at maker fees below 0.01% of the amount, far below the 1 to 3% charged by central mixing services; turnover was about 66,000 BTC in the year studied. Mining fees are discussed but not measured.",
+    "method": "Collection and analysis of JoinMarket's public order book and offers over a year.",
+    "data": "JoinMarket order book, June 2015 to June 2016.",
+    "evidence": "One market and one year; offers, not completed trades; transaction sizes and block space not measured."
+   },
+   "read": {
+    "how": "Full text (Journal of Cybersecurity, open access), read in full.",
+    "date": "2026-12-17"
+   }
+  },
+  {
+   "id": "stutz-et-al-2022-coinjoin-adoption",
+   "authors": [
+    "Rainer Stütz",
+    "Johann Stockinger",
+    "Pedro Moreno-Sanchez",
+    "Bernhard Haslhofer",
+    "Matteo Maffei"
+   ],
+   "title": "Adoption and Actual Privacy of Decentralized CoinJoin Implementations in Bitcoin",
+   "year": 2022,
+   "venue": "4th ACM Conference on Advances in Financial Technologies (AFT '22)",
+   "kind": "conference paper",
+   "url": "https://arxiv.org/abs/2109.10229",
+   "topics": [
+    "methods",
+    "money"
+   ],
+   "note": {
+    "finding": "Detected about 30,000 Wasabi 1 and 224,000 Whirlpool CoinJoins from July 2018 to February 2022 by their known structure, mixing about 227,000 BTC; typical shapes were 76 inputs by 121 outputs (Wasabi) and 5 by 5 (Whirlpool). Links between mixed coins and exchanges reduced the privacy actually achieved.",
+    "method": "Rule-based detection of each implementation's transaction structure, then tracing of mixed outputs to known services.",
+    "data": "Full Bitcoin chain, July 2018 to February 2022.",
+    "evidence": "Detection depends on known structures; fees, sizes and block space are not measured."
+   },
+   "read": {
+    "how": "Full text (arXiv version), read in full.",
+    "date": "2026-12-17"
+   }
+  },
+  {
+   "id": "svenda-et-al-2026-coinjoin-ecosystem",
+   "authors": [
+    "Petr Svenda",
+    "Jiri Gavenda",
+    "Vasilios Mavroudis",
+    "Chris Hicks"
+   ],
+   "title": "CoinJoin ecosystem insights for Wasabi 1.x, Wasabi 2.x and Whirlpool coordinator-based privacy mixers",
+   "year": 2026,
+   "venue": "Proceedings on Privacy Enhancing Technologies 2026(2)",
+   "kind": "journal article",
+   "url": "https://www.petsymposium.org/popets/2026/popets-2026-0061.pdf",
+   "topics": [
+    "methods",
+    "fees"
+   ],
+   "note": {
+    "finding": "Attributed over 500,000 CoinJoins to their coordinators from 2018 to November 2025; Wasabi 2 coins were remixed in over 94% of cases; documents the April and June 2024 shutdowns of the main Whirlpool and Wasabi coordinators and the successor coordinators that followed. In the authors' own experiments, mining fees made up 63 to 79% of the cost of mixing.",
+    "method": "Coordinator attribution of CoinJoin rounds and analysis of remixing, liquidity and coordinator changes over time.",
+    "data": "Wasabi 1, Wasabi 2 and Whirlpool rounds, July 2018 to November 10, 2025.",
+    "evidence": "Coordinator-based designs only (JoinMarket excluded); fee shares come from the authors' own test transactions, not the whole market."
+   },
+   "read": {
+    "how": "Full text (PoPETs open access PDF), read in full.",
+    "date": "2026-12-17"
+   }
+  },
+  {
+   "id": "hawkins-levett-shahandashti-2026-old-privacy",
+   "authors": [
+    "Ben Hawkins",
+    "Joshua Levett",
+    "Siamak F. Shahandashti"
+   ],
+   "title": "No Country for Old Privacy: The Evolving Challenges of Anonymity in Bitcoin",
+   "year": 2026,
+   "venue": "IEEE International Conference on Distributed Ledger Technologies (ICDLT 2026), author version",
+   "kind": "conference paper",
+   "url": "https://arxiv.org/abs/2607.00772",
+   "topics": [
+    "methods"
+   ],
+   "note": {
+    "finding": "Heuristic counts of privacy-related transaction patterns over most of Bitcoin's recent history show detectable Whirlpool and Wasabi activity ending abruptly around April 2024, after a spike in February and March 2024; simple equal-output rules also catch ordinary batched payments, so they overstate CoinJoin use.",
+    "method": "Rule-based detection of CoinJoin, CoinSwap and implementation-specific patterns across blocks 430,000 to 891,000.",
+    "data": "Bitcoin blocks 430,000 to 891,000 (2016 to April 2025).",
+    "evidence": "Counts are upper bounds for generic CoinJoin; timing evidence is correlational."
+   },
+   "read": {
+    "how": "Full text (author version on arXiv), read in full.",
+    "date": "2026-12-17"
+   }
   }
  ],
  "not_included": [
