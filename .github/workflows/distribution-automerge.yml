@@ -1,0 +1,52 @@
+name: "Distribution: merge reviewed post-only pull requests"
+# Founder decision, Dec 17, 2026 (thread "Find agent productivity gains for TEN", item 4): post-only pull requests merge
+# themselves once PLAYBOOK section 2, step 4, holds, instead of an agent waking up after each nightly review to merge them.
+# tools/distribute/automerge.py lists the rules: post files only, claude/ branch, no "hold" label, no failed or running
+# check, no conflict, check.py and bank.py check pass on the merge result (so no open critical review finding and no
+# pending batch), and every changed post due within 8 days has a review of its current text. Studies, releases, pages,
+# tools and workflows are never merged here. Merges use BOT_GITHUB_TOKEN (an approver for publish.py) so the push to main
+# starts the usual workflows. To keep a post-only pull request open, add the label "hold" or mark it draft.
+on:
+  workflow_run:
+    workflows: ["Distribution: outside review of posts"]
+    types: [completed]
+  schedule:
+    - cron: '55 * * * *'    # hourly, after the :41 review collection
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only say what would merge'
+        type: boolean
+        default: false
+      pr:
+        description: 'Only this pull request number (empty: all)'
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: distribution-automerge
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    environment: distribution     # BOT_GITHUB_TOKEN lives here (main only)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - name: Merge post-only pull requests that are ready
+        env:
+          BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=""
+          [ "${{ inputs.dry_run }}" = "true" ] && args="$args --dry-run"
+          [ -n "${{ inputs.pr }}" ] && args="$args --pr ${{ inputs.pr }}"
+          python3 tools/distribute/automerge.py $args
