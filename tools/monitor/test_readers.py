@@ -32,8 +32,17 @@ class FakeAPI:
                                  {'path': '/', 'count': 60}]}
             if '/stats/total' in url:
                 return {'total': 100}
+            if '/stats/locations' in url:
+                return {'stats': [{'id': 'US', 'name': 'United States', 'count': 60},
+                                  {'id': 'DE', 'name': 'Germany', 'count': 25}]}
         if 'buttondown.com' in url:
             assert headers['Authorization'] == 'Token bd-key'
+            if '/v1/emails/' in url and url.endswith('/analytics'):
+                return {'e1': {'recipients': 10, 'deliveries': 10, 'opens': 6, 'clicks': 2, 'unsubscriptions': 1},
+                        'e0': {'recipients': 9, 'deliveries': 9, 'opens': 9, 'clicks': 9}}[url.split('/')[-2]]
+            if '/v1/emails?' in url:
+                return {'next': None, 'results': [{'id': 'e1', 'publish_date': '2027-01-05T14:00:00Z', 'subject': 'S'},
+                                                  {'id': 'e0', 'publish_date': '2026-12-28T14:00:00Z'}]}
             if 'date__start' in url:
                 return {'count': 3, 'next': None, 'results': [
                     {'email_address': 'a@example.org', 'utm_source': 'bluesky', 'utm_campaign': '/research/a-study/'},
@@ -96,6 +105,37 @@ class ReaderTests(unittest.TestCase):
         self.assertIn('| Dataset downloads | 7 |', text)
         self.assertIn('| Monthly readers | 100 |', text)
         self.assertNotIn('@example.org', text)                          # aggregates only
+        self.assertIn('Top countries: United States 60 (60%), Germany 25 (25%)', text)
+        self.assertIn('Emails sent this month: 1; delivered 10, opened 6 (60%), clicked 2 (20%)', text)   # e0 is December
+
+    def test_monthly_snapshot(self):
+        import json, tempfile
+        impact = {'citations': [], 'stats': [('s', 10, 7)], 'mentions': [], 'credited': [], 'uncredited': [],
+                  'challenges': [], 'classified': []}
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, 'monitor', 'audience', '2027-01.json')
+            R.run('2027-01-01', '2027-01-31', impact=impact,
+                  env={'GOATCOUNTER_API_TOKEN': 'gc-token', 'BUTTONDOWN_API_KEY': 'bd-key'}, get=FakeAPI(), json_out=out)
+            raw = open(out).read()
+        snap = json.loads(raw)
+        self.assertNotIn('@example.org', raw)
+        self.assertEqual(snap['month'], '2027-01')
+        self.assertEqual(snap['footprint']['readers'], 100)
+        self.assertEqual(snap['email']['active'], 4)
+        self.assertEqual(snap['email']['totals']['open_rate'], 0.6)
+        self.assertEqual(snap['email']['totals']['click_rate'], 0.2)
+        self.assertEqual(snap['readers']['countries'][0], ['United States', 60])
+        self.assertEqual(snap['downloads']['zenodo'], 7)
+
+    def test_snapshot_without_sources(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, 'a.json')
+            R.run('2027-01-01', '2027-01-31', impact=None, env={}, get=FakeAPI(), json_out=out)
+            snap = json.load(open(out))
+        self.assertIsNone(snap['email'])
+        self.assertEqual(snap['readers']['source'], 'public counter')
+        self.assertIsNone(snap['readers']['countries'])
 
     def test_footprint_is_fixed(self):
         self.assertEqual([k for k, _, _ in R.FOOTPRINT], ['readers', 'discovery_share', 'channels_bringing', 'subscribers',
