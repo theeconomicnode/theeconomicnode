@@ -1,6 +1,7 @@
 name: "Distribution: welcome email"
 # The welcome email for new newsletter subscribers (tools/distribute/welcome.py; founder, December 17, 2026).
-# Buttondown's free plan can't change its own welcome text, so we send ours through the API. Off until WELCOME_ENABLED.
+# Buttondown's free plan can't change its own welcome text, so we send ours through the API.
+# Off unless site.json newsletter.welcome_email is true (checked by welcome.py).
 on:
   schedule:
     - cron: '7,37 * * * *'    # every 30 minutes
@@ -21,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   welcome:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.WELCOME_ENABLED == 'true')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: distribution
     steps:
@@ -39,7 +40,6 @@ jobs:
       - name: Welcome new subscribers
         env:
           DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
-          WELCOME_ENABLED: ${{ vars.WELCOME_ENABLED }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'send' }}
           TO: ${{ inputs.to }}
