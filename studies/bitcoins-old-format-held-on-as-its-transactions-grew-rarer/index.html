@@ -169,7 +169,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h1>Bitcoin's old format held on as its transactions grew rarer</h1>
 
 <div id="article">
-<p class="lede">In 2017 Bitcoin gained a cheaper way to spend coins. When something cheaper arrives, an old practice can fade in two ways: the transactions that keep it switch over, or fewer and fewer transactions use it at all. Which happened here?</p>
+<p class="lede">In 2017 Bitcoin gained a cheaper address format: coins kept there cost less in fees to spend later. Nobody was forced to switch. When something cheaper arrives, an old practice can end in two ways: the transactions that keep it switch over, or fewer and fewer transactions use it. Which happened here?</p>
 
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
@@ -515,13 +515,19 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>When Bitcoin Core, the reference wallet, switched its default in 2020, these transactions showed no detectable jump, although an early look at 2018 had suggested a jump after a similar release. The 2020 test did not repeat it.</p>
 
 <h2>The strongest counterargument</h2>
-<p><b>What it suggests:</b> the transactions still paying from old-format coins kept making old-format change, while there came to be far fewer of them. <b>What else could explain it:</b> the transactions that kept the old format may be dominated by a few automated systems, such as exchanges, payment processors or mining payout services, whose software was simply never updated. Then the persistence would describe a handful of back-office systems, not a broad population. The shrinking would reflect those systems retiring. Nothing in this study counts operators, so it cannot rule this out. <b>What would tell them apart:</b> a way to attribute old-format transactions to kinds of activity, such as mining payouts or exchange withdrawals, which this study does not attempt. <b>Unresolved:</b> who still pays from old-format addresses, and why.</p>
+<p>The old format may have lasted in a few machines rather than among many people. The transactions that kept the old format may be dominated by a few automated systems, such as exchanges, payment processors or mining payout services, whose software was simply never updated. Then the persistence would describe a handful of back-office systems, not a broad population. The shrinking would reflect those systems retiring. Nothing in this study counts operators, so it cannot rule this out.</p>
+<p>Telling these apart would take a way to attribute old-format transactions to kinds of activity, such as mining payouts or exchange withdrawals, which this study does not attempt. So the open question is who still pays from old-format addresses, and why.</p>
 
 <h2>What it means</h2>
 <p>An old standard can show up far less often even while it remains the norm in the transactions that still use it. An ordinary adoption chart cannot show that difference. It cannot tell whether existing activity changed format or the mix of activity shifted. Here the two come apart. Among the transactions that still paid from old-style addresses, the old change format stayed the norm, and a major wallet default change brought no detectable short-run step. Meanwhile the number of such transactions per week fell by about seven-eighths. That pattern fits an old format fading through fewer transactions using it rather than through switching inside them. No wallet is followed over time. So the study cannot measure how much of the decline came from each route, or who sat behind it.</p>
 
 <h2>What we can't tell</h2>
-<p>It sees formats on the chain, not the people behind them, so it cannot say why the old format was kept. Habit, software costs, custody and inattention are all possible. It cannot tell whether fewer transactions means fewer users. It also cannot tell whether the transactions that disappeared came from wallets that switched, activity that stopped, or coins moved to exchanges. The share rests on the 6 to 10% of such transactions in the tested years where a round amount identifies the change. It describes those transactions. Its change labels are inferred, and the direction of any bias from that selection is unknown. The transactions are snapshots of whatever activity took place, not the same wallets followed over time.</p>
+<ul>
+<li><b>People and reasons.</b> It sees formats on the chain, not the people behind them, so it cannot say why the old format was kept. Habit, software costs, custody and inattention are all possible.</li>
+<li><b>Users.</b> It cannot tell whether fewer transactions means fewer users, or whether the transactions that disappeared came from wallets that switched, activity that stopped, or coins moved to exchanges.</li>
+<li><b>A slice of transactions.</b> The share rests on the 6 to 10% of such transactions in the tested years where a round amount identifies the change. It describes those transactions. Its change labels are inferred, and the direction of any bias from that selection is unknown.</li>
+<li><b>Snapshots, not wallets.</b> The transactions are snapshots of whatever activity took place, not the same wallets followed over time. So the study cannot measure how much of the decline came from switching and how much from fewer transactions.</li>
+</ul>
 
 <h2>Where this came from, and what comes next</h2>
 <p>This study asked how long an old practice lasts once a cheaper option exists. Its open questions are about who keeps the old way, and whether any software default ever moved it.</p>
