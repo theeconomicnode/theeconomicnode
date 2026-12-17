@@ -189,8 +189,15 @@ def main(argv):
     # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
     import retract
     retracted = {e['id'] for e in retract.entries() if e.get('id')}
+    released = voice_released()
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
         if post.id in retracted:
+            continue
+        if (post.kind in ('study', 'video') and post.id not in released
+                and not any(state.get(post.id, p) for p in post.platforms)):
+            # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
+            # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
+            log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
             continue
         E, _ = q.check_post(post, published)
         if E:
@@ -269,6 +276,13 @@ def main(argv):
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
     return 0 if ok else 1
+
+
+def voice_released():
+    path = os.path.join(q.ROOT, 'distribution', 'voice-released.txt')
+    if not os.path.exists(path):
+        return set()
+    return {l.strip() for l in open(path) if l.strip() and not l.startswith('#')}
 
 
 def needs_send(rec, platform):
