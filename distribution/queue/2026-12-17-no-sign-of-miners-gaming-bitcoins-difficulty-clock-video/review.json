@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-video",
- "post_sha256": "d8a3b15bae092af453ee3352dfb54e4f207c136ee43a08f231dfb0d92f9e5fc0",
+ "post_sha256": "eb563c2036857c2df6d13ba18ab888c838831117a890d6900048b7d818d6d387",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,109 +8,92 @@
  "source_sha256": "c1cf5cf3937f0998252705f43127917375c10fb95cba1fd0e4e6b116050967d2",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0727,
+ "cost_usd": 0.0842,
  "usage": {
-  "prompt_tokens": 15061,
-  "completion_tokens": 4257,
-  "total_tokens": 19318,
+  "prompt_tokens": 15324,
+  "completion_tokens": 5357,
+  "total_tokens": 20681,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2600,
+   "reasoning_tokens": 4011,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the openings limit the finding to what the study measured: no meaningful slowdown on average across the network, not an absence of slowing by individual miners. Define the reset and the periods where they first appear, and clarify what the 74-second result and charts measure.",
+ "verdict": "Hold the Bluesky and X versions until they explain what “slower than trend” means. The headline figures and main caveats are supported; the posts should better explain why the study rules out a meaningful average slowdown, and the video’s chart descriptions need clearer dates.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky part 1, X part 1 and YouTube part 1 — opening",
-   "problem": "“Miners show no sign of slowing” drops the material qualifications that the study measured the network as a whole and tested for a meaningful average slowdown. It found a small average slowdown and cannot tell what individual miners did. YouTube adds “to make mining easier after it”, although the test did not measure miners’ motives. The later caveats do not make the opening accurate on its own.",
-   "fix": "Open with: “On average across the network, blocks did not meaningfully slow before Bitcoin reset how hard it is to mine.”"
+   "rule": 0,
+   "where": "Bluesky part 1 and X part 1",
+   "problem": "“The last day was about 1.6% slower than trend” does not explain what pace the last day is being compared with. It also reads as a direct comparison, but the 1.6% is what remains after subtracting the result of the same comparison in the middle of the period.",
+   "fix": "Say: “We compared the last day with the pace suggested by the 5 days before it. After subtracting the result of the same comparison in the middle of the period, blocks came about 1.6% slower than expected.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky part 1 and X part 1 — reset and sample",
-   "problem": "“Bitcoin mining reset” does not say what resets, and “Across 235 periods” does not tell a standalone reader what those periods count or how long they last.",
-   "fix": "Say “before Bitcoin reset how hard it is to mine” and “We tested 235 stretches between resets, each about two weeks long.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 1 and X part 1",
+   "problem": "“We tested 235 stretches between resets” gives the count but not which stretches or when. And “blocks did not meaningfully slow” does not say that the slowdown test used times written into blocks, rather than independently recorded arrival times. Part 2 introduces those recorded times for the last-block finding, not for the slowdown finding.",
+   "fix": "Say: “We used the times miners wrote into blocks to test 235 stretches between resets, every other one from December 2009 to late November 2026.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“After a reset” leaves the study-specific meaning of “reset” unexplained in the standalone title.",
-   "fix": "“Do miners slow down before Bitcoin resets how hard it is to mine?”"
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky part 1, X part 1 and YouTube description",
+   "problem": "“Below the 5% we decided would matter” gives the comparison with the best estimate, but that alone does not establish the opening claim of no meaningful slowdown. The study’s reason is that even the high end of the range was below 5%. Bluesky and X also leave out that the benchmark was set in advance.",
+   "fix": "Say: “The data were consistent with anything from 0.7% faster to 3.9% slower. That whole range is below the 5% slowdown we set in advance as the smallest that would matter.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky part 1, X part 1, YouTube part 1 and video alt — sample",
-   "problem": "“Across 235 periods”, “Across 235 tested periods” and “Across 235 two-week periods” give the right count but omit which periods supplied the estimates and when they occurred.",
-   "fix": "Add “every other period from December 2009 to late November 2026” where the 235 are introduced."
+   "where": "Bluesky part 2, X part 2 and YouTube description",
+   "problem": "“The last block was dated 74 seconds later than expected on average” can read as a direct measurement of a clock being 74 seconds ahead. The next sentence correctly says a clock change was not necessary, but it does not explain that the estimate itself comes from comparing gaps between recorded block times.",
+   "fix": "Say: “Comparing the gaps before and after the last block gave an average estimate of 74 seconds later than expected. A longer gap before that block or a shorter one after it can produce a shift without any clock change.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky part 1, X part 1 and YouTube part 1 — slowdown estimate",
-   "problem": "“Blocks on the last day came about 1.6% slower than expected” does not say that the comparison uses the times miners wrote into blocks, not observed arrivals, or that it compares the last day with the preceding days and adjusts for the same comparison in the middle of the period. On Bluesky and X, “the 5% we set in advance” also leaves the purpose of that benchmark unstated.",
-   "fix": "Say “Using the times miners wrote into blocks, the last day was about 1.6% slower than the trend of the days before it, after taking off the same comparison made mid-period.” On Bluesky and X, add “the smallest slowdown we had decided would matter” after “5%”."
+   "rule": 3,
+   "where": "Bluesky part 2 and X part 2",
+   "problem": "“The half we saw first did not” has no clear referent: it follows both the 74-second estimate and the explanation about gaps. The other half did not show the same forward shift; its estimate went the other way. It was explored first, not used as a second test.",
+   "fix": "Say: “In the other half of the periods, which we explored first, the estimate went the other way: 48 seconds earlier than expected.”"
   },
   {
    "id": "F6",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky part 1, X part 1 and YouTube part 1 — 74-second result",
-   "problem": "“The last block was dated 74 seconds later than expected on average. We don't know why” gives the approved estimate but leaves out the 600-second benchmark and the distinction between an estimate based on gaps between blocks and a measured change to a clock. The other half of the data did not show the same forward shift.",
-   "fix": "Add: “That is about an eighth of the 600 seconds we had decided would matter. The gaps between blocks can produce this result without a clock change, and the half we looked at first did not show the same shift.”"
+   "rule": 5,
+   "where": "Video alt, chart 1",
+   "problem": "“December 2009 to November 2026” fits the tested rows, but the full study chart also shows the half explored first, which extends into December 2026. The description names just the two tested estimates and does not say what the other rows or the lines around the estimates represent.",
+   "fix": "Label December 2009 to late November 2026 as the tested half’s date range. If the full chart is shown, identify the other half as the one explored first, extending to December 12, 2026, and explain that the lines show the range of values consistent with the data."
   },
   {
    "id": "F7",
    "severity": "major",
    "rule": 5,
-   "where": "Video alt — three chart descriptions",
-   "problem": "“3 charts from the study” gives a general attribution, but the descriptions do not retain the source, units, date range and meaningful caption for each chart. “Both tests” does not explain that each result is plotted as a share of its own benchmark; “the day-by-day profile … nearly flat” does not say what the percentages are relative to; and “the estimate for each era” does not identify the last-block measure or name the eras.",
-   "fix": "Credit The Economic Node on each chart. For the first, label each result as a percentage of its own benchmark, with 5% slower and 600 seconds as the respective benchmarks. For the second, label the percentage slower or faster than the period’s own trend for each of the 14 days, averaged over the tested periods. Give the first two charts’ date range as December 2009 to November 2026. For the third, label the average last-block date shift in seconds, list the four era ranges and retain the 600-second benchmark."
+   "where": "Video alt, chart 3",
+   "problem": "“For each of four eras” gives the units and the comparison with the 600-second benchmark, but leaves out the chart’s dates and era labels.",
+   "fix": "Add: “December 2009 to November 2026, in four approximate eras: to 2012, 2013–17, 2018–21 and 2022–26.”"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "rule": 10,
-   "where": "Video alt — chart interpretation",
-   "problem": "Flag for human approval: putting “the day-by-day profile” and “the estimate for each era” directly after “both tests” can make them sound like further tests. The day-by-day chart uses a different comparison, and the era figures were not tested separately.",
-   "fix": "Add that the day-by-day chart compares each day with a line through all 14 days, and that the era figures describe the tested half, were not tested separately and differed in the half examined first."
-  },
-  {
-   "id": "F9",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and X part 2 — closing",
-   "problem": "The versions repeat the same study announcement, “The full study, with its data, methods and limits”, with the URL removed on X. On X the line is a fragment and adds no information.",
-   "fix": "Keep the study-link sentence on Bluesky. On X, end with the caveat about what the network-wide average can hide."
-  },
-  {
-   "id": "F10",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1 — sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the fixed promise line into the byline and changes its opening capitalisation.",
-   "fix": "Use the promise as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”"
+   "where": "YouTube description",
+   "problem": "The title asks “Do miners slow down”, but the description never says why miners might do that. The study gives a short economic reason for asking the question.",
+   "fix": "Add: “A slower end to the period would make mining easier afterwards, but miners who switch off give up their own blocks while they are off.”"
   }
  ],
  "could_not_verify": [
-  "The published study does not establish whether the rendered video uses AI-generated narration, includes captions, or shows the title card and all three charts as described, with their original labels, credits and captions intact.",
-  "The video's “CC BY 4.0” licence is not established by the source. The study specifies CC0 for the data and MIT for the code, not a licence for the video."
+  "The rendered video and full narration were not supplied. The page cannot verify that the AI voice reads the on-screen words as described or that the displayed charts retain their credits, units, dates and captions."
  ],
  "responses": {}
 }
