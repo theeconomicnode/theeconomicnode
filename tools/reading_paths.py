@@ -142,7 +142,7 @@ def body(S, root, reg, booked_list):
     vis = visible(root, reg, booked_list)
     groups = [g for g in S.get('research_themes', {}).get('questions', []) if any(p['group'] == g for p, _ in vis)]
     out = ['<div class="rp">', '<p class="kicker-top">Reading paths</p>', '<h1>Start with a question</h1>',
-           '<p class="lede">Welcome. The Economic Node is an independent research project. We study Bitcoin as an economy: how people use it as money, what they pay to use it, and how the system holds together. New here? Pick a question below. Each path is a short list of our studies on that question, with what each found and what it does not show. Read as many as you like, in any order.</p>',
+           '<p class="lede">The Economic Node studies Bitcoin as an economy: its use as money, the cost of using it, and how the system holds together. Choose a question below to explore the relevant studies, what they found, and what they cannot show.</p>',
            '<div class="note"><b>How to read a path.</b> The numbers are an editorial reading order, chosen to be easy to '
            'follow. They are not a chain of proven steps. Each study stands on its own, and none depends on another.</div>']
     if not vis:
