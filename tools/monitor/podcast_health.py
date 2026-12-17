@@ -9,7 +9,8 @@ Checks:
     description with the AI-voice disclosure, cover image that loads, language, category, explicit flag, owner email
   - every item has a title, guid, date and an audio enclosure whose file loads with the length the feed states
   - every narration merged on main (media/<id>/episode.json for a published page) is in the feed
-  - ingestion: every episode older than GRACE_DAYS is listed on Spotify (site.json podcast.spotify_url, read from the
+  - ingestion: every episode older than GRACE_DAYS is listed on Spotify (an episode published before one that is listed
+    counts as listed: Spotify's embed page shows only the newest few) (site.json podcast.spotify_url, read from the
     show's public embed page) and, once the show is on Apple Podcasts (podcast.apple_url), in Apple's public lookup API
 Alerts only on failure (founder decision, December 10, 2026): the run fails, and GitHub emails the repository owner,
 when a problem is new, and again once a week while it lasts. A listing that can't be read at all (the platform
@@ -160,11 +161,31 @@ def run(today, get=fetch, episodes=None):
             cant[name] = f'{name}: could not read the listing at {url}'
             continue
         listed = {norm(t) for t in titles}
+        # Spotify's public embed page shows only the newest few episodes, so an older one missing there proves
+        # nothing (Dec 17, 2026: all four were on the show page, two were not in the embed). Spotify reads the whole
+        # feed each time, so an episode published before one that is listed was read too.
+        newest_listed = None
+        if name == 'Spotify':
+            listed_dates = [_date(it.findtext('pubDate')) for it in items if norm(it.findtext('title')) in listed]
+            listed_dates = [d for d in listed_dates if d]
+            newest_listed = max(listed_dates) if listed_dates else None
+        pub = {norm(it.findtext('title')): _date(it.findtext('pubDate')) for it in items}
         for t in old:
             if norm(t) not in listed:
+                d = pub.get(norm(t))
+                if newest_listed and d and d < newest_listed:
+                    continue
                 problems[f'{name}-{norm(t)}'] = f'{name}: episode "{t}" is in the feed for over {GRACE_DAYS} days but not listed'
     notes.append(f'{len(items)} episode(s) in the feed; {len(episodes)} merged.')
     return problems, cant, notes
+
+
+def _date(rfc):
+    try:
+        from email.utils import parsedate_to_datetime
+        return parsedate_to_datetime(rfc).date()
+    except Exception:
+        return None
 
 
 def _age(rfc, today):
