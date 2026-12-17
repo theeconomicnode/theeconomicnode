@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "<b>Behavior, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.",
-   "tr": "<b>의도가 아니라 행동:</b> 이 연구는 어떤 채굴자의 의도도 말해 줄 수 없으며, 개별 풀이 블록 공간을 내놓지 않고 있을 가능성도 배제하지 않습니다."
+   "tr": "<b>의도가 아니라 행동:</b> 이 연구는 어떤 채굴자의 의도도 말해 줄 수 없으며, 개별 마이닝 풀이 사용 가능한 블록 공간을 일부러 덜 제공할 가능성도 배제하지 않습니다."
   },
   {
    "kind": "text",
@@ -315,7 +315,7 @@
   {
    "kind": "text",
    "en": "Why would that be? When space is short, the transactions that pay least are the first to be pushed out, so they have to bid up to get in. Those already paying a lot were getting in anyway. But this pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.",
-   "tr": "왜 그럴까요? 공간이 부족하면 가장 적게 내는 트랜잭션이 가장 먼저 밀려나므로, 들어가려면 입찰가를 올려야 합니다. 이미 많이 내던 트랜잭션은 어차피 들어가고 있었습니다. 하지만 이 패턴만으로는 작동하는 것이 일반적인 경쟁인지 다른 무엇인지 알 수 없습니다. 채굴자가 공간을 내놓지 않는 시장에서도 가장 싼 트랜잭션이 먼저 타격을 받을 것이기 때문입니다. 이 점은 아래에서 다시 다룹니다."
+   "tr": "왜 그럴까요? 공간이 부족하면 가장 적게 내는 트랜잭션이 가장 먼저 밀려나므로, 들어가려면 입찰가를 올려야 합니다. 이미 많이 내던 트랜잭션은 어차피 들어가고 있었습니다. 하지만 이 패턴만으로는 작동하는 것이 일반적인 경쟁인지 다른 무엇인지 알 수 없습니다. 채굴자가 블록 공간 공급을 일부러 줄이는 시장에서도 수수료율이 가장 낮은 트랜잭션이 먼저 영향을 받기 때문입니다. 이 점은 아래에서 다시 다룹니다."
   },
   {
    "kind": "text",
@@ -335,7 +335,7 @@
   {
    "kind": "text",
    "en": "<b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration rose over the years along with other changes, such as the low fees of 2023–24. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.",
-   "tr": "<b>소수의 풀이 대부분의 블록을 찾을 때 효과가 더 강한가?</b> 채굴자가 수수료를 올리려고 공간을 내놓지 않는다면, 소수의 대형 마이닝 풀이 대부분의 블록을 찾을 때 그렇게 하기가 더 쉬울 것이므로, 채굴이 더 집중되어 있을수록 효과가 더 강해야 합니다. 어떤 풀이 찾았는지 밝히지 않는 블록도 있어서 집중도를 두 가지 방식으로 측정했습니다. 하나는 라벨이 없는 블록을 각각 별개의 채굴자로 세는 방식, 다른 하나는 그것들을 모두 하나로 세는 방식입니다. 두 방식 모두에서 추정치는 제한 예측과 반대 방향으로 나왔습니다. 추정치의 방향만 보면 채굴이 더 집중된 경우에 반응이 오히려 더 약한 쪽이었습니다. 하지만 첫 번째 방식에서는 범위가 넓어 더 강한 반응도 포함되며, 집중도는 2023–24년의 낮은 수수료 같은 다른 변화와 함께 여러 해에 걸쳐 높아졌습니다. 검정을 실행하기 전에 정한 규칙에 따른 전체 답은 <b>미해결</b>입니다."
+   "tr": "<b>소수의 풀이 대부분의 블록을 찾을 때 효과가 더 강한가?</b> 채굴자가 수수료를 올리려고 블록 공간 공급을 줄인다면, 소수의 대형 마이닝 풀이 대부분의 블록을 찾을 때 그렇게 하기가 더 쉬울 것이므로, 채굴이 더 집중되어 있을수록 효과가 더 강해야 합니다. 어떤 풀이 찾았는지 밝히지 않는 블록도 있어서 집중도를 두 가지 방식으로 측정했습니다. 하나는 라벨이 없는 블록을 각각 별개의 채굴자로 세는 방식, 다른 하나는 그것들을 모두 하나로 세는 방식입니다. 두 방식 모두에서 추정치는 제한 예측과 반대 방향으로 나왔습니다. 추정치의 방향만 보면 채굴이 더 집중된 경우에 반응이 오히려 더 약한 쪽이었습니다. 하지만 첫 번째 방식에서는 범위가 넓어 더 강한 반응도 포함되며, 집중도는 2023–24년의 낮은 수수료 같은 다른 변화와 함께 여러 해에 걸쳐 높아졌습니다. 검정을 실행하기 전에 정한 규칙에 따른 전체 답은 <b>미해결</b>입니다."
   },
   {
    "kind": "text",
@@ -430,7 +430,7 @@
   {
    "kind": "text",
    "en": "In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.",
-   "tr": "2025년과 2026년에는 시장 가운데의 수수료가 대부분 지갑들이 흔히 내는 가장 낮은 수준에 머물렀습니다. 가격이 이 하한에 머물렀던 이 기간에는 수수료 중앙값이 블록 생성 속도에 뚜렷하게 반응하지 않았습니다(기간 26쌍, 1% 변화당 약 0%의 반응). 추정치는 불확실하며(대략 −1~+1), 26쌍 중 24쌍이 2025년의 것입니다. 이는 수수료가 반응할 수 없었다는 것도, 하한 때문에 평평한 결과가 나왔다는 것도 보여 주지 않습니다. 이 두 해의 결과는 별도로 기술하며 어느 쪽의 증거로도 사용하지 않습니다."
+   "tr": "2025년과 2026년에는 시장 가운데의 수수료가 지갑이 흔히 내는 최저 수준에 대체로 머물렀습니다. 가격이 이 하한에 머물렀던 이 기간에는 수수료 중앙값이 블록 생성 속도에 뚜렷하게 반응하지 않았습니다(기간 26쌍, 1% 변화당 약 0%의 반응). 추정치는 불확실하며(대략 −1~+1), 26쌍 중 24쌍이 2025년의 것입니다. 이는 수수료가 반응할 수 없었다는 것도, 하한 때문에 평평한 결과가 나왔다는 것도 보여 주지 않습니다. 이 두 해의 결과는 별도로 기술하며 어느 쪽의 증거로도 사용하지 않습니다."
   },
   {
    "kind": "text",
@@ -455,7 +455,7 @@
   {
    "kind": "text",
    "en": "<b>What else could produce the same results?</b> Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
-   "tr": "<b>같은 결과를 낳을 수 있는 다른 것은?</b> 채굴자나 풀이 공간을 내놓지 않는 것도 수수료를 올리고 가장 싼 트랜잭션을 먼저 타격할 수 있습니다. 가격이 변동할 때 활동이 급증하는 경우처럼 채굴과 수요를 함께 움직이는 요인이 둘 사이의 연관성을 만들어 낼 수도 있습니다."
+   "tr": "<b>같은 결과를 낳을 수 있는 다른 것은?</b> 채굴자나 마이닝 풀이 블록 공간 공급을 일부러 줄여도 수수료가 오르고 수수료율이 가장 낮은 트랜잭션이 먼저 영향을 받을 수 있습니다. 가격이 변동할 때 활동이 급증하는 경우처럼 채굴과 수요를 함께 움직이는 요인이 둘 사이의 연관성을 만들어 낼 수도 있습니다."
   },
   {
    "kind": "text",
@@ -530,7 +530,7 @@
   {
    "kind": "text",
    "en": "The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.",
-   "tr": "트랜잭션이 사용하는 블록 공간 한 단위당 제시하는 수수료로, 가상 바이트당 sats로 나타냅니다. 수수료율이 같으면 큰 트랜잭션일수록 총액을 더 많이 냅니다."
+   "tr": "트랜잭션이 사용하는 블록 공간 한 단위당 제시하는 수수료로, 가상 바이트당 sats로 나타냅니다. 수수료율이 같으면 블록 공간을 더 많이 쓰는 트랜잭션이 총수수료를 더 많이 냅니다."
   },
   {
    "kind": "text",
@@ -545,7 +545,7 @@
   {
    "kind": "text",
    "en": "Does this show that miners hold back space?",
-   "tr": "이것은 채굴자가 공간을 내놓지 않는다는 것을 보여 주는가?"
+   "tr": "이 연구는 채굴자가 블록 공간 공급을 일부러 줄인다는 것을 보여 주나요?"
   },
   {
    "kind": "text",
@@ -580,7 +580,7 @@
   {
    "kind": "text",
    "en": "The test was fixed before it was run and will not be changed. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.",
-   "tr": "검정은 실행 전에 고정되었고 바뀌지 않습니다. 2027년 기간에 대한 검정은 별도의 실행 스크립트와 그 기간을 보기 전에 정한 규칙으로, 날짜가 붙은 새 버전으로 발표하며 이 버전은 그대로 남깁니다."
+   "tr": "검정은 실행 전에 고정되었고 바뀌지 않습니다. 2027년 기간을 대상으로 하는 검정의 전용 실행 스크립트와 규칙은 해당 기간의 데이터를 보기 전에 확정합니다. 이 검정은 날짜가 붙은 새 버전으로 발표하고, 이 버전은 그대로 남깁니다."
   },
   {
    "kind": "attr",
@@ -705,7 +705,7 @@
   {
    "kind": "text",
    "en": "<b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes. None of these is tested here.",
-   "tr": "<b>검정하지 않은 다른 설명:</b> 지갑의 기본 수수료와 가격 재조정, 거래소의 일괄 처리와 서비스 수요, 수수료 올리기(fee-bumping)와 패키지 선택, 그리고 SegWit 같은 프로토콜 변경은 확정된 트랜잭션의 수수료율 구성이나 블록 하나에 담기는 양을 바꿀 수 있으며, 그중 일부는 주로 싼 쪽에 작용합니다. 블록 포화 자체도 수요를 따라갑니다. 두 번째 기간의 비트코인 가격 수익률은 트랜잭션 수요, 변동성, 국면 변화를 통제하지 않습니다. 이 가운데 어느 것도 여기서 검정하지 않았습니다."
+   "tr": "<b>검정하지 않은 다른 설명:</b> 지갑의 기본 수수료 설정과 수수료 재조정, 거래소의 일괄 처리와 서비스 수요, 수수료 올리기(fee-bumping)와 패키지 선택, 그리고 SegWit 같은 프로토콜 변경은 확정된 트랜잭션의 수수료율 구성이나 블록 하나에 담기는 양을 바꿀 수 있으며, 그중 일부는 주로 싼 쪽에 작용합니다. 블록 포화 자체도 수요를 따라갑니다. 두 번째 기간의 비트코인 가격 수익률은 트랜잭션 수요, 변동성, 국면 변화를 통제하지 않습니다. 이 가운데 어느 것도 여기서 검정하지 않았습니다."
   },
   {
    "kind": "text",
@@ -860,7 +860,7 @@
   {
    "kind": "text",
    "en": "<b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).",
-   "tr": "<b>2025–26년(수수료 하한, 기술적):</b> 26쌍; 기울기 p10 -0.85, 중앙값 +0.00, p90 -1.11(HC1 표준오차 1.09, 0.54, 0.64). 여기서는 상호작용 추정치가 정보를 주지 않습니다(집중도가 거의 변하지 않음)."
+   "tr": "<b>2025–26년(수수료 하한, 기술 통계로만 제시):</b> 26쌍; 기울기 p10 -0.85, 중앙값 +0.00, p90 -1.11(HC1 표준오차 1.09, 0.54, 0.64). 여기서는 상호작용 추정치가 정보를 주지 않습니다(집중도가 거의 변하지 않음)."
   },
   {
    "kind": "text",
@@ -999,8 +999,8 @@
   },
   {
    "kind": "text",
-   "en": "Pending",
-   "tr": "대기 중"
+   "en": "Done",
+   "tr": "완료"
   },
   {
    "kind": "text",
