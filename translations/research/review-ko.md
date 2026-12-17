@@ -1,15 +1,15 @@
 # Translation review: /ko/research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `91ad415841ec70b64faf02c6554e5385ecb06afcad3b45ab603c31d460c0208a`; 4122 tokens in, 1902 out; about $0.01.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ed565afd0b043430f3eef8bc7b9c7ace85fb178ea58982aceb4770a5a1864427`; 5678 tokens in, 2062 out; about $0.02.
 
 ## Verdict
 
-Only after the fix below. Segment 20 should make clear that studies provide the aggregate datasets themselves and that the code rebuilds the charts and tables.
+Only after the fix below. The study description should preserve the distinction between following a protocol and testing findings against it.
 
 ## Findings
 
-- **F1** (major, segment 20): “집계 데이터 세트와 모든 차트와 표를 다시 만드는 코드” can read as code that rebuilds the datasets as well as the charts and tables. The English lists the datasets as a separate item and says the code rebuilds every chart and table.  
-  Proposed fix: <b>데이터와 코드.</b> 집계 데이터 세트를 제공하며, 모든 차트와 표를 다시 만드는 코드도 제공합니다.
+- **F1** (major, segment 6): “프로토콜에 따라 시험한” says the testing followed the protocol. “Tested against a protocol” says the protocol was the standard against which the findings were tested.  
+  Proposed fix: 실행 전에 고정한 프로토콜을 기준으로 시험한 자체 연구의 실증적 발견입니다.
 
 ## Could not verify
 
