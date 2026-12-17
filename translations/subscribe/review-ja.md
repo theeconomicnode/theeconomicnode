@@ -1,15 +1,14 @@
 # Translation review: /ja/subscribe/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `076099c007f8ab340dc7aaa0b4d0e2a58207f295b35a97c9f9ab76467032cb4e`; 4018 tokens in, 1388 out; about $0.01.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `47b8acf7a243239ce257ea7cc57c55a5b69a0b61fe2c2a07ca8a456f988b4073`; 5564 tokens in, 547 out; about $0.01.
 
 ## Verdict
 
-Only after the fix below. The Japanese makes a stronger promise than the English about how correction notices are delivered.
+Yes. The Japanese translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found.
 
 ## Findings
 
-- **F1** (major, segment 7): 「これとは別に」 says correction notices are sent separately from the weekly email. The English promises notice of any correction but does not specify that it will always be sent separately.  
-  Proposed fix: また、訂正があれば、その都度お知らせします。
+None.
 
 ## Could not verify
 
