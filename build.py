@@ -9,7 +9,7 @@ Inputs: site.json (settings), content/*.html (page bodies with a JSON header com
 studies/<slug>/ (a study's page and files, copied only when the study is published), static/ (CSS, preview images).
 A page header may set image, image_alt, image_width, image_height and og_type to override the site's preview card.
 """
-import datetime as dt, glob, hashlib, html, json, os, re, shutil, sys
+import collections, datetime as dt, glob, hashlib, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -1895,6 +1895,11 @@ def chart_pages():
     """(meta, body) for each chart page and for the /charts/ index; records the images to copy and the sitemap entries."""
     e = html.escape; b = S['base_url']; pages = []; cards = []
     entries = chart_entries()
+    # Each chart page lists the other charts of its study and carries the study's question and finding, so no chart page
+    # is a near-empty template that Google treats as thin or orphaned (indexing audit, December 17, 2026).
+    siblings = collections.defaultdict(list)
+    for st, sj, c, slug, *_ in entries:
+        siblings[st['slug']].append((slug, CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']))
     for st, sj, c, slug, img_name, src, generated in entries:
         url = f'/charts/{slug}/'; img = f'/charts/img/{img_name}'; study = f'/research/{st["slug"]}/'
         title = CHART_TITLES.get(st['slug'], {}).get(CORPUS.chart_stem(c['file'])) or chart_short_title(c) or st['title']
@@ -1925,7 +1930,15 @@ def chart_pages():
                 + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
                 + f'<p>From <a href="{study}">{e(st["title"])}</a>' + (f', version {e(version)}' if version else '')
                 + (f'. <a href="{e(study + "#" + c["figure"])}">See this chart in the study</a>' if c.get('figure') else '') + '.</p>'
-                f'<h2>Use this chart</h2>'
+                + (f'<p><b>In words.</b> {e(alt)}</p>' if c.get('alt') and alt.strip() != cap.strip() else '')
+                + ((f'<h2>The study behind this chart</h2>'
+                    + (f'<p><b>{e(sj["reader_question"])}</b></p>' if sj.get('reader_question') else '')
+                    + (f'<p>{e(sj["finding_sentence"])} <a href="{study}">Read the study</a>.</p>' if sj.get('finding_sentence') else ''))
+                   if sj.get('reader_question') or sj.get('finding_sentence') else '')
+                + (('<h2>More charts from this study</h2><ul>'
+                    + ''.join(f'<li><a href="/charts/{o}/">{e(t)}</a></li>' for o, t in siblings[st['slug']] if o != slug) + '</ul>')
+                   if len(siblings[st['slug']]) > 1 else '')
+                + f'<h2>Use this chart</h2>'
                 f'<p>Free to republish, in print or online, under <a href="{LICENCE_URL}">CC BY 4.0</a>. Keep the credit and link the study:</p>'
                 f'<div class="note">{e(credit)}</div>'
                 f'<p class="mk-acts"><a href="{img}" download>Download image (credit included)</a> · '
