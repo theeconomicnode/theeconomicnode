@@ -1,74 +1,75 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-check-2026",
- "post_sha256": "a493b90b7eef9a1b51d5df36e391e3fc1bbebf4bf486e1beca9337fe80d9107a",
+ "post_sha256": "0c71a4a82cb6b71f028a4ac41adbfeaafb0b16933760cec43a4f0d66ac442d3c",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "6f46978f111435900471fc0f00d8f51b91e09afb7862b34b4b42241636b4f1de",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "0daf93717d3694881c34aae88f1fa5f9c90b8ebfca4dcd5876cbec6bda35d53a",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0175,
+ "reviewed_with": 3,
+ "cost_usd": 0.0335,
  "usage": {
-  "prompt_tokens": 24300,
-  "completion_tokens": 7378,
-  "total_tokens": 31678,
+  "prompt_tokens": 22328,
+  "completion_tokens": 5591,
+  "total_tokens": 27919,
   "prompt_tokens_details": {
-   "cached_tokens": 2037,
+   "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3591,
+   "reasoning_tokens": 3290,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No publication blocker. The rates and the persistence caveat match the study, but the post should state what the advance check tested and make clear that the partial-year rate was annualised.",
+ "verdict": "The figures and the December 8 cutoff are supported. No publication blocker, but make clear that the 2026 check found no return to the earlier spending rate for one size group, not that it retested the gap across sizes.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“2026 check, set in advance” and “set one check in advance” do not say what counted as passing. X's reference to whether “the pattern has persisted” also leaves room to read the check as covering all eight sizes. The numbers themselves are correctly limited to the 100 BTC or more band.",
-   "fix": "Add: “The pre-set check was whether it fell to half the 2020–22 level or below.” Use “This checks one band's level, not the whole pattern across sizes” before the persistence caveat."
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "“We set one check in advance” does not say what was checked, and “one part-year can't show the pattern lasts” leaves “the pattern” vague. The check was whether the rate for coins of 100 BTC or more stayed at or below half its 2020–22 level. It was not a fresh test of the gap across sizes.",
+   "fix": "Add: “The check was whether the rate was at most half its 2020–22 level. This shows no return to the busy period for coins of 100 BTC or more. It does not check the whole pattern across sizes.” Keep the incomplete-year caveat."
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 and image alt",
-   "problem": "“18 times a year” and “18.0 in 2026 to December 8” give the right rate and cutoff but leave readers to infer that the partial year was annualised. The public copy also does not explain that “spent” includes coin movement within one owner's wallets.",
-   "fix": "Use “2026 to December 8, annualised” for the rate and add “Coins, not people; transfers between one owner's wallets count.”"
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1; claim table",
+   "problem": "“Coins … were spent at a yearly pace of about 18 times their average holdings” blurs the distinction between the amount of bitcoin spent by the group and how often individual coins were spent. The claim table shortens this further to “coins spent about 18 times a year”.",
+   "fix": "Say “the bitcoin spent from coins of 100 BTC or more, at a yearly pace, was about 18 times the amount that group held on an average day”. Use the same measure for the earlier comparisons and in the claim table."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 5,
-   "where": "Bluesky, Nostr and X, lollipop chart alt",
-   "problem": "“Lollipop chart of turnover per year” identifies the unit and periods, but the supplied chart text does not carry the published source credit.",
-   "fix": "Retain “Source: The Economic Node” with the chart."
+   "where": "Bluesky and Nostr, part 1 chart",
+   "problem": "The “Lollipop chart of turnover per year” description gives the dates and values, but the supplied chart copy does not include a source credit.",
+   "fix": "Retain “Source: The Economic Node” on the chart or in its caption, and identify the 2026 value as the yearly pace through December 8."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“2026 check, set in advance” and “We kept 2026 aside” lead with the research process rather than what the check found.",
-   "fix": "Lead with “No observed return by December 8, 2026” and put the advance check after the rates."
+   "problem": "“We set one check in advance for 2026” leads with the research process rather than the finding.",
+   "fix": "Lead with the rate through December 8, close to 2023–25 and far below 2020–22. Put the advance check after the comparison."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "X, part 1 image attachment",
-   "problem": "The supplied “Lollipop chart” alt indicates an image in the X version, which is text only under the house format.",
-   "fix": "Keep the finding in the X text and drop the image and its alt from that version."
+   "where": "X, part 1 image",
+   "problem": "The supplied “Lollipop chart” alt text indicates an image attachment, but the X version is text only under the brief.",
+   "fix": "Keep the comparison in the X text and omit the chart attachment."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered lollipop chart retains its source credit and labels the partial-year rate as annualised."
+  "Whether the rendered chart already displays the study credit, the measure's units, the date ranges and the published caption."
  ],
  "responses": {}
 }
