@@ -14,30 +14,46 @@ visual = "chart"
 file = "video.mp4"
 synthetic = true
 title = """Does anyone price in bitcoin?"""
-alt = """Narrated captioned video: an AI-generated voice reads the words on screen. Title card "Does anyone price in bitcoin?" with the finding "Among small pieces of bitcoin (1,000 sats or more, worth under $100, in simple transactions), round dollar amounts are now more common than round 10,000-sat amounts, after subtracting chance.", then 2 charts from the study: a bar chart for 2025 of outputs of 1,000 sats or more in simple transactions by size, where under $100 the share round in dollars (net of chance) is 3.9%, above 2.0% round to 10,000 sats and below 5.6% round to 1,000 sats; and a line chart, 2014 to 2026, of round bitcoin amounts fading."""
+alt = """Narrated captioned video: an AI-generated voice reads the words on screen. Title card "Does anyone price in bitcoin?" with the finding "In 2025, among pieces of bitcoin that transactions create (worth under $100 and at least 1,000 sats), the adjusted dollar share was above the share that are exact multiples of 10,000 sats. The adjusted dollar share does not exceed the share that are exact multiples of 1,000 sats." Then 2 charts from the study: (1) a bar chart for calendar year 2025 of outputs of 1,000 sats or more in simple transactions (transactions that create one or two pieces), by output size, in percent; under $100 the adjusted dollar share is 3.9%, above 2.0% exact multiples of 10,000 sats and below 5.6% exact multiples of 1,000 sats. Source: The Economic Node, main run. (2) a line chart of the percentage of outputs under $100 in simple transactions that are round by each measure, by year, 2014 to 2026; the 10,000-sat and 1,000-sat shares fall and the adjusted dollar share stays between about 2% and 5%. Source: The Economic Node, main run of December 10, 2026. 2026 is partial (January 1 to December 9)."""
 
 [[claims]]
-claim = """In 2025, among outputs of 1,000 sats or more worth under $100 in simple transactions, the dollar share (net of chance) 3.9% is above the 10,000-sat share 2.0% and below the 1,000-sat share 5.6%"""
-support = """Page, 'In 30 seconds': 'Small amounts sent (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.' Methods: 'A transaction output of 1,000 sats or more'; the dollar share is 'minus the ones expected there by chance'. Chart notes: 'These numbers describe how amounts are written, not what anything is priced in.'"""
+claim = """In 2025, among outputs of 1,000 sats or more under $100 in simple transactions, the adjusted dollar share 3.9% is above the 10,000-sat multiples 2.0% and below the 1,000-sat multiples 5.6%"""
+support = """Page, 'In 30 seconds': 'Small amounts sent (under $100) in simple transactions, 2025: 3.9% were round in dollars and 2.0% were round to 10,000 sats (a sat is a hundred-millionth of a bitcoin). Counted down to 1,000 sats, 5.6% were round in bitcoin.' Methods: 'A transaction output of 1,000 sats or more'; the dollar series is 'minus the ones expected there by chance'. 'No result here shows that goods or services are priced in dollars, or in bitcoin.'"""
 
 [[parts]]
-text = """In 2025, small pieces of bitcoin were more often round in dollars than round to 10,000 sats, after subtracting chance. Pieces here are 1,000 sats or more, worth under $100, in simple transactions. They were not more often round in dollars than round to 1,000 sats."""
+text = """In 2025, small pieces of bitcoin were more often near a round dollar figure than exact multiples of 10,000 sats, but not more than exact multiples of 1,000 sats. For dollars, we subtracted the share expected to look round by chance."""
 
 [[parts]]
-text = """A sat is a hundred-millionth of a bitcoin. These numbers describe how amounts are written, not what anything is priced in. The full study, with its data, methods and limits: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
+text = """We counted pieces of bitcoin that transactions create, including change, worth under $100 and at least 1,000 sats. We counted transactions that create 1 or 2 pieces, and left out those that combine 3 or more into 1."""
+
+[[parts]]
+text = """The adjusted dollar share was 3.9%. Exact multiples of 10,000 sats were 2.0%, and of 1,000 sats 5.6%. Amounts below 10,000 sats can't pass the 10,000-sat test. A sat is a hundred-millionth of a bitcoin."""
+
+[[parts]]
+text = """No result here shows that goods or services are priced in dollars, or in bitcoin. The full study, with its methods, data, code and reviews: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
 
 [[variants.x.parts]]
-text = """In 2025, small pieces of bitcoin were more often round in dollars than round to 10,000 sats, after subtracting chance. Pieces here are 1,000 sats or more, worth under $100, in simple transactions. They were not more often round in dollars than round to 1,000 sats."""
+text = """In 2025, small pieces of bitcoin were more often near a round dollar figure than exact multiples of 10,000 sats, but not more than exact multiples of 1,000 sats. For dollars, we subtracted the share expected to look round by chance."""
 
 [[variants.x.parts]]
-text = """A sat is a hundred-millionth of a bitcoin. These numbers describe how amounts are written, not what anything is priced in. The full study, with its data, methods and limits."""
+text = """We counted pieces of bitcoin that transactions create, including change, worth under $100 and at least 1,000 sats. We counted transactions that create 1 or 2 pieces, and left out those that combine 3 or more into 1."""
+
+[[variants.x.parts]]
+text = """The adjusted dollar share was 3.9%. Exact multiples of 10,000 sats were 2.0%, and of 1,000 sats 5.6%. Amounts below 10,000 sats can't pass the 10,000-sat test. A sat is a hundred-millionth of a bitcoin."""
+
+[[variants.x.parts]]
+text = """No result here shows that goods or services are priced in dollars, or in bitcoin."""
 
 [[variants.youtube.parts]]
-text = """In 2025, small pieces of bitcoin were more often round in dollars than round to 10,000 sats, after subtracting chance. Pieces here are 1,000 sats or more, worth under $100, in simple transactions. They were not more often round in dollars than round to 1,000 sats.
+text = """In 2025, small pieces of bitcoin were more often near a round dollar figure than exact multiples of 10,000 sats, but not more than exact multiples of 1,000 sats. For dollars, we subtracted the share expected to look round by chance.
 
-A sat is a hundred-millionth of a bitcoin. These numbers describe how amounts are written, not what anything is priced in. Round amounts do not show what goods or services are priced in.
+We counted pieces of bitcoin that transactions create, including change, worth under $100 and at least 1,000 sats. We counted transactions that create 1 or 2 pieces, and left out those that combine 3 or more into 1.
 
-The full study, with the test rules we set in advance, data, code and reviews: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
+The adjusted dollar share was 3.9%. Exact multiples of 10,000 sats were 2.0%, and of 1,000 sats 5.6%. Amounts below 10,000 sats can't pass the 10,000-sat test. A sat is a hundred-millionth of a bitcoin.
 
-The Economic Node: understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. New findings by email: https://theeconomicnode.com/subscribe/
-Not financial advice. CC BY 4.0."""
+No result here shows that goods or services are priced in dollars, or in bitcoin.
+
+The full study, with its methods, data, code and reviews: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
+
+Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. New findings by email: https://theeconomicnode.com/subscribe/
+Not financial advice."""

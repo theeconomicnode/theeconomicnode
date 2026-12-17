@@ -13,33 +13,44 @@ visual = "chart"
 [video]
 file = "video.mp4"
 synthetic = true
-title = """Do miners slow down to make Bitcoin mining easier after a reset?"""
-alt = """Narrated captioned video: an AI-generated voice reads the words on screen. Title card "Do miners slow down to make Bitcoin mining easier after a reset?" with the finding "Across 235 two-week periods, blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.", then 3 charts from the study: both tests (slower last day +1.6%, last timestamp pushed +74 seconds, each far below the smallest meaningful effect), the day-by-day profile of a two-week period, nearly flat, and the estimate for each era, far below 600 seconds."""
+title = """Do miners slow down before Bitcoin resets how hard it is to mine?"""
+alt = """Narrated captioned video: an AI-generated voice reads the words on screen. Title card "Do miners slow down before Bitcoin resets how hard it is to mine?" with the finding "On average across the network, blocks did not meaningfully slow before Bitcoin reset how hard it is to mine." Then 3 charts from the study, each credited to The Economic Node: (1) each result as a percentage of its own benchmark, December 2009 to November 2026: the last day about 1.6% slower than trend against a benchmark of 5% slower, and the last timestamp 74 seconds later than expected against a benchmark of 600 seconds; (2) the percentage slower or faster than the period's own trend for each of the 14 days of a two-week period, averaged over the tested periods, December 2009 to November 2026; this chart compares each day with a line through all 14 days and is not a further test; (3) the average last-block date shift in seconds for each of four eras, all far below the 600-second benchmark; the era figures describe the tested half, were not tested separately and differed in the half examined first."""
 
 [[claims]]
-claim = """Across 235 periods, last-day blocks about 1.6% slower than trend on average, below the 5% bar set in advance; last timestamp 74 seconds later than expected on average, about an eighth of the 600-second bar; limits: isolated manipulation, smaller effects, offsetting actions"""
-support = """Page, 'In 30 seconds': 'Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter. ... the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation. ... What it can't see: what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.'"""
+claim = """On average across the network, no meaningful slowdown before a reset: last day about 1.6% slower than trend vs the 5% bar; last timestamp 74 s later vs the 600 s bar; limits stated"""
+support = """Page, 'In 30 seconds': 'Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter. ... the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. What it can't see: what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.'"""
 
 [[parts]]
-text = """Miners show no sign of slowing blocks before a Bitcoin mining reset. Across 235 periods, blocks on the last day came about 1.6% slower than expected on average, below the 5% we set in advance. The last block was dated 74 seconds later than expected on average. We don't know why."""
+text = """On average across the network, blocks did not meaningfully slow before Bitcoin reset how hard it is to mine. We tested 235 stretches between resets, each about two weeks long. The last day was about 1.6% slower than trend, below the 5% we decided would matter."""
 
 [[parts]]
-text = """The network-wide averages cannot rule out isolated manipulation, smaller effects, or actions by different miners that cancel out. The full study, with its data, methods and limits: https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
+text = """Using the times miners wrote into blocks, the last block was dated 74 seconds later than expected on average, about an eighth of the 600 seconds we decided would matter. The gaps between blocks can produce this without a clock change, and the half we looked at first did not show it."""
+
+[[parts]]
+text = """The averages cannot rule out isolated manipulation, smaller effects, or actions by different miners that cancel out. If some miners slowed while others sped up, the average could hide both."""
+
+[[parts]]
+text = """The full study, with its data, methods and limits: https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/"""
 
 [[variants.x.parts]]
-text = """Miners show no sign of slowing blocks before a Bitcoin mining reset. Across 235 periods, blocks on the last day came about 1.6% slower than expected on average, below the 5% we set in advance. The last block was dated 74 seconds later than expected on average. We don't know why."""
+text = """On average across the network, blocks did not meaningfully slow before Bitcoin reset how hard it is to mine. We tested 235 stretches between resets, each about two weeks long. The last day was about 1.6% slower than trend, below the 5% we decided would matter."""
 
 [[variants.x.parts]]
-text = """The network-wide averages cannot rule out isolated manipulation, smaller effects, or actions by different miners that cancel out. The full study, with its data, methods and limits."""
+text = """Using the times miners wrote into blocks, the last block was dated 74 seconds later than expected on average, about an eighth of the 600 seconds we decided would matter. The gaps between blocks can produce this without a clock change, and the half we looked at first did not show it."""
+
+[[variants.x.parts]]
+text = """The averages cannot rule out isolated manipulation, smaller effects, or actions by different miners that cancel out. If some miners slowed while others sped up, the average could hide both."""
 
 [[variants.youtube.parts]]
-text = """Miners show no sign of slowing Bitcoin's blocks before a mining reset to make mining easier after it. Bitcoin resets how hard mining is about every two weeks.
+text = """On average across the network, blocks did not meaningfully slow before Bitcoin reset how hard it is to mine.
 
-Across 235 tested periods, blocks on the last day came about 1.6% slower than expected on average, below the 5% we set in advance as the smallest slowdown that would matter. The last block was dated 74 seconds later than expected on average. We don't know why.
+We tested 235 stretches between resets, each about two weeks long (every other one from December 2009 to late November 2026). Using the times miners wrote into blocks, the last day was about 1.6% slower than the trend of the days before it, after taking off the same comparison made mid-period. That is below the 5% we had decided in advance would matter.
 
-What it does not show: the network-wide averages cannot rule out isolated manipulation by one miner or pool, or effects smaller than the amounts we decided in advance would matter. If some miners slowed while others sped up, the network-wide average could hide both.
+The last block was dated 74 seconds later than expected on average. That is about an eighth of the 600 seconds we had decided would matter. The gaps between blocks can produce this result without a clock change, and the half we looked at first did not show the same shift.
 
-The full study, with the test rules we set in advance, data, code and reviews: https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
+What it does not show: the network-wide averages cannot rule out isolated manipulation by one miner or pool, or effects smaller than we decided in advance would matter. If some miners slowed while others sped up, the network-wide average could hide both.
 
-The Economic Node: understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. New findings by email: https://theeconomicnode.com/subscribe/
-Not financial advice. CC BY 4.0."""
+The full study, with its methods, data, code and reviews: https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
+
+Understanding Bitcoin's economy, one finding at a time. Independent research into Bitcoin as an economic system. New findings by email: https://theeconomicnode.com/subscribe/
+Not financial advice."""
