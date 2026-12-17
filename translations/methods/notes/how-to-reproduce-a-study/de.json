@@ -1,0 +1,221 @@
+{
+  "lang": "de",
+  "source": "/methods/notes/how-to-reproduce-a-study/",
+  "segments": [
+    {
+      "kind": "title",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Unsere Ergebnisse selbst prüfen, auf Ihrem eigenen Rechner"
+    },
+    {
+      "kind": "description",
+      "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
+      "tr": "Sie müssen unseren Zahlen nicht blind vertrauen: Bauen Sie jede Tabelle und Grafik einer Bitcoin-Studie aus Daten und Code nach und vergleichen Sie."
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+      "tr": "<span class=\"badge b-methods-note\">Methodennotiz</span> <span class=\"muted\">12. Dezember 2026</span>"
+    },
+    {
+      "kind": "text",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Unsere Ergebnisse selbst prüfen, auf Ihrem eigenen Rechner"
+    },
+    {
+      "kind": "text",
+      "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+      "tr": "Sie müssen unseren Zahlen nicht blind vertrauen. Jede Tabelle und jede Grafik in unseren Studien wird von veröffentlichtem Code aus veröffentlichten Daten erzeugt. Sie können sie also auf Ihrem eigenen Rechner neu aufbauen und prüfen, ob Ihre Kopie mit unserer genau übereinstimmt, Byte für Byte. Diese Notiz zeigt Schritt für Schritt, wie das geht, am Beispiel unserer Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Preist jemand in Bitcoin?]."
+    },
+    {
+      "kind": "attr",
+      "en": "Publication type",
+      "tr": "Publikationstyp"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+      "tr": "<b>Methodennotiz: eine Anleitung zur Weiterverwendung unserer Forschung, kein empirischer Befund.</b> Sie zeigt, wie man nutzt, was wir veröffentlichen. Sie berichtet kein Ergebnis, trägt keinen Ergebnistyp und zählt nicht als Studie."
+    },
+    {
+      "kind": "text",
+      "en": "What reproduction means here",
+      "tr": "Was Reproduktion hier bedeutet"
+    },
+    {
+      "kind": "text",
+      "en": "There are three different checks, and they establish different things:",
+      "tr": "Es gibt drei verschiedene Prüfungen, und sie belegen jeweils etwas anderes:"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
+      "tr": "<b>Reproduktion:</b> Der veröffentlichte Code liefert, auf die veröffentlichten Daten angewendet, die veröffentlichten Tabellen und Grafiken. Diese Notiz behandelt sie. Sie zeigt, dass nichts auf der Seite von Hand bearbeitet wurde oder von einem Schritt abhängt, den wir nicht veröffentlicht haben."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Data verification:</b> the data you downloaded is the data the tests were run on. Its fingerprint is recorded in the study.",
+      "tr": "<b>Datenprüfung:</b> Die Daten, die Sie heruntergeladen haben, sind die Daten, auf denen die Tests ausgeführt wurden. Ihr Fingerabdruck ist in der Studie festgehalten."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
+      "tr": "<b>Replikation:</b> Jemand anderes baut die Daten mit eigenem Code erneut aus der Blockchain auf und erhält dasselbe Ergebnis. Das ist die stärkste Prüfung, und nur eine externe Forscherin oder ein externer Forscher kann sie durchführen. Auf unserer <a href=\"/challenge/\">Einspruchsseite</a> steht, wie Sie uns eine Replikation schicken."
+    },
+    {
+      "kind": "text",
+      "en": "What you need",
+      "tr": "Was Sie brauchen"
+    },
+    {
+      "kind": "text",
+      "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+      "tr": "Python 3 und eine Kommandozeile. Der Code der Studie verwendet nur die Standardbibliothek von Python, es muss also nichts installiert werden. Eine Studie, die zusätzliche Pakete braucht, führt sie mit genauen Versionen in ihrer <code>code/requirements.txt</code> auf."
+    },
+    {
+      "kind": "text",
+      "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+      "tr": "Die Materialien jeder Studie sind auf ihrer Seite unter Ebene 3 veröffentlicht: der Code in <code>code/</code>, die Daten in <code>data/</code>, die veröffentlichten Ergebnisdateien in <code>outputs/</code> und das Protokoll mit seinem Zeitstempel-Nachweis in <code>protocol/</code>."
+    },
+    {
+      "kind": "text",
+      "en": "Step by step",
+      "tr": "Schritt für Schritt"
+    },
+    {
+      "kind": "text",
+      "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+      "tr": "Dieses Skript lädt den Code der Studie, die Daten und die zwölf veröffentlichten Ergebnisdateien herunter, die auf ihrer Materialseite aufgeführt sind, gibt den Fingerabdruck der Daten aus, baut jede Ergebnisdatei neu auf und vergleicht die beiden Ordner. Es hält beim ersten fehlgeschlagenen Download an, sodass eine fehlende oder nicht erreichbare Datei nie als Übereinstimmung durchgehen kann:"
+    },
+    {
+      "kind": "text",
+      "en": "Run against the published files, it prints:",
+      "tr": "Auf die veröffentlichten Dateien angewendet, gibt es Folgendes aus:"
+    },
+    {
+      "kind": "text",
+      "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
+      "tr": "Der Vergleich funktioniert in beide Richtungen. Eine veröffentlichte Ergebnisdatei, die der Neuaufbau nicht erzeugt hat, wird als \"Only in published\" gemeldet, eine Datei, die der Neuaufbau geschrieben hat und die wir nicht veröffentlicht haben, als \"Only in rebuilt\", und jede Abweichung als \"Files … differ\". Zwölf Dateien, die Byte für Byte übereinstimmen, bedeuten: Die Testergebnisse, jede Tabelle und jede Grafik sind identisch, bis zum letzten Byte jeder SVG-Datei. (Unter macOS verwenden Sie <code>shasum -a 256</code> statt <code>sha256sum</code>.)"
+    },
+    {
+      "kind": "text",
+      "en": "Check the fingerprint",
+      "tr": "Den Fingerabdruck prüfen"
+    },
+    {
+      "kind": "text",
+      "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
+      "tr": "Die lange Zahl in der ersten Zeile ist der SHA-256-Fingerabdruck der Tagestabelle. Die Studie hält denselben Wert in ihrer <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a> unter <code>provenance.data_sha256</code> fest, zusammen mit den Fingerabdrücken des Testcodes und der verwendeten externen Preisdateien sowie dem durchsuchten Blockbereich (0 bis 979.414). Stimmt Ihr Fingerabdruck überein, haben Sie dieselbe Tabelle, die die Tests verwendet haben, soweit SHA-256 dies praktisch sicherstellt. Hätte sich auch nur eine einzige Zahl darin geändert, wäre der Fingerabdruck völlig anders."
+    },
+    {
+      "kind": "text",
+      "en": "What rebuild.py does",
+      "tr": "Was rebuild.py tut"
+    },
+    {
+      "kind": "text",
+      "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
+      "tr": "Das Neuaufbau-Skript führt das Testskript der Studie, also denselben Code, den das Protokoll vor dem Bestätigungslauf festgelegt hat, auf der Tagestabelle aus und zeichnet dann die Tabellen und Grafiken der Seite aus den Ergebnissen. Es läuft in einem temporären Ordner und braucht kein Netzwerk. Es zu lesen ist der schnellste Weg, genau zu sehen, wie jede Zahl auf der Seite berechnet wird. Das Protokoll, das es umsetzt, und der Nachweis, wann das Protokoll festgelegt wurde, liegen in denselben Materialien (<a href=\"/methods/notes/why-we-timestamp-protocols/\">warum wir unsere Tests mit Zeitstempeln versehen</a>)."
+    },
+    {
+      "kind": "text",
+      "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+      "tr": "Eine Prüfung in dieser Studie lässt sich nicht allein aus den veröffentlichten Dateien erneut ausführen. Die Prüfung der ruhigen Tage braucht eine Reihe täglicher Höchst- und Tiefstpreise, die wir nicht weitergeben dürfen. Ihr eingefrorenes Ergebnis ist unverändert veröffentlicht (<code>data/calm_day_results.json</code>), ihr Code ist veröffentlicht (<code>code/study01_a2.py</code>), und der Fingerabdruck der verwendeten Preisdatei ist festgehalten, sodass jeder, der diese Reihe besitzt, die Prüfung erneut ausführen kann."
+    },
+    {
+      "kind": "text",
+      "en": "We run the same check",
+      "tr": "Dieselbe Prüfung führen wir selbst durch"
+    },
+    {
+      "kind": "text",
+      "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
+      "tr": "Das ist nicht nur eine Möglichkeit für Leserinnen und Leser. Eine automatische Prüfung baut jede Studie neu auf, die ein Neuaufbau-Skript hat, was jede Studie haben muss, bevor sie veröffentlicht werden kann. Sie läuft in einem frischen Ordner ohne Netzwerk, bei jeder vorgeschlagenen Änderung an einer Studie oder an den Werkzeugen, die sie aufbauen, vor jeder Aktualisierung der Website und jeden Montag, auch wenn sich nichts geändert hat. Sie vergleicht den vollständigen Ergebnisordner in beide Richtungen: Jede fehlende, zusätzliche oder geänderte Datei lässt sie fehlschlagen. Ein Fehlschlag verhindert die Aktualisierung der Website, und ein fehlgeschlagener wöchentlicher Lauf wird von unserer täglichen Prüfung markiert, sodass eine veröffentlichte Grafik, die sich nicht mehr neu aufbauen lässt, innerhalb einer Woche auffallen würde. Die automatische Prüfung berechnet den Fingerabdruck der Daten nicht neu; dafür ist der Schritt weiter oben da."
+    },
+    {
+      "kind": "text",
+      "en": "If your result differs",
+      "tr": "Wenn Ihr Ergebnis abweicht"
+    },
+    {
+      "kind": "text",
+      "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
+      "tr": "Prüfen Sie zuerst Ihre Python-Version und, falls die Studie welche aufführt, die Paketversionen in der <code>requirements.txt</code>: Eine andere Bibliotheksversion kann ändern, wie eine Grafikdatei geschrieben wird, ohne eine einzige Zahl zu ändern. Weicht eine Zahl ab, <a href=\"/challenge/\">teilen Sie uns mit</a>, was Sie ausgeführt und was Sie erhalten haben. Ein bestätigter Fehler wird in einer neuen, datierten Version korrigiert, und die alte Version bleibt verfügbar."
+    },
+    {
+      "kind": "text",
+      "en": "What this note does not cover",
+      "tr": "Was diese Notiz nicht abdeckt"
+    },
+    {
+      "kind": "text",
+      "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
+      "tr": "Die Reproduktion einer Studie zeigt, dass ihre veröffentlichten Ergebnisse aus ihren veröffentlichten Daten und ihrem Code folgen. Sie zeigt nicht, dass die Extraktion der Daten aus der Blockchain korrekt war oder dass die Interpretation der Studie stimmt. Dafür braucht es Replikation und Argumente, und beides ist willkommen."
+    },
+    {
+      "kind": "text",
+      "en": "About this note",
+      "tr": "Über diese Notiz"
+    },
+    {
+      "kind": "text",
+      "en": "Type",
+      "tr": "Typ"
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+      "tr": "<span class=\"badge b-methods-note\">Methodennotiz</span> Anleitung zur Weiterverwendung unserer Forschung, kein empirischer Befund"
+    },
+    {
+      "kind": "text",
+      "en": "Published",
+      "tr": "Veröffentlicht"
+    },
+    {
+      "kind": "text",
+      "en": "December 12, 2026",
+      "tr": "12. Dezember 2026"
+    },
+    {
+      "kind": "text",
+      "en": "Publisher",
+      "tr": "Herausgeber"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node",
+      "tr": "The Economic Node"
+    },
+    {
+      "kind": "text",
+      "en": "License",
+      "tr": "Lizenz"
+    },
+    {
+      "kind": "text",
+      "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+      "tr": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; Code in der Notiz MIT. <a href=\"/licence/\">Einzelheiten</a>"
+    },
+    {
+      "kind": "text",
+      "en": "Index",
+      "tr": "Verzeichnis"
+    },
+    {
+      "kind": "text",
+      "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+      "tr": "Mit jeder Veröffentlichung im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt"
+    },
+    {
+      "kind": "text",
+      "en": "Cite as",
+      "tr": "Zitieren als"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+    }
+  ]
+}
