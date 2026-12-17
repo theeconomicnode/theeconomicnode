@@ -96,6 +96,12 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      studies.json) carries a Zenodo DOI in study.json and studies.json. The DOI is minted after publication by
      distribution-zenodo.yml, so a study published in the last DOI_GRACE_DAYS days WARNs; after that a missing DOI
      FAILs (the deposit workflow missed it: dispatch it, RUNBOOK "Publish a study" step 8). Not yet published = PASS.
+ 29. Responses to prior work (founder, Dec 16, 2026): every prior_work entry records how this study responds to the work:
+     "relation" (agrees, replicates, extends, qualifies, contradicts, method, context; tools/research_index.py RELATIONS)
+     and "comparison" (one plain sentence on how our result relates to theirs). Both appear on the research index
+     (/research-index/) under the work. Studies published or in a release pull request before the rule WARN until their
+     next version; all others FAIL. Every prior_work and not_included source also needs a research-index.json row
+     (build.py --check).
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -209,7 +215,7 @@ def structure_errors(page_text):
         errs.append('<!-- where-next --> must come after layer 1, before layer 2')
     return errs
 
-from plain_words import AUDIT_WORDING, PLAIN_TOP_TERMS, PLAIN_TOP_RE  # noqa: E402  (shared with the email digest)
+from plain_words import AUDIT_WORDING, PLAIN_TOP_TERMS, PLAIN_TOP_RE, PAGE_TOP_RE  # noqa: E402  (shared with the email digest)
 
 
 FINDING_MAX_WORDS = 30  # founder, December 13, 2026: hard limit
@@ -225,11 +231,12 @@ def plain_top(page_text):
         return ['cannot find "The finding in one sentence" ... layers menu'], []
     h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
     top = (h1.group(1) if h1 else '') + ' . ' + t[i:j]
+    defined = {_term_key(m.group(0)) for d in re.findall(r'<dfn>(.*?)</dfn>', top, flags=re.S) for m in PAGE_TOP_RE.finditer(html.unescape(re.sub(r'<[^>]+>', ' ', d)))}
     top = re.sub(r'<dfn>.*?</dfn>', ' ', top, flags=re.S)
     top = re.sub(r'</(?:h[1-6]|li|p|b)>', lambda m: '. ' if m.group(0) != '</b>' else ' ', top)
     text = html.unescape(re.sub(r'<[^>]+>', ' ', top))
     text = re.sub(r'(?:\s*\.\s*){2,}', '. ', text)
-    hits = sorted({m.group(0).lower() for m in PLAIN_TOP_RE.finditer(text)})
+    hits = sorted({m.group(0).lower() for m in PAGE_TOP_RE.finditer(text) if _term_key(m.group(0)) not in defined})   # a title may name a term the top then explains
     if hits:
         errs.append('technical term(s) at the top without a plain explanation (<dfn>): ' + ', '.join(hits))
     for sent in re.split(r'(?<=[.!?])\s+(?=[A-Z])|(?<=[;:])\s+', re.sub(r'\s+', ' ', text).replace('The finding in one sentence. ', '').replace('In 30 seconds. ', '')):
@@ -294,6 +301,36 @@ def layer1_errors(page):
     if hits:
         return ['process/audit wording in layer 1 (move it to layer 2 or 3): ' + '; '.join(hits[:5])]
     return []
+
+def layer1_glossary_errors(page):
+    """Check 24b (founder, Dec 16, 2026: "the reading standard must be applied to entire level 1"): every technical term
+    in the article (PLAIN_TOP_TERMS + BITCOIN_TOP_TERMS) is explained where it first appears, marked <dfn>term</dfn>
+    with the gloss beside it, at or before its first plain use. A gloss given once covers the rest of the article."""
+    h = layer1_html(page)
+    a = h.find('<div id="article">'); h = h[a:] if a >= 0 else h
+    h = h.split('<!-- where-next -->')[0]
+    h = re.sub(r'(?is)<figure\b.*?</figure>|<svg\b.*?</svg>', ' ', h)   # chart text is checked with the chart notes, not here
+    glossed, errs = set(), []
+    for tok in re.split(r'(?is)(<dfn>.*?</dfn>)', h):
+        if tok.lower().startswith('<dfn>'):
+            for m in PAGE_TOP_RE.finditer(html.unescape(re.sub(r'<[^>]+>', ' ', tok))):
+                glossed.add(_term_key(m.group(0)))
+            continue
+        txt = html.unescape(re.sub(r'<[^>]+>', ' ', tok))
+        for m in PAGE_TOP_RE.finditer(txt):
+            k = _term_key(m.group(0))
+            before, after = txt[max(0, m.start() - 2):m.start()], txt[m.end():m.end() + 14]
+            if k not in glossed and (before.endswith('(') or re.search(r'(?i)\(\s*technically\b[^()]*$', txt[max(0, m.start() - 60):m.start()]) or re.match(r'\s*\)|"?\s*(?:\(|,\s+(?:a|an|the|which|meaning|that is)\b|\s+(?:is|are|means)\b|:)', after)):
+                glossed.add(k)   # explained in words on the spot: "typical (median)", "velocity, a measure of ...", "(Technically, ...)"
+                continue
+            if k not in glossed:
+                errs.append(f'"{m.group(0)}" in "…{re.sub(chr(92) + "s+", " ", txt[max(0, m.start() - 40):m.end() + 30]).strip()}…"')
+                glossed.add(k)   # report each term once
+    return errs
+
+def _term_key(w):
+    w = w.lower()
+    return re.sub(r'(?:es|s)$', '', w) if len(w) > 4 else w
 
 RHYTHM_GAP = 500   # words
 
@@ -564,6 +601,22 @@ def robustness_errors(meta):
     old = ROBUSTNESS_BEFORE_RULE.get(str(meta.get('id')))
     return errs, bool(old) and _vt(meta.get('version')) <= _vt(old)
 
+# Check 29: studies published or with an open release pull request on Dec 16, 2026, when the rule began.
+RESPONSES_BEFORE_RULE = {'1', '9', '16', '20', '160', 'F19', '6', '68', '154', '8', '22', 'F17'}
+
+def response_errors(meta):
+    """Check 29: how the study responds to each work it read. Returns (errors, grandfathered)."""
+    import research_index
+    errs = []
+    for p in meta.get('prior_work') or []:
+        if not isinstance(p, dict): continue
+        name = str(p.get('citation'))[:50]
+        if p.get('relation') not in research_index.RELATIONS:
+            errs.append(f'{name}: relation must be one of {", ".join(research_index.RELATIONS)}')
+        if not p.get('comparison'):
+            errs.append(f'{name}: no comparison (one sentence on how our result relates to theirs)')
+    return errs, str(meta.get('id')) in RESPONSES_BEFORE_RULE
+
 DOI_GRACE_DAYS = 2  # the deposit runs on the push that publishes and daily as a retry; 2 days covers a failed day
 
 
@@ -580,8 +633,12 @@ def doi_status(meta, reg=None, today=None):
         return 'PASS', f'DOI: {doi}'
     if doi:
         return 'FAIL', f'DOI: study.json has {doi} but studies.json has {row.get("doi")!r}; run zenodo_deposit.py apply'
+    # A new version of a live study gets a new version DOI (a new version of concept_doi): the grace runs from the
+    # version's first changelog date, not the first publication (study #1 v1.2, #16 v2.3, Dec 16, 2026).
+    since = next((c.get('date') for c in meta.get('changelog') or [] if isinstance(c, dict)
+                  and str(c.get('version')) == str(meta.get('version')) and c.get('date')), None)
     try:
-        age = ((today or dt.date.today()) - dt.date.fromisoformat(str(row.get('date') or meta.get('date')))).days
+        age = ((today or dt.date.today()) - dt.date.fromisoformat(str(since or row.get('date') or meta.get('date')))).days
     except ValueError:
         age = DOI_GRACE_DAYS + 1
     if age <= DOI_GRACE_DAYS:
@@ -672,6 +729,8 @@ def main(d):
     out('FAIL' if pe else 'PASS', 'prior work' + (': ' + '; '.join(pe) if pe else f': {len(meta.get("prior_work") or [])} source(s) read'))
     pw_w = prior_work_warnings(meta)
     if pw_w and not pe: out('WARN', 'literature standard: ' + '; '.join(pw_w[:4]) + (f' (+{len(pw_w) - 4} more)' if len(pw_w) > 4 else ''))
+    rs_e, rs_old = response_errors(meta)
+    out(('WARN' if rs_old else 'FAIL') if rs_e else 'PASS', 'responses to prior work' + (': ' + '; '.join(rs_e[:4]) + (f' (+{len(rs_e) - 4} more)' if len(rs_e) > 4 else '') + (' (before check 29: required at the next version)' if rs_old else '') if rs_e else ': relation and comparison for every source (shown on the research index)'))
     rb_e, rb_old = robustness_errors(meta)
     out(('WARN' if rb_old else 'FAIL') if rb_e else 'PASS', 'what survives' + (': ' + '; '.join(rb_e[:4]) + (' (published before check 25: required at the next version)' if rb_old else '') if rb_e else f': {len(meta.get("robustness") or [])} alternative(s) across every finding'))
     se = structure_errors(page)
@@ -684,6 +743,9 @@ def main(d):
     out('FAIL' if de else 'PASS', 'email digest wording' + (': ' + '; '.join(de) if de else ': question, finding, why it matters and caveat are plain'))
     rw_, nc, nw = rhythm_warnings(page)
     out('WARN' if rw_ else 'PASS', 'chart rhythm' + (': ' + '; '.join(rw_) if rw_ else f': {nc} charts for {nw} words of layer 1'))
+    ge = layer1_glossary_errors(page)
+    ge_old = str(meta.get('date') or '') <= '2026-12-16' and not os.environ.get('TEN_STRICT_READING')   # published before the rule: WARN until their next version
+    out(('WARN' if ge_old else 'FAIL') if ge else 'PASS', 'layer 1 reading level' + (': technical term(s) used before they are explained (mark the first use <dfn>term</dfn> with a plain gloss beside it, or say it plainly): ' + '; '.join(ge[:8]) + (f' (+{len(ge) - 8} more)' if len(ge) > 8 else '') if ge else ': every technical term in the article is explained where it first appears'))
     le = layer1_errors(page)
     out('FAIL' if le else 'PASS', 'layer 1 wording' + (': ' + '; '.join(le) if le else ': no process or audit wording in the article'))
     ke = link_errors(page)

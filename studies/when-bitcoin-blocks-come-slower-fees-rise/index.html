@@ -98,8 +98,8 @@ ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;ma
 .pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
 .pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
 @media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
-/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
-   last centred (tablet); one per row (phone). */
+/* Homepage territories: five cards, three on the first row and two centered beneath (desktop); two per row with the
+   last centered (tablet); one per row (phone). */
 .grid.territories{grid-template-columns:repeat(6,1fr)}
 .territories .card{grid-column:span 2}
 .territories .card:nth-child(4){grid-column:2/span 2}
@@ -181,7 +181,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Slower blocks, higher fees:</b> Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher (<dfn>95% interval</dfn>: 21% to 46%), allowing for bitcoin price moves.</li>
 <li><b>Cheapest transactions moved most:</b> about 79% higher at the cheap end of the market (<dfn>95% interval</dfn>: 46% to 104%) and about 16% higher at the dear end (<dfn>95% interval</dfn>: 8% to 24%).</li>
 <li><b>Two open questions:</b> whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.</li>
-<li><b>Behaviour, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.</li>
+<li><b>Behavior, not intentions:</b> this cannot say what any miner intended, and it does not rule out that individual pools hold back space.</li>
 </ul>
 <p>These ranges show how much each estimate shifts when different stretches of the 2016–2024 history are resampled. They do not mean a 95% chance that the true value lies inside them. <a href="#evidence">How these ranges were made</a>.</p>
 </section>
@@ -937,7 +937,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2>The strongest counterargument</h2>
 <p><b>Why might the results look this way?</b> When blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.</p>
 <p><b>What else could produce the same results?</b> Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
-<p><b>What evidence would tell them apart?</b> Whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved; allowing for the passage of time, a sensitivity check, pointed the other way from restriction. <b>Still unresolved:</b> whether any miner restricted space, and why.</p>
+<p><b>What evidence would tell them apart?</b> Whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved; an extra check that allowed for the passage of time pointed the other way from restriction. <b>Still unresolved:</b> whether any miner restricted space, and why.</p>
 
 <h2>What it means</h2>
 <p>Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.</p>
@@ -996,7 +996,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <li><b>Bootstrap block length 4 and 16 pairs:</b> every decision unchanged.</li>
 <li><b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.</li>
 <li><b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class "no material difference". The sign reverses against the primary definition; this does not show that there is no difference.</li>
-<li><b>Era-adjusted concentration</b> (adds supply × centred year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.</li>
+<li><b>Era-adjusted concentration</b> (adds supply × centered year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.</li>
 <li><b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.</li>
 <li><b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).</li>
 </ul>
@@ -1044,9 +1044,9 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <footer><div class="in">
 <div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
-<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">License</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
 <div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
-<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">License details</a></p></div>
 </div></footer>
 <script>
 /* Open a closed layer when a link or the address points inside it. */

@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery",
+ "post_sha256": "f8912e7fca0524ac04d29d8733c9cf3ed23970c312eab13e5019f3487d72d739",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0237,
+ "usage": {
+  "prompt_tokens": 17479,
+  "completion_tokens": 6004,
+  "total_tokens": 23483,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3433,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked by the description of the 21% to 46% range. The figures themselves and the caveat about individual mining pools are supported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1 and claim table",
+   "problem": "“Estimates across our checks ranged from 21% to 46%” misidentifies the range. It describes how much the main estimate depends on particular stretches of history, not the lowest and highest estimates across separate checks. The claim table supports the figures, not that explanation.",
+   "fix": "Use: “The 21% to 46% range shows how much the estimate depends on particular stretches of history.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“When bitcoin blocks came 10% slower” leaves the comparison implicit. The estimate compares blocks per day from one roughly two-week period to the next, allowing for bitcoin price moves.",
+   "fix": "Use: “From 2016 to 2024, when there were 10% fewer blocks per day than in the previous two-week period, the typical fee per unit of block space was about 36% higher, allowing for bitcoin price moves.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
