@@ -18,7 +18,7 @@ review in the pull request before merging; the merge remains the only approval.
 The key: secret OPENAI_TRANSLATION_KEY, the separate OpenAI project key with a hard monthly budget that the translation
 review already uses (no new account or setup). Without a key it does nothing and says so.
 """
-import argparse, datetime as dt, hashlib, json, os, re, subprocess, sys
+import argparse, datetime as dt, hashlib, http.client, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -201,12 +201,117 @@ def write_md(p, rec, cost, shared):
 
 TR_MODEL = ['']
 
+def record(batch, msg, u, cost, bsha, source_sent):
+    """Writes the reviews that one call returned (several posts on the same source share a call)."""
+    try:
+        out = json.loads(msg)
+        per = {str(x.get('post')): x for x in out.get('posts') or [] if isinstance(x, dict)}
+    except ValueError:
+        per = {}
+    if len(batch) == 1 and not per:
+        try:
+            one = json.loads(msg)
+            if 'posts' not in one:   # the reviewer answered in the single-post shape of the brief
+                per = {batch[0].id: one}
+        except ValueError:
+            pass
+    for p in batch:
+        if p.id not in per:
+            print(f'No review returned for {p.id}; the next run reviews it again.')
+            continue
+        write(p, per[p.id], bsha, source_sent, cost / len(batch), len(batch), u)
+
+
+# Nightly reviews through OpenAI's Batch API (founder, Dec 17, 2026, to cut cost): the same model, reasoning effort,
+# brief and input at half the synchronous price. Reviews are nightly anyway, so nothing waits longer than a few
+# minutes to an hour more; the workflow collects the results in the same run or the next hourly run. A manual run of
+# the workflow (an urgent pull request) still reviews synchronously.
+STATE = os.path.join(q.QUEUE, '_review_batch.json')
+
+
+def pending_posts():
+    """{post id: post_sha256} of posts in this branch's pending batch."""
+    if not os.path.isfile(STATE):
+        return {}
+    st = json.load(open(STATE, encoding='utf-8'))
+    return {x['post']: x['post_sha256'] for it in st.get('items', []) for x in it['posts']}
+
+
+def submit_batch(TR, key, system, requests, bsha):
+    import uuid
+    lines, items = [], []
+    for n, (batch, user, src_sent) in enumerate(requests):
+        cid = f'p{n}'
+        lines.append(TR.request_line(cid, system, user))
+        items.append({'id': cid, 'source_sent': src_sent, 'posts': [{'post': p.id, 'post_sha256': post_sha(p)} for p, _ in batch]})
+    b = uuid.uuid4().hex
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\nbatch\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="posts.jsonl"\r\nContent-Type: application/jsonl\r\n\r\n'
+            ).encode() + '\n'.join(lines).encode() + f'\r\n--{b}--\r\n'.encode()
+    up = TR.api(key, 'POST', '/files', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
+    res = TR.api(key, 'POST', '/batches', json.dumps({'input_file_id': up['id'], 'endpoint': '/v1/chat/completions',
+                                                      'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
+    state = {'batch': res['id'], 'submitted': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
+             'brief_sha256': bsha, 'items': items}
+    with open(STATE, 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps(state, ensure_ascii=False, indent=1) + '\n')
+    print(f'Submitted {sum(len(i["posts"]) for i in items)} post review(s) in {len(items)} request(s) as batch {res["id"]}.')
+
+
+def collect(TR, key):
+    """Writes the reviews of this branch's finished batch; returns True when nothing is pending any more."""
+    if not os.path.isfile(STATE):
+        print('No post review batch pending.')
+        return True
+    if not key:
+        print('No key; cannot collect.')
+        return False
+    st = json.load(open(STATE, encoding='utf-8'))
+    b = TR.api(key, 'GET', f'/batches/{st["batch"]}')
+    if b['status'] in ('validating', 'in_progress', 'finalizing'):
+        print(f'Batch {st["batch"]}: {b["status"]} (submitted {st["submitted"]}).')
+        return False
+    if b['status'] != 'completed' or not b.get('output_file_id'):
+        os.remove(STATE)
+        print(f'Batch {st["batch"]} ended as {b["status"]} without results; its posts are sent again.')
+        return True
+    results = {}
+    for line in TR.api(key, 'GET', f'/files/{b["output_file_id"]}/content', raw=True).decode().splitlines():
+        if line.strip():
+            x = json.loads(line)
+            results[x['custom_id']] = x
+    print(f'Collected batch {st["batch"]}: {len(results)} result(s) for {len(st["items"])} request(s).')   # read by the monthly API cost check
+    posts = {p.id: p for p in q.load_all()[0]}
+    for it in st['items']:
+        res = results.get(it['id'])
+        if not res or (res.get('response') or {}).get('status_code') != 200:
+            print(f'No result for {", ".join(x["post"] for x in it["posts"])}; sent again next time.')
+            continue
+        body = res['response']['body']
+        u = body.get('usage', {})
+        cost = u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1]   # batch rate
+        print(f'Review call for {len(it["posts"])} post(s): about ${cost:.3f} billed; usage {json.dumps(u, sort_keys=True)}')
+        batch = []
+        for x in it['posts']:
+            p = posts.get(x['post'])
+            if p is None or post_sha(p) != x['post_sha256']:
+                print(f'Post changed or removed since it was sent: {x["post"]}; its new text is reviewed next.')
+                continue
+            batch.append(p)
+        if batch:
+            record(batch, body['choices'][0]['message']['content'], u, cost * len(batch) / len(it['posts']),
+                   st['brief_sha256'], it['source_sent'])
+    os.remove(STATE)
+    return True
+
 
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--max', type=int, default=12)
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--changed-since', help='git ref: review only posts whose folder changed since it (the PR base)')
+    ap.add_argument('--batch', action='store_true', help='send through the Batch API (nightly; half price) instead of waiting')
+    ap.add_argument('--collect', action='store_true', help='only collect this branch\'s finished batch, if any')
     a = ap.parse_args(argv)
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'translate'))
     import review as TR   # the translation review's OpenAI call and model
@@ -214,8 +319,20 @@ def main(argv):
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     system = system_prompt()
     bsha = brief_sha()
+    if a.collect or os.path.isfile(STATE):
+        done = collect(TR, key) if not a.dry_run else False
+        if a.collect:
+            return 0
+        if not done and a.batch:
+            print('A post review batch is still pending on this branch; new posts go in the next batch.')
+            return 0
     posts, _ = q.load_all()
     work = todo(posts)
+    waiting = pending_posts()
+    if waiting:   # a synchronous run never pays again for text already in a pending batch
+        for p in [p for p in work if waiting.get(p.id) == post_sha(p)]:
+            print(f'Not reviewed now: {p.id} is in the pending batch (collected within the hour).')
+        work = [p for p in work if waiting.get(p.id) != post_sha(p)]
     if a.changed_since:
         import subprocess
         out = subprocess.run(['git', 'diff', '--name-only', f'{a.changed_since}...HEAD', '--', 'distribution/queue'],
@@ -232,6 +349,7 @@ def main(argv):
     groups = {}
     for p in work[:a.max]:
         groups.setdefault(p.source or '', []).append(p)
+    requests = []
     for src_url, group in groups.items():
         src = source_text(group[0])
         while group:
@@ -248,28 +366,20 @@ def main(argv):
                 continue
             user = (MULTI + '\n\n' + '\n\n'.join(f'===== POST {p.id} =====\n{t}' for p, t in batch) + '\n\n'
                     + (src or '(no published source text found for these posts)'))
-            res = call(TR, key, system, user)
-            msg = res['choices'][0]['message']['content']
+            if a.batch:
+                requests.append((batch, user, bool(src)))
+                continue
+            try:
+                res = call(TR, key, system, user)
+            except (OSError, http.client.HTTPException) as e:   # e.g. IncompleteRead: the call may be billed, but the run goes on
+                print(f'Review call for {ids} failed ({type(e).__name__}); the next run reviews them again.')
+                continue
             u = res.get('usage', {})
             cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
             print(f'Review call for {len(batch)} post(s): about ${cost:.3f} billed; usage {json.dumps(u, sort_keys=True)}')   # read by the monthly API cost check
-            try:
-                out = json.loads(msg)
-                per = {str(x.get('post')): x for x in out.get('posts') or [] if isinstance(x, dict)}
-            except ValueError:
-                per = {}
-            if len(batch) == 1 and not per:
-                try:
-                    one = json.loads(msg)
-                    if 'posts' not in one:   # the reviewer answered in the single-post shape of the brief
-                        per = {batch[0][0].id: one}
-                except ValueError:
-                    pass
-            for p, _ in batch:
-                if p.id not in per:
-                    print(f'No review returned for {p.id}; the next run reviews it again.')
-                    continue
-                write(p, per[p.id], bsha, bool(src), cost / len(batch), len(batch), u)
+            record([p for p, _ in batch], res['choices'][0]['message']['content'], u, cost, bsha, bool(src))
+    if a.batch and requests:
+        submit_batch(TR, key, system, requests, bsha)
     if len(work) > a.max:
         print(f'{len(work) - a.max} more waiting for the next run.')
     return 0
