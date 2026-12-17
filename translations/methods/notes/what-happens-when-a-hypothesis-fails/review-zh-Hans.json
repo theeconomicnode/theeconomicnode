@@ -1,52 +1,37 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "zh-Hans",
- "translation_sha256": "e454932eec892e354142f66563435ff7a2628887a78e096a52993494ae084e32",
- "source_sha256": "19d59d3df048ebcfb2f0c084f1cbefc5d4defe05ef4221c83bee586ce9de4897",
- "round": 2,
+ "translation_sha256": "01a01c306af86e93025ad7aa77907150006a8e47dbe1af4035cf71d2bd796c9b",
+ "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25193,
- "tokens_in": 6354,
- "tokens_out": 3486,
- "cost_usd": 0.0238,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32157,
+ "tokens_in": 7921,
+ "tokens_out": 4181,
+ "cost_usd": 0.0288,
  "usage": {
-  "prompt_tokens": 6354,
-  "completion_tokens": 3486,
-  "total_tokens": 9840,
+  "prompt_tokens": 7921,
+  "completion_tokens": 4181,
+  "total_tokens": 12102,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3133,
+   "reasoning_tokens": 4037,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The internal methods-note citation needs its English wording retained, and the opening of segment 28 needs to make clear that the selective reporting concerns successful results, not successful publications.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 26,
-   "problem": "The citation to the project's own methods note replaces “how we decide whether a result is economically meaningful” with the Chinese-only label “我们如何判断一个结果在经济上是否有意义”. The glossary requires the English to be retained, followed by the Chinese in square brackets.",
-   "fix": "（<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">how we decide whether a result is economically meaningful</a> [我们如何判断一个结果在经济上是否有意义]）"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“只报告成功的文献” can be read as “report only successful publications.” The English instead describes a body of literature that reports only successful results.",
-   "fix": "如果研究文献只报告成功的结果，就会夸大其中提出的想法正确的频率。"
-  }
- ],
+ "verdict": "Yes. The Simplified Chinese translation is faithful enough to publish as a labelled translation. No critical or major translation problems were found.",
+ "findings": [],
  "could_not_verify": [
-  "Whether the linked methods note in segment 26 has a formal title different from the English link text supplied."
+  "Segment 17: The English gives turnover rates for the smallest and largest bands, but does not clearly establish whether the trend was also measured within each band. The translation leaves the same point open."
  ],
  "responses": {}
 }

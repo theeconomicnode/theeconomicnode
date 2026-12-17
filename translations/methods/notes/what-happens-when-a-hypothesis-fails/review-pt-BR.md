@@ -1,21 +1,21 @@
 # Translation review: /pt/methods/notes/what-happens-when-a-hypothesis-fails/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `0c194b9b146aad70f629a05e34f800dac3525c97d8af3351e9f3b6324366a754`; 6300 tokens in, 3136 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `50afe4062abf1e6d9aa3d8b5741726f8f0dc9eb8b3a2564f436aa5001d202523`; 7857 tokens in, 3349 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. The description needs to restore the focus on how the studies handle predictions, and the body needs to distinguish a narrower result from a narrower test, identify the blockchain clearly, and use a consistent verdict label for the same test.
+Only after the fixes below. The translation needs to distinguish more clearly between a prediction that holds only in a narrower form, a prediction that fails, and a test result classified as null.
 
 ## Findings
 
-- **F1** (major, segment 2): “Previsões sobre Bitcoin que falham ou saem mais restritas” makes the description about the predictions themselves. It omits that the note explains how our Bitcoin studies handle those predictions.  
-  Proposed fix: Como nossos estudos sobre Bitcoin lidam com previsões que não se sustentam ou que só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas, e por que isso importa.
-- **F2** (major, segment 14): “Cujo teste principal saiu mais restrito” can be read as saying that the main test itself was narrower. The English refers to the result of that test.  
-  Proposed fix: Um estudo em que o teste principal produziu um resultado mais restrito informa isso nas primeiras linhas.
-- **F3** (major, segment 20): “Valores pequenos na cadeia” is a literal rendering that leaves the blockchain reference unclear. “On-chain” specifies where the amounts are recorded.  
-  Proposed fix: Replace “valores pequenos na cadeia” with “valores pequenos registrados na blockchain”.
-- **F4** (major, segment 24): “O veredito é ‘não sustentada’” shifts the label to an unstated feminine referent. The English repeats the verdict for the same test introduced in segment 23, where it is rendered as “não sustentado”.  
-  Proposed fix: Quem decide é a regra de decisão escrita, então o veredito do teste é "não sustentado".
+- **F1** (major, segment 2): “Regras fixas” omits that these are decision rules. “Nulos” does not clearly identify null results, and “afirmações restritas” drops the comparison in “narrower claims.”  
+  Proposed fix: Como nossos estudos sobre Bitcoin tratam previsões que falham ou só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas, e por que isso importa.
+- **F2** (major, segment 19): In “se sustentou, mas mais restrita,” the adjective reads as a description of the prediction itself rather than a qualification of the form in which it held.  
+  Proposed fix: Uma previsão que se sustentou, mas apenas de forma mais restrita
+- **F3** (major, segment 26): “Chamar um teste fraco de nulo” can be read as declaring the test invalid. The English is about classifying its result as null despite insufficient detection capability.  
+  Proposed fix: <b>Classificar como nulo o resultado de um teste fraco.</b>
+- **F4** (major, segment 28): “Resultados que falharam” can suggest defective results rather than predictions that did not hold. “As previsões que eles testaram” then makes the results, rather than the tests, sound like what tested the predictions.  
+  Proposed fix: Publicar os resultados dos testes em que as previsões não se sustentaram e os resultados mais restritos, junto com as previsões testadas, permite que os leitores vejam o quão forte cada achado realmente é
 
 ## Could not verify
 

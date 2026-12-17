@@ -1,21 +1,19 @@
 # Translation review: /ko/methods/notes/what-happens-when-a-hypothesis-fails/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `19e989cb6ae2842f6b9d429dbc10658dddcb5aef1fdf4817e0372d1de5e8671e`; 6610 tokens in, 4563 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `c5a6bf4a4b1f055693fa2f17c3f1d5084b11def8460183ae0b6a5a19ea06850e`; 8192 tokens in, 4597 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to make clear that the observed result, not the prediction itself, went in the opposite direction; that the rounding comparisons concern frequency; and that prior exploratory observations are disclosed in the follow-up protocol. The correction-file paragraph also adds a sentence with an unclear referent.
+Only after the fixes below. The translation should distinguish the comparison across coin-size bands from a trend within each band, make clear what was held constant in the follow-up test, and distinguish overriding a written rule from changing it.
 
 ## Findings
 
-- **F1** (major, segment 15): “반대로 나온 예측” can be read as a prediction that went against another prediction. The English refers to a prediction whose observed result went in the opposite direction.  
-  Proposed fix: 결과가 예측과 반대로 나온 사례
-- **F2** (major, segment 20): “달러로 딱 떨어지는 금액이 앞섭니다” makes it sound as though the dollar amounts are larger. “비트코인이 여전히 앞섭니다” likewise leaves the basis of comparison unstated. The findings compare how often small outputs meet the respective rounding criteria.  
-  Proposed fix: 10,000 sats의 정확한 배수를 기준으로 하면, 2025년 소액 출력에서는 달러로 딱 떨어지는 경우가 비트코인으로 딱 떨어지는 경우보다 더 많습니다. 더 세밀한 비트코인 기준인 1,000 sats의 배수를 적용하면, 비트코인으로 딱 떨어지는 경우가 여전히 더 많습니다.
-- **F3** (major, segment 24): The added sentence “이것은 재실행이 아닙니다” leaves “이것” open to interpretation. The English applies the no-rerun qualification specifically to the separate correction file, and the preceding Korean sentence already says this.  
-  Proposed fix: 마지막 문장 “이것은 재실행이 아닙니다.”를 삭제합니다.
-- **F4** (major, segment 25): “실행 전에 동결하고 탐색에서 이미 본 것을 밝히며” says that prior exploratory observations are disclosed, but leaves open where. The English specifies that the protocol itself records them and is frozen before the test is run.  
-  Proposed fix: 새 질문은 별도의 프로토콜에 따라 검정합니다. 이 프로토콜에는 탐색에서 이미 본 내용을 명시하며, 검정을 실행하기 전에 프로토콜을 동결합니다. 이 검정은 원래 검정이 아니라 후속 검정으로 보고합니다.
+- **F1** (critical, segment 17): “여덟 개 금액 구간 모두에서 코인 금액이 클수록 회전율이 높았습니다” reads as saying that turnover rose with coin amount within each of the eight bands. The reported comparison runs across the bands, from about 1.1 times a year in the smallest to about 45 times in the largest.  
+  Proposed fix: 코인을 금액별로 나눈 여덟 구간을 비교한 결과, 금액이 큰 구간일수록 회전율이 높았습니다. 금액이 가장 작은 구간에서는 연간 약 1.1회, 가장 큰 구간에서는 연간 약 45회였습니다.
+- **F2** (major, segment 18): “트랜잭션 종류의 구성을 일정하게 유지해도” can be read as keeping the same set of transaction types. The test holds their relative proportions constant, not just which types are included.  
+  Proposed fix: 트랜잭션 종류별 구성 비율을 일정하게 유지해도 금액에 따른 격차가 남는가(남지만 줄어든다)
+- **F3** (major, segment 24): “코드가 서면 규칙을 뒤집게 두기” suggests letting the code overturn or change the rule itself. The point is that the code’s verdict must not take precedence over the written rule, even when the rule remains unchanged.  
+  Proposed fix: <b>서면 규칙보다 코드의 판정을 우선하기.</b>
 
 ## Could not verify
 

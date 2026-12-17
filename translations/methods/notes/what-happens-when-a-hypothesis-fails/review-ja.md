@@ -1,22 +1,24 @@
 # Translation review: /ja/methods/notes/what-happens-when-a-hypothesis-fails/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `855d2882f713f0f53ac57726b08d447dc50f6a5a4c05737fddfc751e98fece97`; 7003 tokens in, 5001 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `2f7e68f70c76e17513c799eab704c3a0b3f217b4fe139318409bf3395bc3c83f`; 8585 tokens in, 5507 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish the scope of the original question from what was expected, preserve the all-eight-bands qualifier, and clarify what the 2020–22 turnover comparison and the no-rerun disclosure refer to.
+Only after the fixes below. The translation needs to distinguish a test with frozen rules from a suspended test, keep the rounding comparison within the study period, and preserve the scope of the coin exclusion and the meaning of an unsupported hypothesis.
 
 ## Findings
 
-- **F1** (major, segment 11): 「問いが想定したより」 makes the result sound narrower than what the question assumed or anticipated. The English says it is narrower than the scope of the question itself.  
-  Proposed fix: <b>確認（より限定的）：</b>成り立ちますが、問いが対象とした範囲よりも限定された形でしか成り立ちません。
-- **F2** (critical, segment 17): 「八つの区分を比べると、金額の大きい区分ほど回転率は高く」 can be read as an overall trend across the bands. The English explicitly says the increase held in every one of the eight bands.  
-  Proposed fix: 金額別の八つの区分すべてについて、コインの金額が大きいほど回転率が高く、最小の区分では年に約1.1回、最大の区分では年に約45回でした。
-- **F3** (critical, segment 23): 「2020–22 年の 100+ BTC のコイン」 can attach the years to the coins rather than to the turnover measurement. Also, 「最も大きいコイン」 can be read as only the coin or coins at the absolute maximum, rather than the coins at the extreme upper end of the size distribution.  
-  Proposed fix: コインの金額についての研究では、100 BTC以上のコインについて2020–22年を対象に回転率を求めたところ、とりわけ金額の大きいコインを除いても、回転率の低下は最大で47.2%にとどまりました。事前に定めた基準は50%でした。
-- **F4** (major, segment 24): 「これは再実行ではありません」 leaves it unclear whether 「これ」 refers to the correction file or to the publication procedure just described. The English specifically says the correction file is not a rerun.  
-  Proposed fix: 元の出力結果は変更せずに公開し、その横に、誤りを説明する別の訂正ファイルを置いています。この訂正ファイルは、分析を再実行して得たものではありません。
+- **F1** (major, segment 16): 「最初の凍結した検定」 can read as a test that was put on hold. The English refers to the first test whose rules were frozen before it was run.  
+  Proposed fix: 最初にルールを凍結した検定では、ビットコインでも同じ傾向が見られると予測しました。
+- **F2** (critical, segment 20): 「今も」 suggests that bitcoin rounding continues to lead at the time of publication. The English reports the lead under the finer measure in the same 2025 comparison.  
+  Proposed fix: 一方、同じ年の小口の出力について、ビットコイン側をより細かい1,000 satsの整数倍で判定すると、ビットコインで切りのいい金額のほうが多く見られます。
+- **F3** (critical, segment 21): 「今もビットコインが上回る」 makes the quoted finding sound like an assertion about the present rather than a qualification about which measure is used.  
+  Proposed fix: 「ビットコイン側の基準をより細かくすると、ビットコインで切りのいい金額のほうが多い」。
+- **F4** (critical, segment 23): 「とりわけ金額の大きいコイン」 means particularly large coins, not necessarily the very largest. This changes which coins were excluded to obtain the reported reduction.  
+  Proposed fix: 「とりわけ金額の大きいコインを除いても」を「金額が最上位のコインを除いても」に置き換えてください。
+- **F5** (critical, segment 31): 「外れた仮説」 suggests that the hypothesis was shown to be wrong. Here the English describes how a hypothesis that fails its test is reported, not how a hypothesis is established to be false.  
+  Proposed fix: このノートは、検定で支持されなかった仮説を研究の中でどう報告するかを説明するものです。
 
 ## Could not verify
 
-- Segment 17: The excerpt does not establish whether the increase was measured within each band or at each step from one band to the next. The fix retains the explicit coverage of all eight bands without resolving that ambiguity.
+Nothing listed.

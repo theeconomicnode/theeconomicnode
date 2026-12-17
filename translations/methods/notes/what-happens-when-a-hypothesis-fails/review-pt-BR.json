@@ -1,62 +1,62 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "pt-BR",
- "translation_sha256": "0c194b9b146aad70f629a05e34f800dac3525c97d8af3351e9f3b6324366a754",
- "source_sha256": "19d59d3df048ebcfb2f0c084f1cbefc5d4defe05ef4221c83bee586ce9de4897",
- "round": 2,
+ "translation_sha256": "50afe4062abf1e6d9aa3d8b5741726f8f0dc9eb8b3a2564f436aa5001d202523",
+ "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 25955,
- "tokens_in": 6300,
- "tokens_out": 3136,
- "cost_usd": 0.022,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32880,
+ "tokens_in": 7857,
+ "tokens_out": 3349,
+ "cost_usd": 0.0246,
  "usage": {
-  "prompt_tokens": 6300,
-  "completion_tokens": 3136,
-  "total_tokens": 9436,
+  "prompt_tokens": 7857,
+  "completion_tokens": 3349,
+  "total_tokens": 11206,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2647,
+   "reasoning_tokens": 2852,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description needs to restore the focus on how the studies handle predictions, and the body needs to distinguish a narrower result from a narrower test, identify the blockchain clearly, and use a consistent verdict label for the same test.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish more clearly between a prediction that holds only in a narrower form, a prediction that fails, and a test result classified as null.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Previsões sobre Bitcoin que falham ou saem mais restritas” makes the description about the predictions themselves. It omits that the note explains how our Bitcoin studies handle those predictions.",
-   "fix": "Como nossos estudos sobre Bitcoin lidam com previsões que não se sustentam ou que só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas, e por que isso importa."
+   "problem": "“Regras fixas” omits that these are decision rules. “Nulos” does not clearly identify null results, and “afirmações restritas” drops the comparison in “narrower claims.”",
+   "fix": "Como nossos estudos sobre Bitcoin tratam previsões que falham ou só se sustentam de forma mais restrita: regras de decisão fixas, publicação de resultados nulos e de afirmações mais restritas, e por que isso importa."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 14,
-   "problem": "“Cujo teste principal saiu mais restrito” can be read as saying that the main test itself was narrower. The English refers to the result of that test.",
-   "fix": "Um estudo em que o teste principal produziu um resultado mais restrito informa isso nas primeiras linhas."
+   "segment": 19,
+   "problem": "In “se sustentou, mas mais restrita,” the adjective reads as a description of the prediction itself rather than a qualification of the form in which it held.",
+   "fix": "Uma previsão que se sustentou, mas apenas de forma mais restrita"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 20,
-   "problem": "“Valores pequenos na cadeia” is a literal rendering that leaves the blockchain reference unclear. “On-chain” specifies where the amounts are recorded.",
-   "fix": "Replace “valores pequenos na cadeia” with “valores pequenos registrados na blockchain”."
+   "segment": 26,
+   "problem": "“Chamar um teste fraco de nulo” can be read as declaring the test invalid. The English is about classifying its result as null despite insufficient detection capability.",
+   "fix": "<b>Classificar como nulo o resultado de um teste fraco.</b>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 24,
-   "problem": "“O veredito é ‘não sustentada’” shifts the label to an unstated feminine referent. The English repeats the verdict for the same test introduced in segment 23, where it is rendered as “não sustentado”.",
-   "fix": "Quem decide é a regra de decisão escrita, então o veredito do teste é \"não sustentado\"."
+   "segment": 28,
+   "problem": "“Resultados que falharam” can suggest defective results rather than predictions that did not hold. “As previsões que eles testaram” then makes the results, rather than the tests, sound like what tested the predictions.",
+   "fix": "Publicar os resultados dos testes em que as previsões não se sustentaram e os resultados mais restritos, junto com as previsões testadas, permite que os leitores vejam o quão forte cada achado realmente é"
   }
  ],
  "could_not_verify": [],

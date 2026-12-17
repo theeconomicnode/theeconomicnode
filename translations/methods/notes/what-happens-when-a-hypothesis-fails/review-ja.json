@@ -1,66 +1,71 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "ja",
- "translation_sha256": "855d2882f713f0f53ac57726b08d447dc50f6a5a4c05737fddfc751e98fece97",
- "source_sha256": "19d59d3df048ebcfb2f0c084f1cbefc5d4defe05ef4221c83bee586ce9de4897",
- "round": 2,
+ "translation_sha256": "2f7e68f70c76e17513c799eab704c3a0b3f217b4fe139318409bf3395bc3c83f",
+ "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 27605,
- "tokens_in": 7003,
- "tokens_out": 5001,
- "cost_usd": 0.032,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 34641,
+ "tokens_in": 8585,
+ "tokens_out": 5507,
+ "cost_usd": 0.0361,
  "usage": {
-  "prompt_tokens": 7003,
-  "completion_tokens": 5001,
-  "total_tokens": 12004,
+  "prompt_tokens": 8585,
+  "completion_tokens": 5507,
+  "total_tokens": 14092,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4277,
+   "reasoning_tokens": 4848,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish the scope of the original question from what was expected, preserve the all-eight-bands qualifier, and clarify what the 2020–22 turnover comparison and the no-rerun disclosure refer to.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish a test with frozen rules from a suspended test, keep the rounding comparison within the study period, and preserve the scope of the coin exclusion and the meaning of an unsupported hypothesis.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 11,
-   "problem": "「問いが想定したより」 makes the result sound narrower than what the question assumed or anticipated. The English says it is narrower than the scope of the question itself.",
-   "fix": "<b>確認（より限定的）：</b>成り立ちますが、問いが対象とした範囲よりも限定された形でしか成り立ちません。"
+   "segment": 16,
+   "problem": "「最初の凍結した検定」 can read as a test that was put on hold. The English refers to the first test whose rules were frozen before it was run.",
+   "fix": "最初にルールを凍結した検定では、ビットコインでも同じ傾向が見られると予測しました。"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 17,
-   "problem": "「八つの区分を比べると、金額の大きい区分ほど回転率は高く」 can be read as an overall trend across the bands. The English explicitly says the increase held in every one of the eight bands.",
-   "fix": "金額別の八つの区分すべてについて、コインの金額が大きいほど回転率が高く、最小の区分では年に約1.1回、最大の区分では年に約45回でした。"
+   "segment": 20,
+   "problem": "「今も」 suggests that bitcoin rounding continues to lead at the time of publication. The English reports the lead under the finer measure in the same 2025 comparison.",
+   "fix": "一方、同じ年の小口の出力について、ビットコイン側をより細かい1,000 satsの整数倍で判定すると、ビットコインで切りのいい金額のほうが多く見られます。"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 23,
-   "problem": "「2020–22 年の 100+ BTC のコイン」 can attach the years to the coins rather than to the turnover measurement. Also, 「最も大きいコイン」 can be read as only the coin or coins at the absolute maximum, rather than the coins at the extreme upper end of the size distribution.",
-   "fix": "コインの金額についての研究では、100 BTC以上のコインについて2020–22年を対象に回転率を求めたところ、とりわけ金額の大きいコインを除いても、回転率の低下は最大で47.2%にとどまりました。事前に定めた基準は50%でした。"
+   "segment": 21,
+   "problem": "「今もビットコインが上回る」 makes the quoted finding sound like an assertion about the present rather than a qualification about which measure is used.",
+   "fix": "「ビットコイン側の基準をより細かくすると、ビットコインで切りのいい金額のほうが多い」。"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 24,
-   "problem": "「これは再実行ではありません」 leaves it unclear whether 「これ」 refers to the correction file or to the publication procedure just described. The English specifically says the correction file is not a rerun.",
-   "fix": "元の出力結果は変更せずに公開し、その横に、誤りを説明する別の訂正ファイルを置いています。この訂正ファイルは、分析を再実行して得たものではありません。"
+   "severity": "critical",
+   "segment": 23,
+   "problem": "「とりわけ金額の大きいコイン」 means particularly large coins, not necessarily the very largest. This changes which coins were excluded to obtain the reported reduction.",
+   "fix": "「とりわけ金額の大きいコインを除いても」を「金額が最上位のコインを除いても」に置き換えてください。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "「外れた仮説」 suggests that the hypothesis was shown to be wrong. Here the English describes how a hypothesis that fails its test is reported, not how a hypothesis is established to be false.",
+   "fix": "このノートは、検定で支持されなかった仮説を研究の中でどう報告するかを説明するものです。"
   }
  ],
- "could_not_verify": [
-  "Segment 17: The excerpt does not establish whether the increase was measured within each band or at each step from one band to the next. The fix retains the explicit coverage of all eight bands without resolving that ambiguity."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
