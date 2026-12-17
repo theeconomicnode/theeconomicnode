@@ -5,7 +5,7 @@ hi, id, de; see translations/README.md).
 
   python3 tools/translate/translate.py prepare /research/<slug>/      write or refresh translations/research/<slug>/<lang>.json for every language
   python3 tools/translate/translate.py prepare /methods/notes/<n>/ --lang es
-  python3 tools/translate/translate.py prepare /about/                  a site page (/research/, /about/, /subscribe/; translation.SITE_PAGES)
+  python3 tools/translate/translate.py prepare /about/                  a site page (/research/, /about/, /subscribe/, /reading-paths/, /glossary/; translation.SITE_PAGES)
   python3 tools/translate/translate.py prepare /_home/                  the language landing pages (/es/, /pt/, ...): translations/_home/source.html
   python3 tools/translate/translate.py check                          check every translation (CI); exit 1 on a mechanical error
   python3 tools/translate/translate.py check --strict                 also exit 1 if any translation is unreviewed or blocked
