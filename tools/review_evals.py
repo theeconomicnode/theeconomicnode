@@ -100,14 +100,14 @@ def plan(args):
 
 
 def build(args, arms):
-    lines, items, est = [], [], 0.0
+    lines, items, est = {}, [], 0.0   # lines per model: the Batch API takes one model per batch
     for a in arms:
         system = system_prompt(a['job'], a['root'])
         _, reqs = requests_for(a['job'], args.set)
         pin, pout = RM.price(a['model'])
         for key, user, ids in reqs:
-            cid = f'{a["arm"]}|{key}'
-            lines.append(TR.request_line(cid, system, user, effort=a['effort'], model=a['model']))
+            cid = f'r{len(items)}'   # plain ids; the item keeps arm, job and cases
+            lines.setdefault(a['model'], []).append(TR.request_line(cid, system, user, effort=a['effort'], model=a['model']))
             items.append({'id': cid, 'job': a['job'], 'arm': a['arm'], 'cases': ids})
             out_tok = 1500 * len(ids) if a['job'] == 'posts' else 4000
             est += (est_tokens(system) + est_tokens(user)) / 1e6 * pin + out_tok / 1e6 * pout
@@ -125,13 +125,21 @@ def submit(key, lines):
     return res['id']
 
 
-def wait(key, batch, minutes):
-    end = time.time() + minutes * 60
+def wait(key, batches, minutes):
+    """Polls every batch until all are done; returns {batch id: batch} or None on timeout."""
+    end, done = time.time() + minutes * 60, {}
     while True:
-        b = TR.api(key, 'GET', f'/batches/{batch}')
-        print(f'{time.strftime("%H:%M:%S")} batch {batch}: {b["status"]} {b.get("request_counts")}', flush=True)
-        if b['status'] not in ('validating', 'in_progress', 'finalizing'):
-            return b
+        for bid in batches:
+            if bid in done:
+                continue
+            b = TR.api(key, 'GET', f'/batches/{bid}')
+            print(f'{time.strftime("%H:%M:%S")} batch {bid}: {b["status"]} {b.get("request_counts")}', flush=True)
+            if b['status'] not in ('validating', 'in_progress', 'finalizing'):
+                done[bid] = b
+                if b.get('errors'):
+                    print(f'Batch {bid} errors: {json.dumps(b["errors"])[:800]}')
+        if len(done) == len(batches):
+            return done
         if time.time() > end:
             return None
         time.sleep(60)
@@ -211,10 +219,15 @@ def score(arms, items, results, setdir):
             r['recall'] = sum(c['recall'] for c in cs) / max(1, len(cs))
             r['false_rate'] = sum(c['false_alarms'] for c in cs) / max(1, sum(c['clean'] for c in cs))
         r['cost_usd'] = round(r['cost_usd'], 4)
+    n_cases = {job: sum(1 for c in cases.values() if (c['id'].startswith('post-') if job == 'posts' else c['id'].startswith('tr-')))
+               for job in {r['job'] for r in per.values()}}
     for r in per.values():
         if r['arm'] == 'baseline':
             continue
         b = per['baseline|' + r['job']]
+        if b['unusable'] > n_cases[r['job']] // 4:   # the reference itself did not run: nothing can pass
+            r['verdict'], r['why'] = 'INVALID', [f'baseline returned {b["unusable"]} unusable answers of {n_cases[r["job"]]}']
+            continue
         why = []
         if r['recall'] < b['recall']:
             why.append(f'recall {r["recall"]:.2f} < baseline {b["recall"]:.2f}')
@@ -254,6 +267,8 @@ def stamp(per, cand_root, result_rel, date):
     for job in sorted({r['job'] for r in per.values()}):
         base = per['baseline|' + job]
         j = data['jobs'][job]
+        if any(r.get('verdict') == 'INVALID' for r in per.values() if r['job'] == job):
+            continue
         ok = sorted((r for r in per.values() if r['job'] == job and r.get('verdict') == 'PASS'),
                     key=lambda r: (sum(RM.price(r['model'])), r['model']))
         if ok:
@@ -293,12 +308,12 @@ def main(argv):
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     if a.resume:
         st = json.load(open(a.resume, encoding='utf-8'))
-        arms, items, batch, est = st['arms'], st['items'], st['batch'], st['estimate_usd']
+        arms, items, batches, est = st['arms'], st['items'], st['batches'], st['estimate_usd']
         a.job, a.ref = st['job'], st['ref']
     else:
         arms = plan(a)
         lines, items, est = build(a, arms)
-        print(f'{len(arms)} arm(s), {len(lines)} request(s), estimated ${est:.2f} at batch prices')
+        print(f'{len(arms)} arm(s), {sum(map(len, lines.values()))} request(s) in {len(lines)} batch(es), estimated ${est:.2f} at batch prices')
         for x in arms:
             print(f'  {x["job"]} {x["arm"]}: prompt {x["prompt_sha256"][:12]}')
         if a.dry_run:
@@ -309,26 +324,32 @@ def main(argv):
         if not key:
             print('No OPENAI_API_KEY; nothing sent.')
             return 1
-        batch = submit(key, lines)
-        print(f'Submitted batch {batch}')
+        batches = [submit(key, ls) for ls in lines.values()]
+        print(f'Submitted batches {", ".join(batches)}')
     date = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
-    stem = f'{date}-{a.job}-{batch[-8:]}'
-    b = wait(key, batch, a.wait_min)
-    if b is None:
+    stem = f'{date}-{a.job}-{batches[0][-8:]}'
+    done = wait(key, batches, a.wait_min)
+    if done is None:
         if a.out:
             os.makedirs(a.out, exist_ok=True)
             p = os.path.join(a.out, f'pending-{stem}.json')
-            json.dump({'batch': batch, 'arms': arms, 'items': items, 'job': a.job, 'ref': a.ref, 'estimate_usd': est},
+            json.dump({'batches': batches, 'arms': arms, 'items': items, 'job': a.job, 'ref': a.ref, 'estimate_usd': est},
                       open(p, 'w', encoding='utf-8'), indent=1)
             print(f'Not finished in time; resume with --resume {p}')
         return 3
     results = {}
-    if b.get('output_file_id'):
-        for line in TR.api(key, 'GET', f'/files/{b["output_file_id"]}/content', raw=True).decode().splitlines():
-            if line.strip():
-                x = json.loads(line)
-                results[x['custom_id']] = x
-    print(f'Collected batch {batch}: {len(results)} result(s) for {len(items)} request(s).')   # read by the monthly API cost check
+    for bid, b in done.items():
+        n = 0
+        for fid in (b.get('output_file_id'), b.get('error_file_id')):
+            if not fid:
+                continue
+            for line in TR.api(key, 'GET', f'/files/{fid}/content', raw=True).decode().splitlines():
+                if line.strip():
+                    x = json.loads(line)
+                    results[x['custom_id']] = x
+                    n += 1
+        print(f'Collected batch {bid}: {n} result(s).')   # read by the monthly API cost check
+    batch = ','.join(batches)
     per = score(arms, items, results, a.set)
     meta = {'date': date, 'job': a.job, 'set': os.path.basename(os.path.normpath(a.set)), 'batch': batch, 'ref': a.ref}
     md = report(per, meta)
@@ -340,7 +361,7 @@ def main(argv):
         json.dump({'meta': meta, 'arms': list(per.values())}, open(os.path.join(a.out, stem + '.json'), 'w', encoding='utf-8'),
                   indent=1, ensure_ascii=False)
         open(os.path.join(a.out, stem + '.md'), 'w', encoding='utf-8').write(md)
-        line = (f'- {date} {a.job} ref `{a.ref}` batch {batch[-8:]}: '
+        line = (f'- {date} {a.job} ref `{a.ref}` batch {batches[0][-8:]}: '
                 + '; '.join(f'{r["job"]} {r["model"]}/{r["effort"]} recall {r["recall"]:.2f} false {r["false_rate"]:.3f} '
                             f'{r.get("verdict", "baseline")}' for r in per.values()) + '\n')
         log = os.path.join(a.out, 'LOG.md')
@@ -349,9 +370,12 @@ def main(argv):
         open(log, 'a', encoding='utf-8').write(line)
         if a.resume:
             os.remove(a.resume)
+    if any(r.get('verdict') == 'INVALID' for r in per.values()):
+        print('INVALID run: the reference arm returned too few answers; nothing recorded. Fix the cause, then run again.')
+        return 1
     if a.stamp:
         changed = stamp(per, a.candidate_root or ROOT, f'evals/reviewers/results/{stem}.json', date)
-        print('Recorded in tools/review_models.json: ' + (', '.join(changed) or 'nothing (no single passing candidate)'))
+        print('Recorded in tools/review_models.json: ' + (', '.join(changed) or 'nothing (no passing candidate)'))
         if a.stamp_required and len(changed) < len({r['job'] for r in per.values()}):
             return 1
     return 0

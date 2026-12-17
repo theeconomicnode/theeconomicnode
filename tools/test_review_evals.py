@@ -62,6 +62,14 @@ class Scoring(unittest.TestCase):
         self.assertEqual(per['candidate:c|posts']['verdict'], 'FAIL')
 
 
+class Invalid(Scoring):
+    def test_no_results_never_pass(self):
+        arms = [{'job': 'translations', 'arm': n, 'model': 'm', 'effort': 'high', 'prompt_sha256': 'x'} for n in ('baseline', 'candidate:a')]
+        items = [{'id': f'{n}|t1', 'job': 'translations', 'arm': n, 'cases': ['t1']} for n in ('baseline', 'candidate:a')]
+        per = E.score(arms, items, {}, self.d)
+        self.assertEqual(per['candidate:a|translations']['verdict'], 'INVALID')
+
+
 class Routing(unittest.TestCase):
     def test_routes_and_check(self):
         for job in ('posts', 'translations'):
