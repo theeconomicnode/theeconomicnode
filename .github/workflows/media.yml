@@ -3,7 +3,7 @@ name: Narration (podcast episode and long video)
 # free, open-weight Phonon voice (tools/media/tts.py), then commit the transcript, subtitles, chapters and episode.json to the pull request
 # and put the audio and the long video in a DRAFT release. Nothing is public until the founder merges: the site
 # deploy then publishes the release after checking every file (pages.yml, `make_media.py publish`).
-# A pull request narrates only the pages it changes; another page's stale narration never holds it up, and a failed
+# A pull request narrates only already-published pages it changes (new releases are narrated on main after they merge, founder Dec 16, 2026); another page's stale narration never holds it up, and a failed
 # render never fails the pull request (the narration step is non-blocking). On main, the catch-up job narrates every
 # missing or stale page and opens a pull request with the text files (daily, and after each merge that touches pages).
 on:
