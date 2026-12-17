@@ -2722,6 +2722,7 @@ def finish_study_pages():
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
             # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
             new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
+            new = add_read_time(new)
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
@@ -2737,6 +2738,55 @@ def finish_study_pages():
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                 new = compact_top(new)
+            if new != doc: open(f, 'w', encoding='utf-8').write(new)
+
+READ_WPM = 230  # words a minute for the "N-minute read" line (founder, Dec 17, 2026; layer 1 only, computed at build)
+
+def read_minutes(doc):
+    """Minutes to read layer 1 of a study page: its words from the start of the article to the first closed layer,
+    at READ_WPM, rounded, at least 1. Scripts, styles and chart SVGs are not counted."""
+    m = re.search(r'<div id="article">(.*?)<details class="layer"', doc, re.S)
+    if not m: return 0
+    t = re.sub(r'<nav class="layers".*?</nav>|<div class="use-bar".*?</div>|<(script|style|svg|noscript)\b.*?</\1>', ' ', m.group(1), flags=re.S | re.I)
+    t = re.sub(r'<details class="toc">.*?</details>', ' ', t, flags=re.S)
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+    return max(1, round(len(re.findall(r"[^\W_][\w'’-]*", t)) / READ_WPM))
+
+def add_read_time(doc):
+    """"N-minute read" under a study's title. Kept as it is by the translations (<!--tr-keep:inline-->), so no
+    translation goes offline; localize_release_notes() then writes it in each language after they are built."""
+    if 'class="readtime' in doc: return doc
+    n = read_minutes(doc)
+    if not n: return doc
+    return re.sub(r'(</h1>)', lambda m: m.group(1) + f'\n<!--tr-keep:inline--><p class="readtime muted" data-min="{n}">{n}-minute read</p><!--/tr-keep-->', doc, count=1)
+
+# Fixed site labels per language (like CONTENTS_LABEL): {n} is the minutes. The release-days sentence on Get new research.
+READ_LABEL = {'es': 'Lectura de {n} min', 'pt': 'Leitura de {n} min', 'zh': '阅读约 {n} 分钟', 'ja': '読了時間 約{n}分',
+              'ko': '읽는 시간 약 {n}분', 'tr': '{n} dakikalık okuma', 'vi': 'Đọc trong {n} phút', 'hi': 'पढ़ने में {n} मिनट',
+              'id': 'Bacaan {n} menit', 'de': '{n} Minuten Lesezeit'}
+RELEASE_LABEL = {
+    'es': 'Los nuevos estudios se publican los lunes, martes, jueves y sábados (<a href="/releases/" hreflang="en">calendario de publicaciones</a>).',
+    'pt': 'Os novos estudos são publicados às segundas, terças, quintas e sábados (<a href="/releases/" hreflang="en">calendário de publicações</a>).',
+    'zh': '新研究在每周一、周二、周四和周六发布（<a href="/releases/" hreflang="en">发布时间表</a>）。',
+    'ja': '新しい研究は月曜・火曜・木曜・土曜に公開します（<a href="/releases/" hreflang="en">公開スケジュール</a>）。',
+    'ko': '새 연구는 월요일, 화요일, 목요일, 토요일에 공개됩니다(<a href="/releases/" hreflang="en">공개 일정</a>).',
+    'tr': 'Yeni çalışmalar pazartesi, salı, perşembe ve cumartesi günleri yayımlanır (<a href="/releases/" hreflang="en">yayın takvimi</a>).',
+    'vi': 'Nghiên cứu mới được phát hành vào thứ Hai, thứ Ba, thứ Năm và thứ Bảy (<a href="/releases/" hreflang="en">lịch phát hành</a>).',
+    'hi': 'नए अध्ययन सोमवार, मंगलवार, गुरुवार और शनिवार को जारी किए जाते हैं (<a href="/releases/" hreflang="en">रिलीज़ शेड्यूल</a>)।',
+    'id': 'Studi baru dirilis setiap Senin, Selasa, Kamis, dan Sabtu (<a href="/releases/" hreflang="en">jadwal rilis</a>).',
+    'de': 'Neue Studien erscheinen montags, dienstags, donnerstags und samstags (<a href="/releases/" hreflang="en">Veröffentlichungsplan</a>).'}
+
+def localize_release_notes():
+    """Writes the kept "N-minute read" line and the release-days sentence in the language of each translated page
+    (they are English on the page until now, so adding them never changes a reviewed translation)."""
+    html_lang = {'pt': 'pt-BR', 'zh': 'zh-Hans'}
+    for d in READ_LABEL:
+        hl = html_lang.get(d, d)
+        for f in glob.glob(os.path.join(DIST, d, '**', 'index.html'), recursive=True):
+            doc = open(f, encoding='utf-8').read(); new = doc
+            new = re.sub(r'<p lang="en" class="readtime muted" data-min="(\d+)">[^<]*</p>',
+                         lambda m: f'<p lang="{hl}" class="readtime muted" data-min="{m.group(1)}">{READ_LABEL[d].format(n=m.group(1))}</p>', new)
+            new = re.sub(r'<p lang="en" class="relnote">.*?</p>', lambda m: f'<p lang="{hl}" class="relnote">{RELEASE_LABEL[d]}</p>', new, flags=re.S)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
@@ -3002,6 +3052,7 @@ def build():
     finish_study_pages()
     translated = build_translations(DIST, S['base_url'])
     compact_top_translated()
+    localize_release_notes()
     serve_versions()
     add_lang_support()
     add_image_sizes()
