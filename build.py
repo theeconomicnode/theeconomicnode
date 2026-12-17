@@ -51,7 +51,8 @@ import sign as SIGN  # noqa: E402
 import chartbook as CHARTBOOK  # noqa: E402
 import shortlink as SHORT  # noqa: E402
 import research_index as RINDEX  # noqa: E402
-import reading_paths as RPATHS  # noqa: E402
+import reading_paths as RPATHS
+import explorer as EXPLORER  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
 EPISODES = []  # filled by build()
 
@@ -223,7 +224,7 @@ def page(meta, body):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="/">The Economic <span>Node</span></a><nav aria-label="Main">{nav}</nav></div></header>
-<main id="main">
+<main id="main"{' class="wide"' if meta.get('wide') else ''}>
 {body}
 </main>
 {footer()}{support_snippet(meta['path'] != '/support/')}
@@ -942,7 +943,7 @@ def md_html(text):
                 if not all(re.fullmatch(r':?-{2,}:?', c) for c in cells if c): rows.append(cells)
                 i += 1
             if rows:
-                out.append('<div class="tblwrap"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in rows[0]) + '</tr></thead><tbody>'
+                out.append('<div class="tblwrap" tabindex="0"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in rows[0]) + '</tr></thead><tbody>'
                            + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows[1:]) + '</tbody></table></div>')
             continue
         if re.match(r'\s*(?:[-*]|\d+\.)\s+', ln):
@@ -1043,9 +1044,13 @@ def materials_pages(entry):
     files = sorted(os.path.relpath(os.path.join(d, f), src).replace(os.sep, '/') for d, _, fs in os.walk(src) for f in fs)
     files = [f for f in files if f != 'index.html' and not f.startswith(('data/latest/', 'cards/'))]
     try:
-        sj_policy = json.load(open(os.path.join(src, 'study.json'), encoding='utf-8')).get('materials_index') or {}
+        sj_full = json.load(open(os.path.join(src, 'study.json'), encoding='utf-8'))
     except (OSError, ValueError):
-        sj_policy = {}
+        sj_full = {}
+    sj_policy = sj_full.get('materials_index') or {}
+    # Shorter names for the study, longest first: the headline, then the search title (at most 60 characters). Materials
+    # pages name their study in <title> and description so three studies' protocols never share one title (Dec 17 audit).
+    names = [entry['title']] + [t for t in [(sj_full.get('search_title') or '').strip()] if t and t != entry['title']]
     pages, groups = [], []
     for key, title, note in MATERIAL_GROUPS:
         sel = [f for f in files if (f.startswith(key + '/') if key else '/' not in f)]
@@ -1058,10 +1063,11 @@ def materials_pages(entry):
             if f.endswith('.md'):
                 rp = base + f[:-3] + '/'
                 label, indexed = material_label(f, sj_policy)
-                ft = f'{label}: {entry["title"]}'
-                if len(ft) > 62: ft = f'{label} (research materials)'[:62]
+                ft = next((t for t in (f'{label}: {n}' for n in names) if len(t) <= 62), None) or \
+                     next((t for t in (f'{MATERIAL_SHORT.get(label, label)}: {n}' for n in names) if len(t) <= 62), None) or \
+                     clip_title(f'{MATERIAL_SHORT.get(label, label)}: {names[-1]}', 62)
                 pages.append(({'title': ft, 'noindex': not indexed,
-                               'description': material_description(label, f, entry['title']),
+                               'description': material_description(label, f, names),
                                'path': rp, 'nav': 'research'},
                               f'<p class="kicker"><a href="{base}materials/">Research materials</a> · <a href="{base}">{html.escape(entry["title"])}</a></p>'
                               f'<h1>{html.escape(os.path.basename(f)[:-3].replace("-", " ").capitalize())}</h1>'
@@ -1378,7 +1384,7 @@ def literature_block(entry):
             return c + (f'<br><small>Read: {e(p["how"])}</small>' if p.get('how') else '')
         out += ('<p><b>Each source compared.</b> Only the sources below are relied on. Each was read and assessed; under each name we say how '
                 'it was read.</p>'
-                '<div class="tblwrap"><table><thead><tr><th>Source</th><th>Data and period</th><th>What it found</th><th>How this study compares</th></tr></thead><tbody>'
+                '<div class="tblwrap" tabindex="0"><table><thead><tr><th>Source</th><th>Data and period</th><th>What it found</th><th>How this study compares</th></tr></thead><tbody>'
                 + ''.join(f'<tr><td>{cite(p)}</td><td>{e(p.get("data", ""))}{(" · " + e(p["period"])) if p.get("period") else ""}</td>'
                           f'<td>{e(p.get("finding", ""))}</td><td>{e(p["comparison"])}</td></tr>' for p in rows) + '</tbody></table></div>')
     if ls:
@@ -1493,7 +1499,7 @@ def revision_log(entry):
                    f'<td>{"Yes" if c.get("affects_conclusion") else "No"}' + (f'. {e(c["affects"])}' if c.get('affects') else '') + '</td></tr>' for c in log)
     return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
             'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>'
-            '<div class="tblwrap"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
+            '<div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
 # Accuracy PR (credibility audit M5, Dec 13, 2026): a change made before a study was first published is shown as such,
@@ -1827,6 +1833,9 @@ def register_body():
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            '<a href="/glossary/">TEN operational definitions</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
+           # the explorer goes live by itself at EXPLORER.LAUNCH_AT published studies (founder, December 17, 2026)
+           *(['<!--en-only--><p>See how our studies connect, by question and theme, in the '
+              '<a href="/research/explore/">research explorer</a>.</p><!--/en-only-->'] if EXPLORER.live(len(pub)) else []),
            '<h2 id="findings">Studies</h2>']
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
@@ -2436,7 +2445,7 @@ def study_head(entry, sj, files, head_doc=''):
             ('citation_online_date', sj['date'].replace('-', '/')), ('citation_publisher', S['name']), ('citation_technical_report_institution', S['name']),
             ('citation_public_url', url), ('citation_abstract_html_url', url), ('citation_language', 'en'), ('DC.rights', LICENCE_URL)]
     if doi: tags.append(('citation_doi', doi))
-    if sj.get('version'): tags.append(('citation_technical_report_number', f'{kind} {sj.get("id", "")} v{sj["version"]}'.strip()))
+    if sj.get('version'): tags.append(('citation_technical_report_number', f'{kind}, version {sj["version"]}'))
     csvs = sorted(f for f in files if f.startswith('data/') and f.endswith('.csv'))
     dataset = {'@type': 'Dataset', '@id': url + '#dataset', 'name': f'Data for "{sj["title"]}"',
                'description': f'Aggregate data behind {kind.lower()} "{sj["title"]}": {sj.get("unit", "")}; {sj.get("population", "")}; {sj.get("period", "")}. Aggregates only: no addresses, transaction ids or identities.',
@@ -2497,12 +2506,29 @@ def material_label(f, policy=None):
         indexed = bool(policy[f])
     return label, indexed
 
-def material_description(label, f, title):
-    d = {'Pre-registered protocol': f'The tests for "{title}", written down before the confirming run; the study\'s audit trail says when they were timestamped.',
+def clip_title(t, n):
+    """t cut at a word boundary to at most n characters, with an ellipsis when cut."""
+    return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+MATERIAL_SHORT = {'Pre-registered protocol': 'Protocol', 'Our responses to reviews': 'Responses', 'Data guide': 'Data',
+                  'Red-team review': 'Red team'}
+
+def material_description(label, f, names):
+    """Search description for a materials page: the first of the study's names (headline, then search title) that fits in
+    158 characters, else cut at a word boundary, never mid-word."""
+    names = [names] if isinstance(names, str) else names
+    for title in names:
+        d = _material_description(label, f, title)
+        if len(d) <= 158: return d
+    d = d[:157].rsplit(' ', 1)[0].rstrip(',;:')
+    return d + '…'
+
+def _material_description(label, f, title):
+    d = {'Pre-registered protocol': f'The tests for "{title}", written down before the confirming run. Timestamps are in the audit trail.',
          'Data guide': f'What each data file behind "{title}" contains: columns, units, coverage and how to reuse it.',
          'Red-team review': f'The adversarial review of "{title}": the strongest objections raised before publication.',
          'Our responses to reviews': f'How we answered every review of "{title}": what changed, what did not, and why.'}.get(label)
-    return (d or f'{label} for the published study "{title}" by The Economic Node ({f}).')[:158]
+    return d or f'{label} for the published study "{title}" by The Economic Node ({f}).'
 
 def search_meta(dest, sj):
     """A study page's search and share metadata from study.json: "search_title" (at most 60 characters, what a searcher
@@ -2842,6 +2868,15 @@ def build():
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
                   RINDEX.body(S, ROOT)))
+    # Explore the research: the drill-down map of how our studies connect (founder decision, December 17, 2026;
+    # tools/explorer.py). Only published studies, stated links and untested questions; never topic similarity.
+    # Launches at about 20 published studies (EXPLORER.LAUNCH_AT); until then it is built only for a local preview.
+    if EXPLORER.live(sum(1 for x in REG['studies'] if x.get('published'))):
+        pages.append(({'title': 'Explore the research', 'path': '/research/explore/', 'nav': 'research', 'wide': True,
+                       'noindex': os.environ.get('TEN_EXPLORER_PREVIEW') == '1',
+                       'seo_title': f'Explore how our Bitcoin studies connect | {S["name"]}',
+                       'description': 'An interactive map of our Bitcoin studies by big question and theme, with the links each study states and the open questions it raises.'},
+                      EXPLORER.body(ROOT, S, relations_graph())))
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
     # study that the research program page does not.
@@ -2966,6 +3001,9 @@ def build():
     compact_top_translated()
     serve_versions()
     add_lang_support()
+    add_image_sizes()
+    focusable_tables()
+    preload_fonts()
     # AI crawlers are welcome (founder, Dec 12, 2026: TEN should be a primary source AI tools retrieve and cite). "*" already
     # allows them; the named groups make that explicit for crawlers, and for AI-training opt-outs that read only their own token.
     open(os.path.join(DIST, 'robots.txt'), 'w').write(''.join(f'User-agent: {a}\n' for a in AI_CRAWLERS) + 'Allow: /\n\n'
@@ -3024,6 +3062,58 @@ def build():
              '## License', f'{S["licence_text"]} Reuse is welcome with attribution for text and charts. Details: {S["base_url"]}/licence/']
     open(os.path.join(DIST, 'llms.txt'), 'w').write('\n'.join(llms) + '\n')
     print(f'Built {len(pages)} pages and {len(pub)} published studies into dist/')
+
+def image_size(path):
+    """(width, height) of a PNG, or of an SVG from its width/height attributes or viewBox; None if unknown."""
+    if (z := png_size(path)): return z
+    if not path.endswith('.svg'): return None
+    try:
+        head = open(path, encoding='utf-8', errors='replace').read(4000)
+    except OSError:
+        return None
+    if not (m := re.search(r'<svg\b[^>]*>', head)): return None
+    tag = m.group(0)
+    w, h = (re.search(rf'\s{a}="([\d.]+)(?:px)?"', tag) for a in ('width', 'height'))
+    if w and h: return round(float(w.group(1))), round(float(h.group(1)))
+    if (vb := re.search(r'viewBox="[\d.\-]+[\s,]+[\d.\-]+[\s,]+([\d.]+)[\s,]+([\d.]+)"', tag)):
+        return round(float(vb.group(1))), round(float(vb.group(2)))
+    return None
+
+IMAGE_SIZE_PAGES = ('charts', 'chartbook', 'media-kit')
+
+def add_image_sizes():
+    """Gives every chart <img> on the chart, chartbook and media-kit pages its width and height, so the page does not jump
+    while the images load (layout shift, a Core Web Vitals measure; site audit, December 17, 2026). Their CSS keeps
+    height:auto, so the attributes only reserve the space."""
+    for d in IMAGE_SIZE_PAGES:
+        for f in glob.glob(os.path.join(DIST, d, '**', 'index.html'), recursive=True):
+            doc = open(f, encoding='utf-8').read()
+            def sized(m):
+                tag = m.group(0)
+                if re.search(r'\swidth=', tag) or not (src := re.search(r'\ssrc="(/[^"?#]+)"', tag)): return tag
+                z = image_size(os.path.join(DIST, src.group(1).lstrip('/')))
+                return tag[:-1] + f' width="{z[0]}" height="{z[1]}">' if z else tag
+            new = re.sub(r'<img\b[^>]*>', sized, doc)
+            if new != doc: open(f, 'w', encoding='utf-8').write(new)
+
+def preload_fonts():
+    """Study pages (and their kept versions and translations) carry their own @font-face rules but did not preload the two
+    fonts, so the text reflowed when they arrived: layout shift 0.09 on a study page in the Dec 17, 2026 Lighthouse run,
+    against 0 on pages built by page(), which preload them."""
+    tags = ''.join(f'<link rel="preload" href="{f}" as="font" type="font/woff2" crossorigin>' for f in FONTS)
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        head, sep, rest = doc.partition('</head>')
+        if not sep or 'rel="preload" href="/fonts/' in head or not any(x in head for x in FONTS): continue
+        open(f, 'w', encoding='utf-8').write(head + tags + '\n' + sep + rest)
+
+def focusable_tables():
+    """Wide tables scroll inside .tblwrap; keyboard users can only scroll one that takes focus (WCAG 2.1.1, axe
+    scrollable-region-focusable). Covers pages built before this rule too, such as kept versions (site audit, Dec 17, 2026)."""
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<div class="tblwrap">' in doc:
+            open(f, 'w', encoding='utf-8').write(doc.replace('<div class="tblwrap">', '<div class="tblwrap" tabindex="0">'))
 
 def add_lang_support():
     """Keeps readers in their language (founder, Dec 16, 2026; tools/translate/lang.js): writes /lang.js with each
@@ -3150,7 +3240,7 @@ def latest_check():
         bad.append(f'index.html: "Latest publication" is not the newest study (published {newest})')
     return bad
 
-INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#?\d{1,3}\b(?![\d,.])|研究\s?#\d|연구\s?#\d|第\d+项研究')
+INTERNAL_NO = re.compile(r'\b(?:[Ss]tud(?:y|ies)|estudio|estudo)\s+#?[A-Z]?\d{1,3}\b(?![\d,.])|研究\s?#\d|연구\s?#\d|第\d+项研究')
 
 def internal_number_check():
     """Study numbers such as "#9" are internal only (founder, Dec 14, 2026): no reader-facing page may say "study #9".
@@ -3159,8 +3249,18 @@ def internal_number_check():
     for f in glob.glob(os.path.join(DIST, '**', 'index.html'), recursive=True):
         rel = os.path.relpath(f, DIST)
         if re.search(r'/(protocol|reviews|outputs|materials)/|/v\d[\d.]*/', '/' + rel): continue
-        m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', open(f, encoding='utf-8').read()))
+        doc = open(f, encoding='utf-8').read()
+        # Tags are stripped for the text, but meta tags read by Google Scholar and share cards count too (Dec 17 audit:
+        # citation_technical_report_number said "Study 16 v2.3").
+        meta = ' '.join(re.findall(r'<meta [^>]*content="([^"]*)"', doc))
+        m = INTERNAL_NO.search(re.sub(r'<[^>]+>', ' ', doc) + ' ' + meta)
         if m: bad.append(f'{rel}: internal study number "{m.group(0)}" on a reader-facing page (use the study title)')
+    # Files that AI tools and data users read (llms files, catalog, facts, AI context) follow the same rule.
+    for pat in ('llms.txt', 'llms-full.txt', 'research/catalogue.json', 'data/*/facts.json', 'research/*/ai-context.md'):
+        for f in glob.glob(os.path.join(DIST, pat)):
+            t = open(f, encoding='utf-8').read()
+            if (m := INTERNAL_NO.search(t) or re.search(r'"studyNumber"|\(study #\w+\)', t)):
+                bad.append(f'{os.path.relpath(f, DIST)}: internal study number "{m.group(0)}"')
     return bad
 
 def anchor_check():
@@ -3318,6 +3418,7 @@ def check():
     bad += measures_errors()
     bad += external_errors()
     bad += ['research index: ' + x for x in RINDEX.errors(ROOT)]
+    bad += EXPLORER.check(ROOT, S, relations_graph())
     bad += ['reading paths: ' + x for x in RPATHS.check(ROOT, S.get('research_themes', {}).get('questions', []))]
     bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
     gm = GLOSSARY.missing(ROOT, REG['studies'])
