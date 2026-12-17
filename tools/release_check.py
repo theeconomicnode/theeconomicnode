@@ -102,6 +102,9 @@ Local full-node verification (scan rerun) is separate and recorded in study.json
      (/research-index/) under the work. Studies published or in a release pull request before the rule WARN until their
      next version; all others FAIL. Every prior_work and not_included source also needs a research-index.json row
      (build.py --check).
+ 30. Explorer theme (founder, Dec 17, 2026): the study has one primary theme in explorer-themes.json, the editorial theme
+     registry of the research explorer, and that theme sits under the study's themes.question. The entry is added in
+     the pull request that publishes the study (never earlier: the slug would show an unpublished finding).
 """
 import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -494,6 +497,21 @@ def next_question_overlaps(meta, d):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+def explorer_theme_errors(meta, root=ROOT):
+    """The study's one primary theme in explorer-themes.json, the editorial theme registry of the research explorer
+    (founder, December 17, 2026). It is added in the pull request that publishes the study, under the study's big question."""
+    sys.path.insert(0, os.path.join(root, 'tools'))
+    import explorer
+    names, assigned = explorer.registry(root)
+    t = assigned.get(meta.get('slug'))
+    if t is None:
+        return [f'no theme for {meta.get("slug")} in explorer-themes.json: add one existing theme there (a new theme only for a '
+                'genuinely distinct research area)']
+    if t not in names: return [f'explorer-themes.json gives it the theme {t!r}, which is not in its themes list']
+    q = (meta.get('themes') or {}).get('question')
+    return [] if names[t] == q else [f'its explorer theme {t!r} sits under {names[t]!r}, not under its question {q!r}']
+
+
 def relation_errors(meta, site=None, reg=None):
     """Check 18: themes and typed relations are stated (an empty related list means none). Entries starting 'WARN ' are warnings."""
     site = site if site is not None else json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))
@@ -759,6 +777,8 @@ def main(d):
     if rw: out('WARN', 'related research: ' + '; '.join(rw))
     out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
         f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
+    xe = explorer_theme_errors(meta)
+    out('FAIL' if xe else 'PASS', 'explorer theme' + (': ' + '; '.join(xe) if xe else f': {json.load(open(os.path.join(ROOT, "explorer-themes.json")))["studies"][meta["slug"]]}'))
     ce = connection_errors(meta)
     cw = [x[5:] for x in ce if x.startswith('WARN ')]; ce = [x for x in ce if not x.startswith('WARN ')]
     if cw: out('WARN', 'connections: ' + '; '.join(cw))
