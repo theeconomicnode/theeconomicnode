@@ -13,6 +13,11 @@ name: "Distribution: outside review of posts"
 # the same run to collect them, and an hourly run collects anything later. A manual run still reviews synchronously
 # (an urgent pull request never waits), after collecting any finished batch, and never re-sends text that is already in
 # a pending batch. distribution/check.py refuses a merge while a batch is pending (it would be paid and never collected).
+# Founder decision, Dec 17, 2026 (cost): just-in-time review. Only posts within 8 days of their slot are reviewed
+# (postqueue.REVIEW_WINDOW_DAYS), on pull requests and on main; reserve posts are reviewed when their slot comes near, so
+# rewrites and deletions before then cost nothing. Reviews of posts already on main are committed to main under
+# distribution/reviews/<post id>/ (never into the post's folder, whose last commit is the approval check). publish.py
+# never sends a post without a review of its current text.
 # Commits made with GITHUB_TOKEN do not start new runs, so it cannot loop.
 on:
   schedule:
@@ -21,7 +26,7 @@ on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Review this pull request branch now (leave empty to review every open queue pull request)'
+        description: 'Review this pull request branch now (main: posts already on main; empty: every open queue pull request and main)'
         type: string
         default: ''
 permissions:
@@ -61,7 +66,7 @@ jobs:
               if [ "$2" = pending ] && [ ! -f distribution/queue/_review_batch.json ]; then continue; fi
               if git diff --quiet "origin/$base...HEAD" -- distribution/queue tools/distribute/brief-posts.md; then continue; fi
               echo "::group::$br"
-              if python3 tools/distribute/review_posts.py --max 12 --changed-since "origin/$base" $1; then :; else fail=1; fi
+              if python3 tools/distribute/review_posts.py --max 12 --window 8 --changed-since "origin/$base" $1; then :; else fail=1; fi
               git add distribution/queue
               if ! git diff --cached --quiet; then
                 git commit -q -m "Outside review of posts against the published source and the editorial rules"
@@ -71,18 +76,34 @@ jobs:
               echo "::endgroup::"
             done
           }
+          main_pass() {   # posts already on main that come within the window: reviews go to distribution/reviews/
+            [ -n "$ONLY" ] && [ "$ONLY" != main ] && return 0
+            git fetch -q origin main && git checkout -q -B main origin/main
+            if [ "$2" = pending ] && [ ! -f distribution/reviews/_batch.json ]; then return 0; fi
+            echo "::group::main"
+            if python3 tools/distribute/review_posts.py --max 40 --window 8 --out distribution/reviews $1; then :; else fail=1; fi
+            git add distribution/reviews
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Outside review of posts due within 8 days (just-in-time)"
+              for i in 1 2 3 4; do git push -q origin HEAD:main && break; sleep $((i * 5)); git pull -q --rebase origin main; done
+            fi
+            echo "::endgroup::"
+          }
           case "$MODE" in
-            sync) one_pass "" all ;;
-            collect) one_pass --collect pending ;;
+            sync) one_pass "" all; main_pass "" all ;;
+            collect) one_pass --collect pending; main_pass --collect pending ;;
             batch)
               one_pass --batch all
+              main_pass --batch all
               # batches usually finish within minutes: collect them here, up to 90 minutes; the hourly run takes the rest
               for n in $(seq 1 18); do
                 left=0
                 for pr in $prs; do git fetch -q origin "${pr%%|*}" && git cat-file -e "FETCH_HEAD:distribution/queue/_review_batch.json" 2>/dev/null && left=1; done
+                git fetch -q origin main && git cat-file -e "FETCH_HEAD:distribution/reviews/_batch.json" 2>/dev/null && left=1
                 [ "$left" = 0 ] && break
                 sleep 300
                 one_pass --collect pending
+                main_pass --collect pending
               done ;;
           esac
           exit $fail
