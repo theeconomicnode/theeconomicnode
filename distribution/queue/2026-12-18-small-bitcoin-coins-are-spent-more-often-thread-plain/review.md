@@ -2,23 +2,21 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.04 (one call shared by 3 posts on the same source).
 
-The small-coin figure is supported and the opening question stands alone. Fix the implied baseline for the slowdown and keep the ageing estimate tied to the amount of bitcoin moved, not the number of coins spent.
+Block for the unqualified “two thirds” in all three versions. The thread otherwise explains what a coin is, what counts as spending and which coins were studied.
 
 ## Findings
 
-- **F1** (critical, rule 2, Bluesky, Nostr and X part 3): “Across all those coins, the share of their bitcoin spent each year fell” follows the 2013–16 versus 2023–25 small-coin comparison, so it suggests the same baseline for the slowdown and the ageing estimate. Those results compare 2016–17 with 2023–25.  
-  Fix: Start part 3: “Across coins of all sizes in the study, the share of their bitcoin spent each year fell from about their whole value in 2016–17 to about two thirds in 2023–25.”
-- **F2** (major, rule 3, Bluesky, Nostr and X part 3): “Older coins alone would explain about half of that fall (range 39% to 96%)” gives the range but leaves out what is held unchanged and why the range is wide. The study did not settle how much of the fall is due to older coins.  
-  Fix: Say: “If coins of each age had kept being spent as often as in 2013–16, older coins alone would explain about half the fall. The estimate runs from 39% to 96% depending on which three-month periods are included, so the study could not settle how much.”
-- **F3** (major, rule 2, Bluesky, Nostr and X parts 1 and 3): The opening asks whether “people hold it longer,” but “Moving coins between your own wallets counts as spending” leaves the answer implicit: the study cannot tell how long anyone held bitcoin.  
-  Fix: After the wallet sentence, add: “A coin’s age is not how long anyone held bitcoin.”
-- **F4** (major, rule 2, Bluesky, Nostr and X part 2): “Were spent more often” accurately states the measured contrast, but the thread does not say that the small-coin result passed the study’s test only narrowly.  
-  Fix: After the figure, add: “This passed the test we set, but only narrowly.”
-- **F5** (major, rule 5, Bluesky, Nostr and X part 2 image alt): “2014 to 2026” omits the partial-year cutoff and the description gives no source credit. The shorthand “0.01–1 BTC and 1 BTC or more” also makes the size groups appear to overlap at 1 BTC.  
-  Fix: Add “2026 is to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.” Use “0.01 to under 1 BTC” for the middle group.
-- **F6** (critical, rule 2, Claim table, first claim): “Bitcoin overall is spent less” quotes the page’s summary but, as a standalone claim, reads as a finding about all bitcoin movement. The study measures only spending from eligible coins already there when each three-month period began.  
-  Fix: Replace it with “the share of bitcoin spent each year from coins of 1,000 sats or more already there at the start of each three-month period fell from 2016–17 to 2023–25.”
-- **F7** (critical, rule 2, Claim table, second claim): “Existing coins spent less often” followed by “older coins explain about half the slowdown” blurs two measures. The 39% to 96% estimate applies to the fall in the amount of bitcoin spent as a share of the amount held, not to the fall in the number of coins spent.  
-  Fix: Separate the two results: “Counting coins one by one, existing coins are spent less often. For the fall in the share of their bitcoin spent, older coins alone would explain about half if spending at each age had stayed as it was in 2013–16; the estimate ranges from 39% to 96%.”
-- **F8** (minor, rule 0, X part 2 image): The “X part 2 image alt” indicates an image attachment, but the house format for X is text only.  
-  Fix: Keep the finding in the X text and omit the image and its alt text there.
+- **F1** (critical, rule 4, Bluesky, Nostr and X part 3): “To two thirds” gives the rounded comparison as an exact fraction. The published rate is 0.63; the study says “about two thirds.”  
+  Fix: Change “to two thirds” to “to about two thirds.”
+- **F2** (major, rule 2, Bluesky, Nostr and X part 2): “About one extra spend a year for every five or six coins” matches the study, but the thread omits that the small-coin result passed the study's test only narrowly.  
+  Fix: Add: “This passed the test we set, but only narrowly.”
+- **F3** (major, rule 2, Bluesky, Nostr and X part 3, first sentence): “Across all sizes, the share of coins' bitcoin spent each year” relies on part 2 for the population and can be read as a share measured by following one set of coins for a year. The study reports a yearly rate based on spending over three-month periods.  
+  Fix: Keep “coins in the study” explicit and use the study's rate framing: “At the pace measured over three months, bitcoin worth about as much as those coins together would have been spent in a year in 2016–17, compared with about two thirds in 2023–25.”
+- **F4** (major, rule 3, Bluesky, Nostr and X part 3, ageing comparison): “Would explain about half (39%–96%)” correctly states the comparison as conditional, but the bare range leaves the answer to the opening question implicit. The estimate changes with which three-month periods are compared, and the study did not settle whether older coins explain at least half.  
+  Fix: Keep the condition about 2013–16 spending and say: “Older coins alone would explain about half of the slowdown. The estimate ranges from 39% to 96%, depending on which three-month periods are included, so how much is unresolved.”
+- **F5** (major, rule 5, Bluesky and Nostr part 2, chart and image alt text): “Line chart, 2014 to 2026” gives the span but omits the December 11 cutoff and the source. “0.01–1 BTC” also leaves the boundary with “1 BTC or more” ambiguous.  
+  Fix: Retain the published chart caption and units. Add “2026 to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.” Use “0.01 to under 1 BTC.”
+- **F6** (minor, rule 0, X part 2, image): The supplied “image alt” indicates a chart attachment on a text-only X version.  
+  Fix: Keep the text finding; omit the chart and its alt text on X.
+- **F7** (note, rule 4, claim table): The table cites the one-sentence finding for the slowdown, but that sentence does not give the two rates or comparison periods used in part 3.  
+  Fix: Cite “Less bitcoin moves, and the coins got older” or the “Value velocity by window” table for the slowdown figures.

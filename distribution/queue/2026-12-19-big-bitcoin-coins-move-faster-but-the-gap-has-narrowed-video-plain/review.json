@@ -1,84 +1,100 @@
 {
  "post": "2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain",
- "post_sha256": "fa5ac76cee47913897bf2864d13dd001b3bd54f7c3b58e8a0b62f0d9f9e5cc80",
+ "post_sha256": "f248397c489fe463930d10da50e1d5d5890c8240bb5ac3d0c7599374751e2005",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "0daf93717d3694881c34aae88f1fa5f9c90b8ebfca4dcd5876cbec6bda35d53a",
+ "source_sha256": "0987076e2d2d3a053a6a07176402eb36557486a2e08435b0ebe7a4e47da643a4",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0335,
+ "reviewed_with": 2,
+ "cost_usd": 0.0432,
  "usage": {
-  "prompt_tokens": 22328,
-  "completion_tokens": 5591,
-  "total_tokens": 27919,
+  "prompt_tokens": 21674,
+  "completion_tokens": 4301,
+  "total_tokens": 25975,
   "prompt_tokens_details": {
    "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3290,
+   "reasoning_tokens": 2420,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The main finding and the own-wallet caveat match the study. Publication is blocked by the unexplained use of “coin” in the standalone YouTube opening and video title; the copy also needs a measured endpoint and a numerical result.",
+ "verdict": "Revise the title before publication: the finding concerns the amount of bitcoin spent by each size group, not how often individual pieces are spent. The descriptions preserve the own-wallet caveat, but should give the measured period and a published figure.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 0,
-   "where": "YouTube, opening question",
-   "problem": "“Does the size of a bitcoin coin predict how often it moves” uses the study's special sense of “coin” before explaining it in the next paragraph. The question also sounds like a prediction about a single coin rather than a comparison of size groups.",
-   "fix": "Ask: “Is bitcoin in larger pieces spent more often, for the amount held, and has that changed?”"
+   "rule": 2,
+   "where": "Video title",
+   "problem": "“Large pieces of bitcoin are spent more often for their amount” makes the finding sound like a measure of how often individual pieces are spent. The study measures bitcoin spent relative to what each size group held; each piece is used up only once.",
+   "fix": "Use “Bitcoin in larger pieces was spent more often, for the amount held, but the gap narrowed in 2023–25.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 0,
-   "where": "Video title",
-   "problem": "“Big bitcoin coins move faster, but the gap has narrowed” leaves the study's meaning of “coins” unexplained in the standalone title. It also leaves the comparison implicit: “faster” means more spending for the amount held, not faster transactions.",
-   "fix": "Use: “Large pieces of bitcoin are spent more often for the amount held, but the gap with small pieces narrowed” ."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 1, X part 1 and YouTube part 1",
+   "problem": "“The gap has narrowed sharply since 2014–19” names the baseline but not the period in which the study measured the narrower gap. The study found narrowing in 2023–25; the partial 2026 check did not retest the pattern across sizes.",
+   "fix": "Say “the gap narrowed sharply in 2023–25 compared with 2014–19.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“The gap has narrowed sharply since 2014–19” gives the starting period but not the later period in which the study measured the gap across sizes. The separate 2026 check did not measure that whole gap.",
-   "fix": "Say “the gap was much smaller in 2023–25 than in 2014–19”."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1, X part 1 and YouTube part 1",
+   "problem": "“Far more often” gives the direction, but the descriptions omit the actual figure, size groups and measurement period that make the finding concrete.",
+   "fix": "Use the study's short answer: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent 39 times as often, for the amount held, as in 1,000–10,000-sat coins.” Keep the own-wallet caveat and the narrowing finding."
   },
   {
    "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“Far more often” and “narrowed sharply” give the direction but no measured figure in the post or description itself.",
-   "fix": "Use the study's comparison: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often, for the amount held, as bitcoin in coins of 1,000–10,000 sats.” Keep the plain definition of “coin” at first use."
+   "where": "YouTube part 1",
+   "problem": "“Spending includes moves between one owner's own wallets” is repeated in the next paragraph as “coin movement includes transfers between one owner's own wallets.”",
+   "fix": "Keep the limitation once: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, finding and caveat",
-   "problem": "“Spending includes moves between one owner's own wallets” is repeated in the next paragraph without adding information about what the study cannot show.",
-   "fix": "Keep the own-wallet caveat once. In the limitation paragraph, add: “The chain cannot say who holds these coins or why they move.”"
+   "where": "YouTube part 1 sign-off",
+   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the fixed promise line into the byline.",
+   "fix": "Keep the byline separate and use the promise line as written: “Understanding Bitcoin’s economy, one finding at a time.”"
   },
   {
    "id": "F6",
    "severity": "major",
    "rule": 5,
-   "where": "Video, chart descriptions",
-   "problem": "The supplied description says the charts appear “each with its published caption” but does not show their source credits. The slope-chart description gives values across “three eras” without naming those periods or stating the yearly unit there, and cuts off at “The lines converg”.",
-   "fix": "Retain “Source: The Economic Node”, the published caption, the date range and the yearly spending rate for each chart. Complete the slope description with 2014–19, 2020–22 and 2023–25, and explain that the rates for large and small coins were closer together in 2023–25."
+   "where": "Video alt and chart captions",
+   "problem": "“Each with its published caption” is followed by chart alt text rather than the published captions. The last description ends at “The lines converg” and does not give the slope chart's dates or make the yearly units explicit. The visible chart credits and captions are not supplied for review.",
+   "fix": "Restore the full slope-chart description, including 2014–19, 2020–22 and 2023–25 and the unit “times a year.” Check that all three charts retain their published captions and “Source: The Economic Node.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 10,
+   "where": "Video alt, heatmap",
+   "problem": "“The busiest band in 8 of the 12 full years” matches the published alt and article, but the full year-by-year table appears to show the 100 BTC or more group leading in 9 years. The approved source is internally inconsistent.",
+   "fix": "Refer the count for human approval. Until reconciled, use the published caption: “Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.”"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "rule": 10,
+   "where": "Video alt, heatmap",
+   "problem": "“From 2020 ... the smallest sizes darken slightly” repeats the published alt, but the article and caption put the change after 2022. The smallest group's published rates are about the same in 2014–19 and 2020–22 before rising in 2023–25.",
+   "fix": "Use the timing in the published caption: “After that [2022] the middle sizes slowed and the smallest sped up a little.”"
   }
  ],
  "could_not_verify": [
-  "Whether the finished video uses AI-generated narration, matches the supplied description and displays all three charts with their published credits, units, dates and captions.",
-  "Whether CC BY 4.0 is the licence for the video; the source only specifies CC0 for the data and MIT for the code."
+  "Whether the rendered video uses an AI-generated voice that reads the on-screen words, or displays all three charts with their published captions, dates, units and source credits.",
+  "Whether “CC BY 4.0” applies to the video. The study specifies CC0 for the data and MIT for the code, not a licence for the video."
  ],
  "responses": {}
 }

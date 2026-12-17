@@ -1,22 +1,26 @@
 # Outside review of 2026-12-16-small-bitcoin-coins-are-spent-more-often-narrated-v2
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.08.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.04 (one call shared by 3 posts on the same source).
 
-Block publication until the YouTube description separates the small-coin count result from the fall in value spent across all eligible existing coins. The title and claim table keep the two results distinct.
+Block as written. The title broadens the findings beyond the coins studied, and the YouTube description asks about people's holding habits without explaining that the study measures coin movement, not holding habits.
 
 ## Findings
 
-- **F1** (critical, rule 1, YouTube part 1, finding): In “while the share of those coins' bitcoin spent each year fell”, “those coins” points back to small coins, and the sentence carries over the 2013–16 same-age comparison. The study's value decline is for eligible existing coins of all sizes, without holding the age mix fixed, from 2016–17 to 2023–25.  
-  Fix: Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times).
-- **F2** (major, rule 2, YouTube part 1, opening question and caveat): “Is bitcoin spent less because people hold it longer, or because the coins got older?” is the study's question, but the description's only caveat is about which coins enter the count. It leaves unanswered what the study can say about holding habits and whether it settled how much of the slowdown comes from older coins.  
-  Fix: A coin's age is not how long anyone held bitcoin; moves between one owner's wallets count as spending. How large that part is could not be settled: about half, with wide uncertainty.
-- **F3** (major, rule 2, YouTube part 1, small-coin finding): “Small ones under 0.01 BTC were spent more often” is supported as a description of the comparison, but the public description drops the study's qualification that the result passed its test only narrowly.  
-  Fix: This passed the test we set, but only narrowly.
-- **F4** (minor, rule 0, YouTube part 1, small-coin finding): “Spent more often” gives the direction, but the other numbers in the sentence are size cutoffs and dates, not the size of the result. The approved magnitude appears in the claim table but not in the reader-facing description.  
-  Fix: That is about one extra spend a year for every five or six coins.
-- **F5** (major, rule 5, Video alt, key chart): “The study's key chart, shown large” describes the layout but does not tell an alt-text reader what the chart shows. The alt gives no chart units, date range, source or finding. This does not establish that these are absent from the video frames.  
-  Fix: Small coins are spent more often than coins of the same age used to be. Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026. Hollow dots: 2026 to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.
-- **F6** (minor, rule 0, YouTube part 1, narration disclosure and study link): The production paragraph beginning “The study's summary, read by an AI-generated voice” separates the finding and caveat from the study link. Put the link directly after the caveat, before the narration details and chapters.  
-  Fix: https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/
-- **F7** (minor, rule 0, YouTube part 1, sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the promise line into a sentence fragment instead of using the fixed line.  
-  Fix: Understanding Bitcoin's economy, one finding at a time.
+- **F1** (critical, rule 2, video title): “Small coins spent more often than same-age coins once were; spending from existing bitcoin slowed” leaves “coins” unexplained and makes both results sound broader than the study. The comparison covers only separate pieces of bitcoin of 1,000 sats or more that already existed at the start of each three-month period.  
+  Fix: Use the title “Do small pieces of bitcoin move more often than pieces of the same age used to?” Keep the measured population in the description.
+- **F2** (critical, rule 2, YouTube part 1, opening question and caveat): “Is bitcoin spent less because people hold it longer” invites a reading about payments and holding habits. The caveat about coins created during the period does not explain that moves between one owner's wallets count as spending or that a coin's age is not how long anyone held bitcoin.  
+  Fix: At the first use of “spent” in the finding, add: “Moves between one owner's own wallets count as spending. A coin's age is not how long anyone held bitcoin.”
+- **F3** (major, rule 3, YouTube part 1, description of the slowdown): The description asks whether spending fell “because the coins got older” but gives no answer. The study estimates about half, with a range wide enough that it could not settle how much.  
+  Fix: Add: “Older coins alone would explain about half of the slowdown, but the range runs from 39% to 96%. How large that part is could not be settled.”
+- **F4** (major, rule 2, YouTube part 1, findings paragraph): “The share of their bitcoin spent each year fell from about all of it” can sound like the study followed one set of coins for a year. The figures come from measuring spending over three months and converting it to a yearly rate.  
+  Fix: Use: “At the pace measured over three months, bitcoin worth about as much as those coins together would have been spent in a year in 2016–17, compared with about two thirds in 2023–25.”
+- **F5** (major, rule 2, YouTube part 1, small-coin finding): “Small ones under 0.01 BTC were spent more often” is supported as a description of the comparison. The description omits that the result passed the study's test only narrowly.  
+  Fix: Add: “This passed the test we set, but only narrowly.”
+- **F6** (major, rule 10, video narration, introduction and first finding): The description promises “every word is the published text.” The first published finding uses “coins” before defining them and says “bitcoin overall is spent less”; the scope is explained later on the page. Check that the video's introduction supplies those limits before the finding is heard.  
+  Fix: Use the introduction to say: “A coin here is a separate piece of bitcoin. The study covers coins of 1,000 sats or more that exist at the start of each three-month period.”
+- **F7** (major, rule 5, video key chart and alt text): “Over the study's key chart” identifies the layout but does not tell the reader what the chart measures or show that the source, units and date range are retained on screen.  
+  Fix: Retain the published caption and source on screen. Add to the alt text: “Extra spends per coin each year, compared with coins of the same age in 2013–16, by coin size, 2014 to 2026. 2026 to December 11, a partial year. Source: The Economic Node. Existing coins only; coins, not people.”
+- **F8** (minor, rule 0, YouTube part 1, narration details and sign-off): “The study's summary, read by an AI-generated voice” starts a production note before the study link. The sign-off also embeds the standard promise as “The Economic Node: understanding…” rather than giving the line unchanged.  
+  Fix: Put the study link before the production note and chapters. Set the promise as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”
+- **F9** (note, rule 4, claim table): “Spending from existing bitcoin slowed” cites the short answer, which does not give the description's figures for 2016–17 and 2023–25. The page supports both figures.  
+  Fix: Cite “Less bitcoin moves, and the coins got older” or the “Value velocity by window” table for the two figures.

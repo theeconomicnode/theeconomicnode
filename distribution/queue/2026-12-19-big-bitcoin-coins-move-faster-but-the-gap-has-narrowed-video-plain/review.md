@@ -1,20 +1,24 @@
 # Outside review of 2026-12-19-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-video-plain
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.03 (one call shared by 3 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.04 (one call shared by 2 posts on the same source).
 
-The main finding and the own-wallet caveat match the study. Publication is blocked by the unexplained use of “coin” in the standalone YouTube opening and video title; the copy also needs a measured endpoint and a numerical result.
+Revise the title before publication: the finding concerns the amount of bitcoin spent by each size group, not how often individual pieces are spent. The descriptions preserve the own-wallet caveat, but should give the measured period and a published figure.
 
 ## Findings
 
-- **F1** (critical, rule 0, YouTube, opening question): “Does the size of a bitcoin coin predict how often it moves” uses the study's special sense of “coin” before explaining it in the next paragraph. The question also sounds like a prediction about a single coin rather than a comparison of size groups.  
-  Fix: Ask: “Is bitcoin in larger pieces spent more often, for the amount held, and has that changed?”
-- **F2** (critical, rule 0, Video title): “Big bitcoin coins move faster, but the gap has narrowed” leaves the study's meaning of “coins” unexplained in the standalone title. It also leaves the comparison implicit: “faster” means more spending for the amount held, not faster transactions.  
-  Fix: Use: “Large pieces of bitcoin are spent more often for the amount held, but the gap with small pieces narrowed” .
-- **F3** (major, rule 2, Bluesky, X and YouTube, part 1): “The gap has narrowed sharply since 2014–19” gives the starting period but not the later period in which the study measured the gap across sizes. The separate 2026 check did not measure that whole gap.  
-  Fix: Say “the gap was much smaller in 2023–25 than in 2014–19”.
-- **F4** (minor, rule 0, Bluesky, X and YouTube, part 1): “Far more often” and “narrowed sharply” give the direction but no measured figure in the post or description itself.  
-  Fix: Use the study's comparison: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent about 39 times as often, for the amount held, as bitcoin in coins of 1,000–10,000 sats.” Keep the plain definition of “coin” at first use.
-- **F5** (minor, rule 0, YouTube, finding and caveat): “Spending includes moves between one owner's own wallets” is repeated in the next paragraph without adding information about what the study cannot show.  
-  Fix: Keep the own-wallet caveat once. In the limitation paragraph, add: “The chain cannot say who holds these coins or why they move.”
-- **F6** (major, rule 5, Video, chart descriptions): The supplied description says the charts appear “each with its published caption” but does not show their source credits. The slope-chart description gives values across “three eras” without naming those periods or stating the yearly unit there, and cuts off at “The lines converg”.  
-  Fix: Retain “Source: The Economic Node”, the published caption, the date range and the yearly spending rate for each chart. Complete the slope description with 2014–19, 2020–22 and 2023–25, and explain that the rates for large and small coins were closer together in 2023–25.
+- **F1** (critical, rule 2, Video title): “Large pieces of bitcoin are spent more often for their amount” makes the finding sound like a measure of how often individual pieces are spent. The study measures bitcoin spent relative to what each size group held; each piece is used up only once.  
+  Fix: Use “Bitcoin in larger pieces was spent more often, for the amount held, but the gap narrowed in 2023–25.”
+- **F2** (major, rule 2, Bluesky part 1, X part 1 and YouTube part 1): “The gap has narrowed sharply since 2014–19” names the baseline but not the period in which the study measured the narrower gap. The study found narrowing in 2023–25; the partial 2026 check did not retest the pattern across sizes.  
+  Fix: Say “the gap narrowed sharply in 2023–25 compared with 2014–19.”
+- **F3** (minor, rule 0, Bluesky part 1, X part 1 and YouTube part 1): “Far more often” gives the direction, but the descriptions omit the actual figure, size groups and measurement period that make the finding concrete.  
+  Fix: Use the study's short answer: “Over 2014–2025, bitcoin in coins of 100 BTC or more was spent 39 times as often, for the amount held, as in 1,000–10,000-sat coins.” Keep the own-wallet caveat and the narrowing finding.
+- **F4** (minor, rule 0, YouTube part 1): “Spending includes moves between one owner's own wallets” is repeated in the next paragraph as “coin movement includes transfers between one owner's own wallets.”  
+  Fix: Keep the limitation once: “This is about coins, not people, and coin movement includes transfers between one owner's own wallets.”
+- **F5** (minor, rule 0, YouTube part 1 sign-off): “The Economic Node: understanding Bitcoin's economy, one finding at a time” folds the fixed promise line into the byline.  
+  Fix: Keep the byline separate and use the promise line as written: “Understanding Bitcoin’s economy, one finding at a time.”
+- **F6** (major, rule 5, Video alt and chart captions): “Each with its published caption” is followed by chart alt text rather than the published captions. The last description ends at “The lines converg” and does not give the slope chart's dates or make the yearly units explicit. The visible chart credits and captions are not supplied for review.  
+  Fix: Restore the full slope-chart description, including 2014–19, 2020–22 and 2023–25 and the unit “times a year.” Check that all three charts retain their published captions and “Source: The Economic Node.”
+- **F7** (major, rule 10, Video alt, heatmap): “The busiest band in 8 of the 12 full years” matches the published alt and article, but the full year-by-year table appears to show the 100 BTC or more group leading in 9 years. The approved source is internally inconsistent.  
+  Fix: Refer the count for human approval. Until reconciled, use the published caption: “Year by year, the largest sizes were busiest up to 2022; after that the middle sizes slowed and the smallest sped up a little.”
+- **F8** (major, rule 10, Video alt, heatmap): “From 2020 ... the smallest sizes darken slightly” repeats the published alt, but the article and caption put the change after 2022. The smallest group's published rates are about the same in 2014–19 and 2020–22 before rising in 2023–25.  
+  Fix: Use the timing in the published caption: “After that [2022] the middle sizes slowed and the smallest sped up a little.”
