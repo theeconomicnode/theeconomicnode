@@ -1,179 +1,94 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "pt-BR",
- "translation_sha256": "b3f2796c230623d3fe30d2b108a33179a654369420c4da295b1db7936818c47a",
- "source_sha256": "f1b7383be0648766b0912ce5cac7f4b665a606314225238377568ffa7b5ff541",
+ "translation_sha256": "eb9a457a909fd01efd78bcb60d99b3c9e87ca1e11d1d7a39061b1812a3a6cceb",
+ "source_sha256": "52098df4aa9c02eee3bc5a7d31e205c85ba701b836cd240b3f591423f739d571",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 113360,
- "tokens_in": 32810,
- "tokens_out": 8915,
- "cost_usd": 0.0774,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 123612,
+ "tokens_in": 35276,
+ "tokens_out": 8298,
+ "cost_usd": 0.0768,
  "usage": {
-  "prompt_tokens": 32810,
-  "completion_tokens": 8915,
-  "total_tokens": 41725,
+  "prompt_tokens": 35276,
+  "completion_tokens": 8298,
+  "total_tokens": 43574,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6825,
+   "reasoning_tokens": 7238,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Somente após as correções abaixo. A resposta sobre a importância das moedas de 10.000 BTC ou mais inverte o sentido do inglês, e outros trechos precisam preservar com mais precisão os grupos comparados, os limites e as definições das medidas.",
+ "verdict": "Only after the fixes below. The title and description omit Bitcoin, the description turns an approximate result into an exact one, and several passages need to distinguish more clearly what was tested, what could explain the result, and what was inferred.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "«Mais rápidas» pode sugerir que as moedas são processadas mais depressa. O título inglês diz que elas se movimentam mais, como explicita a tradução do segmento 4.",
+   "problem": "“Moedas grandes” omits “bitcoin,” leaving the subject unspecified in the standalone title.",
    "fix": "Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "«Giraram bem mais» pode indicar maior volume movimentado, não maior rotatividade. Em «de uns 54 para 6,5×», o primeiro valor também fica sem indicação explícita de que é um múltiplo.",
-   "fix": "De 2014 a 2025, as moedas grandes tiveram rotatividade muito maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
+   "problem": "“O tamanho da moeda” omits that this is a bitcoin coin, and “de 54 vezes para 6,5” presents the starting estimate as exact and leaves the final multiplier implicit.",
+   "fix": "O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? Em 2014–2025, as moedas grandes tiveram rotatividade muito maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 17,
-   "problem": "«E o troco volta» pode dar a entender que toda transação devolve troco. «Any change» se refere ao troco quando houver.",
-   "fix": "Cada uma é criada por uma transação e consumida inteira por outra posterior, e, se houver troco, ele volta ao remetente como uma moeda nova."
+   "segment": 21,
+   "problem": "“Envios mais simples, de uma única moeda” can read as a restriction on what is sent. The check is restricted to sends that use one coin as an input, as the technical sections specify.",
+   "fix": "Em 2023–25, nos envios mais simples, que usam uma única moeda como entrada, as moedas pequenas deixaram de ser mais velhas do que as grandes no momento do gasto."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "«As moedas grandes seriam as paradas» pode significar que elas não se moveriam. A previsão era de menor atividade relativa, não de ausência de movimentação.",
-   "fix": "O dinheiro em espécie sugere que as moedas grandes seriam as menos ativas. Por essa medida, não são."
+   "severity": "major",
+   "segment": 136,
+   "problem": "“Da possibilidade de as taxas terem tornado” makes the possibility itself sound like a cause. After “sem nenhuma mudança na frequência com que alguém gasta,” “O mesmo vale” can carry that condition over to the remaining hypotheses. The English applies that condition only to the scenario in which more bitcoin is held in middle-sized coins.",
+   "fix": "A redução da diferença pode decorrer de mudanças na forma como alguns grandes operadores gerenciam suas carteiras. Em anos diferentes, as taxas podem ter tornado mais caro ou mais barato movimentar moedas pequenas. Outra possibilidade é que mais bitcoin tenha passado a ficar guardado em moedas de tamanho intermediário, sem nenhuma mudança na frequência com que alguém gasta. A redução também pode decorrer das configurações padrão das carteiras para seleção de moedas e troco, dos envios em lote e da consolidação (juntar muitas moedas pequenas em uma), ou de variações de preço que deslocam quantias entre faixas fixas em bitcoin."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 21,
-   "problem": "«Já não eram as mais velhas» transforma a comparação entre moedas pequenas e grandes em um superlativo. As pequenas poderiam deixar de ser as mais velhas de todas e ainda assim ser mais velhas do que as grandes.",
-   "fix": "Em 2023–25, nos envios mais simples, com uma única moeda de entrada, as moedas pequenas deixaram de ter idade maior do que as grandes no momento do gasto."
+   "severity": "major",
+   "segment": 177,
+   "problem": "“Previsão das cédulas” can sound like a prediction about banknotes. P09 tested a prediction about Bitcoin derived from the pattern observed for banknotes.",
+   "fix": "o oposto da previsão baseada no padrão das cédulas"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 52,
-   "problem": "«A diferença entre o período mais alto e o mais baixo» não deixa claro que o intervalo de 6 a 11 vezes compara a maior e a menor diferença por tamanho estimadas pelo ajuste, e não as taxas de gasto de dois períodos.",
-   "fix": "Mesmo levando em conta o quanto meses específicos podem alterar esses números, a maior diferença por tamanho estimada pelo ajuste continua sendo cerca de 6 a 11 vezes a menor."
+   "segment": 179,
+   "problem": "The label “previsão das cédulas” does not make clear that banknotes were the basis for the prediction, not the subject of the test.",
+   "fix": "P09 (previsão baseada no padrão das cédulas, não sustentada, sinais opostos)"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 77,
-   "problem": "«Em menos de um dia» exclui as moedas gastas exatamente um dia depois de criadas; «within a day» inclui esse limite.",
-   "fix": "isso não diz quantas foram gastas em até um dia após a criação."
+   "severity": "major",
+   "segment": 244,
+   "problem": "“O oposto da previsão das cédulas” can imply that P09 tested a prediction about banknotes rather than applying a banknote-based prediction to Bitcoin.",
+   "fix": "o oposto da previsão baseada no padrão das cédulas"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 78,
-   "problem": "«As maiores moedas» pode remeter a toda a faixa de 100 BTC ou mais. «The very largest coins» distingue o subconjunto extremo mostrado no gráfico.",
-   "fix": "Moedas de tamanho extremo: um breve aumento nos gastos logo após a criação"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 138,
-   "problem": "«Entidades estimadas que detinham mais moedas» não deixa claro que as próprias entidades foram inferidas, e não diretamente observadas.",
-   "fix": "constatou que, entre as entidades inferidas, as que detinham mais moedas as movimentavam mais rápido."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 141,
-   "problem": "«Depende das maiores moedas» pode remeter à faixa inteira de 100 BTC ou mais. O inglês atribui a análise ao subconjunto de tamanho extremo dentro dessa faixa.",
-   "fix": "e delimita quanto do pico de 2020–22 depende das moedas de tamanho extremo."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 155,
-   "problem": "«Eram, sim» confirma que as moedas não eram importantes. «No» rejeita essa premissa, como mostra a frase seguinte: elas responderam por mais da metade do valor gasto no grupo.",
-   "fix": "Não. Elas responderam por mais da metade do bitcoin gasto a partir de moedas de 100 BTC ou mais em 2020–22."
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 177,
-   "problem": "«Exp de 7 × a inclinação» pode ser lido como exp(7) multiplicado pela inclinação. Na medida testada, a exponencial se aplica ao produto inteiro.",
-   "fix": "exp(7 × a inclinação do ajuste do ln da rotatividade às faixas de b1 a b8)"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 225,
-   "problem": "«Exp de 7 × a inclinação» deixa ambíguo se a inclinação está dentro ou fora do argumento da exponencial, o que muda a estatística do teste.",
-   "fix": "exp(7 × a inclinação do ajuste do ln da rotatividade às faixas de b1 a b8)"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 235,
-   "problem": "«Em menos de um dia» muda o limite de «within a day» na descrição do erro de código, excluindo o caso de exatamente um dia.",
-   "fix": "para moedas gastas novamente em até um dia após a criação"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 237,
-   "problem": "«Verificação de construção» não identifica o que foi verificado e pode ser confundido com a reconstrução dos dados mencionada no restante da nota. O rótulo se refere à estrutura das transações, como no segmento 276.",
-   "fix": "verificação da estrutura das transações: blocos 276.000–931.000 (2014–2025)"
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 244,
-   "problem": "«Da emissão no bloco 979.414» pode indicar apenas o bitcoin emitido naquele bloco. O teste compara o estoque reconstruído com a emissão acumulada até aquela altura de bloco.",
-   "fix": "T0: estoque reconstruído entre 99,9% e 100% da emissão acumulada até o bloco 979.414"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 277,
-   "problem": "Em «idade média ao ser gasta ponderada por valor (dias)», «ao ser gasta» parece retomar «idade» e «(dias)» aparece junto de «valor». A definição precisa identificar o que é gasto, o que é ponderado e a unidade da idade.",
-   "fix": "Medida: idade média das moedas no momento do gasto, em dias, ponderada pelo valor das moedas em cada faixa de tamanho"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 292,
-   "problem": "«Depende das maiores moedas» não distingue o subconjunto de tamanho extremo da faixa inteira de 100 BTC ou mais, embora essa distinção delimite a contribuição do estudo.",
-   "fix": "e delimita quanto do pico de 2020–22 depende das moedas de tamanho extremo."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
    "segment": 293,
-   "problem": "«Séries abertas de nó completo» não deixa claro que são séries de dados obtidas de um nó completo, e não séries de nós.",
-   "fix": "publicou séries de dados abertas, obtidas de um nó completo, sobre dormência e idade das moedas, sem divisão por faixa de tamanho."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 293,
-   "problem": "«Agentes agrupados mais ricos têm velocidade maior» sugere que os agentes foram reunidos em grupos e não diz o que circula mais depressa. O trabalho citado trata de agentes identificados por agrupamento e da velocidade de circulação das moedas.",
-   "fix": "constataram, em outras quatro blockchains, que os agentes com maior riqueza, identificados por agrupamento, apresentam maior velocidade de circulação das moedas."
+   "problem": "“Agentes com maior riqueza, identificados por agrupamento” can suggest that the study identified actual holders. The comparison was among agents inferred by clustering.",
+   "fix": "os agentes inferidos por agrupamento que detinham mais riqueza apresentavam maior velocidade de circulação das moedas"
   }
  ],
  "could_not_verify": [
-  "A apresentação final dos gráficos e das tabelas, inclusive elementos visuais e células não incluídos nos segmentos.",
-  "Se «outputs» no segmento 317 é o nome de uma pasta que deve ser mantido em inglês ou apenas o rótulo da seção vinculada."
+  "Segment 236: The English parenthetical “outside review” can denote an external review, as translated by “revisão externa,” or mean that the check was performed outside the review process. The supplied wording does not settle which is intended."
  ],
  "responses": {}
 }

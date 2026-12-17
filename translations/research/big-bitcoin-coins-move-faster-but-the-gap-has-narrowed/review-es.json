@@ -1,221 +1,137 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "es",
- "translation_sha256": "5c6045c6f227cc479cbacbc9dd710db095d816b3bc9888c53f4bdff422450f12",
- "source_sha256": "f1b7383be0648766b0912ce5cac7f4b665a606314225238377568ffa7b5ff541",
+ "translation_sha256": "5e34f384c0a0c44596afc74951d9c776ecf065edd3b9e52bf1550d310e6edfd7",
+ "source_sha256": "52098df4aa9c02eee3bc5a7d31e205c85ba701b836cd240b3f591423f739d571",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 115744,
- "tokens_in": 33276,
- "tokens_out": 9566,
- "cost_usd": 0.0811,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 126362,
+ "tokens_in": 35828,
+ "tokens_out": 8152,
+ "cost_usd": 0.0766,
  "usage": {
-  "prompt_tokens": 33276,
-  "completion_tokens": 9566,
-  "total_tokens": 42842,
+  "prompt_tokens": 35828,
+  "completion_tokens": 8152,
+  "total_tokens": 43980,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6050,
+   "reasoning_tokens": 6276,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Spanish needs to state the headline ratios unambiguously, preserve the exact calculation used in the period test, and clarify several methodological and review disclosures.",
+ "verdict": "Only after the fixes below. The translation needs to restore the Bitcoin reference in the title and description, preserve the scope of several findings and limitations, and distinguish possible explanations from observed results.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Más rápidas, pero con menos brecha” neither says what the coins do faster nor clearly says that the gap has narrowed over time.",
+   "problem": "“Monedas grandes” omits “bitcoin,” so the standalone title does not identify what kind of coins the study measures. It also differs from the full title in segment 4.",
    "fix": "Las monedas grandes de bitcoin se mueven más rápido, pero la brecha se ha reducido"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Rotaron mucho más” can refer to more movement in total rather than a higher turnover rate. In “de unas 54 a 6.5×”, only the second figure is explicitly marked as a multiple.",
-   "fix": "¿Predice el tamaño de una moneda de bitcoin con qué frecuencia se mueve? En 2014–2025, las monedas grandes registraron una rotación mucho más alta, pero la brecha pasó de aproximadamente 54 veces a 6.5 veces en 2023–25."
+   "problem": "“El tamaño de una moneda” drops “bitcoin” from the research question. The final “a 6.5” also leaves the unit of the second ratio implicit, unlike the English.",
+   "fix": "¿Permite el tamaño de una moneda de bitcoin predecir con qué frecuencia se mueve? En 2014–2025, las monedas grandes rotaron mucho más rápido, pero la brecha bajó de unas 54 veces a 6.5 veces en 2023–25."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 10,
-   "problem": "“Unas 39 veces más a menudo” can be read as an increase over the baseline rather than a ratio of about 39 to 1. The heading also drops the comparison in “bigger” by saying “grandes”.",
-   "fix": "<b>Las monedas más grandes se gastan más a menudo:</b> en 2014–2025, la frecuencia de gasto del bitcoin en monedas de 100 BTC o más, en relación con la cantidad guardada, fue unas 39 veces la del bitcoin en monedas de 1000–10 000 sats (un sat es una cienmillonésima de bitcoin)."
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Las monedas grandes serían las tranquilas” is a literal rendering of “the quiet ones” that obscures the prediction being tested: large coins would have lower spending turnover.",
+   "fix": "La analogía con el efectivo sugiere que las monedas grandes serían las de menor rotación. Según esta medida, no lo son."
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 11,
-   "problem": "“Unas 54 veces más a menudo” leaves room for an additive reading, whereas the English gives ratios of spending frequencies in all three periods.",
-   "fix": "<b>Pero la brecha se ha reducido:</b> al ajustar una sola recta a los datos de las ocho franjas, la frecuencia de gasto del bitcoin en las monedas más grandes, en relación con la cantidad guardada, fue unas 54 veces la de las más pequeñas en 2014–19, 38 veces en 2020–22 y 6.5 veces en 2023–25."
+   "segment": 77,
+   "problem": "“En menos de un día” excludes coins spent at the one-day mark. The English limitation concerns the count spent “within a day,” without making that strict exclusion.",
+   "fix": "Replace “así que no dice cuántas se gastaron en menos de un día” with “así que ese promedio no indica cuántas se gastaron en el plazo de un día”."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 19,
-   "problem": "“Una tasa unas 39 veces superior” does not unambiguously express the ratio of about 39 to 1 between the two rates.",
-   "fix": "En el conjunto del periodo, la tasa de gasto aumentó con el tamaño en las ocho franjas: la de la franja de mayor tamaño fue unas 39 veces la de la franja de menor tamaño."
+   "segment": 94,
+   "problem": "“No solo entre las de mayor tamaño” describes convergence among the largest bands. “Not only at the top” says the changes behind the convergence were not confined to the upper end; it does not say the largest bands converged with one another.",
+   "fix": "Después de 2022, las tasas de rotación de las distintas franjas de tamaño se acercaron entre sí. Los cambios no se limitaron a las franjas de mayor tamaño."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Las celdas más oscuras son más rápidas” assigns speed to the cells rather than telling readers what the shading encodes.",
-   "fix": "las celdas más oscuras indican una rotación más alta"
+   "segment": 134,
+   "problem": "“Quién tiene una franja de tamaño ni por qué se mueve” makes the band itself sound like the thing people hold and the thing that moves. The limitation concerns the coins classified in each band.",
+   "fix": "No podemos decir quién tiene las monedas de cada franja de tamaño ni por qué se mueven, y no intentamos identificar a nadie."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Las celdas más oscuras son más rápidas” does not clearly explain the color scale in the alternative text.",
-   "fix": "Las celdas más oscuras indican una rotación más alta."
+   "severity": "critical",
+   "segment": 136,
+   "problem": "“Podría deberse a […] que las comisiones encarecieron o abarataron […] o a que más bitcoin se asentó” can present those events as established and hedge only whether they explain the narrowing. The English presents the events themselves as possibilities. “Ninguno se prueba aquí” can also mean none is proven, whereas the English says none was tested here.",
+   "fix": "Replace the sentence beginning “La reducción podría deberse” with “La reducción podría deberse a que unos pocos operadores grandes hayan cambiado su forma de gestionar las billeteras. Es posible que las comisiones hayan encarecido o abaratado el movimiento de monedas pequeñas en distintos años. O puede que más bitcoin haya quedado en monedas de tamaño medio que se mantienen guardadas, sin que haya cambiado la frecuencia de gasto de ninguna persona.” Replace “y ninguno se prueba aquí” with “y ninguno se pone a prueba aquí”."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 36,
-   "problem": "“Las celdas más oscuras son más rápidas” does not clearly explain the color scale in the alternative text.",
-   "fix": "Las celdas más oscuras indican una rotación más alta."
+   "segment": 138,
+   "problem": "“Las entidades estimadas” does not clearly convey that the entities in the cited study were inferred. It can be read as referring to an estimated number of entities, obscuring the distinction between inferred holders and directly measured coin sizes.",
+   "fix": "Encontró que, entre las entidades inferidas, las que tenían más monedas las movían más rápido."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 52,
-   "problem": "“Unas 54 veces más a menudo” can be read as an increase over the baseline, not a ratio. The same construction carries over to the next two figures.",
-   "fix": "Al analizar las ocho franjas de tamaño en conjunto, la frecuencia de gasto del bitcoin en las monedas más grandes fue unas 54 veces la de las más pequeñas en 2014–19, unas 38 veces en 2020–22 y unas 6.5 veces en 2023–25."
+   "severity": "major",
+   "segment": 183,
+   "problem": "“P009c mide su tamaño y su solidez” leaves “su tamaño” open to being read as coin size. The test measures the magnitude and robustness of the activity observed in 2020–22, not the size of the coins.",
+   "fix": "P009c mide la magnitud y la solidez de ese patrón de actividad; no lo descubrió."
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 78,
-   "problem": "“Una ráfaga de regastos rápidos” is not idiomatic and can suggest repeated spending of the same coin rather than a burst of spending of newly created coins. “Las monedas más grandes” also blurs the distinction between the largest band and the very largest coins within it.",
-   "fix": "Las monedas más grandes de todas: una oleada de gasto poco después de su creación"
+   "severity": "critical",
+   "segment": 188,
+   "problem": "“Las dos predicciones […] no están respaldadas” leaves room for the reading that the two were not both supported. The classification is that neither prediction was supported, as segment 244 makes explicit.",
+   "fix": "Ninguna de las dos predicciones congeladas (que la rotación disminuye con el tamaño y que la edad aumenta con el tamaño) está respaldada."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 119,
-   "problem": "“Dividimos el cambio de cada tamaño entre dos años” can mean splitting a change in coin size between years, rather than decomposing the change in turnover from one selected year to the other. “Creció entre unas 2.7 y 4.6 veces” also leaves it unclear whether the multiples describe the resulting holdings or the increase alone.",
-   "fix": "En la caída de la rotación pesaron factores distintos en las franjas intermedias y en las de mayor tamaño. Para cada franja, desglosamos el cambio de rotación entre 2016 y 2025, tomando solo esos dos años, en sus dos componentes: el bitcoin gastado y el bitcoin guardado. Es un desglose contable entre dos años elegidos, no una de nuestras pruebas ni una explicación del porqué. En las monedas de 0.001 a 1 BTC, el saldo de 2025 fue entre unas 2.7 y 4.6 veces el de 2016, lo que representa aproximadamente la mitad o más de la caída de su rotación; el gasto de las monedas de 0.01 a 1 BTC también cayó."
+   "severity": "major",
+   "segment": 226,
+   "problem": "“No es el estadístico probado” can mean that the observed ratios were not verified. The English distinguishes the observed end-band ratios from the fitted statistic used in the test.",
+   "fix": "Cocientes observados entre las franjas extremas (no son los que se usaron como estadístico de la prueba): 65.8, 114.5, 8.6"
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 121,
-   "problem": "“Las monedas más pequeñas se mantuvieron en unas 2 al año” can be read as a count of coins rather than a turnover rate of about two times per year.",
-   "fix": "La rotación de las monedas más pequeñas se mantuvo en unas 2 veces al año, como en 2023–25."
+   "severity": "major",
+   "segment": 231,
+   "problem": "“Fuera de la exploración” can describe the check as non-exploratory rather than saying that the 2026 data were not examined during exploration. The English separately labels the check descriptive.",
+   "fix": "H4 2026 hasta el 8 de diciembre (comprobación descriptiva con datos no examinados durante la exploración): rotación de b8 ≤ la mitad de su nivel de 2020–22"
   },
   {
    "id": "F13",
    "severity": "critical",
-   "segment": 136,
-   "problem": "“Ninguno se prueba aquí” can mean that none of the mechanisms is proven, whereas the English discloses that none was tested here. “La agrupación” also fails to distinguish batching payments from consolidation, which is listed separately.",
-   "fix": "También podrían influir los valores predeterminados de las billeteras para seleccionar monedas y generar cambio, la agrupación de varios pagos en una sola transacción, la consolidación y los movimientos de precio que desplazan importes entre franjas fijas en bitcoin. Algunos de estos factores cambian el gasto, otros la cantidad guardada y otros ambos; aquí no se puso a prueba ninguno."
+   "segment": 235,
+   "problem": "“En menos de un día” makes the timing condition strictly less than a day. Later, “eso no significa que sea negativa” says only that negative turnover does not follow, whereas the English explicitly rejects a negative turnover as the result to report.",
+   "fix": "Replace “en las monedas que se vuelven a gastar en menos de un día” with “para las monedas que se vuelven a gastar en el plazo de un día”. Replace “un stock residual no positivo significa que la rotación no tiene una cota superior finita; eso no significa que sea negativa” with “un stock residual no positivo implica que la rotación no tiene una cota superior finita, no que corresponda informar una rotación negativa”."
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 177,
-   "problem": "“Segundo análisis completo” conflates a full blockchain scan with the subsequent analysis. “Pendiente del ln de la rotación ajustada” can mean taking the logarithm after fitting turnover, rather than fitting log turnover across the bands. “Monedas creadas con 10 000 BTC o más” can also refer to the funds used to create the coins rather than their own value.",
-   "fix": "Use “A partir del segundo escaneo completo de la cadena (bloques 0 a 979 414)”; “(exp(7 × la pendiente del ajuste de ln(rotación) a lo largo de las franjas b1 a b8))”; and “quitar las monedas cuyo importe al crearse era de 10 000 BTC o más”."
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 190,
-   "problem": "“4.78 veces más viejas” can be read as an age difference of 4.78 times the baseline, rather than an age ratio of 4.78 to 1.",
-   "fix": "Al mantener fija la composición por tipos de transacción, la edad media al gastarse de las monedas de 1000–9999 sats fue 4.78 veces la de las monedas de 100 BTC o más (intervalo del 95 %: 3.91–5.99; sin ajuste: 13.9). En los envíos simples de una sola entrada, el cociente fue de 4.40 (2.89–7.16). Ambas cifras corresponden a 2014–2025."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 195,
-   "problem": "“Creadas con 10 000 BTC o más” can refer to funding rather than the value of each coin at creation. “Edad media ponderada por monedas” does not make clear that each coin counts equally, as opposed to being weighted by its BTC value.",
-   "fix": "Las monedas cuyo importe al crearse era de 10 000 BTC o más supusieron el 54 % de todo el valor gastado desde monedas de 100 BTC o más en 2020–22 (edad media de 0.7 días, con el mismo peso para cada moneda)"
-  },
-  {
-   "id": "F17",
    "severity": "major",
-   "segment": 198,
-   "problem": "“Ponderada por monedas” does not clearly tell readers how the mean age in the table is calculated.",
-   "fix": "Rotación anual en valor; edad media al gastarse, en días, con el mismo peso para cada moneda."
-  },
-  {
-   "id": "F18",
-   "severity": "critical",
-   "segment": 222,
-   "problem": "“Cota inferior del 95 % de la rotación b8 ÷ b1” can be read as a bound on 95% of turnover rather than the lower endpoint of the 95% interval for the turnover ratio.",
-   "fix": "H1 gradiente por tamaño 2014–2025: límite inferior del intervalo del 95 % para el cociente de rotación b8 ÷ b1 ≥ 2 y ρ de Spearman ≥ 0.7"
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 225,
-   "problem": "“Pendiente del ln de la rotación ajustada” can put the fit before the logarithm. The test fits log turnover across the eight bands. “Cota inferior del 95 % de máx ÷ mín” also leaves the scope of the 95% qualifier unclear.",
-   "fix": "H2 dependencia del periodo: el cociente de rotación ajustado entre la franja de mayor tamaño y la de menor tamaño, exp(7 × la pendiente del ajuste de ln(rotación) a lo largo de las franjas b1 a b8), difiere entre periodos por un factor de al menos 2 (límite inferior del intervalo del 95 % para máx ÷ mín)."
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 228,
-   "problem": "“Monedas creadas con 10 000 BTC o más” can describe the funding used to create the coins. The exclusion rule concerns the value of each coin at creation.",
-   "fix": "H3 sensibilidad a las monedas extremas: quitar las monedas cuyo importe al crearse era de 10 000 BTC o más reduce la rotación de b8 en 2020–22 en ≥ 50 % con la cota conservadora del stock; no respaldada si incluso la otra cota da &lt; 50 %"
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 234,
-   "problem": "“Creadas con 10 000 BTC o más” blurs the cohort definition, and “ponderada por monedas” does not identify the averaging rule. In this paragraph about coins, “en la salida congelada” can also be mistaken for a transaction output rather than the frozen analysis results.",
-   "fix": "Use “el gasto de las monedas cuyo importe al crearse era de 10 000 BTC o más”; “edad media al gastarse, con el mismo peso para cada moneda: 31, 0.7 y 19 días”; and “Los valores de 2026 para estas monedas en los resultados congelados no están alineados con la fecha de corte y no se usan.”"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 236,
-   "problem": "“Hasta noviembre” leaves November's inclusion open, while “through November” explicitly includes it. That distinction matters in the explanation of the cutoff.",
-   "fix": "Para 2026, las cifras de las monedas de 10 000 BTC o más solo pudieron alinearse con la fecha de corte hasta noviembre inclusive, así que la página no muestra la proporción ni la edad de esas monedas para 2026."
-  },
-  {
-   "id": "F23",
-   "severity": "critical",
-   "segment": 237,
-   "problem": "“Hasta noviembre de 2026” does not explicitly include November as “through November 2026” does. “Comprobación de construcción” also obscures that this coverage applies to the transaction-structure check named in segment 276.",
-   "fix": "comprobación del efecto de la estructura de las transacciones: bloques 276 000–931 000 (2014–2025); registros de la cohorte de monedas de 10 000 BTC o más: bloques 0–979 718, usados hasta 2025 y, para la comprobación en la cuadrícula, hasta noviembre de 2026 inclusive."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“Dividida por las monedas gastadas” does not make clear that the denominator is the number of spent coins, not their total value.",
-   "fix": "<b>Edad media al gastarse A:</b> suma de las edades, en bloques, de las monedas gastadas en 2014–2025, dividida por el número de monedas gastadas en ese periodo y luego por 144 bloques por día."
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 293,
-   "problem": "“Los agentes agrupados más ricos tienen mayor velocidad” does not clearly convey that the agents were inferred through clustering and that the result concerns monetary velocity. “Por suscripción o pago” also broadens the search exclusion to potentially free subscriptions, while the English excludes paywalled dashboards.",
-   "fix": "Use “encontraron en otras cuatro cadenas de bloques que los agentes identificados mediante agrupamiento con mayores tenencias presentaban una mayor velocidad de circulación” and “la búsqueda no abarcó los paneles de acceso de pago”."
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 313,
-   "problem": "“Con respuesta a cada hallazgo” can refer to the study's findings. The audit entry says the authors answered every point raised in the outside AI review.",
-   "fix": "Hecho (10–11 de diciembre de 2026); revisión externa por IA de esta versión (12 de diciembre de 2026), con respuesta a cada punto señalado en la revisión"
+   "segment": 298,
+   "problem": "“El lote del análisis scan-2” calls scan-2 an analysis. The audit entry refers to the batch from the second scan, which is distinct from the P09 analysis run.",
+   "fix": "Protocolo P09 congelado junto con el lote del segundo escaneo (scan-2) y sellado en el tiempo en Bitcoin antes de abrir los datos"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered charts and tables match their captions and alternative text, or whether the linked materials match the supplied descriptions; only the text segments were provided.",
-  "Whether the internal link label in segment 166 is an official page title or descriptive link text."
+  "Whether the rendered chart displays a 2026 share and mean age for coins of 10,000 BTC or more. The supplied English alt text in segments 80 and 85 includes both figures, while segment 236 says the page does not show them. The translation follows the English in both places.",
+  "Whether the link text in segment 166 is the linked methods note’s official title or a descriptive label. The linked page’s title is not supplied, so the glossary rule for citations of the project’s own page titles cannot be checked there."
  ],
  "responses": {}
 }
