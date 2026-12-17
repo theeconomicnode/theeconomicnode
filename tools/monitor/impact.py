@@ -470,7 +470,8 @@ def main(argv):
     text = report(R, studies, a.since, month, os.environ.get('ATTRIBUTION_REQUESTS_ENABLED', '').lower() == 'true')
     import readers
     until = (dt.date.fromisoformat(a.since).replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
-    rtext = readers.run(a.since, min(until, dt.date.today()).isoformat(), R)
+    rtext = readers.run(a.since, min(until, dt.date.today()).isoformat(), R,
+                        json_out=os.path.join(a.state, 'monitor', 'audience', f'{month}.json'))
     text += '\n' + rtext
     text += '\n' + '\n'.join(mentions_month(a.state, a.since, min(until, dt.date.today()).isoformat()))
     text += '\n' + '\n'.join(moat(ROOT, json.load(open(os.path.join(ROOT, 'studies.json'))), R))
