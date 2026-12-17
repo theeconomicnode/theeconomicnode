@@ -33,7 +33,7 @@ MAX_ATTEMPTS = 3
 # posted there too). They don't expire: an older post that was never mirrored is sent later, oldest first. To keep a
 # new account from posting a backlog in one burst, each mirror gets at most one send per run and MIRROR_GAP_HOURS
 # between sends.
-MIRROR_GAP_HOURS = 1   # founder, Dec 16, 2026: restorations of deleted posts were too slow at 3 h; 1 h still avoids bursts
+MIRROR_GAP_HOURS = 3   # founder, Dec 16, 2026 (22:10Z): mirrored copies 3 hours apart
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
