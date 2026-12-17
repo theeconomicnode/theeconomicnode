@@ -1,101 +1,84 @@
 {
  "post": "2026-12-17-when-bitcoin-blocks-come-slower-fees-rise-video-plain",
- "post_sha256": "46b6a832a56fd0276d29d8f7cf8e88e8cd0e2541a6e8ffe8bf54da9ff4878936",
+ "post_sha256": "3c40c200ce8d94ed2d6a385cb3ccc3fb9a0019e92714f33c8033cadb42bd5d56",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "52b099905f61f11e6aa316a79239650d93b0865f6eac9b3adf5f18abac2a6b2a",
+ "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0421,
+ "reviewed_with": 4,
+ "cost_usd": 0.0237,
  "usage": {
-  "prompt_tokens": 15995,
-  "completion_tokens": 5231,
-  "total_tokens": 21226,
+  "prompt_tokens": 17479,
+  "completion_tokens": 6004,
+  "total_tokens": 23483,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3260,
+   "reasoning_tokens": 3433,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The descriptions conflate the typical fee rate with the separate cheap-end result, and the standalone title presents a finding from 2016 to 2024 as a general rule.",
+ "verdict": "The dated fee-rate finding is supported, but the copy blurs the middle of the market with the cheap end. Carry the study’s limit into the social versions and verify the chart details in the video.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
    "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“The typical fee per unit of block space rose, most of all for the cheapest transactions” attaches the cheap-end result to the typical fee rate. The study estimated the middle and the two ends separately. It found a larger percentage rise at the cheap end, not that particular low-fee transactions paid more.",
-   "fix": "Separate the results: “The typical fee per unit of block space was higher. The largest percentage rise was at the cheap end of the market, measured at the cutoff for the cheapest tenth of each block’s space.”"
+   "problem": "“The typical fee per unit of block space rose, most of all for the cheapest transactions” makes the cheap-end result sound like part of the estimate for the middle of the market. The study measured the middle and the two ends separately, and the cheap end moved most in percentage terms.",
+   "fix": "Use: “From 2016 to 2024, the typical fee per unit of block space rose when blocks came more slowly than usual and fell when they came faster. The largest percentage rise was at the cheap end of the market.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Video title and matching title card",
-   "problem": "“When bitcoin blocks come slower, fees rise” is the published headline, but on its own it reads as a general rule about fees. The measured relationship concerned fees per unit of block space in 2016–2024; the study found no clear response in the middle of the market in its separate look at 2025–26.",
-   "fix": "Use “Slower bitcoin blocks went with higher fees per unit of block space, 2016 to 2024”."
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky and X, social copy; YouTube, part 1",
+   "problem": "The social versions stop at “when blocks came faster, it fell” without saying what the pattern cannot explain. YouTube asks “is that just competition for space?” and says individual pools cannot be ruled out, but does not directly say that the tests could not distinguish the two explanations.",
+   "fix": "Add to the social versions, and state directly in the YouTube caveat: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“When bitcoin blocks came more slowly than usual … when blocks came faster, it fell” leaves the benchmark unclear and reads more like a rule for each slowdown or speed-up than a pattern across the comparisons. The study compared consecutive periods of about two weeks and allowed for bitcoin price moves.",
-   "fix": "Say that slower blocks “went with” higher fees when comparing one two-week period with the previous one, allowing for bitcoin price moves; when blocks came faster, fees per unit of space “tended to fall”."
+   "rule": 5,
+   "where": "Video, chart sequence and video alt",
+   "problem": "“Each with its published caption” is not enough to establish that the charts retain their attribution, scales and dates. The supplied descriptions omit the data source, do not identify the scatter chart’s log-change scales, and omit 2016 to 2024 from the cheap-end chart description.",
+   "fix": "Check that each chart retains its published caption, units, 2016–2024 date range and source: The Economic Node, per-block statistics from its own full node, eligible pairs only. Identify the scatter chart’s log-change scales and the fee chart’s percentage change per 1% more blocks per day."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky and X",
-   "problem": "The finding is given without a limit on what it explains. Bluesky’s “with its data, methods and limits” points to the caveat but does not give it, and X ends at “it fell”. The association does not establish why the fee rates moved.",
-   "fix": "Before the Bluesky link and at the end of the X text, add “The study could not tell why.”"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 5,
-   "where": "Video, three charts",
-   "problem": "The description says the charts appear “each with its published caption”, but it does not show that the source credit or full units appear in the video. The description of the dot chart also omits its 2016–2024 date range.",
-   "fix": "Retain each published caption and the source credit on screen. Keep 2016–2024 on all three charts and show the relevant units: blocks per day, fee rates in sats per virtual byte, or percentage change in the fee rate per 1% more blocks per day."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube, sign-off",
-   "problem": "“CC BY 4.0” is unqualified. The supplied page specifies CC0 for the data and MIT for the code but does not establish a licence for the video.",
-   "fix": "Remove “CC BY 4.0” unless the video licence is confirmed. If confirmed, label it as the video’s licence."
-  },
-  {
-   "id": "F7",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, X and YouTube, part 1",
-   "problem": "The descriptions give the direction and date range but no numerical finding. The dates alone do not tell readers how large the measured change was.",
-   "fix": "Use the published estimate: “When blocks came 10% slower (10% fewer a day), the typical fee per unit of block space was about 36% higher, allowing for bitcoin price moves.”"
+   "problem": "“The typical fee per unit of block space rose” gives the direction and years, but the copy includes no numerical estimate of the size of the finding.",
+   "fix": "Use the published estimate: “When blocks came 10% slower (10% fewer a day), the typical fee per unit of block space was about 36% higher, allowing for bitcoin price moves.” Keep 2016 to 2024 in the sentence or immediately before it."
   },
   {
-   "id": "F8",
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video title and title card",
+   "problem": "“When bitcoin blocks come slower, fees rise” is the published title, but by itself leaves both the date range and the distinction between total fees and fees per unit of space unstated.",
+   "fix": "For a standalone title, use: “Slower bitcoin blocks went with higher fees per unit of space, 2016 to 2024.”"
+  },
+  {
+   "id": "F6",
    "severity": "minor",
    "rule": 0,
    "where": "YouTube, sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin’s economy, one finding at a time” does not reproduce the standard promise line as a standalone sentence.",
-   "fix": "Use “Understanding Bitcoin's economy, one finding at a time.”"
+   "problem": "“The Economic Node: understanding Bitcoin’s economy, one finding at a time” folds the promise into the byline instead of preserving it as the standard sentence.",
+   "fix": "Keep the byline separate and use the promise line verbatim: “Understanding Bitcoin’s economy, one finding at a time.”"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video uses AI narration and captions as described.",
-  "Whether the rendered charts retain their published captions, credits, units and date ranges.",
-  "Whether CC BY 4.0 applies to the video."
+  "Whether the finished video uses an AI-generated voice, matches the described on-screen wording and chart sequence, and displays each published caption, source, units and date range.",
+  "Whether CC BY 4.0 applies to the video. The source specifies CC0 for the data and MIT for the code, but does not state a video licence."
  ],
  "responses": {}
 }
