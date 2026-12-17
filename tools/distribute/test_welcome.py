@@ -39,6 +39,18 @@ class WelcomeTest(unittest.TestCase):
             w.run(d, False, dt.date(2026, 12, 18), subs2, lambda i, e: calls.append((i, e)), None)
             self.assertEqual(len(calls), 1)
 
+    def test_partial_failure_keeps_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'welcome'))
+            json.dump({}, open(os.path.join(d, 'welcome', 'sent.json'), 'w'))
+            def send(i, e):
+                if i == 'y':
+                    raise RuntimeError('boom')
+            with self.assertRaises(RuntimeError):
+                w.run(d, False, dt.date(2026, 12, 18), lambda since: [{'id': 'x'}, {'id': 'y'}], send,
+                      lambda s, b: {'id': 'E', 'status': 'imported'})
+            self.assertEqual(set(json.load(open(os.path.join(d, 'welcome', 'sent.json')))), {'x'})
+
     def test_dry_run_sends_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'welcome'))

@@ -170,9 +170,12 @@ def run(state, dry, today=None, list_subs=None, send=None, make=None):
         return 0
     else:
         email_id, _ = ensure_email(state, make)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         for s in new:
             send(s['id'], email_id)
             sent[s['id']] = {'date': today.isoformat(), 'how': 'welcome email', 'email': email_id}
+            # Saved after every send, so a failure partway never mails the same person twice.
+            json.dump(sent, open(path, 'w'), indent=2, sort_keys=True)
         print(f'Welcomed {len(new)} new subscriber(s).')
     if dry and first:
         print('(dry run: the baseline is not saved)')
