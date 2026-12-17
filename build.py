@@ -15,8 +15,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 S = json.load(open(os.path.join(ROOT, 'site.json')))
 REG = json.load(open(os.path.join(ROOT, 'studies.json')))
-NAV = [('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'), ('Contact', '/contact/', 'contact'),
-       ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026
+NAV = [('Start here', '/reading-paths/', 'start'), ('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'),
+       ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026. Start here replaces Contact (Contact stays in the footer and on About), as Zen Habits and Financial Samurai put a start page first.
 # Footer columns: (heading, [(label, href)]). Social accounts and the podcast are appended to Follow from site.json.
 FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research program', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
@@ -1659,6 +1659,9 @@ def add_build_css(dest):
     # Study pages carry their own header: give it the same Subscribe link as every other page (site UI/UX audit,
     # founder decision Dec 13, 2026). The header is outside <main>, so translations are unaffected.
     if 'class="nav-sub"' not in doc:
+        # Start here replaces Contact in the header (Contact stays in the footer).
+        doc = re.sub(r'<a href="[^"]*/contact/">Contact</a>', '', doc, count=1)
+        doc = doc.replace('<nav aria-label="Main">', f'<nav aria-label="Main"><a href="{S["base_url"]}/reading-paths/">Start here</a>', 1)
         doc = re.sub(r'(<nav aria-label="Main">.*?)(</nav>)',
                      lambda m: m.group(1) + f'<a class="nav-sub" href="{S["base_url"]}/subscribe/">Subscribe</a>' + m.group(2),
                      doc, count=1, flags=re.S)
@@ -2880,7 +2883,7 @@ def build():
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
     # study that the research program page does not.
-    pages.append(({'title': 'Reading paths', 'path': '/reading-paths/', 'nav': 'research',
+    pages.append(({'title': 'Reading paths', 'path': '/reading-paths/', 'nav': 'start',
                    'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
                    'seo_title': f'Bitcoin research reading paths | {S["name"]}',
                    'description': 'Start with a question about Bitcoin as money. Each reading path is a short list of our studies that bear on it, with what each found and what it does not show.'},
