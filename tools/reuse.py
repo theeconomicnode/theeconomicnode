@@ -373,7 +373,8 @@ def facts(root, site, entry, record):
     finding correctly, every value word for word from the published study."""
     sj = _sj(root, entry['slug'])
     disc = sj.get('discovery') or {}
-    f = {'studyNumber': str(entry['id']) if entry.get('id') else None, 'title': entry['title'], 'type': record.get('genre'),
+    # No internal study number: those never go on public pages or files (founder, Dec 14, 2026; site audit, Dec 17).
+    f = {'title': entry['title'], 'type': record.get('genre'),
          'version': record.get('version'), 'published': record.get('datePublished'), 'updated': record.get('dateModified'),
          'question': sj.get('question'), 'finding': sj.get('finding_sentence') or sj.get('short_answer'),
          'shortAnswer': sj.get('short_answer'), 'keyNumber': ({'number': disc.get('number'), 'sentence': disc.get('sentence')} if disc else None),
@@ -546,7 +547,7 @@ def llms_full(site, facts_list, notes):
          'Statuses change only when a later study replicates, qualifies or contradicts a finding.', '']
     for f in facts_list:
         L += [f'## {f["title"]}', '',
-              f'- {f.get("type") or "Study"}{" " + f["studyNumber"] if f.get("studyNumber") else ""}, version {f.get("version")}, '
+              f'- {f.get("type") or "Study"}, version {f.get("version")}, '
               f'published {f.get("published")}' + (f', updated {f["updated"]}' if f.get('updated') and f.get('updated') != f.get('published') else ''),
               f'- URL: {f.get("source")}']
         if f.get('doi'): L.append(f'- DOI: https://doi.org/{f["doi"]}')
