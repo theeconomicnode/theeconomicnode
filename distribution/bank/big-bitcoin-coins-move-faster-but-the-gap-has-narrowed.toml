@@ -31,7 +31,7 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "heatmap.svg"
-text = """Measured by spending for the amount held, the smallest band measured (1,000–10,000 sats) was quietest every year 2014–2025. Coins of 100 BTC+ were busiest in 8 of 12 years, never below third.
+text = """Measured by spending for the amount held, the smallest coins we tested (1,000–10,000 sats) were quietest every year 2014–2025. Coins of 100 BTC+ were busiest in 8 of 12 years, never below third.
 
 https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"""
 x_text = """Measured by how often each coin size was spent, for the amount held:
@@ -68,12 +68,12 @@ type = "secondary-finding"
 priority = "high"
 status = "initial"
 chart = "heldout.svg"
-text = """2026 check, set in advance: to Dec 8, bitcoin in coins of 100 BTC or more was spent 18 times a year, for the amount held, vs 74 in 2020–22, 17 in 2023–25. One incomplete year can't establish persistence.
+text = """2026 check, set in advance: to Dec 8, coins of 100 BTC or more were spent at a yearly pace of about 18 times their average holdings, vs 74 in 2020–22 and 17 in 2023–25. One part-year can't show it lasts.
 
 https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"""
 x_text = """We kept 2026 aside and set one check in advance.
 
-To December 8, bitcoin in coins of 100 BTC or more was spent about 18 times a year, for the amount held, against 74 in 2020–22 and 17 in 2023–25.
+To December 8, coins of 100 BTC or more were spent at a yearly pace of about 18 times their average holdings, against 74 in 2020–22 and 17 in 2023–25.
 
 One incomplete year can't establish that the pattern has persisted."""
 [[post.claims]]
@@ -88,12 +88,12 @@ id = "coins-not-people"
 type = "limitation"
 priority = "high"
 status = "initial"
-text = """Can't tell: who holds a coin size, or why it moves. Counts on-chain movement incl. own-wallet transfers, change and merging coins. Coins under 1,000 sats left out; Lightning payments don't appear.
+text = """Can't tell: who holds a coin size, or why it moves. Counts all coin movement, incl. moves between one owner's wallets and leftover change. Coins under 1,000 sats left out; Lightning payments don't appear.
 
 https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"""
 x_text = """What this measure can't tell: who holds a coin size, or why it moves.
 
-It counts on-chain coin movement, including transfers between one owner's own wallets, change and merging coins together. Coins under 1,000 sats were left out by a rule set in advance."""
+It counts coin movement on the blockchain (Lightning payments don't appear), including moves between one owner's wallets, leftover change and merged coins. Coins under 1,000 sats were left out."""
 [[post.claims]]
 claim = "Can't say who holds a size band or why it moves; the measure counts transfers between one owner's own wallets, change and merging coins; coins under 1,000 sats left out; second-layer payments don't appear"
 support = "Page, 'What the blockchain can't tell us': 'We can't say who holds a size band or why it moves ... The measure counts every movement of a coin, including transfers between one owner’s own wallets, change and merging coins together ... A busy band can still hold many coins that never move.' and 'Coins under 1,000 sats were left out by a rule set in advance.' and 'Payments on second layers such as the Lightning Network don't appear at all.'"
@@ -134,12 +134,12 @@ id = "construction"
 type = "method"
 priority = "optional"
 status = "reserve"
-text = """Part of the size gap comes from how transactions are built. Giving every size the same mix of transaction kinds shrinks the gap in age at spending from about 14 times to about 5, above our bar of 2.
+text = """Part of the big-vs-small coin gap comes from how transactions are built. Give every size the same transaction mix and the gap in how old coins are when spent shrinks from 14 times to 5, above our bar of 2.
 
 https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"""
 x_text = """Part of bitcoin's coin-size gap comes from how transactions are built.
 
-Giving every size the same mix of transaction kinds shrinks the gap in age at spending from about 14 times to about 5, still above the factor of 2 we set in advance as the smallest that matters."""
+Giving every size the same mix of transaction kinds shrinks the gap in how old coins are when spent from about 14 times to about 5, still above the factor of 2 we set in advance as the smallest that matters."""
 [[post.claims]]
 claim = "Same mix of transaction kinds shrinks the age gap from about 14 times to about 5, above the factor of 2 set in advance"
 support = "Page: 'A separate check on how old coins were when spent (not on how often they were spent) found that giving every size the same mix of transaction kinds shrinks the age gap from about 14 times to about 5, still above the factor of 2 we set in advance as the smallest gap that matters.'"
