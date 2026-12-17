@@ -1,67 +1,83 @@
 {
  "post": "2026-12-17-when-bitcoin-blocks-come-slower-fees-rise-thread-plain",
- "post_sha256": "ec06e86abbd2e5f5d8b92760c6f664d8c27ac37a40aa18e6f57f97cb1a8af141",
+ "post_sha256": "6cfbcb7340b746a82b9628269d0ae6a0dc251fa5300f405be524cfffd001ce05",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "ba31595836a77adbafa2ed45cfb8836511b203d5e7b16b0052568d448f083e12",
+ "source_sha256": "52b099905f61f11e6aa316a79239650d93b0865f6eac9b3adf5f18abac2a6b2a",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0237,
+ "reviewed_with": 1,
+ "cost_usd": 0.0623,
  "usage": {
-  "prompt_tokens": 17479,
-  "completion_tokens": 6004,
-  "total_tokens": 23483,
+  "prompt_tokens": 15322,
+  "completion_tokens": 3162,
+  "total_tokens": 18484,
   "prompt_tokens_details": {
-   "cached_tokens": 2357,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 2357,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3433,
+   "reasoning_tokens": 2233,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The estimates and the unresolved findings are supported. Make clear that the largest percentage change was in the fee rate at the cheap end, not necessarily in what individual transactions paid.",
+ "verdict": "No publication blocker in the wording: the thread opens plainly, uses the published figures and keeps the two unresolved questions unresolved. Clarify what the percentages compare, carry over the limit on what explains the pattern, and check the chart presentation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“The cheapest transactions were hit hardest” can read as a finding about individual transactions or total fees. The 79% and 16% are estimated changes in the fee rate at two ends of each block’s space. The mix of transactions included in blocks can change even if nobody changes a bid.",
-   "fix": "Use: “The largest percentage rise was at the cheap end. When blocks came 10% slower, the fee per unit of space was about 79% higher at the cheapest tenth of each block’s space, and about 16% higher at the dearest tenth.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“When blocks came 10% slower” leaves the comparison unstated. The study compared successive two-week periods; it did not measure a 10% shortfall against the target of 144 blocks a day mentioned in part 2. “Allowing for bitcoin’s price” is also less precise than allowing for price moves.",
+   "fix": "“We compared 241 pairs of consecutive two-week periods from 2016 to 2024. When 10% fewer blocks came per day than in the period before, the typical fee per unit of block space was about 36% higher, allowing for bitcoin price moves.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“When blocks came 10% slower” does not say what pace is being compared, and “When blocks came faster, fees fell” is less precise than the preceding reference to fees per unit of space.",
-   "fix": "Say “10% fewer blocks a day than in the previous two-week period,” change “even allowing for bitcoin’s price” to “allowing for bitcoin price moves,” and end with “When blocks came faster, the typical fee per unit of space tended to fall.”"
+   "problem": "“When blocks came faster, it was lower” drops the qualification that this was a tendency, not what happened in every comparison.",
+   "fix": "“When blocks came faster, fees per unit of block space tended to fall.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 chart material",
-   "problem": "“Change in blocks per day across, change in the median fee rate up” gives the directions, dates and number of comparisons, but not the source or the scale of the changes. It also does not say that the fitted line allows for bitcoin price moves.",
-   "fix": "Specify that the axes show log changes in blocks per day and in the fee rate measured in sats per virtual byte. Retain the dates and 241 pairs, note that the line allows for bitcoin price moves, and credit The Economic Node’s per-block statistics from its own full node, eligible pairs only."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“About 79% higher; for the dearest tenth, about 16%” relies on the reader carrying the 10% slowdown over from part 1, across a sentence about the 144-block target.",
+   "fix": "Start the comparison with “For blocks coming 10% slower” to make clear that both estimates refer to the same slowdown."
   },
   {
    "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“It shows how fees moved, not what miners intended” preserves the limit on intentions but leaves out why the two unresolved tests matter: the observed pattern does not distinguish ordinary competition from pools holding back space.",
+   "fix": "After the sentence about fuller blocks and mining pools, add: “Ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.” Keep the separate point about intentions."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 chart",
+   "problem": "The supplied alt text, “Scatter of 241 pairs of consecutive difficulty periods, 2016 to 2024,” gives the date range and describes the pattern. The supplied material does not show the chart credit, the fee-rate units or a visible caption. The alt text also does not say that the line allows for bitcoin price moves.",
+   "fix": "If these are not already on the image, retain “Faster blocks, cheaper fees,” the 2016–2024 date range, the axis units, and “Source: The Economic Node, per-block statistics from our own full node.” Add: “The line is the fitted relationship after allowing for the bitcoin price.”"
+  },
+  {
+   "id": "F6",
    "severity": "minor",
-   "rule": 9,
+   "rule": 0,
    "where": "X, part 1 image",
-   "problem": "The supplied “Scatter of 241 pairs” alt text indicates an image for a text-only X version.",
-   "fix": "Keep the scatter chart on Bluesky and Nostr and retain the finding in the X text."
+   "problem": "The supplied “Scatter of 241 pairs” alt text indicates an image attachment, but the X version is text only by house rule.",
+   "fix": "Remove the image and its alt text from the X version."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered scatter chart already carries its published source, axis scales and caption."
+  "The rendered chart was not supplied, so its visible caption, axis labels, units and source credit cannot be checked."
  ],
  "responses": {}
 }
