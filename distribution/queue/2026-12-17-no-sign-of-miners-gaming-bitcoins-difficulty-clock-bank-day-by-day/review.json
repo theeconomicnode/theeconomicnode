@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-day-by-day",
+ "post_sha256": "cb0cbcd86fb27d616c3ad7baca71f22d1cfe1f70687c86c6aa0abedeec937eb0",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c1cf5cf3937f0998252705f43127917375c10fb95cba1fd0e4e6b116050967d2",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0204,
+ "usage": {
+  "prompt_tokens": 18956,
+  "completion_tokens": 8470,
+  "total_tokens": 27426,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3780,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block publication. The text makes a network-wide average sound like a limit that held on every day of every period, and it does not explain what a difficulty period is.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Every day sits within about 1.5% of the period's own trend” reads as a bound on individual days and periods. The figure is for each position in the two-week cycle averaged over 235 tested periods, not for every individual period.",
+   "fix": "Use: “Across 235 periods between resets, blocks on each day came within about 1.5% of the pace expected for that day, on average. That includes the last day.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1 opening",
+   "problem": "“Bitcoin difficulty period” and “the period's own trend” are not explained. Calling the period “two-week” on X gives its approximate length but does not say what resets or what the chart measures.",
+   "fix": "Open with “Bitcoin resets how hard mining is about every two weeks,” then describe how fast blocks came compared with the pace expected for each day."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1 closing",
+   "problem": "“No sign of a collective pause before the reset” drops the limit on what the average can show. The chart describes the network as a whole; it cannot rule out smaller slowdowns or miners' actions that cancel out.",
+   "fix": "Use: “The network-wide average shows no large slowdown before the reset. It can hide what individual miners did.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 chart and alt text",
+   "problem": "The supplied chart description gives the percentages and the number of periods but not the source or date range. “A dashed line marks 5% slower” also leaves out that the line is the cutoff for a different calculation and is shown here only for scale.",
+   "fix": "Retain the published caption and add “Source: The Economic Node. Every other period, December 2009 to November 2026. The dashed line at 5% is the test's bar, shown only for scale.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 1 image",
+   "problem": "The supplied line-chart alt text indicates an image for a version that is text only by house rule.",
+   "fix": "Remove the chart attachment from X and keep the finding and its scope in the text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered chart already shows its source, date range and published caption."
+ ],
+ "responses": {}
+}
