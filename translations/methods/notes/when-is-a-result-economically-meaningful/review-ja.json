@@ -1,66 +1,60 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "ja",
- "translation_sha256": "be0584913d8f77f5e024ac12bb4948ebaa19a720e285b2b55cbb1d4ff4c83528",
- "source_sha256": "816b6552027f66a245403d4a0fbd14f9718c7e6374077eac68be48019138df17",
- "round": 2,
+ "translation_sha256": "9b3e3c15e9fdc4bf8789a622ad27261afaaafdec83de84060b21de41336b6495",
+ "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 28971,
- "tokens_in": 7348,
- "tokens_out": 3262,
- "cost_usd": 0.0237,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 35855,
+ "tokens_in": 8904,
+ "tokens_out": 4423,
+ "cost_usd": 0.031,
  "usage": {
-  "prompt_tokens": 7348,
-  "completion_tokens": 3262,
-  "total_tokens": 10610,
+  "prompt_tokens": 8904,
+  "completion_tokens": 4423,
+  "total_tokens": 13327,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2629,
+   "reasoning_tokens": 3865,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify which protocols are subject to the advance-disclosure rule, preserve the distinction between a null result and a conclusion of no effect, and accurately state how the bounds and publication criteria are used.",
+ "verdict": "Only after the fixes below. Keep the distinction between an effect not being detected and an effect being absent, and do not recast the test questions as predictions where the English does not do so.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 12,
-   "problem": "「2026年12月11日以降、凍結したプロトコルはどれも」 can be read as saying that, from that date onward, all frozen protocols state the two numbers, including protocols frozen earlier. Segment 15 explicitly excludes protocols frozen before that date.",
-   "fix": "2026年12月11日以降に凍結したプロトコルにはすべて、確認データを調べる前に、次の事項を明記します。"
+   "severity": "major",
+   "segment": 20,
+   "problem": "「回転率が少なくとも半減するという予測は、この検定では支持されなかった」 introduces a prediction. The English reports the test as not supported; it does not say the halving was predicted.",
+   "fix": "大きな効果で、基準にも近いものの、基準は50%だったため、この検定については「支持されず」と報告しています。"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 22,
-   "problem": "「効果が見つからなかったという結果」 paraphrases non-detection but drops the fixed term for a null result. The rule distinguishes the statistical result from the conclusion that may be reported.",
-   "fix": "私たちのルールでは、意味のある効果を検定で検出できない場合、ヌル（効果なし）の結果は必ず「判断できない」と報告し、「効果なし」とは報告しません。"
+   "problem": "「ヌル（効果なし）の結果」 gives the glossary label without clarifying that it means no effect was detected here, not that no effect exists. That blurs the distinction the reporting rule is meant to preserve.",
+   "fix": "私たちのルールでは、意味のある効果を検定が検出できない場合、効果が検出されなかった結果（「ヌル（効果なし）」）は必ず「判断できない」と報告し、「効果なし」とは決して報告しません。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 25,
-   "problem": "「検定の判定にはこの上下限を用い」 says the bounds were used in reaching the decision, but does not say that the bounds determined the decision, as the English does.",
-   "fix": "そのため、検定の判定はこの上下限によって決まり、「上下限では判定できない」ことも、ありうる結果の一つとして事前にプロトコルに明記しました。"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 27,
-   "problem": "「公開するほど新たに分かることがない」 makes the reason for not publishing specifically a lack of new knowledge. “Not informative enough to publish” is broader: the result may provide some new information and still not be informative enough.",
-   "fix": "「公開するには、結果から得られる情報が不十分」と判断することも妥当です。"
+   "segment": 24,
+   "problem": "「検定で予測を支持する結果が得られなかった」 makes the counterfactual about failure to support a prediction. The English says only that a failure would have been informative, without identifying a prediction.",
+   "fix": "仮に検定で肯定的な結果が得られなかったとしても、その結果は判断材料になったはずだと述べています。"
   }
  ],
  "could_not_verify": [
-  "In segments 19 and 24, the context suggests turnover ratios across coin sizes, but “fitted ratio” and “size ratios” do not explicitly name turnover. The translation makes that interpretation explicit."
+  "Segment 15: The supplied text does not establish whether “why we timestamp our tests” is the linked note’s official title or descriptive link text. The bilingual title rule applies if it is the title.",
+  "Segment 19: The English does not make clear whether “about” qualifies only 54 or all three fitted ratios. The Japanese explicitly qualifies only 54."
  ],
  "responses": {}
 }

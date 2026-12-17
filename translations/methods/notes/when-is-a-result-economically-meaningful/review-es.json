@@ -1,101 +1,66 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "es",
- "translation_sha256": "e40d634fbc20399e058274cc05e6613bfebfc15ed960a73d42fb3caddac9de93",
- "source_sha256": "816b6552027f66a245403d4a0fbd14f9718c7e6374077eac68be48019138df17",
- "round": 2,
+ "translation_sha256": "c018c75d464c57467fc1ac5c1f78b00bb6ba0ff6eb7fecdad736e47b2e6bcd19",
+ "source_sha256": "67cc77ac66a6c6f20a7ba264e5760dac56d1c1ece354365bcbe6c9e3e1a12751",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 27045,
- "tokens_in": 6546,
- "tokens_out": 5043,
- "cost_usd": 0.0318,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33946,
+ "tokens_in": 8107,
+ "tokens_out": 3035,
+ "cost_usd": 0.0233,
  "usage": {
-  "prompt_tokens": 6546,
-  "completion_tokens": 5043,
-  "total_tokens": 11589,
+  "prompt_tokens": 8107,
+  "completion_tokens": 3035,
+  "total_tokens": 11142,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2546,
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3995,
+   "reasoning_tokens": 2445,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de aplicar las correcciones indicadas. La traducción cambia el alcance de algunas reglas metodológicas y añade precisiones que el inglés no da sobre qué se comparó y a qué se asignó una etiqueta de resultado.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish what a test can detect from what it actually detects, preserve what a publishable result must establish, and keep the no-rounding rule scoped to near misses.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "«Cómo fijamos» omite «our studies». La descripción presenta la regla como una práctica general del equipo, sin circunscribirla a sus estudios.",
-   "fix": "Por qué no basta un resultado estadísticamente real: cómo, en nuestros estudios, fijamos el menor efecto relevante y lo que la prueba puede detectar antes de ver los datos."
+   "problem": "«Lo que la prueba detecta antes de ver los datos» changes detection capability into actual detection and can make «antes de ver los datos» modify detection rather than the advance specification of both items.",
+   "fix": "Por qué no basta un resultado estadísticamente real: cómo nuestros estudios fijan, antes de ver los datos, el menor efecto relevante y lo que la prueba puede detectar."
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 10,
-   "problem": "«Establecer de forma sustancial lo que no entendemos» puede leerse como establecer hechos sobre un fenómeno que no entendemos. El inglés se refiere a aclarar qué queda fuera de nuestra comprensión.",
-   "fix": "Debe mejorar de forma sustancial lo que entendemos o aclarar de forma sustancial qué es lo que no entendemos."
+   "problem": "«Aclarar de forma sustancial qué es lo que no entendemos» weakens «materially establish what we don't»: making a gap in understanding clearer is not the same as establishing what remains unknown.",
+   "fix": "Debe mejorar de forma sustancial lo que entendemos, o establecer de forma sustancial qué es lo que no entendemos (<a href=\"/methods/\">cómo funcionan nuestros métodos</a>)."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 14,
-   "problem": "«Medida de resultado» restringe «outcome» a la medida empleada, cuando el inglés enuncia la capacidad de detección para cada resultado que se evalúa.",
-   "fix": "Lo que este diseño puede revelar para cada resultado que evalúa. La detección depende del diseño y del resultado"
+   "problem": "«Cada resultado que evalúa» and «depende del diseño y del resultado» can make detection capability sound as though it depends on the result obtained. Here «outcome» is the variable being tested, not the result the test returns.",
+   "fix": "Lo que este diseño puede revelar para cada variable de resultado que evalúa. La detección depende del diseño y de la variable de resultado, así que se declara prueba por prueba, en los términos adecuados (un intervalo, una cota o el tamaño de los efectos ya vistos), y no como un único umbral comparable entre estudios."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 15,
-   "problem": "«El efecto que por casualidad encontramos» sugiere que el hallazgo fue accidental. «The effect we happened to find» se refiere al efecto que resultó observarse, sin atribuir su descubrimiento a la casualidad.",
-   "fix": "una vez visible la respuesta, es demasiado fácil decidir que el efecto que acabamos encontrando tiene justo la magnitud que importa."
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "«La razón ajustada entre la velocidad de gasto de las monedas» identifica las cifras con una medida concreta. Aunque el párrafo anterior habla del gasto, esta oración del inglés identifica los grupos de tamaño que se comparan, sin nombrar la medida exacta del ajuste.",
-   "fix": "Según el ajuste, la razón entre las categorías de monedas de mayor y menor tamaño fue de aproximadamente 54 en 2014–19, 38 en 2020–22 y 6.5 en 2023–25."
-  },
-  {
-   "id": "F6",
    "severity": "critical",
    "segment": 20,
-   "problem": "«La predicción evaluada en esa prueba se informa como “no respaldada”» introduce una predicción y le asigna la etiqueta que el inglés atribuye al resultado comunicado de la prueba.",
-   "fix": "así que se informa que la prueba dio un resultado «no respaldado»."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 20,
-   "problem": "«Un resultado que se queda cerca» puede quedar a cualquiera de los dos lados del umbral. «A near miss» se refiere específicamente a un resultado que no lo alcanza por poco.",
-   "fix": "Si un resultado se queda por debajo del umbral, aunque sea por poco, nunca se redondea al alza a posteriori."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "«No detectar el efecto» convierte «a failure» en ausencia de detección estadística. No cumplir el criterio de la prueba también puede ser informativo cuando se detecta un efecto que no alcanza el umbral.",
-   "fix": "así que un resultado que no cumpliera el criterio de la prueba habría sido informativo."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 29,
-   "problem": "«Los umbrales son juicios hechos de antemano» presenta los umbrales como valoraciones. «Judgement calls» dice que son decisiones tomadas según el criterio de quienes los fijan, no valores que vengan dados.",
-   "fix": "Los umbrales se fijan de antemano según el criterio de cada estudio; no son constantes universales, y es razonable que un lector prefiera otro."
+   "problem": "«Si un resultado se queda por debajo del umbral, aunque sea por poco» extends the rule to all results below the threshold. The English sentence states the rule specifically for a near miss.",
+   "fix": "Si un resultado se queda por poco por debajo del umbral, nunca se redondea al alza a posteriori."
   }
  ],
  "could_not_verify": [
-  "La definición exacta de la medida usada para calcular la razón ajustada del segmento 19 no se especifica en los segmentos facilitados."
+  "Segment 19: The English does not explicitly name the quantity whose fitted ratio is reported. The surrounding text points to turnover, but the segment alone does not establish that reference."
  ],
  "responses": {}
 }
