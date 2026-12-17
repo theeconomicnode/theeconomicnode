@@ -61,6 +61,22 @@ def live(n_published):
     return n_published >= LAUNCH_AT or os.environ.get('TEN_EXPLORER_PREVIEW') == '1'
 
 
+CARD_TITLE = 'Explore how our research connects'
+CARD_TEXT = ('See how published studies relate to one another, which links have been established, '
+             'and which questions remain open.')
+
+
+def card(n_published):
+    """The one shared "Explore how our research connects" card for /reading-paths/ and the /research/ register
+    (founder, December 17, 2026): an alternative way in, not a destination of its own, so it is in neither header nor
+    nav. Empty until the page exists (same gate as the page, live()), so no link ever points at a missing page. The
+    wording is translated with the page that carries it."""
+    if not live(n_published):
+        return ''
+    return (f'<aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{e(CARD_TITLE)}</h2><p>{e(CARD_TEXT)}</p>'
+            '<p style="margin-bottom:0"><a class="xgo" href="/research/explore/">Open the explorer</a></p></aside>')
+
+
 def data(root, S, graph):
     """{themes, studies, links} for the map from relations_graph() (build.py)."""
     labels = dict(S.get('research_relations') or {}, **EXTRA_LABELS)
