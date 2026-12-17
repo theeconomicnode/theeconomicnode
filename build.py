@@ -1836,9 +1836,8 @@ def register_body():
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            '<a href="/glossary/">TEN operational definitions</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
-           # the explorer goes live by itself at EXPLORER.LAUNCH_AT published studies (founder, December 17, 2026)
-           *(['<!--en-only--><p>See how our studies connect, by question and theme, in the '
-              '<a href="/research/explore/">research explorer</a>.</p><!--/en-only-->'] if EXPLORER.live(len(pub)) else []),
+           # the shared explore card appears by itself at EXPLORER.LAUNCH_AT published studies (founder, December 17, 2026)
+           EXPLORER.card(len(pub)),
            '<h2 id="findings">Studies</h2>']
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
@@ -2887,7 +2886,8 @@ def build():
                    'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
                    'seo_title': f'Bitcoin research reading paths | {S["name"]}',
                    'description': 'Start with a question about Bitcoin as money. Each reading path is a short list of our studies that bear on it, with what each found and what it does not show.'},
-                  RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT))))
+                  RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
+                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))))))
     pages.append(({'title': 'TEN operational definitions', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
                    'seo_title': f'Bitcoin economics glossary and definitions | {S["name"]}',
