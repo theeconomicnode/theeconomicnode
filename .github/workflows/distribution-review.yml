@@ -66,7 +66,15 @@ jobs:
               if [ "$2" = pending ] && [ ! -f distribution/queue/_review_batch.json ]; then continue; fi
               if git diff --quiet "origin/$base...HEAD" -- distribution/queue tools/distribute/brief-posts.md; then continue; fi
               echo "::group::$br"
+              # a branch made before batch and just-in-time reviews carries a review_posts.py and postqueue.py without
+              # --batch/--collect/--window: run the base branch's copies for this pass (never committed: only
+              # distribution/queue is added)
+              overlay=0
+              if ! grep -q -- "'--window'" tools/distribute/review_posts.py || ! grep -q "def current_review" tools/distribute/postqueue.py; then
+                git checkout -q "origin/$base" -- tools/distribute/review_posts.py tools/distribute/postqueue.py && overlay=1
+              fi
               if python3 tools/distribute/review_posts.py --max 12 --window 8 --changed-since "origin/$base" $1; then :; else fail=1; fi
+              if [ "$overlay" = 1 ]; then git checkout -q HEAD -- tools/distribute/review_posts.py tools/distribute/postqueue.py; fi
               git add distribution/queue
               if ! git diff --cached --quiet; then
                 git commit -q -m "Outside review of posts against the published source and the editorial rules"
