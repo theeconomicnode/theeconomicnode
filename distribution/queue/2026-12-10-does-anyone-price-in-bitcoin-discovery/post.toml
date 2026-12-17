@@ -27,15 +27,16 @@ support = """study.json limitations[0]: 'No result here shows that goods or serv
 
 
 
-[[parts]]
-text = """Among pieces of bitcoin worth under $100 and at least 1,000 sats, created by transactions making 1 or 2 new pieces (not ones that combine 3 or more into 1), the share with amounts that divide evenly by 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial)."""
-[[parts.images]]
-file = "discovery.png"
-alt = """Data discovery card from The Economic Node. In large type: 21.5% → 6.7%. Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (among outputs of 1,000 sats or more, not OP_RETURN, not coinbase, worth under $100 in simple transactions; 2026 to December 9). What this does not show: No result here shows that goods or services are priced in dollars, or in bitcoin. Source: Does anyone price in bitcoin?, v1.0 · theeconomicnode.com/research/does-anyone-price-in-bitcoin/."""
-url = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/cards/discovery.png"
+
 
 [[parts]]
-text = """We counted pieces recorded on the blockchain, on days with a closing price. We left out pieces marked as data rather than spendable bitcoin, and pieces from the transaction that pays the miner. A sat is a hundred-millionth of a bitcoin."""
+text = """The share of bitcoin amounts that divide evenly by 1,000 sats fell. The yearly share averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial). We counted pieces worth under $100 and at least 1,000 sats, from transactions making 1 or 2 pieces, not combining 3 or more into 1."""
+
+[[parts]]
+text = """We counted pieces recorded on the blockchain and used the recorded bitcoin price in US dollars at the end of each day to see which were worth under $100. We skipped days without that price. The count includes bitcoin returned as change, which the data can't separate."""
+
+[[parts]]
+text = """We left out pieces marked as data rather than spendable bitcoin, and pieces from the transaction that pays the miner. A sat is a hundred-millionth of a bitcoin."""
 
 [[parts]]
 text = """These numbers describe how amounts are written. No result here shows that goods or services are priced in dollars, or in bitcoin.
@@ -43,14 +44,13 @@ text = """These numbers describe how amounts are written. No result here shows t
 https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/"""
 
 [[variants.x.parts]]
-text = """Among pieces of bitcoin worth under $100 and at least 1,000 sats, created by transactions making 1 or 2 new pieces (not ones that combine 3 or more into 1), the share with amounts that divide evenly by 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial)."""
-[[variants.x.parts.images]]
-file = "discovery.png"
-alt = """Data discovery card from The Economic Node. In large type: 21.5% → 6.7%. Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26 (among outputs of 1,000 sats or more, not OP_RETURN, not coinbase, worth under $100 in simple transactions; 2026 to December 9). What this does not show: No result here shows that goods or services are priced in dollars, or in bitcoin. Source: Does anyone price in bitcoin?, v1.0 · theeconomicnode.com/research/does-anyone-price-in-bitcoin/."""
-url = "https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/cards/discovery.png"
+text = """The share of bitcoin amounts that divide evenly by 1,000 sats fell. The yearly share averaged 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial). We counted pieces worth under $100 and at least 1,000 sats, from transactions making 1 or 2 pieces, not combining 3 or more into 1."""
 
 [[variants.x.parts]]
-text = """We counted pieces recorded on the blockchain, on days with a closing price. We left out pieces marked as data rather than spendable bitcoin, and pieces from the transaction that pays the miner. A sat is a hundred-millionth of a bitcoin."""
+text = """We counted pieces recorded on the blockchain and used the recorded bitcoin price in US dollars at the end of each day to see which were worth under $100. We skipped days without that price. The count includes bitcoin returned as change, which the data can't separate."""
+
+[[variants.x.parts]]
+text = """We left out pieces marked as data rather than spendable bitcoin, and pieces from the transaction that pays the miner. A sat is a hundred-millionth of a bitcoin."""
 
 [[variants.x.parts]]
 text = """These numbers describe how amounts are written. No result here shows that goods or services are priced in dollars, or in bitcoin."""
