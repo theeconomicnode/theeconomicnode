@@ -29,10 +29,10 @@ Worked examples for `distribution/VOICE.md` (founder, December 17, 2026). Each s
 **After**
 
 - Headline: Does anyone price in bitcoin? (unchanged)
-- Opening: $50 is a familiar round amount in dollars. In bitcoin it becomes an awkward-looking number, like 0.00052381 BTC. A round bitcoin amount, like 0.001 BTC, looks just as awkward in dollars. Bitcoin's public record keeps every amount sent across its whole history. So which unit do the amounts sent on the network look round in today: dollars or bitcoin?
-- Finding: Small amounts sent in bitcoin are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.
+- Opening: $50 is a familiar round amount in dollars. In bitcoin it becomes an awkward-looking number, like 0.00052381 BTC. A round bitcoin amount, like 0.001 BTC, looks just as awkward in dollars. Bitcoin's public record keeps every amount its transactions have paid out, whether a payment, change or a move between someone's own wallets. So which unit do the amounts recorded on the network look round in today: dollars or bitcoin?
+- Finding: Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.
 
-**Why:** the opening no longer says what people "think in". It describes amounts, not intentions, using the founder's wording with one added sentence for the bitcoin side. The finding says "amounts sent" instead of "payments" (outputs are not payments). The bullets lead with the twist: bitcoin rounding faded rather than dollars surging.
+**Why:** the opening no longer says what people "think in". It describes amounts, not intentions, using the founder's wording with one added sentence for the bitcoin side. The finding says "amounts recorded on Bitcoin's network" instead of "payments": outputs are not payments. An earlier draft said "amounts sent", which still suggests someone paid someone; the opening is where readers decide what a study established, so it must be exact. The bullets lead with the twist: bitcoin rounding faded rather than dollars surging.
 
 ## #20: A rare view: a market where we can watch supply move
 
@@ -45,10 +45,10 @@ Worked examples for `distribution/VOICE.md` (founder, December 17, 2026). Each s
 **After**
 
 - Headline: When bitcoin blocks come slower, fees rise (unchanged)
-- Opening: Few markets let us watch what happens when supply shifts. Bitcoin's block space does. The network aims for 144 blocks a day, but the pace drifts as miners join or switch off, so the room for transactions rises and falls. When there is less room, what happens to the price of getting in?
+- Opening: Few markets let us watch what happens when supply shifts. Bitcoin's block space does. The network aims for 144 blocks a day, but the pace drifts as miners join or switch off, so the amount of block space (room for transactions) arriving each day rises and falls. The size limit of each block never changes. When less space arrives, what happens to the price of getting in?
 - Finding: From 2016 to 2024, when blocks came 10% slower, the typical fee rate was about 36% higher, and the cheapest transactions moved most.
 
-**Why:** Headline and bullets already work. The page had no opening, and the most interesting idea (a market where supply moves and you can see it) sat in the second section. The finding now carries the headline number instead of a general direction.
+**Why:** Headline and bullets already work. The page had no opening, and the most interesting idea (a market where supply moves and you can see it) sat in the second section. The finding now carries the headline number instead of a general direction. An earlier draft said "the room for transactions rises and falls", which could read as the block size limit changing; what changes is how much block space arrives each day.
 
 ## #68: Puzzle: the usual story against another one
 
