@@ -1,6 +1,6 @@
 {
  "post": "2026-12-20-does-anyone-price-in-bitcoin-video-plain",
- "post_sha256": "54102b7847940b240053e6226d3a863bf4e7a8aeae744874966e0d3f3191b174",
+ "post_sha256": "decffba4b7d94194f80dee5b556317d43bb0869eb48af2e3a7ba1df15cf9368f",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,76 +8,76 @@
  "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0916,
+ "cost_usd": 0.0878,
  "usage": {
-  "prompt_tokens": 23615,
-  "completion_tokens": 4436,
-  "total_tokens": 28051,
+  "prompt_tokens": 23693,
+  "completion_tokens": 4046,
+  "total_tokens": 27739,
   "prompt_tokens_details": {
    "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3337,
+   "reasoning_tokens": 2993,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication until the thread openings, video title card and chart description identify the transaction group actually measured. The 2025 figures are correct, and the copy keeps the important distinction between round amounts and evidence of pricing.",
+ "verdict": "Hold for revision. The 2025 figures, their ordering and the caveat about pricing match the study, but the opening does not explain what the three shares measure, and the stated population omits two study exclusions.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky part 1 and X part 1",
-   "problem": "“In 2025, small pieces of bitcoin were more often near a round dollar figure” presents the comparison as applying to small bitcoin pieces generally. The limits on which pieces and transactions counted appear only in part 2, so the opening claim goes beyond the measured group when read on its own.",
-   "fix": "Move the scope into part 1. If the comparison will not fit with it, open with: “Do small bitcoin amounts look round in dollars or in bitcoin? In 2025 we counted pieces worth under $100 and at least 1,000 sats, from transactions that made 1 or 2 pieces. We left out transactions that combined 3 or more pieces into 1.” Put the comparison in part 2."
+   "rule": 8,
+   "where": "Bluesky part 1, X part 1, YouTube opening paragraph",
+   "problem": "The opening says \"the dollar share was above the 10,000-sat share but below the 1,000-sat share\" before explaining what any of those shares count. The first part of each thread leaves the reader to infer that this is a comparison of rounding tests, not of currencies used.",
+   "fix": "Name the measures in the opening: \"After subtracting the share expected to look round in dollars by chance, the share round in dollars was higher than the share in exact multiples of 10,000 sats, but lower than the share in exact multiples of 1,000 sats.\""
   },
   {
    "id": "F2",
    "severity": "critical",
    "rule": 2,
-   "where": "Video title card, as quoted in the video alt text",
-   "problem": "“Among pieces of bitcoin that transactions create (worth under $100 and at least 1,000 sats)” gives the size limits but omits the restriction on transaction shape. The comparison is for pieces from simple transactions, not from all transactions.",
-   "fix": "Add: “We counted transactions that create 1 or 2 pieces, leaving out those that combine 3 or more pieces into 1.”"
+   "where": "Bluesky part 1, X part 1, YouTube opening paragraph, video alt text and claim table",
+   "problem": "\"From transactions making 1 or 2 pieces (not combining 3+ into 1)\" and the claim table's \"outputs of 1,000 sats or more under $100 in simple transactions\" read as complete population definitions. The study also excludes outputs from the transactions that record mining rewards and outputs marked OP_RETURN. The trend-chart description additionally omits the 1,000-sat minimum.",
+   "fix": "Say the percentages are for the pieces the study counted on the blockchain. In the count definition, add: \"We left out pieces from transactions that record mining rewards and entries marked OP_RETURN, which cannot be spent.\" Add \"of at least 1,000 sats\" to the trend-chart description."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 5,
-   "where": "Video alt text, first chart and the definition used for both charts",
-   "problem": "“Simple transactions (transactions that create one or two pieces)” incorrectly includes transactions that combine 3 or more pieces into 1. Both study charts exclude those transactions.",
-   "fix": "Change the shared definition to “transactions that create 1 or 2 pieces, excluding those that combine 3 or more pieces into 1” and make clear that it applies to both charts."
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky part 2, X part 2, YouTube methods paragraph",
+   "problem": "\"We count amounts … then subtract the share\" mixes a count with a percentage, and \"the bitcoin shares are direct counts\" describes percentages as counts. The distinction is that the dollar share is an estimate after a subtraction, while the bitcoin shares are percentages calculated without that subtraction.",
+   "fix": "Use \"For dollars, we take the share of pieces within 1% of one of the study's round dollar figures, then subtract the share expected by chance. For bitcoin, we report the share that are exact multiples, without subtracting anything for chance.\""
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky part 1, X part 1 and YouTube opening paragraph",
-   "problem": "“Were more often near a round dollar figure” initially reads as a comparison of observed shares. The next sentence explains the subtraction, but the distinction matters: before that subtraction, the dollar share is above the 1,000-sat share, not below it. The YouTube description also states the comparison before giving the measured group in the next paragraph.",
-   "fix": "State the measured group before the comparison and put the subtraction in the comparison itself: “After subtracting the share expected to look round in dollars by chance, the dollar share was above the share at 10,000 sats but below the share at 1,000 sats.”"
+   "rule": 10,
+   "where": "Bluesky part 3, X part 3, YouTube results paragraph",
+   "problem": "\"Amounts below 10,000 sats can't pass the 10,000-sat test\" gives the mechanical limit but leaves its implication unstated: the comparison can partly reflect how the test is built. The study does not establish how much this affects the result.",
+   "fix": "After that sentence, add: \"Part of the difference may come from how the bitcoin test works. How much, this data can't say.\""
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky parts 1–2, X parts 1–2 and YouTube description",
-   "problem": "“Near a round dollar figure” and “worth under $100” leave out how dollar values were assigned. The study used the day's closing price for both, and counted amounts within 1% of selected round dollar figures, not every figure a reader might consider round.",
-   "fix": "Say “worth under $100 at that day's closing price” and “within 1% of one of the study's round dollar figures”."
+   "rule": 5,
+   "where": "Video alt text, 2014–2026 line chart",
+   "problem": "The description says the bitcoin shares \"fall\" but omits two useful qualifications from the study's chart caption: small amounts carrying data may inflate the 2023 bitcoin shares, and the chart scale stretches small numbers.",
+   "fix": "Add: \"Small pieces carrying data on the blockchain may inflate the bitcoin shares in 2023. The scale stretches small numbers so all three lines stay visible.\""
   },
   {
    "id": "F6",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, X and YouTube",
-   "problem": "All three versions repeat the same opening, “In 2025, small pieces of bitcoin”, and nearly all the same copy. The study link and YouTube sign-off are the main differences.",
-   "fix": "Keep the 2025 comparison in one version. Lead another with the published decline from 21.5% in 2015–19 to 6.7% in 2022–26 for exact multiples of 1,000 sats, and use the 2025 figures in the YouTube description to explain why the two bitcoin measures give different answers."
+   "rule": 0,
+   "where": "Bluesky part 2, X part 2, YouTube methods paragraph",
+   "problem": "\"Including change\" relies on the reader knowing what change means in a bitcoin transaction.",
+   "fix": "Use \"including bitcoin sent back to the sender as change.\""
   }
  ],
  "could_not_verify": [
-  "The study does not verify that the video uses an AI-generated voice, that the narration matches the on-screen words, or that the rendered charts retain their sources, units, date ranges and captions."
+  "The supplied materials do not include the rendered video or audio, so they do not establish that an AI-generated voice reads the on-screen words or that the displayed charts retain the source, units, dates and captions described in the alt text."
  ],
  "responses": {}
 }
