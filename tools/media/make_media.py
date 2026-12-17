@@ -535,7 +535,12 @@ def changed_only(items, ref):
     def touched(s):
         dirs = [s.get('study_dir')] if s.get('study_dir') else []
         return any(f == s['file'] or any(f.startswith(x.rstrip('/') + '/') for x in dirs) for f in files)
-    return [(st, s) for st, s in items if touched(s)]
+    def published(s):
+        # Founder, Dec 16, 2026: no narration (audio, video) before a page is published, so nothing is paid for or
+        # made twice. A page that is not yet on the base branch is a new release: it is narrated by the main-branch
+        # catch-up after it merges. Edits to pages already published are narrated in the pull request as before.
+        return subprocess.run(['git', 'cat-file', '-e', f'{ref}:{s["file"]}'], cwd=ROOT, capture_output=True).returncode == 0
+    return [(st, s) for st, s in items if touched(s) and published(s)]
 
 
 def main(argv):

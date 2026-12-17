@@ -8,10 +8,92 @@ check.py: checks every post in distribution/queue/ against the playbook's rules 
 Runs on every pull request that touches the queue (.github/workflows/distribution-check.yml). Standard library only.
 Passing this check does not approve a post: the founder's merge does.
 """
-import datetime as dt, os, sys
+import datetime as dt, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import plain_words as pw
+
+# Founder, December 16, 2026: every social post meets the reading standard (a reader who knows only what bitcoin is can
+# repeat it; any jargon is explained where it appears). Same term list as the page top (tools/plain_words.py). A term is
+# allowed when an explanation in brackets follows it straight away, e.g. "fee rate (the fee per unit of block space)".
+# Posts scheduled before the rule were already sent and are not checked.
+PLAIN_FROM = dt.datetime(2026, 12, 17, tzinfo=dt.timezone.utc)
+PLAIN_RE = getattr(pw, 'PAGE_TOP_RE', pw.PLAIN_TOP_RE)
+
+
+# Founder, Dec 16, 2026: every post stands on its own. A post (or a thread's first part) never opens by answering a
+# question the reader can't see ("Yes, strongly: ...", "Small coins, yes: ...", "Partly: ..."), the page's short answer.
+ANSWER_OPENER = re.compile(r"^\s*(?:(?:yes|no|partly|mostly|not really|not clearly|somewhat|largely|only partly)\b[^.?!\n]{0,25}?[,:;.]"
+                           r"|[^.?!\n]{0,40}?,\s*(?:yes|no)\s*[:;,])", re.I)
+
+
+def check_standalone(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < PLAIN_FROM:
+        return []
+    out = []
+    for platform in post.platforms:
+        parts = post.parts(platform)
+        if parts and ANSWER_OPENER.match(parts[0].get('text', '')):
+            out.append(f'standalone: the {platform} text opens by answering a question the reader never sees '
+                       f'("{parts[0]["text"][:40]}..."); open with the plain finding, or ask the question first')
+    return out
+
+
+# Founder, Dec 16, 2026: Grade 8 is a GUIDE for posts, not a rule, so this only warns. Flesch-Kincaid grade on the
+# longest platform text, links removed. Long sentences are the usual cause: split them. No examples needed in short posts.
+GRADE_GUIDE = 8.0
+
+
+def _syllables(w):
+    w = re.sub(r'[^a-z]', '', w.lower())
+    if len(w) <= 3:
+        return 1 if w else 0
+    w = re.sub(r'^y', '', re.sub(r'(?:[^laeiouy]es|ed|[^laeiouy]e)$', '', w))
+    return max(1, len(re.findall(r'[aeiouy]{1,2}', w)))
+
+
+def reading_grade(text):
+    text = re.sub(r'https?://\S+|#\w+', '', text)
+    sents = [s for s in re.split(r'(?<=[.!?])\s+|\n{2,}', text) if re.search(r'[A-Za-z]', s)]
+    words = re.findall(r"[A-Za-z][A-Za-z'’-]*|\d[\d,.%]*", text)
+    if not words:
+        return 0.0
+    syl = sum(_syllables(w) if w[0].isalpha() else 2 for w in words)
+    return 0.39 * len(words) / max(1, len(sents)) + 11.8 * syl / len(words) - 15.59
+
+
+def warn_grade(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < PLAIN_FROM:
+        return []
+    texts = {pl: ' '.join(p.get('text', '') for p in post.parts(pl)) for pl in post.platforms}
+    if not texts:
+        return []
+    pl, text = max(texts.items(), key=lambda kv: len(kv[1]))
+    g = reading_grade(text)
+    return [f'reading grade {g:.1f} ({pl}) is above the Grade {GRADE_GUIDE:.0f} guide; shorter sentences and plainer '
+            'words help'] if g > GRADE_GUIDE else []
+
+
+def check_plain(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < PLAIN_FROM:
+        return []
+    out, seen = [], set()
+    for platform in post.platforms:
+        for part in post.parts(platform):
+            text = part.get('text', '')
+            for m in PLAIN_RE.finditer(text):
+                term = m.group(0).lower()
+                if text[m.end():m.end() + 2] == ' (' or term in seen:
+                    continue
+                seen.add(term)
+                out.append(f'plain language: "{m.group(0)}" ({platform}) is jargon a newcomer can\'t read; say it plainly '
+                           'or explain it in brackets right after it (PLAYBOOK 7c, founder rule Dec 16, 2026)')
+    return out
 
 
 def check_narrated(posts, published):
@@ -37,6 +119,8 @@ def main(argv):
         print(f'ERROR {e}')
     for post in posts:
         E, W = q.check_post(post, published)
+        E += check_plain(post) + check_standalone(post)
+        W += warn_grade(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
@@ -60,7 +144,8 @@ def main(argv):
                     for img in part.get('images', []):
                         if platform != 'x':
                             print(f'    [image {img["file"]}] alt: {img.get("alt", "")}')
-    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published):
+    import retract
+    for e in q.check_slots(posts) + q.check_releases() + check_narrated(posts, published) + retract.check():
         print(f'ERROR {e}')
         bad = True
     print(f'\n{len(posts)} post(s) checked: {"FAILED" if bad else "passed"}')
