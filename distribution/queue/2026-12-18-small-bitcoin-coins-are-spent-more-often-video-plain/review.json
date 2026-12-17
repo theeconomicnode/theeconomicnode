@@ -1,108 +1,132 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "1695ecea8abc726cccf7eaacc27313ee1be663b3a1196933e0dfee0de0f4ef50",
+ "post_sha256": "2dd9e7e5ad2ce44bad12035a885d01357577c7cdf420d557811b379e2cee2359",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "bfd096d0f1c41b6e716a9eb96d9c911da928df02bcba2c2422a22141bc2ec122",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0387,
+ "reviewed_with": 1,
+ "cost_usd": 0.0954,
  "usage": {
-  "prompt_tokens": 23300,
-  "completion_tokens": 6950,
-  "total_tokens": 30250,
+  "prompt_tokens": 21851,
+  "completion_tokens": 5170,
+  "total_tokens": 27021,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2414,
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4167,
+   "reasoning_tokens": 3337,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description and video title convey the same-age finding, and YouTube explains the spending measure clearly. Tighten the Bluesky rate wording and the title card, and retain the study's limits on how confidently the results can be interpreted.",
+ "verdict": "Hold publication: all three versions say that bitcoin overall moves less, but the study measured only movement from eligible coins already present at the start of each three-month period. The Bluesky and X versions also need to define which small coins the finding covers and give the periods compared.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and X part 1; YouTube description",
-   "problem": "“Small bitcoin coins are spent more often” reports the observed contrast, but the copy does not say that the result passed the study's test only narrowly.",
-   "fix": "Add: “The small-coin result passed the test we set, but narrowly.”"
+   "where": "Bluesky and X parts 1–3; YouTube opening and slowdown paragraph",
+   "problem": "“Yet bitcoin overall is spent less” and “why does bitcoin overall move less?” present a result about all bitcoin movement. The study follows only coins of 1,000 sats or more already present at each three-month start. Bluesky and X give the start-of-period restriction only in part 3 and never give the minimum size; YouTube gives both restrictions, but its opening and its question still state the broader claim.",
+   "fix": "Replace “Yet bitcoin overall is spent less” with “Less bitcoin was spent from coins of 1,000 sats or more already there at the start of each three-month period.” Replace “why does bitcoin overall move less?” with “Why did less bitcoin move from those coins?”"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky part 2",
-   "problem": "“As a yearly rate from three-month counts” signals a rate, but “bitcoin worth about the coins' whole value was spent in 2016–17” can still read as an amount directly observed over that window. This is a yearly pace calculated from the amount of bitcoin spent over three months, not a count of coins or a stock followed through a year.",
-   "fix": "Use the YouTube wording: “Across all coin sizes in the study, we measured spending over three months and turned it into a yearly rate. At that pace, bitcoin worth about their whole value would have been spent in a year in 2016–17, compared with about two thirds in 2023–25.”"
+   "where": "Bluesky and X part 1",
+   "problem": "“Small bitcoin coins are spent more often than same-age coins used to be” leaves “small” unbounded. This reads as a finding about all small pieces, including those below 1,000 sats, which the study excluded. It also leaves the two comparison periods unstated.",
+   "fix": "Say “Of the coins already there at the start of each three-month period, those from 1,000 sats to under 0.01 BTC were spent more often in 2023–25 than coins of the same age in 2013–16.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky part 2 and YouTube description",
-   "problem": "The drop to “about two thirds” is supported. Neither version says that the study could not settle how much of the slowdown was due to older coins, the key limit on interpreting that comparison.",
-   "fix": "Add: “How much is just older coins? Not settled.”"
+   "rule": 3,
+   "where": "Bluesky and X part 2; YouTube slowdown paragraph",
+   "problem": "“Part of it is that coins got older” gives the interpretation before explaining what was compared. “Older coins alone would explain about half the slowdown, but the range runs from 39% to 96%” gives the right figures, but leaves out the assumption behind the estimate and what makes it vary.",
+   "fix": "Say “If coins of each age had kept being spent as often as in 2013–16, older coins alone would explain about half of the slowdown from 2016–17 to 2023–25. The estimate runs from 39% to 96%, depending on which three-month periods are included.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 2,
-   "where": "Video title card, as transcribed in video alt",
-   "problem": "“Small bitcoin coins are spent more often” leaves out “than coins of the same age,” and “spending from existing bitcoin” does not say which existing coins are counted. The descriptions and charts supply this context, but the card alone sounds broader.",
-   "fix": "Use “Small coins are spent more often than coins of the same age used to be” and identify the slowdown as spending from coins already there at the start of each three-month period, with the 1,000-sat minimum."
+   "where": "Bluesky and X part 1; YouTube small-coin finding",
+   "problem": "The unqualified “were spent more often” reports the observed direction but drops the study's caution that the small-coin result passed its test only narrowly.",
+   "fix": "Add “This passed the test we set, but only narrowly.”"
   },
   {
    "id": "F5",
    "severity": "major",
-   "rule": 5,
-   "where": "Video charts",
-   "problem": "The supplied summaries give date ranges but do not show source credits or mark 2026 as partial. “Actual value velocity” also does not state the third chart's unit or denominator. The alt says the published captions are present, but the render is not supplied.",
-   "fix": "Keep the published captions and source credit on all three charts, mark “2026 to December 11, a partial year,” and retain the third chart's unit line: “Bitcoin spent each year from existing coins, as a share of those coins, 2012 to 2026.”"
+   "rule": 3,
+   "where": "Bluesky and X part 1; YouTube opening and small-coin finding",
+   "problem": "“Coins are spent more often” can sound like the same piece was spent repeatedly. The definition explains what a coin is, but not that each coin is used up when it is spent. The descriptions also omit the approved figure that makes the count comparison concrete.",
+   "fix": "Add “A coin can be spent only once. The difference was about one extra spend a year for every five or six small coins.”"
   },
   {
    "id": "F6",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky and X part 1",
-   "problem": "The evidence sentence says “more often in 2023–25 than in 2013–16” without repeating the same-age comparison from the opener. “1,000 sats+” and “Own-wallet moves count” are also less plain than the published wording.",
-   "fix": "Use “1,000 sats or more,” “than coins of the same age in 2013–16,” and “Moving coins between your own wallets counts as spending.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "YouTube slowdown paragraph",
+   "problem": "“Bitcoin worth about the coins' whole value was spent in a year in 2016–17” can read as an actual year of spending from one starting set of coins. The figures are yearly rates calculated from three-month spending, averaged over the periods compared.",
+   "fix": "Say “We count how much bitcoin is spent from those coins in each three-month period, then turn that into a yearly rate. At that pace, the amount spent in a year fell from about the coins' whole value in 2016–17 to about two thirds in 2023–25.”"
   },
   {
    "id": "F7",
    "severity": "minor",
-   "rule": 8,
-   "where": "X part 1",
-   "problem": "“Were spent more often” gives the direction and dates but not the size of the difference. The thresholds describe which coins were studied, not the result.",
-   "fix": "Include “about one extra spend a year for every five or six coins.”"
+   "rule": 0,
+   "where": "YouTube description, slowdown paragraph",
+   "problem": "“So why does bitcoin overall move less?” starts the interpretation before the description gives the evidence for the fall; the comparison from about the coins' whole value to about two thirds comes at the end of the paragraph.",
+   "fix": "Put the 2016–17 to 2023–25 spending comparison before the explanation about older coins."
   },
   {
    "id": "F8",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube sign-off",
-   "problem": "“The Economic Node: understanding Bitcoin's economy, one finding at a time” embeds the house promise in a different sentence instead of using it unchanged.",
-   "fix": "Use the exact promise line as its own sentence: “Understanding Bitcoin's economy, one finding at a time.”"
+   "severity": "major",
+   "rule": 2,
+   "where": "Video title card, as quoted in the alt text",
+   "problem": "“Small bitcoin coins are spent more often” drops the comparison with coins of the same age. The video title supplies that comparison, but the title card can read as a finding about small coins without adjusting for their age.",
+   "fix": "Use the published chart caption: “Small coins are spent more often than coins of the same age used to be.”"
   },
   {
    "id": "F9",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, all three charts",
+   "problem": "“Each with its published caption” does not identify the source in the supplied description. The ranges “2014 to 2026” and “2012 to 2026” also omit that the last year is partial. The supplied alt text does not establish what appears on screen.",
+   "fix": "Retain the published captions and source line on screen and include the source and cutoff in the alt text: “Source: The Economic Node. Existing coins only; coins, not people. 2026 is to December 11, a partial year.”"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, third chart",
+   "problem": "“Actual value velocity of existing coins falls from about 0.99 … to 0.63” gives the numbers without saying what they measure.",
+   "fix": "Use the published unit: “Bitcoin spent each year from existing coins, as a share of those coins.”"
+  },
+  {
+   "id": "F11",
    "severity": "minor",
-   "rule": 4,
+   "rule": 5,
+   "where": "Video alt text, first chart",
+   "problem": "“0.01–1 BTC and 1 BTC or more” makes the two size groups appear to overlap at exactly 1 BTC.",
+   "fix": "Use “0.01 to under 1 BTC and 1 BTC or more.”"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "rule": 3,
    "where": "Claim table",
-   "problem": "“The share of bitcoin spent each year from coins of 1,000 sats or more” leaves the denominator implicit, and the finding sentence cited does not document the rate or its population on its own.",
-   "fix": "Use “Bitcoin spent each year from existing coins, as a share of those coins,” keep the 1,000-sat and start-of-period limits, and cite the published value table and measurement description."
+   "problem": "“The share of bitcoin spent each year from coins … fell” could mean those coins accounted for a falling share of all spending. The denominator is the value of the eligible coins themselves. The cited “finding_sentence” does not establish the size limits, periods or yearly measure.",
+   "fix": "Use “Bitcoin spent each year from existing coins, as a share of those coins.” Cite the page's measurement paragraph and the “Value velocity by window” table for the slowdown, and study.json's “discovery.sentence” for the small-coin comparison."
   }
  ],
  "could_not_verify": [
-  "Whether the video is captioned and has no sound, and whether its chart artwork retains the published captions, credits, units and partial-year labels.",
-  "Whether “CC BY 4.0” applies to the video. The source specifies CC0 for data and MIT for code, but does not give a video licence."
+  "Whether the video is silent and captioned, and whether the three charts actually display their published captions, units, date ranges and source lines. Only the title and alt text were supplied, not the video.",
+  "Whether CC BY 4.0 applies to the video. The study source specifies CC0 for the data and MIT for the code, but does not state a video licence."
  ],
  "responses": {}
 }
