@@ -57,6 +57,15 @@ class ReadingPaths(unittest.TestCase):
         self.assertIn('2 studies · 1 published so far', page); self.assertNotIn('c/', page)
         self.assertIn('not a chain of proven steps', page)
 
+    def test_short_topic_names(self):
+        self.d = repo([path([{'study': 'a', 'why': 'It counts coins.'}])], {'a': self.sj})
+        reg = {'studies': [{'slug': 'a', 'title': 'A study', 'published': True}]}
+        page = RP.body({'research_themes': {'questions': THEMES, 'short': {THEMES[0]: 'Money'}}}, self.d, reg, [])
+        self.assertIn('data-g="0">Money <b>', page); self.assertIn(f'id="g0-h">{THEMES[0]}</h2>', page)
+        self.assertEqual(RP.check_short({'questions': THEMES, 'short': {'_note': 'x', THEMES[0]: 'Money'}}), [])
+        self.assertTrue(RP.check_short({'questions': THEMES, 'short': {'Other': 'Money'}}))
+        self.assertTrue(RP.check_short({'questions': THEMES, 'short': {THEMES[0]: 'A name far too long for a phone chip'}}))
+
     def test_path_without_published_study_is_left_out(self):
         self.d = repo([path([{'study': 'b', 'why': 'It asks about prices.'}])], {})
         self.assertEqual(RP.visible(self.d, {'studies': []}, [{'slug': 'b', 'title': 'B', 'date': '2026-12-24'}]), [])
