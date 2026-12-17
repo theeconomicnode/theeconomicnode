@@ -51,13 +51,13 @@ def full_text(doc):
 
 
 def call(TR, key, system, user):
-    """One synchronous chat completion with the translation review's model and key (that tool now uses the Batch API,
+    """One synchronous chat completion with this job's model (tools/review_models.json) and the translation review's key (that tool now uses the Batch API,
     which takes hours; a post review runs while the pull request waits)."""
     # The fixed brief and voice guide come first with one explicit cache breakpoint (TR.cached_messages), so only that
     # prefix is written to OpenAI's prompt cache and later calls in the run read it cheaply. If OpenAI ever rejects the
     # cache fields, the call is repeated without them.
     for cache in (True, False):
-        body = {'model': TR.MODEL, 'reasoning_effort': 'high', 'response_format': {'type': 'json_object'},
+        body = {'model': ROUTE['model'], 'reasoning_effort': ROUTE.get('effort') or 'high', 'response_format': {'type': 'json_object'},
                 **TR.cached_messages(system, user, cache=cache)}
         try:
             return TR.api(key, 'POST', '/chat/completions', json.dumps(body, ensure_ascii=False).encode(),
@@ -207,6 +207,10 @@ def write_md(p, rec, cost, shared):
 
 
 TR_MODEL = ['']
+sys.path.insert(0, os.path.dirname(HERE))
+import review_models as RM   # noqa: E402  model per review job, changed only after the eval (founder, Dec 17, 2026)
+ROUTE = RM.route('posts')
+PRICE = RM.price(ROUTE['model'])   # batch USD per 1M tokens (input, output)
 
 def record(batch, msg, u, cost, bsha, source_sent):
     """Writes the reviews that one call returned (several posts on the same source share a call)."""
@@ -249,7 +253,7 @@ def submit_batch(TR, key, system, requests, bsha):
     lines, items = [], []
     for n, (batch, user, src_sent) in enumerate(requests):
         cid = f'p{n}'
-        lines.append(TR.request_line(cid, system, user))
+        lines.append(TR.request_line(cid, system, user, effort=ROUTE.get('effort'), model=ROUTE['model']))
         items.append({'id': cid, 'source_sent': src_sent, 'posts': [{'post': p.id, 'post_sha256': post_sha(p)} for p, _ in batch]})
     b = uuid.uuid4().hex
     body = (f'--{b}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\nbatch\r\n'
@@ -296,7 +300,7 @@ def collect(TR, key):
             continue
         body = res['response']['body']
         u = body.get('usage', {})
-        cost = u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1]   # batch rate
+        cost = u.get('prompt_tokens', 0) / 1e6 * PRICE[0] + u.get('completion_tokens', 0) / 1e6 * PRICE[1]   # batch rate
         print(f'Review call for {len(it["posts"])} post(s): about ${cost:.3f} billed; usage {json.dumps(u, sort_keys=True)}')
         batch = []
         for x in it['posts']:
@@ -329,7 +333,7 @@ def main(argv):
         STATE = os.path.join(OUT[0], '_batch.json')
     sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'translate'))
     import review as TR   # the translation review's OpenAI call and model
-    TR_MODEL[0] = TR.MODEL
+    TR_MODEL[0] = ROUTE['model']
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     system = system_prompt()
     bsha = brief_sha()
@@ -397,7 +401,7 @@ def main(argv):
                 print(f'Review call for {ids} failed ({type(e).__name__}); the next run reviews them again.')
                 continue
             u = res.get('usage', {})
-            cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * TR.PRICE[0] + u.get('completion_tokens', 0) / 1e6 * TR.PRICE[1])   # PRICE is the batch rate; synchronous is about twice
+            cost = 2 * (u.get('prompt_tokens', 0) / 1e6 * PRICE[0] + u.get('completion_tokens', 0) / 1e6 * PRICE[1])   # PRICE is the batch rate; synchronous is about twice
             print(f'Review call for {len(batch)} post(s): about ${cost:.3f} billed; usage {json.dumps(u, sort_keys=True)}')   # read by the monthly API cost check
             record([p for p, _ in batch], res['choices'][0]['message']['content'], u, cost, bsha, bool(src))
     if a.batch and requests:

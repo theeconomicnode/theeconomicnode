@@ -1,0 +1,20 @@
+name: "Review routing check"
+# Free check (founder decision, Dec 17, 2026): a change to a reviewer's model, effort or prompt must carry a passing
+# eval (tools/review_models.py check). Fix: dispatch review-evals.yml on main with ref = this branch; it records the
+# result on the branch when the score holds or rises.
+on:
+  pull_request:
+    paths: ['tools/review_models.json', 'tools/review_models.py', 'tools/review_evals.py', 'tools/distribute/brief-posts.md',
+            'distribution/VOICE.md', 'tools/translate/brief-translation.md', '.github/workflows/review-*.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest tools/test_review_evals.py
+      - run: python3 tools/review_models.py check
