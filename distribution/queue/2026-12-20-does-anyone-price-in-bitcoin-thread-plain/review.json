@@ -1,0 +1,100 @@
+{
+ "post": "2026-12-20-does-anyone-price-in-bitcoin-thread-plain",
+ "post_sha256": "efe551ced4aa33bfba24443ab25f7fed67ad04cb0570384fd59b64b5afcbb943",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0874,
+ "usage": {
+  "prompt_tokens": 23617,
+  "completion_tokens": 4014,
+  "total_tokens": 27631,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2843,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Block pending edits. The figures match the study, but the thread overstates which data-carrying entries were excluded and leaves its price measure unexplained.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Entries that carry data” says the study excluded all such entries. It excluded entries set aside to record data rather than send bitcoin, but could not separate small pieces of bitcoin carrying inscriptions from the rest of the count.",
+   "fix": "Replace “entries that carry data” with “entries that record data instead of sending bitcoin”."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, parts 2–3",
+   "problem": "“At each day's closing price” leaves a financial term unexplained. It also appears only beside the rounding result, although the same price determines which pieces are “under $100”.",
+   "fix": "In part 2, say “worth under $100 at the end of the day”. In part 3, say “using bitcoin's dollar price at the end of each day”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“A round dollar figure” does not say that the study used a specific set of figures, and “round to 10,000 sats, 5.6% to 1,000 sats” can sound as though amounts were rounded to the nearest step. The bitcoin counts require exact multiples.",
+   "fix": "Say “within 1% of one of the round dollar figures we tested, such as $50” and “2.0% were exact multiples of 10,000 sats and 5.6% were exact multiples of 1,000 sats”. Keep the subtraction for chance."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Can't see Lightning or prices” is too broad. The blockchain can show transactions that fund or settle Lightning payments, but not the individual payments. The study uses bitcoin prices; what it cannot see is what goods or services are priced in.",
+   "fix": "Say “Individual Lightning payments aren't visible on the blockchain. Round amounts don't show what goods or services are priced in.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1 and part 2 chart",
+   "problem": "The opening asks whether bitcoin is becoming “the money people count in”, and the chart describes the 10,000-sat share falling “from about 31% to under 1%”. Flag for human approval: the fixed 10,000-sat step became harder for small amounts to meet as bitcoin's price rose, so part of the decline may reflect the test rather than a change in behaviour.",
+   "fix": "Add: “Amounts below 10,000 sats can't pass that test. As bitcoin's price rose, more small amounts fell below that step. We can't tell how much of the decline this explains.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 2 image alt",
+   "problem": "“Source: The Economic Node, own full node” identifies the blockchain data but drops the chart's published run attribution and does not identify the price data behind the dollar line.",
+   "fix": "Use “Source: The Economic Node, main run of December 10, 2026. Daily US dollar closing prices from Bitview.”"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, thread order",
+   "problem": "After the question, the thread goes from “We looked at one clue” to the caveat and then to eligibility filters. The reader does not get the measured answer until part 3.",
+   "fix": "Put the 2025 comparison, with its population and both sat measures, after the opening question. Follow it with the caveat, then keep the study link last where applicable."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 2 image",
+   "problem": "The supplied “part 2 image alt” indicates a chart attachment, but X versions are text only.",
+   "fix": "Remove the X chart attachment and its alt text."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the images themselves retain the chart's source, units, dates and caption; only alt text was supplied.",
+  "Whether the separately cited “Launch thread (reviewed)” was reviewed. The published study independently supports the numerical claims."
+ ],
+ "responses": {}
+}

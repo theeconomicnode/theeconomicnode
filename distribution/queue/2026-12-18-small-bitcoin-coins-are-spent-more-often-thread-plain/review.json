@@ -1,0 +1,91 @@
+{
+ "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-thread-plain",
+ "post_sha256": "5452a55621c968bbb46de50f8fdfed40b317f2d93d617ae6e8fc669f6523d8c2",
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-17",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "bfd096d0f1c41b6e716a9eb96d9c911da928df02bcba2c2422a22141bc2ec122",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0418,
+ "usage": {
+  "prompt_tokens": 23710,
+  "completion_tokens": 7787,
+  "total_tokens": 31497,
+  "prompt_tokens_details": {
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4801,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No publication blocker in the thread copy. The comparisons keep their measured population and periods, but the thread leaves its opening question unanswered and omits the distinction between coin age and holding time.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X parts 1 and 3",
+   "problem": "“Is bitcoin spent less because people hold it longer, or just because coins got older?” sets up an explanation for the slowdown. Part 3 reports how much spending fell, but not what the study could and could not settle about ageing.",
+   "fix": "After the slowdown comparison, add: “Older coins alone would explain about half of the slowdown, but the range runs from 39% to 96%.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The opening contrasts “people hold it longer” with “coins got older.” Saying that moves between one's own wallets count as spending helps distinguish moves from payments, but it does not tell readers that coin age cannot measure anyone's holding time.",
+   "fix": "Add: “A coin's age is not how long anyone held bitcoin.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“About one extra spend a year for every five or six coins” is the published estimate, but the thread omits that the small-coin result passed the study's test narrowly.",
+   "fix": "Add: “This passed the test we set, but only narrowly.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 2 chart material",
+   "problem": "The alt gives the units, the comparison period and the display range, but “2014 to 2026” does not tell readers that 2026 is partial. No source credit or published caption is shown in the supplied chart material.",
+   "fix": "Retain the caption “Small coins are spent more often than coins of the same age used to be,” the credit “Source: The Economic Node. Existing coins only; coins, not people,” and the note “2026 to December 11, a partial year.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 2 image alt",
+   "problem": "“0.01–1 BTC and 1 BTC or more” can make the two larger groups appear to overlap at 1 BTC.",
+   "fix": "Use “0.01 to under 1 BTC” and “1 BTC or more.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X part 2",
+   "problem": "The supplied “image alt” indicates a chart attachment, although the house format for X is text only.",
+   "fix": "Keep the X part as text only. Use the chart and its alt on Bluesky and Nostr."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "rule": 2,
+   "where": "Claim table, first claim",
+   "problem": "“The share of bitcoin spent each year” is less precise than the thread itself: the study compares averages of three-month spending rates expressed as yearly rates, not shares measured by following coins for a full year.",
+   "fix": "Say that the yearly rate fell from 2016–17 to 2023–25. Cite the methods for the three-month measurement and the two period averages."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the attached chart retains its source credit, caption, units, date range and partial-year note on the rendered platforms."
+ ],
+ "responses": {}
+}
