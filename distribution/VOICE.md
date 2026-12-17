@@ -51,6 +51,7 @@ These are defaults, not a template. A finding that is interesting enough can lea
 3. Explain the mechanism so a newcomer can say it back. Test: could someone interested in Bitcoin, but new to mining (or fees, or addresses), explain the question to a friend after one read?
 4. Never assume the answer. "Why does nobody do it?" assumes the result; "we checked whether they do" does not.
 5. The answer comes straight after. No teasing.
+6. Keep technical precision in the opening. The first sentences decide what readers think the study established, so plain wording must still be exact: an output (an amount recorded on the network) is not necessarily a payment, a coin moving does not identify a person or a decision, and a change in how often blocks arrive is not a change in the block size limit. Use the plain word that is also true ("amounts recorded on the network", "the block space arriving each day"), not the one that is merely easier.
 
 **Comparisons and analogies** (a comparison with other markets, an everyday example) are welcome when they make a mechanism easier to grasp. They must be economically accurate, worded as a comparison ("the same puzzle shows up wherever..."), and never presented as something the study shows. The editorial reviewer checks every one.
 
@@ -73,6 +74,10 @@ The goal is that readers finish the study.
 - Keep the method visible and readable: what we compared, and the bar we set before looking. Detail goes to "Methods and full results".
 - Explain each limit so a reader understands it, and say what it means for them ("an average can hide some miners slowing down while others speed up"), not only that it exists.
 - End with a real open question, where one exists.
+- Say why the finding matters for how a reader understands Bitcoin as an economic system: one concrete step beyond what happened (what it changes about a common reading, a price, a habit or a claim), within the evidence.
+- When a study turns on two different comparisons, name the two questions plainly early on (for example: "are coins of a given age spent less often?" and "has the stock of coins got older?") and tie each chart and comparison to its question.
+- Vary the structure. "The surprising part", "The strongest counterargument" and "What it means" are tools, not a required sequence. Use a section when it helps this study; name headings after what they say; don't give every article the same rhetorical run.
+- Keep a technical word where it is the right one and explain it at first use, close to where a reader could misread it ("spent" counts moves between one owner's own wallets).
 - Sentences around 15 to 20 words on average. Grade 8 is a guide for pages, grade 6 for posts.
 - Don't shorten the research to make it easier to read. Make the reasoning easier to follow.
 
@@ -80,11 +85,12 @@ The goal is that readers finish the study.
 
 | Say | Don't say (unless the study shows it) |
 |---|---|
-| amounts sent, coins moved, outputs (explained) | payments, purchases, savings, people spending |
+| amounts recorded on the network, small transaction outputs, coins moved, outputs (explained) | amounts sent (in openings and findings), payments, purchases, savings, people spending |
 | no sign, no meaningful, we could not detect | didn't happen, never, proves it doesn't |
 | went with, rose when, was more common on | caused, made, drove |
 | one possibility is, could come from | because people wanted, panicked, chose |
 | transactions from the old format grew rarer | users left, the format died |
+| the block space arriving each day | the room for transactions (as if the limit changed) |
 
 ## 6. Words and sentences
 
@@ -123,14 +129,16 @@ The goal is that readers finish the study.
 ## 9. Check before you submit
 
 1. Could a newcomer explain the question and the answer back after one read?
-2. Does the opening use only facts in the study, with no motive the data can't show?
+2. Does the opening use only facts in the study, with no motive the data can't show, and is every plain word in it also technically exact (an output is not a payment; a coin is not a person)?
 3. Is every headline word as strong as the finding, and no stronger?
 4. Is the finding 30 words or fewer, and does it answer the opening?
 5. Does each section lead with its main point, and each results section with its result?
 6. Is every comparison accurate and worded as a comparison?
-7. Are the limits explained plainly, with what each one means for the reader?
+7. Are the limits explained plainly, with what each one means for the reader? Are they part of the story, making the uncertainty understandable rather than hiding it?
 8. Is any word on the never list, or any number not in the study?
 9. Would a researcher still find the evidence and the full method?
+10. Does the page say why the finding changes how a reader should understand Bitcoin as an economic system?
+11. Does the structure fit this study, rather than repeating the same section run as every other article?
 
 ## How it is checked
 
