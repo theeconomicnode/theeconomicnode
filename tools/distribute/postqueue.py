@@ -45,6 +45,26 @@ FOUNDER_EXCEPTIONS = {
         'founder, Dec 12 2026 20:33Z: release #9 today at 4 PM New York, posts aligned with the page going live',
     '2026-12-10-does-anyone-price-in-bitcoin-bank-money-vs-unit':
         'sent at 14:50Z on Dec 12, before the founder moved #9 to that day',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-10-does-anyone-price-in-bitcoin-discovery':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-shared-gain':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-day-by-day':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-cheap-end':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
+    '2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-time-warp':
+        'founder, Dec 17 2026 17:18Z: "get all out": held posts rewritten and sent as a second post on a day at 20:50Z',
 }
 # One-off release days the founder ordered outside the fixed weekdays (by date, with his words). Never add one without him.
 FOUNDER_RELEASE_DAYS = {
