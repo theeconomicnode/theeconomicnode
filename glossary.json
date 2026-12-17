@@ -1,0 +1,276 @@
+{
+ "_note": "TEN operational definitions (founder decision, December 17, 2026; page /glossary/, built by tools/glossary.py). Plain-language entries for our measures and key words. An entry with \"measure\" explains a measures.json registry measure: its version, date and first study come from the registry, and it shows only once the study that introduced the measure is published. Other entries name the published study that first used the term (\"first_used\"). Registry wording never changes in place (a changed definition is a new, dated registry version); fix plain wording here only for clarity, never to change what is counted. Every published registry measure should have an entry (build.py --check warns).",
+ "topics": [
+  {
+   "id": "amounts",
+   "label": "Amounts"
+  },
+  {
+   "id": "spending",
+   "label": "Spending"
+  },
+  {
+   "id": "mining",
+   "label": "Mining and fees"
+  },
+  {
+   "id": "price",
+   "label": "Price"
+  },
+  {
+   "id": "reading",
+   "label": "Reading results"
+  },
+  {
+   "id": "words",
+   "label": "Basic words"
+  }
+ ],
+ "entries": [
+  {
+   "id": "interval-95",
+   "term": "95% interval",
+   "topic": "reading",
+   "plain": "A range around an estimate. It shows how much the estimate could shift.",
+   "how": "In our studies it is the range of values consistent with the data, made by resampling stretches of history. It is not a 95% chance that the true value is inside.",
+   "limits": "An interval reflects the data we have, not every possible source of error.",
+   "first_used": "when-bitcoin-blocks-come-slower-fees-rise"
+  },
+  {
+   "id": "age-standardized-spending-rate",
+   "term": "Age-standardized spending rate",
+   "topic": "spending",
+   "plain": "A spending rate that holds the age of coins fixed, so a pile of older coins does not look like less spending.",
+   "how": "We split coins into age bands and use 2013–16 as the base. Aging-only is the spending we would see if each band kept its 2013–16 rate while the age mix changed. Fixed-mix is the actual rates with the 2013–16 age mix. What is left over is the residual.",
+   "formula": "A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M",
+   "limits": "Results depend on the base period and the age bands. The residual is not a direct measure of behavior.",
+   "measure": "age-standardised-velocity",
+   "registry_version": "1"
+  },
+  {
+   "id": "blocks-per-day",
+   "term": "Blocks per day (block pace)",
+   "topic": "mining",
+   "plain": "How fast blocks arrive during one two-week difficulty period. Bitcoin aims for 144 a day.",
+   "how": "For a complete 2,016-block difficulty period: 2,015 gaps between blocks divided by the days from the first block's timestamp to the last.",
+   "formula": "2015 / ((t_last − t_first) / 86400)",
+   "limits": "Timestamps are set by miners and can be out of order by up to about two hours, which is small against two weeks. It measures pace, not how full the blocks were.",
+   "measure": "blocks-per-day-period",
+   "registry_version": "1"
+  },
+  {
+   "id": "calm-day",
+   "term": "Calm day",
+   "topic": "price",
+   "plain": "A day when the bitcoin price barely moved.",
+   "how": "A UTC day when the natural log of the daily high over the daily low (Kraken XBTUSD) is 0.03 or less, so the price moved about 3% or less.",
+   "formula": "ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar",
+   "limits": "Uses one exchange's price range. A calm day can still hide a large move elsewhere.",
+   "measure": "calm-day",
+   "registry_version": "1"
+  },
+  {
+   "id": "coin",
+   "term": "Coin (output)",
+   "topic": "words",
+   "plain": "A separate piece of bitcoin. A transaction creates it, and a later transaction uses it up whole. A wallet balance is usually several coins.",
+   "how": "Technically an unspent transaction output. A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender's own wallet or comes back as change. We use \"output\" when we count what transactions create, and \"coin\" when we follow one until it is spent. Coins under 1,000 sats are left out of our studies.",
+   "limits": "Coins are not people. We measure coins being used up, not people buying or selling.",
+   "first_used": "small-bitcoin-coins-are-spent-more-often"
+  },
+  {
+   "id": "size-class-coin",
+   "term": "Coin size class (dollars)",
+   "topic": "amounts",
+   "plain": "Whether a single coin is small, mid-sized or large in dollars.",
+   "how": "Value at the day's closing price: small is under $100, mid is $100 to $10,000, large is over $10,000.",
+   "formula": "value_sats × close_usd ÷ 100,000,000, classed <100, 100–10,000, >10,000",
+   "limits": "Daily closing prices mean coins near a line can switch class on a busy day.",
+   "measure": "size-class-output-usd",
+   "registry_version": "1"
+  },
+  {
+   "id": "count-turnover",
+   "term": "Count turnover by size band",
+   "topic": "spending",
+   "plain": "How many of a size band's coins are used up in a year, compared with how many it holds.",
+   "how": "Coins used up per year divided by the average number of unspent coins the band held each day, averaged over years.",
+   "formula": "(outputs used up per year) ÷ mean yearly average daily number of unspent outputs in the band",
+   "limits": "Each coin counts once whatever its value. Waves of dust and spam move it.",
+   "measure": "count-turnover-by-band",
+   "registry_version": "1"
+  },
+  {
+   "id": "difficulty-period",
+   "term": "Difficulty period and difficulty clock",
+   "topic": "mining",
+   "plain": "Every 2,016 blocks, about two weeks, Bitcoin resets how hard mining is. The reset reads the times miners write into their blocks. We call that rule the difficulty clock.",
+   "how": "A period is 2,016 blocks. If the last 2,016 blocks took less than two weeks by their timestamps, mining gets harder. If more, it gets easier.",
+   "limits": "Timestamps are set by miners, not by an outside clock.",
+   "first_used": "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+  },
+  {
+   "id": "frozen-protocol",
+   "term": "Frozen protocol",
+   "topic": "reading",
+   "plain": "The test, written down and locked before it is run.",
+   "how": "The tests, definitions and pass/fail rules are fixed before the confirming run, together with the smallest effect that would matter. Where possible, the record is timestamped on Bitcoin.",
+   "limits": "If the data had already been explored, the study says so, and the result is weaker.",
+   "first_used": "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+  },
+  {
+   "id": "last-day-slowdown",
+   "term": "Last-day slowdown before a reset",
+   "topic": "mining",
+   "plain": "How much slower blocks came on the last day of a difficulty period than on the days before it.",
+   "how": "The natural log of the time the last 144 blocks took, minus a straight line through the five days before, minus the same figure for a day mid-period (a check against chance).",
+   "formula": "ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]",
+   "limits": "It sees the whole network. If different miners did opposite things, they would cancel out.",
+   "measure": "difficulty-reset-last-day-excess",
+   "registry_version": "1"
+  },
+  {
+   "id": "timestamp-shift",
+   "term": "Last-timestamp shift before a reset",
+   "topic": "mining",
+   "plain": "How far forward the last block's recorded time was pushed, compared with where it would otherwise be.",
+   "how": "Measured in seconds per period, from the gap between the last block and its neighbors, compared with the same figure for the other blocks in the period.",
+   "formula": "S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2",
+   "limits": "Timestamps can differ from true time by up to about two hours. This is a network-wide average.",
+   "measure": "difficulty-reset-timestamp-shift",
+   "registry_version": "1"
+  },
+  {
+   "id": "age-at-spending",
+   "term": "Mean age at spending",
+   "topic": "spending",
+   "plain": "How old coins are, on average, at the moment they are spent.",
+   "how": "For coins used up in a period, we take the block height when spent minus the block height when created, and divide by 144 (blocks in a day). Every coin counts equally.",
+   "formula": "mean(spending height − creating height) ÷ 144",
+   "limits": "This is a mean only, and 144 blocks a day is an approximation.",
+   "measure": "age-at-spending",
+   "registry_version": "1"
+  },
+  {
+   "id": "round-in-bitcoin-1k",
+   "term": "Round in bitcoin (1,000 sats)",
+   "topic": "amounts",
+   "plain": "The share of coins whose amount is an exact multiple of 1,000 sats.",
+   "how": "Coins whose amount divided by 1,000 sats leaves nothing over.",
+   "formula": "count(amount mod 1,000 sats = 0) ÷ counted outputs",
+   "limits": "More coins pass by chance than at the 10,000-sat step, and there is no chance correction.",
+   "measure": "round-sats-1k",
+   "registry_version": "1"
+  },
+  {
+   "id": "round-in-bitcoin-10k",
+   "term": "Round in bitcoin (10,000 sats)",
+   "topic": "amounts",
+   "plain": "The share of coins whose amount is an exact multiple of 10,000 sats.",
+   "how": "Coins whose amount divided by 10,000 sats leaves nothing over. Coins under 10,000 sats cannot pass.",
+   "formula": "count(amount mod 10,000 sats = 0) ÷ counted outputs",
+   "limits": "The step is fixed, so it gets stricter for small coins as the price rises.",
+   "measure": "round-sats-10k",
+   "registry_version": "1"
+  },
+  {
+   "id": "round-in-dollars",
+   "term": "Round in dollars (net of chance)",
+   "topic": "amounts",
+   "plain": "The share of coins whose amount is close to a round dollar figure, beyond what chance would give.",
+   "how": "A coin counts if its value at the day's closing price is within 1% of 1, 2, 2.5 or 5 × 10ⁿ dollars, from $0.50. We subtract half the share found 3–5% away, which stands in for chance. Coins under $0.50 stay in the total but are never counted as round.",
+   "formula": "near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50",
+   "limits": "A net estimate, not a count of coins we identified. Daily prices miss some round amounts on wild days. Coins, not payments, so change is included.",
+   "measure": "round-usd-net",
+   "registry_version": "1"
+  },
+  {
+   "id": "sat",
+   "term": "Sat",
+   "topic": "words",
+   "plain": "The small unit of bitcoin: one sat is a hundred-millionth of a bitcoin.",
+   "how": "1 bitcoin = 100,000,000 sats.",
+   "first_used": "does-anyone-price-in-bitcoin"
+  },
+  {
+   "id": "simple-transaction",
+   "term": "Simple transaction",
+   "topic": "amounts",
+   "plain": "A transaction with one or two outputs that is not a consolidation. Our main round-amount numbers use these.",
+   "how": "One or two outputs, not a consolidation. The shape says how a transaction is built. It does not say what it was for. Batches have ten or more outputs and are reported separately.",
+   "limits": "A simple transaction can carry a payment, a withdrawal or a move between a person's own wallets.",
+   "first_used": "does-anyone-price-in-bitcoin"
+  },
+  {
+   "id": "size-band",
+   "term": "Size band",
+   "topic": "spending",
+   "plain": "A group of coins of similar size. We use eight, from 1,000–10,000 sats up to 100 BTC or more.",
+   "how": "Every coin of 1,000 sats or more belongs to one band, set by its size when it is created. A coin never changes band.",
+   "limits": "Bands are fixed in sats, so their dollar value drifts with the price.",
+   "first_used": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
+  },
+  {
+   "id": "smallest-effect",
+   "term": "Smallest effect that matters",
+   "topic": "reading",
+   "plain": "The size of result we decide, before the test, would be big enough to care about.",
+   "how": "Written down in the frozen protocol before the confirming run. A result \"rules out\" an effect when its whole interval stays below that bar.",
+   "limits": "The bar is a judgment about what matters. Some older protocols state it after the fact, and say so.",
+   "first_used": "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
+  },
+  {
+   "id": "count-spending-rate",
+   "term": "Spending rate by count (existing coins)",
+   "topic": "spending",
+   "plain": "The share of existing coins that are spent in a year, counting each coin once whatever its size.",
+   "how": "For each three-month quarter: 4 × (coins spent during the quarter from those that existed at its start) ÷ (number of coins in that group).",
+   "formula": "4 × outputs spent in Q from the Q-start stock ÷ outputs in the Q-start stock",
+   "limits": "Each coin can be spent only once, so this is a rate per starting coin, not repeated spends. Coins created and spent within the quarter are left out.",
+   "measure": "count-velocity-existing-stock",
+   "registry_version": "1"
+  },
+  {
+   "id": "value-spending-rate",
+   "term": "Spending rate by value (existing coins)",
+   "topic": "spending",
+   "plain": "How much of the bitcoin that already exists is spent in a year.",
+   "how": "For each three-month quarter: 4 × (sats spent during the quarter from coins that existed at its start) ÷ (sats in those coins). A figure for several years is the average of its quarters. A value of 0.4 means 40% of those coins' bitcoin would be spent over a year at that pace.",
+   "formula": "4 × Σ sats spent in Q from the Q-start stock ÷ Σ sats in the Q-start stock",
+   "limits": "Leaves out coins created and spent in the same quarter. Counts moves between a person's own wallets. Coins, not people.",
+   "measure": "value-velocity-existing-stock",
+   "registry_version": "1"
+  },
+  {
+   "id": "supported-unresolved",
+   "term": "Supported, unresolved and ruled out",
+   "topic": "reading",
+   "plain": "The plain labels we put on a test result.",
+   "how": "Supported: the result passed the rule we wrote down before the run. Unresolved: the range was too wide, or crossed the bar, so the data could not settle it. Ruled out: the whole range stayed below the smallest effect that matters.",
+   "limits": "Unresolved is not the same as no effect. It means we could not tell.",
+   "first_used": "when-bitcoin-blocks-come-slower-fees-rise"
+  },
+  {
+   "id": "fee-rate-percentile",
+   "term": "Typical fee rate in a period",
+   "topic": "mining",
+   "plain": "What the cheapest tenth, the middle, or the dearest tenth of transactions paid for space in a block, for a two-week period.",
+   "how": "For a difficulty period and a percentile (10th, 50th or 90th): the middle value, over the period's blocks with at least two transactions, of each block's fee rate at that percentile. Fee rates are in sats per virtual byte, a unit of block space.",
+   "formula": "median_blocks( feerate_percentile_q(block) )",
+   "limits": "It shows the rates offered for space, not what any user paid in total. Percentiles count transactions, not their size.",
+   "measure": "period-fee-rate-percentile",
+   "registry_version": "1"
+  },
+  {
+   "id": "value-turnover",
+   "term": "Value turnover by size band",
+   "topic": "spending",
+   "plain": "How often a size band's bitcoin is spent in a year, for the amount it holds.",
+   "how": "Sats spent from the band in a year, divided by the average sats the band held each day. A turnover of 10 means the band spent ten times its average holdings. It does not mean each coin moved ten times.",
+   "formula": "(Σ sats spent from band over the period ÷ years) ÷ mean of yearly average daily stock in sats",
+   "limits": "Turnover of coins, not people. One owner moving a working balance many times raises it.",
+   "measure": "value-turnover-by-band",
+   "registry_version": "1"
+  }
+ ]
+}
