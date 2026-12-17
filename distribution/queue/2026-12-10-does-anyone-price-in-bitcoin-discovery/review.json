@@ -1,6 +1,6 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-discovery",
- "post_sha256": "0bfbdf36972be94f50af2ac06bec482634ac08ee0a33e5968ab0ceb833f73924",
+ "post_sha256": "7165a0fce46f2906b027e72b086dacbe201ba97850e87ed3f683868e67cd3eb5",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,88 +8,72 @@
  "source_sha256": "22d3892d4da107a8e3f53b96055011c6bc7648fa003b8032a56b2ad5f0cecd6d",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0769,
+ "cost_usd": 0.0756,
  "usage": {
-  "prompt_tokens": 23419,
-  "completion_tokens": 3009,
-  "total_tokens": 26428,
+  "prompt_tokens": 23601,
+  "completion_tokens": 2843,
+  "total_tokens": 26444,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cached_tokens": 2357,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1957,
+   "reasoning_tokens": 2013,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication. The figures and pricing caveat match the study, but the opening is broader than the evidence and the first part needs to say plainly which pieces of bitcoin were counted and what counted as round.",
+ "verdict": "Hold for a plain-language fix: “closing price” is unexplained, even though it determines which pieces counted as worth under $100. The 21.5% and 6.7% figures and the caveat about pricing match the study.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“Round bitcoin amounts have faded” states a general decline. The figures that follow establish a decline in the share of small pieces of bitcoin counted in simple transactions, not a decline across bitcoin amounts generally.",
-   "fix": "Delete the opening sentence and lead with the scoped finding that follows."
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“On days with a closing price” uses an unexplained research term and does not tell readers that the study used that price to apply the $100 cutoff.",
+   "fix": "Replace the first sentence with: “We counted pieces recorded on the blockchain and used the recorded bitcoin price in US dollars at the end of each day to see which were worth under $100. We skipped days without that price.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Simple transactions” is a study category, but the first part leaves readers to guess what makes a transaction simple.",
-   "fix": "Replace “made by simple transactions” with “created by transactions that make 1 or 2 separate pieces of bitcoin, excluding those that combine 3 or more pieces into 1”."
+   "severity": "major",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X part 1 and image alt text",
+   "problem": "“The share … averaged 21.5% in 2015–19 and 6.7% in 2022–26” leaves it unclear whether the study averaged the yearly shares or counted all pieces in each period together. It averaged the yearly shares.",
+   "fix": "Say “the yearly share … averaged 21.5% in 2015–19 and 6.7% in 2022–26.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Among small pieces of bitcoin (1,000 sats or more, worth under $100) made by simple transactions” reads as the full population. The study counts eligible pieces recorded on the blockchain and excludes pieces marked as data rather than spendable bitcoin, pieces from the transaction that pays the miner, and pieces from days without a closing price.",
-   "fix": "State that these are pieces recorded on the blockchain and counted on days with a closing price, leaving out pieces marked as data rather than spendable bitcoin and pieces from the transaction that pays the miner."
+   "where": "Bluesky, Nostr and X parts 2–3",
+   "problem": "“We counted pieces recorded on the blockchain” correctly describes what was counted, but the thread leaves out that the count also includes bitcoin returned as change. That helps explain why the figures describe amounts rather than payments.",
+   "fix": "Add: “The count includes bitcoin returned as change, which the data can’t separate.”"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“The share round to 1,000 sats” can be read as the share rounded to the nearest 1,000 sats. The study counts only amounts that are already exact multiples of 1,000 sats.",
-   "fix": "Use “the share with amounts that divide evenly by 1,000 sats”."
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X part 1 image alt text",
+   "problem": "“Source: Does anyone price in bitcoin?, v1.0” names the original version, but the URL points to the supplied published page, which is version 1.2. The figures did not change.",
+   "fix": "Use “Version 1.2” in the source credit on the card and in its alt text wherever the card is retained."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 1 and image alt text",
-   "problem": "“Averaged 21.5% in 2015–19 and 6.7% in 2022–26” does not say what was averaged. These are averages of the yearly shares, not shares calculated by pooling all counted pieces in each period.",
-   "fix": "Use “the yearly share averaged 21.5% in 2015–19 and 6.7% in 2022–26”, retaining the partial-year qualification."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Among pieces of bitcoin worth under $100 and at least 1,000 sats, created by transactions making 1 or 2 new pieces…” puts the full counting rule ahead of the finding in one long sentence.",
+   "fix": "Lead with the decline in amounts that divide evenly by 1,000 sats. Keep the figures, periods and counting rules in the same part, but split them into short sentences."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky, Nostr and X, part 1 image alt text",
-   "problem": "“Source: Does anyone price in bitcoin?, v1.0” points to the published page at v1.2. The changelog says the figures did not change, so the mismatch is in the source label, not the data.",
-   "fix": "Change “v1.0” to “v1.2” in the source credit on the card and in its alt text."
-  },
-  {
-   "id": "F7",
    "severity": "minor",
    "rule": 9,
-   "where": "X, part 1 image",
-   "problem": "“Data discovery card from The Economic Node” identifies an image attachment, but the house format for X is text only.",
-   "fix": "Remove the card and its alt text from X. Keep the finding and caveat in the post text."
-  },
-  {
-   "id": "F8",
-   "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky, Nostr and X, parts 1–2",
-   "problem": "All three versions repeat the same “Round bitcoin amounts have faded” lead, evidence and caveat verbatim. Only the study link differs on X.",
-   "fix": "Give one version a distinct, source-supported angle, such as the finding that the decline still holds when the comparison starts in 2016."
+   "where": "X part 1 image alt text",
+   "problem": "“Data discovery card from The Economic Node” describes an attachment for X, where the house rule is text only.",
+   "fix": "Remove the card and its alt text from X. Keep the X thread text only, without a link."
   }
  ],
  "could_not_verify": [],

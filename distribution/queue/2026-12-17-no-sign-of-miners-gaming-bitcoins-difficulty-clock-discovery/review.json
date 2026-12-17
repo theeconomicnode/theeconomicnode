@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "0c10744fb74c548a0f721bbcef702e1e247c2880a540730af020b9d9edbb97ad",
+ "post_sha256": "a00bce917206f9f5686254ed9430ad79d51cd0bb6a5be01bd2760844ebd2fce9",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-17",
@@ -8,64 +8,72 @@
  "source_sha256": "c1cf5cf3937f0998252705f43127917375c10fb95cba1fd0e4e6b116050967d2",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.059,
+ "cost_usd": 0.0621,
  "usage": {
-  "prompt_tokens": 15304,
-  "completion_tokens": 2838,
-  "total_tokens": 18142,
+  "prompt_tokens": 15331,
+  "completion_tokens": 3148,
+  "total_tokens": 18479,
   "prompt_tokens_details": {
    "cached_tokens": 2357,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2029,
+   "reasoning_tokens": 2276,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The lead reads as a finding about miners’ behaviour generally, but the study found no meaningful last-day slowdown on average across the network. The figures are supported; the thread should make clear what they measure and which half of the data was tested.",
+ "verdict": "No publication blocker. The figures and network-wide caveat are supported, but the post should clarify what Bitcoin measures, what the two percentages compare, and what counted as a meaningful slowdown.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“No sign that miners slow Bitcoin's blocks before its mining reset” drops three limits: the study tested the last day, measured the network-wide average, and ruled out a slowdown of a specified size. It did not establish that individual miners do not slow down. Part 3 restores some of that scope, but the opening needs to stand alone.",
-   "fix": "We found no meaningful slowdown in Bitcoin blocks on the last day before mining resets, on average across the network."
+   "problem": "“Slower blocks before a reset would make mining easier afterwards” leaves out which clock the reset uses. Bitcoin uses the times miners write into blocks, not the times the network sees them arrive. The study also used those written times.",
+   "fix": "Say: “About every two weeks, Bitcoin resets how hard mining is using the times miners write into blocks. A slower or later-dated end to that stretch would make mining easier afterwards, all else equal.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Slower blocks before a reset would make mining easier afterwards” leaves out which clock the reset reads. It uses the times miners write into blocks, not the times the network saw them arrive.",
-   "fix": "If the last 2,016 blocks took more than two weeks according to the times miners wrote into them, mining gets easier."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Within 2% of its usual pace” does not say what the pace was compared with. The study compared the last day with what the previous five days suggested, then subtracted the same comparison made in the middle of the stretch.",
+   "fix": "Replace “of its usual pace” with “of what the previous five days would suggest, after allowing for the same comparison in the middle of the stretch”."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 4,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Within 2% of its usual pace (−0.8% in one half of the data, +1.6% in the other)” can sound like a comparison with Bitcoin’s usual block pace, and the signs do not tell the reader which half was slower. The figures compare the last day with the pace expected from the five days before it, allowing for the same comparison in the middle of the period.",
-   "fix": "We compared the last day with the pace expected from the five days before it, allowing for the same difference in the middle of the period. The last day was 0.8% faster in the half we explored first and 1.6% slower in the half we tested."
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, part 1 image alt",
+   "problem": "“−0.8% in one half of the data, +1.6% in the other” leaves the direction of each figure implicit and does not distinguish the half explored first from the 235 stretches used for the formal test.",
+   "fix": "Say: “−0.8% (faster) in the half we explored first; 1.6% slower in the 235 stretches we tested.”"
   },
   {
    "id": "F4",
    "severity": "major",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Effects smaller than we decided in advance would matter” preserves the caveat but does not tell readers what counted as meaningful. The 2% in part 2 describes the estimates, not the cutoff the study used.",
-   "fix": "We set 5% slower in advance as the smallest last-day slowdown that would matter. The study cannot rule out smaller effects or isolated manipulation by one miner or pool."
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, parts 1 and 3",
+   "problem": "“No meaningful slowdown” and “effects smaller than we decided in advance would matter” do not give the study’s 5% benchmark. With “within 2%” as the headline figure, readers could mistake 2% for the cutoff.",
+   "fix": "Add in part 3: “We had set 5% in advance as the smallest last-day slowdown that would matter.”"
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 2; Bluesky and Nostr, part 1 image alt",
-   "problem": "“Since December 2009” gives the start but not the end of the fixed study period.",
-   "fix": "Use “December 30, 2009 to December 12, 2026” for the full set of 470 periods."
+   "problem": "“Since December 2009” gives the start but not the end of the fixed data range for the 470 stretches.",
+   "fix": "Use “from December 30, 2009 to December 12, 2026” for the full set of 470 stretches."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 7,
+   "where": "Bluesky, Nostr and X, parts 1–3",
+   "problem": "All three versions repeat the same copy, beginning “We found no meaningful slowdown”; only the link and image treatment differ.",
+   "fix": "Lead one version with the study’s slowdown question and another with the 1.6% result. Keep the network-wide caveat in each."
   }
  ],
  "could_not_verify": [],
