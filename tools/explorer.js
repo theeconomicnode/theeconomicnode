@@ -41,7 +41,7 @@ function layout(V,W,H){
   if(lv=='t'){const k0=W*H/(N.length*(N.length>8?1.1:2.2));for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,d2=Math.max(dx*dx+dy*dy,100),f=k0/d2*al*.5,d=Math.sqrt(d2);a.x-=dx/d*f;a.y-=dy/d*f;b.x+=dx/d*f;b.y+=dy/d*f}}
   for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.1,m=a.rr+b.rr+pad+(lv=='t'&&(a.real||b.real)?(phone?58:40):0);
    if(d<m){const s=(m-d)/2/d;a.x-=dx*s;a.y-=dy*s;b.x+=dx*s;b.y+=dy*s}}
-  N.forEach(n=>{const mx=n.rr+(lv=='t'?6:4);n.x=Math.max(mx,Math.min(W-mx,n.x));n.y=Math.max(mx+60,Math.min(H-mx-(phone?104:(lv=='t'?30:24)),n.y))});}
+  N.forEach(n=>{const mx=n.rr+(lv=='t'?6:4);n.x=Math.max(mx,Math.min(W-mx,n.x));n.y=Math.max(mx+60,Math.min(H-mx-(phone?(lv=='t'?150:104):(lv=='t'?60:24)),n.y))});}
 }
 function wrapT(t,max){const w=t.split(' '),R=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>max&&c){R.push(c);c=x}else c=(c+' '+x).trim()});R.push(c);return R}
 // ---------- draw
@@ -56,18 +56,19 @@ function draw(anim){
   h+=`<path class="e${cls}${keep.has(e)?'':' faint'}" data-a="${e.a}" data-b="${e.b}" stroke-width="${sw}" d="M${a.x},${a.y} L${b.x},${b.y}"><title>${e.w} link${e.w>1?'s':''}</title></path>`});
  // labels: greedy, highest priority first, skip any that would collide
  const boxes=[];const free=(x0,y0,x1,y1)=>x0>2&&x1<W-2&&y0>2&&y1<H-26&&!boxes.some(b=>x0<b[2]&&x1>b[0]&&y0<b[3]&&y1>b[1])&&!V.nodes.some(n=>n.x+n.rr>x0&&n.x-n.rr<x1&&n.y+n.rr>y0&&n.y-n.rr<y1&&!(lv!='t'));
- const order=[...V.nodes].sort((a,b)=>(b.id==sel)-(a.id==sel)||(b.real?1:0)-(a.real?1:0)||b.rr-a.rr);
+ const nb=new Set(sel?L.filter(l=>l.a==sel||l.b==sel).flatMap(l=>[l.a,l.b]):[]);
+ const order=[...V.nodes].sort((a,b)=>(b.id==sel)-(a.id==sel)||nb.has(b.id)-nb.has(a.id)||(b.real?1:0)-(a.real?1:0)||b.rr-a.rr);
  const lab={};
  order.forEach(n=>{const max=lv=='t'?(phone?16:20):(phone?14:18),Ls=wrapT(n.name,max),lw=Math.max(...Ls.map(l=>l.length))*6.9,lh=Ls.length*15;
   if(lv!='t'){lab[n.id]={inside:true,Ls:wrapT(n.name,phone?11:15)};return}
-  const y0=n.y+(n.id==sel?n.rr*1.7+8:n.rr)+4;if(free(n.x-lw/2,y0,n.x+lw/2,y0+lh)||n.id==sel){boxes.push([n.x-lw/2,y0,n.x+lw/2,y0+lh]);lab[n.id]={Ls,y:y0+12}}});
+  const rr=n.id==sel?n.rr*1.7+8:n.rr,y0=n.y+rr+4,y1=n.y-rr-4-lh;if(free(n.x-lw/2,y0,n.x+lw/2,y0+lh)||n.id==sel){boxes.push([n.x-lw/2,y0,n.x+lw/2,y0+lh]);lab[n.id]={Ls,y:y0+12}}else if(free(n.x-lw/2,y1,n.x+lw/2,y1+lh)){boxes.push([n.x-lw/2,y1,n.x+lw/2,y1+lh]);lab[n.id]={Ls,y:y1+12}}else{const xs=n.x+rr+6+lw/2,ym=n.y-lh/2;if(free(xs-lw/2,ym,xs+lw/2,ym+lh)){boxes.push([xs-lw/2,ym,xs+lw/2,ym+lh]);lab[n.id]={Ls,y:ym+12,x:xs}}else{const xl=n.x-rr-6-lw/2;if(free(xl-lw/2,ym,xl+lw/2,ym+lh)){boxes.push([xl-lw/2,ym,xl+lw/2,ym+lh]);lab[n.id]={Ls,y:ym+12,x:xl}}}}});
  V.nodes.forEach(n=>{const c=`var(--c${n.ci})`,lb=lab[n.id];
   if(lv!='t'){h+=`<g class="n c" tabindex="0" role="button" data-n="${n.id}" aria-label="${esc(n.name)}, ${nst(count(n.id))}. Open"><circle class="base" cx="${n.x}" cy="${n.y}" r="${n.rr}"/><circle cx="${n.x}" cy="${n.y}" r="${n.rr}" fill="${c}" stroke="${c}"/>`;
    if(lb&&lb.inside){const y0=n.y-(lb.Ls.length*15)/2+6;h+=lb.Ls.map((l,k)=>`<text class="ct" x="${n.x}" y="${y0+k*15}" text-anchor="middle">${esc(l)}</text>`).join('')+`<text class="cn" x="${n.x}" y="${y0+lb.Ls.length*15+2}" text-anchor="middle">${nst(count(n.id))}</text>`}
    else if(lb)h+=lb.Ls.map((l,k)=>`<text class="ct" x="${n.x}" y="${lb.y+k*15}" text-anchor="middle">${esc(l)}${k==lb.Ls.length-1?` (${count(n.id)})`:''}</text>`).join('');
    h+='</g>'}
   else{h+=`<g class="n s${n.real?'':' smp'}${n.id==sel?' on':''}" tabindex="0" role="button" data-n="${n.id}" aria-label="${esc(n.name)}"><circle class="hit" cx="${n.x}" cy="${n.y}" r="22"/>${n.id==sel?`<circle class="halo" cx="${n.x}" cy="${n.y}" r="${n.rr*1.7+6}"/>`:''}<circle class="dotc" cx="${n.x}" cy="${n.y}" r="${n.id==sel?n.rr*1.7:n.rr}" fill="${c}"/>`+
-   (lb?lb.Ls.map((l,k)=>`<text x="${n.x}" y="${lb.y+k*15}" text-anchor="middle">${esc(l)}</text>`).join(''):'')+`<title>${esc(n.name)}</title></g>`}});
+   (lb?lb.Ls.map((l,k)=>`<text x="${lb.x??n.x}" y="${lb.y+k*15}" text-anchor="middle">${esc(l)}</text>`).join(''):'')+`<title>${esc(n.name)}</title></g>`}});
  svg.innerHTML=`<g class="v${anim=='in'?' fade':''}">${h}</g>`;
  const g=svg.firstChild;
  if(anim=='in'&&lastBox){const {x,y,r}=lastBox,s=Math.max(.6,(r*2)/Math.min(W,H));g.style.transform=`translate(${x}px,${y}px) scale(${s}) translate(${-W/2}px,${-H/2}px)`;
