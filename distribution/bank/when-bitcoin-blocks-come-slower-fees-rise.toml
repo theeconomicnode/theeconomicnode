@@ -35,12 +35,12 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "supply.svg"
-text = """Bitcoin's block supply isn't fixed: between difficulty adjustments the pace drifts as mining power changes, against a 144-a-day target.
+text = """Mining difficulty resets every 2,016 blocks (about two weeks), aiming at 144 blocks a day; in between, block pace drifts with mining power.
 
-Useful variation in supply, though it may not be fully independent of demand.
+Useful variation in supply, if maybe not fully independent of demand.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
-x_text = """Bitcoin's block supply isn't fixed. Between difficulty adjustments the pace drifts as mining power joins or leaves, against a target of 144 blocks a day.
+x_text = """Bitcoin's block supply isn't fixed. Mining difficulty resets every 2,016 blocks (about two weeks), aiming at 144 blocks a day; in between, the pace drifts as mining power joins or leaves.
 
 That gives useful variation in supply, though it may not be fully independent of demand."""
 [[post.claims]]
@@ -53,14 +53,14 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "ends.svg"
-text = """2016–2024: when bitcoin blocks came 10% slower, the fee rate for the cheapest tenth of each block's space was about 79% higher; for the dearest tenth, 16%.
+text = """2016–2024: when blocks came 10% slower, fees for the cheapest tenth of each block's space were about 79% higher per unit of space; for the priciest tenth, 16%.
 
 Competition fits; so would miners holding back space.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
-x_text = """From 2016 to 2024, when bitcoin blocks came 10% slower, the fee rate for the cheapest tenth of each block's space was about 79% higher; for the dearest tenth, about 16%.
+x_text = """From 2016 to 2024, when bitcoin blocks came 10% slower, fees for the cheapest tenth of each block's space were about 79% higher per unit of space; for the priciest tenth, 16%.
 
-The cheapest lose out first when space is short. Miners holding back space would hit them first too."""
+Competition fits. So would miners holding back space; the data can't tell which."""
 [[post.claims]]
 claim = "Blocks 10% slower: cheap end about 79% higher, middle about 36%, dear end about 16%; pattern also fits restriction"
 support = "Page: 'the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth)' and 'For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%).' and 'Between 2016 and 2024' (scope) and 'When space is short, the transactions that pay least are the first to be pushed out' and 'a market in which miners hold back space would also hit the cheapest transactions first.'"
@@ -73,7 +73,7 @@ status = "initial"
 chart = "open.svg"
 text = """Do bitcoin miners hold back block space to push fees up? Our data can't say.
 
-Restriction predicts a stronger fee response when a few pools find most blocks. Our test was unresolved, and nothing here measures intent.
+If they did, fees should respond more when a few mining pools find most blocks. That test was unresolved, and nothing here measures intent.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
 x_text = """Do bitcoin miners hold back block space to push fees up? Our data can't say.
@@ -90,12 +90,12 @@ priority = "high"
 status = "reserve"
 # Held Dec 13, 2026: two outside reviews found the 2025-26 caveats (fee RATES, median only, 24 of 26 pairs from 2025,
 # reported separately and not counted as evidence, floor not shown to be the cause) do not fit one 300-character post.
-text = """In 2025–26, mid-market fee rates mostly sat at the lowest level wallets commonly pay; the median fee rate showed no clear response to block pace.
+text = """In 2025–26, fees in the middle of the market mostly sat at the lowest level wallets commonly pay; the typical fee showed no clear response to how fast blocks came.
 
 Uncertain; not counted as evidence either way.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
-x_text = """In 2025 and 2026, fee rates in the middle of the bitcoin market mostly sat at the lowest level wallets commonly pay. The median fee rate showed no clear response to block pace (26 pairs, 24 from 2025).
+x_text = """In 2025 and 2026, fees in the middle of the bitcoin market mostly sat at the lowest level wallets commonly pay. The typical fee showed no clear response to how fast blocks came (26 comparisons, 24 from 2025).
 
 Uncertain; reported separately, not counted as evidence either way."""
 [[post.claims]]
@@ -107,12 +107,12 @@ id = "what-it-means"
 type = "implication"
 priority = "optional"
 status = "reserve"
-text = """Bitcoin block space behaves like a scarce good with a price that responds sharply to supply: a modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end.
+text = """Bitcoin block space behaves like a scarce good with a price that responds sharply to supply: a modest slowdown in blocks went with a large rise in fees, and the largest percentage rise was for the cheapest transactions.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
 x_text = """Block space behaves like a scarce good with a price that responds sharply to supply.
 
-A modest slowdown in bitcoin blocks went with a large rise in fee rates, largest at the cheap end. Competition fits, but our tests could not separate it from deliberate restriction."""
+A modest slowdown in bitcoin blocks went with a large rise in fees, largest for the cheapest transactions. Competition fits, but our tests could not rule out miners holding back space."""
 [[post.claims]]
 claim = "Scarce good, sharp response; largest percentage rise at the cheap end; competition fits but not separated from restriction"
 support = "Page, 'What it means': 'Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market.' and 'ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.'"
@@ -127,7 +127,7 @@ text = """If you send bitcoin when blocks have been coming slowly, expect to pay
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
 x_text = """If you send bitcoin when blocks have been coming slowly, expect to pay more, especially if you usually pay the minimum.
 
-From every block 2016–2024: 10% slower blocks went with fees about 79% higher at the cheap end of the market."""
+From every block 2016–2024: 10% slower blocks went with fees about 79% higher for the cheapest transactions."""
 [[post.claims]]
 claim = "Slow blocks, expect to pay more, especially at the minimum; cheap end about 79% higher"
 support = "Page, 'What this means for you': 'If you send bitcoin when blocks have been coming slowly, expect to pay more, especially if you usually pay the minimum.' Page: 'about 79% higher at the cheap end of the market'"

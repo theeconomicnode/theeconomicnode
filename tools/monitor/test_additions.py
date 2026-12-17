@@ -99,6 +99,20 @@ class PodcastTests(unittest.TestCase):
         self.assertTrue(any(k.startswith('Spotify-') for k in p))
         self.assertTrue(any(k.startswith('item-length') for k in p))
 
+    def test_spotify_embed_shows_only_newest(self):
+        # Dec 17, 2026: the embed page listed the two newest of four episodes; older ones count as listed
+        two = FEED.replace('</channel>', '<item><title>Episode two</title><guid>g2</guid><pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>'
+                           '<enclosure url="https://github.com/x/a.mp3" length="100" type="audio/mpeg"/></item></channel>')
+        base = self.get(spotify_titles=('Episode two',))
+        def get(url, method='GET', headers=None):
+            return (200, url, two, {}) if url.endswith('/podcast/feed.xml') else base(url, method, headers)
+        p, _, _ = podcast_health.run(dt.date(2026, 12, 20), get, episodes=[])
+        self.assertFalse(any(k.startswith('Spotify-') for k in p))
+        # the newest one missing is still a problem
+        base = self.get(spotify_titles=('Episode one',))
+        p, _, _ = podcast_health.run(dt.date(2026, 12, 20), get, episodes=[])
+        self.assertIn('Spotify-episode two', p)
+
     def test_merged_episode_missing_from_feed(self):
         p, _, _ = podcast_health.run(dt.date(2026, 12, 20), self.get(), episodes=[{'id': 'n', 'title': 'New one', 'date': '2026-12-15'}])
         self.assertIn('missing-n', p)
