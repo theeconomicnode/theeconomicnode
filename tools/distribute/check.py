@@ -78,6 +78,26 @@ def warn_grade(post):
             'words help'] if g > GRADE_GUIDE else []
 
 
+def warn_order(post):
+    """Founder, Dec 17, 2026: every post opens with the finding in one plain sentence (about Grade 6), then one number
+    or the chart, why it matters, what it doesn't show, the link. Warning only."""
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < dt.datetime(2026, 12, 18, tzinfo=dt.timezone.utc) or post.kind == 'test':
+        return []
+    out = []
+    for platform in post.platforms:
+        parts = post.parts(platform)
+        if not parts:
+            continue
+        first = re.split(r'(?<=[.!?])\s+', parts[0].get('text', '').strip(), maxsplit=1)[0]
+        if first.endswith('?'):
+            out.append(f'post order ({platform}): opens with a question; open with the finding in one plain sentence')
+        elif reading_grade(first) > GRADE_GUIDE + 2:
+            out.append(f'post order ({platform}): the opening sentence reads at grade {reading_grade(first):.0f}; '
+                       'make the finding a short, plain first sentence')
+    return out[:1]
+
+
 def check_plain(post):
     when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
     if when is None or when < PLAIN_FROM:
@@ -126,7 +146,7 @@ def main(argv):
     for post in posts:
         E, W = q.check_post(post, published)
         E += check_plain(post) + check_standalone(post)
-        W += warn_grade(post)
+        W += warn_grade(post) + warn_order(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)

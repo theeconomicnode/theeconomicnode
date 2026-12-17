@@ -383,7 +383,8 @@ def lead(st):
     context): the reader's question, the short answer (scoped, as approved), and what the study does not show (outside
     review, Dec 16: the one-sentence finding alone dropped scope that changes its meaning)."""
     # Founder, Dec 16 (later): plain and standalone. The plain one-sentence finding, not the technical short answer.
-    out = ([st['reader_question']] if st.get('reader_question') else []) + [st.get('finding_sentence') or st['short_answer']]
+    # Founder, Dec 17, 2026: every post on every platform opens with the finding in one plain sentence (no question first).
+    out = [st.get('finding_sentence') or st['short_answer']]
     if st.get('does_not_show'):
         out.append(f'What it does not show: {st["does_not_show"]}')
     return '\n\n'.join(out)

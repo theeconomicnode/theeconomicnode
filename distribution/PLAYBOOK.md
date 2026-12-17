@@ -148,6 +148,8 @@ Applies to every study and article page, adopted word for word. Posts derived fr
 
 **Social posts too (founder, December 16, 2026).** Every post, Short and video description meets the same reading standard as the whole of layer 1: a reader who knows only what bitcoin is can repeat it to a friend. Jargon is said plainly or explained in brackets right where it appears ("outputs" → amounts; "median fee rate" → typical fee per unit of block space; "difficulty adjustment" → mining difficulty resets about every two weeks). `check.py` fails any post scheduled from December 17, 2026 that uses a term from `tools/plain_words.py` without a bracketed explanation straight after it. A Short whose spoken page sentences fail is held in `distribution/held/` until the page has plain sentences to read.
 
+**Simpler than the page, finding first (founder, December 17, 2026).** Social posts aim at about Grade 6, below the pages' Grade 8; short sentences do most of the work, and every number and limit stays. Every post on every platform, YouTube descriptions included, follows one order: (1) the finding in one short, plain sentence (no question or scene-setting first); (2) one number or the chart behind it; (3) why it matters, if there is room; (4) what it doesn't show; (5) the link. `check.py` warns (never blocks) when a post opens with a question, when its opening sentence is hard to read, or when a post reads above Grade 6; `package.py` builds posts in this order.
+
 Full text:
 
 ### Audience and Language Standard — The Economic Node

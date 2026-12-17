@@ -32,3 +32,6 @@ Answer with JSON only:
 {"verdict": "<one or two sentences>",
  "findings": [{"severity": "critical|major|minor|note", "rule": <1-10 or 0>, "where": "<platform and part, or video>", "problem": "<what is wrong, quoting the post>", "fix": "<the smallest change that fixes it, using only the source's words>"}],
  "could_not_verify": ["<claims the source given to you does not let you check>"]}
+
+
+Post order (founder, December 17, 2026): posts open with the finding in one short, plain sentence, then the evidence, why it matters, the limit and the link. Do not flag the order itself; judge each sentence for accuracy and scope as usual.
