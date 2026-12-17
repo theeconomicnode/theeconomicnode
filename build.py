@@ -1497,8 +1497,12 @@ def revision_log(entry):
     rows = ''.join(f'<tr><td>{long_date(c["date"])}</td><td>{e(str(c.get("version", "")))}</td><td>{e(CHANGE_TYPE_LABEL.get(c.get("type") or "revision", (c.get("type") or "revision").capitalize()))}</td>'
                    f'<td>{e(c["text"])}' + (f' <span class="muted">Why: {e(c["why"])}</span>' if c.get('why') else '') + '</td>'
                    f'<td>{"Yes" if c.get("affects_conclusion") else "No"}' + (f'. {e(c["affects"])}' if c.get('affects') else '') + '</td></tr>' for c in log)
+    un = updated_note(study_json(entry['slug']), entry.get('date'))
+    # latest finding / number / chart / interpretation / literature change, as logged material only (founder, Dec 17, 2026:
+    # not a box at the top of the page); kept in English in every language so a new one never takes a translation offline
+    latest = (f'<!--tr-keep:inline--><p class="muted"><b>Latest substantive update, {month_year(un[0])}:</b> {e(un[1])}</p><!--/tr-keep-->' if un else '')
     return ('<h3 id="revisions">Revision log</h3><p>Every change to this study after publication, with the reason and whether it affects the conclusion. '
-            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>'
+            'All corrections across our research are listed on the <a href="/corrections/">corrections page</a>.</p>' + latest +
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>Date</th><th>Version</th><th>Type</th><th>What changed</th><th>Affects the conclusion?</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
@@ -1526,6 +1530,24 @@ def last_revised(sj, published):
     dates = [c.get('date', '') for k, c in enumerate(log) if k != fr and (c.get('type') or '') != 'pre-publication']
     d = max(dates, default='')
     return d if d and published and d > published else None
+
+UPDATED_MAX = 140  # characters: the note is one short line
+
+def updated_note(sj, published):
+    """(date, text) of the study's "Updated" note, or None. Taken from the latest changelog entry after the first
+    publication that carries an `updated` line (founder, Dec 17, 2026): one short plain sentence, written only when a
+    finding, number, chart, interpretation or the literature changed (a new version or a correction), never for
+    wording, presentation or link edits. No other data source: the changelog is the record the revision log shows."""
+    log = sj.get('changelog') or []; fr = first_release(log)
+    rows = [c for k, c in enumerate(log) if k != fr and c.get('updated') and c.get('date') and (c.get('type') or '') not in ('pre-publication', 'editorial')
+            and published and c['date'] > published]
+    if not rows: return None
+    c = max(rows, key=lambda c: c['date']); t = c['updated'].strip()
+    if len(t) > UPDATED_MAX: raise SystemExit(f'{sj.get("slug")}: changelog "updated" line is {len(t)} characters (limit {UPDATED_MAX}): {t!r}')
+    return c['date'], t
+
+def month_year(iso):
+    d = dt.date.fromisoformat(iso); return f'{d:%B} {d.year}'
 
 def corrections_body():
     """/corrections/: every correction and revision to published work, grouped by study (newest study first), each
