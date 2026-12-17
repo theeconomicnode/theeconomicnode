@@ -427,7 +427,7 @@ class PackageTests(unittest.TestCase):
             json.dump({'studies': [{'slug': 's', 'title': 'A test study', 'published': True, 'summary': 'Synthetic.'}],
                        'corrections': []}, open(os.path.join(root, 'studies.json'), 'w'))
             json.dump({'slug': 's', 'version': '1.0', 'date': '2027-01-14', 'question': 'Does X rise?',
-                       'short_answer': 'No confirmed rise in this synthetic test.', 'finding_type': 'null',
+                       'short_answer': 'No confirmed rise in this synthetic test.', 'finding_sentence': 'In this synthetic test, X did not clearly rise.', 'finding_type': 'null',
                        'unit': 'outputs per day', 'population': 'all outputs', 'period': '2016 to 2025',
                        'limitations': ['Synthetic data; says nothing about Bitcoin.'],
                        'discovery': {'number': '0 → 0', 'sentence': 'No confirmed rise in this synthetic test.'},

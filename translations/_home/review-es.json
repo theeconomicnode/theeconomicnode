@@ -1,0 +1,47 @@
+{
+ "page": "/_home/",
+ "lang": "es",
+ "translation_sha256": "1c0a6add618cbd155de05c07e7050c1ce6da56178d3fafc0491d74b574f6ae11",
+ "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-16",
+ "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
+ "bytes_sent": 13632,
+ "tokens_in": 3228,
+ "tokens_out": 666,
+ "cost_usd": 0.0066,
+ "usage": {
+  "prompt_tokens": 3228,
+  "completion_tokens": 666,
+  "total_tokens": 3894,
+  "prompt_tokens_details": {
+   "cached_tokens": 2546,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 512,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The description needs the glossary’s first-use term for “blockchain.”",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“La blockchain pública” uses the English loanword at first mention instead of the required “cadena de bloques,” leaving readers unfamiliar with “blockchain” without the Spanish term in the description.",
+   "fix": "Replace “la blockchain pública” with “la cadena de bloques pública”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the description appears on the rendered page or only as metadata."
+ ],
+ "responses": {
+  "F1": "rejected: the fix would push the description over the 160-character search limit (165); the page body gives \"cadena de bloques (blockchain)\" at first mention, and \"blockchain\" is a widely used loanword in Spanish."
+ }
+}
