@@ -1,0 +1,1396 @@
+{
+ "lang": "tr",
+ "source": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "No sign of miners gaming Bitcoin&#x27;s difficulty clock",
+   "tr": "Madencilerin Bitcoin zorluk saatini oynadığına dair iz yok"
+  },
+  {
+   "kind": "description",
+   "en": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
+   "tr": "2009-2026 arasında madencilerin zorluk ayarını kolaylaştırmak için saati yavaşlattığına ya da kaydırdığına dair kanıt yok; küçük veya tekil etkiler dışlanamaz."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.0 · December 17, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Çalışma</span> <span class=\"muted\">Sürüm 1.0 · 17 Aralık 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No sign of miners gaming Bitcoin's difficulty clock",
+   "tr": "Madencilerin Bitcoin zorluk saatini oynadığına dair iz yok"
+  },
+  {
+   "kind": "text",
+   "en": "Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine, based on how long those blocks took according to the times miners write into them. A slower or later-dated end to the period would make mining easier afterwards. Do miners do it?",
+   "tr": "Bitcoin, her 2.016 blokta bir, yani yaklaşık iki haftada bir, madenciliğin ne kadar zor olduğunu yeniden belirler. Bunu, o blokların madencilerin kendi bloklarına yazdığı zamanlara göre ne kadar sürdüğüne bakarak yapar. Dönemin sonunu daha yavaş ya da daha geç tarihli göstermek, sonraki madenciliği kolaylaştırır. Madenciler bunu yapıyor mu?"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Özet"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "Bulgu tek cümlede"
+  },
+  {
+   "kind": "text",
+   "en": "<b>We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.</b>",
+   "tr": "<b>Madencilerin Bitcoin'in iki haftalık madencilik zorluğu ayarını birlikte manipüle ettiğine dair bir işaret bulamadık: bloklar ayarlardan önce anlamlı biçimde yavaşlamadı ve kayıtlı zamanlar neredeyse hiç ileri itilmedi.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Ana bulgular"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30 saniyede"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful slowdown before the reset:</b> the <dfn>difficulty clock</dfn> is Bitcoin's rule that resets how hard mining is every 2,016 blocks, about two weeks. Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
+   "tr": "<b>Ayardan önce anlamlı bir yavaşlama yok:</b> <dfn>zorluk saati</dfn>, madencilik zorluğunu her 2.016 blokta bir, yaklaşık iki haftada bir yeniden belirleyen Bitcoin kuralıdır. İki haftalık 235 dönem boyunca (Aralık 2009'dan Kasım 2026'nın sonuna kadar her ikinci dönem), son gündeki bloklar eğilime göre ortalama yaklaşık %1,6 daha yavaş geldi. Önemli sayılacak en küçük yavaşlama olarak önceden %5'i belirlemiştik."
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful clock-pushing:</b> the period's final timestamp was, on average, 74 seconds later than our estimate of where it would otherwise have been, about an eighth of the 600 seconds that would matter. That small shift is measurable, but it is not evidence of coordinated manipulation.",
+   "tr": "<b>Saati anlamlı biçimde ileri itme yok:</b> dönemin son zaman damgası, aksi halde nerede olacağına dair tahminimizden ortalama 74 saniye daha geçti; bu, önemli sayılacak 600 saniyenin yaklaşık sekizde biridir. Bu küçük kayma ölçülebilir, ancak eşgüdümlü bir manipülasyonun kanıtı değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules fixed first:</b> we explored the other half of the periods, then fixed the rules and recorded them on Bitcoin before running the test once.",
+   "tr": "<b>Kurallar önce sabitlendi:</b> dönemlerin diğer yarısını keşfettik, ardından kuralları sabitleyip Bitcoin'e kaydettik ve testi bir kez çalıştırdık."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it can't see:</b> what individual miners or pools did, isolated manipulation, or effects smaller than the bars we set.",
+   "tr": "<b>Göremedikleri:</b> tek tek madencilerin veya havuzların yaptıkları, tekil manipülasyon ve belirlediğimiz eşiklerden daha küçük etkiler."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Bu çalışmanın katmanları"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Bu çalışma üç bölümden oluşur:</span><a href=\"#article\">1 · Makale</a><a href=\"#evidence\">2 · Yöntemler ve tam sonuçlar</a><a href=\"#materials\">3 · Araştırma materyalleri, kod ve veriler</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's difficulty clock",
+   "tr": "Bitcoin'in zorluk saati"
+  },
+  {
+   "kind": "text",
+   "en": "Miners compete to add the next block to Bitcoin's chain by doing computer work, and the winner collects the block's reward. Many miners work together in mining pools, which share the work and the rewards. To keep blocks coming about every ten minutes however much computing power (the total work the network does each second) joins, Bitcoin resets the difficulty of that work every 2,016 blocks, roughly every two weeks. The rule is simple: if the last 2,016 blocks took less than two weeks, the work gets harder; if more, easier. The clock it reads is the timestamps miners write into their own blocks, not the time the network actually saw them arrive.",
+   "tr": "Madenciler, bilgisayar işi yaparak Bitcoin zincirine bir sonraki bloğu eklemek için yarışır ve kazanan, bloğun ödülünü alır. Birçok madenci, işi ve ödülleri paylaşan madencilik havuzlarında birlikte çalışır. Ağa ne kadar hesaplama gücü (ağın saniyede yaptığı toplam iş) katılırsa katılsın blokların yaklaşık on dakikada bir gelmesini sağlamak için Bitcoin, bu işin zorluğunu her 2.016 blokta bir, kabaca iki haftada bir yeniden belirler. Kural basittir: son 2.016 blok iki haftadan kısa sürdüyse iş zorlaşır, uzun sürdüyse kolaylaşır. Okuduğu saat, ağın blokların gelişini gerçekte gördüğü zaman değil, madencilerin kendi bloklarına yazdığı zaman damgalarıdır."
+  },
+  {
+   "kind": "text",
+   "en": "That creates a temptation. If miners collectively slowed down near the end of a period, by switching some machines off, the period would run long and the next one would be easier: for the next two weeks each unit of work would find slightly more blocks. But most of the gain goes to everyone while the cost, the blocks a miner gives up by switching off, falls on whoever does it. In one model a large enough miner can still come out ahead acting alone; for everyone else it is what economists call a collective-action problem: everyone would like the shared benefit, nobody wants to pay for it. Bitcoin's miners are competing businesses, and nothing in the system organises them. Do they coordinate anyway?",
+   "tr": "Bu bir cazibe yaratır. Madenciler toplu olarak bir dönemin sonuna doğru bazı makineleri kapatıp yavaşlarsa, dönem uzar ve sonraki dönem kolaylaşır: sonraki iki hafta boyunca her iş birimi biraz daha fazla blok bulur. Ancak kazancın çoğu herkese gider; maliyet ise, yani makineleri kapatan madencinin vazgeçtiği bloklar, bunu yapana düşer. Bir modelde yeterince büyük bir madenci yine de tek başına hareket ederek kazançlı çıkabilir; diğer herkes için bu, iktisatçıların kolektif eylem sorunu dediği durumdur: herkes ortak yarar ister, kimse bedelini ödemek istemez. Bitcoin madencileri rekabet eden işletmelerdir ve sistemde onları örgütleyen hiçbir şey yoktur. Yine de eşgüdüm sağlıyorlar mı?"
+  },
+  {
+   "kind": "text",
+   "en": "Two levers, two tests",
+   "tr": "İki kaldıraç, iki test"
+  },
+  {
+   "kind": "text",
+   "en": "We tested the two ways miners could lean on the clock. The first is slowing down: if many miners eased off before the reset, the last day of a period would take longer than the days before it. The second is cheaper: the last block's timestamp is what the reset reads, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off. Taken to the extreme by miners with most of the computing power, this is the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead of those low dates, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved; it does not test whether a time-warp attack by a majority of computing power is possible.",
+   "tr": "Madencilerin saate etki edebileceği iki yolu test ettik. Birincisi yavaşlamaktır: çok sayıda madenci ayardan önce hızını düşürürse, bir dönemin son günü önceki günlerden daha uzun sürer. İkincisi daha ucuzdur: ayarın okuduğu şey son bloğun zaman damgasıdır ve Bitcoin'in kuralları bir madencinin bir bloğu ağın saatinden iki saate kadar ileri tarihlemesine izin verir. Dönemin son bloğunu ileri tarihlemek, hiçbir şeyi kapatmadan dönemi daha uzun gösterir. Bilgisayar gücünün çoğuna sahip madenciler bunu uç noktaya taşırsa buna \"time-warp\" saldırısı denir: bir dönem boyunca tarihleri düşük tutmak, yalnızca son bloğu bu düşük tarihlerin çok ilerisine tarihlemek ve zorluğu dönem dönem aşağı çekmek. Önerilen bir kural değişikliği olan <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, bir dönemin ilk bloğunun kendinden önceki bloktan iki saatten fazla önce tarihlenmesine izin vermeyerek bu saldırıyı kapatır. Tek bir bloğun olağan iki saatlik itilmesine yine izin verilir. Bu çalışma ağın gerçekte nasıl davrandığını ölçer; hesaplama gücünün çoğunluğuna sahip olanların time-warp saldırısının mümkün olup olmadığını test etmez."
+  },
+  {
+   "kind": "text",
+   "en": "Before looking at the test data we chose, for each lever, a benchmark for the smallest effect that would matter: a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen), and a timestamp pushed 600 seconds forward on average, the normal time between two blocks. We then ran each test once.",
+   "tr": "Test verilerine bakmadan önce her kaldıraç için önemli sayılacak en küçük etkinin ölçütünü seçtik: eğilime göre %5 daha yavaş bir son gün, ki bu, diğer her şey eşitken bir sonraki zorluğu yaklaşık %0,36 düşürür (on dört günde bir günün %5'i); ve ortalama 600 saniye, yani iki blok arasındaki olağan süre kadar ileri itilmiş bir zaman damgası. Ardından her testi bir kez çalıştırdık."
+  },
+  {
+   "kind": "text",
+   "en": "Both tests land well short of the bar",
+   "tr": "Her iki test de eşiğin çok altında kalıyor"
+  },
+  {
+   "kind": "text",
+   "en": "Each estimate as a share of the smallest effect we set in advance as worth reporting; 100% would mean an effect that matters",
+   "tr": "Önceden raporlamaya değer en küçük etki olarak belirlediğimiz değerin oranı olarak her tahmin; %100, önemli olacak bir etki anlamına gelir"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "Nokta-aralık grafiği, her tahmin en küçük anlamlı etkinin oranı olarak. Doğrulama: daha yavaş son gün +%1,6 (−%0,7 ile +%3,9 arası); son zaman damgası ileri itme +74 sn (+18 ile +132 sn arası). Keşif yarısı: −%0,8 ve −48 sn. Kesikli çizgi %100'ü gösterir."
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "%100 = en küçük anlamlı etki"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">Daha yavaş son gün, doğrulama:</tspan> +%1,6 (−%0,7 ile +%3,9 arası)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">Son zaman damgası ileri itme, doğrulama:</tspan> +74 sn (+18 ile +132 sn arası)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">Daha yavaş son gün, keşif yarısı:</tspan> −%0,8 (−%3,0 ile +%1,5 arası)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">Son zaman damgası ileri itme, keşif yarısı:</tspan> −48 sn (−103 ile +5 sn arası)"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "tr": "Nokta-aralık grafiği, her tahmin en küçük anlamlı etkinin oranı olarak. Doğrulama: daha yavaş son gün +%1,6 (−%0,7 ile +%3,9 arası); son zaman damgası ileri itme +74 sn (+18 ile +132 sn arası). Keşif yarısı: −%0,8 ve −48 sn. Kesikli çizgi %100'ü gösterir."
+  },
+  {
+   "kind": "text",
+   "en": "100% = smallest meaningful effect",
+   "tr": "%100 = en küçük anlamlı etki"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, confirmation:</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">Daha yavaş son gün, doğrulama:</tspan> +%1,6 (−%0,7 ile +%3,9 arası)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, confirmation:</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">Son zaman damgası ileri itme, doğrulama:</tspan> +74 sn (+18 ile +132 sn arası)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Slower last day, exploration half:</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">Daha yavaş son gün, keşif yarısı:</tspan> −%0,8 (−%3,0 ile +%1,5 arası)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last timestamp pushed, exploration half:</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">Son zaman damgası ileri itme, keşif yarısı:</tspan> −48 sn (−103 ile +5 sn arası)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. A test is \"ruled out\" when the whole line stays left of it. The orange rows are the test; the blue rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar.",
+   "tr": "<b>Nasıl okunur:</b> her nokta, iki haftalık 235 dönemin ortalamasıdır; çizgi onun %95 aralığıdır, yani verilerle uyumlu değerlerin aralığı. %100'deki kesikli çizgi, önemli olacağına önceden karar verdiğimiz en küçük etkidir. Çizginin tamamı onun solunda kalıyorsa test \"dışlanmış\" olur. Turuncu satırlar testtir; mavi satırlar, ilk önce keşfettiğimiz diğer dönem yarısıdır. İki test farklı ölçülür (yavaşlama logaritmik, zaman damgası saniye cinsinden), bu yüzden her noktayı yalnızca kendi eşiğiyle karşılaştırın."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Sayıları göster"
+  },
+  {
+   "kind": "text",
+   "en": "Test",
+   "tr": "Test"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Yarı"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "Tahmin"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "%95 aralığı"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the smallest meaningful effect",
+   "tr": "En küçük anlamlı etkiye oranı"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "Daha yavaş son gün"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Doğrulama"
+  },
+  {
+   "kind": "text",
+   "en": "−0.7% to +3.9%",
+   "tr": "−%0,7 ile +%3,9 arası"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "Son zaman damgası ileri itme (saniye)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Doğrulama"
+  },
+  {
+   "kind": "text",
+   "en": "+18 to +132",
+   "tr": "+18 ile +132 arası"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "Daha yavaş son gün"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Keşif"
+  },
+  {
+   "kind": "text",
+   "en": "−3.0% to +1.5%",
+   "tr": "−%3,0 ile +%1,5 arası"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "Son zaman damgası ileri itme (saniye)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Keşif"
+  },
+  {
+   "kind": "text",
+   "en": "−103 to +5",
+   "tr": "−103 ile +5 arası"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Kaynak: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "Ayardan önce anlamlı bir yavaşlama yok"
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend (chart below). For the test itself, on the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first the figure was −0.8%.",
+   "tr": "Gün gün bakıldığında iki haftalık profil neredeyse düzdür: her gün dönemin eğiliminin yaklaşık %1,5 içindedir (aşağıdaki grafik). Testin kendisinde, bir dönemin son günü, bloklar kendinden önceki günlerin eğiliminden ortalama %1,6 daha yavaş geldi; bu, dönemin ortasında alınan aynı ölçümle karşılaştırılmıştır (aralık −%0,7 ile +%3,9). Aralığın tamamı, önemli olacak %5'in altında kalıyor. İlk keşfettiğimiz yarıda değer −%0,8 idi."
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "Ayardan önce anlamlı bir yavaşlama yok"
+  },
+  {
+   "kind": "text",
+   "en": "How much slower or faster blocks came on each day of the two-week period than the period's own trend, averaged over the 235 tested periods (every other period, December 2009 to November 2026)",
+   "tr": "İki haftalık dönemin her gününde blokların dönemin kendi eğiliminden ne kadar yavaş ya da hızlı geldiği; test edilen 235 dönem üzerinden ortalama (her ikinci dönem, Aralık 2009 - Kasım 2026)"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "Bir zorluk döneminin 14 gününün her birinin dönem eğiliminden ne kadar yavaş ya da hızlı geldiğini, 235 dönem üzerinden ortalamayla gösteren çizgi grafiği: 1. gün +%1,2, 2. gün -%0,3, 3. gün -%0,1, 4. gün +%1,0, 5. gün -%0,4, 6. gün -%0,7, 7. gün -%0,6, 8. gün -%0,4, 9. gün -%0,5, 10. gün +%0,0, 11. gün -%0,1, 12. gün +%0,1, 13. gün -%0,3, 14. gün +%1,4. Kesikli çizgi %5 daha yavaşı gösterir."
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "%5 = testin eşiği, ölçek için gösterilmiştir"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "1. gün"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "7. gün"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "14. gün"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "son gün +%1,4"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower.",
+   "tr": "Bir zorluk döneminin 14 gününün her birinin dönem eğiliminden ne kadar yavaş ya da hızlı geldiğini, 235 dönem üzerinden ortalamayla gösteren çizgi grafiği: 1. gün +%1,2, 2. gün -%0,3, 3. gün -%0,1, 4. gün +%1,0, 5. gün -%0,4, 6. gün -%0,7, 7. gün -%0,6, 8. gün -%0,4, 9. gün -%0,5, 10. gün +%0,0, 11. gün -%0,1, 12. gün +%0,1, 13. gün -%0,3, 14. gün +%1,4. Kesikli çizgi %5 daha yavaşı gösterir."
+  },
+  {
+   "kind": "text",
+   "en": "5% = the test&#8217;s bar, shown for scale",
+   "tr": "%5 = testin eşiği, ölçek için gösterilmiştir"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "1. gün"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "7. gün"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "14. gün"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "son gün +%1,4"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is one day of the period: the time its 144 blocks took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would lift the last dot. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale.",
+   "tr": "<b>Nasıl okunur:</b> her nokta dönemin bir günüdür: 144 bloğunun sürdüğü süre, on dört günün tamamından geçen düz bir çizgiyle (dönem boyunca hesaplama gücünün artışını hesaba katar) karşılaştırılır. 0'ın üstü, eğilimden daha yavaş demektir. Ayardan önce toplu bir yavaşlama olsaydı son nokta yukarı kalkardı. Son gün, bir sonraki dönemin ilk bloğuna uzanır. Bu profil betimleyicidir ve testten farklı bir şeyi ölçer: burada son gün, son günün kendisinin yukarı çektiği, on dört günün tamamından geçen bir çizgiyle karşılaştırılır (+%1,4); testte ise ondan önceki beş günün eğilimiyle karşılaştırılır ve dönemin ortasında alınan aynı ölçüm çıkarılır (+%1,6). %5'teki kesikli çizgi testin eşiğidir ve yalnızca ölçek için gösterilmiştir."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Sayıları göster"
+  },
+  {
+   "kind": "text",
+   "en": "Day of period",
+   "tr": "Dönemin günü"
+  },
+  {
+   "kind": "text",
+   "en": "Against trend",
+   "tr": "Eğilime göre"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Kaynak: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "What the timestamp test did find",
+   "tr": "Zaman damgası testinin bulduğu şey"
+  },
+  {
+   "kind": "text",
+   "en": "The timestamp test did find a small shift. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance, but it is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
+   "tr": "Zaman damgası testi küçük bir kayma buldu. Ortalama olarak dönemin son bloğu, beklenenden 74 saniye daha geç tarihlenmişti (büyük olasılıkla 18 ile 132 saniye arasında bir yerde). Bu, tesadüf olamayacak kadar tutarlıdır, ancak önemli olacak en küçük kayma olarak önceden belirlediğimiz 600 saniyenin yalnızca yaklaşık sekizde biridir (%12,3). Bu, küçük bir yan gözlemdir; eşgüdümlü manipülasyonun kanıtı değildir."
+  },
+  {
+   "kind": "text",
+   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. The eras are block-height ranges that match those years approximately; their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.",
+   "tr": "Çağlara göre kayma ortalaması 2013'ten önce 35 saniye, 2013-2017 arasında 73, 2018-2021 arasında 32 ve 2022-2026 arasında yaklaşık 131 saniyeydi. Çağlar, bu yıllara yaklaşık olarak karşılık gelen blok yüksekliği aralıklarıdır; rakamları betimleyicidir ve test edilmemiştir. İlk keşfettiğimiz yarıda 2022-2026 değeri −12 saniyeydi; dolayısıyla bunlar, madencilerin davranışında yakın zamanda bir değişiklik olduğunu göstermez."
+  },
+  {
+   "kind": "text",
+   "en": "The timestamp shift by era, against the bar",
+   "tr": "Çağa göre zaman damgası kayması, eşikle karşılaştırmalı"
+  },
+  {
+   "kind": "text",
+   "en": "Average forward shift of each period's last timestamp, in seconds, by era, against the 600 seconds we set in advance as the smallest push that would matter",
+   "tr": "Her dönemin son zaman damgasının çağa göre ortalama ileri kayması, saniye cinsinden; önemli olacak en küçük itme olarak önceden belirlediğimiz 600 saniyeyle karşılaştırmalı"
+  },
+  {
+   "kind": "attr",
+   "en": "Column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "Son zaman damgasının çağa göre ortalama ileri kaymasını gösteren sütun grafiği: 2012'ye kadar 35 saniye (48 dönem); 2013-17 73 saniye (69 dönem); 2018-21 32 saniye (49 dönem); 2022-26 131 saniye (69 dönem). Kesikli çizgi 600 saniyeyi gösterir."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 saniye = en küçük anlamlı itme"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 sn"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "2012'ye kadar"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 dönem"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 sn"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 dönem"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 sn"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 dönem"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 sn"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 dönem"
+  },
+  {
+   "kind": "attr",
+   "en": "Column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds.",
+   "tr": "Son zaman damgasının çağa göre ortalama ileri kaymasını gösteren sütun grafiği: 2012'ye kadar 35 saniye (48 dönem); 2013-17 73 saniye (69 dönem); 2018-21 32 saniye (49 dönem); 2022-26 131 saniye (69 dönem). Kesikli çizgi 600 saniyeyi gösterir."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = smallest meaningful push",
+   "tr": "600 saniye = en küçük anlamlı itme"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35 sn"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "2012'ye kadar"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48 dönem"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73 sn"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 dönem"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32 sn"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49 dönem"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131 sn"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69 dönem"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras were described in advance but not tested separately, and the earlier half gave different era figures.",
+   "tr": "<b>Nasıl okunur:</b> her sütun, test edilen yarıdaki bir çağın dönemleri üzerinden zaman damgası kaymasının ortalamasıdır. Kesikli çizgi 600 saniyedir. Her çağ onun çok altındadır. Çağlar önceden tanımlanmıştı ancak ayrı ayrı test edilmedi ve önceki yarı farklı çağ rakamları verdi."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Sayıları göster"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "Çağ"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "Dönem"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (s)",
+   "tr": "Zaman damgası kayması (sn)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration half (s)",
+   "tr": "Keşif yarısı (sn)"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "2012'ye kadar"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "Kaynak: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "Şaşırtıcı kısım"
+  },
+  {
+   "kind": "text",
+   "en": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+   "tr": "Cazibe ortaktır ve her iki haftada bir tekrarlanır; yine de Aralık 2009'dan bu yana 470 dönem boyunca ayardan önceki son gün, verilerin her iki yarısında da ortalama olarak eğiliminin %2'si içinde kaldı (birinde −%0,8, diğerinde +%1,6)."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "En güçlü karşı argüman"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it suggests:</b> on average, the network's blocks did not slow or get dated later around the reset by anything close to the amounts we set as meaningful. <b>What else could explain it:</b> the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive. <b>What would tell them apart:</b> pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes; that could locate offsetting behaviour the network-wide average hides, though not prove intent. <b>Unresolved:</b> whether some miners act and others offset them; this study sees the network as a whole.",
+   "tr": "<b>Ne düşündürüyor:</b> ortalama olarak ağın blokları, ayar çevresinde anlamlı olarak belirlediğimiz miktarlara yakın bir düzeyde yavaşlamadı ya da daha geç tarihlenmedi. <b>Başka ne açıklayabilir:</b> ortalama, birbirini dengeleyen davranışı gizleyebilir: bazı madenciler yavaşlarken diğerleri, önlerinde daha kolay bir blok gördüğü için hızlanırsa ya da birkaç havuz zaman damgalarını iterken çoğu itmezse, ağ genelindeki rakamlar küçük kalır. Küçük zaman damgası kayması hiç de bir saat değişikliği olmak zorunda değildir: son bloğa giren daha uzun bir aralık ya da ondan çıkan daha kısa bir aralık ölçümü yükseltir ve sınırdaki madencilik yazılımı ya da havuz uygulamaları bunlardan herhangi birini üretebilir. Kolektif eylem sorunu, daha büyük bir etkinin yokluğuna dair bir açıklamadır; ölçülmüş bir güdü değildir. <b>İkisini ne ayırt ederdi:</b> her ayar çevresinde havuz havuz blok sayıları ve zaman damgaları, başka düğümlerin bağımsız olarak kaydettiği blok geliş zamanlarıyla karşılaştırılarak; bu, ağ genelindeki ortalamanın gizlediği dengeleyici davranışı saptayabilir, ancak niyeti kanıtlayamaz. <b>Çözülmemiş olan:</b> bazı madencilerin harekete geçip diğerlerinin bunu dengeleyip dengelemediği; bu çalışma ağı yalnızca bir bütün olarak görür."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "Ne anlama geliyor"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause. The results provide evidence against economically meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation or effects below the bars we set in advance.",
+   "tr": "Bitcoin'in zorluk kuralı her madenciye birlikte yavaşlamak için ortak bir ödül sunar, bedelini ise bunu yapan kişi tek başına öder. Rekabet eden anonim madencilerin on yedi yılı boyunca bu cazibe, ortalama olarak ekonomik açıdan anlamlı bir toplu tepki doğurmadı. Ölçülebilen tek etki, son zaman damgasının 74 saniye daha geç olması, eşiğin yaklaşık sekizde biridir ve bilinen bir nedeni yoktur. Sonuçlar, zorluk saati çevresinde ekonomik açıdan anlamlı, sistematik bir eşgüdüme karşı kanıt sağlar. Tekil manipülasyonu ya da önceden belirlediğimiz eşiklerin altındaki etkileri dışlamaz."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "Ne söyleyemiyoruz"
+  },
+  {
+   "kind": "text",
+   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show. Block times are random, so computing power is inferred from them, not observed, and price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel. The ranges treat each period as independent; if neighbouring periods move together, the true uncertainty is somewhat wider.",
+   "tr": "Tek bir madencinin veya havuzun tekil manipülasyonunu ya da önceden belirlediğimiz eşiklerin altındaki etkileri dışlayamaz. Yalnızca ağı bir bütün olarak görür, bu nedenle birbirini dengeleyen davranış görünmez. Blok süreleri rastgeledir; bu yüzden hesaplama gücü gözlenmez, onlardan çıkarsanır ve fiyat çöküşleri, kesintiler ve mevsimsel kapanmalar, sonuncusu dahil, bir dönemin her gününe gürültü ekler. Zaman damgaları yaklaşık iki saate kadar hatalı olabilir ve bir günün iki ucundaki hatalar birbirini götürmek zorunda değildir. Aralıklar her dönemi bağımsız kabul eder; komşu dönemler birlikte hareket ediyorsa gerçek belirsizlik biraz daha geniştir."
+  },
+  {
+   "kind": "text",
+   "en": "Where this came from, and what comes next",
+   "tr": "Bu nereden geldi ve sırada ne var"
+  },
+  {
+   "kind": "text",
+   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause; here the question was whether miners shape the timing themselves. We found no meaningful sign that they do, on average. The open questions are about who might act when the average hides it.",
+   "tr": "Bu çalışma, blokların olağandan yavaş geldiği durumlarda ücretlerin nasıl tepki verdiğine dair çalışmamız için topladığımız, her bloğun zamanına ilişkin kaydı yeniden kullanır. Orada zamanlama nedendi; burada soru, madencilerin zamanlamayı kendilerinin şekillendirip şekillendirmediğiydi. Ortalama olarak bunu yaptıklarına dair anlamlı bir işaret bulmadık. Açık sorular, ortalama bunu gizlediğinde kimin harekete geçebileceğiyle ilgili."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed <a href=\"/research/\">our list of future studies</a>):",
+   "tr": "<b>Sonraki sorular</b> (bunlar <a href=\"/research/\">gelecek çalışmalar listemizi</a> besler):"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "Tek tek madencilik havuzları, ağ genelindeki ortalamanın gizlediği biçimlerde, iki haftalık ayar çevresinde bloklarının ya da zaman damgalarının zamanlamasını farklı mı yapıyor?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "Bir dönemin son zaman damgasındaki küçük ileri kaymaya ne yol açıyor: madencilik yazılımı, havuz saatleri ya da başka bir şey?"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "Bu sizin için ne anlama geliyor"
+  },
+  {
+   "kind": "text",
+   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.",
+   "tr": "Bitcoin tutuyor ya da kullanıyorsanız, zorluk ayarı blokların yaklaşık on dakikada bir gelmesini sağlayan kurallardan biridir. Bu çalışma, ortalama olarak madencilerin onu ekonomik açıdan anlamlı herhangi bir biçimde kendi lehlerine eğdiğine dair bir işaret bulmadı. O kurala yönelik bir saldırının imkânsız olduğunu söylemiyor; önerilen time-warp düzeltmesi tam da bunun içindir."
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Sorular"
+  },
+  {
+   "kind": "text",
+   "en": "Would slowing down actually pay?",
+   "tr": "Yavaşlamak gerçekten kazandırır mı?"
+  },
+  {
+   "kind": "text",
+   "en": "Not obviously. A 5% slower last day would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In one model a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.",
+   "tr": "Belli değil. %5 daha yavaş bir son gün, diğer her şey eşitken bir sonraki zorluğu yaklaşık %0,36 düşürür; böylece her iş birimi iki hafta boyunca biraz daha fazla blok bulur. Makineleri kapatan madenciler, kapalı kaldıkları sürece kendi bloklarından vazgeçer ve kazancın çoğu başkalarına gider. Bir modelde yeterince büyük bir madenci yine de tek başına hareket ederek kazançlı çıkabilir. Bu çalışma ortalama olarak ne olduğunu ölçtü, kazandırıp kazandırmayacağını değil."
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean the time-warp fix isn't needed?",
+   "tr": "Bu, time-warp düzeltmesinin gerekmediği anlamına mı geliyor?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The fix is aimed at the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that. We looked at ordinary behaviour across Bitcoin's history and found no meaningful average push.",
+   "tr": "Hayır. Düzeltme, hesaplama gücünün çoğuna sahip madencilerin time-warp saldırısını hedefler; bu saldırı zorluğu birçok dönem boyunca düşürebilir ve bu çalışma onu test etmez. Bitcoin tarihi boyunca olağan davranışa baktık ve anlamlı bir ortalama itme bulmadık."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "Bu rakamlar değişecek mi?"
+  },
+  {
+   "kind": "text",
+   "en": "The results through December 12, 2026 are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.",
+   "tr": "12 Aralık 2026'ya kadar olan sonuçlar sabittir. Daha yeni bloklarla yapılacak sonraki bir yeniden çalıştırma, tarihli bir güncelleme olarak ayrıca raporlanır; değişen bir sonuç ise bu sürüm korunarak yeni bir sürüm olur."
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "Olası bağlantılar"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "Olası bağlantılar (test edilmemiş)"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "Bu sonuç ile önceki çalışmalarımız arasında henüz hiçbir çalışmanın test etmediği bağlantılar. Her biri bir bulgu değil, bir sorudur; gelecek çalışmalar listemizi besler."
+  },
+  {
+   "kind": "text",
+   "en": "When blocks come slower near the end of a period for reasons miners do not control, do fees rise the way they do after other slowdowns? <span class=\"muted\">With <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a>.</span>",
+   "tr": "Bloklar, madencilerin denetleyemediği nedenlerle bir dönemin sonuna doğru yavaş geldiğinde, ücretler diğer yavaşlamalardan sonra olduğu gibi yükselir mi? <span class=\"muted\"><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> ile.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Sonra nereye"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Sonra nereye"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Araştırmayı keşfedin.</b> <a href=\"/research/\">Araştırma kaydındaki diğer çalışmalara ve bulgulara göz atın.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>New to how we work?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we fix our tests before looking at the results.</a>",
+   "tr": "<b>Nasıl çalıştığımıza yeni misiniz?</b> <a href=\"/methods/notes/why-we-timestamp-protocols/\">Testlerimizi sonuçlara bakmadan önce neden sabitlediğimiz.</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>See how the research is done.</b> <a href=\"/methods/\">Our methods: how each finding is tested, rerun and reviewed.</a>",
+   "tr": "<b>Araştırmanın nasıl yapıldığını görün.</b> <a href=\"/methods/\">Yöntemlerimiz: her bulgunun nasıl test edildiği, yeniden çalıştırıldığı ve incelendiği.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Bir sonraki bulguyu alın"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Bir sonraki bulguyu alın"
+  },
+  {
+   "kind": "text",
+   "en": "Understanding Bitcoin&#x27;s economy, one finding at a time. New studies by email, or by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Bitcoin'in ekonomisini her seferinde bir bulguyla anlamak. Yeni çalışmalar e-postayla, ya da <a href=\"/feed.xml\">RSS</a> ve <a href=\"/subscribe/\">diğer kanallarımızla</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">E-posta adresi</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Abone ol</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One email a week, only in weeks with a new publication, plus a notice of any correction. No ads, unsubscribe in one click. We never sell addresses. Buttondown processes them solely on our behalf to send updates.",
+   "tr": "Haftada bir e-posta, yalnızca yeni bir yayının olduğu haftalarda, artı herhangi bir düzeltme bildirimi. Reklam yok, tek tıkla abonelikten çıkış. Adresleri asla satmayız. Buttondown bunları yalnızca bizim adımıza güncellemeleri göndermek için işler."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the two tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Yöntemler ve tam sonuçlar</span><span class=\"ld\">Araştırma sonucu, tanımlar, önceden belirlenen iki test, tam sonuçlar ve neleri kontrol ettiğimiz. Uzmanlar için; yukarıdaki makale tek başına anlaşılır.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Yöntemler ve tam sonuçlar"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Yöntemler ve tam sonuçlar"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary",
+   "tr": "Teknik özet"
+  },
+  {
+   "kind": "text",
+   "en": "Data: header time of every block 1 to 979,892 from our own node. Difficulty periods e = height ÷ 2,016, periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); periods 0 to 15 had difficulty at its floor and 486 was incomplete. Split before any look: odd periods 17 to 485 for exploration (235), even periods 16 to 484 for confirmation (235; blocks to 977,759, November 27, 2026, closed by block 977,760). Each period's measures also use the first block of the next period, which belongs to the other half, so the two halves share their boundary timestamps: no even-period result was computed before the freeze, but even-period data were not physically withheld. H1: per period, 14 windows of 144 block intervals; end excess = ln of the last window's duration minus a straight line fitted to windows 9 to 13 at window 14; placebo = the same for window 7 from windows 2 to 6; D1 = end excess − placebo. (Windows are numbered 1 to 14 here. The frozen protocol and code number them 0 to 13, so their \"window 6 from windows 1 to 5\" is this page's window 7 from windows 2 to 6, and their last window 13 is window 14. The definitions are identical.) The frozen protocol also dates <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> to 2024; the paper appeared in 2026 (<i>Quantitative Finance</i> 26(2), 213–233). That citation slip changes no test. H2: last block h of the period, retarget ratio from the consensus rule (1,209,600 s ÷ period span, clamped to ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ ratio) ÷ 2, the forward shift of t<sub>h</sub>; D2 = S minus the same quantity (unscaled) averaged over the period's blocks 1 to h−2. S is a proxy in seconds, not a measured clock change: at a fixed ratio r, one second added to t<sub>h</sub> moves S by (1 + 1/r) ÷ 2 seconds, and r itself is computed from t<sub>h</sub>. The ratio was not checked against the difficulty targets in block headers; no confirmation period hit the ¼–4 clamp (one exploration period did). The code floors any non-positive window duration at one second; no window in either half needed it. Estimates are means over periods; 95% intervals by percentile bootstrap over periods (10,000 resamples, seed 19). Thresholds: H1 ln 1.05, H2 600 s. Results (confirmation): H1 D1 = 0.0155 (95% interval −0.0074 to 0.0386), 1.6% slower, ruled out; H2 D2 = 74 s (18 to 132 s), ruled out. Exploration: H1 −0.0080, H2 −48 s, both would read ruled out.",
+   "tr": "Veri: kendi düğümümüzden, 1'den 979.892'ye kadar her bloğun başlık zamanı. Zorluk dönemleri e = yükseklik ÷ 2.016, dönemler 16 ile 485 (bloklar 32.256 ile 979.775, 30 Aralık 2009 - 12 Aralık 2026; blok 979.776 son dönemi kapatır); 0 ile 15 arası dönemlerde zorluk alt sınırındaydı ve 486 tamamlanmamıştı. Hiçbir şeye bakmadan önce bölme: keşif için tek dönemler 17 ile 485 (235), doğrulama için çift dönemler 16 ile 484 (235; 977.759'a kadar bloklar, 27 Kasım 2026, blok 977.760 ile kapanır). Her dönemin ölçümleri, diğer yarıya ait olan sonraki dönemin ilk bloğunu da kullanır; dolayısıyla iki yarı sınır zaman damgalarını paylaşır: dondurmadan önce hiçbir çift dönem sonucu hesaplanmadı, ancak çift dönem verileri fiziksel olarak saklanmadı. H1: dönem başına, 144 blok aralığından oluşan 14 pencere; son fazlalık = son pencerenin süresinin ln'si eksi 9 ile 13 arası pencerelere uydurulan doğrunun pencere 14'teki değeri; plasebo = pencere 7 için 2 ile 6 arası pencerelerden aynı değer; D1 = son fazlalık − plasebo. (Pencereler burada 1'den 14'e numaralandırılmıştır. Dondurulmuş protokol ve kod bunları 0'dan 13'e numaralandırır; dolayısıyla onların \"1 ile 5 arası pencerelerden pencere 6\"sı bu sayfanın \"2 ile 6 arası pencerelerden pencere 7\"sidir ve son pencere 13, pencere 14'tür. Tanımlar aynıdır.) Dondurulmuş protokol ayrıca <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> çalışmasını 2024'e tarihler; makale 2026'da çıktı (<i>Quantitative Finance</i> 26(2), 213–233). Bu atıf hatası hiçbir testi değiştirmez. H2: dönemin son bloğu h, konsensüs kuralından yeniden hedefleme oranı (1.209.600 sn ÷ dönem süresi, ¼-4 aralığına sıkıştırılmış); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ oran) ÷ 2, yani t<sub>h</sub>'nin ileri kayması; D2 = S eksi aynı niceliğin (ölçeklenmemiş) dönemin 1 ile h−2 arası blokları üzerinden ortalaması. S, ölçülmüş bir saat değişikliği değil, saniye cinsinden bir vekildir: sabit bir r oranında t<sub>h</sub>'ye eklenen bir saniye S'yi (1 + 1/r) ÷ 2 saniye kaydırır ve r'nin kendisi t<sub>h</sub>'den hesaplanır. Oran, blok başlıklarındaki zorluk hedeflerine karşı kontrol edilmedi; hiçbir doğrulama dönemi ¼-4 sınırına takılmadı (bir keşif dönemi takıldı). Kod, pozitif olmayan her pencere süresini bir saniyeye yükseltir; iki yarıdan hiçbirinde bunu gerektiren pencere olmadı. Tahminler dönemler üzerinden ortalamalardır; %95 aralıkları dönemler üzerinden yüzdelik bootstrap ile alınır (10.000 yeniden örnekleme, tohum 19). Eşikler: H1 ln 1,05, H2 600 sn. Sonuçlar (doğrulama): H1 D1 = 0,0155 (%95 aralığı −0,0074 ile 0,0386 arası), %1,6 daha yavaş, dışlandı; H2 D2 = 74 sn (18 ile 132 sn arası), dışlandı. Keşif: H1 −0,0080, H2 −48 sn, ikisi de dışlandı olarak okunur."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "Araştırma sonucu ne anlama geliyor"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>H1 ruled out; H2 ruled out.</b> For each test the whole 95% interval lies below the smallest economically meaningful effect fixed and timestamped before the confirmation data were opened. The protocol reads that as evidence against the specified average effect, not merely \"no effect detected\", because each test could detect effects well below that size.",
+   "tr": "<span class=\"label\">Araştırma sonucu</span> <b>H1 dışlandı; H2 dışlandı.</b> Her test için %95 aralığının tamamı, doğrulama verileri açılmadan önce sabitlenen ve zaman damgası vurulan ekonomik açıdan anlamlı en küçük etkinin altında yer alır. Protokol bunu yalnızca \"etki saptanmadı\" olarak değil, belirtilen ortalama etkiye karşı kanıt olarak okur; çünkü her test bu boyutun çok altındaki etkileri saptayabilirdi."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Emergence and coordination · Study · Difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026) · Confirmation half: even periods",
+   "tr": "Alan: Ortaya çıkış ve eşgüdüm · Çalışma · Zorluk dönemleri 16 ile 485 (30 Aralık 2009 - 12 Aralık 2026) · Doğrulama yarısı: çift dönemler"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules:</b> supported if the estimate is at least the threshold and the lower 95% bound above 0; ruled out if the upper bound is below the threshold; inconclusive otherwise.",
+   "tr": "<b>Kurallar:</b> tahmin eşiğe eşit ya da eşiğin üstündeyse ve %95 alt sınırı 0'ın üstündeyse desteklendi; üst sınır eşiğin altındaysa dışlandı; aksi halde sonuçsuz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Detection capability</b> (2.8 standard errors, an approximate benchmark for 80% power, not an exact power figure for the decision rules): the frozen protocol states 3.2% (0.032 in logs; 3.3% when converted exactly) for H1 and 78 s for H2, computed from the exploration half's spread before the freeze. The frozen analysis also reports the same figure from the confirmation half's own spread: 3.4% (0.033 in logs) and 80 s. Both pairs are well below the thresholds; the difference is the two halves' spread, not a change of method.",
+   "tr": "<b>Saptama kapasitesi</b> (2,8 standart hata; %80 güç için yaklaşık bir ölçüt, karar kuralları için kesin bir güç rakamı değil): dondurulmuş protokol, dondurmadan önceki keşif yarısının dağılımından hesaplanan değerleri H1 için %3,2 (logaritmik olarak 0,032; tam dönüştürülünce %3,3) ve H2 için 78 sn olarak belirtir. Dondurulmuş analiz aynı rakamı doğrulama yarısının kendi dağılımından da raporlar: %3,4 (logaritmik olarak 0,033) ve 80 sn. Her iki çift de eşiklerin çok altındadır; fark iki yarının dağılımıdır, bir yöntem değişikliği değil."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two tests,</b> decided separately; no correction for multiple tests was declared or applied.",
+   "tr": "<b>İki test</b> ayrı ayrı karara bağlandı; çoklu testler için hiçbir düzeltme beyan edilmedi ya da uygulanmadı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inference:</b> the bootstrap resamples periods as independent units; serial dependence between periods is not modelled.",
+   "tr": "<b>Çıkarım:</b> bootstrap, dönemleri bağımsız birimler olarak yeniden örnekler; dönemler arasındaki seri bağımlılık modellenmemiştir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Units:</b> H1 is a log ratio (the page converts it to percent time: the upper bound 0.0386 is 3.94%); H2 is in seconds. The threshold chart shows each as a share of its own bar (H1 in logs), so equal shares do not mean equal economic effects.",
+   "tr": "<b>Birimler:</b> H1 bir logaritmik orandır (sayfa bunu yüzde süreye çevirir: 0,0386 üst sınırı %3,94'tür); H2 saniye cinsindendir. Eşik grafiği her birini kendi eşiğinin oranı olarak gösterir (H1 logaritmik), bu yüzden eşit oranlar eşit ekonomik etkiler anlamına gelmez."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Bulgular ve durumları"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Her ana sonucun kalıcı bir kimliği vardır, böylece anılabilir ve izlenebilir. Tür, ne tür bir iddia olduğunu söyler: gözlem zincirin gösterdiğini sayar, sınıflandırma sonuçları önceden belirlenmiş kurallarla ayırır, çıkarım istatistiksel bir kontrolle sayılan verinin ötesine geçer, yorum ise örüntünün ne anlama geldiğini okur. Durum yalnızca sonraki kanıtlar bir bulguyu yinelediğinde, nitelendirdiğinde ya da çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Observation · <b>Supported</b></span><br>Last-day excess minus placebo 0.0155 (1.56% slower; 95% interval -0.0074 to 0.0386) over 235 even periods; upper bound below ln 1.05.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">F1</a> · Gözlem · <b>Desteklendi</b></span><br>Son gün fazlalığı eksi plasebo 0,0155 (%1,56 daha yavaş; %95 aralığı -0,0074 ile 0,0386 arası), 235 çift dönem üzerinden; üst sınır ln 1,05'in altında."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Observation · <b>Supported</b></span><br>Last-timestamp shift 73.7 s (95% interval 18.3 to 131.9); upper bound below 600 s; lower bound above 0.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">F2</a> · Gözlem · <b>Desteklendi</b></span><br>Son zaman damgası kayması 73,7 sn (%95 aralığı 18,3 ile 131,9 arası); üst sınır 600 sn'nin altında; alt sınır 0'ın üstünde."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Classification · <b>Supported</b></span><br>Research outcome: H1 ruled out; H2 ruled out (evidence against the specified economically meaningful average effects).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">N1</a> · Sınıflandırma · <b>Desteklendi</b></span><br>Araştırma sonucu: H1 dışlandı; H2 dışlandı (belirtilen ekonomik açıdan anlamlı ortalama etkilere karşı kanıt)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Interpretation · <b>Unresolved</b></span><br>No economically meaningful, systematic coordination around the difficulty clock; whether offsetting behaviour by individual pools hides smaller or isolated effects is unresolved.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">I1</a> · Yorum · <b>Çözülmemiş</b></span><br>Zorluk saati çevresinde ekonomik açıdan anlamlı, sistematik bir eşgüdüm yok; tek tek havuzların birbirini dengeleyen davranışının daha küçük ya da tekil etkileri gizleyip gizlemediği çözülmemiş."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "Tanımlar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Difficulty period:</b> 2,016 consecutive blocks starting at a height divisible by 2,016; difficulty is reset at the first block of the next period from the time between the period's first and last block. <b>Window:</b> 144 consecutive block intervals by header time (not observed arrival time), about one day; window 14 ends at the first block of the next period, so it includes the gap into the first block mined at the new difficulty. <b>End excess:</b> how much longer (in logs) the last window took than the trend of the five windows before it. <b>Placebo:</b> the same measure in the middle of the period, where no reset is near. <b>Timestamp shift:</b> half the difference between the gap into the last block and the gap out of it (the gap out scaled to the old difficulty), so that a timestamp written later than the true time raises it.",
+   "tr": "<b>Zorluk dönemi:</b> 2.016'ya bölünebilen bir yükseklikte başlayan art arda 2.016 blok; zorluk, bir sonraki dönemin ilk bloğunda, dönemin ilk ve son bloğu arasındaki süreden yeniden belirlenir. <b>Pencere:</b> başlık zamanına (gözlenen geliş zamanına değil) göre art arda 144 blok aralığı, yaklaşık bir gün; pencere 14 bir sonraki dönemin ilk bloğunda biter, dolayısıyla yeni zorlukta çıkarılan ilk bloğa giren aralığı içerir. <b>Son fazlalık:</b> son pencerenin, kendinden önceki beş pencerenin eğiliminden (logaritmik olarak) ne kadar uzun sürdüğü. <b>Plasebo:</b> bir ayarın yakın olmadığı dönem ortasında alınan aynı ölçüm. <b>Zaman damgası kayması:</b> son bloğa giren aralık ile ondan çıkan aralık (çıkan aralık eski zorluğa ölçeklenmiş) arasındaki farkın yarısı; böylece gerçek zamandan sonra yazılmış bir zaman damgası bunu yükseltir."
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "Bakmadan önce ne test ettik"
+  },
+  {
+   "kind": "text",
+   "en": "The question was filed on December 14, 2026 and fast-tracked. In order (all times UTC):",
+   "tr": "Soru 14 Aralık 2026'da kayda alındı ve hızlandırıldı. Sırasıyla (tüm saatler UTC):"
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:21:</b> the periods were split into odd (exploration) and even (confirmation) halves in a dated file, before any analysis.",
+   "tr": "<b>14 Aralık, 21:21:</b> dönemler, herhangi bir analizden önce, tarihli bir dosyada tek (keşif) ve çift (doğrulama) yarılara bölündü."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, by 21:29:</b> exploration on the odd half only, with the draft analysis script (reported below).",
+   "tr": "<b>14 Aralık, 21:29'a kadar:</b> yalnızca tek yarıda, taslak analiz betiğiyle keşif (aşağıda raporlanmıştır)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:37:</b> after the exploration, the protocol, the analysis script and its tests were approved and frozen, in a manifest that also lists the block table and the split file.",
+   "tr": "<b>14 Aralık, 21:37:</b> keşiften sonra protokol, analiz betiği ve testleri onaylandı ve blok tablosunu ve bölme dosyasını da listeleyen bir manifestoda donduruldu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 21:38:</b> the manifest's timestamp was submitted; <b>22:13:</b> attested in Bitcoin block 980,194.",
+   "tr": "<b>14 Aralık, 21:38:</b> manifestonun zaman damgası gönderildi; <b>22:13:</b> Bitcoin'in 980.194 numaralı bloğunda doğrulandı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:28:</b> first run attempt on the even half, through a gate that checks the attestation first; it stopped before writing output (missing output folder).",
+   "tr": "<b>15 Aralık, 00:24:28:</b> önce doğrulamayı kontrol eden bir geçitten geçerek çift yarıda ilk çalıştırma denemesi; çıktı yazmadan önce durdu (çıktı klasörü eksik)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 00:24:38:</b> identical second attempt; the results were written and read. This is the only recorded confirmation output.",
+   "tr": "<b>15 Aralık, 00:24:38:</b> aynı ikinci deneme; sonuçlar yazıldı ve okundu. Bu, kayıtlı tek doğrulama çıktısıdır."
+  },
+  {
+   "kind": "text",
+   "en": "Full results",
+   "tr": "Tam sonuçlar"
+  },
+  {
+   "kind": "text",
+   "en": "Test (set in advance)",
+   "tr": "Test (önceden belirlenmiş)"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Yarı"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "Tahmin"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "%95 aralığı"
+  },
+  {
+   "kind": "text",
+   "en": "Threshold",
+   "tr": "Eşik"
+  },
+  {
+   "kind": "text",
+   "en": "Detectable (80% power)",
+   "tr": "Saptanabilir (%80 güç)"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "Sonuç"
+  },
+  {
+   "kind": "text",
+   "en": "H1 last-day excess minus placebo (log)",
+   "tr": "H1 son gün fazlalığı eksi plasebo (logaritmik)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "Doğrulama (çift)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0074 to 0.0386",
+   "tr": "−0,0074 ile 0,0386 arası"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1,05 = 0,0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "dışlandı"
+  },
+  {
+   "kind": "text",
+   "en": "H2 last-timestamp shift (s)",
+   "tr": "H2 son zaman damgası kayması (sn)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "Doğrulama (çift)"
+  },
+  {
+   "kind": "text",
+   "en": "18.3 to 131.9",
+   "tr": "18,3 ile 131,9 arası"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "dışlandı"
+  },
+  {
+   "kind": "text",
+   "en": "H1",
+   "tr": "H1"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "Keşif (tek)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0305 to 0.0147",
+   "tr": "−0,0305 ile 0,0147 arası"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1,05 = 0,0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "dışlandı (test değil)"
+  },
+  {
+   "kind": "text",
+   "en": "H2",
+   "tr": "H2"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "Keşif (tek)"
+  },
+  {
+   "kind": "text",
+   "en": "−103.3 to 5.3",
+   "tr": "−103,3 ile 5,3 arası"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "dışlandı (test değil)"
+  },
+  {
+   "kind": "text",
+   "en": "By era (descriptive)",
+   "tr": "Çağa göre (betimleyici)"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "Çağ"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "Yarı"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "Dönem"
+  },
+  {
+   "kind": "text",
+   "en": "Last day vs trend (H1 mean)",
+   "tr": "Eğilime göre son gün (H1 ortalaması)"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (H2 mean, s)",
+   "tr": "Zaman damgası kayması (H2 ortalaması, sn)"
+  },
+  {
+   "kind": "text",
+   "en": "Last 12 blocks",
+   "tr": "Son 12 blok"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "2013'ten önce (CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Doğrulama"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Doğrulama"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Doğrulama"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "Doğrulama"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "2013'ten önce (CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Keşif"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Keşif"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Keşif"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "Keşif"
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "Çalıştırmadan sonra ne kontrol ettik"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration against confirmation:</b> both halves read \"ruled out\" on both tests; the exploration half is not a second test. H1 moved from −0.8% to 1.6%; H2 from −48 s to 74 s. The H2 interval excludes zero in the confirmation half but not in the exploration half; excluding zero was not a frozen decision rule, so we report it as a small, sub-threshold shift, not replicated.",
+   "tr": "<b>Keşif ve doğrulama karşılaştırması:</b> her iki yarı da iki testte \"dışlandı\" okunur; keşif yarısı ikinci bir test değildir. H1 −%0,8'den %1,6'ya, H2 −48 sn'den 74 sn'ye kaydı. H2 aralığı doğrulama yarısında sıfırı dışarıda bırakır, keşif yarısında bırakmaz; sıfırı dışarıda bırakmak dondurulmuş bir karar kuralı değildi, bu yüzden bunu eşiğin altında küçük bir kayma olarak, yinelenmemiş biçimde raporluyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (blocks 500,000 to 699,999; eras are height ranges at 225,000, 500,000 and 700,000) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result.",
+   "tr": "<b>H1 ölçümünde %5'in üstünde kalan bir çağ:</b> 2018-2021'de (bloklar 500.000 ile 699.999; çağlar 225.000, 500.000 ve 700.000'deki yükseklik aralıklarıdır) test edilen yarıda ortalama son gün fazlalığı %5,1 daha yavaştı (49 dönem). Bu, aralığı ya da testi olmayan betimleyici bir alt grup ortalamasıdır; doğrulayıcı bir sonuç değildir: protokol yalnızca birleşik tahmini test eder. Keşfedilen yarıda aynı çağ %0,8 idi. Tek tek çağlar gürültülüdür; doğrulayıcı sonuç birleşik testtir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Last two hours:</b> the last 12 blocks of a period came 0.6% faster than the rest of the last day, against the same measure mid-period (range −5.7% to +4.8%; descriptive). Like the last window, this includes the gap into the next period's first block.",
+   "tr": "<b>Son iki saat:</b> bir dönemin son 12 bloğu, son günün geri kalanından %0,6 daha hızlı geldi; bu, dönem ortasındaki aynı ölçüme karşıdır (aralık −%5,7 ile +%4,8; betimleyici). Son pencere gibi, bu da bir sonraki dönemin ilk bloğuna giren aralığı içerir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What else moves H2:</b> a longer gap into the last block or a shorter gap out of it raises the measure without any clock change, as would boundary changes in computing power, pool or template timing conventions, or errors in either neighbouring timestamp.",
+   "tr": "<b>H2'yi başka ne oynatır:</b> son bloğa giren daha uzun bir aralık ya da ondan çıkan daha kısa bir aralık, herhangi bir saat değişikliği olmadan ölçümü yükseltir; sınırdaki hesaplama gücü değişiklikleri, havuz ya da şablon zamanlama uygulamaları veya iki komşu zaman damgasından herhangi birindeki hatalar da öyle."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Direction of the shift</b> (added descriptive count, not a test or a count of manipulations): D2 was positive in 129 of 235 periods and negative in the rest.",
+   "tr": "<b>Kaymanın yönü</b> (eklenen betimleyici sayım; bir test ya da manipülasyon sayısı değil): D2, 235 dönemin 129'unda pozitif, geri kalanında negatifti."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Execution:</b> the first run attempt (00:24:28 UTC, December 15, 2026, after the attestation at 22:13 UTC on December 14) stopped before writing any output because the output folder did not exist; nothing was printed or seen. The identical second attempt, with the same frozen code, data and command, started ten seconds later and wrote the results. Both attempts are in the run log. The code is deterministic: rerunning it on the published block table reproduces the output exactly.",
+   "tr": "<b>Yürütme:</b> ilk çalıştırma denemesi (14 Aralık'ta 22:13 UTC'deki doğrulamadan sonra, 15 Aralık 2026 00:24:28 UTC), çıktı klasörü bulunmadığı için herhangi bir çıktı yazmadan durdu; hiçbir şey yazdırılmadı ya da görülmedi. Aynı dondurulmuş kod, veri ve komutla yapılan aynı ikinci deneme on saniye sonra başladı ve sonuçları yazdı. Her iki deneme de çalıştırma günlüğündedir. Kod deterministiktir: yayımlanan blok tablosunda yeniden çalıştırmak çıktıyı birebir yeniden üretir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Published block table:</b> the frozen analysis read a wider block table from our block-supply study; we publish its height and time columns, which are all the analysis reads, and rerunning on them gives identical results for both halves.",
+   "tr": "<b>Yayımlanan blok tablosu:</b> dondurulmuş analiz, blok arzı çalışmamızdan daha geniş bir blok tablosu okudu; analizin okuduğu tek şey olan yükseklik ve zaman sütunlarını yayımlıyoruz ve bunlar üzerinde yeniden çalıştırmak her iki yarı için aynı sonuçları verir."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "Bu, önceki çalışmalara ne ekliyor"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> modelled miners who delay starting (\"mining gaps\") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a> limits how far the first block of a period can be dated before the last block of the previous one, closing the time-warp attack by a majority of computing power. We tested the period boundary directly, on both levers, over every eligible reset from December 30, 2009 to December 12, 2026 (each half used for its stated role), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.",
+   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a>, bir modelde yeterince büyük bir madencinin, bir sonraki zorluğu düşürmek için her dönemin bir bölümünde kapanarak kâr edebileceğini gösterdi ve stratejinin madeni paraları saldırılara açık hale getirdiğini savundu; zincir verilerine bakmadılar. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a>, başlamayı geciktiren madencileri (\"madencilik boşlukları\") modelledi ve Bitcoin'in 2022 ve 2023'teki blok sürelerine bakarak stratejik boşluk bulmadı; dönem sınırını ya da zaman damgalarını test etmediler. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a>, ücrete bağlı madencilik boşluklarının ne zaman ortaya çıkacağını modelliyor; 2026 koşullarında hiç bulmuyor ve boşlukları yalnızca birkaç yarılanma daha sonra buluyor. <a href=\"https://bips.dev/54\">Consensus Cleanup önerisi (BIP 54)</a>, bir dönemin ilk bloğunun önceki dönemin son bloğundan ne kadar önce tarihlenebileceğini sınırlayarak hesaplama gücünün çoğunluğunun time-warp saldırısını kapatır. Dönem sınırını doğrudan, her iki kaldıraç için, 30 Aralık 2009'dan 12 Aralık 2026'ya kadar uygun her ayarda (her yarı belirtilen rolü için kullanıldı), önceden belirlenmiş eşiklerle test ettik. Aramamız kapsamlı değildi; bu yüzden ilk olduğumuzu iddia etmiyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.",
+   "tr": "İncelediğimiz çalışmalar arasında, Bitcoin'in zorluk ayarlarında zincir verileri üzerinde yavaşlamanın ya da zaman damgası itmenin bir testini bulamadık; bu çalışma, 30 Aralık 2009'dan 12 Aralık 2026'ya kadar uygun her ayar için, önceden belirlenmiş en küçük anlamlı etkilerle bir test ekliyor."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Araştırma materyalleri, kod ve veriler</span><span class=\"ld\">Çalıştırma çıktısı, kod, zaman damgalı protokol ve yanıtlarımızla her inceleme ve bu çalışmanın nasıl anılacağı.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Araştırma materyalleri, kod ve veriler"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Araştırma materyalleri, kod ve veriler"
+  },
+  {
+   "kind": "text",
+   "en": "Audit trail: how this was checked",
+   "tr": "Denetim izi: bu nasıl kontrol edildi"
+  },
+  {
+   "kind": "text",
+   "en": "Halves split before any look (odd periods explore, even periods confirm)",
+   "tr": "Yarılar hiçbir şeye bakmadan önce bölündü (tek dönemler keşfeder, çift dönemler doğrular)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "Tamamlandı (14 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration on the odd half",
+   "tr": "Tek yarıda keşif"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "Tamamlandı (14 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol, analysis script and tests frozen in a manifest timestamped on Bitcoin before the confirmation half was opened",
+   "tr": "Protokol, analiz betiği ve testler, doğrulama yarısı açılmadan önce Bitcoin'de zaman damgası vurulan bir manifestoda donduruldu"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026; attested in block 980,194)",
+   "tr": "Tamamlandı (14 Aralık 2026; 980.194 numaralı blokta doğrulandı)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation run on the even half, once, unchanged",
+   "tr": "Çift yarıda bir kez, değiştirilmeden doğrulama çalıştırması"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): H1 ruled out, H2 ruled out",
+   "tr": "Tamamlandı (15 Aralık 2026): H1 dışlandı, H2 dışlandı"
+  },
+  {
+   "kind": "text",
+   "en": "Rerun of the analysis from the published block table",
+   "tr": "Analizin yayımlanan blok tablosundan yeniden çalıştırılması"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, both halves",
+   "tr": "Tamamlandı (15 Aralık 2026): birebir, her iki yarı"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of every table and chart from the published run output",
+   "tr": "Her tablonun ve grafiğin yayımlanan çalıştırma çıktısından yeniden oluşturulması"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, from the run output",
+   "tr": "Tamamlandı (15 Aralık 2026): birebir, çalıştırma çıktısından"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "Önceki çalışmalar okundu ve karşılaştırıldı"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "Tamamlandı (15 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial",
+   "tr": "Harici yapay zekâ incelemesi, yöntemler ve editoryal"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): methods and editorial, with our responses",
+   "tr": "Tamamlandı (15 Aralık 2026): yöntemler ve editoryal, yanıtlarımızla"
+  },
+  {
+   "kind": "text",
+   "en": "Founder approval to publish",
+   "tr": "Yayımlama için kurucu onayı"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "Tamamlandı (15 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">the files</a>: the block table (height and header time of every block, public chain data), the confirmation run output (resultsf19.json) exactly as the frozen analysis wrote it, with every period's values, and the exploration output (exploration-odd.json).",
+   "tr": "<b>Veri (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">dosyalar</a>: blok tablosu (her bloğun yüksekliği ve başlık zamanı, herkese açık zincir verisi), dondurulmuş analizin yazdığı haliyle, her dönemin değerleriyle doğrulama çalıştırması çıktısı (resultsf19.json) ve keşif çıktısı (exploration-odd.json)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> the frozen analysis script <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, standard library only) and the rebuild script for every table and chart.",
+   "tr": "<b>Kod (MIT):</b> dondurulmuş analiz betiği <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, yalnızca standart kütüphane) ve her tablo ve grafik için yeniden oluşturma betiği."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), frozen in the manifest <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) with its <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps proof</a>, the synthetic tests and the split file.",
+   "tr": "<b>Protokol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps kanıtı</a>, sentetik testler ve bölme dosyasıyla birlikte <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> manifestosunda (SHA-256 <code>4826cc57…d59d</code>) donduruldu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>İncelemeler:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">her inceleme, düzenlenmeden, yanıtlarımızla</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to cite</b>",
+   "tr": "<b>Nasıl anılır</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Kullanılan ölçümler"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Bunları kullanan her çalışmayla birlikte <a href=\"/methods/measures/\">ölçümler sayfamızda</a> listelenen ortak tanımlar."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Last-day slowdown before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Zorluk ayarından önceki son gün yavaşlaması</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Forward shift of the last timestamp before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Zorluk ayarından önceki son zaman damgasının ileri kayması</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Revizyon günlüğü"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Yayımdan sonra bu çalışmada yapılan her değişiklik, nedeniyle ve sonucu etkileyip etkilemediğiyle. Araştırmamız genelindeki tüm düzeltmeler <a href=\"/corrections/\">düzeltmeler sayfasında</a> listelenir."
+  },
+  {
+   "kind": "text",
+   "en": "Date",
+   "tr": "Tarih"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Sürüm"
+  },
+  {
+   "kind": "text",
+   "en": "Type",
+   "tr": "Tür"
+  },
+  {
+   "kind": "text",
+   "en": "What changed",
+   "tr": "Ne değişti"
+  },
+  {
+   "kind": "text",
+   "en": "Affects the conclusion?",
+   "tr": "Sonucu etkiliyor mu?"
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "17 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Revision",
+   "tr": "Revizyon"
+  },
+  {
+   "kind": "text",
+   "en": "First published. <span class=\"muted\">Why: First release, after the outside AI reviews.</span>",
+   "tr": "İlk yayım. <span class=\"muted\">Neden: Harici yapay zekâ incelemelerinden sonra ilk sürüm.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Nothing earlier: first version.",
+   "tr": "Hayır. Daha önce bir şey yok: ilk sürüm."
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Bağımsız kopyalar"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Yayım sırasında sayfa, verileri ve kodu bağımsız herkese açık arşivlere kaydedilir; böylece bu site olmasa bile erişilebilir kalırlar."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bu sayfa, Internet Archive'da</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.0.zip\">Veri indirmesi, Internet Archive'da</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">Kod ve veri deposu, Software Heritage'da</a>"
+  }
+ ]
+}
