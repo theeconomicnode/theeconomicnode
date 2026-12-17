@@ -6,8 +6,6 @@ Our work is based on empirical research. We publish our findings openly, explain
 
 **New to our research? Start with a question.**
 
-Our reading paths bring together studies around questions such as how Bitcoin functions as money, how coins move, and what happens when block space becomes expensive.
-
 Choose a question that interests you and explore the studies at your own pace.
 
 [**Explore the reading paths**](https://theeconomicnode.com/reading-paths/)
