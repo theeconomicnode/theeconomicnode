@@ -1,0 +1,221 @@
+{
+  "lang": "id",
+  "source": "/methods/notes/how-to-reproduce-a-study/",
+  "segments": [
+    {
+      "kind": "title",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Periksa sendiri hasil kami, di komputer Anda"
+    },
+    {
+      "kind": "description",
+      "en": "You don&#x27;t have to take our numbers on trust: how to rebuild every table and chart of a Bitcoin study from its published data and code, and compare.",
+      "tr": "Anda tak perlu percaya begitu saja pada angka kami: bangun ulang setiap tabel dan grafik studi Bitcoin dari data dan kode yang dipublikasikan, lalu bandingkan."
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> <span class=\"muted\">December 12, 2026</span>",
+      "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> <span class=\"muted\">12 Desember 2026</span>"
+    },
+    {
+      "kind": "text",
+      "en": "Check our results yourself, on your own computer",
+      "tr": "Periksa sendiri hasil kami, di komputer Anda"
+    },
+    {
+      "kind": "text",
+      "en": "You don't have to take our numbers on trust. Every table and chart in our studies is produced by published code from published data, so you can rebuild them on your own computer and check that your copy matches ours exactly, byte for byte. This note shows how, step by step, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>.",
+      "tr": "Anda tidak perlu percaya begitu saja pada angka kami. Setiap tabel dan grafik dalam studi kami dihasilkan oleh kode yang dipublikasikan dari data yang dipublikasikan, sehingga Anda dapat membangunnya ulang di komputer Anda sendiri dan memeriksa bahwa salinan Anda sama persis dengan salinan kami, byte demi byte. Catatan ini menunjukkan caranya langkah demi langkah, dengan memakai studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang menetapkan harga dalam bitcoin?]."
+    },
+    {
+      "kind": "attr",
+      "en": "Publication type",
+      "tr": "Jenis publikasi"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Methods note: a guide to reusing our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
+      "tr": "<b>Catatan metode: panduan untuk memakai ulang riset kami, bukan temuan empiris.</b> Catatan ini menunjukkan cara memakai apa yang kami publikasikan. Catatan ini tidak melaporkan hasil apa pun, tidak memiliki jenis hasil, dan tidak dihitung sebagai studi."
+    },
+    {
+      "kind": "text",
+      "en": "What reproduction means here",
+      "tr": "Arti reproduksi di sini"
+    },
+    {
+      "kind": "text",
+      "en": "There are three different checks, and they establish different things:",
+      "tr": "Ada tiga pemeriksaan yang berbeda, dan masing-masing menunjukkan hal yang berbeda:"
+    },
+    {
+      "kind": "text",
+      "en": "<b>Reproduction:</b> the published code, run on the published data, gives the published tables and charts. This note covers that. It shows that nothing on the page was edited by hand or depends on a step we did not publish.",
+      "tr": "<b>Reproduksi:</b> kode yang dipublikasikan, dijalankan pada data yang dipublikasikan, menghasilkan tabel dan grafik yang dipublikasikan. Catatan ini membahas hal tersebut. Reproduksi menunjukkan bahwa tidak ada yang di halaman itu disunting dengan tangan atau bergantung pada langkah yang tidak kami publikasikan."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Data verification:</b> the data you downloaded is the data the tests were run on. Its fingerprint is recorded in the study.",
+      "tr": "<b>Verifikasi data:</b> data yang Anda unduh adalah data yang dipakai untuk menjalankan pengujian. Sidik jari datanya tercatat dalam studi."
+    },
+    {
+      "kind": "text",
+      "en": "<b>Replication:</b> someone else builds the data again from the blockchain, with their own code, and gets the same answer. That is the strongest check, and the one only an outside researcher can do. Our <a href=\"/challenge/\">challenge page</a> says how to send us one.",
+      "tr": "<b>Replikasi:</b> orang lain membangun ulang data dari blockchain dengan kodenya sendiri dan mendapat jawaban yang sama. Itu pemeriksaan yang paling kuat, dan hanya peneliti dari luar yang dapat melakukannya. <a href=\"/challenge/\">Halaman sanggahan</a> kami menjelaskan cara mengirimkannya kepada kami."
+    },
+    {
+      "kind": "text",
+      "en": "What you need",
+      "tr": "Yang Anda perlukan"
+    },
+    {
+      "kind": "text",
+      "en": "Python 3 and a command line. The study's code uses only Python's standard library, so there is nothing to install. A study that needs extra packages lists them, with exact versions, in its <code>code/requirements.txt</code>.",
+      "tr": "Python 3 dan sebuah command line. Kode studi hanya memakai pustaka standar Python, jadi tidak ada yang perlu dipasang. Studi yang membutuhkan paket tambahan mencantumkannya, lengkap dengan versi persisnya, di <code>code/requirements.txt</code>."
+    },
+    {
+      "kind": "text",
+      "en": "Each study's materials are published on its page, under layer 3: the code in <code>code/</code>, the data in <code>data/</code>, the published outputs in <code>outputs/</code>, and the protocol with its timestamp proof in <code>protocol/</code>.",
+      "tr": "Materi setiap studi dipublikasikan di halamannya, pada lapisan 3: kode di <code>code/</code>, data di <code>data/</code>, keluaran yang dipublikasikan di <code>outputs/</code>, serta protokol beserta bukti cap waktunya di <code>protocol/</code>."
+    },
+    {
+      "kind": "text",
+      "en": "Step by step",
+      "tr": "Langkah demi langkah"
+    },
+    {
+      "kind": "text",
+      "en": "This script downloads the study's code, data and the twelve published outputs listed on its materials page, prints the data's fingerprint, rebuilds every output, and compares the two folders. It stops at the first download that fails, so a missing or unreachable file can never pass as a match:",
+      "tr": "Skrip ini mengunduh kode, data, dan dua belas keluaran yang dipublikasikan yang tercantum di halaman materi studi, mencetak sidik jari data, membangun ulang setiap keluaran, dan membandingkan kedua folder. Skrip berhenti pada unduhan pertama yang gagal, sehingga berkas yang hilang atau tidak dapat dijangkau tidak akan pernah lolos sebagai kecocokan:"
+    },
+    {
+      "kind": "text",
+      "en": "Run against the published files, it prints:",
+      "tr": "Dijalankan terhadap berkas yang dipublikasikan, skrip ini mencetak:"
+    },
+    {
+      "kind": "text",
+      "en": "The comparison works in both directions. A published output the rebuild did not produce is reported as \"Only in published\", a file the rebuild wrote that we did not publish as \"Only in rebuilt\", and any change as \"Files … differ\". Twelve files matching byte for byte means the test results, every table and every chart, down to the last byte of each SVG. (On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.)",
+      "tr": "Perbandingan berjalan dua arah. Keluaran yang dipublikasikan tetapi tidak dihasilkan oleh pembangunan ulang dilaporkan sebagai \"Only in published\", berkas yang ditulis oleh pembangunan ulang tetapi tidak kami publikasikan sebagai \"Only in rebuilt\", dan setiap perubahan sebagai \"Files … differ\". Dua belas berkas yang cocok byte demi byte berarti hasil pengujian, setiap tabel, dan setiap grafik sama persis, hingga byte terakhir setiap SVG. (Di macOS, pakai <code>shasum -a 256</code> sebagai pengganti <code>sha256sum</code>.)"
+    },
+    {
+      "kind": "text",
+      "en": "Check the fingerprint",
+      "tr": "Periksa sidik jari"
+    },
+    {
+      "kind": "text",
+      "en": "The long number on the first line is the SHA-256 fingerprint of the daily table. The study records the same value in its <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, under <code>provenance.data_sha256</code>, along with the fingerprints of the test code and of the outside price files used, and the block range scanned (0 to 979,414). If your fingerprint matches, you have the same table used by the tests, to the practical assurance provided by SHA-256. If a single count in it had changed, the fingerprint would be completely different.",
+      "tr": "Angka panjang di baris pertama adalah sidik jari SHA-256 dari tabel harian. Studi mencatat nilai yang sama di <a href=\"/research/does-anyone-price-in-bitcoin/study.json\">study.json</a>, pada <code>provenance.data_sha256</code>, bersama sidik jari kode pengujian, berkas harga eksternal yang dipakai, dan rentang blok yang dipindai (0 sampai 979.414). Jika sidik jari Anda cocok, Anda memiliki tabel yang sama dengan yang dipakai dalam pengujian, sejauh jaminan praktis yang diberikan SHA-256. Jika satu angka hitungan saja di dalamnya berubah, sidik jarinya akan sama sekali berbeda."
+    },
+    {
+      "kind": "text",
+      "en": "What rebuild.py does",
+      "tr": "Apa yang dilakukan rebuild.py"
+    },
+    {
+      "kind": "text",
+      "en": "The rebuild script runs the study's test script, the same code that the protocol fixed before the confirming run, on the daily table, then draws the page's tables and charts from the results. It runs in a temporary folder and needs no network. Reading it is the fastest way to see exactly how each number on the page is calculated. The protocol it implements, and the evidence of when the protocol was fixed, are in the same materials (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>).",
+      "tr": "Skrip pembangunan ulang menjalankan skrip pengujian studi, yaitu kode yang sama yang dibekukan protokol sebelum pengujian konfirmasi, pada tabel harian, lalu menggambar tabel dan grafik halaman dari hasilnya. Skrip ini berjalan di folder sementara dan tidak memerlukan jaringan. Membacanya adalah cara tercepat untuk melihat persis bagaimana setiap angka di halaman dihitung. Protokol yang diterapkannya, dan bukti kapan protokol itu dibekukan, ada dalam materi yang sama (<a href=\"/methods/notes/why-we-timestamp-protocols/\">mengapa kami memberi cap waktu pada pengujian kami</a>)."
+    },
+    {
+      "kind": "text",
+      "en": "One check in that study cannot be rerun from the published files alone. The calm-day check needs a daily high and low price series that is not ours to redistribute. Its frozen output is published unchanged (<code>data/calm_day_results.json</code>), its code is published (<code>code/study01_a2.py</code>), and the fingerprint of the price file it used is recorded, so anyone with that series can rerun it.",
+      "tr": "Satu pemeriksaan dalam studi itu tidak dapat dijalankan ulang hanya dari berkas yang dipublikasikan. Pemeriksaan hari tenang membutuhkan deret harga tertinggi dan terendah harian yang tidak boleh kami distribusikan ulang. Keluarannya yang dibekukan dipublikasikan tanpa diubah (<code>data/calm_day_results.json</code>), kodenya dipublikasikan (<code>code/study01_a2.py</code>), dan sidik jari berkas harga yang dipakainya tercatat, sehingga siapa pun yang memiliki deret itu dapat menjalankannya ulang."
+    },
+    {
+      "kind": "text",
+      "en": "We run the same check",
+      "tr": "Kami menjalankan pemeriksaan yang sama"
+    },
+    {
+      "kind": "text",
+      "en": "This is not only a reader's option. An automatic check rebuilds every study that has a rebuild script, which every study must have before it can be published. It runs in a fresh folder with no network, on every proposed change to a study or to the tools that build it, before every update of the site, and every Monday even when nothing has changed. It compares the complete outputs folder in both directions: any missing, extra or changed file fails it. A failure stops the site from being updated, and a failed weekly run is flagged by our daily audit, so a published chart that stopped rebuilding would be caught within a week. The automatic check does not recompute the data's fingerprint; that is what the step above is for.",
+      "tr": "Ini bukan hanya pilihan pembaca. Pemeriksaan otomatis membangun ulang setiap studi yang memiliki skrip pembangunan ulang, yang wajib dimiliki setiap studi sebelum dapat dipublikasikan. Pemeriksaan ini berjalan di folder baru tanpa jaringan, pada setiap perubahan yang diusulkan untuk sebuah studi atau untuk alat yang membangunnya, sebelum setiap pembaruan situs, dan setiap hari Senin meskipun tidak ada yang berubah. Pemeriksaan ini membandingkan seluruh folder keluaran dua arah: berkas yang hilang, berlebih, atau berubah akan menggagalkannya. Kegagalan menghentikan pembaruan situs, dan proses mingguan yang gagal ditandai oleh audit harian kami, sehingga grafik yang dipublikasikan dan berhenti dapat dibangun ulang akan ketahuan dalam seminggu. Pemeriksaan otomatis tidak menghitung ulang sidik jari data; untuk itulah langkah di atas."
+    },
+    {
+      "kind": "text",
+      "en": "If your result differs",
+      "tr": "Jika hasil Anda berbeda"
+    },
+    {
+      "kind": "text",
+      "en": "First check your Python version and, if the study lists any, the package versions in <code>requirements.txt</code>: a different library version can change how a chart file is written without changing a single number. If a number differs, <a href=\"/challenge/\">tell us</a> what you ran and what you got. A confirmed error is corrected in a new, dated version, and the old version stays available.",
+      "tr": "Periksa dulu versi Python Anda dan, jika studi mencantumkannya, versi paket di <code>requirements.txt</code>: versi pustaka yang berbeda dapat mengubah cara berkas grafik ditulis tanpa mengubah satu angka pun. Jika sebuah angka berbeda, <a href=\"/challenge/\">beri tahu kami</a> apa yang Anda jalankan dan apa yang Anda peroleh. Kesalahan yang terkonfirmasi dikoreksi dalam versi baru yang bertanggal, dan versi lama tetap tersedia."
+    },
+    {
+      "kind": "text",
+      "en": "What this note does not cover",
+      "tr": "Yang tidak dicakup catatan ini"
+    },
+    {
+      "kind": "text",
+      "en": "Reproducing a study shows that its published results follow from its published data and code. It does not show that the data extraction from the blockchain was correct, or that the study's interpretation is right. Those need replication and argument, and both are welcome.",
+      "tr": "Mereproduksi sebuah studi menunjukkan bahwa hasil yang dipublikasikan berasal dari data dan kode yang dipublikasikan. Reproduksi tidak menunjukkan bahwa pengambilan data dari blockchain sudah benar, atau bahwa interpretasi studi itu tepat. Hal-hal itu memerlukan replikasi dan argumen, dan keduanya kami sambut."
+    },
+    {
+      "kind": "text",
+      "en": "About this note",
+      "tr": "Tentang catatan ini"
+    },
+    {
+      "kind": "text",
+      "en": "Type",
+      "tr": "Jenis"
+    },
+    {
+      "kind": "text",
+      "en": "<span class=\"badge b-methods-note\">Methods note</span> Guide to reusing our research, not an empirical finding",
+      "tr": "<span class=\"badge b-methods-note\">Catatan metode</span> Panduan untuk memakai ulang riset kami, bukan temuan empiris"
+    },
+    {
+      "kind": "text",
+      "en": "Published",
+      "tr": "Dipublikasikan"
+    },
+    {
+      "kind": "text",
+      "en": "December 12, 2026",
+      "tr": "12 Desember 2026"
+    },
+    {
+      "kind": "text",
+      "en": "Publisher",
+      "tr": "Penerbit"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node",
+      "tr": "The Economic Node"
+    },
+    {
+      "kind": "text",
+      "en": "License",
+      "tr": "Lisensi"
+    },
+    {
+      "kind": "text",
+      "en": "Text <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; code in the note MIT. <a href=\"/licence/\">Details</a>",
+      "tr": "Teks <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan MIT. <a href=\"/licence/\">Rincian</a>"
+    },
+    {
+      "kind": "text",
+      "en": "Index",
+      "tr": "Indeks"
+    },
+    {
+      "kind": "text",
+      "en": "Listed in the <a href=\"/research/#methods-notes\">research register</a> with every publication",
+      "tr": "Tercantum di <a href=\"/research/#methods-notes\">daftar riset</a> bersama setiap publikasi"
+    },
+    {
+      "kind": "text",
+      "en": "Cite as",
+      "tr": "Kutip sebagai"
+    },
+    {
+      "kind": "text",
+      "en": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+      "tr": "The Economic Node (2026). Check our results yourself, on your own computer. Methods note. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+    }
+  ]
+}
