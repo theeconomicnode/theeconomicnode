@@ -1527,6 +1527,24 @@ def last_revised(sj, published):
     d = max(dates, default='')
     return d if d and published and d > published else None
 
+UPDATED_MAX = 140  # characters: the note is one short line
+
+def updated_note(sj, published):
+    """(date, text) of the study's "Updated" note, or None. Taken from the latest changelog entry after the first
+    publication that carries an `updated` line (founder, Dec 17, 2026): one short plain sentence, written only when a
+    finding, number, chart, interpretation or the literature changed (a new version or a correction), never for
+    wording, presentation or link edits. No other data source: the changelog is the record the revision log shows."""
+    log = sj.get('changelog') or []; fr = first_release(log)
+    rows = [c for k, c in enumerate(log) if k != fr and c.get('updated') and c.get('date') and (c.get('type') or '') not in ('pre-publication', 'editorial')
+            and published and c['date'] > published]
+    if not rows: return None
+    c = max(rows, key=lambda c: c['date']); t = c['updated'].strip()
+    if len(t) > UPDATED_MAX: raise SystemExit(f'{sj.get("slug")}: changelog "updated" line is {len(t)} characters (limit {UPDATED_MAX}): {t!r}')
+    return c['date'], t
+
+def month_year(iso):
+    d = dt.date.fromisoformat(iso); return f'{d:%B} {d.year}'
+
 def corrections_body():
     """/corrections/: every correction and revision to published work, grouped by study (newest study first), each
     study's entries newest first; a study's first release is marked "First publication" (website audit, Dec 13, 2026).
@@ -1585,6 +1603,8 @@ def corrections_body():
 BUILD_CSS = ('<style id="build-parts">'
              # Site UI/UX audit (Dec 13, 2026): header Subscribe link, five header links on one row at 390px, usable tap
              # heights for the use bar, per-chart controls and footer links, and long identifiers that wrap.
+             # "Updated <Month Year>" note under a revised study's title (founder, Dec 17, 2026)
+             '.updated-note{font-family:var(--sans);font-size:var(--t-small);line-height:1.45;color:var(--ink2);background:var(--soft);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 18px}.updated-note b{color:var(--ink)}.updated-note a{white-space:nowrap}'
              '.site nav a.nav-sub{color:var(--acc)}@media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}'
              '.use-bar a{display:inline-block;padding:3px 0}details.embed-here>summary,details.cite-here>summary,'
              'details.ask-ai>summary{padding:3px 0}footer li a{display:inline-block;padding:3px 0}'
@@ -2728,6 +2748,11 @@ def finish_study_pages():
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
                 if lr and ' · Last revised ' not in new:
                     new = re.sub(r'(<p class="kicker">.*?)(</span></p>)', lambda m: m.group(1) + f' · Last revised {long_date(lr)}' + m.group(2), new, count=1, flags=re.S)
+                un = updated_note(sj, s.get('date'))
+                if un and 'class="updated-note"' not in new:
+                    # kept as it is in every language (tr-keep): a new note never takes a translation offline
+                    new = new.replace('</h1>', f'</h1>\n<!--tr-keep:inline--><p class="updated-note"><b>Updated {month_year(un[0])}:</b> {html.escape(un[1])} '
+                                      f'<a href="#revisions">What changed</a></p><!--/tr-keep-->', 1)
                 vs = superseded_versions(s['slug'])
                 if vs and 'class="earlier-versions"' not in new:
                     links = ', '.join(f'<a href="/research/{s["slug"]}/v{html.escape(v)}/">version {html.escape(v)}</a>' for v, _ in vs)

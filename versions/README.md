@@ -13,3 +13,5 @@ with the package files it links to, made by `tools/snapshot_version.py` before t
 A new version is due whenever a finding, a published number, a chart or the interpretation changes, or literature is
 added that bears on the interpretation. Wording, presentation and link changes keep the version number; they are logged
 with their date, and the study page shows "Last revised" from that log.
+
+A version bump or correction that changes a finding, number, chart, interpretation or the literature also gets an `updated` line in its changelog entry (`tools/STUDY-PACKAGE.md`); the study page then shows "Updated <Month Year>: ..." under the title. Wording-only edits never do.
