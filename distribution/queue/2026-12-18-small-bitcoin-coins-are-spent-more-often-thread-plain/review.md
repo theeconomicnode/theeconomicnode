@@ -2,21 +2,19 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.2-sol, 2026-12-17, about $0.06 (one call shared by 2 posts on the same source).
 
-Remove the chart from the text-only X thread before publication. The two findings and their figures are supported, but the thread should explain what counts as spending and say explicitly that the share explained by older coins is unresolved.
+Hold for a scope fix in the first part. The thread gets the figures and the unresolved aging result right, but the opening needs to say which small coins were counted without relying on part 2.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X, parts 1 and 5): “Less bitcoin was spent” can read as less bitcoin paid to someone. “This is about coins, not people” does not explain that the study also counts moves between one owner's own wallets.  
-  Fix: After defining a coin, add: “Moves between one owner's own wallets count as spending.”
-- **F2** (minor, rule 0, Bluesky, Nostr and X, parts 1 and 2): “Same-age coins used to be” leaves the dates and the meaning of “small” to part 2. In part 2, “coins of 1,000 sats or more there at the start” is awkward.  
-  Fix: Put the 2023–25 and 2013–16 comparison in the opening, and say “coins of 1,000 sats or more already there at the start of each three-month period.”
-- **F3** (major, rule 2, Bluesky, Nostr and X, part 2): “It passed our test, but narrowly” preserves the narrow result, but leaves out why it is not firmly established: the study set its bar after seeing rough estimates, and using runs of four quarters to work out the range would leave the result unresolved.  
-  Fix: Say: “It passed the test we set, but narrowly. We set the bar after seeing rough estimates. Using runs of four three-month periods to work out the range would leave the result unsettled.”
-- **F4** (major, rule 2, Bluesky, Nostr and X, part 4): “Older coins alone would explain about half the slowdown” is supported as a conditional estimate, not a settled explanation. The thread gives the wide range but does not say that it leaves the answer unresolved. “Which periods” also blurs the distinction between which three-month periods are included and how coins are grouped by age.  
-  Fix: Keep the condition and say: “The range is 39% to 96%, depending on which three-month periods are included. How much is just older coins is not settled.”
-- **F5** (major, rule 5, Bluesky and Nostr, part 2 chart): The supplied alt text matches the study's chart description and gives units, but “2014 to 2026” does not say that 2026 is partial. The supplied copy does not show the chart's source credit or published caption. “0.01–1 BTC” also leaves the boundary with the 1 BTC or more group unclear.  
-  Fix: Retain the published caption and “Source: The Economic Node. Existing coins only; coins, not people.” Add “2026 to December 11, a partial year,” and use “0.01 to under 1 BTC.”
-- **F6** (minor, rule 9, X, part 2 image): The part 2 image alt text indicates a chart attachment, but the house format for X is text only. The absence of a study link on X is correct.  
-  Fix: Remove the chart and its alt text from X. Keep the written finding in part 2.
-- **F7** (major, rule 4, Claim table, slowdown claim): “The share of bitcoin spent each year” can sound like a share measured by following one set of coins for a year. Part 3 correctly explains that the study turned three-month spending into a yearly rate. The cited finding sentence does not establish the calculation, dates or minimum size.  
-  Fix: Describe the figures as averages of three-month spending rates turned into yearly rates. Cite “What we measure is simple” and “Value velocity by window (exact quarter starts).”
+- **F1** (critical, rule 2, Bluesky, Nostr and X, part 1): “Small bitcoin coins were spent more often” reads as a finding about small coins generally. Part 1 does not say that the comparison covers only coins from 1,000 sats to under 0.01 BTC already there at the start of each three-month period.  
+  Fix: Move those limits into part 1: “In 2023–25, bitcoin coins from 1,000 sats to under 0.01 BTC already there at each three-month start were spent more often than coins of the same age in 2013–16.” Keep the plain definition of a coin there.
+- **F2** (major, rule 10, Bluesky, Nostr and X, part 2): “It passed the test we set, but narrowly: we set the bar after seeing rough estimates” makes the prior look at the data sound like the reason the test passed narrowly. These are separate limits: the test was not blind, and a different way of working out the range would leave the result unsettled.  
+  Fix: Separate the two points: “It passed the test we set, but only narrowly. Using runs of four three-month periods instead of two to work out the range would leave it unsettled. We set the bar after seeing rough estimates.”
+- **F3** (major, rule 5, Bluesky, Nostr and X, part 2 image alt): “Line chart, 2014 to 2026” gives the range but not the December 11 cutoff or source credit. The label “0.01–1 BTC” also leaves the upper boundary unclear next to “1 BTC or more.”  
+  Fix: Use “0.01 to under 1 BTC” and retain the study's chart credit and cutoff: “Source: The Economic Node. Existing coins only; coins, not people. 2026 to December 11, a partial year.”
+- **F4** (minor, rule 0, X, part 2 image attachment): The part supplies image alt beginning “Line chart, 2014 to 2026,” which indicates an image for a text-only X version.  
+  Fix: If the image is queued on X, remove it and keep the study finding in the existing text.
+- **F5** (major, rule 2, Claim table, first claim): “The share of bitcoin spent each year” can be read as a share measured over a full year. The study averages yearly rates worked out from three-month periods; it does not follow one starting set of coins through a year.  
+  Fix: Say “the yearly rate of bitcoin spent from those coins fell from about their whole value in 2016–17 to about two thirds in 2023–25,” and cite the study's value-by-window table.
+- **F6** (minor, rule 4, Claim table, second claim, support): “In 2023–25, those under 0.01 BTC saw about one extra spend a year per five or six coins, vs 2013–16” and “older coins alone would explain about half the slowdown (54%; range 39% to 96%)” are supported summaries, not verbatim quotations from the page.  
+  Fix: Remove the quotation marks from the summaries or quote the study's “In 30 seconds” text directly.
