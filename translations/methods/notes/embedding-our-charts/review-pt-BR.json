@@ -1,23 +1,23 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "pt-BR",
- "translation_sha256": "fe4565f5f864d4665d8c0bd4895b4e3c841812f548231af2865d281f04b7c168",
- "source_sha256": "5d4bfb85b83eb8563a83d862cd516fb7a27399c72813436e1c4bb14d9f192903",
- "round": 2,
+ "translation_sha256": "623003adc4a419b0febaef8259513f21f4f6be3f9abf21232c3a70c997b2604d",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24767,
- "tokens_in": 6235,
- "tokens_out": 1441,
- "cost_usd": 0.0134,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 31644,
+ "tokens_in": 7787,
+ "tokens_out": 1484,
+ "cost_usd": 0.0152,
  "usage": {
-  "prompt_tokens": 6235,
-  "completion_tokens": 1441,
-  "total_tokens": 7676,
+  "prompt_tokens": 7787,
+  "completion_tokens": 1484,
+  "total_tokens": 9271,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
@@ -28,18 +28,20 @@
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation specifies what declined in the study’s main chart more narrowly than the English does.",
+ "verdict": "Only after the fix below. The translation should state that the embed does not require tracking, without implying that tracking is absent.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 32,
-   "problem": "“Uma queda na ocorrência de valores redondos em bitcoin” says their occurrence declined. The English “bitcoin-round amounts falling” does not specify whether the chart shows a decline in their count, their share, or another measure.",
-   "fix": "O gráfico principal do estudo mostra uma queda na série relativa aos valores redondos em bitcoin"
+   "segment": 19,
+   "problem": "“Sem script nem rastreamento” can be read as a guarantee that embedding involves no script or tracking. The English says only that neither is required.",
+   "fix": "Funciona em qualquer página ou ferramenta de publicação que aceite HTML e não requer script nem rastreamento."
   }
  ],
  "could_not_verify": [
-  "The exact measure plotted for bitcoin-round amounts in segment 32, because the chart and its axis labels were not supplied."
+  "Whether the English interface labels in segments 9–13 match the controls shown to readers of the Portuguese page.",
+  "The credit-band text and code examples referred to in the note were not included in the supplied segments.",
+  "Segment 32 does not specify whether the decline is in the count, share, or another measure of outputs with bitcoin-round amounts; the chart was not supplied."
  ],
  "responses": {}
 }

@@ -1,81 +1,60 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "zh-Hans",
- "translation_sha256": "4ea3fd4e38001f87b050fb3b23b1471596f115537a3db811338f220cf3374bf5",
- "source_sha256": "5d4bfb85b83eb8563a83d862cd516fb7a27399c72813436e1c4bb14d9f192903",
- "round": 2,
+ "translation_sha256": "815601e16db55db049be30463a79be51377c7f95732bb1cf2922ad1c3a053f9a",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 24134,
- "tokens_in": 6268,
- "tokens_out": 2374,
- "cost_usd": 0.0181,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 31021,
+ "tokens_in": 7824,
+ "tokens_out": 1857,
+ "cost_usd": 0.0171,
  "usage": {
-  "prompt_tokens": 6268,
-  "completion_tokens": 2374,
-  "total_tokens": 8642,
+  "prompt_tokens": 7824,
+  "completion_tokens": 1857,
+  "total_tokens": 9681,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1673,
+   "reasoning_tokens": 1441,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation narrows some of the reuse guidance and makes the chart’s decline more specific than the English does.",
+ "verdict": "Only after the fixes below. The wording in segments 14 and 28 can make a line about the limits of the evidence sound like a statement that the research shows nothing. Segment 32 can be read as saying that the amounts themselves got smaller.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“电子简报” limits “newsletter” to electronic newsletters; the English also covers print newsletters.",
-   "fix": "Replace “电子简报” with “简报”."
+   "segment": 14,
+   "problem": "“这项研究没有表明什么” can mean “this study did not show anything,” rather than identifying what the study does not establish.",
+   "fix": "以及该研究中那行说明哪些结论不能由研究结果得出的文字。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "“电子简报” again adds an electronic-only restriction to “newsletter”.",
-   "fix": "Replace “电子简报” with “简报”."
+   "segment": 28,
+   "problem": "“这没有表明什么” can read as “this shows nothing.” The card instead includes a line identifying what cannot be concluded from the finding.",
+   "fix": "每项研究还有一张发现卡片：一张图片，上面有关键数字、一行说明哪些结论不能由此得出的文字，以及署名。"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 14,
-   "problem": "“哪些解读不受结果支持” recasts the study’s quoted “does not show” line as a line specifically about interpretations. The English identifies the line by what the study does not demonstrate.",
-   "fix": "Replace “以及该研究中那行说明哪些解读不受结果支持的文字” with “以及该研究中说明‘这项研究没有表明什么’的那一行文字”."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 16,
-   "problem": "In “无论被复制……它都会保留下来”, the image and the credit are not clearly distinguished. The English says the credit stays with the image when the image is copied, cropped from a web page, pasted or screenshotted.",
-   "fix": "由于署名是图片的一部分，而不是图片旁边的图注，因此，无论图片是被复制、从网页上截取、粘贴到文档中，还是被截屏，署名都会保留下来。"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“一行说明结果不支持哪些解读的文字” narrows the card’s quoted “what this does not show” line to unsupported interpretations.",
-   "fix": "Replace “一行说明结果不支持哪些解读的文字” with “一行说明‘这没有表明什么’的文字”."
-  },
-  {
-   "id": "F6",
    "severity": "critical",
    "segment": 32,
-   "problem": "“越来越少见” explicitly says that bitcoin-round amounts are becoming less common. The English says “bitcoin-round amounts falling” without specifying whether the decline is in their count, share or another measure.",
-   "fix": "Replace “该研究的主图显示，以比特币为单位时数值规整的金额越来越少见” with “该研究的主图显示，以比特币为单位时数值规整的金额所对应的指标呈下降趋势”."
+   "problem": "“金额呈下降趋势” reads as a decline in the size of the amounts. The English does not explicitly say that the amounts got smaller or specify whether the decline is in the count or share of bitcoin-round amounts.",
+   "fix": "该研究的主图显示，以比特币为单位时数值规整的金额在减少"
   }
  ],
  "could_not_verify": [
-  "The exact measure that declines in segment 32 cannot be determined from the supplied prose; the chart and its axis labels were not provided.",
-  "The credit-band text and the code examples introduced by the prose were not included in the supplied segments."
+  "The exact measure that declines in segment 32: the English does not specify it, and the chart was not supplied.",
+  "The credit-band text, HTML example, Python script, Markdown example and full conversion command introduced in the prose were not supplied."
  ],
  "responses": {}
 }

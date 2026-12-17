@@ -1,18 +1,17 @@
 # Translation review: /es/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `afc4944665cebac80725f40670839cffb765bde85276ea8d6bae0e5e0a44461f`; 6254 tokens in, 2258 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3775797b02a397b8f5e5ed4c7934c21b06b46496c1ac96276e08084ee738199e`; 7802 tokens in, 1734 out; about $0.02.
 
 ## Verdict
 
-Only after the fixes below. Segment 32 specifies a measure of decline that the English leaves unstated and changes the scope of the study’s caveat about how prices are set.
+Only after the fix below. The wording in segment 32 can misstate what the chart shows.
 
 ## Findings
 
-- **F1** (critical, segment 32): “Son cada vez menos frecuentes” makes the finding specifically about declining frequency. “Bitcoin-round amounts falling” does not specify whether the decline is in frequency, count, share, or another measure.  
-  Proposed fix: Su gráfico principal muestra un descenso para los importes redondos en bitcoin
-- **F2** (critical, segment 32): “Tengan precios en dólares, ni en bitcoin” can refer to prices being displayed or quoted in those currencies. The English caveat is about whether prices are set in either currency, not whether a converted price is shown.  
-  Proposed fix: «Ningún resultado de este estudio muestra que los precios de los bienes o servicios se fijen en dólares o en bitcoin»
+- **F1** (critical, segment 32): «Un descenso de los importes redondos en bitcoin» can read as a decline in the size of those amounts. The English refers to a decline in how often bitcoin-round amounts occur, not to those amounts getting smaller.  
+  Proposed fix: Su gráfico principal muestra una disminución en la frecuencia con que aparecen importes redondos en bitcoin
 
 ## Could not verify
 
-- The exact measure behind the decline in segment 32: the chart and its data were not supplied.
+- The supplied text does not establish whether the chart measures an absolute count or a proportion of bitcoin-round amounts.
+- The credit-band text, HTML and Markdown examples, and image conversion command were not included in the supplied segments.

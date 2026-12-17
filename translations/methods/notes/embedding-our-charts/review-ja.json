@@ -1,37 +1,47 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "ja",
- "translation_sha256": "906262d91ebb4fa134461c6f615f9c040ae05be108c2d119b8d38f6580dc5ea8",
- "source_sha256": "5d4bfb85b83eb8563a83d862cd516fb7a27399c72813436e1c4bb14d9f192903",
- "round": 2,
+ "translation_sha256": "bcac3d0e547cc862d4155483dc104fa47a7264e4f95a236a3c67fa54d04c3600",
+ "source_sha256": "eec0faf869e455887fb40a8722709c363eb068d02cd0fdf0257e2d1c00279eda",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26672,
- "tokens_in": 6837,
- "tokens_out": 2417,
- "cost_usd": 0.0189,
+ "date": "2026-12-17",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33544,
+ "tokens_in": 8388,
+ "tokens_out": 1923,
+ "cost_usd": 0.018,
  "usage": {
-  "prompt_tokens": 6837,
-  "completion_tokens": 2417,
-  "total_tokens": 9254,
+  "prompt_tokens": 8388,
+  "completion_tokens": 1923,
+  "total_tokens": 10311,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2305,
+   "reasoning_tokens": 1676,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The supplied Japanese segments are faithful enough to publish as a labelled translation. No critical or major fixes are required.",
- "findings": [],
+ "verdict": "Only after the fixes below. The description of the main chart should preserve the scope of the English finding rather than specify a measure the English leaves unstated.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 32,
+   "problem": "「以前ほど見られなくなっている」 says that bitcoin-round amounts occur less often. The English says only that they are “falling”; this sentence does not specify what measure is falling.",
+   "fix": "この研究のメイングラフは、ビットコイン建てで切りのよい金額の減少を示していますが、"
+  }
+ ],
  "could_not_verify": [
-  "The credit-band text and the HTML, Markdown, and image-conversion examples introduced in the prose were not included in the supplied segments."
+  "The precise measure plotted in the main chart, which would resolve the ambiguity in segment 32.",
+  "The wording of the controls on the live study page.",
+  "The credit band and the HTML, Python, Markdown, and conversion examples introduced but not included in the supplied segments."
  ],
  "responses": {}
 }

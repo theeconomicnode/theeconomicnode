@@ -1,15 +1,18 @@
 # Translation review: /ja/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-16; brief sha256 `ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d`; translation sha256 `906262d91ebb4fa134461c6f615f9c040ae05be108c2d119b8d38f6580dc5ea8`; 6837 tokens in, 2417 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-17; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `bcac3d0e547cc862d4155483dc104fa47a7264e4f95a236a3c67fa54d04c3600`; 8388 tokens in, 1923 out; about $0.02.
 
 ## Verdict
 
-Yes. The supplied Japanese segments are faithful enough to publish as a labelled translation. No critical or major fixes are required.
+Only after the fixes below. The description of the main chart should preserve the scope of the English finding rather than specify a measure the English leaves unstated.
 
 ## Findings
 
-None.
+- **F1** (major, segment 32): 「以前ほど見られなくなっている」 says that bitcoin-round amounts occur less often. The English says only that they are “falling”; this sentence does not specify what measure is falling.  
+  Proposed fix: この研究のメイングラフは、ビットコイン建てで切りのよい金額の減少を示していますが、
 
 ## Could not verify
 
-- The credit-band text and the HTML, Markdown, and image-conversion examples introduced in the prose were not included in the supplied segments.
+- The precise measure plotted in the main chart, which would resolve the ambiguity in segment 32.
+- The wording of the controls on the live study page.
+- The credit band and the HTML, Python, Markdown, and conversion examples introduced but not included in the supplied segments.
