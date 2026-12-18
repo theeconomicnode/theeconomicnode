@@ -1,83 +1,75 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-thread-plain",
- "post_sha256": "f6b251da801e065265e0fec2718ef1a7f3360f19ccc64e54029ee826cfc82ba9",
+ "post_sha256": "27dd28cbb527fc2118531a2880d3bb1ffaf55949ca45997ec4aaafa180ea69af",
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "bfd096d0f1c41b6e716a9eb96d9c911da928df02bcba2c2422a22141bc2ec122",
+ "source_sha256": "532b481c295cd5c020b294972020d31edac255cacb174aa337f50ebf02a053d7",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0387,
+ "reviewed_with": 2,
+ "cost_usd": 0.0536,
  "usage": {
-  "prompt_tokens": 23300,
-  "completion_tokens": 6950,
-  "total_tokens": 30250,
+  "prompt_tokens": 25717,
+  "completion_tokens": 5567,
+  "total_tokens": 31284,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2414,
+   "cache_write_tokens": 4230,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4167,
+   "reasoning_tokens": 3931,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No blocking accuracy issue in the thread as a whole: it gives the measured population, the same-age comparison and the annual-rate figures. Keep the limits on how to read the two findings, and check that the chart retains its credit and partial-year label.",
+ "verdict": "No blocking finding in the thread text. The comparisons and caveats match the study; make the population clearer when switching from small coins to all measured sizes, and check the chart credit and labels.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“About one extra spend a year for every five or six coins” is the published estimate, but the thread does not say that the small-coin result passed the study's test only narrowly.",
-   "fix": "Add: “The small-coin result passed the test we set, but narrowly.”"
+   "where": "Bluesky, Nostr and X, parts 1–2",
+   "problem": "Part 1 says the coins were 'spent more often,' but only part 2 tells readers that spending includes moves between the same person's wallets. That distinction matters at the first use of 'spent.'",
+   "fix": "Move 'Moves between one owner's own wallets count as spending' to part 1, next to the definition of a coin."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X part 3",
-   "problem": "“About two thirds in 2023–25” correctly reports the lower rate, but the thread leaves out the unresolved interpretation of that slowdown: how much comes from coins getting older. It does not make a causal claim, so this is context for human review, not an accuracy block.",
-   "fix": "Add: “How much is just older coins? Not settled.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "'Another way to work out the range leaves it unsettled' does not say what changed. Readers could also confuse this range with the 39% to 96% range for a different result in part 4.",
+   "fix": "Use the study's contrast: working out the range from runs of four three-month periods instead of two would leave the small-coin result unsettled."
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr part 2 chart",
-   "problem": "The supplied description gives units and “2014 to 2026” but does not carry the study credit or say that 2026 is a partial year. The artwork is not supplied, so it is not possible to check whether those details and the published caption are visible.",
-   "fix": "Retain the published caption and include “Source: The Economic Node. Existing coins only; coins, not people.” and “2026 to December 11, a partial year.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "'Across all coins of 1,000 sats or more we followed' limits the claim to the study, but does not repeat that these coins were already there at the start of each three-month period. 'At a yearly rate' is correct, but the figures are not totals from one set of coins followed for a year.",
+   "fix": "Say 'coins of 1,000 sats or more already there at the start of each three-month period.' If space allows, add: 'We count how much of their bitcoin is spent during those three months and turn that into a yearly rate.'"
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“Now” and “once did” leave the opener's comparison dates vague until part 2. The tested later period ends in 2025; the 2026 chart points are descriptive.",
-   "fix": "Use “in 2023–25” and “in 2013–16” in place of “now” and “once did.”"
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 2 chart and alt text",
+   "problem": "The supplied alt text gives the units and '2014 to 2026,' but no source credit or indication that 2026 is partial. 'Coins under 0.01 BTC' omits the 1,000-sat floor, and '0.01–1 BTC and 1 BTC or more' leaves the 1 BTC boundary ambiguous.",
+   "fix": "Retain the published caption and credit on the chart: 'Source: The Economic Node. Existing coins only; coins, not people.' Note that 2026 runs to December 11, a partial year. Use '1,000 sats to under 0.01 BTC,' '0.01 to under 1 BTC,' and '1 BTC or more' in the description."
   },
   {
    "id": "F5",
    "severity": "minor",
    "rule": 0,
-   "where": "X part 2 image alt",
-   "problem": "The X version includes an image-alt field even though the house format for X is text only.",
-   "fix": "Keep the published comparison in the text and omit the chart attachment from X."
-  },
-  {
-   "id": "F6",
-   "severity": "minor",
-   "rule": 4,
-   "where": "Claim table",
-   "problem": "“The share of bitcoin spent each year from coins of 1,000 sats or more” leaves the denominator unclear. The second row also puts a paraphrase ending in “vs 2013–16” in quotation marks and cites the separate ageing estimate as support for the small-coin figure.",
-   "fix": "Use “Bitcoin spent each year from existing coins, as a share of those coins” for the value measure, keeping the 1,000-sat minimum and start-of-period limit. Cite the published value table for that comparison and quote study.json’s discovery sentence for the small-coin estimate."
+   "where": "X, part 2 attachment",
+   "problem": "The 'part 2 image alt' entry indicates a chart attachment in the text-only X version.",
+   "fix": "Keep the chart on Bluesky and Nostr; use the existing text-only evidence on X."
   }
  ],
  "could_not_verify": [
-  "Whether the part 2 chart artwork retains the published caption, source credit and partial-year marker."
+  "Whether the rendered chart carries the published caption, source credit, units and partial-year marker; only its alt text was supplied."
  ],
  "responses": {}
 }
