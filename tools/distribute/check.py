@@ -112,6 +112,30 @@ def check_narrated(posts, published):
     return out
 
 
+def warn_repeat_chart(posts, all_posts):
+    """Founder Dec 18 2026: the same chart must not appear in a video and in a text post of the same study within 48 hours
+    (it looks repetitive in the feed). Warns on the video; fix by picking other charts for the video."""
+    import json
+    W = []
+    post_ids = {}
+    if posts.kind != 'video' or not isinstance(posts.scheduled, dt.datetime) or posts.scheduled.date().isoformat() < '2026-12-18':
+        return W
+    vj = os.path.join(posts.dir, 'video.json')
+    if not os.path.isfile(vj):
+        return W
+    spec = json.load(open(vj))
+    mine = {os.path.splitext(os.path.basename(x))[0] for x in [spec.get('cover')] + [sl.get('image') for sl in spec.get('slides', [])] if x}
+    for o in all_posts:
+        if o is posts or o.source != posts.source or o.kind == 'video' or not isinstance(o.scheduled, dt.datetime):
+            continue
+        if abs((o.scheduled - posts.scheduled).total_seconds()) > 48 * 3600:
+            continue
+        theirs = {os.path.splitext(i.get('file', ''))[0] for pt in o.parts('bluesky') for i in pt.get('images', [])}
+        if mine & theirs:
+            W.append(f'chart repeat: {sorted(mine & theirs)} is in this video and in {o.id} within 48 h; use other charts for the video')
+    return W
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -128,7 +152,7 @@ def main(argv):
     for post in posts:
         E, W = q.check_post(post, published)
         E += check_plain(post) + check_standalone(post)
-        W += warn_grade(post)
+        W += warn_grade(post) + warn_repeat_chart(post, posts)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
