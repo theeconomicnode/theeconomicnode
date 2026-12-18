@@ -1,0 +1,136 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "tr",
+ "translation_sha256": "8aae8b02fbbb45287d66f7c9243127b3beaee09b004466ec4d3e3258877a2225",
+ "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 33150,
+ "tokens_in": 8513,
+ "tokens_out": 4491,
+ "cost_usd": 0.031,
+ "usage": {
+  "prompt_tokens": 8513,
+  "completion_tokens": 4491,
+  "total_tokens": 13004,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2594,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation misstates how the table groups output counts, makes a reported sats threshold sound like a rounding operation, and obscures limitations on exploratory comparisons and payment coverage.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The citation of “Does anyone price in bitcoin?” lacks the required bracketed Turkish title.",
+   "fix": "örnek olarak <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] çalışmamızı kullanır."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "The citation of “Does anyone price in bitcoin?” again lacks the required bracketed Turkish title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] çalışması için bu klasörde şunlar bulunur:"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“1. sürümü gösteren kod, yazıldığı sayıları” can be read as code that displays the version or uses numbers written into it. The English says that code using the version 1 address keeps returning the original numbers.",
+   "fix": "böylece 1. sürümün adresini kullanan kod, yazılırken esas alınan sayıları döndürmeye devam eder."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“İşlem çıktılarını, işlem biçimini … ve dolar büyüklük sınıfını … sayar” makes transaction shape and size class sound like things counted alongside outputs. They are grouping dimensions. “Sayılar” also fails to specify that the row values are counts.",
+   "fix": "Tablo, işlem çıktılarını UTC gününe, işlem biçimine (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>) ve dolar cinsinden tutar sınıfına (<code>small</code>: 100 $ altı, <code>mid</code>, <code>large</code>: 10.000 $ üzeri) göre sayar. Her satırda paylar değil, çıktı adetleri bulunur; bu nedenle paylar, adetler önce toplanıp sonra bölünerek hesaplanır."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“10.000 sat'ın katı” and “1.000 sat'ın katı” change the fixed unit label “sats” to “sat.” “10.000 ve üzeri sütunlar” also leaves unclear that the threshold refers to the unit represented by each column.",
+   "fix": "<code>btc_round_*</code> sütunları birbirini dışlar: her çıktı yalnızca bir kez, tutarının katı olduğu en büyük yuvarlak birime karşılık gelen sütunda sayılır. “10.000 sats’ın katı” için 10.000 ve üzerindeki birimlere karşılık gelen sütunlardaki adetler toplanır; “1.000 sats’ın katı” için bu toplama <code>btc_round_1000</code> sütunundaki adetler de eklenir."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Rastlantıya göre düzeltilir” does not clearly say that the correction accounts for amounts that happen to fall near round dollar figures.",
+   "fix": "Dolar cinsinden yuvarlaklık ölçümü rastlantının etkisini hesaba katacak şekilde düzeltilir: net pay <code>(usd_near − usd_bg / 2) / n</code> ile hesaplanır, çünkü bazı tutarlar tesadüfen dolar cinsinden yuvarlak bir tutara yakın olur."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“10.000 sat'a yuvarlaktı” can imply that amounts were rounded to 10.000, whereas the finding counts amounts that were already exact multiples of 10.000 sats. Both F1 and N1 also change “sats” to “sat,” and “rastlantı düşüldükten sonra” does not clearly attach the adjustment to the dollar share.",
+   "fix": "Çalışmanın F1 bulgusu şöyledir: “2025’te basit işlemlerdeki küçük çıktıların (100 $ altı) içinde, dolar cinsinden yuvarlak tutara sahip olanların payı rastlantı payı çıkarıldığında %3,9’du; tutarı 10.000 sats’ın katı olanların payı ise %2,0’dı.” N1 bulgusu, aynı grupta tutarı 1.000 sats’ın katı olan çıktıların payının %5,6 olduğunu ekler. Aşağıdaki örneklerin her biri üç sayıyı da yeniden üretir."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 34,
+   "problem": "The linked title “bir işlemin ödeme olmadığı durumlar” replaces the English title instead of following it in square brackets.",
+   "fix": "(bunun neden önemli olduğunu <a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [bir işlemin ödeme olmadığı durumlar] açıklar)."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "In “yeni bir gözlemdir, doğrulanmış bir bulgu değildir ve öyle tanımlanmalıdır,” the referent of “öyle” is unclear. The English explicitly requires describing the comparison as a new observation.",
+   "fix": "Verileri gördükten sonra seçtiğiniz bir karşılaştırma, doğrulanmış bir bulgu değil, yeni bir gözlemdir; onu yeni bir gözlem olarak tanımlamalısınız."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Doların ilk kez öne geçtiği yıl” can be read as a claim about the dollar itself rather than about the dollar-rounding measure discussed on the page.",
+   "fix": "Çalışmanın kendi karar kuralları, örneğin dolar cinsinden yuvarlaklığın ilk kez öne geçtiği yılı belirleme kuralı, protokolünde yer alır."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Emanetçi ödemeleri” can mean payments made by or to a custodian. The limitation concerns payments made through custodial services.",
+   "fix": "Tablo, para üstü çıktıları da dahil olmak üzere çıktıları sayar ve bunları günlük kapanış fiyatına göre değerler; Lightning üzerinden veya saklama hizmetleri aracılığıyla yapılan ödemeleri ise göstermez."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Oluşturduklarınızı anma” reads as mentioning or commemorating what readers make, not as guidance on citation.",
+   "fix": "Verilerle oluşturduğunuz çalışmalarda atıf"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Her yayınla birlikte … listelenir” can imply that the note is listed again whenever something is published. The English says it is listed alongside all the other publications.",
+   "fix": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 52,
+   "problem": "The citation lacks the bracketed Turkish title and leaves the publication type “Methods note” in English instead of using the glossary term “Yöntem notu.”",
+   "fix": "The Economic Node (2026). Explore our data yourself, with free tools [Verilerimizi ücretsiz araçlarla kendiniz inceleyin]. Yöntem notu. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+  }
+ ],
+ "could_not_verify": [
+  "The standalone code examples are not included in the supplied segments, so their preservation could not be checked."
+ ],
+ "responses": {}
+}

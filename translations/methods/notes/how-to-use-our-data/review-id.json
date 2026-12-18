@@ -1,0 +1,115 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "id",
+ "translation_sha256": "89576ba6126c58b64c0861a40e6c596260507b8b51c71ca1e8291c76bb98373c",
+ "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32658,
+ "tokens_in": 8260,
+ "tokens_out": 4393,
+ "cost_usd": 0.0302,
+ "usage": {
+  "prompt_tokens": 8260,
+  "completion_tokens": 4393,
+  "total_tokens": 12653,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2902,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish summing the counts in columns from counting the columns themselves, state the chance correction and the 10,000-sats finding clearly, and restore the required format for citations to the project's pages.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The citation to “Does anyone price in bitcoin?” keeps the English title but omits the required bracketed Indonesian title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang menetapkan harga dalam bitcoin?]"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "The citation to “Does anyone price in bitcoin?” again omits the bracketed Indonesian title.",
+   "fix": "Untuk <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Adakah yang menetapkan harga dalam bitcoin?], folder itu berisi:"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Kelas ukuran dolar” does not clearly identify a class based on the output's value in dollars. The list should also make clear that days, shapes, and size classes are dimensions of the output counts, not additional things being counted.",
+   "fix": "Tabel ini menyajikan hitungan output transaksi menurut hari UTC, bentuk transaksi (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>), dan kelas nilai output dalam dolar (<code>small</code>: di bawah $100, <code>mid</code>, <code>large</code>: di atas $10.000)."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Jumlah kolom dari 10.000 ke atas” reads as the number of columns, rather than the sum of their counts. “Menambahkan <code>btc_round_1000</code>” likewise does not say to add that column's count to the same sum.",
+   "fix": "Kolom <code>btc_round_*</code> bersifat saling lepas: setiap output dihitung satu kali, pada kolom untuk satuan terbesar yang membagi habis nilainya. Untuk “kelipatan 10.000 sats”, jumlahkan hitungan pada kolom dari 10.000 ke atas. Untuk “kelipatan 1.000 sats”, tambahkan hitungan pada kolom <code>btc_round_1000</code> ke hasil penjumlahan tersebut."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Kebulatan dolar dikoreksi terhadap kebetulan” obscures what is being corrected, and “sebagian jumlah” can mean part of an aggregate sum rather than some individual output amounts.",
+   "fix": "Pengukuran kebulatan nilai dalam dolar dikoreksi untuk memperhitungkan faktor kebetulan: proporsi bersihnya adalah <code>(usd_near − usd_bg / 2) / n</code>, karena ada output yang jumlahnya dalam dolar kebetulan mendekati angka bulat."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Setelah dikurangi kebetulan” does not say what is subtracted from the measured share. “Bulat pada 10.000 sats” can be read as having or being rounded to the value 10,000 sats, rather than being a multiple of that unit.",
+   "fix": "Temuan F1 studi ini berbunyi: \"Di antara output kecil (di bawah $100) pada transaksi sederhana tahun 2025, 3,9% tergolong bulat dalam dolar (setelah dikurangi bagian yang diperkirakan terjadi secara kebetulan) dan 2,0% merupakan kelipatan 10.000 sats.\""
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 34,
+   "problem": "The link text “ketika sebuah transaksi bukan pembayaran” replaces the cited page's English title instead of retaining it and adding the Indonesian title in brackets.",
+   "fix": "(<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [ketika sebuah transaksi bukan pembayaran] menjelaskan mengapa hal itu penting)."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Potongan baru” reads like a new excerpt or fragment, not a new way of slicing the data for analysis. That obscures what the exploratory label applies to.",
+   "fix": "<b>Pemilahan data yang baru bersifat eksploratif.</b>"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Pembayaran Lightning atau kustodian” does not clearly identify the second category as payments made through a custodian. This is a limitation on what the dataset can observe.",
+   "fix": "Tabel ini menghitung output, termasuk output kembalian, menilainya dengan harga penutupan harian, dan tidak dapat mengamati pembayaran melalui Lightning atau melalui kustodian."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Tidak ada kewajiban mengutip” and “berkas kutipan” can refer to quoting text and files of quotations. The English says that a bibliographic citation is not required and that the citation files contain a separate dataset entry.",
+   "fix": "CC0 berarti Anda tidak wajib mencantumkan sitasi. Jika Anda menerbitkan karya yang menggunakan data ini, mencantumkan sitasi dataset beserta versinya memungkinkan pembaca menemukan persis data yang Anda gunakan; berkas sitasi di setiap halaman studi memuat entri tersendiri untuk dataset."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 52,
+   "problem": "The recommended citation omits the bracketed Indonesian title and leaves the publication-type label “Methods note” in English rather than using the glossary term “Catatan metode”.",
+   "fix": "The Economic Node (2026). Explore our data yourself, with free tools [Jelajahi sendiri data kami dengan alat gratis]. Catatan metode. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+  }
+ ],
+ "could_not_verify": [
+  "The code examples referred to in the prose were not included, so their contents and output could not be checked."
+ ],
+ "responses": {}
+}
