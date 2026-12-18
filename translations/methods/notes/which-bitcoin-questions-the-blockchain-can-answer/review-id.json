@@ -1,0 +1,176 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "id",
+ "translation_sha256": "3685b20e37183f27d07a989052cedf3b6eb67712ee9eb3f7ce3907044f3300ce",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 41115,
+ "tokens_in": 9874,
+ "tokens_out": 5938,
+ "cost_usd": 0.0396,
+ "usage": {
+  "prompt_tokens": 9874,
+  "completion_tokens": 5938,
+  "total_tokens": 15812,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3908,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation omits when the framework is used, blurs the distinction between what can be observed and what has been shown, and leaves several methodological qualifications unclear.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“cara kami memakainya” omits “before designing a study,” and “pada klaim on-chain” leaves out the explicit scope of “any on-chain claim.”",
+   "fix": "Peta empat bagian tentang apa yang dapat dan tidak dapat dijawab oleh catatan publik Bitcoin, cara kami menggunakannya sebelum merancang studi, dan cara menerapkannya pada klaim on-chain apa pun."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In “sejumlah bitcoin, masing-masing terkunci,” “masing-masing” can refer to the individual bitcoins. The spending condition applies to each output's amount, not to each bitcoin separately.",
+   "fix": "Setiap transaksi menghasilkan <b>output</b>: tiap output berisi sejumlah bitcoin yang dikunci dengan suatu syarat pembelanjaan dan dapat dibelanjakan oleh transaksi berikutnya (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">output tidak sama dengan pembayaran</a>)."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“pemindaian chain yang baru” can mean scanning a new blockchain. It is the scan, not the blockchain, that is new.",
+   "fix": "Ya, dengan memindai ulang blockchain."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Pada prinsipnya teramati” can read as saying the answer is observed. The heading says only that it can be observed in principle.",
+   "fix": "<b>4. Pada prinsipnya dapat diamati, tetapi saat ini tidak dapat diukur dengan andal</b>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“menambah hal ini” leaves unclear what outside evidence can supplement. “Pengungkapan resmi” adds an official-status qualification where the English specifies that the disclosures come from the public company itself.",
+   "fix": "Bukti dari luar kadang dapat melengkapi informasi dari blockchain. Misalnya, informasi yang diungkapkan sendiri oleh suatu perusahaan publik dapat memberi tahu kita apa yang dimilikinya."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“memperkirakan dengan menyiasatinya” obscures the policy of never using estimates to get around the limitation, and “baru masuk akal di seberang tembok ini” leaves the condition for redesigning or setting aside a question unclear.",
+   "fix": "Yang kami lakukan: menyatakan batasan itu di bagian \"Yang tidak ditunjukkan\" dalam studi dan tidak pernah menggunakan estimasi untuk menyiasati batasan tersebut. Pertanyaan yang hanya masuk akal jika membahas hal di luar batas itu dirancang ulang atau dikesampingkan sebelum data apa pun diperiksa."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“selisih di antara keduanya terlalu berisik” translates statistical noise as literal noisiness. The point is that the difference between the two separately sampled quantities is too variable to be reliable.",
+   "fix": "karena koin yang tercipta dan koin yang dibelanjakan diambil sampelnya secara terpisah, sehingga selisih yang diperoleh terlalu bervariasi untuk diandalkan."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“uji jumlah bitcoin bulat yang skalanya mengikuti besar jumlah” does not clearly say that it is the test for roundness that scales with the size of the amount.",
+   "fix": "untuk menguji apakah jumlah dalam bitcoin itu bulat dengan skala pengujian yang disesuaikan dengan besar jumlahnya, diperlukan data yang tidak tersedia dalam ekstrak studi tersebut"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“sampai pemindaian berikutnya” points to the very next scan. “Until a later scan” does not specify which future scan.",
+   "fix": "sehingga bagian pertanyaan itu tetap belum diuji sampai dilakukan pemindaian di kemudian hari."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“apakah jumlah bulat dalam dolar” does not clearly express that roundness is assessed after expressing each amount in dollars, and “pemeriksaan hari tenangnya” obscures that the check concerns days with little price movement.",
+   "fix": "Studi itu menanyakan apakah jumlahnya bulat jika dinyatakan dalam dolar. Karena itu, studi tersebut menilai setiap output dengan harga penutupan harian dari sumber luar. Pemeriksaan untuk hari-hari dengan pergerakan harga yang kecil menggunakan harga tertinggi dan terendah setiap hari dari sebuah bursa."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“kumpulan memori transaksi” can be read as a collection of transaction memories. A mempool is where the node holds unconfirmed transactions in memory.",
+   "fix": "Transaksi yang menunggu konfirmasi berada di <b>mempool</b> setiap node (tempat penyimpanan dalam memori node untuk transaksi yang belum terkonfirmasi)."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“benar-benar memajukan suatu pertanyaan” obscures the criterion for using outside data: the data must make a substantive contribution to answering the question, not merely help raise it.",
+   "fix": "memakai data dari luar hanya jika data itu memberi kontribusi yang berarti untuk menjawab pertanyaan tentang Bitcoin"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "As in segment 22, “Pada prinsipnya teramati” blurs the distinction between being observable in principle and actually having been observed.",
+   "fix": "4. Pada prinsipnya dapat diamati, tetapi saat ini tidak dapat diukur dengan andal"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“setelah dikurangi kebetulan” does not say what was subtracted from the measured share. “Net of chance” means that the share expected to be round by chance has been subtracted.",
+   "fix": "Pada hari-hari paling tenang pada 2025, 5,5% output kecil bulat dalam dolar (setelah dikurangi proporsi yang diperkirakan bulat secara kebetulan); pada hari-hari paling bergejolak, 1,2%."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“menyatakan pengukuran yang lebih baik akan menyelesaikan apa” reverses the question: it says to identify what the measurement would settle, rather than which better measurement would settle the open question.",
+   "fix": "menyebutkan pengukuran yang lebih baik seperti apa yang dapat menjawab pertanyaan itu"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Terbukti” means proven and is stronger than “Shown,” which here means demonstrated with data.",
+   "fix": "Ditunjukkan dengan data, atau baru diduga"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "“apakah terbukti atau baru dicurigai” again raises “shown” to “proven.” The internal record distinguishes limits demonstrated with data from limits that are only suspected.",
+   "fix": "dan apakah batasan itu telah ditunjukkan dengan data atau baru diduga"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“kepanikan adalah maksud” can suggest that panicking was the users' objective. Here the question of whether they panicked is classified under intent, rather than as something observed on-chain.",
+   "fix": "dan soal apakah pengguna panik termasuk kategori maksud pengguna (jenis pertama)."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“harga luar” can mean prices from foreign markets. The distinction is that the price data come from outside the blockchain.",
+   "fix": "Output yang jumlahnya bulat jika dinyatakan dalam dolar dapat diukur dengan data harga dari sumber di luar blockchain (jenis ketiga)"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“sistem tempat kami menjalankan data” sounds as if data are executed. The scope limitation concerns the systems used to process the data.",
+   "fix": "dan tidak menjelaskan sistem yang kami gunakan untuk mengolah data."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

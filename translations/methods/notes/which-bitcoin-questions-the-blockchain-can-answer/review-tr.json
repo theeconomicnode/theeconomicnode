@@ -1,0 +1,225 @@
+{
+ "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+ "lang": "tr",
+ "translation_sha256": "3c5cc387a0f2fa24cc86c7bb9738326a598da8ae70caa8bc33e59bb331de375e",
+ "source_sha256": "44aac1cf23c0cdf747838ab6d7d16f7aadadc61a65b576c1c7121523cba468b8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 41207,
+ "tokens_in": 10243,
+ "tokens_out": 6983,
+ "cost_usd": 0.0452,
+ "usage": {
+  "prompt_tokens": 10243,
+  "completion_tokens": 6983,
+  "total_tokens": 17226,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4096,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes when the framework is used, blurs several distinctions between what the blockchain records and what can be inferred from it, and misstates or obscures some measurement details.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Blokzincirle” presents the blockchain as a tool used to answer the question. The title asks whether the answer can be drawn from the blockchain record.",
+   "fix": "Bitcoin’le ilgili bir sorunun blokzincir verilerine dayanarak yanıtlanıp yanıtlanamayacağını kontrol edin"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Çalışma tasarlarken” shifts use of the framework from before study design to during it. “Her iddiaya” drops the on-chain qualification, and “kullanımı … uygulanışı” loses the distinction between how the authors use the framework and how readers can apply it.",
+   "fix": "Bitcoin’in herkese açık kaydının hangi soruları yanıtlayıp hangilerini yanıtlayamadığını dört kategoride gösteren bir çerçeve: Bu çerçeveyi bir çalışma tasarlamadan önce nasıl kullandığımız ve sizin de onu zincir üstü verilere dayandırılan herhangi bir iddiaya nasıl uygulayabileceğiniz."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Blokzincirle” presents the blockchain as a tool rather than as the source of the evidence, as in the main title.",
+   "fix": "Bitcoin’le ilgili bir sorunun blokzincir verilerine dayanarak yanıtlanıp yanıtlanamayacağını kontrol edin"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“En az doğrulananlardan” can mean least often confirmed as true. The English says the phrase is among the least often checked, not that checks tend to fail to confirm it.",
+   "fix": "ve doğruluğu en az sorgulanan ifadelerden biridir."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Sorusunu dört sınır türünden birine ayırırız” suggests dividing or setting aside the question rather than classifying it. “Buna” also leaves it unclear what is called the observability boundary.",
+   "fix": "Bir çalışma tasarlamadan önce, çalışmanın sorusunu dört sınır türünden biri altında sınıflandırırız. Bu sınıflandırma çerçevesine gözlemlenebilirlik sınırı diyoruz."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 28,
+   "problem": "In “bir zincir ölçütü onları yanıtlıyor gibi görünür,” “onları” refers to the limits, making the measure appear to answer the limits rather than the questions subject to them.",
+   "fix": "Bu sınırların bazıları kolayca gözden kaçar; çünkü zincirden elde edilen bir ölçüm, bu sınırların söz konusu olduğu soruları yanıtlıyor gibi görünür."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“Tamamen ayırt edilemez” states unqualified indistinguishability. The English describes how the coins appear in the count and limits the inability to distinguish them to the blockchain record.",
+   "fix": "Aynı türden ikinci bir sınırı da belirtir: Kayıp coin’ler sayımda kalır ve hiç harcanmayan çok eski coin’lerle aynı görünür. Zincir verileri kayıp coin’leri ayırt etmeye olanak vermez."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Özel şirketler” can mean all private-sector companies, including publicly listed companies. The exclusion applies to privately held companies, in contrast to the public company in the preceding example.",
+   "fix": "Ancak bu tür kanıtları zincirdeki belirli faaliyetlerle ilişkilendirmek bağımsız destek gerektirir ve her zaman mümkün olmayabilir. Özel şahıslar veya halka açık olmayan şirketler söz konusu olduğunda böyle bir ilişkilendirme asla yapılmaz."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Etrafından dolaşan bir tahmin yapmayız” is a literal rendering that obscures the methodological rule: the authors never use an estimate to get around this limit.",
+   "fix": "Ne yaparız: Sınırı çalışmanın “Neyi göstermiyor” bölümünde açıkça belirtiriz ve bu sınırı aşmak için hiçbir zaman tahmine başvurmayız."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Daha küçük bir ayıklamayla” describes an extraction process, not the smaller body of extracted data the authors start with.",
+   "fix": "Bir tam düğümden veri çıkarmak zaman alır; bu yüzden çoğu zaman daha küçük bir veri kümesiyle başlarız: günlük toplamlar ya da işlemlerden alınan bir örneklem."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Coin stokunu yaşa ve boyuta göre” leaves out the explicit requirement to reconstruct the full stock and uses “boyut,” which can suggest physical size rather than the amount of bitcoin.",
+   "fix": "Ancak geçmiş bir tarihteki coin stokunun tamamını, coin’leri yaşlarına ve tutarlarına göre sıralayarak yeniden oluşturmak için yeterli değildir"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Her çeyreğin başında 1.000 sat veya daha büyük mevcut her coin’i ölçmek” can make the start of the quarter sound like when the measurement was carried out. It is the date at which the coins had to exist. The fixed unit “sats” has also been changed to “sat.”",
+   "fix": "Söz konusu çalışma, keşif aşamasında %1’lik bir örneklem kullandı; ardından her çeyreğin başı itibarıyla mevcut olan ve tutarı en az 1.000 sats olan her coin’i ölçmek için zincirin tamamını yeniden oluşturdu."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“Gerçekten ilerlettiği yerde” does not clearly retain the requirement that outside data make a substantive contribution to answering the question.",
+   "fix": "Dış veriyi yalnızca Bitcoin’le ilgili bir sorunun yanıtlanmasına kayda değer bir katkı sağladığında kullanırız"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Yanında yer alır” leaves it unclear what appears alongside what. The English places the external-dataset label alongside the node-data and proxy labels.",
+   "fix": "Bu verilere dayanan her iddiayı <b>harici veri seti</b> etiketiyle işaretleriz. Bu etiketi <b>düğüm verisi</b> ve <b>proxy</b> (davranış hakkında çıkarım yapmak için kullanılan dolaylı bir ölçüm) etiketleriyle aynı sınıflandırmada kullanırız."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Tesadüf düşüldükten sonra” does not say what is subtracted. The percentages are adjusted by subtracting the share expected by chance.",
+   "fix": "2025’te en sakin günlerde küçük çıktıların %5,5’i dolar cinsinden yuvarlaktı (rastlantı sonucu beklenen pay çıkarıldıktan sonra); en oynak günlerde bu oran %1,2’ydi."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Kaçırılan tespittir” obscures missed detections as one cause of the gap, and “bitcoin cinsinden yuvarlak payı” does not say whose share rose. The English distinguishes missed detections from differences in activity and identifies the rising share as that of outputs with round bitcoin amounts.",
+   "fix": "Bu farkın bir kısmı dolar cinsinden yuvarlak tutarların tespit edilememesinden, bir kısmı da zincir üstü faaliyetin farklı olmasından kaynaklanır; çünkü oynak günlerde bitcoin cinsinden yuvarlak tutarlı çıktıların payı da artmıştır."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Saatlik ya da blok başına fiyatlarla ayrılabilir” presents separation as achievable with those prices. The English says those prices could make it possible, not that they would suffice.",
+   "fix": "Günlük fiyatlarla bu iki etken tam olarak birbirinden ayrılamaz; saatlik ya da blok başına fiyatlarla bunu yapmak mümkün olabilir."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Daha iyi bir ölçümün neyi çözeceğini” says the authors identify what a better measurement would resolve. The English says they identify which better measurement would resolve the question.",
+   "fix": "soruyu kesin olarak yanıtlamak için nasıl bir ölçüm gerektiğini belirtiriz"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Bir sınır savunulabilir” suggests defending the limit itself. The distinction is between making a reasoned case that a limit exists and demonstrating its existence.",
+   "fix": "Bir sınırın varlığı gerekçelerle ileri sürülebilir ya da gösterilebilir."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Uzun vadeli sahipler” can describe owners with a long-term outlook rather than people who have already held bitcoin for a long time.",
+   "fix": "<b>\"Uzun süredir elinde bitcoin tutanlar satıyor.\"</b>"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Onu ne kadar süre elinde tuttuğu” blurs the final sentence’s explicit reference to how long someone owned the coin.",
+   "fix": "ve coin’in yaşı, herhangi bir kişinin o coin’e ne kadar süre sahip olduğu hakkında hiçbir şey söylemez."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“İşlem hacimleri” can mean on-chain transaction volumes. The English gives trading volumes as an example of outside evidence.",
+   "fix": "anketler ya da alım satım hacimleri gibi dış kaynaklar"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Fazla ödedi” can mean that users paid a large amount. “Overpaid” says they paid more than necessary.",
+   "fix": "<b>\"Kullanıcılar paniğe kapılıp bir sonraki bloğa girmek için gereğinden fazla ödedi.\"</b>"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Dış fiyatlarla” can be read as referring to foreign prices rather than to price data obtained from outside the blockchain.",
+   "fix": "Tutarı dolar cinsinden yuvarlak olan çıktılar, dış kaynaklardan alınan fiyatlarla ölçülebilir (üçüncü tür)"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“Verileri üzerinde çalıştırdığımız sistemler” makes it sound as though the data are executed. The English excludes a description of the systems used to process the data.",
+   "fix": "ve verileri işlemek için kullandığımız sistemleri açıklamaz."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Her yayınla birlikte” can be read as saying the note is listed again each time a publication appears. The English says the note is listed alongside all the other publications.",
+   "fix": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 65,
+   "problem": "The bracketed title repeats “blokzincirle,” which presents the blockchain as a tool rather than the source of the evidence. The bracketed title should also match the corrected page title.",
+   "fix": "[Bitcoin’le ilgili bir sorunun blokzincir verilerine dayanarak yanıtlanıp yanıtlanamayacağını kontrol edin]"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
