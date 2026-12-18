@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "No sign of miners gaming Bitcoin&#x27;s difficulty clock",
-   "tr": "Madencilerin Bitcoin zorluk saatini oynadığına dair iz yok"
+   "en": "Bitcoin&#x27;s mining reset tempts miners. No sign they act on it",
+   "tr": "Zorluk ayarı madencileri cezbediyor; buna dair işaret yok"
   },
   {
    "kind": "description",
@@ -19,13 +19,13 @@
   },
   {
    "kind": "text",
-   "en": "No sign of miners gaming Bitcoin's difficulty clock",
-   "tr": "Madencilerin Bitcoin zorluk saatini oynadığına dair iz yok"
+   "en": "Bitcoin's mining reset tempts miners. No sign they act on it",
+   "tr": "Bitcoin'in madencilik ayarı madencileri cezbediyor. Buna göre davrandıklarına dair işaret yok"
   },
   {
    "kind": "text",
-   "en": "Every 2,016 blocks, about every two weeks, Bitcoin resets how hard it is to mine, based on how long those blocks took according to the times miners write into them. A slower or later-dated end to the period would make mining easier afterwards. Do miners do it?",
-   "tr": "Bitcoin, her 2.016 blokta bir, yani yaklaşık iki haftada bir, madenciliğin ne kadar zor olduğunu yeniden belirler. Bunu, o blokların madencilerin kendi bloklarına yazdığı zamanlara göre ne kadar sürdüğüne bakarak yapar. Dönemin sonunu daha yavaş ya da daha geç tarihli göstermek, sonraki madenciliği kolaylaştırır. Madenciler bunu yapıyor mu?"
+   "en": "Bitcoin miners compete to add each block and collect its reward. About every two weeks, Bitcoin makes that work easier or harder, based on how long the last two weeks took. So if blocks came slowly before a reset, mining would get easier for everyone afterwards. Miners could cause that by switching machines off, or by writing a later time into the last block. Switching off has a catch: the miner who does it gives up its chances at a reward, while every miner shares the easier mining that follows.",
+   "tr": "Bitcoin madencileri her bloğu eklemek ve ödülünü almak için yarışır. Yaklaşık iki haftada bir Bitcoin, son iki haftanın ne kadar sürdüğüne bakarak bu işi kolaylaştırır ya da zorlaştırır. Yani bir ayardan önce bloklar yavaş gelmişse, ardından madencilik herkes için kolaylaşır. Madenciler bunu makineleri kapatarak ya da son bloğa daha geç bir zaman yazarak sağlayabilir. Kapatmanın bir sakıncası vardır: bunu yapan madenci ödül kazanma şansından vazgeçer, ardından gelen daha kolay madenciliği ise tüm madenciler paylaşır."
   },
   {
    "kind": "attr",
@@ -39,8 +39,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>We found no sign that miners worked together to game Bitcoin's two-weekly reset of mining difficulty: blocks did not meaningfully slow before resets, and their recorded times were barely pushed.</b>",
-   "tr": "<b>Madencilerin Bitcoin'in iki haftalık madencilik zorluğu ayarını birlikte manipüle ettiğine dair bir işaret bulamadık: bloklar ayarlardan önce anlamlı biçimde yavaşlamadı ve kayıtlı zamanlar neredeyse hiç ileri itilmedi.</b>"
+   "en": "<b>Across 235 two-week periods since 2009, we found no sign that miners did it together: blocks did not meaningfully slow before resets, and recorded times were barely pushed.</b>",
+   "tr": "<b>2009'dan bu yana 235 iki haftalık dönemde, madencilerin bunu birlikte yaptığına dair bir işaret bulmadık: bloklar ayarlardan önce anlamlı biçimde yavaşlamadı ve kayıtlı zamanlar neredeyse hiç itilmedi.</b>"
   },
   {
    "kind": "attr",
@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>No meaningful slowdown before the reset:</b> the <dfn>difficulty clock</dfn> is Bitcoin's rule that resets how hard mining is every 2,016 blocks, about two weeks. Across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
-   "tr": "<b>Ayardan önce anlamlı bir yavaşlama yok:</b> <dfn>zorluk saati</dfn>, madencilik zorluğunu her 2.016 blokta bir, yaklaşık iki haftada bir yeniden belirleyen Bitcoin kuralıdır. İki haftalık 235 dönem boyunca (Aralık 2009'dan Kasım 2026'nın sonuna kadar her ikinci dönem), son gündeki bloklar eğilime göre ortalama yaklaşık %1,6 daha yavaş geldi. Önemli sayılacak en küçük yavaşlama olarak önceden %5'i belirlemiştik."
+   "en": "<b>No meaningful slowdown before the reset:</b> across 235 two-week periods (every other period from December 2009 to late November 2026), blocks on the last day came about 1.6% slower than trend. We had set 5% in advance as the smallest slowdown that would matter.",
+   "tr": "<b>Ayardan önce anlamlı bir yavaşlama yok:</b> iki haftalık 235 dönemde (Aralık 2009'dan Kasım 2026 sonuna kadar her ikinci dönem), son gündeki bloklar eğilimden yaklaşık %1,6 daha yavaş geldi. Önemli olacak en küçük yavaşlama olarak önceden %5 belirlemiştik."
   },
   {
    "kind": "text",
@@ -84,33 +84,58 @@
   },
   {
    "kind": "text",
-   "en": "Bitcoin's difficulty clock",
-   "tr": "Bitcoin'in zorluk saati"
+   "en": "Why miners might be tempted",
+   "tr": "Madenciler neden cezbedilebilir"
   },
   {
    "kind": "text",
-   "en": "Miners compete to add the next block to Bitcoin's chain by doing computer work, and the winner collects the block's reward. Many miners work together in mining pools, which share the work and the rewards. To keep blocks coming about every ten minutes however much computing power (the total work the network does each second) joins, Bitcoin resets the difficulty of that work every 2,016 blocks, roughly every two weeks. The rule is simple: if the last 2,016 blocks took less than two weeks, the work gets harder; if more, easier. The clock it reads is the timestamps miners write into their own blocks, not the time the network actually saw them arrive.",
-   "tr": "Madenciler, bilgisayar işi yaparak Bitcoin zincirine bir sonraki bloğu eklemek için yarışır ve kazanan, bloğun ödülünü alır. Birçok madenci, işi ve ödülleri paylaşan madencilik havuzlarında birlikte çalışır. Ağa ne kadar hesaplama gücü (ağın saniyede yaptığı toplam iş) katılırsa katılsın blokların yaklaşık on dakikada bir gelmesini sağlamak için Bitcoin, bu işin zorluğunu her 2.016 blokta bir, kabaca iki haftada bir yeniden belirler. Kural basittir: son 2.016 blok iki haftadan kısa sürdüyse iş zorlaşır, uzun sürdüyse kolaylaşır. Okuduğu saat, ağın blokların gelişini gerçekte gördüğü zaman değil, madencilerin kendi bloklarına yazdığı zaman damgalarıdır."
+   "en": "Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.",
+   "tr": "Madencilik bir yarıştır. Madenciler, Bitcoin zincirine bir sonraki bloğu eklemek için yarışan bilgisayarlar çalıştırır ve kazanan o bloğun ödülünü alır. Birçok madenci, işi ve ödülleri paylaşan madencilik havuzlarında birlikte çalışır."
   },
   {
    "kind": "text",
-   "en": "That creates a temptation. If miners collectively slowed down near the end of a period, by switching some machines off, the period would run long and the next one would be easier: for the next two weeks each unit of work would find slightly more blocks. But most of the gain goes to everyone while the cost, the blocks a miner gives up by switching off, falls on whoever does it. In one model a large enough miner can still come out ahead acting alone; for everyone else it is what economists call a collective-action problem: everyone would like the shared benefit, nobody wants to pay for it. Bitcoin's miners are competing businesses, and nothing in the system organises them. Do they coordinate anyway?",
-   "tr": "Bu bir cazibe yaratır. Madenciler toplu olarak bir dönemin sonuna doğru bazı makineleri kapatıp yavaşlarsa, dönem uzar ve sonraki dönem kolaylaşır: sonraki iki hafta boyunca her iş birimi biraz daha fazla blok bulur. Ancak kazancın çoğu herkese gider; maliyet ise, yani makineleri kapatan madencinin vazgeçtiği bloklar, bunu yapana düşer. Bir modelde yeterince büyük bir madenci yine de tek başına hareket ederek kazançlı çıkabilir; diğer herkes için bu, iktisatçıların kolektif eylem sorunu dediği durumdur: herkes ortak yarar ister, kimse bedelini ödemek istemez. Bitcoin madencileri rekabet eden işletmelerdir ve sistemde onları örgütleyen hiçbir şey yoktur. Yine de eşgüdüm sağlıyorlar mı?"
+   "en": "Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.",
+   "tr": "Bitcoin, ne kadar hesaplama gücü katılırsa katılsın yaklaşık on dakikada bir blok ister. Bu yüzden her 2.016 blokta, yaklaşık iki haftada bir, bu blokların ne kadar sürdüğüne bakar ve işin zorluğunu yeniden ayarlar. İki haftadan kısa sürmüşlerse iş zorlaşır. Daha uzun sürmüşlerse kolaylaşır. <dfn>Zorluk saati</dfn> denen bu kural, ağın blokları gerçekte ne zaman gördüğüne değil, madencilerin kendi bloklarına yazdığı zamanlara bakar."
   },
   {
    "kind": "text",
-   "en": "Two levers, two tests",
-   "tr": "İki kaldıraç, iki test"
+   "en": "That creates a temptation. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.",
+   "tr": "Bu bir cazibe yaratır. Madencilerin bir dönemin sonuna doğru bazı makineleri kapattığını varsayalım. Dönem uzar ve sonraki iki hafta boyunca her iş birimi biraz daha fazla blok bulur."
   },
   {
    "kind": "text",
-   "en": "We tested the two ways miners could lean on the clock. The first is slowing down: if many miners eased off before the reset, the last day of a period would take longer than the days before it. The second is cheaper: the last block's timestamp is what the reset reads, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off. Taken to the extreme by miners with most of the computing power, this is the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead of those low dates, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved; it does not test whether a time-warp attack by a majority of computing power is possible.",
-   "tr": "Madencilerin saate etki edebileceği iki yolu test ettik. Birincisi yavaşlamaktır: çok sayıda madenci ayardan önce hızını düşürürse, bir dönemin son günü önceki günlerden daha uzun sürer. İkincisi daha ucuzdur: ayarın okuduğu şey son bloğun zaman damgasıdır ve Bitcoin'in kuralları bir madencinin bir bloğu ağın saatinden iki saate kadar ileri tarihlemesine izin verir. Dönemin son bloğunu ileri tarihlemek, hiçbir şeyi kapatmadan dönemi daha uzun gösterir. Bilgisayar gücünün çoğuna sahip madenciler bunu uç noktaya taşırsa buna \"time-warp\" saldırısı denir: bir dönem boyunca tarihleri düşük tutmak, yalnızca son bloğu bu düşük tarihlerin çok ilerisine tarihlemek ve zorluğu dönem dönem aşağı çekmek. Önerilen bir kural değişikliği olan <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, bir dönemin ilk bloğunun kendinden önceki bloktan iki saatten fazla önce tarihlenmesine izin vermeyerek bu saldırıyı kapatır. Tek bir bloğun olağan iki saatlik itilmesine yine izin verilir. Bu çalışma ağın gerçekte nasıl davrandığını ölçer; hesaplama gücünün çoğunluğuna sahip olanların time-warp saldırısının mümkün olup olmadığını test etmez."
+   "en": "The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In one model a large enough miner can still come out ahead acting alone.",
+   "tr": "Asıl sorun bedeli kimin ödediğidir. Makineleri kapatan madenci, makineleri boştayken kendi bloklarından vazgeçer. Ardından gelen daha kolay madencilik, çalışmaya devam edenler dahil her madenciye gider. İktisatçılar buna kolektif eylem sorunu der: herkes ortak yararı ister, kimse bedelini ödemek istemez. Bir modelde yeterince büyük bir madenci yine de tek başına hareket ederek kazançlı çıkabilir."
   },
   {
    "kind": "text",
-   "en": "Before looking at the test data we chose, for each lever, a benchmark for the smallest effect that would matter: a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen), and a timestamp pushed 600 seconds forward on average, the normal time between two blocks. We then ran each test once.",
-   "tr": "Test verilerine bakmadan önce her kaldıraç için önemli sayılacak en küçük etkinin ölçütünü seçtik: eğilime göre %5 daha yavaş bir son gün, ki bu, diğer her şey eşitken bir sonraki zorluğu yaklaşık %0,36 düşürür (on dört günde bir günün %5'i); ve ortalama 600 saniye, yani iki blok arasındaki olağan süre kadar ileri itilmiş bir zaman damgası. Ardından her testi bir kez çalıştırdık."
+   "en": "The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?",
+   "tr": "Aynı bilmece, rakiplerin birlikte geri durarak hepsinin kazanç sağlayabileceği, ama her birinin tek başına geri durmanın bedelini ödediği her yerde ortaya çıkar. Bitcoin madencileri rekabet eden işletmelerdir, sistemde onları örgütleyen hiçbir şey yoktur ve her blok ile kayıtlı zamanı herkese açıktır. Bu da burayı bakmak için alışılmadık ölçüde net bir yer yapar. Yine de eşgüdüm sağlıyorlar mı?"
+  },
+  {
+   "kind": "text",
+   "en": "Two ways to lean on the clock",
+   "tr": "Saati etkilemenin iki yolu"
+  },
+  {
+   "kind": "text",
+   "en": "Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.",
+   "tr": "Madencilerin iki kaldıracı vardır. Birincisi yukarıda anlatılandır: ayardan önce yavaşlamak. Birçok madenci temposunu düşürseydi, bir dönemin son günü kendinden önceki günlerden daha uzun sürerdi."
+  },
+  {
+   "kind": "text",
+   "en": "The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.",
+   "tr": "İkincisi daha ucuzdur. Ayar son bloğun zamanını okur ve Bitcoin kuralları bir madenciye bir bloğu ağın saatinden en fazla iki saat ileri tarihlemesine izin verir. Dönemin son bloğunu ileri tarihlemek, hiçbir şeyi kapatmadan dönemi daha uzun gösterir."
+  },
+  {
+   "kind": "text",
+   "en": "Pushed to the extreme by miners with most of the computing power, this second lever becomes the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, would close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.",
+   "tr": "Hesaplama gücünün çoğuna sahip madenciler tarafından uç noktaya taşındığında bu ikinci kaldıraç \"time-warp\" saldırısına dönüşür: bir dönem boyunca tarihleri düşük tut, yalnızca son bloğu çok ileri tarihle ve zorluğu dönem dönem aşağı çek. Önerilen bir kural değişikliği olan <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, bir dönemin ilk bloğunun kendinden önceki bloktan iki saatten fazla önce tarihlenmesine izin vermeyerek bu saldırıyı kapatır. Tek bir bloğun olağan iki saatlik itilmesine yine izin verilir. Bu çalışma ağın gerçekte nasıl davrandığını ölçer. Hesaplama gücünün çoğunluğunun yapacağı bir time-warp saldırısının mümkün olup olmadığını test etmez."
+  },
+  {
+   "kind": "text",
+   "en": "Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, all else equal, would lower the next difficulty by about 0.36% (5% of one day out of fourteen). For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.",
+   "tr": "Test verilerine bakmadan önce her kaldıraç için bir eşik belirledik: önemli olacak en küçük etki. Yavaşlama için, eğilimden %5 daha yavaş bir son gün; diğer her şey eşitken bu, bir sonraki zorluğu yaklaşık %0,36 düşürürdü (on dört günden birinin %5'i). Saat için, ortalama 600 saniye ileri itilmiş bir zaman damgası; bu, iki blok arasındaki olağan süredir. Sonra her testi bir kez çalıştırdık."
   },
   {
    "kind": "text",
@@ -289,8 +314,13 @@
   },
   {
    "kind": "text",
-   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend (chart below). For the test itself, on the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first the figure was −0.8%.",
-   "tr": "Gün gün bakıldığında iki haftalık profil neredeyse düzdür: her gün dönemin eğiliminin yaklaşık %1,5 içindedir (aşağıdaki grafik). Testin kendisinde, bir dönemin son günü, bloklar kendinden önceki günlerin eğiliminden ortalama %1,6 daha yavaş geldi; bu, dönemin ortasında alınan aynı ölçümle karşılaştırılmıştır (aralık −%0,7 ile +%3,9). Aralığın tamamı, önemli olacak %5'in altında kalıyor. İlk keşfettiğimiz yarıda değer −%0,8 idi."
+   "en": "Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, compared with the same measure taken in the middle of the period (range −0.7% to +3.9%). The whole range stays below the 5% that would matter. In the half we explored first, the figure was −0.8%.",
+   "tr": "Bloklar, ayarlardan önce eşiğe yaklaşan bir ölçüde yavaşlamadı. Bir dönemin son gününde bloklar, ondan önceki günlerin eğiliminden ortalama %1,6 daha yavaş geldi; bu, dönemin ortasında alınan aynı ölçümle karşılaştırılmıştır (aralık −%0,7 ile +%3,9). Aralığın tamamı, önemli olacak %5'in altında kalır. İlk önce keşfettiğimiz yarıda rakam −%0,8 idi."
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. If miners were easing off together, the last day would stand out. It stays within the same narrow band as the rest.",
+   "tr": "Gün gün bakıldığında iki haftalık profil neredeyse düzdür: her gün dönemin eğiliminin yaklaşık %1,5'i içindedir. Madenciler birlikte hız kesseydi son gün öne çıkardı. Oysa diğer günlerle aynı dar bandın içinde kalır."
   },
   {
    "kind": "text",
@@ -389,18 +419,18 @@
   },
   {
    "kind": "text",
-   "en": "What the timestamp test did find",
-   "tr": "Zaman damgası testinin bulduğu şey"
+   "en": "A small push in the clock",
+   "tr": "Saatte küçük bir itme"
   },
   {
    "kind": "text",
-   "en": "The timestamp test did find a small shift. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance, but it is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
-   "tr": "Zaman damgası testi küçük bir kayma buldu. Ortalama olarak dönemin son bloğu, beklenenden 74 saniye daha geç tarihlenmişti (büyük olasılıkla 18 ile 132 saniye arasında bir yerde). Bu, tesadüf olamayacak kadar tutarlıdır, ancak önemli olacak en küçük kayma olarak önceden belirlediğimiz 600 saniyenin yalnızca yaklaşık sekizde biridir (%12,3). Bu, küçük bir yan gözlemdir; eşgüdümlü manipülasyonun kanıtı değildir."
+   "en": "The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (most likely somewhere between 18 and 132 seconds). That is too consistent to be chance. But blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
+   "tr": "Saat testi bir şey buldu, ama çok değil. Ortalama olarak dönemin son bloğu beklenenden 74 saniye daha geç tarihlenmişti (büyük olasılıkla 18 ile 132 saniye arasında). Bu, tesadüf olamayacak kadar tutarlıdır. Ancak bloklar normalde 600 saniye arayla gelir ve 74 saniye, önemli olacak en küçük kayma olarak önceden belirlediğimiz 600 saniyenin yalnızca yaklaşık sekizde biridir (%12,3). Bu küçük bir yan gözlemdir; eşgüdümlü manipülasyonun kanıtı değildir."
   },
   {
    "kind": "text",
-   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. The eras are block-height ranges that match those years approximately; their figures are descriptive and were not tested. In the half we explored first, the 2022 to 2026 figure was −12 seconds, so they do not establish a recent change in miners' behaviour.",
-   "tr": "Çağlara göre kayma ortalaması 2013'ten önce 35 saniye, 2013-2017 arasında 73, 2018-2021 arasında 32 ve 2022-2026 arasında yaklaşık 131 saniyeydi. Çağlar, bu yıllara yaklaşık olarak karşılık gelen blok yüksekliği aralıklarıdır; rakamları betimleyicidir ve test edilmemiştir. İlk keşfettiğimiz yarıda 2022-2026 değeri −12 saniyeydi; dolayısıyla bunlar, madencilerin davranışında yakın zamanda bir değişiklik olduğunu göstermez."
+   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change in miners' behavior.",
+   "tr": "Çağa göre kayma ortalaması 2013'ten önce 35 saniye, 2013-2017'de 73, 2018-2021'de 32 ve 2022-2026'da yaklaşık 131 saniye oldu. Bu rakamlar veriyi betimler ancak test edilmedi ve çağlar bu yıllara yalnızca kabaca denk gelir. İlk önce keşfettiğimiz yarıda 2022-2026 rakamı −12 saniyeydi. Dolayısıyla madencilerin davranışında yakın zamanlı bir değişiklik göstermezler."
   },
   {
    "kind": "text",
@@ -569,8 +599,8 @@
   },
   {
    "kind": "text",
-   "en": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
-   "tr": "Cazibe ortaktır ve her iki haftada bir tekrarlanır; yine de Aralık 2009'dan bu yana 470 dönem boyunca ayardan önceki son gün, verilerin her iki yarısında da ortalama olarak eğiliminin %2'si içinde kaldı (birinde −%0,8, diğerinde +%1,6)."
+   "en": "The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+   "tr": "Cazibe ortaktır ve iki haftada bir geri gelir. Yine de Aralık 2009'dan bu yana 470 dönem boyunca, ayardan önceki son gün, verinin her iki yarısında da ortalama olarak eğiliminin %2'si içinde kaldı (birinde −%0,8, diğerinde +%1,6)."
   },
   {
    "kind": "text",
@@ -579,8 +609,23 @@
   },
   {
    "kind": "text",
-   "en": "<b>What it suggests:</b> on average, the network's blocks did not slow or get dated later around the reset by anything close to the amounts we set as meaningful. <b>What else could explain it:</b> the average can hide offsetting behaviour: if some miners slowed while others, seeing an easier block ahead, sped up, or if a few pools pushed timestamps while most did not, the network-wide figures would stay small. The small timestamp shift need not be a clock change at all: a longer gap into the last block or a shorter gap out of it raises the measure, and mining software or pool conventions at the boundary could produce either. A collective-action problem is one explanation for the absence of a larger effect, not a measured motive. <b>What would tell them apart:</b> pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes; that could locate offsetting behaviour the network-wide average hides, though not prove intent. <b>Unresolved:</b> whether some miners act and others offset them; this study sees the network as a whole.",
-   "tr": "<b>Ne düşündürüyor:</b> ortalama olarak ağın blokları, ayar çevresinde anlamlı olarak belirlediğimiz miktarlara yakın bir düzeyde yavaşlamadı ya da daha geç tarihlenmedi. <b>Başka ne açıklayabilir:</b> ortalama, birbirini dengeleyen davranışı gizleyebilir: bazı madenciler yavaşlarken diğerleri, önlerinde daha kolay bir blok gördüğü için hızlanırsa ya da birkaç havuz zaman damgalarını iterken çoğu itmezse, ağ genelindeki rakamlar küçük kalır. Küçük zaman damgası kayması hiç de bir saat değişikliği olmak zorunda değildir: son bloğa giren daha uzun bir aralık ya da ondan çıkan daha kısa bir aralık ölçümü yükseltir ve sınırdaki madencilik yazılımı ya da havuz uygulamaları bunlardan herhangi birini üretebilir. Kolektif eylem sorunu, daha büyük bir etkinin yokluğuna dair bir açıklamadır; ölçülmüş bir güdü değildir. <b>İkisini ne ayırt ederdi:</b> her ayar çevresinde havuz havuz blok sayıları ve zaman damgaları, başka düğümlerin bağımsız olarak kaydettiği blok geliş zamanlarıyla karşılaştırılarak; bu, ağ genelindeki ortalamanın gizlediği dengeleyici davranışı saptayabilir, ancak niyeti kanıtlayamaz. <b>Çözülmemiş olan:</b> bazı madencilerin harekete geçip diğerlerinin bunu dengeleyip dengelemediği; bu çalışma ağı yalnızca bir bütün olarak görür."
+   "en": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So \"no sign on average\" is not the same as \"nobody did it\".",
+   "tr": "Ortalama çok şeyi gizleyebilir. Bazı madencilerin yavaşladığını, diğerlerinin ise önlerinde daha kolay madencilik görüp hızlandığını varsayalım. Ya da birkaç havuzun zaman damgalarını ittiğini, çoğunun itmediğini. Her iki durumda da ağ genelindeki rakamlar küçük kalırdı. Yani \"ortalamada işaret yok\", \"kimse yapmadı\" demek değildir."
+  },
+  {
+   "kind": "text",
+   "en": "The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.",
+   "tr": "Küçük zaman damgası kayması da illa birinin saati değiştirmesi olmak zorunda değildir. Son bloğa giren daha uzun bir aralık ya da ondan çıkan daha kısa bir aralık ölçümü yükseltir ve sınırdaki madencilik yazılımı ya da havuz uygulamaları bunlardan birini üretebilir."
+  },
+  {
+   "kind": "text",
+   "en": "A collective-action problem is one explanation for why we see no larger effect. It is not a measured motive.",
+   "tr": "Kolektif eylem sorunu, neden daha büyük bir etki görmediğimizin bir açıklamasıdır. Ölçülmüş bir güdü değildir."
+  },
+  {
+   "kind": "text",
+   "en": "What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.",
+   "tr": "Bunları neyin ayırt edeceği: her ayarın çevresinde havuz havuz blok sayıları ve zaman damgaları, diğer düğümlerin bağımsız olarak kaydettiği blok varış zamanlarıyla karşılaştırılarak. Bu, ortalamanın gizlediği davranışı bulabilir, ancak niyeti kanıtlayamaz."
   },
   {
    "kind": "text",
@@ -589,8 +634,13 @@
   },
   {
    "kind": "text",
-   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause. The results provide evidence against economically meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation or effects below the bars we set in advance.",
-   "tr": "Bitcoin'in zorluk kuralı her madenciye birlikte yavaşlamak için ortak bir ödül sunar, bedelini ise bunu yapan kişi tek başına öder. Rekabet eden anonim madencilerin on yedi yılı boyunca bu cazibe, ortalama olarak ekonomik açıdan anlamlı bir toplu tepki doğurmadı. Ölçülebilen tek etki, son zaman damgasının 74 saniye daha geç olması, eşiğin yaklaşık sekizde biridir ve bilinen bir nedeni yoktur. Sonuçlar, zorluk saati çevresinde ekonomik açıdan anlamlı, sistematik bir eşgüdüme karşı kanıt sağlar. Tekil manipülasyonu ya da önceden belirlediğimiz eşiklerin altındaki etkileri dışlamaz."
+   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across seventeen years of competing, anonymous miners, that temptation has not produced an economically meaningful collective response on average. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar and has no known cause.",
+   "tr": "Bitcoin'in zorluk kuralı her madenciye birlikte yavaşlamak için ortak bir ödül sunar; bunu yapana ise özel bir maliyet yükler. On yedi yıllık rekabet eden, anonim madencilik boyunca bu cazibe, ortalamada ekonomik açıdan anlamlı bir toplu tepki doğurmadı. Ölçülebilen tek etki, yani 74 saniye daha geç bir son zaman damgası, eşiğin yaklaşık sekizde biridir ve bilinen bir nedeni yoktur."
+  },
+  {
+   "kind": "text",
+   "en": "The results are evidence against meaningful, systematic coordination around the difficulty clock. They do not rule out isolated manipulation, or effects below the bars we set in advance.",
+   "tr": "Sonuçlar, zorluk saati çevresinde anlamlı, sistematik bir eşgüdüme karşı kanıttır. Tekil manipülasyonu ya da önceden belirlediğimiz eşiklerin altındaki etkileri dışlamaz."
   },
   {
    "kind": "text",
@@ -599,8 +649,28 @@
   },
   {
    "kind": "text",
-   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance. It sees only the network as a whole, so offsetting behaviour would not show. Block times are random, so computing power is inferred from them, not observed, and price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included. Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel. The ranges treat each period as independent; if neighbouring periods move together, the true uncertainty is somewhat wider.",
-   "tr": "Tek bir madencinin veya havuzun tekil manipülasyonunu ya da önceden belirlediğimiz eşiklerin altındaki etkileri dışlayamaz. Yalnızca ağı bir bütün olarak görür, bu nedenle birbirini dengeleyen davranış görünmez. Blok süreleri rastgeledir; bu yüzden hesaplama gücü gözlenmez, onlardan çıkarsanır ve fiyat çöküşleri, kesintiler ve mevsimsel kapanmalar, sonuncusu dahil, bir dönemin her gününe gürültü ekler. Zaman damgaları yaklaşık iki saate kadar hatalı olabilir ve bir günün iki ucundaki hatalar birbirini götürmek zorunda değildir. Aralıklar her dönemi bağımsız kabul eder; komşu dönemler birlikte hareket ediyorsa gerçek belirsizlik biraz daha geniştir."
+   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
+   "tr": "Tek bir madencinin veya havuzun tekil manipülasyonunu ya da önceden belirlediğimiz eşiklerin altındaki etkileri dışlayamaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What one miner or pool did.</b> We see the network as a whole. One pool acting alone, or several canceling each other out, would not show.",
+   "tr": "<b>Tek bir madencinin veya havuzun ne yaptığı.</b> Ağı bir bütün olarak görüyoruz. Tek başına hareket eden bir havuz ya da birbirini götüren birkaç havuz görünmezdi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.",
+   "tr": "<b>Tam hesaplama gücü.</b> Bloklar rastgele gelir; bu yüzden hesaplama gücünü gözlemlemek yerine blok sürelerinden çıkarırız. Fiyat çöküşleri, kesintiler ve mevsimsel kapanmalar, sonuncusu dahil dönemin her gününe gürültü ekler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact times.</b> Timestamps can be off by up to about two hours, and errors at the two ends of a day need not cancel.",
+   "tr": "<b>Tam zamanlar.</b> Zaman damgaları yaklaşık iki saate kadar sapabilir ve bir günün iki ucundaki hatalar birbirini götürmek zorunda değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the true uncertainty is somewhat wider.",
+   "tr": "<b>Bağlantılı dönemler.</b> Aralıklar her dönemi bağımsız sayar. Komşu dönemler birlikte hareket ediyorsa gerçek belirsizlik biraz daha geniştir."
   },
   {
    "kind": "text",
@@ -609,8 +679,13 @@
   },
   {
    "kind": "text",
-   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause; here the question was whether miners shape the timing themselves. We found no meaningful sign that they do, on average. The open questions are about who might act when the average hides it.",
-   "tr": "Bu çalışma, blokların olağandan yavaş geldiği durumlarda ücretlerin nasıl tepki verdiğine dair çalışmamız için topladığımız, her bloğun zamanına ilişkin kaydı yeniden kullanır. Orada zamanlama nedendi; burada soru, madencilerin zamanlamayı kendilerinin şekillendirip şekillendirmediğiydi. Ortalama olarak bunu yaptıklarına dair anlamlı bir işaret bulmadık. Açık sorular, ortalama bunu gizlediğinde kimin harekete geçebileceğiyle ilgili."
+   "en": "This study reuses the record of every block's time that we collected for our study of how fees respond when blocks come slower than usual. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average, we found no meaningful sign that they do.",
+   "tr": "Bu çalışma, bloklar olağandan yavaş geldiğinde ücretlerin nasıl tepki verdiğini incelediğimiz çalışma için topladığımız her bloğun zaman kaydını yeniden kullanır. Orada zamanlama nedendi. Burada soru, madencilerin zamanlamayı kendilerinin biçimlendirip biçimlendirmediğiydi. Ortalamada bunu yaptıklarına dair anlamlı bir işaret bulmadık."
+  },
+  {
+   "kind": "text",
+   "en": "That leaves the more interesting question: who might act when the average hides it?",
+   "tr": "Geriye daha ilginç soru kalıyor: ortalama onu gizlediğinde kim harekete geçebilir?"
   },
   {
    "kind": "text",
@@ -634,8 +709,8 @@
   },
   {
    "kind": "text",
-   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible; that is what the proposed time-warp fix is for.",
-   "tr": "Bitcoin tutuyor ya da kullanıyorsanız, zorluk ayarı blokların yaklaşık on dakikada bir gelmesini sağlayan kurallardan biridir. Bu çalışma, ortalama olarak madencilerin onu ekonomik açıdan anlamlı herhangi bir biçimde kendi lehlerine eğdiğine dair bir işaret bulmadı. O kurala yönelik bir saldırının imkânsız olduğunu söylemiyor; önerilen time-warp düzeltmesi tam da bunun içindir."
+   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no sign, on average, that miners have bent it their way in any economically meaningful way. It does not say an attack on that rule is impossible. That is what the proposed time-warp fix is for.",
+   "tr": "Bitcoin tutuyor ya da kullanıyorsanız, zorluk ayarı blokların yaklaşık on dakikada bir gelmesini sağlayan kurallardan biridir. Bu çalışma, madencilerin onu ekonomik açıdan anlamlı herhangi bir biçimde kendi lehlerine büktüğüne dair ortalamada bir işaret bulmadı. Bu kural üzerinde bir saldırının imkânsız olduğunu söylemez. Önerilen time-warp düzeltmesi tam da bunun içindir."
   },
   {
    "kind": "text",
@@ -1366,6 +1441,26 @@
    "kind": "text",
    "en": "No. Nothing earlier: first version.",
    "tr": "Hayır. Daha önce bir şey yok: ilk sürüm."
+  },
+  {
+   "kind": "text",
+   "en": "December 17, 2026",
+   "tr": "17 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Editorial",
+   "tr": "Editoryal"
+  },
+  {
+   "kind": "text",
+   "en": "The article was rewritten in the house voice: a new opening that explains the incentive, a plainer headline, sections that lead with their main point, and limits explained with what each means for the reader. <span class=\"muted\">Why: House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.</span>",
+   "tr": "Makale ev üslubuyla yeniden yazıldı: teşviki açıklayan yeni bir açılış, daha sade bir başlık, ana noktayla başlayan bölümler ve her birinin okur için ne anlama geldiğiyle birlikte açıklanan sınırlar. <span class=\"muted\">Neden: Ev üslubu ve yazım rehberi (17 Aralık 2026): önce soru, sonra yanıt, sonra nasıl bildiğimiz.</span>"
+  },
+  {
+   "kind": "text",
+   "en": "No. Article wording only; no number, test, finding or conclusion changed.",
+   "tr": "Hayır. Yalnızca makalenin ifadesi; hiçbir sayı, test, bulgu ya da sonuç değişmedi."
   },
   {
    "kind": "text",
