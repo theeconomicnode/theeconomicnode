@@ -1,40 +1,38 @@
 # Translation review: /zh/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f433d3f4a0a957f083ad6923591f46fb114120f2b0c16b18fa6c753a9693cd49`; 35743 tokens in, 7902 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `2cc03e2b5e4681a218ec71ca33b70e11f833ed9806f8cbfb7e50f088ac9d6508`; 35772 tokens in, 9310 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The main publication blockers are wording that can change how readers understand the fitted turnover ratio, the adjustment for transaction construction, and the comparison after removing the largest coins.
+Only after the fixes below. The translation needs to distinguish the coins studied from outputs generally, make clear that annual turnover is a rate for a whole size band, and state the H2 decision rule as a ratio rather than an absolute difference. Several passages also need clarification to preserve the study’s methodological limits.
 
 ## Findings
 
-- **F1** (major, segment 56): “按币大小分三个时期” reads as if coin size determines the division into periods. The plot compares annual turnover by size band across three periods.  
-  Proposed fix: 三个时期各金额档年周转率的点图；2023–25 年，各档的点比此前密集得多。
-- **F2** (major, segment 65): “按币大小分三个时期” reads as if coin size determines the division into periods. The plot compares annual turnover by size band across three periods.  
-  Proposed fix: 三个时期各金额档年周转率的点图；2023–25 年，各档的点比此前密集得多。
-- **F3** (major, segment 141): “批量支付” narrows “batching” to payments. The source names a way of constructing transactions without assuming the outputs represent payments.  
-  Proposed fix: Replace “批量支付” with “批量交易”.
-- **F4** (major, segment 163): “不识别任何地址、交易或持有者” can be read as saying the analysis does not recognize or process addresses or transactions. In context, the disclosure is that no individual address, transaction or holder is identified.  
-  Proposed fix: 不会。我们只公布按金额档划分的每日总量，不指明任何具体地址、交易或持有者。
-- **F5** (major, segment 168): “小额比特币的币移动更多” obscures both the unit being compared and the comparison: it is the smaller outputs that move more often, not a larger quantity of bitcoin moving.  
-  Proposed fix: <b>为以下研究提供背景：</b><a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins move more; bitcoin overall moves less [小额比特币输出移动更频繁；比特币整体移动更少]</a>。
-- **F6** (critical, segment 183): “ln 周转斜率” can be read as the logarithm of the turnover slope. The test instead fits a slope to log turnover across all eight bands, multiplies that slope by 7, and exponentiates.  
-  Proposed fix: （对 b1–b8 各档的 ln（周转率）拟合直线，将拟合斜率乘以 7 后取 exp）
-- **F7** (critical, segment 185): “2026 年与 2023–25 年一致” can read as a finding that the periods match. The source says only that the 2026 result is consistent with the earlier period.  
-  Proposed fix: 2026 年的结果与 2023–25 年的情况相符。
-- **F8** (major, segment 197): “经交易构建调整” can suggest that the transactions themselves were modified. The adjustment is statistical: the age comparison is standardized to a common mix of transaction types.  
-  Proposed fix: 按统一的交易类型构成调整后，币龄之比从 2014–2022 年的 9.63 倍降至 2023–2025 年的 1.98 倍（两时期该比值之比为 0.21，95% 区间为 0.15–0.30）。
-- **F9** (critical, segment 231): “各时期分别拟合最大档与最小档的周转率之比” suggests fitting the two end bands directly. The tested ratio uses a fit across b1–b8, not a fit to just the two end bands or their observed ratio.  
-  Proposed fix: H2 时期依赖性：对各时期 b1–b8 各档的 ln（周转率）拟合直线，取 exp（7 × 拟合斜率）作为最大档与最小档的拟合周转率之比；这些比值的最大值除以最小值，其 95% 区间下界须 ≥ 2。
-- **F10** (critical, segment 245): The separate clause “2014–19 年的周转率为 49.4–57.0” can read as the unadjusted comparison value. The largest coins are removed from both periods for this comparison.  
-  Proposed fix: 在两个时期都去掉这些币后，2020–22 年的周转率至少为 39.3，且没有有限的上界；2014–19 年为 49.4–57.0。
-- **F11** (major, segment 296): “在交易构建调整后” can suggest an intervention that changed how transactions were built. The outcome label means the gradient remains after accounting for the mix of transaction types.  
-  Proposed fix: 事先固定的结果类别：<b>按交易类型构成调整后，梯度仍然存在</b>。
-- **F12** (critical, segment 299): “通过聚类识别出的主体……所持的币流通得更快” recasts an entity-level velocity finding as a claim about individual coins circulating faster. The entities were inferred by clustering, not identified as individual holders.  
-  Proposed fix: 在另外四条区块链上发现，在通过聚类推定的实体中，财富较多的实体周转率较高。
-- **F13** (major, segment 309): “梯度在交易构建调整后依然存在” can suggest that transaction construction itself was changed. The result concerns adjustment for the mix of transaction types.  
-  Proposed fix: 已完成（2026年12月12日，19:08 UTC）：按交易类型构成调整后，梯度仍然存在。
+- **F1** (major, segment 1): “金额较大的比特币输出” broadens “big bitcoin coins” to transaction outputs generally. The study defines a coin as an eligible spendable output, not just any output.  
+  Proposed fix: 在比特币中，大额币周转更快，但差距已缩小
+- **F2** (major, segment 2): “比特币输出” and “大额输出” make the question and finding sound as though they cover outputs generally rather than the coins defined in the study.  
+  Proposed fix: 在比特币中，币的金额能预测其移动频率吗？2014–2025 年，大额币的周转快得多，但差距已从约 54 倍缩小到 2023–25 年的 6.5 倍。
+- **F3** (major, segment 4): “金额较大的比特币输出” replaces the study’s defined unit, “coin,” with the broader category of transaction outputs.  
+  Proposed fix: 在比特币中，大额币周转更快，但差距已缩小
+- **F4** (critical, segment 13): “100 BTC 及以上的币每年被花费 18 次” reads as a repeat-spending count for the coins themselves. The 18, 17 and 74 are annual turnover rates for the entire band, relative to the amount it holds.  
+  Proposed fix: <b>迄今未回到此前的高位：</b>按 2026 年截至12月8日的数据折算，100 BTC 及以上一档的年周转率为 18 次，接近 2023–25 年（17），远低于 2020–22 年（74）。
+- **F5** (critical, segment 76): In “2014–19 年的每年 44 次、2020–22 年的 74 次，降到 17 次,” only 44 is explicitly marked as annual. The other figures can be read as period totals, although all three are annual turnover rates for the band.  
+  Proposed fix: 而最大的金额档，即 100 BTC 及以上一档，年周转率从 2014–19 年的 44 次、2020–22 年的 74 次，降至 2023–25 年的 17 次。
+- **F6** (critical, segment 142): “个人持有者” narrows “individual holders” to private individuals, as opposed to institutions. The English leaves open whether the change reflects the behavior of holders considered individually, regardless of who they are.  
+  Proposed fix: 但这项拆解无法说明是谁造成了这两种变化，因此仍无法判断这一变化是否反映了单个持有者的行为。
+- **F7** (major, segment 144): “持有较多币的实体” can be read as referring to entities with a larger number of transaction outputs, because that is how this page defines “币.” The cited study’s comparison is between entities with larger and smaller holdings, not between output counts.  
+  Proposed fix: 发现，在根据数据推定的实体中，持币量较大的实体，其所持的币流转得更快。
+- **F8** (critical, segment 231): “在各时期之间相差 ≥ 2” states an absolute difference and can imply a condition on every pair of periods. H2 instead requires the lower bound of the 95% interval for the largest period ratio divided by the smallest to be at least 2.  
+  Proposed fix: H2 时期依赖性：用 b1–b8 的 ln 周转率拟合斜率，再将斜率乘以 7 后取 exp，得到各时期最大金额档与最小金额档的拟合周转率之比。各时期比值的最大值除以最小值，其 95% 区间下界须 ≥ 2。
+- **F9** (major, segment 242): “只能对齐到截止日期之前的十一月” blurs the distinction between the last month through which the figures could be aligned and the study’s later cutoff, which the figures could not match.  
+  Proposed fix: 2026 年的 10,000+ BTC 数据只能对齐到 11 月底，无法对齐至分析截止日，因此本页不列出这些币在 2026 年的花费占比或币龄。
+- **F10** (critical, segment 248): “每个档位和每个 UTC 日累计创建减去花费” can be read as net creation within each day. The stock is the running balance as of each UTC day, not that day’s net flow.  
+  Proposed fix: <b>存量：</b>对每个档位，按截至各 UTC 日的累计创建量减去累计花费量计算，分别以币数和 sats 数表示。
+- **F11** (major, segment 283): “标准化为……交易类型构成” reads as though mean age is converted into a transaction mix. The pooled mix is the common reference used to standardize the mean ages.  
+  Proposed fix: 测量：按金额档计算被花费时的价值加权平均币龄（天），并以合并 2014–2025 年数据所得的交易类型构成为共同基准，对各档进行标准化（简单单输入、简单、多输入、批量、合并、铭文、其他）。
+- **F12** (major, segment 296): “这只是花费一侧” can be read as the sender’s side of a transaction. The limitation is that the check analyzes spent coins only, not the stock used to calculate turnover.  
+  Proposed fix: 这里只分析被花费的币，不分析存量；本研究的主要指标是周转（流量 ÷ 存量），这里没有重新计算该指标。
 
 ## Could not verify
 
-- Whether the rendered chart shows the 2026 spending share and mean age for the 10,000+ BTC group. The English descriptions in segments 81 and 86 list those values, while segment 242 says the page does not show them. The translation follows each passage, but the chart itself was not supplied.
+- The rendered charts and any table cells not included in the segment list; only the supplied captions, labels and values could be checked.

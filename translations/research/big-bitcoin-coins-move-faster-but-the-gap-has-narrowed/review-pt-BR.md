@@ -1,28 +1,27 @@
 # Translation review: /pt/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `2ee6fbc062ec2942d47d7c66b4ee2fd918d2f1ffa946a2ba6a59fad3cf75a74f`; 35634 tokens in, 8734 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `aa8142bdb715d645d218ade44a5e488797f1a230a6047213503d82e873704f29`; 35647 tokens in, 6931 out; about $0.07.
 
 ## Verdict
 
-Only after the fixes below. The description drops an approximation and leaves the final multiplier implicit, and several passages obscure what was tested or how the results should be read.
+A tradução pode ser publicada como tradução identificada somente após as correções abaixo e a confirmação do sentido de «outside review» no segmento 242.
 
 ## Findings
 
-- **F1** (major, segment 1): “Moedas grandes” omits “bitcoin” from the title, leaving the subject unspecified when the title is shown on its own.  
+- **F1** (major, segment 1): «Moedas grandes» omite «bitcoin» do título. Lido fora da página, o título parece tratar de moedas em geral.  
   Proposed fix: Moedas grandes de bitcoin se movem mais rápido, mas a diferença diminuiu
-- **F2** (critical, segment 2): “O tamanho da moeda” omits “bitcoin.” In “de 54 vezes para 6,5,” the first multiplier loses “about,” and the second is not explicitly labelled as a multiplier.  
-  Proposed fix: O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? Em 2014–2025, as moedas grandes tiveram rotatividade bem maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25.
-- **F3** (major, segment 141): “Os padrões das carteiras para seleção de moedas e troco” can mean observed wallet patterns or standards. The English points specifically to default wallet settings as an untested explanation.  
-  Proposed fix: as configurações padrão das carteiras para a seleção de moedas e o troco
-- **F4** (major, segment 240): “Na saída congelada” can be read as referring to a frozen transaction output in a paragraph about coins. Here the English means the frozen result of the analysis run.  
-  Proposed fix: Os valores de 2026 para essas moedas no resultado congelado da execução não estão alinhados com a data de corte e não são usados.
-- **F5** (major, segment 299): “Só as saídas de troco podem superestimar” can imply that only change outputs can cause overstatement. The English says that change outputs can produce the stated overstatement on their own, not that other causes are excluded.  
-  Proposed fix: estima que as saídas de troco, por si sós, podem superestimar o valor transferido por um fator de cinco a dez
-- **F6** (major, segment 300): “Protocolos carimbados no tempo” does not clearly convey that the protocols carry timestamps.  
-  Proposed fix: os protocolos com carimbo de tempo
-- **F7** (major, segment 307): In “H1 e H2 não sustentadas, na direção oposta,” the final phrase can be read as qualifying the lack of support rather than stating the direction of the observed results.  
-  Proposed fix: Concluído (10 de dezembro de 2026): T0 aprovado; H1 e H2 não sustentadas: os resultados foram na direção oposta à prevista.
+- **F2** (critical, segment 2): «Quanto ela se move» sugere volume ou intensidade, não frequência. «As grandes giraram bem mais» também não deixa claro que o achado é uma taxa de rotatividade muito maior.  
+  Proposed fix: O tamanho de uma moeda de bitcoin prevê com que frequência ela se move? De 2014 a 2025, as moedas grandes tiveram rotatividade muito maior, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25.
+- **F3** (major, segment 125): Em «até 8 de dezembro, que ficou reservado até o teste», a oração relativa pode parecer referir-se à data. O que ficou reservado foram os dados de 2026 até essa data.  
+  Proposed fix: Gráfico de pirulito da rotatividade anual de moedas de 100 BTC ou mais: 43,7 em 2014-19, 74,4 em 2020-22, 16,8 em 2023-25 e 18,0 em 2026 até 8 de dezembro. Os dados desse último período ficaram reservados até o teste.
+- **F4** (major, segment 128): Em «até 8 de dezembro, que ficou reservado até o teste», a oração relativa pode parecer referir-se à data. O que ficou reservado foram os dados de 2026 até essa data.  
+  Proposed fix: Gráfico de pirulito da rotatividade anual de moedas de 100 BTC ou mais: 43,7 em 2014-19, 74,4 em 2020-22, 16,8 em 2023-25 e 18,0 em 2026 até 8 de dezembro. Os dados desse último período ficaram reservados até o teste.
+- **F5** (critical, segment 242): «Revisão externa» adota uma das duas leituras de «outside review». A outra é que a verificação ficou fora do escopo da revisão. A escolha muda a informação sobre o que foi revisado, e o trecho não resolve a ambiguidade.  
+  Proposed fix: Se a verificação ficou fora do escopo da revisão, usar «<b>Verificação pós-execução dos limites (fora do escopo da revisão):</b>». Se o parêntese identifica uma revisão externa, manter «<b>Verificação pós-execução dos limites (revisão externa):</b>».
+- **F6** (major, segment 283): «Rodada uma vez [...] em cada transação» pode ser lido como uma execução por transação. O inglês descreve uma única execução sobre todo o conjunto de transações elegíveis.  
+  Proposed fix: executada uma única vez em 12 de dezembro de 2026 (19:08 UTC), usando todas as transações não coinbase que não faziam parte da amostra de exploração de 1 em 100, nos blocos 276.000–931.000, de 2014-01 a 2025-12 (1.251.096.310 transações).
 
 ## Could not verify
 
-- Rendered charts and table entries not included in the supplied segments.
+- Se «outside review», no segmento 242, indica uma revisão externa ou uma verificação fora do escopo da revisão.
+- A renderização dos gráficos e o conteúdo das páginas, dos arquivos e das cópias arquivadas vinculados, que não foram fornecidos.
