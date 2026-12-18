@@ -1,12 +1,19 @@
 <!--{"title":"How our methods work","description":"How we test Bitcoin findings: we write the test down first, timestamp it, publish the data and code, and publish every criticism and correction.","path":"/methods/","nav":"methods","seo_title":"How we research Bitcoin | The Economic Node"}-->
 <h1>How our methods work</h1>
-<p class="lede">Most analysis finds a pattern and then explains it. We work the other way round: before we run a test, we write down what result would prove us wrong and how big an effect would matter. Then we check. Every study goes through the same steps before we publish it.</p>
-<div class="note"><b>The short version.</b> We write the test down before we run it and timestamp it on Bitcoin. We check the result against other reasonable choices. AI reviewers try to break it, and we publish their criticisms and our answers. Anyone can rebuild every chart from our data. A human editor decides whether to publish, and we fix mistakes in the open.</div>
-<nav class="sections" aria-label="On this page"><b>On this page:</b> <a href="#aim">What we aim for</a> · <a href="#path">The path of every study</a> · <a href="#measurements">What our measurements are, and aren't</a> · <a href="#adds">What a study claims to add</a> · <a href="#versions">Versions and corrections</a> · <a href="#notes">Guides and methods notes</a> · <a href="#disagree">Disagree with something?</a></nav>
+<p class="lede">Most analysis finds a pattern and then explains it. We work the other way round: before we run a test, we write down what result would prove us wrong and how big an effect would matter. Then we check. This is the process we now apply to every study. Some earlier studies began under older standards, and each study says which checks it received and where it falls short of the current ones.</p>
+<div class="note"><b>The short version, in five stages.</b>
+<ol>
+<li><b>Choose a worthwhile question,</b> and try to argue it away first.</li>
+<li><b>Write the test down before running it,</b> and timestamp the plan on Bitcoin.</li>
+<li><b>Run it as written,</b> then check the result against other reasonable choices.</li>
+<li><b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.</li>
+<li><b>Decide what the evidence supports.</b> A human editor approves publication, and we fix mistakes in the open.</li>
+</ol></div>
+<nav class="sections" aria-label="On this page"><b>On this page:</b> <a href="#aim">What we aim for</a> · <a href="#path">The path of every study</a> · <a href="#examples">The rules in practice</a> · <a href="#measurements">What our measurements are, and aren't</a> · <a href="#adds">What a study claims to add</a> · <a href="#versions">Versions and corrections</a> · <a href="#notes">Guides and methods notes</a> · <a href="#disagree">Disagree with something?</a></nav>
 
 <h2 id="aim">What we aim for</h2>
 <p>We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a "yes, but", a no, or "nothing there".</p>
-<p>The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically real (unlikely to be chance). It must clearly improve what we understand, or clearly show what we still don't.</p>
+<p>The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to matter, for example a fee change of a fraction of a cent. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.</p>
 
 <h2 id="path">The path of every study</h2>
 <p>Each study goes through these twelve steps, in this order. The study page says where it fell short of any of them.</p>
@@ -14,8 +21,8 @@
 <li><b>Challenge.</b> Before any work, we try to argue the question away. Is it wrong, uninteresting or already answered elsewhere?</li>
 <li><b>Prior research check.</b> We search for work that asks the same question, studies the same behavior, uses a similar measurement or tests the same explanation. We record what we searched and when. Similar work is not a reason to drop a useful study. It decides whether we extend, update, deepen or differ from it. A search record is not proof that nothing comparable exists.</li>
 <li><b>Exploration.</b> Early results are hints, never findings. Before we lock the plan, we search the earlier work again with those hints in mind.</li>
-<li><b>Lock the plan (a "frozen protocol").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically, and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as "could not tell", never as "no effect".
-<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed before the results. Where the stamp was made only after the run, the study says so.
+<li><b>Lock the plan (a "frozen protocol").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as "could not tell", never as "no effect".
+<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.
 <br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.</li>
 <li><b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.</li>
 <li><b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.</li>
@@ -27,12 +34,22 @@
 <li><b>Decision.</b> A human editor approves publication, judging three things separately: is the result reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. "Not informative enough to publish" is a legitimate outcome.</li>
 </ol>
 
+<div class="note"><b>What our AI review is, and isn't.</b> Two AI reviewers from different model families challenge our data, code and reasoning. No outside human expert has reviewed one of our studies yet. AI review is not peer review, and it is not independent replication by another researcher.</div>
+
+<h2 id="examples">The rules in practice</h2>
+<p>These rules change what we are allowed to conclude. Three of our published studies show how.</p>
+<ul>
+<li><b>An amount is not necessarily a payment.</b> <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> looks at whether small amounts recorded on Bitcoin's network are round in dollars or in bitcoin. A round-dollar amount is a clue, not proof that a shop set that price, and it could have other explanations. The study says it can't tell savings, payments or moves between accounts apart.</li>
+<li><b>A moving coin is not necessarily a moving person.</b> <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.</li>
+<li><b>A pattern is not a cause.</b> <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.</li>
+</ul>
+
 <h2 id="measurements">What our measurements are, and aren't</h2>
 <p>Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).</p>
 <p>Each study also says what every material claim rests on, using one of three labels:</p>
 <ul>
-<li><b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol.</li>
-<li><b>Proxy:</b> an indirect measure used to infer an economic behavior.</li>
+<li><b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.</li>
+<li><b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.</li>
 <li><b>External dataset:</b> evidence from outside the ledger, such as a price series.</li>
 </ul>
 <p>The labels sit in each study's methods section, and the article never presents a proxy or outside result as something observed directly.</p>
