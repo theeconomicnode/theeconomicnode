@@ -1,214 +1,144 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "id",
- "translation_sha256": "340145fd0ad64766677169c71560d8191329385031b9172c01bf1489da974b61",
+ "translation_sha256": "ea27f2cfa676963dcbbee86842154231d8bb677c147fc70eec1ea8941dad509f",
  "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 102694,
- "tokens_in": 26567,
- "tokens_out": 11593,
- "cost_usd": 0.0845,
+ "bytes_sent": 103120,
+ "tokens_in": 26663,
+ "tokens_out": 9501,
+ "cost_usd": 0.0742,
  "usage": {
-  "prompt_tokens": 26567,
-  "completion_tokens": 11593,
-  "total_tokens": 38160,
+  "prompt_tokens": 26663,
+  "completion_tokens": 9501,
+  "total_tokens": 36164,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8205,
+   "reasoning_tokens": 7822,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hanya dapat diterbitkan sebagai terjemahan berlabel setelah perbaikan di bawah ini. Beberapa bagian mengaburkan besaran yang diukur, aturan pengujian, atau batas kesimpulan yang dapat ditarik dari data.",
+ "verdict": "Only after the fixes below. The summary omits what was tested about mining pools, and several passages change or obscure the claim strength, the quantities being compared, or the rules for interpreting the tests.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "Dalam deskripsi yang dibaca tersendiri, “saat blok lebih lambat” tidak jelas merujuk pada laju kedatangan blok, dan “paling besar di ujung murah” tidak menyebutkan apa yang berubah paling besar atau bagian pasar mana yang dimaksud.",
-   "fix": "Pada 2016–2024, tarif biaya Bitcoin naik saat blok datang lebih lambat dan turun saat blok datang lebih cepat. Perubahannya paling besar di segmen pasar dengan tarif biaya terendah. Pertanyaan tentang keterisian blok dan konsentrasi pool belum terjawab."
+   "problem": "“Keterisian dan pool” drops “concentration,” so the summary no longer identifies the unresolved mining-pool question.",
+   "fix": "Keterisian blok dan konsentrasi pool penambangan: belum terjawab."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“Penambang sebagian besar mengambil transaksi” dapat dibaca sebagai pernyataan tentang berapa banyak transaksi yang diambil, bukan tentang transaksi mana yang biasanya dipilih. Kriterianya adalah biaya per satuan ruang, bukan biaya total.",
-   "fix": "Kapasitas setiap blok terbatas, dan penambang biasanya memilih transaksi yang membayar biaya tertinggi per satuan ruang yang digunakan, yaitu <b>tarif biaya</b>"
+   "severity": "critical",
+   "segment": 68,
+   "problem": "“Kalaupun ada perbedaan, responsnya lebih lemah” can read as saying that any real difference must be a weaker response. The English describes the direction of the estimates without ruling out a stronger response.",
+   "fix": "Pada kedua cara pengukuran, estimasi mengarah ke kebalikan dari prediksi pembatasan: kalaupun estimasi itu menunjukkan suatu kecenderungan, arahnya adalah respons yang lebih lemah ketika penambangan lebih terkonsentrasi."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“Seperseratus juta bitcoin” dapat dibaca sebagai seperseratus dari satu juta bitcoin. Sumber menyatakan satu bagian dari seratus juta bagian dalam satu bitcoin.",
-   "fix": "(diukur dalam sats per satuan ruang blok; satu sat adalah satu dari seratus juta bagian yang sama dalam satu bitcoin)"
+   "severity": "major",
+   "segment": 91,
+   "problem": "“Dengan menghitung hasil dalam dua skenario pengelompokan blok” adds a method to this limitation and describes the scenarios as block grouping rather than as ways of handling uncertain attribution.",
+   "fix": "Kami menetapkan batas untuk ketidakpastian itu alih-alih menebak."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 68,
-   "problem": "“Responsnya cenderung lebih lemah, bukan lebih kuat” dapat dibaca sebagai kesimpulan tentang arah respons. “If anything” membatasi pernyataan itu pada arah yang ditunjukkan estimasi, sementara respons yang lebih kuat masih tercakup dalam rentang ukuran pertama.",
-   "fix": "Dalam kedua skenario, arah estimasinya berlawanan dengan prediksi pembatasan: kalaupun ada perbedaan, estimasinya mengarah pada respons yang lebih lemah ketika penambangan lebih terkonsentrasi."
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Dua skenario pengelompokan blok” can be mistaken for two ways of grouping blocks into periods or samples. The scenarios differ in how blocks are attributed to miners.",
+   "fix": "dengan dua skenario atribusi blok kepada penambang"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“Tidak menghitungnya sebagai bukti yang mendukung ataupun menyangkal hubungan itu” mempersempit pembatasan sumber ke satu hubungan tertentu. Sumber melaporkan kedua tahun secara deskriptif dan tidak memasukkannya sebagai bukti ke arah mana pun.",
-   "fix": "Kami melaporkan kedua tahun ini secara terpisah sebagai deskripsi dan tidak memasukkannya sebagai bukti ke arah mana pun."
+   "severity": "major",
+   "segment": 107,
+   "problem": "“Blok datang lebih lambat” introduces a comparison into the condition. Blocks can be coming more slowly than before without coming slowly, which is the condition in the English.",
+   "fix": "Jika Anda mengirim bitcoin ketika blok sudah beberapa waktu datang dengan laju rendah, perkirakan bahwa Anda akan membayar lebih, terutama jika Anda biasanya membayar biaya minimum."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 91,
-   "problem": "“Menggambarkan ketidakpastian itu” tidak menyampaikan bahwa metode tersebut menetapkan batas bersyarat, bukan sekadar memberikan dua gambaran.",
-   "fix": "Alih-alih menebak, kami menggunakan dua skenario pengelompokan blok untuk menetapkan batas bersyarat atas ketidakpastian itu."
+   "segment": 112,
+   "problem": "“Blok ditemukan secara kebetulan” can suggest that blocks are found accidentally. The English says that block discovery is random, with its pace governed by mining power.",
+   "fix": "Penemuan blok bersifat acak, dengan laju yang ditentukan oleh besarnya daya komputasi yang digunakan untuk menambang."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 101,
-   "problem": "“Di bawah dua skenario penetapan, yang membuat pertanyaan itu belum terselesaikan” tidak menjelaskan apa yang ditetapkan dan dapat membuat pembaca mengira bahwa penggunaan dua skenario itu sendiri menyebabkan pertanyaan tidak terjawab. Sumber menyatakan bahwa hasil pengujiannya tidak menyelesaikan pertanyaan.",
-   "fix": "dan menguji, dalam dua skenario pengelompokan blok, satu prediksi operasional dari pembatasan kapasitas: respons yang lebih kuat ketika konsentrasi pool lebih tinggi. Hasil pengujian itu belum menjawab pertanyaan tersebut."
+   "segment": 135,
+   "problem": "“Hingga tinggi 979.892” does not use the fixed term for block height, and “diambil Bitcoin Core atas bobot blok” obscures that the fee-rate percentiles are calculated by weight within each block.",
+   "fix": "Dari statistik per blok untuk setiap blok hingga tinggi blok 979.892 (persentil tarif biaya dari getblockstats, yang dihitung Bitcoin Core berdasarkan bobot di dalam setiap blok tanpa menyertakan coinbase; bobot blok; tag coinbase),"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 104,
-   "problem": "“Batas bawah biaya mengikat” dapat terdengar seperti aturan yang wajib dipatuhi. Dalam konteks ini, “binds” berarti batas bawah itu sedang membatasi seberapa jauh biaya dapat turun.",
-   "fix": "Ketika batas bawah menahan biaya agar tidak turun lebih jauh, berapa banyak ruang blok yang tidak terpakai, dan siapa yang membayar di atas batas bawah itu?"
+   "segment": 135,
+   "problem": "“Interaksi konsentrasi atas rentang interkuartil HHI” does not make clear that the reported interaction is evaluated for an increase in concentration equal to the HHI interquartile range.",
+   "fix": "H3 interaksi konsentrasi untuk kenaikan HHI sebesar rentang interkuartilnya, sebagai proporsi dari |kemiringan|:"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 116,
-   "problem": "“Bukti yang mendukung ataupun menyangkal hubungan itu” mempersempit “evidence either way” ke satu hubungan yang tidak ditetapkan dalam kalimat sumber. Kedua tahun itu ditampilkan terpisah dan tidak dihitung sebagai bukti ke arah mana pun.",
-   "fix": "Kami menampilkan kedua tahun itu secara terpisah dan tidak memasukkannya sebagai bukti ke arah mana pun."
+   "severity": "major",
+   "segment": 137,
+   "problem": "“Hasil ujung murah (H1b), hipotesis yang ditetapkan sebelumnya” makes the result itself a hypothesis. The conclusion is qualified by a supported result from a comparison specified in advance.",
+   "fix": "dan kesimpulannya menyatakan hubungan tersebut dengan satu kualifikasi: hasil untuk segmen bertarif rendah (H1b), yang didukung oleh pengujian atas perbandingan yang telah ditetapkan sebelumnya."
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 120,
-   "problem": "“Dengan pelaksana dan aturannya sendiri” dapat dibaca sebagai penunjukan orang atau lembaga. “Runner” merujuk pada skrip yang menjalankan pengujian.",
-   "fix": "Pengujian pada periode-periode 2027 akan memakai skrip dan aturan tersendiri yang ditetapkan sebelum data dari periode-periode itu dilihat. Pengujian tersebut akan diterbitkan sebagai versi baru bertanggal, sementara versi ini tetap disimpan."
+   "severity": "critical",
+   "segment": 140,
+   "problem": "“Interval selisih kemiringan menurut keterisian relatif” attaches “relative” to fullness. It is the slope contrast, not the fullness measure, that is expressed relative to the reference slope.",
+   "fix": "interval untuk selisih kemiringan antara periode yang lebih penuh dan yang lebih longgar, dinyatakan sebagai proporsi dari nilai absolut kemiringan tarif biaya median"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 135,
-   "problem": "“Δlog biaya<sub>q</sub>” dapat dibaca sebagai perubahan log biaya total. Besaran di ruas kiri adalah perubahan log tarif biaya pada persentil q, sebagaimana didefinisikan sebelum persamaan.",
-   "fix": "Untuk periode yang berurutan, Δlog(tarif biaya<sub>q</sub>) = a + b·Δlog(blok/hari) + c·(imbal hasil logaritmik harga BTC) dengan OLS, 2016–2024 (241 pasangan)."
+   "severity": "major",
+   "segment": 140,
+   "problem": "“Sampel minimum yang memenuhi syarat” can mean a minimum sample that itself qualifies, rather than a minimum required number of eligible observations.",
+   "fix": "jumlah minimum observasi yang memenuhi syarat"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 135,
-   "problem": "“H1 kemiringan median” dan “kemiringan median +0,00” dapat dibaca sebagai median dari sejumlah kemiringan. Median yang dimaksud adalah tarif biaya yang digunakan untuk mengestimasi kemiringan regresi.",
-   "fix": "H1: kemiringan regresi untuk tarif biaya median -2,89; 2025–26 (batas bawah biaya, deskriptif, 26 pasangan): kemiringan regresi untuk tarif biaya median +0,00."
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“Selisih antara” leaves the subtraction order implicit and can be read as an unsigned difference. The English explicitly defines the signed contrast as fuller minus slacker.",
+   "fix": "Kemiringan periode yang lebih penuh dikurangi kemiringan periode yang lebih longgar, sebagai proporsi dari kemiringan tarif biaya median: -49% (-144% hingga +14%)."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 137,
-   "problem": "“Hasil ujung murah yang didukung dan ditetapkan sebelumnya” menyiratkan bahwa hasilnya sudah ditentukan. Yang ditetapkan sebelumnya adalah hipotesis yang diuji; hasil pengujian mendukungnya.",
-   "fix": "dan kesimpulannya mencakup hubungan itu, dengan keterangan bahwa responsnya lebih kuat di segmen bertarif rendah, sesuai dengan hipotesis H1b yang telah ditetapkan sebelumnya dan didukung oleh hasil pengujian."
+   "severity": "major",
+   "segment": 153,
+   "problem": "“Perubahan kemiringan atas rentang interkuartil konsentrasi” obscures what the reported percentages refer to: a change in slope for an increase in concentration equal to its interquartile range.",
+   "fix": "Perubahan kemiringan untuk kenaikan konsentrasi sebesar rentang interkuartilnya, dinyatakan sebagai proporsi dari kemiringan:"
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 140,
-   "problem": "“Pembagian keterisian yang tetap” tidak jelas merujuk pada pengelompokan periode menurut keterisian. “Interval murah-dikurangi-mahal dan keterisian relatif” juga dapat dibaca sebagai selisih tarif, bukan selisih kemiringan, dan tidak jelas bahwa kedua besaran memiliki interval.",
-   "fix": "Yang baru dalam pengujian akhir adalah interval bootstrap, pengelompokan periode menurut keterisian dengan ambang tetap, interval untuk selisih kemiringan antara segmen bertarif rendah dan tinggi, interval untuk selisih kemiringan relatif menurut keterisian, serta uji sensitivitas."
+   "segment": 167,
+   "problem": "“Perubahan kemiringan atas rentang interkuartil HHI” does not clearly specify the size of the increase used to evaluate H3.",
+   "fix": "H3: perubahan kemiringan untuk kenaikan HHI sebesar rentang interkuartilnya, dinyatakan sebagai proporsi dari |kemiringan|, untuk setiap batas konsentrasi (nilai negatif searah dengan prediksi pembatasan)."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 144,
-   "problem": "“Bagian dari kemiringan median” dapat dibaca sebagai proporsi dari median beberapa kemiringan. Acuan yang dimaksud adalah kemiringan regresi untuk tarif biaya median.",
-   "fix": "H2 dan H3 dinyatakan sebagai proporsi dari kemiringan regresi untuk tarif biaya median."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 145,
-   "problem": "“Tidak berarti model telah memperhitungkan” hanya mengatakan bahwa pengendalian tidak dapat disimpulkan. Sumber secara tegas mengatakan bahwa penggunaan imbal hasil harga tidak mengendalikan pengaruh faktor-faktor tersebut.",
-   "fix": "Penggunaan imbal hasil harga bitcoin pada periode kedua tidak mengendalikan pengaruh permintaan transaksi, volatilitas, atau perubahan rezim."
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 146,
-   "problem": "“Aturan penarikan tidak terdefinisi 2,5% dari protokol” tidak menjelaskan bahwa 2,5% adalah ambang dalam aturan protokol untuk sampel ulang yang tidak terdefinisi. “Tidak berpangkat penuh” juga mengaburkan bahwa audit memeriksa rank matriks regresi.",
-   "fix": "Audit yang mengulang 2.000 pengambilan sampel ulang (beserta variasi panjang blok bootstrap dan definisi keterisian) tidak menemukan sampel ulang yang tidak terdefinisi atau yang matriks regresinya tidak memiliki rank penuh. Karena itu, aturan protokol dengan ambang 2,5% untuk sampel ulang yang tidak terdefinisi tidak terpicu, dan tidak ada klasifikasi yang berubah."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 152,
-   "problem": "“Kemiringan periode yang lebih penuh dikurangi yang lebih longgar” tidak jelas menyatakan bahwa kedua besaran yang dikurangkan adalah kemiringan. “Kemiringan median” juga mengaburkan acuan pembaginya.",
-   "fix": "Selisih antara kemiringan pada periode yang lebih penuh dan kemiringan pada periode yang lebih longgar, sebagai proporsi dari kemiringan regresi untuk tarif biaya median: -49% (-144% hingga +14%)."
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 164,
-   "problem": "“Dibagi pada median” dapat dibaca sebagai operasi pembagian. Median pangsa blok penuh adalah ambang untuk mengelompokkan periode, bukan penyebut. Penyebutnya adalah nilai mutlak kemiringan regresi untuk tarif biaya median.",
-   "fix": "H2: selisih kemiringan regresi antara periode yang lebih penuh dan periode yang lebih longgar, sebagai proporsi dari nilai mutlak kemiringan regresi untuk tarif biaya median. Periode dikelompokkan dengan ambang median pangsa blok penuh dalam jendela pengujian (blok dihitung penuh jika bobotnya ≥ 3.998.000 WU). Didukung jika batas atas ≤ −25%; kelas lainnya ditetapkan dalam protokol."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 172,
-   "problem": "“Kemiringan median” dapat terbaca sebagai median dari beberapa kemiringan. “Selisih keterisian ... (absolut)” juga dapat terbaca sebagai selisih tingkat keterisian atau nilai mutlak, padahal rentangnya adalah selisih kemiringan dalam satuan asalnya.",
-   "fix": "kemiringan regresi untuk tarif biaya median -3,56 hingga -2,22; selisih kemiringan antara kelompok keterisian -2,82 hingga 0,01 (dalam satuan kemiringan, bukan sebagai proporsi)"
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 172,
-   "problem": "“Penyebut kemiringan” menyiratkan bahwa penyebut dalam rumus kemiringan dianggap tetap. Yang dianggap tetap adalah kemiringan yang digunakan sebagai penyebut dalam perhitungan hasil konsentrasi.",
-   "fix": "rentang konsentrasi dihitung dengan menganggap kemiringan yang digunakan sebagai penyebut bernilai tetap."
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 174,
-   "problem": "“Pasokan × tahun terpusat” tidak jelas menyatakan bahwa tahun adalah variabel yang dipusatkan sebelum dibentuk interaksi dengan pasokan.",
-   "fix": "<b>Konsentrasi dengan penyesuaian waktu</b> (menambahkan interaksi antara pasokan dan variabel tahun yang dipusatkan, karena konsentrasi naik seiring waktu)"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 175,
-   "problem": "“Kemiringan median” mengaburkan bahwa median merujuk pada tarif biaya, dan “murah dikurangi mahal” dapat terbaca sebagai pengurangan tarif, bukan pengurangan kemiringan regresi.",
-   "fix": "kemiringan regresi untuk tarif biaya median -2,41 hingga -3,11; selisih kemiringan antara segmen bertarif rendah dan tinggi -3,55 hingga -4,41; selisih kemiringan menurut keterisian sebagai bagian dari nilai mutlak kemiringan regresi untuk tarif biaya median -29% hingga -68%"
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 185,
-   "problem": "“Kemiringan median kami sebesar 2,9” dapat dibaca sebagai median beberapa kemiringan. Angka yang dibandingkan dengan hasil Buterin adalah kemiringan regresi untuk tarif biaya median.",
-   "fix": "Kemiringan regresi kami untuk tarif biaya median, sebesar 2,9 (setara dengan elastisitas sekitar 0,35), lebih curam daripada rentang itu"
-  },
-  {
-   "id": "F25",
-   "severity": "major",
    "segment": 186,
-   "problem": "“Di bawah dua skenario penetapan, yang membuat pertanyaan itu belum terselesaikan” tidak menjelaskan apa yang ditetapkan dan dapat mengatribusikan ketidakpastian pada penggunaan dua skenario itu sendiri, bukan pada hasil pengujian.",
-   "fix": "dan menguji, dalam dua skenario pengelompokan blok, satu prediksi operasional dari pembatasan kapasitas: respons yang lebih kuat ketika konsentrasi pool lebih tinggi. Hasil pengujian itu belum menjawab pertanyaan tersebut."
+   "problem": "“Dua skenario pengelompokan blok” can be mistaken for two ways of grouping blocks into periods or samples. The scenarios differ in how blocks are attributed to miners.",
+   "fix": "dengan dua skenario atribusi blok kepada penambang"
   }
  ],
  "could_not_verify": [
-  "Label sumbu yang tampil pada grafik sebar tidak dapat diperiksa tanpa grafiknya. Segmen 38 menyebut perubahan pada kedua sumbu, sedangkan segmen 44 menyebut besarannya tanpa kata “perubahan”; masing-masing terjemahan mengikuti teks Inggrisnya.",
-  "Redaksi Inggris pada segmen 167 tidak menentukan dengan tegas apakah kategori “not supported” mencakup kombinasi satu batas yang berlawanan arah dan satu batas tanpa interaksi material. Protokol lengkap tidak disertakan."
+  "Segment 87 does not state an explicit unit for the approximate −1 to +1 uncertainty range; the translation also leaves the unit unstated.",
+  "The rendered charts and linked pages were not supplied, so chart-to-caption agreement and the official titles of linked pages could not be checked."
  ],
  "responses": {}
 }
