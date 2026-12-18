@@ -22,7 +22,7 @@
 <p>Skipping these two rules is the quickest way to get numbers that don't match the study.</p>
 
 <h2>Rebuild a published finding</h2>
-<p>The study's finding F1 reads: "Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats." Finding N1 adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.</p>
+<p>The study's first finding reads: "Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats." A further finding adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.</p>
 
 <h3>Python, standard library only</h3>
 <p>Nothing to install. This reads the file straight from the site:</p>
@@ -80,7 +80,7 @@ print(ten.cite("does-anyone-price-in-bitcoin"))</code></pre>
 <p>If you prefer a notebook, the study's full reproduction is also published as a <a href="https://jupyter.org/">Jupyter</a> notebook, linked from the dataset's README. The README also has one-line imports for spreadsheets.</p>
 
 <h2>Take it further</h2>
-<p>Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (finding F4). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a> explains why that matters).</p>
+<p>Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (see the finding about large outputs). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a> explains why that matters).</p>
 <p>Two cautions when you do:</p>
 <ul>
 <li><b>A new cut is exploratory.</b> The study's tests were fixed before the confirming run. A comparison you choose after seeing the data is a fresh observation, not a confirmed finding, and should be described as one. The study's own decision rules, such as the rule for the year in which dollars first lead, are in its protocol.</li>
