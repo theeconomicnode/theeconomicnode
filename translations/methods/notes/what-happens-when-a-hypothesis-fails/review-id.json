@@ -1,0 +1,183 @@
+{
+ "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
+ "lang": "id",
+ "translation_sha256": "11e05a00f4bc32e60eeb74966e9933c36ab22acc2358472b18f83298bee26e30",
+ "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-18",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 32545,
+ "tokens_in": 7872,
+ "tokens_out": 6253,
+ "cost_usd": 0.0391,
+ "usage": {
+  "prompt_tokens": 7872,
+  "completion_tokens": 6253,
+  "total_tokens": 14125,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4096,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation omits part of the description and needs to clarify how several results were measured, classified, and reported.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“studi kami” omits that these are the project's Bitcoin studies.",
+   "fix": "Cara studi Bitcoin kami menangani"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The description ends at “yang dipublikasikan” and omits “and why they matter.”",
+   "fix": "Add “, serta mengapa semua itu penting” before the final period."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“pengujian tidak berhasil seperti yang kami prediksikan” suggests that the test itself failed. The English says that the test produced a result different from the prediction.",
+   "fix": "Catatan ini menjelaskan apa yang kami lakukan ketika hasil pengujian tidak sesuai dengan prediksi kami, dengan menggunakan dua studi kami yang telah dipublikasikan."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“hasilnya berlaku” makes the classification sound like a statement about where a result applies, rather than about the prediction holding in a more limited form.",
+   "fix": "<b>Terkonfirmasi, lebih sempit:</b> prediksinya terbukti, tetapi hanya dalam cakupan yang lebih terbatas daripada cakupan pertanyaan penelitian."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“seharusnya dapat mendeteksinya” says the test should have been able to detect the effect. The null classification requires that the test actually had the ability to detect it if present.",
+   "fix": "<b>Nihil (null):</b> efek yang diharapkan tidak ada, dan pengujian itu mampu mendeteksinya seandainya efek tersebut ada."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“pengujian utamanya berhasil lebih sempit” is unclear: it is the result of the main test that was narrower, not the test's execution or success.",
+   "fix": "Judul studi harus memuat jenis hasil yang diperolehnya; jika hasil pengujian utamanya lebih sempit, studi itu menyatakannya di baris-baris awal."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 16,
+   "problem": "The cited title “Big bitcoin coins move faster, but the gap has narrowed” lacks the required Indonesian translation in square brackets.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Koin bitcoin berukuran besar lebih cepat berpindah, tetapi kesenjangannya telah menyempit]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Pengujian beku pertamanya” is a literal calque that does not convey that the test's rules were fixed.",
+   "fix": "Dalam pengujian pertamanya, yang aturannya telah dibekukan, studi itu memprediksi hal yang sama untuk bitcoin: koin berukuran lebih kecil akan lebih sering dibelanjakan daripada koin besar."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Kedua hipotesis dilaporkan tidak didukung, dengan arah yang berlawanan” does not clearly say what was reversed. The observed results went in the opposite direction from the predictions; both hypotheses were classified as not supported.",
+   "fix": "Kedua hipotesis dilaporkan sebagai tidak didukung; hasil pengujiannya justru berlawanan arah dengan prediksi."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“selisih ukuran” denotes a difference in the sizes of the coins themselves. The follow-up tests ask whether the gap in measured behavior across coin sizes persists and whether that gap changed over time.",
+   "fix": "apakah kesenjangan menurut ukuran koin masih terlihat ketika komposisi jenis transaksi dibuat tetap (masih terlihat, meskipun mengecil), dan apakah kesenjangan itu berubah dari waktu ke waktu (kesenjangan itu menyempit tajam sejak 2023)?"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Prediksi yang terbukti, tetapi lebih sempit” can describe the prediction itself as narrower. The qualification concerns the scope in which it held.",
+   "fix": "Prediksi yang terbukti, tetapi hanya dalam cakupan yang lebih sempit"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 20,
+   "problem": "The cited title “Does anyone price in bitcoin?” lacks the required Indonesian translation in square brackets.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Apakah ada yang menetapkan harga dalam bitcoin?]"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“pembulatan dolar memimpin” suggests a rounding operation rather than a measured frequency of round values. “ukuran bitcoin yang lebih halus” also obscures that the second comparison uses a smaller interval to determine what counts as round in bitcoin.",
+   "fix": "Jika kelipatan tepat 10.000 sats dijadikan tolok ukur kebulatan dalam bitcoin, di antara output bernilai kecil pada 2025 lebih banyak yang bernilai bulat dalam dolar daripada dalam bitcoin. Jika tolok ukurnya memakai interval yang lebih kecil, yaitu kelipatan 1.000 sats, nilai dalam bitcoin masih lebih sering bulat daripada nilai dalam dolar."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“kualifikasinya” does not clearly identify a qualification that limits the claim, and “ukuran bitcoin yang lebih halus” does not identify the finer criterion for round values used in the quoted finding.",
+   "fix": "Namun, jenis hasilnya adalah \"terkonfirmasi, lebih sempit\", dan batasan klaimnya tercantum dalam temuan satu kalimat: \"dengan tolok ukur kebulatan dalam bitcoin yang memakai interval lebih kecil, nilai dalam bitcoin masih lebih sering bulat daripada nilai dalam dolar.\""
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“ukuran” can be read as size, especially just before the coin-size example. “Measures” refers to the metrics used in the analysis.",
+   "fix": "Ambang, kelompok, tahun, dan metrik tidak diganti setelah data konfirmasi diperiksa."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“berkas koreksi terpisah yang menjelaskan kesalahan itu dan bukan merupakan proses ulang” says the file is not itself a process. It does not clearly preserve the disclosure that the correction is not output from rerunning the analysis.",
+   "fix": "Keluaran asli dipublikasikan tanpa perubahan, berdampingan dengan berkas koreksi terpisah yang menjelaskan kesalahan tersebut. Berkas koreksi itu bukan hasil menjalankan ulang analisis."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 25,
+   "problem": "In “protokolnya sendiri, dibekukan sebelum dijalankan ... dan dilaporkan sebagai tindak lanjut,” the clauses can all attach to the protocol. The protocol is frozen before the new test is run; the test is what is reported as a follow-up.",
+   "fix": "Setiap pertanyaan baru memiliki protokol tersendiri yang dibekukan sebelum pengujian dilakukan dan mencatat apa yang sudah terlihat dalam eksplorasi. Pengujian atas pertanyaan baru itu dilaporkan sebagai tindak lanjut, bukan sebagai pengujian awal."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“tidak dapat dipastikan” can imply that an answer was available but could not be confirmed with certainty. “Could not tell” means the test could not determine the answer.",
+   "fix": "hasilnya adalah \"tidak dapat ditentukan\", bukan \"tidak ada efek\""
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“temuan yang merupakan satu-satunya percobaan yang ditampilkan” makes the finding itself an attempt. The comparison is between a finding that survived many attempts and a finding for which only one attempt was shown.",
+   "fix": "Pembaca tidak dapat membedakan temuan yang bertahan setelah berkali-kali diuji dari temuan yang laporannya hanya memperlihatkan satu upaya pengujian."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 44,
+   "problem": "The cited title “What we do when a prediction turns out wrong” lacks the required Indonesian translation in square brackets.",
+   "fix": "What we do when a prediction turns out wrong [Apa yang kami lakukan ketika sebuah prediksi ternyata salah]."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Methods note” is the publication-type label, not part of the English title, and should use the fixed Indonesian label.",
+   "fix": "Catatan metode."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
