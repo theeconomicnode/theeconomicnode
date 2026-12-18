@@ -1,125 +1,101 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "es",
- "translation_sha256": "8624ea4489f4c28a69881bdc4a5864223a35a0c070eb6fd0d310ecce0bb698d1",
- "source_sha256": "50e20a5e76953aafe19942d684399a7bcf4abf21350464d899f8d8d35214aede",
+ "translation_sha256": "04ca49d02c23c7e09ab398057a9d2a43dfcda0d334c9b14b5f2661fcc66944e6",
+ "source_sha256": "faf56a6555f69eb844870fa53ac876b251bd2cbfe33d43b1cb3ee87031f515d2",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 103981,
- "tokens_in": 26336,
- "tokens_out": 7298,
- "cost_usd": 0.0628,
+ "bytes_sent": 106204,
+ "tokens_in": 26883,
+ "tokens_out": 6682,
+ "cost_usd": 0.0603,
  "usage": {
-  "prompt_tokens": 26336,
-  "completion_tokens": 7298,
-  "total_tokens": 33634,
+  "prompt_tokens": 26883,
+  "completion_tokens": 6682,
+  "total_tokens": 33565,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4245,
+   "cached_tokens": 4245,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5863,
+   "reasoning_tokens": 5683,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description reports a change in fees rather than fee rates, and several passages risk misleading readers about how the study estimated the relationship or which questions remain unresolved.",
+ "verdict": "Only after the fixes below. The translation loses scope in the title and description and introduces ambiguities about what changed, what the study can rule out, and what the two-hour figure measures.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Bloques menos frecuentes, comisiones más altas” omits Bitcoin and replaces the reported rise in fees with a comparison of fee levels.",
+   "problem": "“Bloques menos frecuentes, comisiones más altas” drops “bitcoin,” so the standalone title no longer identifies the network the finding applies to.",
    "fix": "Cuando los bloques de bitcoin llegan con menor frecuencia, suben las comisiones"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Las comisiones subieron” reports a rise in fees, not in fee rates. The description also drops Bitcoin, leaves out what is concentrated in “concentración,” and uses “llenado” for how full the blocks were rather than the process of filling them.",
-   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. El cambio fue mayor en el tramo de tasas más bajas. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
+   "problem": "“Las tasas de comisión” omits Bitcoin, “bajaron con más” does not clearly say that rates fell when blocks arrived more frequently, and “concentración” omits that the unresolved question concerns mining pools.",
+   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Los cambios fueron mayores en el extremo barato del mercado. Ocupación de los bloques y concentración de los pools de minería: sin resolver."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 68,
-   "problem": "“Llenado” can make the heading sound as though the study asks how blocks are filled. The question is whether how full they are changes the fee response.",
-   "fix": "Ocupación de los bloques y concentración: ninguna de las dos preguntas está resuelta"
+   "segment": 8,
+   "problem": "“Las transacciones más baratas fueron las que más cambiaron” can be read as a change in the transactions themselves. “Moved most” refers to the movement in their fee rates.",
+   "fix": "y las tasas de comisión de las transacciones más baratas fueron las que más cambiaron."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 82,
-   "problem": "In “el rango cruza el cero, así que queda abierto,” the nearest subject of “queda abierto” is the range. The English says the question remains open, not that the interval is open.",
-   "fix": "En cuanto a la ocupación de los bloques, el intervalo cruza el cero, así que la pregunta sigue abierta."
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“No podemos descartar cualquier otra influencia” can be read as saying that no other influence can be ruled out. The English says the study cannot rule out all other influences, not that it cannot rule out any.",
+   "fix": "Tuvimos en cuenta los movimientos del precio, pero no podemos descartar todas las demás influencias sobre ambos."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 97,
-   "problem": "“Mide la relación [...] en cada periodo de dos semanas” implies a separate estimate within each period. The study estimates the relationship using data across the periods.",
-   "fix": "Este estudio mide la relación entre la oferta y las comisiones con datos de todos los periodos de dos semanas de 2016 a 2024, en tres puntos del mercado de comisiones"
+   "segment": 94,
+   "problem": "“Sobre todo para quienes pagaban menos” says the rise affected those bidders especially, but does not clearly preserve the comparison in “most”: their price increase was the largest.",
+   "fix": "los precios suben, y la mayor subida se da entre quienes pagaban menos."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 131,
-   "problem": "“Interacción de la concentración sobre el rango intercuartílico del HHI” can be read as an interaction acting on the interquartile range. The range specifies how large a change in concentration the estimate represents.",
-   "fix": "H3 interacción de la concentración para un aumento del HHI igual a su rango intercuartílico, expresada como proporción de |pendiente|:"
+   "segment": 145,
+   "problem": "“El aumento de la comisión ofrecida por una transacción pendiente” suggests changing the pending transaction’s own fee. “Fee-bumping” also covers mechanisms that raise its effective fee without changing that transaction’s fee.",
+   "fix": "los mecanismos para aumentar la comisión efectiva asociada a una transacción pendiente"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 141,
-   "problem": "“Procesamiento por lotes” can mean generic back-office batch processing, not combining several payments in one transaction. “Aumento de comisiones” can mean market-wide fee increases rather than raising the fee offered for a pending transaction.",
-   "fix": "la agrupación de varios pagos en una sola transacción por parte de las plataformas de intercambio y la demanda de servicios, el aumento de la comisión ofrecida por una transacción pendiente y la selección de paquetes de transacciones"
+   "segment": 145,
+   "problem": "In “algunos sobre todo en el extremo barato,” “algunos” can attach to the protocol changes alone. “Some of them” refers to the full list of untested factors.",
+   "fix": "o cuánto cabe en un bloque; algunos de estos factores pueden hacerlo sobre todo en el extremo barato del mercado."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 149,
-   "problem": "“Cambio en la pendiente sobre el rango intercuartílico” can read as a change divided by the interquartile range. The range is the size of the change in concentration; the slope is the denominator.",
-   "fix": "Cambio en la pendiente asociado a un aumento de la concentración igual a su rango intercuartílico, expresado como proporción de la pendiente:"
+   "severity": "critical",
+   "segment": 178,
+   "problem": "“Pueden estar desordenados hasta unas dos horas” can mean the timestamps remain out of order for up to two hours. The figure refers to the size of the timestamp discrepancy, not how long the disorder lasts.",
+   "fix": "Los mineros fijan los sellos de tiempo de los bloques, que pueden quedar fuera de orden por desfases de hasta unas dos horas, poco en comparación con un periodo de dos semanas."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 163,
-   "problem": "“Cambio en la pendiente sobre el rango intercuartílico del HHI” leaves it unclear whether the estimate is for a change of that size or is divided by that range. The rule specifies the former and normalizes by the absolute slope.",
-   "fix": "H3: para cada límite de concentración, cambio en la pendiente asociado a un aumento del HHI igual a su rango intercuartílico, expresado como proporción de |pendiente| (un valor negativo corresponde a la dirección que predice la hipótesis de restricción)."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 181,
-   "problem": "“Medida sobre cada periodo de dificultad” can suggest that the slope was estimated separately for each period. The comparison is between one estimate based on nine years of periods and earlier work based on two episodes.",
-   "fix": "estimada con datos de todos los periodos de dificultad a lo largo de nueve años, en lugar de basarse en dos episodios"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 182,
-   "problem": "“Mide la relación [...] en cada periodo de dos semanas” implies a separate estimate within each period rather than an estimate based on data across the periods.",
-   "fix": "Este estudio mide la relación entre la oferta y las comisiones con datos de todos los periodos de dos semanas de 2016 a 2024, en tres puntos del mercado de comisiones"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 189,
-   "problem": "“Comprobaciones de investigación previa” can read as checks carried out earlier rather than checks of prior research. “Fase A al abrir” does not specify that phase A took place at the start of the study.",
-   "fix": "Revisión de trabajos previos: fase A al inicio del estudio; fase B sobre la restricción de capacidad antes de congelar el protocolo"
+   "segment": 185,
+   "problem": "“Comisiones excesivas” reads as a judgment that the fees were too high. The quoted term “excess fees” refers to a measured excess.",
+   "fix": "diferenciales de comisiones y «exceso de comisiones»"
   }
  ],
  "could_not_verify": [
-  "Segment 163: The English does not make clear whether one H3 bound classified as opposite and the other as having no material interaction would count as “not supported.” The supplied segments do not resolve that reading."
+  "Segment 90: The English does not explicitly identify the two quantities referred to by “both,” so the proposed wording preserves that reference without naming them."
  ],
- "responses": {
-  "F1": "rejected: the longer title would be over the 62-character es title limit.",
-  "F2": "rejected: the fixed description would be far over the 160-character es limit."
- }
+ "responses": {}
 }
