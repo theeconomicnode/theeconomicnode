@@ -1,160 +1,97 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "vi",
- "translation_sha256": "a78c184f0cb427b623dcd2acf692270fa660fda95dbb9910b9cae7bc4d5c9808",
+ "translation_sha256": "60e3076c0e03acd443861f3a35b20ad95967d6cfcbf02d96eeee6e0a1cb1d3d0",
  "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34654,
- "tokens_in": 8140,
- "tokens_out": 7602,
- "cost_usd": 0.0462,
+ "bytes_sent": 35379,
+ "tokens_in": 8282,
+ "tokens_out": 5446,
+ "cost_usd": 0.0355,
  "usage": {
-  "prompt_tokens": 8140,
-  "completion_tokens": 7602,
-  "total_tokens": 15742,
+  "prompt_tokens": 8282,
+  "completion_tokens": 5446,
+  "total_tokens": 13728,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5520,
+   "reasoning_tokens": 4164,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation drops part of the description, blurs the distinction between a prediction failing a test and being shown false, and does not clearly state how the two rounding comparisons are made.",
+ "verdict": "Only after the fixes below. The translation omits the description’s commitment to publishing null results and narrower claims, and it needs to clarify what was fixed before the follow-up tests and what the coin-size comparisons measure.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Cách chúng tôi xử lý” omits that the description concerns how the project's Bitcoin studies handle these predictions.",
-   "fix": "Cách các nghiên cứu về Bitcoin của chúng tôi xử lý những dự đoán không đứng vững hoặc chỉ đứng vững trong phạm vi hẹp hơn:"
+   "problem": "“Quy tắc cố định, kết quả rỗng (null), nhận định hẹp hơn” drops both what the rules are for (making decisions) and the point that the null results and narrower claims are published.",
+   "fix": "Cách các nghiên cứu về Bitcoin của chúng tôi xử lý những dự đoán không đứng vững hoặc chỉ đứng vững trong phạm vi hẹp hơn: các quy tắc ra quyết định cố định, việc công bố kết quả rỗng (null) và các nhận định hẹp hơn, cùng lý do những điều này quan trọng."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "The sentence ends at “kết luận hẹp hơn,” omitting “and why they matter.” The same clause omits the fixed label “kết quả rỗng (null)” and renders narrower claims as conclusions.",
-   "fix": "công bố các kết quả rỗng (null) và các nhận định có phạm vi hẹp hơn, cũng như lý do chúng quan trọng."
+   "segment": 11,
+   "problem": "“Kết quả đứng vững” says that the result holds. The label means that the prediction holds, but only within a narrower scope than the question asked about.",
+   "fix": "<b>Đã xác nhận, hẹp hơn:</b> dự đoán đứng vững, nhưng chỉ trong phạm vi hẹp hơn phạm vi mà câu hỏi đặt ra."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "“Không tồn tại” can assert that the patterns do not exist at all. The English says they are not there in the Bitcoin data, or are not there in the expected form.",
-   "fix": "Nhiều mẫu hình mà chúng tôi kỳ vọng tìm thấy không xuất hiện trong dữ liệu Bitcoin, hoặc không xuất hiện dưới dạng chúng tôi kỳ vọng."
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Phép kiểm định đóng băng” can read as a kind of test rather than a test that was frozen. “Coin có kích cỡ nhỏ hơn” also leaves unclear that the comparison is by the amount of BTC in each coin, not its physical or data size.",
+   "fix": "Trong phép kiểm định đầu tiên đã được đóng băng, nghiên cứu đưa ra dự đoán tương tự cho bitcoin: những coin chứa ít BTC hơn sẽ được chi tiêu thường xuyên hơn những coin chứa nhiều BTC hơn."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "“Một dự đoán sai” presents a prediction that fails a test as false. The English makes the more general point that a failed prediction can be informative.",
-   "fix": "một dự đoán không đứng vững qua kiểm định cho biết điều mà một dự đoán được xác nhận không thể cho biết."
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Kích cỡ coin” and “nhóm kích cỡ” leave the measured variable unclear. The eight bands are based on how much BTC each coin contains; both turnover and age at spending are compared against that amount.",
+   "fix": "Tốc độ luân chuyển tăng dần qua cả tám nhóm phân theo lượng BTC trong mỗi coin, từ khoảng 1,1 lần mỗi năm ở nhóm có lượng BTC thấp nhất đến khoảng 45 lần mỗi năm ở nhóm có lượng BTC cao nhất; tuổi của coin tại thời điểm được chi tiêu giảm khi lượng BTC trong coin tăng."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Big bitcoin coins move faster, but the gap has narrowed” is a cited title from the project's own site and lacks the required Vietnamese translation in square brackets.",
-   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [Các coin bitcoin có lượng BTC lớn luân chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp]"
+   "severity": "critical",
+   "segment": 18,
+   "problem": "In “mỗi câu được kiểm định theo quy tắc riêng, được cố định và ghi lại”, the second passive phrase can attach to “mỗi câu”. The English explicitly says that the rules—not just the questions—were fixed and recorded before each follow-up test.",
+   "fix": "Từ dự đoán đó, chúng tôi đặt ra hai câu hỏi mới. Mỗi câu hỏi được kiểm định theo quy tắc riêng. Các quy tắc đó được ấn định và ghi lại trước khi tiến hành phép kiểm định tương ứng, và giao thức nêu rõ mọi điều đã quan sát được trong giai đoạn khám phá."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 17,
-   "problem": "In “không được ủng hộ, theo chiều ngược lại,” the direction is attached to the lack of support. It is the observed results that went in the direction opposite to the predictions.",
-   "fix": "Cả hai giả thuyết đều được báo cáo là không được ủng hộ: kết quả đi theo chiều ngược với dự đoán."
+   "segment": 18,
+   "problem": "“Khoảng cách theo kích cỡ” can be read as a gap in coin size itself. The follow-up measures whether the turnover gap across coins containing different amounts of BTC persists.",
+   "fix": "Liệu chênh lệch về tốc độ luân chuyển theo lượng BTC trong mỗi coin có còn tồn tại khi giữ cố định cơ cấu các loại giao dịch hay không (có, dù chênh lệch giảm), và chênh lệch đó có thay đổi theo thời gian hay không (đã thu hẹp mạnh kể từ năm 2023)?"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 20,
-   "problem": "“Does anyone price in bitcoin?” is a cited title from the project's own site and lacks the required Vietnamese translation in square brackets.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai đặt giá bằng bitcoin không?]"
+   "segment": 23,
+   "problem": "“Loại bỏ những coin lớn nhất” does not specify that the removed coins were the ones containing the most BTC. That is a separate detail from the 100 BTC threshold defining the group whose turnover was measured.",
+   "fix": "Trong nghiên cứu về lượng BTC trong mỗi coin, việc loại bỏ những coin chứa nhiều BTC nhất đã làm giảm tốc độ luân chuyển của các coin từ 100 BTC trở lên trong giai đoạn 2020–22 nhiều nhất là 47,2%, so với ngưỡng 50% đã nêu trước."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 20,
-   "problem": "“Xét theo các bội số” can read as restricting the comparison to outputs with those amounts, rather than using the multiples to define which amounts count as round in bitcoin. “Bitcoin vẫn dẫn đầu” then leaves unclear what is more common. “Các khoản nhỏ” and “output nhỏ” also omit the fixed terms for amount and transaction output.",
-   "fix": "đặt câu hỏi liệu hiện nay, trong các số tiền nhỏ trên chuỗi, số tròn theo đô la có phổ biến hơn số tròn theo bitcoin hay không. Câu trả lời phụ thuộc vào cách định nghĩa “số tròn theo bitcoin”. Khi lấy các bội số chính xác của 10.000 sats làm tiêu chí xác định số tròn theo bitcoin, số tiền tròn theo đô la phổ biến hơn trong các đầu ra (output) có số tiền nhỏ vào năm 2025. Khi dùng các bội số của 1.000 sats, tức một thước đo độ tròn theo bitcoin có bước nhỏ hơn, số tiền tròn theo bitcoin vẫn phổ biến hơn."
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Có gì đó hiệu quả” suggests practical effectiveness, rather than a test passing its rule. The body’s “chỉ để tìm” describes a motive, while the English rules out a specific procedure: searching other slices after a failure until one passes.",
+   "fix": "<b>Chia dữ liệu theo nhiều cách cho đến khi tìm được trường hợp đạt tiêu chí.</b> Sau một phép kiểm định không đạt, chúng tôi không tiếp tục thử các năm, các mức quy mô hoặc các tập con khác cho đến khi tìm được một trường hợp đạt tiêu chí."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Chỉ đưa ra phép so sánh thứ nhất làm tiêu đề” says the comparison itself could have been used as the headline. The English says the study could have foregrounded that comparison alone, which would have made for a cleaner headline.",
-   "fix": "Nghiên cứu đã có thể chỉ nêu bật phép so sánh thứ nhất ngay từ đầu; cách đó cho tiêu đề gọn hơn."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“Điều kiện đi kèm” suggests a separate condition rather than a qualification that limits the claim's scope. “Thước đo bitcoin mịn hơn” does not clearly convey the smaller rounding increment, and “kết luận” replaces the claim being made.",
-   "fix": "Thay vào đó, loại kết quả của nghiên cứu là “đã xác nhận, hẹp hơn”, và câu duy nhất nêu phát hiện cũng nói rõ giới hạn này: “Theo một thước đo độ tròn theo bitcoin có bước nhỏ hơn, số tiền tròn theo bitcoin vẫn phổ biến hơn.” Bằng chứng ủng hộ nhận định có phạm vi hẹp hơn, nên chúng tôi công bố nhận định đó."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Tập lệnh phân tích” translates “script,” which the fixed glossary requires to remain unchanged.",
-   "fix": "script phân tích"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“Không đi tìm ... cho đến khi có một phép kiểm định đạt” can mean that the search is deferred until a test passes. The rule forbids searching through alternative data slices to obtain a passing result.",
-   "fix": "Sau khi một phép kiểm định không đạt, chúng tôi không thử hết năm, kích cỡ hay tập con này đến năm, kích cỡ hay tập con khác chỉ để tìm một trường hợp đạt tiêu chí."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 26,
-   "problem": "“Gọi một phép kiểm định yếu là kết quả rỗng” conflates the test with its result and omits “(null)” from the fixed result label.",
-   "fix": "<b>Gọi kết quả của một phép kiểm định yếu là kết quả rỗng (null).</b>"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“Một phát hiện chỉ là lần thử duy nhất được trình bày” equates the finding with the attempt. The English contrasts a finding that survived multiple attempts with one for which readers are shown only one attempt.",
-   "fix": "Người đọc không thể phân biệt một phát hiện đã đứng vững qua nhiều lần thử với một phát hiện mà họ chỉ được xem một lần thử."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“Các dự đoán mà chúng đã kiểm định” makes the results the things that tested the predictions. The disclosure is about publishing the predictions that were tested alongside the resulting findings.",
-   "fix": "Công bố các kết quả không đạt và các kết quả có phạm vi hẹp hơn, cùng những dự đoán tương ứng đã được kiểm định,"
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Một giả thuyết sai” asserts that the hypothesis is false, whereas the general point concerns a hypothesis that fails a test. The next sentence separately says that the specific opening prediction was wrong.",
-   "fix": "Một giả thuyết không đứng vững qua kiểm định không có nghĩa là cả nghiên cứu thất bại."
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 31,
-   "problem": "“Một giả thuyết sai” narrows the scope of the note to hypotheses known to be false. The English covers reporting hypotheses that fail within a study.",
-   "fix": "Ghi chú này mô tả cách chúng tôi báo cáo trong nghiên cứu về những giả thuyết không đứng vững qua kiểm định."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 44,
-   "problem": "The recommended citation omits the required Vietnamese title in square brackets and leaves the publication type “Methods note” untranslated.",
-   "fix": "The Economic Node (2026). What we do when a prediction turns out wrong [Chúng tôi làm gì khi một dự đoán hóa ra sai]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/"
+   "segment": 27,
+   "problem": "“Điều không hiệu quả” suggests something proved ineffective in practice. The heading is about publishing results when predictions did not hold.",
+   "fix": "Vì sao công bố kết quả khi dự đoán không đứng vững"
   }
  ],
  "could_not_verify": [],

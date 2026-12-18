@@ -1,139 +1,69 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "hi",
- "translation_sha256": "f03ff70f3d80319150163861c26ed6a1ddfe78c5c7225f673c039548e8ad9e44",
+ "translation_sha256": "0a3de5ff513d0f93adf77f26e31df92c80884e77ebe167e9e60ea44eb8655727",
  "source_sha256": "859bb8f14733506f330379334b20e9d41f501a059b4fd43d77cd80c269504c41",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 40867,
- "tokens_in": 8075,
- "tokens_out": 6413,
- "cost_usd": 0.0401,
+ "bytes_sent": 42189,
+ "tokens_in": 8229,
+ "tokens_out": 4348,
+ "cost_usd": 0.03,
  "usage": {
-  "prompt_tokens": 8075,
-  "completion_tokens": 6413,
-  "total_tokens": 14488,
+  "prompt_tokens": 8229,
+  "completion_tokens": 4348,
+  "total_tokens": 12577,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4640,
+   "reasoning_tokens": 3491,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore the annual turnover units, distinguish observed results from hypothesis classifications, and clarify what is compared in the rounding tests. The cited titles also need their required Hindi translations.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish amounts that are round from amounts that have been rounded, preserve the scope of a narrower confirmation, and state the null-result rule clearly.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "The description ends at “सीमित दावे” and omits “and why they matter.”",
-   "fix": "Add “और ये क्यों मायने रखते हैं” at the end of the description."
+   "problem": "“तय नियम” leaves out that these rules determine the result classification. The list “प्रकाशित शून्य परिणाम (null), अधिक सीमित दावे” also leaves it unclear whether the narrower claims are published.",
+   "fix": "पहले से तय निर्णय नियम, शून्य परिणामों (null) और अधिक सीमित दावों का प्रकाशन, और इनका महत्व।"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 2,
-   "problem": "“सीमित दावे” means limited claims, dropping the comparison in “narrower claims.”",
-   "fix": "प्रकाशित शून्य परिणाम (null) और अधिक सीमित दावे"
+   "segment": 11,
+   "problem": "“लेकिन सवाल में जितना पूछा गया था उससे अधिक सीमित रूप में” leaves the restriction implicit. The English explicitly says the prediction holds only in the narrower form.",
+   "fix": "<b>पुष्ट, अधिक सीमित:</b> पूर्वानुमान सही निकलता है, लेकिन केवल उस रूप में जो सवाल के दायरे से अधिक सीमित है।"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 11,
-   "problem": "“परिणाम टिकता है” can mean that the result persists. The label means that the prediction holds, but only in a form narrower than the question asked.",
-   "fix": "<b>पुष्ट, अधिक सीमित:</b> पूर्वानुमान सही निकलता है, लेकिन केवल ऐसे रूप में जिसका दायरा सवाल से अधिक सीमित है।"
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“2023 से यह तेज़ी से घटा है” describes how fast the gap shrank. “Has narrowed sharply since 2023” describes the size of the reduction over that period, not a measured rate of change.",
+   "fix": "(2023 से इस अंतर में बड़ी कमी आई है)"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Big bitcoin coins move faster, but the gap has narrowed” is a cited title from the project's own site. The English is correctly retained, but the required Hindi title in square brackets is missing.",
-   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins move faster, but the gap has narrowed</a> [बड़े bitcoin कॉइन ज़्यादा तेज़ी से स्थानांतरित होते हैं, लेकिन अंतर घटा है]"
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“डॉलर में अधिक बार गोल होती हैं” and “गोल पाई गईं” can be read as describing amounts that were rounded. The study compares how often the observed amounts are already round when expressed in each currency; it does not observe an act of rounding.",
+   "fix": "हमारे अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई bitcoin में कीमत तय करता है?] में पूछा गया कि क्या छोटी ऑन-चेन राशियों में अब डॉलर में राउंड राशियों का अनुपात bitcoin में राउंड राशियों के अनुपात से अधिक है। उत्तर इस पर निर्भर करता है कि “bitcoin में राउंड” किसे माना जाता है। 10,000 sats के ठीक गुणजों को bitcoin में राउंड मानने पर, 2025 में छोटे आउटपुट में डॉलर में राउंड राशियाँ bitcoin में राउंड राशियों से अधिक आम थीं। लेकिन bitcoin के लिए 1,000 sats के गुणजों का अधिक बारीक पैमाना लेने पर, bitcoin में राउंड राशियाँ अब भी डॉलर में राउंड राशियों से अधिक आम थीं।"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“लगभग 1.1 गुना प्रति वर्ष” and “लगभग 45 गुना” read as fold changes. Both figures are turnover frequencies per year, not multipliers relative to a baseline.",
-   "fix": "सबसे छोटे वर्ग में साल में लगभग 1.1 बार से लेकर सबसे बड़े वर्ग में साल में लगभग 45 बार तक"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“उलटी दिशा में असमर्थित” attaches the direction to the classification. Both hypotheses were classified as not supported, and the observed relationships ran opposite to the predictions.",
-   "fix": "दोनों परिकल्पनाओं को असमर्थित बताया गया; दोनों मामलों में देखा गया रुझान पूर्वानुमान के उलट था।"
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“आकार का अंतर” can mean a difference in the sizes themselves. The follow-up asks whether the observed gap between coin-size groups persists when the mix of transaction kinds is held constant.",
-   "fix": "क्या कॉइन के आकार के अनुसार दिखने वाला अंतर तब भी बना रहता है जब लेनदेन के प्रकारों का मिश्रण स्थिर रखा जाए (बना रहता है, हालाँकि घटता है)"
-  },
-  {
-   "id": "F8",
    "severity": "major",
-   "segment": 20,
-   "problem": "“Does anyone price in bitcoin?” is a cited title from the project's own site. The required Hindi title in square brackets is missing.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [क्या कोई bitcoin में कीमत तय करता है?]"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 20,
-   "problem": "“डॉलर में गोल होना आगे है” obscures what was counted, and “1,000 sats के गुणजों के मुक़ाबले … bitcoin अब भी आगे है” can read as though bitcoin is being compared with its own multiples. The multiples define what counts as round in bitcoin; the comparison is with how often amounts are round in dollars.",
-   "fix": "10,000 sats के ठीक गुणजों को bitcoin में राउंड मानने पर, 2025 में छोटे आउटपुट की राशियाँ bitcoin की तुलना में डॉलर में अधिक बार राउंड पाई गईं। लेकिन bitcoin के लिए 1,000 sats के गुणजों का अधिक बारीक पैमाना लेने पर, ये राशियाँ अब भी डॉलर की तुलना में bitcoin में अधिक बार राउंड पाई गईं।"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“यह शर्त” makes the qualification sound like a condition imposed on the test. The one-sentence finding instead states what the finer measure shows.",
-   "fix": "इसके बजाय उसका परिणाम प्रकार \"पुष्ट, अधिक सीमित\" है, और एक ही वाक्य में दिए गए निष्कर्ष में यह बात स्पष्ट की गई है: \"bitcoin के अधिक बारीक पैमाने पर bitcoin अब भी आगे है।\""
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "“उसे ऊपर नहीं गोल किया जाता” makes the test or its classification the thing being rounded. It is the measured reduction that is not rounded up to meet the threshold.",
-   "fix": "परीक्षण को असमर्थित बताया जाता है; मापी गई कमी को ऊपर की ओर राउंड करके कसौटी पूरी नहीं मानी जाती।"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“कुछ काम करने तक डेटा को काटते रहना” does not clearly convey trying different subsets until a test meets its criterion.",
-   "fix": "<b>डेटा को अलग-अलग हिस्सों में बाँटकर तब तक परखते रहना, जब तक कोई परीक्षण कसौटी पर खरा न उतर जाए।</b>"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 25,
-   "problem": "In “जो चलाने से पहले फ़्रीज़ किया जाता है … और उसे अनुवर्ती परीक्षण के रूप में बताया जाता है,” both references can point to the protocol. The protocol is frozen before the new test is run; the new test is what is reported as a follow-up.",
-   "fix": "हर नए सवाल के लिए अलग प्रोटोकॉल होता है। उस सवाल की जाँच शुरू होने से पहले प्रोटोकॉल फ़्रीज़ किया जाता है और उसमें दर्ज होता है कि अन्वेषण में पहले से क्या देखा जा चुका था। उस जाँच को मूल परीक्षण के रूप में नहीं, बल्कि अनुवर्ती परीक्षण के रूप में रिपोर्ट किया जाता है।"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 28,
-   "problem": "“वही एकमात्र प्रयास था जो दिखाया गया” reads as if the finding itself was an attempt. The distinction is between a finding that survived repeated attempts and a finding for which only one attempt was shown.",
-   "fix": "पाठक यह नहीं बता सकते कि कोई निष्कर्ष कई प्रयासों के बाद भी कायम रहा या उसे परखने का केवल एक प्रयास दिखाया गया।"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 44,
-   "problem": "The citation lacks the required bracketed Hindi title and leaves the publication type as “Methods note” instead of using the fixed label “पद्धति नोट.”",
-   "fix": "The Economic Node (2026). What we do when a prediction turns out wrong [जब कोई पूर्वानुमान गलत निकलता है तो हम क्या करते हैं]. पद्धति नोट। https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/"
+   "segment": 26,
+   "problem": "“शून्य परिणाम” omits the fixed label “(null)”. Also, “इतने बड़े प्रभाव को नहीं पकड़ सकता था जो मायने रखता” can read as referring to an effect of some previously stated size. The rule is about whether the test could detect an effect large enough to matter.",
+   "fix": "<b>कमज़ोर परीक्षण को शून्य परिणाम (null) कहना।</b> अगर परीक्षण ऐसे प्रभाव का पता नहीं लगा सकता था जो मायने रखने के लिए पर्याप्त बड़ा हो, तो परिणाम “बता नहीं सकते” है, “कोई प्रभाव नहीं” नहीं (<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">हम कैसे तय करते हैं कि कोई परिणाम आर्थिक रूप से सार्थक है या नहीं</a>)।"
   }
  ],
  "could_not_verify": [],

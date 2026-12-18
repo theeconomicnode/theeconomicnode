@@ -1,41 +1,33 @@
 # Translation review: /tr/methods/notes/what-happens-when-a-hypothesis-fails/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `fd6c58c031192a61eb056c78c53e0bd85aa6b5a34bb2cd1bb39b1097be9329bb`; 7995 tokens in, 5175 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `a2e64cf8bee2b133bbb2de5dc34344b88b9426032664c06f07b0c7851e1336a8`; 8111 tokens in, 5588 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The translation changes a claim about how common unexpected patterns are, misstates a turnover frequency and the direction of two test results, and blurs what is frozen and what is reported in a follow-up.
+Only after the fixes below. The Turkish needs to preserve the distinction between coin movement and a change of ownership, clarify the rounding comparisons, and state the reporting rules without ambiguity.
 
 ## Findings
 
-- **F1** (major, segment 2): The description ends at “daha dar iddialar” and omits “and why they matter.”  
-  Proposed fix: Bitcoin çalışmalarımızın tutmayan veya yalnızca daha dar bir biçimde tutan tahminleri nasıl ele aldığı: sabit karar kuralları, yayımlanan sıfır sonuçlar (null), daha dar iddialar ve bunların neden önemli olduğu.
-- **F2** (critical, segment 5): “Örüntülerin çoğu” means most of the patterns. The English says many, without claiming a majority.  
-  Proposed fix: Bitcoin verilerinde bulmayı beklediğimiz örüntülerin birçoğu ya yoktur ya da beklediğimiz biçimde değildir.
-- **F3** (critical, segment 11): “Sonuç geçerlidir” says the result is valid. The English says the prediction holds, but only within a narrower scope than the question asked.  
-  Proposed fix: <b>Doğrulandı, daha dar:</b> tahmin tutar, ancak yalnızca sorunun kapsadığından daha dar bir kapsamda.
-- **F4** (major, segment 14): “Çözülmedi” reads as an unsolved problem rather than the classification of a hypothesis whose support remains unresolved.  
-  Proposed fix: Bir çalışma içinde her hipotez, kendi yazılı kuralına göre ayrıca “desteklendi”, “desteklenmedi” veya “belirsiz kaldı” olarak sınıflandırılır.
-- **F5** (major, segment 16): “Big bitcoin coins move faster, but the gap has narrowed” is a cited title from the project’s own site and lacks the required bracketed Turkish translation.  
-  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins move faster, but the gap has narrowed</a> [Yüksek tutarlı bitcoin coin'leri daha hızlı el değiştiriyor, ancak aradaki fark daraldı] adlı çalışmamız
-- **F6** (critical, segment 17): “Yılda yaklaşık 1,1 kat” and “yaklaşık 45 kat” express fold changes or ratios. The numbers are turnover frequencies per year.  
-  Proposed fix: Devir hızı sekiz boyut bandının her birinde coin boyutuyla birlikte arttı: en küçük boyut bandında yılda yaklaşık 1,1 kez, en büyük boyut bandında ise yılda yaklaşık 45 kez. Coin'lerin harcandıkları andaki yaşı da boyut arttıkça azaldı.
-- **F7** (critical, segment 17): “Ters yönde desteklenmedi” can mean that the hypotheses lacked support in the opposite direction. In the English, neither hypothesis was supported, and the observed results went in the opposite direction from the predictions.  
-  Proposed fix: Her iki hipotez de “desteklenmedi” olarak bildirildi; sonuçlar öngörülenin ters yönündeydi.
-- **F8** (critical, segment 18): “Boyut farkı” can mean a difference in the coins’ sizes themselves. The follow-up tests concern the observed gap between size groups, not whether their coin sizes converged.  
-  Proposed fix: Coin boyutu grupları arasında gözlenen fark, işlem türlerinin dağılımı sabit tutulduğunda devam ediyor mu (evet, ancak azalıyor) ve zaman içinde değişti mi (2023'ten beri keskin biçimde daraldı)?
-- **F9** (major, segment 20): “Does anyone price in bitcoin?” is a cited title from the project’s own site and lacks the required bracketed Turkish translation.  
-  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] adlı çalışmamız
-- **F10** (critical, segment 20): “Bitcoin cinsinden yuvarlak olmaktan çok dolar cinsinden yuvarlak” does not clearly compare frequencies, and “dolar yuvarlaması” can suggest an act of rounding. The study compares how often observed amounts meet each roundness criterion.  
-  Proposed fix: … zincir üzerindeki küçük tutarların artık dolar cinsinden yuvarlak bir değere denk gelme sıklığının bitcoin cinsinden yuvarlak bir değere denk gelme sıklığını aşıp aşmadığını sordu. Yanıt, “bitcoin cinsinden yuvarlak”ın ne anlama geldiğine bağlıdır. 2025'te küçük çıktılar arasında dolar cinsinden yuvarlak tutarlar, 10.000 sats'ın tam katı olan tutarlardan daha sık görülür. Bitcoin için daha ince bir ölçüt olan 1.000 sats'ın katları esas alındığında ise bitcoin cinsinden yuvarlak tutarlar hâlâ daha sık görülür.
-- **F11** (major, segment 21): “Birinci karşılaştırmayla öne çıkabilirdi” suggests that the study could have stood out. The English says the authors could have chosen to lead with just the first comparison.  
-  Proposed fix: Çalışma yalnızca ilk karşılaştırmayı öne çıkarabilirdi; bu, daha sade bir başlık sağlardı.
-- **F12** (critical, segment 25): “Bu protokol çalıştırılmadan önce dondurulur … izleyen bir test olarak bildirilir” makes the protocol the thing run and reported as a follow-up. The protocol is frozen before the test is run; it is the new test that is reported as a follow-up.  
-  Proposed fix: Her yeni soru için ayrı bir protokol hazırlanır. Protokol, test yapılmadan önce dondurulur ve keşif aşamasında daha önce nelerin görüldüğünü belirtir. Yeni soruya ilişkin test, ilk test olarak değil, bir takip testi olarak bildirilir.
-- **F13** (major, segment 28): “Gösterilen tek deneme olan bir bulgu” makes the finding itself an attempt. The English contrasts a finding that withstood many attempts with a finding for which only one attempt was shown.  
-  Proposed fix: Okurlar, çok sayıda denemeden başarıyla geçen bir bulguyla, yalnızca tek bir denemenin gösterildiği bir bulguyu birbirinden ayıramaz.
-- **F14** (major, segment 44): The citation omits the required bracketed Turkish title and leaves the publication type “Methods note” in English instead of using “Yöntem notu.”  
-  Proposed fix: The Economic Node (2026). What we do when a prediction turns out wrong [Bir tahmin yanlış çıktığında ne yapıyoruz]. Yöntem notu. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/
+- **F1** (major, segment 11): “Sorunun sorduğundan daha sınırlı bir biçimde” is a literal calque and does not clearly state that the prediction holds only in the more limited form.  
+  Proposed fix: <b>Doğrulandı, daha dar:</b> tahmin tutar, ancak yalnızca sorunun kapsamına göre daha sınırlı bir biçimde.
+- **F2** (critical, segment 16): In the translated study title, “daha hızlı el değiştiriyor” claims that coins change hands. “Move faster” describes movement without establishing a change of ownership.  
+  Proposed fix: [Büyük bitcoin coin'leri daha hızlı hareket ediyor, ancak aradaki fark daraldı]
+- **F3** (major, segment 16): “Küçük banknotlar,” “büyük olanlar” and “daha küçük boyuttaki coin'ler” can suggest physical size. The cash analogy concerns denomination, and the Bitcoin prediction concerns the BTC amount.  
+  Proposed fix: Replace the text after the colon introducing the cash analogy with: “düşük kupürlü banknotlar sık el değiştirir, yüksek kupürlü olanlar ise çekmecelerde durur. İlk dondurulmuş testi bitcoin için de aynısını öngörüyordu: BTC tutarı daha düşük olan coin'ler, tutarı daha yüksek olanlardan daha sık harcanacaktı.”
+- **F4** (major, segment 20): “10.000 sats'ın tam katlarına göre” and “1.000 sats katlarına göre” leave the role of the multiples unclear. They are two criteria for counting an amount as round in bitcoin, not filters for which small outputs are compared.  
+  Proposed fix: Bitcoin cinsinden yuvarlaklık ölçütü olarak 10.000 sats'ın tam katları alındığında, 2025'te küçük çıktılar arasında dolar cinsinden yuvarlak tutarlar daha sık görülür. Daha küçük adımlı bir ölçüt olan 1.000 sats'ın katları kullanıldığında ise bitcoin cinsinden yuvarlak tutarlar hâlâ daha sık görülür.
+- **F5** (major, segment 21): “Nitelendirme” can mean a characterization or label, whereas the qualification limits the scope of the finding. “Daha ince bir bitcoin ölçüsü” also obscures that the criterion uses smaller increments.  
+  Proposed fix: ve kapsamı sınırlayan ifade tek cümlelik bulguda yer alır: "bitcoin cinsinden yuvarlaklık için daha küçük adımlı bir ölçüt kullanıldığında bitcoin hâlâ öndedir."
+- **F6** (major, segment 23): “Test desteklenmedi olarak bildirilir, yukarı yuvarlanmaz” makes the test itself the grammatical subject of “yukarı yuvarlanmaz.” It is the percentage reduction that is not rounded up to meet the threshold.  
+  Proposed fix: Testin sonucu “desteklenmedi” olarak bildirilir; azalma oranı yukarı yuvarlanmaz.
+- **F7** (major, segment 24): “Yeniden çalıştırma olmayan ayrı bir düzeltme dosyası” is a literal rendering that obscures the distinction between a file explaining the error and output from a rerun.  
+  Proposed fix: İlk çıktı değiştirilmeden yayımlanır. Yanındaki ayrı düzeltme dosyası hatayı açıklar; testin yeniden çalıştırılmasından elde edilmiş bir çıktı değildir.
+- **F8** (major, segment 25): “Biri geçene kadar başka yıllarda, boyutlarda veya alt kümelerde arama yapılmaz” leaves it unclear what has to pass and can make “başka yıllarda” sound like when the search takes place rather than which years of data are searched.  
+  Proposed fix: Başarısız bir testin ardından, karar kuralını karşılayan bir sonuç bulunana kadar başka yıllara, boyutlara veya alt kümelere ait veriler taranmaz.
+- **F9** (major, segment 26): “Sonuç ‘söylenemez’dir” can be read as saying the result cannot be disclosed. The English says the test could not determine whether there was an effect.  
+  Proposed fix: sonuç “etki olup olmadığı belirlenemedi”dir, “etki yok” değil
+- **F10** (major, segment 42): “Her yayınla birlikte” can read as a timing statement: the note is listed each time something is published. The English says the note is listed alongside the other publications in the register.  
+  Proposed fix: Diğer tüm yayınlarla birlikte <a href="/research/#methods-notes">araştırma kaydında</a> listelenir
 
 ## Could not verify
 
