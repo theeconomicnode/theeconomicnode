@@ -613,7 +613,7 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     # relative links and images point back to the English page's files (data, charts, code)
     def rel(m):
         v = m.group(2)
-        if re.match(r'(/|#|[a-z][a-z0-9+.-]*:|//)', v, re.I): return m.group(0)
+        if v == '…' or re.match(r'(/|#|[a-z][a-z0-9+.-]*:|//)', v, re.I): return m.group(0)  # '…' = the shortened example snippet in the embed note
         return f'{m.group(1)}="{urljoin(path, v)}"'
     doc = re.sub(r'\b(href|src)="([^"]*)"', rel, doc)
     doc = re.sub(r'<html lang="[^"]*"', f'<html lang="{L["html_lang"]}"', doc, count=1)
