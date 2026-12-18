@@ -106,3 +106,15 @@ Worked examples for `distribution/VOICE.md` (founder, December 17, 2026). Each s
 "In 235 two-week periods, we found no sign that Bitcoin miners teamed up to make mining easier. They could. If many switched machines off before mining resets (about every two weeks), mining would get easier for everyone afterwards. But the miners who switch off lose their own chances at a reward."
 
 The finding comes first, followed by the tension in short sentences. The post stands alone and keeps "no sign".
+
+## A process page for general readers (Methods page, founder review, December 18, 2026)
+
+Pages that explain how we work (the Methods page, methods notes, guides) follow the same voice. What the Methods page rewrite taught us:
+
+- **Open with the plain version.** Put a five-stage "short version" above the twelve-step detail. A newcomer can stop after it; a specialist keeps the detail.
+- **Never say a process is uniform when it isn't.** "Every study takes this path" became "the process we now apply to every study. Some earlier studies began under older standards, and each says where it falls short."
+- **Explain each term the first time it matters, with a reason to care.** "Statistically real" became "a pattern can be very unlikely to be chance and still be too small to matter". "Frozen protocol" became "lock the plan before the confirming run". A tool name gets a plain clause ("a free tool called OpenTimestamps").
+- **Say what a safeguard proves and what it doesn't.** A timestamp shows the plan existed by a date; it doesn't show the plan was good, the data accurate or the conclusion true. AI review is not peer review and not replication, and that sits in its own visible box.
+- **Show each rule working in a published study.** Pair the rule with a study's own "what it can't tell" line: an output is not a payment (does anyone price in bitcoin), a moving coin is not a person (big coins study), an association is not a cause (block pace and fees). Use only published studies, link them, and take the limit from the study's own words.
+- **Give each label an example.** Node data, proxy and external dataset each get a short concrete case.
+- **Lists over long sentences.** A standard with four parts is a four-item list.
