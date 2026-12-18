@@ -1,44 +1,38 @@
 # Translation review: /tr/methods/notes/asking-an-ai-about-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `ab30f5f6442cca9dca2d423cc2df20cde11c2c6ea26320fc0eaa4fe7778c11c5`; 9469 tokens in, 6001 out; about $0.04.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `a31201356e3d49eaed9b3c02e3b7de7e1bc769c8d51427768f531e0bfbe0aeaa`; 9558 tokens in, 5357 out; about $0.04.
 
 ## Verdict
 
-Only after the fixes below. The translation misstates what is being compared in one example, blurs what the dollar-rounding result measures, and makes several instructions about how to use and check the study less precise.
+Only after the fixes below. The translation needs to clarify that the title applies to any study, that the figure of about 1,800 words refers to the example study, and that the assistant must distinguish its own guesses from what the study says.
 
 ## Findings
 
-- **F1** (major, segment 1): “Çalışmalarımız hakkında” refers to the studies generally and leaves out that readers can choose any individual study.  
+- **F1** (major, segment 1): “Çalışmalarımızdan biri” says “one of our studies” without making clear that the reader can choose any study. The same title in segment 4 preserves that scope.  
   Proposed fix: Çalışmalarımızdan herhangi biri hakkında bir yapay zekâyla sohbet edin
-- **F2** (major, segment 2): “Bir Bitcoin çalışmasını size göre anlattırın” and the rest of the description omit that the reader does these activities with an AI.  
-  Proposed fix: Bir yapay zekâdan Bitcoin üzerine bir çalışmayı istediğiniz biçimde açıklamasını isteyin, sorular sorun, çalışmanın verilerini inceleyin ve kendi keşiflerinizi yapmaya çalışın. Bunları yaparken yanıtların çalışmaya sadık kalmasını sağlayın.
-- **F3** (major, segment 4): “Çalışmalarımız hakkında” again omits that readers can choose any individual study.  
-  Proposed fix: Çalışmalarımızdan herhangi biri hakkında bir yapay zekâyla sohbet edin
-- **F4** (major, segment 5): “Kendi sözlerinizle anlattırın” tells readers to have the assistant use their own wording. The English says to have the assistant explain the study in terms that suit the reader.  
-  Proposed fix: Asistandan çalışmayı size uygun bir dille açıklamasını isteyin
-- **F5** (major, segment 9): “Bitcoin'e yeni başlayan biri gibi anlat” asks the assistant to explain as if it were the beginner. In English, the reader is the beginner.  
-  Proposed fix: "Bunu Bitcoin konusunda yeniymişim gibi anlat."
-- **F6** (critical, segment 10): “Tutarların dolar cinsinden yuvarlak olması” takes it for granted that the amounts are round in dollars. The English asks why it matters whether they are round or not.  
-  Proposed fix: "Tutarların dolar cinsinden yuvarlak olup olmaması neden önemli?"
-- **F7** (major, segment 12): “Başka bir yılı, başka bir ödeme büyüklüğünü ya da başka bir sayım biçimini aramasını” makes the year, payment size and counting method things to search for. They are examples of what to examine or vary in a new analysis.  
-  Proposed fix: Asistandan, örneğin başka bir yılı, farklı büyüklükteki ödemeleri ya da başka bir sayım biçimini ele alarak çalışmanın sınamadığı bir şeyi araştırmasını isteyin.
-- **F8** (major, segment 17): The cited study title “Does anyone price in bitcoin?” is kept in English, but the required bracketed Turkish translation is missing.  
-  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a> [Bitcoin cinsinden fiyat belirleyen var mı?] çalışmasının dosyası <a href="/research/does-anyone-price-in-bitcoin/ai-context.md">does-anyone-price-in-bitcoin/ai-context.md</a> adresindedir.
-- **F9** (major, segment 18): The switch from direct commands to “kendi akıl yürütmesini kendisine ait olarak işaretle” and “dosyayı açamıyorsa bunu söyle” makes it sound as if the reasoning or the inability to open the file belongs to someone other than the assistant being addressed.  
-  Proposed fix: <b>Asistan için kurallar:</b> yalnızca yayımlanmış sayıları kullan; bir bulguyu belirtirken bulgunun kimlik kodunu ver; kanıt etiketlerini birbirinden ayrı tut; kendi akıl yürütmenin sana ait olduğunu belirt; dosyayı açamıyorsan bunu söyle; finansal tavsiye verme.
-- **F10** (major, segment 22): “Öngörüye ve karar kurallarına karşı sınanmış” suggests testing in opposition to the prediction and rules. They are the basis for the test, and both were specified before it was run.  
-  Proposed fix: <b>Doğrulayıcı</b>, bir bulgunun doğrulama testi yapılmadan önce belirlenmiş bir öngörü ve karar kuralları esas alınarak sınandığı anlamına gelir.
-- **F11** (critical, segment 34): “2017 sayılarının 2025 ile nasıl karşılaştığını” pairs the 2017 figures with the year 2025 itself, and “karşılaştığını” means ‘encountered,’ not ‘were compared.’ The comparison is between the figures for the two years.  
-  Proposed fix: "Yıllık verileri yükle ve 2017 yılındaki sayılarla 2025 yılındaki sayıları karşılaştırıp sonucu bana göster."
-- **F12** (critical, segment 36): “Dolar yuvarlama sonucu” reads as the result of rounding dollar amounts, rather than the study result about amounts that are round when expressed in dollars.  
-  Proposed fix: "Dolar cinsinden yuvarlak tutarlara ilişkin sonuç, fiyatların dolar cinsinden belirlendiğini neden göstermiyor?"
-- **F13** (major, segment 39): “Sorular, örneğin tahminler, tavsiyeler” lists forecasts and advice as if they were questions. The warning is about requests for forecasts or advice, and about questions concerning people's actual intentions.  
-  Proposed fix: Asistanın boşluğu kendi tahminleriyle doldurma olasılığı, çalışmanın ötesine geçmesini isteyen sorularda en yüksektir. Örneğin asistandan öngörüde bulunmasını veya tavsiye vermesini istemek ya da insanların "gerçekte" neyi amaçladığını sormak bu kapsama girer. Dosya, asistana bu tahminlerin kendisine ait olduğunu belirtmesini söyler; bunu yapıp yapmadığını kontrol edin.
-- **F14** (critical, segment 50): “Çalışma haklıdır” can read as a claim that the study is scientifically correct. The English point is that the published study is authoritative about what the authors actually said, not that its conclusions cannot be wrong.  
-  Proposed fix: Bir asistan bize çalışmada yer almayan bir ifadeyi atfederse çalışma sayfasını esas alın.
-- **F15** (major, segment 63): The citation omits the required bracketed Turkish translation of “Chat with an AI about any of our studies” and leaves the publication type as “Methods note” rather than using the glossary label.  
-  Proposed fix: The Economic Node (2026). Chat with an AI about any of our studies [Çalışmalarımızdan herhangi biri hakkında bir yapay zekâyla sohbet edin]. Yöntem notu. https://theeconomicnode.com/methods/notes/asking-an-ai-about-a-study/
+- **F2** (major, segment 2): “Size göre anlattırın” can suggest an explanation that conforms to the reader’s views rather than one presented in their preferred way. The placement of “yanıtları çalışmaya sadık tutarak” makes that condition read as applying only to the search for discoveries, rather than to the whole interaction.  
+  Proposed fix: Yapay zekâdan bir Bitcoin çalışmasını istediğiniz biçimde açıklamasını isteyin, ona sorular sorun, çalışmanın verilerini inceleyin ve kendi keşiflerinizi yapmaya çalışın. Tüm bunları yaparken yanıtların çalışmaya sadık kalmasını sağlayın.
+- **F3** (major, segment 5): “Kendi örüntülerinizi arayın” reads as looking for patterns that belong to the reader, rather than looking for patterns in the study data that the reader can discover.  
+  Proposed fix: Size uygun bir dille anlattırın, sayfanın sizin için yanıtlamadığı soruları sorun, verileri derinlemesine inceleyin ve verilerdeki örüntüleri kendiniz keşfetmeye çalışın.
+- **F4** (major, segment 9): “Kendi anlayışınıza göre anlattırın” suggests having the study explained in accordance with the reader’s existing understanding. The examples are about choosing how the explanation is presented.  
+  Proposed fix: <b>İstediğiniz biçimde anlattırın.</b>
+- **F5** (major, segment 10): “Sonucu ne değiştirirdi?” can ask what would change the empirical result. The English asks what would change the conclusion drawn from it.  
+  Proposed fix: "Çalışmanın vardığı sonucu ne değiştirirdi?"
+- **F6** (major, segment 22): “Bir öngörü ve karar kurallarına dayanılarak sınanmış” makes the prediction sound like a premise of the test rather than something the finding was tested against. The definition should also make explicit that both the prediction and the decision rules were specified before the confirming test ran.  
+  Proposed fix: <b>Doğrulayıcı</b>, bir öngörüyle karşılaştırılarak ve karar kuralları uygulanarak sınanmış demektir; hem öngörü hem de karar kuralları doğrulama testi yapılmadan önce belirlenmiştir.
+- **F7** (critical, segment 24): “Web'de gezinemeyen ve ücretsiz araçlarla yerelde çalıştırılan açık ağırlıklı modeller” makes the inability to browse a condition selecting a subset of models. The English states it as a limitation of the locally run models it describes.  
+  Proposed fix: En geniş uyumluluğa sahip yöntem her asistanla çalışır. Buna, ücretsiz araçlarla yerel olarak çalıştırılan açık ağırlıklı modeller de dahildir; bu modeller web’de gezinemez:
+- **F8** (major, segment 27): “Çalışma bir şey söylemiyorsa bana söyle” can be read as requiring a warning only if the study says nothing at all. The instruction is to identify any point the study does not answer.  
+  Proposed fix: Sorunuzu sorun ve bir satır ekleyin: "Yalnızca bu dosyaya dayanarak yanıtla; bulguların kimliklerini belirt; çalışmanın yanıtlamadığı noktaları bana söyle."
+- **F9** (critical, segment 28): “Bu çalışma için dosya yaklaşık 1.800 sözcüktür” does not clearly tie the word count to the example study. “Bu çalışma” can point to the page being read, which is a methods note, not a study.  
+  Proposed fix: Örnekteki çalışmanın bağlam dosyası yaklaşık 1.800 sözcüktür; günümüzdeki her model için yeterince küçüktür.
+- **F10** (critical, segment 39): “Bu tür yanıtları kendisine ait olarak işaretlemesini” makes the instruction about labeling whole answers. The English requires the assistant to identify its own guesses as such, including when they appear alongside material from the study.  
+  Proposed fix: Dosya, asistana kendi tahminlerini açıkça kendisine ait olarak belirtmesini söyler; bunu yapıp yapmadığını kontrol edin.
+- **F11** (major, segment 48): “Asistandan bunların içinde kalmasını isteyin” is a literal rendering that does not clearly tell readers what to ask of the assistant: limit its answers to information in the attached or linked files.  
+  Proposed fix: İkisi de bağlam dosyasıyla aynı şekilde çalışır: bunları sohbete ekleyin ya da bağlantılarını verin ve asistandan yanıtlarını bu dosyalardaki bilgilerle sınırlamasını isteyin.
+- **F12** (major, segment 61): “Her yayınla birlikte” can read as a timing claim: that the note is listed each time something is published. The English says it is listed alongside the other publications.  
+  Proposed fix: Diğer tüm yayınlarla birlikte <a href="/research/#methods-notes">araştırma kaydında</a> listelenir
 
 ## Could not verify
 
-- The Python script and the example answer referred to in segments 43–46 were not supplied, so the code and example text could not be compared.
+- The Python script and example answer referred to in segments 43–45 were not supplied, so the reported output and the attribution of the example sentences could not be checked.

@@ -1,178 +1,59 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "vi",
- "translation_sha256": "9715b9a0231b8806e8b0c4372efd4e2f4cde5f000a07d43d07ed5466a9653fd4",
+ "translation_sha256": "61d3e6c3b25ee0a26836d1bb848d619ea6778914aaebe010a6f1a62e977eb323",
  "source_sha256": "8777a0c0557176fcd268f1ce31aad79503ac2dcbf2a218ecd32d929fb3387cf2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 39498,
- "tokens_in": 9476,
- "tokens_out": 6332,
- "cost_usd": 0.0411,
+ "bytes_sent": 39904,
+ "tokens_in": 9552,
+ "tokens_out": 3457,
+ "cost_usd": 0.0268,
  "usage": {
-  "prompt_tokens": 9476,
-  "completion_tokens": 6332,
-  "total_tokens": 15808,
+  "prompt_tokens": 9552,
+  "completion_tokens": 3457,
+  "total_tokens": 13009,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4123,
+   "reasoning_tokens": 3036,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish findings tested under a confirmatory design from findings already confirmed, and observed round-dollar amounts from an act of rounding. The other fixes clarify the scope of the instructions, the reference for the word count, and the publication labels.",
+ "verdict": "Only after the fixes below. The translation should make clear that the dollar-rounding question does not assume the amounts are round, that the exploration example concerns a different payment size rather than a single payment, and that the context file covers questions the study leaves open, not just its formal research questions.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Về các nghiên cứu của chúng tôi” omits “any,” so the title does not say that readers can choose whichever study they want.",
-   "fix": "Trò chuyện với AI về bất kỳ nghiên cứu nào của chúng tôi"
+   "segment": 10,
+   "problem": "“việc số tiền có tròn theo đô la” can be read as assuming the amounts are round. The English asks why it matters whether they are round or not.",
+   "fix": "“Tại sao việc các số tiền có tròn hay không khi tính bằng đô la lại quan trọng?”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Theo cách bạn hiểu” refers to how the reader already understands the study, rather than letting the reader choose how it is explained.",
-   "fix": "Nhờ AI giải thích một nghiên cứu về Bitcoin theo cách bạn muốn"
+   "segment": 12,
+   "problem": "“một khoản thanh toán có số tiền khác” refers to one payment with a different amount. The English suggests exploring payments of a different size, not examining a single payment.",
+   "fix": "Replace “một khoản thanh toán có số tiền khác” with “các khoản thanh toán ở một mức tiền khác”."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Về các nghiên cứu của chúng tôi” omits the unrestricted choice expressed by “any of our studies.”",
-   "fix": "Trò chuyện với AI về bất kỳ nghiên cứu nào của chúng tôi"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Trang chưa trả lời” drops “for you,” and “các quy luật riêng” suggests laws or rules rather than patterns the reader can look for independently.",
-   "fix": "Hãy nhờ giải thích theo cách của bạn, đặt những câu hỏi mà trang chưa giải đáp cho bạn, đào sâu vào dữ liệu và tự tìm những mẫu hình trong dữ liệu."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 7,
-   "problem": "“Không mang loại kết quả” obscures the classification disclosure: the note is not assigned a result type.",
-   "fix": "Ghi chú không báo cáo kết quả nào, không được gán loại kết quả nào và không được tính là một nghiên cứu."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 11,
-   "problem": "“Sẽ tải được dữ liệu” reads as an assurance that the assistant can successfully download the data, whereas the English describes loading the data as one possible operation for a code-capable assistant.",
-   "fix": "Trợ lý có khả năng chạy mã có thể nạp dữ liệu, vẽ lại biểu đồ cho một giai đoạn khác hoặc kiểm tra giúp bạn một con số."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Một quy mô thanh toán khác” can mean a different overall volume of payments. The example concerns the amount of an individual payment.",
-   "fix": "một khoản thanh toán có số tiền khác"
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 12,
-   "problem": "“Khám phá của riêng bạn” can mean “your own discovery.” The disclosure says the result belongs to the reader’s exploratory work, not that the reader has made an established discovery.",
-   "fix": "Những gì bạn tìm được thuộc phần phân tích khám phá do bạn tự thực hiện, không phải phát hiện của chúng tôi."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 17,
-   "problem": "The citation keeps “Does anyone price in bitcoin?” but omits the bracketed Vietnamese title required for citations of the project’s own pages.",
-   "fix": "Với <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Có ai định giá bằng bitcoin không?], đó là <a href=\"/research/does-anyone-price-in-bitcoin/ai-context.md\">does-anyone-price-in-bitcoin/ai-context.md</a>."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 19,
-   "problem": "“Nghiên cứu tóm tắt” can be read as a short or abridged study. This item describes a summary of the study in the context file.",
-   "fix": "<b>Tóm tắt nghiên cứu:</b>"
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 20,
-   "problem": "The bare label “xác nhận” can be read as a confirmation status. “Confirmatory” describes the design under which the finding was tested; “supported” is a separate label.",
-   "fix": "<b>Mọi phát hiện kèm nhãn tương ứng,</b> ví dụ \"F1 [được kiểm định theo thiết kế xác nhận; quan sát; được ủng hộ; kiểm định T2]\", và một liên kết tới phát hiện đó trên trang."
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 22,
-   "problem": "“Xác nhận” can suggest that the result was confirmed rather than describe the test design. The wording also leaves it unclear whether both the prediction and the decision rules were specified in advance. In the final sentence, “được chứng minh như nhau” strengthens “equally established” to “equally proven.”",
-   "fix": "Các nhãn là phần hữu ích nhất. <b>Được kiểm định theo thiết kế xác nhận</b> nghĩa là đã được kiểm định bằng cách đối chiếu với một dự đoán và các quy tắc ra quyết định; cả dự đoán lẫn các quy tắc đều được xác định trước khi tiến hành kiểm định xác nhận. Việc kiểm định có được thiết kế trước khi xem xét dữ liệu liên quan hay không được nêu riêng. <b>Khám phá</b> nghĩa là được nhận thấy hoặc tìm hiểu mà không có thiết kế xác nhận trước như vậy. <b>Diễn giải</b> nghĩa là cách chúng tôi hiểu ý nghĩa của các kết quả. Một trợ lý phân biệt rõ các nhãn này sẽ cho bạn cái nhìn chính xác hơn nhiều so với một trợ lý coi mọi phát biểu đều có căn cứ vững như nhau."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Cách dễ mang theo nhất” suggests that the method is physically easy to carry. Here “portable” means easy to transfer between assistants.",
-   "fix": "Cách dễ chuyển từ trợ lý này sang trợ lý khác nhất dùng được với mọi trợ lý, kể cả các mô hình trọng số mở chạy cục bộ bằng công cụ miễn phí, vốn không thể duyệt web:"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 28,
-   "problem": "“Với nghiên cứu này” can point to the current page, which is a methods note. The approximate 1,800-word count applies to the context file of the example study cited earlier.",
-   "fix": "Tệp của nghiên cứu được nêu ở trên dài khoảng 1.800 từ, đủ nhỏ để mọi mô hình hiện nay sử dụng."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“Những phát hiện nào là xác nhận” can be read as asking which findings were confirmed, rather than which were tested under a confirmatory design.",
-   "fix": "\"Những phát hiện nào được kiểm định theo thiết kế xác nhận và những phát hiện nào mang tính diễn giải?\""
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 36,
-   "problem": "“Việc làm tròn theo đô la” describes an act of rounding. The result concerns whether observed amounts are round when expressed in dollars, not whether anyone rounded them.",
-   "fix": "\"Tại sao kết quả về việc các số tiền có tròn hay không khi tính bằng đô la lại không cho thấy giá được định bằng đô la?\""
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“Là nơi trợ lý dễ nhất lấp khoảng trống” is an unclear calque of the comparative warning. “Những phần đó” also leaves it unclear that the assistant is to identify its own guesses, not the entire response.",
-   "fix": "Trợ lý dễ lấp chỗ trống bằng suy đoán của chính mình nhất khi gặp những câu hỏi vượt ra ngoài phạm vi nghiên cứu, chẳng hạn câu hỏi yêu cầu dự báo, xin lời khuyên hoặc hỏi mọi người \"thực sự\" có ý định gì. Tệp yêu cầu trợ lý ghi rõ đâu là suy đoán của nó; hãy kiểm tra xem trợ lý có làm vậy không."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 41,
-   "problem": "“Hai lần kiểm tra” means two occasions or passes. The English introduces two distinct checks.",
-   "fix": "Hai cách kiểm tra nhanh sau đây phát hiện được hầu hết các vấn đề:"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 60,
-   "problem": "“Mục lục” means a table of contents. This label points to the note’s listing in the research register, not to the contents of the note.",
-   "fix": "Danh mục"
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 63,
-   "problem": "The citation omits the required bracketed Vietnamese title and leaves the publication type “Methods note” in English rather than using “Ghi chú phương pháp.”",
-   "fix": "The Economic Node (2026). Chat with an AI about any of our studies [Trò chuyện với AI về bất kỳ nghiên cứu nào của chúng tôi]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/asking-an-ai-about-a-study/"
+   "segment": 21,
+   "problem": "“những câu hỏi nghiên cứu còn bỏ ngỏ” can be read as “research questions that remain open.” The English refers more broadly to questions the study leaves unanswered.",
+   "fix": "Replace “những câu hỏi nghiên cứu còn bỏ ngỏ” with “những câu hỏi mà nghiên cứu chưa giải đáp”."
   }
  ],
  "could_not_verify": [
-  "The Python script and the example answer referenced in segments 43–46 were not included, so their preservation and the references to the example’s first and second sentences could not be checked."
+  "The Python script and the example answer referred to in segments 43–45 were not supplied, so their preservation could not be checked."
  ],
  "responses": {}
 }
