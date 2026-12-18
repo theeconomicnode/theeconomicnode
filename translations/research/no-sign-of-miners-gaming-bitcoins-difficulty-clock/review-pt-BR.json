@@ -1,367 +1,115 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "99340c83cbebc5857b0d1769a9cc0cb4e84e812ceb5fc5444b53b9e0ca3b2c69",
+ "translation_sha256": "cf79142dca915e7d01ae66d9e1726282fa6f5d9959d22d9fb4abc46cd0a9da56",
  "source_sha256": "8890f4433d99f66db62af82e85e5903afda43003bbfb2941929a73fb97c364e2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 100956,
- "tokens_in": 26807,
- "tokens_out": 10523,
- "cost_usd": 0.0794,
+ "bytes_sent": 101715,
+ "tokens_in": 26945,
+ "tokens_out": 8866,
+ "cost_usd": 0.0713,
  "usage": {
-  "prompt_tokens": 26807,
-  "completion_tokens": 10523,
-  "total_tokens": 37330,
+  "prompt_tokens": 26945,
+  "completion_tokens": 8866,
+  "total_tokens": 35811,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 4098,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5840,
+   "reasoning_tokens": 7370,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Portuguese description drops the slowdown hypothesis, several result labels blur the distinction between practical importance and statistical significance, and some methods passages change what was measured, compared, or recorded.",
+ "verdict": "Only after the fixes below. The description drops one of the two behaviors tested, and several passages need to distinguish the measured effects from the actions that might have caused them. The disclosure about access to the confirmation data also needs correction.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“O ajuste do Bitcoin” does not identify the mining difficulty adjustment, and “sem sinal de ação” does not say whose action is at issue or what it would be in response to.",
-   "fix": "O ajuste de dificuldade do Bitcoin é uma tentação para os mineradores. Não há sinal de que cedam a ela"
+   "problem": "“O ajuste do Bitcoin” does not identify the mining difficulty adjustment, and “sem sinal de ação” does not say what the miners showed no sign of acting on.",
+   "fix": "O ajuste de dificuldade do Bitcoin tenta os mineradores. Não há sinal de que cedam a essa tentação"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Atrasem ou adiantem o relógio” describes only clock changes, dropping the separate hypothesis that miners slow down mining. “Facilitar o ajuste” also drops “next” and can mean making the adjustment itself easier to perform.",
-   "fix": "Não há evidência de que mineradores de Bitcoin desacelerem a mineração ou alterem os horários registrados nos blocos para reduzir a dificuldade no ajuste seguinte, de 2009 a 2026; não se podem descartar efeitos pequenos ou isolados."
+   "problem": "“Atrasem ou adiantem o relógio” turns the two behaviors into two directions of clock adjustment and omits slowing down mining. The translation also drops “next” from the difficulty reset and replaces the explicit limitation “can't be ruled out” with “seguem possíveis.”",
+   "fix": "Sem evidência de que mineradores de Bitcoin reduzam o ritmo da mineração ou mexam no relógio para facilitar o próximo ajuste de dificuldade, de 2009 a 2026; não é possível descartar efeitos pequenos ou isolados."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Não há sinal de que ajam por causa dele” can deny any action prompted by the adjustment. The English denies signs that miners acted on the specific temptation.",
-   "fix": "O ajuste de dificuldade do Bitcoin é uma tentação para os mineradores. Não há sinal de que cedam a ela"
+   "segment": 5,
+   "problem": "“Conforme o tempo que as duas semanas anteriores levaram” sounds as though the duration of two calendar weeks varies. “Se os blocos vieram” also shifts the hypothetical to a condition about what already happened.",
+   "fix": "A cada duas semanas, mais ou menos, o Bitcoin torna esse trabalho mais fácil ou mais difícil, conforme a duração do período anterior. Assim, se os blocos demorassem mais para sair antes de um ajuste, minerar ficaria mais fácil para todos depois."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Todos os mineradores dividem a mineração mais fácil” can suggest that miners divide up the work. The English says they all receive the benefit of easier mining.",
-   "fix": "enquanto todos os mineradores se beneficiam da redução de dificuldade que vem depois."
+   "segment": 42,
+   "problem": "“Um teste é ‘descartado’” can mean that the test itself was thrown out. The rule instead classifies the specified effect as ruled out when the entire interval is below the threshold.",
+   "fix": "A hipótese testada recebe a classificação \"descartada\" quando todo o intervalo fica à esquerda da linha tracejada."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 8,
-   "problem": "“Significativamente mais lentos” can be read as a claim about statistical significance, not the size of the slowdown. “Mal foram empurrados” also obscures what happened to the recorded times.",
-   "fix": "<b>Em 235 períodos de duas semanas desde 2009, não encontramos sinal de que os mineradores tenham feito isso em conjunto: a chegada dos blocos não desacelerou de forma relevante antes dos ajustes, e o adiantamento dos horários registrados foi muito pequeno.</b>"
+   "segment": 79,
+   "problem": "“A qual o próprio último dia puxa para cima (+1,4%)” can attach +1.4% to how much the last day lifts the fitted line. The English sentence has the same ambiguity, but the chart label shows that +1.4% is the last day's deviation from that line.",
+   "fix": "Este perfil é descritivo e mede algo diferente do teste: aqui, o desvio do último dia é de +1,4% em relação à reta ajustada aos catorze dias, que o próprio último dia puxa para cima. No teste, compara-se o último dia com a tendência dos cinco dias anteriores e subtrai-se a mesma medida tomada no meio do período, o que dá +1,6%."
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 11,
-   "problem": "“Nenhuma desaceleração significativa” can imply lack of statistical significance. The heading refers to the practical threshold fixed in advance.",
-   "fix": "<b>Nenhuma desaceleração de magnitude relevante antes do ajuste:</b>"
+   "segment": 85,
+   "problem": "“Foi datado 74 segundos depois do esperado” can mean that the act of assigning the timestamp happened 74 seconds late. The 74 seconds refer to the difference between the recorded timestamp and the expected timestamp.",
+   "fix": "Em média, o carimbo de tempo do último bloco do período indicava um horário 74 segundos posterior ao esperado (o mais provável é que o adiantamento esteja em algum ponto entre 18 e 132 segundos)."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 12,
-   "problem": "“Nenhum adiantamento significativo” can imply that the shift was not statistically distinguishable from zero. The English says the measurable shift was too small to matter. “Onde estaria de outra forma” obscures the comparison with the estimated time absent the shift.",
-   "fix": "<b>Nenhum adiantamento de magnitude relevante no relógio:</b> o último carimbo de tempo do período ficou, em média, 74 segundos adiante do horário estimado para ele na ausência desse deslocamento, cerca de um oitavo dos 600 segundos que fariam diferença."
+   "severity": "major",
+   "segment": 125,
+   "problem": "“Ambos comparados” specifies that block counts and timestamps would each be compared with arrival times. The English proposes a comparison using the pool-level evidence without specifying two separate comparisons.",
+   "fix": "O que permitiria distinguir as explicações: contagens de blocos e carimbos de tempo por pool em torno de cada ajuste, em comparação com os horários de chegada dos blocos registrados de forma independente por outros nós."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 26,
-   "problem": "“Datas baixas” is opaque in Portuguese and can be read as referring to calendar dates. “Um empurrão comum” also leaves it unclear that the text is referring to a timestamp.",
-   "fix": "No primeiro trecho, substitua “datas” por “carimbos de tempo”. No segundo, substitua “Um empurrão comum” por “Um adiantamento normal do carimbo de tempo”."
+   "segment": 139,
+   "problem": "“Alteram o ritmo de produção dos blocos” narrows “time their blocks” to changing the production rate. The question is also about when individual pools mine blocks around the reset, not only how fast they produce them.",
+   "fix": "Perto do ajuste que ocorre a cada duas semanas, pools de mineração individuais escolhem de maneira diferente quando minerar seus blocos ou que horários registrar neles, de um modo que a média de toda a rede esconde?"
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 30,
-   "problem": "“Menor efeito significativo” can identify a statistical significance threshold rather than the smallest effect considered practically relevant.",
-   "fix": "cada estimativa como parcela do menor efeito considerado relevante"
+   "segment": 168,
+   "problem": "“Os dados dos períodos pares não foram fisicamente retidos” can be read as saying the data were not kept or stored. The disclosure is that the data were not physically kept out of reach before the freeze, even though no even-period results were computed.",
+   "fix": "Nenhum resultado dos períodos pares foi calculado antes do congelamento, mas não houve uma separação física que impedisse o acesso aos dados desses períodos."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 31,
-   "problem": "“Menor efeito significativo” makes the 100% reference line sound like a cutoff for statistical significance.",
-   "fix": "100% = menor efeito considerado relevante"
+   "severity": "major",
+   "segment": 184,
+   "problem": "In “registrar um horário posterior ao horário real o eleva,” “o” can refer to the interval after the last block. It is the calculated timestamp shift that increases, not that interval.",
+   "fix": "De modo que registrar no último bloco um horário posterior ao real aumenta o deslocamento calculado."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 36,
-   "problem": "“Menor efeito significativo” can identify a statistical significance threshold rather than the smallest effect considered practically relevant.",
-   "fix": "cada estimativa como parcela do menor efeito considerado relevante"
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 37,
-   "problem": "“Menor efeito significativo” makes the 100% reference line sound like a cutoff for statistical significance.",
-   "fix": "100% = menor efeito considerado relevante"
-  },
-  {
-   "id": "F13",
-   "severity": "critical",
-   "segment": 48,
-   "problem": "“Parcela do menor efeito significativo” can give the table column the wrong denominator: a statistical significance threshold rather than the minimum effect considered relevant.",
-   "fix": "Parcela do menor efeito considerado relevante"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 62,
-   "problem": "“Nenhuma desaceleração significativa” can imply that the slowdown failed a statistical significance test. The heading is about whether it approached the practical threshold.",
-   "fix": "Nenhuma desaceleração de magnitude relevante antes do ajuste"
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 64,
-   "problem": "“Todos os dias ficam a cerca de 1,5% da tendência” says that every day is approximately 1.5% away from trend. The English gives an approximate upper bound on the deviation.",
-   "fix": "Visto dia a dia, o perfil das duas semanas é quase plano: em todos os dias, o desvio em relação à tendência do período é de até cerca de 1,5%."
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 65,
-   "problem": "“Nenhuma desaceleração significativa” can make the chart title read as a statement about statistical significance rather than practical magnitude.",
-   "fix": "Nenhuma desaceleração de magnitude relevante antes do ajuste"
-  },
-  {
-   "id": "F17",
    "severity": "major",
-   "segment": 67,
-   "problem": "“Quanto mais lento ou mais rápido chegou cada um dos 14 dias” makes the days themselves the things that arrived. The chart measures how long it took to produce the blocks on each day.",
-   "fix": "Substitua a abertura, até os dois-pontos, por: “Gráfico de linhas que mostra quanto o tempo de produção dos blocos em cada um dos 14 dias de um período de dificuldade ficou acima ou abaixo da tendência do período, na média de 235 períodos:”. Substitua a última frase por: “Uma linha tracejada marca uma duração 5% acima da tendência.”"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 73,
-   "problem": "“Quanto mais lento ou mais rápido chegou cada um dos 14 dias” makes the days themselves the things that arrived. The chart measures how long it took to produce the blocks on each day.",
-   "fix": "Substitua a abertura, até os dois-pontos, por: “Gráfico de linhas que mostra quanto o tempo de produção dos blocos em cada um dos 14 dias de um período de dificuldade ficou acima ou abaixo da tendência do período, na média de 235 períodos:”. Substitua a última frase por: “Uma linha tracejada marca uma duração 5% acima da tendência.”"
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 79,
-   "problem": "“Leva em conta o crescimento do poder computacional” presupposes that computing power grew. The English says the fitted line allows for that possibility.",
-   "fix": "em relação a uma reta ajustada aos catorze dias (o que permite levar em conta um eventual crescimento do poder computacional durante o período)."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 85,
-   "problem": "“O mais provável é que entre 18 e 132 segundos” leaves the sentence incomplete and does not clearly identify what is most likely to fall in the range.",
-   "fix": "(o mais provável é que o adiantamento esteja em algum ponto entre 18 e 132 segundos)"
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 90,
-   "problem": "“Menor adiantamento significativo” can be read as the minimum statistically significant shift. The label identifies the practical threshold.",
-   "fix": "600 segundos = menor adiantamento considerado relevante"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "“Menor adiantamento significativo” can be read as the minimum statistically significant shift. The label identifies the practical threshold.",
-   "fix": "600 segundos = menor adiantamento considerado relevante"
-  },
-  {
-   "id": "F23",
-   "severity": "critical",
-   "segment": 111,
-   "problem": "“A metade anterior” suggests an earlier chronological half. The periods alternate; the reference is to the half explored first.",
-   "fix": "As eras foram descritas de antemão, mas não foram testadas separadamente, e a metade explorada primeiro apresentou valores diferentes por era."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“A menos de 2%” excludes the endpoint. “Within 2%” gives an inclusive bound on the deviation in either direction.",
-   "fix": "o último dia antes do ajuste apresentou, em média, um desvio de no máximo 2% em relação à tendência nas duas metades dos dados"
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 123,
-   "problem": "“O pequeno deslocamento [...] não precisa ser alguém mexendo em um relógio” equates a measured quantity with a person acting. The point is that the shift can arise without anyone changing a clock.",
-   "fix": "O pequeno deslocamento do carimbo de tempo também pode ocorrer sem que ninguém altere um relógio."
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 125,
-   "problem": "The feminine “comparadas” points to “contagens” alone. The English proposes comparing both the block counts and the timestamps with independently recorded arrival times.",
-   "fix": "O que permitiria distinguir as explicações: comparar as contagens de blocos e os carimbos de tempo de cada pool em torno de cada ajuste com os horários de chegada dos blocos registrados de forma independente por outros nós."
-  },
-  {
-   "id": "F27",
-   "severity": "critical",
-   "segment": 128,
-   "problem": "“Coordenação sistemática e significativa” can be read as a claim about statistical significance. The evidence is against systematic coordination of a practically relevant magnitude, not against all coordination whose effects might be statistically detectable.",
-   "fix": "Os resultados são evidência contra uma coordenação sistemática de magnitude relevante em torno do relógio de dificuldade."
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 136,
-   "problem": "“O tempo era a causa” and “moldam o tempo” obscure the reference to block timing. “Sinal significativo” can also turn the conclusion into one about statistical significance rather than practical magnitude.",
-   "fix": "Naquele estudo, o ritmo de chegada dos blocos era a causa. Aqui, a pergunta era se os próprios mineradores influenciam o ritmo de chegada dos blocos ou os horários registrados. Em média, não encontramos sinal de que o façam em grau relevante."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“Cronometram seus blocos ou carimbos de tempo” asks whether pools measure elapsed time. The English asks whether pools change the timing of their blocks or the times they record.",
-   "fix": "Perto do ajuste quinzenal, há pools de mineração que alteram o ritmo de produção dos blocos ou os horários que registram, de maneiras que a média da rede como um todo esconde?"
-  },
-  {
-   "id": "F30",
-   "severity": "critical",
-   "segment": 145,
-   "problem": "“Não necessariamente” answers that the strategy does not always pay. “Not obviously” says it is not clear whether it pays.",
-   "fix": "Não é evidente que compense."
-  },
-  {
-   "id": "F31",
-   "severity": "critical",
-   "segment": 147,
-   "problem": "“Nenhum empurrão médio significativo” can imply a lack of statistical significance rather than a lack of a practically relevant average shift.",
-   "fix": "Examinamos o comportamento habitual ao longo da história do Bitcoin e não encontramos, em média, nenhum adiantamento de magnitude relevante."
-  },
-  {
-   "id": "F32",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“Fechado pelo bloco 977.760” does not clearly identify what that block closes. It closes the last confirmation period, not the full study range.",
-   "fix": "períodos pares 16 a 484 para confirmação (235; até o bloco 977.759, em 27 de novembro de 2026; o último período de confirmação se encerra com o bloco 977.760)."
-  },
-  {
-   "id": "F33",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“Menos uma reta ajustada às janelas 9 a 13 na janela 14” does not distinguish the windows used to fit the line from the window at which its predicted value is evaluated and subtracted.",
-   "fix": "excesso final = ln da duração da última janela menos o valor, na janela 14, da reta ajustada às janelas 9 a 13; placebo = a mesma medida para a janela 7, com a reta ajustada às janelas 2 a 6; D1 = excesso final − placebo."
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“A mesma quantidade (sem escala)” can imply a dimensionless quantity. The comparison quantity is in seconds; it is calculated without applying the scaling factor.",
-   "fix": "D2 = S menos a média da mesma grandeza (sem aplicar o fator de escala) nos blocos 1 a h−2 do período."
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“Atingiu o limite ¼–4” does not clearly say that the ratio had to be clamped to the permitted range, rather than merely lying within it or landing on an endpoint.",
-   "fix": "não foi necessário limitar a razão ao intervalo de ¼ a 4 em nenhum período de confirmação; isso foi necessário em um período de exploração."
-  },
-  {
-   "id": "F36",
-   "severity": "critical",
-   "segment": 173,
-   "problem": "“O mesmo valor” says the numerical results are identical. The English refers to the same detection-capability measure calculated using the other half's spread, which gives different values.",
-   "fix": "A análise congelada também informa a capacidade de detecção calculada a partir da dispersão da própria metade de confirmação: 3,4% (0,033 em logaritmos) e 80 s."
-  },
-  {
-   "id": "F37",
-   "severity": "critical",
-   "segment": 176,
-   "problem": "“Razão logarítmica” can be read as a ratio of logarithms, rather than the logarithm of a ratio. “Percentual de tempo” can be read as a share of elapsed time, not a percentage difference in duration.",
-   "fix": "H1 é o logaritmo de uma razão (a página o converte em uma diferença percentual de duração: o limite superior de 0,0386 corresponde a 3,94%); H2 está em segundos."
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 178,
-   "problem": "“Ordena os resultados” suggests ranking them. The English defines classification as assigning results to categories under rules set in advance.",
-   "fix": "uma classificação enquadra os resultados em categorias segundo regras fixadas de antemão"
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 182,
-   "problem": "“Comportamento compensatório” can suggest that pools deliberately compensate for one another. The English leaves open whether their behavior happens to cancel out, without attributing intent.",
-   "fix": "continua em aberto se comportamentos de pools individuais que se anulam entre si ocultam efeitos menores ou isolados."
-  },
-  {
-   "id": "F40",
-   "severity": "critical",
-   "segment": 184,
-   "problem": "“Um carimbo de tempo escrito depois da hora verdadeira” refers to when the timestamp is written. The definition concerns whether the time recorded in the timestamp is later than the true time.",
-   "fix": "de modo que registrar um horário posterior ao horário real aumenta essa medida."
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 191,
-   "problem": "“Por um portão” is a literal rendering of a software gate and obscures the automated check. “Antes de gravar resultados” is narrower than “before writing output.”",
-   "fix": "primeira tentativa de execução na metade par, por meio de um mecanismo que verifica primeiro a atestação; a execução parou antes de gravar qualquer saída (faltava a pasta de saída)."
-  },
-  {
-   "id": "F42",
-   "severity": "critical",
-   "segment": 192,
-   "problem": "“O único resultado de confirmação registrado” says there was one result. The English says there was one recorded run output, which contains the results.",
-   "fix": "Essa foi a única saída registrada de uma execução de confirmação."
-  },
-  {
-   "id": "F43",
-   "severity": "critical",
-   "segment": 238,
-   "problem": "“Faixas de altura em 225.000, 500.000 e 700.000” obscures that those block heights delimit the eras. “O excesso [...] foi 5,1% mais lento” then assigns a speed to the excess rather than expressing what the measured excess corresponds to.",
-   "fix": "<b>Uma era acima de 5% na medida H1:</b> de 2018 a 2021 (blocos 500.000 a 699.999; as eras são delimitadas pelas alturas de bloco 225.000, 500.000 e 700.000), o excesso médio do último dia na metade testada correspondeu a uma desaceleração de 5,1% (49 períodos)."
-  },
-  {
-   "id": "F44",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“Antes de gravar qualquer resultado” says only that no results were written. The execution disclosure says nothing at all was written as output.",
-   "fix": "parou antes de gravar qualquer saída porque a pasta de saída não existia; nada foi impresso nem visto."
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 245,
-   "problem": "In “sem encontrar nenhuma nas condições de 2026 e só após vários halvings a mais,” the missing affirmative clause can attach “só após” to the negative finding. The model found no gaps under 2026 conditions and did find gaps after several more halvings.",
-   "fix": "modelam quando surgiriam lacunas de mineração dependentes das taxas. No modelo, não aparecem lacunas nas condições de 2026; elas só surgem depois de vários outros halvings."
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 246,
-   "problem": "“Acrescenta um, para cada ajuste elegível” invites a reading of one separate test per reset; the methods describe a test covering those resets, not separate tests at each one. “Menores efeitos significativos” also blurs practical relevance and statistical significance.",
-   "fix": "este estudo acrescenta um teste que abrange todos os ajustes elegíveis de 30 de dezembro de 2009 a 12 de dezembro de 2026, com os menores efeitos considerados relevantes fixados de antemão."
-  },
-  {
-   "id": "F47",
-   "severity": "major",
-   "segment": 251,
-   "problem": "“Períodos ímpares exploram, períodos pares confirmam” can be read as saying the even periods confirmed a finding. The audit entry records the roles assigned to the two halves before analysis, not their results.",
-   "fix": "Divisão em metades antes de qualquer análise (períodos ímpares para exploração, períodos pares para confirmação)"
+   "segment": 237,
+   "problem": "“As duas metades são lidas como ‘descartada’” makes it sound as though the data halves themselves were discarded. “Ruled out” is the classification of H1 and H2 when the decision rules are applied to each half.",
+   "fix": "<b>Comparação entre exploração e confirmação:</b> pelas regras de decisão, tanto H1 quanto H2 recebem a classificação \"descartada\" nas duas metades; a metade de exploração não constitui um segundo teste."
   }
  ],
  "could_not_verify": [
-  "The linked pages and live rendering were not supplied. In particular, it was not possible to verify whether the internal link text in segment 157 is an official page title subject to the glossary’s citation rule or descriptive link text."
+  "Whether the linked wording in segments 157, 276 and 277 is an official title or descriptive link text. The excerpts do not establish whether the glossary rule for retaining English titles with bracketed translations applies."
  ],
  "responses": {}
 }

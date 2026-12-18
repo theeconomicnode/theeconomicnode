@@ -1,137 +1,86 @@
 # Translation review: /zh/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `3fbccf23f8201c0e7b4d9f2121f6e95a408011842f89db78080bbe201e9d4c74`; 26966 tokens in, 14966 out; about $0.10.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `713823c51fc3833d2e8d5b72531ee977381a3c797a7c915b1c9c647bf4d5b277`; 27122 tokens in, 13727 out; about $0.10.
 
 ## Verdict
 
-仅在完成以下修正后，才可作为注明译文身份的版本发布。现译有一处把允许写入的区块时间方向译反，另有几处会让读者误解统计量的含义、难度重置所用的周期、确认检验的范围，以及复跑究竟复现了什么。
+Only after the fixes below. The translation needs to distinguish changes in recorded timestamps from changes to clocks, identify the sample and baseline behind several estimates, and preserve the scope of the study’s conclusions.
 
 ## Findings
 
-- **F1** (major, segment 1): “挖矿重置”容易被理解为重置挖矿本身，而标题指的是挖矿难度重置；“照做”也没有明确指向利用这一规则。  
-  Proposed fix: 比特币的挖矿难度重置对矿工有诱惑力，但没有迹象表明他们利用了这一点
-- **F2** (major, segment 2): “降低下一次难度重置”把降低的对象写成了重置本身；英文指的是让下一次重置后的挖矿更容易。  
-  Proposed fix: 2009年至2026年，没有证据表明比特币矿工曾通过放慢出块或改动区块时间戳来降低下一次重置后的挖矿难度；无法排除小幅或孤立的影响。
-- **F3** (major, segment 4): “挖矿重置”没有指出重置的是挖矿难度；“照做”也没有明确指向利用这一规则。  
-  Proposed fix: 比特币的挖矿难度重置对矿工有诱惑力，但没有迹象表明他们利用了这一点
-- **F4** (major, segment 5): “竞争着添加每一个区块，并领取区块奖励”容易读成参赛矿工都会领奖；“上两周用了多长时间”则把实际长短可变的出块周期写成了固定的两个日历周。  
-  Proposed fix: 比特币矿工争相添加每个区块，以赢得该区块的奖励。大约每两周，比特币会根据上一个出块周期的实际耗时，让挖矿变得更容易或更难。
-- **F5** (major, segment 12): “本应出现的时间”听起来像规定时间或已经知道的正确时间。英文指的是估计在没有这项偏移时，时间戳原本会是多少；不是直接测得改动了时钟。  
-  Proposed fix: <b>时间戳偏晚的幅度未达到有意义的门槛：</b>周期最后一个时间戳平均比我们估计它在没有这一偏移时的取值晚 74 秒，约为有意义门槛 600 秒的八分之一。这一小幅偏移可以测得，但并不是协同操纵的证据。
-- **F6** (major, segment 20): “每一单位的工作会多找到一点区块”把可计数的区块数写成了“一点区块”，没有清楚表达同等工作量的产出变化。  
-  Proposed fix: 这个周期就会拉长，而在接下来的两周里，同样的工作量能找到的区块会略多一些。
-- **F7** (major, segment 21): “放弃了自己的区块”容易让人以为矿工放弃了已经挖到的区块；“挖矿却属于每一位矿工”没有说清所有矿工共享的是难度降低带来的好处。  
-  Proposed fix: 关掉机器的矿工在停机期间失去了原本可能挖到的区块。但之后挖矿变容易，所有矿工都能受益，包括没有停机的矿工。
-- **F8** (major, segment 24): “如果许多矿工放松，一个周期的最后一天就会比之前的日子花更长时间”没有说明矿工减少的是挖矿活动，也容易被读成日历日变长，而不是最后一天所对应的出块用时变长。  
-  Proposed fix: 矿工有两种做法。第一种就是上面说的：在难度重置前放慢出块。如果许多矿工减少挖矿活动，周期最后一天的出块用时就会比前几天更长。
-- **F9** (critical, segment 25): “比网络时钟最多提前两小时”把英文的方向译反了：区块可以标为比网络时钟显示的时间更晚，而不是更早。  
-  Proposed fix: 第二种做法的成本更低。重置读取最后一个区块的时间，而比特币规则允许矿工把区块时间标为比网络时钟显示的时间最多晚两小时。把周期最后一个区块的时间标得更晚，会让整个周期看起来更长，而不必关掉任何设备。
-- **F10** (critical, segment 26): “将……堵住”及“仍然是允许的”没有明确保留英文的假设条件：这些是拟议规则若实施会产生的效果，不是已经生效的规则。  
-  Proposed fix: 拟议的规则变更 <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a> 若实施，将堵住这种攻击：一个周期首个区块的时间不得比前一个区块早两小时以上。按该提案，一般情况下仍可将单个区块的时间标晚两小时。
-- **F11** (critical, segment 27): “时间戳平均向前推 600 秒”可被读成把时间标早 600 秒，颠倒了预设门槛的方向。  
-  Proposed fix: 对时钟检验而言，门槛是时间戳平均标晚 600 秒，也就是两个区块之间的正常间隔。
-- **F12** (major, segment 30): 图表替代文本中的“确认”容易被读成结果已获确认，而不是使用确认数据得出的估计；“探索半”也没有清楚标明另一组数据。  
-  Proposed fix: 点与区间图，每项估计值占最小有意义影响的比例。确认数据组：最后一天出块放慢 +1.6%（−0.7% 至 +3.9%）；最后一个时间戳偏晚 +74 秒（+18 至 +132 秒）。探索数据组：−0.8% 和 −48 秒。虚线标出 100%。
-- **F13** (major, segment 32): “最后一天变慢，确认”容易读成放慢已获确认，而不是该估计值来自确认数据组。  
-  Proposed fix: <tspan font-weight="650">最后一天出块放慢幅度（确认数据组）：</tspan> +1.6%（−0.7% 至 +3.9%）
-- **F14** (major, segment 33): “最后一个时间戳被推后，确认”容易读成已确认有人推后时间戳；这里的“确认”是数据分组，数值是偏移估计。  
-  Proposed fix: <tspan font-weight="650">最后一个时间戳偏晚幅度（确认数据组）：</tspan> +74 秒（+18 至 +132 秒）
-- **F15** (major, segment 34): 图表标签“探索半”没有清楚说明该估计值来自用于探索的那一半数据。  
-  Proposed fix: <tspan font-weight="650">最后一天出块放慢幅度（探索数据组）：</tspan> −0.8%（−3.0% 至 +1.5%）
-- **F16** (major, segment 35): 图表标签“探索半”没有清楚标明数据组；“被推后”也容易被读成已知发生了人为改动。  
-  Proposed fix: <tspan font-weight="650">最后一个时间戳偏晚幅度（探索数据组）：</tspan> −48 秒（−103 至 +5 秒）
-- **F17** (major, segment 36): 图表替代文本中的“确认”容易被读成结果已获确认，而不是使用确认数据得出的估计；“探索半”也没有清楚标明另一组数据。  
-  Proposed fix: 点与区间图，每项估计值占最小有意义影响的比例。确认数据组：最后一天出块放慢 +1.6%（−0.7% 至 +3.9%）；最后一个时间戳偏晚 +74 秒（+18 至 +132 秒）。探索数据组：−0.8% 和 −48 秒。虚线标出 100%。
-- **F18** (major, segment 38): “最后一天变慢，确认”容易读成放慢已获确认，而不是该估计值来自确认数据组。  
-  Proposed fix: <tspan font-weight="650">最后一天出块放慢幅度（确认数据组）：</tspan> +1.6%（−0.7% 至 +3.9%）
-- **F19** (major, segment 39): “最后一个时间戳被推后，确认”容易读成已确认有人推后时间戳；这里的“确认”是数据分组，数值是偏移估计。  
-  Proposed fix: <tspan font-weight="650">最后一个时间戳偏晚幅度（确认数据组）：</tspan> +74 秒（+18 至 +132 秒）
-- **F20** (major, segment 40): 图表标签“探索半”没有清楚说明该估计值来自用于探索的那一半数据。  
-  Proposed fix: <tspan font-weight="650">最后一天出块放慢幅度（探索数据组）：</tspan> −0.8%（−3.0% 至 +1.5%）
-- **F21** (major, segment 41): 图表标签“探索半”没有清楚标明数据组；“被推后”也容易被读成已知发生了人为改动。  
-  Proposed fix: <tspan font-weight="650">最后一个时间戳偏晚幅度（探索数据组）：</tspan> −48 秒（−103 至 +5 秒）
-- **F22** (major, segment 45): 表头“半”没有说明这一列区分的是确认与探索两组数据，容易把下面的“确认”误读为结果状态。  
-  Proposed fix: 数据分组
-- **F23** (critical, segment 79): “最后一天本身会把这条线拉高（+1.4%）”容易让读者把 +1.4% 当成直线被抬高的幅度。英文括号的位置也有歧义，但图上的“last day +1.4%”明确该数值是最后一天相对拟合趋势的偏差。“考虑了周期内算力的增长”也容易被读成算力增长已观测到，而原文只说该拟合容许这种情况。  
-  Proposed fix: <b>如何阅读：</b>每个点代表周期中的一天：将该日 144 个区块的出块用时与根据全部十四天拟合的直线相比，以考虑周期内算力可能增长的情况。高于 0 表示比趋势慢。重置之前的集体放慢会抬高最后一个点。最后一天延伸到下一个周期的第一个区块。这条曲线只是描述性的，衡量的内容与检验不同：图中，最后一天相对用全部十四天拟合的趋势慢 +1.4%，而最后一天的数据本身也会拉高这条拟合线；检验则将最后一天与此前五天的趋势相比，再减去在周期中段所取的同一度量，得到 +1.6%。5% 处的虚线是检验门槛，仅供比较幅度。
-- **F24** (critical, segment 85): “不像是偶然”把 “too consistent to be chance” 弱化成了看起来不太像偶然；“区块的时间”也没有明确这是写入区块的时间戳，不是实际到达时间。  
-  Proposed fix: 平均而言，周期最后一个区块的时间戳比预期晚 74 秒（最可能在 18 到 132 秒之间）。这一偏移的一致性太高，不能用偶然来解释。
-- **F25** (critical, segment 88): “向前偏移”可能被读成时间变早；“各时代中每个周期……的平均”也没有清楚说明是按时期对该组各周期的偏移取平均。  
-  Proposed fix: 按时期对各周期最后一个时间戳偏晚的幅度取平均（秒），并与我们事先设定的最小有意义幅度 600 秒对照
-- **F26** (critical, segment 89): “各时代最后一个时间戳”可能被读成每个时代只用一个时间戳，实际是对该时代内各周期最后一个时间戳的偏移取平均；“向前偏移”也可能被读成偏早。  
-  Proposed fix: 柱状图，按时期显示各周期最后一个时间戳偏晚的平均幅度：截至 2012 年 35 秒（48 个周期）；2013–17 年 73 秒（69 个周期）；2018–21 年 32 秒（49 个周期）；2022–26 年 131 秒（69 个周期）。虚线标出 600 秒。
-- **F27** (critical, segment 100): “各时代最后一个时间戳”可能被读成每个时代只用一个时间戳，实际是对该时代内各周期最后一个时间戳的偏移取平均；“向前偏移”也可能被读成偏早。  
-  Proposed fix: 柱状图，按时期显示各周期最后一个时间戳偏晚的平均幅度：截至 2012 年 35 秒（48 个周期）；2013–17 年 73 秒（69 个周期）；2018–21 年 32 秒（49 个周期）；2022–26 年 131 秒（69 个周期）。虚线标出 600 秒。
-- **F28** (critical, segment 111): “较早的那一半”容易被读成按时间先后划出的前半段。英文 “earlier half” 单独看有歧义，但分组说明显示，这里指先分析的探索组，两个组的周期在时间上交错。  
-  Proposed fix: 这些时期事先已有描述，但没有分别接受检验；先做探索的那一半数据给出的分期数值不同。
-- **F29** (major, segment 116): “探索半（秒）”没有清楚说明秒是该组的时间戳偏移单位，而不是这一半数据的时长。  
-  Proposed fix: 探索数据组的时间戳偏移（秒）
-- **F30** (major, segment 123): “进入最后一个区块的间隔”和“离开它的间隔”没有清楚交代间隔由哪两个区块界定，读者难以判断哪些变化能在不改时钟的情况下抬高指标。  
-  Proposed fix: 最后一个区块与前一个区块的时间间隔变长，或它与后一个区块的时间间隔变短，都会抬高这一度量。周期边界处的挖矿软件或矿池惯例都可能造成其中任一种情况。
-- **F31** (critical, segment 127): “条件是大家一起放慢”增添了原文没有的必要条件：放慢带来的难度下降惠及所有矿工，并不要求大家都参与。“共享的奖励”也容易与协议发放的区块奖励混淆。  
-  Proposed fix: 按比特币的难度规则，矿工一起放慢会让所有矿工受益，但放慢的矿工要各自承担成本。在匿名矿工相互竞争的这十七年里，这种诱惑平均而言没有引发具有经济意义的集体反应。唯一可测得的影响是最后一个时间戳晚了 74 秒，约为门槛的八分之一，原因未知。
-- **F32** (major, segment 128): “反对围绕难度时钟存在……协调的证据”把表示证据方向的 “against” 写得像是在表明立场，没有清楚表达数据不支持存在这种协调。  
-  Proposed fix: 这些结果为以下判断提供了证据：围绕难度时钟，没有达到实质程度的系统性协调。这并不排除孤立的操纵，也不排除低于我们事先设定门槛的影响。
-- **F33** (major, segment 136): “时间是原因”和“矿工自己是否在塑造时间”没有说清研究角色的转换：先前研究把出块快慢作为原因，本研究则问矿工自己是否改变出块节奏或区块上记录的时间。  
-  Proposed fix: 在那项研究中，出块快慢是原因；在本研究中，问题是矿工自己是否会改变出块节奏或区块上记录的时间。从平均结果看，没有迹象表明他们这样做达到了有实质意义的程度。
-- **F34** (critical, segment 140): “向前偏移”可能被理解为时间变早；这里问的是最后一个时间戳为何偏晚。  
-  Proposed fix: 是什么使周期最后一个时间戳略微偏晚：挖矿软件、矿池时钟，还是其他原因？
-- **F35** (major, segment 142): “把它扭向对自己有利”没有清楚表达矿工可能利用规则使结果对自己有利；“时间扭曲修复”也容易被读作修复时间本身，而不是防范攻击。  
-  Proposed fix: 从平均结果看，本研究没有发现矿工以对自己有利、且具有经济意义的方式操纵这条规则的迹象。这并不意味着针对这条规则的攻击不可能发生；拟议的修正措施正是为了防范时间扭曲攻击。
-- **F36** (critical, segment 145): “不一定”回答的是并非在所有情况下都划算，而 “Not obviously” 说的是是否划算并不明显。“放弃了自己的区块”也容易被读成放弃已经挖到的区块。  
-  Proposed fix: 是否划算，并不显而易见。在其他条件相同的情况下，最后一天慢 5% 会使下一次难度降低约 0.36%，于是在两周内每单位工作能找到的区块略多一些。关机的矿工会失去停机期间原本可能挖到的区块，而大部分收益归于其他所有矿工。在一个模型中，足够大的矿工单独行动仍可能获得净收益。本研究衡量的是平均而言发生了什么，而不是这样做是否划算。
-- **F37** (major, segment 153): 方括号中的引文标题“区块变慢时，手续费上升”漏掉了 “bitcoin”，也没有表明变慢的是出块速度。  
-  Proposed fix: 当周期临近结束时，如果出块因矿工无法控制的原因而放慢，手续费会不会像其他出块放慢的情况一样上升？<span class="muted">参见 <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/">When bitcoin blocks come slower, fees rise</a> [比特币出块放慢时，手续费上升]。</span>
-- **F38** (critical, segment 168): “即 t 的向前偏移”可能把指标方向读反；“r 本身就是由 t 算出的”容易被读成只用最后一个时间戳就能算出比率，而前文给出的输入是周期跨度。  
-  Proposed fix: 将“即 t<sub>h</sub> 的向前偏移”改为“即 t<sub>h</sub> 的偏晚幅度”；将“而 r 本身就是由 t<sub>h</sub> 算出的”改为“而计算 r 本身也要用到 t<sub>h</sub>”。
-- **F39** (major, segment 168): “把任何非正的窗口时长下限设为一秒”没有说清代码会以一秒替换非正时长，而不是只声明一个下限。  
-  Proposed fix: 代码会把任何小于或等于零的窗口时长改为一秒；两组数据都没有窗口需要这样处理。
-- **F40** (major, segment 170): “反对所设定的平均影响的证据”容易被读成对设定本身有异议。英文说的是区间为平均影响未达到预设幅度提供了证据，不只是未检测到影响。  
-  Proposed fix: 按方案，这为平均影响未达到预设幅度提供了证据，而不只是“没有检测到影响”，因为每项检验都能检测到远小于该幅度的影响。
-- **F41** (critical, segment 173): “同一数字”称两组结果数值相同。英文指用确认数据组重新计算了同一检测能力指标，所得数值不同。  
-  Proposed fix: 冻结的分析还按同一方法，用确认数据组自身的离散程度计算并报告了检测能力：3.4%（对数 0.033）和 80 秒。
-- **F42** (critical, segment 176): “时间的百分比”容易被读成占总时间的比例；3.94% 指用时的相对变化。“对数比”也没有明确是比值取对数，而不是对数相除。  
-  Proposed fix: <b>单位：</b>H1 是比值的对数（本页将它换算为用时的百分比变化：上限 0.0386 对应 3.94%）；H2 以秒计。门槛图把每项估计值表示为其自身门槛的比例（H1 按对数值计算），所以比例相等并不意味着经济影响相等。
-- **F43** (major, segment 178): “后来的证据重复……某项发现”可能被读成后续材料重复陈述原发现也会改变其状态；英文 “replicates” 指后续证据复现了该发现。  
-  Proposed fix: 只有后续证据复现、限定或反驳某项发现时，才会改变该发现的状态；本报告不会被重写。
-- **F44** (major, segment 181): “反对所设定的……平均影响的证据”可能被理解为反对门槛设定，而不是证据不支持平均影响达到所设幅度。  
-  Proposed fix: 研究结果：H1 已排除；H2 已排除（两项检验都为平均影响未达到各自预设的经济意义门槛提供了证据）。
-- **F45** (critical, segment 184): “难度在下一个周期的第一个区块，根据该周期第一个与最后一个区块之间的时间重置”中，“该周期”最容易指刚提到的下一个周期。重置依据实际是刚结束的周期的首尾区块时间差。  
-  Proposed fix: <b>难度周期：</b>从区块高度可被 2,016 整除的区块开始的 2,016 个连续区块；下一个周期的首个区块采用重置后的难度，重置依据是刚结束的周期首尾两个区块之间的时间差。
-- **F46** (major, segment 184): “进入最后一个区块的间隔与离开它的间隔”没有清楚指明计算时间戳偏移所用的两段间隔及哪一段要换算。  
-  Proposed fix: <b>时间戳偏移：</b>取最后一个区块与前一个区块的时间间隔，减去它与后一个区块的时间间隔（后者先换算到旧难度），再除以二。因此，把时间戳写得比实际时间晚会使这个值升高。
-- **F47** (major, segment 186): “提出”只说有人提出问题，删掉了 “filed” 所指的正式提交记录；这段是在交代研究的审计时间线。  
-  Proposed fix: 这个问题于 2026 年 12 月 14 日提交登记，并获加急处理。以下按时间顺序列出（所有时间均为 UTC）：
-- **F48** (critical, segment 188): “21:29 之前”排除了 21:29 这个时点，而 “by 21:29” 包含该时点。  
-  Proposed fix: <b>截至 12 月 14 日 21:29：</b>仅对奇数周期组成的那一半数据使用分析脚本草稿进行探索（见下文）。
-- **F49** (major, segment 195): 表头“半”没有说明这一列区分的是确认与探索两组数据。  
-  Proposed fix: 数据分组
-- **F50** (major, segment 221): 表头“半”没有说明这一列区分的是确认与探索两组数据，容易把分组名误读为分期结果的状态。  
-  Proposed fix: 数据分组
-- **F51** (major, segment 239): “进入下一个周期第一个区块的间隔”没有清楚说明描述性统计跨越周期边界，包含本周期最后一个区块至下一周期第一个区块的间隔。  
-  Proposed fix: 与最后一个窗口一样，这一度量也包含本周期最后一个区块与下一个周期首个区块之间的时间间隔。
-- **F52** (major, segment 240): “进入最后一个区块”和“离开它”没有明确哪两段区块间隔会使 H2 升高。  
-  Proposed fix: <b>还有什么会使 H2 变动：</b>最后一个区块与前一个区块的时间间隔变长，或它与后一个区块的时间间隔变短，即使时钟没有任何变化，也会抬高该度量。周期边界处的算力变化、矿池或区块模板的时间惯例，或前后相邻区块中任一时间戳的误差，也可能抬高该度量。
-- **F53** (critical, segment 243): “两半的结果完全相同”容易被读成探索组与确认组的数值相同。英文指只用公开的两列复跑，也能分别重现原分析中两组各自的结果。  
-  Proposed fix: <b>已发布的区块表：</b>冻结的分析读取了我们出块供给研究中一份列数更多的区块表。我们公开其中的区块高度和时间两列；分析只读取这两列，仅用它们复跑也能精确复现两组数据各自的原结果。
-- **F54** (critical, segment 245): “并指出这种策略会使币面临攻击”把作者提出的论点写成了直接陈述。英文区分了模型所显示的获利可能性与作者对攻击风险的论证。  
-  Proposed fix: 并论证说，这种策略会让比特币面临攻击风险；他们没有查看链上数据。
-- **F55** (major, segment 245): “对延迟开始挖矿的矿工（‘挖矿空档’）建模”把“挖矿空档”放成了矿工的同位语；这个词指的是推迟开始挖矿所产生的空档。  
-  Proposed fix: <a href="https://arxiv.org/abs/2606.03153">Kim 和 Seo</a> 对矿工延迟开始挖矿所产生的“挖矿空档”建立了模型，并查看了比特币在 2022 年和 2023 年的出块时间，没有发现策略性空档；他们没有检验周期边界或时间戳。
-- **F56** (critical, segment 245): “从而堵住了掌握多数算力的时间扭曲攻击”把提案的效果写成已经实现，也把掌握算力的主体写成了攻击本身；“共识清理”没有保留第 26 段使用的提案专名。  
-  Proposed fix: <a href="https://bips.dev/54">Consensus Cleanup 提案（BIP 54）</a>若实施，将限制一个周期的首个区块可以比上一周期的末个区块标早多少，从而阻止掌握多数算力的矿工实施时间扭曲攻击。
-- **F57** (critical, segment 246): “为……每一次符合条件的重置补上了一项”明确说成逐次重置各做一项检验。英文 “one for every eligible reset” 单独看有歧义，但方法部分说明检验基于汇总估计，不是为每次重置分别作出检验判定。  
-  Proposed fix: 在我们查阅的研究中，没有发现基于链上数据检验比特币难度重置前出块放慢或时间戳标晚的研究。本研究补上了涵盖 2009 年 12 月 30 日至 2026 年 12 月 12 日期间所有符合条件的重置的检验，并事先设定了最小有意义的影响幅度。
-- **F58** (critical, segment 255): “方案、分析脚本和测试冻结在一份清单中，并在比特币上加盖时间戳”容易被读成分别给方案、脚本和测试加盖了时间戳。英文明确加盖时间戳的是清单。  
-  Proposed fix: 在启用确认组数据之前，方案、分析脚本和测试已通过一份清单冻结，并在比特币上为该清单加盖了时间戳
-- **F59** (critical, segment 260): “两半的结果完全一致”把两组各自精确复现写成了两组结果彼此相同。  
-  Proposed fix: 已完成（2026年12月15日）：两组数据各自的原结果均已精确复现
-- **F60** (major, segment 262): “与运行输出完全一致”把运行输出写成了一致性比较的对象。这里核对的是能否用运行输出精确重建原有的表和图。  
-  Proposed fix: 已完成（2026年12月15日）：用运行输出精确重建了原有的全部表和图
-- **F61** (critical, segment 277): 指标名称中的“向前偏移”可能被理解为时间提早；该指标的正方向是时间戳偏晚。  
-  Proposed fix: <a href="/methods/measures/#difficulty-reset-timestamp-shift">难度重置前最后一个时间戳偏晚的幅度</a> <span class="muted">（版本 1）</span>
+- **F1** (major, segment 1): “挖矿重置” reads as a reset of mining itself. The headline refers to the reset of mining difficulty and the incentive it creates.  
+  Proposed fix: 比特币的挖矿难度重置给了矿工利用这条规则的动机，但没有迹象表明他们真的这么做了
+- **F2** (major, segment 2): “调整时间” can mean changing when mining takes place. The second action is changing the time recorded in a block, distinct from slowing down mining.  
+  Proposed fix: 没有证据表明，2009 年至 2026 年间，比特币矿工曾为了让下一次难度重置后的挖矿更容易而放慢出块或改动区块时间戳；无法排除小幅或孤立的影响。
+- **F3** (major, segment 4): “挖矿重置” leaves readers with the impression that mining itself resets, rather than its difficulty.  
+  Proposed fix: 比特币的挖矿难度重置给了矿工利用这条规则的动机，但没有迹象表明他们真的这么做了
+- **F4** (major, segment 5): “后面变容易的挖矿却由所有矿工共享” says miners share the mining itself. What they all share is the benefit of easier mining.  
+  Proposed fix: 关机有一个代价：关机的矿工放弃了自己获得奖励的机会，但随后挖矿变容易，所有矿工都能从中受益。
+- **F5** (major, segment 12): “时钟推后” can be read as a change to a clock. The result reported here is an offset in a recorded timestamp relative to an estimated baseline.  
+  Proposed fix: <b>时间戳偏晚的幅度未达到门槛：</b>周期最后一个时间戳平均比估计的基准时间晚 74 秒，约为所设门槛 600 秒的八分之一。这一小幅偏移可以测得，但并不是协同操纵的证据。
+- **F6** (major, segment 18): “矿池分担工作，也分享奖励” makes the pools the parties sharing work and rewards. The sharing takes place among miners within a pool.  
+  Proposed fix: 许多矿工在矿池中合作，由同一矿池的成员分担工作、分享奖励。
+- **F7** (major, segment 21): “随后变容易的挖矿却属于每一位矿工” describes ownership of the mining rather than who benefits from the lower difficulty.  
+  Proposed fix: 但之后挖矿变容易，所有矿工都能受益，包括一直没有停机的矿工。
+- **F8** (major, segment 22): “一起收手” and “单独收手” suggest stopping altogether. The comparison also applies when competitors merely scale back.  
+  Proposed fix: 只要竞争者一起减少活动就能共同获益，而任何一方单独这样做都要付出代价，就会出现同样的难题。
+- **F9** (major, segment 28): “两项检验都远未达到门槛” can sound as though the tests themselves failed to meet a standard. It is their effect estimates that fall well below the thresholds.  
+  Proposed fix: 两项检验估计的影响都远低于各自的门槛
+- **F10** (major, segment 30): “探索数据” omits that the figures come from one half of the periods.  
+  Proposed fix: 用于探索的一半周期：−0.8% 和 −48 秒。
+- **F11** (major, segment 34): “探索数据” omits the scope of the estimate: the half of the periods used for exploration.  
+  Proposed fix: <tspan font-weight="650">最后一天变慢（用于探索的一半周期）：</tspan> −0.8%（−3.0% 至 +1.5%）
+- **F12** (major, segment 35): “探索数据” omits the scope of the estimate: the half of the periods used for exploration.  
+  Proposed fix: <tspan font-weight="650">最后一个时间戳偏晚（用于探索的一半周期）：</tspan> −48 秒（−103 至 +5 秒）
+- **F13** (major, segment 36): “探索数据” omits that the figures come from one half of the periods.  
+  Proposed fix: 用于探索的一半周期：−0.8% 和 −48 秒。
+- **F14** (major, segment 40): “探索数据” omits the scope of the estimate: the half of the periods used for exploration.  
+  Proposed fix: <tspan font-weight="650">最后一天变慢（用于探索的一半周期）：</tspan> −0.8%（−3.0% 至 +1.5%）
+- **F15** (major, segment 41): “探索数据” omits the scope of the estimate: the half of the periods used for exploration.  
+  Proposed fix: <tspan font-weight="650">最后一个时间戳偏晚（用于探索的一半周期）：</tspan> −48 秒（−103 至 +5 秒）
+- **F16** (critical, segment 63): “出块平均比之前几天的趋势慢 1.6%” reads as a direct comparison with the preceding days. The trailing “这是与……同一度量相比” does not clearly attach the mid-period adjustment to the 1.6% estimate.  
+  Proposed fix: 先估计每个周期最后一天的出块相对前几天趋势放慢了多少，再扣除在周期中段按同样方法得到的偏差。据此估计，最后一天的出块平均慢 1.6%（范围为 −0.7% 至 +3.9%）。
+- **F17** (major, segment 64): “矿工一起放松” does not say what the miners would reduce. The hypothesis concerns a collective reduction in mining effort.  
+  Proposed fix: 如果矿工一起减少挖矿投入，最后一天的数据就会明显偏离其他日子，但它仍与其他日子落在同一狭窄区间内。
+- **F18** (major, segment 79): “该直线可容许周期内算力的增长” sounds as if the line permits computing power to grow. The fitted trend accounts for possible growth when comparing block times.  
+  Proposed fix: <b>如何阅读：</b>每个点对应周期中的一天：将当天 144 个区块所用的时间与按全部十四天拟合的直线相比，这样可以把周期内算力的增长纳入考虑。
+- **F19** (major, segment 84): “时钟上的一点小推后” sounds like a physical clock adjustment. The heading introduces a small offset in the recorded timestamp, whose cause was not established.  
+  Proposed fix: 最后一个时间戳略微偏晚
+- **F20** (major, segment 116): “探索数据（秒）” omits the half-sample label and can leave the reader unsure which quantity is in seconds.  
+  Proposed fix: 探索组（一半周期）的时间戳偏移（秒）
+- **F21** (critical, segment 120): “最后一天……平均都在其趋势的 2% 以内” does not identify what stayed within 2% of trend. The percentage refers to the departure in block timing, averaged separately for each half.  
+  Proposed fix: 然而，在 2009 年 12 月以来的 470 个周期里，重置前最后一天的出块用时相对于趋势的偏差，在两半数据中分别取平均后，都在 2% 以内（一半为 −0.8%，另一半为 +1.6%）。
+- **F22** (critical, segment 127): “在十七年相互竞争、身份匿名的矿工之中” attaches the seventeen years to the miners and can suggest that those miners competed for seventeen years. It is the observation period for the network-wide finding.  
+  Proposed fix: 纵观匿名矿工相互竞争的这十七年，平均而言，这种诱惑并未引发具有经济意义的集体反应。
+- **F23** (major, segment 131): “一个矿池，或几个……矿池，是看不出来的” says the pools themselves cannot be seen. The limitation is that their actions would not show up in the aggregate data.  
+  Proposed fix: 一个矿池单独采取行动，或几个矿池的行动效果相互抵消，都不会在全网数据中显现。
+- **F24** (major, segment 136): “出块的时间是原因” can mean that the clock time of a block caused fee changes, rather than the pace of block arrivals. “塑造这个时间” also obscures what miners might change in the present study.  
+  Proposed fix: 在那项研究中，出块快慢是影响手续费的原因；本研究则问，矿工是否会自行改变出块快慢或区块中记录的时间。平均而言，我们没有发现他们这样做的迹象达到有意义的程度。
+- **F25** (major, segment 137): “当平均值把它掩盖起来时，谁可能会采取行动” can suggest that miners might act because the average conceals their conduct. The question is who might already be acting without it showing up in the average.  
+  Proposed fix: 这就留下了一个更有意思的问题：如果平均值掩盖了某些行动，采取这些行动的可能是谁？
+- **F26** (critical, segment 142): “本研究没有发现……矿工……操纵这条规则” drops the explicit reference to signs of manipulation. The English reports a lack of indications in the average, not a determination about whether the conduct occurred.  
+  Proposed fix: 从平均结果来看，本研究没有发现矿工以任何具有经济意义的方式利用这条规则为自己谋利的迹象。
+- **F27** (major, segment 153): “区块……变慢” describes the blocks themselves as becoming slower. The question is about blocks arriving less frequently.  
+  Proposed fix: 如果在一个周期临近结束时，出块因矿工无法控制的原因而变慢，手续费会不会像其他出块放缓之后那样上升？
+- **F28** (critical, segment 168): “用窗口 1 至 5 拟合窗口 6” and “用窗口 2 至 6 拟合窗口 7” make the later window sound like the object being fitted. The line is fitted to the earlier windows and evaluated at the later window.  
+  Proposed fix: 按冻结方案和代码的编号，用窗口 1 至 5 拟合趋势，再在窗口 6 处计算超额；按本页的编号，则是用窗口 2 至 6 拟合趋势，再在窗口 7 处计算超额。
+- **F29** (major, segment 168): “周期的区块 1 至 h−2” can be read as beginning at blockchain height 1, especially because the segment uses “区块 1” with that meaning earlier. Here the average starts at the first block of the period.  
+  Proposed fix: D2 = S 减去同一量（不缩放）的平均值，平均范围从该周期的第 1 个区块到区块 h−2。
+- **F30** (critical, segment 173): “依据是冻结之前探索半的离散程度计算得出” obscures what happened before the freeze. It was the calculation of the detection benchmarks, not merely the exploration from which the spread was obtained.  
+  Proposed fix: 冻结方案给出的检测能力是：H1 为 3.2%（对数值为 0.032；精确换算为 3.3%），H2 为 78 秒。这两个数值都是在冻结前根据用于探索的那一半数据的离散程度计算得出的。
+- **F31** (major, segment 178): “观察统计链上显示的情况” blurs the boundary between the claim-type label “观察” and its definition. The definition is counting what is visible on-chain, not drawing a statistical inference.  
+  Proposed fix: 观察是对链上可见的情况进行计数
+- **F32** (critical, segment 182): “不存在” presents the interpretation as categorical, without the scope of the network-wide result. “个别矿池相互抵消的行为” also makes the offsetting behavior sound established, although it is an unresolved explanation.  
+  Proposed fix: <span class="fmeta"><a href="#finding-I1">I1</a> · 解读 · <b>尚未解决</b></span><br>从全网平均结果看，未见围绕难度时钟的、具有经济意义的系统性协调；个别矿池的行为是否相互抵消、从而掩盖了更小或孤立的影响，目前仍无法判断。
+- **F33** (critical, segment 237): “未得到重复验证” can mean that no replication was attempted. Here the comparison was made: the positive shift seen in confirmation was not reproduced in the exploration half.  
+  Proposed fix: H2 的区间在确认组中不含零，在探索组中则含零。区间不含零并不是冻结的判定规则，因此这里只把它报告为一项低于门槛、且未在另一半数据中复现的小幅偏移。
+- **F34** (major, segment 243): “更宽的区块表” can suggest that the source table covers more blocks. The distinction relevant to rerunning the analysis is that it has more columns.  
+  Proposed fix: 冻结的分析读取的是我们区块供应研究中一份包含更多列的区块表；我们发布其中的高度和时间两列，分析只读取这两列。用这两列重新运行分析，两半数据各自的结果都与原来完全一致。
+- **F35** (critical, segment 246): “为……每一次符合条件的重置补上了检验” suggests a separate test for each reset. The study adds a test covering all eligible resets, not a series of per-reset tests.  
+  Proposed fix: 本研究补充了这样的检验，涵盖 2009 年 12 月 30 日至 2026 年 12 月 12 日之间所有符合条件的重置，并事先确定了最小有意义的影响幅度。
+- **F36** (major, segment 271): “附有它的……证明” leaves it unclear whether the OpenTimestamps proof attests PF19 or the manifest. The attested object is the manifest.  
+  Proposed fix: ，并提供该清单的 <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol">OpenTimestamps 证明</a>、合成测试和划分文件。
 
 ## Could not verify
 
-- 未提供实际渲染的页面或未列入片段的表格单元格，无法核查这些内容的呈现与翻译。
-- 仅能核对所给片段中的链接和可见文字；未提供链接目标内容，无法确认第 157 段的链接文字是被引页面的正式标题，还是导航说明。
+- The linked research materials and rendered charts were not supplied. The review checks the supplied text and markup, not the contents of the linked files, chart rendering, or the exact wording of the frozen protocol.

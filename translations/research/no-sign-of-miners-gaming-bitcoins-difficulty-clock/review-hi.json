@@ -1,479 +1,284 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "hi",
- "translation_sha256": "9f7af7025cbb2786b3a7714eb3da454c8316889aa8278e7c62bb17bd77637314",
+ "translation_sha256": "564dfee2fa5f493e298ccb6bfe1aab05e75f5046478d4e13528c0e6a3a104e2c",
  "source_sha256": "8890f4433d99f66db62af82e85e5903afda43003bbfb2941929a73fb97c364e2",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 140478,
- "tokens_in": 28577,
- "tokens_out": 15243,
- "cost_usd": 0.1048,
+ "bytes_sent": 143375,
+ "tokens_in": 28954,
+ "tokens_out": 12324,
+ "cost_usd": 0.0906,
  "usage": {
-  "prompt_tokens": 28577,
-  "completion_tokens": 15243,
-  "total_tokens": 43820,
+  "prompt_tokens": 28954,
+  "completion_tokens": 12324,
+  "total_tokens": 41278,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8032,
+   "reasoning_tokens": 7957,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi version sometimes blurs the distinction between a measured timestamp offset and deliberate manipulation. It also needs corrections to the calculation, decision rules, and reproducibility disclosures, as well as to several chart descriptions.",
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish more clearly between an effect that can be measured and one large enough to meet the study’s pre-set threshold. Several passages also need corrections to the scope of a limitation, the definition of a measure, or the wording of a research claim.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“माइनिंग रीसेट” omits “Bitcoin’s,” so the standalone title no longer identifies the system studied.",
-   "fix": "बिटकॉइन का माइनिंग रीसेट माइनरों को लुभाता है। उसका फ़ायदा उठाने का कोई संकेत नहीं"
+   "problem": "“माइनिंग रीसेट” drops “Bitcoin’s,” leaving the standalone title without the name of the system studied.",
+   "fix": "बिटकॉइन का माइनिंग रीसेट माइनरों को लुभाता है। फ़ायदा उठाने का कोई संकेत नहीं"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“घड़ी धीमी करते या खिसकाते हैं” makes both actions changes to the clock; the first is slowing mining. “छोटे या अकेले प्रभाव खारिज नहीं” also blurs the limitation that small or isolated effects cannot be ruled out.",
-   "fix": "2009 से 2026 तक ऐसा कोई प्रमाण नहीं मिला कि बिटकॉइन माइनरों ने अगले रीसेट में माइनिंग की कठिनाई घटाने के लिए माइनिंग की रफ़्तार कम की या घड़ी का समय आगे किया। छोटे या इक्का-दुक्का प्रभावों की संभावना से इनकार नहीं किया जा सकता।"
+   "problem": "“छोटे या इक्का-दुक्का प्रभाव खारिज नहीं” does not clearly retain the limitation “can’t be ruled out.” “घड़ी खिसकाते” can also sound like moving a physical clock rather than changing recorded times.",
+   "fix": "2009 से 2026 तक के डेटा में इसका कोई प्रमाण नहीं मिला कि बिटकॉइन माइनर अगले रीसेट पर माइनिंग की कठिनाई कम कराने के लिए माइनिंग धीमी करते हैं या ब्लॉकों में दर्ज समय बदलते हैं; छोटे या इक्का-दुक्का प्रभावों से इनकार नहीं किया जा सकता।"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“पिछले दो सप्ताह कितने लंबे चले” reads as the duration of two fixed calendar weeks. “आसान माइनिंग हर माइनर में बँटती है” suggests that mining is divided up, rather than that it becomes easier for everyone.",
-   "fix": "“इस आधार पर कि पिछली लगभग दो सप्ताह की अवधि पूरी होने में कितना समय लगा”; “ऐसा करने वाला माइनर इनाम पाने के अपने मौके गँवाता है, जबकि उसके बाद माइनिंग हर माइनर के लिए आसान हो जाती है।”"
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“उल्लेखनीय रूप से धीमे नहीं हुए” can be read as a statement about statistical significance or noticeability. The finding concerns a slowdown large enough to matter.",
+   "fix": "ब्लॉक रीसेट से पहले इतने धीमे नहीं आए कि फ़र्क मायने रखता, और दर्ज समय में खिसकाव बहुत ही मामूली था।"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 8,
-   "problem": "“मुश्किल से ही खिसकाया गया” can mean the time was hard to move or was moved only rarely. The result concerns the small magnitude of the offset, not the difficulty or frequency of manipulating timestamps.",
-   "fix": "और दर्ज समय में आगे की ओर बहुत मामूली खिसकाव था।"
+   "segment": 11,
+   "problem": "“कोई उल्लेखनीय धीमापन नहीं” does not clearly state the practical-threshold finding. The following wording, “हमने पहले से 5% तय किया था कि यह…,” also obscures what the 5% was set to represent.",
+   "fix": "<b>रीसेट से पहले इतना धीमापन नहीं था कि वह मायने रखे:</b> 235 दो-सप्ताह की अवधियों में (दिसंबर 2009 से नवंबर 2026 के अंत तक हर दूसरी अवधि), आखिरी दिन ब्लॉक रुझान से लगभग 1.6% धीमे आए। हमने पहले से तय किया था कि 5% वह सबसे छोटा धीमापन होगा जो मायने रखेगा।"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 12,
-   "problem": "“खिसकाने का कोई उल्लेखनीय प्रमाण नहीं” shifts the qualification from the size of the offset to the strength of the evidence. “उस जगह के हमारे अनुमान” also obscures the comparison with an estimated time.",
-   "fix": "<b>घड़ी के समय में मायने रखने वाला खिसकाव नहीं:</b> अवधि का आखिरी टाइमस्टैम्प हमारे उस अनुमान से औसतन 74 सेकंड बाद का था जो हमने खिसकाव न होने की स्थिति के लिए लगाया था। यह मायने रखने वाले 600 सेकंड का लगभग आठवाँ हिस्सा है। यह छोटा खिसकाव मापा जा सकता है, लेकिन यह समन्वित हेरफेर का प्रमाण नहीं है।"
+   "severity": "major",
+   "segment": 26,
+   "problem": "“टाइमस्टैम्प नीचे” does not say clearly what is kept low. The rule-change sentence compares a timestamp with a block rather than with that block’s timestamp, and “एक ब्लॉक को सामान्य दो घंटे आगे खिसकाने” makes the block itself the thing moved and the two hours sound customary.",
+   "fix": "Use “अवधि के दौरान टाइमस्टैम्प के मान कम रखे जाते हैं” for “पूरी अवधि में टाइमस्टैम्प नीचे रखे जाते हैं.” Replace the two sentences beginning “एक प्रस्तावित नियम-बदलाव” with: “एक प्रस्तावित नियम-बदलाव, <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, इस हमले को रोक देगा: किसी अवधि के पहले ब्लॉक का टाइमस्टैम्प ठीक पिछले ब्लॉक के टाइमस्टैम्प से दो घंटे से ज़्यादा पहले का नहीं हो सकेगा। सामान्य नियम के तहत किसी एक ब्लॉक का टाइमस्टैम्प दो घंटे आगे रखने की अनुमति फिर भी रहेगी।”"
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 14,
-   "problem": "“अकेली हेरफेर” does not clearly convey isolated instances of manipulation, which the study cannot detect.",
-   "fix": "हेरफेर के इक्का-दुक्का मामले"
+   "severity": "major",
+   "segment": 30,
+   "problem": "“सबसे छोटे उल्लेखनीय प्रभाव” can be read as the smallest noticeable or statistically significant effect. The chart scales estimates to the smallest effect judged large enough to matter.",
+   "fix": "बिंदु-और-अंतराल चार्ट, हर अनुमान उस सबसे छोटे प्रभाव के अनुपात में जो मायने रखता है।"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 21,
-   "problem": "“अपने ही ब्लॉक छोड़ देता है” sounds as though the miner abandons blocks it already has. “अकेले काम करके आगे निकल सकता है” can mean mining solo and overtaking competitors, rather than gaining on net by switching off without others doing so.",
-   "fix": "“मशीनें बंद करने वाला माइनर तब तक नए ब्लॉक पाने के अपने मौके गँवाता है, जब तक उसकी मशीनें बंद रहती हैं।” और “एक मॉडल के अनुसार, पर्याप्त बड़ा माइनर अकेले मशीनें बंद करने पर भी कुल मिलाकर फ़ायदे में रह सकता है।”"
+   "segment": 31,
+   "problem": "“सबसे छोटा उल्लेखनीय प्रभाव” does not clearly identify 100% as the threshold for practical relevance, rather than for detectability.",
+   "fix": "100% = सबसे छोटा प्रभाव जो मायने रखता है"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 22,
-   "problem": "“मिलकर रुकने” and “अकेले रुकने” narrow “holding back” to stopping altogether. The comparison also applies when competitors merely restrain their activity.",
-   "fix": "यही पहेली हर उस जगह दिखती है जहाँ सभी प्रतिस्पर्धी मिलकर अपनी गतिविधि घटाएँ तो सबको लाभ हो सकता है, लेकिन अकेले ऐसा करने की कीमत हर प्रतिस्पर्धी को खुद चुकानी पड़ती है।"
+   "segment": 36,
+   "problem": "“सबसे छोटे उल्लेखनीय प्रभाव” can be read as the smallest noticeable or statistically significant effect rather than the practical benchmark used to scale the estimates.",
+   "fix": "बिंदु-और-अंतराल चार्ट, हर अनुमान उस सबसे छोटे प्रभाव के अनुपात में जो मायने रखता है।"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 24,
-   "problem": "“आखिरी दिन ... ज़्यादा लंबा चलता” sounds like a claim about the length of a calendar day rather than the time needed to mine that day's blocks.",
-   "fix": "अगर कई माइनर रफ़्तार घटाते, तो अवधि के आखिरी दिन के ब्लॉक आने में उससे पहले के दिनों के मुकाबले ज़्यादा समय लगता।"
+   "segment": 37,
+   "problem": "“सबसे छोटा उल्लेखनीय प्रभाव” makes the 100% reference ambiguous between practical relevance and detectability.",
+   "fix": "100% = सबसे छोटा प्रभाव जो मायने रखता है"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“तारीख़” means a calendar date here, but the rule and the two-hour bound concern the block's timestamp.",
-   "fix": "“किसी ब्लॉक की तारीख़” → “किसी ब्लॉक का टाइमस्टैम्प”; “अवधि के आखिरी ब्लॉक की तारीख़” → “अवधि के आखिरी ब्लॉक का टाइमस्टैम्प”।"
+   "severity": "major",
+   "segment": 42,
+   "problem": "“पूरी रेखा उसके बाईं ओर रहे” leaves “उसके” ambiguous in the decision rule. The interval must lie to the left of the dashed line at 100%.",
+   "fix": "कोई परीक्षण तब \"खारिज\" माना जाता है जब उसके अंतराल की पूरी रेखा 100% वाली डैश रेखा के बाईं ओर रहे।"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 26,
-   "problem": "“रखो” and “गिराते जाओ” turn a description into direct instructions. “तारीख़” also suggests calendar dates, although the comparison concerns timestamps.",
-   "fix": "आदेशात्मक “रखो” की जगह वर्णनात्मक “रखे जाते हैं” या “रखा जाता है” और “गिराते जाओ” की जगह “गिरती जाती है” लिखें। “तारीख़” की जगह “टाइमस्टैम्प” लिखें।"
+   "segment": 48,
+   "problem": "“सबसे छोटे उल्लेखनीय प्रभाव का अनुपात” makes the table’s denominator sound like a minimum detectable or statistically significant effect, rather than the minimum effect that matters.",
+   "fix": "उस सबसे छोटे प्रभाव के अनुपात में जो मायने रखता है"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 30,
-   "problem": "“टाइमस्टैम्प खिसकाया गया” presents the measured offset as an action performed on the timestamp. “बिंदीदार” also misidentifies the dashed reference line as dotted.",
-   "fix": "“आखिरी टाइमस्टैम्प का खिसकाव +74 सेकंड (+18 से +132 सेकंड)” और “डैश वाली रेखा 100% दर्शाती है।”"
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“कोई उल्लेखनीय धीमापन नहीं” can be read as a claim about noticeability or statistical significance rather than about the size of the slowdown.",
+   "fix": "रीसेट से पहले इतना धीमापन नहीं था कि वह मायने रखे"
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“खिसकाया गया” makes the confirmation label sound like evidence of an act rather than the name of the measured offset.",
-   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का खिसकाव, पुष्टि:</tspan> +74 सेकंड (+18 से +132 सेकंड)"
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“रुझान से 1.6% धीमे आए, उसी माप की तुलना में” makes 1.6% sound like the direct departure from the preceding days’ trend. It is the estimate after accounting for the same measure taken mid-period.",
+   "fix": "अवधि के आखिरी दिन ब्लॉक आने की रफ़्तार की तुलना उससे पहले के दिनों के रुझान से की गई और इस माप में से अवधि के बीच में लिया गया वही माप घटाया गया। इस तुलना में ब्लॉक औसतन 1.6% धीमे आए (दायरा −0.7% से +3.9%)।"
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“खिसकाया गया” makes the exploration label sound like evidence of an act rather than the name of the measured offset.",
-   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का खिसकाव, अन्वेषण वाला आधा हिस्सा:</tspan> −48 सेकंड (−103 से +5 सेकंड)"
+   "severity": "critical",
+   "segment": 65,
+   "problem": "“कोई उल्लेखनीय धीमापन नहीं” does not clearly distinguish a slowdown too small to matter from one that is not noticeable or statistically significant.",
+   "fix": "रीसेट से पहले इतना धीमापन नहीं था कि वह मायने रखे"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 36,
-   "problem": "“टाइमस्टैम्प खिसकाया गया” presents the measured offset as an action performed on the timestamp. “बिंदीदार” also misidentifies the dashed reference line as dotted.",
-   "fix": "“आखिरी टाइमस्टैम्प का खिसकाव +74 सेकंड (+18 से +132 सेकंड)” और “डैश वाली रेखा 100% दर्शाती है।”"
+   "segment": 84,
+   "problem": "“घड़ी में एक छोटा धक्का” reads like a physical jolt to a clock. The heading refers to a small shift in recorded time.",
+   "fix": "दर्ज समय में मामूली खिसकाव"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 39,
-   "problem": "“खिसकाया गया” makes the confirmation label sound like evidence of an act rather than the name of the measured offset.",
-   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का खिसकाव, पुष्टि:</tspan> +74 सेकंड (+18 से +132 सेकंड)"
+   "segment": 85,
+   "problem": "“यह संयोग होने के लिए बहुत सुसंगत है” is a literal calque that obscures the claim that the result is too consistent to attribute to chance.",
+   "fix": "यह नतीजा इतना सुसंगत है कि इसे महज़ संयोग नहीं माना जा सकता।"
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 41,
-   "problem": "“खिसकाया गया” makes the exploration label sound like evidence of an act rather than the name of the measured offset.",
-   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का खिसकाव, अन्वेषण वाला आधा हिस्सा:</tspan> −48 सेकंड (−103 से +5 सेकंड)"
+   "segment": 90,
+   "problem": "“सबसे छोटा उल्लेखनीय धक्का” sounds like a minimum noticeable push. The 600-second line marks the minimum forward shift that would matter, not the minimum the study can measure.",
+   "fix": "600 सेकंड = आगे का सबसे छोटा खिसकाव जो मायने रखता है"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 42,
-   "problem": "“बिंदीदार रेखा” misidentifies the dashed line that readers use to interpret the 100% threshold.",
-   "fix": "100% पर डैश वाली रेखा"
+   "segment": 101,
+   "problem": "“सबसे छोटा उल्लेखनीय धक्का” makes the 600-second line sound like a detectability threshold rather than the minimum forward shift that would matter.",
+   "fix": "600 सेकंड = आगे का सबसे छोटा खिसकाव जो मायने रखता है"
   },
   {
    "id": "F19",
-   "severity": "major",
-   "segment": 52,
-   "problem": "“खिसकाया गया” labels the table entry as an act rather than a measure of the offset.",
-   "fix": "आखिरी टाइमस्टैम्प का खिसकाव (सेकंड)"
+   "severity": "critical",
+   "segment": 127,
+   "problem": "“सत्रह वर्षों के प्रतिस्पर्धी, अनाम माइनरों में” attaches the seventeen years to the miners rather than to the observation period. The sentence also needs to retain the distinction between a collective response that matters economically and any response at all.",
+   "fix": "सत्रह वर्षों के दौरान, प्रतिस्पर्धी और अनाम माइनरों के बीच इस प्रलोभन से औसतन इतनी बड़ी सामूहिक प्रतिक्रिया नहीं हुई कि उसका आर्थिक असर मायने रखता।"
   },
   {
    "id": "F20",
-   "severity": "major",
-   "segment": 58,
-   "problem": "“खिसकाया गया” labels the table entry as an act rather than a measure of the offset.",
-   "fix": "आखिरी टाइमस्टैम्प का खिसकाव (सेकंड)"
+   "severity": "critical",
+   "segment": 128,
+   "problem": "“उल्लेखनीय, व्यवस्थित समन्वय” can make the evidence sound like it is against detectable or statistically significant coordination. The claim is against systematic coordination large enough to matter.",
+   "fix": "ये परिणाम इस बात के विरुद्ध साक्ष्य देते हैं कि कठिनाई-घड़ी के आसपास इतने बड़े स्तर पर व्यवस्थित समन्वय हुआ कि उसका असर मायने रखता।"
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 67,
-   "problem": "The alt text says only “चार्ट,” omitting that it is a line chart, and calls the dashed 5% marker “बिंदीदार.”",
-   "fix": "“चार्ट:” → “रेखा चार्ट:”; “डैश वाली रेखा 5% धीमेपन को दर्शाती है।”"
+   "segment": 132,
+   "problem": "“अवधि के हर दिन में शोर जोड़ते हैं” is a literal rendering that can be read as acoustic noise. The limitation concerns extra variability in the daily measurements used to infer computing power.",
+   "fix": "कीमतों में भारी गिरावट, सेवा में रुकावटें और मौसमी बंदी अवधि के हर दिन के माप में अतिरिक्त उतार-चढ़ाव लाती हैं, आखिरी दिन के माप में भी।"
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 73,
-   "problem": "The alt text says only “चार्ट,” omitting that it is a line chart, and calls the dashed 5% marker “बिंदीदार.”",
-   "fix": "“चार्ट:” → “रेखा चार्ट:”; “डैश वाली रेखा 5% धीमेपन को दर्शाती है।”"
+   "segment": 137,
+   "problem": "“कौन-से माइनर ऐसा कर रहे हो सकते हैं” shifts the open question of who might act to who might be doing it now. “भले ही” also changes the circumstance in which the average hides the action into a concession.",
+   "fix": "इससे एक और दिलचस्प सवाल बचता है: ऐसी कार्रवाई कौन कर सकता है जो औसत में छिप जाए?"
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 79,
-   "problem": "“कंप्यूटिंग शक्ति के बढ़ने को ध्यान में रखती है” can imply that growth in computing power was established and separately accounted for; the fitted line allows for that possibility. “बिंदीदार” also misidentifies the dashed threshold line.",
-   "fix": "“इससे अवधि के दौरान कंप्यूटिंग शक्ति में संभावित बढ़ोतरी का असर रुझान में समा सकता है” और “5% पर डैश वाली रेखा परीक्षण की तय सीमा है, जो केवल तुलना के लिए दिखाई गई है।”"
+   "segment": 147,
+   "problem": "“सुधार ... हमले के लिए है” leaves it unclear whether the fix is meant to prevent the attack or facilitate it.",
+   "fix": "नहीं। इस सुधार का मकसद अधिकांश कंप्यूटिंग शक्ति रखने वाले माइनरों के टाइम-वार्प हमले को रोकना है। ऐसा हमला कई अवधियों में कठिनाई घटा सकता है; यह अध्ययन उस हमले का परीक्षण नहीं करता।"
   },
   {
    "id": "F24",
-   "severity": "critical",
-   "segment": 85,
-   "problem": "“आखिरी ब्लॉक की तारीख़” refers to a calendar date rather than a time measured in seconds. “सहायक अवलोकन” can imply corroborating evidence; the English calls it a side observation.",
-   "fix": "“अवधि के आखिरी ब्लॉक का टाइमस्टैम्प औसतन अपेक्षा से 74 सेकंड बाद का था (सबसे अधिक संभावना है कि खिसकाव 18 से 132 सेकंड के बीच था)।” और “यह एक छोटा, गौण अवलोकन है, समन्वित हेरफेर का प्रमाण नहीं।”"
+   "severity": "major",
+   "segment": 149,
+   "problem": "“परिणाम तय हैं” can suggest predetermined results. The English says the results for this cutoff are fixed in the published record, with any later rerun reported separately.",
+   "fix": "12 दिसंबर 2026 तक के ब्लॉकों पर आधारित ये परिणाम इस संस्करण में नहीं बदले जाएँगे। नए ब्लॉकों के साथ विश्लेषण दोबारा चलाया गया तो उसकी रिपोर्ट तारीख़ सहित अलग से दी जाएगी। नतीजा बदलने पर नया संस्करण प्रकाशित होगा और यह संस्करण भी रखा जाएगा।"
   },
   {
    "id": "F25",
-   "severity": "major",
-   "segment": 89,
-   "problem": "“बिंदीदार रेखा” misidentifies the dashed 600-second reference line in the alt text.",
-   "fix": "डैश वाली रेखा 600 सेकंड दर्शाती है।"
+   "severity": "critical",
+   "segment": 168,
+   "problem": "“e = ऊँचाई ÷ 2,016” leaves the input to the period calculation unspecified; the term is block height. “Kim और Seo को 2024 का भी बताता है” attaches 2024 to the authors rather than to their paper.",
+   "fix": "Use “कठिनाई अवधियाँ e = ब्लॉक ऊँचाई ÷ 2,016”. Replace the citation sentence with: “फ़्रीज़ किए गए प्रोटोकॉल में <a href=\"https://arxiv.org/abs/2606.03153\">Kim और Seo</a> के शोधपत्र का वर्ष 2024 बताया गया है, जबकि वह 2026 में प्रकाशित हुआ (<i>Quantitative Finance</i> 26(2), 213–233)।”"
   },
   {
    "id": "F26",
-   "severity": "major",
-   "segment": 100,
-   "problem": "“बिंदीदार रेखा” misidentifies the dashed 600-second reference line in the alt text.",
-   "fix": "डैश वाली रेखा 600 सेकंड दर्शाती है।"
+   "severity": "critical",
+   "segment": 172,
+   "problem": "“पैमाने” can mean a measurement scale, while the rule compares estimates and bounds with a decision threshold. “निचली 95% सीमा” also leaves the reference to the 95% interval implicit in the formal rule.",
+   "fix": "<b>नियम:</b> समर्थित, यदि अनुमान तय निर्णय-सीमा के बराबर या उससे ऊपर हो और 95% अंतराल की निचली सीमा 0 से ऊपर हो; खारिज, यदि 95% अंतराल की ऊपरी सीमा तय निर्णय-सीमा से नीचे हो; अन्यथा अनिर्णायक।"
   },
   {
    "id": "F27",
    "severity": "major",
-   "segment": 111,
-   "problem": "“बिंदीदार” misidentifies the dashed line. “पहले वाले आधे हिस्से” can also be read as the chronologically earlier periods, rather than the half explored first.",
-   "fix": "“डैश वाली रेखा 600 सेकंड को दर्शाती है।” और “जिस आधे हिस्से का पहले अन्वेषण किया गया था, उसमें अलग-अलग कालखंडों के आँकड़े इससे अलग थे।”"
+   "segment": 174,
+   "problem": "“एक से अधिक परीक्षण करने के लिए” can sound like an adjustment needed to run several tests. The disclosure is that no statistical correction for multiple testing was declared or applied.",
+   "fix": "<b>दो परीक्षण,</b> जिन पर अलग-अलग निर्णय लिया गया; बहु-परीक्षण के लिए कोई सांख्यिकीय सुधार न तो घोषित किया गया, न लागू किया गया।"
   },
   {
    "id": "F28",
-   "severity": "critical",
-   "segment": 123,
-   "problem": "“किसी का घड़ी बदलना” can mean replacing a clock, not changing its time. “आखिरी ब्लॉक में आने वाला ... उससे निकलने वाला” obscures which two intervals can move the measure without a clock change.",
-   "fix": "टाइमस्टैम्प में इस छोटे खिसकाव का मतलब यह नहीं कि किसी ने घड़ी का समय बदला। पिछले ब्लॉक से आखिरी ब्लॉक तक का अंतराल लंबा हो, या आखिरी ब्लॉक से अगले ब्लॉक तक का अंतराल छोटा हो, तो माप बढ़ता है। अवधि की सीमा पर माइनिंग सॉफ़्टवेयर या पूलों की प्रथाओं से इनमें से कोई भी स्थिति बन सकती है।"
+   "severity": "major",
+   "segment": 175,
+   "problem": "“अनुमान” is also used for the point estimate. Here “Inference” labels the procedure for drawing statistical conclusions, not an estimate.",
+   "fix": "<b>सांख्यिकीय अनुमिति:</b> बूटस्ट्रैप अवधियों को स्वतंत्र इकाइयाँ मानकर उनका पुनर्प्रतिचयन करता है; अवधियों के बीच क्रमिक निर्भरता का मॉडल नहीं बनाया गया।"
   },
   {
    "id": "F29",
-   "severity": "critical",
-   "segment": 124,
-   "problem": "“मापा गया इरादा” substitutes intent for motive. The limitation is that the proposed explanation does not measure what motivated miners.",
-   "fix": "सामूहिक कार्रवाई की समस्या एक संभावित व्याख्या है कि हमें इससे बड़ा प्रभाव क्यों नहीं दिखता। इससे माइनरों की प्रेरणा का माप नहीं मिलता।"
+   "severity": "major",
+   "segment": 178,
+   "problem": "“निष्कर्ष (इन्फ़रेंस)” reuses the glossary term for “finding” as the name of a claim type. The paragraph is meant to distinguish statistical inference from the findings it classifies.",
+   "fix": "सांख्यिकीय अनुमिति में सांख्यिकीय जाँच के सहारे गिने गए डेटा से आगे का निष्कर्ष निकाला जाता है"
   },
   {
    "id": "F30",
-   "severity": "major",
-   "segment": 127,
-   "problem": "“एक साझा इनाम देता है” reads as an actual payout by the rule, potentially confused with a block reward. The English describes an incentive: a shared gain if miners slow down together, at an individual cost to those who do.",
-   "fix": "बिटकॉइन के कठिनाई नियम के तहत माइनर मिलकर रफ़्तार घटाएँ तो लाभ सभी माइनरों को मिलता है, लेकिन उसकी कीमत रफ़्तार घटाने वाले माइनर खुद चुकाते हैं।"
+   "severity": "critical",
+   "segment": 184,
+   "problem": "“अगली अवधि के पहले ब्लॉक पर, अवधि के पहले और आखिरी ब्लॉक के बीच के समय से” leaves it unclear which period supplies the two timestamps. The reset occurs at the first block of the next period, but uses the elapsed time between the first and last blocks of the period just ending.",
+   "fix": "<b>कठिनाई अवधि:</b> लगातार 2,016 ब्लॉक, जिनमें पहले ब्लॉक की ब्लॉक ऊँचाई 2,016 से विभाज्य होती है। अगली अवधि के पहले ब्लॉक पर कठिनाई रीसेट होती है; नई कठिनाई पिछली अवधि के पहले और आखिरी ब्लॉक के बीच के समय से तय होती है।"
   },
   {
    "id": "F31",
-   "severity": "critical",
-   "segment": 128,
-   "problem": "“अकेली हेरफेर” does not clearly preserve the limitation about isolated instances of manipulation.",
-   "fix": "इनसे हेरफेर के इक्का-दुक्का मामलों या पहले से तय सीमाओं से छोटे प्रभावों की संभावना खारिज नहीं होती।"
+   "severity": "major",
+   "segment": 198,
+   "problem": "The results-table heading “पैमाना” can be read as the measuring scale or units. This column contains the thresholds used for the decision.",
+   "fix": "निर्णय-सीमा"
   },
   {
    "id": "F32",
    "severity": "critical",
-   "segment": 130,
-   "problem": "“एक अकेले माइनर या पूल की अकेली हेरफेर” obscures the distinction between who might act and the isolated nature of the manipulation.",
-   "fix": "यह किसी एक माइनर या पूल द्वारा की गई हेरफेर के इक्का-दुक्का मामलों या पहले से तय सीमाओं से छोटे प्रभावों की संभावना खारिज नहीं कर सकता।"
+   "segment": 237,
+   "problem": "“दोनों हिस्से दोनों परीक्षणों पर ‘खारिज’ पढ़े गए” can suggest that both halves were formally tested. The exploratory results only fall into the same category when read against the rules; they are not a second test.",
+   "fix": "<b>अन्वेषण बनाम पुष्टि:</b> निर्णय नियमों के हिसाब से दोनों मापों पर दोनों हिस्सों के नतीजे \"खारिज\" की श्रेणी में आते हैं; अन्वेषण वाला हिस्सा कोई दूसरा परीक्षण नहीं है।"
   },
   {
    "id": "F33",
-   "severity": "critical",
-   "segment": 131,
-   "problem": "“अकेले काम करने वाला कोई पूल” can mean a pool simply working on its own, and “एक-दूसरे को काटने वाले कई पूल” does not identify what cancels out: the effects of their actions.",
-   "fix": "किसी एक पूल की अपने स्तर पर की गई कार्रवाई, या कई पूलों की ऐसी कार्रवाइयाँ जिनके असर एक-दूसरे को रद्द कर दें, इस माप में नहीं दिखेंगी।"
+   "severity": "major",
+   "segment": 238,
+   "problem": "“वही युग 0.8% था” assigns the percentage to the era rather than to the slowdown measure for that era. “अकेले युगों में शोर होता है” also obscures the caution about variability in estimates for individual eras.",
+   "fix": "अन्वेषण वाले हिस्से में उसी युग के लिए आखिरी दिन के धीमेपन का यही माप 0.8% था। अलग-अलग युगों के आँकड़ों में काफ़ी उतार-चढ़ाव हो सकता है; पुष्टि का परिणाम केवल सभी युगों को मिलाकर किए गए परीक्षण से आता है।"
   },
   {
    "id": "F34",
    "severity": "major",
-   "segment": 132,
-   "problem": "“कीमतों का गिरना” broadens “price crashes” to any price decline.",
-   "fix": "कीमतों में भारी गिरावट, आउटेज और मौसमी शटडाउन अवधि के हर दिन के माप में शोर जोड़ते हैं, आखिरी दिन के माप में भी।"
+   "segment": 243,
+   "problem": "“चौड़ी ब्लॉक तालिका” does not make clear that the analysis read a table with additional columns, while the published extract contains the two columns the analysis actually uses.",
+   "fix": "<b>प्रकाशित ब्लॉक तालिका:</b> फ़्रीज़ किए गए विश्लेषण ने हमारे ब्लॉक आपूर्ति अध्ययन की ज़्यादा कॉलम वाली ब्लॉक तालिका का इस्तेमाल किया। हम उसमें से ब्लॉक ऊँचाई और समय वाले कॉलम प्रकाशित करते हैं। विश्लेषण सिर्फ़ इन्हीं दो कॉलम का इस्तेमाल करता है, और इन्हीं पर उसे दोबारा चलाने से दोनों हिस्सों के नतीजे हूबहू मिलते हैं।"
   },
   {
    "id": "F35",
    "severity": "critical",
-   "segment": 134,
-   "problem": "“पड़ोसी अवधियाँ साथ-साथ चलती हैं” can suggest periods running simultaneously rather than dependence between measurements from successive periods.",
-   "fix": "अगर लगातार आने वाली अवधियों के माप एक साथ बढ़ते या घटते हैं, तो वास्तविक अनिश्चितता का दायरा कुछ अधिक होगा।"
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 136,
-   "problem": "“वहाँ समय कारण था” and “खुद समय को आकार देते हैं” make the comparison about time in general rather than the timing of blocks.",
-   "fix": "वहाँ ब्लॉकों के आने की रफ़्तार कारण थी। यहाँ सवाल था कि क्या माइनर खुद ब्लॉकों के समय पर असर डालते हैं।"
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 137,
-   "problem": "“कौन कार्रवाई कर सकता है” asks who is able to act and could even suggest who should intervene. The English asks who might be engaging in the behavior despite its absence from the average.",
-   "fix": "इससे एक ज़्यादा दिलचस्प सवाल बचता है: कौन-से माइनर ऐसा कर रहे हो सकते हैं, भले ही उनका असर औसत में न दिखे?"
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 142,
-   "problem": "“आने देता है” says the rule permits blocks to arrive about every ten minutes; the English says it helps maintain that pace.",
-   "fix": "कठिनाई रीसेट उन नियमों में से एक है जो ब्लॉक आने की रफ़्तार लगभग हर दस मिनट में एक ब्लॉक बनाए रखते हैं।"
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 145,
-   "problem": "“अपने ही ब्लॉक छोड़ देते हैं” suggests giving up existing blocks. “अकेले काम करके” can mean mining solo, rather than being the only miner to switch off.",
-   "fix": "जो माइनर मशीनें बंद करते हैं, वे उनके बंद रहने तक नए ब्लॉक पाने के अपने मौके गँवाते हैं, और लाभ का ज़्यादातर हिस्सा बाकी सबको मिलता है। एक मॉडल के अनुसार, पर्याप्त बड़ा माइनर अकेले मशीनें बंद करने पर भी कुल मिलाकर फ़ायदे में रह सकता है।"
-  },
-  {
-   "id": "F40",
-   "severity": "critical",
-   "segment": 147,
-   "problem": "“पूरे इतिहास” implies exhaustive historical coverage. “औसत धक्का” also leaves it unclear that the finding concerns the magnitude of the average offset.",
-   "fix": "हमने बिटकॉइन के इतिहास में सामान्य व्यवहार देखा और औसतन इतना खिसकाव नहीं पाया जो मायने रखता हो।"
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 153,
-   "problem": "“अन्य मंदियों” can be read as other economic downturns. The comparison is with other slowdowns in block production.",
-   "fix": "तो क्या शुल्क वैसे ही बढ़ते हैं जैसे दूसरी बार ब्लॉक धीमे आने के बाद बढ़ते हैं?"
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 157,
-   "problem": "“हमारे काम करने का तरीका नया है?” asks whether the method itself is new, not whether it is new to the reader.",
-   "fix": "<b>क्या आप पहली बार हमारे काम करने के तरीके के बारे में पढ़ रहे हैं?</b>"
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 158,
-   "problem": "“दोबारा जाँच” does not distinguish rerunning the analysis from checking a finding a second time.",
-   "fix": "<a href=\"/methods/\">हमारी पद्धति: हर निष्कर्ष को कैसे परखा जाता है, उसका विश्लेषण कैसे दोबारा चलाया जाता है और उसकी समीक्षा कैसे होती है।</a>"
-  },
-  {
-   "id": "F44",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“ln घटा विंडो 14 पर” does not clearly say that the fitted line is evaluated at window 14 and that its value is subtracted. “विंडो 2 से 6 से विंडो 7” similarly obscures the distinction between fitting and evaluation windows for the placebo.",
-   "fix": "H1: हर अवधि में 14 विंडो हैं, जिनमें से हर एक में 144 ब्लॉक-अंतराल हैं। अंतिम अधिकता = आखिरी विंडो की अवधि का ln, जिसमें से विंडो 9 से 13 पर फ़िट की गई सीधी रेखा का विंडो 14 पर मान घटाया जाता है। प्लेसीबो = विंडो 2 से 6 पर फ़िट की गई रेखा से विंडो 7 के लिए यही गणना; D1 = अंतिम अधिकता − प्लेसीबो।"
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“अवधि का विस्तार” does not identify the denominator as elapsed time. “सीमा नहीं छुई” can refer to exact equality at an endpoint rather than whether the clamp took effect.",
-   "fix": "“1,209,600 सेकंड ÷ अवधि में बीता समय; अनुपात को ¼–4 के दायरे में सीमित किया जाता है”; “पुष्टि की किसी अवधि में यह सीमा लागू नहीं करनी पड़ी (अन्वेषण की एक अवधि में लागू करनी पड़ी)।”"
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“एक सेकंड पर रोक देता है” can mean the code stops at one second. The code sets a non-positive duration to one second.",
-   "fix": "कोड किसी भी शून्य या ऋणात्मक विंडो अवधि का मान एक सेकंड कर देता है; दोनों हिस्सों में किसी विंडो के लिए ऐसा करने की ज़रूरत नहीं पड़ी।"
-  },
-  {
-   "id": "F47",
-   "severity": "critical",
-   "segment": 168,
-   "problem": "“दोनों खारिज पढ़े जाएँगे” reads as a prospective formal decision. The English gives the classification the exploration results would receive if the same rules were applied.",
-   "fix": "अन्वेषण: H1 −0.0080, H2 −48 सेकंड; इन्हीं निर्णय नियमों के तहत दोनों ‘खारिज’ की श्रेणी में आते।"
-  },
-  {
-   "id": "F48",
-   "severity": "major",
-   "segment": 173,
-   "problem": "“वही आँकड़ा” can mean the very same numerical value. The English refers to the same benchmark calculated using the other half's spread, yielding different values.",
-   "fix": "फ़्रीज़ किया गया विश्लेषण पुष्टि वाले आधे हिस्से के फैलाव से निकाले गए इसी मानदंड के आँकड़े भी देता है: 3.4% (लॉग में 0.033) और 80 सेकंड।"
-  },
-  {
-   "id": "F49",
-   "severity": "critical",
-   "segment": 174,
-   "problem": "“अलग-अलग तय किए गए” reads as saying the tests were designed or chosen separately. Here it is the decision on each test that was made separately.",
-   "fix": "<b>दो परीक्षण,</b> हर परीक्षण पर अलग से निर्णय लिया गया; एक से अधिक परीक्षण करने के लिए किसी सांख्यिकीय समायोजन की घोषणा नहीं की गई, न ही ऐसा कोई समायोजन लागू किया गया।"
-  },
-  {
-   "id": "F50",
-   "severity": "critical",
-   "segment": 176,
-   "problem": "“प्रतिशत समय” can mean a percentage of total time. H1 is converted to a percentage difference in time, and 3.94% is the equivalent of the upper bound expressed in log units.",
-   "fix": "<b>इकाइयाँ:</b> H1 एक लॉग अनुपात है (इस पृष्ठ पर इसे समय में प्रतिशत अंतर के रूप में दिया गया है: लॉग में 0.0386 की ऊपरी सीमा समय में 3.94% के अंतर के बराबर है); H2 सेकंड में है।"
-  },
-  {
-   "id": "F51",
-   "severity": "major",
-   "segment": 178,
-   "problem": "“अनुमान” does not distinguish inference from a numerical estimate. “उसमें शर्तें जोड़ें” also describes adding terms to a finding, not later evidence qualifying its scope or applicability.",
-   "fix": "“सांख्यिकीय निष्कर्ष गिने गए डेटा से आगे जाता है और उसके लिए सांख्यिकीय जाँच की जाती है”; “स्थिति तभी बदलती है जब बाद के साक्ष्य किसी निष्कर्ष की पुनरावृत्ति दिखाएँ, उसके लागू होने पर कोई सीमा या शर्त दिखाएँ, या उसका खंडन करें; यह रिपोर्ट कभी दोबारा नहीं लिखी जाती।”"
-  },
-  {
-   "id": "F52",
-   "severity": "critical",
-   "segment": 182,
-   "problem": "“एक-दूसरे को काटने वाला व्यवहार” does not clearly say that the effects of different pools' actions may cancel out. “अकेले प्रभाव” obscures the caveat about isolated effects.",
-   "fix": "यह अनसुलझा है कि क्या अलग-अलग पूलों के व्यवहार के असर एक-दूसरे को रद्द करके छोटे या इक्का-दुक्का प्रभावों को छिपा देते हैं।"
-  },
-  {
-   "id": "F53",
-   "severity": "critical",
-   "segment": 184,
-   "problem": "“आखिरी ब्लॉक में आने वाले अंतराल” and “उससे निकलने वाले अंतराल” leave the endpoints of the two intervals unclear in the formal definition.",
-   "fix": "<b>टाइमस्टैम्प खिसकाव:</b> पिछले ब्लॉक से आखिरी ब्लॉक तक के अंतराल में से आखिरी ब्लॉक से अगले ब्लॉक तक का अंतराल घटाएँ और अंतर का आधा लें। घटाने से पहले दूसरे अंतराल को पुरानी कठिनाई के हिसाब से समायोजित किया जाता है। आखिरी ब्लॉक में असली समय से बाद का टाइमस्टैम्प दर्ज करने पर यह माप बढ़ता है।"
-  },
-  {
-   "id": "F54",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“हमने देखने से पहले क्या परखा” suggests the tests were run before looking at the data. The section is about what was set in advance, not about when the tests were run.",
-   "fix": "डेटा देखने से पहले तय किए गए परीक्षण"
-  },
-  {
-   "id": "F55",
-   "severity": "critical",
-   "segment": 237,
-   "problem": "“शून्य को बाहर रखना” can sound like deliberately removing zero, rather than an interval not including it. This obscures the distinction between the observed interval and the frozen decision rule.",
-   "fix": "पुष्टि वाले आधे हिस्से में H2 के अंतराल में शून्य शामिल नहीं है, लेकिन अन्वेषण वाले आधे हिस्से में शामिल है। अंतराल में शून्य का न होना फ़्रीज़ किए गए निर्णय नियमों में शामिल नहीं था। इसलिए हम इसे तय सीमा से छोटा खिसकाव बताते हैं, जिसकी पुनरावृत्ति नहीं हुई।"
-  },
-  {
-   "id": "F56",
-   "severity": "critical",
-   "segment": 238,
-   "problem": "“225,000, 500,000 और 700,000 पर ऊँचाई के दायरे” does not say that those block heights are cutoffs defining the ranges. “औसत अधिकता 5.1% धीमी थी” incorrectly makes the excess itself slower.",
-   "fix": "2018 से 2021 के कालखंड में (ब्लॉक 500,000 से 699,999; कालखंडों के दायरे ब्लॉक ऊँचाई 225,000, 500,000 और 700,000 पर बाँटे गए हैं), परीक्षण वाले हिस्से में आखिरी दिन की औसत अधिकता का माप 5.1% धीमापन दिखाता था (49 अवधियाँ)।"
-  },
-  {
-   "id": "F57",
-   "severity": "critical",
-   "segment": 239,
-   "problem": "“लिया गया हो तो” makes the mid-period comparison sound hypothetical. The reported 0.6% is relative to the same measure taken at mid-period.",
-   "fix": "<b>आखिरी दो घंटे:</b> अवधि के आखिरी 12 ब्लॉक आखिरी दिन के बाकी हिस्से से 0.6% तेज़ आए, जब इस अंतर की तुलना अवधि के बीच में लिए गए इसी माप से की गई (दायरा −5.7% से +4.8%; वर्णनात्मक)।"
-  },
-  {
-   "id": "F58",
-   "severity": "critical",
-   "segment": 240,
-   "problem": "“आखिरी ब्लॉक में आने वाला ... उससे निकलने वाला” obscures which intervals can raise H2 without a change to the clock.",
-   "fix": "पिछले ब्लॉक से आखिरी ब्लॉक तक का अंतराल लंबा हो, या आखिरी ब्लॉक से अगले ब्लॉक तक का अंतराल छोटा हो, तो घड़ी का समय बदले बिना भी माप बढ़ता है।"
-  },
-  {
-   "id": "F59",
-   "severity": "critical",
-   "segment": 243,
-   "problem": "“दोनों हिस्सों के लिए एक जैसे परिणाम” can mean the two halves yield the same results as each other. The reproducibility claim is that each half's rerun exactly matches its own original results.",
-   "fix": "विश्लेषण केवल ब्लॉक ऊँचाई और समय के कॉलम पढ़ता है, इसलिए हम इन्हीं को प्रकाशित करते हैं। इन पर विश्लेषण दोबारा चलाने पर दोनों हिस्सों में से हर एक के मूल परिणाम हूबहू मिलते हैं।"
-  },
-  {
-   "id": "F60",
-   "severity": "critical",
    "segment": 245,
-   "problem": "“पहले ब्लॉक की तारीख” changes the quantity bounded by the proposal from the block's timestamp to a calendar date.",
-   "fix": "सीमित करता है कि किसी अवधि के पहले ब्लॉक का टाइमस्टैम्प पिछली अवधि के आखिरी ब्लॉक के टाइमस्टैम्प से कितना पहले का हो सकता है"
-  },
-  {
-   "id": "F61",
-   "severity": "major",
-   "segment": 246,
-   "problem": "“चेन डेटा पर धीमा पड़ने” attaches the data source to slowing down rather than to the test.",
-   "fix": "जिन अध्ययनों की हमने समीक्षा की, उनमें हमें ऐसा कोई परीक्षण नहीं मिला जिसमें चेन डेटा का इस्तेमाल करके देखा गया हो कि बिटकॉइन के कठिनाई रीसेट पर माइनिंग की रफ़्तार घटाई गई या टाइमस्टैम्प खिसकाए गए।"
-  },
-  {
-   "id": "F62",
-   "severity": "major",
-   "segment": 251,
-   "problem": "“किसी भी तरह देखने से पहले” does not identify what was not examined before the split. This audit item refers to looking at the data.",
-   "fix": "डेटा देखने से पहले दो बराबर हिस्सों में बँटवारा (विषम अवधियाँ अन्वेषण के लिए, सम अवधियाँ पुष्टि के लिए)"
-  },
-  {
-   "id": "F63",
-   "severity": "major",
-   "segment": 265,
-   "problem": "“बाहरी AI समीक्षा, पद्धति और संपादकीय” reads as a list of three separate items. Methods and editorial content are the two areas covered by the outside AI review.",
-   "fix": "पद्धति और संपादकीय पहलुओं की बाहरी AI समीक्षा"
+   "problem": "“सीमित करता है ... हमला बंद हो जाता है” can be read as saying BIP 54 already enforces the limit. The passage describes what the proposed change would do, not a protection already in effect.",
+   "fix": "<a href=\"https://bips.dev/54\">Consensus Cleanup प्रस्ताव (BIP 54)</a> में इस बात की सीमा तय करने का प्रस्ताव है कि किसी अवधि के पहले ब्लॉक का टाइमस्टैम्प पिछली अवधि के आखिरी ब्लॉक के टाइमस्टैम्प से कितना पहले का हो सकता है। यह बदलाव लागू होने पर अधिकांश कंप्यूटिंग शक्ति वाले माइनरों का टाइम-वार्प हमला रुक जाएगा।"
   }
  ],
  "could_not_verify": [
-  "The rendered charts, table cells absent from the supplied segments, and the contents of linked materials were not available for comparison."
+  "The linked protocol, code, datasets, and rendered tables and charts were not supplied. The review covers only the labels, values, and disclosures present in the supplied segments.",
+  "The supplied text does not establish whether “height” and “time” in segment 243 are literal dataset column names or descriptions. If they are literal names, the glossary requires retaining the exact identifiers."
  ],
  "responses": {}
 }

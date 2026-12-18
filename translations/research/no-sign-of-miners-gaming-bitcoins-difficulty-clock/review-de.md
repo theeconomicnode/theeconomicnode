@@ -1,104 +1,98 @@
 # Translation review: /de/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `2a73224df6e250cc40eee4a642ad47b047d87fc1319b339623c7f692eeab039b`; 27188 tokens in, 12761 out; about $0.09.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `34a27ac91629582d185a3e62672d3d68da7036a006263766304a5adfcb72be67`; 27255 tokens in, 11768 out; about $0.09.
 
 ## Verdict
 
-Nur nach den unten genannten Korrekturen als gekennzeichnete Übersetzung veröffentlichen. Die wichtigsten Änderungen betreffen die Aussagekraft der Befunde, die Zuordnung der Datenhälften und die Definition der Messgrößen. Die unter „could_not_verify“ genannten Passagen sind von diesem Urteil ausgenommen.
+Only after the fixes below. The German text needs to distinguish a shift in the recorded timestamp from an observed change to a clock, state the timestamp rules without reversing their direction, and make clear which results are exploratory and which come from the confirmation test.
 
 ## Findings
 
-- **F1** (major, segment 1): „Anpassung lockt Miner“ lässt offen, was angepasst wird und dass es um Bitcoin geht. „Lockt Miner“ klingt zudem so, als würde die Anpassung Miner anziehen, statt ihnen einen Anreiz zu geben, sie zu beeinflussen.  
-  Proposed fix: Bitcoins Schwierigkeitsanpassung bietet Minern einen Anreiz, sie zu beeinflussen. Kein Hinweis, dass sie es tun
-- **F2** (critical, segment 2): „Die nächste Anpassung zu erleichtern“ macht die Anpassung selbst leichter statt das Mining nach der Anpassung. „Effekte möglich“ ersetzt außerdem die ausdrückliche Aussage darüber, was die Studie nicht ausschließen kann.  
-  Proposed fix: Für 2009 bis 2026 gibt es keinen Beleg dafür, dass Bitcoin-Miner langsamer arbeiten oder die Uhr verstellen, um die Mining-Schwierigkeit bei der nächsten Anpassung zu senken. Kleine oder vereinzelte Effekte lassen sich nicht ausschließen.
-- **F3** (major, segment 4): „Lockt Miner“ beschreibt eher, dass die Regel Miner anzieht. Gemeint ist der Anreiz für Miner, die Anpassung zu beeinflussen.  
-  Proposed fix: Bitcoins Schwierigkeitsanpassung bietet Minern einen Anreiz, sie zu beeinflussen. Kein Hinweis, dass sie es tun
-- **F4** (major, segment 5): „Wie lange die letzten zwei Wochen gedauert haben“ klingt im Deutschen nach einer festen Zeitspanne. Gemeint ist die tatsächliche Dauer des nur ungefähr zweiwöchigen Anpassungszeitraums.  
-  Proposed fix: Etwa alle zwei Wochen macht Bitcoin diese Arbeit leichter oder schwerer, je nachdem, wie lange der vorige Anpassungszeitraum tatsächlich gedauert hat.
-- **F5** (major, segment 8): „Blöcke wurden vor Anpassungen nicht nennenswert langsamer“ schreibt die Verlangsamung den Blöcken selbst zu. Gemessen wurde, wie schnell die Blöcke aufeinanderfolgten.  
-  Proposed fix: Vor den Anpassungen folgten die Blöcke nicht nennenswert langsamer aufeinander
-- **F6** (critical, segment 27): In „ein um 5 % langsamerer letzter Tag als der Trend, der … die nächste Schwierigkeit … senken würde“ kann sich „der“ auf den Trend beziehen. Die Senkung um etwa 0,36 % wäre die Folge der angenommenen Verlangsamung am letzten Tag. „Vorgeschoben“ lässt zudem offen, ob der Zeitstempel früher oder später liegt.  
-  Proposed fix: Für die Verlangsamung: Die Blöcke kommen am letzten Tag 5 % langsamer als nach dem Trend zu erwarten. Unter sonst gleichen Bedingungen würde das die Schwierigkeit bei der nächsten Anpassung um etwa 0,36 % senken (5 % eines von vierzehn Tagen). Für die Uhr: ein Zeitstempel, der im Mittel um 600 Sekunden später liegt als erwartet; das entspricht dem üblichen Abstand zwischen zwei Blöcken.
-- **F7** (major, segment 30): „Letzter Zeitstempel vorgeschoben“ kann als Vorverlegung gelesen werden. Der positive Wert von +74 s steht dafür, dass der Zeitstempel später liegt, nicht früher.  
-  Proposed fix: Abweichung des letzten Zeitstempels (positiv = später): +74 s (+18 bis +132 s)
-- **F8** (major, segment 33): „Vorgeschoben“ kann bei einer Zeitangabe als Vorverlegung verstanden werden und damit die Richtung des positiven Werts umkehren.  
-  Proposed fix: <tspan font-weight="650">Abweichung des letzten Zeitstempels (positiv = später), Bestätigung:</tspan> +74 s (+18 bis +132 s)
-- **F9** (major, segment 35): „Letzter Zeitstempel vorgeschoben“ benennt keine eindeutige Vorzeichenkonvention. Der negative Wert bedeutet hier, dass der Zeitstempel früher statt später liegt.  
-  Proposed fix: <tspan font-weight="650">Abweichung des letzten Zeitstempels (positiv = später), Explorationshälfte:</tspan> −48 s (−103 bis +5 s)
-- **F10** (major, segment 36): „Letzter Zeitstempel vorgeschoben“ kann als Vorverlegung gelesen werden. Der positive Wert von +74 s steht dafür, dass der Zeitstempel später liegt, nicht früher.  
-  Proposed fix: Abweichung des letzten Zeitstempels (positiv = später): +74 s (+18 bis +132 s)
-- **F11** (major, segment 39): „Vorgeschoben“ kann bei einer Zeitangabe als Vorverlegung verstanden werden und damit die Richtung des positiven Werts umkehren.  
-  Proposed fix: <tspan font-weight="650">Abweichung des letzten Zeitstempels (positiv = später), Bestätigung:</tspan> +74 s (+18 bis +132 s)
-- **F12** (major, segment 41): „Letzter Zeitstempel vorgeschoben“ benennt keine eindeutige Vorzeichenkonvention. Der negative Wert bedeutet hier, dass der Zeitstempel früher statt später liegt.  
-  Proposed fix: <tspan font-weight="650">Abweichung des letzten Zeitstempels (positiv = später), Explorationshälfte:</tspan> −48 s (−103 bis +5 s)
-- **F13** (major, segment 52): „Vorgeschoben“ kann eine Vorverlegung bezeichnen. Die Tabellenzeile misst eine Abweichung, bei der positive Werte für spätere Zeitstempel stehen.  
-  Proposed fix: Abweichung des letzten Zeitstempels (Sekunden; positiv = später)
-- **F14** (major, segment 58): „Vorgeschoben“ kann eine Vorverlegung bezeichnen. Die Tabellenzeile misst eine Abweichung mit derselben Vorzeichenkonvention wie in der Bestätigungshälfte.  
-  Proposed fix: Abweichung des letzten Zeitstempels (Sekunden; positiv = später)
-- **F15** (critical, segment 64): „Innerhalb von etwa 1,5 % des Trends“ kann wie ein Anteil am Trendwert gelesen werden. Die Angabe bezeichnet die maximale ungefähre Abweichung vom Trend in beide Richtungen.  
-  Proposed fix: Jeder Tageswert weicht um höchstens etwa 1,5 % vom Trend des Zeitraums ab.
-- **F16** (critical, segment 79): „Das Wachstum der Rechenleistung … berücksichtigt“ setzt ein Wachstum als gegeben voraus. Die Gerade lässt laut Englisch lediglich zu, dass die Rechenleistung im Laufe des Zeitraums zunimmt.  
-  Proposed fix: (mit der ein möglicher Anstieg der Rechenleistung während des Zeitraums berücksichtigt werden kann)
-- **F17** (critical, segment 86): „Sie zeigen also keine jüngste Änderung“ kann als Befund gelesen werden, dass sich das Verhalten nicht geändert hat. Gemeint ist nur, dass diese Zahlen keine solche Änderung erkennen lassen.  
-  Proposed fix: Aus diesen Zahlen lässt sich daher keine Verhaltensänderung der Miner in jüngerer Zeit ablesen.
-- **F18** (critical, segment 111): „Die frühere Hälfte“ bezeichnet im Deutschen eine chronologisch frühere Datenhälfte. Gemeint ist die zuerst explorativ untersuchte Hälfte; die beiden Hälften bestehen aus abwechselnden Zeiträumen.  
-  Proposed fix: Die Epochen wurden vorab beschrieben, aber nicht einzeln getestet. In der zuerst explorativ untersuchten Hälfte ergaben sich andere Werte für die Epochen.
-- **F19** (critical, segment 120): „Über 470 Zeiträume“ kann als „mehr als 470“ gelesen werden. „Innerhalb von 2 % seines Trends“ macht zudem nicht klar, dass die 2 % eine Abweichung vom Trend bezeichnen.  
-  Proposed fix: Doch für die 470 Zeiträume seit Dezember 2009 lag die mittlere Abweichung vom jeweiligen Trend am letzten Tag vor der Anpassung in beiden Datenhälften innerhalb von ±2 % (−0,8 % in der einen, +1,6 % in der anderen).
-- **F20** (major, segment 123): Bei „Abstand zum letzten Block“ und „Abstand von ihm weg“ bleiben die Bezugspunkte unklar. Der englische Satz unterscheidet das Intervall vor dem letzten Block vom Intervall danach.  
-  Proposed fix: Ein größerer Zeitabstand vom vorletzten zum letzten Block oder ein kleinerer Zeitabstand vom letzten zum darauffolgenden Block erhöht den Messwert. Beides könnte auf Mining-Software oder auf Konventionen der Pools beim Übergang zwischen zwei Zeiträumen zurückgehen.
-- **F21** (major, segment 125): „Was beides unterscheiden könnte“ legt genau zwei Möglichkeiten fest, obwohl zuvor mehrere Erklärungen genannt werden. „Das könnte Verhalten finden“ macht zudem unklar, was die vorgeschlagene Auswertung leisten könnte.  
-  Proposed fix: Um diese Möglichkeiten auseinanderzuhalten, könnte man Blockzahlen und Zeitstempel für jeden Pool rund um jede Anpassung mit den Ankunftszeiten der Blöcke vergleichen, die andere Nodes unabhängig aufgezeichnet haben. So ließen sich möglicherweise Verhaltensweisen erkennen, die im Mittelwert verborgen bleiben; eine Absicht ließe sich damit aber nicht nachweisen.
-- **F22** (critical, segment 132): „Schließen wir die Rechenleistung aus den Blockzeiten“ kann so gelesen werden, als werde die Rechenleistung aus den Daten ausgeschlossen. Tatsächlich wird aus den Blockzeiten auf die Rechenleistung geschlossen, statt sie direkt zu beobachten.  
-  Proposed fix: Blöcke treffen zu zufälligen Zeitpunkten ein. Deshalb schließen wir aus den Blockzeiten auf die Rechenleistung, statt sie direkt zu beobachten.
-- **F23** (major, segment 134): „Die Bereiche behandeln jeden Zeitraum als unabhängig“ lässt offen, welche Bereiche gemeint sind und wo die Unabhängigkeit vorausgesetzt wird. Gemeint ist die Berechnung der Unsicherheitsintervalle.  
-  Proposed fix: Bei der Berechnung der Intervalle wird jeder Zeitraum als unabhängig behandelt. Wenn die Werte benachbarter Zeiträume gemeinsam schwanken, ist die tatsächliche Unsicherheit etwas größer.
-- **F24** (major, segment 136): „Zeitabfolge“ bezeichnet die Reihenfolge von Ereignissen. Hier geht es darum, wann Blöcke eintreffen beziehungsweise welche Zeiten für sie erfasst werden, nicht um ihre Reihenfolge.  
-  Proposed fix: Dort waren die Blockzeiten die Ursache. Hier lautete die Frage, ob Miner die Blockzeiten selbst beeinflussen.
-- **F25** (major, segment 158): „Jeder Befund … erneut durchgeführt“ behandelt den Befund als Vorgang. Wiederholt wird die Analyse, nicht der daraus hervorgegangene Befund.  
-  Proposed fix: <a href="/methods/">Unsere Methoden: wie wir jeden Befund testen, die zugehörige Analyse erneut ausführen und den Befund prüfen.</a>
-- **F26** (major, segment 168): „Aufteilung vor jedem Blick“ kann eine wiederholte Aufteilung vor jeder Sichtung bezeichnen. Beschrieben wird die einmalige Aufteilung vor der ersten Sichtung.  
-  Proposed fix: Aufteilung vor der ersten Sichtung der Daten:
-- **F27** (critical, segment 168): „Minus einer an die Fenster 9 bis 13 angepassten Geraden bei Fenster 14“ lässt offen, ob Fenster 14 in die Anpassung eingeht, und benennt den abzuziehenden Wert nicht eindeutig. Abgezogen wird der für Fenster 14 geschätzte Wert, nicht die Gerade selbst.  
-  Proposed fix: Endüberschuss = ln der Dauer des letzten Fensters abzüglich des Werts, den die an die Fenster 9 bis 13 angepasste Gerade für Fenster 14 ergibt
-- **F28** (critical, segment 168): „Näherungswert“ kann S als ungefähre Schätzung einer tatsächlichen Uhrenänderung erscheinen lassen. Das Englische kennzeichnet S als indirekte Kenngröße, nicht als Messung einer Änderung der Uhr.  
-  Proposed fix: S ist eine indirekte Kenngröße in Sekunden, keine Messung einer Änderung der Uhr.
-- **F29** (major, segment 168): „Erreichte die Begrenzung“ kann bedeuten, dass ein Wert genau auf einer Grenze lag. Gemeint ist, ob die Begrenzungsregel angewandt werden musste.  
-  Proposed fix: Bei keinem Bestätigungszeitraum griff die Begrenzung auf ¼–4 (bei einem Explorationszeitraum griff sie).
-- **F30** (critical, segment 168): „10.000 Ziehungen“ kann einzelne Ziehungen von Zeiträumen meinen. Die Zahl bezeichnet vollständige Bootstrap-Stichproben.  
-  Proposed fix: 95-%-Intervalle per Perzentil-Bootstrap über Zeiträume (10.000 Bootstrap-Stichproben, Seed 19)
-- **F31** (critical, segment 172): „Mindestens der Schwelle entspricht“ verbindet eine Untergrenze mit einem Verb, das Gleichheit ausdrückt. Die Entscheidungsregel erfasst ausdrücklich auch Schätzungen oberhalb der Schwelle.  
-  Proposed fix: gestützt, wenn die Schätzung die Schwelle erreicht oder überschreitet und die untere 95-%-Grenze über 0 liegt
-- **F32** (critical, segment 173): „Denselben Wert“ bedeutet, dass beide Hälften denselben Zahlenwert ergeben. Gemeint ist derselbe Richtwert, berechnet aus der jeweiligen Streuung, mit unterschiedlichen Zahlenwerten.  
-  Proposed fix: Die eingefrorene Analyse gibt auch an, wie hoch dieser Richtwert auf Grundlage der Streuung in der Bestätigungshälfte ausfällt: 3,4 % (0,033 auf der logarithmischen Skala) und 80 s.
-- **F33** (critical, segment 176): „Prozent der Zeit“ klingt nach einem Anteil an der Gesamtdauer statt nach einer prozentualen Abweichung der Dauer. „Logarithmisches Verhältnis“ benennt zudem nicht eindeutig den Logarithmus eines Verhältnisses.  
-  Proposed fix: <b>Einheiten:</b> H1 ist der Logarithmus eines Verhältnisses von Zeitdauern (die Seite rechnet ihn in eine prozentuale Abweichung der Dauer um: Die Obergrenze 0,0386 entspricht 3,94 %); H2 wird in Sekunden angegeben.
-- **F34** (critical, segment 184): „Ein später als die wahre Zeit geschriebener Zeitstempel“ kann heißen, dass der Schreibvorgang später stattfindet. Entscheidend ist, welche Zeit der Zeitstempel angibt. „Abstand von ihm weg“ benennt außerdem das zweite Intervall nicht eindeutig.  
-  Proposed fix: <b>Zeitstempel-Verschiebung:</b> die Hälfte der Differenz zwischen dem Zeitabstand vom vorletzten zum letzten Block und dem Zeitabstand vom letzten zum darauffolgenden Block, wobei der zweite Abstand auf die alte Schwierigkeit skaliert wird. Ein Zeitstempel, der eine spätere als die tatsächliche Zeit angibt, erhöht diesen Messwert.
-- **F35** (major, segment 185): „Was wir getestet haben, bevor wir hinsahen“ klingt so, als sei der Test vor der Sichtung bereits durchgeführt worden. Vor der Sichtung der Bestätigungsdaten wurde festgelegt, was getestet werden sollte.  
-  Proposed fix: Was wir vor der Sichtung der Bestätigungsdaten für den Test festlegten
-- **F36** (major, segment 190): „Bestätigt in Bitcoin-Block“ benennt nicht klar, was bestätigt wurde. Der Block belegt den Zeitstempel des Manifests; er bestätigt kein Studienergebnis.  
-  Proposed fix: <b>14. Dezember, 21:38:</b> Der Zeitstempel des Manifests wurde eingereicht; <b>22:13:</b> Der Zeitstempel wurde in Bitcoin-Block 980.194 belegt.
-- **F37** (major, segment 191): „Durch ein Tor, das zuerst die Bestätigung prüft“ macht weder die vorgeschaltete Prüfung noch ihren Gegenstand verständlich. Geprüft wurde der Nachweis der Zeitstempelung.  
-  Proposed fix: <b>15. Dezember, 00:24:28:</b> Erster Ausführungsversuch mit der geraden Hälfte, mit vorgeschalteter Prüfung des Zeitstempelnachweises. Der Versuch brach ab, bevor Ausgaben geschrieben wurden (der Ausgabeordner fehlte).
-- **F38** (critical, segment 238): „Höhenbereiche bei 225.000, 500.000 und 700.000“ lässt nicht erkennen, dass diese Blockhöhen die Epochen voneinander abgrenzen. „Bestätigendes Ergebnis“ kann außerdem bedeuten, dass das Ergebnis eine Hypothese stützt; gemeint ist ein Ergebnis aus dem vorab festgelegten Bestätigungstest.  
-  Proposed fix: Für 2018 bis 2021 (Blöcke 500.000 bis 699.999; die Epochen sind durch die Blockhöhen 225.000, 500.000 und 700.000 voneinander abgegrenzt) betrug die mittlere Verlangsamung am letzten Tag in der getesteten Hälfte 5,1 % (49 Zeiträume). Das ist ein deskriptiver Mittelwert für eine Teilgruppe, ohne Intervall und ohne Test, und kein Ergebnis eines Bestätigungstests. Das Protokoll sieht nur einen Test der gemeinsamen Schätzung über alle Zeiträume der Bestätigungshälfte vor. In der explorativ untersuchten Hälfte lag der Wert für dieselbe Epoche bei 0,8 %. Die Werte einzelner Epochen unterliegen stärkeren Zufallsschwankungen; das Ergebnis der Bestätigungsanalyse stammt aus dem Test über alle Zeiträume der Bestätigungshälfte.
-- **F39** (major, segment 240): „Abstand zum letzten Block“ und „Abstand von ihm weg“ benennen nicht eindeutig das jeweils andere Ende der beiden Intervalle.  
-  Proposed fix: Ein größerer Zeitabstand vom vorletzten zum letzten Block oder ein kleinerer Zeitabstand vom letzten zum darauffolgenden Block erhöht den Messwert, auch wenn sich an der Uhr nichts ändert.
-- **F40** (major, segment 242): „Nach der Bestätigung“ kann hier fälschlich als Bestätigung des Studienergebnisses verstanden werden. Gemeint ist der vorherige Nachweis der Zeitstempelung.  
-  Proposed fix: (00:24:28 UTC, 15. Dezember 2026, nachdem der Zeitstempel am 14. Dezember um 22:13 UTC belegt worden war)
-- **F41** (major, segment 251): „Vor jedem Blick“ kann eine wiederholte Aufteilung nahelegen; „ungerade Zeiträume explorieren, gerade bestätigen“ macht die Zeiträume selbst zu Handelnden. Der Eintrag dokumentiert die einmalige vorab erfolgte Zuordnung.  
-  Proposed fix: Daten vor der ersten Sichtung in zwei Hälften aufgeteilt (ungerade Zeiträume zur Exploration, gerade zur Bestätigung)
-- **F42** (major, segment 256): „Bestätigt in Block 980.194“ lässt den Gegenstand der Bestätigung offen. Belegt wurde der Zeitstempel des Manifests.  
-  Proposed fix: Erledigt (14. Dezember 2026; Zeitstempel in Block 980.194 belegt)
-- **F43** (major, segment 265): „Externe KI-Prüfung, Methoden und Redaktion“ kann als Aufzählung dreier unabhängiger Punkte gelesen werden. Methodik und Redaktion bezeichnen die beiden Bereiche der externen KI-Prüfung.  
-  Proposed fix: Externe KI-Prüfung (methodisch und redaktionell)
-- **F44** (major, segment 266): „Methoden und Redaktion, mit unseren Antworten“ benennt nicht, dass die Antworten zu den methodischen und redaktionellen Prüfungen gehören; „Redaktion“ kann als beteiligte Stelle gelesen werden.  
-  Proposed fix: Erledigt (15. Dezember 2026): methodische und redaktionelle Prüfung, mit unseren Antworten
-- **F45** (major, segment 275): „Aufgelistet bei jeder Studie“ verlegt die Auflistung zu den einzelnen Studien. Auf der verlinkten Seite stehen die gemeinsamen Definitionen jeweils zusammen mit allen Studien, die sie verwenden.  
-  Proposed fix: Auf unserer <a href="/methods/measures/">Seite zu den Maßen</a> finden Sie die gemeinsamen Definitionen, jeweils mit einer Liste aller Studien, die sie verwenden.
+- **F1** (major, segment 1): “Bitcoins Anpassung lockt Miner” can mean that an unspecified change attracts miners to Bitcoin. The English says the mining difficulty reset presents an opportunity that miners might be tempted to exploit.  
+  Proposed fix: Bitcoins Schwierigkeitsanpassung bringt Miner in Versuchung. Kein Hinweis, dass sie der Versuchung nachgeben
+- **F2** (major, segment 2): “Bitcoins nächste Anpassung ... erleichtern” reads as making the adjustment itself easier, rather than making mining easier after the next difficulty reset.  
+  Proposed fix: Für 2009 bis 2026 gibt es keinen Beleg dafür, dass Bitcoin-Miner das Mining verlangsamen oder Zeitstempel verschieben, damit die Schwierigkeit bei der nächsten Anpassung geringer ausfällt. Kleine oder vereinzelte Effekte lassen sich nicht ausschließen.
+- **F3** (major, segment 4): “lockt Miner” suggests attracting miners rather than tempting them to act, and “es” in “dass sie es ausnutzen” has no clear referent.  
+  Proposed fix: Bitcoins Schwierigkeitsanpassung bringt Miner in Versuchung. Kein Hinweis, dass sie der Versuchung nachgeben
+- **F4** (major, segment 5): “wie lange die letzten zwei Wochen gedauert haben” reads as the length of two calendar weeks. The variable is the time it took to produce the preceding period’s blocks.  
+  Proposed fix: Etwa alle zwei Wochen macht Bitcoin diese Arbeit leichter oder schwerer, je nachdem, wie lange es gedauert hat, die Blöcke des vorherigen Zeitraums zu erzeugen.
+- **F5** (major, segment 9): “Zentrale Ergebnisse” labels this section as results rather than key findings; the glossary term for a finding is “Befund”.  
+  Proposed fix: Zentrale Befunde
+- **F6** (critical, segment 12): “Verschiebung der Uhr” makes the finding sound like a measurement of a clock adjustment. The measured quantity concerns the final recorded timestamp.  
+  Proposed fix: <b>Keine nennenswerte Verschiebung des letzten Zeitstempels:</b>
+- **F7** (major, segment 18): “Bitcoins Chain” uses an untranslated term for the blockchain instead of the glossary term.  
+  Proposed fix: den nächsten Block an Bitcoins Blockchain anzuhängen
+- **F8** (major, segment 22): “gemeinsam gewinnen könnten, wenn sie sich zurückhalten” attaches the collective element to the gain. The English explicitly contrasts everyone benefiting if they hold back together with one competitor bearing the cost of holding back alone.  
+  Proposed fix: Dasselbe Rätsel zeigt sich überall dort, wo alle Konkurrenten profitieren könnten, wenn sie sich gemeinsam zurückhielten, aber jeder, der sich allein zurückhält, dafür selbst die Kosten trägt.
+- **F9** (major, segment 24): “dauerte der letzte Tag ... länger” can read as a calendar day becoming longer. The comparison is between the times needed to produce the blocks in the final day-sized window and in earlier windows.  
+  Proposed fix: Würden viele Miner nachlassen, würde die Erzeugung der Blöcke am letzten Tag eines Zeitraums länger dauern als an den Tagen davor.
+- **F10** (critical, segment 25): “bis zu zwei Stunden vor der Uhr des Netzwerks” and “vorzudatieren” can be read as assigning an earlier time. The rule described permits a timestamp up to two hours later than the network clock.  
+  Proposed fix: Der zweite Hebel ist billiger. Für die Anpassung zählt der Zeitstempel des letzten Blocks, und nach Bitcoins Regeln darf der Zeitstempel eines Blocks bis zu zwei Stunden später liegen als die Zeit, die die Netzwerkuhr anzeigt. Ein späterer Zeitstempel für den letzten Block lässt den Zeitraum länger erscheinen, ohne dass etwas abgeschaltet werden muss.
+- **F11** (critical, segment 26): “die Daten ... niedrig halten” does not identify timestamps, and “weit vordatieren” leaves the direction unclear. “Verschiebung eines Blocks” also changes the object of the permitted two-hour shift from the timestamp to the block itself.  
+  Proposed fix: Wenn Miner mit der Mehrheit der Rechenleistung diesen zweiten Hebel bis zum Äußersten nutzen, entsteht der „Time-Warp“-Angriff: Sie halten die Zeitstempel während eines Zeitraums niedrig, geben nur dem letzten Block einen deutlich späteren Zeitstempel und senken so die Schwierigkeit von Zeitraum zu Zeitraum. Eine vorgeschlagene Regeländerung, das <a href="https://bips.dev/54">Consensus Cleanup (BIP 54)</a>, würde diesen Angriff verhindern: Der Zeitstempel des ersten Blocks eines Zeitraums dürfte höchstens zwei Stunden früher liegen als der des unmittelbar vorhergehenden Blocks. Der Zeitstempel eines einzelnen Blocks dürfte wie bisher um zwei Stunden nach vorne verschoben werden. Diese Studie misst, wie sich das Netzwerk tatsächlich verhalten hat. Sie testet nicht, ob ein Time-Warp-Angriff durch eine Mehrheit der Rechenleistung möglich ist.
+- **F12** (critical, segment 27): “ein letzter Tag, der um 5 % langsamer ist” does not clearly identify the block-production duration as the quantity measured. “600 Sekunden später gesetzter Zeitstempel” can refer to when the timestamp was written rather than to the time it records.  
+  Proposed fix: Für das Bremsen: eine um 5 % längere Dauer der Blockerzeugung am letzten Tag gegenüber dem Trend; unter sonst gleichen Bedingungen würde das die Schwierigkeit bei der nächsten Anpassung um etwa 0,36 % senken (5 % eines von vierzehn Tagen). Für die Uhr: ein Zeitstempel, der im Mittel einen um 600 Sekunden späteren Zeitpunkt angibt; das entspricht dem üblichen Abstand zwischen zwei Blöcken.
+- **F13** (critical, segment 30): In the chart description, “letzter Zeitstempel später gesetzt” can mean the act of setting it happened later. The estimate concerns a shift in the recorded time.  
+  Proposed fix: Verschiebung des letzten Zeitstempels: +74 s (+18 bis +132 s)
+- **F14** (critical, segment 33): “Letzter Zeitstempel später gesetzt” labels the estimate as later setting of the timestamp rather than a shift in the recorded time.  
+  Proposed fix: <tspan font-weight="650">Verschiebung des letzten Zeitstempels, Bestätigung:</tspan> +74 s (+18 bis +132 s)
+- **F15** (critical, segment 35): “Letzter Zeitstempel später gesetzt” asserts a later setting even though the estimate is negative. The label needs to name the signed shift, not assert a direction or an act of setting.  
+  Proposed fix: <tspan font-weight="650">Verschiebung des letzten Zeitstempels, Explorationshälfte:</tspan> −48 s (−103 bis +5 s)
+- **F16** (critical, segment 36): In the chart description, “letzter Zeitstempel später gesetzt” can mean the act of setting it happened later. The estimate concerns a shift in the recorded time.  
+  Proposed fix: Verschiebung des letzten Zeitstempels: +74 s (+18 bis +132 s)
+- **F17** (critical, segment 39): “Letzter Zeitstempel später gesetzt” labels the estimate as later setting of the timestamp rather than a shift in the recorded time.  
+  Proposed fix: <tspan font-weight="650">Verschiebung des letzten Zeitstempels, Bestätigung:</tspan> +74 s (+18 bis +132 s)
+- **F18** (critical, segment 41): “Letzter Zeitstempel später gesetzt” asserts a later setting even though the estimate is negative. The label needs to name the signed shift, not assert a direction or an act of setting.  
+  Proposed fix: <tspan font-weight="650">Verschiebung des letzten Zeitstempels, Explorationshälfte:</tspan> −48 s (−103 bis +5 s)
+- **F19** (critical, segment 52): “Letzter Zeitstempel später gesetzt” makes the seconds sound like a delay in setting the timestamp, rather than a shift in the time recorded.  
+  Proposed fix: Verschiebung des letzten Zeitstempels (Sekunden)
+- **F20** (critical, segment 58): “Letzter Zeitstempel später gesetzt” presupposes a later setting. This row reports a signed shift in the exploration data.  
+  Proposed fix: Verschiebung des letzten Zeitstempels (Sekunden)
+- **F21** (major, segment 63): “In der Hälfte, die wir zuerst untersucht haben” identifies only which half came first, not that its −0.8% figure came from exploration rather than a second test.  
+  Proposed fix: In der Hälfte, die wir zuerst explorativ untersucht haben, lag der Wert bei −0,8 %.
+- **F22** (major, segment 64): “Jeder Tag liegt weicht” leaves two conflicting verbs in the sentence that states how far the daily values depart from the trend.  
+  Proposed fix: Tag für Tag betrachtet ist das Zwei-Wochen-Profil nahezu flach: Jeder Tag weicht um höchstens etwa 1,5 % vom Trend des Zeitraums ab.
+- **F23** (major, segment 79): “die zulässt, dass die Rechenleistung ... wächst” says the fitted line permits computing power to grow. The point is that the comparison accounts for possible growth during the period.  
+  Proposed fix: verglichen mit einer Geraden durch alle vierzehn Tage (damit wird ein möglicher Anstieg der Rechenleistung während des Zeitraums berücksichtigt)
+- **F24** (major, segment 84): “Ein kleiner Schub an der Uhr” suggests a physical clock adjustment. This section reports a small shift in the recorded timestamp, without identifying a cause.  
+  Proposed fix: Eine kleine Verschiebung des letzten Zeitstempels
+- **F25** (critical, segment 86): “zuerst untersucht” omits the exploratory status of the −12-second comparison. “Keine jüngste Änderung” can also suggest the most recent of a series of changes, rather than no evidence of a change in recent years.  
+  Proposed fix: In der Hälfte, die wir zuerst explorativ untersucht haben, lag der Wert für 2022 bis 2026 bei −12 Sekunden. Die Zahlen zeigen also keine Veränderung im Verhalten der Miner in jüngerer Zeit.
+- **F26** (major, segment 125): “Blockzahlen” can be read as block numbers or heights. The proposed check needs counts of blocks by pool, along with the corresponding timestamps.  
+  Proposed fix: Was diese Möglichkeiten unterscheiden könnte: die Anzahl der Blöcke je Pool rund um jede Anpassung und die zugehörigen Zeitstempel, verglichen mit den Ankunftszeiten der Blöcke, die andere Nodes unabhängig aufgezeichnet haben.
+- **F27** (major, segment 127): “eine gemeinsame Belohnung” can be read as a shared block reward, a term already used in the article. The shared benefit here is easier mining; the cost falls on the miners who slow down.  
+  Proposed fix: Wenn Miner gemeinsam langsamer minen, profitieren nach Bitcoins Schwierigkeitsregel alle Miner vom leichteren Mining. Die Kosten tragen jedoch diejenigen, die tatsächlich langsamer minen.
+- **F28** (major, segment 134): “Die Bereiche behandeln jeden Zeitraum als unabhängig” does not clearly identify the intervals or their assumption. “Bewegen sich benachbarte Zeiträume gemeinsam” describes the periods themselves as moving, rather than their measurements varying together.  
+  Proposed fix: <b>Abhängigkeit zwischen Zeiträumen.</b> Bei der Berechnung der Intervalle wird jeder Zeitraum als unabhängig behandelt. Wenn die Messwerte benachbarter Zeiträume gemeinsam schwanken, ist die tatsächliche Unsicherheit etwas größer.
+- **F29** (major, segment 145): “Ein um 5 % langsamerer letzter Tag” leaves unclear what takes 5% longer. “Solange sie aus sind” refers grammatically to the miners, although it is their machines that are off.  
+  Proposed fix: Braucht die Erzeugung der Blöcke am letzten Tag 5 % länger, würde die Schwierigkeit bei der nächsten Anpassung unter sonst gleichen Bedingungen um etwa 0,36 % sinken, sodass jede Arbeitseinheit zwei Wochen lang etwas mehr Blöcke findet. Miner, die ihre Maschinen abschalten, verzichten auf die Blöcke, die sie während der Stillstandszeit selbst finden könnten; der Großteil des Gewinns geht an alle anderen.
+- **F30** (major, segment 152): In “unseren früheren Studien, die noch keine Studie getestet hat”, the relative clause can attach to the earlier studies. It is the proposed connections that have not been tested.  
+  Proposed fix: Noch keine Studie hat diese möglichen Verbindungen zwischen dem vorliegenden Ergebnis und unseren früheren Studien geprüft. Jede davon ist eine Frage, kein Befund. Die Fragen fließen in unsere Liste künftiger Studien ein.
+- **F31** (major, segment 158): “jeder Befund ... erneut durchgeführt” treats the finding itself as something performed a second time. What is rerun is the analysis behind it.  
+  Proposed fix: <b>Sehen Sie, wie die Forschung abläuft.</b> <a href="/methods/">Unsere Methoden: Wie wir jeden Befund testen, die zugrunde liegende Analyse erneut ausführen und den Befund prüfen.</a>
+- **F32** (critical, segment 168): “ln der Dauer des letzten Fensters minus des Werts” can put the subtraction inside the logarithm. H1 subtracts the fitted value from the log duration. In the period formula, “Höhe” should also explicitly name the glossary quantity “Blockhöhe”.  
+  Proposed fix: Schwierigkeitszeiträume e = Blockhöhe ÷ 2.016; Endüberschuss = ln(Dauer des letzten Fensters) minus der für Fenster 14 geschätzte Wert der an die Fenster 9 bis 13 angepassten Geraden
+- **F33** (critical, segment 178): “widerlegen” raises the bar for changing a finding’s status: the English requires later evidence to contradict the finding, not conclusively refute it. “Chain” also departs from the glossary.  
+  Proposed fix: Eine Beobachtung zählt, was die Blockchain zeigt. Der Status ändert sich nur, wenn spätere Belege einen Befund replizieren, einschränken oder ihm widersprechen; dieser Bericht wird nie umgeschrieben.
+- **F34** (major, segment 184): “einer ... teilbaren Höhe” leaves the block-height reference implicit, and “sie erhöht” does not clearly say what a later timestamp increases. It increases the defined measure, not the true time.  
+  Proposed fix: beginnend bei einer durch 2.016 teilbaren Blockhöhe; sodass ein Zeitstempel, der eine spätere als die tatsächliche Zeit angibt, diesen Messwert erhöht.
+- **F35** (critical, segment 185): “Was wir getestet haben, bevor wir hinsahen” says the tests were run before the researchers looked. The sequence below says the tests were fixed before the confirmation data were examined, then run on those data.  
+  Proposed fix: Welche Tests wir vor der Sichtung der Bestätigungsdaten festgelegt haben
+- **F36** (critical, segment 187): “vor jeder Analyse” can mean the split was made again before each analysis. The English records one split, before any analysis had taken place.  
+  Proposed fix: <b>14. Dezember, 21:21:</b> Noch bevor irgendeine Analyse stattfand, wurde die Aufteilung in einer datierten Datei festgehalten: ungerade Zeiträume zur Exploration, gerade Zeiträume zur Bestätigung.
+- **F37** (critical, segment 238): “der gepoolte Test ist das bestätigende Ergebnis” can imply that the pooled test confirms the era-specific slowdown. The English says only the pooled result is confirmatory; the era estimate is descriptive and untested.  
+  Proposed fix: Das ist ein deskriptiver Teilgruppenmittelwert, ohne Intervall und ohne Test, und kein Ergebnis der Bestätigungsanalyse: Das Protokoll prüft nur die gemeinsame Schätzung über die gesamte Bestätigungshälfte. In der explorativ untersuchten Hälfte lag der Wert für dieselbe Epoche bei 0,8 %. Schätzungen für einzelne Epochen sind mit viel Zufallsschwankung behaftet; allein der Test über die gesamte Bestätigungshälfte liefert das Bestätigungsergebnis.
+- **F38** (major, segment 245): “Chain-Daten” does not use the glossary term for the blockchain and obscures the distinction between public blockchain data and the model used in the cited work.  
+  Proposed fix: sie untersuchten keine Daten aus der Blockchain.
+- **F39** (major, segment 246): “Zeitstempel-Verschiebung” drops the forward direction of the behavior covered by the literature search, and “Chain-Daten” departs from the glossary.  
+  Proposed fix: Unter den von uns geprüften Arbeiten fanden wir keinen Test anhand von Blockchain-Daten dazu, ob Miner vor Bitcoins Schwierigkeitsanpassungen langsamer minen oder Zeitstempel auf einen späteren Zeitpunkt setzen.
+- **F40** (major, segment 269): “Höhe und Header-Zeit jedes Blocks, öffentliche Chain-Daten” does not use the glossary terms for block height and blockchain in the description of what the published table contains.  
+  Proposed fix: die Blocktabelle (Blockhöhe und Zeitstempel aus dem Header jedes Blocks, öffentliche Blockchain-Daten)
+- **F41** (major, segment 279): “ob sie die Schlussfolgerung betrifft” asks whether a change concerns the conclusion, not whether it affects it. A wording edit can concern the conclusion without affecting it.  
+  Proposed fix: Jede Änderung an dieser Studie nach der Veröffentlichung, mit Grund und der Angabe, ob sie sich auf die Schlussfolgerung auswirkt.
+- **F42** (major, segment 284): “Betrifft die Schlussfolgerung?” labels the column by subject matter rather than by whether the revision affects the conclusion.  
+  Proposed fix: Wirkt sich die Änderung auf die Schlussfolgerung aus?
 
 ## Could not verify
 
-- Die Passagen in Segment 25 und 26, die die praktische Ausnutzung der Zeitstempelregel beschreiben, wurden nicht im Detail auf Übersetzungstreue geprüft.
+- The rendered charts, table cells not included in the supplied segments, and the contents of linked files and pages were not available for comparison.

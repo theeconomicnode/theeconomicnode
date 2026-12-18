@@ -1,136 +1,61 @@
 # Translation review: /id/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f24a06b8231b4fbd851500809553963193d6de934dca3d66ad2c5dd51d7e379c`; 27143 tokens in, 12993 out; about $0.09.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `f3b4148c70ec01c4d593bf46bd0034271ba963908e73fd9e493384cdbbf44317`; 27271 tokens in, 10996 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation omits the reference to the next reset in the description, blurs the distinction between a timestamp recorded later and a clock running slowly, and makes parts of the statistical classification and audit trail liable to misreading.
+Only after the fixes below. The Indonesian translation needs corrections to the scope of the headline and description, the interpretation of the statistical results, and the wording of several methodological limits.
 
 ## Findings
 
-- **F1** (major, segment 1): “Reset kesulitan” drops Bitcoin from the title, and the passive “dimanfaatkan” leaves unclear whose action the study looked for.  
-  Proposed fix: Reset kesulitan Bitcoin menggoda penambang. Tidak ada tanda mereka memanfaatkan peluang itu
-- **F2** (critical, segment 2): “Agar reset kesulitan Bitcoin lebih ringan” drops “next.” “Tetap mungkin ada” expresses possibility rather than stating what the evidence cannot rule out.  
-  Proposed fix: Untuk 2009–2026, tidak ada bukti bahwa penambang Bitcoin memperlambat penambangan atau menggeser waktu yang dicatat agar reset kesulitan berikutnya membuat penambangan lebih mudah; efek kecil atau terisolasi tidak dapat dikesampingkan.
-- **F3** (major, segment 4): “Reset penambangan Bitcoin” sounds like a restart of mining itself rather than a reset of mining difficulty.  
-  Proposed fix: Reset kesulitan Bitcoin menggoda penambang. Tidak ada tanda mereka memanfaatkan peluang itu
-- **F4** (critical, segment 5): “Menulis waktu yang lebih lambat” can mean writing a time slowly or recording a lagging time. The source specifies a later time value.  
-  Proposed fix: atau dengan mencantumkan cap waktu yang lebih akhir pada blok terakhir.
-- **F5** (critical, segment 8): “Periode dua mingguan” can describe a recurrence rather than a duration, and “waktu yang tercatat nyaris tidak didorong” does not clearly state the direction of the measured shift.  
-  Proposed fix: <b>Dalam 235 periode yang masing-masing berlangsung sekitar dua minggu sejak 2009, kami tidak menemukan tanda bahwa penambang melakukannya bersama-sama: laju kemunculan blok tidak melambat secara berarti sebelum reset, dan waktu yang tercatat nyaris tidak bergeser maju.</b>
-- **F6** (critical, segment 11): “235 periode dua mingguan (selang-seling …)” does not clearly distinguish the duration of each period from the sampling rule of taking every other period.  
-  Proposed fix: dalam 235 periode yang masing-masing berlangsung sekitar dua minggu (satu dari setiap dua periode antara Desember 2009 dan akhir November 2026)
-- **F7** (critical, segment 12): “74 detik lebih lambat” can be read as a clock lag, and “jika tidak ada pendorongan” makes the baseline sound as though an act of pushing had been established.  
-  Proposed fix: <b>Tidak ada pergeseran maju yang berarti pada waktu yang tercatat:</b> cap waktu terakhir suatu periode rata-rata tercatat 74 detik lebih akhir daripada perkiraan kami tentang waktu yang akan tercatat tanpa pergeseran itu, sekitar seperdelapan dari ambang 600 detik yang kami anggap berarti. Pergeseran kecil itu dapat diukur, tetapi bukan bukti manipulasi yang terkoordinasi.
-- **F8** (major, segment 19): “Berapa lama blok-blok itu dibutuhkan” asks how long the blocks were needed, not how long they took to produce.  
-  Proposed fix: Bitcoin memeriksa berapa lama waktu yang diperlukan untuk menghasilkan blok-blok tersebut dan mengatur ulang tingkat kesulitan penambangan.
-- **F9** (major, segment 21): “Melepaskan blok miliknya” suggests surrendering blocks already obtained, and “dapat beruntung” makes a modelled net benefit sound like luck.  
-  Proposed fix: Replace the first phrase with “kehilangan kesempatan menambang blok selama mesinnya tidak beroperasi” and the model sentence with “Dalam satu model, penambang yang cukup besar masih dapat memperoleh keuntungan bersih dengan bertindak sendiri.”
-- **F10** (critical, segment 25): “Memberi tanggal” suggests assigning a calendar date. The two-hour limit applies to the time recorded in the block.  
-  Proposed fix: Yang kedua lebih murah. Reset menggunakan waktu yang tercatat pada blok terakhir, dan aturan Bitcoin mengizinkan penambang mencantumkan cap waktu blok hingga dua jam lebih maju daripada jam jaringan. Mencantumkan cap waktu yang lebih akhir pada blok terakhir suatu periode membuat periode itu tampak lebih panjang tanpa mematikan apa pun.
-- **F11** (critical, segment 26): “Blok di depannya” can mean the following block, but the proposed rule refers to the immediately preceding block. “Diberi tanggal” and “dorongan biasa” also obscure that the rule concerns the recorded timestamp.  
-  Proposed fix: Use “cap waktu” rather than “tanggal” for the recorded values. In the proposed-rule sentence, use “dengan tidak mengizinkan cap waktu blok pertama suatu periode lebih dari dua jam lebih awal daripada cap waktu blok sebelumnya.” Then use “Pergeseran maju biasa sebesar dua jam pada cap waktu satu blok tetap diizinkan.”
-- **F12** (major, segment 30): “Cap waktu terakhir didorong +74 s” reads as a push applied to the timestamp rather than the chart’s estimate of its forward shift.  
-  Proposed fix: pergeseran maju cap waktu terakhir +74 s (+18 hingga +132 s)
-- **F13** (major, segment 33): “Cap waktu terakhir didorong” presents the plotted quantity as an action rather than identifying the shift being estimated.  
-  Proposed fix: <tspan font-weight="650">Pergeseran maju cap waktu terakhir, konfirmasi:</tspan> +74 s (+18 hingga +132 s)
-- **F14** (major, segment 35): “Cap waktu terakhir didorong” obscures what the negative estimate means: a negative value on the forward-shift measure.  
-  Proposed fix: <tspan font-weight="650">Pergeseran maju cap waktu terakhir, paruh eksplorasi:</tspan> −48 s (−103 hingga +5 s)
-- **F15** (major, segment 36): “Cap waktu terakhir didorong +74 s” reads as a push applied to the timestamp rather than the chart’s estimate of its forward shift.  
-  Proposed fix: pergeseran maju cap waktu terakhir +74 s (+18 hingga +132 s)
-- **F16** (major, segment 39): “Cap waktu terakhir didorong” presents the plotted quantity as an action rather than identifying the shift being estimated.  
-  Proposed fix: <tspan font-weight="650">Pergeseran maju cap waktu terakhir, konfirmasi:</tspan> +74 s (+18 hingga +132 s)
-- **F17** (major, segment 41): “Cap waktu terakhir didorong” obscures what the negative estimate means: a negative value on the forward-shift measure.  
-  Proposed fix: <tspan font-weight="650">Pergeseran maju cap waktu terakhir, paruh eksplorasi:</tspan> −48 s (−103 hingga +5 s)
-- **F18** (critical, segment 42): “Suatu uji ‘dikesampingkan’” can mean the test itself was discarded. The English uses shorthand for the classification of the specified effect, not a decision to discard the test.  
-  Proposed fix: Replace “235 periode dua mingguan” with “235 periode yang masing-masing berlangsung sekitar dua minggu” and the decision sentence with “Untuk suatu uji, efek sebesar ambang itu dinyatakan ‘dikesampingkan’ jika seluruh interval berada di sebelah kiri garis putus-putus.”
-- **F19** (major, segment 52): “Cap waktu terakhir didorong” makes the table label sound like an action, not the signed shift measured in seconds.  
-  Proposed fix: Pergeseran maju cap waktu terakhir (detik)
-- **F20** (major, segment 58): “Cap waktu terakhir didorong” makes the table label sound like an action, not the signed shift measured in seconds.  
-  Proposed fix: Pergeseran maju cap waktu terakhir (detik)
-- **F21** (critical, segment 63): “Tidak melambat sebelum reset sampai mendekati ambang” can be read as saying there was no slowdown until the threshold was approached. The finding is that the slowdown was nowhere near the threshold.  
-  Proposed fix: Perlambatan laju kemunculan blok sebelum reset sama sekali tidak mendekati ambang.
-- **F22** (critical, segment 66): “Setiap periode selang-seling” does not clearly say that the tested periods were one out of every two.  
-  Proposed fix: (satu dari setiap dua periode, dari Desember 2009 hingga November 2026)
-- **F23** (major, segment 79): “Memperhitungkan pertumbuhan daya komputasi” sounds as if growth was observed and accounted for directly. The fitted line allows for the possibility of growth.  
-  Proposed fix: (yang mengakomodasi kemungkinan kenaikan daya komputasi selama periode)
-- **F24** (critical, segment 85): “Diberi tanggal 74 detik lebih lambat” can be read as a lag or a delay in assigning the time. The estimate is for a later recorded timestamp.  
-  Proposed fix: Rata-rata, cap waktu blok terakhir suatu periode tercatat 74 detik lebih akhir daripada yang diperkirakan (kemungkinan besar antara 18 dan 132 detik).
-- **F25** (major, segment 111): “Paruh yang lebih awal” suggests an earlier set of dates, but the halves are interleaved. Here “earlier” refers to the half explored first.  
-  Proposed fix: Era-era tersebut telah dijabarkan sebelumnya tetapi tidak diuji satu per satu, dan paruh yang dieksplorasi lebih dulu menghasilkan angka yang berbeda menurut era.
-- **F26** (critical, segment 120): “Godaan itu dirasakan bersama” asserts that miners felt tempted. The English describes an incentive that applies to them all, not a measured reaction.  
-  Proposed fix: Godaan itu berlaku bagi semua penambang dan muncul kembali setiap dua minggu.
-- **F27** (major, segment 123): “Jeda yang lebih pendek keluar dari blok itu” does not clearly identify the interval from the last block to the following block. Both alternative gaps matter to the interpretation of the measure.  
-  Proposed fix: Jeda yang lebih panjang dari blok sebelumnya ke blok terakhir, atau jeda yang lebih pendek dari blok terakhir ke blok berikutnya, menaikkan nilai ukuran itu. Perangkat lunak penambangan atau konvensi pool pada batas periode dapat menyebabkan salah satu dari kedua kondisi itu.
-- **F28** (critical, segment 124): “Bukan motif yang terukur” can be read as saying the motive is not measurable. The point is that this explanation is not based on a measured motive.  
-  Proposed fix: Penjelasan ini bukan hasil pengukuran motif penambang.
-- **F29** (major, segment 125): “Membedakan keduanya” imposes a pair with no clear antecedent. The source refers back to the possibilities discussed above without specifying exactly two.  
-  Proposed fix: Yang dapat membedakan berbagai kemungkinan ini:
-- **F30** (critical, segment 127): “Hadiah bersama” can be mistaken for a shared block reward rather than the shared benefit of easier mining. “Cap waktu terakhir yang 74 detik lebih lambat” can be read as a timestamp lag rather than a later timestamp.  
-  Proposed fix: Aturan kesulitan Bitcoin menawarkan manfaat bersama bagi semua penambang jika mereka memperlambat penambangan secara serempak, tetapi biayanya ditanggung oleh penambang yang melakukannya. Selama tujuh belas tahun penambang anonim saling bersaing, godaan itu rata-rata tidak menghasilkan respons kolektif yang bermakna secara ekonomi. Satu-satunya efek yang terukur, yakni cap waktu terakhir yang tercatat 74 detik lebih akhir, besarnya sekitar seperdelapan dari ambang dan belum diketahui penyebabnya.
-- **F31** (critical, segment 128): “Bukti yang menentang koordinasi” sounds like opposition to coordination, and “tidak menyingkirkan manipulasi” can sound like failure to prevent it. Both statements concern what the evidence supports or rules out.  
-  Proposed fix: Hasil ini menjadi bukti yang melemahkan dugaan adanya koordinasi sistematis yang bermakna seputar jam kesulitan. Hasil ini tidak dapat mengesampingkan kemungkinan manipulasi yang terisolasi atau efek di bawah ambang yang kami tetapkan sebelumnya.
-- **F32** (critical, segment 130): “Tidak dapat menyingkirkan manipulasi” can mean the study cannot get rid of manipulation, rather than that the data cannot exclude the possibility.  
-  Proposed fix: Studi ini tidak dapat mengesampingkan kemungkinan manipulasi terisolasi oleh satu penambang atau pool, maupun kemungkinan adanya efek di bawah ambang yang kami tetapkan sebelumnya.
-- **F33** (major, segment 131): “Beberapa pool yang saling meniadakan” makes the pools themselves sound as if they cancel out. It is the effects of their actions that would cancel out in the aggregate.  
-  Proposed fix: Tindakan satu pool yang bertindak sendiri, atau tindakan beberapa pool yang dampaknya saling meniadakan, tidak akan terlihat.
-- **F34** (major, segment 136): “Bagaimana biaya bereaksi” leaves room for reading “biaya” as mining costs, rather than transaction fees. “Waktu adalah penyebabnya” and “membentuk waktu itu” also lose the reference to block timing.  
-  Proposed fix: Studi ini menggunakan kembali catatan waktu setiap blok yang kami kumpulkan untuk studi mengenai bagaimana biaya transaksi berubah ketika blok muncul lebih lambat daripada biasanya. Dalam studi itu, waktu kemunculan blok adalah penyebabnya. Dalam studi ini, pertanyaannya adalah apakah penambang sendiri memengaruhi waktu blok. Secara rata-rata, kami tidak menemukan tanda berarti bahwa mereka melakukannya.
-- **F35** (major, segment 142): “Perbaikan time-warp” does not clearly say that the proposed change is a fix for the attack, not a change to the attack itself.  
-  Proposed fix: Usulan perbaikan aturan itu ditujukan untuk mencegah serangan time-warp.
-- **F36** (major, segment 145): “Belum tentu” suggests that profitability is not guaranteed rather than not obvious. “Melepaskan blok mereka sendiri” suggests surrendering blocks already won, and “dapat beruntung” substitutes luck for net economic gain.  
-  Proposed fix: Use “Tidak jelas apakah strategi itu menguntungkan.” Later use “Penambang yang mematikan mesin kehilangan kesempatan menambang blok selama mesinnya mati, dan sebagian besar manfaatnya dinikmati penambang lain. Dalam satu model, penambang yang cukup besar masih dapat memperoleh keuntungan bersih dengan bertindak sendiri.”
-- **F37** (major, segment 146): “Perbaikan time-warp” does not clearly identify what the proposed fix is meant to prevent.  
-  Proposed fix: Apakah ini berarti perbaikan untuk mencegah serangan time-warp tidak diperlukan?
-- **F38** (critical, segment 149): “Hasil … sudah ditetapkan” suggests the findings were decided or set. The English commits to keeping the results for this version unchanged.  
-  Proposed fix: Hasil hingga 12 Desember 2026 tidak akan diubah.
-- **F39** (critical, segment 152): “Studi-studi kami sebelumnya yang belum diuji” can make the untested items sound like the earlier studies, rather than the proposed connections. The limitation is that no study has tested the connections.  
-  Proposed fix: Belum ada studi yang menguji kaitan antara hasil ini dan studi-studi kami sebelumnya. Setiap kaitan merupakan pertanyaan, bukan temuan, dan masuk ke daftar studi mendatang kami.
-- **F40** (major, segment 153): “Apakah biaya naik” can be read as asking about the costs miners incur rather than transaction fees. The same ambiguity appears in the bracketed title translation.  
-  Proposed fix: Ketika blok muncul lebih lambat menjelang akhir suatu periode karena alasan di luar kendali penambang, apakah biaya transaksi naik seperti setelah perlambatan lain? <span class="muted">Dengan <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/">When bitcoin blocks come slower, fees rise</a> [Ketika blok bitcoin muncul lebih lambat, biaya transaksi naik].</span>
-- **F41** (critical, segment 168): The technical summary obscures several reproducibility details: “tinggi” does not identify block height; “tidak ditahan secara fisik” does not clearly disclose that the data were not physically set aside; “dikurangi garis lurus … di jendela 14” fails to specify that a fitted value is subtracted; “blok terakhir periode h” attaches h to the period rather than the block; and “tidak dicocokkan” can mean not calibrated rather than not checked.  
-  Proposed fix: Use “e = tinggi blok ÷ 2.016”; “tetapi data periode genap tidak disisihkan secara fisik”; “kelebihan akhir = ln durasi jendela terakhir dikurangi nilai pada jendela 14 dari garis lurus yang dipasangkan dengan data jendela 9 hingga 13”; “H2: blok h, yaitu blok terakhir periode tersebut, dengan rasio retarget dari aturan konsensus”; and “Rasio itu tidak diverifikasi terhadap target kesulitan dalam header blok.”
-- **F42** (critical, segment 173): “Angka yang sama” says the numerical values are the same, although the listed pairs differ. “Selisihnya adalah sebaran kedua paruh” equates the difference with the spreads instead of attributing it to the difference in spread.  
-  Proposed fix: Analisis yang dibekukan juga melaporkan ukuran kemampuan deteksi yang sama, kali ini dihitung dari sebaran paruh konfirmasi sendiri: 3,4% (0,033 dalam logaritma) dan 80 s. Kedua pasangan angka itu jauh di bawah ambang; perbedaannya berasal dari perbedaan sebaran antara kedua paruh, bukan dari perubahan metode.
-- **F43** (critical, segment 176): “Rasio logaritma” can mean a ratio of logarithms rather than the logarithm of a ratio. “Persen waktu” can mean a share of time rather than a percentage difference in duration.  
-  Proposed fix: <b>Satuan:</b> H1 dinyatakan sebagai logaritma suatu rasio (halaman ini mengonversinya menjadi persentase perubahan durasi: batas atas 0,0386 setara dengan 3,94%); H2 dinyatakan dalam detik. Grafik ambang menampilkan masing-masing sebagai proporsi terhadap ambangnya sendiri (H1 dalam skala logaritmik), sehingga proporsi yang sama tidak berarti efek ekonomi yang sama.
-- **F44** (major, segment 178): “Mengualifikasi” can suggest meeting a qualification. Here later evidence can qualify a finding by placing limits on it.  
-  Proposed fix: Statusnya berubah hanya jika bukti baru mereplikasi suatu temuan, memberi batasan pada cakupannya, atau bertentangan dengannya; laporan ini tidak pernah ditulis ulang.
-- **F45** (critical, segment 184): “Tinggi” omits the fixed term “tinggi blok.” “Jeda keluar darinya” leaves the endpoint unclear, and “cap waktu yang ditulis lebih lambat” can refer to when the timestamp was written rather than the time value recorded.  
-  Proposed fix: Use “yang dimulai pada tinggi blok yang habis dibagi 2.016” and replace the final definition with “<b>Pergeseran cap waktu:</b> setengah dari selisih antara jeda dari blok sebelumnya ke blok terakhir dan jeda dari blok terakhir ke blok berikutnya (jeda kedua diskalakan ke tingkat kesulitan lama), sehingga cap waktu yang mencantumkan waktu lebih akhir daripada waktu sebenarnya menaikkan nilai ukuran ini.”
-- **F46** (critical, segment 188): “Hingga 21:29” can read as an activity that continued until that exact time. “By 21:29” specifies the latest time by which the exploration had taken place.  
-  Proposed fix: <b>14 Desember, paling lambat pukul 21:29:</b> eksplorasi dilakukan hanya pada paruh ganjil, menggunakan draf skrip analisis (dilaporkan di bawah).
-- **F47** (major, segment 191): “Memeriksa pengesahan” suggests checking an approval. The execution gate checked the timestamp attestation.  
-  Proposed fix: melalui mekanisme yang terlebih dahulu memeriksa bukti cap waktu
-- **F48** (critical, segment 237): “Tidak direplikasi” can mean no replication was attempted. The comparison shows that the small shift was not reproduced in the exploration half.  
-  Proposed fix: Tidak tercakupnya nol bukan kriteria keputusan yang dibekukan, sehingga kami melaporkan pergeseran itu sebagai pergeseran kecil di bawah ambang yang tidak terulang pada paruh eksplorasi.
-- **F49** (critical, segment 238): “Rentang tinggi pada 225.000, 500.000, dan 700.000” does not identify those values as boundaries of block-height ranges. “Era tunggal itu berderau” applies the warning to the one era just discussed, whereas the English warns about estimates for individual eras generally.  
-  Proposed fix: Use “(blok 500.000 hingga 699.999; era ditentukan oleh rentang tinggi blok dengan batas pada 225.000, 500.000, dan 700.000)” and “Estimasi untuk masing-masing era mengandung banyak derau; hasil konfirmasi berasal dari uji gabungan.”
-- **F50** (major, segment 240): “Jeda yang lebih pendek keluar darinya” leaves unclear that the second gap runs from the last block to the next block. “Di batas” also leaves the period boundary implicit in a sentence listing alternative explanations.  
-  Proposed fix: <b>Faktor lain yang memengaruhi H2:</b> jeda yang lebih panjang dari blok sebelumnya ke blok terakhir, atau jeda yang lebih pendek dari blok terakhir ke blok berikutnya, menaikkan nilai ukuran itu tanpa perubahan jam. Hal yang sama dapat terjadi karena perubahan daya komputasi pada batas periode, konvensi penetapan waktu pada pool atau template blok, atau galat pada salah satu cap waktu blok tetangga.
-- **F51** (major, segment 242): “Pengesahan” can be mistaken for administrative approval rather than timestamp attestation, and “tidak ada yang dicetak” can be mistaken for a claim about printing rather than program output.  
-  Proposed fix: Use “setelah bukti cap waktu tercatat pada 22:13 UTC tanggal 14 Desember” and “tidak ada keluaran yang ditampilkan atau dilihat.”
-- **F52** (major, segment 243): “Tabel blok yang lebih lebar” does not clearly refer to a table with additional columns. “Kolom tinggi dan waktunya” does not identify the height as block height.  
-  Proposed fix: Analisis yang dibekukan membaca tabel blok dengan lebih banyak kolom dari studi pasokan blok kami. Kami menerbitkan kolom tinggi blok dan waktu, yaitu satu-satunya kolom yang dibaca oleh analisis. Menjalankan kembali analisis dengan kedua kolom itu menghasilkan keluaran yang identik untuk kedua paruh.
-- **F53** (major, segment 245): “Dapat beruntung” substitutes luck for potential profit. “Bergantung pada biaya” can refer to mining costs instead of transaction fees. “Diberi tanggal sebelum” again suggests a calendar date rather than a comparison of block timestamps.  
-  Proposed fix: Use “dapat memperoleh keuntungan dengan mematikan mesin selama sebagian dari setiap periode”; “memodelkan kapan jeda penambangan yang bergantung pada biaya transaksi akan muncul”; and “membatasi seberapa jauh cap waktu blok pertama suatu periode boleh mendahului cap waktu blok terakhir periode sebelumnya.”
-- **F54** (major, segment 247): “Keluaran penjalanan” does not clearly identify the output produced by executing the analysis.  
-  Proposed fix: <span class="lt">Bahan riset, kode, dan data</span><span class="ld">Keluaran dari eksekusi analisis, kode, protokol yang diberi cap waktu, dan setiap tinjauan beserta tanggapan kami, serta cara mengutip studi ini.</span>
-- **F55** (major, segment 256): “Dibuktikan di blok” does not say what was attested. This audit entry refers to the manifest’s timestamp evidence, not proof of the protocol or results themselves.  
-  Proposed fix: Selesai (14 Desember 2026; bukti cap waktu tercatat di blok 980.194)
-- **F56** (major, segment 257): “Penjalanan konfirmasi” obscures that the recorded step is an execution of the confirmation analysis.  
-  Proposed fix: Analisis konfirmasi dijalankan satu kali pada paruh genap, tanpa perubahan
-- **F57** (major, segment 261): “Keluaran penjalanan” does not clearly identify the published analysis output used to rebuild the tables and charts.  
-  Proposed fix: Pembuatan ulang setiap tabel dan grafik dari keluaran eksekusi analisis yang diterbitkan
-- **F58** (major, segment 262): “Dari keluaran penjalanan” obscures the source from which the exact rebuild was made.  
-  Proposed fix: Selesai (15 Desember 2026): persis sama, dari keluaran eksekusi analisis
-- **F59** (major, segment 269): “Tinggi” does not name the block-height field, and “keluaran penjalanan konfirmasi” does not clearly identify resultsf19.json as the output of the confirmation analysis.  
-  Proposed fix: Use “tabel blok (tinggi blok dan waktu header setiap blok, data blockchain publik)” and “keluaran eksekusi analisis konfirmasi (resultsf19.json).”
-- **F60** (major, segment 294): “Meskipun situs ini tidak” leaves the condition incomplete in Indonesian. The archive copies remain available even if the site itself becomes unavailable.  
-  Proposed fix: Pada saat penerbitan, halaman ini, datanya, dan kodenya disimpan di arsip publik independen agar tetap tersedia meskipun situs ini tidak lagi dapat diakses.
+- **F1** (major, segment 1): “Reset Bitcoin” sounds like a reset of Bitcoin itself, not a reset of mining difficulty. “Tak ada tanda dimanfaatkan” also leaves the miners’ role implicit.  
+  Proposed fix: Reset kesulitan penambangan Bitcoin menggoda penambang. Tidak ada tanda mereka memanfaatkan peluang itu
+- **F2** (critical, segment 2): “Penambang” omits Bitcoin, “memperlambat” leaves what is slowed unspecified, and “reset berikutnya lebih ringan” makes the reset itself sound easier rather than the mining difficulty it sets.  
+  Proposed fix: Untuk 2009–2026, tidak ada bukti bahwa penambang Bitcoin mengurangi laju penambangan atau menggeser jam agar tingkat kesulitan setelah reset berikutnya lebih rendah; efek kecil atau terisolasi tidak dapat dikesampingkan.
+- **F3** (major, segment 5): “Berapa lama dua minggu terakhir berlangsung” reads as the duration of two calendar weeks. The rule uses the actual time it took to mine the blocks in the preceding period.  
+  Proposed fix: Kira-kira setiap dua minggu, Bitcoin membuat pekerjaan itu lebih mudah atau lebih sulit berdasarkan waktu yang diperlukan untuk menambang blok-blok pada periode sebelumnya.
+- **F4** (critical, segment 14): “Apa yang dilakukan penambang atau pool secara individual” can limit the caveat to actions taken independently. The study cannot see what any given miner or pool did, whether independently or in concert.  
+  Proposed fix: <b>Yang tidak dapat dideteksi oleh studi ini:</b> apa yang dilakukan masing-masing penambang atau pool, manipulasi yang terisolasi, atau efek yang lebih kecil daripada ambang yang kami tetapkan.
+- **F5** (major, segment 20): “Setiap satuan kerja menemukan sedikit lebih banyak blok” can read as a claim about each organizational unit. The gain is in blocks found per unit of computational work.  
+  Proposed fix: Periode itu akan berlangsung lebih lama, dan selama dua minggu berikutnya jumlah blok yang ditemukan per satuan kerja komputasi akan sedikit meningkat.
+- **F6** (major, segment 42): “Suatu uji ‘dikesampingkan’” makes it sound as though the test is discarded. This is a label for the result when its entire interval is below the threshold.  
+  Proposed fix: Hasil suatu uji diberi label “dikesampingkan” jika seluruh garis interval berada di sebelah kiri garis ambang.
+- **F7** (critical, segment 63): “Perlambatan blok sebelum reset” presents a slowdown as having occurred. The English rules out a slowdown anywhere near the threshold without asserting that there was a slowdown.  
+  Proposed fix: Sebelum reset, blok tidak melambat sampai mendekati ambang.
+- **F8** (critical, segment 64): “Dalam kisaran sekitar 1,5% dari tren” can be read as a range around 1.5% of the trend value. About 1.5% is the maximum deviation from the trend in either direction.  
+  Proposed fix: Jika dilihat hari demi hari, profil dua minggu itu hampir datar: pada setiap hari, penyimpangan dari tren periode tidak lebih dari sekitar 1,5%.
+- **F9** (major, segment 79): “Yang memungkinkan daya komputasi tumbuh” says the line enables computing power to grow. The line instead accounts for possible growth when making the comparison.  
+  Proposed fix: dibandingkan dengan garis tren lurus yang ditaksir dari data keempat belas hari (sehingga tren itu dapat memperhitungkan kenaikan daya komputasi selama periode)
+- **F10** (critical, segment 120): “Dalam kisaran 2% dari trennya” does not clearly identify 2% as the maximum deviation from the trend in each half, rather than a share of the trend value.  
+  Proposed fix: Namun, dalam 470 periode sejak Desember 2009, rata-rata durasi hari terakhir sebelum reset menyimpang tidak lebih dari 2% dari trennya pada masing-masing paruh data (−0,8% pada satu paruh, +1,6% pada paruh lainnya).
+- **F11** (major, segment 128): “Bukti yang menentang koordinasi” sounds like opposition to coordination itself. The finding is evidence against the presence of meaningful, systematic coordination.  
+  Proposed fix: Hasil ini memberikan bukti yang melemahkan dugaan adanya koordinasi yang bermakna dan sistematis seputar jam kesulitan.
+- **F12** (major, segment 136): “Membentuk waktu blok itu” obscures what the miners might influence: the timing of block production or the times recorded in blocks.  
+  Proposed fix: Di sini pertanyaannya adalah apakah penambang sendiri memengaruhi laju kemunculan blok atau waktu yang tercatat pada blok.
+- **F13** (major, segment 139): “Mining pool secara individual mengatur” can suggest that the question is whether pools act independently. The question is whether timing differences at the level of individual pools are hidden by the network-wide average.  
+  Proposed fix: Apakah ada pool penambangan yang mengatur waktu blok atau cap waktunya secara berbeda di sekitar reset dua mingguan, dengan pola yang tidak tampak dalam rata-rata seluruh jaringan?
+- **F14** (major, segment 145): “Setiap satuan kerja” can mean an organizational unit rather than a unit of computational work. “Keuntungannya jatuh ke orang lain” can also make the shared gain sound like the individual miner’s profit going to unspecified people, rather than a benefit that goes mostly to other miners.  
+  Proposed fix: Hari terakhir yang 5% lebih lambat akan, jika faktor lain tetap sama, menurunkan tingkat kesulitan berikutnya sekitar 0,36%, sehingga jumlah blok yang ditemukan per satuan kerja komputasi sedikit meningkat selama dua minggu. Penambang yang mematikan mesin kehilangan kesempatan menambang blok selama mesin mati, sedangkan sebagian besar manfaat dari penurunan kesulitan itu dinikmati penambang lain.
+- **F15** (major, segment 158): “Setiap temuan diuji, diulang, dan ditinjau” says the finding itself is repeated. The analysis is rerun; that is not a claim that the finding necessarily recurs.  
+  Proposed fix: <b>Lihat bagaimana riset dilakukan.</b> <a href="/methods/">Metode kami: bagaimana setiap temuan diuji, bagaimana analisisnya dijalankan ulang, dan bagaimana temuan itu ditinjau.</a>
+- **F16** (critical, segment 170): “Bukti yang bertentangan dengan efek rata-rata” frames the result as a contradiction of the effect itself. The protocol treats the result as evidence against the specified average effect, not as a categorical contradiction.  
+  Proposed fix: Protokol menafsirkan hasil itu sebagai bukti yang melemahkan dugaan adanya efek rata-rata yang ditentukan, bukan sekadar “tidak ada efek yang terdeteksi”, karena setiap uji dapat mendeteksi efek yang jauh lebih kecil.
+- **F17** (major, segment 178): “Observasi menghitung apa yang ditunjukkan rantai” does not clearly identify the blockchain as the source of the observations. Use the glossary term “blockchain” rather than the bare “rantai”.  
+  Proposed fix: observasi menghitung apa yang tercatat pada blockchain
+- **F18** (critical, segment 181): “Bukti yang bertentangan dengan efek” again makes the classification sound like a categorical contradiction rather than evidence against the specified average effects.  
+  Proposed fix: Hasil riset: H1 dikesampingkan; H2 dikesampingkan (bukti yang melemahkan dugaan adanya efek rata-rata yang bermakna secara ekonomi sebagaimana ditentukan).
+- **F19** (critical, segment 238): “Rentang tinggi pada 225.000, 500.000, dan 700.000” does not identify these block heights as the cutoffs between eras. “Era yang sama adalah 0,8%” also fails to identify 0.8% as the H1 figure for that era in the exploration half.  
+  Proposed fix: Ganti keterangan dalam kurung dengan “(blok 500.000 hingga 699.999; batas antarera ditetapkan pada tinggi blok 225.000, 500.000, dan 700.000)” dan kalimat hasil eksplorasi dengan “Pada paruh yang dieksplorasi, angka untuk era yang sama adalah 0,8%.”
+- **F20** (major, segment 245): “Mereka tidak melihat data rantai” leaves the data source unclear in the contrast between the model and empirical work. “Chain data” means data from the blockchain.  
+  Proposed fix: mereka tidak menelaah data blockchain
+- **F21** (major, segment 246): In “pada reset kesulitan Bitcoin dengan data rantai”, the data phrase can attach to the reset rather than to the test. The literature claim is specifically about tests using blockchain data.  
+  Proposed fix: Di antara karya yang kami tinjau, kami tidak menemukan uji berbasis data blockchain yang menilai perlambatan penambangan atau penggeseran cap waktu pada reset kesulitan Bitcoin.
+- **F22** (major, segment 251): “Paruh dibagi” says the halves were divided. The audit item says the periods were divided into those two halves before the data were examined.  
+  Proposed fix: Periode dibagi menjadi dua paruh sebelum data diperiksa (periode ganjil untuk eksplorasi, periode genap untuk konfirmasi)
+- **F23** (major, segment 269): “Data rantai publik” does not clearly identify the released height and header-time columns as public blockchain data, and departs from the glossary term.  
+  Proposed fix: tabel blok (tinggi blok dan waktu header setiap blok, data blockchain publik)
 
 ## Could not verify
 
-- Chart and table content not included in the segment pairs, or how the supplied text renders on the live page.
-- Whether “height” and “time” in segments 243 and 269 are literal dataset column names that must remain in English.
-- Whether the linked wording in segments 157 and 276–277 is an official title that must be retained in English with a bracketed translation, or descriptive link text.
+- Whether the link text in segment 157 is the official title of the linked methods note or descriptive text; the target page title was not supplied.
+- Any chart labels or table cells not included in the supplied segment list.
