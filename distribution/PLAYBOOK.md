@@ -73,18 +73,18 @@ support = "<section name>: '<the published sentence, quoted exactly>'"
 
 ## 6. Voice
 
-**One-page voice guide: `distribution/VOICE.md`** (founder decision, December 10, 2026). Every generator and every agent writing posts, video text, the digest, dataset cards, translations or profiles follows it; the outside post reviewer receives it (voice problems are minor unless already critical or major under section 7b). Promise line, used beside the Charter tagline in bios, the podcast, the newsletter, video descriptions, feeds and the subscribe box: *Understanding Bitcoin's economy, one finding at a time.* (`site.json` `promise`).
+**Voice and writing guide: `distribution/VOICE.md`** (founder decision, December 17, 2026, replacing the one-page guide of December 10; worked examples in `distribution/VOICE-EXAMPLES.md`). Every page, email, post, script, description, dataset card, translation and profile follows it, and so does every generator and agent; the outside post reviewer receives it (voice problems are minor unless already critical or major under section 7b). Promise line, used beside the Charter tagline in bios, the podcast, the newsletter, video descriptions, feeds and the subscribe box: *Understanding Bitcoin's economy, one finding at a time.* (`site.json` `promise`).
 
 Plain, precise, calm. Write like a careful researcher explaining a result to a smart friend.
 
 - Lead with the question or the result, not with ourselves. No "we're excited to", no "thread:", no 🧵.
 - Short sentences; active voice; one idea per post.
 - Numbers as numerals with units and ranges spelled out: "12% of outputs", "blocks 0 to 900,000", "January 2020 to June 2025".
-- No hype words (breaking, huge, massive, shocking), no rhetorical questions as hooks, no engagement bait ("thoughts?", "like and share").
+- Finding first, then why it is interesting (the tension, puzzle or stakes) in one or two short sentences (VOICE.md section 8). No hype words (breaking, huge, massive, shocking), no question that teases without an answer straight after, no engagement bait ("thoughts?", "like and share").
 - Emoji: none. Hashtags (founder, December 15, 2026): one `#Bitcoin` at the end of the first post on every platform except X, for discovery; added at send time and only where it fits (`postqueue.with_hashtag`). Bluesky's community tag (`#EconSky`, section 7e) sits on the same line. Nothing else.
 - Links (founder, December 15, 2026): every link must be clickable where the platform allows it. Bluesky gets link facets, Nostr, Threads and YouTube link URLs themselves, and X carries no links. Instagram and TikTok captions can't link, so study URLs become the short link `theeconomicnode.com/s/<id>`, with "(link in bio)" on Instagram.
 - Covers and thumbnails (founder, December 15, 2026): always the chart, never text alone or black. Vertical videos open on a title card with the key chart, YouTube gets the key chart card as its thumbnail (`thumbnail.py`), and Instagram images are 4:5. Template for every vertical cover and portrait image (founder, December 16, 2026: "the reel was perfect", the "Does anyone price in bitcoin?" Short): white, orange rule along the top, wordmark, a small upper-case label ("The finding"), the study title in the serif, then the study's own phone-drawn chart (outputs/*.svg) across the full width; the short link at the bottom of images.
-- British spelling, as on the site (behaviour, organisation, licence).
+- US spelling, as on the site since December 16, 2026 (behavior, organization, license).
 - Name what we don't know as readily as what we do.
 - Same message on every platform; only the length and link handling change.
 - One byline everywhere: "The Economic Node". Never a personal name, never "the founder" (founder decision, December 10, 2026).
@@ -194,6 +194,16 @@ Identify where the experience fails for each audience and propose improvements. 
 The objective is not to make every reader consume every layer. It is to make the main discovery accessible while allowing interested readers to go as deep as they wish.
 
 The test to keep coming back to: could someone who knows very little about Bitcoin read the main article, understand what was discovered, and tell another person why it matters? Study #1's language level is the benchmark (no rewrite of #1).
+
+### Voice: question first, then the answer, then how we know (founder decision, December 17, 2026)
+
+Every article follows `distribution/VOICE.md` (examples: `distribution/VOICE-EXAMPLES.md`). Show the reader an interesting economic question, answer it with the evidence, then take them through how we know. In short:
+
+- **The opening** (one short paragraph, usually under about 90 words) makes the reader care through tension, a puzzle, the stakes, a concrete trace or a rare view, built only from facts in the study, with no motive or cause the data can't show. It leads to the question as a question or a statement. The one-sentence finding answers it straight away. A default, not a template: don't rewrite what already pulls.
+- **Headlines** say no more than the finding: no implied ability, cause or effect the study didn't establish, and the right subject (60 characters max, Bitcoin up front).
+- **The body is easy to finish:** each section leads with its main point, and results sections with their result; say why each result matters before the next; examples for abstract results; limits explained with what each means for the reader; end on a real open question where one exists.
+- **Comparisons and analogies** must be economically accurate, worded as comparisons and never presented as findings; the editorial reviewer checks each one.
+- **Seven principles:** human interest, plain language, evidence boundary, natural voice, reader momentum, no artificial drama, never more than the evidence.
 
 ### Reading level and the three-reader target (founder decision, December 12, 2026)
 
