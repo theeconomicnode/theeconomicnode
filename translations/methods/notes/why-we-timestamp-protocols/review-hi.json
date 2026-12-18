@@ -1,66 +1,53 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "hi",
- "translation_sha256": "83d630e8a39ff7fb52ee35a499b82e5a999bc6d7be0ca4fda1ee352821158f37",
+ "translation_sha256": "8dfd72a4bd5755c8f08a3f0953877d463360eeda4568dd5c7878c41a50bf65e8",
  "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 49340,
- "tokens_in": 9675,
- "tokens_out": 3561,
- "cost_usd": 0.0275,
+ "bytes_sent": 49413,
+ "tokens_in": 9687,
+ "tokens_out": 3167,
+ "cost_usd": 0.0255,
  "usage": {
-  "prompt_tokens": 9675,
-  "completion_tokens": 3561,
-  "total_tokens": 13236,
+  "prompt_tokens": 9687,
+  "completion_tokens": 3167,
+  "total_tokens": 12854,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3025,
+   "reasoning_tokens": 2776,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title should identify whose practice the note describes, and the wording about confirmation results and evidence should preserve the scope of the safeguards and the limits of what was verified.",
+ "verdict": "Only after the fixes below. The standalone title should make clear that the note is about the project’s own tests, and the limitation section should distinguish what the timestamp establishes about the document from what it cannot establish about the researchers’ actions.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं” can read as a general question about why people timestamp tests. The English explicitly says “we” and “our tests,” framing the note as an explanation of the project's own practice.",
+   "problem": "“परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं” omits both “we” and “our.” As a standalone title, it can read as a general explanation rather than an account of the project’s own practice.",
    "fix": "नतीजे देखने से पहले हम अपने परीक्षणों पर टाइमस्टैम्प क्यों लगाते हैं"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 33,
-   "problem": "“पुष्टि वाले नतीजे” can mean results that support the hypothesis. The deadline applies before any results from the confirming run are examined, whether or not they support the hypothesis.",
-   "fix": "सुधार एक नया, तारीख वाला संशोधन होता है, जिसका अपना टाइमस्टैम्प होता है और जो पुष्टि के लिए किए गए रन के नतीजों की जाँच से पहले किया जाता है।"
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "“पुष्टि वाले किसी भी नतीजे” can narrow the timing claim to results that support the hypothesis. The English says that the amendment was written and timestamped before any result from the confirming run was examined.",
-   "fix": "ये दोनों काम पुष्टि के लिए किए गए रन के किसी भी नतीजे की जाँच से पहले हुए।"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“किस तरह का प्रमाण” reuses the word for the Bitcoin proof earlier in the paragraph. The English switches to the broader “evidence,” which also covers an internal dated record that does not independently prove the protocol was frozen before the run.",
-   "fix": "हर अध्ययन बताता है कि उसके पास किस तरह का साक्ष्य है।"
+   "segment": 29,
+   "problem": "“दस्तावेज़ के उस संस्करण को एक समय से जोड़ता है” describes a link to a particular time rather than what the timestamp establishes: that the exact version existed by that time. It can also be read as pinpointing when the version came into existence.",
+   "fix": "टाइमस्टैम्प यह साबित करता है कि दस्तावेज़ का ठीक वही संस्करण उस समय तक मौजूद था; यह साबित नहीं करता कि हमने क्या किया।"
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands mentioned in segments 24–25 are not included, so their preservation in the translation could not be checked."
+  "Segments 24–25 refer to two OpenTimestamps commands, but the command block was not supplied, so its preservation could not be checked.",
+  "Segment 9 does not specify whether “output size” means the amount of bitcoin in an output or its size in bytes. The Hindi preserves that ambiguity."
  ],
  "responses": {}
 }

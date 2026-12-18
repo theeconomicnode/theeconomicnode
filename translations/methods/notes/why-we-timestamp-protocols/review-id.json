@@ -1,59 +1,52 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "id",
- "translation_sha256": "fa7155dac3c64228648a5822f21a777a72e3cc403ce345abde1059b205a49dc5",
+ "translation_sha256": "c9303ee01d447eb3e2dc0e1b27cea718f971fca99e219fd9f7bc25a01740b435",
  "source_sha256": "6f87c202a24c495d31f526d85cb19833fa488e04a234e45e2adca63f82f0ec11",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 37843,
- "tokens_in": 9262,
- "tokens_out": 3811,
- "cost_usd": 0.0283,
+ "bytes_sent": 37892,
+ "tokens_in": 9271,
+ "tokens_out": 2493,
+ "cost_usd": 0.0217,
  "usage": {
-  "prompt_tokens": 9262,
-  "completion_tokens": 3811,
-  "total_tokens": 13073,
+  "prompt_tokens": 9271,
+  "completion_tokens": 2493,
+  "total_tokens": 11764,
   "prompt_tokens_details": {
    "cached_tokens": 4098,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3346,
+   "reasoning_tokens": 2160,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation preserves the main methodological claims and limitations, but it needs to state more clearly where the project fell short, what the verification command establishes, and what “small” means in the second study’s title.",
+ "verdict": "Only after the fixes below. The description should acknowledge where the project fell short, and the amendment policy should distinguish results being seen from results merely being visible.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Menulis uji” can mean writing or designing the tests rather than documenting them in advance. “Di mana kami kurang” does not clearly convey that the project fell short in applying the procedure.",
-   "fix": "Mengapa kami mencatat uji untuk setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh cap waktu itu, serta apa saja kekurangan dalam penerapannya sejauh ini."
+   "problem": "“di mana kami kurang menerapkannya” frames the shortcoming as incomplete implementation, rather than acknowledging where the project failed to meet the standard it describes. The preceding “memberi cap waktu di Bitcoin” also leaves implicit what is timestamped.",
+   "fix": "Mengapa kami mencatat uji untuk setiap studi sebelum putaran konfirmasi dan memberi cap waktu pada uji tersebut di Bitcoin, apa yang dibuktikan oleh proses itu, dan dalam hal apa kami tidak memenuhi standar tersebut."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“Blok Bitcoin mana yang menjadi saksinya” uses an unclear witness metaphor instead of saying that the second command identifies the block that attests to the fingerprint.",
-   "fix": "Perintah pertama menampilkan sidik jarinya; perintah kedua mengonfirmasi blok Bitcoin mana yang menjadi bukti bahwa sidik jari itu sudah ada."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“Koin bitcoin kecil” can be read as referring to physically small coins rather than coins with small amounts denominated in bitcoin.",
-   "fix": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Small bitcoin coins are spent more often</a> [Koin dengan nominal bitcoin yang kecil lebih sering dibelanjakan]"
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“setelah hasil terlihat” can mean after the results become visible. The English makes actual viewing the cutoff for logging a change and relabelling the affected analysis as exploratory.",
+   "fix": "Setiap perubahan yang dibuat setelah hasil dilihat dicatat, dan analisis yang terdampak diberi label ulang sebagai eksploratif."
   }
  ],
  "could_not_verify": [
-  "The two OpenTimestamps commands referred to in segments 24–25 were not included in the supplied material, so their literal text and preservation could not be checked."
+  "The two OpenTimestamps commands referred to in segments 24–25 were not included, so their preservation could not be checked."
  ],
  "responses": {}
 }
